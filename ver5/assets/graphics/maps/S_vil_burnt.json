@@ -164,13 +164,13 @@
   ["sfence_10",5,2],
   ["sfence_01",2,5],
   ["sfence_10",5,3],
-  ["burnt_tavern",7,1,0,2],
   ["sfence_10",5,4],
   ["notice_board",3,6,-10,0],
   ["sfence_02",5,5],
   ["stree_dead",0,0],
   ["stree_dead",0,7],
-  ["house_burnt",3,2,8,-2],
-  ["house_burnt",2,4,-2,-6]
+  ["huainan_tavern_burnt",8,1,-8,-4],
+  ["huainan_cottage_1_burnt",3,2,-8,-4],
+  ["huainan_cottage_1_burnt",2,5,-8,-4]
  ]
 }

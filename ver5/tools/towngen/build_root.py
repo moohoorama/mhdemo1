@@ -3,6 +3,8 @@
 """
 import json, os, shutil, sys
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from recolor import burnt, mud  # noqa: E402
 VER5 = '/Users/younwookim/orca/mhdemo1/ver5'
 reg, root = sys.argv[1], sys.argv[2]
 lines_dir = sys.argv[3] if len(sys.argv) > 3 else None
@@ -32,30 +34,12 @@ for region in sorted(os.listdir(reg)):
     meta = json.load(open(os.path.join(d, 'meta.json')))
     for n, m in meta.items():
         items.append((f'{region}_{n}', Image.open(os.path.join(d, n + '.png')), dict(m, src=os.path.join(d, n))))
-def mud(im, rise=15):
-    """물에 잠겼던 집: 기둥마다 발밑에서 rise px까지 흙빛으로, 맨 위에 짙은 물 자국 선 (gen_pixel_wet의 _mud와 같은 생각)"""
-    import numpy as np
-    a = np.array(im.convert('RGBA')).astype(float)
-    h, w = a.shape[:2]
-    for x in range(w):
-        ys = np.nonzero(a[:, x, 3] > 0)[0]
-        if not len(ys):
-            continue
-        foot = ys.max()
-        top = max(0, foot - rise)
-        seg = a[top:foot + 1, x, :3]
-        ink = seg.sum(1) < 90
-        tint = seg * np.array([.62, .55, .46]) + np.array([18, 12, 4])
-        seg[~ink] = tint[~ink]
-        a[top:foot + 1, x, :3] = seg
-        if a[top, x, 3] > 0 and a[top, x, :3].sum() >= 90:
-            a[top, x, :3] = a[top, x, :3] * .45
-    return Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
-
-
-for name, im, m in list(items):                     # 회남 건물은 흙탕물 자국 진 판도 (하비 성안)
-    if name.startswith('huainan_') and '_field_' not in name:
+for name, im, m in list(items):                     # 회남 건물은 흙탕물 자국 진 판도 (하비 성안), 모든 지역 집은 불탄 판도
+    if '_field_' in name:
+        continue
+    if name.startswith('huainan_'):
         items.append((name + '_mud', mud(im), dict(m)))
+    items.append((name + '_burnt', burnt(im), dict(m)))
 props_dir = os.path.join(os.path.dirname(os.path.abspath(reg)), 'props')   # 문 햇빛·이정표 (light_props.py)
 if os.path.exists(os.path.join(props_dir, 'meta.json')):
     for n, m in json.load(open(os.path.join(props_dir, 'meta.json'))).items():

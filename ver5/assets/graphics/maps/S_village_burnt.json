@@ -48,11 +48,6 @@
   "........................dd.................."
  ],
  "objects": [
-  ["house_burnt",3,3],
-  ["house_burnt",9,2],
-  ["house_burnt",15,4],
-  ["house_thatch",3,13],
-  ["house_thatch_x",17,13],
   ["ash_2_0",4,6],
   ["ash_3_1",10,5],
   ["ash_2_2",16,6],
@@ -83,6 +78,11 @@
   ["sfence_05",16,11],
   ["sfence_05",17,11],
   ["sfence_05",18,11],
-  ["sfence_01",19,11]
+  ["sfence_01",19,11],
+  ["zhongyuan_cottage_1_burnt",4,3,-8,-4],
+  ["zhongyuan_cottage_1_burnt",10,2,-8,-4],
+  ["zhongyuan_cottage_1_burnt",16,4,-8,-4],
+  ["zhongyuan_cottage_4",2,13,8,-4],
+  ["zhongyuan_cottage_4_r",17,13,-8,-4]
  ]
 }

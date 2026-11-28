@@ -195,15 +195,12 @@
   ["sfence_10",5,2],
   ["sfence_01",2,5],
   ["sfence_10",5,3],
-  ["tavern",7,1,0,2],
   ["sfence_10",5,4],
   ["notice_board",3,6,-10,0],
   ["sfence_02",5,5],
   ["stree_pine_1",-1,0,-2,6],
   ["stree_broad_0",0,7],
   ["stree_bush_1",11,1,2,-6],
-  ["house_thatch",3,2,8,-2],
-  ["house_thatch_x",2,4,-2,-6],
   ["field_bare",2,13],
   ["field_sprout",6,13],
   ["field_bare",10,14],
@@ -328,6 +325,9 @@
   ["stree_bamboo_thin",-2,13],
   ["stree_sasa",9,10],
   ["stree_sasa",4,10],
-  ["stree_sasa",20,11]
+  ["stree_sasa",20,11],
+  ["huainan_tavern",8,1,-8,-4],
+  ["huainan_cottage_4",3,2,8,-4],
+  ["huainan_cottage_4_r",2,4,-8,-4]
  ]
 }

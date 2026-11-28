@@ -105,8 +105,7 @@
   ["stree_broad_0",-6,22],
   ["stree_old",26,35],
   ["sgate_open",14,28],
-  ["market_stall_cloth",5,-10],
-  ["hut",7,-10]
+  ["market_stall_cloth",5,-10]
  ],
  "walls": [
   ["swall",[-1,-12],[-1,28]],

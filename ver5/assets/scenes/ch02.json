@@ -146,7 +146,7 @@
    }
   },
   "c02-gate": {
-   "Map": "S_castle_out_open",
+   "Map": "S_castle_out_open_zy",
    "Time": "night",
    "Nodes": ["c02-gate", "c02-g1", "c02-g2", "c02-g3", "c02-g4", "c02-g5", "c02-g6", "c02-g7", "c02-g8"],
    "Ambient": [{"Effect": "smoke", "At": [6, -2]}],

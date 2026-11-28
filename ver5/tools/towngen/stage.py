@@ -9,7 +9,7 @@ import math
 import os
 
 PERSON = (-10, -44, 10, 0)          # 사람 그림 상자 (발 기준 화면 픽셀)
-OLD_HOUSE = ('house', 'hall', 'tavern', 'granary')
+OLD_HOUSE = ('house', 'hall', 'tavern', 'granary', 'hut', 'burnt_hut', 'burnt_tavern')
 
 
 def tile(u, v):

@@ -380,7 +380,7 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
             blocks.append(blk)
 
     # 4. 역할 건물과 구역
-    olds = [o for o in src_objects if o[0].startswith(('house', 'hall', 'tavern'))]
+    olds = [o for o in src_objects if o[0].startswith(('house', 'hall', 'tavern'))]   # 초막은 세지 않는다 (이미 본 배치 유지)
     orig = set()
     halls = [o for o in olds if o[0].startswith('hall')]
     if halls and (walls or palace):
@@ -766,10 +766,8 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
     d['ground'] = [''.join(r) for r in g2]
     swapped = []
     for o in kept:
-        if o[0].startswith(('house', 'hall', 'tavern')):
-            nm = 'cottage_4' if o[0].startswith('house_thatch') else 'mansion_4'
-            key = nm + ('_r' if o[0].endswith('_x') or o[0] == 'hall_v' else '')
-            swapped.append([f'{region}_{key}'] + o[1:])
+        if o[0].startswith(('house', 'hall', 'tavern', 'hut', 'burnt_hut')):
+            swapped.append([f'{region}_{old_to_region(o[0])}'] + o[1:])
         else:
             swapped.append(o)
     kept = swapped
@@ -1075,6 +1073,11 @@ def old_to_region(n, rename=None):
     """옛 집 그림 → 비슷한 크기의 지역 그림 (오른쪽 아래를 보던 _x·hall_v는 반전판)"""
     rename = rename or {}
     base = n[:-2] if n.endswith('_x') else n
+    burnt = {'house_burnt': 'cottage_1', 'burnt_hut': 'cottage_4', 'burnt_tavern': 'tavern'}
+    if base in burnt:                                 # 불탄 집은 지역 그림의 불탄 판 (recolor.burnt)
+        return burnt[base] + ('_r' if n.endswith('_x') else '') + '_burnt'
+    if base == 'hut':
+        return 'cottage_4'
     if base in rename:
         nm = rename[base]
     elif n.startswith('house_thatch'):
@@ -1093,7 +1096,62 @@ def old_to_region(n, rename=None):
 # 장면이 기대던 옛 집 → 들어갈 지역 그림 후보 (앞이 큰 것부터)
 ANCHOR_SWAP = {'hall': ['yamen', 'mansion_2', 'mansion_1', 'mansion_4'], 'house_tile': ['mansion_4', 'mansion_1', 'cottage_4'],
                'house_thatch': ['cottage_4', 'cottage_3', 'cottage_1'], 'tavern': ['tavern', 'cottage_1', 'cottage_4'],
-               'granary': ['cottage_4', 'cottage_3'], 'house': ['cottage_4']}
+               'granary': ['cottage_4', 'cottage_3'], 'house': ['cottage_4'], 'hut': ['cottage_4'],
+               'burnt_hut': ['cottage_4'], 'burnt_tavern': ['tavern', 'cottage_1']}
+
+
+def wide_tiles(o, meta, region, feet):
+    """넓은 물건이 덮는 칸: scene.json의 바닥(맵 점검 scenemap.Check와 같은 셈), 없으면 지역 그림의 바닥, 아니면 빈 집합"""
+    name = o[0]
+    if name not in feet and name.startswith(region + '_'):
+        key = name[len(region) + 1:]
+        key = key[:-6] if key.endswith('_burnt') else key[:-4] if key.endswith('_mud') else key
+        if key in meta and 'footprint' in meta[key]:
+            fu, fv = meta[key]['footprint']
+            if key.endswith('_r'):
+                pass
+            feet = dict(feet, **{name: [-fu / 2, -fv / 2, fu, fv]})
+    if name not in feet:
+        return set()
+    du, dv, w, d = feet[name]
+    if w < 1 or d < 1:
+        return set()
+    ox, oy = (o[3], o[4]) if len(o) >= 5 and not isinstance(o[3], dict) else (0, 0)
+    cu = o[1] + .5 + ox / 32 + oy / 16                 # scenemap.Check: 앵커 칸 가운데 + 화면 어긋남
+    cv = o[2] + .5 - ox / 32 + oy / 16
+    return {(u, v) for u in range(math.floor(cu + du + 1e-6), math.ceil(cu + du + w - 1e-6))
+            for v in range(math.floor(cv + dv + 1e-6), math.ceil(cv + dv + d - 1e-6))}
+
+
+def resolve_overlaps(d, meta, region, res):
+    """넓은 물건끼리 바닥이 겹치면 역할 건물이 아닌 쪽, 그중 작은 쪽을 뺀다 (scenemap.Check의 '겹침')"""
+    feet = json.load(open(os.path.join(ROOT, 'assets/graphics/scene.json')))['footprints']
+    roles = {(p['name'], p['bu'], p['bv']) for p in (res.get('roles') or {}).values()}
+    role_tiles = set()
+    for p in (res.get('roles') or {}).values():
+        role_tiles |= tiles_rect(p['bu'], p['bv'], p['fu'], p['fv'])
+    kept, taken, dropped = [], [], []
+    objs = sorted(enumerate(d['objects']), key=lambda io: -len(wide_tiles(io[1], meta, region, feet)))
+    keep_idx = set()
+    for i, o in objs:
+        t = wide_tiles(o, meta, region, feet)
+        is_role = bool(t) and o[0].startswith(region + '_') and t <= role_tiles
+        if t and not is_role and any(t & x for x in taken):
+            dropped.append(o[0])
+            continue
+        if t:
+            taken.append(t)
+        keep_idx.add(i)
+    wall = set()
+    for w in d.get('walls') or []:                    # 성벽·담장 줄 위에 선 소품·나무 (줄의 대문·성문은 제외)
+        (a0, b0), (a1, b1) = w[1], w[2]
+        wall |= {(a, b) for a in range(min(a0, a1), max(a0, a1) + 1) for b in range(min(b0, b1), max(b0, b1) + 1)}
+    for i, o in enumerate(d['objects']):
+        if i in keep_idx and (o[1], o[2]) in wall and small_prop(o[0]) and 'gate' not in o[0]:
+            keep_idx.discard(i)
+            dropped.append(o[0])
+    d['objects'] = [o for i, o in enumerate(d['objects']) if i in keep_idx]
+    return [f'겹친 넓은 물건 {len(dropped)}개 뺌 ({", ".join(sorted(set(dropped))[:5])})'] if dropped else []
 
 
 def stage_pass(d, src, region, meta, res, cfg):
@@ -1511,17 +1569,18 @@ if __name__ == '__main__':
         extra += post_fence(d, region, meta, keep, rnd, res)
     d.pop('_hill_cells', None)
     d['_id'] = map_id
-    doors = door_exits(res, d)
+    extra += stage_pass(d, json.load(open(os.path.join(SRC_MAPS, map_id + '.json'))), region, meta, res, cfg)
+    d.pop('_id', None)
+    doors = door_exits(res, d)                        # 출구는 장면 무대가 집을 되살린 뒤에 (길목이 막히지 않게)
     door_cells = {(e['at'][0] + a, e['at'][1] + b) for e in doors for a in range(-2, 3) for b in range(-2, 3)}
     d['exits'] = map_exits(d, occupied(d, meta, region), set(keep) | door_cells) + doors
     if d.get('_signs'):
         extra.append(f"길 끝 이정표 {len(d['_signs'])}개: {', '.join(d['_signs'])}")
     d.pop('_signs', None)
-    extra += stage_pass(d, json.load(open(os.path.join(SRC_MAPS, map_id + '.json'))), region, meta, res, cfg)
-    d.pop('_id', None)
     json.dump(res['map'], open(os.path.join(root, 'assets/graphics/maps', map_id + '.json'), 'w'), ensure_ascii=False, indent=1)
     notes = extra + patch_scenario(root, res, exits, signs, region)
     notes += clear_smith(d, res, region, meta)
+    notes += resolve_overlaps(d, meta, region, res)
     json.dump(res['map'], open(os.path.join(root, 'assets/graphics/maps', map_id + '.json'), 'w'), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(root, 'roles'), exist_ok=True)
     info = {'map': map_id, 'region': region, 'uses': uses,

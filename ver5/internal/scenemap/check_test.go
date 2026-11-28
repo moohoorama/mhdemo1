@@ -17,7 +17,8 @@ func TestCheck(t *testing.T) {
 	})
 	t.Run("the same object twice at one point", func(t *testing.T) {
 		m, c := load(t, "S_castle_town")
-		m.Objects = append(m.Objects, m.Objects[len(m.Objects)-1])
+		jar := Object{Name: "wine_jar", U: 30, V: 30}
+		m.Objects = append(m.Objects, jar, jar)
 		assert.Len(t, Check(m, c), 1)
 	})
 	t.Run("wide objects overlapping, small ones close together left alone", func(t *testing.T) {

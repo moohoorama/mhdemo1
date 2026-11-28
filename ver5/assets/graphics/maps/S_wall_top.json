@@ -165,10 +165,10 @@
   ["milestone",23,-6,-3,0],
   ["rock_pile_0",-5,-12,0,-8],
   ["rock_pile_1",40,-23,0,-8],
-  ["house_tile",-1,18,0,-8],
-  ["house_tile",7,19,0,-8],
-  ["house_tile",16,18,0,-8],
-  ["house_tile",25,19,0,-8],
-  ["house_tile",33,18,0,-8]
+  ["huainan_mansion_4",-1,18,0,-8],
+  ["huainan_mansion_4",7,19,0,-8],
+  ["huainan_mansion_4",16,18,0,-8],
+  ["huainan_mansion_4",25,19,0,-8],
+  ["huainan_mansion_4",33,18,0,-8]
  ]
 }

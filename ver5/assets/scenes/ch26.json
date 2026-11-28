@@ -180,7 +180,7 @@
    }
   },
   "c26-village": {
-   "Map": "S_village_burnt",
+   "Map": "S_village_burnt_hn",
    "Time": "dawn",
    "Nodes": ["c26-village", "c26-b01", "c26-b02", "c26-b03", "c26-b04", "c26-b05", "c26-run"],
    "Cast": {

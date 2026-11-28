@@ -172,12 +172,6 @@
   ".....................................................................................dd....................................................................................."
  ],
  "objects": [
-  ["house_burnt",6,5],
-  ["house_burnt",13,4],
-  ["house_burnt",20,5],
-  ["burnt_hut",8,15],
-  ["house_burnt",18,15],
-  ["burnt_hut",24,3],
   ["rubble_0",9,6],
   ["rubble_2",15,6],
   ["rubble_3",4,3],
@@ -241,6 +235,12 @@
   ["fallen_flag",14,8],
   ["well",21,9],
   ["water_bucket",22,10],
-  ["water_jar",5,11]
+  ["water_jar",5,11],
+  ["huainan_cottage_1_burnt",6,5,-8,-4],
+  ["huainan_cottage_1_burnt",14,4,-8,-4],
+  ["huainan_cottage_1_burnt",20,5,-8,-4],
+  ["huainan_cottage_4_burnt",8,15,8,-4],
+  ["huainan_cottage_1_burnt",18,15,-8,-4],
+  ["huainan_cottage_4_burnt",24,3,8,-4]
  ]
 }

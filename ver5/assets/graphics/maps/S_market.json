@@ -43,9 +43,6 @@
   ["market_stall_cloth",9,5,-13,-2],
   ["market_stall_jar",13,5,-6,2],
   ["market_stall",18,5,-10,0],
-  ["tavern",3,2,-3,-6],
-  ["house_thatch",11,2,6,-5],
-  ["house_tile",20,2,10,-3],
   ["notice_post",22,6,0,-5],
   ["grain_sack",5,12,10,0],
   ["grain_sack",6,12,-3,0],
@@ -67,6 +64,9 @@
   ["stree_bush_1",8,22,0,-8],
   ["stree_bush_0",28,8,10,-3],
   ["stree_bush_1",17,22,0,-8],
-  ["stree_bush_1",29,16,0,-8]
+  ["stree_bush_1",29,16,0,-8],
+  ["zhongyuan_tavern",3,2,-8,-4],
+  ["zhongyuan_cottage_4",11,2,8,-4],
+  ["zhongyuan_mansion_4",21,2,0,-8]
  ]
 }

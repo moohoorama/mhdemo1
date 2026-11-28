@@ -433,9 +433,6 @@
   ["brazier",-6,-15],
   ["command_flag",-16,-14],
   ["banner",-27,-12],
-  ["granary_raised",-2,-21],
-  ["granary_round",-7,-24],
-  ["hall_v",-26,-19],
   ["grain_cart_v",-23,-18],
   ["grain_sack",-24,-19],
   ["grain_sack",-3,-15],
@@ -455,6 +452,9 @@
   ["sfence_05",-20,-21],
   ["sfence_05",-21,-21],
   ["sfence_05",-22,-21],
-  ["sfence_05",-23,-21]
+  ["sfence_05",-23,-21],
+  ["jiangnan_cottage_4",-2,-21],
+  ["jiangnan_cottage_4",-7,-24],
+  ["jiangnan_mansion_1_r",-25,-18,0,-8]
  ]
 }

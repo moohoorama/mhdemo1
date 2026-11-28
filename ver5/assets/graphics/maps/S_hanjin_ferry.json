@@ -95,12 +95,12 @@
   ["rock_pile_1",-4,11],
   ["grain_sack",15,14],
   ["water_jar",16,16],
-  ["hut",23,20],
   ["campfire",19,20],
   ["straw_mat",21,20],
   ["milestone",9,18],
   ["stree_broad_1",35,19],
   ["stree_broad_0",-1,27],
-  ["stree_bush_0",32,21]
+  ["stree_bush_0",32,21],
+  ["jiangnan_cottage_4",23,20]
  ]
 }

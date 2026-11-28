@@ -49,7 +49,6 @@
   "....................ddd....................."
  ],
  "objects": [
-  ["hall_u",10,3,-3,-3],
   ["banner",7,5,0,5],
   ["banner",12,5,-3,3],
   ["lantern",8,6,3,-3],
@@ -88,12 +87,6 @@
   ["avenue_v",10,20],
   ["avenue_v",10,21],
   ["avenue_v",10,22],
-  ["house_tile",5,3,-6,-5],
-  ["house_tile",16,3,-3,-3],
-  ["house_thatch_x",5,11,0,-2],
-  ["house_thatch",4,16,0,-5],
-  ["house_thatch",16,11,3,-6],
-  ["house_tile",16,16,0,-5],
   ["well",13,13,0,2],
   ["water_jar",7,9,-6,2],
   ["water_bucket",7,10,3,3],
@@ -116,7 +109,14 @@
   ["stree_bush_0",25,9,0,-8],
   ["stree_bush_0",18,23,0,-8],
   ["stree_bush_0",24,17,0,-8],
-  ["sgate_open",-1,7]
+  ["sgate_open",-1,7],
+  ["zhongyuan_mansion_1",10,3,0,-8],
+  ["zhongyuan_mansion_4",5,3,0,-8],
+  ["zhongyuan_mansion_4",16,3,0,-8],
+  ["zhongyuan_cottage_4_r",5,11,-8,-4],
+  ["zhongyuan_cottage_4",4,16,8,-4],
+  ["zhongyuan_cottage_4",16,11,8,-4],
+  ["zhongyuan_mansion_4",16,16,0,-8]
  ],
  "walls": [
   ["swall",[-1,-1],[32,-1]],

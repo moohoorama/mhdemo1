@@ -16,30 +16,12 @@ import sys
 
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from recolor import burnt, mud  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 VER5 = os.path.dirname(os.path.dirname(HERE))
 CAND = os.path.join(os.path.dirname(VER5), 'assets_candidate')
-
-
-def mud(im, rise=15):
-    """물에 잠겼던 집: 기둥마다 발밑에서 rise px까지 흙빛으로, 맨 위에 짙은 물 자국 선 (gen_pixel_wet의 _mud와 같은 생각)"""
-    import numpy as np
-    a = np.array(im.convert('RGBA')).astype(float)
-    h, w = a.shape[:2]
-    for x in range(w):
-        ys = np.nonzero(a[:, x, 3] > 0)[0]
-        if not len(ys):
-            continue
-        foot = ys.max()
-        top = max(0, foot - rise)
-        seg = a[top:foot + 1, x, :3]
-        ink = seg.sum(1) < 90
-        tint = seg * np.array([.62, .55, .46]) + np.array([18, 12, 4])
-        seg[~ink] = tint[~ink]
-        a[top:foot + 1, x, :3] = seg
-        if a[top, x, 3] > 0 and a[top, x, :3].sum() >= 90:
-            a[top, x, :3] = a[top, x, :3] * .45
-    return Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
 
 
 ROOMS = {'S_tool_shop', 'S_tavern', 'S_zhuo_office', 'S_xiaopei_office', 'S_council', 'S_liu_house', 'S_mansion'}
@@ -57,8 +39,10 @@ def items(work):
         for n, m in json.load(open(os.path.join(d, 'meta.json'))).items():
             mask = os.path.join(d, n + '_shadow.png')
             out.append((f'{region}_{n}', os.path.join(d, n + '.png'), mask if os.path.exists(mask) else None, m, False))
-            if region == 'huainan' and not n.startswith('field_'):
-                out.append((f'{region}_{n}_mud', os.path.join(d, n + '.png'), mask if os.path.exists(mask) else None, m, 'mud'))
+            if not n.startswith('field_'):
+                if region == 'huainan':
+                    out.append((f'{region}_{n}_mud', os.path.join(d, n + '.png'), mask if os.path.exists(mask) else None, m, 'mud'))
+                out.append((f'{region}_{n}_burnt', os.path.join(d, n + '.png'), mask if os.path.exists(mask) else None, m, 'burnt'))
     lines = os.path.join(work, 'lines')
     for region in sorted(os.listdir(lines)):
         lp = os.path.join(lines, region, 'lines.json')
@@ -86,6 +70,8 @@ def tiles(work):
         im = Image.open(png).convert('RGBA')
         if kind == 'mud':
             im = mud(im)
+        elif kind == 'burnt':
+            im = burnt(im)
         dst = f'tiles/{name}.png'
         im.save(os.path.join(CAND, dst))
         e = {'file': dst, 'size': list(im.size), 'pivot': list(m['pivot']), 'layer': 'object', 'scale': 'scene', 'made': MADE}
