@@ -53,6 +53,7 @@ description: Makes or remakes a town, castle or village scene map (성·마을 �
 - `town_lines.py` 줄 타일: `<지역>_twall`(기와 담장)·`_ewall`(흙담)·`_fence`(울타리) 16조각, 대문 `_tgate_u/v`·`_egate_u/v`.
 - `build_root.py` 미리보기 루트(ver5/assets 복사, data 등은 **복사** — 심볼릭 링크면 scenario-admin이 "rules incomplete"로 꺼짐), 지역 그림·줄 타일·언덕/산을 extra 시트와 scene.json에.
 - `towngen.py ROOT MAP REGION` 한 맵 생성, `batch.sh [--art] [MAP:REGION ...]` 전체(빌드·생성·렌더·걷기 점검), `page_all.py` 비교 페이지, `check_cells.py` 지킬 칸 덮임 검사.
+- `swap_old.py WORK [--apply]` 다시 짜지 않는 맵(성 밖·성벽 위·불탄 마을·타이틀 릴 …)의 옛 집을 배치 그대로 지역 그림으로(겹치면 작은 그림), 공용 맵은 사본(SPLIT). `recolor.py` 지역 그림의 흙탕물(_mud)·불탄(_burnt) 판. `cmd/_mapcheck` scenemap.Check로 겹침 점검. towngen은 끝에 넓은 물건 겹침·성벽 줄 위 소품을 정리한다.
 - `stage.py` 장면 무대(선 자리·걷는 길·가리는 물건·기대던 옛 집·광장), towngen이 생성 때와 끝(`stage_pass`)에 쓴다. `apply.py` 게임 반영. `cmd/_mapfmt` 맵 파일을 scenemap.Encode 모양으로. `scene_compare.sh` 장면을 옛/새 맵에 그려 `work/cap/pair/<장면>.png`, 장면 동선 테스트 명령도 알려 줌.
 - 엔진: `cmd/_walkcheck`(탐험 지역마다 시작 칸에서 사람·출구까지, 순찰 지점까지 걸어서 닿는지), 줄 조각 마스크 그림자(internal/gui·maplight, 기존 맵 101개 픽셀 동일 확인).
 
