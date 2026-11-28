@@ -24,7 +24,13 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 		}
 	}
 	placed := map[string]bool{} // named officers some spawn puts on the map
-	note := func(sp Spawn) {
+	note := func(sp Spawn) error {
+		switch _, named := d.Characters[sp.Group]; {
+		case sp.Group == "ally" || sp.Group == "enemy" || sp.Group == "support" || sp.Group == "player":
+			return fmt.Errorf("group name %q is reserved", sp.Group)
+		case named:
+			return fmt.Errorf("group name %q is a character: defeated:%s would match any of the group", sp.Group, sp.Group)
+		}
 		actors[sp.Character] = true
 		if !d.Characters[sp.Character].Template {
 			placed[sp.Character] = true
@@ -35,14 +41,12 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 		if sp.Group != "" {
 			targets[sp.Group] = true
 		}
+		return nil
 	}
 	for _, sp := range append(append([]Spawn{}, s.Party...), s.Enemies...) {
-		if sp.Group == "ally" || sp.Group == "enemy" || sp.Group == "support" || sp.Group == "player" {
-			return nil, nil, fmt.Errorf("group name %q is reserved", sp.Group)
+		if err := note(sp); err != nil {
+			return nil, nil, err
 		}
-	}
-	for _, sp := range append(append([]Spawn{}, s.Party...), s.Enemies...) {
-		note(sp)
 	}
 	duels := map[string]bool{}
 	for _, duel := range s.Duels {
@@ -77,7 +81,9 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 					if contains(s.Reserve, sp.Character) && (sp.Class != "" || sp.Level != 0 || sp.Equipment != nil || sp.Traits != nil) {
 						return nil, nil, fmt.Errorf("battle event %s: join %s keeps the class, level, gear and traits of the preparation", event.ID, sp.Character)
 					}
-					note(sp)
+					if err := note(sp); err != nil {
+						return nil, nil, err
+					}
 				}
 			case "spawn":
 				if event.Repeat || len(a.Spawns) == 0 {
@@ -107,7 +113,9 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 					} else {
 						allies[sp.Character] = true
 					}
-					note(sp)
+					if err := note(sp); err != nil {
+						return nil, nil, err
+					}
 				}
 			case "ai":
 				if a.Policy == "" || len(a.Targets) == 0 || !s.ValidPolicy(a.Policy, a.Goal, a.GoalArea) {

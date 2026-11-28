@@ -148,7 +148,11 @@ func TestLoadRejectsBadObjectives(t *testing.T) {
 		"objective unknown reward": func(st map[string]any) {
 			st["Sub"] = objs(obj("ID", "a", "Text", "t", "If", objs("alive:hero"), "Reward", obj("gold", 1)))
 		},
-		"reserved group name": func(st map[string]any) { st["Enemies"].([]any)[1].(map[string]any)["Group"] = "enemy" },
+		"reserved group name":  func(st map[string]any) { st["Enemies"].([]any)[1].(map[string]any)["Group"] = "enemy" },
+		"group named for boss": func(st map[string]any) { st["Enemies"].([]any)[1].(map[string]any)["Group"] = "boss" },
+		"event group named for boss": func(st map[string]any) {
+			st["Events"] = objs(obj("ID", "e", "Do", objs(obj("Kind", "spawn", "Spawns", objs(obj("Character", "troop", "X", 1, "Y", 1, "AI", true, "Policy", "assault", "Group", "boss"))))))
+		},
 	}
 	for name, edit := range cases {
 		t.Run(name, func(t *testing.T) { assert.Error(t, loadWithStage(t, edit)) })

@@ -114,7 +114,6 @@
    "X": 31,
    "Y": 7,
    "AI": true,
-   "Group": "zhouyu",
    "Policy": "hold",
    "Faction": "wu",
    "Facing": "NW"
@@ -520,7 +519,6 @@
    "X": 17,
    "Y": 14,
    "Rank": "commander",
-   "Group": "caoren",
    "Policy": "hold",
    "Faction": "wei",
    "Facing": "NE"
