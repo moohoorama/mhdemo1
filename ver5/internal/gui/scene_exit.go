@@ -144,12 +144,13 @@ func exitCell(e scenemap.Exit) [2]float64 {
 
 // throughExit is the cells an actor at from walks to leave by the map exit named name (by the nearest one when
 // name is ""): over open ground to the cell exitApproach cells inside the exit, turning as little as it can, then
-// straight on in the exit's way through the exit's cell and on to the edge of the board, where it fades out. dir is the way out, for the walk on past it. ok is false when the
+// straight on in the exit's way through the exit's cell and on to the edge of the board, where it fades out (a
+// building's door stops it at the door, where it goes in). The nearest exit is never a door. dir is the way out, for the walk on past it. ok is false when the
 // map has no such exit or no way leads to it.
 func (gr *exitGround) throughExit(from [2]float64, name string, busy func(u, v float64) bool) (path [][2]float64, dir string, ok bool) {
 	var exits []scenemap.Exit
 	for _, e := range gr.mapExits() {
-		if name == "" || e.ID == name {
+		if name == "" && !e.Door || e.ID == name {
 			exits = append(exits, e)
 		}
 	}
@@ -168,7 +169,11 @@ func (gr *exitGround) throughExit(from [2]float64, name string, busy func(u, v f
 	goals := map[cell]int{} // approach cell → exit index
 	for i, e := range exits {
 		ec, st := exitCell(e), scenemap.ExitStep[e.Dir]
-		a := [2]float64{ec[0] - float64(st[0]*exitApproach), ec[1] - float64(st[1]*exitApproach)}
+		n := exitApproach
+		if e.Door { // a door on a narrow street: walked up to as it can be, turned to at the end
+			n = 0
+		}
+		a := [2]float64{ec[0] - float64(st[0]*n), ec[1] - float64(st[1]*n)}
 		if a[0]-start[0] != math.Trunc(a[0]-start[0]) || a[1]-start[1] != math.Trunc(a[1]-start[1]) {
 			continue // not on this walker's grid of whole cells
 		}
@@ -235,6 +240,12 @@ func (gr *exitGround) throughExit(from [2]float64, name string, busy func(u, v f
 		path = append(path, at(c))
 	}
 	last := at(goal.c)
+	if e.Door {
+		if len(path) == 0 {
+			path = append(path, last)
+		}
+		return path, e.Dir, true
+	}
 	for k := 1; k <= exitApproach; k++ {
 		q := [2]float64{last[0] + float64(st[0]), last[1] + float64(st[1])}
 		if !gr.stepOpen(last, q, home) {

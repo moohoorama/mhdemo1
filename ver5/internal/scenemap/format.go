@@ -50,11 +50,13 @@ type Object struct {
 // Wall is a wall line laid one piece per small tile from From to To, along u or v; in the map file [family, from,
 // to] or [family, from, to, tint]. A gate on the line takes its own object's tint.
 // Exit is a way off the map: its small tile (an odd one stands on a whole game cell) and the way one walks out
-// through it, SE (+u), SW (+v), NW (-u) or NE (-v).
+// through it, SE (+u), SW (+v), NW (-u) or NE (-v). A Door is a building's door on the street: one walks in by it
+// and is gone there, and only a scene that names it (Step.Out) leaves by it.
 type Exit struct {
-	ID  string `json:"id"`
-	At  [2]int `json:"at"`
-	Dir string `json:"dir"`
+	ID   string `json:"id"`
+	At   [2]int `json:"at"`
+	Dir  string `json:"dir"`
+	Door bool   `json:"door,omitempty"`
 }
 
 // ExitStep is the small-tile step of an exit direction.

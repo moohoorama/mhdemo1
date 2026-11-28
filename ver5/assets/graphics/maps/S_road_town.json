@@ -134,7 +134,7 @@
   ["signpost_arrow_se",16,4,0,-8],
   ["signpost_arrow_sw",13,12,0,-8],
   ["signpost_arrow_nw",4,5,0,-8],
-  ["signpost_arrow_ne",9,4,0,-8]
+  ["signpost_arrow_ne",13,4,0,-8]
  ],
  "walls": [
   ["zhongyuan_twall",[-7,-9],[-2,-9]],
@@ -157,6 +157,7 @@
   {"id":"길 오른쪽 아래","at":[19,7],"dir":"SE"},
   {"id":"길 왼쪽 아래","at":[11,15],"dir":"SW"},
   {"id":"길 왼쪽 위","at":[1,7],"dir":"NW"},
-  {"id":"길 오른쪽 위","at":[11,1],"dir":"NE"}
+  {"id":"길 오른쪽 위","at":[11,1],"dir":"NE"},
+  {"id":"주막 문","at":[9,3],"dir":"NW","door":true}
  ]
 }

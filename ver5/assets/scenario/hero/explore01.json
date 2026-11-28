@@ -3,10 +3,10 @@
  "Start": {
   "Area": "zhuo",
   "At": [
-   5,
-   9
+   3,
+   11
   ],
-  "Face": "NW"
+  "Face": "NE"
  },
  "Areas": {
   "zhuo": {

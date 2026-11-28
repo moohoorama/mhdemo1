@@ -1293,6 +1293,37 @@ def small_prop(name):
         and not name.startswith(KEEP_INSIDE) and not name.startswith('signpost')
 
 
+def door_exits(res, d=None):
+    """건물 문 출구: 장면이 이름으로 부를 때만("Out": "주점 문") 그 문으로 걸어 들어가 사라진다. 문 칸에서 바깥쪽
+    홀수 칸, 방향은 건물 안쪽"""
+    out, ids = [], set()
+    for r, pr in sorted((res.get('roles') or {}).items()):
+        dd = door_dir(pr)
+        x, y = pr['door']
+        at = (odd(x), y if y % 2 else y + 1) if dd == 'SW' else (x if x % 2 else x + 1, odd(y))
+        name = ((res.get('role_names') or {}).get(r) or [role_ko(r)])[0] + ' 문'
+        if name in ids:
+            continue
+        ids.add(name)
+        out.append({'id': name, 'at': list(at), 'dir': OPP[dd], 'door': True})
+        if d is not None:                         # 문 앞 두 칸 길목: 술항아리·깃발 같은 소품은 옆으로 비킨다
+            st = {'SE': (1, 0), 'SW': (0, 1)}[dd]
+            lane = {(at[0] + st[0] * i + a, at[1] + st[1] * i + b) for i in range(0, 6) for a in (-1, 0, 1) for b in (-1, 0, 1)}
+            keep_objs = []
+            for o in d['objects']:
+                if (o[1], o[2]) in lane and small_prop(o[0]):
+                    side = (st[1], st[0])
+                    sgn = 1 if (o[1] - at[0]) * side[0] + (o[2] - at[1]) * side[1] >= 0 else -1
+                    to = (o[1] + side[0] * 3 * sgn, o[2] + side[1] * 3 * sgn)
+                    near = any(max(abs(x[1] - to[0]), abs(x[2] - to[1])) <= 1 for x in d['objects'] if x is not o)
+                    if near or to in lane:
+                        continue                  # 옆에 자리가 없으면 뺀다
+                    o[1], o[2] = to
+                keep_objs.append(o)
+            d['objects'] = keep_objs
+    return out
+
+
 def door_dir(pr):
     """건물 문이 보는 쪽: 원래 그림은 +v(SW), 반전판 _r은 +u(SE)"""
     return 'SE' if pr['name'].endswith('_r') else 'SW'
@@ -1480,7 +1511,9 @@ if __name__ == '__main__':
         extra += post_fence(d, region, meta, keep, rnd, res)
     d.pop('_hill_cells', None)
     d['_id'] = map_id
-    d['exits'] = map_exits(d, occupied(d, meta, region), keep)
+    doors = door_exits(res, d)
+    door_cells = {(e['at'][0] + a, e['at'][1] + b) for e in doors for a in range(-2, 3) for b in range(-2, 3)}
+    d['exits'] = map_exits(d, occupied(d, meta, region), set(keep) | door_cells) + doors
     if d.get('_signs'):
         extra.append(f"길 끝 이정표 {len(d['_signs'])}개: {', '.join(d['_signs'])}")
     d.pop('_signs', None)

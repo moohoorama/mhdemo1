@@ -106,7 +106,6 @@
   ["market_stall_jar",12,27,0,-8],
   ["market_stall",6,24,0,-8],
   ["market_stall_cloth",9,24,0,-8],
-  ["market_stall_jar",6,21,0,-8],
   ["grain_sack",6,17,0,-8],
   ["water_jar",15,25,0,-8],
   ["wine_jar",11,13,0,-8],
@@ -160,6 +159,9 @@
  "exits": [
   {"id":"성문 오른쪽 위","at":[17,-1],"dir":"NE"},
   {"id":"길 왼쪽 아래","at":[17,27],"dir":"SW"},
-  {"id":"길 왼쪽 위","at":[1,15],"dir":"NW"}
+  {"id":"길 왼쪽 위","at":[1,15],"dir":"NW"},
+  {"id":"도구점 문","at":[1,13],"dir":"NE","door":true},
+  {"id":"주점 문","at":[9,13],"dir":"NE","door":true},
+  {"id":"관청 문","at":[3,21],"dir":"NW","door":true}
  ]
 }

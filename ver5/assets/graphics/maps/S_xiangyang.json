@@ -95,12 +95,9 @@
   ["huainan_cottage_4_r",42,25,-8,-4],
   ["huainan_cottage_3_r",41,35,8,-4],
   ["market_stall",18,19,0,-8],
-  ["market_stall_cloth",15,16,0,-8],
-  ["market_stall_jar",18,16,0,-8],
   ["market_stall",15,13,0,-8],
-  ["market_stall_cloth",18,13,0,-8],
   ["market_stall_jar",21,13,0,-8],
-  ["wine_jar",15,17,0,-8],
+  ["wine_jar",15,20,0,-8],
   ["stree_plum_0",3,5,0,-8],
   ["stree_plum_0",3,9,0,-8],
   ["stree_plum_1",12,26,0,-8],
@@ -158,6 +155,10 @@
   ["huainan_twall",[31,9],[32,9]]
  ],
  "exits": [
-  {"id":"성문 왼쪽 위","at":[-1,21],"dir":"NW"}
+  {"id":"성문 왼쪽 위","at":[-1,21],"dir":"NW"},
+  {"id":"유표의 저택 문","at":[9,11],"dir":"NE","door":true},
+  {"id":"도구점 문","at":[33,25],"dir":"NW","door":true},
+  {"id":"주점 문","at":[13,17],"dir":"NW","door":true},
+  {"id":"관청 문","at":[19,11],"dir":"NE","door":true}
  ]
 }

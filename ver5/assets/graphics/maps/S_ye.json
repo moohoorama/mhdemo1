@@ -102,13 +102,12 @@
   ["market_stall_jar",28,35,0,-8],
   ["market_stall",22,32,0,-8],
   ["market_stall_cloth",25,32,0,-8],
-  ["market_stall_jar",28,32,0,-8],
   ["grain_sack",22,30,0,-8],
   ["water_jar",30,36,0,-8],
   ["wine_jar",42,26,0,-8],
   ["stree_willow",30,42,0,-8],
   ["stree_plum_0",7,24,0,-8],
-  ["stree_willow",4,19,0,-8],
+  ["stree_willow",1,19,0,-8],
   ["stree_willow",18,17,0,-8],
   ["stree_plum_0",18,25,0,-8],
   ["stree_pine_1",12,30,0,-8],
@@ -189,6 +188,11 @@
   {"id":"성문 오른쪽 위","at":[31,5],"dir":"NE"},
   {"id":"길 오른쪽 아래","at":[63,27],"dir":"SE"},
   {"id":"길 왼쪽 아래","at":[31,55],"dir":"SW"},
-  {"id":"길 왼쪽 위","at":[1,27],"dir":"NW"}
+  {"id":"길 왼쪽 위","at":[1,27],"dir":"NW"},
+  {"id":"유비의 거처 문","at":[5,15],"dir":"NE","door":true},
+  {"id":"도구점 문","at":[31,19],"dir":"NW","door":true},
+  {"id":"대장간 문","at":[27,27],"dir":"NE","door":true},
+  {"id":"주점 문","at":[39,27],"dir":"NE","door":true},
+  {"id":"관청 문","at":[19,47],"dir":"NW","door":true}
  ]
 }

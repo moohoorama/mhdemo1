@@ -196,7 +196,7 @@
     ],
     "c05-d14": [
      [
-      [{"Actor": "조조", "Move": [0, 3], "Exit": true}, {"Actor": "유비", "Move": [0, 4], "Exit": true, "After": 0.5}, {"Actor": "관우", "Move": [1, 4], "Exit": true, "After": 0.8}, {"Actor": "장비", "Move": [1, 5], "Exit": true, "After": 1.1}]
+      [{"Actor": "조조", "Exit": true}, {"Actor": "유비", "Exit": true, "After": 0.5}, {"Actor": "관우", "Exit": true, "After": 0.8}, {"Actor": "장비", "Exit": true, "After": 1.1}]
      ]
     ]
    }

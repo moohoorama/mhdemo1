@@ -40,6 +40,7 @@ type scene struct {
 	exitOut   map[string]string // the map exit an actor leaves by (Step.Out), "" for the nearest
 	exiting   map[string]bool   // its way to a map exit has been sought
 	exitVia   map[string]bool   // and found: it walks that way, not to the front edge
+	exitDir   map[string]string // the way out of that exit, which it turns to as it fades
 	ground    *exitGround // where an actor leaving the stage can walk to the front edge
 	plays     map[string]string
 	emotes    map[string]*emote
@@ -354,8 +355,12 @@ func (g *Game) updateScene(dt float64) {
 					s.exiting = map[string]bool{}
 				}
 				s.exiting[key] = true
-				if r, _, ok := s.ground.throughExit([2]float64{v.u, v.v}, s.exitOut[key], s.crowded(key)); ok {
+				if r, dir, ok := s.ground.throughExit([2]float64{v.u, v.v}, s.exitOut[key], s.crowded(key)); ok {
 					route = r
+					if s.exitDir == nil {
+						s.exitDir = map[string]string{}
+					}
+					s.exitDir[key] = dir
 					if s.exitVia == nil {
 						s.exitVia = map[string]bool{}
 					}
@@ -373,6 +378,10 @@ func (g *Game) updateScene(dt float64) {
 					s.exits[key] = false
 					delete(s.exiting, key)
 					delete(s.exitVia, key)
+					if dir, ok := s.exitDir[key]; ok { // into the exit's way, a door's too
+						v.dir = dir
+						delete(s.exitDir, key)
+					}
 					d := sceneStep[v.dir]
 					v.play("walk")
 					// on at the walk's own pace, Speed and all, fading as it goes

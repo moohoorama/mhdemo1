@@ -185,16 +185,22 @@ func exitWalkProblem(gr *exitGround, at [2]float64, out string) string {
 	}
 	st := scenemap.ExitStep[dir]
 	n := len(path)
-	through := -1
+	through, door := -1, false
 	for i, p := range path {
 		for _, e := range gr.mapExits() {
 			if e.Dir == dir && exitCell(e) == p {
-				through = i
+				through, door = i, e.Door
 			}
 		}
 	}
 	if through < 0 {
 		return "does not pass through an exit's cell"
+	}
+	if door { // a building's door: walked up to and gone into there
+		if through != n-1 {
+			return "walks on past a door"
+		}
+		return ""
 	}
 	for k := max(0, through-exitApproach+1); k < n; k++ { // straight from two cells before the exit on to the edge
 		from := at
@@ -206,7 +212,7 @@ func exitWalkProblem(gr *exitGround, at [2]float64, out string) string {
 		}
 	}
 	end := path[n-1]
-	if t := smallTileAt(end[0]+float64(st[0]), end[1]+float64(st[1])); gr.m.Inside(t[0], t[1]) {
+	if t := smallTileAt(end[0]+float64(st[0]), end[1]+float64(st[1])); gr.m.Inside(t[0], t[1]) && !door {
 		return fmt.Sprintf("stops at (%g, %g) inside the board and fades out there, not at its edge", end[0], end[1])
 	}
 	return ""

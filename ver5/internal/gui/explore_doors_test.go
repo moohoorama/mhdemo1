@@ -75,7 +75,8 @@ func TestExploreDoorsMatchInside(t *testing.T) {
 }
 
 // TestMapExitsOpen checks every named exit of the scene maps: its small tile and the four before it, the two cells a
-// leaving actor walks straight through, are open ground of one level where they lie on the map.
+// leaving actor walks straight through, are open ground of one level where they lie on the map (a building's door:
+// its own tile).
 func TestMapExitsOpen(t *testing.T) {
 	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
 	require.NoError(t, err)
@@ -90,7 +91,11 @@ func TestMapExitsOpen(t *testing.T) {
 		for _, e := range art.SceneMap.Exits {
 			n++
 			at, st := exitCell(e), scenemap.ExitStep[e.Dir]
-			in := [2]float64{at[0] - float64(st[0]*exitApproach), at[1] - float64(st[1]*exitApproach)}
+			k := exitApproach
+			if e.Door { // a door is walked up to as the street allows: its own cell must be open
+				k = 0
+			}
+			in := [2]float64{at[0] - float64(st[0]*k), at[1] - float64(st[1]*k)}
 			assert.True(t, gr.stepOpen(in, at, smallTileAt(in[0], in[1])) && gr.walk.Open(smallTileAt(in[0], in[1])[0], smallTileAt(in[0], in[1])[1]),
 				"%s exit %s: the way in from (%g, %g) to (%g, %g) is open", id, e.ID, in[0], in[1], at[0], at[1])
 		}
