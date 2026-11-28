@@ -2,26 +2,26 @@
  "Items": {
   "bean": {
    "Name": "콩",
-   "Desc": "병력을 400 회복한다.",
+   "Desc": "병력을 800 회복한다.",
    "Icon": "bean",
    "Effect": "hp",
-   "Amount": 400,
+   "Amount": 800,
    "Price": 200
   },
   "barley": {
    "Name": "보리",
-   "Desc": "병력을 700 회복한다.",
+   "Desc": "병력을 1400 회복한다.",
    "Icon": "barley",
    "Effect": "hp",
-   "Amount": 700,
+   "Amount": 1400,
    "Price": 400
   },
   "rice": {
    "Name": "쌀",
-   "Desc": "병력을 2200 회복한다.",
+   "Desc": "병력을 4400 회복한다.",
    "Icon": "rice",
    "Effect": "hp",
-   "Amount": 2200,
+   "Amount": 4400,
    "Price": 1000
   },
   "liquor": {
