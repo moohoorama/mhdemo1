@@ -39,7 +39,7 @@ help:
 	@echo 'make android         Build APK for ARM64 phones and x86_64 emulators'
 	@echo 'make android-arm64   Build APK for ARM64 phones only'
 	@echo 'make android-release Build the release-tagged ARM64 APK'
-	@echo 'make android-install Install the existing APK on a connected device'
+	@echo 'make android-install Install the existing APK on every connected device once (ANDROID_SERIAL picks one)'
 	@echo 'make android android-install ANDROID_MODE=debug  Build and install with debug tools and autoplay'
 	@echo 'Override SDK path:   make android ANDROID_SDK=/path/to/sdk'
 	@echo 'make scenario-doc    Write the whole story as readable scripts to output/ (scenes, exploration, battles)'
@@ -92,7 +92,7 @@ android-release:
 	$(PYTHON) tools/build_android.py --sdk "$(ANDROID_SDK)" --targets android/arm64 --release
 
 android-install:
-	"$(ADB)" install -r "$(APK)"
+	sh tools/android_install.sh "$(ADB)" "$(APK)"
 
 # The end-to-end test: srpg-gui's own game loop plays a new game on 쉬움 (casual) to the ending with the debug
 # 자동실행, the preparations drawn from the seed (internal/gui/campaign_e2e_test.go). Run it alone: it opens a window

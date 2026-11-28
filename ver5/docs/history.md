@@ -1,3 +1,7 @@
+## 2026-11-28 make android-install: 연결된 기기마다 한 번씩
+
+- `tools/android_install.sh`(새), `Makefile`: adb에 같은 폰이 무선 IP와 mDNS 이름으로 두 번 잡혀 "more than one device"로 설치가 멈추던 것 — 연결마다 `ro.serialno`를 읽어 같은 기기는 한 번만, 여러 기기면 모두에 설치하고 기기마다 결과를 출력. `ANDROID_SERIAL`이 있으면 그 기기만. 사용자 요청.
+
 ## 2026-11-28 세력 모습 정리 문서·스킬
 
 - `docs/presentation-faction-look.md`(색인 등록), `~/orca/mhdemo1/.claude/skills/faction-look/SKILL.md`: 황건적 작업(비전투 도트·병사 표식·세력 색·진채·외침)을 다섯 겹의 절차와 걸린 점으로 정리 — 다른 세력에 같은 일을 이어 하기 위해(사용자 요청). 결과 화면 `result/20261128/turban-look/`.
