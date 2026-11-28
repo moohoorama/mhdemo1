@@ -41,6 +41,7 @@ type scene struct {
 	exiting   map[string]bool   // its way to a map exit has been sought
 	exitVia   map[string]bool   // and found: it walks that way, not to the front edge
 	exitDir   map[string]string // the way out of that exit, which it turns to as it fades
+	exitMoved map[string]bool   // its Exit came with a Move: it leaves straight on the way the scene walked it
 	ground    *exitGround // where an actor leaving the stage can walk to the front edge
 	plays     map[string]string
 	emotes    map[string]*emote
@@ -319,6 +320,14 @@ func (g *Game) updateScene(dt float64) {
 		if v.fallen() { // struck down: the rest of its way is not walked
 			s.paths[key] = nil
 		}
+		if s.exiting[key] && !v.gone && v.leave == nil && !g.onStage(v) { // walked off the screen: gone there
+			s.paths[key], v.walk, v.gone = nil, nil, true
+			delete(s.exits, key)
+			delete(s.exiting, key)
+			delete(s.exitVia, key)
+			delete(s.exitDir, key)
+			continue
+		}
 		if p := s.paths[key]; v.walk == nil && len(p) > 0 {
 			g.sceneFootfall(key, v, p[0])
 			anim, at, quick := v.anim, v.animT, v.quick
@@ -350,21 +359,17 @@ func (g *Game) updateScene(dt float64) {
 				v.play(v.rest())
 			}
 			route := [][2]float64(nil)
-			if s.exits[key] && !s.exiting[key] { // by a map exit: straight through it at the end (docs/plan-scene-exits.md)
+			if s.exits[key] && !s.exiting[key] { // how it leaves (docs/plan-scene-exits.md)
 				if s.exiting == nil {
-					s.exiting = map[string]bool{}
+					s.exiting, s.exitVia, s.exitDir = map[string]bool{}, map[string]bool{}, map[string]string{}
 				}
 				s.exiting[key] = true
-				if r, dir, ok := s.ground.throughExit([2]float64{v.u, v.v}, s.exitOut[key], s.crowded(key)); ok {
+				if s.exitMoved[key] && s.exitOut[key] == "" { // the scene walked it its own way: straight on, never turning
+					route = s.ground.straightOut([2]float64{v.u, v.v}, v.dir)
+					s.exitVia[key], s.exitDir[key] = true, v.dir
+				} else if r, dir, ok := s.ground.throughExit([2]float64{v.u, v.v}, s.exitOut[key], v.dir, s.crowded(key)); ok {
 					route = r
-					if s.exitDir == nil {
-						s.exitDir = map[string]string{}
-					}
-					s.exitDir[key] = dir
-					if s.exitVia == nil {
-						s.exitVia = map[string]bool{}
-					}
-					s.exitVia[key] = true
+					s.exitVia[key], s.exitDir[key] = true, dir
 				}
 			}
 			if s.exits[key] && route == nil && !s.exitVia[key] { // walks to the front edge, on past it and fades out, like a unit leaving a battle
@@ -811,6 +816,17 @@ func (s *scene) crowded(key string) func(u, v float64) bool {
 	}
 }
 
+// onStage reports whether an actor still shows on the screen, with a margin for its figure above its feet.
+func (g *Game) onStage(v *unitVis) bool {
+	if g.field == nil {
+		return true
+	}
+	x, y := g.toScreen(g.field.Center(v.u, v.v))
+	vp := g.battleViewport()
+	m := 24 * g.zoom
+	return x > float64(vp.Min.X)-m && x < float64(vp.Max.X)+m && y > float64(vp.Min.Y)-m && y < float64(vp.Max.Y)+80*g.zoom
+}
+
 // walkSpeed is the actor's walking speed in the scene, 1 when no Speed was given.
 func (s *scene) walkSpeed(key string) float64 {
 	if k := s.speed[key]; k > 0 {
@@ -872,6 +888,10 @@ func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 		s.exitOut = map[string]string{}
 	}
 	s.exitOut[v.id] = st.Out
+	if s.exitMoved == nil {
+		s.exitMoved = map[string]bool{}
+	}
+	s.exitMoved[v.id] = st.Exit && len(st.Move) == 2
 	if st.Back && len(st.Move) == 2 {
 		v.dir = facing
 		s.back[v.id] = facing

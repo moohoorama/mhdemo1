@@ -107,12 +107,15 @@ func sceneExitProblems(def *scenes.Scene, gr *exitGround) (exits, fixed int, out
 			out = append(out, fmt.Sprintf("%s: %s leaves from nowhere", where, st.Actor))
 			return
 		}
-		if len(st.Move) == 2 && (st.Move[0] < 0 || st.Move[1] < 0) {
-			out = append(out, fmt.Sprintf("%s: %s walks to (%g, %g) beyond the back of the map before it leaves: drop the Move, the Exit walks to the front edge", where, st.Actor, st.Move[0], st.Move[1]))
+		if len(st.Move) == 2 && st.Out == "" { // walked its own way: it goes on straight, never turning back
+			if p := straightOutProblem(gr, s.at, s.dir); p != "" {
+				out = append(out, fmt.Sprintf("%s: %s at (%g, %g) %s", where, st.Actor, s.at[0], s.at[1], p))
+			}
+			*s = stand{dir: s.dir}
 			return
 		}
 		if len(gr.mapExits()) > 0 || st.Out != "" { // by a named exit of the map (docs/plan-scene-exits.md)
-			if p := exitWalkProblem(gr, s.at, st.Out); p != "" {
+			if p := exitWalkProblem(gr, s.at, st.Out, s.dir); p != "" {
 				out = append(out, fmt.Sprintf("%s: %s at (%g, %g) %s", where, st.Actor, s.at[0], s.at[1], p))
 			}
 			*s = stand{dir: s.dir}
@@ -167,11 +170,11 @@ func sceneExitProblems(def *scenes.Scene, gr *exitGround) (exits, fixed int, out
 // exitWalkProblem is what is wrong with the walk from at out by the map exit named out (the nearest when ""): no
 // such exit, no way to it, a step over closed ground, or a last stretch not straight along the exit's way into its
 // cell; "" when it is right.
-func exitWalkProblem(gr *exitGround, at [2]float64, out string) string {
+func exitWalkProblem(gr *exitGround, at [2]float64, out, facing string) string {
 	if out != "" && !slices.ContainsFunc(gr.mapExits(), func(e scenemap.Exit) bool { return e.ID == out }) {
 		return fmt.Sprintf("leaves by %q, which the map has no exit of", out)
 	}
-	path, dir, ok := gr.throughExit(at, out, nil)
+	path, dir, ok := gr.throughExit(at, out, facing, nil)
 	if !ok {
 		return fmt.Sprintf("finds no way to exit %q", out)
 	}
@@ -214,6 +217,24 @@ func exitWalkProblem(gr *exitGround, at [2]float64, out string) string {
 	end := path[n-1]
 	if t := smallTileAt(end[0]+float64(st[0]), end[1]+float64(st[1])); gr.m.Inside(t[0], t[1]) && !door {
 		return fmt.Sprintf("stops at (%g, %g) inside the board and fades out there, not at its edge", end[0], end[1])
+	}
+	return ""
+}
+
+// straightOutProblem is what is wrong with an actor at at leaving straight on its way dir after the scene walked it
+// there: a step that is not along dir (a turn), or a step over closed ground; "" when it is right.
+func straightOutProblem(gr *exitGround, at [2]float64, dir string) string {
+	d := sceneStep[dir]
+	prev := at
+	home := smallTileAt(at[0], at[1])
+	for _, p := range gr.straightOut(at, dir) {
+		if [2]float64{p[0] - prev[0], p[1] - prev[1]} != d {
+			return fmt.Sprintf("turns at (%g, %g) as it leaves", p[0], p[1])
+		}
+		if !gr.stepOpen(prev, p, home) {
+			return fmt.Sprintf("walks over closed ground at (%g, %g)", p[0], p[1])
+		}
+		prev = p
 	}
 	return ""
 }

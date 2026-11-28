@@ -125,6 +125,39 @@ func (gr *exitGround) route(from [2]float64, dir string, busy func(u, v float64)
 // exitTurn is what a turn costs a walk to a map exit, in cells: walks with fewer corners win.
 const exitTurn = 3
 
+// exitTurnBack is what turning round on the spot costs a walk to a map exit: an actor that faces one way leaves by an
+// exit that way when there is one not far off.
+const exitTurnBack = 8
+
+// backOf is the opposite of each way.
+var backOf = map[string]string{"SE": "NW", "NW": "SE", "SW": "NE", "NE": "SW"}
+
+// straightOut is the cells an actor at from walks on in its way dir to leave the stage the way the scene walked it:
+// straight on, never turning, while the ground is open, to the edge of the board (the off-screen check in the scene
+// ends it sooner). Empty when the next step is already off the board or closed.
+func (gr *exitGround) straightOut(from [2]float64, dir string) [][2]float64 {
+	d, ok := sceneStep[dir]
+	if !ok || d[0] != math.Trunc(d[0]) || d[1] != math.Trunc(d[1]) {
+		return nil
+	}
+	home := smallTileAt(from[0], from[1])
+	var path [][2]float64
+	last := from
+	for range 400 {
+		q := [2]float64{last[0] + d[0], last[1] + d[1]}
+		if gr.m != nil {
+			if t := smallTileAt(q[0], q[1]); !gr.m.Inside(t[0], t[1]) || !gr.stepOpen(last, q, home) {
+				break
+			}
+		} else if q[0] < 0 || q[1] < 0 || q[0] > float64(gr.w-1) || q[1] > float64(gr.h-1) {
+			break
+		}
+		path = append(path, q)
+		last = q
+	}
+	return path
+}
+
 // exitApproach is how many cells before its exit a walk runs straight in the exit's way, so that whoever leaves by it
 // goes out along the same line.
 const exitApproach = 2
@@ -147,7 +180,7 @@ func exitCell(e scenemap.Exit) [2]float64 {
 // straight on in the exit's way through the exit's cell and on to the edge of the board, where it fades out (a
 // building's door stops it at the door, where it goes in). The nearest exit is never a door. dir is the way out, for the walk on past it. ok is false when the
 // map has no such exit or no way leads to it.
-func (gr *exitGround) throughExit(from [2]float64, name string, busy func(u, v float64) bool) (path [][2]float64, dir string, ok bool) {
+func (gr *exitGround) throughExit(from [2]float64, name, facing string, busy func(u, v float64) bool) (path [][2]float64, dir string, ok bool) {
 	var exits []scenemap.Exit
 	for _, e := range gr.mapExits() {
 		if name == "" && !e.Door || e.ID == name {
@@ -213,6 +246,9 @@ func (gr *exitGround) throughExit(from [2]float64, name string, busy func(u, v f
 			cost := top.cost + 1
 			if cur.dir != 4 && cur.dir != d {
 				cost += exitTurn
+			}
+			if cur.dir == 4 && exitSteps[d].dir == backOf[facing] { // setting off straight back the way it faces
+				cost += exitTurnBack
 			}
 			if busy != nil && busy(q[0], q[1]) {
 				cost += 3

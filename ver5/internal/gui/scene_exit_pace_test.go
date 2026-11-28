@@ -28,7 +28,7 @@ func TestLeavingKeepsTheWalkingPace(t *testing.T) {
 	found := false
 	for k := 4.0; k < 12 && !found; k++ { // a start a few cells inside the exit with a way out through it
 		from = [2]float64{at[0] - float64(st[0])*k, at[1] - float64(st[1])*k}
-		path, _, ok := gr.throughExit(from, e.ID, nil)
+		path, _, ok := gr.throughExit(from, e.ID, "", nil)
 		found = ok && len(path) >= 4
 	}
 	require.True(t, found, "a start inside exit %s", e.ID)
