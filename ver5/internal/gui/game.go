@@ -216,6 +216,7 @@ type Game struct {
 	campaignRule              bool
 	fastTest                  bool // the end-to-end test: the campaign's own waits (result screen, windows) are skipped
 	capture                   bool
+	fb                        feedback // the debug record and the F12 comment window (feedback.go)
 	seed                      uint64
 	log                       *os.File
 	auditDir                  string
@@ -378,6 +379,7 @@ func (g *Game) request(q session.Request) session.Response {
 		before = &o
 	}
 	r := g.send(q)
+	g.fbRequest(q, r)
 	if r.OK && before != nil && before.Phase == "battle" && q.Op == "command" {
 		g.replayOne(*before, q.Command, r.Events)
 	}
@@ -740,6 +742,13 @@ func (g *Game) rightClick() {
 func (g *Game) Update() error {
 	g.updatePointer()
 	g.ticks++
+	if g.fb.open { // the comment window holds the game still while the player writes
+		g.updateFeedback()
+		return nil
+	}
+	if g.editor == nil && g.gallery == nil && g.player.Duel == nil {
+		g.fbRecord(fbDevices())
+	}
 	g.updateMusic(1.0 / 60)
 	defer g.watchScreen()
 	if g.holdForTransition() {
@@ -887,7 +896,7 @@ func (g *Game) cliInput() {
 func (g *Game) keys() {
 	pressed := keyJustPressed
 	if pressed(ebiten.KeyF12) {
-		g.capture = true
+		g.openFeedback()
 	}
 	if pressed(ebiten.KeyF5) && g.S.Engine != nil && !g.popupPending() {
 		g.request(session.Request{Op: "save", Slot: fmt.Sprint(g.slot)})
@@ -1108,6 +1117,8 @@ func (g *Game) drawScreen(dst *ebiten.Image) {
 		g.capture = false
 		g.screenshot(dst)
 	}
+	g.fbShoot(dst) // the screen as it was, under the comment window
+	g.drawFeedback(dst)
 }
 
 func (g *Game) screenshot(dst *ebiten.Image) {
