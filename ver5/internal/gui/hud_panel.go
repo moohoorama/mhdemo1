@@ -206,8 +206,8 @@ func (g *Game) hudHead(dst *ebiten.Image, o core.Observation, r image.Rectangle)
 	if st := g.S.Data.Stages[o.Stage]; st.TurnLimit > 0 {
 		turn = fmt.Sprintf("%d/%d턴", o.Round, st.TurnLimit)
 	}
-	g.label(dst, side, float64(r.Min.X+12), float64(r.Min.Y+8), 15, c)
-	g.label(dst, turn, float64(r.Min.X+12)+g.width(side, 15)+8, float64(r.Min.Y+10), 13, muted)
+	g.label(dst, side, float64(r.Min.X+12), headTextY(r.Min.Y, 15), 15, c)
+	g.label(dst, turn, float64(r.Min.X+12)+g.width(side, 15)+8, headTextY(r.Min.Y, 15)+2, 13, muted)
 	g.foldButton(dst, r.Max.X-32, r.Min.Y, &g.hudFolded)
 }
 
@@ -230,9 +230,9 @@ func (g *Game) hudTabRow(dst *ebiten.Image, o core.Observation, shown string, x,
 		default:
 			click = func() { g.hudBase, g.infoFolded = id, false }
 		}
-		g.btn(dst, image.Rect(bx, y+2, bx+w-2, y+hudTabsH-2), t.title, click)
+		g.btn(dst, image.Rect(bx, y+4, bx+w-2, y+hudTabsH-4), t.title, click) // as tall as the fold switch beside them
 		if id == shown && !g.infoFolded {
-			rect(dst, float32(bx), float32(y+hudTabsH-4), float32(w-2), 2, gold)
+			rect(dst, float32(bx), float32(y+hudTabsH-6), float32(w-2), 2, gold)
 		}
 	}
 	r := image.Rect(x+infoW-10-24, y+4, x+infoW-10, y+hudTabsH-4)

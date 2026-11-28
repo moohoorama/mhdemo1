@@ -475,13 +475,19 @@ func hovered(r image.Rectangle) bool {
 // btn registers a clickable button; a nil click draws it disabled.
 func (g *Game) btn(dst *ebiten.Image, r image.Rectangle, label string, click func()) {
 	fg, size := g.btnFace(dst, r, label, click)
-	g.label(dst, label, float64(r.Min.X)+10, float64(r.Min.Y)+(float64(r.Dy())-size*1.45)/2, size, fg)
+	g.label(dst, label, float64(r.Min.X)+10, btnTextY(r, size), size, fg)
 }
 
 // centeredBtn is btn with its label centred, as the corner panels' buttons are.
 func (g *Game) centeredBtn(dst *ebiten.Image, r image.Rectangle, label string, click func()) {
 	fg, size := g.btnFace(dst, r, label, click)
-	g.label(dst, label, float64(r.Min.X)+(float64(r.Dx())-g.width(label, size))/2, float64(r.Min.Y)+(float64(r.Dy())-size*1.45)/2, size, fg)
+	g.label(dst, label, float64(r.Min.X)+(float64(r.Dx())-g.width(label, size))/2, btnTextY(r, size), size, fg)
+}
+
+// btnTextY is where a button's label goes to sit in its middle: the line box centred, lifted a little as the Hangul
+// ink sits low in it.
+func btnTextY(r image.Rectangle, size float64) float64 {
+	return float64(r.Min.Y) + (float64(r.Dy())-size*1.45)/2 - size*.1
 }
 
 // btnFace draws a raised button, registers it unless click is nil, and gives its label's colour and size.
@@ -509,7 +515,7 @@ func (g *Game) btnFace(dst *ebiten.Image, r image.Rectangle, label string, click
 func (g *Game) toggleBtn(dst *ebiten.Image, r image.Rectangle, label string, on bool, click func()) {
 	if !on {
 		_, size := g.btnFace(dst, r, label, click)
-		g.label(dst, label, float64(r.Min.X)+(float64(r.Dx())-g.width(label, size))/2, float64(r.Min.Y)+(float64(r.Dy())-size*1.45)/2, size, muted)
+		g.label(dst, label, float64(r.Min.X)+(float64(r.Dx())-g.width(label, size))/2, btnTextY(r, size), size, muted)
 		return
 	}
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
@@ -517,7 +523,7 @@ func (g *Game) toggleBtn(dst *ebiten.Image, r image.Rectangle, label string, on 
 	rect(dst, x, y, w, h, color.NRGBA{R: 132, G: 98, B: 34, A: 255})
 	rect(dst, x+1, y+1, w-2, 3, color.NRGBA{A: 110})
 	strokeRect(dst, x+.5, y+.5, w-1, h-1, 1.5, gold)
-	g.label(dst, label, float64(x)+(float64(w)-g.width(label, 15))/2, float64(y)+(float64(h)-15*1.45)/2+1, 15, color.NRGBA{R: 255, G: 238, B: 170, A: 255})
+	g.label(dst, label, float64(x)+(float64(w)-g.width(label, 15))/2, btnTextY(r, 15)+1, 15, color.NRGBA{R: 255, G: 238, B: 170, A: 255})
 }
 
 // choiceBtn is a button of a group of which one is chosen: the chosen one is pressed in, gold

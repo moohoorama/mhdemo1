@@ -42,6 +42,12 @@ func (g *Game) cornerButton(dst *ebiten.Image, r image.Rectangle, s *cornerSlot)
 	}
 }
 
+// headTextY is where a label of the size goes to sit in the middle of a corner panel's head at top: the line box
+// centred, lifted a little as the Hangul ink sits low in it.
+func headTextY(top int, size float64) float64 {
+	return float64(top) + (cornerHeadH-size*1.45)/2 - size*.1
+}
+
 // foldButton is a panel's fold switch, its mark pointing up while the panel is open.
 func (g *Game) foldButton(dst *ebiten.Image, x, y int, folded *bool) {
 	r := image.Rect(x, y+6, x+24, y+cornerHeadH-6)
@@ -116,10 +122,10 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	g.foldButton(dst, r.Min.X+8, r.Min.Y, &g.leftFolded)
 	x := float64(r.Min.X + 42)
 	if place != "" {
-		g.label(dst, place, x, float64(r.Min.Y+8), 15, gold)
+		g.label(dst, place, x, headTextY(r.Min.Y, 15), 15, gold)
 		x += g.width(place, 15) + 8
 	}
-	g.label(dst, sub, x, float64(r.Min.Y+10), 13, muted)
+	g.label(dst, sub, x, headTextY(r.Min.Y, 15)+2, 13, muted)
 	if money != "" {
 		g.moneyLabel(dst, float64(r.Max.X-12), float64(r.Min.Y+8), 15)
 	}
