@@ -50,7 +50,7 @@ python3 tools/pixelize_tree.py [이름 …]                         # 장면 나
 python3 tools/doteditor/tools/civ3d.py official wounded …       # 장면 사람 시트(3D 변환, tools/unit3d/scene_people.py)
 python3 tools/doteditor/tools/civ3d.py --poses liubei …        # 기존 비전투 시트에 sit·throne 같은 자세 칸만 덧붙임(다른 칸은 그대로)
 python3 tools/scene_maps/wire_story.py                         # 장면이 없는 이야기 구간에 assets/scenes/chNN.json의 빈 장면(맵·노드)을 만든다
-python3 tools/scene_maps/scene_format.py                       # assets/scenes/*.json 줄 배치를 맞춘다
+go run ./cmd/scenefmt                                          # assets/scenes/*.json 줄 배치를 맞춘다(scene_format.py도 이것을 부른다)
 ```
 
 - `build_extra.py`는 후보의 성벽(도트 `wall_clean_*`, 게임의 `wall_*`를 대신한다)·성문(`gatehouse_{closed,open}_*`)·실내 벽·바닥(같은 이름의 props.png 그림을 덮는다)·울타리·그을음·불탄 구조물·다리 손상·장면 소품과 불·연기 줄을 게임 그림 묶음으로 옮긴다. 옛 기둥 성문(`gate_*`)과 숲 속 덤불 시안은 넣지 않는다. `../assets_candidate/anims/anims.json`의 줄(정지 그림 위에 아스키 프레임, 향로 연기)도 `effects/`에 그린다. 불·연기·향로 줄은 `index.json`의 `"anims"`로 `Assets.Anims`, 그림은 `Assets.Props`로 읽힌다(형식은 [presentation-scene.md](presentation-scene.md)).

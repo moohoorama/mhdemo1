@@ -107,7 +107,9 @@ type Actor struct {
 
 // Scene is one stretch of story nodes staged on one map.
 type Scene struct {
-	ID             string `json:"-"`
+	ID             string   `json:"-"`
+	File           string   `json:"-"` // the file it was read from
+	CastOrder      []string `json:"-"` // the cast keys in the order the file lists them
 	Map            string
 	Time           string
 	Cut            bool               `json:",omitempty"` // fade into a fresh scene even when the map stays the same
@@ -134,6 +136,7 @@ type file struct {
 type Book struct {
 	Scenes map[string]*Scene
 	byNode map[string]*Scene
+	files  map[string][]string // file path -> its scene IDs in the order written
 }
 
 // Load reads every assets/scenes/*.json. A node staged in two scenes is an error.
@@ -146,7 +149,7 @@ func Load(dir string) (*Book, error) {
 		return nil, fmt.Errorf("no scene files in %s", dir)
 	}
 	sort.Strings(paths)
-	b := &Book{Scenes: map[string]*Scene{}, byNode: map[string]*Scene{}}
+	b := NewBook()
 	for _, p := range paths {
 		if err := b.Add(p); err != nil {
 			return nil, err
@@ -155,22 +158,39 @@ func Load(dir string) (*Book, error) {
 	return b, nil
 }
 
+// NewBook is a book with no scenes yet.
+func NewBook() *Book {
+	return &Book{Scenes: map[string]*Scene{}, byNode: map[string]*Scene{}, files: map[string][]string{}}
+}
+
 // Add reads one more scene file into the book, for a trial chapter kept outside assets/scenes.
 func (b *Book) Add(path string) error {
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
+	return b.AddBytes(path, raw)
+}
+
+// AddBytes reads a scene file's contents into the book as the file at path.
+func (b *Book) AddBytes(path string, raw []byte) error {
+	name := filepath.Base(path)
 	var f file
 	if err := json.Unmarshal(raw, &f); err != nil {
-		return fmt.Errorf("%s: %w", filepath.Base(path), err)
+		return fmt.Errorf("%s: %w", name, err)
 	}
-	for id, s := range f.Scenes {
+	order, err := sceneOrder(raw)
+	if err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+	for _, id := range order.scenes {
+		s := f.Scenes[id]
 		if _, dup := b.Scenes[id]; dup {
-			return fmt.Errorf("%s: scene %s is defined twice", filepath.Base(path), id)
+			return fmt.Errorf("%s: scene %s is defined twice", name, id)
 		}
-		s.ID = id
+		s.ID, s.File, s.CastOrder = id, path, order.cast[id]
 		b.Scenes[id] = s
+		b.files[path] = append(b.files[path], id)
 		for _, n := range s.Nodes {
 			if other := b.byNode[n]; other != nil {
 				return fmt.Errorf("node %s is in scenes %s and %s", n, other.ID, id)
@@ -179,11 +199,81 @@ func (b *Book) Add(path string) error {
 		}
 		for _, n := range slices.Concat(s.NoSkip, s.Mute, s.Focus, s.NarrationBelow) {
 			if !slices.Contains(s.Nodes, n) {
-				return fmt.Errorf("%s: scene %s names node %s that it does not stage", filepath.Base(path), id, n)
+				return fmt.Errorf("%s: scene %s names node %s that it does not stage", name, id, n)
 			}
 		}
 	}
 	return nil
+}
+
+type order struct {
+	scenes []string
+	cast   map[string][]string
+}
+
+// sceneOrder is the order a scene file writes its scenes and each scene's cast in.
+func sceneOrder(raw []byte) (order, error) {
+	var top struct{ Scenes json.RawMessage }
+	if err := json.Unmarshal(raw, &top); err != nil {
+		return order{}, err
+	}
+	ids, err := objectKeys(top.Scenes)
+	if err != nil {
+		return order{}, err
+	}
+	var each map[string]struct{ Cast json.RawMessage }
+	if err := json.Unmarshal(top.Scenes, &each); err != nil {
+		return order{}, err
+	}
+	o := order{scenes: ids, cast: map[string][]string{}}
+	for id, s := range each {
+		if len(s.Cast) == 0 || string(s.Cast) == "null" {
+			continue
+		}
+		if o.cast[id], err = objectKeys(s.Cast); err != nil {
+			return order{}, fmt.Errorf("scene %s cast: %w", id, err)
+		}
+	}
+	return o, nil
+}
+
+// Files is the scene files read, sorted.
+func (b *Book) Files() []string {
+	out := make([]string, 0, len(b.files))
+	for p := range b.files {
+		out = append(out, p)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// File is the scenes of one file, in the order it writes them.
+func (b *Book) File(path string) []*Scene {
+	var out []*Scene
+	for _, id := range b.files[path] {
+		out = append(out, b.Scenes[id])
+	}
+	return out
+}
+
+// Save writes the file the scene came from again, with every scene of it as the book now holds them.
+func (b *Book) Save(path string) error {
+	return WriteFile(path, b.File(path))
+}
+
+// Replace puts s in the book in place of the scene of its ID (an edit), staging its nodes in it.
+func (b *Book) Replace(s *Scene) {
+	if old := b.Scenes[s.ID]; old != nil {
+		for _, n := range old.Nodes {
+			if b.byNode[n] == old {
+				delete(b.byNode, n)
+			}
+		}
+	}
+	b.Scenes[s.ID] = s
+	for _, n := range s.Nodes {
+		b.byNode[n] = s
+	}
 }
 
 // For is the scene node is staged in and the node's place in it; nil when it has none.

@@ -1,0 +1,153 @@
+package scenes
+
+import (
+	"fmt"
+	"slices"
+	"sort"
+	"strings"
+
+	"srpg/internal/content"
+)
+
+// Env is what checking a scene needs to know of the game beyond the scene file.
+type Env struct {
+	Data *content.Data
+	// Sprite reports whether a sprite sheet of that id exists.
+	Sprite func(id string) bool
+	// Motion reports whether the sheet the cast member stands in (its own, or pick when set) has that motion.
+	Motion func(key, pick, motion string) bool
+	// Prop reports whether a map prop or extra picture of that name exists.
+	Prop func(name string) bool
+}
+
+var (
+	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
+	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
+	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true,
+		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true}
+)
+
+// Effects is every effect a step may name, sorted.
+func Effects() []string {
+	var out []string
+	for e := range effects {
+		if e != "" {
+			out = append(out, e)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// Check lists what is wrong with a scene: the same rules the scene tests hold every chapter to, for an editor to
+// show before it saves.
+func Check(def *Scene, env Env) []string {
+	var errs []string
+	fail := func(format string, args ...any) { errs = append(errs, fmt.Sprintf(format, args...)) }
+	names := map[string]bool{}
+	for _, c := range env.Data.Characters {
+		if !c.Template {
+			names[c.Name] = true
+		}
+	}
+	if !times[def.Time] {
+		fail("time %q", def.Time)
+	}
+	if def.Glow != "" && def.Glow != "fire_nw" {
+		fail("glow %q", def.Glow)
+	}
+	for _, key := range def.CastKeys() {
+		a := def.Cast[key]
+		if !a.Stay && (len(a.At) != 2 || !diagonal[a.Face]) {
+			fail("%s: needs At [u, v] and a diagonal Face, has %v %q", key, a.At, a.Face)
+		}
+		if a.Faction != "" {
+			if _, ok := env.Data.Factions[a.Faction]; !ok {
+				fail("%s: unknown faction %q", key, a.Faction)
+			}
+		}
+		if a.Sprite != "" && !env.Sprite(a.Sprite) {
+			fail("%s: unknown sprite %q", key, a.Sprite)
+		}
+		if e, ok := env.Data.Equipment[a.Mount]; a.Mount != "" && (!ok || len(e.Palette) == 0) {
+			fail("%s: mount %q is not a horse with its own colours", key, a.Mount)
+		}
+		if !names[Base(key)] && a.Sprite == "" && !a.Stay { // a walk's person brings its own
+			fail("%s: not a character name and no sprite given", key)
+		}
+		if a.Bound && a.Pose != "" {
+			fail("%s: a bound prisoner stands, no pose %q", key, a.Pose)
+		}
+		if a.Pose != "" && a.Pose != "idle" && !env.Motion(key, a.Sprite, a.Pose) {
+			fail("%s: pose %q is not a motion of its sprite", key, a.Pose)
+		}
+		for _, c := range a.If {
+			if _, err := content.ParseCond(c); err != nil {
+				fail("cast %s: %v", key, err)
+			}
+		}
+	}
+	step := func(where string, st Step) {
+		if st.Pose != "" && st.Pose != "idle" && !env.Motion(st.Actor, def.Cast[st.Actor].Sprite, st.Pose) {
+			fail("%s: %s: pose %q is not a motion of its sprite", where, st.Actor, st.Pose)
+		}
+		if st.Actor != "" {
+			if _, ok := def.Cast[st.Actor]; !ok {
+				fail("%s: step for %q, who is not in the cast", where, st.Actor)
+			}
+		}
+		for _, dir := range []string{st.Face, st.Look} {
+			if dir != "" && !diagonal[dir] {
+				fail("%s: %s: %q is not a diagonal", where, st.Actor, dir)
+			}
+		}
+		if !effects[st.Effect] || !times[st.Time] {
+			fail("%s: %s: effect %q or time %q", where, st.Actor, st.Effect, st.Time)
+		}
+		if st.Sprite != "" && !env.Sprite(st.Sprite) {
+			fail("%s: %s: unknown sprite %q", where, st.Actor, st.Sprite)
+		}
+		for _, c := range st.Via {
+			if len(c) != 2 || len(st.Move) != 2 {
+				fail("%s: %s: via %v is not [u, v] before a Move", where, st.Actor, st.Via)
+			}
+		}
+		if len(st.Prop) > 0 {
+			name, _ := st.Prop[0].(string)
+			name, _, _ = strings.Cut(name, "#")
+			if !env.Prop(name) || len(st.Prop) > 3 {
+				fail("%s: prop %v: unknown name or not [name, u, v] / [name, actor] / [name]", where, st.Prop)
+			}
+			if actor, ok := st.Prop[len(st.Prop)-1].(string); len(st.Prop) == 2 {
+				if _, cast := def.Cast[actor]; !ok || !cast {
+					fail("%s: prop %v: follows no actor of the cast", where, st.Prop)
+				}
+			}
+		}
+	}
+	for _, st := range def.Ambient {
+		step("ambient", st)
+		for _, c := range st.If {
+			if _, err := content.ParseCond(c); err != nil {
+				fail("ambient step: %v", err)
+			}
+		}
+	}
+	for _, node := range def.beatNodes() {
+		if !slices.Contains(def.Nodes, node) {
+			fail("beats for %s, which is not one of the scene's nodes", node)
+		}
+		for li, line := range def.Beats[node] {
+			for _, group := range line {
+				for _, st := range group {
+					where := fmt.Sprintf("%s[%d]", node, li)
+					step(where, st)
+					if len(st.If) > 0 {
+						fail("%s: If is for ambient steps only", where)
+					}
+				}
+			}
+		}
+	}
+	return errs
+}

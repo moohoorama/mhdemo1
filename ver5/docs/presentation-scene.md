@@ -29,7 +29,7 @@
 ## 장면 데이터 `assets/scenes/chNN.json`
 
 장(章)마다 파일 하나다. `internal/scenes`가 읽고 GUI(`internal/gui/scene.go`)가 재생하며 CLI(`internal/cli/scenes.go`)가 글자 지도로 보인다.
-한 노드가 두 장면에 들어 있으면 읽기 오류다. 줄 배치는 `tools/scene_maps/scene_format.py`가 맞춘다(배우 하나, 비트 그룹 하나가 한 줄).
+한 노드가 두 장면에 들어 있으면 읽기 오류다. 줄 배치는 게임의 `scenes.Format`이 맞춘다(배우 하나, 비트 그룹 하나가 한 줄; `go run ./cmd/scenefmt`, 파이썬 스크립트는 `tools/scene_maps/scene_format.py`의 `write()`로 같은 것을 부른다).
 
 ```
 "Scenes": { "<장면 ID>": {

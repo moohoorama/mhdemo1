@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"os"
 	"reflect"
-	"strings"
 	"testing"
 
 	"srpg/internal/content"
@@ -95,133 +94,13 @@ func TestScenesData(t *testing.T) {
 	if err := json.Unmarshal(b, &index); err != nil {
 		t.Fatal(err)
 	}
-	names := nameIndex(d)
-	diagonal := map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
-	times := map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
-	effects := map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true, "steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true}
+	env := sceneEnv(d, func(id string) *sprite.Sheet { return sheets[id] }, func(name string) bool {
+		return index.Props.Sprites[name] != nil || index.Extra.Sprites[name] != nil
+	})
 	for id, def := range book.Scenes {
 		t.Run(id, func(t *testing.T) {
-			if !times[def.Time] {
-				t.Errorf("time %q", def.Time)
-			}
-			if def.Glow != "" && def.Glow != "fire_nw" {
-				t.Errorf("glow %q", def.Glow)
-			}
-			for key, a := range def.Cast {
-				if !a.Stay && (len(a.At) != 2 || !diagonal[a.Face]) {
-					t.Errorf("%s: needs At [u, v] and a diagonal Face, has %v %q", key, a.At, a.Face)
-				}
-				if a.Faction != "" {
-					if _, ok := d.Factions[a.Faction]; !ok {
-						t.Errorf("%s: unknown faction %q", key, a.Faction)
-					}
-				}
-				if a.Sprite != "" && sheets[a.Sprite] == nil {
-					t.Errorf("%s: unknown sprite %q", key, a.Sprite)
-				}
-				if e, ok := d.Equipment[a.Mount]; a.Mount != "" && (!ok || len(e.Palette) == 0) {
-					t.Errorf("%s: mount %q is not a horse with its own colours", key, a.Mount)
-				}
-				if _, ok := names[scenes.Base(key)]; !ok && a.Sprite == "" && !a.Stay { // a walk's person brings its own
-					t.Errorf("%s: not a character name and no sprite given", key)
-				}
-				if a.Bound && a.Pose != "" {
-					t.Errorf("%s: a bound prisoner stands, no pose %q", key, a.Pose)
-				}
-			}
-			// the sheet an actor stands in, as sceneArt picks it, so a pose names a motion the sheet has
-			sheetOf := func(key, pick string) *sprite.Sheet {
-				c := d.Characters[names[scenes.Base(key)]]
-				class := d.Classes[c.Class]
-				for _, id := range []string{pick, c.Look.Scene, class.Scene, c.Look.Sprites[c.Class], c.Look.Sprite, class.Sprite} {
-					if id != "" && sheets[id] != nil {
-						return sheets[id]
-					}
-				}
-				return nil
-			}
-			pose := func(key, pick, name string) {
-				if name == "" || name == "idle" {
-					return
-				}
-				if sh := sheetOf(key, pick); sh == nil || sh.Animations[name].Frames == 0 {
-					t.Errorf("%s: pose %q is not a motion of its sprite", key, name)
-				}
-			}
-			for key, a := range def.Cast {
-				pose(key, a.Sprite, a.Pose)
-			}
-			inScene := map[string]bool{}
-			for _, n := range def.Nodes {
-				inScene[n] = true
-			}
-			check := func(st scenes.Step) {
-				if st.Pose != "" {
-					pose(st.Actor, def.Cast[st.Actor].Sprite, st.Pose)
-				}
-				if st.Actor != "" {
-					if _, ok := def.Cast[st.Actor]; !ok {
-						t.Errorf("step for %q, who is not in the cast", st.Actor)
-					}
-				}
-				for _, dir := range []string{st.Face, st.Look} {
-					if dir != "" && !diagonal[dir] {
-						t.Errorf("%s: %q is not a diagonal", st.Actor, dir)
-					}
-				}
-				if !effects[st.Effect] || !times[st.Time] {
-					t.Errorf("%s: effect %q or time %q", st.Actor, st.Effect, st.Time)
-				}
-				if st.Sprite != "" && sheets[st.Sprite] == nil {
-					t.Errorf("%s: unknown sprite %q", st.Actor, st.Sprite)
-				}
-				for _, c := range st.Via {
-					if len(c) != 2 || len(st.Move) != 2 {
-						t.Errorf("%s: via %v is not [u, v] before a Move", st.Actor, st.Via)
-					}
-				}
-				if len(st.Prop) > 0 {
-					name, _ := st.Prop[0].(string)
-					name, _, _ = strings.Cut(name, "#")
-					if index.Props.Sprites[name] == nil && index.Extra.Sprites[name] == nil || len(st.Prop) < 1 || len(st.Prop) > 3 {
-						t.Errorf("prop %v: unknown name or not [name, u, v] / [name, actor] / [name]", st.Prop)
-					}
-					if actor, ok := st.Prop[len(st.Prop)-1].(string); len(st.Prop) == 2 {
-						if _, cast := def.Cast[actor]; !ok || !cast {
-							t.Errorf("prop %v: follows no actor of the cast", st.Prop)
-						}
-					}
-				}
-			}
-			for key, a := range def.Cast {
-				for _, c := range a.If {
-					if _, err := content.ParseCond(c); err != nil {
-						t.Errorf("cast %s: %v", key, err)
-					}
-				}
-			}
-			for _, st := range def.Ambient {
-				check(st)
-				for _, c := range st.If {
-					if _, err := content.ParseCond(c); err != nil {
-						t.Errorf("ambient step: %v", err)
-					}
-				}
-			}
-			for node, lines := range def.Beats {
-				if !inScene[node] {
-					t.Errorf("beats for %s, which is not one of the scene's nodes", node)
-				}
-				for _, line := range lines {
-					for _, group := range line {
-						for _, st := range group {
-							check(st)
-							if len(st.If) > 0 {
-								t.Errorf("%s: If is for ambient steps only", node)
-							}
-						}
-					}
-				}
+			for _, e := range scenes.Check(def, env) {
+				t.Error(e)
 			}
 		})
 	}
