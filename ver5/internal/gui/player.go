@@ -85,6 +85,7 @@ type unitVis struct {
 	over         float64 // share of a cell the last step of a walk ran past its end: a path's next step starts that far in
 	still        bool    // a story cast member: stands on the idle's first frame, without the battle idle's loop (and slumps on the exhausted one's)
 	pose         string  // a scene actor's resting motion (sit, lie …); "" stands
+	gait         string  // a scene actor's walking motion (a rider leaning over the neck); "" walks
 	shownHP      int
 	shownMP      int
 	maxMP        int
@@ -125,6 +126,15 @@ func (u *unitVis) playQuick(anim string, k float64) {
 	u.play(anim)
 	u.quick, u.quickAnim = k, u.anim
 }
+
+// walking is the motion u walks in: its scene gait when its sheet has it, else the walk.
+func (u *unitVis) walking() string {
+	if _, ok := u.art.Animations[u.gait]; ok && u.gait != "" {
+		return u.gait
+	}
+	return "walk"
+}
+
 func (u *unitVis) rest() string {
 	if !u.actor && u.shownHP*2 <= u.maxHP {
 		return "exhausted"
@@ -200,7 +210,11 @@ func (u *unitVis) update(dt float64) {
 	}
 	a := u.art.Animations[u.anim]
 	if !a.Loop && u.animT >= u.art.Length(u.anim) && u.dying < 0 {
-		u.play(u.rest())
+		if u.actor && u.walk != nil { // a motion played on the way: it walks on, not stands sliding
+			u.play(u.walking())
+		} else {
+			u.play(u.rest())
+		}
 	}
 	u.advanceFall(dt)
 	u.advanceHop(dt)
@@ -1029,8 +1043,8 @@ func (g *Game) walkTo(u *unitVis, tu, tv float64) {
 	u.face(tu, tv)
 	u.walk = &walkState{fu: u.u, fv: u.v, tu: tu, tv: tv, fl: u.lift,
 		tl: g.field.Lift(int(math.Round(tu)), int(math.Round(tv)))}
-	if u.anim != "walk" {
-		u.play("walk")
+	if w := u.walking(); u.anim != w {
+		u.play(w)
 	}
 }
 

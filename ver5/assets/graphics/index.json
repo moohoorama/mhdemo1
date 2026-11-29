@@ -1708,7 +1708,8 @@
   "maps/S_title_chibi_shore.json",
   "maps/S_title_turban_camp.json",
   "maps/S_castle_out_open_zy.json",
-  "maps/S_village_burnt_hn.json"
+  "maps/S_village_burnt_hn.json",
+  "maps/S_changban_road.json"
  ],
  "extra": {
   "version": 1,

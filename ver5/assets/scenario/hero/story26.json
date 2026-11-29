@@ -89,6 +89,24 @@
    "Text": "공자님, 제 품에 꼭 붙어 계십시오. 다리만 건너면 됩니다."
   },
   {
+   "ID": "c26-break",
+   "Kind": "scene",
+   "Place": "당양 · 장판 들길"
+  },
+  {
+   "ID": "c26-e01",
+   "Kind": "say",
+   "Speaker": "xiahouen",
+   "Text": "패잔병이 여기도 있었군. 죽어라!"
+  },
+  {
+   "ID": "c26-grant-qinggang",
+   "Kind": "grant",
+   "Item": "qinggang_sword",
+   "Count": 1,
+   "Event": "grant-qinggang_sword-26"
+  },
+  {
    "ID": "c26-battle",
    "Kind": "battle",
    "Stage": "B26",

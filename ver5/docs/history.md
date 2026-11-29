@@ -1,3 +1,21 @@
+## 2026-11-30 당양 돌파 다듬기: 고개 돌리며 빠르게 찌르기, 멈추지 않는 질주
+
+- 사용자 지적: 하후은 대사 "검을 메는"이 어색함, 앞만 보며 팔과 창만 스르륵 움직이는 찌르기가 어색함, 적 기병은 당기기만 하고 찌르지 않음, 검을 지나친 뒤에 줍는 모션이 나옴, 줍기 뒤 말이 다리를 멈춘 채 미끄러짐, 마지막에 벤 자세로 멈춰 있음.
+- `assets/scenario/hero/story26.json` `c26-e01`: 하후은 "패잔병이 여기도 있었군. 죽어라!". `docs/fullstory.md`에도 적음.
+- `tools/doteditor/tools/mounted_kits/zhaoyun_scene.py`, `units/zhaoyun.yaml`, `assets/sprites/zhaoyun.spr`: 새 줄 `ride`(목 위로 숙여 달리기, 반복)·`look_l`·`look_r`(숙인 채 고개만 좌우로), `thrust_r`·`thrust_l`을 10프레임으로 다시(고개를 먼저 돌리고, 당겼다가 네 프레임 만에 몸을 옆으로 꺾으며 길게 찌름, 30·30ms). 고개는 머리 도장을 45도씩 옆 방향 것으로 찍음(`look`). 다리 위상은 프레임 시간으로 걷기 빠르기에 맞춤(`paced`). `zhaoyun_sword.yaml` `sweep_end` 900→260ms.
+- `internal/gui/player.go`(`walking`, `update`): 걷는 중에 `Play`한 동작이 끝나면 서기 대신 걷기로 돌아감 — 줍기 뒤 말이 선 채 미끄러지던 원인. `internal/scenes/scenes.go`·`check.go`, `internal/gui/scene.go`·`scene_strike.go`: 장면 단계 `Gait`(걷는 동작을 시트의 반복 줄로; `-`면 걷기). 영향 문서: presentation-scene.md 단계 표, presentation-scene-action.md "달리며 싸우기".
+- `tools/scene_beats/changban_break.py` → `assets/scenes/ch26.json`: 조운 `Gait: ride`, 찌르기 사이 `look_l`/`look_r`(왼쪽 보고 오른쪽 보고), 기병의 찌르기 `Tempo` 2.4로 짧게 하고 막힌 기병의 `hit`는 찌르는 프레임이 보인 뒤에, 마지막 셋도 창끝이 나가는 순간 섬광. 청강검은 손이 닿는 자리(조운 위치 +0.3칸)로. 마지막 베기 뒤 멈추지 않고 같은 빠르기로 화면 밖까지 달림.
+
+## 2026-11-29 장판파: 청강검은 장면에서, 보조 목표는 장판교 지키기
+
+- `assets/scenario/hero/stage26.json`(`tools/mapgen/layouts/hero/stage26gen.py`로 생성): 하후은과 일기토·청강검 보조 목표를 빼고, 구역 76(장판교 북쪽)과 보조 목표 `bridge`(조운 말고 아무도 다리 건너편에 가지 않음)를 넣음. 시작 컷신에 조운 "익덕 장군, 상황이 위급합니다! 저를 맞으러 건너오지 마시고 장판교를 지켜 주십시오!"·장비 "걱정 말유! …", 어기면 조운 "건너오지 마십시오! …"(`bridge-left`: 조운이 북쪽에 있을 때 아군 둘 이상, `bridge-left-alone`: 조운이 떠난 뒤 하나라도). `story26.json` `c26-grant-qinggang`: 우물 장면 뒤 청강검 확정 지급 — 사용자: 하후은 돌파는 장면 연출로, 청강검은 얻은 채 출진, 조운을 덜 키우면 보조 목표를 어기고 구하러 내려가야 할 수도.
+- `internal/content/cond.go`: 조건의 대상도 행동처럼 `X@area:N`을 받음(엔진 `matching`은 이미 지원). `internal/core/changban_content_test.go`(`TestStageChangbanBridgeObjective`).
+- `assets/scenario/hero/story26.json`(`c26-break` 장면 노드 "당양 · 장판 들길", `c26-e01` 하후은 "패잔병이 여기도 있었군. 죽어라!"), `assets/scenes/ch26.json`(`c26-break`, `NoSkip`), `tools/scene_beats/changban_break.py`(새, 한 시계로 짜고 칼 닿는 거리·겹침을 검사한 뒤 씀): 우물 장면 뒤 돌파 — 하후은과 엇갈리는 한 번의 크리티컬, 하후은 낙마(`fallen_royal_guard`), 청강검이 핑글핑글 돌며 날아가 하후은 뒤 땅에 70도로 꽂힘, 조운이 달리며 몸을 숙여 뽑음, 기병 10기가 돌아서 추격: 오른쪽·왼쪽 하나씩, 좌우 하나씩, 셋(찌르기→양쪽 창 한꺼번에 막기→연속 찌르기 둘), 셋 동시(섬광·검 소리·셋 낙마, 벤 자세로 멈췄다가 다시 질주). 떨어진 기병의 말은 길 밖으로 빠지며 느려져 화면 밖으로 — 사용자 연출(11-29).
+- `tools/scene_maps/changban_road.py`(새), `assets/graphics/maps/S_changban_road.json`, `index.json`: 12×150 장판 들길(누런 풀·`mottle_ground` 얼룩, 가운데 흙길, 길가에 피난민이 버린 자루·부러진 창·쓰러진 깃발·수레, 기병 줄과 빈 말이 빠지는 땅(u -3~14)은 비움) — 원문사극 긴 맵(광릉 들판)은 풀빛·소품이 광릉이라 새로 만듦.
+- `tools/doteditor/tools/mounted_kits/zhaoyun_scene.py`(새), `tools/doteditor/units/zhaoyun.yaml`, `zhaoyun_sword.yaml`, `assets/sprites/zhaoyun*.spr`, `internal/sprite/testdata/units/zhaoyun*.png`: 조운 장면 줄 `thrust_r`·`thrust_l`·`parry`·`pickup`(3D 변환, 8방향, 말은 계속 달림, 몸 옆으로 숙이기 `bend`), 검 시트 `sweep_end`(공격 마지막 프레임에서 궤적을 지운 한 프레임). 옛 줄 192프레임은 그대로임을 확인.
+- `internal/gui/scene_sword.go`(새)·`scene.go`·`internal/scenes/scenes.go`·`check.go`: 장면 효과 `sword_throw`(배우에게서 튕겨 돌며 날아가 `At`에 비스듬히 꽂힘)·`sword_take`(뽑아 감). 장면 검사는 장면 안 `Sprite` 단계로 바꾼 시트의 동작도 `Pose`로 인정. 영향 문서: presentation-scene.md 효과, presentation-scene-action.md "달리며 싸우기".
+- 확인: `go test ./internal/scenes/ ./internal/content/ ./internal/sprite/`, `./internal/gui -run 'TestScene|TestScenario|TestUIContent'`, `./internal/core -run 'TestStageChangban|TestCampaign|Waypoint'`, `_uidemo-vm -ui scenenode -stage c26-break,c26-e01` 녹화 `result/20261129/changban-breakthrough/`.
+
 ## 2026-11-28 make android-install: 연결된 기기마다 한 번씩
 
 - `tools/android_install.sh`(새), `Makefile`: adb에 같은 폰이 무선 IP와 mDNS 이름으로 두 번 잡혀 "more than one device"로 설치가 멈추던 것 — 연결마다 `ro.serialno`를 읽어 같은 기기는 한 번만, 여러 기기면 모두에 설치하고 기기마다 결과를 출력. `ANDROID_SERIAL`이 있으면 그 기기만. 사용자 요청.

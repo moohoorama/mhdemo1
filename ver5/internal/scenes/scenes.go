@@ -41,7 +41,7 @@ type Step struct {
 	Say     string // a speech bubble on the map, without the dialogue scroll
 	Wait    float64
 	Intro   string // an officer's first appearance
-	Effect  string // petals, fire, bonfire (a brazier fire lighting far), smallfire, smoke, steam, birds, glint, flash, halberd, halberd_throw, none
+	Effect  string // petals, fire, bonfire (a brazier fire lighting far), smallfire, smoke, steam, birds, glint, flash, halberd, halberd_throw, sword_throw (from the actor to At), sword_take, none
 	At      []float64
 	Shake   float64 // seconds of screen shake
 	Cam     string  // look at this actor
@@ -51,6 +51,7 @@ type Step struct {
 	Sprite  string  // the actor stands as this sprite from now on
 	Prop    []any   // [name, u, v] puts a map prop down, [name] takes it away, [name, actor] makes it move with that actor; "name#2" is one more of that prop
 	Pose    string  // the motion the actor rests in from now on (sit, lie, kneel …); "idle" stands again
+	Gait    string  // the motion the actor walks or rides in from now on, one of its sheet's looping rows; "walk" again when "-"
 	Ease    string  // with Move: one stroke straight to the end at Speed on average, "line" even, "in" checked then gathering speed (a rider closing for the next blow), "out" fast then slowing to a stop
 	Dead    bool    // the actor is killed where it is: its colours drain to grey and stay so
 	Patrol  []float64

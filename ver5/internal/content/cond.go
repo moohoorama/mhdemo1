@@ -157,7 +157,7 @@ func (d *Data) validateParsed(s string, c Cond, refs *battleRefs) error {
 		return fmt.Errorf("condition %q is not allowed here", s)
 	}
 	target := func(id string) error {
-		if refs != nil && !refs.targets[id] {
+		if refs != nil && !refs.validTarget(id) {
 			return fmt.Errorf("condition %q: no unit or group %s", s, id)
 		}
 		return nil

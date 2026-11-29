@@ -24,7 +24,7 @@ var (
 	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
 	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true,
-		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true}
+		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true}
 	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true}
 )
 
@@ -88,9 +88,30 @@ func Check(def *Scene, env Env) []string {
 			}
 		}
 	}
+	worn := map[string][]string{} // the sprites each actor is given in the scene (Sprite steps): a pose may be one of theirs
+	for _, lines := range def.Beats {
+		for _, groups := range lines {
+			for _, g := range groups {
+				for _, st := range g {
+					if st.Sprite != "" {
+						worn[st.Actor] = append(worn[st.Actor], st.Sprite)
+					}
+				}
+			}
+		}
+	}
+	posable := func(st Step, motion string) bool {
+		if env.Motion(st.Actor, def.Cast[st.Actor].Sprite, motion) {
+			return true
+		}
+		return slices.ContainsFunc(worn[st.Actor], func(sp string) bool { return env.Motion(st.Actor, sp, motion) })
+	}
 	step := func(where string, st Step) {
-		if st.Pose != "" && st.Pose != "idle" && !env.Motion(st.Actor, def.Cast[st.Actor].Sprite, st.Pose) {
+		if st.Pose != "" && st.Pose != "idle" && !posable(st, st.Pose) {
 			fail("%s: %s: pose %q is not a motion of its sprite", where, st.Actor, st.Pose)
+		}
+		if st.Gait != "" && st.Gait != "-" && !posable(st, st.Gait) {
+			fail("%s: %s: gait %q is not a motion of its sprite", where, st.Actor, st.Gait)
 		}
 		if st.Actor != "" {
 			if _, ok := def.Cast[st.Actor]; !ok {

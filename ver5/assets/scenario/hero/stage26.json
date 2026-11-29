@@ -50,14 +50,13 @@
    "Text": "조운이 다리를 건넌다"
   },
   {
-   "ID": "qinggang",
+   "ID": "bridge",
    "If": [
-    "duel:changban-zhaoyun-xiahouen"
+    "at:zhaoyun:70",
+    "!since:bridge-left>=0",
+    "!since:bridge-left-alone>=0"
    ],
-   "Text": "조운이 일기토로 하후은을 벤다",
-   "Reward": {
-    "qinggang_sword": 1
-   }
+   "Text": "장판교 건너편엔 조운만 간다"
   }
  ],
  "TurnLimit": 20,
@@ -309,14 +308,6 @@
    "Facing": "SE",
    "GoalArea": 74,
    "Shift": -0.19
-  },
-  {
-   "X": 23,
-   "Y": 17,
-   "Character": "xiahouen",
-   "Policy": "react",
-   "Facing": "SE",
-   "Rank": "officer"
   }
  ],
  "Party": [
@@ -393,103 +384,6 @@
    "Faction": "shu"
   }
  ],
- "Duels": [
-  {
-   "ID": "changban-zhaoyun-xiahouen",
-   "Ally": "zhaoyun",
-   "Enemy": "xiahouen",
-   "Outcome": "victory",
-   "AllyResult": "stay",
-   "EnemyResult": "death",
-   "Text": "조운이 다섯 합 만에 하후은을 떨어뜨리고 그가 메고 있던 검을 거뒀다.",
-   "Beats": [
-    {
-     "Kind": "talk",
-     "Title": "하후은이 막아서다",
-     "Speech": "하후은이다! 비켜라!",
-     "Side": 1,
-     "Duration": 2.8
-    },
-    {
-     "Kind": "talk",
-     "Title": "조운이 답하다",
-     "Speech": "그 검, 메기만 했지 뽑아 본 적은 없겠군.",
-     "Side": 0,
-     "Duration": 3.1
-    },
-    {
-     "Kind": "approach",
-     "Title": "두 장수가 말을 몰아 맞붙다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.2
-    },
-    {
-     "Kind": "talk",
-     "Title": "하후은이 칼자루에 손을 대다",
-     "Speech": "승상께서 하사하신 청강검이다! 뽑기 전에 항복해라!",
-     "Side": 1,
-     "Duration": 3.3
-    },
-    {
-     "Kind": "block",
-     "Title": "하후은이 칼 끝으로 떠 보자 조운이 가볍게 받아 넘기다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "block",
-     "Title": "조운이 곧바로 되받아 치다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "talk",
-     "Title": "조운이 창을 바로 잡다",
-     "Speech": "메고만 다니는 검이 무슨 소용이오. 길이나 비키시오!",
-     "Side": 0,
-     "Duration": 3.3
-    },
-    {
-     "Kind": "yielding-block",
-     "Title": "조운이 힘으로 누르자 하후은이 밀려나다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.2
-    },
-    {
-     "Kind": "talk",
-     "Title": "하후은이 말 위에서 휘청이다",
-     "Speech": "이, 이놈이……! 내 뒤에는 승상의 호위대가 있다!",
-     "Side": 1,
-     "Duration": 3.3
-    },
-    {
-     "Kind": "block",
-     "Title": "하후은이 빈틈을 파고들어 되받다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "critical",
-     "Title": "조운이 결정타를 넣다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.2
-    },
-    {
-     "Kind": "win",
-     "Title": "하후은이 말에서 떨어지다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.6
-    }
-   ]
-  }
- ],
  "Reward": {
   "money": 2000,
   "mirror_armor": 1
@@ -549,6 +443,17 @@
    },
    "Name": "들판 서쪽",
    "Description": "조조군이 흩어진 적을 에워싸는 곳"
+  },
+  {
+   "ID": 76,
+   "Rect": {
+    "X": 0,
+    "Y": 0,
+    "W": 26,
+    "H": 25
+   },
+   "Name": "장판교 북쪽",
+   "Description": "조운 말고는 건너가면 안 되는 다리 건너편"
   }
  ],
  "Events": [
@@ -572,15 +477,22 @@
       [
        {
         "Kind": "say",
-        "Unit": "zhangfei",
-        "Text": "이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!"
+        "Unit": "zhaoyun",
+        "Text": "공자를 모셨다. 곧장 다리로 간다!"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "zhaoyun",
-        "Text": "공자를 모셨다. 곧장 다리로 간다!"
+        "Text": "익덕 장군, 상황이 위급합니다! 저를 맞으러 건너오지 마시고 장판교를 지켜 주십시오!"
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "zhangfei",
+        "Text": "걱정 말유! 이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!"
        }
       ],
       [
@@ -598,6 +510,43 @@
       "zhangfei"
      ],
      "Value": 1
+    }
+   ]
+  },
+  {
+   "ID": "bridge-left",
+   "If": [
+    "alive:player@area:76>=2",
+    "!since:bridge-left-alone>=0"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "bridge-left-alone",
+   "If": [
+    "at:player:76",
+    "!at:zhaoyun:76",
+    "!since:bridge-left>=0"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!"
+      }
+     ]
     }
    ]
   },

@@ -103,3 +103,54 @@ func TestStageChangbanEvacuation(t *testing.T) {
 	assert.True(t, e.holdsIn(goal, true))
 	assert.Equal(t, byte('x'), e.Cell(17, 26).State)
 }
+
+func TestStageChangbanBridgeObjective(t *testing.T) {
+	d, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	for _, tc := range []struct {
+		name    string
+		cross   func(e *Engine, helper, zhaoyun *Unit)
+		success bool
+	}{
+		{"held", func(e *Engine, helper, zhaoyun *Unit) {}, true},
+		{"crossed-while-zhaoyun-is-north", func(e *Engine, helper, zhaoyun *Unit) {
+			helper.X, helper.Y = 16, 22
+			e.battleEvents()
+			helper.X, helper.Y = 16, 30
+		}, false},
+		{"crossed-after-zhaoyun", func(e *Engine, helper, zhaoyun *Unit) {
+			zhaoyun.X, zhaoyun.Y = 18, 31
+			helper.X, helper.Y = 16, 22
+			e.battleEvents()
+			helper.X, helper.Y = 16, 30
+		}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			e, err := NewAt(d, 1, "c26-battle", "normal")
+			require.NoError(t, err)
+			for _, id := range e.Observe().Learning {
+				applyOK(t, e, Command{Kind: "learn_close", Actor: id})
+			}
+			applyOK(t, e, Command{Kind: "start"})
+			finishDeployment(t, e)
+			assert.Nil(t, e.unit("xiahouen"))
+
+			var helper *Unit
+			for _, u := range e.matching("player") {
+				if u.ID != "zhaoyun" && u.ID != "zhangfei" {
+					helper = u
+				}
+			}
+			require.NotNil(t, helper, "the sortie takes someone beside Zhao Yun and Zhang Fei")
+			zhaoyun := e.unit("zhaoyun")
+			tc.cross(e, helper, zhaoyun)
+			for _, u := range e.matching("enemy") {
+				u.HP = 0
+			}
+			zhaoyun.X, zhaoyun.Y = 17, 31
+			e.settle()
+			require.Equal(t, "victory", e.state.Result)
+			assert.Equal(t, tc.success, e.state.Executed["sub-B26-bridge"])
+		})
+	}
+}

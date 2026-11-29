@@ -7,6 +7,7 @@ from pathlib import Path
 HERO = Path("assets/scenario/hero")
 CAMP = 70
 BRIDGEHEAD = 74
+NORTH_BANK = 76
 
 
 def point(x, y):
@@ -73,7 +74,6 @@ enemies += [
     unit("caochun", 11, 17, "tiger", "march", "SE", GoalArea=BRIDGEHEAD, Rank="commander"),
     *[unit("troop_cavalry", x, y, "tiger", "march", "SE", GoalArea=BRIDGEHEAD,
            Shift=-0.19) for x, y in ((12, 16), (12, 17), (10, 17))],
-    unit("xiahouen", 23, 17, "xiahouen", "react", "SE", Rank="officer"),
 ]
 
 remnants = [
@@ -95,8 +95,11 @@ bridge_force = [
     unit("troop_footman", 19, 23, "bridge-spotter", "hold", "SW", Rank="troop", Side="enemy"),
 ]
 
-duel = json.loads((HERO / "stage25v.json").read_text(encoding="utf-8"))["Duels"][0]
-duel["ID"] = "changban-zhaoyun-xiahouen"
+# Zhao Yun cuts down Xiahou En and takes the Qinggang sword in the scene before the battle. Here the
+# bridge party must hold: anyone but Zhao Yun on the north bank breaks the bonus objective, counted as
+# two of the player's units there while he is still on it, or any one once he has left it.
+bridge_warning = {"Kind": "say", "Lines": [
+    {"Actor": "zhaoyun", "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!"}]}
 
 stage = {
     "ID": "B26", "Name": "장판파 전투", "Width": 0, "Height": 0, "Max": 4,
@@ -110,8 +113,8 @@ stage = {
     ],
     "Sub": [
         {"ID": "crossing", "If": ["at:zhaoyun:70"], "Text": "조운이 다리를 건넌다"},
-        {"ID": "qinggang", "If": ["duel:changban-zhaoyun-xiahouen"],
-         "Text": "조운이 일기토로 하후은을 벤다", "Reward": {"qinggang_sword": 1}},
+        {"ID": "bridge", "If": ["at:zhaoyun:70", "!since:bridge-left>=0", "!since:bridge-left-alone>=0"],
+         "Text": "장판교 건너편엔 조운만 간다"},
     ],
     "TurnLimit": 20, "Map": "map_changban.json",
     "Allies": [point(24, 15), point(17, 30), point(18, 30), point(16, 30)],
@@ -120,7 +123,7 @@ stage = {
         {"Name": "조운", "Area": 72, "Required": ["zhaoyun"]},
         {"Name": "장판교", "Area": 73, "Required": ["zhangfei"]},
     ],
-    "Enemies": enemies, "Party": remnants, "Duels": [duel],
+    "Enemies": enemies, "Party": remnants,
     "Reward": {"money": 2000, "mirror_armor": 1},
     "Areas": [
         area(CAMP, 16, 31, 3, 3, "다리 뒤 진영", "조운과 장비가 철수할 곳"),
@@ -128,15 +131,22 @@ stage = {
         area(73, 16, 29, 4, 2, "다리 어귀", "장비와 지원 병력의 출발점"),
         area(BRIDGEHEAD, 13, 22, 3, 3, "장판교 앞", "추격군이 모이는 곳"),
         area(75, 10, 17, 4, 4, "들판 서쪽", "조조군이 흩어진 적을 에워싸는 곳"),
+        area(NORTH_BANK, 0, 0, 26, 25, "장판교 북쪽", "조운 말고는 건너가면 안 되는 다리 건너편"),
     ],
     "Events": [
         {"ID": "opening", "Do": [
             scene((move("zhangfei", 17, 27, "NE"),),
-                  (line("zhangfei", "이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!"),),
                   (line("zhaoyun", "공자를 모셨다. 곧장 다리로 간다!"),),
+                  (line("zhaoyun", "익덕 장군, 상황이 위급합니다! 저를 맞으러 건너오지 마시고 장판교를 지켜 주십시오!"),),
+                  (line("zhangfei", "걱정 말유! 이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!"),),
                   (line("caochun", "호표기는 다리로! 유비군이 빠져나가기 전에 막아라!"),)),
             {"Kind": "lockmove", "Targets": ["zhangfei"], "Value": 1},
         ]},
+        {"ID": "bridge-left", "If": [f"alive:player@area:{NORTH_BANK}>=2", "!since:bridge-left-alone>=0"],
+         "Do": [bridge_warning]},
+        {"ID": "bridge-left-alone",
+         "If": [f"at:player:{NORTH_BANK}", f"!at:zhaoyun:{NORTH_BANK}", "!since:bridge-left>=0"],
+         "Do": [bridge_warning]},
         {"ID": "tiger-riders", "Every": 3,
          "If": ["turnstart:enemy", "round>=3", "!round>=7"],
          "Do": [{"Kind": "spawn", "Spawns": tiger_wave}]},

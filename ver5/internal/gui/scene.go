@@ -98,7 +98,8 @@ type sceneEffect struct {
 	kind string
 	u, v float64
 	t    float64
-	hit  float64 // seconds since an arrow struck it (a halberd); < 0 not struck
+	hit  float64    // seconds since an arrow struck it (a halberd); < 0 not struck
+	from [2]float64 // a thrown sword: the cell of the actor it was struck from
 }
 
 type sceneProp struct {
@@ -356,7 +357,7 @@ func (g *Game) updateScene(dt float64) {
 			if pt := s.patrol[key]; pt != nil {
 				s.paths[key] = scenePath(v.u, v.v, pt.ends[pt.next][0], pt.ends[pt.next][1])
 				pt.next = 1 - pt.next
-			} else if v.anim == "walk" && v.leave == nil && !s.exits[key] {
+			} else if v.anim == v.walking() && v.leave == nil && !s.exits[key] {
 				v.play(v.rest())
 			}
 			route := [][2]float64(nil)
@@ -389,7 +390,7 @@ func (g *Game) updateScene(dt float64) {
 						delete(s.exitDir, key)
 					}
 					d := sceneStep[v.dir]
-					v.play("walk")
+					v.play(v.walking())
 					// on at the walk's own pace, Speed and all, fading as it goes
 					v.leave = &walkState{fu: v.u, fv: v.v, tu: v.u + d[0]*leaveCells, tv: v.v + d[1]*leaveCells,
 						dur: leaveCells * stepTime / math.Max(.1, s.walkSpeed(key))}
@@ -410,6 +411,9 @@ func (g *Game) updateScene(dt float64) {
 		e := &s.effects[i]
 		if e.kind == "halberd" && e.t < halberdDrop && e.t+dt >= halberdDrop {
 			s.shake = math.Max(s.shake, .3)
+		}
+		if swordLanded(e, dt) {
+			g.sfxAtCell("block", e.u, e.v)
 		}
 		if e.kind == "halberd_throw" && e.t < halberdThrow() && e.t+dt >= halberdThrow() {
 			s.shake = math.Max(s.shake, .3)
@@ -681,6 +685,13 @@ func (g *Game) startStep(st scenes.Step) {
 			v.play(v.rest())
 		}
 	}
+	if st.Gait != "" {
+		was := v.walking()
+		v.gait = strings.TrimPrefix(st.Gait, "-")
+		if v.anim == was {
+			v.play(v.walking())
+		}
+	}
 	if len(st.Patrol) == 2 {
 		s.patrol[v.id] = &patrol{ends: [2][2]float64{{st.Patrol[0], st.Patrol[1]}, {v.u, v.v}}}
 	}
@@ -707,6 +718,10 @@ func (g *Game) stageStep(st scenes.Step) {
 	case st.Effect == "":
 	case st.Effect == "none":
 		s.effects = nil
+	case st.Effect == "sword_take": // the sword standing in the ground is pulled out
+		s.effects = slices.DeleteFunc(s.effects, func(e sceneEffect) bool { return e.kind == "sword_throw" })
+	case st.Effect == "sword_throw" && v != nil && len(st.At) == 2:
+		s.effects = append(s.effects, sceneEffect{kind: st.Effect, u: st.At[0], v: st.At[1], hit: -1, from: [2]float64{v.u, v.v}})
 	case len(st.At) == 2:
 		s.effects = append(s.effects, sceneEffect{kind: st.Effect, u: st.At[0], v: st.At[1], hit: -1})
 	case v != nil:
@@ -937,6 +952,9 @@ func (g *Game) settleNode(node string) {
 				if st.Pose != "" && s.tied[st.Actor] == nil {
 					v.pose = strings.TrimPrefix(st.Pose, "idle")
 					v.play(v.rest())
+				}
+				if st.Gait != "" {
+					v.gait = strings.TrimPrefix(st.Gait, "-")
 				}
 				v.lift = g.field.Lift(int(v.u), int(v.v))
 			}
@@ -1342,6 +1360,9 @@ func (g *Game) drawSceneEffects(dst *ebiten.Image) {
 			g.drawPlantedHalberd(dst, x, y, e.t)
 		case "halberd_throw":
 			g.drawThrownHalberd(dst, x, y, e.t, e.hit)
+		case "sword_throw":
+			fx, fy := g.field.Center(e.from[0], e.from[1])
+			g.drawThrownSword(dst, x, y, fx, fy, e.t)
 		case "glint":
 			for i := 0; i < 3; i++ {
 				if k := e.t - float64(i)*.45; k >= 0 && k < .3 {

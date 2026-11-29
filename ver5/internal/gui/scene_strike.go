@@ -115,8 +115,8 @@ func (g *Game) updateStrikes(dt float64) {
 		}
 		if v := s.actors[key]; v == nil || v.anim != m {
 			delete(s.swing, key)
-			if v != nil && v.walk != nil && v.anim != "walk" {
-				v.play("walk")
+			if v != nil && v.walk != nil && v.anim != v.walking() {
+				v.play(v.walking())
 			}
 		}
 	}
