@@ -164,6 +164,36 @@
       ]
      }
     },
+    "군사#2": {
+     "At": [
+      15,
+      31
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "shu"
+    },
+    "순찰병#2": {
+     "At": [
+      20,
+      9
+     ],
+     "Face": "SE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Move": {
+      "Patrol": [
+       [
+        20,
+        9
+       ],
+       [
+        44,
+        9
+       ]
+      ]
+     }
+    },
     "미축": {
      "At": [
       52,

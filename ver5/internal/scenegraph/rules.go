@@ -34,7 +34,7 @@ const (
 // Density bands are how many people stand for every 100 small tiles the hero can walk in a settlement.
 var Bands = map[string][2]float64{
 	"sparse": {0.2, 0.5},
-	"normal": {0.5, 1.2},
+	"normal": {0.5, 1.7},
 	"dense":  {1.2, 2.5},
 }
 

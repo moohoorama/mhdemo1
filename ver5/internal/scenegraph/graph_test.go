@@ -349,14 +349,14 @@ func TestPopulationRuleHoldsASettlementToItsDensity(t *testing.T) {
 		}
 		return m
 	}
-	// 1000 walkable tiles: the normal band (0.5 to 1.2 for every 100) asks 5 to 12 people
+	// 1000 walkable tiles: the normal band (0.5 to 1.7 for every 100) asks 5 to 17 people
 	issues := func(density, note string, n int) []string {
 		return issueRules(populationIssues(roomEnv(1000, 400), "w", &content.ExploreArea{Name: "성", Density: density, PopulationNote: note, People: people(n)}))
 	}
 	assert.Empty(t, issues("", "", 5))
-	assert.Empty(t, issues("", "", 12))
+	assert.Empty(t, issues("", "", 17))
 	assert.Equal(t, []string{"warn population"}, issues("", "", 4), "too few, no reason")
-	assert.Equal(t, []string{"warn population"}, issues("", "", 13), "too many, no reason")
+	assert.Equal(t, []string{"warn population"}, issues("", "", 18), "too many, no reason")
 	assert.Empty(t, issues("", "사막이라 사람이 드물다", 2), "a reason accounts for it")
 	assert.Equal(t, []string{"warn population"}, issues("", "이유", 8), "a reason where none is needed")
 	assert.Empty(t, issues("sparse", "", 3), "a sparse place asks 2 to 5")
@@ -377,7 +377,7 @@ func TestTalkShareRuleCountsWhoCanBeTalkedTo(t *testing.T) {
 		}
 		return a
 	}
-	// 1000 tiles: 5 to 12 people fit; 10 people need 6 to talk (0.6)
+	// 1000 tiles: 5 to 17 people fit; 10 people need 6 to talk (0.6)
 	run := func(a *content.ExploreArea) []string { return issueRules(populationIssues(roomEnv(1000, 400), "w", a)) }
 	assert.Empty(t, run(area("", 6, 4)))
 	assert.Equal(t, []string{"warn talk-ratio"}, run(area("", 5, 5)), "half is too few")
