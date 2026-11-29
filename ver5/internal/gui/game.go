@@ -35,12 +35,12 @@ const Width, Height = 1280, 850
 
 type Game struct {
 	layer           int
-	sound           *soundBank      // nil: silent (EnableSound)
-	tracedTheme     string          // the theme last written to sfxTrace
-	show            *suigongShow    // the flood a battle's cutscene is playing over its field
-	unitsHeld       bool            // a demo moves the units itself: they are not put back on their rules-state cells each frame
-	sfxCalls        int             // cues asked for so far: a plain click sounds only when what it did made none
-	accepting       bool            // window cleanup inside an approved action is silent
+	sound           *soundBank   // nil: silent (EnableSound)
+	tracedTheme     string       // the theme last written to sfxTrace
+	show            *suigongShow // the flood a battle's cutscene is playing over its field
+	unitsHeld       bool         // a demo moves the units itself: they are not put back on their rules-state cells each frame
+	sfxCalls        int          // cues asked for so far: a plain click sounds only when what it did made none
+	accepting       bool         // window cleanup inside an approved action is silent
 	musicTab        *musicTable
 	duelPreview     func() error
 	previewIdle     int
@@ -58,6 +58,7 @@ type Game struct {
 	cutPanes                  [2]*ebiten.Image
 	gallery                   *duelGallery
 	editor                    *mapEditor
+	sceneEdit                 *sceneEditor // the scene editor (debug): the story screen framed by its panels (scene_edit.go)
 	editorReturn              *mapEditor
 	editorSession             *session.Session
 	deploymentSelected        string
@@ -196,7 +197,7 @@ type Game struct {
 	tableDrag                 *tableDrag // the press held on a table (table.go)
 	flinging                  *tableList // the list a release left gliding (table.go updateFlings)
 	scene                     *scene
-	reel                      *titleReel // the title screen's backdrop of story shots (title_reel.go)
+	reel                      *titleReel   // the title screen's backdrop of story shots (title_reel.go)
 	tour                      *tourWalk    // the walk round the format 2 scene maps (tour.go, cmd/_town2)
 	world                     *worldWalk   // the walk over the world map (worldmap.go, cmd/_cnmap)
 	explore                   *exploreWalk // the story's walk between battles (explore.go)
@@ -746,6 +747,10 @@ func (g *Game) Update() error {
 		g.updateFeedback()
 		return nil
 	}
+	if g.sceneEdit != nil {
+		g.updateMusic(1.0 / 60)
+		return g.updateSceneEdit()
+	}
 	if g.editor == nil && g.gallery == nil && g.player.Duel == nil {
 		g.fbRecord(fbDevices())
 	}
@@ -1037,6 +1042,10 @@ func (g *Game) LayoutF(w, h float64) (float64, float64) {
 
 // Draw draws the frame; a fixed-layout screen goes to its own canvas, centred in the window.
 func (g *Game) Draw(dst *ebiten.Image) {
+	if g.sceneEdit != nil {
+		g.drawSceneEditFrame(dst)
+		return
+	}
 	if !g.fixedLayout() {
 		g.drawFrame(dst)
 		return
@@ -1072,6 +1081,10 @@ func (g *Game) drawScreen(dst *ebiten.Image) {
 	}
 	dst.Fill(color.NRGBA{R: 16, G: 13, B: 12, A: 255})
 	g.buttons, g.blocks, g.wheelAreas = nil, nil, nil
+	if g.sceneEdit != nil {
+		g.drawSceneEditInner(dst)
+		return
+	}
 	if g.player.Duel != nil {
 		g.drawDuel(dst)
 		g.showWindows(dst) // a window open when the duel began closes over it
@@ -1177,7 +1190,8 @@ func (g *Game) titleMenu(dst *ebiten.Image) {
 		{"지난 이야기", func() { g.openOverlay("chronicle") }}}
 	if g.Debug {
 		items = append(items, menuItem{"일기토", func() { _ = g.OpenDuel("", "", true) }},
-			menuItem{"맵에디터", func() { g.editor = &mapEditor{selected: -1, level: 1, facing: "NW", zoom: 1} }})
+			menuItem{"맵에디터", func() { g.editor = &mapEditor{selected: -1, level: 1, facing: "NW", zoom: 1} }},
+			menuItem{"장면 편집", g.openSceneEditFromTitle})
 	}
 	items = append(items, menuItem{"설정", func() { g.openOverlay("settings") }}, menuItem{"종료", func() { g.request(session.Request{Op: "quit"}) }})
 	const left, right, rowH = Width - 400, Width - 96, 52
@@ -1211,6 +1225,7 @@ func (g *Game) play(dst *ebiten.Image) {
 		}
 		g.drawIntro(dst)
 		g.storyPanels(dst, o)
+		g.sceneEditButton(dst, o)
 	default:
 		g.battle(dst, o)
 		if o.Phase == "result" && !g.busy() {

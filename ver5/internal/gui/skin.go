@@ -158,6 +158,10 @@ func (g *Game) addButton(r image.Rectangle, label string, click func()) {
 // shape just shows more of the field and spreads the UI to its edges. Map editing and duel
 // playback keep their fixed Width×Height layout, centred, at UI size 100%.
 func (g *Game) fit(w, h float64) {
+	if g.sceneEdit != nil {
+		g.fitSceneEdit(w, h)
+		return
+	}
 	base := min(w/Width, h/Height)
 	fixedAt = image.Point{}
 	if g.fixedLayout() {
