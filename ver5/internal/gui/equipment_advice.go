@@ -16,7 +16,7 @@ type equipmentAdviceCache struct {
 }
 
 func (g *Game) equipmentAdvice(o core.Observation, actor string) map[string]map[string]string {
-	if g.S.Settings.NoGuide || g.S.Engine == nil {
+	if g.S.Settings.NoGearGuide || g.S.Engine == nil {
 		return nil
 	}
 	cache := &g.gearAdvice
@@ -46,7 +46,7 @@ type shopAdviceCache struct {
 
 // shopAdvice lists who would gain from buying one of an item, cached like equipmentAdvice.
 func (g *Game) shopAdvice(o core.Observation, item string) []core.EquipmentUpgrade {
-	if g.S.Settings.NoGuide || g.S.Engine == nil {
+	if g.S.Settings.NoGearGuide || g.S.Engine == nil {
 		return nil
 	}
 	c := &g.shopGain
@@ -77,7 +77,7 @@ func (g *Game) equipmentReason(up core.EquipmentUpgrade) string {
 func recommendationRim(dst *ebiten.Image, r image.Rectangle) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 	const edge = 2
-	c := guideGreen[1]
+	c := guideYellow[1]
 	c.A = 210
 	rect(dst, x, y, w, edge, c)
 	rect(dst, x, y+h-edge, w, edge, c)

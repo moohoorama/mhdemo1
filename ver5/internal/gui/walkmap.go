@@ -298,13 +298,16 @@ func (g *Game) smallDiamond(dst *ebiten.Image, t smallTile, fill, rim color.NRGB
 }
 
 // plate is a name plate's hue: grey, or marking where the walk's main story (green) or a side story (yellow) goes
-// on; red marks a shop with new stock.
+// on; a shop's says what it holds for the party: gear worth buying yellow, a seal someone can take sky, new stock
+// red, new stock and a seal purple.
 type plate int
 
 const ( // in the order they are drawn, the later on top
 	plateDim plate = iota
 	plateSide
+	plateSeal
 	plateHot
+	plateNewSeal
 	plateMain
 )
 
@@ -327,14 +330,26 @@ var plateColors = map[plate][2][3]color.NRGBA{
 		{{R: 84, G: 66, B: 16, A: 255}, {R: 160, G: 136, B: 60, A: 255}, {R: 222, G: 196, B: 110, A: 255}},
 		{{R: 160, G: 130, B: 36, A: 255}, {R: 240, G: 222, B: 150, A: 255}, {R: 255, G: 255, B: 255, A: 255}},
 	},
+	plateSeal: {
+		{{R: 26, G: 70, B: 98, A: 255}, {R: 84, G: 156, B: 204, A: 255}, {R: 166, G: 214, B: 240, A: 255}},
+		{{R: 46, G: 128, B: 176, A: 255}, {R: 166, G: 224, B: 252, A: 255}, {R: 255, G: 255, B: 255, A: 255}},
+	},
+	plateNewSeal: {
+		{{R: 76, G: 34, B: 96, A: 255}, {R: 158, G: 94, B: 196, A: 255}, {R: 218, G: 178, B: 240, A: 255}},
+		{{R: 138, G: 62, B: 170, A: 255}, {R: 228, G: 188, B: 250, A: 255}, {R: 255, G: 255, B: 255, A: 255}},
+	},
 }
 
-// namePlate is a small plate with a name, centred on UI point (x, y)'s bottom edge; hover when the cursor is on it.
+// namePlate is a small plate with a name, centred on UI point (x, y)'s bottom edge; hover when the cursor is on it,
+// breathe for a story plate the player has not pressed yet (rimmed in the story guide's green).
 // It returns the area the plate covers.
-func (g *Game) namePlate(dst *ebiten.Image, name string, x, y float64, style plate, hover bool) image.Rectangle {
+func (g *Game) namePlate(dst *ebiten.Image, name string, x, y float64, style plate, hover, breathe bool) image.Rectangle {
 	f := g.serif(15, 800)
 	tw := measure(name, f)
 	px, py := x-tw/2-10, y-26
+	if breathe { // under the plate: its glow stays off the letters
+		g.breathingRim(dst, image.Rect(int(px), int(py), int(math.Ceil(px+tw+20)), int(py+24)), "story", guideGreen[0], guideGreen[1])
+	}
 	c := plateColors[style][0]
 	if hover {
 		c = plateColors[style][1]

@@ -3,7 +3,6 @@ package gui
 import (
 	"image"
 	"image/color"
-	"math"
 	"slices"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -82,37 +81,30 @@ func (g *Game) gearStep() (piece, owner, slot string, ok bool) {
 		case t.piece != "" && (c.Equipment[t.slot] == t.piece || o.Warehouse[t.piece] < 1):
 		case t.piece == "" && (c.Equipment[t.slot] != "" || len(g.pickable(o, c, t.slot)) == 0):
 		default:
-			return t.piece, t.owner, t.slot, !g.S.Settings.NoGuide
+			return t.piece, t.owner, t.slot, !g.S.Settings.NoGearGuide
 		}
 	}
 	g.gear = gearGuide{}
 	return "", "", "", false
 }
 
-// guideGreen is the guide's rim, the colours of the walk's green plates (plateMain) at rest and lit.
-var guideGreen = [2]color.NRGBA{{R: 100, G: 150, B: 100, A: 255}, {R: 190, G: 236, B: 190, A: 255}}
+// The guides' colours at rest and lit, one hue each and saturated so that none reads as the white of a selection:
+// the story's way green (the walk's plateMain), gear worth wearing or buying yellow (plateSide), seals someone can
+// take sky (plateSeal). Shops with new stock are red (plateHot) and have plates only.
+var (
+	guideGreen  = [2]color.NRGBA{{R: 70, G: 150, B: 70, A: 255}, {R: 120, G: 226, B: 110, A: 255}}
+	guideYellow = [2]color.NRGBA{{R: 176, G: 142, B: 40, A: 255}, {R: 250, G: 218, B: 90, A: 255}}
+	guideSky    = [2]color.NRGBA{{R: 56, G: 138, B: 188, A: 255}, {R: 120, G: 212, B: 250, A: 255}}
+)
 
-// guideOrange is the promotion guide's rim (promote_guide.go) at rest and lit, and its glow.
-var guideOrange = [3]color.NRGBA{{R: 214, G: 92, B: 20, A: 255}, {R: 255, G: 150, B: 50, A: 255}, {R: 255, G: 120, B: 30}}
-
-// guideRim draws the guide's green rim around r, breathing between the plate's rim and its lit rim.
+// guideRim draws the gear guide's yellow rim around r.
 func (g *Game) guideRim(dst *ebiten.Image, r image.Rectangle) {
-	g.breathingRim(dst, r, guideGreen[0], guideGreen[1], color.NRGBA{R: 120, G: 220, B: 120})
+	g.breathingRim(dst, r, "gear", guideYellow[0], guideYellow[1])
 }
 
-// promoteRim draws the promotion guide's orange rim around r.
+// promoteRim draws the promotion guide's sky rim around r.
 func (g *Game) promoteRim(dst *ebiten.Image, r image.Rectangle) {
-	g.breathingRim(dst, r, guideOrange[0], guideOrange[1], guideOrange[2])
-}
-
-func (g *Game) breathingRim(dst *ebiten.Image, r image.Rectangle, a, b, glow color.NRGBA) {
-	k := .5 + .5*math.Sin(g.uiSeconds*2*math.Pi/1.4)
-	mix := func(p, q uint8) uint8 { return uint8(float64(p) + (float64(q)-float64(p))*k) }
-	c := color.NRGBA{R: mix(a.R, b.R), G: mix(a.G, b.G), B: mix(a.B, b.B), A: 255}
-	r = r.Inset(-3)
-	strokeRect(dst, float32(r.Min.X)+1, float32(r.Min.Y)+1, float32(r.Dx()-2), float32(r.Dy()-2), 2.5, c)
-	glow.A = uint8(40 + 60*k)
-	strokeRect(dst, float32(r.Min.X)-1.5, float32(r.Min.Y)-1.5, float32(r.Dx()+3), float32(r.Dy()+3), 2, glow)
+	g.breathingRim(dst, r, "promote", guideSky[0], guideSky[1])
 }
 
 // tabRect is the rect of tab i of a tabRow drawn from x, y.

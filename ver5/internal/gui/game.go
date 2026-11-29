@@ -71,6 +71,10 @@ type Game struct {
 	textSeconds               float64   // the clock lines come out on: uiSeconds run at the replay speed
 	cursorHidden              bool
 	uiSeconds                 float64
+	drawn                     int                      // frames drawn, for what must be asked for again every frame (guideShow)
+	guideShows                map[string]*guideIntro   // guides' first showings in progress, by kind (rims.go)
+	storyPress                storyPress               // the story plates pressed on the walk (explore.go)
+	shopMarks                 shopMarks                // what each shop holds for the party (explore.go)
 	moneyShown                int                      // the money as the screen counts it toward the real sum
 	moneyReady                bool                     // moneyShown has been set from a game
 	textCache                 map[string]*ebiten.Image // rendered text by key (ui_anim.go)
@@ -1070,6 +1074,7 @@ func (g *Game) Draw(dst *ebiten.Image) {
 }
 
 func (g *Game) drawScreen(dst *ebiten.Image) {
+	g.drawn++
 	if g.gallery != nil {
 		dst.Fill(color.NRGBA{R: 16, G: 13, B: 12, A: 255})
 		g.buttons, g.blocks, g.wheelAreas = nil, nil, nil
@@ -1122,6 +1127,7 @@ func (g *Game) drawScreen(dst *ebiten.Image) {
 		g.drawModal(dst)
 	}
 	g.showWindows(dst)
+	g.drawGuideIntro(dst)
 	g.drawEdgeArrow(dst)
 	if g.show != nil {
 		g.show.overlay(dst)

@@ -91,7 +91,8 @@
     "scroll_d_shade_track",
     "scroll_d_shade_thumb",
     "scroll_e_shade_track",
-    "scroll_e_shade_thumb"
+    "scroll_e_shade_thumb",
+    "select_rim"
   ],
   "outline": "#000000",
   "sprites": {
@@ -2646,6 +2647,23 @@
             "D": "#a8823c",
             "X": "#7a5a2a"
           }
+        }
+      }
+    },
+    "select_rim": {
+      "cell": [
+        33,
+        33
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "timing": "the breathing rim of a selection (white) or a guide (tinted green or orange) at one art px per UI px; the game slices it 9 ways (corners 16 UI px) and draws it 3 UI px outside what it marks",
+      "layers": {
+        "rim": {
+          "gen": "select_rim"
         }
       }
     }

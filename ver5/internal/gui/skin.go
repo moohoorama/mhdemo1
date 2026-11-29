@@ -424,13 +424,19 @@ func (g *Game) ruyiPanel(dst *ebiten.Image, x, y, w, h float64, c color.NRGBA, k
 // corners keep their size while the edges and the middle stretch, nearest sampled like the
 // solid rectangles of the rest of the UI.
 func nineSlice(dst, im *ebiten.Image, corner int, r image.Rectangle) {
+	nineSliceTinted(dst, im, corner, corner, r, ebiten.ColorScale{})
+}
+
+// nineSliceTinted is nineSlice with every piece's colour scaled by cs, the picture's corner UI px corners drawn out
+// UI px square (smaller for a box too small to hold them whole).
+func nineSliceTinted(dst, im *ebiten.Image, corner, out int, r image.Rectangle, cs ebiten.ColorScale) {
 	b, c := im.Bounds(), corner
 	src := [4][2]int{{b.Min.X, b.Min.Y}, {b.Min.X + c, b.Min.Y + c}, {b.Max.X - c, b.Max.Y - c}, {b.Max.X, b.Max.Y}}
-	to := [4][2]int{{r.Min.X, r.Min.Y}, {r.Min.X + corner, r.Min.Y + corner}, {r.Max.X - corner, r.Max.Y - corner}, {r.Max.X, r.Max.Y}}
+	to := [4][2]int{{r.Min.X, r.Min.Y}, {r.Min.X + out, r.Min.Y + out}, {r.Max.X - out, r.Max.Y - out}, {r.Max.X, r.Max.Y}}
 	for i := range 3 {
 		for j := range 3 {
 			part := im.SubImage(image.Rect(src[i][0], src[j][1], src[i+1][0], src[j+1][1])).(*ebiten.Image)
-			op := &ebiten.DrawImageOptions{}
+			op := &ebiten.DrawImageOptions{ColorScale: cs}
 			op.GeoM.Scale(float64(to[i+1][0]-to[i][0])/float64(src[i+1][0]-src[i][0]), float64(to[j+1][1]-to[j][1])/float64(src[j+1][1]-src[j][1]))
 			op.GeoM.Translate(float64(to[i][0]), float64(to[j][1]))
 			drawScaled(dst, part, op)

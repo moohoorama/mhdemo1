@@ -192,9 +192,9 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 }
 
 // shopGainStrip shows, for equipment on the buy tab, the officers whose stats would rise by wearing it, each
-// ringed in the recommendation green with the reason.
+// ringed in the recommendation yellow with the reason.
 func (g *Game) shopGainStrip(dst *ebiten.Image, o core.Observation, item string, r image.Rectangle) {
-	if _, ok := g.S.Data.Equipment[item]; !ok || g.S.Settings.NoGuide {
+	if _, ok := g.S.Data.Equipment[item]; !ok || g.S.Settings.NoGearGuide {
 		return
 	}
 	ups := g.shopAdvice(o, item)
@@ -213,7 +213,7 @@ func (g *Game) shopGainStrip(dst *ebiten.Image, o core.Observation, item string,
 		g.portrait(dst, up.Actor, "", float64(x), float64(y), face)
 		recommendationRim(dst, image.Rect(x-3, y-3, x+face+3, y+face+3))
 		g.label(dst, g.name(up.Actor), float64(x+face+8), float64(y+4), 14, ink)
-		g.label(dst, g.equipmentReason(up), float64(x+face+8), float64(y+24), 13, guideGreen[1])
+		g.label(dst, g.equipmentReason(up), float64(x+face+8), float64(y+24), 13, guideYellow[1])
 		x += step
 	}
 }

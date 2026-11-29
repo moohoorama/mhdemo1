@@ -83,6 +83,7 @@ type State struct {
 	Merit                             *Merit            `json:",omitempty"` // what the battle fought last has brought, from its start
 	Checkpoint                        *State            `json:",omitempty"`
 	Ending                            string            `json:",omitempty"` // the end node the story stopped at, when it has a Text (the hero fell)
+	Guided                            map[string]bool   `json:",omitempty"` // the screen's guides (gear, promote, story) whose first showing the player has seen
 }
 
 // Merit is what a battle has brought, for its result window: each officer's experience, the level each started

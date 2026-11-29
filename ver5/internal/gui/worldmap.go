@@ -305,7 +305,7 @@ func (g *Game) drawWorld(dst *ebiten.Image) {
 			if p.Note != "" {
 				style = plateMain
 			}
-			g.namePlate(dst, p.Name, sx, sy, style, p == hover || p == w.at)
+			g.namePlate(dst, p.Name, sx, sy, style, p == hover || p == w.at, false)
 		}
 	}
 	g.label(dst, w.file.Name, 24, 18, 20, gold)

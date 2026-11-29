@@ -290,7 +290,7 @@ func (g *Game) drawDeployment(dst *ebiten.Image, o core.Observation) {
 		if of == nil {
 			return
 		}
-		rowBack(dst, rr, id == g.deploymentSelected)
+		g.pickedBack(dst, rr, id == g.deploymentSelected)
 		g.portrait(dst, id, of.Class, float64(rr.Min.X+10), float64(rr.Min.Y+7), 34)
 		name := g.name(id)
 		g.label(dst, name, float64(rr.Min.X+54), float64(rr.Min.Y+13), 16, ink)

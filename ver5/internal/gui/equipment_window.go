@@ -99,7 +99,7 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 	const slotW = 230
 	for i, sl := range equipSlots {
 		rr := image.Rect(x+6, y+58+i*72, x+slotW, y+58+(i+1)*72)
-		rowBack(dst, rr, sl == slot)
+		g.pickedBack(dst, rr, sl == slot)
 		if len(advice[sl]) > 0 {
 			recommendationRim(dst, rr.Inset(4))
 		}
@@ -129,7 +129,7 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 	}
 	g.listRows(dst, &g.equip.list, image.Rect(listX, y+58, listX+listW, y+h-6), len(rows), listRowH, func(i int, rr image.Rectangle) {
 		r := rows[i]
-		rowBack(dst, rr, picked(&r))
+		g.pickedBack(dst, rr, picked(&r))
 		px, py := float64(rr.Min.X+12), float64(rr.Min.Y)
 		if r.id == pickNothing {
 			g.itemIcon(dst, slotIcons[slot], px+3, py+12, 1, true)
@@ -151,7 +151,7 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 		if reason := advice[slot][r.id]; reason != "" {
 			recommendationRim(dst, rr.Inset(3))
 			reason = ellipsis(g, reason, 12, subWidth)
-			g.label(dst, reason, sx, py+31, 12, guideGreen[1])
+			g.label(dst, reason, sx, py+31, 12, guideYellow[1])
 			used := int(g.width(reason, 12)) + 10
 			sx, subWidth = sx+float64(used), subWidth-used
 		}

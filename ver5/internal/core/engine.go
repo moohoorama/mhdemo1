@@ -306,7 +306,7 @@ func (e *Engine) Retry() error {
 	if err != nil {
 		return err
 	}
-	t.state.Revision = rev
+	t.state.Revision, t.state.Guided = rev, e.state.Guided
 	e.replace(t)
 	return nil
 }

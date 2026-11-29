@@ -225,15 +225,18 @@ func rowBack(dst *ebiten.Image, rr image.Rectangle, picked bool) {
 	rect(dst, float32(rr.Min.X), float32(rr.Max.Y-1), float32(rr.Dx()), 1, cardRim)
 }
 
-// depBand paints the ground of a row that serves or will serve as a deputy: blue, with a blue band on the left, or
-// a gold one when the row is picked.
-func depBand(dst *ebiten.Image, rr image.Rectangle, picked bool) {
-	rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()), float32(rr.Dy()-1), pillDep)
-	band := depRim
+// pickedBack paints a list row's ground and, when the player picked it, the selection rim inside it.
+func (g *Game) pickedBack(dst *ebiten.Image, rr image.Rectangle, picked bool) {
+	rowBack(dst, rr, false)
 	if picked {
-		band = gold
+		g.selectRim(dst, rr.Inset(rimOut))
 	}
-	rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()-1), band)
+}
+
+// depBand paints the ground of a row that serves or will serve as a deputy: blue, with a blue band on the left.
+func depBand(dst *ebiten.Image, rr image.Rectangle) {
+	rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()), float32(rr.Dy()-1), pillDep)
+	rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()-1), depRim)
 }
 
 // depPlate is a small blue plate 20 high with s at 12 from x, y, the mark of a deputy; it gives its width.
@@ -253,11 +256,14 @@ func (g *Game) officerRow(dst *ebiten.Image, o core.Observation, rr image.Rectan
 	return g.officerLines(dst, o, rr, c, false, note, noteC)
 }
 
-// officerGround paints an officer row's ground: lit with a gold band when picked, blue when the officer is a deputy.
+// officerGround paints an officer row's ground: blue when the officer is a deputy, rimmed when picked.
 func (g *Game) officerGround(dst *ebiten.Image, o core.Observation, rr image.Rectangle, id string, picked bool) {
-	rowBack(dst, rr, picked)
+	rowBack(dst, rr, false)
 	if g.servedBy(o, id) != "" {
-		depBand(dst, rr, picked)
+		depBand(dst, rr)
+	}
+	if picked {
+		g.selectRim(dst, rr.Inset(rimOut))
 	}
 }
 

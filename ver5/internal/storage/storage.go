@@ -56,20 +56,25 @@ type Settings struct {
 	Replay      string `json:"replay"` // how an AI army's turn plays: "together", "spells" (a stratagem plays alone) or "one" action at a time
 	Color       bool   `json:"color"`
 	Detail      bool   `json:"detail"`
-	TextDelayMS int    `json:"text_delay_ms"`           // the CLI's pause after each letter
-	InstantText bool   `json:"instant_text,omitempty"`  // the GUI shows lines whole instead of letter by letter
-	AutoText    bool   `json:"auto_text,omitempty"`     // the GUI turns to the next line on its own a while after one is out
-	UIScale     int    `json:"ui_scale,omitempty"`      // percent; 0 is the platform default
-	DamagePct   int    `json:"damage_pct,omitempty"`    // damage dealt in percent; 0 is DefaultScalePct
-	XPPct       int    `json:"xp_pct,omitempty"`        // experience gained in percent; 0 is DefaultScalePct
-	CamZoneW    int    `json:"cam_zone_w,omitempty"`    // debug: width of the story scene camera's still zone in percent of the screen; 0 is DefaultCamZonePct
-	CamZoneH    int    `json:"cam_zone_h,omitempty"`    // the same for its height
-	NoGuide     bool   `json:"no_guide,omitempty"`      // the walk does not mark where the story goes on
-	NoGoalGuide bool   `json:"no_goal_guide,omitempty"` // the battle does not outline what it is won and lost by
-	Sound       string `json:"sound,omitempty"`         // the GUI's sound: "" all, "sfx" effects only, "music" music only, "off"
-	Speed       int    `json:"speed,omitempty"`         // the GUI's replay speed (×1, 2, 4, 8); 0 is ×1
-	ExploreZoom int    `json:"explore_zoom,omitempty"`  // the zoom the player last chose on the walk and in story scenes; 0 is the area's own
-	BattleZoom  int    `json:"battle_zoom,omitempty"`   // the zoom the player last chose on a battle map; 0 is the default
+	TextDelayMS int    `json:"text_delay_ms"`          // the CLI's pause after each letter
+	InstantText bool   `json:"instant_text,omitempty"` // the GUI shows lines whole instead of letter by letter
+	AutoText    bool   `json:"auto_text,omitempty"`    // the GUI turns to the next line on its own a while after one is out
+	UIScale     int    `json:"ui_scale,omitempty"`     // percent; 0 is the platform default
+	DamagePct   int    `json:"damage_pct,omitempty"`   // damage dealt in percent; 0 is DefaultScalePct
+	XPPct       int    `json:"xp_pct,omitempty"`       // experience gained in percent; 0 is DefaultScalePct
+	CamZoneW    int    `json:"cam_zone_w,omitempty"`   // debug: width of the story scene camera's still zone in percent of the screen; 0 is DefaultCamZonePct
+	CamZoneH    int    `json:"cam_zone_h,omitempty"`   // the same for its height
+	// The guides, each turned off on its own: the story's way (green and side stories' yellow plates), gear
+	// worth wearing or buying (yellow), shops with new stock (red), seals someone can take (sky).
+	NoStoryGuide bool   `json:"no_story_guide,omitempty"`
+	NoGearGuide  bool   `json:"no_gear_guide,omitempty"`
+	NoNewGuide   bool   `json:"no_new_guide,omitempty"`
+	NoSealGuide  bool   `json:"no_seal_guide,omitempty"`
+	NoGoalGuide  bool   `json:"no_goal_guide,omitempty"` // the battle does not outline what it is won and lost by
+	Sound        string `json:"sound,omitempty"`         // the GUI's sound: "" all, "sfx" effects only, "music" music only, "off"
+	Speed        int    `json:"speed,omitempty"`         // the GUI's replay speed (×1, 2, 4, 8); 0 is ×1
+	ExploreZoom  int    `json:"explore_zoom,omitempty"`  // the zoom the player last chose on the walk and in story scenes; 0 is the area's own
+	BattleZoom   int    `json:"battle_zoom,omitempty"`   // the zoom the player last chose on a battle map; 0 is the default
 	// The battle's three panels (upper left, upper right, lower right) folded while the player commands, and open while
 	// others act or an event plays: both read as "the default" when unset, which is open to command and folded to watch.
 	HudFolded [3]bool `json:"hud_folded,omitempty"`

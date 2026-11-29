@@ -294,6 +294,20 @@ func (e *Engine) undying(v *Unit) bool {
 	return false
 }
 
+// Guided reports whether the screen has shown guide kind's first showing in this game.
+func (e *Engine) Guided(kind string) bool { return e.state.Guided[kind] }
+
+// MarkGuided notes that guide kind's first showing has been seen; like the settings above it changes the state
+// without a command, and a retry keeps it. The map is replaced, not changed: committed states share it.
+func (e *Engine) MarkGuided(kind string) {
+	m := maps.Clone(e.state.Guided)
+	if m == nil {
+		m = map[string]bool{}
+	}
+	m[kind] = true
+	e.state.Guided = m
+}
+
 // SetXPPct scales the experience every battle action earns to pct percent.
 func (e *Engine) SetXPPct(pct int) { e.state.XPPct = pct }
 

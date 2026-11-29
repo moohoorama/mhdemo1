@@ -59,9 +59,9 @@ func TestGearGuide(t *testing.T) {
 		assert.Empty(t, g.gear.targets)
 	})
 
-	t.Run("길 안내 off hides it", func(t *testing.T) {
+	t.Run("장비 추천 off hides it", func(t *testing.T) {
 		g := smithyGame(t)
-		g.S.Settings.NoGuide = true
+		g.S.Settings.NoGearGuide = true
 		_, _, _, ok := g.gearStep()
 		assert.False(t, ok)
 		assert.NotEmpty(t, g.gear.targets, "it comes back with the setting")

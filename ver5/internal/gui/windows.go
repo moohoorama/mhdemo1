@@ -309,10 +309,7 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 				{"상세", s.Detail, set(func(v *storage.Settings) { v.Detail = true })},
 				{"주요 사건만", !s.Detail, set(func(v *storage.Settings) { v.Detail = false })},
 			}},
-			{"길 안내", []choice{
-				{"켜기", !s.NoGuide, set(func(v *storage.Settings) { v.NoGuide = false })},
-				{"끄기", s.NoGuide, set(func(v *storage.Settings) { v.NoGuide = true })},
-			}},
+			{"길 안내", nil},
 			{"대사 속도", []choice{
 				{"한 글자씩", !s.InstantText, set(func(v *storage.Settings) { v.InstantText = false })},
 				{"즉시", s.InstantText, set(func(v *storage.Settings) { v.InstantText = true })},
@@ -334,6 +331,10 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 				}})
 		}
 		for i, it := range rows {
+			if it.opts == nil {
+				g.guideRow(dst, left, y+64+i*64, x+w-32-left, it.title, set)
+				continue
+			}
 			g.choiceRow(dst, left, y+64+i*64, x+w-32-left, it.title, it.opts)
 		}
 		spaceHint := ""
@@ -565,6 +566,45 @@ func (g *Game) choiceRow(dst *ebiten.Image, x, y, w int, title string, opts []ch
 	for i, o := range opts {
 		bx := x + i*(bw+6)
 		g.choiceBtn(dst, image.Rect(bx, y+24, bx+bw, y+56), o.label, o.on, o.click)
+	}
+}
+
+// guideToggles are the guides the settings turn on and off one by one: each one's colour, name and switch.
+var guideToggles = []struct {
+	c    color.NRGBA
+	name string
+	off  func(v *storage.Settings) *bool
+}{
+	{guideGreen[1], "이야기", func(v *storage.Settings) *bool { return &v.NoStoryGuide }},
+	{guideYellow[1], "장비 추천", func(v *storage.Settings) *bool { return &v.NoGearGuide }},
+	{plateColors[plateHot][1][1], "신규 장비", func(v *storage.Settings) *bool { return &v.NoNewGuide }},
+	{guideSky[1], "인수", func(v *storage.Settings) *bool { return &v.NoSealGuide }},
+}
+
+// guideRow is the settings row of the guides: a button for each, its colour as a small rimmed plate on the left and
+// its name on the right, greyed when it is off; a press turns it on or off.
+func (g *Game) guideRow(dst *ebiten.Image, x, y, w int, title string, set func(func(v *storage.Settings)) func()) {
+	g.label(dst, title, float64(x), float64(y), 14, muted)
+	bw := (w - (len(guideToggles)-1)*6) / len(guideToggles)
+	for i, t := range guideToggles {
+		v := g.S.Settings
+		on := !*t.off(&v)
+		r := image.Rect(x+i*(bw+6), y+24, x+i*(bw+6)+bw, y+56)
+		g.addButton(r, t.name, set(func(v *storage.Settings) { *t.off(v) = on }))
+		body, rim := lacquer2, goldDim
+		if hovered(r) {
+			body, rim = hoverC, gold
+		}
+		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), body)
+		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx())-1, float32(r.Dy())-1, 1, rim)
+		c, fg := t.c, ink
+		if !on {
+			c, fg = color.NRGBA{R: 96, G: 92, B: 86, A: 255}, dimInk
+		}
+		sw := image.Rect(r.Min.X+12, r.Min.Y+9, r.Min.X+34, r.Min.Y+23)
+		rect(dst, float32(sw.Min.X), float32(sw.Min.Y), float32(sw.Dx()), float32(sw.Dy()), color.NRGBA{R: c.R / 3, G: c.G / 3, B: c.B / 3, A: 255})
+		strokeRect(dst, float32(sw.Min.X)+.5, float32(sw.Min.Y)+.5, float32(sw.Dx())-1, float32(sw.Dy())-1, 1.5, c)
+		g.label(dst, t.name, float64(sw.Max.X+10), float64(r.Min.Y)+(32-15*1.45)/2, 15, fg)
 	}
 }
 

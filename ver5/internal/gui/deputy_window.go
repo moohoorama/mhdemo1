@@ -242,7 +242,7 @@ func (g *Game) deputyTable(dst *ebiten.Image, l *tableList, of *core.Character, 
 		pick:     func(r *deputyRow) { g.deputyPick, g.deputyInfo, g.party.depAll = r.id, equipChip{}, false },
 		back: func(dst *ebiten.Image, r *deputyRow, rr image.Rectangle) {
 			if r.current {
-				depBand(dst, rr, false)
+				depBand(dst, rr)
 			}
 		},
 	}, rows, r)

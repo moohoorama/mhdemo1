@@ -106,11 +106,11 @@ func TestEquipmentAdviceTracksSharedStock(t *testing.T) {
 	g.S.Engine, err = core.Restore(d, st)
 	require.NoError(t, err)
 	assert.NotEmpty(t, reason("liubei"))
-	g.S.Settings.NoGuide = true
+	g.S.Settings.NoGearGuide = true
 	assert.Empty(t, reason("liubei"))
 }
 
-func TestShopAdviceNamesWhoGainsAndHonoursNoGuide(t *testing.T) {
+func TestShopAdviceNamesWhoGainsAndHonoursNoGearGuide(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 	start := core.New(d, 1)
@@ -141,7 +141,7 @@ func TestShopAdviceNamesWhoGainsAndHonoursNoGuide(t *testing.T) {
 		assert.Equal(t, item, g.shopGain.item)
 	})
 	t.Run("the no-guide setting hides it", func(t *testing.T) {
-		g.S.Settings.NoGuide = true
+		g.S.Settings.NoGearGuide = true
 		assert.Empty(t, g.shopAdvice(o, item))
 	})
 }

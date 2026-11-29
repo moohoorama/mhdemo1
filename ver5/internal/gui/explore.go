@@ -480,6 +480,7 @@ func (g *Game) exploreClick(x, y float64) {
 	w.aim = nil
 	from := g.actorTile(w.hero)
 	key, ex := g.exploreTargetAt(x, y)
+	g.pressStory(key, ex)
 	if key != "" {
 		s.paths[key] = nil // a walker stops on the small tile it is stepping to
 		at := g.actorTile(key)
@@ -776,7 +777,8 @@ func (g *Game) drawExplore(dst *ebiten.Image, o core.Observation) {
 	})
 	w.plates = w.plates[:0]
 	for _, p := range plates {
-		w.plates = append(w.plates, explorePlate{g.namePlate(dst, p.name, p.x, p.y, p.style, p.hover), p.person, p.exit})
+		breathe := p.style == plateMain && !g.storyPressed(p.person, p.exit)
+		w.plates = append(w.plates, explorePlate{g.namePlate(dst, p.name, p.x, p.y, p.style, p.hover, breathe), p.person, p.exit})
 	}
 	g.drawBalloons(dst, speakers)
 	if w.talk != nil {
@@ -803,34 +805,44 @@ func talkable(p *content.ExplorePerson) bool {
 	return p != nil && (len(p.Talk) > 0 || len(p.Event) > 0 || p.Sortie != nil || p.Shop != "")
 }
 
-// exploreGuide is how the guide marks the exits of the hero's area (by index) and its people (by key): the main
-// story's way green, a side story's and a shop's (the shopkeeper and the door into their shop) yellow, the main one
-// winning where both lead. Nothing when the player turned the guide off.
+// exploreGuide is how the guides mark the exits of the hero's area (by index) and its people (by key): the main
+// story's way green and a side story's yellow, the main one winning where both lead; a shop's keeper and the door
+// into their shop by what the shop holds for the party (shopPlate). Each guide the player turned off marks nothing.
 func (g *Game) exploreGuide() (map[int]plate, map[string]plate) {
 	exits, people := map[int]plate{}, map[string]plate{}
-	if g.S.Settings.NoGuide {
-		return exits, people
-	}
+	set := g.S.Settings
 	mark := func(m map[int]plate, k int, side bool) {
 		if side && m[k] == plateMain {
 			return
 		}
 		m[k] = map[bool]plate{false: plateMain, true: plateSide}[side]
 	}
-	for _, goal := range g.S.Engine.Goals() {
-		if goal.First >= 0 {
-			mark(exits, goal.First, goal.Side)
-		} else if !goal.Side || people[goal.Person] != plateMain {
-			people[goal.Person] = map[bool]plate{false: plateMain, true: plateSide}[goal.Side]
+	if !set.NoStoryGuide {
+		for _, goal := range g.S.Engine.Goals() {
+			if goal.First >= 0 {
+				mark(exits, goal.First, goal.Side)
+			} else if !goal.Side || people[goal.Person] != plateMain {
+				people[goal.Person] = map[bool]plate{false: plateMain, true: plateSide}[goal.Side]
+			}
 		}
 	}
 	x := g.S.Engine.ExploreFile()
 	a := x.Areas[g.explore.area]
+	o := g.S.View()
 	shopPlate := func(shop string) plate {
-		if len(g.S.Data.NewStock(g.S.Engine.ExploreName(), shop)) > 0 {
+		fresh := !set.NoNewGuide && len(g.S.Data.NewStock(g.S.Engine.ExploreName(), shop)) > 0
+		seal := !set.NoSealGuide && g.shopMark(o, shop).seal
+		switch {
+		case fresh && seal:
+			return plateNewSeal
+		case fresh:
 			return plateHot
+		case seal:
+			return plateSeal
+		case !set.NoGearGuide && g.shopMark(o, shop).gear:
+			return plateSide
 		}
-		return plateSide
+		return plateDim
 	}
 	// shopIn is the plate of the shop in an area: the hottest of its shopkeepers', plateDim when it has none.
 	shopIn := func(area string) plate {
@@ -848,19 +860,51 @@ func (g *Game) exploreGuide() (map[int]plate, map[string]plate) {
 		if !g.S.Engine.ExitOpen(ex) {
 			continue
 		}
-		if shop := shopIn(ex.To); shop != plateDim {
-			mark(exits, i, true)
-			if shop == plateHot && exits[i] != plateMain {
-				exits[i] = plateHot
-			}
+		if shop := shopIn(ex.To); shop != plateDim && exits[i] != plateMain {
+			exits[i] = max(exits[i], shop)
 		}
 	}
 	for key, p := range a.People {
 		if p.Shop != "" && people[key] != plateMain {
-			people[key] = shopPlate(p.Shop)
+			people[key] = max(people[key], shopPlate(p.Shop))
 		}
 	}
 	return exits, people
+}
+
+// shopMarks is what each shop holds for the party, worked out once per state.
+type shopMarks struct {
+	engine   *core.Engine
+	revision uint64
+	byShop   map[string]shopMark
+}
+
+// shopMark is what a shop holds for the party: gear someone would gain by, a seal someone could take that the party
+// has none of.
+type shopMark struct{ gear, seal bool }
+
+func (g *Game) shopMark(o core.Observation, shop string) shopMark {
+	c := &g.shopMarks
+	if c.engine != g.S.Engine || c.revision != o.Revision {
+		*c = shopMarks{engine: g.S.Engine, revision: o.Revision, byShop: map[string]shopMark{}}
+	}
+	if m, ok := c.byShop[shop]; ok {
+		return m
+	}
+	var m shopMark
+	for _, id := range g.S.Data.Shops[shop].Items {
+		if _, ok := g.S.Data.Equipment[id]; ok && !m.gear {
+			m.gear = len(g.S.Engine.EquipmentUpgradesFor(id)) > 0
+		}
+		if g.S.Data.Items[id].Effect == content.ItemPromote && o.Inventory[id] == 0 && !m.seal {
+			m.seal = slices.ContainsFunc(g.roster(o), func(ch core.Character) bool { // all it lacks is the seal
+				_, err := g.S.Engine.PromotionsAway(id, ch.ID)
+				return err != nil && err.Error() == "MissingItem"
+			})
+		}
+	}
+	c.byShop[shop] = m
+	return m
 }
 
 // exitPlatePoint is the canvas point an exit's plate stands over: its doorway, a little above the ground, so the
@@ -901,4 +945,38 @@ func (g *Game) exitName(a *content.ExploreArea, e *content.ExploreExit) string {
 		}
 	}
 	return e.Name
+}
+
+// storyPress is the story plates the player pressed while the story's way stayed the same: their rims stop
+// breathing until the way changes.
+type storyPress struct {
+	goals   string
+	pressed map[string]bool
+}
+
+// storyKey names a person (cast key) or an exit of the hero's area for storyPress.
+func (g *Game) storyKey(person string, exit *content.ExploreExit) string {
+	if exit != nil {
+		return fmt.Sprintf("%s|exit|%s|%v", g.explore.area, exit.To, exit.At)
+	}
+	return g.explore.area + "|person|" + person
+}
+
+// storyPresses is storyPress for the story's way now, emptied when it has changed.
+func (g *Game) storyPresses() map[string]bool {
+	goals := fmt.Sprint(g.S.Engine.ExploreName(), g.S.Engine.Goals())
+	if g.storyPress.goals != goals || g.storyPress.pressed == nil {
+		g.storyPress = storyPress{goals: goals, pressed: map[string]bool{}}
+	}
+	return g.storyPress.pressed
+}
+
+func (g *Game) storyPressed(person string, exit *content.ExploreExit) bool {
+	return g.storyPresses()[g.storyKey(person, exit)]
+}
+
+func (g *Game) pressStory(person string, exit *content.ExploreExit) {
+	if person != "" || exit != nil {
+		g.storyPresses()[g.storyKey(person, exit)] = true
+	}
 }
