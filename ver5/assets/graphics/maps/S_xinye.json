@@ -63,6 +63,7 @@
   ["huainan_mansion_1_r",5,19,0,-8],
   ["huainan_cottage_2",23,8,0,-8],
   ["huainan_cottage_4",25,22,8,-4],
+  ["wine_jar",20,22,0,-8],
   ["stree_old",4,13,0,-8],
   ["stree_broad_0",25,3,0,-8],
   ["stree_old",25,13,0,-8],
@@ -84,7 +85,7 @@
   {"id":"성문 오른쪽 아래","at":[31,11],"dir":"SE"},
   {"id":"유비의 거처 문","at":[7,19],"dir":"NW","door":true},
   {"id":"도구점 문","at":[11,11],"dir":"NE","door":true},
-  {"id":"주점 문","at":[17,21],"dir":"NW","door":true},
+  {"id":"주점 문","at":[17,19],"dir":"NW","door":true},
   {"id":"관청 문","at":[7,7],"dir":"NW","door":true}
  ]
 }

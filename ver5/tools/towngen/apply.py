@@ -263,6 +263,14 @@ def scene_people(work):
     small = lambda c: (math.floor(2 * c[0] + 1), math.floor(2 * c[1] + 1))
     changed = []
     sdir = os.path.join(VER5, 'assets/scenes')
+    ledger_path = os.path.join(HERE, 'scene_people_ledger.json')   # 옮긴 장면 좌표 (원래 값 → 새 값): 다시 돌리면 먼저 되돌린다
+    ledger = json.load(open(ledger_path)) if os.path.exists(ledger_path) else {}
+    for f, entries in ledger.items():
+        path = os.path.join(sdir, f)
+        text = open(path).read()
+        text = edit_scene_text(text, [(sid, actor, key, new, old) for sid, actor, key, old, new in entries])
+        open(path, 'w').write(text)
+    ledger = {}
     for f in sorted(os.listdir(sdir)):
         if not (f.startswith('ch') and f.endswith('.json')):
             continue
@@ -314,31 +322,41 @@ def scene_people(work):
         edits = [e for e in edits if walk_ok(book['Scenes'][e[0]], e, edits, ground(book['Scenes'][e[0]]['Map']))]
         if not edits:
             continue
-        sids = list(book['Scenes'])
-        for sid, actor, key, old, new in edits:
-            a = text.index(json.dumps(sid, ensure_ascii=False) + ': {')
-            nxt = [text.find(json.dumps(x, ensure_ascii=False) + ': {', a + 1) for x in sids[sids.index(sid) + 1:]]
-            b = min([x for x in nxt if x > 0] or [len(text)])
-            seg = text[a:b]
-            pt = r'\[\s*' + re.escape(json.dumps(old[0])) + r'\s*,\s*' + re.escape(json.dumps(old[1])) + r'\s*\]'
-            new_s = json.dumps(new)
-            if key == 'Cast':
-                m = re.search(re.escape(json.dumps(actor, ensure_ascii=False)) + r': \{[^{}]*"At": ' + pt, seg)
-                if m:
-                    frag = re.sub(pt, new_s, m.group(0), count=1)
-                    seg = seg[:m.start()] + frag + seg[m.end():]
-            else:
-                def fix(m):
-                    step = m.group(0)
-                    if key == 'Via':
-                        return re.sub(r'("Via": \[)(.*?)(\]\])', lambda v: v.group(1) + re.sub(pt, new_s, v.group(2) + ']', count=1)[:-1] + v.group(3), step, count=1)
-                    return re.sub(r'"' + key + r'": ' + pt, f'"{key}": {new_s}', step, count=1)
-                seg = re.sub(r'\{"Actor": ' + re.escape(json.dumps(actor, ensure_ascii=False)) + r'[^{}]*\}', fix, seg)
-            text = text[:a] + seg + text[b:]
+        text = edit_scene_text(text, edits)
+        ledger[f] = [list(e) for e in edits]
         json.loads(text)
         open(path, 'w').write(text)
         changed.append(f'scenes/{f} ({len(edits)})')
+    json.dump(ledger, open(ledger_path, 'w'), ensure_ascii=False, indent=1)
     return changed
+
+
+def edit_scene_text(text, edits):
+    """장면 파일 글에서 (장면, 배우, 키, 옛 값, 새 값)대로 좌표만 바꾼다 (파일 모양은 그대로)"""
+    book = json.loads(text)
+    sids = list(book['Scenes'])
+    for sid, actor, key, old, new in edits:
+        a = text.index(json.dumps(sid, ensure_ascii=False) + ': {')
+        nxt = [text.find(json.dumps(x, ensure_ascii=False) + ': {', a + 1) for x in sids[sids.index(sid) + 1:]]
+        b = min([x for x in nxt if x > 0] or [len(text)])
+        seg = text[a:b]
+        pt = r'\[\s*' + re.escape(json.dumps(old[0])) + r'\s*,\s*' + re.escape(json.dumps(old[1])) + r'\s*\]'
+        new_s = json.dumps(new)
+        if key == 'Cast':
+            m = re.search(re.escape(json.dumps(actor, ensure_ascii=False)) + r': \{[^{}]*"At": ' + pt, seg)
+            if m:
+                frag = re.sub(pt, new_s, m.group(0), count=1)
+                seg = seg[:m.start()] + frag + seg[m.end():]
+        else:
+            def fix(m):
+                step = m.group(0)
+                if key == 'Via':
+                    return re.sub(r'("Via": \[)(.*?)(\]\])', lambda v: v.group(1) + re.sub(pt, new_s, v.group(2) + ']', count=1)[:-1] + v.group(3), step, count=1)
+                return re.sub(r'"' + key + r'": ' + pt, f'"{key}": {new_s}', step, count=1)
+            seg = re.sub(r'\{"Actor": ' + re.escape(json.dumps(actor, ensure_ascii=False)) + r'[^{}]*\}', fix, seg)
+        text = text[:a] + seg + text[b:]
+    json.loads(text)
+    return text
 
 
 if __name__ == '__main__':

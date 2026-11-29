@@ -410,16 +410,19 @@ def forge_at(u0):
 
 
 def tavern():
-    """주점: 넓은 흙벽 기와집(앞 들창 셋), 오른쪽 외쪽 차양 아래 평상 둘, 술항아리 무더기, 붉은 등 둘, 술깃발"""
-    holes = [("+v", .7, 1.0, 3, 26, "door"), ("+v", 1.3, 2.1, 13, 22, "lattice"), ("+v", 2.4, 3.2, 13, 22, "lattice"),
-             ("+v", 3.5, 3.8, 3, 26, "door"), ("+u", 1.0, 1.6, 13, 21, "lattice")]
+    """주점: 넓은 흙벽 기와집, 앞면 가운데 활짝 열린 문간(쪽빛 발·글자 없는 간판, 양옆 붉은 등)과 들창 둘,
+    오른쪽 외쪽 차양 아래 평상 둘, 술항아리 무더기, 술깃발. 문간이 그림의 입구 (DOOR_AT)"""
+    holes = [("+v", 1.0, 1.6, 13, 22, "lattice"), ("+v", 2.05, 2.75, 2, 25, "dark"), ("+v", 3.2, 3.8, 13, 22, "lattice"),
+             ("+u", 1.0, 1.6, 13, 21, "lattice")]
     out = gable(U, .4, 4.2, .5, 2.2, 31, 11, folk(holes), "tiles", ov=.16, ova=.14)
-    for u0 in (1.3, 2.4):
-        out.append(Body(box(u0 - .02, u0 + .82, 2.2, 2.3, 11, 13), wood))
+    for u0 in (1.0, 3.2):
+        out.append(Body(box(u0 - .02, u0 + .62, 2.2, 2.3, 11, 13), wood))
+    out.append(Body(box(2.0, 2.8, 2.2, 2.26, 17, 25), curtain))                      # 쪽빛 발 (위쪽 반)
+    out.append(Body(box(2.1, 2.7, 2.2, 2.3, 26, 30), flat("tE", "tw")))             # 문 위 간판 (글자 없음)
     out += lean_to(4.2, 5.7, .6, 2.3, 27, 20, "tiles", t=3)
     for v in (.65, 2.25):
         out.append(post(5.62, v, 0, 20, .04))
-    for u in (1.2, 3.3):
+    for u in (1.8, 3.0):                                                            # 문간 양옆 붉은 등
         out.append(Body(box(u - .05, u + .05, 2.38, 2.48, 20, 26), flat("lR", "lr")))
         out.append(Body(box(u - .01, u + .01, 2.42, 2.44, 26, 29), flat("tk", "tk")))
     n = None
@@ -435,6 +438,12 @@ def tavern():
     out.append(post(5.8, 3.4, 0, 56, .035))
     out.append(Body(box(5.4, 5.77, 3.38, 3.42, 32, 54), flag_white(5.4, 5.77)))
     return yard_from(out, n), (6, 4)
+
+
+def curtain(f, u, v, z, s, h):
+    """주점 발: 쪽빛 천, 세로로 갈라진 틈"""
+    col = np.where(np.mod(s, 5) == 0, "nc", "nC" if lit(f) else "nc")
+    return np.where(f == "+z", "nc", col)
 
 
 def flag_white(u0, u1):
@@ -542,7 +551,7 @@ def mansion_2():
     h1 = [("+v", 1.0, 1.4, 5, 26, "redlattice"), ("+v", 1.9, 2.3, 5, 26, "redlattice"), ("+v", 2.8, 3.2, 5, 26, "redlattice")]
     out.append(Body(box(.6, 4.1, .55, 1.6, 5, 35), mansion_wall(h1)))
     out += tile_hip(U, .35, 4.35, .3, 1.85, 32, 12)
-    h2 = [("+u", 1.0, 1.5, 13, 24, "lattice"), ("+u", 2.0, 2.6, 5, 27, "redlattice"), ("+v", 4.45, 5.05, 13, 24, "lattice")]
+    h2 = [("+u", 1.0, 1.5, 13, 24, "lattice"), ("+u", 2.0, 2.6, 13, 24, "lattice"), ("+v", 4.45, 5.05, 5, 27, "redlattice")]   # 붉은 문은 앞을 보는 박공 면
     out += gable(Vv, .6, 3.2, 4.15, 5.35, 35, 12, mansion_wall(h2), "tiles", ov=.14, ova=.14)
     n = len(out)
     out += pond(.7, 2.4, 2.3, 3.3)
@@ -597,7 +606,12 @@ BUILDINGS = {
 }
 
 BASE_PAL = dict(pc.PAL)
-BASE_PAL.update({"bM": (196, 186, 112), "bm": (160, 152, 86), "bn": (112, 108, 60)})
+BASE_PAL.update({"bM": (196, 186, 112), "bm": (160, 152, 86), "bn": (112, 108, 60), "nC": (62, 76, 112), "nc": (42, 52, 80)})
+
+# 그림의 입구가 앞면(+v)에서 u 어디쯤인지 (그린 좌표). 없으면 앞면 가운데. meta "door"로 나가 towngen이 문 칸을 여기에 둔다
+DOOR_AT = {"cottage_1": 1.15, "cottage_2": 1.05, "cottage_3": 1.05, "cottage_4": 1.0, "tavern": 2.4, "shop": 2.7,
+           "mansion_2": 4.75, "mansion_3": 6.9, "mansion_4": 2.2}
+DOOR = {}
 
 REGIONS = {
     "huabei": {"name": "화북", "ground": ((184, 148, 96), (160, 126, 80)), "pal": {},
@@ -648,6 +662,7 @@ def house_only(bodies):
         planes = [(n, d - n[0] * fu0 - n[1] * fv0, f) for n, d, f in b.planes]
         paint = (lambda p: lambda f, u, v, z, s, h: p(f, u + fu0, v + fv0, z, s, h))(b.paint)
         out.append(Body(planes, paint, b.tile))
+    house_only.shift = (fu0, fv0)
     return out, (fu1 - fu0, fv1 - fv0)
 
 
@@ -681,6 +696,7 @@ def make(name):
     bodies, (nu, nv) = BUILDINGS[name]()
     if not name.startswith("field_"):
         bodies, (nu, nv) = house_only(bodies)
+        DOOR[name] = round(DOOR_AT.get(name, nu / 2 + house_only.shift[0]) - house_only.shift[0], 2)
     a, o = shade.render(bodies, (-16 * nv - 30, -140, 16 * nu + 30, 8 * (nu + nv) + 12))
     im = Image.fromarray(a)
     bb = im.getbbox()
@@ -716,6 +732,8 @@ if __name__ == "__main__":
                 im, pv, fp = fn()
                 im.save(os.path.join(d, nn + ".png"))
                 meta[nn] = {"size": im.size, "pivot": list(pv), "footprint": list(fp)}
+                if n in DOOR:
+                    meta[nn]["door"] = DOOR[n]                 # 앞면을 따라 입구 자리 (반전판은 v를 따라 같은 값)
                 mk, mp = MASK.get(nn, (None, None))
                 if mk is not None:
                     mk.save(os.path.join(d, nn + "_shadow.png"))

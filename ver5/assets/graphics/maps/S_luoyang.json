@@ -207,7 +207,7 @@
   {"id":"길 왼쪽 위","at":[1,25],"dir":"NW"},
   {"id":"저택 문","at":[5,35],"dir":"NE","door":true},
   {"id":"도구점 문","at":[25,35],"dir":"NE","door":true},
-  {"id":"술집 문","at":[25,23],"dir":"NE","door":true},
+  {"id":"술집 문","at":[23,23],"dir":"NE","door":true},
   {"id":"관청 문","at":[9,23],"dir":"NE","door":true}
  ]
 }

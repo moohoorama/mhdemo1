@@ -1,0 +1,32 @@
+<title>건물 입구 맞추기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2efe8;--fg:#24201b;--muted:#6c665b;--line:#d9d2c4;--font:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--fg:#ebe6dc;--muted:#a29b8e;--line:#3a3631;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--fg:#ebe6dc;--muted:#a29b8e;--line:#3a3631;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.6;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:24px}h1{font-size:1.6rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}
+p,li{max-width:78ch}ul{margin:0;padding-left:1.2em}figure{margin:0;display:flex;flex-direction:column;gap:6px}img{max-width:100%;border-radius:4px;image-rendering:pixelated}figcaption{font-size:.85rem;color:var(--muted)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:760px){.g{grid-template-columns:1fr}}
+.wide{overflow-x:auto}.wide img{max-width:none;width:1200px}
+</style>
+<main><div><h1>건물 입구 맞추기</h1><p>그림의 입구와 데이터의 문 칸(사람이 들어가는 자리)을 맞췄습니다.</p>
+<ul><li><b>주점</b>: 앞면 가운데에 쪽빛 발을 친 문간과 글자 없는 간판, 양옆 붉은 등을 그렸습니다(양 끝의 가는 문은 뺌). 다섯 지역·반전판 모두.</li>
+<li><b>저택 2(ㄱ자)</b>: 붉은 문을 앞쪽 날개의 정면(박공 면)으로 옮겼습니다. 허도 조조의 저택이 이 그림입니다.</li>
+<li><b>모든 건물</b>: 그림의 입구 자리를 데이터(meta <code>door</code>)로 두고, towngen이 문 칸을 그 자리 앞에 잡습니다. 초가는 문짝 앞, 저택 3은 누각 아래, 저택 4는 대청 앞, 주점은 문간 앞.</li>
+<li>맵 22곳을 다시 짜고 반영했습니다. 출구·건물 문 출구·실내 출구 방향·사람·장면 자리가 새 문을 따릅니다. 장면 좌표 옮김은 장부(scene_people_ledger.json)로 다시 돌려도 두 번 옮기지 않습니다.</li>
+<li>점검: 걷기 점검 0, 맵 겹침 0(관문 망루 2건 제외), 장면·탐험·출구·실내 문 테스트 통과.</li></ul></div>
+<div><h2>그림 전 / 후</h2><div class="g">
+<figure><img src="img/cmp_huabei_tavern.png" alt="화북 주점 전후"><figcaption>화북 주점: 왼쪽 전, 오른쪽 후</figcaption></figure>
+<figure><img src="img/cmp_huainan_tavern.png" alt="회남 주점 전후"><figcaption>회남 주점</figcaption></figure>
+<figure><img src="img/cmp_huabei_mansion_2.png" alt="저택 2 전후"><figcaption>저택 2: 붉은 문이 앞 날개 정면으로</figcaption></figure></div></div>
+<div><h2>게임 화면 (탁현, 1장)</h2><figure><img src="img/c01.jpg" alt="탁현 성문 앞 주점"><figcaption>성문 앞 주점의 문간, 간옹 "주점에 가보시오."</figcaption></figure></div>
+<div><h2>건물별 문 칸 (빨간 마름모 = 사람이 서서 들어가는 칸)</h2>
+<p>문 칸은 입구에서 앞쪽(왼쪽 아래, 반전판은 오른쪽 아래)으로 한 칸쯤 떨어진 길 위입니다.</p>
+<div class="wide"><figure><img src="img/doors_huabei.png" alt="화북"><figcaption>화북</figcaption></figure></div>
+<div class="wide"><figure><img src="img/doors_zhongyuan.png" alt="중원"><figcaption>중원</figcaption></figure></div>
+<div class="wide"><figure><img src="img/doors_huainan.png" alt="회남"><figcaption>회남</figcaption></figure></div>
+<div class="wide"><figure><img src="img/doors_jiangnan.png" alt="강남"><figcaption>강남</figcaption></figure></div>
+<div class="wide"><figure><img src="img/doors_bashu.png" alt="파촉"><figcaption>파촉</figcaption></figure></div></div>
+</main>

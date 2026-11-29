@@ -124,7 +124,7 @@
   ["water_jar",23,18,0,-8],
   ["weapon_rack",4,11,0,-8],
   ["banner",11,11,0,-8],
-  ["wine_jar",49,11,0,-8],
+  ["wine_jar",49,16,0,-8],
   ["stree_plum_1",7,24,0,-8],
   ["stree_broad_1",4,33,0,-8],
   ["stree_broad_0",4,37,0,-8],
@@ -215,7 +215,7 @@
   {"id":"저택 문","at":[7,9],"dir":"NE","door":true},
   {"id":"도구점 문","at":[35,13],"dir":"NW","door":true},
   {"id":"대장간 문","at":[19,9],"dir":"NE","door":true},
-  {"id":"주점 문","at":[47,15],"dir":"NW","door":true},
+  {"id":"주점 문","at":[47,13],"dir":"NW","door":true},
   {"id":"관청 문","at":[23,29],"dir":"NW","door":true}
  ]
 }

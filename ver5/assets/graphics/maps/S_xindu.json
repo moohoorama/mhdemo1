@@ -31,7 +31,7 @@
   ".....................ddddddddddd.....diiiiiiiiiid.......",
   ".....................ddddddddddd.....diiiiiiiiiid.......",
   ".....................ddddddddddd.....d..iiiiii..d.......",
-  "....................d.ddddddddddddd..d..iiiiii..d.......",
+  "....................ddddddddddddddd..d..iiiiii..d.......",
   "............dddddddddddddddddddddddddddddddddddddddddddd",
   "............dddddddddddddddddddddddddddddddddddddddddddd",
   "....................ddddddddddddddd..d..........d.......",
@@ -82,9 +82,8 @@
   ["weapon_rack",16,-8,0,-8],
   ["weapon_rack",19,-8,0,-8],
   ["banner",23,-8,0,-8],
-  ["wine_jar",9,13,0,-8],
   ["stree_pine_1",9,22,0,-8],
-  ["stree_broad_0",3,16,0,-8],
+  ["stree_broad_0",9,16,0,-8],
   ["stree_broad_0",38,21,0,-8],
   ["stree_bush_0",23,7,0,-8],
   ["well",20,20],
@@ -119,7 +118,7 @@
   {"id":"길 오른쪽 아래","at":[31,15],"dir":"SE"},
   {"id":"길 오른쪽 위","at":[13,1],"dir":"NE"},
   {"id":"도구점 문","at":[23,13],"dir":"NE","door":true},
-  {"id":"주점 문","at":[7,13],"dir":"NE","door":true},
+  {"id":"주점 문","at":[5,13],"dir":"NE","door":true},
   {"id":"관아 문","at":[31,13],"dir":"NE","door":true}
  ]
 }

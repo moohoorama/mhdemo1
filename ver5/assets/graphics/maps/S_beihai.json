@@ -128,7 +128,7 @@
   {"id":"길 오른쪽 위","at":[13,1],"dir":"NE"},
   {"id":"도구점 문","at":[25,7],"dir":"NW","door":true},
   {"id":"대장간 문","at":[13,21],"dir":"NW","door":true},
-  {"id":"주점 문","at":[23,15],"dir":"NE","door":true},
+  {"id":"주점 문","at":[21,15],"dir":"NE","door":true},
   {"id":"관청 문","at":[35,9],"dir":"NW","door":true}
  ]
 }

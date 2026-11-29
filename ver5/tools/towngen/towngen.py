@@ -75,13 +75,24 @@ CFG = {
 
 
 def load_meta(region):
+    global CUR_META
     meta = json.load(open(os.path.join(os.path.dirname(os.path.abspath(ROOT)), 'reg', region, 'meta.json')))
     meta.update({k[len(region) + 1:]: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(ROOT)), 'lines', region, 'lines.json'))).items()})
+    CUR_META = meta
     return meta
 
 
 def tiles_rect(u0, v0, w, h):
     return {(u, v) for u in range(u0, u0 + w) for v in range(v0, v0 + h)}
+
+
+def door_at(key, n, meta=None):
+    """앞면을 따라 입구가 있는 칸 (그림의 meta door, 없으면 가운데)"""
+    d = (meta or CUR_META).get(key, {}).get('door')
+    return min(n - 1, max(0, int(d))) if d is not None else n // 2
+
+
+CUR_META = {}
 
 
 def place_obj(name, bu, bv, fu, fv):
@@ -502,9 +513,9 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
                 door = (R + 1, g0)
                 rect = (L, R, B, F)
             elif face == 'v':
-                door = (bu + fu // 2, bv + fv)
+                door = (bu + door_at(key, fu), bv + fv)          # 그림의 입구 앞 (meta door)
             else:
-                door = (bu + fu, bv + fv // 2)
+                door = (bu + fu, bv + door_at(key, fv))
             if door_in_play and not (play[0] <= door[0] < play[1] and play[2] <= door[1] < play[3]):
                 continue
             taken.update(area)
