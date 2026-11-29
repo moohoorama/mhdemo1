@@ -4,7 +4,8 @@ and his ten riders bar it. One pass: 하후은 is thrown from the saddle, the �
 ground behind him; 조운 bends from the saddle, pulls it out and rides on. The riders turn and chase. They come up one
 at a time (right, then left), then one on each side, then three at once — one speared, two whose spears he takes on
 his shaft together and spears as theirs are knocked aside — and at last three together: a flash, the sound of a
-sword, all three fall, and he stands in the pose of the cut before riding on.
+sword, all three fall, and he rides straight on. They come hard on each other's heels (half a second or so apart), so
+he never has a breath between them.
 
   python3 tools/scene_beats/changban_break.py     # writes the scene into assets/scenes/ch26.json (checks first)
 
@@ -124,7 +125,7 @@ END_V = 140
 CLASH = (10 - ZY_V0 + 9) / (ZY_CPS + 5)  # 하후은 charges at 5 cells a second: where they meet
 step(Follow=ZY)
 step(Actor=ZY, Gait='ride')  # leaning over the horse's neck from here on
-STOP_T = 14.15  # the last three fall to one cut of the sword; 조운 rides straight on
+STOP_T = 8.1  # the last three fall to one cut of the sword; 조운 rides straight on
 RIDE_ON = STOP_T + 1.0  # the held ride ends here; a free one goes on past the screen's edge
 move(ZY, 0, (ZY_U, zy_v(RIDE_ON)), GALLOP)
 move(EN, 0, (5, 4), 5 * STEP)
@@ -151,30 +152,33 @@ RIGHT, LEFT, BEHIND = 5, 7, 6
 # the lane each rider comes up: the first to arrive nearest the road, so a rider cutting in never crosses one still
 # coming up behind it; the one that comes up behind him rides straight up the road
 APPROACH = {6: 4, 4: 3, 8: 2, 2: 1, 0: 4, 7: 8, 5: 9, 9: 10, 3: 11, 1: 6}
-CUT = 1.0  # seconds a rider takes to come in from its outer lane beside him
+CUT = .6  # seconds a rider takes to come in from its outer lane beside him
 # the riders nearest him after they pull up come first, so nobody overtakes another in its lane
+# they come hard on each other's heels, half a second or so apart, so he never has a breath between them
+PAIR = 6.65  # the two whose spears he parries together
 PLAN = [  # rider, side lane, arrives, falls
-    (6, RIGHT, 4.4, 4.4),
-    (7, LEFT, 6.0, 6.0),
-    (4, RIGHT, 8.0, 8.0),
-    (5, LEFT, 8.7, 8.7),
-    (8, RIGHT, 10.6, 10.6),
-    (9, LEFT, 11.3, 11.62),
-    (2, RIGHT, 11.3, 11.97),
-    (0, RIGHT, 14.05, STOP_T + .02),
-    (3, LEFT, 14.05, STOP_T + .02),
-    (1, BEHIND, 14.05, STOP_T + .02),
+    (6, RIGHT, 3.2, 3.2),
+    (7, LEFT, 4.0, 4.0),
+    (4, RIGHT, 5.0, 5.0),
+    (5, LEFT, 5.35, 5.35),
+    (8, RIGHT, 6.3, 6.3),
+    (9, LEFT, PAIR, PAIR + .32),
+    (2, RIGHT, PAIR, PAIR + .67),
+    (0, RIGHT, STOP_T - .1, STOP_T + .02),
+    (3, LEFT, STOP_T - .1, STOP_T + .02),
+    (1, BEHIND, STOP_T - .1, STOP_T + .02),
 ]
+QUICKS = {(5, 5.35), (9, PAIR + .32), (2, PAIR + .67)}  # no time for a full thrust after the one before
 for n, (i, lane, arrive, fall) in enumerate(PLAN):
     key = f'기병#{i}'
-    turn = CLASH + .9 + .08 * n
+    turn = CLASH + .6 + .05 * n
     step(Actor=key, Face='SW', After=turn)
     start = turn + .25
     own = RIDERS[i][0]
     gap = -1.2 if lane == BEHIND else 0
     # up its lane, then in beside him
     outer = APPROACH[i]
-    side = (outer, zy_v(arrive - CUT) - (3.2 if (i, arrive) == (2, 11.3) else 1.6))
+    side = (outer, zy_v(arrive - CUT) - (3.2 if (i, arrive) == (2, PAIR) else 1.6))
     here = tracks[key].pos(start)
     into = (outer, here[1] + 1.5)  # into its lane at once, while the riders are still strung out along the road
     start = move(key, start, into, 1.6)
@@ -184,7 +188,7 @@ for n, (i, lane, arrive, fall) in enumerate(PLAN):
     move(key, arrive, (lane, zy_v(arrive + 4) + gap), GALLOP)  # keeps pace beside him
     if fall < STOP_T:
         motion = 'thrust_r' if lane == RIGHT else 'thrust_l'
-        if (i, fall) in ((9, 11.62), (2, 11.97)):
+        if (i, fall) in QUICKS:
             strike(ZY, key, motion, fall, QUICK, React='hit')
         else:
             strike(ZY, key, motion, fall, React='hit')
@@ -192,21 +196,20 @@ for n, (i, lane, arrive, fall) in enumerate(PLAN):
     tracks[f'낙마#{i}'] = Track(tracks[key].pos(fall))
     veer = .05 if fall >= STOP_T else .12
     here = tracks[key].pos(fall + veer)
-    out = {RIGHT: -2, LEFT: 13, BEHIND: -2}[lane]  # off the road altogether, still running, slowing as it goes
+    out = {RIGHT: -2, LEFT: 13, BEHIND: -4}[lane]  # off the road altogether, still running, slowing as it goes
     move(key, fall + veer, (out, here[1] + (4 if lane == BEHIND else 6)), 2.2, Ease='out', Free=True)
 
 # between blows he looks to either side, still bent over the neck, at who is coming up there; a look still turning
 # when a thrust begins is cut by it (the thrust's first frame has the head already round)
-for row, t in (('look_l', 2.55), ('look_r', 3.55), ('look_l', 5.03), ('look_r', 7.03), ('look_l', 9.2),
-               ('look_r', 12.3), ('look_l', 13.3)):
+for row, t in (('look_l', 2.45), ('look_r', 5.65), ('look_l', 7.6)):
     step(Actor=ZY, Play=row, After=t)
 
 # three at once: the one on the right is speared, the two that strike together are parried on the shaft
 for i in (9, 2):
-    step(Actor=f'기병#{i}', Strike=ZY, React='none', Tempo=FOE_TEMPO, After=r2(11.3 - FOE_STAB))
-step(Actor=ZY, Play='parry', After=r2(11.3 - IMPACT['parry']))
+    step(Actor=f'기병#{i}', Strike=ZY, React='none', Tempo=FOE_TEMPO, After=r2(PAIR - FOE_STAB))
+step(Actor=ZY, Play='parry', After=r2(PAIR - IMPACT['parry']))
 for i in (9, 2):  # the spears knocked aside once their stab has shown
-    step(Actor=f'기병#{i}', Play='hit', After=r2(11.3 + FOE_HOLD))
+    step(Actor=f'기병#{i}', Play='hit', After=r2(PAIR + FOE_HOLD))
 
 # the last three wind up together; a flash, the sword's sound, and they are down before their spears land
 for i in (0, 3, 1):  # they stab together; the flash comes as their points go out
