@@ -45,7 +45,7 @@
     "관우": {"At": [6, 6], "Face": "NE"},
     "장비": {"At": [6, 7], "Face": "NE"},
     "간옹": {"At": [8, 7], "Face": "NE"},
-    "번궁": {"At": [14, 7], "Face": "SW"},
+    "번궁": {"At": [7, 4], "Face": "SW"},
     "전해": {"At": [6, 15], "Face": "NE", "Off": true},
     "백성#1": {"At": [3, 8], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_man"},
     "백성#2": {"At": [10, 8], "Face": "SW", "Faction": "merchant", "Sprite": "commoner_woman"},

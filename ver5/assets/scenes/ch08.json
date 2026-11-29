@@ -170,7 +170,7 @@
     "현병#1": {"At": [14, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
     "현병#2": {"At": [15, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
     "현병#3": {"At": [2, 3], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
-    "현병#4": {"At": [4, 9], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"}
+    "현병#4": {"At": [2, 4], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c08-p2": [

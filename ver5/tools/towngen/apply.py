@@ -228,6 +228,82 @@ def walk_ok(sc, edit, edits, gr):
     return True
 
 
+TOGETHER = 4   # 장면에서 처음부터 보이는 배우끼리 이 칸 안이면 함께 선 무리
+
+
+def scene_steps(sc):
+    """장면의 걸음 지시 전부 (배경 걸음, 줄마다의 묶음 순서대로)"""
+    steps = list(sc.get('Ambient') or [])
+    for node in sc.get('Nodes') or []:
+        for line in (sc.get('Beats') or {}).get(node) or []:
+            for g in line:
+                steps += g
+    return steps
+
+
+def together(sid, sc, sedits, gr):
+    """장면에서 함께 선 무리는 같이 움직인다: 무리 중 누가 옮겨지면 무리 모두를 그 사람이 옮겨진 만큼 옮기고 그 배우들의
+    걸음 좌표(Enter·Move·Via)도 같이 옮긴다. 옮긴 자리가 하나라도 막히거나 걸음이 막히면 무리의 이동을 모두 취소한다.
+    한 사람씩 옮기면 대화하던 사이가 갈라진다 (11-29: 하비 회상에서 관우·병사만 문을 따라 옮겨지고 노파가 남아 12칸,
+    신도에서 번궁만 7칸, 평원에서 마주 서서 훈련하던 현병 하나만 떨어졌다)"""
+    cast = sc.get('Cast') or {}
+    here = {k: c['At'] for k, c in cast.items()
+            if isinstance(c, dict) and isinstance(c.get('At'), list) and len(c['At']) == 2 and not c.get('Off')}
+    moved = {e[1]: e[4] for e in sedits if e[2] == 'Cast'}
+    root = {k: k for k in here}
+
+    def find(k):
+        while root[k] != k:
+            k = root[k]
+        return k
+    names = list(here)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if math.dist(here[a], here[b]) <= TOGETHER:
+                root[find(a)] = find(b)
+    groups = {}
+    for k in names:
+        groups.setdefault(find(k), []).append(k)
+    small = lambda c: (math.floor(2 * c[0] + 1), math.floor(2 * c[1] + 1))
+    out = [e for e in sedits if e[1] not in here]
+    steps = scene_steps(sc)
+    for members in groups.values():
+        mine = [e for e in sedits if e[1] in members]
+        movers = [k for k in members if k in moved]
+        if not movers or len(movers) == len(members):
+            out += mine
+            continue
+        d = (moved[movers[0]][0] - here[movers[0]][0], moved[movers[0]][1] - here[movers[0]][1])
+        to = lambda q: [q[0] + d[0], q[1] + d[1]]
+        group, taken = [], []
+        for k in members:
+            t = small(to(here[k]))
+            if not gr.ok(t, taken):
+                group = None
+                break
+            taken.append(t)
+            group.append((sid, k, 'Cast', here[k], to(here[k])))
+        if group is None:
+            continue
+        seen = set()
+        for st in steps:
+            k = st.get('Actor')
+            if k not in members:
+                continue
+            for key in ('Enter', 'Move'):
+                q = st.get(key)
+                if isinstance(q, list) and len(q) == 2 and (k, key, tuple(q)) not in seen:
+                    seen.add((k, key, tuple(q)))
+                    group.append((sid, k, key, q, to(q)))
+            for q in st.get('Via') or []:
+                if (k, 'Via', tuple(q)) not in seen:
+                    seen.add((k, 'Via', tuple(q)))
+                    group.append((sid, k, 'Via', q, to(q)))
+        if all(walk_ok(sc, e, group, gr) for e in group if e[2] == 'Cast'):
+            out += group
+    return out
+
+
 def scene_people(work):
     """장면 자리를 사람 옮김표(people/<맵>.json)대로: 같은 사람이 옛 탐험 자리에 서 있던 것은 새 자리로, 옛 역할 건물 문
     5칸 안의 자리는 문이 옮겨 간 만큼 옮겨 가장 가까운 빈 정수 칸으로. 장면 파일은 바뀐 좌표만 그 자리에서 고친다
@@ -299,26 +375,23 @@ def scene_people(work):
                             if q[0] % 2 and q[1] % 2 and gr.ok(q, []):
                                 return cell(q)
                 return None
+            sedits = []
             for key, c in (sc.get('Cast') or {}).items():
                 if isinstance(c, dict) and isinstance(c.get('At'), list) and len(c['At']) == 2:
                     n = shift(c['At'], key)
                     if n and n != c['At']:
-                        edits.append((sid, key, 'Cast', c['At'], n))
-            steps = list(sc.get('Ambient') or [])
-            for node in sc.get('Nodes') or []:
-                for line in (sc.get('Beats') or {}).get(node) or []:
-                    for g in line:
-                        steps += g
-            for st in steps:
+                        sedits.append((sid, key, 'Cast', c['At'], n))
+            for st in scene_steps(sc):
                 for k in ('Enter', 'Move'):              # 지나가는 사람의 순찰 끝은 건물 문을 따라 옮기지 않는다
                     if isinstance(st.get(k), list) and len(st[k]) == 2 and all(isinstance(x, (int, float)) for x in st[k]):
                         n = shift(st[k], st.get('Actor'))
                         if n and n != st[k]:
-                            edits.append((sid, st.get('Actor'), k, st[k], n))
+                            sedits.append((sid, st.get('Actor'), k, st[k], n))
                 for q in st.get('Via') or []:
                     n = shift(q, st.get('Actor'))
                     if n and n != q:
-                        edits.append((sid, st.get('Actor'), 'Via', q, n))
+                        sedits.append((sid, st.get('Actor'), 'Via', q, n))
+            edits += together(sid, sc, sedits, gr)
         edits = [e for e in edits if walk_ok(book['Scenes'][e[0]], e, edits, ground(book['Scenes'][e[0]]['Map']))]
         if not edits:
             continue
