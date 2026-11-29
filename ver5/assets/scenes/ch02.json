@@ -8,11 +8,11 @@
    "Cast": {
     "황보숭": {"At": [6, 1], "Face": "NE", "Hold": true},
     "주준": {"At": [11, 4], "Face": "NW", "Off": true},
-    "수비병#1": {"At": [4, 1], "Face": "NE", "Sprite": "light_infantry", "Faction": "han"},
-    "수비병#2": {"At": [10, 1], "Face": "NE", "Sprite": "light_infantry", "Faction": "han"},
-    "수비병#3": {"At": [2, 1], "Face": "NE", "Sprite": "pikeman", "Faction": "han"},
-    "부상병#1": {"At": [5, 3], "Face": "SE", "Sprite": "wounded_noncombat", "Pose": "lie", "Faction": "han"},
-    "부상병#2": {"At": [3, 3], "Face": "NE", "Sprite": "wounded_noncombat", "Pose": "sitground", "Faction": "han"}
+    "수비병#1": {"At": [4, 1], "Face": "NE", "Faction": "han", "Sprite": "light_infantry"},
+    "수비병#2": {"At": [10, 1], "Face": "NE", "Faction": "han", "Sprite": "light_infantry"},
+    "수비병#3": {"At": [2, 1], "Face": "NE", "Faction": "han", "Sprite": "pikeman"},
+    "부상병#1": {"At": [5, 3], "Face": "SE", "Faction": "han", "Sprite": "wounded_noncombat", "Pose": "lie"},
+    "부상병#2": {"At": [3, 3], "Face": "NE", "Faction": "han", "Sprite": "wounded_noncombat", "Pose": "sitground"}
    },
    "Beats": {
     "c02-c0": [
@@ -27,14 +27,14 @@
     ],
     "c02-c2": [
      [
-      [{"Actor": "주준", "Enter": [11, 4], "Move": [7, 2]}],
+      [{"Actor": "주준", "Move": [7, 2], "Enter": [11, 4]}],
       [{"Actor": "황보숭", "Face": "SE"}]
      ]
     ],
     "c02-c3": [
      [
       [{"Actor": "황보숭", "Emote": "…"}],
-      [{"Actor": "황보숭", "Face": "NE"}, {"Actor": "부상병#1", "Say": "으윽…", "After": 0.3}]
+      [{"Actor": "황보숭", "Face": "NE"}, {"Actor": "부상병#1", "After": 0.3, "Say": "으윽…"}]
      ]
     ]
    }
@@ -47,14 +47,14 @@
    "Cast": {
     "파재": {"At": [1, 4], "Face": "SE"},
     "장량": {"At": [4, 4], "Face": "SW"},
-    "황건 도적": {"At": [4, 8], "Face": "NW", "Sprite": "bandit", "Faction": "turban"},
-    "도적#1": {"At": [1, 6], "Face": "NE", "Sprite": "bandit", "Faction": "turban"},
-    "도적#2": {"At": [4, 6], "Face": "NW", "Sprite": "bandit", "Faction": "turban"},
-    "도적#3": {"At": [4, 7], "Face": "NW", "Sprite": "bandit", "Faction": "turban"},
-    "도적#4": {"At": [1, 7], "Face": "NE", "Sprite": "ruffian", "Faction": "turban"},
-    "도적#5": {"At": [4, 2], "Face": "SW", "Sprite": "bandit", "Faction": "turban"},
-    "도적#6": {"At": [1, 9], "Face": "NE", "Sprite": "bandit", "Faction": "turban"},
-    "도적#7": {"At": [4, 9], "Face": "NW", "Sprite": "ruffian", "Faction": "turban"},
+    "황건 도적": {"At": [4, 8], "Face": "NW", "Faction": "turban", "Sprite": "bandit"},
+    "도적#1": {"At": [1, 6], "Face": "NE", "Faction": "turban", "Sprite": "bandit"},
+    "도적#2": {"At": [4, 6], "Face": "NW", "Faction": "turban", "Sprite": "bandit"},
+    "도적#3": {"At": [4, 7], "Face": "NW", "Faction": "turban", "Sprite": "bandit"},
+    "도적#4": {"At": [1, 7], "Face": "NE", "Faction": "turban", "Sprite": "ruffian"},
+    "도적#5": {"At": [4, 2], "Face": "SW", "Faction": "turban", "Sprite": "bandit"},
+    "도적#6": {"At": [1, 9], "Face": "NE", "Faction": "turban", "Sprite": "bandit"},
+    "도적#7": {"At": [4, 9], "Face": "NW", "Faction": "turban", "Sprite": "ruffian"},
     "유비": {"At": [13, 3], "Face": "NW"},
     "관우": {"At": [14, 1], "Face": "NW"},
     "장비": {"At": [15, 4], "Face": "NW"}
@@ -65,12 +65,12 @@
     "c02-t1": [
      [
       [{"Actor": "파재", "Play": "action"}],
-      [{"Actor": "도적#1", "Say": "와아!"}, {"Actor": "도적#3", "Say": "와아!", "After": 0.25}, {"Actor": "도적#4", "Play": "attack", "After": 0.4}]
+      [{"Actor": "도적#1", "Say": "와아!"}, {"Actor": "도적#3", "After": 0.25, "Say": "와아!"}, {"Actor": "도적#4", "After": 0.4, "Play": "attack"}]
      ]
     ],
     "c02-t2": [
      [
-      [{"Actor": "황건 도적", "Via": [[4, 7]], "Move": [3, 7]}],
+      [{"Actor": "황건 도적", "Move": [3, 7], "Via": [[4, 7]]}],
       [{"Actor": "황건 도적", "Face": "NW", "Play": "attack"}]
      ]
     ],
@@ -98,7 +98,7 @@
     "c02-08": [
      [
       [{"Actor": "유비", "Face": "NW", "Play": "action"}],
-      [{"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW", "After": 0.2}]
+      [{"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "After": 0.2, "Face": "NW"}]
      ]
     ]
    }
@@ -113,9 +113,9 @@
     "관우": {"At": [2, 5], "Face": "SE"},
     "장비": {"At": [4, 5], "Face": "SW"},
     "서복": {"At": [3, 23], "Face": "NE", "Off": true},
-    "의병#1": {"At": [0, 4], "Face": "SE", "Sprite": "light_infantry", "Faction": "shu"},
-    "의병#2": {"At": [5, 4], "Face": "SW", "Sprite": "light_infantry", "Faction": "shu"},
-    "의병#3": {"At": [0, 5], "Face": "NE", "Sprite": "light_infantry", "Faction": "shu"}
+    "의병#1": {"At": [0, 4], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
+    "의병#2": {"At": [5, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "의병#3": {"At": [0, 5], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c02-n2": [
@@ -125,7 +125,7 @@
     ],
     "c02-n3": [
      [
-      [{"Actor": "서복", "Enter": [3, 23], "Move": [3, 6], "Speed": 2}, {"Actor": "유비", "Face": "SW", "After": 1.2}, {"Actor": "장비", "Face": "SW", "After": 1.2}, {"Actor": "의병#3", "Emote": "!", "After": 1.2}]
+      [{"Actor": "서복", "Move": [3, 6], "Enter": [3, 23], "Speed": 2}, {"Actor": "유비", "After": 1.2, "Face": "SW"}, {"Actor": "장비", "After": 1.2, "Face": "SW"}, {"Actor": "의병#3", "After": 1.2, "Emote": "!"}]
      ]
     ],
     "c02-n4": [
@@ -135,12 +135,12 @@
     ],
     "c02-n6": [
      [
-      [{"Actor": "장비", "Move": [4, 23], "Speed": 2.2, "Exit": true}, {"Actor": "관우", "Move": [2, 23], "Speed": 2, "Exit": true, "After": 0.6}]
+      [{"Actor": "장비", "Move": [4, 23], "Exit": true, "Speed": 2.2}, {"Actor": "관우", "Move": [2, 23], "Exit": true, "Speed": 2, "After": 0.6}]
      ]
     ],
     "c02-n7": [
      [
-      [{"Actor": "서복", "Move": [3, 23], "Speed": 2, "Exit": true}, {"Actor": "유비", "Move": [3, 23], "Speed": 2, "Exit": true, "After": 0.3}, {"Actor": "의병#1", "Move": [0, 23], "Speed": 1.8, "Exit": true, "After": 0.9}, {"Actor": "의병#3", "Move": [0, 23], "Speed": 1.8, "Exit": true, "After": 0.2}, {"Actor": "의병#2", "Move": [5, 23], "Speed": 1.8, "Exit": true, "After": 1.2}]
+      [{"Actor": "서복", "Move": [3, 23], "Exit": true, "Speed": 2}, {"Actor": "유비", "Move": [3, 23], "Exit": true, "Speed": 2, "After": 0.3}, {"Actor": "의병#1", "Move": [0, 23], "Exit": true, "Speed": 1.8, "After": 0.9}, {"Actor": "의병#3", "Move": [0, 23], "Exit": true, "Speed": 1.8, "After": 0.2}, {"Actor": "의병#2", "Move": [5, 23], "Exit": true, "Speed": 1.8, "After": 1.2}]
      ]
     ]
    }
@@ -155,13 +155,13 @@
     "황개": {"At": [1, 5], "Face": "NE"},
     "조조": {"At": [4, 5], "Face": "NW"},
     "하후돈": {"At": [5, 5], "Face": "NW", "Sprite": "infantry_noncombat"},
-    "황보숭": {"At": [3, 0], "Face": "SW", "Off": true, "Sprite": "light_cavalry"}
+    "황보숭": {"At": [3, 0], "Face": "SW", "Sprite": "light_cavalry", "Off": true}
    },
    "Beats": {
     "c02-g1": [
      [
-      [{"Actor": "황보숭", "Enter": [3, 0], "Move": [3, 3], "Speed": 0.8}],
-      [{"Actor": "손견", "Play": "action"}, {"Actor": "조조", "Play": "action", "After": 0.3}, {"Actor": "황개", "Play": "action", "After": 0.2}, {"Actor": "하후돈", "Play": "action", "After": 0.5}]
+      [{"Actor": "황보숭", "Move": [3, 3], "Enter": [3, 0], "Speed": 0.8}],
+      [{"Actor": "손견", "Play": "action"}, {"Actor": "조조", "After": 0.3, "Play": "action"}, {"Actor": "황개", "After": 0.2, "Play": "action"}, {"Actor": "하후돈", "After": 0.5, "Play": "action"}]
      ]
     ],
     "c02-g6": [
@@ -172,7 +172,7 @@
     "c02-g8": [
      [
       [{"Actor": "조조", "Move": [4, 4]}],
-      [{"Actor": "조조", "Face": "NW"}, {"Actor": "황보숭", "Play": "action"}, {"Actor": "조조", "Play": "action", "After": 0.4}]
+      [{"Actor": "조조", "Face": "NW"}, {"Actor": "황보숭", "Play": "action"}, {"Actor": "조조", "After": 0.4, "Play": "action"}]
      ]
     ]
    }
@@ -184,18 +184,18 @@
    "Ambient": [{"Effect": "bigfire", "At": [-2, 9]}, {"Effect": "bigfire", "At": [-2, 11]}, {"Effect": "smoke", "At": [-1, 8]}, {"Effect": "smoke", "At": [0, 9]}, {"Effect": "smoke", "At": [-2, 7]}],
    "Cast": {
     "조조": {"At": [3, -18], "Face": "SW", "Off": true},
-    "하후돈": {"At": [4, -19], "Face": "SW", "Off": true, "Sprite": "infantry_noncombat"},
-    "병사": {"At": [3, 2], "Face": "NE", "Sprite": "light_infantry", "Faction": "shu"},
-    "병사#2": {"At": [4, 3], "Face": "SW", "Sprite": "light_infantry", "Faction": "shu"},
+    "하후돈": {"At": [4, -19], "Face": "SW", "Sprite": "infantry_noncombat", "Off": true},
+    "병사": {"At": [3, 2], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"},
+    "병사#2": {"At": [4, 3], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
     "장비": {"At": [-3, 9], "Face": "NE", "Off": true},
     "관우": {"At": [-2, 11], "Face": "NE", "Off": true},
     "유비": {"At": [-1, 12], "Face": "NE", "Off": true},
-    "의병#1": {"At": [-5, 9], "Face": "NE", "Off": true, "Sprite": "light_infantry", "Faction": "shu"}
+    "의병#1": {"At": [-5, 9], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c02-e1": [
      [
-      [{"CamAt": [3, 2]}, {"Actor": "조조", "Enter": [3, -18], "Move": [3, 1], "Speed": 1.8}, {"Actor": "하후돈", "Enter": [4, -19], "Move": [3, 0], "Speed": 1.8, "After": 0.4}]
+      [{"CamAt": [3, 2]}, {"Actor": "조조", "Move": [3, 1], "Enter": [3, -18], "Speed": 1.8}, {"Actor": "하후돈", "Move": [3, 0], "Enter": [4, -19], "Speed": 1.8, "After": 0.4}]
      ]
     ],
     "c02-e3": [
@@ -221,7 +221,7 @@
     "c02-e6": [
      [
       [{"Actor": "의병#1", "Chatter": "-"}, {"Actor": "조조", "Face": "SW"}, {"Actor": "병사", "Face": "NE"}],
-      [{"Actor": "조조", "Play": "action"}, {"Actor": "병사", "Play": "action", "After": 0.5}]
+      [{"Actor": "조조", "Play": "action"}, {"Actor": "병사", "After": 0.5, "Play": "action"}]
      ]
     ],
     "c02-e8": [
@@ -230,9 +230,10 @@
      ]
     ],
     "c02-e9": [
-     [],
      [
-      [{"Actor": "조조", "Speed": 1.6, "Exit": true}, {"Actor": "하후돈", "Speed": 1.6, "Exit": true, "After": 0.5}]
+     ],
+     [
+      [{"Actor": "조조", "Exit": true, "Speed": 1.6}, {"Actor": "하후돈", "Exit": true, "Speed": 1.6, "After": 0.5}]
      ]
     ]
    }
@@ -399,16 +400,16 @@
     "관우": {"At": [3, 3], "Face": "SE"},
     "장비": {"At": [3, 5], "Face": "SE"},
     "서복": {"At": [11, 4], "Face": "NW", "Off": true},
-    "노모": {"At": [12, 4], "Face": "NW", "Off": true, "Sprite": "commoner_oldwoman", "Faction": "merchant"},
-    "병사": {"At": [6, 10], "Face": "NE", "Off": true, "Sprite": "light_infantry", "Faction": "shu"},
-    "백성": {"At": [1, 3], "Face": "NE", "Sprite": "commoner_man", "Faction": "merchant"},
-    "아낙": {"At": [5, 2], "Face": "NW", "Sprite": "commoner_woman", "Faction": "merchant"},
-    "백성#2": {"At": [2, 6], "Face": "NE", "Sprite": "commoner_elder", "Faction": "merchant"}
+    "노모": {"At": [12, 4], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_oldwoman", "Off": true},
+    "병사": {"At": [6, 10], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true},
+    "백성": {"At": [1, 3], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"},
+    "아낙": {"At": [5, 2], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "백성#2": {"At": [2, 6], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder"}
    },
    "Beats": {
     "c02-d1": [
      [
-      [{"Actor": "백성", "Chatter": "에구……|다 탔네"}, {"Actor": "아낙", "Chatter": "물 더 길어 와요|……", "After": 0.6}, {"Actor": "백성#2", "Chatter": "쯧쯧……", "After": 1.2}]
+      [{"Actor": "백성", "Chatter": "에구……|다 탔네"}, {"Actor": "아낙", "After": 0.6, "Chatter": "물 더 길어 와요|……"}, {"Actor": "백성#2", "After": 1.2, "Chatter": "쯧쯧……"}]
      ]
     ],
     "c02-d2": [
@@ -418,7 +419,7 @@
     ],
     "c02-d4": [
      [
-      [{"Actor": "서복", "Enter": [11, 4], "Move": [5, 4]}, {"Actor": "노모", "Enter": [12, 4], "Move": [6, 4], "Speed": 0.5, "After": 0.3}],
+      [{"Actor": "서복", "Move": [5, 4], "Enter": [11, 4]}, {"Actor": "노모", "Move": [6, 4], "Enter": [12, 4], "Speed": 0.5, "After": 0.3}],
       [{"Actor": "서복", "Face": "NW"}, {"Actor": "노모", "Face": "NW"}],
       [{"Actor": "서복", "Pose": "sitground"}]
      ]
@@ -431,8 +432,8 @@
     "c02-d10": [
      [
       [{"Actor": "서복", "Face": "SE"}, {"Actor": "노모", "Face": "SE"}],
-      [{"Actor": "노모", "Move": [12, 4], "Speed": 0.5, "Exit": true}, {"Actor": "서복", "Move": [12, 4], "Exit": true, "After": 0.6}],
-      [{"Actor": "병사", "Enter": [6, 10], "Move": [6, 5], "Speed": 2}],
+      [{"Actor": "노모", "Move": [12, 4], "Exit": true, "Speed": 0.5}, {"Actor": "서복", "Move": [12, 4], "Exit": true, "After": 0.6}],
+      [{"Actor": "병사", "Move": [6, 5], "Enter": [6, 10], "Speed": 2}],
       [{"Actor": "병사", "Face": "NW"}]
      ]
     ],

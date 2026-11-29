@@ -10,27 +10,27 @@
     "관우": {"At": [18, 4], "Face": "NW", "Off": true},
     "장비": {"At": [18, 4], "Face": "NW", "Off": true},
     "도겸": {"At": [18, 4], "Face": "NW", "Off": true},
-    "서주병#1": {"At": [18, 4], "Face": "NW", "Off": true, "Sprite": "light_infantry", "Faction": "han"},
-    "서주병#2": {"At": [18, 4], "Face": "NW", "Off": true, "Sprite": "light_infantry", "Faction": "han"},
-    "서주병#3": {"At": [18, 4], "Face": "NW", "Off": true, "Sprite": "light_infantry", "Faction": "han"},
-    "마을사람#1": {"At": [4, 5], "Face": "NE", "Sprite": "commoner_man", "Faction": "merchant"},
-    "마을사람#2": {"At": [5, 5], "Face": "NE", "Sprite": "commoner_woman", "Faction": "merchant"},
-    "마을사람#3": {"At": [4, 4], "Face": "SE", "Sprite": "commoner_elder", "Faction": "merchant"},
-    "마을사람#4": {"At": [4, 3], "Face": "SE", "Sprite": "commoner_oldwoman", "Faction": "merchant"},
-    "마을사람#5": {"At": [3, 5], "Face": "SE", "Sprite": "commoner_man", "Faction": "merchant"},
-    "마을사람#6": {"At": [6, 5], "Face": "NW", "Sprite": "commoner_woman", "Faction": "merchant"},
-    "마을사람#7": {"At": [5, 6], "Face": "NE", "Sprite": "commoner_man", "Faction": "merchant"}
+    "서주병#1": {"At": [18, 4], "Face": "NW", "Faction": "han", "Sprite": "light_infantry", "Off": true},
+    "서주병#2": {"At": [18, 4], "Face": "NW", "Faction": "han", "Sprite": "light_infantry", "Off": true},
+    "서주병#3": {"At": [18, 4], "Face": "NW", "Faction": "han", "Sprite": "light_infantry", "Off": true},
+    "마을사람#1": {"At": [4, 5], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"},
+    "마을사람#2": {"At": [5, 5], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "마을사람#3": {"At": [4, 4], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_elder"},
+    "마을사람#4": {"At": [4, 3], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_oldwoman"},
+    "마을사람#5": {"At": [3, 5], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_man"},
+    "마을사람#6": {"At": [6, 5], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "마을사람#7": {"At": [5, 6], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"}
    },
    "Beats": {
     "c04-a1": [
      [
-      [{"Actor": "유비", "Enter": [18, 4], "Move": [6, 4]}, {"Actor": "관우", "Enter": [18, 4], "Move": [7, 3], "After": 0.6}, {"Actor": "장비", "Enter": [18, 4], "Move": [7, 5], "After": 1.2}],
+      [{"Actor": "유비", "Move": [6, 4], "Enter": [18, 4]}, {"Actor": "관우", "Move": [7, 3], "Enter": [18, 4], "After": 0.6}, {"Actor": "장비", "Move": [7, 5], "Enter": [18, 4], "After": 1.2}],
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}, {"Actor": "마을사람#6", "Face": "SE"}, {"Actor": "마을사람#2", "Emote": "!"}]
      ]
     ],
     "c04-a8": [
      [
-      [{"Actor": "마을사람#7", "Chatter": "-"}, {"Actor": "도겸", "Enter": [18, 4], "Move": [8, 4]}, {"Actor": "서주병#1", "Enter": [18, 4], "Move": [10, 4], "After": 0.6}, {"Actor": "서주병#2", "Enter": [18, 4], "Move": [10, 3], "After": 1.2}, {"Actor": "서주병#3", "Enter": [18, 4], "Move": [10, 5], "After": 1.8}],
+      [{"Actor": "마을사람#7", "Chatter": "-"}, {"Actor": "도겸", "Move": [8, 4], "Enter": [18, 4]}, {"Actor": "서주병#1", "Move": [10, 4], "Enter": [18, 4], "After": 0.6}, {"Actor": "서주병#2", "Move": [10, 3], "Enter": [18, 4], "After": 1.2}, {"Actor": "서주병#3", "Move": [10, 5], "Enter": [18, 4], "After": 1.8}],
       [{"Actor": "도겸", "Face": "NW"}, {"Actor": "서주병#1", "Face": "NW"}, {"Actor": "서주병#2", "Face": "NW"}, {"Actor": "서주병#3", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}, {"Actor": "관우", "Face": "SE"}, {"Actor": "장비", "Face": "SE"}]
      ]
     ],
@@ -62,15 +62,15 @@
     "장비": {"At": [4, 4], "Face": "NW"},
     "간옹": {"At": [10, 4], "Face": "NW", "Off": true},
     "장세평": {"At": [10, 4], "Face": "NW", "Off": true},
-    "마부#1": {"At": [10, 3], "Face": "NW", "Off": true, "Sprite": "commoner_man", "Faction": "merchant"},
-    "마부#2": {"At": [10, 4], "Face": "NW", "Off": true, "Sprite": "commoner_man", "Faction": "merchant"},
-    "전령": {"At": [10, 3], "Face": "NW", "Off": true, "Sprite": "light_infantry"}
+    "마부#1": {"At": [10, 3], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
+    "마부#2": {"At": [10, 4], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
+    "전령": {"At": [10, 3], "Face": "NW", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c04-c1": [
      [
       [{"Prop": ["grain_cart", 11, 3]}],
-      [{"Prop": ["grain_cart", "마부#1"]}, {"Actor": "마부#1", "Enter": [10, 4], "Move": [7, 4], "Speed": 0.8}, {"Actor": "간옹", "Enter": [10, 3], "Move": [6, 3], "Speed": 0.9, "After": 0.4}, {"Actor": "장세평", "Enter": [10, 3], "Move": [7, 3], "Speed": 0.8, "After": 1.0}, {"Actor": "마부#2", "Enter": [10, 4], "Move": [8, 4], "Speed": 0.8, "After": 1.6}],
+      [{"Prop": ["grain_cart", "마부#1"]}, {"Actor": "마부#1", "Move": [7, 4], "Enter": [10, 4], "Speed": 0.8}, {"Actor": "간옹", "Move": [6, 3], "Enter": [10, 3], "Speed": 0.9, "After": 0.4}, {"Actor": "장세평", "Move": [7, 3], "Enter": [10, 3], "Speed": 0.8, "After": 1}, {"Actor": "마부#2", "Move": [8, 4], "Enter": [10, 4], "Speed": 0.8, "After": 1.6}],
       [{"Actor": "간옹", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}, {"Actor": "장비", "Face": "SE"}, {"Actor": "관우", "Face": "SE"}]
      ]
     ],
@@ -91,7 +91,7 @@
     ],
     "c04-b2": [
      [
-      [{"Actor": "전령", "Enter": [10, 3], "Move": [8, 3], "Speed": 2}],
+      [{"Actor": "전령", "Move": [8, 3], "Enter": [10, 3], "Speed": 2}],
       [{"Actor": "전령", "Play": "exhausted"}, {"Actor": "유비", "Face": "SE"}, {"Actor": "도겸", "Look": "SE"}]
      ]
     ],

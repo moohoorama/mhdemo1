@@ -4,7 +4,7 @@
    "Map": "S_gongsun_camp",
    "Time": "night",
    "Nodes": ["c11-start", "c11-01", "c11-02", "c11-03", "c11-04", "c11-05", "c11-06", "c11-07"],
-   "Ambient": [{"Effect": "smallfire", "At": [12.0, 3.5]}],
+   "Ambient": [{"Effect": "smallfire", "At": [12, 3.5]}],
    "Cast": {
     "공손찬": {"At": [14, 6], "Face": "SE"},
     "전해": {"At": [14, 5], "Face": "SE"},
@@ -14,8 +14,8 @@
     "간옹": {"At": [17, 8], "Face": "NW"},
     "번궁": {"At": [16, 8], "Face": "NW"},
     "조운": {"At": [13, 8], "Face": "SE"},
-    "백마병#1": {"At": [14, 4], "Face": "SW", "Sprite": "light_infantry", "Faction": "gongsun"},
-    "백마병#2": {"At": [12, 7], "Face": "SE", "Sprite": "light_infantry", "Faction": "gongsun"}
+    "백마병#1": {"At": [14, 4], "Face": "SW", "Faction": "gongsun", "Sprite": "light_infantry"},
+    "백마병#2": {"At": [12, 7], "Face": "SE", "Faction": "gongsun", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c11-01": [
@@ -45,12 +45,12 @@
    "Nodes": ["c11-envoy", "c11-e1", "c11-e2", "c11-e2b", "c11-e3", "c11-e4", "c11-e5", "c11-e6", "c11-e7", "c11-e8", "c11-e9", "c11-e10", "c11-e11"],
    "Cast": {
     "공손찬": {"At": [2, 1], "Face": "SE", "Pose": "sit"},
-    "진진": {"At": [2, 4], "Face": "NE", "Sprite": "official_noncombat", "Faction": "yuan"},
+    "진진": {"At": [2, 4], "Face": "NE", "Faction": "yuan", "Sprite": "official_noncombat"},
     "유비": {"At": [3, 3], "Face": "NW"},
     "관우": {"At": [4, 3], "Face": "NW"},
     "장비": {"At": [4, 2], "Face": "NW"},
     "조운": {"At": [5, 2], "Face": "NW"},
-    "백마병#1": {"At": [5, 1], "Face": "SW", "Sprite": "light_infantry", "Faction": "gongsun"}
+    "백마병#1": {"At": [5, 1], "Face": "SW", "Faction": "gongsun", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c11-e2b": [
@@ -73,7 +73,7 @@
     ],
     "c11-e5": [
      [
-      [{"Actor": "진진", "Face": "SW"}, {"Actor": "진진", "Exit": true}, {"Actor": "관우", "After": 0.4, "Face": "SW"}, {"Actor": "관우", "After": 0.4, "Exit": true}],
+      [{"Actor": "진진", "Face": "SW"}, {"Actor": "진진", "Exit": true}, {"Actor": "관우", "After": 0.4, "Face": "SW"}, {"Actor": "관우", "Exit": true, "After": 0.4}],
       [{"Actor": "공손찬", "Pose": "idle"}, {"Actor": "공손찬", "Face": "SE"}, {"Actor": "공손찬", "Pose": "sit"}, {"Actor": "유비", "Move": [1, 3]}, {"Actor": "유비", "Face": "NE"}]
      ]
     ]
@@ -87,13 +87,13 @@
     "조운": {"Stay": true},
     "현병#1": {"Stay": true},
     "현병#2": {"Stay": true},
-    "전령": {"At": [6.25, 4.25], "Face": "NW", "Sprite": "light_infantry", "Faction": "gongsun", "Off": true}
+    "전령": {"At": [6.25, 4.25], "Face": "NW", "Faction": "gongsun", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c11-p1": [
      [
       [{"Actor": "유비", "Move": [4.25, 2.25]}, {"Actor": "유비", "Face": "NW"}, {"Actor": "조운", "Face": "SE"}],
-      [{"Actor": "전령", "Enter": [6.25, 4.25], "Move": [4.25, 3.25], "Speed": 2}, {"Actor": "전령", "Face": "NE"}, {"Actor": "유비", "After": 0.6, "Face": "SW"}]
+      [{"Actor": "전령", "Move": [4.25, 3.25], "Enter": [6.25, 4.25], "Speed": 2}, {"Actor": "전령", "Face": "NE"}, {"Actor": "유비", "After": 0.6, "Face": "SW"}]
      ]
     ]
    }
@@ -102,7 +102,7 @@
    "Map": "S_council",
    "Nodes": ["c11-beiping", "c11-b1", "c11-b2", "c11-b3", "c11-b4", "c11-b5"],
    "Cast": {
-    "공손찬": {"At": [1, 3], "Face": "SE", "Pose": "sit", "Hold": true},
+    "공손찬": {"At": [1, 3], "Face": "SE", "Hold": true, "Pose": "sit"},
     "전해": {"At": [2, 4], "Face": "NE"},
     "유비": {"At": [4, 3], "Face": "NW"},
     "관우": {"At": [5, 3], "Face": "NW"},
@@ -113,7 +113,7 @@
    "Beats": {
     "c11-b1": [
      [
-      [{"Actor": "손건", "Enter": [11, 4], "Move": [3, 4]}, {"Actor": "손건", "Face": "NW"}]
+      [{"Actor": "손건", "Move": [3, 4], "Enter": [11, 4]}, {"Actor": "손건", "Face": "NW"}]
      ]
     ]
    }
@@ -127,18 +127,18 @@
     "장비": {"At": [6, 11], "Face": "NE", "Sprite": "zhangfei", "Off": true},
     "조운": {"At": [4, 12], "Face": "NE", "Sprite": "zhaoyun_light", "Off": true},
     "손건": {"At": [6, 12], "Face": "NE", "Off": true},
-    "태사자": {"At": [11, 3], "Face": "SW", "Sprite": "horse_archer", "Faction": "han", "Off": true}
+    "태사자": {"At": [11, 3], "Face": "SW", "Faction": "han", "Sprite": "horse_archer", "Off": true}
    },
    "Beats": {
     "c11-r1": [
      [
-      [{"Actor": "유비", "Enter": [5, 11], "Move": [5, 5]}, {"Actor": "관우", "Enter": [4, 11], "Move": [4, 5]}, {"Actor": "장비", "Enter": [6, 11], "Move": [6, 5]}, {"Actor": "조운", "Enter": [4, 12], "Move": [4, 6]}, {"Actor": "손건", "Enter": [6, 12], "Move": [6, 6]}, {"Actor": "태사자", "Enter": [11, 3], "Move": [5, 3], "Speed": 2, "After": 1.2}],
+      [{"Actor": "유비", "Move": [5, 5], "Enter": [5, 11]}, {"Actor": "관우", "Move": [4, 5], "Enter": [4, 11]}, {"Actor": "장비", "Move": [6, 5], "Enter": [6, 11]}, {"Actor": "조운", "Move": [4, 6], "Enter": [4, 12]}, {"Actor": "손건", "Move": [6, 6], "Enter": [6, 12]}, {"Actor": "태사자", "Move": [5, 3], "Enter": [11, 3], "Speed": 2, "After": 1.2}],
       [{"Actor": "태사자", "Face": "SW"}, {"Actor": "유비", "Face": "NE"}, {"Actor": "관우", "Face": "NE"}, {"Actor": "장비", "Face": "NE"}, {"Actor": "조운", "Face": "NE"}, {"Actor": "손건", "Face": "NE"}]
      ]
     ],
     "c11-r7": [
      [
-      [{"Actor": "태사자", "Move": [11, 3], "Speed": 2, "Exit": true}]
+      [{"Actor": "태사자", "Move": [11, 3], "Exit": true, "Speed": 2}]
      ]
     ]
    }

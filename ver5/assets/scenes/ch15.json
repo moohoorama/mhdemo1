@@ -7,10 +7,10 @@
    "Ambient": [{"Effect": "smallfire", "At": [5, 10]}, {"CamAt": [5, 6]}, {"Actor": "병사#4", "Chatter": "배고파…|언제 먹나|꼬르륵"}],
    "Cast": {
     "미축": {"At": [3, 6], "Face": "SE"},
-    "병사#1": {"At": [4, 6], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"},
-    "병사#2": {"At": [5, 6], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"},
-    "병사#3": {"At": [6, 6], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"},
-    "병사#4": {"At": [7, 7], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"},
+    "병사#1": {"At": [4, 6], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "병사#2": {"At": [5, 6], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "병사#3": {"At": [6, 6], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "병사#4": {"At": [7, 7], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
     "미방": {"At": [14, 7], "Face": "NW", "Off": true}
    },
    "Beats": {
@@ -23,7 +23,7 @@
     ],
     "c15-g02": [
      [
-      [{"Actor": "미방", "Enter": [17, 7], "Move": [4, 7]}, {"Cam": "미방"}],
+      [{"Actor": "미방", "Move": [4, 7], "Enter": [17, 7]}, {"Cam": "미방"}],
       [{"Actor": "미축", "Face": "SE"}, {"Actor": "미방", "Face": "NW"}, {"CamAt": [5, 6]}]
      ]
     ],
@@ -34,7 +34,7 @@
     ],
     "c15-g09": [
      [
-      [{"Actor": "미방", "Move": [9, 7]}, {"Actor": "미방", "Face": "SE", "After": 1}],
+      [{"Actor": "미방", "Move": [9, 7]}, {"Actor": "미방", "After": 1, "Face": "SE"}],
       [{"Actor": "미방", "Emote": "…"}, {"Actor": "미축", "Face": "SE"}]
      ]
     ]
@@ -50,12 +50,12 @@
     "미방": {"At": [2, 3], "Face": "NE"},
     "장비": {"At": [4, 2], "Face": "NW"},
     "관우": {"At": [4, 3], "Face": "NW", "Off": true},
-    "첩자#1": {"At": [5, 3], "Face": "NW", "Sprite": "commoner_man", "Faction": "yuan", "Off": true}
+    "첩자#1": {"At": [5, 3], "Face": "NW", "Faction": "yuan", "Sprite": "commoner_man", "Off": true}
    },
    "Beats": {
     "c15-s02": [
      [
-      [{"Actor": "첩자#1", "Enter": [7, 3], "Move": [5, 3]}, {"Actor": "관우", "Enter": [7, 3], "Move": [4, 3], "After": 0.5}],
+      [{"Actor": "첩자#1", "Move": [5, 3], "Enter": [7, 3]}, {"Actor": "관우", "Move": [4, 3], "Enter": [7, 3], "After": 0.5}],
       [{"Actor": "첩자#1", "Face": "NW"}, {"Actor": "관우", "Face": "SE"}],
       [{"Actor": "첩자#1", "Play": "hit", "Shake": 0.2}]
      ]
@@ -106,7 +106,7 @@
     "장비": {"At": [3, 10], "Face": "SE", "Sprite": "zhangfei"},
     "기령": {"At": [9, 9], "Face": "NW", "Sprite": "light_cavalry"},
     "여포": {"At": [6, 12], "Face": "NE", "Sprite": "lubu_unarmed", "Off": true},
-    "장료": {"At": [5, 13], "Face": "NE", "Sprite": "light_cavalry", "Faction": "dong", "Off": true},
+    "장료": {"At": [5, 13], "Face": "NE", "Faction": "dong", "Sprite": "light_cavalry", "Off": true},
     "병사#1": {"At": [1, 4], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry"},
     "병사#2": {"At": [1, 5], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry"},
     "병사#3": {"At": [1, 6], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry"},
@@ -199,7 +199,7 @@
    "Beats": {
     "c15-c01": [
      [
-      [{"Actor": "기령", "Play": "attack"}, {"Actor": "원술군#5", "Say": "와아아!"}, {"Actor": "원술군#12", "Say": "짓밟아라!", "After": 0.3}]
+      [{"Actor": "기령", "Play": "attack"}, {"Actor": "원술군#5", "Say": "와아아!"}, {"Actor": "원술군#12", "After": 0.3, "Say": "짓밟아라!"}]
      ]
     ],
     "c15-c02": [
@@ -209,9 +209,9 @@
     ],
     "c15-c04": [
      [
-      [{"Actor": "관우", "Move": [6, 8], "Speed": 0.6, "Free": true}, {"Actor": "장비", "Move": [6, 10], "Speed": 0.6, "Free": true}, {"Actor": "기령", "Move": [5, 9], "Speed": 0.6, "Free": true}, {"Effect": "halberd_throw", "At": [5.5, 9], "After": 0.25}],
+      [{"Actor": "관우", "Move": [6, 8], "Speed": 0.6, "Free": true}, {"Actor": "장비", "Move": [6, 10], "Speed": 0.6, "Free": true}, {"Actor": "기령", "Move": [5, 9], "Speed": 0.6, "Free": true}, {"After": 0.25, "Effect": "halberd_throw", "At": [5.5, 9]}],
       [{"Actor": "관우", "Emote": "!"}, {"Actor": "장비", "Emote": "!"}, {"Actor": "기령", "Emote": "!"}, {"Actor": "유비", "Emote": "!"}, {"Wait": 0.7}],
-      [{"Actor": "여포", "Enter": [6, 24], "Move": [6, 12], "Speed": 2}, {"Actor": "장료", "Enter": [5, 25], "Move": [5, 13], "Speed": 2, "After": 0.25}, {"CamAt": [6, 11]}],
+      [{"Actor": "여포", "Move": [6, 12], "Enter": [6, 24], "Speed": 2}, {"Actor": "장료", "Move": [5, 13], "Enter": [5, 25], "Speed": 2, "After": 0.25}, {"CamAt": [6, 11]}],
       [{"Actor": "여포", "Face": "NE"}, {"Actor": "장료", "Face": "NE"}]
      ]
     ],
@@ -243,13 +243,13 @@
     ],
     "c15-r01": [
      [
-      [{"Actor": "유비", "Move": [4, 13], "Speed": 1, "Free": false}, {"Actor": "여포", "Move": [6, 13], "Speed": 1, "Free": false}, {"Actor": "기령", "Move": [8, 13], "Speed": 1, "Free": false}, {"Actor": "관우", "Move": [4, 11], "Speed": 1, "Free": false}, {"Actor": "장비", "Move": [5, 11], "Speed": 1, "Free": false}, {"Actor": "장료", "Move": [7, 11], "Speed": 1, "Free": false}],
+      [{"Actor": "유비", "Move": [4, 13], "Speed": 1}, {"Actor": "여포", "Move": [6, 13], "Speed": 1}, {"Actor": "기령", "Move": [8, 13], "Speed": 1}, {"Actor": "관우", "Move": [4, 11], "Speed": 1}, {"Actor": "장비", "Move": [5, 11], "Speed": 1}, {"Actor": "장료", "Move": [7, 11], "Speed": 1}],
       [{"Actor": "유비", "Move": [4, 159], "Speed": 1, "Free": true}, {"Actor": "여포", "Move": [6, 159], "Speed": 1, "Free": true}, {"Actor": "기령", "Move": [8, 159], "Speed": 1, "Free": true}, {"Actor": "관우", "Move": [4, 157], "Speed": 1, "Free": true}, {"Actor": "장비", "Move": [5, 157], "Speed": 1, "Free": true}, {"Actor": "장료", "Move": [7, 157], "Speed": 1, "Free": true}, {"Follow": "여포"}]
      ]
     ],
     "c15-r12": [
      [
-      [{"Actor": "여포", "Say": "나를 따라와 보시오.", "IfWalking": true}, {"Actor": "유비", "Move": [4, 159], "Speed": 2, "Free": false}, {"Actor": "여포", "Move": [6, 159], "Speed": 2, "Free": false}, {"Actor": "기령", "Move": [8, 159], "Speed": 2, "Free": false}, {"Actor": "관우", "Move": [4, 157], "Speed": 2, "Free": false}, {"Actor": "장비", "Move": [5, 157], "Speed": 2, "Free": false}, {"Actor": "장료", "Move": [7, 157], "Speed": 2, "Free": false}]
+      [{"Actor": "여포", "Say": "나를 따라와 보시오.", "IfWalking": true}, {"Actor": "유비", "Move": [4, 159], "Speed": 2}, {"Actor": "여포", "Move": [6, 159], "Speed": 2}, {"Actor": "기령", "Move": [8, 159], "Speed": 2}, {"Actor": "관우", "Move": [4, 157], "Speed": 2}, {"Actor": "장비", "Move": [5, 157], "Speed": 2}, {"Actor": "장료", "Move": [7, 157], "Speed": 2}]
      ]
     ],
     "c15-p11": [
@@ -264,7 +264,7 @@
     ],
     "c15-p13": [
      [
-      [{"Actor": "기령", "Move": [9, 129], "Speed": 1.5, "Exit": true}]
+      [{"Actor": "기령", "Move": [9, 129], "Exit": true, "Speed": 1.5}]
      ]
     ],
     "c15-p18": [
@@ -296,7 +296,7 @@
     "미축": {"At": [1, 4], "Face": "NE"},
     "미방": {"At": [4, 3], "Face": "NW"},
     "고순": {"At": [3, 4], "Face": "NE", "If": ["party:gaoshun"]},
-    "전령": {"At": [2, 5], "Face": "NE", "Sprite": "light_infantry", "Faction": "shu", "Off": true}
+    "전령": {"At": [2, 5], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c15-a01": [
@@ -311,7 +311,7 @@
     ],
     "c15-a04": [
      [
-      [{"Actor": "전령", "Enter": [2, 7], "Move": [2, 5], "Speed": 2}, {"Actor": "관우", "Look": "SE"}, {"Actor": "손건", "Look": "SE"}, {"Actor": "장비", "Look": "SE"}, {"Actor": "미축", "Look": "SE"}, {"Actor": "미방", "Look": "SE"}, {"Actor": "고순", "Look": "SE"}],
+      [{"Actor": "전령", "Move": [2, 5], "Enter": [2, 7], "Speed": 2}, {"Actor": "관우", "Look": "SE"}, {"Actor": "손건", "Look": "SE"}, {"Actor": "장비", "Look": "SE"}, {"Actor": "미축", "Look": "SE"}, {"Actor": "미방", "Look": "SE"}, {"Actor": "고순", "Look": "SE"}],
       [{"Actor": "전령", "Face": "NE"}, {"Actor": "유비", "Emote": "!", "Shake": 0.3}]
      ]
     ],
@@ -363,7 +363,7 @@
    "Beats": {
     "c15-k01": [
      [
-      [{"Actor": "허저", "Look": "SE"}, {"Actor": "유비", "Enter": [12, 3], "Move": [3, 3], "After": 0.0}, {"Actor": "장비", "Enter": [12, 4], "Move": [4, 3], "After": 0.25}, {"Actor": "관우", "Enter": [12, 3], "Move": [4, 4], "After": 0.5}],
+      [{"Actor": "허저", "Look": "SE"}, {"Actor": "유비", "Move": [3, 3], "Enter": [12, 3]}, {"Actor": "장비", "Move": [4, 3], "Enter": [12, 4], "After": 0.25}, {"Actor": "관우", "Move": [4, 4], "Enter": [12, 3], "After": 0.5}],
       [{"Actor": "허저", "Face": "SW"}, {"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}],
       [{"Actor": "조조", "Pose": "idle"}, {"Actor": "조조", "Play": "action"}]
      ]
@@ -431,7 +431,7 @@
     ],
     "c15-k17": [
      [
-      [{"Actor": "순유", "Via": [[5, 1]], "Move": [4, 1]}, {"Actor": "조조", "Face": "SE"}],
+      [{"Actor": "순유", "Move": [4, 1], "Via": [[5, 1]]}, {"Actor": "조조", "Face": "SE"}],
       [{"Actor": "순유", "Face": "SW"}]
      ]
     ],
@@ -459,7 +459,7 @@
    "Beats": {
     "c15-t01": [
      [
-      [{"Actor": "유비", "Enter": [5, 4], "Move": [3, 3]}, {"Actor": "장비", "Look": "SE"}, {"Actor": "간옹", "Look": "SE"}, {"Actor": "미축", "Look": "SE"}],
+      [{"Actor": "유비", "Move": [3, 3], "Enter": [5, 4]}, {"Actor": "장비", "Look": "SE"}, {"Actor": "간옹", "Look": "SE"}, {"Actor": "미축", "Look": "SE"}],
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "손건", "Look": "NW"}, {"Actor": "손건", "Play": "action"}]
      ]
     ],

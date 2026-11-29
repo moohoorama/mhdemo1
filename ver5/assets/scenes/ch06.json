@@ -11,16 +11,16 @@
     "유비": {"At": [32.75, 17.75], "Face": "NW", "Off": true},
     "관우": {"At": [33.75, 17.25], "Face": "NW", "Off": true},
     "장비": {"At": [34.75, 18.75], "Face": "NW", "Off": true},
-    "교모": {"At": [17.25, 17.75], "Face": "SE", "Sprite": "official_noncombat", "Faction": "yuan"},
-    "한복": {"At": [17.25, 18.75], "Face": "SE", "Sprite": "official_noncombat", "Faction": "yuan"},
-    "위병#1": {"At": [18.75, 16.75], "Face": "SW", "Sprite": "guards", "Faction": "yuan"},
-    "위병#2": {"At": [20.75, 16.75], "Face": "SW", "Sprite": "guards", "Faction": "yuan"},
-    "전령": {"At": [19.75, 29.75], "Face": "NE", "Off": true, "Sprite": "light_infantry", "Faction": "yuan"}
+    "교모": {"At": [17.25, 17.75], "Face": "SE", "Faction": "yuan", "Sprite": "official_noncombat"},
+    "한복": {"At": [17.25, 18.75], "Face": "SE", "Faction": "yuan", "Sprite": "official_noncombat"},
+    "위병#1": {"At": [18.75, 16.75], "Face": "SW", "Faction": "yuan", "Sprite": "guards"},
+    "위병#2": {"At": [20.75, 16.75], "Face": "SW", "Faction": "yuan", "Sprite": "guards"},
+    "전령": {"At": [19.75, 29.75], "Face": "NE", "Faction": "yuan", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c06-a1": [
      [
-      [{"Actor": "유비", "Move": [23.75, 18.25], "Face": "NW", "Enter": [32.75, 17.75], "Via": [[26.75, 17.75], [26.75, 18.25]]}, {"Actor": "관우", "Move": [25.25, 17.25], "Face": "NW", "Enter": [33.75, 17.25], "After": 0.5}, {"Actor": "장비", "Move": [25.25, 18.75], "Face": "NW", "Enter": [34.75, 18.75], "After": 1}],
+      [{"Actor": "유비", "Move": [23.75, 18.25], "Via": [[26.75, 17.75], [26.75, 18.25]], "Enter": [32.75, 17.75], "Face": "NW"}, {"Actor": "관우", "Move": [25.25, 17.25], "Enter": [33.75, 17.25], "After": 0.5, "Face": "NW"}, {"Actor": "장비", "Move": [25.25, 18.75], "Enter": [34.75, 18.75], "After": 1, "Face": "NW"}],
       [{"Actor": "원술", "Face": "SW"}, {"Actor": "조조", "Face": "SW"}]
      ]
     ],
@@ -41,7 +41,7 @@
     ],
     "c06-a4": [
      [
-      [{"Actor": "전령", "Move": [19.75, 18.75], "Face": "NE", "Enter": [19.75, 29.75], "Speed": 2}],
+      [{"Actor": "전령", "Move": [19.75, 18.75], "Enter": [19.75, 29.75], "Speed": 2, "Face": "NE"}],
       [{"Actor": "조조", "Face": "NW"}, {"Actor": "원술", "Face": "NW"}, {"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}, {"Actor": "원소", "Face": "SW"}, {"Actor": "교모", "Face": "SE"}, {"Actor": "한복", "Face": "SE"}, {"Actor": "전령", "Face": "NE"}]
      ]
     ],
@@ -99,8 +99,8 @@
       [{"Actor": "조조", "Move": [22.75, 15.75], "Face": "SW"}]
      ],
      [
-      [{"Actor": "교모", "Exit": true}, {"Actor": "한복", "Exit": true}, {"Actor": "조조", "Move": [30.75, 17.25], "Face": "SE", "Via": [[22.75, 17.25]], "Exit": true}, {"Actor": "원술", "Exit": true, "After": 1}],
-      [{"Actor": "전령", "Move": [19.75, 29.75], "Face": "SW", "Via": [[19.75, 19.75]], "Exit": true}, {"Actor": "유비", "Move": [21.25, 18.25], "Face": "NW"}, {"Actor": "관우", "Move": [16.25, 18.25], "Face": "SE", "Via": [[25.25, 17.75], [16.25, 17.75]]}, {"Actor": "장비", "Move": [22.25, 18.75], "Face": "NW"}, {"Actor": "원소", "Move": [19.75, 19.75], "Face": "SE", "After": 0.4}]
+      [{"Actor": "교모", "Exit": true}, {"Actor": "한복", "Exit": true}, {"Actor": "조조", "Move": [30.75, 17.25], "Via": [[22.75, 17.25]], "Exit": true, "Face": "SE"}, {"Actor": "원술", "Exit": true, "After": 1}],
+      [{"Actor": "전령", "Move": [19.75, 29.75], "Via": [[19.75, 19.75]], "Exit": true, "Face": "SW"}, {"Actor": "유비", "Move": [21.25, 18.25], "Face": "NW"}, {"Actor": "관우", "Move": [16.25, 18.25], "Via": [[25.25, 17.75], [16.25, 17.75]], "Face": "SE"}, {"Actor": "장비", "Move": [22.25, 18.75], "Face": "NW"}, {"Actor": "원소", "Move": [19.75, 19.75], "After": 0.4, "Face": "SE"}]
      ]
     ]
    }

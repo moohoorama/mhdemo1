@@ -12,8 +12,8 @@
     "장비": {"At": [4, 5], "Face": "NE"},
     "제갈량": {"At": [5, 5], "Face": "NE"},
     "서서": {"At": [7, 5], "Face": "NE"},
-    "오군#1": {"At": [11, 2], "Face": "NW", "Sprite": "guards", "Faction": "wu"},
-    "오군#2": {"At": [11, 5], "Face": "NW", "Sprite": "guards", "Faction": "wu"}
+    "오군#1": {"At": [11, 2], "Face": "NW", "Faction": "wu", "Sprite": "guards"},
+    "오군#2": {"At": [11, 5], "Face": "NW", "Faction": "wu", "Sprite": "guards"}
    },
    "Beats": {
     "c27v-a02": [
@@ -49,8 +49,8 @@
     "장비": {"At": [3, 5], "Face": "NE"},
     "주유": {"At": [6, 3], "Face": "NW"},
     "노숙": {"At": [6, 4], "Face": "NW"},
-    "형주병#1": {"At": [1, 6], "Face": "NE", "Sprite": "light_infantry", "Faction": "jing"},
-    "형주병#2": {"At": [7, 6], "Face": "NW", "Sprite": "light_infantry", "Faction": "jing"}
+    "형주병#1": {"At": [1, 6], "Face": "NE", "Faction": "jing", "Sprite": "light_infantry"},
+    "형주병#2": {"At": [7, 6], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c27v-b01": [

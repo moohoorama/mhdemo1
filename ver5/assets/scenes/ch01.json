@@ -18,7 +18,7 @@
     ],
     "c01-n3": [
      [
-      [{"Actor": "장비", "Enter": [4, 7], "Move": [1, 6]}],
+      [{"Actor": "장비", "Move": [1, 6], "Enter": [4, 7]}],
       [{"Actor": "장비", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
      ]
     ],
@@ -126,8 +126,8 @@
   "c01-e-oath": {
    "Map": "S_peach_grove",
    "Music": "china-trailer",
-   "NarrationBelow": ["c01-o12", "c01-o14"],
    "Nodes": ["c01-e-oath", "c01-o1", "c01-o2", "c01-o3", "c01-o4", "c01-o5", "c01-o6", "c01-o7", "c01-o8", "c01-o9", "c01-o10", "c01-o11", "c01-o12", "c01-o13", "c01-o14", "c01-o18", "c01-o19", "c01-o20", "c01-o21", "c01-o22"],
+   "NarrationBelow": ["c01-o12", "c01-o14"],
    "Ambient": [{"Effect": "petals", "At": [4.75, 3.75]}],
    "Cast": {
     "유비": {"Stay": true},
@@ -159,7 +159,7 @@
     "c01-o13": [
      [
       [{"Actor": "유비", "Face": "NE"}, {"Actor": "관우", "Face": "NE"}, {"Actor": "장비", "Face": "NE"}],
-      [{"Actor": "유비", "Play": "action"}, {"Actor": "관우", "Play": "action", "After": 0.15}, {"Actor": "장비", "Play": "action", "After": 0.3}]
+      [{"Actor": "유비", "Play": "action"}, {"Actor": "관우", "After": 0.15, "Play": "action"}, {"Actor": "장비", "After": 0.3, "Play": "action"}]
      ]
     ],
     "c01-o14": [
@@ -208,7 +208,7 @@
    "Beats": {
     "c01-s2": [
      [
-      [{"Actor": "정찰병", "Enter": [5, 16], "Move": [5, 10], "Speed": 2}],
+      [{"Actor": "정찰병", "Move": [5, 10], "Enter": [5, 16], "Speed": 2}],
       [{"Actor": "장비", "Look": "SW"}, {"Actor": "관우", "Look": "SW"}]
      ]
     ],

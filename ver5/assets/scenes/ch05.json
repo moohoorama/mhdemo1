@@ -3,32 +3,24 @@
   "c05-reunion": {
    "Map": "S_pengcheng_field",
    "Time": "dusk",
-   "Ambient": [
-    {"Prop": ["grain_cart", 7, 5], "If": ["flag:flag-pengcheng-carts"]},
-    {"Prop": ["grain_cart_v", 8.5, 5.5], "If": ["flag:flag-pengcheng-carts"]},
-    {"Prop": ["grain_cart#2", 7.5, 6.5], "If": ["flag:flag-pengcheng-carts"]},
-    {"Prop": ["grain_cart_v#2", 6, 5.5], "If": ["flag:flag-pengcheng-carts"]},
-    {"Prop": ["grain_sack", 8.5, 7], "If": ["flag:flag-pengcheng-carts"]},
-    {"Prop": ["grain_sack#2", 9, 6.5], "If": ["flag:flag-pengcheng-carts"]},
-    {"Prop": ["grain_sack#3", 6.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}
-   ],
    "Nodes": ["c05-reunion", "c05-a1", "c05-a2", "c05-a3", "c05-a4", "c05-a5", "c05-a6", "c05-a7", "c05-carts-s"],
+   "Ambient": [{"Prop": ["grain_cart", 7, 5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v", 8.5, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart#2", 7.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v#2", 6, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack", 8.5, 7], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#2", 9, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#3", 6.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}],
    "Cast": {
     "도겸": {"At": [4, 3], "Face": "SE"},
     "고순": {"At": [4, 4], "Face": "SE"},
     "유비": {"At": [6, 3], "Face": "NW"},
     "관우": {"At": [7, 3], "Face": "NW"},
     "장비": {"At": [7, 4], "Face": "NW"},
-    "서주병#1": {"At": [9, 5], "Face": "NW", "Sprite": "light_infantry", "Faction": "han"},
-    "서주병#2": {"At": [6, 7], "Face": "NE", "Sprite": "light_infantry", "Faction": "han"},
-    "공손찬": {"At": [5, 12], "Face": "NE", "Off": true, "Sprite": "light_cavalry"},
-    "백마기#1": {"At": [4, 12], "Face": "NE", "Off": true, "Sprite": "light_cavalry_white", "Faction": "gongsun"},
-    "백마기#2": {"At": [7, 12], "Face": "NE", "Off": true, "Sprite": "light_cavalry_white", "Faction": "gongsun"}
+    "서주병#1": {"At": [9, 5], "Face": "NW", "Faction": "han", "Sprite": "light_infantry"},
+    "서주병#2": {"At": [6, 7], "Face": "NE", "Faction": "han", "Sprite": "light_infantry"},
+    "공손찬": {"At": [5, 12], "Face": "NE", "Sprite": "light_cavalry", "Off": true},
+    "백마기#1": {"At": [4, 12], "Face": "NE", "Faction": "gongsun", "Sprite": "light_cavalry_white", "Off": true},
+    "백마기#2": {"At": [7, 12], "Face": "NE", "Faction": "gongsun", "Sprite": "light_cavalry_white", "Off": true}
    },
    "Beats": {
     "c05-a1": [
      [
-      [{"Actor": "공손찬", "Enter": [5, 12], "Move": [5, 6]}, {"Actor": "백마기#1", "Enter": [4, 12], "Move": [3, 8], "After": 0.5}, {"Actor": "백마기#2", "Enter": [7, 12], "Move": [7, 8], "After": 0.8}, {"Actor": "유비", "Look": "SW"}],
+      [{"Actor": "공손찬", "Move": [5, 6], "Enter": [5, 12]}, {"Actor": "백마기#1", "Move": [3, 8], "Enter": [4, 12], "After": 0.5}, {"Actor": "백마기#2", "Move": [7, 8], "Enter": [7, 12], "After": 0.8}, {"Actor": "유비", "Look": "SW"}],
       [{"Actor": "공손찬", "Face": "NE"}, {"Actor": "백마기#1", "Face": "NE"}, {"Actor": "백마기#2", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}, {"Actor": "서주병#2", "Face": "SE"}]
      ]
     ],
@@ -69,7 +61,7 @@
    "Beats": {
     "c05-o1": [
      [
-      [{"Actor": "유비", "Enter": [11.75, 4.25], "Via": [[11.75, 4.75], [8.75, 4.75]], "Move": [8.75, 4.25]}, {"Actor": "관우", "Enter": [11.75, 3.75], "Move": [9.75, 3.75], "After": 0.4}, {"Actor": "장비", "Enter": [11.75, 5.25], "Move": [9.75, 5.25], "After": 0.8, "Speed": 0.6}],
+      [{"Actor": "유비", "Move": [8.75, 4.25], "Via": [[11.75, 4.75], [8.75, 4.75]], "Enter": [11.75, 4.25]}, {"Actor": "관우", "Move": [9.75, 3.75], "Enter": [11.75, 3.75], "After": 0.4}, {"Actor": "장비", "Move": [9.75, 5.25], "Enter": [11.75, 5.25], "Speed": 0.6, "After": 0.8}],
       [{"Actor": "유비", "Face": "SE"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ],
@@ -98,15 +90,15 @@
    "Cast": {
     "유비": {"Stay": true},
     "주인": {"Stay": true},
-    "삿갓 쓴 사내": {"At": [1.25, 2.25], "Face": "SE", "Pose": "sit", "Off": true, "Sprite": "caocao_hat_noncombat", "Faction": "wei"},
-    "조조": {"At": [1.25, 2.25], "Face": "SE", "Pose": "sit", "Sprite": "caocao_hat_noncombat"},
+    "삿갓 쓴 사내": {"At": [1.25, 2.25], "Face": "SE", "Faction": "wei", "Sprite": "caocao_hat_noncombat", "Off": true, "Pose": "sit"},
+    "조조": {"At": [1.25, 2.25], "Face": "SE", "Sprite": "caocao_hat_noncombat", "Pose": "sit"},
     "관우": {"At": [6.75, 4.75], "Face": "NW", "Off": true},
     "장비": {"At": [6.75, 4.75], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c05-c2": [
      [
-      [{"Actor": "유비", "Move": [2.25, 2.25]}, {"Actor": "장비", "Enter": [6.75, 4.75], "Via": [[5.75, 4.75], [5.75, 1.75]], "Move": [3.25, 1.75], "After": 0.3}, {"Actor": "관우", "Enter": [6.75, 4.75], "Via": [[5.75, 4.75], [5.75, 3.25]], "Move": [3.25, 3.25], "After": 0.9}],
+      [{"Actor": "유비", "Move": [2.25, 2.25]}, {"Actor": "장비", "Move": [3.25, 1.75], "Via": [[5.75, 4.75], [5.75, 1.75]], "Enter": [6.75, 4.75], "After": 0.3}, {"Actor": "관우", "Move": [3.25, 3.25], "Via": [[5.75, 4.75], [5.75, 3.25]], "Enter": [6.75, 4.75], "After": 0.9}],
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "장비", "Face": "NW", "Play": "action", "Emote": "!"}, {"Actor": "관우", "Face": "NW"}]
      ]
     ],
@@ -136,7 +128,7 @@
     "c05-c18": [
      [
       [{"Actor": "조조", "Move": [0.75, 3.75]}],
-      [{"Actor": "조조", "Via": [[0.75, 4.25]], "Move": [6.25, 3.75], "Exit": true}, {"Actor": "유비", "Look": "SE"}],
+      [{"Actor": "조조", "Move": [6.25, 3.75], "Via": [[0.75, 4.25]], "Exit": true}, {"Actor": "유비", "Look": "SE"}],
       [{"Wait": 0.6}],
       [{"Actor": "유비", "Face": "SE"}, {"Actor": "관우", "Face": "NW"}]
      ]
@@ -152,18 +144,18 @@
    "Map": "S_checkpoint",
    "Nodes": ["c05-gate", "c05-d1", "c05-d1b", "c05-d1c", "c05-d1d", "c05-d2", "c05-d3", "c05-d4", "c05-d6", "c05-d7", "c05-d8", "c05-d9", "c05-d10", "c05-d11", "c05-d12", "c05-d13", "c05-d14"],
    "Cast": {
-    "관리": {"At": [9, 3], "Face": "SE", "Sprite": "official_noncombat", "Faction": "han"},
-    "관문 병사#1": {"At": [10, 6], "Face": "SE", "Sprite": "light_infantry", "Faction": "han"},
-    "관문 병사#2": {"At": [7, 3], "Face": "SE", "Sprite": "light_infantry", "Faction": "han"},
+    "관리": {"At": [9, 3], "Face": "SE", "Faction": "han", "Sprite": "official_noncombat"},
+    "관문 병사#1": {"At": [10, 6], "Face": "SE", "Faction": "han", "Sprite": "light_infantry"},
+    "관문 병사#2": {"At": [7, 3], "Face": "SE", "Faction": "han", "Sprite": "light_infantry"},
     "유비": {"At": [13, 4], "Face": "NW", "Off": true},
-    "조조": {"At": [13, 4], "Face": "NW", "Off": true, "Sprite": "caocao_hat_noncombat"},
+    "조조": {"At": [13, 4], "Face": "NW", "Sprite": "caocao_hat_noncombat", "Off": true},
     "관우": {"At": [13, 4], "Face": "NW", "Off": true},
     "장비": {"At": [13, 5], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c05-d1": [
      [
-      [{"Prop": ["milestone", 1, 3]}, {"CamAt": [10, 4]}, {"Actor": "유비", "Enter": [13, 4], "Move": [10, 3]}, {"Actor": "조조", "Enter": [13, 4], "Move": [10, 4], "After": 0.9}, {"Actor": "관우", "Enter": [13, 4], "Move": [11, 4], "After": 1.8}, {"Actor": "장비", "Enter": [13, 5], "Move": [11, 5], "After": 2.2}],
+      [{"Prop": ["milestone", 1, 3]}, {"CamAt": [10, 4]}, {"Actor": "유비", "Move": [10, 3], "Enter": [13, 4]}, {"Actor": "조조", "Move": [10, 4], "Enter": [13, 4], "After": 0.9}, {"Actor": "관우", "Move": [11, 4], "Enter": [13, 4], "After": 1.8}, {"Actor": "장비", "Move": [11, 5], "Enter": [13, 5], "After": 2.2}],
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "조조", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}],
       [{"Actor": "조조", "Play": "action"}]
      ]
@@ -208,52 +200,52 @@
    "Cast": {
     "헌제": {"At": [6, 1], "Face": "SW", "Hold": true, "Pose": "throne"},
     "동탁": {"At": [7, 1], "Face": "SW"},
-    "대신#1": {"At": [2, 3], "Face": "NE", "Sprite": "official_purple_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#2": {"At": [3, 3], "Face": "NE", "Sprite": "official_purple_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#3": {"At": [4, 3], "Face": "NE", "Sprite": "official_purple_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#4": {"At": [8, 3], "Face": "NE", "Sprite": "official_purple_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#5": {"At": [9, 3], "Face": "NE", "Sprite": "official_purple_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#6": {"At": [10, 3], "Face": "NE", "Sprite": "official_purple_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#7": {"At": [2, 4], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#8": {"At": [3, 4], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#9": {"At": [4, 4], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#10": {"At": [8, 4], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#11": {"At": [9, 4], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#12": {"At": [10, 4], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#13": {"At": [2, 5], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#14": {"At": [3, 5], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#15": {"At": [4, 5], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#16": {"At": [8, 5], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#17": {"At": [9, 5], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#18": {"At": [10, 5], "Face": "NE", "Sprite": "official_crimson_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#19": {"At": [2, 6], "Face": "NE", "Sprite": "official_blue_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#20": {"At": [3, 6], "Face": "NE", "Sprite": "official_blue_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#21": {"At": [4, 6], "Face": "NE", "Sprite": "official_blue_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#22": {"At": [8, 6], "Face": "NE", "Sprite": "official_blue_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#23": {"At": [9, 6], "Face": "NE", "Sprite": "official_blue_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#24": {"At": [10, 6], "Face": "NE", "Sprite": "official_blue_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#25": {"At": [2, 7], "Face": "NE", "Sprite": "official_green_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#26": {"At": [3, 7], "Face": "NE", "Sprite": "official_green_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#27": {"At": [4, 7], "Face": "NE", "Sprite": "official_green_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#28": {"At": [8, 7], "Face": "NE", "Sprite": "official_green_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#29": {"At": [9, 7], "Face": "NE", "Sprite": "official_green_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#30": {"At": [10, 7], "Face": "NE", "Sprite": "official_green_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#31": {"At": [2, 8], "Face": "NE", "Sprite": "official_black_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#32": {"At": [3, 8], "Face": "NE", "Sprite": "official_black_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#33": {"At": [4, 8], "Face": "NE", "Sprite": "official_black_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#34": {"At": [8, 8], "Face": "NE", "Sprite": "official_black_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#35": {"At": [9, 8], "Face": "NE", "Sprite": "official_black_noncombat", "Pose": "bow", "Faction": "han"},
-    "대신#36": {"At": [10, 8], "Face": "NE", "Sprite": "official_black_noncombat", "Pose": "bow", "Faction": "han"},
-    "서량병#1": {"At": [0, 2], "Face": "SE", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#2": {"At": [0, 6], "Face": "SE", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#3": {"At": [0, 9], "Face": "SE", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#4": {"At": [12, 3], "Face": "NW", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#5": {"At": [12, 6], "Face": "NW", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#6": {"At": [12, 9], "Face": "NW", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#7": {"At": [5, 11], "Face": "NE", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#8": {"At": [7, 11], "Face": "NE", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#9": {"At": [5, 1], "Face": "SE", "Sprite": "heavy_infantry", "Faction": "dong"},
-    "서량병#10": {"At": [8, 2], "Face": "NW", "Sprite": "heavy_infantry", "Faction": "dong"}
+    "대신#1": {"At": [2, 3], "Face": "NE", "Faction": "han", "Sprite": "official_purple_noncombat", "Pose": "bow"},
+    "대신#2": {"At": [3, 3], "Face": "NE", "Faction": "han", "Sprite": "official_purple_noncombat", "Pose": "bow"},
+    "대신#3": {"At": [4, 3], "Face": "NE", "Faction": "han", "Sprite": "official_purple_noncombat", "Pose": "bow"},
+    "대신#4": {"At": [8, 3], "Face": "NE", "Faction": "han", "Sprite": "official_purple_noncombat", "Pose": "bow"},
+    "대신#5": {"At": [9, 3], "Face": "NE", "Faction": "han", "Sprite": "official_purple_noncombat", "Pose": "bow"},
+    "대신#6": {"At": [10, 3], "Face": "NE", "Faction": "han", "Sprite": "official_purple_noncombat", "Pose": "bow"},
+    "대신#7": {"At": [2, 4], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#8": {"At": [3, 4], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#9": {"At": [4, 4], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#10": {"At": [8, 4], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#11": {"At": [9, 4], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#12": {"At": [10, 4], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#13": {"At": [2, 5], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#14": {"At": [3, 5], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#15": {"At": [4, 5], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#16": {"At": [8, 5], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#17": {"At": [9, 5], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#18": {"At": [10, 5], "Face": "NE", "Faction": "han", "Sprite": "official_crimson_noncombat", "Pose": "bow"},
+    "대신#19": {"At": [2, 6], "Face": "NE", "Faction": "han", "Sprite": "official_blue_noncombat", "Pose": "bow"},
+    "대신#20": {"At": [3, 6], "Face": "NE", "Faction": "han", "Sprite": "official_blue_noncombat", "Pose": "bow"},
+    "대신#21": {"At": [4, 6], "Face": "NE", "Faction": "han", "Sprite": "official_blue_noncombat", "Pose": "bow"},
+    "대신#22": {"At": [8, 6], "Face": "NE", "Faction": "han", "Sprite": "official_blue_noncombat", "Pose": "bow"},
+    "대신#23": {"At": [9, 6], "Face": "NE", "Faction": "han", "Sprite": "official_blue_noncombat", "Pose": "bow"},
+    "대신#24": {"At": [10, 6], "Face": "NE", "Faction": "han", "Sprite": "official_blue_noncombat", "Pose": "bow"},
+    "대신#25": {"At": [2, 7], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat", "Pose": "bow"},
+    "대신#26": {"At": [3, 7], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat", "Pose": "bow"},
+    "대신#27": {"At": [4, 7], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat", "Pose": "bow"},
+    "대신#28": {"At": [8, 7], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat", "Pose": "bow"},
+    "대신#29": {"At": [9, 7], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat", "Pose": "bow"},
+    "대신#30": {"At": [10, 7], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat", "Pose": "bow"},
+    "대신#31": {"At": [2, 8], "Face": "NE", "Faction": "han", "Sprite": "official_black_noncombat", "Pose": "bow"},
+    "대신#32": {"At": [3, 8], "Face": "NE", "Faction": "han", "Sprite": "official_black_noncombat", "Pose": "bow"},
+    "대신#33": {"At": [4, 8], "Face": "NE", "Faction": "han", "Sprite": "official_black_noncombat", "Pose": "bow"},
+    "대신#34": {"At": [8, 8], "Face": "NE", "Faction": "han", "Sprite": "official_black_noncombat", "Pose": "bow"},
+    "대신#35": {"At": [9, 8], "Face": "NE", "Faction": "han", "Sprite": "official_black_noncombat", "Pose": "bow"},
+    "대신#36": {"At": [10, 8], "Face": "NE", "Faction": "han", "Sprite": "official_black_noncombat", "Pose": "bow"},
+    "서량병#1": {"At": [0, 2], "Face": "SE", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#2": {"At": [0, 6], "Face": "SE", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#3": {"At": [0, 9], "Face": "SE", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#4": {"At": [12, 3], "Face": "NW", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#5": {"At": [12, 6], "Face": "NW", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#6": {"At": [12, 9], "Face": "NW", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#7": {"At": [5, 11], "Face": "NE", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#8": {"At": [7, 11], "Face": "NE", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#9": {"At": [5, 1], "Face": "SE", "Faction": "dong", "Sprite": "heavy_infantry"},
+    "서량병#10": {"At": [8, 2], "Face": "NW", "Faction": "dong", "Sprite": "heavy_infantry"}
    },
    "Beats": {
     "c05-e2": [
@@ -275,22 +267,22 @@
     "원소": {"At": [1, 3], "Face": "SE", "Hold": true, "Pose": "sit"},
     "조조": {"At": [12, 4], "Face": "NW", "Off": true},
     "하후돈": {"At": [8, 0], "Face": "SW"},
-    "교모": {"At": [4, 1], "Face": "SW", "Pose": "sit", "Sprite": "official_noncombat", "Faction": "yuan"},
-    "한복": {"At": [6, 1], "Face": "SW", "Pose": "sit", "Sprite": "official_noncombat", "Faction": "yuan"},
+    "교모": {"At": [4, 1], "Face": "SW", "Faction": "yuan", "Sprite": "official_noncombat", "Pose": "sit"},
+    "한복": {"At": [6, 1], "Face": "SW", "Faction": "yuan", "Sprite": "official_noncombat", "Pose": "sit"},
     "원술": {"At": [3, 5], "Face": "NE", "Pose": "sit"},
-    "호위#1": {"At": [11, 2], "Face": "NW", "Sprite": "guards", "Faction": "yuan"},
-    "호위#2": {"At": [11, 5], "Face": "NW", "Sprite": "guards", "Faction": "yuan"},
+    "호위#1": {"At": [11, 2], "Face": "NW", "Faction": "yuan", "Sprite": "guards"},
+    "호위#2": {"At": [11, 5], "Face": "NW", "Faction": "yuan", "Sprite": "guards"},
     "손견": {"At": [4, 5], "Face": "NE", "Pose": "sit"},
     "공융": {"At": [5, 1], "Face": "SW", "Pose": "sit"},
     "유비": {"At": [12, 4], "Face": "NW", "Off": true},
     "관우": {"At": [12, 4], "Face": "NW", "Off": true},
     "장비": {"At": [12, 4], "Face": "NW", "Off": true},
-    "전령": {"At": [12, 4], "Face": "NW", "Off": true, "Sprite": "light_infantry"}
+    "전령": {"At": [12, 4], "Face": "NW", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c05-f1": [
      [
-      [{"Actor": "조조", "Enter": [12, 4], "Move": [9, 4]}, {"Actor": "유비", "Enter": [12, 4], "Move": [10, 4], "After": 0.4}, {"Actor": "관우", "Enter": [12, 4], "Move": [11, 3], "After": 0.9}, {"Actor": "장비", "Enter": [12, 4], "Move": [11, 4], "After": 1.4}],
+      [{"Actor": "조조", "Move": [9, 4], "Enter": [12, 4]}, {"Actor": "유비", "Move": [10, 4], "Enter": [12, 4], "After": 0.4}, {"Actor": "관우", "Move": [11, 3], "Enter": [12, 4], "After": 0.9}, {"Actor": "장비", "Move": [11, 4], "Enter": [12, 4], "After": 1.4}],
       [{"Actor": "조조", "Face": "SE"}, {"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ],
@@ -314,7 +306,7 @@
     ],
     "c05-f21": [
      [
-      [{"Actor": "전령", "Enter": [12, 4], "Move": [10, 4], "Speed": 2}],
+      [{"Actor": "전령", "Move": [10, 4], "Enter": [12, 4], "Speed": 2}],
       [{"Actor": "전령", "Face": "NW", "Play": "exhausted"}]
      ]
     ],
@@ -334,21 +326,21 @@
     "원소": {"At": [1, 3], "Face": "SE", "Hold": true, "Pose": "sit"},
     "조조": {"At": [7, 1], "Face": "SW", "Pose": "sit"},
     "하후돈": {"At": [8, 0], "Face": "SW"},
-    "교모": {"At": [4, 1], "Face": "SW", "Pose": "sit", "Sprite": "official_noncombat", "Faction": "yuan"},
-    "한복": {"At": [6, 1], "Face": "SW", "Pose": "sit", "Sprite": "official_noncombat", "Faction": "yuan"},
+    "교모": {"At": [4, 1], "Face": "SW", "Faction": "yuan", "Sprite": "official_noncombat", "Pose": "sit"},
+    "한복": {"At": [6, 1], "Face": "SW", "Faction": "yuan", "Sprite": "official_noncombat", "Pose": "sit"},
     "원술": {"At": [3, 5], "Face": "NE", "Pose": "sit"},
-    "호위#1": {"At": [11, 2], "Face": "NW", "Sprite": "guards", "Faction": "yuan"},
-    "호위#2": {"At": [11, 5], "Face": "NW", "Sprite": "guards", "Faction": "yuan"},
+    "호위#1": {"At": [11, 2], "Face": "NW", "Faction": "yuan", "Sprite": "guards"},
+    "호위#2": {"At": [11, 5], "Face": "NW", "Faction": "yuan", "Sprite": "guards"},
     "공융": {"At": [5, 1], "Face": "SW", "Pose": "sit"},
     "유비": {"At": [8, 4], "Face": "NW"},
     "관우": {"At": [9, 3], "Face": "NW"},
     "장비": {"At": [9, 5], "Face": "NW"},
-    "전령": {"At": [12, 4], "Face": "NW", "Off": true, "Sprite": "light_infantry"}
+    "전령": {"At": [12, 4], "Face": "NW", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c05-f25": [
      [
-      [{"Actor": "전령", "Enter": [12, 4], "Move": [10, 4], "Speed": 2}],
+      [{"Actor": "전령", "Move": [10, 4], "Enter": [12, 4], "Speed": 2}],
       [{"Actor": "전령", "Face": "NW", "Play": "exhausted"}]
      ]
     ],
@@ -376,15 +368,15 @@
     "관우": {"At": [6, 2], "Face": "NW"},
     "장비": {"At": [6, 3], "Face": "NW"},
     "손견": {"At": [-1, 2], "Face": "SE", "Off": true},
-    "손견병#1": {"At": [1, 3], "Face": "SE", "Sprite": "light_infantry", "Faction": "wu"},
-    "손견병#2": {"At": [0, 3], "Face": "SE", "Sprite": "light_infantry", "Faction": "wu"},
-    "손견병#3": {"At": [2, 3], "Face": "SE", "Sprite": "light_infantry", "Faction": "wu"}
+    "손견병#1": {"At": [1, 3], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry"},
+    "손견병#2": {"At": [0, 3], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry"},
+    "손견병#3": {"At": [2, 3], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c05-n10": [
      [
-      [{"CamAt": [3, 2]}, {"Actor": "손견병#1", "Play": "exhausted"}, {"Actor": "손견병#2", "Play": "exhausted", "After": 0.3}, {"Actor": "손견병#3", "Play": "exhausted", "After": 0.5}],
-      [{"Actor": "손견", "Enter": [-1, 2], "Move": [4, 2], "Speed": 0.7}],
+      [{"CamAt": [3, 2]}, {"Actor": "손견병#1", "Play": "exhausted"}, {"Actor": "손견병#2", "After": 0.3, "Play": "exhausted"}, {"Actor": "손견병#3", "After": 0.5, "Play": "exhausted"}],
+      [{"Actor": "손견", "Move": [4, 2], "Enter": [-1, 2], "Speed": 0.7}],
       [{"Actor": "손견", "Face": "SE", "Play": "action"}, {"Actor": "유비", "Face": "NW"}]
      ]
     ],

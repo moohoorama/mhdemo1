@@ -5,15 +5,15 @@
    "Nodes": ["c23-start", "c23-h01", "c23-h02", "c23-h03", "c23-h04", "c23-h05", "c23-h06", "c23-shinya-grant"],
    "Ambient": [{"CamAt": [6, 4]}],
    "Cast": {
-    "유표": {"At": [6, 1], "Face": "SW", "Pose": "sit", "Hold": true},
+    "유표": {"At": [6, 1], "Face": "SW", "Hold": true, "Pose": "sit"},
     "유비": {"At": [6, 12], "Face": "NE", "Off": true},
-    "호위#1": {"At": [8, 1], "Face": "SW", "Sprite": "guards", "Faction": "jing"},
-    "호위#2": {"At": [4, 1], "Face": "SW", "Sprite": "guards", "Faction": "jing"}
+    "호위#1": {"At": [8, 1], "Face": "SW", "Faction": "jing", "Sprite": "guards"},
+    "호위#2": {"At": [4, 1], "Face": "SW", "Faction": "jing", "Sprite": "guards"}
    },
    "Beats": {
     "c23-h01": [
      [
-      [{"Actor": "유비", "Enter": [6, 12], "Move": [6, 3], "Face": "NE", "Speed": 0.8}]
+      [{"Actor": "유비", "Move": [6, 3], "Enter": [6, 12], "Speed": 0.8, "Face": "NE"}]
      ]
     ],
     "c23-h03": [
@@ -31,7 +31,7 @@
      ],
      [
       [{"Actor": "유비", "Face": "SW"}],
-      [{"Actor": "유비", "Move": [6, 12], "Speed": 0.8, "Exit": true}]
+      [{"Actor": "유비", "Move": [6, 12], "Exit": true, "Speed": 0.8}]
      ]
     ]
    }
@@ -45,15 +45,15 @@
     "조운": {"At": [7, 5], "Face": "SE"},
     "유표": {"At": [13, 6], "Face": "NW", "Off": true},
     "괴월": {"At": [13, 6], "Face": "NW", "Off": true, "Hold": true},
-    "적로#1": {"At": [13, 6], "Face": "NW", "Off": true, "Sprite": "light_cavalry_horse", "Faction": "jing"},
-    "형주병#1": {"At": [12, 5], "Face": "NW", "Sprite": "light_infantry", "Faction": "jing"},
-    "형주병#2": {"At": [12, 7], "Face": "NW", "Sprite": "light_infantry", "Faction": "jing"},
+    "적로#1": {"At": [13, 6], "Face": "NW", "Faction": "jing", "Sprite": "light_cavalry_horse", "Off": true},
+    "형주병#1": {"At": [12, 5], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"},
+    "형주병#2": {"At": [12, 7], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"},
     "이적": {"At": [7, 6], "Face": "SE"}
    },
    "Beats": {
     "c23-g01": [
      [
-      [{"Actor": "유표", "Enter": [13, 6], "Move": [10, 6], "Speed": 0.8}, {"Actor": "적로#1", "Enter": [13, 6], "Move": [10, 7], "Speed": 0.8, "After": 0.4}, {"Actor": "괴월", "Enter": [13, 6], "Move": [12, 4], "After": 1.2}],
+      [{"Actor": "유표", "Move": [10, 6], "Enter": [13, 6], "Speed": 0.8}, {"Actor": "적로#1", "Move": [10, 7], "Enter": [13, 6], "Speed": 0.8, "After": 0.4}, {"Actor": "괴월", "Move": [12, 4], "Enter": [13, 6], "After": 1.2}],
       [{"Actor": "유표", "Face": "NW"}, {"Actor": "적로#1", "Face": "NW"}, {"Actor": "괴월", "Face": "NW"}]
      ]
     ],
@@ -74,7 +74,7 @@
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "적로#1", "Face": "NW"}, {"Actor": "유표", "Face": "NW"}]
      ],
      [
-      [{"Actor": "괴월", "Via": [[12, 6]], "Move": [13, 6], "Exit": true}, {"Actor": "유표", "Move": [13, 6], "Exit": true, "After": 0.6}]
+      [{"Actor": "괴월", "Move": [13, 6], "Via": [[12, 6]], "Exit": true}, {"Actor": "유표", "Move": [13, 6], "Exit": true, "After": 0.6}]
      ]
     ],
     "c23-g06": [
@@ -107,10 +107,10 @@
     "관우": {"At": [12, 4], "Face": "NW", "Off": true},
     "장비": {"At": [12, 6], "Face": "NW", "Off": true},
     "단복": {"At": [7, 6], "Face": "SE"},
-    "백성#1": {"At": [6, 8], "Face": "NE", "Sprite": "commoner_man", "Faction": "merchant"},
-    "백성#2": {"At": [8, 8], "Face": "NE", "Sprite": "commoner_woman", "Faction": "merchant"},
-    "백성#3": {"At": [5, 5], "Face": "SE", "Sprite": "commoner_elder", "Faction": "merchant"},
-    "백성#4": {"At": [9, 7], "Face": "NW", "Sprite": "commoner_man", "Faction": "merchant"},
+    "백성#1": {"At": [6, 8], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"},
+    "백성#2": {"At": [8, 8], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "백성#3": {"At": [5, 5], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_elder"},
+    "백성#4": {"At": [9, 7], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man"},
     "서서": {"At": [6, 6], "Face": "SE", "Off": true}
    },
    "Beats": {
@@ -121,7 +121,7 @@
     ],
     "c23-m02": [
      [
-      [{"Actor": "유비", "Enter": [14, 5], "Move": [10, 5]}, {"Actor": "관우", "Enter": [14, 4], "Move": [11, 4], "After": 0.3}, {"Actor": "장비", "Enter": [14, 6], "Move": [11, 6], "After": 0.5}],
+      [{"Actor": "유비", "Move": [10, 5], "Enter": [14, 5]}, {"Actor": "관우", "Move": [11, 4], "Enter": [14, 4], "After": 0.3}, {"Actor": "장비", "Move": [11, 6], "Enter": [14, 6], "After": 0.5}],
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}, {"Actor": "단복", "Face": "SE"}]
      ]
     ],
@@ -147,7 +147,7 @@
     ],
     "c23-m11": [
      [
-      [{"Actor": "단복", "Place": [40, 6]}, {"Actor": "서서", "Enter": [6, 6], "Move": [6, 6]}],
+      [{"Actor": "단복", "Place": [40, 6]}, {"Actor": "서서", "Move": [6, 6], "Enter": [6, 6]}],
       [{"Actor": "서서", "Face": "SE"}]
      ]
     ],
@@ -198,7 +198,7 @@
     ],
     "c23-t06": [
      [
-      [{"Actor": "관우", "Enter": [10, 4], "Move": [8, 4]}, {"Actor": "장비", "Enter": [10, 4], "Move": [7, 4], "After": 0.4}],
+      [{"Actor": "관우", "Move": [8, 4], "Enter": [10, 4]}, {"Actor": "장비", "Move": [7, 4], "Enter": [10, 4], "After": 0.4}],
       [{"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ],
@@ -227,7 +227,7 @@
    "Beats": {
     "c23-a01": [
      [
-      [{"Actor": "서서", "Enter": [10, 2], "Move": [6, 2]}, {"Actor": "장비", "Move": [5, 3], "After": 0.4}],
+      [{"Actor": "서서", "Move": [6, 2], "Enter": [10, 2]}, {"Actor": "장비", "Move": [5, 3], "After": 0.4}],
       [{"Actor": "장비", "Face": "NW"}]
      ]
     ],
@@ -251,7 +251,7 @@
   "c23-visit2": {
    "Map": "S_vil_peace",
    "Time": "dawn",
-   "Grass": {"hue": 0, "sat": 0.04, "val": 1.8},
+   "Grass": {"sat": 0.04, "val": 1.8},
    "Snow": 1,
    "Nodes": ["c23-visit2", "c23-b01", "c23-b02", "c23-b03", "c23-b04", "c23-b05"],
    "Cast": {
@@ -295,13 +295,13 @@
     "간옹": {"At": [4, 2], "Face": "SW"},
     "손건": {"At": [2, 3], "Face": "NE"},
     "이적": {"At": [4, 3], "Face": "NW"},
-    "전령": {"At": [2, 5], "Face": "NE", "Sprite": "light_infantry", "Faction": "shu", "Off": true},
+    "전령": {"At": [2, 5], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true},
     "서서": {"At": [3, 4], "Face": "NE"}
    },
    "Beats": {
     "c23-o01": [
      [
-      [{"Actor": "전령", "Enter": [2, 6], "Move": [2, 5], "Speed": 2}],
+      [{"Actor": "전령", "Move": [2, 5], "Enter": [2, 6], "Speed": 2}],
       [{"Actor": "유비", "Emote": "!"}, {"Actor": "장비", "Face": "SW"}, {"Actor": "관우", "Face": "SE"}]
      ]
     ],

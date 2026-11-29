@@ -14,12 +14,12 @@
     "조운": {"At": [8, 3], "Face": "SW"},
     "번궁": {"At": [8, 5], "Face": "NW"},
     "고순": {"At": [6, 6], "Face": "NE", "If": ["party:gaoshun"]},
-    "마을 사람": {"At": [17, 4], "Face": "NW", "Off": true, "Sprite": "commoner_man", "Faction": "han"}
+    "마을 사람": {"At": [17, 4], "Face": "NW", "Faction": "han", "Sprite": "commoner_man", "Off": true}
    },
    "Beats": {
     "c20-a01": [
      [
-      [{"Actor": "마을 사람", "Enter": [17, 4], "Move": [11, 4], "Face": "NW", "Speed": 1.6}],
+      [{"Actor": "마을 사람", "Move": [11, 4], "Enter": [17, 4], "Speed": 1.6, "Face": "NW"}],
       [{"Actor": "유비", "Emote": "!"}, {"Actor": "장비", "Face": "SE"}]
      ]
     ],
@@ -49,16 +49,16 @@
     "미방": {"At": [10, 9], "Face": "SE"},
     "번궁": {"At": [11, 3], "Face": "SE"},
     "고순": {"At": [10, 6], "Face": "SE", "If": ["party:gaoshun"]},
-    "관우": {"At": [17, 5], "Face": "NW", "Off": true, "Sprite": "guanyu", "Mount": "red_hare"},
+    "관우": {"At": [17, 5], "Face": "NW", "Sprite": "guanyu", "Mount": "red_hare", "Off": true},
     "관평": {"At": [17, 5], "Face": "NW", "Off": true},
     "주창": {"At": [17, 4], "Face": "NW", "Off": true},
     "진진": {"At": [17, 4], "Face": "NW", "Off": true},
-    "전령": {"At": [21, 5], "Face": "NW", "Off": true, "Sprite": "light_infantry"}
+    "전령": {"At": [21, 5], "Face": "NW", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c20-r01": [
      [
-      [{"Actor": "관우", "Enter": [17, 5], "Move": [14, 5], "Face": "NW"}, {"Actor": "관평", "Enter": [17, 5], "Move": [15, 5], "Face": "NW", "After": 0.3}, {"Actor": "주창", "Enter": [17, 4], "Move": [14, 4], "Face": "NW", "After": 0.3}, {"Actor": "진진", "Enter": [17, 4], "Move": [15, 4], "Face": "NW", "After": 0.9}]
+      [{"Actor": "관우", "Move": [14, 5], "Enter": [17, 5], "Face": "NW"}, {"Actor": "관평", "Move": [15, 5], "Enter": [17, 5], "After": 0.3, "Face": "NW"}, {"Actor": "주창", "Move": [14, 4], "Enter": [17, 4], "After": 0.3, "Face": "NW"}, {"Actor": "진진", "Move": [15, 4], "Enter": [17, 4], "After": 0.9, "Face": "NW"}]
      ]
     ],
     "c20-r02": [
@@ -95,7 +95,7 @@
     ],
     "c20-r10b": [
      [
-      [{"Actor": "장비", "Move": [13, 5], "Face": "SE", "Speed": 0.7}]
+      [{"Actor": "장비", "Move": [13, 5], "Speed": 0.7, "Face": "SE"}]
      ]
     ],
     "c20-r10c": [
@@ -115,7 +115,7 @@
     ],
     "c20-envoy-01": [
      [
-      [{"Actor": "전령", "Move": [14, 7], "Face": "NW", "Enter": [21, 7]}]
+      [{"Actor": "전령", "Move": [14, 7], "Enter": [21, 7], "Face": "NW"}]
      ]
     ],
     "c20-envoy-02": [
@@ -124,7 +124,8 @@
      ]
     ],
     "c20-envoy-03": [
-     [],
+     [
+     ],
      [
       [{"Actor": "유비", "Move": [11, 4], "Face": "SE"}]
      ]
