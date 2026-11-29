@@ -354,60 +354,87 @@ func shopIssues(d *content.Data, file, where string, a *content.ExploreArea, x *
 	warn := func(shop, msg string) {
 		out = append(out, Issue{Level: "warn", Rule: RuleShopNotice, Where: where, Subject: shop, Msg: msg})
 	}
-	doors := map[string]bool{}
+	// a shop is a room the hero enters by a door of this area and leaves only back to it, or a stall: a keeper
+	// standing out here, whose place stands for the door
+	type door struct {
+		name, shop string
+		at         [2]int
+		object     *[2]int
+	}
+	var shops []door
+	here := ""
+	for name, area := range x.Areas {
+		if area == a {
+			here = name
+		}
+	}
+	// isRoom: every way out leads to the one area it was entered from
+	isRoom := func(room *content.ExploreArea, from string) bool {
+		return len(room.Exits) > 0 && !slices.ContainsFunc(room.Exits, func(back content.ExploreExit) bool { return back.To != from })
+	}
 	for _, e := range a.Exits {
 		room := x.Areas[e.To]
-		if room == nil {
+		if room == nil || !isRoom(room, here) {
 			continue
 		}
 		for _, k := range sortedPeople(room) {
-			shop := room.People[k].Shop
-			if shop == "" {
-				continue
+			if shop := room.People[k].Shop; shop != "" {
+				shops = append(shops, door{e.Name, shop, e.At, e.Object})
 			}
-			doors[shop] = true
-			stock := d.NewStock(file, shop)
-			if len(stock) == 0 {
-				continue
+		}
+	}
+	if len(a.Exits) == 0 || !isRoom(a, a.Exits[0].To) {
+		for _, k := range sortedPeople(a) {
+			if shop := a.People[k].Shop; shop != "" {
+				shops = append(shops, door{k, shop, a.People[k].At, nil})
 			}
-			var names []string
-			for _, id := range stock {
-				names = append(names, d.StockName(id))
+		}
+	}
+	doors := map[string]bool{}
+	for _, e := range shops {
+		shop := e.shop
+		doors[shop] = true
+		stock := d.NewStock(file, shop)
+		if len(stock) == 0 {
+			continue
+		}
+		var names []string
+		for _, id := range stock {
+			names = append(names, d.StockName(id))
+		}
+		crier := noticeNear(a, "shop:"+shop, e.at, shopNoticeDist)
+		if crier == nil {
+			warn(shop, fmt.Sprintf("%s (%s)에 새 물건(%s)이 들어왔는데, 입구 근처 %d칸 안에 이를 말풍선으로 알리는 사람(Notice %q, Chatter)이 없습니다", e.name, d.Shops[shop].Name, strings.Join(names, ", "), shopNoticeDist, "shop:"+shop))
+			continue
+		}
+		var talk []string
+		for _, l := range crier.Talk {
+			talk = append(talk, l[1])
+		}
+		if len(talk) == 0 {
+			warn(shop, fmt.Sprintf("%s 앞에서 새 물건을 알리는 사람에게 말을 걸어도 할 말이 없습니다. 새 물건(%s)을 설명해야 합니다", e.name, strings.Join(names, ", ")))
+		}
+		if miss := missingNames(names, strings.Join(talk, " ")); len(talk) > 0 && len(miss) > 0 {
+			warn(shop, fmt.Sprintf("%s 앞에서 말을 걸었을 때 새 물건 %s 의 설명이 없습니다", e.name, strings.Join(miss, ", ")))
+		}
+		for _, text := range append(append([]string{}, talk...), strings.Split(crier.Chatter, "|")...) {
+			if num := productNumber(text); num != "" {
+				warn(shop, fmt.Sprintf("%s 앞의 안내 %q 에 상품 수치 %q 이(가) 있습니다. 값·회복량·능력치 숫자는 데이터가 바뀌면 어긋나므로 적지 않습니다", e.name, text, num))
 			}
-			crier := noticeNear(a, "shop:"+shop, e.At, shopNoticeDist)
-			if crier == nil {
-				warn(shop, fmt.Sprintf("%s (%s)에 새 물건(%s)이 들어왔는데, 입구 근처 %d칸 안에 이를 말풍선으로 알리는 사람(Notice %q, Chatter)이 없습니다", e.Name, d.Shops[shop].Name, strings.Join(names, ", "), shopNoticeDist, "shop:"+shop))
-				continue
-			}
-			var talk []string
-			for _, l := range crier.Talk {
-				talk = append(talk, l[1])
-			}
-			if len(talk) == 0 {
-				warn(shop, fmt.Sprintf("%s 앞에서 새 물건을 알리는 사람에게 말을 걸어도 할 말이 없습니다. 새 물건(%s)을 설명해야 합니다", e.Name, strings.Join(names, ", ")))
-			}
-			if miss := missingNames(names, strings.Join(talk, " ")); len(talk) > 0 && len(miss) > 0 {
-				warn(shop, fmt.Sprintf("%s 앞에서 말을 걸었을 때 새 물건 %s 의 설명이 없습니다", e.Name, strings.Join(miss, ", ")))
-			}
-			for _, text := range append(append([]string{}, talk...), strings.Split(crier.Chatter, "|")...) {
-				if num := productNumber(text); num != "" {
-					warn(shop, fmt.Sprintf("%s 앞의 안내 %q 에 상품 수치 %q 이(가) 있습니다. 값·회복량·능력치 숫자는 데이터가 바뀌면 어긋나므로 적지 않습니다", e.Name, text, num))
-				}
-			}
-			if miss := missingNames(names, strings.Split(crier.Chatter, "|")...); len(miss) > 0 {
-				warn(shop, fmt.Sprintf("%s 앞의 말풍선에 새 물건 %s 이(가) 없습니다", e.Name, strings.Join(miss, ", ")))
-			}
-			front := e.At[1] - 2
-			if e.Object != nil {
-				front = e.Object[1]
-			}
-			toDoor := content.Toward(content.Point{X: crier.At[0], Y: crier.At[1]}, content.Point{X: e.At[0], Y: e.At[1]})
-			switch {
-			case crier.At == e.At || crier.At[1] < front:
-				warn(shop, fmt.Sprintf("%s 앞의 알리는 사람(%v)이 문 자리이거나 건물 뒤에 서 있습니다. 건물 앞 길에 세웁니다", e.Name, crier.At))
-			case crier.Face != toDoor && crier.Face != "SW":
-				warn(shop, fmt.Sprintf("%s 앞의 알리는 사람이 %s 를 봅니다. 문(%s)이나 길(SW) 쪽을 봐야 합니다", e.Name, crier.Face, toDoor))
-			}
+		}
+		if miss := missingNames(names, strings.Split(crier.Chatter, "|")...); len(miss) > 0 {
+			warn(shop, fmt.Sprintf("%s 앞의 말풍선에 새 물건 %s 이(가) 없습니다", e.name, strings.Join(miss, ", ")))
+		}
+		front := e.at[1] - 2
+		if e.object != nil {
+			front = e.object[1]
+		}
+		toDoor := content.Toward(content.Point{X: crier.At[0], Y: crier.At[1]}, content.Point{X: e.at[0], Y: e.at[1]})
+		switch {
+		case crier.At == e.at || crier.At[1] < front:
+			warn(shop, fmt.Sprintf("%s 앞의 알리는 사람(%v)이 문 자리이거나 건물 뒤에 서 있습니다. 건물 앞 길에 세웁니다", e.name, crier.At))
+		case crier.Face != toDoor && crier.Face != "SW":
+			warn(shop, fmt.Sprintf("%s 앞의 알리는 사람이 %s 를 봅니다. 문(%s)이나 길(SW) 쪽을 봐야 합니다", e.name, crier.Face, toDoor))
 		}
 	}
 	for _, k := range sortedPeople(a) {

@@ -477,6 +477,21 @@ func TestAShopWithNewStockIsAnnouncedNearItsDoor(t *testing.T) {
 		require.Len(t, issues, 1)
 		assert.Contains(t, issues[0].Msg, "입구가 있는 바깥이 아닙니다")
 	})
+	t.Run("a stall on the street: its keeper's place is the door", func(t *testing.T) {
+		d, x := shopWalk(nil, "iron")
+		street := x.Areas["street"]
+		street.People["대장장이"] = &content.ExplorePerson{At: [2]int{20, 20}, Shop: "iron"}
+		delete(x.Areas["smithy"].People, "주인")
+		x.Areas["home"] = &content.ExploreArea{Exits: []content.ExploreExit{{Name: "거리로", At: [2]int{5, 5}, To: "street"}}}
+		street.Exits = append(street.Exits, content.ExploreExit{Name: "집", To: "home"})
+		issues := shopIssues(d, "w", "w/street", street, x)
+		require.Len(t, issues, 1)
+		assert.Contains(t, issues[0].Msg, "말풍선으로 알리는 사람")
+		street.People["외치는 사람"] = good()
+		street.People["외치는 사람"].At = [2]int{22, 21}
+		assert.Empty(t, shopIssues(d, "w", "w/street", street, x))
+		assert.Empty(t, shopIssues(d, "w", "w/home", x.Areas["home"], x), "the way out of a house is no shop's door")
+	})
 	t.Run("the first chapter holds the opening stock", func(t *testing.T) {
 		d, x := shopWalk(nil, "iron")
 		d.Chapters = d.Chapters[:1]
