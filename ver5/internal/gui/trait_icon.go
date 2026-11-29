@@ -26,6 +26,17 @@ var toneColors = map[string]color.NRGBA{
 	"craft":  {R: 192, G: 112, B: 224, A: 255},
 }
 
+// toneInk is a trait name's colour in its tone's hue, lifted to read on the dark windows.
+var toneInk = map[string]color.NRGBA{
+	"attack": {R: 240, G: 116, B: 96, A: 255},
+	"heal":   {R: 255, G: 255, B: 255, A: 255},
+	"buff":   {R: 132, G: 214, B: 116, A: 255},
+	"debuff": {R: 200, G: 184, B: 216, A: 255},
+	"guard":  {R: 124, G: 178, B: 240, A: 255},
+	"move":   {R: 240, G: 224, B: 96, A: 255},
+	"craft":  {R: 212, G: 144, B: 236, A: 255},
+}
+
 // debuffHalo rims the near-black debuff icon so it reads on the dark windows.
 var debuffHalo = color.NRGBA{R: 200, G: 184, B: 216, A: 255}
 
