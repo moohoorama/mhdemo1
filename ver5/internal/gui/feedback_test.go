@@ -29,7 +29,7 @@ func TestFeedbackRecordsAndSaves(t *testing.T) {
 	g.fbRecord(fbInput{click: &image.Point{uiW / 2, uiH / 2}, keys: []ebiten.Key{ebiten.KeyR}})
 	g.request(session.Request{Op: "command", Command: core.Command{Kind: "talk", Target: "백성"}})
 	g.openFeedback()
-	g.fb.text = []rune("장비가 주점에 안 가요")
+	g.fb.entry = newTextEntry("장비가 주점에 안 가요", true)
 	dir, err := g.writeFeedback(time.Date(2026, 11, 28, 18, 0, 0, 0, time.Local))
 	require.NoError(t, err)
 

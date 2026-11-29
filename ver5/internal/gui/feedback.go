@@ -68,7 +68,7 @@ type feedback struct {
 	open     bool
 	wantShot bool
 	shot     *image.RGBA
-	text     []rune
+	entry    *textEntry // the comment being typed
 	dir      string // where bundles go; the save folder's feedback/ when empty
 }
 
@@ -169,7 +169,7 @@ func (g *Game) fbRequest(q session.Request, r session.Response) {
 
 // openFeedback takes the screen as it is and opens the comment window over it.
 func (g *Game) openFeedback() {
-	g.fb.open, g.fb.wantShot, g.fb.shot, g.fb.text = true, true, nil, nil
+	g.fb.open, g.fb.wantShot, g.fb.shot, g.fb.entry = true, true, nil, newTextEntry("", true)
 }
 
 // fbShoot keeps the frame drawn under the comment window, before the window is drawn on it.
@@ -186,18 +186,13 @@ func (g *Game) fbShoot(dst *ebiten.Image) {
 // updateFeedback types the comment: Enter keeps it, Shift+Enter breaks the line, Esc drops it.
 func (g *Game) updateFeedback() {
 	f := &g.fb
-	f.text = ebiten.AppendInputChars(f.text)
-	if keyJustPressed(ebiten.KeyBackspace) && len(f.text) > 0 {
-		f.text = f.text[:len(f.text)-1]
-	}
-	shift := ebiten.IsKeyPressed(ebiten.KeyShift)
-	switch {
-	case keyJustPressed(ebiten.KeyEnter) && shift:
-		f.text = append(f.text, '\n')
-	case keyJustPressed(ebiten.KeyEnter):
+	switch done, cancel := f.entry.update(); {
+	case done:
 		g.saveFeedback()
-	case keyJustPressed(ebiten.KeyEscape):
+		return
+	case cancel:
 		f.open = false
+		return
 	}
 	if mouseJustPressed(ebiten.MouseButtonLeft) {
 		x, y := cursorPos()
@@ -242,7 +237,7 @@ func (g *Game) writeFeedback(at time.Time) (string, error) {
 		}
 		return os.WriteFile(filepath.Join(dir, name), b, 0o644)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "comment.txt"), []byte(string(f.text)+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "comment.txt"), []byte(f.entry.finish()+"\n"), 0o644); err != nil {
 		return "", err
 	}
 	if f.shot != nil {
@@ -284,24 +279,7 @@ func (g *Game) drawFeedback(dst *ebiten.Image) {
 	box := image.Rect(r.Min.X+20, r.Min.Y+30, r.Max.X-20, r.Max.Y-64)
 	rect(dst, float32(box.Min.X), float32(box.Min.Y), float32(box.Dx()), float32(box.Dy()), color.NRGBA{R: 20, G: 16, B: 14, A: 235})
 	strokeRect(dst, float32(box.Min.X)+.5, float32(box.Min.Y)+.5, float32(box.Dx()-1), float32(box.Dy()-1), 1, goldDim)
-	text := string(g.fb.text)
-	if int(g.uiSeconds*2)%2 == 0 {
-		text += "▏"
-	}
-	y := float64(box.Min.Y + 8)
-	for _, para := range strings.Split(text, "\n") {
-		lines := g.wrapLines(para, 15, float64(box.Dx()-16))
-		if len(lines) == 0 {
-			lines = []string{""}
-		}
-		for _, l := range lines {
-			if y+22 > float64(box.Max.Y) {
-				break
-			}
-			g.label(dst, l, float64(box.Min.X+8), y, 15, ink)
-			y += 22
-		}
-	}
+	g.drawEntry(dst, g.fb.entry, box.Inset(4), 15)
 	g.label(dst, "Enter 저장 · Shift+Enter 줄바꿈 · Esc 취소", float64(r.Min.X+20), float64(r.Max.Y-50), 13, muted)
 	g.centeredBtn(dst, image.Rect(r.Max.X-220, r.Max.Y-52, r.Max.X-124, r.Max.Y-18), "저장", g.saveFeedback)
 	g.centeredBtn(dst, image.Rect(r.Max.X-116, r.Max.Y-52, r.Max.X-20, r.Max.Y-18), "취소", func() { g.fb.open = false })
