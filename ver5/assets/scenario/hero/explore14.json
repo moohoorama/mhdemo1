@@ -99,8 +99,8 @@
     },
     "단양병#1": {
      "At": [
-      12,
-      24
+      5,
+      15
      ],
      "Face": "NE",
      "Sprite": "light_infantry",
@@ -108,8 +108,8 @@
     },
     "단양병#2": {
      "At": [
-      12,
-      22
+      5,
+      17
      ],
      "Face": "NE",
      "Sprite": "light_infantry",
@@ -191,8 +191,8 @@
     },
     "소금 장수": {
      "At": [
-      31,
-      19
+      23,
+      21
      ],
      "Face": "SE",
      "Sprite": "commoner_man",
@@ -345,8 +345,8 @@
     },
     "도구점 점원": {
      "At": [
-      27,
-      16
+      39,
+      11
      ],
      "Face": "SW",
      "Sprite": "commoner_man",

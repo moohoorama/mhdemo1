@@ -260,8 +260,8 @@
    "People": {
     "현병#2": {
      "At": [
-      22,
-      1
+      33,
+      15
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -269,8 +269,8 @@
     },
     "현병#3": {
      "At": [
-      26,
-      1
+      31,
+      15
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -278,8 +278,8 @@
     },
     "아낙": {
      "At": [
-      16,
-      16
+      23,
+      25
      ],
      "Face": "SE",
      "Sprite": "commoner_woman",
@@ -334,8 +334,8 @@
     },
     "장꾼": {
      "At": [
-      32,
-      22
+      19,
+      5
      ],
      "Face": "NW",
      "Sprite": "commoner_man",
@@ -394,8 +394,8 @@
     },
     "장비@pingyuan": {
      "At": [
-      13,
-      9
+      29,
+      15
      ],
      "Face": "SE",
      "Talk": [
@@ -420,8 +420,8 @@
     },
     "간옹@pingyuan": {
      "At": [
-      7,
-      14
+      3,
+      25
      ],
      "Face": "SE",
      "Pose": "sit",

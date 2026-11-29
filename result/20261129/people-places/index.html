@@ -1,0 +1,22 @@
+<title>사람 자리 맞추기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2efe8;--fg:#24201b;--muted:#6c665b;--line:#d9d2c4;--font:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--fg:#ebe6dc;--muted:#a29b8e;--line:#3a3631;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--fg:#ebe6dc;--muted:#a29b8e;--line:#3a3631;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.6;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:24px}h1{font-size:1.6rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}
+p,li{max-width:78ch}ul{margin:0;padding-left:1.2em}figure{margin:0}img{width:100%;border-radius:4px}figcaption{font-size:.85rem;color:var(--muted)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (max-width:700px){.g{grid-template-columns:1fr}}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}td:first-child{white-space:nowrap;color:var(--muted)}
+</style>
+<main><div><h1>사람 자리 맞추기</h1><p>성·마을을 다시 짠 뒤 절대 좌표 그대로 남아 어긋났던 사람과 장면 자리를, 그 사람이 있어야 할 곳 기준으로 옮겼습니다.</p>
+<ul><li>이름으로 정한 장소: 장사꾼은 매대, 점원·문지기는 그 건물 문 앞, 성문 병사는 성문 안쪽, 훈련하는 병사는 연병장, 우물가 사람은 우물, 뱃사공은 물가.</li>
+<li>이름과 무관해도 원래 역할 건물 문 가까이 있던 사람(간옹·관우·장비 같은 장수 포함)은 그 건물 문 쪽으로.</li>
+<li>훈련하는 병사가 있는 맵(허도·업·신도·북해·소패·서주성)에 연병장(흙 마당·무기걸이·깃발)을 두었습니다.</li>
+<li>장면: 옮긴 사람이 같은 자리에 서는 장면과, 옛 건물 문 가까이 짜인 자리는 문이 옮겨 간 만큼 따라갑니다. 옮겨서 걸음이 건물을 지나게 되는 배우는 그 장면에서 옮기지 않습니다.</li>
+<li>탁현: 주점을 성문 바로 앞에 두었습니다. 방문 앞에서 장비가 주점으로 걸어가는 게 보이고, 간옹의 안내("익덕은 주점에 갔소", "주점에 가보시오")가 그대로 맞습니다.</li></ul></div>
+<div><h2>탁현</h2><div class="g"><figure><img src="img/S_zhuo.jpg" alt="탁현 새 배치"><figcaption>성문(왼쪽 위) 바로 앞에 주점, 안쪽에 관청·장터·도구점</figcaption></figure><figure><img src="img/c01.jpg" alt="1장 시작 캡처"><figcaption>1장 시작: 방문 앞 유비, 장비가 주점 쪽으로</figcaption></figure></div></div>
+<div><h2>연병장</h2><div class="g"><figure><img src="img/S_xudu.jpg" alt="허도"><figcaption>허도</figcaption></figure><figure><img src="img/S_ye.jpg" alt="업"><figcaption>업</figcaption></figure></div></div>
+<div><h2>옮긴 사람 (맵별)</h2><div class="wrap"><table><tr><td>beihai</td><td>북해병→연병장</td></tr><tr><td>jiangling</td><td>조운→관청 앞, 간옹→주점 앞</td></tr><tr><td>luoyang</td><td>상인→매대, 관병→관청 앞, 장사꾼→매대</td></tr><tr><td>pingyuan</td><td>간옹→주점 앞, 현병→관청 앞, 아낙→도구점 앞, 장꾼→매대, 도구점 점원→도구점 앞, 장비→관청 앞</td></tr><tr><td>road_town</td><td>장꾼→매대</td></tr><tr><td>runan</td><td>관우→관청 앞, 장비→도구점 앞, 장사꾼→매대</td></tr><tr><td>xiangyang</td><td>장터 상인→매대, 간옹→주점 앞, 관청 문지기→관청 앞, 소금 장수→매대, 아이→관청 앞, 주점 심부름꾼→주점 앞, 양양 백성→주점 앞, 양양 병사→관청 앞, 조운→저택 앞, 손건→저택 앞, 채씨 병사→관청 앞</td></tr><tr><td>xiaopei</td><td>관우→관청 앞, 피난 상인→매대, 단양병→연병장</td></tr><tr><td>xiapi</td><td>비단 장수→매대, 행상→매대, 소금 장수→매대, 장꾼→매대, 간옹→주점 앞</td></tr><tr><td>xindu</td><td>관우→관청 앞, 장꾼→매대, 무술 사범→연병장, 장비→관청 앞</td></tr><tr><td>xinye</td><td>간옹→도구점 앞, 손건→관청 앞, 미축→도구점 앞, 장비→주점 앞, 노인→관청 앞</td></tr><tr><td>xudu</td><td>노인→도구점 앞, 상인→매대, 궁문 병사→저택 앞, 저택 문지기→저택 앞, 간옹→주점 앞, 손건→관청 앞, 병사→연병장, 교관→연병장</td></tr><tr><td>xuzhou_town</td><td>단양병→연병장, 소금 장수→매대, 도구점 점원→도구점 앞</td></tr><tr><td>ye</td><td>관청 문지기→관청 앞, 원소군 병사→연병장, 선비→주점 앞, 상인→매대, 장군 댁 문지기→저택 앞</td></tr><tr><td>zhuo</td><td>관병→관청 앞, 백성→주점 앞, 아낙→주점 앞, 장꾼→매대, 간옹→주점 앞</td></tr></table></div></div></main>

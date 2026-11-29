@@ -7,7 +7,7 @@
     "유비": {"Stay": true},
     "백성": {"Stay": true},
     "아낙": {"Stay": true},
-    "장비": {"At": [5.25, 5.25], "Face": "NW", "Off": true}
+    "장비": {"At": [4, 7], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c01-n1": [
@@ -18,7 +18,7 @@
     ],
     "c01-n3": [
      [
-      [{"Actor": "장비", "Enter": [5.25, 5.25], "Move": [1, 6]}],
+      [{"Actor": "장비", "Enter": [4, 7], "Move": [1, 6]}],
       [{"Actor": "장비", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
      ]
     ],

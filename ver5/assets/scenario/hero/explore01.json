@@ -20,12 +20,12 @@
     {
      "Name": "관청",
      "At": [
-      12,
-      22
+      20,
+      9
      ],
      "Object": [
-      12,
-      20
+      20,
+      7
      ],
      "To": "office",
      "Face": "NE"
@@ -33,12 +33,12 @@
     {
      "Name": "주점",
      "At": [
-      21,
-      9
+      9,
+      21
      ],
      "Object": [
-      21,
-      7
+      9,
+      19
      ],
      "To": "tavern",
      "Face": "NE"
@@ -46,12 +46,12 @@
     {
      "Name": "도구점",
      "At": [
-      27,
-      22
+      29,
+      9
      ],
      "Object": [
-      27,
-      20
+      29,
+      7
      ],
      "To": "tools",
      "Face": "NE"
@@ -89,8 +89,8 @@
    "People": {
     "관병": {
      "At": [
-      11,
-      7
+      19,
+      13
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -107,8 +107,8 @@
     },
     "관병@after": {
      "At": [
-      11,
-      7
+      21,
+      13
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -125,8 +125,8 @@
     },
     "백성": {
      "At": [
-      9,
-      11
+      5,
+      23
      ],
      "Face": "NW",
      "Sprite": "commoner_man",
@@ -162,7 +162,7 @@
     "아낙": {
      "At": [
       13,
-      12
+      21
      ],
      "Face": "NW",
      "Sprite": "commoner_woman",
@@ -270,8 +270,8 @@
     },
     "장꾼#1": {
      "At": [
-      16,
-      16
+      3,
+      5
      ],
      "Face": "NW",
      "Sprite": "commoner_man",
@@ -280,20 +280,20 @@
     },
     "대장장이": {
      "At": [
-      27,
-      9
+      13,
+      25
      ],
-     "Face": "SW",
+     "Face": "SE",
      "Sprite": "blacksmith_noncombat",
      "Faction": "han",
      "Shop": "weapons"
     },
     "견습공": {
      "At": [
-      29,
-      9
+      13,
+      23
      ],
-     "Face": "SW",
+     "Face": "SE",
      "Sprite": "commoner_man",
      "Faction": "merchant",
      "Talk": [
@@ -334,8 +334,8 @@
     {
      "Name": "저택",
      "At": [
-      20,
-      22
+      21,
+      21
      ],
      "Talk": [
       [

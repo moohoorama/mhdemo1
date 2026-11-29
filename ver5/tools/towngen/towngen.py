@@ -19,6 +19,7 @@ import os
 import random
 import sys
 
+import place_people
 import stage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +63,7 @@ TREES = ('stree_willow', 'stree_broad_0', 'stree_broad_1', 'stree_bush_0', 'stre
 # drop_water 끊긴 물줄기 지우기, mode hermit(외딴 초가)·keep(원래 배치 살리고 바닥만), cliff_forest 원래 절벽 언덕을 두고 위를 숲으로,
 # fence_around 마을 울타리 (hills: 절벽을 전투맵 언덕으로 — 단양에는 거절됨, 11-28)
 CFG = {
+    'S_zhuo': {'near_gate': ('tavern',)},
     'S_ye': {'avenue': 'i'},
     'S_xuzhou_gate': {'flip_u': True, 'outside': True},
     'S_xiapi_inner': {'ruin': True},
@@ -132,9 +134,11 @@ def gather(map_id):
 def generate(map_id, region, seed=0, tries=40):
     meta = load_meta(region)
     src = json.load(open(os.path.join(SRC_MAPS, map_id + '.json')))
-    cfg = CFG.get(map_id, {})
+    cfg = dict(CFG.get(map_id, {}))
     src = prepare(src, cfg)
     keep, exits, signs, roles, uses = gather(map_id)
+    if trainees(map_id):
+        cfg['drill'] = True
     if cfg.get('mode') == 'hermit':
         return hermit(src, meta, region, keep, roles, random.Random(seed)), keep, exits, signs, roles, uses
     if cfg.get('mode') == 'keep':
@@ -151,6 +155,58 @@ def generate(map_id, region, seed=0, tries=40):
         if best['ok']:
             break
     return best, keep, exits, signs, roles, uses
+
+
+def trainees(map_id):
+    """이 맵 탐험 지역에서 훈련하는 병사(place_people 'drill')의 이름들"""
+    out = set()
+    for f in glob.glob(os.path.join(SRC_SCN, 'explore*.json')):
+        for a in (json.load(open(f)).get('Areas') or {}).values():
+            if a.get('Map') == map_id:
+                out |= {k for k in (a.get('People') or {}) if place_people.place_of(k) == 'drill'}
+    return out
+
+
+def people_pass(root, d, res, map_id, region, meta):
+    """사람을 있어야 할 곳으로 (place_people): 미리보기 루트의 탐험 파일에 쓰고, 장면에 쓸 옮김표를 people/<맵>.json에"""
+    feet = json.load(open(os.path.join(ROOT, 'assets/graphics/scene.json')))['footprints']
+    closed = set()
+    for o in d['objects']:
+        closed |= wide_tiles(o, meta, region, feet)
+        if not o[0].startswith(('stree_bush', 'puddle', 'wet_patch', 'straw_mat')):
+            closed.add((o[1], o[2]))
+    for w in d.get('walls') or []:
+        (a0, b0), (a1, b1) = w[1], w[2]
+        closed |= {(a, b) for a in range(min(a0, a1), max(a0, a1) + 1) for b in range(min(b0, b1), max(b0, b1) + 1)}
+    named = {}
+    for r, names in (res.get('role_names') or {}).items():
+        for n in names:
+            named.setdefault(n, r)
+    areas_old, areas_new, files = {}, {}, {}
+    for f in sorted(glob.glob(os.path.join(SRC_SCN, 'explore*.json'))):
+        fn = os.path.basename(f)
+        A = json.load(open(f)).get('Areas') or {}
+        if not any(a.get('Map') == map_id for a in A.values()):
+            continue
+        for k, a in A.items():
+            if a.get('Map') == map_id:
+                for e in a.get('Exits') or []:
+                    r = exit_role(e, A, dict(named))
+                    if r:
+                        e['_role'] = base_role(r)
+                areas_old[(fn, k)] = a
+        p = os.path.join(root, 'assets/scenario/hero', fn)
+        files[fn] = json.load(open(p))
+        for k, a in files[fn]['Areas'].items():
+            if a.get('Map') == map_id:
+                areas_new[(fn, k)] = a
+    moved, old_doors = place_people.relocate(d, res, closed, areas_old, areas_new, map_id, d.get('exits') or [])
+    for fn, doc in files.items():
+        json.dump(doc, open(os.path.join(root, 'assets/scenario/hero', fn), 'w'), ensure_ascii=False, indent=1)
+    doors = [{'role': r, 'old': list(at), 'new': list(res['roles'][r]['door'])} for r, at in old_doors.items() if r in (res.get('roles') or {})]
+    os.makedirs(os.path.join(root, 'people'), exist_ok=True)
+    json.dump({'moved': moved, 'doors': doors}, open(os.path.join(root, 'people', map_id + '.json'), 'w'), ensure_ascii=False, indent=1)
+    return [f'사람 {len(moved)}명을 있어야 할 곳으로 (' + ', '.join(sorted({m[1].split('#')[0].split('@')[0] for m in moved}))[:80] + ')'] if moved else []
 
 
 def grow_map(src, n):
@@ -391,6 +447,8 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
         orig.add('tavern')
     need = [r for r in ('yamen', 'smithy', 'tavern', 'shop', 'mansion') if r in roles or r in orig] + \
         sorted(r for r in roles if base_role(r) == 'mansion' and r != 'mansion')
+    near = (cfg or {}).get('near_gate', ())
+    need = [r for r in need if r in near] + [r for r in need if r not in near]   # 성문 가까이 둘 건물부터 자리를 잡는다
     target = len(olds) if not cfg.get('ruin') else max(4, len(olds) // 2)
     taken = set()
     objs, lines = [], []
@@ -491,6 +549,8 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
         av = (blk['road_v'] == 'A') + (blk['road_u'] == 'A')
         if role == 'yamen':
             s = 10 * av - blk['back'] * .4 - blk['dc'] * .2
+        elif role in ('tavern', 'shop') and role in (cfg or {}).get('near_gate', ()):
+            s = 4 * av - blk['dg'] * 3              # 성문에서 바로 보이는 곳 (탁현: 처음 하는 사람이 보며 따라가게)
         elif role in ('tavern', 'shop'):
             s = 10 * av - blk['dc'] * .5 - blk['dg'] * .2
         elif role == 'smithy':
@@ -540,6 +600,11 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
                 and not b['front_wall'] and (b['u1'] - b['u0']) >= 6 and (b['v1'] - b['v0']) >= 5]
         if cand:
             min(cand, key=lambda b: b['dc'])['zone'] = '시장'
+    if (cfg or {}).get('drill'):                    # 연병장: 훈련하는 병사가 있는 맵, 대로변 아닌 뒤쪽 빈 블록 하나
+        cand = [b for b in blocks if 'zone' not in b and b['in_play'] and not b['front_wall']
+                and (b['u1'] - b['u0']) >= 6 and (b['v1'] - b['v0']) >= 5]
+        if cand:
+            min(cand, key=lambda b: b['back'])['zone'] = '연병장'
     free = [b for b in blocks if 'zone' not in b]
     free.sort(key=lambda b: b['back'])
     n_rich = max(1, len(free) // 5)
@@ -556,6 +621,8 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
         if n_houses() >= cap:
             break
         z = blk.get('zone')
+        if z == '연병장':
+            continue
         fcs = faces(blk) or ['v']
         if z == '부유층':
             for nm in ('mansion_2', 'mansion_3', 'mansion_4', 'mansion_1'):
@@ -651,6 +718,14 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
         edge = [(blk['u1'] - 1, blk['v0'] + 1), (blk['u0'] + 1, blk['v0'] + 1), (blk['u1'] - 1, blk['v1'] - 4)]
         for name, c in zip(['grain_cart', 'grain_sack', 'water_jar'], edge):
             put(name, c, 2)
+    drill_rect = None
+    for blk in blocks:                              # 연병장: 흙 마당, 뒤쪽 가장자리에 무기걸이와 깃발
+        if blk.get('zone') != '연병장':
+            continue
+        drill_rect = (blk['u0'], blk['v0'], blk['u1'], blk['v1'])
+        for c in ((blk['u0'] + 1, blk['v0'] + 1), (blk['u0'] + 4, blk['v0'] + 1)):
+            put('weapon_rack', c, 1)
+        put('banner', (blk['u1'] - 2, blk['v0'] + 1), 1)
     if 'tavern' in placed_roles:
         x, y = placed_roles['tavern']['door']
         for c in ((x - 2, y), (x - 2, y + 1), (x + 3, y)):
@@ -665,6 +740,12 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
     for (u, v), c in roads.items():
         if ox <= u < ox + W and oy <= v < oy + H and g[v - oy][u - ox] == '.' and (u, v) not in noroad:
             g[v - oy][u - ox] = cfg.get('avenue', ROAD) if c == 'A' else ROAD
+    for blk in blocks:                       # 연병장은 흙 마당
+        if blk.get('zone') == '연병장':
+            for u in range(blk['u0'], blk['u1']):
+                for v in range(blk['v0'], blk['v1']):
+                    if (u, v) not in taken and g[v - oy][u - ox] == '.':
+                        g[v - oy][u - ox] = 'd'
     for blk in blocks:                       # 상업 블록 앞길 쪽은 흙 마당
         if blk.get('zone') == '상업':
             for u in range(blk['u0'], blk['u1']):
@@ -781,7 +862,7 @@ def attempt(src, meta, region, keep, exits, signs, roles, rnd, cfg=None):
     inner = (u_hi - u_lo) * (v_hi - v_lo)
     score_v = -10 * len(missing) - 5 * len(covered) - 8 * fall + len(objs) + 20 * len(taken) / max(inner, 1) - 2 * max(0, int(target * .75) - n_buildings())
     ok = not missing and not covered
-    return {'ok': ok, 'score': score_v, 'map': d, 'roles': placed_roles, 'blocks': blocks, 'missing': missing,
+    return {'ok': ok, 'score': score_v, 'map': d, 'roles': placed_roles, 'blocks': blocks, 'missing': missing, 'drill': drill_rect,
             'covered': covered, 'fence': stats['fence'], 'main': (main_axis, main_at), 'cross': cross_at,
             'roads_kind': ROAD,
             'bounds': (u_lo, u_hi, v_lo, v_hi)}
@@ -1581,6 +1662,7 @@ if __name__ == '__main__':
     notes = extra + patch_scenario(root, res, exits, signs, region)
     notes += clear_smith(d, res, region, meta)
     notes += resolve_overlaps(d, meta, region, res)
+    notes += people_pass(root, d, res, map_id, region, meta)
     json.dump(res['map'], open(os.path.join(root, 'assets/graphics/maps', map_id + '.json'), 'w'), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(root, 'roles'), exist_ok=True)
     info = {'map': map_id, 'region': region, 'uses': uses,

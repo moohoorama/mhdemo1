@@ -106,7 +106,7 @@
     "북해병#1": {
      "At": [
       5,
-      12
+      1
      ],
      "Face": "NE",
      "Sprite": "light_infantry",
@@ -154,7 +154,7 @@
     "대장장이": {
      "At": [
       13,
-      23
+      21
      ],
      "Face": "SE",
      "Sprite": "blacksmith_noncombat",
@@ -164,7 +164,7 @@
     "견습공": {
      "At": [
       13,
-      21
+      19
      ],
      "Face": "SE",
      "Sprite": "commoner_man",
@@ -195,11 +195,11 @@
      "Name": "주점",
      "At": [
       22,
-      14
+      15
      ],
      "Object": [
       22,
-      12
+      13
      ],
      "To": "tavern",
      "Face": "NE"

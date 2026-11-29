@@ -170,10 +170,10 @@
     "행인#2": {"At": [2, 8], "Face": "SE", "Sprite": "commoner_woman", "Faction": "merchant"},
     "행인#3": {"At": [11, 12], "Face": "NE", "Sprite": "commoner_elder", "Faction": "merchant"},
     "상인": {"At": [16, 10], "Face": "NW", "Sprite": "commoner_man", "Faction": "merchant"},
-    "현병#1": {"At": [11, 0], "Face": "SW", "Sprite": "light_infantry", "Faction": "shu"},
-    "현병#2": {"At": [13, 0], "Face": "SW", "Sprite": "light_infantry", "Faction": "shu"},
+    "현병#1": {"At": [14, 7], "Face": "SW", "Sprite": "light_infantry", "Faction": "shu"},
+    "현병#2": {"At": [15, 7], "Face": "SW", "Sprite": "light_infantry", "Faction": "shu"},
     "현병#3": {"At": [2, 3], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"},
-    "현병#4": {"At": [2, 4], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"}
+    "현병#4": {"At": [4, 9], "Face": "NW", "Sprite": "light_infantry", "Faction": "shu"}
    },
    "Beats": {
     "c08-p2": [

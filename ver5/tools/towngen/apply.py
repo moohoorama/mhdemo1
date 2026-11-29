@@ -8,6 +8,7 @@
   python3 tools/towngen/apply.py [WORK]
 """
 import json
+import math
 import re
 import os
 import shutil
@@ -190,11 +191,162 @@ def data(work):
     return moved
 
 
+def walk_ok(sc, edit, edits, gr):
+    """장면에서 이 배우의 자리를 옮긴 뒤에도 걸음(u 먼저, 그다음 v)이 막힌 칸을 지나지 않는지. 순찰하는 배우는 옮기지 않는다"""
+    sid, actor = edit[0], edit[1]
+    mine = {(e[2], tuple(e[3])): e[4] for e in edits if e[0] == sid and e[1] == actor}
+    steps = list(sc.get('Ambient') or [])
+    for node in sc.get('Nodes') or []:
+        for line in (sc.get('Beats') or {}).get(node) or []:
+            for g in line:
+                steps += g
+    if any(st.get('Actor') == actor and st.get('Patrol') for st in steps):
+        return False
+    val = lambda k, q: mine.get((k, tuple(q)), q)
+    c = (sc.get('Cast') or {}).get(actor) or {}
+    pos = val('Cast', c['At']) if isinstance(c.get('At'), list) else None
+    small = lambda q: (math.floor(2 * q[0] + 1), math.floor(2 * q[1] + 1))
+    for st in steps:
+        if st.get('Actor') != actor:
+            continue
+        if isinstance(st.get('Enter'), list):
+            pos = val('Enter', st['Enter'])
+        if isinstance(st.get('Move'), list) and pos is not None:
+            u, v = pos
+            for q in [val('Via', x) for x in st.get('Via') or []] + [val('Move', st['Move'])]:
+                n = int(max(abs(q[0] - u), abs(q[1] - v)) * 4) + 1
+                for i in range(1, n + 1):          # u 먼저
+                    t = small((u + (q[0] - u) * i / n, v))
+                    if t in gr.closed and t != small(pos):
+                        return False
+                for i in range(1, n + 1):          # 그다음 v
+                    t = small((q[0], v + (q[1] - v) * i / n))
+                    if t in gr.closed and t != small(q):
+                        return False
+                u, v = q
+            pos = [u, v]
+    return True
+
+
+def scene_people(work):
+    """장면 자리를 사람 옮김표(people/<맵>.json)대로: 같은 사람이 옛 탐험 자리에 서 있던 것은 새 자리로, 옛 역할 건물 문
+    5칸 안의 자리는 문이 옮겨 간 만큼 옮겨 가장 가까운 빈 정수 칸으로. 장면 파일은 바뀐 좌표만 그 자리에서 고친다
+    (파일마다 다른 손질된 모양을 지킨다)"""
+    import place_people
+    import towngen
+    towngen.ROOT = os.path.join(work, 'root')
+    pdir = os.path.join(work, 'root/people')
+    if not os.path.isdir(pdir):
+        return []
+    tables = {f[:-5]: json.load(open(os.path.join(pdir, f))) for f in os.listdir(pdir)}
+    roles = os.path.join(work, 'root/roles')
+    feet = json.load(open(os.path.join(VER5, 'assets/graphics/scene.json')))['footprints']
+    grounds = {}
+
+    def ground(map_id):
+        if map_id not in grounds:
+            d = json.load(open(os.path.join(VER5, 'assets/graphics/maps', map_id + '.json')))
+            region = json.load(open(os.path.join(roles, map_id + '.json')))['region']
+            meta = towngen.load_meta(region)
+            closed = set()
+            for o in d['objects']:
+                closed |= towngen.wide_tiles(o, meta, region, feet)
+                if not o[0].startswith(('stree_bush', 'puddle', 'wet_patch', 'straw_mat')):
+                    closed.add((o[1], o[2]))
+            for w in d.get('walls') or []:
+                (a0, b0), (a1, b1) = w[1], w[2]
+                closed |= {(a, b) for a in range(min(a0, a1), max(a0, a1) + 1) for b in range(min(b0, b1), max(b0, b1) + 1)}
+            grounds[map_id] = place_people.Ground(d, closed)
+        return grounds[map_id]
+
+    cell = lambda q: [(q[0] - 1) // 2, (q[1] - 1) // 2]
+    small = lambda c: (math.floor(2 * c[0] + 1), math.floor(2 * c[1] + 1))
+    changed = []
+    sdir = os.path.join(VER5, 'assets/scenes')
+    for f in sorted(os.listdir(sdir)):
+        if not (f.startswith('ch') and f.endswith('.json')):
+            continue
+        path = os.path.join(sdir, f)
+        text = open(path).read()
+        book = json.loads(text)
+        edits = []                                   # (장면, 배우, 키, 옛 값, 새 값)
+        for sid, sc in book['Scenes'].items():
+            t = tables.get(sc.get('Map'))
+            if not t:
+                continue
+            gr = ground(sc['Map'])
+            by_person = {}
+            for _, key, old, new, _ in t['moved']:
+                by_person.setdefault(place_people.base_name(key), []).append((tuple(old), tuple(new)))
+
+            def shift(pt, actor):
+                st = small(pt)
+                for old, new in by_person.get(place_people.base_name(actor or ''), []):
+                    if max(abs(st[0] - old[0]), abs(st[1] - old[1])) <= 1:
+                        return cell(new)
+                for dr in t['doors']:
+                    if math.dist(st, dr['old']) <= place_people.NEAR:
+                        want = (st[0] + dr['new'][0] - dr['old'][0], st[1] + dr['new'][1] - dr['old'][1])
+                        for q in [want] + place_people.ring((place_people.odd(want[0]), place_people.odd(want[1])), 0, 6):
+                            if q[0] % 2 and q[1] % 2 and gr.ok(q, []):
+                                return cell(q)
+                return None
+            for key, c in (sc.get('Cast') or {}).items():
+                if isinstance(c, dict) and isinstance(c.get('At'), list) and len(c['At']) == 2:
+                    n = shift(c['At'], key)
+                    if n and n != c['At']:
+                        edits.append((sid, key, 'Cast', c['At'], n))
+            steps = list(sc.get('Ambient') or [])
+            for node in sc.get('Nodes') or []:
+                for line in (sc.get('Beats') or {}).get(node) or []:
+                    for g in line:
+                        steps += g
+            for st in steps:
+                for k in ('Enter', 'Move'):              # 지나가는 사람의 순찰 끝은 건물 문을 따라 옮기지 않는다
+                    if isinstance(st.get(k), list) and len(st[k]) == 2 and all(isinstance(x, (int, float)) for x in st[k]):
+                        n = shift(st[k], st.get('Actor'))
+                        if n and n != st[k]:
+                            edits.append((sid, st.get('Actor'), k, st[k], n))
+                for q in st.get('Via') or []:
+                    n = shift(q, st.get('Actor'))
+                    if n and n != q:
+                        edits.append((sid, st.get('Actor'), 'Via', q, n))
+        edits = [e for e in edits if walk_ok(book['Scenes'][e[0]], e, edits, ground(book['Scenes'][e[0]]['Map']))]
+        if not edits:
+            continue
+        sids = list(book['Scenes'])
+        for sid, actor, key, old, new in edits:
+            a = text.index(json.dumps(sid, ensure_ascii=False) + ': {')
+            nxt = [text.find(json.dumps(x, ensure_ascii=False) + ': {', a + 1) for x in sids[sids.index(sid) + 1:]]
+            b = min([x for x in nxt if x > 0] or [len(text)])
+            seg = text[a:b]
+            pt = r'\[\s*' + re.escape(json.dumps(old[0])) + r'\s*,\s*' + re.escape(json.dumps(old[1])) + r'\s*\]'
+            new_s = json.dumps(new)
+            if key == 'Cast':
+                m = re.search(re.escape(json.dumps(actor, ensure_ascii=False)) + r': \{[^{}]*"At": ' + pt, seg)
+                if m:
+                    frag = re.sub(pt, new_s, m.group(0), count=1)
+                    seg = seg[:m.start()] + frag + seg[m.end():]
+            else:
+                def fix(m):
+                    step = m.group(0)
+                    if key == 'Via':
+                        return re.sub(r'("Via": \[)(.*?)(\]\])', lambda v: v.group(1) + re.sub(pt, new_s, v.group(2) + ']', count=1)[:-1] + v.group(3), step, count=1)
+                    return re.sub(r'"' + key + r'": ' + pt, f'"{key}": {new_s}', step, count=1)
+                seg = re.sub(r'\{"Actor": ' + re.escape(json.dumps(actor, ensure_ascii=False)) + r'[^{}]*\}', fix, seg)
+            text = text[:a] + seg + text[b:]
+        json.loads(text)
+        open(path, 'w').write(text)
+        changed.append(f'scenes/{f} ({len(edits)})')
+    return changed
+
+
 if __name__ == '__main__':
     work = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'work')
     print('tiles: new', tiles(work))
     subprocess.run([sys.executable, os.path.join(VER5, 'tools/build_extra.py')], check=True)
     changed = data(work)
+    changed += scene_people(work)
     maps = [os.path.join(VER5, 'assets/graphics', m) for m in changed if m.startswith('maps/')]
     subprocess.run(['go', 'run', './cmd/_mapfmt', *maps], cwd=VER5, check=True)     # scenemap.Encode 모양으로
     for m in changed:
