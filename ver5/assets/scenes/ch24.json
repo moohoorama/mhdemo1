@@ -140,8 +140,8 @@
    "Nodes": ["c24-cottage3", "c24-c01", "c24-c02", "c24-c03", "c24-c04", "c24-c05", "c24-c06", "c24-c07"],
    "Ambient": [{"Effect": "petals"}],
    "Cast": {
-    "유비": {"Stay": true},
-    "동자": {"Stay": true},
+    "유비": {"At": [4, 2], "Face": "NW"},
+    "동자": {"At": [3.25, 1.75], "Face": "SE", "Stay": true},
     "관우": {"At": [5, 1], "Face": "NW", "Stay": true},
     "장비": {"At": [5, 3], "Face": "NW", "Stay": true},
     "제갈량": {"At": [3, 1], "Face": "SE", "Off": true}

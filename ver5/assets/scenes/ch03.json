@@ -102,9 +102,9 @@
    "Map": "S_mansion",
    "Nodes": ["c03-e-in", "c03-i1", "c03-i2"],
    "Cast": {
-    "조조": {"Stay": true},
-    "유비": {"Stay": true},
-    "하인": {"Stay": true}
+    "조조": {"At": [3.75, 1.75], "Face": "SW", "Stay": true},
+    "유비": {"At": [4, 4], "Face": "NE"},
+    "하인": {"At": [1.25, 3.25], "Face": "NE", "Stay": true}
    },
    "Beats": {
     "c03-i2": [
@@ -119,11 +119,11 @@
    "Time": "dusk",
    "Nodes": ["c03-e-rumor", "c03-r1", "c03-r2", "c03-r3", "c03-r4", "c03-r5", "c03-r6", "c03-r7", "c03-r8", "c03-r9"],
    "Cast": {
-    "술손님": {"Stay": true},
-    "옆자리 손님": {"Stay": true},
-    "유비": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true}
+    "술손님": {"At": [0.75, 3.75], "Face": "SE", "Stay": true},
+    "옆자리 손님": {"At": [1.75, 3.75], "Face": "NW", "Stay": true},
+    "유비": {"At": [2, 3], "Face": "SW"},
+    "관우": {"At": [0.25, 1.25], "Face": "SE", "Pose": "sit", "Stay": true},
+    "장비": {"At": [1.25, 1.25], "Face": "NW", "Pose": "sit", "Stay": true}
    },
    "Beats": {
     "c03-r1": [
@@ -156,10 +156,10 @@
    "Time": "night",
    "Nodes": ["c03-e-night", "c03-n1", "c03-n2", "c03-n3"],
    "Cast": {
-    "조조": {"Stay": true},
-    "유비": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true}
+    "조조": {"At": [3.75, 1.75], "Face": "SW", "Stay": true},
+    "유비": {"At": [4, 3], "Face": "NE"},
+    "관우": {"At": [5.25, 3.75], "Face": "NW", "Stay": true},
+    "장비": {"At": [2.25, 3.75], "Face": "NE", "Stay": true}
    },
    "Beats": {
    }

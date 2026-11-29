@@ -219,8 +219,8 @@
    "Grass": {"hue": -40, "sat": 0.85, "val": 0.95},
    "Nodes": ["c23-visit1", "c23-a01", "c23-a02", "c23-a03", "c23-a04", "c23-a05", "c23-a06", "c23-a07"],
    "Cast": {
-    "유비": {"Stay": true},
-    "동자": {"Stay": true},
+    "유비": {"At": [4, 2], "Face": "NW"},
+    "동자": {"At": [3.25, 1.75], "Face": "SE", "Faction": "han", "Sprite": "child_boy_noncombat", "Stay": true},
     "서서": {"At": [6, 2], "Face": "NW", "Off": true},
     "장비": {"At": [5, 3], "Face": "NW", "Stay": true}
    },
@@ -255,8 +255,8 @@
    "Snow": 1,
    "Nodes": ["c23-visit2", "c23-b01", "c23-b02", "c23-b03", "c23-b04", "c23-b05"],
    "Cast": {
-    "유비": {"Stay": true},
-    "제갈균": {"Stay": true},
+    "유비": {"At": [4, 2], "Face": "NW"},
+    "제갈균": {"At": [3.25, 1.75], "Face": "SE", "Stay": true},
     "관우": {"At": [6, 2], "Face": "NW", "Stay": true},
     "장비": {"At": [5, 3], "Face": "NW", "Stay": true}
    },

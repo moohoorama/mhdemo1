@@ -77,8 +77,8 @@
    "Map": "S_road_town",
    "Nodes": ["c05-e-elder", "c05-h1"],
    "Cast": {
-    "유비": {"Stay": true},
-    "노인": {"Stay": true}
+    "유비": {"At": [7, 0], "Face": "NW"},
+    "노인": {"At": [6.25, 0.25], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_elder", "Stay": true}
    },
    "Beats": {
    }
@@ -88,8 +88,8 @@
    "Time": "night",
    "Nodes": ["c05-inn", "c05-c2", "c05-c3", "c05-c4", "c05-c5", "c05-c6", "c05-c7", "c05-c8", "c05-c8b", "c05-c8c", "c05-c9", "c05-c10", "c05-c11", "c05-c13", "c05-c14", "c05-c15", "c05-c16", "c05-c17", "c05-c17b", "c05-c18", "c05-c19", "c05-c20"],
    "Cast": {
-    "유비": {"Stay": true},
-    "주인": {"Stay": true},
+    "유비": {"At": [2, 2], "Face": "NW"},
+    "주인": {"At": [5.25, 1.25], "Face": "SW", "Faction": "merchant", "Sprite": "innkeeper_noncombat", "Stay": true},
     "삿갓 쓴 사내": {"At": [1.25, 2.25], "Face": "SE", "Faction": "wei", "Sprite": "caocao_hat_noncombat", "Off": true, "Pose": "sit"},
     "조조": {"At": [1.25, 2.25], "Face": "SE", "Sprite": "caocao_hat_noncombat", "Pose": "sit"},
     "관우": {"At": [6.75, 4.75], "Face": "NW", "Off": true},

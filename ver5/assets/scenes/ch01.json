@@ -4,9 +4,9 @@
    "Map": "S_zhuo",
    "Nodes": ["c01-e-notice", "c01-n1", "c01-n2", "c01-n3", "c01-n4", "c01-n5", "c01-n6", "c01-n7", "c01-n8", "c01-n9", "c01-n10"],
    "Cast": {
-    "유비": {"Stay": true},
-    "백성": {"Stay": true},
-    "아낙": {"Stay": true},
+    "유비": {"At": [1, 5], "Face": "NE"},
+    "백성": {"At": [2.25, 11.25], "Face": "NW", "Faction": "han", "Sprite": "commoner_man", "Stay": true},
+    "아낙": {"At": [1.25, 11.25], "Face": "NW", "Faction": "han", "Sprite": "commoner_woman", "Stay": true},
     "장비": {"At": [4, 7], "Face": "NW", "Off": true}
    },
    "Beats": {
@@ -35,13 +35,13 @@
    "Time": "dusk",
    "Nodes": ["c01-e-tavern", "c01-t1", "c01-t2", "c01-t3", "c01-t4", "c01-t5", "c01-t6", "c01-t7", "c01-t8", "c01-t9", "c01-t10", "c01-t11", "c01-t12", "c01-t13", "c01-t14", "c01-t15", "c01-t16", "c01-t17", "c01-t18", "c01-t19", "c01-t20", "c01-t21", "c01-t22", "c01-t23", "c01-t24", "c01-t25", "c01-t26", "c01-t27", "c01-t28", "c01-t29", "c01-t30", "c01-t31", "c01-t32"],
    "Cast": {
-    "유비": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true},
-    "술꾼": {"Stay": true},
-    "손님": {"Stay": true},
-    "손님#1": {"Stay": true},
-    "손님#2": {"Stay": true}
+    "유비": {"At": [2.25, 2.25], "Face": "SE"},
+    "관우": {"At": [3.25, 1.25], "Face": "SW", "Pose": "sit", "Stay": true},
+    "장비": {"At": [4.25, 2.25], "Face": "NW", "Stay": true},
+    "술꾼": {"At": [2.25, 3.75], "Face": "NE", "Stay": true},
+    "손님": {"At": [1.25, 4.75], "Face": "NE", "Faction": "han", "Sprite": "commoner_man", "Stay": true},
+    "손님#1": {"At": [5.25, 3.25], "Face": "NW", "Faction": "han", "Sprite": "commoner_man", "Stay": true},
+    "손님#2": {"At": [4.25, 4.25], "Face": "NW", "Faction": "han", "Sprite": "commoner_elder", "Stay": true}
    },
    "Beats": {
     "c01-t1": [
@@ -63,10 +63,10 @@
     ],
     "c01-t8": [
      [
-      [{"Actor": "장비", "Move": [3.25, 3.75]}],
+      [{"Actor": "장비", "Move": [3.25, 3.75], "Via": [[4.25, 3.75]]}],
       [{"Actor": "장비", "Face": "NW"}, {"Actor": "술꾼", "Face": "SE"}],
       [{"Actor": "장비", "Play": "action"}],
-      [{"Actor": "유비", "Move": [3.25, 2.75]}],
+      [{"Actor": "유비", "Move": [3.25, 2.75], "Via": [[2.25, 2.75]]}],
       [{"Actor": "유비", "Face": "SW"}]
      ]
     ],
@@ -112,13 +112,13 @@
     ],
     "c01-t27": [
      [
-      [{"Actor": "장비", "Move": [6.25, 4.25], "Exit": true}]
+      [{"Actor": "장비", "Move": [6.25, 4.25], "Via": [[4.25, 4.25]], "Exit": true}]
      ]
     ],
     "c01-t32": [
      [
       [{"Actor": "관우", "Pose": "idle"}],
-      [{"Actor": "관우", "Move": [6.25, 4.25], "Exit": true}]
+      [{"Actor": "관우", "Move": [6.25, 4.25], "Via": [[5.25, 1.25], [5.25, 4.25]], "Exit": true}]
      ]
     ]
    }
@@ -130,14 +130,14 @@
    "NarrationBelow": ["c01-o12", "c01-o14"],
    "Ambient": [{"Effect": "petals", "At": [4.75, 3.75]}],
    "Cast": {
-    "유비": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true}
+    "유비": {"At": [5, 6], "Face": "NE"},
+    "관우": {"At": [3.75, 4.75], "Face": "SE", "Stay": true},
+    "장비": {"At": [5.25, 4.75], "Face": "SW", "Stay": true}
    },
    "Beats": {
     "c01-o1": [
      [
-      [{"Actor": "유비", "Move": [3.75, 3.75]}, {"Actor": "관우", "Move": [4.75, 2.75]}, {"Actor": "장비", "Move": [5.75, 3.75]}, {"CamAt": [4.75, 3.5]}],
+      [{"Actor": "유비", "Move": [3.75, 3.75]}, {"Actor": "관우", "Move": [4.75, 2.75], "Via": [[4.25, 3.25]]}, {"Actor": "장비", "Move": [5.75, 3.75]}, {"CamAt": [4.75, 3.5]}],
       [{"Actor": "유비", "Face": "SE"}, {"Actor": "관우", "Face": "SW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ],
@@ -200,9 +200,9 @@
    "Map": "S_militia_camp",
    "Nodes": ["c01-sortie", "c01-s1", "c01-s2", "c01-s3", "c01-s5"],
    "Cast": {
-    "유비": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true},
+    "유비": {"At": [7, 9], "Face": "NW"},
+    "관우": {"At": [5.75, 8.75], "Face": "SE", "Stay": true},
+    "장비": {"At": [9.75, 4.75], "Face": "SW", "Stay": true},
     "정찰병": {"At": [5, 16], "Face": "NE", "Off": true}
    },
    "Beats": {

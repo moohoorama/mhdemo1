@@ -242,10 +242,10 @@
    "Map": "S_zhuo_office",
    "Nodes": ["c02-e-zoujing", "c02-z1", "c02-z2", "c02-z3", "c02-z4", "c02-z5", "c02-z6", "c02-z7", "c02-z8", "c02-z9"],
    "Cast": {
-    "유비": {"Stay": true},
-    "추정": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true}
+    "유비": {"At": [5, 3], "Face": "NE"},
+    "추정": {"At": [5.25, 2.25], "Face": "SW", "Stay": true},
+    "관우": {"At": [3.25, 4.25], "Face": "NE", "Stay": true},
+    "장비": {"At": [4.25, 4.25], "Face": "NE", "Stay": true}
    },
    "Beats": {
     "c02-z1": [
@@ -279,11 +279,11 @@
    "Map": "S_luzhi_camp",
    "Nodes": ["c02-e-luzhi", "c02-l1", "c02-l2", "c02-l3", "c02-l4", "c02-l5", "c02-l6", "c02-l7", "c02-l8", "c02-l9", "c02-l10", "c02-l11", "c02-l12", "c02-l13", "c02-l14", "c02-l15", "c02-l16"],
    "Cast": {
-    "유비": {"Stay": true},
-    "노식": {"Stay": true},
-    "관우": {"Stay": true},
-    "장비": {"Stay": true},
-    "사신": {"Stay": true}
+    "유비": {"At": [27, 9], "Face": "NW"},
+    "노식": {"At": [25.75, 8.75], "Face": "NE", "Stay": true},
+    "관우": {"At": [28.75, 10.75], "Face": "NW", "Stay": true},
+    "장비": {"At": [27.75, 10.75], "Face": "NE", "Stay": true},
+    "사신": {"At": [25.75, 7.75], "Face": "NE", "Stay": true}
    },
    "Beats": {
     "c02-l1": [
@@ -303,7 +303,7 @@
     ],
     "c02-l7": [
      [
-      [{"Actor": "사신", "Move": [30, 10], "Exit": true, "Speed": 0.8}],
+      [{"Actor": "사신", "Move": [30, 10], "Via": [[25.75, 9]], "Exit": true, "Speed": 0.8}],
       [{"Actor": "노식", "Look": "SE"}]
      ]
     ],
@@ -329,8 +329,8 @@
    "Map": "S_mansion",
    "Nodes": ["c02-e-mansion", "c02-m1", "c02-m2", "c02-m3", "c02-m4", "c02-m5", "c02-m6", "c02-m7"],
    "Cast": {
-    "유비": {"Stay": true},
-    "소쌍": {"Stay": true},
+    "유비": {"At": [5, 3], "Face": "NE"},
+    "소쌍": {"At": [5.25, 1.25], "Face": "SW", "Stay": true},
     "장세평": {"Stay": true}
    },
    "Beats": {
@@ -362,8 +362,8 @@
    "Map": "S_zhuo",
    "Nodes": ["c02-e-smith", "c02-k1", "c02-k2", "c02-k4", "c02-k6", "c02-k7", "c02-k8"],
    "Cast": {
-    "유비": {"Stay": true},
-    "대장장이": {"Stay": true}
+    "유비": {"At": [7, 12], "Face": "NW"},
+    "대장장이": {"At": [6.25, 12.25], "Face": "SE", "Faction": "han", "Sprite": "blacksmith_noncombat", "Stay": true}
    },
    "Beats": {
     "c02-k1": [

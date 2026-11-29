@@ -83,10 +83,10 @@
    "Map": "S_zhuo_office",
    "Nodes": ["c11-envoy-pingyuan", "c11-p1", "c11-p2", "c11-p-set", "c11-p-back"],
    "Cast": {
-    "유비": {"Stay": true},
-    "조운": {"Stay": true},
-    "현병#1": {"Stay": true},
-    "현병#2": {"Stay": true},
+    "유비": {"At": [4, 2], "Face": "NW"},
+    "조운": {"At": [3.25, 2.25], "Face": "SE", "Stay": true},
+    "현병#1": {"At": [1.25, 2.25], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry", "Stay": true},
+    "현병#2": {"At": [6.25, 2.25], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry", "Stay": true},
     "전령": {"At": [6.25, 4.25], "Face": "NW", "Faction": "gongsun", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {

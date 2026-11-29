@@ -190,10 +190,18 @@ func (g *Game) editSeek(ni, li int) {
 	o := g.editObs()
 	g.shownNode, g.lineIndex, g.lineTyping = o.Node, 0, startTyping(g.textSeconds)
 	g.dialogueAnim = dialogueAnim{}
-	if !g.enterScene(o) {
+	if g.mapArt(def.Map) == nil {
 		g.editSay(true, "장면 맵을 그릴 수 없음: %s", def.Map)
 		return
 	}
+	// opened on its own, as the file stages it: not taken over by the walk the game may be on (adoptScene), so an
+	// event's scene starts where its cast says, the hero included
+	g.openScene(def)
+	for _, n := range def.Nodes[:e.ni] {
+		g.settleNode(n)
+	}
+	g.scene.node, g.scene.held, g.scene.focus = o.Node, map[string]bool{}, ""
+	g.startLine(0)
 	n, closing := g.editLines(def, o.Node)
 	last := n - 1
 	if closing {
