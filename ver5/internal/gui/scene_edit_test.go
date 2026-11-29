@@ -10,7 +10,7 @@ import (
 )
 
 func openEditDemo(t *testing.T) *Game {
-	d, err := NewDemo("../..", DemoOptions{Name: "sceneedit"})
+	d, err := NewDemo("../..", DemoOptions{Name: "sceneedit", Node: "c03-road"})
 	require.NoError(t, err)
 	g := d.g
 	require.NotNil(t, g.sceneEdit)

@@ -170,4 +170,4 @@ python3 tools/spritebuild/build.py tools/doteditor/units/liubei.yaml
 ### 아직 없는 것
 
 대사 글 고치기(이야기 노드 `Text`와 fullstory.md를 함께 바꿔야 함), 배역 추가·삭제, 장면 맵·`Ambient` 편집, 전투 이벤트.
-캡처는 `go run ./cmd/_uidemo-vm -ui sceneedit`(보기)·`-ui sceneeditops`(편집).
+캡처는 `go run ./cmd/_uidemo-vm -ui sceneedit -node c03-road`(보기)·`-ui sceneeditops -node c03-road`(편집).

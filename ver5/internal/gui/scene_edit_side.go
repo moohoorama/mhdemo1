@@ -66,7 +66,7 @@ var koNames = map[string]string{
 	"action": "손짓", "bow": "읍", "idle": "서기", "prostrate": "부복", "sit": "앉음", "walk": "걷기", "attack": "공격",
 	"hit": "맞음", "block": "막기", "exhausted": "지침", "lie": "누움", "prone": "엎드림", "sitground": "땅에 앉음",
 	"fist": "주먹 듦", "point": "삿대질", "draw": "칼 뽑음", "throne": "옥좌", "pant": "헐떡임", "cleave": "내려베기",
-	"brace": "버팀", "kneel": "무릎 꿇음", "spell": "책략", "item": "도구", "salute": "경례", "cheer": "환호",
+	"brace": "버팀", "kneel": "무릎 꿇음", "spell": "책략", "item": "도구", "salute": "경례",
 	"fire": "모닥불", "smallfire": "화톳불", "bigfire": "큰불", "smoke": "연기", "steam": "김", "petals": "꽃잎",
 	"birds": "새 떼", "glint": "반짝임", "flash": "번쩍", "lightning": "번개", "none": "효과 모두 지움",
 	"halberd": "화극", "halberd_throw": "화극 던짐",

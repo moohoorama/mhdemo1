@@ -3,19 +3,21 @@ package gui
 import (
 	"fmt"
 
+	"srpg/internal/scenes"
+
 	"srpg/internal/session"
 )
 
 func init() { demos["sceneedit"] = demoSceneEdit }
 
-// demoSceneEdit opens the scene editor on the -node story node (c03-road when none): paused at its first line
-// with 유비 picked, then playing from frame 60 on, the camera handed to the edge arrows at frame 200 and back to
-// the scene's at 260.
+// demoSceneEdit opens the scene editor on the -node story node: paused at its first line with the scene's first
+// named cast member picked, then playing from frame 60 on, the camera handed to the edge arrows at frame 200 and
+// back to the scene's at 260.
 func demoSceneEdit(d *Demo) error {
 	g := d.g
 	node := d.node
 	if node == "" {
-		node = "c03-road"
+		return fmt.Errorf("sceneedit: name a story node with -node")
 	}
 	if r := g.request(session.Request{Op: "new", Seed: 1, Discard: true}); !r.OK {
 		return fmt.Errorf("sceneedit: %s", r.Error)
@@ -35,7 +37,7 @@ func demoSceneEdit(d *Demo) error {
 		}
 		switch f {
 		case 5:
-			e.sel = "유비"
+			e.sel = editFirstNamed(g)
 		case 60:
 			g.editPlay(true)
 		case 200:
@@ -45,4 +47,14 @@ func demoSceneEdit(d *Demo) error {
 		}
 	}
 	return nil
+}
+
+// editFirstNamed is the first cast member of the scene shown who is no extra.
+func editFirstNamed(g *Game) string {
+	for _, k := range g.sceneEdit.def(g).CastKeys() {
+		if !scenes.Extra(k) {
+			return k
+		}
+	}
+	return ""
 }
