@@ -367,8 +367,8 @@
    "Beats": {
     "c02-k1": [
      [
-      [{"Actor": "유비", "Move": [13, 5]}],
-      [{"Actor": "유비", "Face": "NE"}, {"Actor": "대장장이", "Face": "SW"}],
+      [{"Actor": "유비", "Move": [7, 12]}],
+      [{"Actor": "유비", "Face": "NW"}, {"Actor": "대장장이", "Face": "SE"}],
       [{"Actor": "대장장이", "Play": "action"}]
      ]
     ],
