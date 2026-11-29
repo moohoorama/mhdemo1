@@ -4,6 +4,7 @@
 - 장소와 관련 있는 사람(이름으로): 매대(장사) · 건물 문(주점·도구점·관청·저택·창고) · 성문 · 연병장 · 우물 · 물가.
 - 이름은 달라도 원래 맵에서 역할 건물 문 5칸 안에 서 있던 사람(간옹·관우 같은 장수 포함)은 그 건물 문으로.
 - 지금 자리가 이미 그곳 가까이(6칸 안)면 그대로.
+- 한 사람의 판(노인, 노인@after)은 옛 자리가 같으면 새 자리도 같게 — 갈리면 탐험과 장면이 이어지지 않는다.
 - 새 자리는 홀수 소타일(정수 게임 칸), 물건·벽·물이 없고 다른 사람·출구와 한 칸 띄운 곳.
 - 장면: 같은 사람이 옛 탐험 자리에 서 있던 것은 새 자리로, 옛 역할 건물 문 5칸 안의 자리는 문이 옮겨 간 만큼 옮긴다.
 """
@@ -148,10 +149,16 @@ def relocate(d, res, closed, areas_old, areas_new, map_id, exits_new):
             p['_kind'], p['_centers'] = kind, centers
         taken += [t for t in fixed.values() if t]
         talkers = [tuple(p['At']) for k, p in people.items() if p.get('Chatter') and fixed.get(k)]
+        same = {}                                   # 한 사람의 판(이름@...)은 같은 옛 자리면 같은 새 자리
         for key, p in people.items():
             if fixed.get(key, 1) is not None:
                 continue
             kind, centers = p.pop('_kind'), p.pop('_centers')
+            who = (key.split('@')[0], tuple(p['At']))
+            if who in same:
+                moved.append((f'{f}/{k}', key, list(p['At']), list(same[who]), kind))
+                p['At'] = list(same[who])
+                continue
             ranked = sorted(centers, key=lambda c: math.dist(p['At'], c))
             new = None
             for c in ranked:
@@ -165,6 +172,7 @@ def relocate(d, res, closed, areas_old, areas_new, map_id, exits_new):
                 continue
             moved.append((f'{f}/{k}', key, list(p['At']), list(new), kind))
             p['At'] = list(new)
+            same[who] = new
             taken.append(new)
             if p.get('Chatter'):
                 talkers.append(new)

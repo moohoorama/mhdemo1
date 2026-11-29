@@ -334,7 +334,7 @@
     "노인#1@after": {
      "At": [
       1,
-      21
+      23
      ],
      "Face": "SW",
      "Sprite": "commoner_elder",
@@ -597,7 +597,7 @@
     "병사#1@after": {
      "At": [
       9,
-      9
+      7
      ],
      "Face": "SE",
      "Sprite": "light_infantry",
