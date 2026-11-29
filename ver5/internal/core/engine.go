@@ -649,18 +649,18 @@ func (e *Engine) once(n content.Node) {
 	e.emit(n.Kind, n.Character, n.Item, n.Count)
 }
 
-// dress puts a piece the story just granted on the officer it names, in the party or away, when they can carry
-// it; the piece it replaces goes to the warehouse.
+// dress puts a piece the story just granted on the officer it names, in the party or away; the piece it replaces
+// goes to the warehouse. One they cannot carry yet (a sword before 다재다능) is a gift: they keep it on until it is
+// taken off, and only then do the usual rules hold.
 func (e *Engine) dress(id, piece string) {
-	eq := e.data.Equipment[piece]
 	if o := e.char(id); o != nil {
-		if !o.Dead && e.carries(o, eq) {
-			e.wear(o, piece)
+		if !o.Dead {
+			e.gift(o, piece)
 		}
 		return
 	}
 	i := slices.IndexFunc(e.state.Away, func(c Character) bool { return c.ID == id })
-	if i < 0 || !e.carries(&e.state.Away[i], eq) {
+	if i < 0 {
 		return
 	}
 	e.state.Away = slices.Clone(e.state.Away)
@@ -669,7 +669,27 @@ func (e *Engine) dress(id, piece string) {
 	if o.Equipment == nil {
 		o.Equipment = map[string]string{}
 	}
+	e.gift(o, piece)
+}
+
+// gift puts piece on o, as a gift when o cannot carry it.
+func (e *Engine) gift(o *Character, piece string) {
 	e.wear(o, piece)
+	if !e.carries(o, e.data.Equipment[piece]) && !slices.Contains(o.Gifts, piece) {
+		o.Gifts = append(slices.Clone(o.Gifts), piece)
+	}
+}
+
+// ungift forgets a gift taken off: worn again, it must be carried like any piece.
+func ungift(o *Character, piece string) {
+	if slices.Contains(o.Gifts, piece) {
+		o.Gifts = slices.DeleteFunc(slices.Clone(o.Gifts), func(g string) bool { return g == piece })
+	}
+}
+
+// keeps reports whether o may go on wearing piece: one they carry, or the story's gift.
+func (e *Engine) keeps(o *Character, piece string) bool {
+	return slices.Contains(o.Gifts, piece) || e.carries(o, e.data.Equipment[piece])
 }
 
 // dismiss hides an officer from the party before the order-th battle: off the sortie and the party screens, but
@@ -709,6 +729,7 @@ func (e *Engine) wear(o *Character, id string) {
 	e.state.Warehouse[id]--
 	if old := o.Equipment[slot]; old != "" {
 		e.state.Warehouse[old]++
+		ungift(o, old)
 	}
 	o.Equipment[slot] = id
 }
@@ -898,6 +919,7 @@ func (e *Engine) prepare(c Command) error {
 			}
 			delete(o.Equipment, eq.Slot)
 			e.state.Warehouse[old]++
+			ungift(o, old)
 			return nil
 		}
 		if err := e.checkWear(o, c.Item, eq); err != nil {
@@ -1095,7 +1117,7 @@ func (e *Engine) refitGear(c *Character) {
 	held := append(append([]string{}, innate(c)...), c.Learned...)
 	for _, slot := range slices.Sorted(maps.Keys(c.Equipment)) {
 		old := e.data.Equipment[c.Equipment[slot]]
-		if e.data.Carries(cl, held, old) {
+		if e.data.Carries(cl, held, old) || slices.Contains(c.Gifts, c.Equipment[slot]) {
 			continue
 		}
 		delete(c.Equipment, slot)

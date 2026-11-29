@@ -375,7 +375,7 @@ func adaptCharacters(d *content.Data, s *State) {
 		held := append(append([]string{}, innate(o)...), o.Learned...)
 		for _, slot := range slices.Sorted(maps.Keys(o.Equipment)) {
 			eq := o.Equipment[slot]
-			if v, ok := d.Equipment[eq]; ok && v.Slot == slot && d.Carries(d.Classes[o.Class], held, v) {
+			if v, ok := d.Equipment[eq]; ok && v.Slot == slot && (d.Carries(d.Classes[o.Class], held, v) || slices.Contains(o.Gifts, eq)) {
 				continue
 			}
 			delete(o.Equipment, slot)
@@ -534,7 +534,7 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 			var err error
 			if v.Slot != slot {
 				err = soft("CorruptSave", "character %s: %s (a %s) in %s", o.ID, eq, v.Slot, slot)
-			} else if !d.Carries(d.Classes[o.Class], held, v) {
+			} else if !d.Carries(d.Classes[o.Class], held, v) && !slices.Contains(o.Gifts, eq) {
 				err = soft("CorruptSave", "character %s: class %s cannot carry %s in %s", o.ID, o.Class, eq, slot)
 			}
 			if err != nil {

@@ -216,7 +216,7 @@ func (e *Engine) promoteAway(c Command) error {
 	}
 	e.events = append(e.events, Event{Kind: "promotion", Actor: o.ID, Target: class, Text: o.ID, Amount: required})
 	for _, slot := range keys(o.Equipment) {
-		if id := o.Equipment[slot]; !e.carries(o, e.data.Equipment[id]) {
+		if id := o.Equipment[slot]; !e.keeps(o, id) {
 			delete(o.Equipment, slot)
 			e.state.Warehouse[id]++
 			e.events = append(e.events, Event{Kind: "unequip", Actor: o.ID, Target: id})

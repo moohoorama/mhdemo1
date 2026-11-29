@@ -154,3 +154,25 @@ func TestStageChangbanBridgeObjective(t *testing.T) {
 		})
 	}
 }
+
+func TestChangbanQinggangWornAsGift(t *testing.T) {
+	d, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	e, err := NewAt(d, 1, "c26-battle", "normal")
+	require.NoError(t, err)
+	zy := e.char("zhaoyun")
+	require.NotNil(t, zy)
+	require.False(t, e.carries(zy, d.Equipment["qinggang_sword"]), "a sword before 다재다능: the story's gift is the only way on")
+	assert.Equal(t, "qinggang_sword", zy.Equipment["weapon"])
+
+	back, err := Restore(d, e.Snapshot())
+	require.NoError(t, err)
+	assert.Equal(t, "qinggang_sword", back.char("zhaoyun").Equipment["weapon"], "kept through a save")
+
+	for _, id := range back.Observe().Learning {
+		applyOK(t, back, Command{Kind: "learn_close", Actor: id})
+	}
+	applyOK(t, back, Command{Kind: "unequip", Actor: "zhaoyun", Item: "qinggang_sword"})
+	_, err = back.Apply(Command{Kind: "equip", Actor: "zhaoyun", Item: "qinggang_sword"})
+	assert.Error(t, err, "taken off, it is a sword like any other")
+}

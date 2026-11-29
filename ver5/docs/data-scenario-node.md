@@ -55,7 +55,7 @@ assets/scenario/
 | `Else` | `branch` | 어느 칸도 참이 아닐 때 갈 노드(없으면 기본 순서). |
 | `Flags` | `set` | 플래그 이름 → 값(정수). 비어 있을 수 없다. |
 | `Stage` | `battle` | 출전할 스테이지 ID. 스테이지에 있어야 한다. |
-| `Character` | `join`, `grant` | `join`: 합류하는 인물 ID. `Playable`이어야 한다. `grant`: 받은 장비를 곧바로 채울 `Playable` 인물(편성에 있든 `leave`로 떠나 있든). 그 칸에 있던 장비는 창고로 가고, 그 인물이 들 수 없거나 전사했으면 창고에 남는다. 장비가 아닌 아이템에 쓰면 로드 오류다. 비우면 받은 장비는 창고로 간다(누가 찰지는 장비 `Owner`, [data-item.md](data-item.md)). 예: 20장 `c20-red-hare`가 B20 직전 관우에게 적토마를 채운다. |
+| `Character` | `join`, `grant` | `join`: 합류하는 인물 ID. `Playable`이어야 한다. `grant`: 받은 장비를 곧바로 채울 `Playable` 인물(편성에 있든 `leave`로 떠나 있든). 그 칸에 있던 장비는 창고로 가고, 전사했으면 창고에 남는다. 그 인물이 아직 들 수 없는 장비(다재다능 전 조운의 검)도 이야기가 준 선물로 차고 나온다(`Character.Gifts`): 저장·불러오기·승급에도 그대로이고, 벗으면 선물이 아니게 되어 보통 규칙대로 다시 찰 수 없다. 장비가 아닌 아이템에 쓰면 로드 오류다. 비우면 받은 장비는 창고로 간다(누가 찰지는 장비 `Owner`, [data-item.md](data-item.md)). 예: 20장 `c20-red-hare`가 B20 직전 관우에게 적토마를, 26장 `c26-grant-qinggang`이 장판파 직전 조운에게 청홍검을 채운다. |
 | `Item` | `grant` | 주는 아이템 또는 장비 ID. 둘 중 하나에 있어야 한다. |
 | `Count` | `grant` | 개수. |
 | `Event` | `join`, `leave`, `grant` | 한 번만 실행하기 위한 `Executed` 키. 규칙은 `join-<인물ID>`, `leave-<인물ID>`, `grant-<아이템ID>`. |

@@ -16,7 +16,8 @@ type Character struct {
 	TraitsOverride         *[]string `json:",omitempty"`
 	Placement              bool      `json:",omitempty"`
 	Equipment              map[string]string
-	Left                   int `json:",omitempty"` // away from the party: the order of the battle they were to fight next
+	Gifts                  []string `json:",omitempty"` // pieces the story put on them that they cannot carry yet: worn until taken off
+	Left                   int      `json:",omitempty"` // away from the party: the order of the battle they were to fight next
 }
 type Status struct {
 	Turns, Value int

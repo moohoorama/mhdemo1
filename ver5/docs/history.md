@@ -1,3 +1,8 @@
+## 2026-11-30 조운은 청홍검을 찬 채 장판파에 출전
+
+- `assets/scenario/hero/story26.json` `c26-grant-qinggang`: `Character: zhaoyun` — 사용자: 관우 적토마처럼 장착된 채 출전 목록에 뜨게, 다재다능 전이라 벗으면 다시 못 차도 됨.
+- `internal/core/types.go`(`Character.Gifts`), `engine.go`(`dress`·`gift`·`ungift`·`keeps`, `wear`·`unequip`·`refitGear`), `formation.go`(승급), `api.go`(불러오기 정리·손상 검사): `grant`의 `Character`가 들 수 없는 장비도 이야기의 선물로 입히고, 벗거나 바꿀 때까지 저장·불러오기·승급에서 지움. 예전에는 들 수 없으면 창고에 남았음. `internal/core/changban_content_test.go`(`TestChangbanQinggangWornAsGift`). 영향 문서: data-scenario-node.md `Character`.
+
 ## 2026-11-30 당양 돌파: 기병이 쉴 새 없이 달려듦
 
 - `tools/scene_beats/changban_break.py` → `assets/scenes/ch26.json`: 추격 기병이 오는 간격을 절반으로(첫 기병 줍기 뒤 1.2초, 이후 0.35~0.95초 간격, 마지막 셋은 8.1초 — 예전 14.15초). 기병이 더 일찍 돌아서고(`CUT` 1.0→0.6초) 숨 돌릴 틈이 없는 찌르기 둘(5·9 뒤)은 `Tempo` 1.6, 고개 돌리기는 틈이 나는 세 군데만. 뒤따르던 기병의 빈 말은 u -4로 빠짐(앞 말과 겹치지 않게) — 사용자: 조운에게 쉴 새 없이 달려들어 여유가 없게.
