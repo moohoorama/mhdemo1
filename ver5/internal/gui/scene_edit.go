@@ -50,6 +50,16 @@ type sceneEditor struct {
 	lineStart  map[string][2]float64
 	window     [2]int // the window's size before the editor widened it
 	grow       bool   // widen the window on the first tick (window calls belong in the game loop)
+
+	dirty      bool            // changed since read or saved
+	undo, redo []*scenes.Scene // the scene as it was before each change, and the changes undone
+	pick       *editPickCell   // a cell to click on the story screen
+	choose     *editChoice     // a list to choose from in the side panel
+	entry      *textEntry      // words being typed in the side panel
+	entryLabel string
+	entrySet   func(string)
+	together   bool    // new steps go into the line's last group, to start with it
+	closeAt    float64 // when 닫기 was pressed with changes unsaved: a second press soon closes anyway
 }
 
 // editGrowWindow widens the window as the editor opens; demos and tests, which size their own screen, turn it off.
@@ -123,6 +133,14 @@ func (g *Game) openSceneEditFromTitle() {
 
 func (g *Game) closeSceneEdit() {
 	e := g.sceneEdit
+	if e.dirty && g.uiSeconds-e.closeAt > 3 {
+		e.closeAt = g.uiSeconds
+		g.editSay(true, "저장하지 않은 변경이 있음: 한 번 더 누르면 버리고 닫음")
+		return
+	}
+	if e.dirty {
+		g.editRevert()
+	}
 	g.S.Settings.InstantText = e.instant
 	g.sceneEdit, g.edgeOn = nil, false
 	if e.window != [2]int{} {
@@ -314,6 +332,17 @@ func (g *Game) updateSceneEdit() error {
 	if e.tick%60 == 0 {
 		g.editReload()
 	}
+	typing := e.entry != nil
+	if typing {
+		switch done, cancel := e.entry.update(); {
+		case done:
+			g.editEntryDone()
+		case cancel:
+			e.entry = nil
+		}
+	} else {
+		g.editKeys()
+	}
 	g.edgeOn = false
 	px, py := editCursor(e)
 	inner := image.Rect(editL, editT, e.winW-editR, e.winH-editB)
@@ -339,7 +368,12 @@ func (g *Game) updateSceneEdit() error {
 			}
 		}
 		if !hit && over.In(inner) && !g.edgeOn {
-			g.editPick()
+			if pk := e.pick; pk != nil {
+				e.pick = nil
+				pk.set(g.editCell(cursorWorld()))
+			} else {
+				g.editPick()
+			}
 		}
 	}
 	if g.edgeOn && mousePressed(ebiten.MouseButtonLeft) {
@@ -350,9 +384,6 @@ func (g *Game) updateSceneEdit() error {
 		e.camX += float64(w[0]) * 12 / g.zoom
 		e.camY += float64(w[1]) * 12 / g.zoom
 	}
-	if keyJustPressed(ebiten.KeySpace) {
-		g.editPlay(!e.playing)
-	}
 	if e.playing {
 		g.advance(1.0 / 60)
 		g.editAuto()
@@ -361,6 +392,25 @@ func (g *Game) updateSceneEdit() error {
 		g.camX, g.camY = e.camX, e.camY
 	}
 	return nil
+}
+
+// editKeys: Space plays or pauses, Esc drops a cell or list asked for, Ctrl/Cmd+Z undoes (with Shift redoes),
+// Ctrl/Cmd+S saves.
+func (g *Game) editKeys() {
+	e := g.sceneEdit
+	mod := ebiten.IsKeyPressed(ebiten.KeyControl) || ebiten.IsKeyPressed(ebiten.KeyMeta)
+	switch {
+	case keyJustPressed(ebiten.KeyEscape):
+		e.pick, e.choose = nil, nil
+	case keyJustPressed(ebiten.KeySpace):
+		g.editPlay(!e.playing)
+	case mod && keyJustPressed(ebiten.KeyZ) && ebiten.IsKeyPressed(ebiten.KeyShift):
+		g.editRedo()
+	case mod && keyJustPressed(ebiten.KeyZ):
+		g.editUndo()
+	case mod && keyJustPressed(ebiten.KeyS):
+		g.editSave()
+	}
 }
 
 // editPlay plays or pauses; playing gives the camera back to the scene.
@@ -507,6 +557,10 @@ func (g *Game) editReload() {
 			return
 		}
 		g.S.Data = d
+	}
+	if scenesChanged && e.dirty {
+		g.editSay(true, "장면 파일이 밖에서 바뀜: 저장하면 덮어쓰고, '파일대로'는 밖의 것을 읽음")
+		scenesChanged = false
 	}
 	if scenesChanged {
 		b, err := scenes.Load(filepath.Join(g.root, "assets", "scenes"))

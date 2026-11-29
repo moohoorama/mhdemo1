@@ -97,7 +97,11 @@ func (g *Game) drawEditMarks(dst *ebiten.Image) {
 		if x, y := cursorPos(); image.Pt(x, y).In(image.Rect(0, 0, uiW, uiH)) && !g.edgeOn {
 			wx, wy := cursorWorld()
 			u, v := g.editCell(wx, wy)
-			g.editDiamond(dst, float64(u), float64(v), color.NRGBA{R: 255, G: 240, B: 190, A: 160}, 1.5)
+			c, w := color.Color(color.NRGBA{R: 255, G: 240, B: 190, A: 160}), float32(1.5)
+			if e.pick != nil {
+				c, w = editTarget, 3
+			}
+			g.editDiamond(dst, float64(u), float64(v), c, w)
 		}
 		if e.sel == "" || def == nil {
 			return
@@ -212,12 +216,31 @@ func (g *Game) drawEditTop(dst *ebiten.Image, r image.Rectangle) {
 		x -= 6
 	}
 	btn(70, "닫기", false, g.closeSceneEdit)
+	var save, undo, redo, revert func()
+	if e.dirty {
+		save, revert = g.editSave, g.editRevert
+	}
+	if len(e.undo) > 0 {
+		undo = g.editUndo
+	}
+	if len(e.redo) > 0 {
+		redo = g.editRedo
+	}
 	btn(90, "이름 표시", e.names, func() { e.names = !e.names })
 	camLabel := "이벤트 카메라"
 	if e.freeCam {
 		camLabel = "이벤트 카메라로"
 	}
 	btn(120, camLabel, !e.freeCam, func() { e.freeCam = false; g.camX, g.camY = g.sceneCam() })
+	x -= 20
+	btn(80, "파일대로", false, revert)
+	btn(60, "다시", false, redo)
+	btn(80, "되돌리기", false, undo)
+	saveLabel := "저장"
+	if e.dirty {
+		saveLabel = "저장 *"
+	}
+	btn(70, saveLabel, e.dirty, save)
 	if e.message != "" && g.uiSeconds-e.msgAt < 8 {
 		c := muted
 		if e.msgBad {
@@ -284,70 +307,6 @@ func (g *Game) drawEditList(dst *ebiten.Image, r image.Rectangle) {
 	// the top bar and the bottom bar are drawn after and cover the rows scrolled past
 }
 
-// drawEditSide is what the person picked is and does: where the scene starts them, and this line's steps.
-func (g *Game) drawEditSide(dst *ebiten.Image, r image.Rectangle) {
-	e := g.sceneEdit
-	rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), editPane)
-	def := e.def(g)
-	if def == nil {
-		return
-	}
-	var out []string
-	if e.sel == "" {
-		out = append(out, "화면에서 사람을 누르면", "그 사람의 자리와 동작이 여기 나온다.")
-	} else {
-		a := def.Cast[e.sel]
-		out = append(out, "■ "+e.sel, "", "장면 시작")
-		if len(a.At) == 2 {
-			out = append(out, fmt.Sprintf("  자리 (%g, %g) · %s", a.At[0], a.At[1], faceName(a.Face)))
-		}
-		if a.Stay {
-			out = append(out, "  탐험에서 서 있던 자리 그대로")
-		}
-		if a.Off {
-			out = append(out, "  무대 밖에서 시작")
-		}
-		if a.Pose != "" {
-			out = append(out, "  자세 "+a.Pose)
-		}
-		if a.Sprite != "" {
-			out = append(out, "  모습 "+a.Sprite)
-		}
-		out = append(out, "", fmt.Sprintf("이 줄 앞 (%s · %d번째 줄)", e.node(g), g.lineIndex+1))
-		any := false
-		for gi, group := range def.Line(e.node(g), g.lineIndex) {
-			for _, st := range group {
-				if st.Actor == e.sel {
-					out = append(out, fmt.Sprintf("  %d. %s", gi+1, stepSummary(st)))
-					any = true
-				}
-			}
-		}
-		if !any {
-			out = append(out, "  (없음)")
-		}
-	}
-	if errs := g.checkScene(def); len(errs) > 0 {
-		out = append(out, "", "검사")
-		for _, err := range errs {
-			out = append(out, "  ! "+err)
-		}
-	}
-	y := float64(r.Min.Y+10) - e.panelTop
-	for _, l := range out {
-		for _, w := range g.breakRunes(l, 13, float64(r.Dx()-24)) {
-			if y > float64(r.Min.Y) && y < float64(r.Max.Y-18) {
-				c := ink
-				if strings.HasPrefix(strings.TrimSpace(w), "!") {
-					c = bad
-				}
-				g.label(dst, w, float64(r.Min.X+12), y, 13, c)
-			}
-			y += 20
-		}
-	}
-}
-
 func faceName(f string) string {
 	switch f {
 	case "NW":
@@ -384,10 +343,10 @@ func stepSummary(st scenes.Step) string {
 		parts = append(parts, "잠깐 보기 "+faceName(st.Look))
 	}
 	if st.Play != "" {
-		parts = append(parts, "동작 "+st.Play)
+		parts = append(parts, "동작 "+koName(st.Play))
 	}
 	if st.Pose != "" {
-		parts = append(parts, "자세 "+st.Pose)
+		parts = append(parts, "자세 "+koName(st.Pose))
 	}
 	if st.Emote != "" {
 		parts = append(parts, "감정 "+st.Emote)
