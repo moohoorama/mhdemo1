@@ -188,12 +188,37 @@
    "Beats": {
     "c24-y04": [
      [
-      [{"Actor": "제갈량", "Play": "action"}]
+      [{"Actor": "제갈량", "Play": "action"}, {"Ink": "longzhong open"}, {"After": 1.2, "Ink": "longzhong marks"}]
+     ]
+    ],
+    "c24-y05": [
+     [
+      [{"Ink": "longzhong wash cao"}]
+     ]
+    ],
+    "c24-y06": [
+     [
+      [{"Ink": "longzhong wash sun"}]
+     ]
+    ],
+    "c24-y07": [
+     [
+      [{"Ink": "longzhong wash jing"}]
+     ]
+    ],
+    "c24-y08": [
+     [
+      [{"Ink": "longzhong wash yi"}]
+     ]
+    ],
+    "c24-y10": [
+     [
+      [{"Ink": "longzhong stroke wan"}, {"After": 1.4, "Ink": "longzhong stroke qin"}]
      ]
     ],
     "c24-y11": [
      [
-      [{"Actor": "유비", "Play": "action"}]
+      [{"Actor": "유비", "Play": "action"}, {"Ink": "longzhong close"}]
      ]
     ],
     "c24-n03": [

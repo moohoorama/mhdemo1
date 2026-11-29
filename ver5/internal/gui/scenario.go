@@ -336,6 +336,7 @@ func (g *Game) scenario(dst *ebiten.Image, o core.Observation) {
 	}
 	if staged {
 		g.drawScene(dst, l.speakers)
+		g.drawInkMap(dst)
 		g.blackOut(dst, g.scene.fade)
 		if g.sceneBusy() { // the line waits for its beats
 			g.lineTyping = startTyping(g.textSeconds)

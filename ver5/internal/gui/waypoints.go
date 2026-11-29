@@ -141,7 +141,9 @@ func (s *scroller) update(p image.Point) bool {
 	if !s.moved {
 		for _, r := range s.rows {
 			if s.press.In(r.r) {
-				r.click()
+				if r.click != nil { // a row that cannot be picked (a chronicle point never reached)
+					r.click()
+				}
 				break
 			}
 		}

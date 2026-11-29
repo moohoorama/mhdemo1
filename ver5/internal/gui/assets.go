@@ -38,40 +38,42 @@ type propEntry struct {
 }
 
 type Assets struct {
-	Duels         duel.Scripts
-	Bubble        *duelview.Bubble
-	Dragon        *ebiten.Image // grey dragon pattern for narration
-	Ruyi          *ebiten.Image // grey ruyi pattern for dialogue
-	RuyiMean      float64       // the ruyi pattern's mean grey, 0–1, so a tint can set its mean colour (see ruyiPanel)
-	Shou          *ebiten.Image // grey shou pattern for central windows
-	groundPattern *ebiten.Image
-	grassTints    map[content.GrassTint]*Assets // the tiles and ground decoration with a map's grass, see grassAssets
-	snowArt       *snowArt                      // the snow pictures of trees and bushes (tools/snow_props.py), nil without the sheet
-	snowCopy      *Assets                       // these assets with the snow pictures put in the trees' places
-	StatusIcons   map[string]*ebiten.Image
-	Lib           *sprite.Library
-	Tiles         map[int]Sprite
-	TileShadow    map[int]Sprite
-	Animations    map[string]TileAnimation
-	Structures    map[string]Sprite
-	Sites         map[string]Sprite // one-cell strongpoints (camp, village, castle, gates) at the characters' scale
-	Rise          int
-	CliffRise     int // how far a cliff block's top stands above its ground cell
-	Maps          map[string]*MapArt
-	portraits     map[string]*ebiten.Image // Look.Portrait -> ink-wash portrait, read through portrait on first use
-	Props         map[string]Prop
-	Scenery       *Scenery                 // ground decoration and pines; nil when graphics/map/scenery.json is absent
-	diamonds      map[string]*ebiten.Image // game cell diamonds by colour (field_scene.go)
-	floods        map[int]*ebiten.Image    // flood water over a small tile by its scenemap.DrawFlood tile (field_flood.go)
-	waterlines    map[[4]int]*ebiten.Image // foam lines round what stands in a flood, by shape (field_flood.go)
-	SceneRules    *scenemap.Catalog        // the scene map rules (internal/scenemap) and the decoration's scatter
-	Projectiles   Shots                    // thrown stones, their shadows and their landing dust
-	effects       Shots                    // effects and their particles; read through effect, which adds a spell on first use
-	spells        map[string]bool          // spell effects on disk under effects/spells, read the first time one plays
-	surges        map[string]*Surge        // baked floods under effects/flood, read the first time one plays
-	dir           string                   // the graphics directory
-	Outside       Shots                    // pines and stones outside the battle area
-	UI            Shots                    // UI pictures: window frame, marks, icons, unit bar
+	Duels           duel.Scripts
+	Bubble          *duelview.Bubble
+	Dragon          *ebiten.Image // grey dragon pattern for narration
+	Ruyi            *ebiten.Image // grey ruyi pattern for dialogue
+	RuyiMean        float64       // the ruyi pattern's mean grey, 0–1, so a tint can set its mean colour (see ruyiPanel)
+	Shou            *ebiten.Image // grey shou pattern for central windows
+	groundPattern   *ebiten.Image
+	grassTints      map[content.GrassTint]*Assets // the tiles and ground decoration with a map's grass, see grassAssets
+	snowArt         *snowArt                      // the snow pictures of trees and bushes (tools/snow_props.py), nil without the sheet
+	snowCopy        *Assets                       // these assets with the snow pictures put in the trees' places
+	StatusIcons     map[string]*ebiten.Image
+	Lib             *sprite.Library
+	Tiles           map[int]Sprite
+	TileShadow      map[int]Sprite
+	Animations      map[string]TileAnimation
+	Structures      map[string]Sprite
+	Sites           map[string]Sprite // one-cell strongpoints (camp, village, castle, gates) at the characters' scale
+	Rise            int
+	CliffRise       int // how far a cliff block's top stands above its ground cell
+	Maps            map[string]*MapArt
+	portraits       map[string]*ebiten.Image // Look.Portrait -> ink-wash portrait, read through portrait on first use
+	chronicle       map[string]*ebiten.Image // the chronicle graph's pictures, read through chronicleArt on first use
+	chronicleBounds *chronMapBounds          // the stretch the chronicle's map shows, read through chronicleMapBounds
+	Props           map[string]Prop
+	Scenery         *Scenery                 // ground decoration and pines; nil when graphics/map/scenery.json is absent
+	diamonds        map[string]*ebiten.Image // game cell diamonds by colour (field_scene.go)
+	floods          map[int]*ebiten.Image    // flood water over a small tile by its scenemap.DrawFlood tile (field_flood.go)
+	waterlines      map[[4]int]*ebiten.Image // foam lines round what stands in a flood, by shape (field_flood.go)
+	SceneRules      *scenemap.Catalog        // the scene map rules (internal/scenemap) and the decoration's scatter
+	Projectiles     Shots                    // thrown stones, their shadows and their landing dust
+	effects         Shots                    // effects and their particles; read through effect, which adds a spell on first use
+	spells          map[string]bool          // spell effects on disk under effects/spells, read the first time one plays
+	surges          map[string]*Surge        // baked floods under effects/flood, read the first time one plays
+	dir             string                   // the graphics directory
+	Outside         Shots                    // pines and stones outside the battle area
+	UI              Shots                    // UI pictures: window frame, marks, icons, unit bar
 	// Anims are the looping strips by name (index.json "anims"): flame tongues and smoke puffs the code places, and
 	// scene props that move (tree leaves, incense smoke), which play wherever a prop of that name stands
 	Anims map[string]FrameStrip

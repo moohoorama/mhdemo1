@@ -25,6 +25,7 @@ var (
 	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true,
 		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true}
+	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true}
 )
 
 // Effects is every effect a step may name, sorted.
@@ -100,6 +101,9 @@ func Check(def *Scene, env Env) []string {
 			if dir != "" && !diagonal[dir] {
 				fail("%s: %s: %q is not a diagonal", where, st.Actor, dir)
 			}
+		}
+		if f := strings.Fields(st.Ink); st.Ink != "" && (len(f) < 2 || !inkVerbs[f[1]] || (f[1] == "wash" || f[1] == "stroke") != (len(f) == 3)) {
+			fail("%s: ink cue %q is not \"<show> open|marks|close\" or \"<show> wash|stroke <id>\"", where, st.Ink)
 		}
 		if !effects[st.Effect] || !times[st.Time] {
 			fail("%s: %s: effect %q or time %q", where, st.Actor, st.Effect, st.Time)

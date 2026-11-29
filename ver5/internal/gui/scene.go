@@ -79,6 +79,7 @@ type scene struct {
 	base      *scenes.Scene          // the scene the stage was built from (an adopted event keeps the walk's)
 	tod       string                 // the time of day the stage was last given
 	settle    bool                   // adopted actors are walking to their places: the node's first line waits for them
+	ink       *inkShow               // an ink map brought up over the stage (scene_inkmap.go)
 }
 
 type patrol struct {
@@ -616,6 +617,9 @@ func (g *Game) startStep(st scenes.Step) {
 	}
 	if st.Shake > 0 {
 		s.shake = math.Max(s.shake, st.Shake)
+	}
+	if st.Ink != "" {
+		g.inkCue(st.Ink)
 	}
 	if v == nil {
 		return

@@ -2,8 +2,10 @@ package gui
 
 import (
 	"fmt"
+	"slices"
 	"time"
 
+	"srpg/internal/content"
 	"srpg/internal/core"
 	"srpg/internal/session"
 	"srpg/internal/storage"
@@ -11,76 +13,75 @@ import (
 
 func init() { demos["chronicle"] = demoChronicle }
 
-// demoChronicle fills the chronicle with the points of a game that has reached the 서주 전투 and gone on a few
-// waypoints on the 고순만 생존 arm, and of a second that took the 둘 다 생존 arm, and shows the window: it opens on the
-// title at frame 10, the other arm's chip is picked at 90, the list is scrolled to the 서주 갈림길 header at 150, the question for a
-// point is asked at 210, the menu of a running game with its 지난 이야기 row at 270, and from 330 the point loaded.
-// The states are waypoint starts (core.NewAt), not real play, so only the window can be judged from it.
+// demoChronicle fills the chronicle with the points of a game that has gone through the scenario's forks: the first
+// arm of every fork but the last, a few waypoints into the last fork on its second arm, and a second game that took
+// that fork's last arm. It shows the window opening on the newest point, then picks the first fork's first lane at
+// 90, the last fork's last lane at 150, a point never reached at 210, an early battle at 270, and from 330 loads the
+// point before the last fork. The states are waypoint starts (core.NewAt), not real play, so only the window can be
+// judged from it.
 func demoChronicle(d *Demo) error {
 	g := d.g
 	st, data := g.S.Store, g.S.Data
 	ways := data.Waypoints()
-	b12 := -1
-	for i, w := range ways {
-		if w.Node == "c12-battle" {
-			b12 = i
-		}
+	if len(data.Forks) == 0 {
+		return fmt.Errorf("chronicle demo needs a scenario with forks")
 	}
-	if b12 < 0 {
-		return fmt.Errorf("chronicle demo needs the 서주 전투")
+	first, lastFork := data.Forks[0], data.Forks[len(data.Forks)-1]
+	at := func(node string) int {
+		return slices.IndexFunc(ways, func(w content.Waypoint) bool { return w.Node == node })
 	}
+	split := at(lastFork.After)
 	base := time.Now().Add(-9 * 24 * time.Hour)
-	put := func(i int, route string, at time.Time) error {
+	put := func(i int, route string, t time.Time) error {
 		e, err := core.NewAt(data, 1, ways[i].Node, "")
 		if err != nil {
 			return err
 		}
-		return st.ChroniclePut(storage.ChronicleMeta{Node: ways[i].Node, Route: route, At: at, Level: 3 + i*2/3}, e.Snapshot())
+		return st.ChroniclePut(storage.ChronicleMeta{Node: ways[i].Node, Route: route, At: t, Level: 3 + i*2/3}, e.Snapshot())
 	}
 	routeOf := func(i int) string {
 		switch f := data.ForkAt(ways[i].Node); {
 		case f == nil:
 			return ""
-		case f.ID == "julu":
-			return "seen"
+		case f.ID == lastFork.ID:
+			return f.Arms[min(1, len(f.Arms)-1)].ID
+		default:
+			return f.Arms[0].ID
 		}
-		return "gaoshun"
 	}
-	for i := 0; i <= b12+4 && i < len(ways); i++ {
+	for i := 0; i <= split+4 && i < len(ways); i++ {
 		if err := put(i, routeOf(i), base.Add(time.Duration(i)*97*time.Minute)); err != nil {
 			return err
 		}
 	}
-	for k := 1; k <= 3 && b12+k < len(ways); k++ {
-		if err := put(b12+k, "both", base.Add(30*time.Hour+time.Duration(k)*80*time.Minute)); err != nil {
+	far := lastFork.Arms[len(lastFork.Arms)-1].ID
+	for k := 1; k <= 3 && split+k < len(ways); k++ {
+		if err := put(split+k, far, base.Add(30*time.Hour+time.Duration(k)*80*time.Minute)); err != nil {
 			return err
 		}
 	}
 	g.openOverlay("chronicle")
+	pick := func(i int, route string) {
+		for j, n := range g.chron.nodes {
+			if n.w.Node == ways[i].Node && n.route == route {
+				g.pickChronicle(j)
+				g.chron.list.top = max(0, n.at.Y-chronicleGraphH/2)
+			}
+		}
+	}
 	d.step = func(f int) {
 		switch f {
 		case 90:
-			g.chron.arm["xuzhou"] = "gaoshun"
-			g.buildChronicle()
+			pick(at(first.After)+1, first.Arms[0].ID)
 		case 150:
-			for _, r := range g.chron.rows {
-				if r.fork != nil && r.fork.ID == "xuzhou" {
-					g.chron.list.top = r.top
-				}
-			}
+			pick(split+1, far)
 		case 210:
-			for _, r := range g.chron.rows {
-				if r.fork == nil && r.w.Node == "c12-battle" {
-					g.askChronicle(r)
-				}
-			}
+			pick(at(first.After)+1, first.Arms[len(first.Arms)-1].ID)
 		case 270:
-			g.closeOverlays()
-			g.S.Engine, g.S.Screen = core.New(data, 1), "playing"
-			g.openOverlay("menu")
+			pick(min(9, split), "")
 		case 330:
 			g.closeOverlays()
-			g.request(session.Request{Op: "chronicle_load", Node: "c12-battle", Discard: true})
+			g.request(session.Request{Op: "chronicle_load", Node: ways[split].Node, Discard: true})
 		}
 	}
 	return nil

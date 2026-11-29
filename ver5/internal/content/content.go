@@ -137,10 +137,19 @@ type Fork struct {
 	Arms     []Arm
 }
 
-// Arm is one way through a fork. Note says in a line how a game comes to it.
+// Arm is one way through a fork. Note says in a line how a game comes to it, Cond in a few words what turns the
+// story onto it (the label on its branch of the chronicle graph).
 type Arm struct {
 	ID, Name, Note string
+	Cond           string `json:",omitempty"`
 	Acts           []string
+}
+
+// PointText is how the chronicle (지난 이야기) names a waypoint, tells what happens there and marks where on its map
+// (the scenario's chronicle.json). At is the longitude and latitude; zero when it has none.
+type PointText struct {
+	Title, Summary string
+	At             [2]float64 `json:",omitempty"`
 }
 type Faction struct {
 	Name           string
@@ -672,9 +681,10 @@ type Data struct {
 	Hash           string `json:"-"`
 	Rules          Rules
 	Campaign       Campaign
-	ScenarioID     string    `json:",omitempty"`
-	Chapters       []Chapter `json:",omitempty"`
-	Forks          []Fork    `json:",omitempty"`
+	ScenarioID     string               `json:",omitempty"`
+	Chapters       []Chapter            `json:",omitempty"`
+	Forks          []Fork               `json:",omitempty"`
+	Points         map[string]PointText `json:"-"` // waypoint node -> its chronicle title and summary
 	Factions       map[string]Faction
 	Grounds        map[string]Ground
 	Structures     map[string]Structure

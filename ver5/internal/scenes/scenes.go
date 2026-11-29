@@ -79,6 +79,7 @@ type Step struct {
 	Brawl     string    // the actor keeps trading blows with this cast member, without holding up the beats, until either falls; "-" stops
 	Drop      string    // an off-stage cast member that appears where the actor is and falls (a rider thrown from the saddle; Sprite gives the actor its riderless horse)
 	End       string    // with Move: the facing the actor takes once the walk is done
+	Ink       string    // a cue of an ink-map show unrolled over the scene: "<show> open|marks|close", "<show> wash <region>", "<show> stroke <id>" (graphics/inkmap)
 }
 
 // Shoot is an arrow loosed at the halberd standing on the stage (the scene's halberd effect), flown over the map with

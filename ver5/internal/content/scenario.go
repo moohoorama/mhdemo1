@@ -89,6 +89,14 @@ func (d *Data) loadScenario(dir, want string, h hash.Hash) error {
 		return fmt.Errorf("%s: %w", ref.Path, err)
 	}
 	d.ScenarioID, d.Campaign, d.Forks = ref.ID, file.Campaign, file.Forks
+	// the chronicle's words are only shown, so they stay out of the content hash: rewording them keeps old saves
+	if b, err := os.ReadFile(filepath.Join(scenarioDir, "chronicle.json")); err == nil {
+		if err = strictDecode(b, &d.Points); err != nil {
+			return fmt.Errorf("chronicle.json: %w", err)
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	}
 	for _, c := range file.Chapters {
 		if b, err = read(filepath.Join(scenarioDir, c.File)); err != nil {
 			return err
@@ -352,6 +360,9 @@ type Waypoint struct {
 	Act     string // the act of its chapter (Chapter.Act), for grouping the list
 	Stage   string // the battle's stage id; empty at a chapter's start
 	Place   string // where the chapter opens: its first scene's place or the area its first explore starts in
+	Title   string // the chronicle's name for it (chronicle.json); empty when it has none
+	Summary string
+	At      [2]float64 // where on the chronicle's map, longitude and latitude; zero when it has none
 }
 
 // Waypoints lists every chapter's start and every battle in story order.
@@ -375,6 +386,10 @@ func (d *Data) Waypoints() []Waypoint {
 				out = append(out, Waypoint{Node: id, Chapter: w.Chapter, Act: c.Act, Stage: n.Stage})
 			}
 		}
+	}
+	for i := range out {
+		t := d.Points[out[i].Node]
+		out[i].Title, out[i].Summary, out[i].At = t.Title, t.Summary, t.At
 	}
 	return out
 }
@@ -446,6 +461,11 @@ func (a Arm) Shows(w Waypoint) bool { return slices.Contains(a.Acts, w.Act) }
 func (d *Data) checkForks() error {
 	ways := d.Waypoints()
 	index := func(node string) int { return slices.IndexFunc(ways, func(w Waypoint) bool { return w.Node == node }) }
+	for node := range d.Points {
+		if index(node) < 0 {
+			return fmt.Errorf("chronicle.json: %s is not a waypoint", node)
+		}
+	}
 	end := -1
 	for _, f := range d.Forks {
 		from, until := index(f.After), len(ways)
