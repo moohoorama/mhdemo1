@@ -537,11 +537,19 @@ func (e *Engine) pushCell(u, v *Unit) (content.Point, bool) {
 	return p, true
 }
 
-// strikeBack is a basic attack set off by another one (a counter, assist or guard) at rule coefficient x of a
-// normal blow. It is aimed at the first of aims and also hits the rest, each widened by u's area traits,
-// and strikes twice like any attack of u's, or surely when twice is set; a counter pushes like u's own
-// attack (돌파). u heals by what it deals.
-func (e *Engine) strikeBack(u *Unit, aims []*Unit, x ext, counter, twice bool) {
+// answer is the kind of basic attack another one sets off.
+type answer int
+
+const (
+	answerGuard   answer = iota // 호위: a blow and nothing more
+	answerCounter               // a counter: it also pushes like u's own attack (돌파)
+	answerAssist                // 협동: u's own attack in all but setting off answers of its own
+)
+
+// strikeBack is a basic attack set off by another one at rule coefficient x of a normal blow, and what it
+// dealt to each victim. It is aimed at the first of aims and also hits the rest, each widened by u's area
+// traits, and strikes twice like any attack of u's. u heals by what it deals.
+func (e *Engine) strikeBack(u *Unit, aims []*Unit, x ext, kind answer) map[string]int {
 	var vs []*Unit
 	var area []content.Point
 	share := map[string]float64{}
@@ -556,9 +564,11 @@ func (e *Engine) strikeBack(u *Unit, aims []*Unit, x ext, counter, twice bool) {
 		area = append(area, ar...)
 	}
 	e.emitArea(u, area)
-	for _, n := range e.attackOn(u, aims[0], vs, e.basic(), share, x, true, counter, twice) {
+	dealt := e.attackOn(u, aims[0], vs, e.basic(), share, x, kind != answerAssist, kind != answerGuard, false)
+	for _, n := range dealt {
 		e.leech(u, n)
 	}
+	return dealt
 }
 
 // counterShare is the rule coefficient of a normal blow v strikes back with: CounterShare in a counter stance,
@@ -577,7 +587,7 @@ func (e *Engine) counterBack(u, v *Unit) {
 	if v.HP <= 0 || u.HP <= 0 || confused(v) || !e.has(v, content.FxRetaliate) && !e.inRange(v, u, e.basic()) {
 		return
 	}
-	e.strikeBack(v, []*Unit{u}, e.counterBlow(u, v), true, false)
+	e.strikeBack(v, []*Unit{u}, e.counterBlow(u, v), answerCounter)
 }
 
 // counterBlow is what v's counter at u carries: its share as the rule coefficient, u's 반격피해감소 taken off it.
@@ -597,7 +607,7 @@ func (e *Engine) guard(u *Unit, struck []*Unit) {
 			}
 			if k := e.fx(w, content.FxGuardian); k > 0 && e.inRange(w, u, e.basic()) {
 				done[w.ID] = true
-				e.strikeBack(w, []*Unit{u}, ext{rule: k, minus: e.fx(u, content.FxCounterWard)}, false, false)
+				e.strikeBack(w, []*Unit{u}, ext{rule: k, minus: e.fx(u, content.FxCounterWard)}, answerGuard)
 			}
 		}
 	}
@@ -909,7 +919,32 @@ func (e *Engine) physical(u, v *Unit, s content.Skill, c Command) {
 	}
 }
 
+// chargeShock is what 돌격 does when u's melee blow hurt the aim v after u walked far enough: v's defense drops.
+func (e *Engine) chargeShock(u, v *Unit, dealt int, melee bool) {
+	if k := int(e.fx(u, content.FxChargeShock)); k > 0 && u.Steps >= k && melee && dealt > 0 && v.HP > 0 {
+		e.applyStatus(v, "defense", e.data.Rules.BuffTurns, -e.data.Rules.BuffPercent)
+	}
+}
+
+// struck is what one attack dealt to each victim and which victims it felled.
+type struck struct {
+	by     *Unit
+	dealt  map[string]int
+	felled map[string]bool
+	spell  bool
+}
+
+func (e *Engine) strikes(by *Unit, dealt map[string]int, spell bool) struck {
+	felled := map[string]bool{}
+	for id, n := range dealt {
+		felled[id] = n > 0 && e.unit(id).HP == 0
+	}
+	return struck{by: by, dealt: dealt, felled: felled, spell: spell}
+}
+
 // exchange is one attack on its victims with what answers it: allies' assists and the victims' counters.
+// An assist counts as its striker's own attack (experience, the fall it causes, the victim's pouch) but sets
+// off no assist, counter or guard of its own.
 func (e *Engine) exchange(u, v *Unit, hit []*Unit, share map[string]float64, s content.Skill, c Command) {
 	hp := u.HP
 	melee := map[string]bool{}
@@ -917,6 +952,7 @@ func (e *Engine) exchange(u, v *Unit, hit []*Unit, share map[string]float64, s c
 		melee[q.ID] = !e.rangedAttack(u, q, s)
 	}
 	dealt, total := e.attackOn(u, v, hit, s, share, ext{}, false, true, false), 0
+	attacks := []struck{e.strikes(u, dealt, c.Kind == "skill")}
 	delete(u.Status, "sure_crit")
 	for _, q := range hit {
 		total += dealt[q.ID]
@@ -924,9 +960,7 @@ func (e *Engine) exchange(u, v *Unit, hit []*Unit, share map[string]float64, s c
 			delete(q.Status, "guard")
 		}
 	}
-	if k := int(e.fx(u, content.FxChargeShock)); k > 0 && u.Steps >= k && melee[v.ID] && dealt[v.ID] > 0 && v.HP > 0 {
-		e.applyStatus(v, "defense", e.data.Rules.BuffTurns, -e.data.Rules.BuffPercent)
-	}
+	e.chargeShock(u, v, dealt[v.ID], melee[v.ID])
 	for _, id := range keys(e.unitIDs) {
 		w := e.unit(id)
 		k := e.fx(w, content.FxAssist)
@@ -943,28 +977,34 @@ func (e *Engine) exchange(u, v *Unit, hit []*Unit, share map[string]float64, s c
 			continue
 		}
 		slices.SortStableFunc(reach, func(a, b *Unit) int { return btoi(b == v) - btoi(a == v) })
-		e.strikeBack(w, reach, ext{rule: k}, false, false)
+		d := e.strikeBack(w, reach, ext{rule: k}, answerAssist)
+		e.chargeShock(w, reach[0], d[reach[0].ID], !e.rangedAttack(w, reach[0], e.basic()))
+		attacks = append(attacks, e.strikes(w, d, false))
 	}
-	var struck []*Unit
+	var closeIn []*Unit
 	for _, q := range hit {
 		if melee[q.ID] {
-			struck = append(struck, q)
+			closeIn = append(closeIn, q)
 		}
 	}
 	for _, q := range hit {
 		e.counterBack(u, q)
 	}
-	e.guard(u, struck)
-	for _, q := range hit {
-		if n := dealt[q.ID]; n > 0 {
-			e.emit("attack-hit", u.ID, q.ID, n)
-			e.actionXP(u, q, c.Kind == "skill", q.HP == 0)
+	e.guard(u, closeIn)
+	for _, a := range attacks {
+		for _, id := range keys(a.dealt) {
+			if n := a.dealt[id]; n > 0 {
+				e.emit("attack-hit", a.by.ID, id, n)
+				e.actionXP(a.by, e.unit(id), a.spell, a.felled[id])
+			}
 		}
 	}
 	e.leech(u, total)
-	for _, q := range hit {
-		if dealt[q.ID] > 0 {
-			e.pouchHeal(q)
+	for _, a := range attacks {
+		for _, id := range keys(a.dealt) {
+			if a.dealt[id] > 0 {
+				e.pouchHeal(e.unit(id))
+			}
 		}
 	}
 	if u.HP < hp {

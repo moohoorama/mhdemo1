@@ -26,6 +26,34 @@ func TestAssistFollowsAnAlliesAttack(t *testing.T) {
 	e2.state.Turn = "enemy"
 	e2.unit("boss").Faction, e2.unit("hero").Faction = "ally", "enemy"
 }
+func TestAssistEarnsItsOwnExperienceAndFall(t *testing.T) {
+	e, _, _ := arena(t)
+	e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
+	e.data.Traits["last_t"] = content.Trait{Effects: map[string]float64{content.FxLastStand: 1, content.FxDoubleWard: 1}}
+	w := e.unit("archer1")
+	w.X, w.Y = 6, 5
+	e.char("archer1").Class = "rider"
+	e.char("archer1").Equipment = map[string]string{}
+	with(e, "archer1", "assist_t")
+	with(e, "boss", "last_t")
+	hero, boss := e.unit("hero"), e.unit("boss")
+	boss.HP = 2 // the hero's blow leaves it at 1, the assist fells it
+	wantHero, wantArcher := e.actionXPAmount(hero, boss, false, false), e.actionXPAmount(w, boss, false, true)
+	r := apply(t, e, Command{Kind: "attack", Actor: "hero", Target: "boss"})
+	xp := map[string]int{}
+	felled := false
+	for _, ev := range r.Events {
+		switch {
+		case ev.Kind == "experience":
+			xp[ev.Actor] += ev.Amount
+		case ev.Kind == "retreat" && ev.Actor == "boss":
+			felled = true
+		}
+	}
+	require.True(t, felled)
+	assert.Equal(t, wantHero, xp["hero"], "the attacker earns no fall it did not cause")
+	assert.Equal(t, wantArcher, xp["archer1"], "the assist earns its blow and the fall")
+}
 func TestEightfoldHelpsAlliesAndHarmsFoes(t *testing.T) {
 	e, _, _ := arena(t)
 	e.data.Rules.SpellFloor, e.data.Rules.SpellCeil = 100, 100
