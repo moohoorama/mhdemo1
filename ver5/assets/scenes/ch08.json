@@ -129,9 +129,8 @@
     ],
     "c08-s5": [
      [
-      [{"Prop": ["grain_cart", 39, 18]}, {"Actor": "관우", "Move": [26, 19], "Speed": 1.0}, {"Actor": "유비", "Move": [27, 19], "Speed": 1.0}, {"Actor": "장비", "Move": [28, 19], "Speed": 1.0}, {"Actor": "간옹", "Move": [29, 19], "Speed": 1.0}],
-      [{"Prop": ["grain_cart", "원술군#1"]}, {"Actor": "원술군#1", "Enter": [38, 17], "Via": [[36, 17], [3, 17]], "Move": [1, 17], "Speed": 0.7, "Exit": true}, {"Actor": "원술", "Enter": [38, 17], "Via": [[36, 17], [3, 17]], "Move": [1, 17], "Speed": 0.7, "Exit": true, "After": 1.0}],
-      [{"Actor": "공손찬", "Enter": [1, 17], "Via": [[3, 17], [26, 17]], "Move": [27, 16], "Speed": 1.0}, {"Actor": "관우", "Move": [26, 18], "Speed": 1.0, "Face": "NE"}, {"Actor": "유비", "Move": [27, 18], "Speed": 1.0, "Face": "NE"}, {"Actor": "장비", "Move": [28, 18], "Speed": 1.0, "Face": "NE"}, {"Actor": "간옹", "Move": [29, 18], "Speed": 1.0, "Face": "NE"}],
+      [{"Prop": ["grain_cart", 37, 17]}, {"Prop": ["grain_cart", "원술군#1"]}, {"Actor": "원술군#1", "Enter": [38, 17], "Via": [[36, 17], [3, 17]], "Move": [1, 17], "Speed": 0.7, "Exit": true}, {"Actor": "원술", "Enter": [38, 17], "Via": [[36, 17], [3, 17]], "Move": [1, 17], "Speed": 0.7, "Exit": true, "After": 1.0}],
+      [{"Actor": "공손찬", "Enter": [1, 17], "Via": [[3, 17], [26, 17]], "Move": [27, 16], "Speed": 1.0}],
       [{"Actor": "공손찬", "Face": "SW"}, {"Actor": "유비", "Face": "NE"}]
      ]
     ],
