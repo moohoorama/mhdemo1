@@ -73,6 +73,7 @@ type Settings struct {
 	// The battle's three panels (upper left, upper right, lower right) folded while the player commands, and open while
 	// others act or an event plays: both read as "the default" when unset, which is open to command and folded to watch.
 	HudFolded [3]bool `json:"hud_folded,omitempty"`
+	FontText  bool    `json:"font_text,omitempty"` // debug: battle numbers and the turn banner in the brush font instead of the drawn glyphs
 	HudOpen   [3]bool `json:"hud_open,omitempty"`
 }
 

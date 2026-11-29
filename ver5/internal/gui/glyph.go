@@ -111,3 +111,18 @@ func (a *glyphAtlas) text(s string, h float64, fill, rim color.NRGBA) *ebiten.Im
 	a.strips[key] = im
 	return im
 }
+
+// glyphLine is how high a line of drawn glyphs stands for a brush font of the given size: the drawn strokes are
+// fuller than the font's, so the line is a little lower to read at the same size.
+const glyphLine = .8
+
+// sayGlyphs is the line height of the short words over a unit (막음!, EXP +12, a status) in layout pixels.
+const sayGlyphs = 22.0
+
+// brushGlyphs is the drawn glyph atlas in force: nil when it did not load, or when the debug settings chose the font.
+func (g *Game) brushGlyphs() *glyphAtlas {
+	if g.glyphs == nil || g.Debug && g.S.Settings.FontText {
+		return nil
+	}
+	return g.glyphs
+}

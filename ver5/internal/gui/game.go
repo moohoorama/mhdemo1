@@ -121,6 +121,7 @@ type Game struct {
 	S                         *session.Session
 	font                      *text.GoTextFaceSource
 	brushFont, serifFont      *text.GoTextFaceSource // display faces beside the body font
+	glyphs                    *glyphAtlas            // drawn brush glyphs for battle numbers and the turn banner; nil falls back to brushFont
 	buttons                   []button
 	buttonClip                image.Rectangle // when set, buttons added are cut to it (a scrolled area)
 	blocks                    []image.Rectangle
@@ -257,6 +258,9 @@ func New(s *session.Session, fontPath string, seed uint64, auditDir string) (*Ga
 	g.assets, err = LoadAssets(filepath.Join(filepath.Dir(fontPath), "..", "graphics"), source, s.Data)
 	if err != nil {
 		return nil, err
+	}
+	if a, err := loadGlyphAtlas(filepath.Join(filepath.Dir(fontPath), "..", "graphics")); err == nil {
+		g.glyphs = a
 	}
 	if err := g.validateUIContent(); err != nil {
 		return nil, err
@@ -1368,6 +1372,12 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 			continue
 		}
 		sx, sy := worldToUI(g.toScreen(x+p.unit.shakeOffset(), y-p.unit.lift-p.unit.top-10-p.t*16-float64(p.row)*18/g.zoom))
+		if a := g.brushGlyphs(); a != nil {
+			if im := a.text(p.text, sayGlyphs*drawPx, color.NRGBA{R: 255, G: 250, B: 238, A: 255}, color.NRGBA{R: 20, G: 14, B: 10, A: 255}); im != nil {
+				g.drawNumberImage(dst, im, sx, sy+sayGlyphs*.6, 1, 0, 1)
+				continue
+			}
+		}
 		g.outlined(dst, p.text, sx-g.width(p.text, 16)/2, sy, 16)
 	}
 	g.drawHitFlash(dst)

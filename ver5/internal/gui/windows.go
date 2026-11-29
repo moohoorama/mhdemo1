@@ -169,7 +169,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case "settings":
 		w, h = 640, 668+64
 		if g.Debug {
-			h += 128
+			h += 192
 		}
 	case "roster":
 		w, h = uiW-100, uiH-90
@@ -327,7 +327,11 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 			{"UI 크기", scales},
 		}
 		if g.Debug {
-			rows = append(rows, row{"데미지 배율", damages}, row{"경험치 배율", xps}, row{"장면 카메라 가로", camW}, row{"장면 카메라 세로", camH})
+			rows = append(rows, row{"데미지 배율", damages}, row{"경험치 배율", xps}, row{"장면 카메라 가로", camW}, row{"장면 카메라 세로", camH},
+				row{"전투 글자", []choice{
+					{"붓글씨 그림", !s.FontText, set(func(v *storage.Settings) { v.FontText = false })},
+					{"글꼴", s.FontText, set(func(v *storage.Settings) { v.FontText = true })},
+				}})
 		}
 		for i, it := range rows {
 			g.choiceRow(dst, left, y+64+i*64, x+w-32-left, it.title, it.opts)

@@ -1,0 +1,18 @@
+<title>붓글씨 전투 글자</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2efe8;--fg:#24201b;--muted:#6c665b;--line:#d9d2c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--fg:#ebe6dc;--muted:#a29b8e;--line:#3a3631;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--fg:#ebe6dc;--muted:#a29b8e;--line:#3a3631;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;padding:24px 16px 48px}
+main{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:24px}h1{font-size:1.6rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}
+p,li{max-width:75ch}figure{margin:0}figcaption{font-size:.85rem;color:var(--muted)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.g img{width:100%;border-radius:4px}
+.wrap{overflow-x:auto}table{border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:middle}td:first-child{color:var(--muted);white-space:nowrap}td img{display:block;max-width:none;height:56px}
+</style>
+<main><div><h1>붓글씨 전투 글자 (중간 결과)</h1>
+<p>11-26 계획 4번 "전투 글자를 붓글씨 이미지로"를 이어서 했습니다. codex로 흰 붓글씨를 마젠타 바탕에 그려 76자(숫자 10, 기호·영문 10, 한글 56)를 받았고, 잘라서 글자 묶음(아틀라스)으로 만들었습니다. 아직 게임에는 넣지 않았습니다.</p>
+<ul><li>한글 56자는 테스트가 요구하는 문자 전부입니다: 제N턴, 치명, 막음!, EXP/HP/MP, 상태 회복, 학습:, 이동력, 사거리, 상태 이름 29개(물리 피해 감소 포함).</li>
+<li>아래 비교는 게임과 같은 방식(12방향 어두운 테두리와 아래 그림자)으로 칠했습니다. 왼쪽이 지금 글꼴(나눔손글씨 붓), 오른쪽이 새 그림 글자입니다.</li></ul></div>
+<div><h2>지금 글꼴과 비교</h2><div class="wrap"><table><tr><td></td><td>지금</td><td>새 붓글씨</td></tr><tr><td>128</td><td><img src="img/sample_0_old.png" alt="지금 128"></td><td><img src="img/sample_0_new.png" alt="새 128"></td></tr><tr><td>치명</td><td><img src="img/sample_1_old.png" alt="지금 치명"></td><td><img src="img/sample_1_new.png" alt="새 치명"></td></tr><tr><td>+40</td><td><img src="img/sample_2_old.png" alt="지금 +40"></td><td><img src="img/sample_2_new.png" alt="새 +40"></td></tr><tr><td>막음!</td><td><img src="img/sample_3_old.png" alt="지금 막음!"></td><td><img src="img/sample_3_new.png" alt="새 막음!"></td></tr><tr><td>EXP +12</td><td><img src="img/sample_4_old.png" alt="지금 EXP +12"></td><td><img src="img/sample_4_new.png" alt="새 EXP +12"></td></tr><tr><td>제3턴</td><td><img src="img/sample_5_old.png" alt="지금 제3턴"></td><td><img src="img/sample_5_new.png" alt="새 제3턴"></td></tr><tr><td>상태 회복</td><td><img src="img/sample_6_old.png" alt="지금 상태 회복"></td><td><img src="img/sample_6_new.png" alt="새 상태 회복"></td></tr><tr><td>이동력 -1</td><td><img src="img/sample_7_old.png" alt="지금 이동력 -1"></td><td><img src="img/sample_7_new.png" alt="새 이동력 -1"></td></tr><tr><td>혼란</td><td><img src="img/sample_8_old.png" alt="지금 혼란"></td><td><img src="img/sample_8_new.png" alt="새 혼란"></td></tr><tr><td>물리 피해 감소</td><td><img src="img/sample_9_old.png" alt="지금 물리 피해 감소"></td><td><img src="img/sample_9_new.png" alt="새 물리 피해 감소"></td></tr></table></div></div>
+<div><h2>받은 원본 시트</h2><div class="g"><figure><img src="img/s1.jpg" alt="s1"><figcaption>숫자·기호·영문 20자</figcaption></figure><figure><img src="img/k1.jpg" alt="k1"><figcaption>한글 1</figcaption></figure><figure><img src="img/k2.jpg" alt="k2"><figcaption>한글 2</figcaption></figure><figure><img src="img/k3.jpg" alt="k3"><figcaption>한글 3</figcaption></figure><figure><img src="img/k4.jpg" alt="k4"><figcaption>한글 4</figcaption></figure></div></div></main>

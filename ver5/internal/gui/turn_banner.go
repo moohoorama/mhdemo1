@@ -141,8 +141,15 @@ func (g *Game) drawTurnBanner(dst *ebiten.Image) {
 	title := fmt.Sprintf("제%d턴", b.round)
 	face := g.brush(204 * z)
 	k := bezier(.4, .1, .3, 1, phase(b.t, turnWriteAt, turnWrite))
-	img := g.textImage(title, face, color.NRGBA{R: 246, G: 238, B: 219, A: 255}, 6)
-	drawReveal(dst, img, float64(uiW)/2-measure(title, face)/2, at(282), k, fade)
+	paper := color.NRGBA{R: 246, G: 238, B: 219, A: 255}
+	if a := g.brushGlyphs(); a != nil {
+		if img := a.text(title, face.Size*glyphLine, paper, color.NRGBA{R: 13, G: 10, B: 8, A: 255}); img != nil {
+			drawReveal(dst, img, float64(uiW)/2-float64(img.Bounds().Dx())/2, at(282)+face.Size*.15, k, fade)
+		}
+	} else {
+		img := g.textImage(title, face, paper, 6)
+		drawReveal(dst, img, float64(uiW)/2-measure(title, face)/2, at(282), k, fade)
+	}
 
 	side := g.turnSide(b.faction, b.army)
 	c := g.armyColor(b.faction, b.army)

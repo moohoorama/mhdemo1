@@ -108,6 +108,11 @@ func (g *Game) numberImage(s string, fill, rim color.NRGBA, z float64) *ebiten.I
 
 // numberImageFace renders s with a dark rim and a drop shadow at device resolution.
 func (g *Game) numberImageFace(s string, f *text.GoTextFace, fill, rim color.NRGBA, z float64) *ebiten.Image {
+	if a := g.brushGlyphs(); a != nil && f.Source == g.brushFont {
+		if im := a.text(s, f.Size*glyphLine*drawPx, fill, rim); im != nil {
+			return im
+		}
+	}
 	key := fmt.Sprint("num", s, f.Size, fill, drawPx)
 	if im, ok := g.textCache[key]; ok {
 		return im
