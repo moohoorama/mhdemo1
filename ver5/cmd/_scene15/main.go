@@ -1,6 +1,6 @@
 // Temporary tool: plays chapters 14-15 of the story — from 여포 at the gate of 서주 to his shot at the halberd
 // (원문사극) — in the real story screen, with a panel for the shot's timing. The scenes are the game's own
-// (assets/scenes/ch14.json, ch15.json, staged by tools/scene_maps/ch14_15_scenes.py).
+// (assets/scenes/ch14.json, ch15.json).
 //
 //	go run ./cmd/_scene15                    # from the field: 관우·장비·유비 facing 기령 (c15-clash)
 //	go run ./cmd/_scene15 -node c14-envoy    # from the edict
