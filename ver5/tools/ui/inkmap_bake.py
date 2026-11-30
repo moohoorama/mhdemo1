@@ -7,7 +7,8 @@ show.json, in the chronicle map's style (갈필 계단, see chronicle_map_drafts
 writes into the show's folder
   map.png             the land, ink colour with the light as alpha, the sea and rivers left empty
   region_<id>.png     a region's wash: the ink's density as alpha, ragged like a dry brush, and as its grey when the
-                      wash reaches each dot (dark where it starts, the region's From, to light at its far edge)
+                      wash reaches each dot (dark where it starts, the region's From, to light at its far edge); a region
+                      with Soft is a veil instead: everything outside its Poly, the edge blurred Soft px wide
   dab.png             the soft round brush the strokes are laid with
   swords.png          crossed swords for the clashes, when the show has any (from tools/ui/art/clash_swords.png)
 The dem and natural earth folders are as chronicle_map_drafts.py says.
@@ -79,8 +80,16 @@ def main():
     sy = np.clip(yy + wy, 0, h - 1).astype(int)
     rag = m.noise(W, h, 5, 30) * .5 + m.noise(W, h, 18, 40) * .5
     regions = show["Regions"]
-    for layer in sorted({r.get("Layer", 0) for r in regions.values()}):
-        ids = [rid for rid in regions if regions[rid].get("Layer", 0) == layer]
+    for rid, r in regions.items():  # a veil: the land beyond Poly fogged over, its edge blurred Soft px wide
+        if r.get("Soft"):
+            im = Image.new("L", (W, h), 0)
+            ImageDraw.Draw(im).polygon([place(*p) for p in r["Poly"]], fill=255)
+            inside = np.asarray(im.filter(ImageFilter.GaussianBlur(r["Soft"])), np.float32) / 255
+            out_rgba = np.zeros((h, W, 4), np.float32)  # arrive 0: the whole veil comes at once, under the map's opening
+            out_rgba[..., 3] = np.clip((1 - inside) * 1.4, 0, 1) * 255
+            save(os.path.join(out, f"region_{rid}.png"), out_rgba)
+    for layer in sorted({r.get("Layer", 0) for r in regions.values() if not r.get("Soft")}):
+        ids = [rid for rid in regions if regions[rid].get("Layer", 0) == layer and not regions[rid].get("Soft")]
         polys = []
         for rid in ids:
             im = Image.new("L", (W, h), 0)

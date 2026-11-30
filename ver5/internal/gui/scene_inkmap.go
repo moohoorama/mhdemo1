@@ -41,7 +41,7 @@ type inkClash struct{ At [2]float64 }
 
 // inkRegion is a land a wash covers: its name written at At, the ink spreading out from From, and its Tone (ink: a
 // power's heavy black, deep: a cooler black for its rival, wash: a lighter grey, gold: the land the speaker points to,
-// fire: a burning red). Poly and
+// fire: a burning red, veil: the dark ground fogging what lies beyond, baked from a Soft region). Poly and
 // Layer are for the baking only: regions of one layer never overlap. A region with no Label writes nothing.
 type inkRegion struct {
 	Label    string
@@ -223,6 +223,8 @@ func inkTone(tone string) (color.NRGBA, float64) {
 		return color.NRGBA{R: 122, G: 100, B: 56, A: 255}, .52
 	case "pale": // a lesser power: the land only a little lighter
 		return color.NRGBA{R: 214, G: 196, B: 160, A: 255}, .13
+	case "veil": // the land beyond the one the show tells of, fogged into the dark ground
+		return color.NRGBA{R: 30, G: 20, B: 16, A: 255}, .86
 	}
 	return color.NRGBA{R: 44, G: 36, B: 30, A: 255}, .5
 }
@@ -300,7 +302,7 @@ func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, sc, mx float64, at f
 		inkShader = sh
 	}
 	ids := slices.Sorted(maps.Keys(k.def.Regions))
-	rank := map[string]int{"wash": 0, "pale": 0, "deep": 1, "ink": 1, "blue": 1, "crimson": 1, "yellow": 1, "fire": 2, "gold": 3, "green": 3} // the light washes first, the powers over them, the gold on top
+	rank := map[string]int{"wash": 0, "pale": 0, "deep": 1, "ink": 1, "blue": 1, "crimson": 1, "yellow": 1, "fire": 2, "gold": 3, "green": 3, "veil": 4} // the light washes first, the powers over them, the gold on top, a veil over all
 	slices.SortStableFunc(ids, func(a, b string) int { return rank[k.def.Regions[a].Tone] - rank[k.def.Regions[b].Tone] })
 	for _, id := range ids {
 		start, ok := k.wash[id]
