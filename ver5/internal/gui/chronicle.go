@@ -27,17 +27,55 @@ import (
 // when it was last played and the officers' levels then, and 여기서 시작 plays on from that point.
 const (
 	chronicleW, chronicleH = 1120, 700
-	chronNodeD             = 40  // the disc's diameter, UI px
-	chronGlowD             = 72  // the light behind the chosen disc
+	chronNodeD             = 20  // the disc's diameter, UI px
 	chronRowH              = 84  // from one disc to the next down a lane
 	chronLaneGap           = 104 // between the lanes of a fork
-	chronSplitH            = 156 // from a disc above a fork to the first discs of its lanes, room for the arms' labels
+	chronSplitH            = 152 // from a disc above a fork to the first discs of its lanes, room for the arms' labels
 	chronJoinH             = 124 // from the last discs of a fork's lanes to the disc they join at
 	chronOfficers          = 8   // the officers whose levels a point shows
 )
 
-// chronPanel is the graph's ground.
-var chronPanel = color.NRGBA{R: 26, G: 17, B: 13, A: 255}
+// chronPanel is the graph's ground; a chapter start's disc is verdigris, a battle's copper, one not reached iron.
+var (
+	chronPanel  = color.NRGBA{R: 26, G: 17, B: 13, A: 255}
+	chronStory  = color.NRGBA{R: 72, G: 150, B: 124, A: 255}
+	chronBattle = color.NRGBA{R: 196, G: 96, B: 58, A: 255}
+	chronEmpty  = color.NRGBA{R: 74, G: 66, B: 60, A: 255}
+	chronLineC  = color.NRGBA{R: 214, G: 172, B: 96, A: 255}
+	chronLineD  = color.NRGBA{R: 92, G: 78, B: 62, A: 255}
+)
+
+// chronLine strokes a cord through pts (graph space, placed on screen by off), its corners rounded into curves.
+func chronLine(dst *ebiten.Image, pts []image.Point, off func(image.Point) (float64, float64), lit bool) {
+	at := func(p image.Point) (float32, float32) {
+		x, y := off(p)
+		return float32(x*drawPx + drawOX), float32(y*drawPx + drawOY)
+	}
+	var path vector.Path
+	x0, y0 := at(pts[0])
+	path.MoveTo(x0, y0)
+	for k := 1; k < len(pts)-1; k++ {
+		px, py := at(pts[k-1])
+		cx, cy := at(pts[k])
+		nx, ny := at(pts[k+1])
+		din, dout := math.Hypot(float64(cx-px), float64(cy-py)), math.Hypot(float64(nx-cx), float64(ny-cy))
+		rr := min(28*drawPx, din/2, dout/2)
+		if din == 0 || dout == 0 {
+			continue
+		}
+		path.LineTo(cx-float32(float64(cx-px)/din*rr), cy-float32(float64(cy-py)/din*rr))
+		path.QuadTo(cx, cy, cx+float32(float64(nx-cx)/dout*rr), cy+float32(float64(ny-cy)/dout*rr))
+	}
+	xn, yn := at(pts[len(pts)-1])
+	path.LineTo(xn, yn)
+	op := &vector.DrawPathOptions{AntiAlias: true}
+	c := chronLineD
+	if lit {
+		c = chronLineC
+	}
+	op.ColorScale.ScaleWithColor(c)
+	vector.StrokePath(dst, &path, &vector.StrokeOptions{Width: float32(2 * drawPx), LineJoin: vector.LineJoinRound, LineCap: vector.LineCapRound}, op)
+}
 
 // chronNode is a disc of the graph: a waypoint on the arm its lane is (route empty off the forks), where it is in the
 // graph's own space (x from the panel's left, y from its top) and its point when one is kept.
@@ -51,10 +89,11 @@ type chronNode struct {
 
 func (n chronNode) reached() bool { return n.entry != nil && !n.entry.Bad }
 
-// chronCord is a straight length of cord in the graph's space, lit when the point it leads to was reached.
+// chronCord is a line of the graph through pts in its space, drawn with its corners rounded; lit when the point it
+// leads to was reached.
 type chronCord struct {
-	a, b image.Point
-	lit  bool
+	pts []image.Point
+	lit bool
 }
 
 // chronLabel is the words on a fork's branch: what turns the story onto that arm.
@@ -69,7 +108,6 @@ type chronLabel struct {
 type chronicleView struct {
 	nodes  []chronNode
 	cords  []chronCord
-	rope   *ebiten.Image // the cords laid as dots, made the first time the graph is drawn
 	labels []chronLabel
 	height int
 	sel    int // the chosen disc, -1 for none
@@ -192,7 +230,11 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 					bend := image.Pt(x, split+30)
 					lit := v.nodes[n].reached()
 					stemLit = stemLit || lit
-					v.cords = append(v.cords, chronCord{image.Pt(mid, split), bend, lit}, chronCord{bend, v.nodes[n].at, lit})
+					from := []image.Point{image.Pt(mid, split)}
+					if len(last) == 1 { // one line from the disc above bending into the lane
+						from = []image.Point{v.nodes[last[0]].at, image.Pt(mid, split)}
+					}
+					v.cords = append(v.cords, chronCord{append(from, bend, v.nodes[n].at), lit})
 					cond := a.Cond
 					if cond == "" {
 						cond = a.Name
@@ -209,8 +251,10 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 				lasts = append(lasts, prev)
 			}
 		}
-		for _, p := range last {
-			v.cords = append(v.cords, chronCord{v.nodes[p].at, image.Pt(mid, split), stemLit})
+		if len(last) > 1 {
+			for _, p := range last {
+				v.cords = append(v.cords, chronCord{[]image.Point{v.nodes[p].at, image.Pt(mid, split)}, stemLit})
+			}
 		}
 		y = top + (rows-1)*chronRowH + chronJoinH
 		last, fromFork = lasts, true
@@ -226,7 +270,7 @@ func (v *chronicleView) join(a, b int, fromFork bool) {
 	p, q := v.nodes[a].at, v.nodes[b].at
 	lit := v.nodes[b].reached() && (!fromFork || v.nodes[a].reached())
 	if p.X == q.X {
-		v.cords = append(v.cords, chronCord{p, q, lit})
+		v.cords = append(v.cords, chronCord{[]image.Point{p, q}, lit})
 		return
 	}
 	// the lanes of a fork run down to the level of its longest, slant in and meet above the disc they join
@@ -235,7 +279,7 @@ func (v *chronicleView) join(a, b int, fromFork bool) {
 	if bend.Y < p.Y {
 		bend.Y = p.Y
 	}
-	v.cords = append(v.cords, chronCord{p, bend, lit}, chronCord{bend, meet, lit}, chronCord{meet, q, lit})
+	v.cords = append(v.cords, chronCord{[]image.Point{p, bend, meet, q}, lit})
 }
 
 // armReached reports whether a point of the arm of the fork is kept.
@@ -348,44 +392,44 @@ func (g *Game) chronicleGraph(dst *ebiten.Image, view image.Rectangle) {
 	off := func(p image.Point) (float64, float64) {
 		return float64(view.Min.X + p.X), float64(view.Min.Y + p.Y - l.top)
 	}
-	a := g.assets
-	if v.rope == nil {
-		v.rope = ebiten.NewImageFromImage(chronicleRope(v.cords, chronicleGraphW, v.height, a.chronicleArt("rope"), a.chronicleArt("rope_dim")))
+	for _, lit := range []bool{false, true} { // the lit lines over the dim where they share a stretch
+		for _, c := range v.cords {
+			if c.lit == lit {
+				chronLine(clip, c.pts, off, lit)
+			}
+		}
 	}
-	op := &ebiten.DrawImageOptions{}
-	op.GeoM.Scale(chronDot, chronDot)
-	op.GeoM.Translate(float64(view.Min.X), float64(view.Min.Y-l.top))
-	drawScaled(clip, v.rope, op)
 	for _, lb := range v.labels {
 		x, y := off(lb.at)
 		fg := muted
 		if lb.lit {
 			fg = gold
 		}
-		g.chronicleCaption(clip, lb.text, x, y, 12, fg, chronLaneGap-8, true)
+		g.chronicleCaption(clip, lb.text, x, y, 12, fg, chronLaneGap-8, false)
 	}
+	r := float64(chronNodeD) / 2
 	for i, n := range v.nodes {
 		x, y := off(n.at)
 		if y < float64(view.Min.Y)-chronRowH || y > float64(view.Max.Y)+chronRowH {
 			continue
 		}
-		hit := image.Rect(int(x)-chronLaneGap/2+2, int(y)-chronNodeD/2-4, int(x)+chronLaneGap/2-2, int(y)+chronNodeD/2+34)
+		hit := image.Rect(int(x)-chronLaneGap/2+2, int(y)-chronNodeD/2-8, int(x)+chronLaneGap/2-2, int(y)+chronNodeD/2+28)
 		i := i
 		l.row(i, hit, view, func() { g.pickChronicle(i) })
+		dot(clip, x, y, r+8, chronPanel) // the line stops outside the ring, as far above the disc as it starts below the caption
 		if i == v.sel {
-			pulse := .78 + .22*math.Sin(float64(g.ticks)/24)
-			drawDisc(clip, a.chronicleArt("glow"), x, y, chronGlowD, float32(pulse))
-		} else if hovered(hit.Intersect(view)) {
-			drawDisc(clip, a.chronicleArt("glow"), x, y, chronNodeD+16, .45)
+			pulse := .5 + .5*math.Sin(float64(g.ticks)/24)
+			dot(clip, x, y, r+9, withAlpha(gold, .10+.08*pulse))
 		}
-		img := a.chronicleArt("node_empty")
+		fill := chronEmpty
 		switch {
 		case n.reached() && n.w.Stage != "":
-			img = a.chronicleArt("node")
+			fill = chronBattle
 		case n.reached():
-			img = a.chronicleArt("node_story")
+			fill = chronStory
 		}
-		drawDisc(clip, img, x, y, chronNodeD, 1)
+		dot(clip, x, y, r, fill)
+		circle(clip, x, y, r-.75, 1.5, withAlpha(color.NRGBA{R: 255, G: 240, B: 200, A: 255}, .35))
 		fg := muted
 		switch {
 		case i == v.sel:
@@ -393,7 +437,13 @@ func (g *Game) chronicleGraph(dst *ebiten.Image, view image.Rectangle) {
 		case n.reached():
 			fg = ink
 		}
-		g.chronicleCaption(clip, g.chronicleTitle(n.w), x, y+chronNodeD/2+5, 13, fg, chronLaneGap-6, false)
+		g.chronicleCaption(clip, g.chronicleTitle(n.w), x, y+r+8, 13, fg, chronLaneGap-6, false)
+		switch { // the ring over the caption's plate
+		case i == v.sel:
+			circle(clip, x, y, r+5, 2, gold)
+		case hovered(hit.Intersect(view)):
+			circle(clip, x, y, r+5, 1.5, withAlpha(gold, .5))
+		}
 	}
 	l.drawBar(dst, view, v.height)
 }
@@ -406,13 +456,13 @@ func (g *Game) chronicleCaption(dst *ebiten.Image, s string, x, y, size float64,
 	for _, l := range lines {
 		lw = max(lw, g.width(l, size))
 	}
-	px, pw, ph := float32(x-lw/2-5), float32(lw+10), float32(float64(len(lines))*size*1.3+5)
+	px, pw, ph := float32(x-lw/2-5), float32(lw+10), float32(float64(len(lines))*size*1.3+8)
 	rect(dst, px, float32(y-1), pw, ph, chronPanel)
 	if framed {
 		strokeRect(dst, px+.5, float32(y-1)+.5, pw-1, ph-1, 1, goldDim)
 	}
 	for i, line := range lines {
-		g.centered(dst, line, x, y+float64(i)*size*1.3+size*.7, size, c)
+		g.centered(dst, line, x, y+float64(i)*size*1.3+size*.02, size, c) // y is the line box's top; Hangul ink sits low in it
 	}
 }
 
@@ -556,86 +606,6 @@ func circle(dst *ebiten.Image, x, y, r, width float64, c color.Color) {
 func dot(dst *ebiten.Image, x, y, r float64, c color.Color) {
 	s := drawPx
 	vector.FillCircle(dst, float32(x*s+drawOX), float32(y*s+drawOY), float32(r*s), c, true)
-}
-
-// chronDot is how many UI px a dot of the graph's pictures is across.
-const chronDot = 2
-
-// chronicleRope lays the cords as dots, chronDot UI px each, on a picture of a graph w×h UI px: a cord three dots
-// thick in the twisted colours of its rope picture (rope where lit, dim where not; lit wins where they cross), and
-// round it an edge a dot wide, light on its left and top, dark on its right and bottom.
-func chronicleRope(cords []chronCord, w, h int, rope, dim *ebiten.Image) *image.RGBA {
-	dw, dh := w/chronDot+2, h/chronDot+2
-	state := make([]uint8, dw*dh) // 0 none, 1 lit, 2 dim
-	at := func(x, y int) uint8 {
-		if x < 0 || y < 0 || x >= dw || y >= dh {
-			return 0
-		}
-		return state[y*dw+x]
-	}
-	for _, c := range cords {
-		ax, ay, bx, by := c.a.X/chronDot, c.a.Y/chronDot, c.b.X/chronDot, c.b.Y/chronDot
-		steps := max(abs(bx-ax), abs(by-ay))
-		steep := abs(by-ay) >= abs(bx-ax)
-		for i := 0; i <= steps; i++ {
-			x := ax + int(math.Round(float64((bx-ax)*i)/float64(max(1, steps))))
-			y := ay + int(math.Round(float64((by-ay)*i)/float64(max(1, steps))))
-			for j := -1; j <= 1; j++ {
-				px, py := x+j, y
-				if !steep {
-					px, py = x, y+j
-				}
-				if px < 0 || py < 0 || px >= dw || py >= dh {
-					continue
-				}
-				if k := py*dw + px; c.lit {
-					state[k] = 1
-				} else if state[k] == 0 {
-					state[k] = 2
-				}
-			}
-		}
-	}
-	tiles := [3]*ebiten.Image{nil, rope, dim}
-	pick := func(s uint8, x, y int) color.Color {
-		t := tiles[s]
-		if t == nil {
-			return color.NRGBA{}
-		}
-		return t.At(x, y)
-	}
-	out := image.NewRGBA(image.Rect(0, 0, dw, dh))
-	for y := range dh {
-		for x := range dw {
-			if s := at(x, y); s != 0 {
-				out.Set(x, y, pick(s, 1+(x+y)%3, 0))
-				continue
-			}
-			switch {
-			case at(x+1, y) != 0:
-				out.Set(x, y, pick(at(x+1, y), 0, 0))
-			case at(x, y+1) != 0:
-				out.Set(x, y, pick(at(x, y+1), 0, 0))
-			case at(x-1, y) != 0:
-				out.Set(x, y, pick(at(x-1, y), 4, 0))
-			case at(x, y-1) != 0:
-				out.Set(x, y, pick(at(x, y-1), 4, 0))
-			}
-		}
-	}
-	return out
-}
-
-// drawDisc draws the dot picture img d UI px across centred on (x, y), alpha its opacity.
-func drawDisc(dst, img *ebiten.Image, x, y, d float64, alpha float32) {
-	if img == nil {
-		return
-	}
-	op := &ebiten.DrawImageOptions{}
-	op.GeoM.Scale(d/float64(img.Bounds().Dx()), d/float64(img.Bounds().Dy()))
-	op.GeoM.Translate(x-d/2, y-d/2)
-	op.ColorScale.ScaleAlpha(alpha)
-	drawScaled(dst, img, op)
 }
 
 // chronicleArt is a dot picture of the chronicle graph (graphics/ui/chronicle/<name>.png, tools/ui/chronicle_art.py),
