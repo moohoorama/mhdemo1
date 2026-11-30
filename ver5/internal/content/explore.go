@@ -103,6 +103,10 @@ type ExplorePerson struct {
 	// Notice says what the person tells passers-by in their bubbles (Chatter): "shop:<shop id>" that the shop has new
 	// stock (Data.NewStock: goods no walk before this one sold), "news:<id>" a piece of the scenario's News.
 	Notice string `json:",omitempty"`
+	// Post is the anchor [U, V] of the map object the person belongs to, as it stands in the map's objects: a gate's
+	// guards, a great house's doorkeepers, a stall's seller, a smithy's smith. The checks keep them standing beside
+	// it, so a map laid out again cannot leave them by some other building.
+	Post *[2]int `json:",omitempty"`
 }
 
 // PersonMove is how a person walks about: to and fro along Patrol (small tiles from At on), or now and then to an

@@ -3,17 +3,11 @@ package gui
 import (
 	"fmt"
 	"slices"
-	"strings"
 	"testing"
 
 	"srpg/internal/scenemap"
 	"srpg/internal/scenes"
 )
-
-// exitsWithoutFrontWay are the nodes whose exits start where no walk leads to the front edge: the Yuan riders of
-// c19-yj04 stand on the plateau over the ferry, whose way down is a cliff. Their Exit follows a Move that ends facing
-// the front, at the plateau's front rim.
-var exitsWithoutFrontWay = []string{"c19-yj04"}
 
 // maxBackSteps is how many steps toward the back an exit route may take to get round an obstacle.
 const maxBackSteps = 2
@@ -122,13 +116,6 @@ func sceneExitProblems(def *scenes.Scene, gr *exitGround) (exits, fixed int, out
 			return
 		}
 		route, ok := gr.route(s.at, s.dir, nil)
-		if !ok && slices.ContainsFunc(exitsWithoutFrontWay, func(n string) bool { return strings.HasPrefix(where, n+" ") }) {
-			if s.dir != "SE" && s.dir != "SW" {
-				out = append(out, fmt.Sprintf("%s: %s leaves facing %s from (%g, %g)", where, st.Actor, s.dir, s.at[0], s.at[1]))
-			}
-			*s = stand{dir: s.dir}
-			return
-		}
 		if !ok {
 			out = append(out, fmt.Sprintf("%s: %s at (%g, %g) facing %s has no way to the front edge", where, st.Actor, s.at[0], s.at[1], s.dir))
 			return
@@ -222,7 +209,8 @@ func exitWalkProblem(gr *exitGround, at [2]float64, out, facing string) string {
 }
 
 // straightOutProblem is what is wrong with an actor at at leaving straight on its way dir after the scene walked it
-// there: a step that is not along dir (a turn), or a step over closed ground; "" when it is right.
+// there: a step that is not along dir (a turn), a step over closed ground, or a walk cut short inside the board by a
+// cliff, which its fading last steps would go over; "" when it is right.
 func straightOutProblem(gr *exitGround, at [2]float64, dir string) string {
 	d := sceneStep[dir]
 	prev := at
@@ -235,6 +223,9 @@ func straightOutProblem(gr *exitGround, at [2]float64, dir string) string {
 			return fmt.Sprintf("walks over closed ground at (%g, %g)", p[0], p[1])
 		}
 		prev = p
+	}
+	if gr.cutShort(at, dir, gr.straightOut(at, dir)) {
+		return fmt.Sprintf("stops at (%g, %g) at a cliff's rim, inside the board", prev[0], prev[1])
 	}
 	return ""
 }

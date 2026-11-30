@@ -228,6 +228,24 @@
    "Place": "허도 · 유비의 저택"
   },
   {
+   "ID": "c17-d00a",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Text": "형, 아니 인자는 황숙이라 불러야 허나유?"
+  },
+  {
+   "ID": "c17-d00b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Text": "실없는 소리. 형은 형이지."
+  },
+  {
+   "ID": "c17-d00c",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "경하드립니다, 형님. 다만 승상 앞에서 얻은 이름이니, 몸가짐을 더 삼가셔야겠습니다."
+  },
+  {
    "ID": "c17-d01",
    "Kind": "say",
    "Speaker": "servant",
@@ -284,13 +302,7 @@
   },
   {
    "ID": "c17-dong1-back",
-   "Kind": "back",
-   "Area": "street",
-   "At": [
-    11,
-    41
-   ],
-   "Face": "SE"
+   "Kind": "back"
   },
   {
    "ID": "c17-belt",
@@ -362,6 +374,30 @@
    "Place": "허도 · 유비의 저택"
   },
   {
+   "ID": "c17-x00a",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Text": "형, 궁에서 뭘 그리 오래 있었슈?"
+  },
+  {
+   "ID": "c17-x00b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Text": "폐하께서 이 옥대를 내리셨네."
+  },
+  {
+   "ID": "c17-x00c",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "천자께서 손수 두르시던 것을……"
+  },
+  {
+   "ID": "c17-x00d",
+   "Kind": "say",
+   "Speaker": "servant",
+   "Text": "승상부의 허 장군께서 오셨습니다!"
+  },
+  {
    "ID": "c17-x01",
    "Kind": "say",
    "Speaker": "xuchu",
@@ -406,13 +442,7 @@
   },
   {
    "ID": "c17-xuchu-back",
-   "Kind": "back",
-   "Area": "street",
-   "At": [
-    11,
-    41
-   ],
-   "Face": "SE"
+   "Kind": "back"
   },
   {
    "ID": "c17-ask",
@@ -738,8 +768,8 @@
    "Kind": "back",
    "Area": "street",
    "At": [
-    11,
-    21
+    15,
+    40
    ],
    "Face": "SE"
   },
@@ -822,6 +852,30 @@
    "Place": "허도 · 유비의 저택"
   },
   {
+   "ID": "c17-e00a",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Text": "형, 아까 그 천둥 말이유. 정말로 놀라신 거유?"
+  },
+  {
+   "ID": "c17-e00b",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "익덕."
+  },
+  {
+   "ID": "c17-e00c",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Text": "……벽에도 귀가 있다 하지 않았나."
+  },
+  {
+   "ID": "c17-e00d",
+   "Kind": "say",
+   "Speaker": "servant",
+   "Text": "동승 장군께서 오셨습니다."
+  },
+  {
    "ID": "c17-e01",
    "Kind": "say",
    "Speaker": "dongcheng",
@@ -898,13 +952,7 @@
   },
   {
    "ID": "c17-dong2-back",
-   "Kind": "back",
-   "Area": "street",
-   "At": [
-    11,
-    41
-   ],
-   "Face": "SE"
+   "Kind": "back"
   },
   {
    "ID": "c17-edict",

@@ -158,6 +158,42 @@ func (gr *exitGround) straightOut(from [2]float64, dir string) [][2]float64 {
 	return path
 }
 
+// cutShort reports whether the straight walk path out of from (straightOut's) stops inside the map's board at a cliff's
+// rim instead of at its edge. A wall or a door it stops at is where it goes in and fades; a cliff is not.
+func (gr *exitGround) cutShort(from [2]float64, dir string, path [][2]float64) bool {
+	d, ok := sceneStep[dir]
+	if !ok || gr.m == nil {
+		return false
+	}
+	last := from
+	if len(path) > 0 {
+		last = path[len(path)-1]
+	}
+	return gr.cliffAhead(last, [2]float64{last[0] + d[0], last[1] + d[1]})
+}
+
+// cliffAhead reports whether a straight walk from a to b inside the board goes up or off a cliff: a step between two
+// small tiles of heights more than a stair's step apart.
+func (gr *exitGround) cliffAhead(a, b [2]float64) bool {
+	if gr.m == nil {
+		return false
+	}
+	n := int(math.Ceil(math.Max(math.Abs(b[0]-a[0]), math.Abs(b[1]-a[1])) * 4))
+	prev := smallTileAt(a[0], a[1])
+	for i := 1; i <= n; i++ {
+		k := float64(i) / float64(n)
+		t := smallTileAt(a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k)
+		if t == prev || !gr.m.Inside(t[0], t[1]) || !gr.m.Inside(prev[0], prev[1]) {
+			continue
+		}
+		if d := gr.lift(gr.m.Step(t[0], t[1])) - gr.lift(gr.m.Step(prev[0], prev[1])); d > stepLift || d < -stepLift {
+			return true
+		}
+		prev = t
+	}
+	return false
+}
+
 // exitApproach is how many cells before its exit a walk runs straight in the exit's way, so that whoever leaves by it
 // goes out along the same line.
 const exitApproach = 2

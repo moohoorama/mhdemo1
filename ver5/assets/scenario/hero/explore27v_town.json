@@ -74,12 +74,16 @@
    "People": {
     "성문 병사#1": {
      "At": [
-      3,
+      1,
       20
      ],
      "Face": "NW",
      "Sprite": "guards",
-     "Faction": "neutral"
+     "Faction": "neutral",
+     "Post": [
+      -1,
+      22
+     ]
     },
     "장터 상인#1": {
      "At": [

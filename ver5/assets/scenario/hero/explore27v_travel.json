@@ -86,7 +86,11 @@
      ],
      "Face": "NW",
      "Sprite": "guards",
-     "Faction": "shu"
+     "Faction": "shu",
+     "Post": [
+      -1,
+      16
+     ]
     },
     "장터 상인#1": {
      "At": [

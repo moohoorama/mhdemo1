@@ -332,8 +332,8 @@
    "People": {
     "양양 문지기": {
      "At": [
-      22,
-      17
+      21,
+      11
      ],
      "Face": "SW",
      "Sprite": "guards",
@@ -346,6 +346,10 @@
      ],
      "If": [
       "!flag:c24-banquet"
+     ],
+     "Post": [
+      19,
+      8
      ]
     },
     "양양 백성@pre": {
@@ -401,12 +405,16 @@
     },
     "성문 병사#1": {
      "At": [
-      3,
+      1,
       20
      ],
      "Face": "NW",
      "Sprite": "guards",
-     "Faction": "neutral"
+     "Faction": "neutral",
+     "Post": [
+      -1,
+      22
+     ]
     },
     "장터 상인#1": {
      "At": [

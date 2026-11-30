@@ -366,12 +366,21 @@ func (g *Game) updateScene(dt float64) {
 					s.exiting, s.exitVia, s.exitDir = map[string]bool{}, map[string]bool{}, map[string]string{}
 				}
 				s.exiting[key] = true
-				if s.exitMoved[key] && s.exitOut[key] == "" { // the scene walked it its own way: straight on, never turning
-					route = s.ground.straightOut([2]float64{v.u, v.v}, v.dir)
-					s.exitVia[key], s.exitDir[key] = true, v.dir
-				} else if r, dir, ok := s.ground.throughExit([2]float64{v.u, v.v}, s.exitOut[key], v.dir, s.crowded(key)); ok {
-					route = r
-					s.exitVia[key], s.exitDir[key] = true, dir
+				from := [2]float64{v.u, v.v}
+				straight := s.exitMoved[key] && s.exitOut[key] == ""
+				if straight { // the scene walked it its own way: straight on, never turning, unless a cliff or a wall cuts that short
+					if r := s.ground.straightOut(from, v.dir); !s.ground.cutShort(from, v.dir, r) {
+						route = r
+						s.exitVia[key], s.exitDir[key] = true, v.dir
+					} else {
+						straight = false
+					}
+				}
+				if !straight {
+					if r, dir, ok := s.ground.throughExit(from, s.exitOut[key], v.dir, s.crowded(key)); ok {
+						route = r
+						s.exitVia[key], s.exitDir[key] = true, dir
+					}
 				}
 			}
 			if s.exits[key] && route == nil && !s.exitVia[key] { // walks to the front edge, on past it and fades out, like a unit leaving a battle
@@ -391,8 +400,13 @@ func (g *Game) updateScene(dt float64) {
 					}
 					d := sceneStep[v.dir]
 					v.play(v.walking())
-					// on at the walk's own pace, Speed and all, fading as it goes
-					v.leave = &walkState{fu: v.u, fv: v.v, tu: v.u + d[0]*leaveCells, tv: v.v + d[1]*leaveCells,
+					// on at the walk's own pace, Speed and all, fading as it goes; never on over a cliff's rim: there it
+					// fades where it stands
+					tu, tv := v.u+d[0]*leaveCells, v.v+d[1]*leaveCells
+					if s.ground.cliffAhead([2]float64{v.u, v.v}, [2]float64{tu, tv}) {
+						tu, tv = v.u, v.v
+					}
+					v.leave = &walkState{fu: v.u, fv: v.v, tu: tu, tv: tv,
 						dur: leaveCells * stepTime / math.Max(.1, s.walkSpeed(key))}
 				}
 				delete(s.speed, key)

@@ -15,4 +15,4 @@ Mif 미방
 Che 진진  (off stage, enters later (cell 5 3))
 
 # c19-n00: Che -> 5 3
-# c19-n07: Che -> 8 3 and leaves
+# c19-n07: Che -> 8 3 and leaves; Liu, Jia, Sun, Miz, Mif follow him out via 4 3

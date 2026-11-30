@@ -84,19 +84,19 @@
   "c17-dong1": {
    "Map": "S_liu_house",
    "Music": "suno-intrigue",
-   "Nodes": ["c17-dong1", "c17-d01", "c17-d02", "c17-d03", "c17-d04", "c17-d05", "c17-d06", "c17-d07", "c17-d08"],
+   "Nodes": ["c17-dong1", "c17-d00a", "c17-d00b", "c17-d00c", "c17-d01", "c17-d02", "c17-d03", "c17-d04", "c17-d05", "c17-d06", "c17-d07", "c17-d08"],
    "Cast": {
     "관우": {"At": [3, 3], "Face": "SE"},
     "장비": {"At": [3, 4], "Face": "NE"},
-    "유비": {"At": [8, 3], "Face": "NW", "Off": true},
+    "유비": {"At": [5, 3], "Face": "NW"},
     "하인": {"At": [6, 5], "Face": "NW", "Faction": "han", "Sprite": "infantry_noncombat"},
     "동승": {"At": [8, 3], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c17-d01": [
      [
-      [{"Actor": "유비", "Move": [5, 3], "Enter": [8, 3], "Face": "NW"}],
-      [{"Actor": "동승", "Move": [6, 3], "Enter": [8, 3], "Face": "NW"}, {"Actor": "하인", "Face": "NE"}]
+      [{"Actor": "하인", "Face": "NE"}],
+      [{"Actor": "동승", "Move": [6, 3], "Enter": [8, 3], "Face": "NW"}]
      ]
     ],
     "c17-d02": [
@@ -168,18 +168,18 @@
   "c17-xuchu": {
    "Map": "S_liu_house",
    "Time": "night",
-   "Nodes": ["c17-xuchu", "c17-x01", "c17-x02", "c17-x03", "c17-x04", "c17-x05", "c17-x06"],
+   "Nodes": ["c17-xuchu", "c17-x00a", "c17-x00b", "c17-x00c", "c17-x00d", "c17-x01", "c17-x02", "c17-x03", "c17-x04", "c17-x05", "c17-x06"],
    "Cast": {
     "관우": {"At": [3, 3], "Face": "SE"},
     "장비": {"At": [3, 4], "Face": "NE"},
-    "유비": {"At": [8, 3], "Face": "NW", "Off": true},
+    "유비": {"At": [5, 3], "Face": "NW"},
     "하인": {"At": [6, 5], "Face": "NW", "Faction": "han", "Sprite": "infantry_noncombat"},
     "허저": {"At": [8, 3], "Face": "NW", "Off": true}
    },
    "Beats": {
-    "c17-x01": [
+    "c17-x00d": [
      [
-      [{"Actor": "유비", "Move": [5, 3], "Enter": [8, 3], "Face": "NW"}],
+      [{"Actor": "하인", "Face": "NE"}],
       [{"Actor": "허저", "Move": [6, 3], "Enter": [8, 3], "Speed": 1.4, "Face": "NW"}],
       [{"Actor": "유비", "Face": "SE"}]
      ]
@@ -381,18 +381,18 @@
    "Map": "S_liu_house",
    "Time": "night",
    "Music": "suno-intrigue",
-   "Nodes": ["c17-dong2", "c17-e01", "c17-e02", "c17-e10", "c17-e11", "c17-e20", "c17-e21", "c17-e22", "c17-e23", "c17-e30"],
+   "Nodes": ["c17-dong2", "c17-e00a", "c17-e00b", "c17-e00c", "c17-e00d", "c17-e01", "c17-e02", "c17-e10", "c17-e11", "c17-e20", "c17-e21", "c17-e22", "c17-e23", "c17-e30"],
    "Cast": {
     "관우": {"At": [3, 3], "Face": "SE"},
     "장비": {"At": [3, 4], "Face": "NE"},
-    "유비": {"At": [8, 3], "Face": "NW", "Off": true},
+    "유비": {"At": [5, 3], "Face": "NW"},
     "하인": {"At": [6, 5], "Face": "NW", "Faction": "han", "Sprite": "infantry_noncombat"},
     "동승": {"At": [8, 3], "Face": "NW", "Off": true}
    },
    "Beats": {
-    "c17-e01": [
+    "c17-e00d": [
      [
-      [{"Actor": "유비", "Move": [5, 3], "Enter": [8, 3], "Face": "NW"}],
+      [{"Actor": "하인", "Face": "NE"}],
       [{"Actor": "동승", "Move": [6, 3], "Enter": [8, 3], "Speed": 1.4, "Face": "NW"}],
       [{"Actor": "유비", "Face": "SE"}]
      ]
@@ -413,6 +413,13 @@
     "c17-e21": [
      [
       [{"Actor": "동승", "Emote": "!"}]
+     ]
+    ],
+    "c17-e30": [
+     [
+     ],
+     [
+      [{"Actor": "동승", "Move": [8, 3], "Exit": true}]
      ]
     ]
    }
