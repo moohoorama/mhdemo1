@@ -113,21 +113,20 @@ func TestRepeatingCrossbowPlanOrder(t *testing.T) {
 		assert.Contains(t, d.Classes[class].AllPool(), "snipe_prep", class)
 	}
 	for _, tc := range []struct {
-		level                int
-		snipe, pierce, sight bool
+		level         int
+		snipe, pierce bool
 	}{
-		{49, false, false, false},
-		{50, true, false, false},
-		{59, true, false, false},
-		{60, true, true, false},
-		{69, true, true, false},
-		{70, true, true, true},
+		{49, false, false},
+		{50, true, false},
+		{59, true, false},
+		{60, true, true},
+		{99, true, true},
 	} {
 		t.Run(fmt.Sprintf("level_%d", tc.level), func(t *testing.T) {
 			traits := d.PlannedTraits("troop_archer", "repeating_crossbow", tc.level, nil)
 			assert.Equal(t, tc.snipe, slices.Contains(traits, "snipe_prep"))
 			assert.Equal(t, tc.pierce, slices.Contains(traits, "penetrate_art"))
-			assert.Equal(t, tc.sight, slices.Contains(traits, "far_sight"))
+			assert.NotContains(t, traits, "far_sight", "원시 is Huang Zhong's own")
 		})
 	}
 }

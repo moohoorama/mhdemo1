@@ -1,5 +1,5 @@
 """The later story cast in their battle classes (2026-10-30): 제갈량·사마의·주유·육손 (서생 -> 참모 -> 군사),
-황충 (궁병 -> 노병 -> 연노병), 여몽 (경보병 -> 중보병 -> 근위병). Sheet ids: <hero> for the first class,
+황충 (궁병 -> 노병 -> 연노병, and since 2026-11-30 경기병 line 궁기병 -> 노기병 on horseback), 여몽 (경보병 -> 중보병 -> 근위병). Sheet ids: <hero> for the first class,
 <hero>_<class> for the others (Look.Sprites), so a hero only promotes along the line it has sheets for.
 
 Each sheet is the class kit with the hero's head (story_heads.py, the same heads as their scene sheets) in the hero's
@@ -11,7 +11,8 @@ battle (the 서생's trousers, the tunic under the robe). Colours are set per ta
 conversion (COLORS).
 """
 import grid3d_mounted as M
-from mounted_kits import grand_strategist as GS, repeating_crossbow as RC, scholar as SC, staff_officer as SO
+from mounted_kits import grand_strategist as GS, horse_archer as HA, horse_crossbow as HX, repeating_crossbow as RC
+from mounted_kits import scholar as SC, staff_officer as SO
 from story_heads import DARK_TOPKNOT, bearded, cap, helmet
 
 G, U, A, B, Bl, Hd, R = M.G, M.U, M.A, M.B, M.Bl, M.Hd, M.R
@@ -53,6 +54,9 @@ KITS = {
     'huangzhong': dict(U.KITS['archer'], guard=STEEL, shoulder=STEEL, tabard=XTRA),
     'lumeng': dict(G.LIGHT_KIT, guard=LEATHER, shoulder=LEATHER),
 }
+# the hero's kit on horseback: the horse takes the horse tags XTRA renders in, so the sash goes to the saddle red
+SADDLE_RED = '#a91e2c'
+RIDER_KITS = {'huangzhong': dict(U.KITS['rider'], guard=STEEL, shoulder=STEEL, tabard=SADDLE_RED)}
 # what the 책사 holds in every class of the line (2026-10-31): 사마의 the scroll (죽간), the others HELD below
 SCROLL_ONLY = {'simayi'}
 CAPE = {'zhugeliang': CLOTH, 'simayi': CLOTH, 'zhouyu': XTRA, 'luxun': XTRA}
@@ -84,6 +88,9 @@ COLORS = {
     # 황충: white hair and beard, the red sash in XTRA (themeB is the bow wood / the crossbow stock)
     'huangzhong': tags('hair', ['#f0eee8', '#c2c0ba', '#7c7a76'])
     + tags('horseSkin', ['#c8604a', '#963a2c', '#5e221c']),
+    # on horseback the sash is the saddle red: the horse keeps its own coat
+    'huangzhong_rider': tags('hair', ['#f0eee8', '#c2c0ba', '#7c7a76'])
+    + tags('saddle', ['#c8604a', '#963a2c', '#5e221c']),
     'lumeng': HAIR + tags('themeA', ['#9a6a42', '#6c4528', '#442a18']),
 }
 
@@ -191,6 +198,24 @@ def crossbow(hero, kit):
     return make
 
 
+def mounted(hero, wrap):
+    """궁기병 / 노기병: the class's rider (horse_archer.archer_cavalry, horse_crossbow.crossbow_cavalry) in the
+    hero's riding kit with the hero's head."""
+    def make():
+        name = f'{hero}_rider'
+        U.KITS[name] = RIDER_KITS[hero]
+        heads = setup(hero)
+        M.KEY2TAG[M.MOUTH] = 'h'  # themeB is the pale wood
+        cavalry = wrap(HX.ORIG_CAVALRY)
+        U.cavalry = cavalry  # blocks.rider calls units.cavalry
+        block = Bl.rider(kit=name, coat='dot', weapon='none')
+
+        def build(row, f, style=None):
+            return block(f, Bl.SELECTED) if row == B.BLOCK else cavalry(row, f, style, kit=name)
+        return build, heads
+    return make
+
+
 def infantry(hero, kit, decorate):
     """경보병 / 중보병 / 근위병: units.foot_unit with grid3d's class decoration (straps and buckler, or cuirass,
     pauldrons, shield and cloak) on the hero's kit; the 중보병 and 근위병 keep their class kit's colours."""
@@ -221,6 +246,8 @@ for _hero in SWAP:
 M.register('huangzhong', archer('huangzhong'))
 M.register('huangzhong_crossbow', crossbow('huangzhong', 'crossbow'))
 M.register('huangzhong_repeating_crossbow', crossbow('huangzhong', RC.KIT))
+M.register('huangzhong_horse_archer', mounted('huangzhong', HA.archer_cavalry))
+M.register('huangzhong_horse_crossbow', mounted('huangzhong', HX.crossbow_cavalry))
 M.register('lumeng', infantry('lumeng', 'light', G.decorate_light))
 M.register('lumeng_heavy_infantry', infantry('lumeng', 'heavy', G.decorate_heavy))
 M.register('lumeng_guards', infantry('lumeng', 'guards', G.decorate_guards))

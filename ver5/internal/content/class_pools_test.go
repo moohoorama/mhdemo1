@@ -3,6 +3,9 @@ package content
 import (
 	"slices"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // classPools is the classified trait draft (_newfeature.md section 2) as the data bundle teaches it.
@@ -19,8 +22,8 @@ var classPools = map[string][]string{
 	"horse_crossbow":     {"reload_prep", "fire_arrow_art", "rapid_art", "agility_increase", "close_shot"},
 	"archer":             {"relief", "accuracy_up", "aim_prep", "snipe_prep"},
 	"crossbow":           {"deputy_appoint", "water", "fire_arrow_art", "reload_prep"},
-	"repeating_crossbow": {"rapid_art", "penetrate_art", "far_sight", "range_power", "dense_fire"},
-	"catapult":           {"siegecraft", "cross_strike", "far_sight", "attack_increase"},
+	"repeating_crossbow": {"rapid_art", "penetrate_art", "range_power", "dense_fire"},
+	"catapult":           {"siegecraft", "cross_strike", "attack_increase"},
 	"bandit":             {"counter_art", "earth", "plunder"},
 	"ruffian":            {"deputy_appoint", "venom", "ambush_crit", "diagonal", "first_aid", "mountain_footing"},
 	"pugilist":           {"deputy_appoint", "diagonal", "first_aid", "drain", "water_footing"},
@@ -73,4 +76,20 @@ func TestEveryLearnableSkillTraitOpensASkill(t *testing.T) {
 			t.Errorf("trait %s opens no skill", trait)
 		}
 	}
+}
+
+func TestFarSightIsHuangZhongsOwn(t *testing.T) {
+	d, err := Load("../../assets/data")
+	require.NoError(t, err)
+	for id, c := range d.Classes {
+		assert.NotContains(t, c.AllPool(), "far_sight", id)
+	}
+	for id, c := range d.Characters {
+		if id != "huangzhong" {
+			assert.NotContains(t, c.Traits, "far_sight", id)
+			assert.NotContains(t, c.Learn, "far_sight", id)
+		}
+	}
+	assert.Contains(t, d.Characters["huangzhong"].Traits, "far_sight")
+	assert.Equal(t, "horse_crossbow", d.Characters["huangzhong"].Class)
 }

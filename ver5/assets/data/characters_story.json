@@ -1549,7 +1549,7 @@
   "huangzhong": {
    "Name": "황충",
    "Biography": "자는 한승. 장사의 노장으로 관우와 일기토를 벌인 뒤 유비에게 귀순한다. 정군산에서 하후연을 베어 오호대장에 오른다.",
-   "Class": "repeating_crossbow",
+   "Class": "horse_crossbow",
    "Stats": [
     89,
     94,
@@ -1560,12 +1560,14 @@
    ],
    "Level": 9,
    "Traits": [
+    "far_sight",
     "volley",
     "sure_shot",
     "ambush_crit",
     "sure_footing"
    ],
    "Learn": [
+    "far_sight",
     "volley",
     "sure_shot",
     "ambush_crit",
@@ -1579,11 +1581,10 @@
     "Faction": "shu",
     "Scene": "huangzhong_noncombat",
     "Portrait": "huangzhong",
-    "Sprite": "huangzhong",
+    "Sprite": "huangzhong_horse_archer",
     "Sprites": {
-     "archer": "huangzhong",
-     "crossbow": "huangzhong_crossbow",
-     "repeating_crossbow": "huangzhong_repeating_crossbow"
+     "horse_archer": "huangzhong_horse_archer",
+     "horse_crossbow": "huangzhong_horse_crossbow"
     }
    }
   },
@@ -2453,7 +2454,7 @@
    ],
    "Level": 20,
    "Traits": [
-    "far_sight",
+    "snipe_prep",
     "sure_shot"
    ],
    "Learn": [],
@@ -4117,7 +4118,7 @@
    ],
    "Level": 30,
    "Traits": [
-    "far_sight",
+    "range_power",
     "deadly"
    ],
    "Learn": [],

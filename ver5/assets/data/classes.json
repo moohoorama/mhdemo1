@@ -673,7 +673,6 @@
    "Pool": [
     "penetrate_art",
     "rapid_art",
-    "far_sight",
     "range_power",
     "dense_fire"
    ],
@@ -701,10 +700,6 @@
     {
      "Level": 60,
      "Trait": "penetrate_art"
-    },
-    {
-     "Level": 70,
-     "Trait": "far_sight"
     }
    ]
   },
@@ -735,7 +730,6 @@
    "Pool": [
     "siegecraft",
     "cross_strike",
-    "far_sight",
     "attack_increase"
    ],
    "Plan": [
@@ -750,10 +744,6 @@
     {
      "Level": 30,
      "Trait": "relief"
-    },
-    {
-     "Level": 40,
-     "Trait": "far_sight"
     },
     {
      "Level": 50,
