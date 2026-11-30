@@ -9,6 +9,7 @@ writes into the show's folder
   region_<id>.png     a region's wash: the ink's density as alpha, ragged like a dry brush, and as its grey when the
                       wash reaches each dot (dark where it starts, the region's From, to light at its far edge)
   dab.png             the soft round brush the strokes are laid with
+  swords.png          crossed swords for the clashes, when the show has any (from tools/ui/art/clash_swords.png)
 The dem and natural earth folders are as chronicle_map_drafts.py says.
 """
 import json
@@ -29,6 +30,25 @@ def save(path, rgba):
     Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA").save(path)
 
 
+def swords(path, n=192):
+    """The crossed swords of a clash, from the painting tools/ui/art/clash_swords.png (codex image, flat magenta):
+    the magenta keyed out and its fringe cleaned, a thin dark rim added so it stands on ink, shrunk to n px."""
+    src = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "clash_swords.png")).convert("RGB"), np.float32)
+    r, g, b = src[..., 0], src[..., 1], src[..., 2]
+    key = np.clip(((np.minimum(r, b) - g) - 60) / 90, 0, 1)  # how magenta a dot is
+    alpha = 1 - key
+    rgb = src.copy()
+    spill = np.minimum(r, b) - g  # pull the magenta out of the soft edge
+    rgb[..., 0] -= np.clip(spill, 0, None) * key * .9
+    rgb[..., 2] -= np.clip(spill, 0, None) * key * .9
+    a8 = Image.fromarray((alpha * 255).astype(np.uint8))
+    rim = np.asarray(a8.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2)), np.float32) / 255
+    out = np.zeros(src.shape[:2] + (4,), np.float32)
+    out[..., :3] = np.array([22, 12, 8], np.float32) * (1 - alpha[..., None]) + rgb * alpha[..., None]
+    out[..., 3] = np.maximum(alpha, rim * .85) * 255
+    Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA").resize((n, n), Image.LANCZOS).save(path)
+
+
 def main():
     demdir, ne, out = sys.argv[1:4]
     show = json.load(open(os.path.join(out, "show.json")))
@@ -37,7 +57,7 @@ def main():
     x1, y1 = m.merc(m.LON1, m.LAT0)
     h = int(round(W * (y1 - y0) / (x1 - x0)))
     e, place = m.crop(m.dem(demdir), W, h)
-    riv = m.water(ne, W, h, place, scale=1.8)
+    e, riv = m.era(e, ne, W, h, place, scale=1.8)
     light, dark = m.style(2, e, riv, place, W, h)
     rgba = np.zeros((h, W, 4), np.float32)
     rgba[..., :3] = m.INK[2]
@@ -57,31 +77,36 @@ def main():
     wy = (m.noise(W, h, 70, 90) - .5) * 70 + (m.noise(W, h, 20, 100) - .5) * 18
     sx = np.clip(xx + wx, 0, W - 1).astype(int)
     sy = np.clip(yy + wy, 0, h - 1).astype(int)
-    ids = list(show["Regions"])
-    polys = []
-    for rid in ids:
-        im = Image.new("L", (W, h), 0)
-        ImageDraw.Draw(im).polygon([place(*p) for p in show["Regions"][rid]["Poly"]], fill=255)
-        polys.append((np.asarray(im.filter(ImageFilter.GaussianBlur(4)), np.float32) / 255)[sy, sx])
-    polys = np.stack(polys)
-    owner = polys.argmax(0)
-    union = polys.max(0)
     rag = m.noise(W, h, 5, 30) * .5 + m.noise(W, h, 18, 40) * .5
-    edge_body = np.clip((union - .5 + (rag - .5) * .55) * 6, 0, 1)  # a ragged brush edge where no region is beyond
-    for i, rid in enumerate(ids):
-        r = show["Regions"][rid]
-        poly = polys[i]
-        body = edge_body * (owner == i)
-        dry = m.noise(W, h, 2, 50 + i)  # the dry brush leaves streaks of paper
-        dens = body * land * (0.75 + 0.25 * dry)
-        fx, fy = place(*r["From"])
-        d = np.hypot(xx - fx, yy - fy)
-        d = d / max(1, d[poly > .3].max() if (poly > .3).any() else d.max())
-        arrive = np.clip(d * .85 + (m.noise(W, h, 45, 60 + i) - .5) * .22 + (m.noise(W, h, 12, 65 + i) - .5) * .05 + .05, 0, 1)
-        out_rgba = np.zeros((h, W, 4), np.float32)
-        out_rgba[..., :3] = arrive[..., None] * 255
-        out_rgba[..., 3] = dens * 255
-        save(os.path.join(out, f"region_{rid}.png"), out_rgba)
+    regions = show["Regions"]
+    for layer in sorted({r.get("Layer", 0) for r in regions.values()}):
+        ids = [rid for rid in regions if regions[rid].get("Layer", 0) == layer]
+        polys = []
+        for rid in ids:
+            im = Image.new("L", (W, h), 0)
+            ImageDraw.Draw(im).polygon([place(*p) for p in regions[rid]["Poly"]], fill=255)
+            polys.append((np.asarray(im.filter(ImageFilter.GaussianBlur(4)), np.float32) / 255)[sy, sx])
+        polys = np.stack(polys)
+        owner = polys.argmax(0)
+        edge_body = np.clip((polys.max(0) - .5 + (rag - .5) * .55) * 6, 0, 1)  # a ragged brush edge where no region is beyond
+        for i, rid in enumerate(ids):
+            r = regions[rid]
+            poly = polys[i]
+            body = edge_body * (owner == i)
+            seed = sum(map(ord, rid))
+            dry = m.noise(W, h, 2, 50 + seed)  # the dry brush leaves streaks of paper
+            dens = body * land * (0.75 + 0.25 * dry)
+            fx, fy = place(*r["From"])
+            d = np.hypot(xx - fx, yy - fy)
+            d = d / max(1, d[poly > .3].max() if (poly > .3).any() else d.max())
+            arrive = np.clip(d * .85 + (m.noise(W, h, 45, 60 + seed) - .5) * .22 + (m.noise(W, h, 12, 65 + seed) - .5) * .05 + .05, 0, 1)
+            out_rgba = np.zeros((h, W, 4), np.float32)
+            out_rgba[..., :3] = arrive[..., None] * 255
+            out_rgba[..., 3] = dens * 255
+            save(os.path.join(out, f"region_{rid}.png"), out_rgba)
+
+    if show.get("Clashes"):
+        swords(os.path.join(out, "swords.png"))
 
     s = 64  # the brush: a soft round blob with a ragged rim
     by, bx = np.mgrid[0:s, 0:s].astype(np.float32)

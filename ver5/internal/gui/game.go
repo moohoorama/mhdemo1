@@ -204,6 +204,7 @@ type Game struct {
 	scene                     *scene
 	reel                      *titleReel   // the title screen's backdrop of story shots (title_reel.go)
 	tour                      *tourWalk    // the walk round the format 2 scene maps (tour.go, cmd/_town2)
+	recap                     *recapPlay   // a recap between acts played from the chronicle (recap_play.go)
 	world                     *worldWalk   // the walk over the world map (worldmap.go, cmd/_cnmap)
 	explore                   *exploreWalk // the story's walk between battles (explore.go)
 	shopFrom                  string       // the person of the walk whose shop is open
@@ -776,6 +777,10 @@ func (g *Game) Update() error {
 	if g.tour != nil {
 		return g.updateTour()
 	}
+	if g.recap != nil { // a recap played from the chronicle holds the game still
+		g.updateRecap()
+		return nil
+	}
 	if g.world != nil {
 		return g.updateWorld()
 	}
@@ -1196,7 +1201,6 @@ func (g *Game) titleMenu(dst *ebiten.Image) {
 		g.jumpNode = ""
 		g.openOverlay("difficulty")
 	}}, {"불러오기", func() { g.openOverlay("load") }},
-		{"장면 이동", func() { g.waypoints = waypointList{}; g.openOverlay("waypoints") }},
 		{"지난 이야기", func() { g.openOverlay("chronicle") }}}
 	if g.Debug {
 		items = append(items, menuItem{"일기토", func() { _ = g.OpenDuel("", "", true) }},

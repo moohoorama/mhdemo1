@@ -214,7 +214,10 @@ func (g *Game) waypointWindow(dst *ebiten.Image, x, y, w, h int) {
 			level = g.S.Data.Rules.StageLevel(g.S.Data.NextBattleOrder(wp.Node))
 		}
 		ty := float64(top + 13)
-		if wp.Stage == "" {
+		if wp.Recap {
+			g.label(clip, "요약", float64(r.Min.X+44), ty+1, 15, muted)
+			g.label(clip, wp.Title, float64(r.Min.X+110), ty+1, 16, ink)
+		} else if wp.Stage == "" {
 			g.label(clip, fmt.Sprintf("제 %d 장", wp.Chapter), float64(r.Min.X+16), ty, 17, gold)
 			g.label(clip, wp.Place, float64(r.Min.X+110), ty+1, 16, ink)
 		} else {

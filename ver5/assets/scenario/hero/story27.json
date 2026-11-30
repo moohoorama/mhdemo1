@@ -587,6 +587,41 @@
    "Card": true
   },
   {
+   "ID": "c27-summary",
+   "Kind": "scene",
+   "Place": "천하"
+  },
+  {
+   "ID": "c27-sum1",
+   "Kind": "narrate",
+   "Text": "조조는 관도에서 원소를 꺾고, 하북을 손에 넣었다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27-sum2",
+   "Kind": "narrate",
+   "Text": "유비·관우·장비는 형주의 유표에게 몸을 맡겼고, 신야에서 와룡을 얻었다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27-sum3",
+   "Kind": "narrate",
+   "Text": "유표가 죽고 형주가 조조에게 넘어가자, 유비는 백성을 이끌고 남으로 내려갔다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27-sum4",
+   "Kind": "narrate",
+   "Text": "적벽의 불길이 조조의 대군을 삼키니, 천하는 조조와 손권, 그리고 유비의 세 갈래로 나뉘기 시작했다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27-sum5",
+   "Kind": "narrate",
+   "Text": "서로가 쉽지 않음을 자각한 세 세력은, 이제 서쪽으로 눈을 돌리기 시작했다.",
+   "Bare": true
+  },
+  {
    "ID": "c27-end",
    "Kind": "end"
   }

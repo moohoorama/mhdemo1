@@ -27,20 +27,24 @@ func TestWaypointActs(t *testing.T) {
 	t.Run("the acts come in story order", func(t *testing.T) {
 		assert.Equal(t, []string{"1막", "2막", "2막-연의", "2막-가상"}, d.WaypointActs())
 	})
-	t.Run("every chapter and battle waypoint is in the act of its chapter", func(t *testing.T) {
+	t.Run("every chapter, battle and recap waypoint is in the act of its chapter", func(t *testing.T) {
 		ways := d.Waypoints()
-		chapterStarts, battles := 0, 0
+		chapterStarts, battles, recaps := 0, 0, 0
 		for _, w := range ways {
 			c := d.Chapters[d.ChapterIndex(w.Node)]
 			assert.Equal(t, want(c), w.Act, "%s (chapter %s)", w.Node, c.ID)
-			if w.Stage == "" {
+			switch {
+			case w.Recap:
+				recaps++
+			case w.Stage == "":
 				chapterStarts++
-			} else {
+			default:
 				battles++
 			}
 		}
 		assert.Equal(t, len(d.Chapters), chapterStarts, "no chapter is left out of the list")
-		assert.Equal(t, len(ways), chapterStarts+battles)
+		assert.Equal(t, 4, recaps, "the 1막's opening and the recaps after the 1막 and after either telling of the 2막")
+		assert.Equal(t, len(ways), chapterStarts+battles+recaps)
 	})
 	t.Run("the groups together are the whole list, each waypoint once", func(t *testing.T) {
 		seen := map[string]string{}

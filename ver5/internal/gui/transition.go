@@ -113,6 +113,9 @@ func (g *Game) drawFrame(dst *ebiten.Image) {
 	}
 	g.darkness = 0
 	g.drawScreen(dst)
+	if g.recap != nil {
+		g.drawRecap(dst)
+	}
 	if t != nil {
 		cover(dst, t.in)
 	}

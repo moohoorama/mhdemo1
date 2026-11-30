@@ -1,5 +1,33 @@
 {
  "Scenes": {
+  "c01-prologue": {
+   "Map": "S_road",
+   "Nodes": ["c01-prologue", "c01-pro1", "c01-pro2", "c01-pro3", "c01-pro4"],
+   "Cast": {
+   },
+   "Beats": {
+    "c01-pro1": [
+     [
+      [{"Ink": "act1 open"}, {"Ink": "act1 mark luoyang +1.0"}]
+     ]
+    ],
+    "c01-pro2": [
+     [
+      [{"Ink": "act1 unmark luoyang"}, {"Ink": "act1 wash famine +0.3"}]
+     ]
+    ],
+    "c01-pro3": [
+     [
+      [{"Ink": "act1 mark zhangjue"}, {"Ink": "act1 fade famine +1.0"}, {"Ink": "act1 wash huangjin +1.2"}]
+     ]
+    ],
+    "c01-pro4": [
+     [
+      [{"Ink": "act1 unmark zhangjue"}, {"Ink": "act1 fade huangjin +1.0"}, {"Ink": "act1 mark zhuo +1.6"}]
+     ]
+    ]
+   }
+  },
   "c01-e-notice": {
    "Map": "S_zhuo",
    "Nodes": ["c01-e-notice", "c01-n1", "c01-n2", "c01-n3", "c01-n4", "c01-n5", "c01-n6", "c01-n7", "c01-n8", "c01-n9", "c01-n10"],

@@ -190,9 +190,9 @@ func (e *Engine) arrive(node string, level int) {
 	e.enter()
 }
 
-// Reached is the last waypoint (content.Waypoints) the story arrived at: a chapter's start when a node of a chapter
-// other than the one from stood in was entered (a branch may go into the middle of a chapter, 25장 → 25v장, so
-// the first node of it need not be passed), or a battle entered. from is the node the engine stood at before
+// Reached is the last waypoint (content.Waypoints) the story arrived at: a chapter's start (content.ChapterStart) when a
+// node of a chapter other than the one from stood in was entered, or when the story came out of its act's opening (a branch may go into the middle of a chapter, 25장 → 25v장, so
+// the first node of it need not be passed), or a battle or a recap between acts entered. from is the node the engine stood at before
 // the last command, empty for a game just begun. It is empty when the story arrived at none, and a node
 // re-entered inside its own chapter (an explore returning from a talk) is not an arrival. Read it right after
 // the command or construction that told Entered.
@@ -202,11 +202,19 @@ func (e *Engine) Reached(from string) string {
 		chapter = e.data.ChapterIndex(from)
 	}
 	out := ""
+	opening := from != "" && e.data.InOpening(from) // the chapter's start is still ahead, past its act's opening
 	for _, id := range e.entered {
-		if ci := e.data.ChapterIndex(id); ci >= 0 && ci != chapter {
-			out, chapter = e.data.Chapters[ci].Nodes[0], ci
+		ci := e.data.ChapterIndex(id)
+		switch {
+		case ci >= 0 && ci != chapter:
+			chapter, opening = ci, e.data.InOpening(id)
+			if !opening {
+				out = e.data.ChapterStart(ci)
+			}
+		case ci >= 0 && opening && !e.data.InOpening(id):
+			out, opening = e.data.ChapterStart(ci), false
 		}
-		if id != from && e.data.Node(id).Kind == "battle" {
+		if id != from && (e.data.Node(id).Kind == "battle" || e.data.IsRecap(id)) {
 			out = id
 		}
 	}

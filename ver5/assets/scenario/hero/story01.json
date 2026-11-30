@@ -1,6 +1,41 @@
 {
  "Nodes": [
   {
+   "ID": "c01-card",
+   "Kind": "narrate",
+   "Text": "1막 난세도래",
+   "Card": true
+  },
+  {
+   "ID": "c01-prologue",
+   "Kind": "scene",
+   "Place": "천하"
+  },
+  {
+   "ID": "c01-pro1",
+   "Kind": "narrate",
+   "Text": "한 왕조 사백 년, 조정은 환관과 외척의 다툼으로 썩어 갔다.",
+   "Bare": true
+  },
+  {
+   "ID": "c01-pro2",
+   "Kind": "narrate",
+   "Text": "가뭄과 역병이 해마다 들어, 백성은 고향을 버리고 떠돌았다.",
+   "Bare": true
+  },
+  {
+   "ID": "c01-pro3",
+   "Kind": "narrate",
+   "Text": "거록의 장각이 '창천은 이미 죽었으니 황천이 서리라' 외치자, 여덟 주의 무리가 한날에 누런 두건을 둘렀다.",
+   "Bare": true
+  },
+  {
+   "ID": "c01-pro4",
+   "Kind": "narrate",
+   "Text": "조정은 고을마다 의병을 모으는 방을 붙였다. 그 방이 붙은 곳 가운데, 유주 탁군이 있었다.",
+   "Bare": true
+  },
+  {
    "ID": "c01-walk",
    "Kind": "explore",
    "Explore": "explore01",

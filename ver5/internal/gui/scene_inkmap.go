@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -19,40 +20,54 @@ import (
 // plays cues on it while they talk: the warlords' names surfacing one by one, a
 // power's ink spreading over its land, a region lit in gold, a brush stroke drawn as a march. Its pictures and places
 // are graphics/inkmap/<show>/ (show.json, baked by tools/ui/inkmap_bake.py). A step names a cue as
-// "<show> <verb> [id]": open, marks, wash <region>, stroke <stroke>, close.
+// "<show> <verb> [id]": open, marks (every mark without an ID, one after another), close; wash or fade <region>
+// (fade lifts a stroke too),
+// stroke <stroke>, mark or unmark <mark ID>, clash or unclash <clash>. A last field "+<seconds>" holds the cue back
+// that long without holding up the line (a delayed step would keep its words waiting).
 
 // inkShowDef is a show's show.json: the stretch of land its map shows (mercator between those longitudes and
 // latitudes) and what its cues draw on it.
 type inkShowDef struct {
 	Lon0, Lon1, Lat0, Lat1 float64
+	Solid                  bool // the map stands on black and hides the stage altogether (the recaps between acts)
 	Regions                map[string]inkRegion
 	Marks                  []inkMark
 	Strokes                map[string]inkStroke
+	Clashes                map[string]inkClash
 }
 
+// inkClash is two crossed swords put down where powers fight.
+type inkClash struct{ At [2]float64 }
+
 // inkRegion is a land a wash covers: its name written at At, the ink spreading out from From, and its Tone (ink: a
-// power's heavy black, wash: a lighter grey, gold: the land the speaker points to). Poly is for the baking only.
+// power's heavy black, deep: a cooler black for its rival, wash: a lighter grey, gold: the land the speaker points to,
+// fire: a burning red). Poly and
+// Layer are for the baking only: regions of one layer never overlap. A region with no Label writes nothing.
 type inkRegion struct {
 	Label    string
 	At, From [2]float64
 	Tone     string
 	Poly     [][2]float64
+	Layer    int
 }
 
 // inkMark is a name surfacing on the map at a place; once the wash of the region it is In comes, it sinks again.
+// A mark with an ID comes and goes by its own cues (mark, unmark) instead, Portrait the face shown over its name.
 type inkMark struct {
-	Name string
-	At   [2]float64
-	In   string
+	ID, Name, Portrait string
+	At                 [2]float64
+	In                 string
+	Off                [2]float64 `json:",omitempty"` // UI px the name and face sit away from the place, when marks crowd
 }
 
 // inkStroke is a line drawn with the brush along Points, Width UI px at its start and thinning, an arrow head at
-// its end when it is a march (red), and its Label written there.
+// its end when it is a march (red, or Arrow), and its Label written there.
 type inkStroke struct {
 	Points [][2]float64
 	Width  float64
 	Tone   string
 	Label  string
+	Arrow  bool `json:",omitempty"`
 }
 
 // inkShow is a show playing in the scene: when each cue began, in frames.
@@ -61,7 +76,9 @@ type inkShow struct {
 	def                *inkShowDef
 	open, close, marks int
 	wash, stroke       map[string]int
+	fade, on, off      map[string]int // a region's wash fading; a mark (by ID) or a clash put down and taken away
 	mapImg, dab, layer *ebiten.Image
+	swords             *ebiten.Image
 	regions            map[string]*ebiten.Image
 }
 
@@ -72,6 +89,7 @@ const (
 	inkWashTicks   = 120 // a wash spreading over its land
 	inkStrokeTicks = 80  // a march drawn from end to end
 	inkMapHeight   = .88 // the map's height in screen heights
+	inkFadeTicks   = 60  // a wash lifting off its land
 )
 
 var inkShader *ebiten.Shader
@@ -97,20 +115,32 @@ func Fragment(dst vec4, src vec2, color vec4) vec4 {
 
 // inkCue starts a cue of a show in the playing scene, loading the show the first time it is named.
 func (g *Game) inkCue(cue string) {
-	s := g.scene
+	if g.scene != nil {
+		g.inkCueOn(&g.scene.ink, cue)
+	}
+}
+
+// inkCueOn starts a cue of a show held in *slot (a scene's, or a recap played out of the game), loading the show
+// into it the first time it is named.
+func (g *Game) inkCueOn(slot **inkShow, cue string) {
 	f := strings.Fields(cue)
-	if s == nil || len(f) < 2 {
+	delay := 0.0
+	if n := len(f); n > 2 && strings.HasPrefix(f[n-1], "+") {
+		delay, _ = strconv.ParseFloat(f[n-1][1:], 64)
+		f = f[:n-1]
+	}
+	if len(f) < 2 {
 		return
 	}
-	if s.ink == nil || s.ink.name != f[0] {
+	if *slot == nil || (*slot).name != f[0] {
 		show, err := g.loadInkShow(f[0])
 		if err != nil {
 			log.Printf("ink map %s: %v", f[0], err)
 			return
 		}
-		s.ink = show
+		*slot = show
 	}
-	k, now := s.ink, g.ticks
+	k, now := *slot, g.ticks+int(delay*60)
 	switch {
 	case f[1] == "open":
 		k.open, k.close = now, -1
@@ -122,6 +152,13 @@ func (g *Game) inkCue(cue string) {
 		k.wash[f[2]] = now
 	case f[1] == "stroke" && len(f) > 2:
 		k.stroke[f[2]] = now
+	case f[1] == "fade" && len(f) > 2:
+		k.fade[f[2]] = now
+	case (f[1] == "mark" || f[1] == "clash") && len(f) > 2:
+		k.on[f[2]] = now
+		delete(k.off, f[2])
+	case (f[1] == "unmark" || f[1] == "unclash") && len(f) > 2:
+		k.off[f[2]] = now
 	}
 }
 
@@ -142,9 +179,15 @@ func (g *Game) loadInkShow(name string) (*inkShow, error) {
 		}
 		return ebiten.NewImageFromImage(pix), nil
 	}
-	k := &inkShow{name: name, def: def, open: -1, close: -1, marks: -1, wash: map[string]int{}, stroke: map[string]int{}, regions: map[string]*ebiten.Image{}}
+	k := &inkShow{name: name, def: def, open: -1, close: -1, marks: -1, wash: map[string]int{}, stroke: map[string]int{},
+		fade: map[string]int{}, on: map[string]int{}, off: map[string]int{}, regions: map[string]*ebiten.Image{}}
 	for file, dst := range map[string]**ebiten.Image{"map": &k.mapImg, "dab": &k.dab} {
 		if *dst, err = pic(file); err != nil {
+			return nil, err
+		}
+	}
+	if len(def.Clashes) > 0 {
+		if k.swords, err = pic("swords"); err != nil {
 			return nil, err
 		}
 	}
@@ -165,6 +208,21 @@ func inkTone(tone string) (color.NRGBA, float64) {
 		return color.NRGBA{R: 240, G: 200, B: 120, A: 255}, .34
 	case "red":
 		return color.NRGBA{R: 200, G: 56, B: 38, A: 255}, .92
+	case "fire":
+		return color.NRGBA{R: 210, G: 70, B: 36, A: 255}, .5
+	case "deep":
+		return color.NRGBA{R: 16, G: 20, B: 28, A: 255}, .6
+	// the powers' own colours, darkened toward the map's brown: blue, green, crimson and yellow
+	case "blue":
+		return color.NRGBA{R: 44, G: 54, B: 72, A: 255}, .6
+	case "green":
+		return color.NRGBA{R: 68, G: 84, B: 54, A: 255}, .58
+	case "crimson":
+		return color.NRGBA{R: 100, G: 50, B: 38, A: 255}, .58
+	case "yellow":
+		return color.NRGBA{R: 122, G: 100, B: 56, A: 255}, .52
+	case "pale": // a lesser power: the land only a little lighter
+		return color.NRGBA{R: 214, G: 196, B: 160, A: 255}, .13
 	}
 	return color.NRGBA{R: 44, G: 36, B: 30, A: 255}, .5
 }
@@ -173,17 +231,22 @@ func ease(t float64) float64 { t = math.Max(0, math.Min(1, t)); return 1 - math.
 
 // drawInkMap draws the scene's show over the stage, under the dialogue.
 func (g *Game) drawInkMap(dst *ebiten.Image) {
-	s := g.scene
-	if s == nil || s.ink == nil || s.ink.open < 0 {
-		return
+	if s := g.scene; s != nil && s.ink != nil && !g.drawInkShow(dst, s.ink) {
+		s.ink = nil
 	}
-	k, now := s.ink, g.ticks
+}
+
+// drawInkShow draws a show over dst; false once it has closed.
+func (g *Game) drawInkShow(dst *ebiten.Image, k *inkShow) bool {
+	if k.open < 0 || g.ticks < k.open {
+		return true
+	}
+	now := g.ticks
 	open := ease(float64(now-k.open) / inkOpenTicks)
 	if k.close >= 0 {
 		open = math.Min(open, 1-ease(float64(now-k.close)/inkCloseTicks))
 		if open <= 0 {
-			s.ink = nil
-			return
+			return false
 		}
 	}
 	// the whole show is drawn on a layer of its own, which comes up over the stage and goes again as one
@@ -192,9 +255,19 @@ func (g *Game) drawInkMap(dst *ebiten.Image) {
 	}
 	layer := k.layer
 	layer.Clear()
-	rect(layer, 0, 0, float32(uiW), float32(uiH), color.NRGBA{R: 30, G: 20, B: 16, A: 238})
-	// the map fills most of the height, its far south under the dialogue
-	sc := float64(uiH) * inkMapHeight / float64(k.mapImg.Bounds().Dy())
+	// filled to the image's own bounds: uiW×uiH is rounded down and would leave the last device pixel uncovered
+	ground := color.NRGBA{R: 30, G: 20, B: 16, A: 238}
+	if k.def.Solid {
+		dst.Fill(color.Black)
+		ground.A = 255
+	}
+	layer.Fill(ground)
+	// the map fills most of the height, its far south under the dialogue; a solid one (no dialogue) all of it
+	height := inkMapHeight
+	if k.def.Solid {
+		height = 1
+	}
+	sc := float64(uiH) * height / float64(k.mapImg.Bounds().Dy())
 	mw := float64(k.mapImg.Bounds().Dx()) * sc
 	mx := (float64(uiW) - mw) / 2
 	op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
@@ -204,15 +277,17 @@ func (g *Game) drawInkMap(dst *ebiten.Image) {
 	at := func(p [2]float64) (float64, float64) {
 		d := k.def
 		merc := func(lat float64) float64 { return math.Log(math.Tan(math.Pi/4 + lat*math.Pi/360)) }
-		return mx + (p[0]-d.Lon0)/(d.Lon1-d.Lon0)*mw, (merc(d.Lat1) - merc(p[1])) / (merc(d.Lat1) - merc(d.Lat0)) * float64(uiH) * inkMapHeight
+		return mx + (p[0]-d.Lon0)/(d.Lon1-d.Lon0)*mw, (merc(d.Lat1) - merc(p[1])) / (merc(d.Lat1) - merc(d.Lat0)) * float64(uiH) * height
 	}
 	g.drawInkWashes(layer, k, sc, mx, at)
-	g.drawInkMarks(layer, k, at)
 	g.drawInkStrokes(layer, k, at)
+	g.drawInkClashes(layer, k, at)
+	g.drawInkMarks(layer, k, at)
 	lop := &ebiten.DrawImageOptions{}
 	lop.GeoM.Translate(float64(dst.Bounds().Min.X), float64(dst.Bounds().Min.Y))
 	lop.ColorScale.ScaleAlpha(float32(open))
 	dst.DrawImage(layer, lop)
+	return true
 }
 
 // drawInkWashes spreads each washed region's ink as far as it has come, and writes its name once it has mostly come.
@@ -225,7 +300,7 @@ func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, sc, mx float64, at f
 		inkShader = sh
 	}
 	ids := slices.Sorted(maps.Keys(k.def.Regions))
-	rank := map[string]int{"wash": 0, "ink": 1, "gold": 2} // the light washes first, the powers over them, the gold on top
+	rank := map[string]int{"wash": 0, "pale": 0, "deep": 1, "ink": 1, "blue": 1, "crimson": 1, "yellow": 1, "fire": 2, "gold": 3, "green": 3} // the light washes first, the powers over them, the gold on top
 	slices.SortStableFunc(ids, func(a, b string) int { return rank[k.def.Regions[a].Tone] - rank[k.def.Regions[b].Tone] })
 	for _, id := range ids {
 		start, ok := k.wash[id]
@@ -238,6 +313,14 @@ func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, sc, mx float64, at f
 		if def.Tone == "gold" {
 			thick += .06 * math.Sin(float64(g.ticks)/40)
 		}
+		gone := 1.0
+		if f, ok := k.fade[id]; ok {
+			gone = 1 - ease(float64(g.ticks-f)/inkFadeTicks)
+			if gone <= 0 {
+				continue
+			}
+		}
+		thick *= gone
 		a := float32(thick)
 		tint := []float32{float32(c.R) / 255 * a, float32(c.G) / 255 * a, float32(c.B) / 255 * a, a}
 		op := &ebiten.DrawRectShaderOptions{Images: [4]*ebiten.Image{r}, Uniforms: map[string]any{"Progress": float32(p), "Tint": tint}}
@@ -245,33 +328,48 @@ func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, sc, mx float64, at f
 		op.GeoM.Translate(mx*drawPx+drawOX, drawOY)
 		b := r.Bounds()
 		dst.DrawRectShader(b.Dx(), b.Dy(), inkShader, op)
-		if p > .55 {
+		if p > .55 && def.Label != "" {
 			x, y := at(def.At)
 			fg := color.NRGBA{R: 236, G: 226, B: 200, A: 255}
 			if def.Tone == "gold" {
 				fg = color.NRGBA{R: 255, G: 220, B: 140, A: 255}
 			}
-			g.inkLabel(dst, def.Label, x, y, 44, fg, math.Min(1, (p-.55)/.4))
+			g.inkLabel(dst, def.Label, x, y, 44, fg, math.Min(1, (p-.55)/.4)*gone)
 		}
 	}
 }
 
-// drawInkMarks brings the warlords' names up one after another, each with rings spreading from its place, and lets
-// the ones whose land a wash has taken sink away.
+// drawInkMarks brings the names up, each with rings spreading from its place: those without an ID one after another
+// on the marks cue, sinking again once a wash takes their land; those with one by their own cues, with a face.
 func (g *Game) drawInkMarks(dst *ebiten.Image, k *inkShow, at func([2]float64) (float64, float64)) {
-	if k.marks < 0 {
-		return
-	}
 	ring := color.NRGBA{R: 240, G: 200, B: 120, A: 255}
-	for i, m := range k.def.Marks {
-		t := g.ticks - k.marks - i*inkMarkGap
+	group := 0
+	for _, m := range k.def.Marks {
+		var t int
+		alpha := 1.0
+		if m.ID == "" {
+			if k.marks < 0 {
+				continue
+			}
+			t = g.ticks - k.marks - group*inkMarkGap
+			group++
+			if start, ok := k.wash[m.In]; ok && m.In != "" {
+				alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-start-30))/50)
+			}
+		} else {
+			on, ok := k.on[m.ID]
+			if !ok {
+				continue
+			}
+			t = g.ticks - on
+			if off, ok := k.off[m.ID]; ok {
+				alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-off))/40)
+			}
+		}
 		if t < 0 {
 			continue
 		}
-		alpha := math.Min(1, float64(t)/24)
-		if start, ok := k.wash[m.In]; ok && m.In != "" {
-			alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-start-30))/50)
-		}
+		alpha *= math.Min(1, float64(t)/24)
 		if alpha <= 0 {
 			continue
 		}
@@ -285,7 +383,57 @@ func (g *Game) drawInkMarks(dst *ebiten.Image, k *inkShow, at func([2]float64) (
 			}
 		}
 		dot(dst, x, y, 3, withAlpha(ring, .9*alpha))
+		if m.Off != [2]float64{} {
+			strokeLine(dst, float32(x), float32(y), float32(x+m.Off[0]), float32(y+m.Off[1]-18), 1, withAlpha(ring, .5*alpha))
+		}
+		x, y = x+m.Off[0], y+m.Off[1]
 		g.inkLabel(dst, m.Name, x, y-30, 30, color.NRGBA{R: 236, G: 220, B: 180, A: 255}, alpha*.9)
+		if m.Portrait == "" {
+			continue
+		}
+		if face := g.assets.portrait(m.Portrait); face != nil {
+			const size = 60.0
+			fy := y - 52 - size + 8*(1-math.Min(1, float64(t)/24))
+			rect(dst, float32(x-size/2-3), float32(fy-3), size+6, size+6, withAlpha(color.NRGBA{R: 20, G: 13, B: 10, A: 255}, alpha))
+			fop := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+			fop.GeoM.Scale(size/float64(face.Bounds().Dx()), size/float64(face.Bounds().Dy()))
+			fop.GeoM.Translate(x-size/2, fy)
+			fop.ColorScale.ScaleAlpha(float32(alpha))
+			drawScaled(dst, face, fop)
+			strokeRect(dst, float32(x-size/2-1), float32(fy-1), size+2, size+2, 1.5, withAlpha(ring, .85*alpha))
+		}
+	}
+}
+
+// drawInkClashes puts crossed swords down where powers fight: they land a little large and settle, shaking once.
+func (g *Game) drawInkClashes(dst *ebiten.Image, k *inkShow, at func([2]float64) (float64, float64)) {
+	for _, id := range slices.Sorted(maps.Keys(k.def.Clashes)) {
+		on, ok := k.on[id]
+		if !ok || k.swords == nil {
+			continue
+		}
+		t := float64(g.ticks - on)
+		alpha := math.Min(1, t/10)
+		if off, ok := k.off[id]; ok {
+			alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-off))/30)
+		}
+		if alpha <= 0 {
+			continue
+		}
+		x, y := at(k.def.Clashes[id].At)
+		size := 100 * (1.5 - .5*ease(t/14))
+		if t >= 14 && t < 26 {
+			x += 3 * math.Sin(t*2.2) * (26 - t) / 12
+		}
+		if t >= 12 && t < 60 { // a ring of dust as they land
+			u := (t - 12) / 48
+			circle(dst, x, y, 18+u*40, 2, withAlpha(color.NRGBA{R: 230, G: 120, B: 80, A: 255}, .5*(1-u)*alpha))
+		}
+		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+		op.GeoM.Scale(size/float64(k.swords.Bounds().Dx()), size/float64(k.swords.Bounds().Dy()))
+		op.GeoM.Translate(x-size/2, y-size/2)
+		op.ColorScale.ScaleAlpha(float32(alpha))
+		drawScaled(dst, k.swords, op)
 	}
 }
 
@@ -295,7 +443,7 @@ func (g *Game) drawInkStrokes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 	for _, id := range slices.Sorted(maps.Keys(k.def.Strokes)) {
 		start, ok := k.stroke[id]
 		st := k.def.Strokes[id]
-		if !ok || len(st.Points) < 2 {
+		if !ok || len(st.Points) < 2 || g.ticks < start {
 			continue
 		}
 		p := ease(float64(g.ticks-start) / inkStrokeTicks)
@@ -309,6 +457,11 @@ func (g *Game) drawInkStrokes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 			}
 		}
 		c, thick := inkTone(st.Tone)
+		if f, ok := k.fade[id]; ok {
+			if thick *= 1 - ease(float64(g.ticks-f)/inkFadeTicks); thick <= 0 {
+				continue
+			}
+		}
 		w := math.Max(2, st.Width)
 		step := math.Max(1, w*.3)
 		done, end := 0.0, total*p
@@ -325,7 +478,7 @@ func (g *Game) drawInkStrokes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 			}
 			done += seg
 		}
-		if p >= 1 && st.Tone == "red" { // the arrow head: two short strokes back from the point
+		if p >= 1 && (st.Tone == "red" || st.Arrow) { // the arrow head: two short strokes back from the point
 			for _, turn := range []float64{2.6, -2.6} {
 				hx := dir[0]*math.Cos(turn) - dir[1]*math.Sin(turn)
 				hy := dir[0]*math.Sin(turn) + dir[1]*math.Cos(turn)

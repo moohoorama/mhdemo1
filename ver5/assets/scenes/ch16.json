@@ -300,35 +300,45 @@
     ]
    }
   },
-  "c16-march": {
+  "c16-summary": {
    "Map": "S_road",
-   "Nodes": ["c16-march", "c16-m01"],
-   "Ambient": [{"CamAt": [7, 4]}],
+   "Nodes": ["c16-summary", "c16-sum1", "c16-sum2", "c16-sum3", "c16-sum4", "c16-sum5", "c16-sum6", "c16-sum7"],
    "Cast": {
-    "조조": {"At": [14, 2], "Face": "NW", "Off": true},
-    "유비": {"At": [14, 3], "Face": "NW", "Off": true},
-    "관우": {"At": [15, 2], "Face": "NW", "Off": true},
-    "장비": {"At": [15, 3], "Face": "NW", "Off": true},
-    "위병#1": {"At": [17, 2], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#2": {"At": [17, 3], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#3": {"At": [18, 2], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#4": {"At": [18, 3], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#5": {"At": [19, 2], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#6": {"At": [19, 3], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#7": {"At": [20, 2], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#8": {"At": [20, 3], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#9": {"At": [21, 2], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#10": {"At": [21, 3], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#11": {"At": [22, 2], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true},
-    "위병#12": {"At": [22, 3], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
-    "c16-m01": [
+    "c16-sum1": [
      [
-      [{"Actor": "조조", "Move": [3, 2], "Enter": [14, 2], "Speed": 0.7}, {"Actor": "유비", "Move": [3, 3], "Enter": [14, 3], "Speed": 0.7}, {"Actor": "관우", "Move": [4, 2], "Enter": [15, 2], "Speed": 0.7}, {"Actor": "장비", "Move": [4, 3], "Enter": [15, 3], "Speed": 0.7}, {"Actor": "위병#1", "Move": [6, 2], "Enter": [17, 2], "Speed": 0.7}, {"Actor": "위병#2", "Move": [6, 3], "Enter": [17, 3], "Speed": 0.7}, {"Actor": "위병#3", "Move": [7, 2], "Enter": [18, 2], "Speed": 0.7}, {"Actor": "위병#4", "Move": [7, 3], "Enter": [18, 3], "Speed": 0.7}, {"Actor": "위병#5", "Move": [8, 2], "Enter": [19, 2], "Speed": 0.7}, {"Actor": "위병#6", "Move": [8, 3], "Enter": [19, 3], "Speed": 0.7}, {"Actor": "위병#7", "Move": [9, 2], "Enter": [20, 2], "Speed": 0.7}, {"Actor": "위병#8", "Move": [9, 3], "Enter": [20, 3], "Speed": 0.7}, {"Actor": "위병#9", "Move": [10, 2], "Enter": [21, 2], "Speed": 0.7}, {"Actor": "위병#10", "Move": [10, 3], "Enter": [21, 3], "Speed": 0.7}, {"Actor": "위병#11", "Move": [11, 2], "Enter": [22, 2], "Speed": 0.7}, {"Actor": "위병#12", "Move": [11, 3], "Enter": [22, 3], "Speed": 0.7}]
-     ],
+      [{"Ink": "act1 open"}, {"Ink": "act1 mark zhuo +1.0"}]
+     ]
+    ],
+    "c16-sum2": [
      [
-      [{"Actor": "조조", "Exit": true, "Speed": 0.7}, {"Actor": "유비", "Exit": true, "Speed": 0.7}, {"Actor": "관우", "Exit": true, "Speed": 0.7}, {"Actor": "장비", "Exit": true, "Speed": 0.7}, {"Actor": "위병#1", "Exit": true, "Speed": 0.7}, {"Actor": "위병#2", "Exit": true, "Speed": 0.7}, {"Actor": "위병#3", "Exit": true, "Speed": 0.7}, {"Actor": "위병#4", "Exit": true, "Speed": 0.7}, {"Actor": "위병#5", "Exit": true, "Speed": 0.7}, {"Actor": "위병#6", "Exit": true, "Speed": 0.7}, {"Actor": "위병#7", "Exit": true, "Speed": 0.7}, {"Actor": "위병#8", "Exit": true, "Speed": 0.7}, {"Actor": "위병#9", "Exit": true, "Speed": 0.7}, {"Actor": "위병#10", "Exit": true, "Speed": 0.7}, {"Actor": "위병#11", "Exit": true, "Speed": 0.7}, {"Actor": "위병#12", "Exit": true, "Speed": 0.7}]
+      [{"Ink": "act1 unmark zhuo"}, {"Ink": "act1 wash dong"}, {"Ink": "act1 mark dongzhuo +1.2"}]
+     ]
+    ],
+    "c16-sum3": [
+     [
+      [{"Ink": "act1 mark league"}, {"Ink": "act1 wash fire +1.0"}, {"Ink": "act1 stroke qiandu +1.8"}, {"Ink": "act1 unmark dongzhuo +1.8"}, {"Ink": "act1 fade dong +2.4"}, {"Ink": "act1 wash dongwest +2.4"}, {"Ink": "act1 mark dongzhuo2 +3.2"}]
+     ]
+    ],
+    "c16-sum4": [
+     [
+      [{"Ink": "act1 unmark league"}, {"Ink": "act1 fade fire"}, {"Ink": "act1 fade qiandu"}, {"Ink": "act1 unmark dongzhuo2"}, {"Ink": "act1 fade dongwest +1.0"}, {"Ink": "act1 mark yuanshao +0.3"}, {"Ink": "act1 mark gongsun +0.7"}, {"Ink": "act1 clash jieqiao +1.4"}, {"Ink": "act1 mark caocao +2.2"}, {"Ink": "act1 mark yuanshu +2.6"}, {"Ink": "act1 clash kuangting +3.3"}]
+     ]
+    ],
+    "c16-sum5": [
+     [
+      [{"Ink": "act1 unmark yuanshao"}, {"Ink": "act1 unmark gongsun"}, {"Ink": "act1 unmark caocao"}, {"Ink": "act1 unmark yuanshu"}, {"Ink": "act1 unclash jieqiao"}, {"Ink": "act1 unclash kuangting"}, {"Ink": "act1 mark liubei +0.6"}, {"Ink": "act1 unmark liubei +2.8"}, {"Ink": "act1 mark lubu +2.8"}, {"Ink": "act1 unmark lubu +4.6"}]
+     ]
+    ],
+    "c16-sum6": [
+     [
+      [{"Ink": "act1 wash cao"}, {"Ink": "act1 wash yuan +0.8"}, {"Ink": "act1 clash guandu +2.6"}]
+     ]
+    ],
+    "c16-sum7": [
+     [
+      [{"Ink": "act1 stroke toxu"}, {"Ink": "act1 mark xu +1.6"}]
      ]
     ]
    }

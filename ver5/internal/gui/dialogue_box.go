@@ -66,6 +66,7 @@ type dialogueAnim struct {
 	tint, tintFrom [3]float32
 	tintTo         [3]float32
 	shownAt        float64 // when the current line's speaker appeared
+	doneAt         float64 // when a bare narration was all out (+Inf until then)
 	speakerChanged bool
 }
 
@@ -270,6 +271,58 @@ func (g *Game) drawDialogue(dst *ebiten.Image, l line, text string, done bool, k
 // narrationIn is how long a narration takes to rise in; clicks wait for it so a double click
 // cannot skip the line.
 const narrationIn = .52
+
+// bareHold is how long a bare narration stays once it is all out before it fades by itself, and bareFade how long
+// the fading takes.
+const bareHold, bareFade = 2.6, .8
+
+// drawBareNarration writes a narration low on the screen with no window, letter by letter like a spoken line, over
+// whatever the scene shows (the ink map of a recap); once it is all out it stays bareHold and then fades away.
+func (g *Game) drawBareNarration(dst *ebiten.Image, l line, key string) {
+	a := &g.dialogueAnim
+	if a.key != key {
+		a.key, a.shownAt, a.doneAt = key, g.uiSeconds, math.Inf(1)
+	}
+	shown, done := g.shownText(l)
+	if done && math.IsInf(a.doneAt, 1) {
+		a.doneAt = g.uiSeconds
+	}
+	if done && !g.narrationLeaving && g.uiSeconds-a.doneAt >= bareHold {
+		g.narrationLeaving, g.narrationExitAt = true, g.uiSeconds
+	}
+	alpha := phase(g.uiSeconds-a.shownAt, 0, .3)
+	if g.narrationLeaving {
+		alpha = 1 - phase(g.uiSeconds-g.narrationExitAt, 0, bareFade)
+	}
+	g.drawBareText(dst, l.text, len([]rune(shown)), alpha)
+}
+
+// drawBareText writes the first shown letters of text low on the screen with no window, laid out as the whole text
+// will be, ringed dark so they read over a map.
+func (g *Game) drawBareText(dst *ebiten.Image, text string, shown int, alpha float64) {
+	f := g.serif(25, 700)
+	w := min(980, float64(uiW)*.84)
+	x, y := (float64(uiW)-w)/2, float64(uiH)-136
+	left := shown
+	for i, row := range strings.Split(wrapWidth(text, f, w), "\n") {
+		r := []rune(row)
+		part := string(r[:min(len(r), left)])
+		left = max(0, left-len(r))
+		ly := y + float64(i)*f.Size*1.6
+		for _, o := range [][2]float64{{-1.5, 0}, {1.5, 0}, {0, -1.5}, {0, 1.5}, {2, 2.5}} {
+			write(dst, part, f, x+o[0], ly+o[1], color.NRGBA{R: 8, G: 5, B: 4, A: uint8(210 * alpha)})
+		}
+		write(dst, part, f, x, ly, color.NRGBA{R: 246, G: 238, B: 218, A: uint8(255 * alpha)})
+	}
+}
+
+// narrationFade is how long the narration on screen takes to fade out.
+func (g *Game) narrationFade() float64 {
+	if g.S.View().Dialogue.Bare {
+		return bareFade
+	}
+	return .43
+}
 
 // drawNarration shows the whole line at once; the box and its text fade in and out together.
 // cardIn is how long a closing card takes to come out of the black: a held breath, then the words.

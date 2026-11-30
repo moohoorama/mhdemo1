@@ -353,7 +353,8 @@ func (d *MapDocument) EncodeFiles() (stage, mapDoc []byte, err error) {
 	return
 }
 
-// Waypoint is a point a game can start at to check the story: the first node of a chapter or a battle node.
+// Waypoint is a point a game can start at to check the story: the first node of a chapter, a battle node or a recap
+// between acts.
 type Waypoint struct {
 	Node    string
 	Chapter int    // from 1
@@ -363,14 +364,57 @@ type Waypoint struct {
 	Title   string // the chronicle's name for it (chronicle.json); empty when it has none
 	Summary string
 	At      [2]float64 // where on the chronicle's map, longitude and latitude; zero when it has none
+	Recap   bool       // a recap between acts (IsRecap)
 }
 
-// Waypoints lists every chapter's start and every battle in story order.
+// IsRecap reports whether the node opens a recap between acts: a scene whose next node is a bare narration.
+func (d *Data) IsRecap(id string) bool {
+	return d.Node(id).Kind == "scene" && d.Node(d.After(id)).Bare
+}
+
+// openingLen is how many nodes an act's opening takes at the head of a chapter: its card, and the recap telling how
+// the act came to be with its bare narrations. The chapter itself starts after them (ChapterStart).
+func (d *Data) openingLen(c Chapter) int {
+	i := 0
+	for i < len(c.Nodes) {
+		if n := d.Node(c.Nodes[i]); !n.Card && !n.Bare && !d.IsRecap(n.ID) {
+			break
+		}
+		i++
+	}
+	return min(i, len(c.Nodes)-1)
+}
+
+// ChapterStart is the node chapter ci (an index of Chapters) starts at, past an act's opening.
+func (d *Data) ChapterStart(ci int) string {
+	c := d.Chapters[ci]
+	return c.Nodes[d.openingLen(c)]
+}
+
+// InOpening reports whether the node is part of an act's opening at the head of its chapter.
+func (d *Data) InOpening(id string) bool {
+	ci := d.ChapterIndex(id)
+	if ci < 0 {
+		return false
+	}
+	i := slices.Index(d.Chapters[ci].Nodes, id) // -1 for the chapter's events
+	return i >= 0 && i < d.openingLen(d.Chapters[ci])
+}
+
+// Waypoints lists every chapter's start, every battle and every recap between acts in story order; an act's
+// opening recap at the head of its first chapter comes before that chapter's start.
 func (d *Data) Waypoints() []Waypoint {
 	out := []Waypoint{}
 	for _, c := range d.Chapters {
-		w := Waypoint{Node: c.Nodes[0], Chapter: d.ChapterNumber(c.Nodes[0]), Act: c.Act}
-		for _, id := range c.Nodes {
+		first := d.openingLen(c)
+		for _, id := range c.Nodes[:first] {
+			if d.IsRecap(id) {
+				out = append(out, Waypoint{Node: id, Chapter: d.ChapterNumber(id), Act: c.Act, Recap: true})
+			}
+		}
+		nodes := c.Nodes[first:]
+		w := Waypoint{Node: nodes[0], Chapter: d.ChapterNumber(nodes[0]), Act: c.Act}
+		for _, id := range nodes {
 			if n := d.Node(id); n.Kind == "scene" && n.Place != "" {
 				w.Place = n.Place
 			} else if x := d.Explores[n.Explore]; n.Kind == "explore" && x.Areas[x.Start.Area] != nil {
@@ -381,9 +425,11 @@ func (d *Data) Waypoints() []Waypoint {
 			}
 		}
 		out = append(out, w)
-		for _, id := range c.Nodes {
+		for _, id := range nodes {
 			if n := d.Node(id); n.Kind == "battle" {
 				out = append(out, Waypoint{Node: id, Chapter: w.Chapter, Act: c.Act, Stage: n.Stage})
+			} else if d.IsRecap(id) {
+				out = append(out, Waypoint{Node: id, Chapter: w.Chapter, Act: c.Act, Recap: true})
 			}
 		}
 	}

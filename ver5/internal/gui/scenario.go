@@ -131,6 +131,14 @@ func (g *Game) advanceDialogue() {
 	if g.busy() {
 		return
 	}
+	if o.Dialogue.Kind == "narrate" && o.Dialogue.Bare {
+		if _, done := g.shownText(g.nodeLines(o.Dialogue)[0]); !done {
+			g.lineTyping.hurry(g.textSeconds)
+		} else {
+			g.narrationLeaving, g.narrationExitAt = true, g.uiSeconds
+		}
+		return
+	}
 	if o.Dialogue.Kind == "narrate" {
 		a := &g.dialogueAnim
 		if a.key == lineKey(nil, o.Node, 0) && g.uiSeconds-a.shownAt >= riseTime(o.Dialogue) {
@@ -194,7 +202,7 @@ func (g *Game) backToWalk(node string) bool {
 // auto setting says so.
 func (g *Game) turnPage() {
 	g.skipScene()
-	if g.narrationLeaving && g.uiSeconds-g.narrationExitAt >= .43 {
+	if g.narrationLeaving && g.uiSeconds-g.narrationExitAt >= g.narrationFade() {
 		g.narrationLeaving = false
 		g.nextNode()
 	}
@@ -354,6 +362,8 @@ func (g *Game) scenario(dst *ebiten.Image, o core.Observation) {
 	key := lineKey(l.speakers, o.Node, g.lineIndex)
 	if o.Dialogue.Card {
 		g.drawCard(dst, l, key)
+	} else if o.Dialogue.Kind == "narrate" && o.Dialogue.Bare {
+		g.drawBareNarration(dst, l, key)
 	} else if o.Dialogue.Kind == "narrate" {
 		if !staged || !g.scene.leaving { // it already faded out before the scene darkens
 			g.drawNarration(dst, l, key, staged && slices.Contains(g.scene.def.NarrationBelow, o.Node))

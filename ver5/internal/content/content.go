@@ -662,6 +662,7 @@ type Node struct {
 	Face                                                string  `json:",omitempty"` // back: the way he faces there
 	Leave                                               bool    `json:",omitempty"` // back: the walk is over; the story goes on after the explore node
 	Card                                                bool    `json:",omitempty"` // narrate: alone in the middle of a black screen, a part's closing card ("1장 난세도래 / 끝")
+	Bare                                                bool    `json:",omitempty"` // narrate: low on the screen with no window, letter by letter, fading by itself a while after (the recaps between acts)
 }
 type EditorChoice struct{ ID, Name string }
 type EditorFamily struct {

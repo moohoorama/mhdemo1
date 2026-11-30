@@ -244,6 +244,9 @@ func (g *Game) partySummary(o core.Observation) string {
 // storyPanels are the corner panels of the story: a scene's place (its node's, else its map's) or the walk's, its chapter, and on the walk the
 // money; the zoom only on the walk, where no scene sets the camera, and the skip only in a scene.
 func (g *Game) storyPanels(dst *ebiten.Image, o core.Observation) {
+	if g.scene != nil && g.scene.ink != nil && g.scene.ink.def.Solid { // a recap between acts fills the screen alone
+		return
+	}
 	place, money := "", ""
 	var zoom, skip *cornerSlot
 	if o.Dialogue.Kind == "explore" && g.explore != nil {

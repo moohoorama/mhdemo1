@@ -141,6 +141,41 @@
    "Card": true
   },
   {
+   "ID": "c27v-summary",
+   "Kind": "scene",
+   "Place": "천하"
+  },
+  {
+   "ID": "c27v-sum1",
+   "Kind": "narrate",
+   "Text": "조조는 관도에서 원소를 꺾고, 하북을 손에 넣었다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27v-sum2",
+   "Kind": "narrate",
+   "Text": "유비·관우·장비는 형주의 유표에게 몸을 맡겼고, 신야에서 와룡을 얻었다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27v-sum3",
+   "Kind": "narrate",
+   "Text": "유표가 죽고 조조의 대군이 형주로 밀려들었으나, 유비는 강릉에서 그 공세를 막아 낸 뒤 손권과 손잡고 양양에서 조조를 물리쳤다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27v-sum4",
+   "Kind": "narrate",
+   "Text": "조조는 남양으로 물러났고, 형주는 유기를 받든 유비의 땅이 되었다.",
+   "Bare": true
+  },
+  {
+   "ID": "c27v-sum5",
+   "Kind": "narrate",
+   "Text": "서로가 쉽지 않음을 자각한 세 세력은, 이제 서쪽으로 눈을 돌리기 시작했다.",
+   "Bare": true
+  },
+  {
    "ID": "c27v-end",
    "Kind": "end"
   }

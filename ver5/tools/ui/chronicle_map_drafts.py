@@ -54,8 +54,14 @@ def crop(a, w, h):
     return np.asarray(im, np.float32), place
 
 
-def water(ne, w, h, place, scale=1.0):
-    """Rivers and lakes as a mask: the big rivers wider."""
+ERA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "era_han.json")
+
+
+def water(ne, w, h, place, scale=1.0, era=None):
+    """Rivers and lakes as a mask: the big rivers wider. era (era_han.json) drops what came after the Han (later
+    lakes, reservoirs, the Huai's later way to the Yangtze) and adds what was there then (the Huai's own mouth,
+    lakes since gone, marshes drawn as broken water)."""
+    era = era or {}
     im = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(im)
     rivers = json.load(open(os.path.join(ne, "rivers.json")))
@@ -66,19 +72,62 @@ def water(ne, w, h, place, scale=1.0):
         g = f["geometry"]
         lines = g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
         width = max(1, int(round((4.2 - rank * 0.38) * scale)))
+        east = era.get("DropRivers", {}).get(f["properties"].get("name"))
         for line in lines:
+            if east is not None and any(x > east for x, _ in line):
+                continue
             pts = [place(x, y) for x, y in line]
             if any(-20 < x < w + 20 and -20 < y < h + 20 for x, y in pts):
                 d.line(pts, fill=255, width=width, joint="curve")
+    for r in era.get("Rivers", {}).values():  # Widen: an estuary opening from Width to that toward its end
+        pts = [place(x, y) for x, y in r["Points"]]
+        for i in range(len(pts) - 1):
+            t = i / max(1, len(pts) - 2)
+            wd = r["Width"] + (r.get("Widen", r["Width"]) - r["Width"]) * t
+            d.line([pts[i], pts[i + 1]], fill=255, width=max(1, int(round(wd * scale))))
+            d.ellipse([pts[i + 1][0] - wd * scale / 2, pts[i + 1][1] - wd * scale / 2, pts[i + 1][0] + wd * scale / 2, pts[i + 1][1] + wd * scale / 2], fill=255)
     lakes = json.load(open(os.path.join(ne, "lakes.json")))
     for f in lakes["features"]:
+        name = f["properties"].get("name") or ""
+        if name in era.get("DropLakes", []) or any(word in name for word in era.get("DropLakeWords", [])):
+            continue
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for poly in polys:
+            cx, cy = np.mean([c[0] for c in poly[0]]), np.mean([c[1] for c in poly[0]])
+            if any(abs(cx - x) < .08 and abs(cy - y) < .08 for x, y in era.get("DropLakesAt", [])):
+                continue
             pts = [place(x, y) for x, y in poly[0]]
             if any(0 < x < w and 0 < y < h for x, y in pts) and len(pts) > 2:
                 d.polygon(pts, fill=255)
-    return np.asarray(im, np.float32) / 255
+    mask = np.asarray(im, np.float32) / 255
+    for i, poly in enumerate(era.get("Lakes", {}).values()):  # a lake since gone: its shore drawn soft and uneven
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).polygon([place(x, y) for x, y in poly], fill=255)
+        inside = np.asarray(m.filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
+        mask = np.maximum(mask, (inside + (noise(w, h, 7, 330 + i) - .5) * .5 > .5).astype(np.float32))
+    for i, poly in enumerate(era.get("Marshes", {}).values()):  # standing water in patches among reeds
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).polygon([place(x, y) for x, y in poly], fill=255)
+        inside = np.asarray(m.filter(ImageFilter.GaussianBlur(6)), np.float32) / 255
+        patches = (noise(w, h, 9, 300 + i) * .7 + noise(w, h, 3, 310 + i) * .3) > .52
+        mask = np.maximum(mask, inside * patches)
+    return mask
+
+
+def era(e, ne, w, h, place, scale=1.0):
+    """The land as it lay about 200 AD: the coasts the Yellow River has since built out (Jiangsu, its delta, the
+    Bohai's west shore) are sea again, and the rivers and lakes are water() with the era's corrections."""
+    with open(ERA) as f:
+        han = json.load(f)
+    e = e.copy()
+    for poly in han.get("Sea", {}).values():
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).polygon([place(x, y) for x, y in poly], fill=255)
+        sea = np.asarray(m.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+        rag = noise(w, h, 6, 320) * .3
+        e = np.where(sea + rag > .65, np.minimum(e, -5), e)
+    return e, water(ne, w, h, place, scale, han)
 
 
 def noise(w, h, scale, seed):
@@ -175,7 +224,7 @@ def main():
     cap = Image.open(capture).convert("RGBA")
     w, h = PANEL[2] - PANEL[0], PANEL[3] - PANEL[1]
     e, place = crop(dem(demdir), w, h)
-    riv = water(ne, w, h, place)
+    e, riv = era(e, ne, w, h, place)
     base = np.asarray(cap.crop(PANEL), np.float32)[..., :3]
     keep = np.zeros((h, w), bool)  # the panel's words and portraits stay as they are drawn
     lum = base.mean(-1)
@@ -207,7 +256,7 @@ def bake(demdir, ne, out_dir, n=2, w=1110, h=951):
     """Writes the chosen style as the game's map: map.png, the ink colour with the light as its alpha (black where a
     brush accent darkens), and map.json, the stretch it shows (mercator between those longitudes and latitudes)."""
     e, place = crop(dem(demdir), w, h)
-    riv = water(ne, w, h, place)
+    e, riv = era(e, ne, w, h, place)
     light, dark = style(n, e, riv, place, w, h)
     ink = np.array(INK[n], np.float32)
     rgba = np.zeros((h, w, 4), np.float32)

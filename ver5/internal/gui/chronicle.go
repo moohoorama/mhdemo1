@@ -77,6 +77,7 @@ type chronicleView struct {
 	list   scroller
 	mapOff [2]float64 // where the map is drawn from in its panel, gliding toward the chosen point
 	mapSet bool
+	free   bool // debug: any disc starts a game set up as the waypoint window does (level, battle flags)
 }
 
 func chronicleKey(node, route string) string { return node + "@" + route }
@@ -86,8 +87,10 @@ func (g *Game) openChronicle() {
 	for _, e := range g.S.Chronicle() {
 		points[chronicleKey(e.Node, e.Route)] = e
 	}
+	free := g.chron.free
 	g.chron = layoutChronicle(g.S.Data, points, chronicleGraphW)
 	v := &g.chron
+	v.free = free
 	var newest *storage.ChronicleEntry
 	for i, n := range v.nodes {
 		if n.reached() && (newest == nil || n.entry.At.After(newest.At)) {
@@ -240,6 +243,9 @@ func (g *Game) chronicleTitle(w content.Waypoint) string {
 
 // chronicleWhere is where in the story a waypoint is: the chapter and its place, or the battle.
 func (g *Game) chronicleWhere(w content.Waypoint) string {
+	if w.Recap {
+		return fmt.Sprintf("제 %d 장 뒤 · 막 사이 요약", w.Chapter)
+	}
 	if w.Stage != "" {
 		return fmt.Sprintf("제 %d 장 · %s", w.Chapter, g.S.Data.Stages[g.S.Data.StageIndex(w.Stage)].Name)
 	}
@@ -255,16 +261,51 @@ func (g *Game) chronicleWindow(dst *ebiten.Image, x, y, w, h int) {
 	rect(dst, float32(view.Min.X), float32(view.Min.Y), float32(view.Dx()), float32(view.Dy()), chronPanel)
 	g.chronicleGraph(dst, view)
 	strokeRect(dst, float32(view.Min.X)+.5, float32(view.Min.Y)+.5, float32(view.Dx())-1, float32(view.Dy())-1, 1, goldDim)
+	if g.Debug {
+		box := image.Rect(x+w-300, y+34, x+w-32, y+64)
+		g.addButton(box, "설정하고 시작", func() { v.free = !v.free })
+		strokeRect(dst, float32(box.Min.X)+.5, float32(box.Min.Y)+7.5, 15, 15, 1, goldDim)
+		if v.free {
+			rect(dst, float32(box.Min.X+3), float32(box.Min.Y+10), 10, 10, gold)
+		}
+		g.label(dst, "디버그 · 레벨과 전투 결과를 정해 시작", float64(box.Min.X+24), float64(box.Min.Y+5), 14, muted)
+	}
+	if v.free && v.sel >= 0 { // the waypoint window's setup, for whichever disc is chosen, reached or not
+		n := v.nodes[v.sel]
+		r := image.Rect(view.Max.X+32, y+72, x+w-32, y+h-8)
+		g.label(dst, g.chronicleTitle(n.w), float64(r.Min.X), float64(r.Min.Y+4), 26, gold)
+		g.label(dst, g.chronicleWhere(n.w), float64(r.Min.X), float64(r.Min.Y+44), 15, muted)
+		g.waypointSetup(dst, image.Rect(r.Min.X, r.Min.Y+80, r.Max.X, r.Max.Y))
+		g.overlayActs = append(g.overlayActs, action{"여기서 시작", true, func() { g.pickWaypoint(n.w.Node) }})
+		return
+	}
 	if v.sel >= 0 {
 		g.chronicleMap(dst, image.Rect(view.Max.X+12, view.Min.Y, x+w-16, view.Max.Y), v.nodes[v.sel].w.At)
 	}
 	g.chronicleDetail(dst, image.Rect(view.Max.X+32, y+72, x+w-32, y+h-8))
+	if v.sel >= 0 && v.nodes[v.sel].w.Recap && g.chronicleSeen(v.sel) {
+		node := v.nodes[v.sel].w.Node
+		g.overlayActs = append(g.overlayActs, action{"다시 보기", !v.nodes[v.sel].reached(), func() { g.playRecap(node) }})
+	}
 	if v.sel >= 0 && v.nodes[v.sel].reached() {
 		n := v.nodes[v.sel]
 		g.overlayActs = append(g.overlayActs, action{"여기서 시작", true, func() {
 			g.request(session.Request{Op: "chronicle_load", Node: n.w.Node, Route: n.route})
 		}})
 	}
+}
+
+// chronicleSeen reports whether the story went past the i-th disc: it, or a later disc on its lane or after the
+// lanes join, was reached. A recap between acts can be watched again then, even from a game that passed it before
+// recaps were kept.
+func (g *Game) chronicleSeen(i int) bool {
+	v := &g.chron
+	for j := i; j < len(v.nodes); j++ {
+		if n := v.nodes[j]; n.reached() && (n.route == "" || n.route == v.nodes[i].route) {
+			return true
+		}
+	}
+	return false
 }
 
 // chronicleGraph draws the graph in view, scrolled.
@@ -365,6 +406,10 @@ func (g *Game) chronicleDetail(dst *ebiten.Image, r image.Rectangle) {
 	y += 30
 	rect(dst, float32(left), float32(y), float32(r.Dx()), 1, goldDim)
 	y += 18
+	if n.w.Recap && !n.reached() && g.chronicleSeen(v.sel) { // passed before recaps were kept: only watched
+		g.label(dst, wrapWidth(n.w.Summary, g.face(17), float64(r.Dx()-48)), left, y, 17, ink)
+		return
+	}
 	if !n.reached() {
 		msg := "아직 가 보지 않은 곳입니다."
 		if n.entry != nil {
@@ -587,5 +632,8 @@ func (g *Game) updateChronicle() bool {
 		return false
 	}
 	x, y := cursorPos()
+	if g.chron.free && g.waypoints.flags.update(image.Pt(x, y)) { // the setup's battle flags
+		return true
+	}
 	return g.chron.list.update(image.Pt(x, y))
 }

@@ -16,8 +16,9 @@ func init() { demos["chronicle"] = demoChronicle }
 // demoChronicle fills the chronicle with the points of a game that has gone through the scenario's forks: the first
 // arm of every fork but the last, a few waypoints into the last fork on its second arm, and a second game that took
 // that fork's last arm. It shows the window opening on the newest point, then picks the first fork's first lane at
-// 90, the last fork's last lane at 150, a point never reached at 210, an early battle at 270, and from 330 loads the
-// point before the last fork. The states are waypoint starts (core.NewAt), not real play, so only the window can be
+// 90, the last fork's last lane at 150, a point never reached at 210, the first recap between acts at 270, plays it
+// again (다시 보기) from 300, turns on the debug setup (레벨과 전투 결과를 정해 시작) for a disc never reached at 2700,
+// and from 2800 loads the point before the last fork. The states are waypoint starts (core.NewAt), not real play, so only the window can be
 // judged from it.
 func demoChronicle(d *Demo) error {
 	g := d.g
@@ -60,6 +61,12 @@ func demoChronicle(d *Demo) error {
 			return err
 		}
 	}
+	recap := max(0, slices.IndexFunc(ways, func(w content.Waypoint) bool { return w.Recap }))
+	if recap+1 < len(ways) { // a game that went on past the recap, so it can be watched again
+		if err := put(recap+1, routeOf(recap+1), base.Add(60*time.Hour)); err != nil {
+			return err
+		}
+	}
 	g.openOverlay("chronicle")
 	pick := func(i int, route string) {
 		for j, n := range g.chron.nodes {
@@ -70,6 +77,9 @@ func demoChronicle(d *Demo) error {
 		}
 	}
 	d.step = func(f int) {
+		if g.recap != nil { // the demo does not run the game's Update, which plays a recap
+			g.updateRecap()
+		}
 		switch f {
 		case 90:
 			pick(at(first.After)+1, first.Arms[0].ID)
@@ -78,8 +88,14 @@ func demoChronicle(d *Demo) error {
 		case 210:
 			pick(at(first.After)+1, first.Arms[len(first.Arms)-1].ID)
 		case 270:
-			pick(min(9, split), "")
-		case 330:
+			pick(recap, routeOf(recap))
+		case 300:
+			g.playRecap(ways[recap].Node)
+		case 2700: // the debug build's setup: level and battle flags for any disc
+			g.recap, g.Debug = nil, true
+			g.chron.free = true
+			pick(at(first.After)+1, first.Arms[len(first.Arms)-1].ID)
+		case 2800:
 			g.closeOverlays()
 			g.request(session.Request{Op: "chronicle_load", Node: ways[split].Node, Discard: true})
 		}

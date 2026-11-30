@@ -437,14 +437,51 @@
    "Card": true
   },
   {
-   "ID": "c16-march",
+   "ID": "c16-summary",
    "Kind": "scene",
-   "Place": "허도로 가는 길"
+   "Place": "천하"
   },
   {
-   "ID": "c16-m01",
+   "ID": "c16-sum1",
    "Kind": "narrate",
-   "Text": "유비 일행은 조조와 함께 황제가 있는 수도, 허도로 향했다."
+   "Text": "황건이 일어나 천하가 어지러워지자, 탁현의 세 사람이 의병을 일으켰다.",
+   "Bare": true
+  },
+  {
+   "ID": "c16-sum2",
+   "Kind": "narrate",
+   "Text": "황건은 토벌되었으나 낙양의 전횡은 끝이 없었고, 권세는 끝내 동탁의 손에 들어갔다.",
+   "Bare": true
+  },
+  {
+   "ID": "c16-sum3",
+   "Kind": "narrate",
+   "Text": "각지의 제후들이 들고일어나자, 동탁은 낙양을 불태우고 장안으로 천도했다.",
+   "Bare": true
+  },
+  {
+   "ID": "c16-sum4",
+   "Kind": "narrate",
+   "Text": "조정의 위엄이 땅에 떨어지자, 제후들은 서로를 향해 칼을 돌렸다.",
+   "Bare": true
+  },
+  {
+   "ID": "c16-sum5",
+   "Kind": "narrate",
+   "Text": "유비는 도겸의 유지를 이어 서주를 맡았으나 여포에게 빼앗겼고, 여포 또한 하비에서 무너졌다.",
+   "Bare": true
+  },
+  {
+   "ID": "c16-sum6",
+   "Kind": "narrate",
+   "Text": "이제 천자를 손에 쥔 조조와 하북 네 주를 차지한 원소, 두 거대한 세력이 황하를 사이에 두고 마주 섰다.",
+   "Bare": true
+  },
+  {
+   "ID": "c16-sum7",
+   "Kind": "narrate",
+   "Text": "그리고 유비는 조조를 따라 허도로 가, 황제를 만나게 된다.",
+   "Bare": true
   }
  ],
  "Events": []

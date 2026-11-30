@@ -84,6 +84,39 @@
      ]
     ]
    }
+  },
+  "c27v-summary": {
+   "Map": "S_road",
+   "Nodes": ["c27v-summary", "c27v-sum1", "c27v-sum2", "c27v-sum3", "c27v-sum4", "c27v-sum5"],
+   "Cast": {
+   },
+   "Beats": {
+    "c27v-sum1": [
+     [
+      [{"Ink": "act2 open"}, {"Ink": "act2 wash cao"}, {"Ink": "act2 wash yuan"}, {"Ink": "act2 mark yuanshao +0.8"}, {"Ink": "act2 clash guandu +1.6"}, {"Ink": "act2 unmark yuanshao +2.6"}, {"Ink": "act2 wash hebei +2.6"}, {"Ink": "act2 fade yuan +3.4"}]
+     ]
+    ],
+    "c27v-sum2": [
+     [
+      [{"Ink": "act2 unclash guandu"}, {"Ink": "act2 wash jing"}, {"Ink": "act2 mark liubiao +0.6"}, {"Ink": "act2 mark liubei +1.6"}, {"Ink": "act2 unmark liubiao +3.0"}, {"Ink": "act2 mark wolong +3.0"}]
+     ]
+    ],
+    "c27v-sum3": [
+     [
+      [{"Ink": "act2 unmark liubei"}, {"Ink": "act2 unmark wolong"}, {"Ink": "act2 stroke caodown"}, {"Ink": "act2 clash jiangling +1.6"}, {"Ink": "act2 wash sun +2.6"}, {"Ink": "act2 clash xiangyang +3.4"}]
+     ]
+    ],
+    "c27v-sum4": [
+     [
+      [{"Ink": "act2 fade caodown"}, {"Ink": "act2 fade jing +2.0"}, {"Ink": "act2 unclash jiangling"}, {"Ink": "act2 unclash xiangyang"}, {"Ink": "act2 wash jinggold"}, {"Ink": "act2 mark liuqi +1.4"}, {"Ink": "act2 mark liubei2 +1.4"}]
+     ]
+    ],
+    "c27v-sum5": [
+     [
+      [{"Ink": "act2 unmark liuqi"}, {"Ink": "act2 unmark liubei2"}, {"Ink": "act2 wash yi"}, {"Ink": "act2 wash hanzhong +0.4"}, {"Ink": "act2 wash xiliang +0.8"}]
+     ]
+    ]
+   }
   }
  }
 }

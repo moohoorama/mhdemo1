@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"srpg/internal/content"
@@ -25,7 +26,9 @@ var (
 	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true,
 		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true}
-	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true}
+	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true, "fade": true,
+		"mark": true, "unmark": true, "clash": true, "unclash": true}
+	inkOne = map[string]bool{"open": true, "close": true, "marks": true} // the verbs that name nothing
 )
 
 // Effects is every effect a step may name, sorted.
@@ -123,8 +126,15 @@ func Check(def *Scene, env Env) []string {
 				fail("%s: %s: %q is not a diagonal", where, st.Actor, dir)
 			}
 		}
-		if f := strings.Fields(st.Ink); st.Ink != "" && (len(f) < 2 || !inkVerbs[f[1]] || (f[1] == "wash" || f[1] == "stroke") != (len(f) == 3)) {
-			fail("%s: ink cue %q is not \"<show> open|marks|close\" or \"<show> wash|stroke <id>\"", where, st.Ink)
+		f := strings.Fields(st.Ink)
+		if n := len(f); n > 2 && strings.HasPrefix(f[n-1], "+") {
+			if _, err := strconv.ParseFloat(f[n-1][1:], 64); err != nil {
+				fail("%s: ink cue %q: bad delay", where, st.Ink)
+			}
+			f = f[:n-1]
+		}
+		if st.Ink != "" && (len(f) < 2 || len(f) > 3 || !inkVerbs[f[1]] || inkOne[f[1]] != (len(f) == 2)) {
+			fail("%s: ink cue %q is not \"<show> open|marks|close\" or \"<show> wash|fade|stroke|mark|unmark|clash|unclash <id>\"", where, st.Ink)
 		}
 		if !effects[st.Effect] || !times[st.Time] {
 			fail("%s: %s: effect %q or time %q", where, st.Actor, st.Effect, st.Time)
