@@ -7,7 +7,8 @@ the row's halfway mark, where the scene's Strike lands its blow (gui.impactTime 
   ride      the gallop leaning forward over the neck, the spear carried upright (looping: the scene's Gait)
   look_l    still leaning, the head turns to his left to see who comes up there and back (look_r: to his right)
   thrust_r  the head snaps round to his right (-x) first, the spear is drawn back across the body, then driven out
-            in four quick frames with the shoulders turned into it and the body bent out over the horse's side, so
+            in two 17 ms frames (one screen frame each: the body is quicker than the horse, whose legs keep the gallop)
+            with the shoulders turned into it and the body bent out over the horse's side, so
             the point goes far; held a moment at full reach and pulled back to the carry
   thrust_l  the same to his left (+x): the spear crosses in front of him
   parry     the spear pulled in and held flat across the front in both hands, wide apart, pushed up and out: it takes
@@ -27,6 +28,10 @@ places the left hand where it is after the bend (pose space) instead of on the r
       <LOOK_MS>, parry 8 <PARRY_MS>, pickup 12 <PICKUP_MS>; once), grid.py export zhaoyun --anim <row>
   grid3d_mounted.py zhaoyun --unit zhaoyun_scene --base none --anims ride,look_l,look_r,thrust_r,thrust_l,parry,pickup --denoise
   grid.py import zhaoyun
+
+The 검 sheet's last cut (unit zhaoyun_sword_scene, sheet zhaoyun_sword) is at the end of this file:
+  grid.py rows zhaoyun_sword sweep 8 <SWEEP_MS>
+  grid3d_mounted.py zhaoyun_sword --unit zhaoyun_sword_scene --base none --anims sweep --denoise
 """
 import math
 
@@ -77,9 +82,10 @@ LOOK_L = paced([riding(look=n, twist=4*n) for n in LOOK_TURN], LOOK_MS, 0)
 LOOK_R = paced([riding(look=-n, twist=-4*n) for n in LOOK_TURN], LOOK_MS, 0)
 
 # thrust_r / thrust_l: the head snaps round to the side first, the spear is drawn back across the body, then driven
-# out in four quick frames (2-5) with the shoulders turned into it and the body bent out over the horse's side, so
+# out in two 17 ms frames (3-4, one screen frame each at 60 fps: the body is quicker than the horse) with the
+# shoulders turned into it and the body bent out over the horse's side, so
 # the point goes far; it is held a moment at full reach (the impact frame 5) and pulled back to the carry.
-THRUST_MS = [80, 70, 60, 30, 30, 150, 80, 60, 70, 80]
+THRUST_MS = [80, 70, 60, 17, 17, 150, 80, 17, 17, 80]
 THRUST_R = paced([
     key([-.45, -.05, 1.38], CARRY_DIR, RIDE_LEAN, -10, look=-2),
     key([-.05, .35, 1.32], [-.86, -.32, .2], -.22, 30, grip=.55, bend=.05, look=-2),
@@ -275,3 +281,66 @@ def make():
 
 
 M.register('zhaoyun_scene', make)
+
+
+# ---- the 검 sheet (zhaoyun_sword): the last cut at Changban --------------------------------------------------------
+# sweep: still galloping, the 청강검 is drawn up over the right shoulder, then swung flat round the front from his
+# right to his left in two quick frames and on past the left side, the body turning with it; the band it sweeps
+# hangs behind the blade (full at the impact frame 4, the row's halfway mark), fades over the follow-through, and
+# the sword comes back down to the carry. One cut that takes the riders on both sides and in front.
+SWEEP_MS = [50, 50, 17, 17, 120, 80, 80, 100]
+SWEEP = paced([
+    key([-.5, .15, 1.6], [-.3, .45, .84], -.12, -18),
+    key([-.75, .45, 1.78], [-.45, .7, .55], -.02, -38, rear=.05),
+    key([-.95, -.15, 1.5], [-.97, -.2, .12], -.24, -18),
+    key([-.5, -.75, 1.38], [-.3, -.95, .02], -.34, 10, shift=-.04),
+    key([.3, -.65, 1.3], [.88, -.47, -.06], -.42, 38, shift=-.06),
+    key([.5, -.2, 1.3], [.88, .45, -.12], -.36, 48, shift=-.04),
+    key([.4, .05, 1.32], [.6, .75, -.2], -.3, 36),
+    key([-.35, -.25, 1.34], [-.2, -.75, .62], -.26, 6),
+], SWEEP_MS)
+SWEEP_IMPACT = 4
+SWEEP_REACH = 1.1
+SWORD_ROWS = {'sweep': SWEEP}
+for _row, _frames in SWORD_ROWS.items():
+    A.SPEAR['zys_' + _row] = dict(name=f'조운 검 {_row}', effect='arc', frames=_frames)
+
+
+def sweep_effects(f):
+    """The swept band: from the cocked sword (frame 1) up to this frame; after the impact only its tail, fading."""
+    if f < 2 or f > 6:
+        return []
+    last = min(f, SWEEP_IMPACT + 1)
+    keys = A.sample(SWEEP[1:last + 1], 5, U.lerp_key)
+    alpha = {2: .7, 3: .9, 4: 1, 5: .6, 6: .3}[f]
+    if f > SWEEP_IMPACT:
+        keys = keys[-(14 if f == 5 else 8):]
+    pts = [U.spear_points(k, SWEEP_REACH, 'glaive') for k in keys]
+    return [A.arc([(i, t) for _, i, t in pts], alpha=alpha)]
+
+
+def make_sword():
+    HE.silver_rider()
+    U.transform = GY.twisted(U.transform)
+    pose = U.pose
+    U.pose = lambda row, f: pose(row, min(f, 3))
+    rider_pose = U.rider_pose
+
+    def twisting(row, f, k=None):
+        p = rider_pose(row, f, k)
+        if k is not None:
+            p['twist'] = float(k.get('twist', 0))
+        return p
+    U.rider_pose = twisting
+    effects = U.spear_effects
+    U.spear_effects = lambda style, f, weapon: (sweep_effects(f) if style == 'zys_sweep' else effects(style, f, weapon))
+    inner = HE.swordsman(M.rider_build(HE.SILVER_KIT, weapon='glaive'))
+
+    def build(row, f, style=None):
+        if row in SWORD_ROWS:
+            return inner(U.ATTACK, f, 'zys_' + row)
+        return inner(row, f, style)
+    return build, M.Hd.heads(HE.ZHAOYUN)
+
+
+M.register('zhaoyun_sword_scene', make_sword)

@@ -88,7 +88,7 @@ func (g *Game) openChronicle() {
 		points[chronicleKey(e.Node, e.Route)] = e
 	}
 	free := g.chron.free
-	g.chron = layoutChronicle(g.S.Data, points, chronicleGraphW)
+	g.chron = layoutChronicle(g.S.Data, points, chronicleGraphW, free)
 	v := &g.chron
 	v.free = free
 	var newest *storage.ChronicleEntry
@@ -110,13 +110,34 @@ const (
 )
 
 // layoutChronicle lays the waypoints out as the graph, w px wide: one lane down the middle, split into one lane per
-// arm over a fork's stretch.
-func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, w int) chronicleView {
+// arm over a fork's stretch. Only points kept are drawn (a recap once the story went past it), a fork only with the
+// arms that have one; all draws every waypoint (the debug setup starts anywhere).
+func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, w int, all bool) chronicleView {
 	v := chronicleView{sel: -1}
 	mid := w / 2
 	ways := d.Waypoints()
+	order := map[string]int{}
+	for i, wp := range ways {
+		order[wp.Node] = i
+	}
+	keep := func(i int, route string) bool {
+		if all {
+			return true
+		}
+		if !ways[i].Recap {
+			e, ok := points[chronicleKey(ways[i].Node, route)]
+			return ok && !e.Bad
+		}
+		for _, e := range points { // a recap: a later point on its lane, or anywhere after it off the forks
+			if j, ok := order[e.Node]; ok && j > i && !e.Bad && (route == "" || e.Route == "" || e.Route == route) {
+				return true
+			}
+		}
+		return false
+	}
 	y := chronNodeD/2 + 8
-	var last []int // the discs the next one is joined to: the one above, or the last of every lane of a fork
+	var last []int    // the discs the next one is joined to: the one above, or the last of every lane of a fork
+	fromFork := false // last are the lanes of a fork
 	add := func(wp content.Waypoint, route, arm string, at image.Point) int {
 		n := chronNode{w: wp, route: route, arm: arm, at: at}
 		if e, ok := points[chronicleKey(wp.Node, route)]; ok {
@@ -128,13 +149,14 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 	for i := 0; i < len(ways); {
 		f := d.ForkAt(ways[i].Node)
 		if f == nil {
-			at := image.Pt(mid, y)
-			n := add(ways[i], "", "", at)
-			for _, p := range last {
-				v.join(p, n, d.ForkAt(ways[i-1].Node) != nil)
+			if keep(i, "") {
+				n := add(ways[i], "", "", image.Pt(mid, y))
+				for _, p := range last {
+					v.join(p, n, fromFork)
+				}
+				last, fromFork = []int{n}, false
+				y += chronRowH
 			}
-			last = []int{n}
-			y += chronRowH
 			i++
 			continue
 		}
@@ -142,17 +164,27 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 		for end < len(ways) && d.ForkAt(ways[end].Node) == f {
 			end++
 		}
+		var arms []content.Arm
+		for _, a := range f.Arms {
+			if slices.ContainsFunc(ways[i:end], func(wp content.Waypoint) bool { return a.Shows(wp) && keep(order[wp.Node], a.ID) }) {
+				arms = append(arms, a)
+			}
+		}
+		if len(arms) == 0 {
+			i = end
+			continue
+		}
 		top := y - chronRowH + chronSplitH
 		split := y - chronRowH + chronNodeD/2 + 34 // where the cord from the disc above splits
 		rows := 0
 		var lasts []int
 		stemLit := false
-		for k, a := range f.Arms {
-			x := mid + int((float64(k)-float64(len(f.Arms)-1)/2)*chronLaneGap)
+		for k, a := range arms {
+			x := mid + int((float64(k)-float64(len(arms)-1)/2)*chronLaneGap)
 			prev := -1
 			row := 0
 			for _, wp := range ways[i:end] {
-				if !a.Shows(wp) {
+				if !a.Shows(wp) || !keep(order[wp.Node], a.ID) {
 					continue
 				}
 				n := add(wp, a.ID, a.Name, image.Pt(x, top+row*chronRowH))
@@ -181,7 +213,7 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 			v.cords = append(v.cords, chronCord{v.nodes[p].at, image.Pt(mid, split), stemLit})
 		}
 		y = top + (rows-1)*chronRowH + chronJoinH
-		last = lasts
+		last, fromFork = lasts, true
 		i = end
 	}
 	v.height = y - chronRowH + chronNodeD/2 + 40
@@ -263,7 +295,7 @@ func (g *Game) chronicleWindow(dst *ebiten.Image, x, y, w, h int) {
 	strokeRect(dst, float32(view.Min.X)+.5, float32(view.Min.Y)+.5, float32(view.Dx())-1, float32(view.Dy())-1, 1, goldDim)
 	if g.Debug {
 		box := image.Rect(x+w-300, y+34, x+w-32, y+64)
-		g.addButton(box, "설정하고 시작", func() { v.free = !v.free })
+		g.addButton(box, "설정하고 시작", func() { v.free = !v.free; g.openChronicle() })
 		strokeRect(dst, float32(box.Min.X)+.5, float32(box.Min.Y)+7.5, 15, 15, 1, goldDim)
 		if v.free {
 			rect(dst, float32(box.Min.X+3), float32(box.Min.Y+10), 10, 10, gold)

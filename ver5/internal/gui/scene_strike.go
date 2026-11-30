@@ -115,7 +115,8 @@ func (g *Game) updateStrikes(dt float64) {
 		}
 		if v := s.actors[key]; v == nil || v.anim != m {
 			delete(s.swing, key)
-			if v != nil && v.walk != nil && v.anim != v.walking() {
+			// only a blow that ran out into the rest pose: a motion played over it (a parry, a thrust) plays on
+			if v != nil && v.walk != nil && v.anim != v.walking() && v.anim == v.rest() {
 				v.play(v.walking())
 			}
 		}

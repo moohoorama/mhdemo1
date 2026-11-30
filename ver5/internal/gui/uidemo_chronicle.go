@@ -94,6 +94,7 @@ func demoChronicle(d *Demo) error {
 		case 2700: // the debug build's setup: level and battle flags for any disc
 			g.recap, g.Debug = nil, true
 			g.chron.free = true
+			g.openChronicle()
 			pick(at(first.After)+1, first.Arms[len(first.Arms)-1].ID)
 		case 2800:
 			g.closeOverlays()

@@ -12,7 +12,7 @@
 | 연출 생성기 | `tools/scene_beats/changban_break.py` |
 | 맵 | `tools/scene_maps/changban_road.py` → `assets/graphics/maps/S_changban_road.json` |
 | 조운 장면 도트 | `tools/doteditor/tools/mounted_kits/zhaoyun_scene.py` → `tools/doteditor/units/zhaoyun.yaml` → `assets/sprites/zhaoyun.spr` |
-| 검 든 조운 | `tools/doteditor/units/zhaoyun_sword.yaml` `sweep_end` |
+| 검 든 조운 | `zhaoyun_scene.py` `make_sword`(`--unit zhaoyun_sword_scene`) → `tools/doteditor/units/zhaoyun_sword.yaml` `sweep` |
 | 엔진 | `internal/gui/scene_sword.go`(검 효과), `player.go`(`walking`), `scene.go`·`scene_strike.go`(`Gait`), `internal/scenes/` |
 
 ## 1. 이야기 정하기
@@ -20,7 +20,7 @@
 - 처음 생각은 전투 안의 일기토로 청강검을 얻는 것이었다. 사용자는 하후은 돌파를 장면 연출로 보여 주기로 했다. 청강검은 항상
   얻은 채로 출진하고(`c26-grant-qinggang`), 전투의 보조 목표는 "장판교 건너편엔 조운만 간다"로 바꿨다(`stage26.json` `bridge`).
 - 순서는 사용자가 정했다. 하후은과 한 번 엇갈린다 → 떨어진다 → 검이 돌며 날아가 70도로 꽂힌다 → 달리며 숙여 뽑는다 →
-  기병 열 기가 돌아서 추격한다 → 오른쪽·왼쪽 하나씩 → 좌우 하나씩 → 셋(찌르기, 양쪽 창 한꺼번에 막기, 연속 찌르기) →
+  기병 열 기가 돌아서 추격한다 → 오른쪽·왼쪽 하나씩 → 좌우 하나씩 → 셋(찌르기, 좌우에서 차례로 찔러 오는 창을 창끝으로 맞받기, 연속 찌르기) →
   마지막 셋 동시(섬광, 검 소리, 셋 다 낙마) → 계속 달린다.
 - 대사는 하후은 한 줄뿐이다: "패잔병이 여기도 있었군. 죽어라!" "조 승상의 검을 메는 하후은이다"는 어색하다는 지적으로 뺐다.
   나머지는 동작으로 보여 준다.
@@ -43,7 +43,7 @@
 | `ride` | 4, 반복 | 목 위로 숙여 달리기(`lean` -.3, 걷기는 -.18). 장면 `Gait`로 걷기 대신 씀 |
 | `look_l` / `look_r` | 8 | 숙인 채 고개만 왼쪽/오른쪽으로 돌렸다가 돌아옴 |
 | `thrust_r` / `thrust_l` | 10 | 고개를 먼저 돌리고 창을 당겼다가 **네 프레임(80·70·60·30ms) 만에** 몸을 옆으로 꺾으며 길게 찌름. 끝까지 뻗은 프레임에서 150ms 멈춘 뒤 되돌림 |
-| `parry` | 8 | 창을 가로로 들어 양쪽 창을 한꺼번에 받음 |
+| `parry` | 8 | 창을 가로로 들어 양쪽 창을 한꺼번에 받음(지금 장면에서는 쓰지 않음) |
 | `pickup` | 12 | 왼쪽으로 깊이 숙여 땅의 검을 쥐고 들어 올림 |
 
 키프레임 하나는 `key(hand, dir, lean, twist, bend, shift, grip, look, gait…)`로 적는다.
@@ -72,7 +72,14 @@ python3 tools/spritebuild/build.py tools/doteditor/units/zhaoyun.yaml
 ```
 
 굽고 나서 옛 줄(전투에서 쓰는 352프레임)이 바뀌지 않았는지 비교하고, `internal/sprite/testdata/units/zhaoyun*.png` 골든을 다시 만든다.
-마지막 베기는 검 시트(`zhaoyun_sword`)의 공격 마지막 프레임에서 궤적을 지운 한 프레임 `sweep_end`(260ms)를 쓴다.
+마지막 베기는 검 시트(`zhaoyun_sword`)의 장면 줄 `sweep`(8프레임 50·50·17·17·120·80·80·100ms, 닿는 프레임 4)이다.
+같은 키트 파일의 `make_sword`(`--unit zhaoyun_sword_scene`)가 굽는다. 말은 달리는 채로 검을 오른 어깨 위로 들었다가 오른쪽에서
+앞을 지나 왼쪽으로 한 바퀴 휘두르고, 검이 쓸고 간 띠(궤적, `sweep_effects`)가 날 뒤에 남는다. 궤적은 휘두르는 동안 자라고
+닿는 프레임에서 가장 크며 뒤 두 프레임에서 꼬리만 남아 흐려진다. 예전의 한 프레임 `sweep_end`는 휘두른 느낌이 없어 쓰지 않는다.
+
+```
+grid3d_mounted.py zhaoyun_sword --unit zhaoyun_sword_scene --base none --anims sweep --denoise
+```
 
 ## 4. 엔진
 
@@ -102,8 +109,9 @@ python3 tools/spritebuild/build.py tools/doteditor/units/zhaoyun.yaml
    먼저 걸면 당기는 모습만 보인다.
 6. **쉴 새 없이**: 기병은 줍기 1.2초 뒤부터 0.35~1초 간격으로 붙는다(줍기 2.0 → 3.2, 4.0, 5.0, 5.35, 6.3, 6.65, 마지막 8.1).
    앞 찌르기가 끝나기 전에 닿는 찌르기는 `Tempo` 1.6(`QUICKS`)이다.
-7. **마지막 셋**: 셋이 함께 찌르고, 창끝이 나가는 순간 섬광이 터진다. 그때 조운의 `Sprite`를 검 시트로 바꾼다(섬광이 가린다).
-   한 프레임 `sweep_end`로 크리티컬 일격을 넣고 셋이 함께 떨어진다. 잡힌 이동이 끝나기 0.1초 전에 `Free` 이동을 이어 걸어,
+7. **마지막 셋**: 베기 0.5초 전(`DRAW`) 검을 뽑는 섬광이 터지고, 그때 조운의 `Sprite`를 검 시트로 바꾼다(섬광이 가린다).
+   섬광(0.5초)이 거의 걷힐 때 `sweep`을 휘두른다. 엔진의 동작 한 프레임은 시트의 ms 그대로라 60fps에서 50ms가 3화면 프레임이다. 셋은 칼날이 닿기 직전 창끝을 내밀고,
+   `sweep` 크리티컬 일격에 셋이 함께 떨어진다. 검 시트에는 고개 돌리기 줄이 없어 바꾼 뒤에는 `look_l`을 걸지 않는다. 잡힌 이동이 끝나기 0.1초 전에 `Free` 이동을 이어 걸어,
    조운은 같은 빠르기로 화면 밖까지 달린다(끝난 뒤 걸면 한 프레임 선다).
 
 생성기가 스스로 하는 검사(`check()`):
@@ -112,7 +120,7 @@ python3 tools/spritebuild/build.py tools/doteditor/units/zhaoyun.yaml
 - 두 기병이 같은 줄에서 0.3초 넘게 겹치지 않는다(빈 말 포함, 화면 안만).
 - 누구도 조운의 몸을 뚫고 지나가지 않는다.
 
-간격을 바꿀 때는 `PLAN`, `PAIR`, `STOP_T`, `QUICKS`, 고개 돌리기 시각만 고치고 다시 돌린다. 검사가 걸리면(예: 빈 말 둘이 겹침)
+간격을 바꿀 때는 `PLAN`, `R_CLASH`·`L_CLASH`, `STOP_T`, `QUICKS`, 고개 돌리기 시각만 고치고 다시 돌린다. 검사가 걸리면(예: 빈 말 둘이 겹침)
 나가는 자리를 바꾼다.
 
 ```
@@ -141,5 +149,9 @@ go test -p 1 ./internal/core -run 'TestStageChangban'
 | 줍기 뒤 말이 선 채 미끄러짐 | 이동 중 `Play`가 끝나면 서기로 돌아감 | 엔진: 이동 중이면 걷기(`Gait`)로 |
 | 마지막에 벤 자세로 서 있음 | 멈췄다가 다시 달리게 짰음 | `sweep_end` 0.26초, 멈추지 않고 질주 |
 | 기병 간격이 넉넉함 | 1.6~2.4초 간격 | 절반으로, 숨 돌릴 틈 없이 |
+| 마지막에 번쩍만 하고 칼을 휘두른 느낌이 없음 | 한 프레임 `sweep_end`를 섬광 속에서 씀 | 검 시트 장면 줄 `sweep`(달리며 한 바퀴 베기, 궤적), 섬광을 0.5초 앞당겨 휘두르기가 보이게 |
+| 칼 휘두르기가 너무 늦음 | 프레임 90·90·70·70ms, 섬광 0.85초 전 | 50·50ms로 들고 섬광 0.5초 전 |
+| 조운만 몸이 재빨라야 함 | 찌르기·휘두르기 프레임이 30~60ms(화면 2~4프레임) | 찌르기 `thrust_r`·`thrust_l` 80·70·60·**17·17**·150·80·**17·17**·80ms, 베기 `sweep` 50·50·**17·17**·…: 몸이 옮겨 가는 프레임은 화면 한 프레임(60fps), 자세를 잡거나 뻗은 채 멈추는 프레임은 그대로. 말 다리는 `paced`로 같은 빠르기 |
+| 두 기병이 찌를 때 막기 효과만 나고 조운은 가만히 있음 → 창으로 같이 찔러 막아내듯 | 앞 찌르기가 끝났는지 보는 엔진 처리가 그 사이 건 `parry`를 달리기로 덮어씀 | 엔진: 찌르기가 서기 자세로 끝났을 때만 달리기로. 두 기병이 0.3초 차(`R_CLASH` 6.6, `L_CLASH` 6.9)로 찌르고 조운이 그쪽으로 `thrust_r`·`thrust_l`을 `Play`해 창끝으로 맞받음(막기 방패 효과는 그대로), 이어 7.2·7.5초에 하나씩 찔러 떨어뜨림. 창대 내지르기 막기는 "막는 모션인지 애매, 방어막 느낌이 사라짐"으로 거절 |
 
 흰 섬광, 아두가 안 보이는 것, 황무지 땅은 사용자가 흠이 아니라고 했다.

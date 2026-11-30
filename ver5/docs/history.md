@@ -1,3 +1,17 @@
+## 2026-12-01 지난 이야기에 깬 지점만
+
+- 사용자: 다시 하기(지난 이야기)에서 아직 안 깬 스테이지, 즉 저장 안 된 지점은 아예 안 나오게.
+- `internal/gui/chronicle.go` `layoutChronicle`: 기록이 있는(읽을 수 있는) 지점만 그래프에 깔고, 갈림길은 기록이 있는 갈래만 레인으로(없으면 갈림길째 생략). 막 사이 요약은 뒤 지점 기록이 있으면 남김. 디버그 `설정하고 시작`을 켜면 전부 다시 깖. `internal/gui/uidemo_chronicle.go`: 디버그 켤 때 다시 깔기. `docs/system-chronicle.md`.
+- 확인: `_uidemo-vm -ui chronicle` 캡처(`result/20261201/chronicle-hide-unplayed/`).
+
+## 2026-11-30 당양 돌파 마지막 베기에 검 궤적
+
+- 사용자 지적: 마지막에 칼을 꺼내 휘두를 때 번쩍은 하는데 휘둘렀다는 느낌이 없음 — 소드 트레일 모션 추가 요청.
+- `tools/doteditor/tools/mounted_kits/zhaoyun_scene.py` `make_sword`(`zhaoyun_sword_scene`), `tools/doteditor/units/zhaoyun_sword.yaml`, `assets/sprites/zhaoyun_sword.spr`, `internal/sprite/testdata/units/zhaoyun_sword.png`: 검 시트 장면 줄 `sweep`(8프레임, 3D 변환 8방향) — 달리는 채로 검을 오른 어깨 위로 들었다가 앞을 지나 왼쪽으로 휘두르고, 쓸고 간 띠가 날 뒤에 남아 닿는 프레임에서 가장 크고 뒤 두 프레임에 흐려짐. 옛 줄은 그대로.
+- `tools/scene_beats/changban_break.py` → `assets/scenes/ch26.json`: 마지막 베기를 `sweep_end`에서 `sweep`으로, 검을 뽑는 섬광을 0.5초 앞당겨(`DRAW`) 휘두르기와 궤적이 섬광에 묻히지 않게. 사용자: 칼 휘두르기가 너무 늦음(스프라이트 한 프레임 ≒ 화면 3프레임 느낌으로) → 섬광 0.5초 전.
+- 사용자 지적: 두 기병이 함께 찌를 때 막기 효과만 있고 조운이 가만히 있음 — 창으로 같이 찔러 막아내듯. `internal/gui/scene_strike.go`: 앞 찌르기가 끝났는지 볼 때 그 사이 건 `Play`를 달리기로 덮어쓰던 것을, 찌르기가 서기 자세로 끝났을 때만 달리기로. `changban_break.py`: 두 기병이 0.3초 차(6.6 오른쪽, 6.9 왼쪽)로 찌르고 조운이 그쪽으로 찔러 창끝으로 맞받음(막기 방패 효과 유지), 7.2·7.5초에 하나씩 떨어뜨림. 처음 시도한 창대 내지르기 `parry`와 방패 효과 끄기(`React: none`)는 사용자가 "막는 모션이라기엔 애매, 방어막 느낌 사라짐"으로 거절해 되돌림.
+- 사용자: 조운만 찌르기·칼 휘두르기를 화면 1프레임으로, 말은 그대로 — 몸이 재빠르게. `zhaoyun_scene.py` `THRUST_MS` 80·70·60·17·17·150·80·17·17·80, `SWEEP_MS` 50·50·17·17·120·80·80·100(몸이 옮겨 가는 프레임만 17ms, 다리는 `paced`로 같은 빠르기). `zhaoyun.yaml` `thrust_r`·`thrust_l`, `zhaoyun_sword.yaml` `sweep` 다시 굽기, 다른 줄은 그대로. 기병 셋은 칼날이 닿기 직전 창끝을 냄. 검 시트에 없는 7.6초 `look_l` 뺌. 영향 문서: presentation-scene-ride-fight.md, presentation-scene-action.md.
+
 ## 2026-11-30 조운은 청홍검을 찬 채 장판파에 출전
 
 - `assets/scenario/hero/story26.json` `c26-grant-qinggang`: `Character: zhaoyun` — 사용자: 관우 적토마처럼 장착된 채 출전 목록에 뜨게, 다재다능 전이라 벗으면 다시 못 차도 됨.

@@ -31,8 +31,7 @@ EN = '하후은'
 GALLOP = 1.6                       # 조운's speed
 ZY_CPS = GALLOP / STEP             # cells a second
 ZY_U, ZY_V0 = 6, 10                # where he waits during 하후은's line
-IMPACT = {'thrust_r': .27, 'thrust_l': .27, 'parry': .24, 'pickup': .43, 'attack': .46, 'sweep_end': 0.}
-THRUST = .71                       # thrust_r / thrust_l from start to end (the head turns first, the stab is 4 frames)
+IMPACT = {'thrust_r': .244, 'thrust_l': .244, 'parry': .24, 'pickup': .43, 'attack': .46, 'sweep': .134}
 LOOK = 1.0                         # look_l / look_r
 QUICK = 1.6                        # tempo of the two thrusts after the parry
 FOE_TEMPO = 2.4                    # the riders' own blows: quick and short, so the stab shows
@@ -155,20 +154,20 @@ APPROACH = {6: 4, 4: 3, 8: 2, 2: 1, 0: 4, 7: 8, 5: 9, 9: 10, 3: 11, 1: 6}
 CUT = .6  # seconds a rider takes to come in from its outer lane beside him
 # the riders nearest him after they pull up come first, so nobody overtakes another in its lane
 # they come hard on each other's heels, half a second or so apart, so he never has a breath between them
-PAIR = 6.65  # the two whose spears he parries together
+R_CLASH, L_CLASH = 6.6, 6.9  # the two who stab at him a breath apart: he meets each spear with a thrust of his own
 PLAN = [  # rider, side lane, arrives, falls
     (6, RIGHT, 3.2, 3.2),
     (7, LEFT, 4.0, 4.0),
     (4, RIGHT, 5.0, 5.0),
     (5, LEFT, 5.35, 5.35),
     (8, RIGHT, 6.3, 6.3),
-    (9, LEFT, PAIR, PAIR + .32),
-    (2, RIGHT, PAIR, PAIR + .67),
+    (9, LEFT, L_CLASH, 7.2),
+    (2, RIGHT, R_CLASH, 7.5),
     (0, RIGHT, STOP_T - .1, STOP_T + .02),
     (3, LEFT, STOP_T - .1, STOP_T + .02),
     (1, BEHIND, STOP_T - .1, STOP_T + .02),
 ]
-QUICKS = {(5, 5.35), (9, PAIR + .32), (2, PAIR + .67)}  # no time for a full thrust after the one before
+QUICKS = {(5, 5.35), (9, 7.2), (2, 7.5)}  # no time for a full thrust after the one before
 for n, (i, lane, arrive, fall) in enumerate(PLAN):
     key = f'기병#{i}'
     turn = CLASH + .6 + .05 * n
@@ -178,7 +177,7 @@ for n, (i, lane, arrive, fall) in enumerate(PLAN):
     gap = -1.2 if lane == BEHIND else 0
     # up its lane, then in beside him
     outer = APPROACH[i]
-    side = (outer, zy_v(arrive - CUT) - (3.2 if (i, arrive) == (2, PAIR) else 1.6))
+    side = (outer, zy_v(arrive - CUT) - (3.2 if i == 2 else 1.6))
     here = tracks[key].pos(start)
     into = (outer, here[1] + 1.5)  # into its lane at once, while the riders are still strung out along the road
     start = move(key, start, into, 1.6)
@@ -201,23 +200,24 @@ for n, (i, lane, arrive, fall) in enumerate(PLAN):
 
 # between blows he looks to either side, still bent over the neck, at who is coming up there; a look still turning
 # when a thrust begins is cut by it (the thrust's first frame has the head already round)
-for row, t in (('look_l', 2.45), ('look_r', 5.65), ('look_l', 7.6)):
+for row, t in (('look_l', 2.45), ('look_r', 5.65)):  # none after 7.25: the sword sheet has no look rows
     step(Actor=ZY, Play=row, After=t)
 
-# three at once: the one on the right is speared, the two that strike together are parried on the shaft
-for i in (9, 2):
-    step(Actor=f'기병#{i}', Strike=ZY, React='none', Tempo=FOE_TEMPO, After=r2(PAIR - FOE_STAB))
-step(Actor=ZY, Play='parry', After=r2(PAIR - IMPACT['parry']))
-for i in (9, 2):  # the spears knocked aside once their stab has shown
-    step(Actor=f'기병#{i}', Play='hit', After=r2(PAIR + FOE_HOLD))
+# two stab at him a breath apart, right then left: he drives his own spear at each, point to point, and turns it
+# aside (their blows land on him as blocks); then he spears the left one and the right one
+for i, clash, row, tempo in ((2, R_CLASH, 'thrust_r', 1.), (9, L_CLASH, 'thrust_l', QUICK)):
+    step(Actor=f'기병#{i}', Strike=ZY, React='none', Tempo=FOE_TEMPO, After=r2(clash - FOE_STAB))
+    step(Actor=ZY, Play=row, After=r2(clash - IMPACT[row] / tempo), **({'Tempo': tempo} if tempo != 1 else {}))
+    step(Actor=f'기병#{i}', Play='hit', After=r2(clash + FOE_HOLD))  # the spear knocked aside once its stab has shown
 
-# the last three wind up together; a flash, the sword's sound, and they are down before their spears land
-for i in (0, 3, 1):  # they stab together; the flash comes as their points go out
-    step(Actor=f'기병#{i}', Play='attack', Tempo=FOE_TEMPO, After=r2(STOP_T - .02 - FOE_STAB - .05))
-step(Effect='flash', After=STOP_T - .02)
-step(Actor=ZY, Sprite='zhaoyun_sword', After=STOP_T - .02)
-step(Actor=ZY, Strike='기병#0', Motion='sweep_end', React='hit', Crit=True, After=STOP_T)
-blows.append((ZY, '기병#0', STOP_T))
+# the last three wind up together; a flash as he draws the sword (it hides the spear going), then one sweep round
+# the front from his right to his left, its band trailing the blade, and they are down before their spears land
+DRAW = .5  # the flash as he draws (0.5 s): it has all but cleared when the swing and its trail come
+for i in (0, 3, 1):  # they stab together; their points are out just before the blade reaches them
+    step(Actor=f'기병#{i}', Play='attack', Tempo=FOE_TEMPO, After=r2(STOP_T - FOE_STAB - .06))
+step(Effect='flash', After=STOP_T - DRAW)
+step(Actor=ZY, Sprite='zhaoyun_sword', After=STOP_T - DRAW)
+strike(ZY, '기병#0', 'sweep', STOP_T, React='hit', Crit=True)
 move(ZY, RIDE_ON - .1, (ZY_U, END_V), GALLOP, Free=True)  # on at the same gallop, before the held ride runs out
 step(Follow='-', After=r2(STOP_T + 1.3))
 step(Wait=r2(STOP_T + 2.8))
