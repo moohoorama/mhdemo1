@@ -807,7 +807,8 @@ func talkable(p *content.ExplorePerson) bool {
 
 // exploreGuide is how the guides mark the exits of the hero's area (by index) and its people (by key): the main
 // story's way green and a side story's yellow, the main one winning where both lead; a shop's keeper and the door
-// into their shop by what the shop holds for the party (shopPlate). Each guide the player turned off marks nothing.
+// into their shop by what the shop holds for the party (shopPlate). Each guide the player turned off marks nothing,
+// but a shop always reads as a shop.
 func (g *Game) exploreGuide() (map[int]plate, map[string]plate) {
 	exits, people := map[int]plate{}, map[string]plate{}
 	set := g.S.Settings
@@ -829,21 +830,7 @@ func (g *Game) exploreGuide() (map[int]plate, map[string]plate) {
 	x := g.S.Engine.ExploreFile()
 	a := x.Areas[g.explore.area]
 	o := g.S.View()
-	shopPlate := func(shop string) plate {
-		fresh := !set.NoNewGuide && len(g.S.Data.NewStock(g.S.Engine.ExploreName(), shop)) > 0
-		seal := !set.NoSealGuide && g.shopMark(o, shop).seal
-		switch {
-		case fresh && seal:
-			return plateNewSeal
-		case fresh:
-			return plateHot
-		case seal:
-			return plateSeal
-		case !set.NoGearGuide && g.shopMark(o, shop).gear:
-			return plateSide
-		}
-		return plateDim
-	}
+	shopPlate := func(shop string) plate { return g.shopPlate(o, shop) }
 	// shopIn is the plate of the shop in an area: the hottest of its shopkeepers', plateDim when it has none.
 	shopIn := func(area string) plate {
 		found := plateDim
@@ -879,9 +866,26 @@ type shopMarks struct {
 	byShop   map[string]shopMark
 }
 
-// shopMark is what a shop holds for the party: gear someone would gain by, a seal someone could take that the party
-// has none of.
-type shopMark struct{ gear, seal bool }
+// shopPlate is the plate of a shop's keeper and door: new stock red, a seal someone needs sky, both purple, and
+// yellow for any other shop — never grey, so a tavern of beans and liquor stands out from the passers-by as much as a
+// smith with gear to sell.
+func (g *Game) shopPlate(o core.Observation, shop string) plate {
+	set := g.S.Settings
+	fresh := !set.NoNewGuide && len(g.S.Data.NewStock(g.S.Engine.ExploreName(), shop)) > 0
+	seal := !set.NoSealGuide && g.shopMark(o, shop).seal
+	switch {
+	case fresh && seal:
+		return plateNewSeal
+	case fresh:
+		return plateHot
+	case seal:
+		return plateSeal
+	}
+	return plateSide
+}
+
+// shopMark is what a shop holds for the party: a seal someone could take that the party has none of.
+type shopMark struct{ seal bool }
 
 func (g *Game) shopMark(o core.Observation, shop string) shopMark {
 	c := &g.shopMarks
@@ -893,9 +897,6 @@ func (g *Game) shopMark(o core.Observation, shop string) shopMark {
 	}
 	var m shopMark
 	for _, id := range g.S.Data.Shops[shop].Items {
-		if _, ok := g.S.Data.Equipment[id]; ok && !m.gear {
-			m.gear = len(g.S.Engine.EquipmentUpgradesFor(id)) > 0
-		}
 		if g.S.Data.Items[id].Effect == content.ItemPromote && o.Inventory[id] == 0 && !m.seal {
 			m.seal = slices.ContainsFunc(g.roster(o), func(ch core.Character) bool { // all it lacks is the seal
 				_, err := g.S.Engine.PromotionsAway(id, ch.ID)

@@ -36,7 +36,7 @@
   },
   "c19-yan": {
    "Map": "S_ye_hall",
-   "Nodes": ["c19-yan", "c19-y04", "c19-y05", "c19-y06", "c19-y07", "c19-y08", "c19-y-c1", "c19-y10", "c19-y11", "c19-y12", "c19-dead1", "c19-dead-a"],
+   "Nodes": ["c19-yan", "c19-y04", "c19-y05", "c19-y06", "c19-y07", "c19-y08", "c19-y-c1", "c19-y10", "c19-y11", "c19-y11b", "c19-y11c", "c19-y12", "c19-dead1", "c19-dead-a"],
    "Ambient": [{"CamAt": [6, 4]}],
    "Cast": {
     "원소": {"At": [6, 1], "Face": "SW", "Hold": true, "Pose": "sit"},
@@ -76,6 +76,11 @@
       [{"Actor": "곽도", "Move": [5, 4], "Face": "SE"}]
      ]
     ],
+    "c19-y11c": [
+     [
+      [{"Actor": "곽도", "Face": "NE"}]
+     ]
+    ],
     "c19-y12": [
      [
       [{"Actor": "원소", "Face": "SW"}]
@@ -106,6 +111,7 @@
    "Ambient": [{"CamAt": [1, -2]}],
    "Cast": {
     "문추": {"At": [3, 6], "Face": "SW", "Sprite": "royal_guard", "Off": true, "Hold": true},
+    "낙마#문추": {"At": [0, 0], "Face": "NE", "Faction": "yuan", "Sprite": "fallen_royal_guard", "Off": true},
     "유비": {"At": [7, 6], "Face": "SW", "Sprite": "liubei_mounted", "Off": true},
     "손건": {"At": [9, 6], "Face": "SW", "Off": true},
     "장료": {"At": [6, 42], "Face": "NE", "Faction": "wei", "Sprite": "zhangliao"},
@@ -276,7 +282,7 @@
     ],
     "c19-yj13": [
      [
-      [{"Zoom": 2}, {"Follow": "문추"}, {"Actor": "문추", "Move": [6, 21], "Speed": 2}, {"Actor": "관우", "Move": [6, 18], "Speed": 4.5, "After": 0.46}, {"Actor": "관우", "Strike": "문추", "Motion": "cleave", "React": "hit", "Crit": true, "After": 0.76}, {"Actor": "문추", "After": 1.42, "Pose": "exhausted"}, {"Actor": "문추", "After": 1.62, "Dead": true}],
+      [{"Zoom": 2}, {"Follow": "문추"}, {"Actor": "문추", "Move": [6, 21], "Speed": 2}, {"Actor": "관우", "Move": [6, 18], "Speed": 4.5, "After": 0.46}, {"Actor": "관우", "Strike": "문추", "Motion": "cleave", "React": "hit", "Crit": true, "After": 0.76}, {"Actor": "문추", "After": 1.02, "Sprite": "royal_guard_horse", "Drop": "낙마#문추"}, {"After": 1.1, "Follow": "-"}],
       [{"Follow": "-"}, {"Actor": "관우", "After": 0.5, "Face": "SW"}, {"Wait": 2}],
       [{"CamAt": [2, 3]}, {"Wait": 2}],
       [{"Actor": "유비", "Emote": "!"}, {"Actor": "후군#1", "Emote": "!"}, {"Actor": "후군#2", "After": 0.15, "Emote": "!"}, {"Actor": "후군#4", "After": 0.3, "Emote": "!"}, {"Actor": "후군#8", "After": 0.44999999999999996, "Emote": "!"}, {"Actor": "후군#11", "After": 0.6, "Emote": "!"}],

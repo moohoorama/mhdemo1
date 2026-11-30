@@ -291,8 +291,8 @@ func (d *Data) validateExplores(nodes map[string]Node) error {
 						return err
 					}
 				}
-				if _, ok := d.Shops[p.Shop]; p.Shop != "" && !ok {
-					return fmt.Errorf("%s: shop %s", where, p.Shop)
+				if shop, ok := d.Shops[p.Shop]; p.Shop != "" && (!ok || len(shop.Items) == 0) {
+					return fmt.Errorf("%s: shop %s is unknown or sells nothing", where, p.Shop)
 				}
 			}
 		}

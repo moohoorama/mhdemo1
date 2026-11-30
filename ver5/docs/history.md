@@ -1,3 +1,12 @@
+## 2026-12-01 19~21장 다듬기·상점 이름표는 회색 금지
+
+- 사용자: 19장 연주 부근 간옹 혼잣말이 뜬금없음, 원소가 시켜서 문추를 따라가는 게 부자연스러움 — 유비가 제 눈으로 보겠다고 청하게. 연진 문추는 잿빛 대신 당양 조운처럼 번쩍 뒤 바닥에 쓰러지게. 망탕산 기와집은 초가집으로. 채양은 관우 가까운 후방(16,16)에. 사자 장면 끝에 유비가 번궁에게 다가가는 동작 삭제. 유벽 대사(황건에 잠시 몸담았다 뛰쳐나옴, 원소 명으로 조조를 쳤으나 형세가 급함, 천자의 뜻으로 조조에 맞선 황숙을 모심), 공도 무례 양해. 주점 상인 이름표가 색이 없음 — 시험과 로직으로 막기.
+- `assets/scenario/hero/explore19.json`: 간옹 `Chatter` 삭제. `story19.json`·`assets/scenes/ch19.json`: c19-y11b·y11c(유비 청, 곽도 의심), c19-y12·m06 대사. `c19-yj13` 문추 `Dead` → `Drop`(`royal_guard_horse`, `낙마#문추` `fallen_royal_guard`).
+- `assets/graphics/maps/S_mangdang.json`: `huainan_mansion_2` 넷 → `huainan_cottage_2`·`huainan_cottage_3`, 기와 담(`twall`)·기와 대문 → 흙담·흙 대문, 둘은 울타리.
+- `assets/scenario/hero/stage20.json`: 채양 (10,13) → (16,16), 그룹 `chief`(3라운드 `cai-pushes`에 끌려 나오지 않음). `story20.json` 마을 사람 "앞장선" → "군사를 이끄는". `assets/scenes/ch20.json`: c20-envoy-03 유비 이동 삭제.
+- `story21.json`·`assets/scenes/ch21.json`: c21-r02·r02b·r04~r07, `chronicle.json` c21 요약.
+- `internal/gui/explore.go`: `shopPlate` — 상점은 새 상품 빨강·인수 하늘·둘 다 보라, 그 밖은 노랑(11-29 개편 뒤 장비 추천이 없는 상점이 회색이 되던 것). `shopMark.gear` 삭제. `internal/content/explore.go`: 아무것도 팔지 않는 상점은 읽을 때 오류. `internal/gui/explore_shop_plate_test.go`.
+
 ## 2026-12-01 지난 이야기에 깬 지점만
 
 - 사용자: 다시 하기(지난 이야기)에서 아직 안 깬 스테이지, 즉 저장 안 된 지점은 아예 안 나오게.

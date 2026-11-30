@@ -137,9 +137,9 @@
   },
   {
    "Character": "caiyang",
-   "X": 10,
-   "Y": 13,
-   "Group": "cai",
+   "X": 16,
+   "Y": 16,
+   "Group": "chief",
    "Policy": "hold",
    "Facing": "NW",
    "Rank": "commander",
