@@ -1105,7 +1105,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		}
 		switch effect {
 		case "heal":
-			n := e.healAmount(u, float64(e.stats(u).Mind)*s.Coeff)
+			n := e.healAmount(u, s.Coeff)
 			actual := min(e.stats(q).MaxHP-q.HP, n)
 			q.HP += actual
 			useful = actual > 0
@@ -1239,9 +1239,14 @@ func stripBuffs(q *Unit) bool {
 	return any
 }
 
-// healAmount is a heal spell's base points grown by the caster's medicine.
-func (e *Engine) healAmount(u *Unit, base float64) int {
-	return int(base * (1 + e.fx(u, content.FxHealBonus)))
+// healAmount is what a heal spell of coefficient coeff restores: a share that grows with the caster's level plus
+// half its mind (Rules.HealLevelScale, HealMindShare), so a low-mind healer still heals and a high-mind one does not
+// outgrow the rest; the caster's medicine adds to it.
+func (e *Engine) healAmount(u *Unit, coeff float64) int {
+	R := e.data.Rules
+	level := float64(e.char(u.Character).Level + R.StatLevelBase)
+	base := level*R.HealLevelScale + float64(e.stats(u).Mind)*R.HealMindShare
+	return int(base * coeff * (1 + e.fx(u, content.FxHealBonus)))
 }
 func (e *Engine) useItem(u *Unit, c Command) error {
 	it, ok := e.data.Items[c.Item]

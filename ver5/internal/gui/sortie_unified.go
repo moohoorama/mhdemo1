@@ -42,9 +42,9 @@ func (g *Game) sortieGrid(dst *ebiten.Image, o core.Observation, r image.Rectang
 	if slot := g.campaignPolicySlot(); slot != nil {
 		g.cornerButton(dst, image.Rect(r.Max.X-184, r.Min.Y, r.Max.X-94, r.Min.Y+30), slot)
 	}
-	ids := g.placeable(o)
+	ids := g.sortieSlots(o)
 	top := r.Min.Y + 34
-	slots := min(g.S.Data.Stages[o.Stage].Max, 18)
+	slots := len(ids)
 	area := image.Rect(r.Min.X, top, r.Max.X, r.Max.Y)
 	avail := area.Dx() - tableBarW - 4
 	cols := sortieColumns(avail)
@@ -56,6 +56,21 @@ func (g *Game) sortieGrid(dst *ebiten.Image, o core.Observation, r image.Rectang
 			}
 		}
 	}, nil)
+}
+
+// sortieSlots are the grid's cards: the officers who start on a cell, empty slots up to the stage's limit, then the
+// ambush, who come in during the battle but are picked, geared and given deputies here like the rest ("" is an empty slot).
+func (g *Game) sortieSlots(o core.Observation) []string {
+	ids := g.placeable(o)
+	for len(ids) < min(g.S.Data.Stages[o.Stage].Max, 18) {
+		ids = append(ids, "")
+	}
+	for _, id := range o.Deployment {
+		if g.sortieReserve(o, id) {
+			ids = append(ids, id)
+		}
+	}
+	return ids
 }
 
 // sortieColumns is how many cards a row holds in avail px: sortieCols at most (3 on both the desktop and the phone), and
@@ -106,9 +121,15 @@ func (g *Game) sortieCell(dst *ebiten.Image, o core.Observation, ids []string, i
 	lit := id == g.selected || idle && hovered(lead) && !onMedal
 	g.sortieLeadArt(dst, of, lead, g.sortieLight(id, lit))
 	if g.sortieLocked(id) {
-		x, y := float64(lead.Min.X+2), float64(lead.Max.Y-16)
-		write(dst, "필수", g.boldFace(13), x+1, y+1, color.Black)
-		write(dst, "필수", g.boldFace(13), x, y, gold)
+		tags := []string{"필수"}
+		if g.sortieReserve(o, id) { // an ambush is a stratagem: the player sees only that the officer comes by an event
+			tags = []string{"이벤트", "출전"}
+		}
+		for i, tag := range tags {
+			x, y := float64(lead.Min.X+2), float64(lead.Max.Y-16-15*(len(tags)-1-i))
+			write(dst, tag, g.boldFace(13), x+1, y+1, color.Black)
+			write(dst, tag, g.boldFace(13), x, y, gold)
+		}
 	}
 	g.sortieLeadName(dst, lead, id, lit)
 	g.addButton(lead, "", func() { g.selected, g.party.trait, g.party.tip = id, "", "" })
@@ -393,9 +414,9 @@ func (g *Game) sortieTable(dst *ebiten.Image, o core.Observation, ids []string, 
 	}}}
 	switch p.sortieView {
 	case 0:
-		state := column[row]{key: "state", label: "상태", w: 55, text: true, get: func(r *row) (string, float64) {
+		state := column[row]{key: "state", label: "상태", w: 80, text: true, get: func(r *row) (string, float64) {
 			if g.sortieReserve(o, r.c.ID) {
-				return "복병", 0
+				return "이벤트 출전", 0
 			}
 			if r.deputy {
 				return "부관", 0

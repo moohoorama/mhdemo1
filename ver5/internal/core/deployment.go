@@ -28,7 +28,7 @@ func (e *Engine) deploymentCell(id string, p content.Point) bool {
 // deploymentGround reports whether the officer of the sortie could stand on the ally cell, were it empty.
 func (e *Engine) deploymentGround(id string, p content.Point) bool {
 	c := e.char(id)
-	st := e.data.Stages[e.state.Stage]
+	st := e.stage()
 	if c == nil || c.Dead || e.reserved(id) || !contains(e.state.Deployment, id) || p.X < 0 || p.Y < 0 || p.X >= st.Width || p.Y >= st.Height || !containsPoint(st.Allies, p) {
 		return false
 	}

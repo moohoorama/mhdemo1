@@ -200,7 +200,7 @@ func (e *Engine) Observe() Observation {
 	s := e.current()
 	o := Observation{State: s, Dialogue: e.data.Node(s.Node)}
 	if s.Phase == "deployment" || s.Phase == "battle" || s.Phase == "result" {
-		m := e.data.Stages[s.Stage]
+		m := e.stage()
 		m.Tiles = slices.Clone(m.Tiles)
 		for _, t := range s.TileStates {
 			at := t.X*content.CellWidth + content.CellWidth - 1
@@ -490,8 +490,8 @@ func (e *Engine) enter() {
 		switch n.Kind {
 		case "battle":
 			e.state.Stage = e.data.StageIndex(n.Stage)
-			e.releaseRequired(e.data.Stages[e.state.Stage])
-			e.fitSortie(e.data.Stages[e.state.Stage])
+			e.releaseRequired(e.stage())
+			e.fitSortie(e.stage())
 			return
 		case "scene":
 			e.state.Place = n.Place
@@ -883,7 +883,7 @@ func (e *Engine) prepare(c Command) error {
 		return e.assignDeputy(c)
 	}
 	if c.Kind == "deploy" {
-		s := e.data.Stages[e.state.Stage]
+		s := e.stage()
 		if n := e.sortieSize(c.Deployment); n < 1 || n > s.Max || !e.requiredIn(s, c.Deployment) {
 			return fail("InvalidDeployment")
 		}
@@ -931,7 +931,7 @@ func (e *Engine) prepare(c Command) error {
 	if c.Kind != "start" {
 		return fail("UnknownCommand")
 	}
-	if st := e.data.Stages[e.state.Stage]; e.sortieSize(e.state.Deployment) < 1 || e.sortieSize(e.state.Deployment) > st.Max || !e.requiredIn(st, e.state.Deployment) || slices.ContainsFunc(e.state.Deployment, func(id string) bool {
+	if st := e.stage(); e.sortieSize(e.state.Deployment) < 1 || e.sortieSize(e.state.Deployment) > st.Max || !e.requiredIn(st, e.state.Deployment) || slices.ContainsFunc(e.state.Deployment, func(id string) bool {
 		return contains(st.Excluded, id)
 	}) {
 		return fail("InvalidDeployment")
@@ -1306,6 +1306,19 @@ func SpawnPreview(d *content.Data, stage string, sp content.Spawn) UnitView {
 	c := e.char(u.Character)
 	c.Level = d.SpawnLevel(d.StageOrder(stage), sp)
 	return UnitView{Unit: *u, Name: e.name(c), Class: c.Class, Def: c.Def, Shoot: e.shootClass(u), Weapon: e.weaponType(u), Mount: e.mount(u), Level: c.Level, Stats: e.stats(u), Traits: e.traits(c), Skills: e.skills(c)}
+}
+
+// stage is the current battle's stage with the stand-ins of the required officers who are not in the party.
+func (e *Engine) stage() content.Stage {
+	return e.data.Stages[e.state.Stage].WithStandIns(func(id string) bool {
+		o := e.char(id)
+		return o != nil && !o.Dead
+	})
+}
+
+// Required reports whether the current battle requires the officer, stand-ins counted.
+func (e *Engine) Required(id string) bool {
+	return e.state.Stage >= 0 && e.state.Stage < len(e.data.Stages) && contains(e.stage().Required, id)
 }
 
 // requiredIn reports whether the sortie holds every officer the stage requires who is able to go.

@@ -1,0 +1,187 @@
+<title>책략 공식 수정안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+/* layout: one reading column of questions; each question = a short answer line + small-multiple charts + optional number table */
+:root{
+ --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1c1a; --ink2:#55534e; --muted:#8a877f; --grid:#e8e5de; --line:#d9d5cc; --accent:#8a3b22; --pick:#f4ead9;
+ --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#6250d6;
+ --disp:"Noto Serif KR",serif; --body:"Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171716;--surface:#1f1f1d;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8d85;--grid:#2f2e2b;--line:#3a3935;--accent:#e0906e;--pick:#3a2f22;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#9085e9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--surface:#1f1f1d;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8d85;--grid:#2f2e2b;--line:#3a3935;--accent:#e0906e;--pick:#3a2f22;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#9085e9;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0}
+h1{font-size:1.8rem} h2{font-size:1.4rem;padding-bottom:8px;border-bottom:2px solid var(--ink)} h3{font-size:1.05rem}
+p{margin:0;max-width:72ch} .ink2{color:var(--ink2)} b.k{color:var(--accent)}
+section{display:grid;gap:22px} .q{display:grid;gap:10px}
+.answer{background:var(--surface);border-left:3px solid var(--accent);padding:10px 14px;max-width:80ch}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+label.f{display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;font-size:.9rem}
+label.f:has(input:checked){border-color:var(--accent);background:var(--pick)}
+label.f input{accent-color:var(--accent)} label.f small{color:var(--ink2)}
+.sw{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 10px 4px;min-width:0;position:relative}
+.panel h4{margin:0 0 2px;font-size:.88rem;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--ink2)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--muted);font-size:11px;font-family:var(--body)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.78rem;padding:6px 8px;border-radius:4px;white-space:nowrap;z-index:2}
+details{font-size:.85rem} summary{cursor:pointer;color:var(--ink2)}
+.tw{overflow-x:auto} table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap} th:first-child,td:first-child{text-align:left}
+thead th{color:var(--ink2);font-weight:600}
+.summary{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--surface);border:1px solid var(--accent);border-radius:6px;padding:10px 14px}
+button{font:inherit;padding:5px 12px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<div class="wrap">
+<header style="display:grid;gap:10px">
+ <h1>책략 공식 수정안</h1>
+ <p class="ink2">모든 그래프의 세로축은 <b>대상 최대 병력의 몇 %</b>인지다. 병력과 정신력이 레벨에 따라 함께 자라므로, 절대 수치 대신 이 비율로 보면 레벨·병종 차이가 바로 비교된다. 수치는 지금 엔진 식을 그대로 옮겨 계산했다(매력 60, 레벨 20·40에 승급, 장비는 그 시기 갑옷). 회복은 소보급(계수 1.5, 대보급은 2배), 공격은 초열(계수 1, 평지).</p>
+</header>
+
+<section>
+ <h2>먼저: 정신력은 지금 어떻게 정해지나</h2>
+ <div class="q">
+  <p><b>정신력 = (레벨+10) × (400 / (140 − 지력) + 병종 정신 보너스)</b>. 병종 정신 보너스는 기병 4, 보병·궁병 5, 서생 13·책사 15·군사 17(죽선 +1 포함)이다. 지력 항은 지력 30이면 3.6, 90이어도 8.0밖에 안 되는데 병종 보너스는 무관과 문관이 10 넘게 차이 난다. 그래서 <b class="k">지력 90 기병의 정신력이 지력 30 서생보다 낮다.</b></p>
+  <p><b>지력 보정(책략 저항률)</b>: 지금 엔진은 공격 책략 피해에 <b>× (1 − (대상 지력 − 40) / 150)</b>을 곱한다(0~100% 사이로 자름). 지력 60이면 −13%, 80이면 −27%, 90이면 −33%, 100이면 −40%. 아래 공격 수정안은 모두 이 보정을 그대로 둔다. 문제는 이 보정을 거쳐도 대상 정신력 차이가 더 크게 작용한다는 점이다.</p>
+  <div class="panel"><h4>레벨 30의 정신력, 지력별</h4><div class="legend" id="lg-mind"></div><div id="c-mind"></div></div>
+ </div>
+</section>
+
+<div class="summary"><span>고른 안:</span><span id="pickText"></span><button id="copyBtn" type="button">복사</button><span class="ink2" id="copyNote"></span></div>
+
+<section>
+ <h2>회복 책략</h2>
+ <div class="formulas" id="healPick"></div>
+ <div class="q"><h3>레벨이 오르면 회복 비율이 어떻게 변하나</h3>
+  <p class="answer" id="ans-hl"></p>
+  <div class="legend" id="lg-heal"></div>
+  <div class="multi" id="c-heal-level"></div></div>
+ <div class="q"><h3>시전자 병종·지력에 따라 얼마나 벌어지나 (레벨 30)</h3>
+  <p class="answer" id="ans-hc"></p>
+  <div class="multi" id="c-heal-int"></div>
+  <details><summary>숫자 표</summary><div class="tw" id="t-heal"></div></details></div>
+</section>
+
+<section>
+ <h2>공격 책략</h2>
+ <div class="formulas" id="dmgPick"></div>
+ <div class="q"><h3>대상의 지력이 높으면 덜 맞는가 — 무관과 문관이 같은 대접을 받는가 (지력 60 서생이 쏨, 레벨 30)</h3>
+  <p class="answer" id="ans-dt"></p>
+  <div class="legend" id="lg-target"></div>
+  <div class="multi" id="c-dmg-target"></div>
+  <details><summary>숫자 표</summary><div class="tw" id="t-dmg"></div></details></div>
+ <div class="q"><h3>쏘는 쪽의 병종·지력에 따라 (대상: 지력 50 보병, 레벨 30)</h3>
+  <p class="answer" id="ans-dc"></p>
+  <div class="multi" id="c-dmg-caster"></div></div>
+ <div class="q"><h3>레벨이 오르면 (지력 60 서생 → 지력 50 보병 / 지력 90 기병)</h3>
+  <p class="answer" id="ans-dl"></p>
+  <div class="multi" id="c-dmg-level"></div></div>
+</section>
+</div>
+<script>
+// ver5 엔진 식: 전투 수치 = ⌊계수×(레벨+10)×(400/(140−능력치)+병종 보너스+장비 보너스)⌋ (rules.go baseStats)
+const tier = L => L < 20 ? 0 : L < 40 ? 1 : 2;
+const KIND = {
+  infantry: {name:'보병', mind:[5,5,5], hp:[18,19,20], armor:true},
+  cavalry:  {name:'기병', mind:[4,4,4], hp:[14,15,16], armor:true},
+  archer:   {name:'궁병', mind:[5,5,5], hp:[14,15,16], armor:true},
+  scholar:  {name:'서생', mind:[13,15,17], hp:[13,14,15], armor:false}, // 서생·책사·군사 정신 12/14/16 + 죽선 1
+};
+const stat = (L, a, b, k=1) => Math.floor(k*(L+10)*(400/(140-a)+b));
+function unit(kind, L, int, charm=60) {
+  const K = KIND[kind], t = tier(L);
+  return {kind, L, int, mind: stat(L, int, K.mind[t]), hp: stat(L, charm, K.hp[t] + (K.armor ? t+1 : 0), 3),
+          intMind: stat(L, int, 10)}; // 병종과 상관없는 '지력 정신'
+}
+const ward = int => 1 - Math.min(Math.max((int-40)/150, 0), 1); // 지력 보정(지금 엔진, combat.go MagicWard)
+const HEAL = {
+  H0: {name:'현행', f:'정신력 × 계수', v:(c,L)=>c.mind},
+  H1: {name:'상수 + 정신력/2', f:'(180 + 정신력/2) × 계수', v:(c,L)=>180 + c.mind/2},
+  H2: {name:'레벨 + 정신력/2', f:'((레벨+10)×9 + 정신력/2) × 계수', v:(c,L)=>(L+10)*9 + c.mind/2},
+  H3: {name:'레벨 + 지력/2', f:'((레벨+10)×9 + 지력 정신/2) × 계수 — 지력 정신은 병종 보너스 대신 10을 넣은 정신력', v:(c,L)=>(L+10)*9 + c.intMind/2},
+};
+const DMG = {
+  D0: {name:'현행', f:'시전자 정신력 − 대상 정신력 + (레벨+10)×10', v:(c,t,L)=>c.mind - t.mind + (L+10)*10},
+  D1: {name:'대상은 지력으로 버팀', f:'시전자 정신력 − 대상 지력 정신 + (레벨+10)×10', v:(c,t,L)=>c.mind - t.intMind + (L+10)*10},
+  D2: {name:'정신력·지력 정신 중 큰 쪽으로 버팀', f:'시전자 정신력 − max(대상 정신력, 대상 지력 정신) + (레벨+10)×10', v:(c,t,L)=>c.mind - Math.max(t.mind, t.intMind) + (L+10)*10},
+  D3: {name:'지력으로 버팀 + 차이 절반', f:'(레벨+10)×10 + (시전자 정신력 − 대상 지력 정신)/2', v:(c,t,L)=>(L+10)*10 + (c.mind - t.intMind)/2},
+};
+const healOf = (k, c, L, coef=1.5) => Math.floor(HEAL[k].v(c,L)*coef);
+const dmgOf = (k, c, t, L, coef=1) => Math.floor(Math.max(1, DMG[k].v(c,t,L))*coef*1.5*ward(t.int));
+
+
+const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+const pick={heal:'H2',dmg:'D1'};
+const pct=(a,b)=>a*100/b;
+function legend(el,items){document.getElementById(el).innerHTML=items.map((t,i)=>`<span><i class="sw" style="background:${COL[i]}"></i>${t}</span>`).join('');}
+// line chart: series=[{name,vals:[y...]}], xs
+function line(host,{title,xs,series,xl,yMax,yFmt=v=>Math.round(v)+'%',hi}){
+ const W=320,H=190,m={l:34,r:10,t:8,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x=v=>m.l+(v-xs[0])/(xs.at(-1)-xs[0])*iw, y=v=>m.t+ih-v/yMax*ih;
+ const ticks=[0,yMax/4,yMax/2,yMax*3/4,yMax];
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">`;
+ for(const t of ticks) s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l-5}" y="${y(t)+4}" text-anchor="end">${yFmt(t)}</text>`;
+ const xt=[xs[0],xs[Math.floor(xs.length/2)],xs.at(-1)];
+ for(const t of xt) s+=`<text x="${x(t)}" y="${H-12}" text-anchor="middle">${t}</text>`;
+ s+=`<text x="${W-m.r}" y="${H-1}" text-anchor="end">${xl}</text>`;
+ series.forEach((se,i)=>{const w=hi&&hi!==se.key?1.5:2.5,op=hi&&hi!==se.key?.45:1;
+  s+=`<polyline fill="none" stroke="${se.color||COL[i]}" stroke-width="${w}" opacity="${op}" stroke-linejoin="round" ${se.dash?'stroke-dasharray="5 4"':''} points="${xs.map((v,j)=>x(v)+','+y(Math.min(se.vals[j],yMax))).join(' ')}"/>`;});
+ s+=`<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" stroke-dasharray="2 3" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+ const p=document.createElement('div');p.className='panel';p.innerHTML=`<h4>${title}</h4>${s}`;host.appendChild(p);
+ const svg=p.querySelector('svg'),cross=svg.querySelector('.cross'),tip=document.createElement('div');tip.className='tip';tip.hidden=true;p.appendChild(tip);
+ svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let j=Math.round((px-m.l)/iw*(xs.length-1));j=Math.max(0,Math.min(xs.length-1,j));
+  cross.setAttribute('x1',x(xs[j]));cross.setAttribute('x2',x(xs[j]));cross.setAttribute('opacity',1);
+  tip.innerHTML=`<b>${xl} ${xs[j]}</b><br>`+series.map((se,i)=>`<i class="sw" style="background:${se.color||COL[i]}"></i>${se.name} ${yFmt(se.vals[j])}`).join('<br>');
+  tip.hidden=false;const pr=p.getBoundingClientRect();let lx=e.clientX-pr.left+12;if(lx>pr.width-150)lx=e.clientX-pr.left-160;tip.style.left=lx+'px';tip.style.top=(e.clientY-pr.top-10)+'px';});
+ svg.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('opacity',0);});
+}
+const lv=[];for(let L=1;L<=60;L++)lv.push(L);
+const ints=[];for(let i=30;i<=100;i+=5)ints.push(i);
+function render(){
+ document.getElementById('pickText').textContent=`회복 ${pick.heal} (${HEAL[pick.heal].name}), 공격 ${pick.dmg} (${DMG[pick.dmg].name})`;
+ const HK=Object.keys(HEAL),DK=Object.keys(DMG);
+ // heal by level
+ let h=document.getElementById('c-heal-level');h.innerHTML='';
+ for(const [k,i,lab] of [['scholar',80,'지력 80 서생'],['archer',40,'지력 40 궁병']])
+  line(h,{title:lab+'의 소보급 ÷ 지력 50 보병 병력',xs:lv,xl:'레벨',yMax:50,hi:pick.heal,series:HK.map(f=>({key:f,name:f,vals:lv.map(L=>pct(healOf(f,unit(k,L,i),L),unit('infantry',L,50).hp))}))});
+ // heal by int
+ h=document.getElementById('c-heal-int');h.innerHTML='';
+ for(const [k,lab] of [['archer','궁병·보병이 쓸 때'],['cavalry','기병이 쓸 때'],['scholar','서생 계열(방술사)이 쓸 때']])
+  line(h,{title:lab,xs:ints,xl:'시전자 지력',yMax:50,hi:pick.heal,series:HK.map(f=>({key:f,name:f,vals:ints.map(I=>pct(healOf(f,unit(k,30,I),30),unit('infantry',30,50).hp))}))});
+ const casters=[['archer',40,'궁병 지력 40'],['archer',80,'궁병 지력 80'],['cavalry',90,'기병 지력 90'],['scholar',30,'서생 지력 30'],['scholar',60,'서생 지력 60'],['scholar',95,'서생 지력 95']];
+ const tH=document.getElementById('t-heal');tH.innerHTML=`<table><thead><tr><th>시전자 (레벨 30)</th><th>정신력</th>${HK.map(f=>`<th>${f}</th>`).join('')}</tr></thead><tbody>${casters.map(([k,i,lab])=>{const c=unit(k,30,i),hp=unit('infantry',30,50).hp;return `<tr><td>${lab}</td><td>${c.mind}</td>${HK.map(f=>`<td>${healOf(f,c,30)} (${Math.round(pct(healOf(f,c,30),hp))}%)</td>`).join('')}</tr>`}).join('')}</tbody></table><p class="ink2">대상 지력 50 보병(중보병) 최대 병력 ${unit('infantry',30,50).hp}</p>`;
+ // dmg vs target int, small multiple per formula
+ let d=document.getElementById('c-dmg-target');d.innerHTML='';
+ const caster=unit('scholar',30,60);
+ for(const f of DK) line(d,{title:`${f} · ${DMG[f].name}`,xs:ints,xl:'대상 지력',yMax:60,series:[['cavalry','대상 기병'],['infantry','대상 보병'],['scholar','대상 서생 계열']].map(([k,n])=>({name:n,vals:ints.map(I=>{const t=unit(k,30,I);return pct(dmgOf(f,caster,t,30),t.hp)})}))});
+ [...d.children].forEach(p=>{if(p.querySelector('h4').textContent.startsWith(pick.dmg))p.style.borderColor='var(--accent)';});
+ const tD=document.getElementById('t-dmg');const rows=[['cavalry',30],['cavalry',90],['infantry',50],['scholar',30],['scholar',90]];
+ tD.innerHTML=`<table><thead><tr><th>대상 (레벨 30)</th><th>정신력</th><th>지력 정신</th><th>지력 보정</th><th>병력</th>${DK.map(f=>`<th>${f}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,i])=>{const t=unit(k,30,i);return `<tr><td>${KIND[k].name} 지력 ${i}</td><td>${t.mind}</td><td>${t.intMind}</td><td>${Math.round((ward(i)-1)*100)}%</td><td>${t.hp}</td>${DK.map(f=>`<td>${dmgOf(f,caster,t,30)} (${Math.round(pct(dmgOf(f,caster,t,30),t.hp))}%)</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+ // dmg by caster int
+ d=document.getElementById('c-dmg-caster');d.innerHTML='';const tgt=unit('infantry',30,50);
+ for(const [k,lab] of [['cavalry','기병·보병·궁병이 쏠 때'],['scholar','서생 계열(책사)이 쏠 때']])
+  line(d,{title:lab,xs:ints,xl:'시전자 지력',yMax:60,hi:pick.dmg,series:DK.map(f=>({key:f,name:f,vals:ints.map(I=>pct(dmgOf(f,unit(k,30,I),tgt,30),tgt.hp))}))});
+ d=document.getElementById('c-dmg-level');d.innerHTML='';
+ for(const [k,i,lab] of [['infantry',50,'→ 지력 50 보병'],['cavalry',90,'→ 지력 90 기병']])
+  line(d,{title:'지력 60 서생 '+lab,xs:lv,xl:'레벨',yMax:60,hi:pick.dmg,series:DK.map(f=>({key:f,name:f,vals:lv.map(L=>{const t=unit(k,L,i);return pct(dmgOf(f,unit('scholar',L,60),t,L),t.hp)})}))});
+}
+function cards(id,F,key){document.getElementById(id).innerHTML=Object.entries(F).map(([k,o],i)=>`<label class="f"><span><input type="radio" name="${key}" id="${key}-${k}" value="${k}" ${pick[key]===k?'checked':''}> <i class="sw" style="background:${COL[i]}"></i><b>${k} · ${o.name}</b></span><small>${o.f}</small></label>`).join('');
+ document.getElementById(id).addEventListener('change',e=>{pick[key]=e.target.value;render();});}
+cards('healPick',HEAL,'heal');cards('dmgPick',DMG,'dmg');
+legend('lg-heal',Object.keys(HEAL).map(k=>k+' '+HEAL[k].name));
+legend('lg-target',['대상 기병','대상 보병','대상 서생 계열']);
+legend('lg-mind',['기병 (보너스 4)','보병·궁병 (5)','책사 (15)','지력 정신 (보너스 대신 10)']);
+line(document.getElementById('c-mind'),{title:'',xs:ints,xl:'지력',yMax:1000,yFmt:v=>Math.round(v),series:[['cavalry'],['infantry'],['scholar'],['x']].map(([k],i)=>({name:['기병','보병·궁병','책사','지력 정신'][i],dash:k==='x',vals:ints.map(I=>k==='x'?unit('infantry',30,I).intMind:unit(k,30,I).mind)}))});
+document.getElementById('ans-hl').innerHTML=`<b>현행·H2·H3은 레벨이 올라도 비율이 거의 그대로</b>다(병력과 정신력이 모두 레벨+10에 비례). <b>H1(진짜 상수)만 레벨이 오를수록 약해진다</b> — 지력 80 서생 기준 레벨 5에 45%, 50에 26%. 그래서 고정값은 레벨에 묶어야 한다. 레벨에 따른 문제는 없고, 문제는 병종·지력 차이다(아래).`;
+document.getElementById('ans-hc').innerHTML=`레벨 30, 지력 50 보병을 채우는 비율. <b>현행</b>: 서생 지력 95가 46%, 궁병 지력 40이 17%(2.7배). <b>H2</b>: 40% 대 26%(1.5배) — 정신력의 절반만 반영하니 차이가 준다. <b>H3</b>: 35% 대 31% — 병종 보너스를 아예 빼고 지력만 보므로, 지력 90 기병(35%)이 지력 30 서생(30%)보다 잘 고친다. 고정값 계수 9는 지력 70 서생이 지금과 같은 양을 고치도록 맞춘 값이다.`;
+document.getElementById('ans-dt').innerHTML=`각 칸의 선 셋이 가까울수록 "같은 지력이면 병종과 상관없이 같은 피해"다. <b>현행</b>: 지력 90 기병 27%, 지력 90 서생 12% — 같은 지력인데 무관이 2.3배 맞는다(지력 보정 −33%를 받고도). <b>D1</b>: 대상은 병종 보너스 없이 지력으로만 버텨 18% 대 21%로 비슷해진다. 대신 서생 계열은 지금보다 많이 맞는다(지력 30 서생 30%→43%). <b>D2</b>: 무관만 지력 정신까지 올려 주고 서생은 그대로(18% 대 12%). <b>D3</b>: D1에 쏘는 쪽 차이도 절반으로. 공통: D1~D3은 무관 대상 피해가 25% 안팎 줄어든다. 보병 대상 위력을 지금대로 두려면 (레벨+10) 계수를 D1·D2는 15, D3은 18로 올리면 된다(그러면 서생 계열 대상은 지금보다 더 아프다).`;
+document.getElementById('ans-dc').innerHTML=`<b>현행·D1·D2</b>는 쏘는 쪽 정신력을 그대로 써서 무관이 쏘면(화시 등) 약하다(지력 90 기병 → 보병 23%, D1·D2는 14%). <b>D3</b>은 쏘는 쪽 차이를 절반만 반영해 지력 90 기병 16%, 지력 95 서생 26%로 폭이 좁다. 쏘는 쪽까지 지력으로만 보는 안은 회복 H3과 같은 방식으로 따로 만들 수 있다.`;
+document.getElementById('ans-dl').innerHTML=`네 안 모두 레벨이 올라도 비율이 거의 같다(모든 항이 레벨+10에 비례). 레벨에 따른 쏠림은 없다.`;
+document.getElementById('copyBtn').addEventListener('click',()=>{const t=document.getElementById('pickText').textContent,n=document.getElementById('copyNote');navigator.clipboard.writeText(t).then(()=>n.textContent='복사했습니다.',()=>n.textContent='복사가 막혔습니다. 글자를 직접 선택해 주세요.');});
+render();
+</script>

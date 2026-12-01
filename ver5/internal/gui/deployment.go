@@ -78,7 +78,7 @@ func (g *Game) placeable(o core.Observation) []string {
 func (g *Game) sortieLocked(id string) bool {
 	o := g.S.View()
 	of := g.officer(o, id)
-	return of != nil && g.S.Data.Characters[of.Def].Lord || slices.Contains(g.S.Data.Stages[o.Stage].Required, id) || g.sortieReserve(o, id)
+	return of != nil && g.S.Data.Characters[of.Def].Lord || g.S.Engine.Required(id) || g.sortieReserve(o, id)
 }
 
 // sortieCards are the living officers: those in the sortie first, in its order, then those waiting,

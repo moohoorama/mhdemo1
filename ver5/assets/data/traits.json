@@ -390,6 +390,26 @@
     "accuracy": 5
    }
   },
+  "evade_up": {
+   "Name": "회피율보조",
+   "Desc": "적의 물리 공격 명중률 −5%p.",
+   "Kind": "talent",
+   "Tone": "guard",
+   "Cost": 500,
+   "Effects": {
+    "evade": 5
+   }
+  },
+  "highland_shot": {
+   "Name": "고지 사격",
+   "Desc": "구릉에 서서 쏘면 원거리 공격의 사거리 +2.",
+   "Kind": "talent",
+   "Tone": "move",
+   "Cost": 800,
+   "Effects": {
+    "highland_reach": 2
+   }
+  },
   "grass_footing": {
    "Name": "초원지형보조",
    "Desc": "나무·마을·주둔지가 없는 맨 초원에 서면 지형 보정 +5%(공격·방어 모두).",
@@ -1436,7 +1456,7 @@
    "Desc": "회복계 책략을 쓴다.",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 500
+   "Cost": 800
   },
   "relief_boost": {
    "Name": "구휼강화",

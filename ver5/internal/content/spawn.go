@@ -183,16 +183,6 @@ func (d *Data) GearAt(id string, tier int) string {
 	return id
 }
 
-// GearTierAt is the gear tier of the order-th battle of the story; 0 when there is none.
-func (d *Data) GearTierAt(order int) int {
-	for _, s := range d.Stages {
-		if s.Order == order && order > 0 {
-			return s.GearTier
-		}
-	}
-	return 0
-}
-
 // JoinLevel is the level an officer who joins before the order-th battle is raised to: the stage level with a
 // troop's lead, shifted by the difficulty (EnemyShift), so the newcomer stands to that difficulty's enemy as on normal.
 func (r Rules) JoinLevel(order int, shift float64) int {

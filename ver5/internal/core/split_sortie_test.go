@@ -55,3 +55,29 @@ func TestSplitSortie(t *testing.T) {
 		assert.Equal(t, content.Point{X: 1, Y: 2}, at(e, "hero"))
 	})
 }
+
+func TestStandIn(t *testing.T) {
+	t.Run("an absent required officer's stand-in takes his group", func(t *testing.T) {
+		e := splitSortie(t)
+		st := &e.data.Stages[0]
+		st.Required = []string{"ghost"}
+		st.Groups[1].Required = []string{"ghost"}
+		st.StandIns = map[string]string{"ghost": "archer1"}
+		assert.True(t, e.Required("archer1"))
+		assertRejected(t, e, Command{Kind: "place", Actor: "archer1", X: 1, Y: 2})
+		apply(t, e, Command{Kind: "place", Actor: "archer1", X: 1, Y: 3})
+	})
+	t.Run("a present required officer keeps his place and the stand-in is free", func(t *testing.T) {
+		e := splitSortie(t)
+		e.data.Stages[0].StandIns = map[string]string{"archer1": "hero"}
+		assert.False(t, e.Required("hero"))
+		assert.True(t, e.Required("archer1"))
+	})
+	t.Run("B22 sends Fan Gong across with Guan Yu when Gao Shun is gone", func(t *testing.T) {
+		d, err := content.Load("../../assets/data")
+		require.NoError(t, err)
+		s := d.Stages[d.StageIndex("B22")].WithStandIns(func(id string) bool { return id != "gaoshun" })
+		assert.Contains(t, s.Required, "fangong")
+		assert.Equal(t, []string{"guanyu", "fangong"}, s.Groups[1].Required)
+	})
+}

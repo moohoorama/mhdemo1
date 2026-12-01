@@ -578,6 +578,11 @@ func validSkillEffect(s Skill) bool {
 // no other group holds, and its required officers are officers the stage requires, each in one group only, no
 // more than its cells, recommended (if at all) to one of its cells.
 func validateGroups(s Stage) error {
+	for id, in := range s.StandIns {
+		if !contains(s.Required, id) || in == "" || contains(s.Required, in) {
+			return fmt.Errorf("stand-in %s for %s: the officer replaced must be required and the stand-in not", in, id)
+		}
+	}
 	names, owner := map[string]bool{}, map[string]string{}
 	taken := map[Point]string{}
 	for _, g := range s.Groups {

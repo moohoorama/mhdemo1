@@ -244,7 +244,7 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 		p.Targets = append(p.Targets, q.ID)
 		heal := 0
 		if s.Effect == "heal" {
-			heal = min(e.stats(q).MaxHP-q.HP, e.healAmount(u, float64(e.stats(u).Mind)*s.Coeff))
+			heal = min(e.stats(q).MaxHP-q.HP, e.healAmount(u, s.Coeff))
 			p.Healing += heal
 		}
 		if phys || s.Kind == content.KindMagic {

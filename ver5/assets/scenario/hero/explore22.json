@@ -1,334 +1,386 @@
 {
  "Hero": "liubei",
  "Start": {
-  "Area": "camp",
+  "Area": "town",
   "At": [
-   58,
-   20
+   19,
+   11
   ],
-  "Face": "NW"
+  "Face": "SW"
  },
  "Areas": {
-  "camp": {
-   "Map": "S_jiangxia_camp",
-   "Name": "강하 진지 · 북쪽 기슭",
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
    "At": [
-    58,
-    20
+    3,
+    22
    ],
    "Exits": [
     {
-     "Name": "나룻배",
+     "Name": "성 밖",
      "At": [
-      13,
-      34
+      -1,
+      22
+     ],
+     "Node": "c22-meet"
+    },
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
      ],
      "Object": [
-      17,
-      34
+      10,
+      17
      ],
-     "To": "south"
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    },
+    {
+     "Name": "유표의 저택",
+     "At": [
+      8,
+      10
+     ],
+     "Object": [
+      9,
+      7
+     ],
+     "To": "liu",
+     "Residence": "large",
+     "Face": "NE"
     }
    ],
    "People": {
+    "성문 병사#1": {
+     "At": [
+      1,
+      20
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "neutral",
+     "Post": [
+      -1,
+      22
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant"
+    },
+    "장비": {
+     "At": [
+      15,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangfei",
+       "형, 잔칫상 고기는 좋았는디, 저 채 장군 눈빛 땜에 체할 뻔했슈."
+      ]
+     ]
+    },
     "간옹": {
      "At": [
-      36,
-      14
+      15,
+      15
      ],
      "Face": "NW",
      "Talk": [
       [
        "jianyong",
-       "장무는 강 북쪽 언덕에, 진손은 강 남쪽 갈대밭 뒤에 진을 쳤더군. 강을 사이에 두고 서로 기대는 꼴일세."
-      ]
-     ],
-     "Event": [
-      {
-       "If": [
-        "!flag:c22-met"
-       ],
-       "Node": "c22-meet"
-      }
-     ]
-    },
-    "장비@before": {
-     "At": [
-      24,
-      16
-     ],
-     "Face": "NE",
-     "If": [
-      "!flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "zhangfei",
-       "형, 강이 넓구먼유. 출진은 회의 끝나고 말하슈. 나는 무기 좀 손보고 있겠슈."
+       "현덕, 아까 잔칫상에서 한 말은 옳았네. 다만 옳은 말이 늘 이로운 건 아니지."
       ]
      ]
     },
-    "장비@after": {
+    "관청 문지기": {
      "At": [
-      24,
-      16
-     ],
-     "Face": "NE",
-     "If": [
-      "flag:c22-met"
-     ],
-     "Sortie": {
-      "Ask": "형, 채비 끝났슈? 끝났으면 바로 나가유."
-     }
-    },
-    "미방@before": {
-     "At": [
-      50,
-      18
-     ],
-     "Face": "NE",
-     "If": [
-      "!flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "mifang",
-       "쌀은 제가 센다고 했습니다. 곳간은 걱정 마십시오. 군량이 모자라지 않게 하겠습니다."
-      ]
-     ]
-    },
-    "미방@after": {
-     "At": [
-      50,
-      18
-     ],
-     "Face": "NE",
-     "If": [
-      "flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "mifang",
-       "별동대 쌀은 벌써 보냈습니다. 걱정 마십시오."
-      ]
-     ],
-     "Event": [
-      {
-       "If": [
-        "!flag:c22-rice"
-       ],
-       "Node": "c22-rice"
-      }
-     ]
-    },
-    "조운": {
-     "At": [
-      38,
-      20
-     ],
-     "Face": "NW",
-     "Talk": [
-      [
-       "zhaoyun",
-       "강하까지는 물길입니다. 말을 배에 싣는 것부터 군사들에게 익히게 하겠습니다."
-      ]
-     ]
-    },
-    "군사#1": {
-     "At": [
-      54,
-      22
-     ],
-     "Face": "NW",
-     "Sprite": "light_infantry",
-     "Faction": "shu"
-    },
-    "순찰병#1": {
-     "At": [
-      4,
-      20
-     ],
-     "Face": "SE",
-     "Sprite": "light_infantry",
-     "Faction": "shu",
-     "Move": {
-      "Patrol": [
-       [
-        4,
-        20
-       ],
-       [
-        18,
-        20
-       ]
-      ]
-     }
-    },
-    "군사#2": {
-     "At": [
-      15,
-      31
+      21,
+      11
      ],
      "Face": "SW",
-     "Sprite": "light_infantry",
-     "Faction": "shu"
+     "Sprite": "guards",
+     "Faction": "jing",
+     "Talk": [
+      [
+       "",
+       "연회는 끝났습니다. 주공께서는 쉬고 계십니다."
+      ]
+     ],
+     "Post": [
+      19,
+      8
+     ]
     },
-    "순찰병#2": {
+    "양양 백성": {
      "At": [
       20,
-      9
+      21
      ],
-     "Face": "SE",
-     "Sprite": "light_infantry",
-     "Faction": "shu",
-     "Move": {
-      "Patrol": [
-       [
-        20,
-        9
-       ],
-       [
-        44,
-        9
-       ]
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "북쪽에서 손님이 오셨다고 관청이 시끌시끌합디다. 형주가 조용한 게 다 형주목 덕인데, 싸움만 안 따라오면 좋겠소."
       ]
-     }
+     ]
     },
-    "미축": {
+    "늙은 선비": {
      "At": [
-      52,
-      19
+      24,
+      26
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_elder",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "북쪽 난리를 피해 내려온 선비가 양양에만 수천이라오. 형주목께서 학당을 열어 먹여 주시니, 글 읽는 사람에겐 살 만한 곳이지요."
+      ]
+     ]
+    },
+    "우물가 아낙#1": {
+     "At": [
+      15,
+      33
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Chatter": "물이 맑아 좋구먼|북쪽 손님이 왔다지?"
+    },
+    "짐꾼": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "북쪽에서 손님이 오셨다고 관청 앞에 짐수레가 줄을 섰소. 오늘은 품삯이 괜찮겠구먼."
+      ]
+     ]
+    },
+    "소금 장수": {
+     "At": [
+      21,
+      15
      ],
      "Face": "NW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
      "Talk": [
       [
-       "mizhu",
-       "강하 사람들 말로는 장무가 언덕 위 마을의 곡식을 다 거둬 갔답니다. 이기고 나면 그 마을부터 살펴 주십시오."
+       "",
+       "형주 소금은 강하 뱃길로 오는데 도적이 길을 막아 값이 올랐소. 북쪽 손님들이 길을 틔워 주면 좋겠소."
       ]
      ]
     },
-    "손건": {
+    "빨래하는 아낙#1": {
      "At": [
-      32,
-      16
+      12,
+      12
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Chatter": "손님이 왔다던데|물이 맑아 빨래가 잘 되네"
+    },
+    "아이#1": {
+     "At": [
+      16,
+      19
      ],
      "Face": "SE",
+     "Sprite": "child_boy_noncombat",
+     "Faction": "merchant",
+     "Chatter": "북쪽 손님이 왔대|말이 엄청 커"
+    },
+    "아이#2": {
+     "At": [
+      23,
+      11
+     ],
+     "Face": "NW",
+     "Sprite": "child_boy_noncombat",
+     "Faction": "merchant",
+     "Chatter": "수염 긴 아저씨 봤어?|내가 먼저 봤다"
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
      "Talk": [
       [
-       "sunqian",
-       "강하 고을마다 사람을 보내 두었습니다. 도적 떼에 끌려간 장정이 많아, 싸움이 끝나면 돌려보내 달라고 합니다."
+       "",
+       "군사가 늘면 대장간도 바빠지는 법이오. 쇠는 형주가 넉넉하니 칼 갈 일 있으면 들르시오."
       ]
      ]
+    },
+    "젊은 선비": {
+     "At": [
+      20,
+      27
+     ],
+     "Face": "NW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "형주 학당 선비들이 강릉 쪽과 양양 쪽으로 갈려 서로 못마땅해한다오. 북쪽 손님이 오셨으니 어느 편에 서실지 구경이오."
+      ]
+     ]
+    },
+    "주점 심부름꾼#1": {
+     "At": [
+      9,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "술 두 동이 더!|북쪽 손님은 안주를 많이 드시나"
     }
-   }
+   },
+   "Zoom": 1.4,
+   "Lord": "liubiao"
   },
-  "south": {
-   "Map": "S_jiangxia_camp",
-   "Name": "강하 진지 · 남쪽 기슭",
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
    "At": [
-    13,
-    65
+    7,
+    7
    ],
    "Exits": [
     {
-     "Name": "나룻배",
+     "Name": "거리로",
      "At": [
       13,
-      65
+      5
      ],
-     "Object": [
-      17,
-      65
-     ],
-     "To": "camp"
+     "To": "town",
+     "Face": "SE"
     }
    ],
    "People": {
-    "관우@before": {
+    "주인": {
      "At": [
-      12,
-      72
+      11,
+      3
      ],
-     "Face": "NE",
-     "If": [
-      "!flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "guanyu",
-       "형님, 강 건너 진손의 진채가 거울처럼 보입니다. 별동대가 되든 본군이 되든 말씀만 하십시오."
-      ]
-     ]
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tavern"
     },
-    "관우@after": {
-     "At": [
-      12,
-      72
-     ],
-     "Face": "NE",
-     "If": [
-      "flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "guanyu",
-       "형님, 별동대는 채비를 마쳤습니다. 강 건너에서 신호만 기다리겠습니다."
-      ]
-     ]
-    },
-    "고순@before": {
-     "At": [
-      15,
-      72
-     ],
-     "Face": "NE",
-     "If": [
-      "party:gaoshun",
-      "!flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "gaoshun",
-       "진 앞의 강 폭을 재어 보았소. 배를 세 번은 왕복해야 군사가 다 건너겠소."
-      ]
-     ]
-    },
-    "고순@after": {
-     "At": [
-      15,
-      72
-     ],
-     "Face": "NE",
-     "If": [
-      "party:gaoshun",
-      "flag:c22-met"
-     ],
-     "Talk": [
-      [
-       "gaoshun",
-       "배는 세 번이면 군사가 다 건너오. 별동대는 날이 밝는 대로 움직이겠소."
-      ]
-     ]
-    },
-    "군사#1": {
+    "손님#1": {
      "At": [
       9,
-      73
+      5
      ],
-     "Face": "NE",
-     "Sprite": "light_infantry",
-     "Faction": "shu"
-    },
-    "군사#2": {
-     "At": [
-      19,
-      72
-     ],
-     "Face": "NE",
-     "Sprite": "light_infantry",
-     "Faction": "shu"
+     "Face": "NW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant"
     }
-   }
+   },
+   "Zoom": 3
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "At": [
+    6,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      11,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      9,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   },
+   "Zoom": 3
+  },
+  "liu": {
+   "Map": "S_liu_house",
+   "Name": "유표의 저택",
+   "At": [
+    9,
+    6
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      7,
+      11
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "저택 문지기#1": {
+     "At": [
+      6,
+      6
+     ],
+     "Face": "SW",
+     "Sprite": "guards",
+     "Faction": "neutral"
+    }
+   },
+   "Zoom": 3
   }
  }
 }

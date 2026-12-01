@@ -9,6 +9,9 @@
   "guanyu",
   "gaoshun"
  ],
+ "StandIns": {
+  "gaoshun": "fangong"
+ },
  "Victory": [
   {
    "If": [

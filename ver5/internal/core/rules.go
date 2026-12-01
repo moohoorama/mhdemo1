@@ -392,11 +392,14 @@ func (e *Engine) meleeReach(u *Unit, s content.Skill, dx, dy int) bool {
 	return (dx == 0 || dy == 0) && d <= r
 }
 
-// rangedBand is the nearest and farthest a shot reaches: a bow or crossbow's class range, or the
-// distance 기사 lets a rider shoot at; hi < lo when the unit cannot shoot.
-func (e *Engine) rangedBand(u *Unit, s content.Skill) (lo, hi int) {
+// rangedBand is the nearest and farthest a shot from `from` reaches: a bow or crossbow's class range, or the
+// distance 기사 lets a rider shoot at, farther from high ground with FxHighlandReach; hi < lo when the unit cannot shoot.
+func (e *Engine) rangedBand(u *Unit, s content.Skill, from content.Point) (lo, hi int) {
 	cl := e.unitClass(u)
 	more := u.Status["range"].Value + s.Reach + int(e.fx(u, content.FxRangedReach))
+	if k := int(e.fx(u, content.FxHighlandReach)); k > 0 && e.data.Props(e.Cell(from.X, from.Y)).Highland {
+		more += k
+	}
 	if cl.Attack == content.AttackRanged {
 		lo := max(1, s.Min, cl.MinRange)
 		if e.has(u, content.FxCloseShot) {
@@ -418,7 +421,7 @@ func (e *Engine) weaponReach(u *Unit, s content.Skill, from content.Point, x, y 
 		return true, false
 	}
 	if s.Mode != content.ModeMelee {
-		lo, hi := e.rangedBand(u, s)
+		lo, hi := e.rangedBand(u, s, from)
 		if d := abs(dx) + abs(dy); d >= lo && d <= hi {
 			return true, true
 		}
@@ -472,7 +475,7 @@ func (e *Engine) rangeFor(u *Unit, s content.Skill) (int, int) {
 		}
 	}
 	if s.Mode != content.ModeMelee {
-		if l, h := e.rangedBand(u, s); h >= l {
+		if l, h := e.rangedBand(u, s, content.Point{X: u.X, Y: u.Y}); h >= l {
 			if hi == 0 {
 				lo = l
 			}

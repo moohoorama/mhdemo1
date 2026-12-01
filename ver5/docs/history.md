@@ -1,3 +1,17 @@
+## 2026-12-01 여남·양양 피드백, 출전창 복병, 구휼·궁병·노병 특성, 합류 장비, 책략 공식 비교
+
+- 사용자: 여남 직전 조운의 "두 분 다녀오십시오"가 관우·장비가 나간 뒤라 어색, 여남 아군은 성 중앙에서, 손건은 이탈 대신 복병, 복병도 출전창 왼쪽에 보여 장비·특성·부관을 고치게, 손건 등장 때 카메라, 여남 뒤 유벽 방향. 구휼 800·간옹 고유, 궁병은 회피율보조, 노병에 구릉 사거리 +2(800). 신규 합류 장수는 최하위 장비. 22장 채모 "약졸", 연회 "정도대로", 이적 길안내 합류, 성 밖 진영 회의(관우+고순 또는 관우+번궁 별동대), 미방 이벤트.
+- `story21.json`·`assets/scenes/ch21.json`: c21-a09b(간옹)·a10(조운이 유비에게, 군호)·a11(유비) — 둘이 나간 뒤의 말로. 손건 이탈(`c21-leave-sunqian`)·복귀(`c21-back-sunqian`) 삭제. c21-p01 유벽이 (5,2)로 걸어 와 NW(유비 쪽)를 봄.
+- `stage21.json`: `Allies`·`Recommend`를 성 중앙 (10,8)~(11,10)으로, `Reserve`에 손건. 손건은 `out` 이벤트의 `join`으로 남쪽 성에 나타남 — 복병 경로라 합류 알림창 없이 카메라가 감(대기·턴 종료 두 경우 캡처 확인).
+- `internal/gui/player.go` `eventPlaying`: 전투 이벤트의 등장(`unit-arrival`)·대사(`speech`)가 재생되는 동안도 카메라를 잠금 — 자기 차례 중 이벤트라 잠기지 않아, 대사를 넘기려는 클릭이 4px 넘게 끌리거나 화면 가장자리 화살표에 걸리면 손건에게 가던 카메라 이동이 취소·덮어써졌다(사용자 지적, 12-01).
+- `internal/gui/sortie_unified.go`·`sortie.go`·`deputy_window.go`: 출전창 왼쪽 카드에 복병(`Reserve`)을 빈 칸 뒤에 붙이고(`sortieSlots`) 눌러서 장비·특성·부관 탭을 바로 씀. 화면 글자는 "복병" 대신 "이벤트 출전"(계략은 사람에게 드러내지 않음, 사용자 12-01) — 카드 표지·상태 칸·표·출전 수·안내 문구.
+- `assets/data/traits.json`: 구휼 500→800, 새 `evade_up` 회피율보조(적 물리 명중 −5%p, 500), 새 `highland_shot` 고지 사격(구릉에서 원거리 사거리 +2, 800; 이름은 사용자 12-01). `classes.json`: 궁병 풀 relief→evade_up, 노병 풀 +highland_shot, 연노병·발석거 계획의 relief→evade_up. `characters.json`: 간옹 `Traits`·`Learn`에 relief. 서생 계열은 구휼 그대로.
+- `internal/content/vocab.go`·`internal/core/rules.go`: 효과 `highland_reach` — 쏘는 칸이 구릉(`Highland`)이면 사거리 +값(`rangedBand`가 쏘는 칸을 받음). `class_pools_test.go` 기대값.
+- `internal/core/growth.go`: 새로 합류하는 장수(`welcome`, 떠났다 돌아오는 장수 제외)는 장의 등급과 상관없이 1등급(D) 장비 — 부관으로 삼아 장비를 빼앗는 편법을 막음. `content.GearTierAt` 삭제.
+- `internal/content/content.go`·`validate.go`·`internal/core/engine.go`·`formation.go`·`deployment.go`·`internal/gui/deployment.go`: 스테이지 `StandIns`(필수 장수가 없으면 대신 서는 장수, 출전 무리까지) — `Engine.stage()`·`Engine.Required`. `stage22.json` `StandIns: {gaoshun: fangong}`. `split_sortie_test.go` TestStandIn.
+- `story22.json`·`explore22.json`·새 `explore22_camp.json`·`assets/scenes/ch22.json`: 채모 "약졸들", 연회 후사 대화(유비 "정도대로 하시면 됩니다", 채모 반응), 유표가 이적을 길잡이로 붙이고 합류(전투 뒤 합류 삭제). 사용자 지시대로 양양 성 안(explore22) → 서문 `성 밖` → 임시 막사(S_tent_mid) 회의: 이적이 강하 지리·한수 별동대를 말하고 관우+고순(없으면 번궁) → 강하 진지(explore22_camp, 원래 강 북·남 기슭 그대로; 관우·고순/번궁은 처음부터 남쪽 기슭 별동대 진지, 회의 이벤트·회의 전 사람만 뺌). 처음에 진영을 하나로 합쳐 남쪽 기슭을 지웠던 것을 바로잡음. 미방 쌀 대화·전투 뒤 미방 장면은 11-19 원문 그대로. 강하 진지 탐험 첫머리(`Opening` c22-grain)에 남쪽 기슭 군량 시비를 되살림(11-19 개편 때 빠졌던 이전 판 c22-s406~409·g01~03·n01): 고순이 있으면 고순이 말려 관우가 참고, 없으면 번궁이 "미 장군께서 설마……" 했다가 관우가 강하게 나오자 동의하고 관우가 꾸짖는 서신 — 고순이 없을 때 오해가 쌓여 강릉·형주 상실로 가는 흐름(사용자 12-01). 전투 뒤 이적은 달려오지 않고 그 자리에서 정체를 밝히며 잔칫상의 "정도"를 짚음. `campaign_content_test.go` 이적 합류 레벨(한 판 이르게).
+- 책략 공식(사용자 선택 H2·D0): `internal/core/combat.go` `healAmount` = ((레벨+10)×`HealLevelScale` 9 + 정신력×`HealMindShare` 0.5)×계수 — 정신력에만 비례해 높으면 너무 세고 낮으면 너무 약하던 것을 레벨 몫으로 받침. `api.go` 예상치 같은 식. `content.go` Rules 두 값, `assets/data/game.json`·`internal/testdata/mini/game.json`. 공격 책략은 현행 유지. `docs/logic-combat.md`. 비교 페이지 `result/20261201/runan-xiangyang-trait-spell-feedback/`.
+
 ## 2026-12-01 지난 이야기 갈림길에 안 간 갈래도
 
 - 사용자: 한 갈래만 가면 다른 갈래가 있는지 알 수 없음 — 갈림길·선·분기 조건을 보이게.

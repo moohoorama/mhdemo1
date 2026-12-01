@@ -223,7 +223,8 @@ func (e *Engine) learn(c Command) error {
 
 // welcome brings an officer into the party before the order-th battle at the level the story has reached. One
 // who left comes back as they left, with the levels the battles they missed raise a stage by, and never below a
-// newcomer.
+// newcomer. A newcomer wears the lowest tier of plain gear whatever the chapter, so a new officer never brings
+// the party gear it would otherwise have to buy.
 func (e *Engine) welcome(id string, order int) *Character {
 	level := e.joinLevel(order)
 	if o := e.char(id); o != nil {
@@ -239,7 +240,7 @@ func (e *Engine) welcome(id string, order int) *Character {
 			level = e.data.Characters[id].Level
 		}
 		o := e.addCharacterAt(id, id, level)
-		e.tierGear(o, e.data.GearTierAt(order))
+		e.tierGear(o, 1)
 		return o
 	}
 	c := e.state.Away[i]

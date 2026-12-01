@@ -27,6 +27,8 @@ type Rules struct {
 	SpellFloor, SpellCeil float64
 	PhysicalLevelScale    float64 // physical damage = attack - defense + (level+StatLevelBase)*PhysicalLevelScale
 	MagicLevelScale       float64 // spell damage = mind - target mind + (level+StatLevelBase)*MagicLevelScale
+	HealLevelScale        float64 // heal spell points = ((level+StatLevelBase)*HealLevelScale + mind*HealMindShare) * coefficient
+	HealMindShare         float64
 	MagicPower            float64 // every spell's damage is multiplied by this
 	MagicWardFrom         float64 // a target's own 지력 above this takes off spell damage …
 	MagicWardSpan         float64 // … all of it at MagicWardFrom+MagicWardSpan: × (1 − (지력 − From)/Span)
@@ -566,16 +568,17 @@ type Stage struct {
 	Events             []BattleEvent `json:",omitempty"`
 	Areas              []Area        `json:",omitempty"`
 	ID, Name           string
-	Order              int         `json:"-"` // which battle of the story this is, from 1; 0 when no battle node leads here
-	GearTier           int         `json:"-"` // the tier of plain gear the stage's soldiers wear (Rules.GearTiers by chapter); 0 when no battle node leads here
-	Width, Height, Max int         // Max is how many officers may sortie
-	Required           []string    `json:",omitempty"` // officers who must sortie, if the player has them
-	Excluded           []string    `json:",omitempty"` // officers absent from this battle, including as deputies
-	Reserve            []string    `json:",omitempty"` // officers who sortie without a starting cell and come in by a join event; they do not count against Max
-	Victory            []Goal      // the battle is won when any goal holds
-	StrictVictory      bool        `json:",omitempty"` // enemy elimination alone does not win
-	Defeat             []Goal      `json:",omitempty"` // extra ways to lose; the fall of the lord or of every ally always loses
-	Sub                []Objective `json:",omitempty"` // bonus objectives judged at the victory
+	Order              int               `json:"-"` // which battle of the story this is, from 1; 0 when no battle node leads here
+	GearTier           int               `json:"-"` // the tier of plain gear the stage's soldiers wear (Rules.GearTiers by chapter); 0 when no battle node leads here
+	Width, Height, Max int               // Max is how many officers may sortie
+	Required           []string          `json:",omitempty"` // officers who must sortie, if the player has them
+	StandIns           map[string]string `json:",omitempty"` // required officer -> who must sortie in their place, in their start group too, when they are not in the party (번궁 for 고순)
+	Excluded           []string          `json:",omitempty"` // officers absent from this battle, including as deputies
+	Reserve            []string          `json:",omitempty"` // officers who sortie without a starting cell and come in by a join event; they do not count against Max
+	Victory            []Goal            // the battle is won when any goal holds
+	StrictVictory      bool              `json:",omitempty"` // enemy elimination alone does not win
+	Defeat             []Goal            `json:",omitempty"` // extra ways to lose; the fall of the lord or of every ally always loses
+	Sub                []Objective       `json:",omitempty"` // bonus objectives judged at the victory
 	Tiles              []string
 	Allies             []Point
 	Recommend          map[string]Point `json:",omitempty"` // officer -> the Allies cell the default placement stands them on when they sortie
@@ -600,6 +603,30 @@ type AllyGroup struct {
 	Name     string
 	Area     int
 	Required []string `json:",omitempty"`
+}
+
+// WithStandIns is the stage with each required officer for whom has is false replaced, in Required and in their
+// start group, by their stand-in (StandIns).
+func (s Stage) WithStandIns(has func(id string) bool) Stage {
+	if len(s.StandIns) == 0 {
+		return s
+	}
+	swap := func(ids []string) []string {
+		out := slices.Clone(ids)
+		for i, id := range out {
+			if in, ok := s.StandIns[id]; ok && !has(id) {
+				out[i] = in
+			}
+		}
+		return out
+	}
+	s.Required = swap(s.Required)
+	groups := slices.Clone(s.Groups)
+	for i := range groups {
+		groups[i].Required = swap(groups[i].Required)
+	}
+	s.Groups = groups
+	return s
 }
 
 // GroupAt is the start group whose area holds the cell, if any.

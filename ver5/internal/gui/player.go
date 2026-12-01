@@ -351,12 +351,13 @@ func (p *Player) play(actions []*replay.Action, final core.Observation, ai bool)
 	p.looks = p.g.shownLooks(final)
 }
 
-// eventPlaying reports whether a battle event (a cutscene or a forced move) is among the actions playing.
+// eventPlaying reports whether a battle event (a cutscene, a forced move, units arriving or lines said) is among the
+// actions playing: the camera is the event's then, and a click, a drag, an arrow key or the edge arrow does not take it away.
 func (p *Player) eventPlaying() bool {
 	for _, r := range p.running {
 		for _, st := range p.actions[r.index].Steps {
 			for _, e := range st.Events {
-				if e.Kind == "cutscene" || e.Kind == "move" && (st.Command.Kind != "move" || e.Actor != st.Command.Actor) {
+				if e.Kind == "cutscene" || e.Kind == "unit-arrival" || e.Kind == "speech" || e.Kind == "move" && (st.Command.Kind != "move" || e.Actor != st.Command.Actor) {
 					return true
 				}
 			}

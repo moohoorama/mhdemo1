@@ -101,10 +101,22 @@
    "Text": "형님, 하후돈을 물리치는 대로 밤을 새워서라도 돌아오겠습니다."
   },
   {
+   "ID": "c21-a09b",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Text": "운장도 익덕도 없는 성이라……. 오늘 밤은 길겠구먼."
+  },
+  {
    "ID": "c21-a10",
    "Kind": "say",
    "Speaker": "zhaoyun",
-   "Text": "성은 제가 지키겠습니다. 두 분은 마음 놓고 다녀오십시오."
+   "Text": "공, 두 장군이 돌아올 때까지 공의 곁은 제가 지키겠습니다."
+  },
+  {
+   "ID": "c21-a11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Text": "자룡이 곁에 있으니 든든하오. 부탁하오."
   },
   {
    "ID": "c21-gate",
@@ -188,12 +200,6 @@
    "Kind": "battle",
    "Stage": "B21",
    "Text": "여남 전투 — 출전 준비"
-  },
-  {
-   "ID": "c21-back-sunqian",
-   "Kind": "join",
-   "Character": "sunqian",
-   "Event": "back-sunqian-21"
   },
   {
    "ID": "c21-south",
@@ -462,12 +468,6 @@
    "Kind": "say",
    "Speaker": "gongdu",
    "Text": "알았수."
-  },
-  {
-   "ID": "c21-leave-sunqian",
-   "Kind": "leave",
-   "Character": "sunqian",
-   "Event": "leave-sunqian-21"
   },
   {
    "ID": "c21-runan-received",

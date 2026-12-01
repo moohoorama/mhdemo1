@@ -108,7 +108,7 @@ func (e *Engine) deputyCandidate(actor string, d *Character) error {
 		return fail("LordDeputy")
 	}
 	if e.state.Stage >= 0 && e.state.Stage < len(e.data.Stages) && (e.Deploying() || e.state.Phase == "scenario" && e.data.Node(e.state.Node).Kind == "battle") &&
-		(contains(e.data.Stages[e.state.Stage].Required, d.ID) || contains(e.data.Stages[e.state.Stage].Reserve, d.ID) || contains(e.data.Stages[e.state.Stage].Excluded, d.ID)) {
+		(e.Required(d.ID) || contains(e.data.Stages[e.state.Stage].Reserve, d.ID) || contains(e.data.Stages[e.state.Stage].Excluded, d.ID)) {
 		return fail("RequiredDeputy")
 	}
 	return nil

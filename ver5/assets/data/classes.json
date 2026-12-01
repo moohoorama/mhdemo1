@@ -586,7 +586,7 @@
    "Portrait": "archer",
    "MinRange": 2,
    "Pool": [
-    "relief",
+    "evade_up",
     "accuracy_up",
     "aim_prep",
     "snipe_prep"
@@ -629,7 +629,8 @@
     "deputy_appoint",
     "water",
     "fire_arrow_art",
-    "reload_prep"
+    "reload_prep",
+    "highland_shot"
    ],
    "Promotes": [
     "repeating_crossbow",
@@ -687,7 +688,7 @@
     },
     {
      "Level": 30,
-     "Trait": "relief"
+     "Trait": "evade_up"
     },
     {
      "Level": 40,
@@ -743,7 +744,7 @@
     },
     {
      "Level": 30,
-     "Trait": "relief"
+     "Trait": "evade_up"
     },
     {
      "Level": 50,

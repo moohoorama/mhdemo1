@@ -5,6 +5,7 @@ import (
 	"image"
 	"image/color"
 	"slices"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"srpg/internal/core"
@@ -34,7 +35,7 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 	g.label(dst, "출전 준비", float64(x+16), float64(y+12), 18, gold)
 	count := fmt.Sprintf("출전 %d / %d", g.sortieCount(o, o.Deployment), st.Max)
 	if len(st.Reserve) > 0 {
-		count += " (복병 제외)"
+		count += " (이벤트 출전 제외)"
 	}
 	g.label(dst, count, float64(x+120), float64(y+17), 13, muted)
 	foot := y + h - 60
@@ -130,7 +131,7 @@ func (g *Game) sortieRow(dst *ebiten.Image, o core.Observation, rr image.Rectang
 	case slices.Contains(o.Deployment, id):
 		label, body, rim, fg = "출전", pillOut, gold, gold
 		if g.sortieReserve(o, id) {
-			label = "복병"
+			label = "이벤트 출전"
 		} else if g.sortieLocked(id) {
 			label = "필수"
 		}
@@ -145,7 +146,7 @@ func (g *Game) sortieRow(dst *ebiten.Image, o core.Observation, rr image.Rectang
 		noteC = good
 	}
 	if g.sortieReserve(o, id) && lead == "" {
-		note, noteC = "복병 · 전투 중 출현", gold
+		note, noteC = "이벤트 출전 · 전투 중 합류", gold
 	}
 	classEnd := g.officerLines(dst, o, row, *of, true, note, noteC)
 	if lead == "" { // a deputy wears nothing
@@ -160,6 +161,9 @@ func (g *Game) sortieRow(dst *ebiten.Image, o core.Observation, rr image.Rectang
 		who := ellipsis(g, g.name(lead), 12, pill.Dx()-8)
 		g.label(dst, label, cx-g.width(label, 13)/2, float64(pill.Min.Y+2), 13, fg)
 		g.label(dst, who, cx-g.width(who, 12)/2, float64(pill.Min.Y+21), 12, fg)
+	} else if first, second, two := strings.Cut(label, " "); two { // 이벤트 출전 in two lines
+		g.label(dst, first, cx-g.width(first, 13)/2, float64(pill.Min.Y+2), 13, fg)
+		g.label(dst, second, cx-g.width(second, 13)/2, float64(pill.Min.Y+21), 13, fg)
 	} else {
 		g.label(dst, label, cx-g.width(label, 13)/2, float64(pill.Min.Y)+(40-13*1.45)/2, 13, fg)
 	}
@@ -183,7 +187,7 @@ func (g *Game) togglePrep(id string) {
 		return
 	}
 	if g.sortieReserve(o, id) {
-		g.toast("복병은 전투 중에 나타나 반드시 출전합니다", muted)
+		g.toast("이벤트 출전: 전투 중에 합류하며 반드시 출전합니다", muted)
 		return
 	}
 	if g.sortieLocked(id) {

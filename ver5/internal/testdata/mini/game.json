@@ -91,6 +91,8 @@
   "EdgeTile": "w--",
   "PhysicalLevelScale": 20,
   "MagicLevelScale": 10,
+  "HealLevelScale": 9,
+  "HealMindShare": 0.5,
   "MagicPower": 1,
   "ManaMaxFactor": 8,
   "ManaRecoveryFactor": 1.5

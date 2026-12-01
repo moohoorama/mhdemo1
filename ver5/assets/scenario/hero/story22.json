@@ -73,42 +73,90 @@
    "ID": "c22-s210",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "형님, 저는 손님으로 와 있는 몸입니다. 남의 집안 대사에 말을 얹을 자격이 없습니다."
+   "Text": "형님, 저는 손님으로 와 있는 몸입니다. 형님 집안의 대사에 말을 얹기가 조심스럽습니다."
   },
   {
    "ID": "c22-s211",
    "Kind": "say",
    "Speaker": "liubiao",
-   "Text": "그래, 자네는 그리 말할 줄 알았네. 그래도 한 번쯤 입에 올리고 싶었네."
+   "Text": "손님으로서가 아니라 아우로서 듣고 싶네. 날마다 이쪽저쪽 말을 듣다 보니, 이제는 어느 쪽이 옳은지도 모르겠네."
   },
   {
    "ID": "c22-s212",
    "Kind": "say",
-   "Speaker": "kuaiyue",
-   "Text": "(낮게) 주공, 후사는 서두르실 일이 아닙니다."
+   "Speaker": "liubei",
+   "Text": "……그리 고민되신다면, 정도대로 하시면 됩니다."
   },
   {
    "ID": "c22-s213",
    "Kind": "say",
-   "Speaker": "liubiao",
-   "Text": "……알았네."
+   "Speaker": "liubei",
+   "Text": "정도를 따르면 뒤에 누가 무어라 해도 형님께서 흔들리실 일이 없습니다."
   },
   {
    "ID": "c22-s214",
    "Kind": "say",
-   "Speaker": "zhangfei",
-   "Text": "(관우에게) 둘째 형, 저 양반들 속닥거리는 게 영 수상쩍구먼유……."
+   "Speaker": "liubiao",
+   "Text": "정도라……. 맏이를 세우라는 말이로군."
   },
   {
    "ID": "c22-s215",
+   "Kind": "say",
+   "Speaker": "kuaiyue",
+   "Text": "(낮게) 주공, 후사는 잔칫상에서 정하실 일이 아닙니다."
+  },
+  {
+   "ID": "c22-s216",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Text": "……알았네. 자, 다들 들게."
+  },
+  {
+   "ID": "c22-s217",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Text": "(관우에게) 둘째 형, 저 채 장군이라는 양반 눈빛이 영 수상쩍구먼유……."
+  },
+  {
+   "ID": "c22-s218",
    "Kind": "say",
    "Speaker": "guanyu",
    "Text": "조용히 하게. 남의 잔칫상일세."
   },
   {
+   "ID": "c22-s219",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Text": "현덕 아우, 강하로 가는 물길은 갈래가 많네. 이 별가를 길잡이로 붙여 주겠네."
+  },
+  {
+   "ID": "c22-s220",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Text": "형주의 별가 이적입니다. 강하까지는 제가 길을 안내하겠습니다."
+  },
+  {
+   "ID": "c22-s221",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Text": "별가께서 함께해 주시니 든든하오. 잘 부탁하오."
+  },
+  {
+   "ID": "c22-join-yiji",
+   "Kind": "join",
+   "Character": "yiji",
+   "Event": "join-yiji"
+  },
+  {
    "ID": "c22-walk",
    "Kind": "explore",
    "Explore": "explore22"
+  },
+  {
+   "ID": "c22-camp-walk",
+   "Kind": "explore",
+   "Explore": "explore22_camp",
+   "Opening": "c22-grain"
   },
   {
    "ID": "c22-b22",
@@ -144,7 +192,7 @@
    "ID": "c22-a02",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "산적의 복병이었나? 그렇기엔 무기와 갑옷의 품질이 한결같구나."
+   "Text": "산적이라기엔 무기와 갑옷의 품질이 한결같구나."
   },
   {
    "ID": "c22-a03",
@@ -156,58 +204,46 @@
    "ID": "c22-a04",
    "Kind": "say",
    "Speaker": "yiji",
-   "Text": "헉헉…… 헉……"
+   "Text": "양유기의 활입니다. 채씨 집안의 보물이지요. 저들은 산적이 아니라 채 장군의 사병입니다."
   },
   {
    "ID": "c22-a05",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "뉘시오?"
+   "Speaker": "yiji",
+   "Text": "잔칫상에서 장군께서 정도를 말씀하셨지요. 채씨에게는 유종 공자의 앞길을 막는 말로 들렸을 겁니다."
   },
   {
    "ID": "c22-a06",
    "Kind": "say",
    "Speaker": "yiji",
-   "Text": "형주의 별가를 맡고 있는 이적입니다. 장군께 경고드리려 달려왔으나 이미 늦었군요."
+   "Text": "이 활을 형주목께 보여 드리면, 채씨와 유종 일가에 큰 타격이 될 것입니다."
   },
   {
    "ID": "c22-a07",
-   "Kind": "say",
-   "Speaker": "yiji",
-   "Text": "대신 그 활에 대해서는 말씀드릴 수 있습니다. 양유기의 활이라 하여 채씨 집안의 보물입니다."
-  },
-  {
-   "ID": "c22-a08",
-   "Kind": "say",
-   "Speaker": "yiji",
-   "Text": "이것을 형주목께 보여 드리면, 채씨와 유종 일가에 큰 타격이 될 것입니다."
-  },
-  {
-   "ID": "c22-a09",
    "Kind": "say",
    "Speaker": "liubei",
    "Text": "보이지 않겠소. 조조가 앞에 있는데 집안 안에서 싸우게 할 수는 없소."
   },
   {
-   "ID": "c22-a10",
+   "ID": "c22-a08",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "또한 그것은 형님의 집안일과 닿아 있으니, 내가 관여하는 것은 옳지 않소."
+   "Text": "형님이 물으시니 답했을 뿐이오. 형님의 집안일에 내가 손을 대는 것은 옳지 않소."
   },
   {
-   "ID": "c22-a11",
+   "ID": "c22-a09",
    "Kind": "say",
    "Speaker": "yiji",
    "Text": "장군의 목숨이 달린 일입니다."
   },
   {
-   "ID": "c22-a12",
+   "ID": "c22-a10",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Text": "아니, 형! 목숨이 달렸다는데 그게 지금 할 소리유?"
   },
   {
-   "ID": "c22-a13",
+   "ID": "c22-a11",
    "Kind": "say",
    "Speaker": "liubei",
    "Text": "걱정 마시오. 목숨을 챙기는 것만큼은 자신 있소.",
@@ -229,58 +265,46 @@
    "ID": "c22-x03",
    "Kind": "say",
    "Speaker": "yiji",
-   "Text": "헉헉…… 헉……"
+   "Text": "저들은 도적이 아닙니다. 석 줄로 번갈아 쏘고 빠지는 것은 양양 수군의 대오입니다. 채 장군의 사병입니다."
   },
   {
    "ID": "c22-x04",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "뉘시오?"
+   "Speaker": "yiji",
+   "Text": "잔칫상에서 장군께서 정도를 말씀하셨지요. 채씨에게는 유종 공자의 앞길을 막는 말로 들렸을 겁니다."
   },
   {
    "ID": "c22-x05",
    "Kind": "say",
    "Speaker": "yiji",
-   "Text": "형주의 별가를 맡고 있는 이적입니다. 장군께 경고드리려 달려왔으나 이미 늦었군요."
-  },
-  {
-   "ID": "c22-x06",
-   "Kind": "say",
-   "Speaker": "yiji",
-   "Text": "저들은 도적이 아닙니다. 채 장군의 사병입니다. 석 줄로 번갈아 쏘고 빠지는 것은 양양 수군의 대오입니다."
-  },
-  {
-   "ID": "c22-x07",
-   "Kind": "say",
-   "Speaker": "yiji",
    "Text": "증좌는 없지만, 이 일을 형주목께 아뢰면 채씨 일가에 큰 타격이 될 것입니다."
   },
   {
-   "ID": "c22-x08",
+   "ID": "c22-x06",
    "Kind": "say",
    "Speaker": "liubei",
    "Text": "증좌가 있었다 해도 아뢰지 않겠소. 조조가 앞에 있는데 집안 안에서 싸우게 할 수는 없소."
   },
   {
-   "ID": "c22-x09",
+   "ID": "c22-x07",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "또한 그것은 형님의 집안일과 닿아 있으니, 내가 관여하는 것은 옳지 않소."
+   "Text": "형님이 물으시니 답했을 뿐이오. 형님의 집안일에 내가 손을 대는 것은 옳지 않소."
   },
   {
-   "ID": "c22-x10",
+   "ID": "c22-x08",
    "Kind": "say",
    "Speaker": "yiji",
    "Text": "장군의 목숨이 달린 일입니다."
   },
   {
-   "ID": "c22-x11",
+   "ID": "c22-x09",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Text": "아니, 형! 목숨이 달렸다는데 그게 지금 할 소리유?"
   },
   {
-   "ID": "c22-x12",
+   "ID": "c22-x10",
    "Kind": "say",
    "Speaker": "liubei",
    "Text": "걱정 마시오. 목숨을 챙기는 것만큼은 자신 있소."
@@ -325,12 +349,6 @@
    "Event": "grant-dilu"
   },
   {
-   "ID": "c22-join-yiji",
-   "Kind": "join",
-   "Character": "yiji",
-   "Event": "join-yiji"
-  },
-  {
    "ID": "c22-walk2",
    "Kind": "explore",
    "Explore": "explore22b",
@@ -348,25 +366,31 @@
   {
    "ID": "c22-meet",
    "Kind": "scene",
-   "Place": "강하 진지 · 회의"
+   "Place": "양양 성 밖 · 임시 막사"
   },
   {
    "ID": "c22-t01",
    "Kind": "say",
-   "Speaker": "jianyong",
-   "Text": "왔는가, 현덕. 장무와 진손의 진채를 살피고 왔네. 큰 막사로 와서 같이 보세."
+   "Speaker": "yiji",
+   "Text": "장군, 강하의 지세를 그려 왔습니다."
   },
   {
    "ID": "c22-t02",
    "Kind": "say",
-   "Speaker": "jianyong",
-   "Text": "장무는 강 북쪽 언덕에, 진손은 강 남쪽 갈대밭 뒤에 진을 쳤더군. 강을 사이에 두고 서로 기대는 꼴일세."
+   "Speaker": "yiji",
+   "Text": "강하는 한수가 장강으로 드는 어귀입니다. 장무는 한수 북쪽 언덕에, 진손은 남쪽 갈대밭 뒤에 진을 치고 서로 기대고 있습니다."
+  },
+  {
+   "ID": "c22-t02b",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Text": "한쪽을 치면 다른 쪽이 물을 건너와 등을 칩니다. 한수를 사이에 두고 별동대를 따로 두어, 두 진을 한날에 치십시오."
   },
   {
    "ID": "c22-t03",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "그럼 우리도 둘로 나뉘어야겠군. 운장, 별동대가 되어 배로 강을 건너 남쪽의 진손을 맡아 주게."
+   "Text": "그리합시다. 운장, 별동대를 맡아 배로 한수를 건너 남쪽의 진손을 쳐 주게."
   },
   {
    "ID": "c22-t04",
@@ -385,13 +409,13 @@
      "Next": "c22-t05"
     }
    ],
-   "Else": "c22-t06"
+   "Else": "c22-t05f"
   },
   {
    "ID": "c22-t05",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "고 장군도 운장과 함께 강을 건너 주시오."
+   "Text": "고 장군도 운장과 함께 건너 주시오."
   },
   {
    "ID": "c22-t05b",
@@ -399,6 +423,18 @@
    "Speaker": "gaoshun",
    "Text": "예.",
    "Next": "c22-t06"
+  },
+  {
+   "ID": "c22-t05f",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Text": "번 장군도 운장과 함께 건너 주시오."
+  },
+  {
+   "ID": "c22-t05g",
+   "Kind": "say",
+   "Speaker": "fangong",
+   "Text": "예."
   },
   {
    "ID": "c22-t06",
@@ -427,7 +463,8 @@
   },
   {
    "ID": "c22-meet-back",
-   "Kind": "back"
+   "Kind": "back",
+   "Leave": true
   },
   {
    "ID": "c22-rice",
@@ -467,6 +504,95 @@
   },
   {
    "ID": "c22-rice-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c22-grain",
+   "Kind": "scene",
+   "Place": "강하 진지 · 남쪽 기슭"
+  },
+  {
+   "ID": "c22-gr01",
+   "Kind": "say",
+   "Speaker": "quartermaster",
+   "Text": "관 장군, 강을 건너실 군사들 몫의 군량을 말씀드리러 왔습니다. 따로 가시는 군사에게는…… 추가 배급이 없습니다."
+  },
+  {
+   "ID": "c22-gr02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "싸우러 나가는 군사에게 줄 쌀이 없다니, 그게 말이 되는가!"
+  },
+  {
+   "ID": "c22-gr03",
+   "Kind": "say",
+   "Speaker": "quartermaster",
+   "Text": "자, 자방께서…… 책임은 당신이 질 테니 그리 전하라 하셨습니다."
+  },
+  {
+   "ID": "c22-gr04",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "곳간 열쇠를 쥔 사람이 쌀이 없다 한다라."
+  },
+  {
+   "ID": "c22-gr-br",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "party:gaoshun"
+     ],
+     "Next": "c22-gg01"
+    }
+   ],
+   "Else": "c22-gn01"
+  },
+  {
+   "ID": "c22-gg01",
+   "Kind": "say",
+   "Speaker": "gaoshun",
+   "Text": "관 장군, 순은 도겸 공 아래서 자방과 함께 일했소. 재물을 좋아하기는 하나, 공적인 일에 사심을 두는 사람은 아니오."
+  },
+  {
+   "ID": "c22-gg02",
+   "Kind": "say",
+   "Speaker": "gaoshun",
+   "Text": "조조가 준 벼슬도 뿌리치고 황숙을 따른 사람이니, 믿어 주시오."
+  },
+  {
+   "ID": "c22-gg03",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "……고 장군이 그리 말하니, 이번에는 참겠소.",
+   "Next": "c22-grain-back"
+  },
+  {
+   "ID": "c22-gn01",
+   "Kind": "say",
+   "Speaker": "fangong",
+   "Text": "군량이 얼마나 중한 일인데, 미 장군께서 설마……."
+  },
+  {
+   "ID": "c22-gn02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "설마가 사람 잡는 법이오. 싸우러 나가는 군사들 입에 들어갈 쌀이오. 이것만은 따져야겠소."
+  },
+  {
+   "ID": "c22-gn03",
+   "Kind": "say",
+   "Speaker": "fangong",
+   "Text": "……장군 말씀이 옳습니다."
+  },
+  {
+   "ID": "c22-gn04",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Text": "붓을 가져오너라. 자방에게 한 자 적어 보내야겠다."
+  },
+  {
+   "ID": "c22-grain-back",
    "Kind": "back"
   },
   {
@@ -555,7 +681,7 @@
    "ID": "c22-s111",
    "Kind": "say",
    "Speaker": "caimao",
-   "Text": "여남에서 패해 오는 군사와 동맹을 맺어 형주에 무슨 득이 있습니까!"
+   "Text": "여남에서 패해 오는 약졸들과 동맹을 맺어 형주에 무슨 득이 있습니까!"
   },
   {
    "ID": "c22-s112",
