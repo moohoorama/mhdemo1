@@ -109,6 +109,7 @@ type chronicleView struct {
 	nodes  []chronNode
 	cords  []chronCord
 	labels []chronLabel
+	stubs  []image.Point // where the line of an arm not yet taken stops
 	height int
 	sel    int // the chosen disc, -1 for none
 	party  []core.Character
@@ -217,8 +218,24 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 		rows := 0
 		var lasts []int
 		stemLit := false
-		for k, a := range arms {
-			x := mid + int((float64(k)-float64(len(arms)-1)/2)*chronLaneGap)
+		for k, a := range f.Arms { // every arm once the story has passed the fork, so the ways not taken show too
+			x := mid + int((float64(k)-float64(len(f.Arms)-1)/2)*chronLaneGap)
+			from := []image.Point{image.Pt(mid, split)}
+			if len(last) == 1 { // one line from the disc above bending into the lane
+				from = []image.Point{v.nodes[last[0]].at, image.Pt(mid, split)}
+			}
+			bend := image.Pt(x, split+30)
+			cond := a.Cond
+			if cond == "" {
+				cond = a.Name
+			}
+			if !slices.ContainsFunc(arms, func(b content.Arm) bool { return b.ID == a.ID }) {
+				end := image.Pt(x, top)
+				v.cords = append(v.cords, chronCord{append(from, bend, end), false})
+				v.labels = append(v.labels, chronLabel{cond, image.Pt(x, split+40), false})
+				v.stubs = append(v.stubs, end)
+				continue
+			}
 			prev := -1
 			row := 0
 			for _, wp := range ways[i:end] {
@@ -227,18 +244,9 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 				}
 				n := add(wp, a.ID, a.Name, image.Pt(x, top+row*chronRowH))
 				if prev < 0 {
-					bend := image.Pt(x, split+30)
 					lit := v.nodes[n].reached()
 					stemLit = stemLit || lit
-					from := []image.Point{image.Pt(mid, split)}
-					if len(last) == 1 { // one line from the disc above bending into the lane
-						from = []image.Point{v.nodes[last[0]].at, image.Pt(mid, split)}
-					}
 					v.cords = append(v.cords, chronCord{append(from, bend, v.nodes[n].at), lit})
-					cond := a.Cond
-					if cond == "" {
-						cond = a.Name
-					}
 					v.labels = append(v.labels, chronLabel{cond, image.Pt(x, split+40), v.armReached(a.ID, f, d)})
 				} else {
 					v.join(prev, n, false)
@@ -408,6 +416,11 @@ func (g *Game) chronicleGraph(dst *ebiten.Image, view image.Rectangle) {
 		g.chronicleCaption(clip, lb.text, x, y, 12, fg, chronLaneGap-8, false)
 	}
 	r := float64(chronNodeD) / 2
+	for _, p := range v.stubs { // an arm not yet taken: an empty ring where its first point would be
+		x, y := off(p)
+		dot(clip, x, y, r-2, chronPanel)
+		circle(clip, x, y, r-2, 1.5, chronLineD)
+	}
 	for i, n := range v.nodes {
 		x, y := off(n.at)
 		if y < float64(view.Min.Y)-chronRowH || y > float64(view.Max.Y)+chronRowH {
