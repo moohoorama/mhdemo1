@@ -3,7 +3,7 @@
  "Name": "신야 전투",
  "Width": 0,
  "Height": 0,
- "Max": 10,
+ "Max": 8,
  "Required": [
   "liubei",
   "guanyu",

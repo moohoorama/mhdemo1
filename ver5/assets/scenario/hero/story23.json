@@ -18,128 +18,98 @@
   {
    "ID": "c23-m01",
    "Kind": "say",
-   "Speaker": "danfu",
+   "Speaker": "xushu_youth",
    "Text": "(노래) 하늘과 땅이 뒤집히니 불이 꺼지려 하고, 큰 집이 기우니 나무 하나로는 받치기 어렵구나."
   },
   {
    "ID": "c23-m02",
    "Kind": "say",
-   "Speaker": "danfu",
+   "Speaker": "xushu_youth",
    "Text": "(노래) 산골에 어진 이가 있어 밝은 주인을 찾건만, 밝은 주인은 어진 이를 찾으면서 나를 알아보지 못하네."
   },
   {
    "ID": "c23-m03",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "단 공, 오랜만이오."
+   "Speaker": "xushu_youth",
+   "Text": "황숙을 뵙습니다."
   },
   {
    "ID": "c23-m04",
    "Kind": "say",
-   "Speaker": "danfu",
-   "Text": "영천 이후 오랜만입니다. ……저를 알아보셨습니까."
+   "Speaker": "liubei",
+   "Text": "……가만, 아는 얼굴인데."
   },
   {
    "ID": "c23-m05",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "불길 속에서 어머님을 모시고 나오던 얼굴을 잊을 수는 없었소. 어머님은 평안하시오?"
+   "Speaker": "zhangfei",
+   "Text": "그그…… 형, 우리가 마을에 불 끄러 갔을 때…… 그그…… 그 뭐더라……"
   },
   {
    "ID": "c23-m06",
    "Kind": "say",
-   "Speaker": "danfu",
-   "Text": "평안하십니다. 사군께서 신야를 맡으셨다기에, 빚을 갚으러 왔습니다."
+   "Speaker": "liubei",
+   "Text": "어머님을 찾아 불길 속으로 뛰어드셨던 서복 공 아니시오? 어머님께서는 잘 계시오?"
   },
   {
    "ID": "c23-m07",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "내게 빚진 사람이 있었던가."
+   "Speaker": "xushu",
+   "Text": "사군께는 못 당하겠군요. 네, 맞습니다. 영천에서 은혜를 입은 그 서복입니다. 어머님도 평안하십니다."
   },
   {
    "ID": "c23-m08",
    "Kind": "say",
-   "Speaker": "danfu",
-   "Text": "있습니다. 갚는 쪽이 기억하면 되는 빚입니다."
+   "Speaker": "xushu",
+   "Text": "다만 서복은 젊어서 칼을 차고 제멋대로 다니다 쫓기는 몸이 되었을 때 쓰던 이름입니다. 본명은 서서, 자는 원직입니다."
   },
   {
    "ID": "c23-m09",
    "Kind": "say",
-   "Speaker": "danfu",
-   "Text": "……처음부터 알아보시고도 모르는 척해 주셨군요. 그렇다면 더는 이름을 속일 수 없겠습니다."
+   "Speaker": "zhangfei",
+   "Text": "맞다, 서복! 그 이름이 혀끝에서 뱅뱅 돌았슈. 반갑슈, 반가워!"
   },
   {
    "ID": "c23-m10",
    "Kind": "say",
-   "Speaker": "danfu",
-   "Text": "사군, 제 이름은 단복이 아닙니다. 영천에서 남의 원수를 갚아 주고 쫓기는 몸이 되어 이름을 버렸습니다."
+   "Speaker": "xushu",
+   "Text": "사군께서 신야를 맡으셨다기에, 그날의 빚을 갚으러 왔습니다. 부디 곁에서 일할 수 있게 해 주십시오."
   },
   {
    "ID": "c23-m11",
    "Kind": "say",
-   "Speaker": "xushu",
-   "Text": "서서, 자는 원직입니다. 그날 밤 영천에서는 서복이라 불렸습니다."
+   "Speaker": "liubei",
+   "Text": "안 그래도 사람이 부족하다 싶던 참이었소. 원직이 와 주니 천하를 얻은 것만 같소."
   },
   {
    "ID": "c23-m12",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "이름을 바꾼 사람에게는 까닭이 있을 것이고, 말할 날은 그 사람이 정하는 것이오."
+   "Speaker": "xushu",
+   "Text": "천하를 얻은 것만 같은 게 아니라, 정말로 천하를 얻게 해 줄 벗이 있습니다. 융중에 있는 제갈량, 자는 공명이라 합니다."
   },
   {
    "ID": "c23-m13",
    "Kind": "say",
-   "Speaker": "xushu",
-   "Text": "그럼 오늘부터는 원직이라 불러 주십시오."
+   "Speaker": "liubei",
+   "Text": "당장 찾아가 보겠소. 원직도 함께 가 주시겠소?"
   },
   {
    "ID": "c23-m14",
    "Kind": "say",
-   "Speaker": "zhangfei",
-   "Text": "아이고, 영천에서 불 끄던 그 서생이 맞구먼유! 반갑슈, 반가워!"
+   "Speaker": "xushu",
+   "Text": "사군께서 막 드신 성을 비워 둘 수는 없습니다. 저는 조 장군과 함께 성을 지키겠습니다."
   },
   {
    "ID": "c23-m15",
    "Kind": "say",
-   "Speaker": "xushu",
-   "Text": "장 장군도 여전하시군요. 사군을 도와드리러 왔습니다. 부디 곁에서 일할 수 있게 해 주십시오."
+   "Speaker": "guanyu",
+   "Text": "형님, 융중에는 저와 익덕이 모시겠습니다."
   },
   {
    "ID": "c23-m16",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "안 그래도 사람이 부족하다 싶던 참이었소. 원직이 이렇게 와 주니, 천하를 얻은 것만 같소."
-  },
-  {
-   "ID": "c23-m17",
-   "Kind": "say",
-   "Speaker": "xushu",
-   "Text": "천하를 얻은 것만 같은 게 아니라, 정말로 천하를 얻게 해 줄 벗이 있습니다. 제가 소개하겠습니다."
-  },
-  {
-   "ID": "c23-m18",
-   "Kind": "say",
-   "Speaker": "xushu",
-   "Text": "융중에 있는 제갈량, 자는 공명이라 합니다."
-  },
-  {
-   "ID": "c23-m19",
-   "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "당장 가세. 원직, 길을 안내해 주시오."
-  },
-  {
-   "ID": "c23-m20",
-   "Kind": "say",
    "Speaker": "zhangfei",
-   "Text": "나도 갈 거유! 형, 같이 가유!"
-  },
-  {
-   "ID": "c23-m21",
-   "Kind": "say",
-   "Speaker": "guanyu",
-   "Text": "형님, 성은 제가 살피고 있겠습니다. 다녀오십시오."
+   "Text": "산길이면 내가 앞장서유!"
   },
   {
    "ID": "c23-walk",
@@ -262,14 +232,14 @@
   {
    "ID": "c23-a06",
    "Kind": "say",
-   "Speaker": "xushu",
-   "Text": "헛걸음을 하시게 해서 죄송합니다. 미리 기별을 넣어 둘 것을 그랬습니다."
+   "Speaker": "guanyu",
+   "Text": "형님, 해가 기웁니다. 오늘은 이만 내려가시지요."
   },
   {
    "ID": "c23-a07",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "아니오, 원직 탓이 아니오. ……신야의 유비가 다녀갔다고 전해 다오."
+   "Text": "……신야의 유비가 다녀갔다고 전해 다오."
   },
   {
    "ID": "c23-visit1-set",

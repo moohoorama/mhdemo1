@@ -83,7 +83,7 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 		case 3:
 			p.sortieTab = 2
 			if lead != "" {
-				g.label(dst, g.name(lead)+"의 부관이라 장비를 들지 않습니다.", float64(body.Min.X), float64(body.Min.Y+16), 14, muted)
+				g.label(dst, "부관은 장비를 장착할 수 없습니다. "+g.name(lead)+"의 부관을 그만두면 장비를 들 수 있습니다.", float64(body.Min.X), float64(body.Min.Y+16), 14, muted)
 			} else {
 				g.officerEquipment(dst, of, body)
 			}

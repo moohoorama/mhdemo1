@@ -66,6 +66,22 @@
        "주공께서 안 계신 동안 신야 성문은 해 지면 닫겠습니다."
       ]
      ]
+    },
+    "서서": {
+     "At": [
+      6,
+      9
+     ],
+     "Face": "NE",
+     "If": [
+      "!flag:c24-zhang"
+     ],
+     "Talk": [
+      [
+       "xushu",
+       "연회 자리에서는 채 장군 쪽 사람들이 말꼬리를 잡습니다. 술은 적게 드십시오."
+      ]
+     ]
     }
    }
   },
@@ -423,7 +439,13 @@
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
-     "Faction": "merchant"
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "조인이 물러가고 나서야 북쪽 물건이 다시 들어오기 시작했소. 신야 분들 덕에 장사할 맛이 나오."
+      ]
+     ]
     },
     "조운@pre": {
      "At": [
@@ -683,11 +705,14 @@
    },
    "Effects": [
     {
-     "Effect": "petals",
+     "Effect": "sunrays",
      "At": [
-      7,
-      4
+      9,
+      5
      ]
+    },
+    {
+     "Effect": "bambooleaves"
     }
    ]
   },

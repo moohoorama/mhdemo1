@@ -1,7 +1,6 @@
 """문으로 드는 햇빛과 마을 길 끝 화살표 이정표 (docs/plan-scene-exits.md).
 
 - door_light_<sw|se>_<day|dusk>: 문 칸에서 방 안쪽으로 뻗는 바닥 빛 (ground). 알파 블렌딩, 디더링 없음(사용자 11-28).
-- door_beam_<sw|se>_<day|dusk>: 문에서 비스듬히 내려오는 옅은 빛기둥과 먼지 (object, 사람 위에 겹쳐 빛 속 사람이 밝아진다).
 - signpost_arrow_<se|sw|ne|nw>: 나무 기둥에 2:1 대각선 화살표 판 둘, 위 판이 출구 쪽.
 피벗은 문 칸 / 기둥 발. 소타일 2:1 격자 (x = 16(u-v), y = 8(u+v)).
 
@@ -45,39 +44,6 @@ def floor_light(dirn, tone):
             a = round(peak * k)
             if a > 2:
                 im.putpixel((x, y), (r, g, b, a))
-    return im, [px, py]
-
-
-def beam(dirn, tone):
-    """문 위(벽 줄 바깥 위쪽)에서 방 안 바닥 한 칸 남짓으로 비스듬히 내려오는 빛기둥과 먼지"""
-    inward = INWARD[dirn]
-    W, H = 140, 130
-    px, py = W // 2, H - 14
-    im = Image.new('RGBA', (W, H))
-    r, g, b = COL[tone]
-    tx, ty = 16 * (inward[0] - inward[1]), 8 * (inward[0] + inward[1])     # 안쪽 한 소타일의 화면 걸음
-    floor = (px + tx * 1.4, py + ty * 1.4)                                 # 바닥에 닿는 곳: 문턱에서 1.4칸 안
-    top = (px - tx * 0.5, py - ty * 0.5 - 78)                              # 문 위, 벽 줄 바깥
-    for y in range(H):
-        for x in range(W):
-            # 이 픽셀이 기둥 축의 어디쯤인지 (0 바닥 … 1 위)
-            t = (floor[1] - y) / (floor[1] - top[1])
-            if not 0 <= t <= 1:
-                continue
-            cx = floor[0] + (top[0] - floor[0]) * t
-            w = 7 + 9 * (1 - t)
-            d = abs(x - cx)
-            if d > w:
-                continue
-            k = (1 - d / w) ** 1.5 * min(1, t * 6) * (1 - t * 0.55)
-            a = round(62 * k)
-            if a > 2:
-                im.putpixel((x, y), (r, g, b, a))
-    for f, dx in ((0.25, -4), (0.45, 5), (0.6, -2), (0.75, 3), (0.35, 8)):    # 먼지
-        x = round(floor[0] + (top[0] - floor[0]) * f + dx)
-        y = round(floor[1] + (top[1] - floor[1]) * f)
-        if 0 <= x < W and 0 <= y < H:
-            im.putpixel((x, y), (255, 250, 228, 190))
     return im, [px, py]
 
 
@@ -164,7 +130,7 @@ def main(out):
     meta = {}
     for d in ('SW', 'SE'):
         for tone in ('day', 'dusk'):
-            for kind, fn, layer in (('door_light', floor_light, 'ground'), ('door_beam', beam, 'object')):
+            for kind, fn, layer in (('door_light', floor_light, 'ground'),):
                 im, pv = fn(d, tone)
                 n = f'{kind}_{d.lower()}_{tone}'
                 im.save(os.path.join(out, n + '.png'))

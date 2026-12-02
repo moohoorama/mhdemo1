@@ -8,8 +8,7 @@ import (
 
 // doorLight lays the sun coming in at a room's doors (docs/plan-scene-exits.md): at each exit of the area that leads
 // out to a street (its Face set, toward the room's front walls SW or SE, on a map without named exits of its own) a
-// pool of light on the floor and a faint shaft over whoever stands in it, warm white by day, orange at dusk, none at
-// night. The room maps are shared by many towns, so the light follows the area's exit, not the map.
+// pool of light on the floor, warm white by day, orange at dusk, none at night. The room maps are shared by many towns, so the light follows the area's exit, not the map.
 func (g *Game) doorLight(a *content.ExploreArea) {
 	s := g.scene
 	if s == nil || a == nil {
@@ -27,11 +26,9 @@ func (g *Game) doorLight(a *content.ExploreArea) {
 			continue
 		}
 		u, v := smallTileCenter(e.At)
-		for _, kind := range []string{"door_light", "door_beam"} {
-			name := kind + "_" + strings.ToLower(e.Face) + "_" + tone
-			if _, ok := g.assets.Props[name]; ok {
-				s.props = append(s.props, sceneProp{name: name + "#" + e.Name, u: u, v: v})
-			}
+		name := "door_light_" + strings.ToLower(e.Face) + "_" + tone
+		if _, ok := g.assets.Props[name]; ok {
+			s.props = append(s.props, sceneProp{name: name + "#" + e.Name, u: u, v: v})
 		}
 	}
 }

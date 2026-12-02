@@ -100,76 +100,78 @@
   },
   "c23-market": {
    "Map": "S_xiaopei",
-   "Nodes": ["c23-xinye-arrival", "c23-market", "c23-m01", "c23-m02", "c23-m03", "c23-m04", "c23-m05", "c23-m06", "c23-m07", "c23-m08", "c23-m09", "c23-m10", "c23-m11", "c23-m12", "c23-m13", "c23-m14", "c23-m15", "c23-m16", "c23-m17", "c23-m18", "c23-m19", "c23-m20", "c23-m21"],
+   "Nodes": ["c23-xinye-arrival", "c23-market", "c23-m01", "c23-m02", "c23-m03", "c23-m04", "c23-m05", "c23-m06", "c23-m07", "c23-m08", "c23-m09", "c23-m10", "c23-m11", "c23-m12", "c23-m13", "c23-m14", "c23-m15", "c23-m16"],
    "Ambient": [{"CamAt": [8, 6]}, {"Actor": "백성#1", "Chatter": "노래 한번 구성지네|어디 선비래?"}, {"Actor": "백성#2", "Chatter": "쉿, 들어 봐요|……"}, {"Actor": "백성#3", "Chatter": "허허……"}],
    "Cast": {
     "유비": {"At": [11, 5], "Face": "NW", "Off": true},
     "관우": {"At": [12, 4], "Face": "NW", "Off": true},
     "장비": {"At": [12, 6], "Face": "NW", "Off": true},
-    "단복": {"At": [7, 6], "Face": "SE"},
+    "청년": {"At": [7, 6], "Face": "SE"},
     "백성#1": {"At": [6, 8], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"},
     "백성#2": {"At": [8, 8], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman"},
     "백성#3": {"At": [5, 5], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_elder"},
     "백성#4": {"At": [9, 7], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man"},
-    "서서": {"At": [6, 6], "Face": "SE", "Off": true}
+    "서서": {"At": [8, 5], "Face": "SE", "Off": true}
    },
    "Beats": {
     "c23-m01": [
      [
-      [{"Actor": "단복", "Play": "action"}]
+      [{"Actor": "청년", "Play": "action"}]
      ]
     ],
     "c23-m02": [
      [
       [{"Actor": "유비", "Move": [10, 5], "Enter": [14, 5]}, {"Actor": "관우", "Move": [11, 4], "Enter": [14, 4], "After": 0.3}, {"Actor": "장비", "Move": [11, 6], "Enter": [14, 6], "After": 0.5}],
-      [{"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}, {"Actor": "단복", "Face": "SE"}]
+      [{"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}, {"Actor": "청년", "Face": "SE"}]
      ]
     ],
     "c23-m03": [
      [
-      [{"Actor": "유비", "Move": [9, 5]}]
+      [{"Actor": "청년", "Move": [8, 5]}],
+      [{"Actor": "청년", "Face": "SE"}, {"Actor": "청년", "Play": "action"}]
      ]
     ],
     "c23-m04": [
      [
-      [{"Actor": "단복", "Emote": "!"}]
+      [{"Actor": "유비", "Move": [9, 5]}],
+      [{"Actor": "유비", "Face": "NW"}, {"Actor": "유비", "Emote": "?"}]
+     ]
+    ],
+    "c23-m05": [
+     [
+      [{"Actor": "장비", "Emote": "?"}]
+     ]
+    ],
+    "c23-m06": [
+     [
+      [{"Actor": "유비", "Emote": "!"}]
      ]
     ],
     "c23-m07": [
      [
-      [{"Actor": "유비", "Emote": "?"}]
+      [{"Actor": "청년", "Place": [40, 6]}, {"Actor": "서서", "Move": [8, 5], "Enter": [8, 5]}],
+      [{"Actor": "서서", "Face": "SE"}]
      ]
     ],
     "c23-m09": [
      [
-      [{"Actor": "단복", "Move": [6, 6]}]
+      [{"Actor": "장비", "Move": [8, 6]}],
+      [{"Actor": "장비", "Face": "NE"}, {"Actor": "장비", "Play": "action"}]
      ]
     ],
-    "c23-m11": [
-     [
-      [{"Actor": "단복", "Place": [40, 6]}, {"Actor": "서서", "Move": [6, 6], "Enter": [6, 6]}],
-      [{"Actor": "서서", "Face": "SE"}]
-     ]
-    ],
-    "c23-m14": [
-     [
-      [{"Actor": "장비", "Move": [8, 7]}],
-      [{"Actor": "장비", "Play": "action"}]
-     ]
-    ],
-    "c23-m17": [
+    "c23-m12": [
      [
       [{"Actor": "서서", "Play": "action"}]
      ]
     ],
-    "c23-m19": [
+    "c23-m15": [
      [
-      [{"Actor": "유비", "Face": "NE"}]
+      [{"Actor": "관우", "Face": "SW"}]
      ]
     ],
-    "c23-m20": [
+    "c23-m16": [
      [
-      [{"Actor": "장비", "Face": "NE"}]
+      [{"Actor": "장비", "Face": "SE"}, {"Actor": "장비", "Play": "action"}]
      ]
     ]
    }
@@ -220,25 +222,20 @@
    "Nodes": ["c23-visit1", "c23-a01", "c23-a02", "c23-a03", "c23-a04", "c23-a05", "c23-a06", "c23-a07"],
    "Cast": {
     "유비": {"At": [4, 2], "Face": "NW"},
-    "동자": {"At": [3.25, 1.75], "Face": "SE", "Faction": "han", "Sprite": "child_boy_noncombat", "Stay": true},
-    "서서": {"At": [6, 2], "Face": "NW", "Off": true},
+    "동자": {"At": [3, 2], "Face": "SE", "Faction": "han", "Sprite": "child_boy_noncombat", "Stay": true},
+    "관우": {"At": [6, 2], "Face": "NW", "Stay": true},
     "장비": {"At": [5, 3], "Face": "NW", "Stay": true}
    },
    "Beats": {
     "c23-a01": [
      [
-      [{"Actor": "서서", "Move": [6, 2], "Enter": [10, 2]}, {"Actor": "장비", "Move": [5, 3], "After": 0.4}],
-      [{"Actor": "장비", "Face": "NW"}]
+      [{"Actor": "관우", "Move": [6, 2]}, {"Actor": "장비", "Move": [5, 3], "After": 0.4}],
+      [{"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ],
     "c23-a03": [
      [
       [{"Actor": "동자", "Play": "action"}]
-     ]
-    ],
-    "c23-a06": [
-     [
-      [{"Actor": "서서", "Move": [6, 2]}]
      ]
     ],
     "c23-a07": [
@@ -256,7 +253,7 @@
    "Nodes": ["c23-visit2", "c23-b01", "c23-b02", "c23-b03", "c23-b04", "c23-b05"],
    "Cast": {
     "유비": {"At": [4, 2], "Face": "NW"},
-    "제갈균": {"At": [3.25, 1.75], "Face": "SE", "Stay": true},
+    "제갈균": {"At": [3, 2], "Face": "SE", "Stay": true},
     "관우": {"At": [6, 2], "Face": "NW", "Stay": true},
     "장비": {"At": [5, 3], "Face": "NW", "Stay": true}
    },

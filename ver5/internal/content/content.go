@@ -93,6 +93,7 @@ type Campaign struct {
 	CoreAllies              []string   `json:",omitempty"` // officers whose whereabouts every walk must account for (Explore.Whereabouts); scenario checks only
 	News                    []NewsItem `json:",omitempty"` // what is going on in the world, for the people of the walks to tell; scenario checks only
 	SwornBrothers           []string   `json:",omitempty"` // the only ones who call the hero 형 or 형님; scenario checks only
+	SortieCore              []string   `json:",omitempty"` // officers the campaign AI's core sortie weight favours
 	Inventory               map[string]int
 	Warehouse               map[string]int `json:",omitempty"` // equipment owned but worn by no one
 	Money                   int

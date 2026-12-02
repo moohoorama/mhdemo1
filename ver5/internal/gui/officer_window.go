@@ -143,7 +143,11 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 	case 1:
 		acts = append(acts, g.officerTraits(dst, of, body)...)
 	case 2:
-		g.officerEquipment(dst, of, body)
+		if lead := g.servedBy(o, of.ID); lead != "" {
+			g.label(dst, "부관은 장비를 장착할 수 없습니다. "+g.name(lead)+"의 부관을 그만두면 장비를 들 수 있습니다.", float64(body.Min.X), float64(body.Min.Y+16), 14, muted)
+		} else {
+			g.officerEquipment(dst, of, body)
+		}
 	case 3:
 		acts = g.officerDeputy(dst, o, of, body)
 	}

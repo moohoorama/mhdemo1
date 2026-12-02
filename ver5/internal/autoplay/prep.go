@@ -247,9 +247,6 @@ func (g *Genome) sortie(d *content.Data, e *core.Engine, apply func(core.Command
 	apply(core.Command{Kind: "deploy", Deployment: ids})
 }
 
-// CoreOfficers are the officers the core sortie weight (gSortieCore) favours.
-var CoreOfficers = []string{"guanyu", "zhangfei", "zhaoyun", "jianyong"}
-
 // sortieBonus is the levels the strategy adds to officer c's claim on a place, given the class families sent.
 func (g *Genome) sortieBonus(d *content.Data, c core.Character, families map[string]bool) float64 {
 	cl := d.Classes[c.Class]
@@ -266,7 +263,7 @@ func (g *Genome) sortieBonus(d *content.Data, c core.Character, families map[str
 	if !families[d.ClassFamily(c.Class)] {
 		b += g[gSortieDiverse]
 	}
-	if slices.Contains(CoreOfficers, c.Def) {
+	if slices.Contains(d.Campaign.SortieCore, c.Def) {
 		b += g[gSortieCore]
 	}
 	return b

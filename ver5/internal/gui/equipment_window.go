@@ -88,6 +88,13 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 	if of == nil {
 		return
 	}
+	if lead := g.servedBy(o, of.ID); lead != "" {
+		g.label(dst, "장비", float64(x+16), float64(y+12), 18, gold)
+		rect(dst, float32(x+8), float32(y+56), float32(w-16), 1, goldDim)
+		g.label(dst, "부관은 장비를 장착할 수 없습니다. "+g.name(lead)+"의 부관을 그만두면 장비를 들 수 있습니다.", float64(x+24), float64(y+80), 15, muted)
+		g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay)
+		return
+	}
 	if g.equip.slot == "" {
 		g.openPicker("weapon")
 	}

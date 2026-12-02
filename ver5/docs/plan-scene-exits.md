@@ -74,7 +74,7 @@
 
 - 판 끝에서만 사라지기: 출구 칸을 지나 같은 방향으로 판 바닥 끝까지 걸은 뒤 사라진다(`throughExit`). 막히면 그 앞에서.
   towngen이 출구 너머 판 끝까지 길목 소품·나무를 비킨다. 테스트: 마지막 칸 다음이 판 밖인지.
-- 실내 문 햇빛: `door_light_<sw|se>_<day|dusk>`(바닥)·`door_beam_…`(빛기둥, 사람 위), 알파 블렌딩(디더링 거절).
+- 실내 문 햇빛: `door_light_<sw|se>_<day|dusk>`(바닥 마름모만; 비스듬한 빛기둥 `door_beam`은 삐죽 튀어 보여 12-02 뺌), 알파 블렌딩(디더링 거절).
   엔진 `doorLight`가 탐험 지역의 실내 출구(칸·Face)에 놓는다. 밤엔 없음. 그림은 tools/towngen/light_props.py.
 - 마을 길 끝 화살표 이정표 `signpost_arrow_<se|sw|ne|nw>`: 성벽·황성 없는 마을의 길 출구마다 길가에, 위 판이 출구 쪽.
 

@@ -140,6 +140,7 @@ func TestInsuOffersEachClassAndThePickDecides(t *testing.T) {
 	acts[0].click()
 	branches := g.party.insu.preview
 	require.Len(t, branches, 2)
+	assert.Equal(t, -1, g.party.insu.at, "with two ways up none is picked for the player")
 	for _, b := range branches {
 		assert.Equal(t, "light_cavalry", b.from)
 		assert.Equal(t, b.cmd.Option, b.to)

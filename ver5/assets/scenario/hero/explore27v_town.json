@@ -420,5 +420,12 @@
    },
    "Zoom": 3
   }
+ },
+ "Whereabouts": {
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 곳간 (군량 장부)",
+   "Reason": "양양에 든 뒤 성안 곳간과 군량 장부를 맡는다"
+  }
  }
 }

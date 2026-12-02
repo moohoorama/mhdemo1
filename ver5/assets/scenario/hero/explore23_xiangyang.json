@@ -465,5 +465,12 @@
    },
    "Zoom": 3
   }
+ },
+ "Whereabouts": {
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 성 밖 진영 (군량과 짐 관리)",
+   "Reason": "강하에서 돌아온 군사들과 성 밖에 남아 군량을 맡는다. 신야 관청(explore23 office)에서 다시 나온다"
+  }
  }
 }

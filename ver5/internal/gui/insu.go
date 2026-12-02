@@ -143,7 +143,12 @@ func (g *Game) insuActs() []action {
 	for i, c := range classes {
 		cmds[i] = core.Command{Kind: "item", Actor: s.pick, Target: s.pick, Item: s.item, Option: c}
 	}
-	return []action{{insuPreviewLabel, true, func() { s.preview, s.at = g.branches(cmds), 0 }}}
+	return []action{{insuPreviewLabel, true, func() {
+		s.preview, s.at = g.branches(cmds), 0
+		if len(s.preview) > 1 {
+			s.at = -1 // with a choice to make, none is picked for the player
+		}
+	}}}
 }
 
 const insuPreviewLabel = "미리 보기"
@@ -164,7 +169,7 @@ func (g *Game) drawInsuPreview(dst *ebiten.Image) {
 	s := &g.party.insu
 	back := func() { s.preview = nil }
 	g.addButton(image.Rect(0, 0, uiW, uiH), "", back)
-	p := s.preview[s.at]
+	p := s.preview[max(s.at, 0)]
 	head := 0
 	if len(s.preview) > 1 {
 		head = promotionTabsH
@@ -172,13 +177,21 @@ func (g *Game) drawInsuPreview(dst *ebiten.Image) {
 	r := g.promotionBox(p, uiW, head)
 	g.popup(dst, "overlay:insu-preview", 120, uiW, uiH, r.Inset(-24), func(dst *ebiten.Image) {
 		g.titled(dst, r, "승급")
+		tabsRight := 0
 		if head > 0 {
 			labels := make([]string, len(s.preview))
 			for i, b := range s.preview {
 				labels[i] = g.className(b.to)
 			}
-			g.tabRow(dst, r.Min.X+40, r.Min.Y+28, labels, s.at, func(i int) { s.at = i; g.sfx("ok") })
+			tabsRight = g.tabRow(dst, r.Min.X+40, r.Min.Y+28, labels, s.at, func(i int) { s.at = i; g.sfx("ok") })
 			rect(dst, float32(r.Min.X+40), float32(r.Min.Y+28+touchH), float32(r.Dx()-80), 1, goldDim)
+		}
+		if s.at < 0 {
+			g.promoteRim(dst, image.Rect(r.Min.X+40, r.Min.Y+28, tabsRight, r.Min.Y+28+touchH))
+			msg := "승급할 병종을 하나 고르세요."
+			g.label(dst, msg, float64(r.Min.X)+(float64(r.Dx())-g.width(msg, 16))/2, float64(r.Min.Y+head+r.Dy()/3), 16, ink)
+			g.endRow(dst, r.Max.X-16, r.Max.Y-touchH-12, "취소", back, action{"승급하기", true, nil})
+			return
 		}
 		g.promotionBody(dst, p, 1, r, float64(r.Min.Y+head))
 		act := action{"승급하기", true, func() { g.useInsu(p.cmd) }}
