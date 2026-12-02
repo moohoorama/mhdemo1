@@ -76,6 +76,7 @@
   "ExpMaxFactor": 2,
   "DuelXPPct": 100,
   "JoinShift": true,
+  "RejoinFloor": false,
   "ExpSupportPercent": 16,
   "PointsPerLevel": 100,
   "MaxLevel": 99,

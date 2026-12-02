@@ -53,6 +53,7 @@ type Rules struct {
 	ExpMaxFactor          float64
 	DuelXPPct             int  // a won duel's experience in percent of a level bar
 	JoinShift             bool // a joining officer takes the difficulty's EnemyShift as the enemy's troops do; otherwise it comes in at the stage level
+	RejoinFloor           bool // an officer coming back is raised at least to a newcomer's level; otherwise only by the levels of the battles missed
 	ExpSupportPercent     int
 	PointsPerLevel        int
 	MaxLevel              int

@@ -46,8 +46,15 @@ func TestAwayOfficerComesBack(t *testing.T) {
 		assert.Equal(t, "return", e.events[len(e.events)-1].Kind)
 	})
 
-	t.Run("never below a newcomer", func(t *testing.T) {
+	t.Run("only by the battles missed, even below a newcomer", func(t *testing.T) {
 		e := leave(5)
+		assert.Equal(t, 5+R.StageLevel(20)-R.StageLevel(19), e.welcome("zhangfei", 20).Level)
+	})
+
+	t.Run("never below a newcomer with the rejoin floor", func(t *testing.T) {
+		e := leave(5)
+		e.data.Rules.RejoinFloor = true
+		t.Cleanup(func() { e.data.Rules.RejoinFloor = R.RejoinFloor })
 		assert.Equal(t, e.joinLevel(20), e.welcome("zhangfei", 20).Level)
 	})
 
@@ -55,8 +62,8 @@ func TestAwayOfficerComesBack(t *testing.T) {
 		e := leave(R.PromoteLevels[0])
 		class := e.state.Away[0].Class
 		back := 20
-		for e.joinLevel(back) < R.PromoteLevels[1] {
-			back++ // a battle late enough that a newcomer would join a tier higher
+		for R.PromoteLevels[0]+R.StageLevel(back)-R.StageLevel(19) < R.PromoteLevels[1] {
+			back++ // a battle late enough that the levels missed reach the next tier
 		}
 		o := e.welcome("zhangfei", back)
 		assert.GreaterOrEqual(t, o.Level, R.PromoteLevels[1])
