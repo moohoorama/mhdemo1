@@ -109,6 +109,9 @@ func (g *Game) readSlots() map[string]saveRow {
 					r.place = s.Place
 				}
 			}
+			if s.Resorties > 0 {
+				r.place += fmt.Sprintf(" · 재출진 %d회", s.Resorties)
+			}
 			r.chapter = d.ChapterNumber(s.Node)
 			r.lv = lordLevel(d.Characters, s)
 			out[slot] = r

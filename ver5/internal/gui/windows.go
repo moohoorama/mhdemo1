@@ -530,7 +530,9 @@ func (g *Game) resultWindow(dst *ebiten.Image, o core.Observation) {
 			reason = fmt.Sprintf("%d턴 제한 초과", st.TurnLimit)
 		}
 		g.centered(dst, reason, float64(uiW/2), 346, 19, ink)
-		g.btn(dst, image.Rect(r.Min.X+40, 420, r.Max.X-40, 456), "배치부터 재도전", func() { g.request(session.Request{Op: "retry"}) })
+		g.btn(dst, image.Rect(r.Min.X+40, 404, r.Min.X+260, 440), "재배치", func() { g.request(session.Request{Op: "retry"}) })
+		g.btn(dst, image.Rect(r.Max.X-260, 404, r.Max.X-40, 440), "재출진", func() { g.request(session.Request{Op: "resortie"}) })
+		g.centered(dst, "재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", float64(uiW/2), 448, 13, muted)
 		g.btn(dst, image.Rect(r.Min.X+40, 466, r.Min.X+260, 502), "불러오기", func() { g.openOverlay("load") })
 		g.btn(dst, image.Rect(r.Max.X-260, 466, r.Max.X-40, 502), "시작 메뉴", func() { g.request(session.Request{Op: "title"}) })
 		return

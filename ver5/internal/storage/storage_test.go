@@ -18,42 +18,42 @@ func TestSlotsChecksumAndAtomicFailure(t *testing.T) {
 	}
 	s := Store{t.TempDir()}
 	a := core.New(d, 2).Snapshot()
-	if err = s.Save("1", a, false); err != nil {
+	if err = s.Save("1", a, nil, false); err != nil {
 		t.Fatal(err)
 	}
 	b, err := s.Load("1")
 	if err != nil || !reflect.DeepEqual(a, b) {
 		t.Fatal("roundtrip", err)
 	}
-	if err = s.Save("1", a, false); err == nil {
+	if err = s.Save("1", a, nil, false); err == nil {
 		t.Fatal("overwrite lacks intent")
 	}
 	a.Revision = 2
-	if err = s.Save("1", a, true); err != nil {
+	if err = s.Save("1", a, nil, true); err != nil {
 		t.Fatal(err)
 	}
 	b, _ = s.Load("1")
 	if b.Revision != 2 {
 		t.Fatal("overwrite")
 	}
-	if err = s.Save("11", a, true); err == nil {
+	if err = s.Save("11", a, nil, true); err == nil {
 		t.Fatal("11th slot")
 	}
 	for i := 2; i <= 10; i++ {
-		if err = s.Save(fmt.Sprint(i), a, true); err != nil {
+		if err = s.Save(fmt.Sprint(i), a, nil, true); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err = s.Save("10", a, true); err != nil {
+	if err = s.Save("10", a, nil, true); err != nil {
 		t.Fatal(err)
 	}
-	if err = s.Save("auto", a, true); err == nil {
+	if err = s.Save("auto", a, nil, true); err == nil {
 		t.Fatal("legacy auto slot")
 	}
 	if len(s.Slots()) != 10 {
 		t.Fatal("slot count")
 	}
-	p := filepath.Join(s.Dir, "slot-1.json")
+	p := filepath.Join(s.Dir, "save-1.json.gz")
 	bytes, _ := os.ReadFile(p)
 	if err = os.WriteFile(p, append(bytes, []byte("broken")...), 0600); err != nil {
 		t.Fatal(err)
@@ -66,7 +66,7 @@ func TestSlotsChecksumAndAtomicFailure(t *testing.T) {
 	}
 	blocked := filepath.Join(s.Dir, "blocked")
 	_ = os.WriteFile(blocked, []byte("file"), 0600)
-	if err = (Store{Dir: blocked}).Save("1", a, true); err == nil {
+	if err = (Store{Dir: blocked}).Save("1", a, nil, true); err == nil {
 		t.Fatal("expected write failure")
 	}
 	after, _ := os.ReadFile(p)

@@ -70,10 +70,10 @@ func TestChronicleKeepsReachedPointsApartFromSlots(t *testing.T) {
 		before := chronicleBytes(t, s.Store.Dir)
 		request(t, s, Request{Op: "save", Slot: "1"})
 		for i := 0; i < 12; i++ {
-			require.NoError(t, s.Store.Autosave(s.Engine.Snapshot()))
+			require.NoError(t, s.Store.Autosave(s.Engine.Snapshot(), nil))
 		}
 		assert.Equal(t, before, chronicleBytes(t, s.Store.Dir), "slots never write the chronicle")
-		require.NoError(t, os.Remove(filepath.Join(s.Store.Dir, "slot-1.json")))
+		require.NoError(t, os.Remove(filepath.Join(s.Store.Dir, "save-1.json.gz")))
 		assert.Len(t, s.Chronicle(), 2, "deleting a save leaves the chronicle")
 	})
 	t.Run("a new session on the same folder lists the same points", func(t *testing.T) {

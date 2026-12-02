@@ -61,6 +61,9 @@ func New(d *content.Data, dir string) (*Session, error) {
 			log.Printf("restore report: %v", err)
 		}
 	}
+	if err := s.Store.Migrate(); err != nil {
+		log.Print(err) // the slots not moved are still read from their old files
+	}
 	v, err := s.Store.LoadSettings()
 	s.Settings = v
 	return s, err
@@ -124,6 +127,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err != nil {
 			return nil, err
 		}
+		e.Record(&core.History{Seed: q.Seed, Difficulty: q.Difficulty})
 		s.Engine = e
 		s.Screen = "playing"
 		s.Dirty = true
@@ -139,6 +143,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err != nil {
 			return nil, err
 		}
+		recordFrom(e)
 		s.Engine = e
 		s.Screen = "playing"
 		s.Dirty = true
@@ -183,7 +188,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if !storage.IsManualSlot(q.Slot) {
 			return nil, fmt.Errorf("InvalidSlot")
 		}
-		if err := s.Store.Save(q.Slot, s.Engine.Snapshot(), q.Overwrite); err != nil {
+		if err := s.Store.Save(q.Slot, s.Engine.Snapshot(), s.Engine.History(), q.Overwrite); err != nil {
 			return nil, err
 		}
 		s.Dirty = false
@@ -192,7 +197,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		snap, err := s.Store.Load(q.Slot)
+		snap, hist, err := s.Store.LoadGame(q.Slot)
 		if err != nil {
 			return nil, err
 		}
@@ -203,6 +208,11 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		candidate, err := restore(s.Data, snap)
 		if err != nil {
 			return nil, err
+		}
+		if hist != nil {
+			candidate.Record(hist) // the game goes on from where its history left off
+		} else {
+			recordFrom(candidate)
 		}
 		s.Engine = candidate
 		s.unchronicled = false
@@ -236,11 +246,15 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		}
 		r.Preview = &v
 		return nil, nil
-	case "retry":
+	case "retry", "resortie":
 		if err := rev(); err != nil {
 			return nil, err
 		}
-		if err := s.Engine.Retry(); err != nil {
+		again := s.Engine.Retry
+		if q.Op == "resortie" {
+			again = s.Engine.Resortie
+		}
+		if err := again(); err != nil {
 			return nil, err
 		}
 		s.Dirty = true
@@ -298,6 +312,13 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		return v.Events, err
 	}
 	return nil, fmt.Errorf("UnknownOperation")
+}
+
+// recordFrom has the engine keep its history from the state it stands in: a game taken up from a save without
+// one, or started at a waypoint.
+func recordFrom(e *core.Engine) {
+	st := e.Snapshot()
+	e.Record(&core.History{Start: &st})
 }
 
 // AdvanceEnemies plays every AI army's turn up to the allies' and saves at allied turn starts.
@@ -382,16 +403,20 @@ func (s *Session) stepAI() (core.Result, error) {
 func (s *Session) apply(c core.Command) (core.Result, error) {
 	beforeExplore, from := s.View().Explore, s.View().Node
 	var walk *core.State
+	var walkOps int
 	if c.Kind == "sortie" {
 		state := s.Engine.Snapshot()
 		walk = &state
+		if h := s.Engine.History(); h != nil {
+			walkOps = len(h.Ops)
+		}
 	}
 	r, err := s.Engine.Apply(c)
 	if err != nil {
 		return r, err
 	}
 	if walk != nil {
-		s.autosave(*walk, &r)
+		s.autosaveAt(*walk, walkOps, &r)
 	}
 	s.chronicleReached(from, &r)
 	if c.Kind == "next" || c.Kind == "choose" || c.Kind == "talk" || c.Kind == "sortie" {
@@ -411,9 +436,26 @@ func (s *Session) apply(c core.Command) (core.Result, error) {
 	return r, nil
 }
 
-// autosave writes the state to the next automatic slot; a failure is told as an event, not an error.
+// autosave writes the state to the next automatic slot with the game's history; a failure is told as an event,
+// not an error.
 func (s *Session) autosave(state core.State, r *core.Result) {
-	if err := s.Store.Autosave(state); err != nil {
+	h := s.Engine.History()
+	n := 0
+	if h != nil {
+		n = len(h.Ops)
+	}
+	s.autosaveAt(state, n, r)
+}
+
+// autosaveAt is autosave of a state the game stood in after the first ops operations of its history.
+func (s *Session) autosaveAt(state core.State, ops int, r *core.Result) {
+	var h *core.History
+	if all := s.Engine.History(); all != nil {
+		at := *all
+		at.Ops = all.Ops[:ops]
+		h = &at
+	}
+	if err := s.Store.Autosave(state, h); err != nil {
 		r.Events = append(r.Events, core.Event{Kind: "autosave-failed", Text: "자동 저장 실패: " + err.Error()})
 	}
 }

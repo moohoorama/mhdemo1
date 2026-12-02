@@ -271,7 +271,12 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 
 // SetDamagePct scales the damage of every blow to pct percent; the setting travels with snapshots,
 // so previews and trial copies deal the same damage.
-func (e *Engine) SetDamagePct(pct int) { e.state.DamagePct = pct }
+func (e *Engine) SetDamagePct(pct int) {
+	if pct != e.state.DamagePct {
+		e.state.DamagePct = pct
+		e.note(Command{Kind: OpScale, Option: "damage", Count: pct})
+	}
+}
 
 // SetImmortal keeps units standing: no blow brings them below 1 HP. who is a comma-separated list of characters,
 // "ally" for every unit of the player's side. Only the simulators use it (cmd/_campaign -immortal), to follow a
@@ -300,6 +305,10 @@ func (e *Engine) Guided(kind string) bool { return e.state.Guided[kind] }
 // MarkGuided notes that guide kind's first showing has been seen; like the settings above it changes the state
 // without a command, and a retry keeps it. The map is replaced, not changed: committed states share it.
 func (e *Engine) MarkGuided(kind string) {
+	if e.state.Guided[kind] {
+		return
+	}
+	defer e.note(Command{Kind: OpGuided, Option: kind})
 	m := maps.Clone(e.state.Guided)
 	if m == nil {
 		m = map[string]bool{}
@@ -309,7 +318,12 @@ func (e *Engine) MarkGuided(kind string) {
 }
 
 // SetXPPct scales the experience every battle action earns to pct percent.
-func (e *Engine) SetXPPct(pct int) { e.state.XPPct = pct }
+func (e *Engine) SetXPPct(pct int) {
+	if pct != e.state.XPPct {
+		e.state.XPPct = pct
+		e.note(Command{Kind: OpScale, Option: "xp", Count: pct})
+	}
+}
 
 // Restore rebuilds an engine from a state saved with this data; one saved before the data changed fails
 // with ChangedContent, which RestoreChanged takes anyway.
@@ -919,6 +933,33 @@ func (e *Engine) strikeEstimate(a, b string, cureConfusion bool) float64 {
 		s := e.data.Skills[name]
 		if (s.Kind == content.KindPhysical || s.Kind == content.KindMagic) && e.cost(u, s) <= u.MP {
 			best = max(best, e.damage(u, v, s)*e.hitChanceFor(u, v, s, true)/100)
+		}
+	}
+	return best
+}
+
+// StrikeAtWorst is a's hardest blow on b as the dice can make it: the blow landing, critical when a critical can
+// happen, and struck twice when a second strike can. With Strike it tells the AI how far one bad roll reaches.
+func (e *Engine) StrikeAtWorst(a, b string) float64 {
+	u, v := e.unit(a), e.unit(b)
+	if u == nil || v == nil || u.HP <= 0 || v.HP <= 0 {
+		return 0
+	}
+	worst := func(s content.Skill) float64 {
+		d := e.damage(u, v, s)
+		if e.critChance(u, v, s) > 0 {
+			d *= e.data.Rules.CritMultiplier + e.fx(u, content.FxCritBoost)
+		}
+		if s.Kind == content.KindPhysical && (s.Strikes > 1 || e.doubleChance(u, v, s) > 0) {
+			d *= 1 + e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy)
+		}
+		return d
+	}
+	best := worst(e.basic())
+	for _, name := range e.skills(e.char(u.Character)) {
+		s := e.data.Skills[name]
+		if (s.Kind == content.KindPhysical || s.Kind == content.KindMagic) && e.cost(u, s) <= u.MP {
+			best = max(best, worst(s))
 		}
 	}
 	return best

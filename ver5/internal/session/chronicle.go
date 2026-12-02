@@ -66,6 +66,7 @@ func (s *Session) loadChronicle(node, route string, changed bool) error {
 	if err != nil {
 		return err
 	}
+	recordFrom(candidate)
 	s.Engine = candidate
 	s.unchronicled = false
 	return nil

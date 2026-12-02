@@ -69,7 +69,7 @@ type feedback struct {
 	wantShot bool
 	shot     *image.RGBA
 	entry    *textEntry // the comment being typed
-	dir      string // where bundles go; the save folder's feedback/ when empty
+	dir      string     // where bundles go; the save folder's feedback/ when empty
 }
 
 // fbInput is what the player did this tick, read from the devices (or given by a test).
@@ -257,6 +257,12 @@ func (g *Game) writeFeedback(at time.Time) (string, error) {
 	if g.S.Engine != nil {
 		if err := put("now.json", g.S.Engine.Snapshot()); err != nil {
 			return "", err
+		}
+		if h := g.S.Engine.History(); h != nil {
+			// the game from its beginning: srpg-cli -replay <this folder>/history.json plays it back
+			if err := put("history.json", h); err != nil {
+				return "", err
+			}
 		}
 	}
 	meta := map[string]any{"at": at.Format(time.RFC3339), "place": g.fbPlace(), "ui": [2]int{uiW, uiH}, "ui_px": uiPx,

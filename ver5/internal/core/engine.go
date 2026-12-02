@@ -29,8 +29,10 @@ type Engine struct {
 	castMP           int
 	reprisalActor    string
 	reprisalBonus    float64
-	immortal         string // who no blow brings below 1 HP (SetImmortal, simulators only)
-	unchecked        bool   // a test fixture that bends the rules: Apply skips the restore check of tests
+	immortal         string        // who no blow brings below 1 HP (SetImmortal, simulators only)
+	unchecked        bool          // a test fixture that bends the rules: Apply skips the restore check of tests
+	onApply          func(Command) // told every operation done on the engine (OnApply), for tapes
+	history          *History      // where every operation done on the engine is kept (Record)
 	// the experience a command earns, gathered by officer and given at its end in one sum each (Apply)
 	pooling bool
 	pool    map[string]int
@@ -274,8 +276,13 @@ func (e *Engine) Apply(c Command) (r Result, err error) {
 	}
 	r = Result{t.state.Revision, t.events}
 	e.replace(t)
+	e.note(c)
 	return r, nil
 }
+
+// OnApply has f told every operation done on this engine from now on, after it took effect: the commands Apply
+// carries out and the History operations done outside it. Engines made from this one's state do not inherit it.
+func (e *Engine) OnApply(f func(Command)) { e.onApply = f }
 
 // checkInMap fails if a living unit stands outside the map: no command may leave one there.
 func (e *Engine) checkInMap() error {
@@ -293,16 +300,52 @@ func (e *Engine) checkInMap() error {
 
 // replace makes e the engine t, keeping what lives outside the state (SetImmortal).
 func (e *Engine) replace(t *Engine) {
-	t.immortal, t.unchecked = e.immortal, e.unchecked
+	t.immortal, t.unchecked, t.onApply, t.history = e.immortal, e.unchecked, e.onApply, e.history
 	*e = *t
 }
 
+// Retry takes a lost battle again from its preparation, as the party stood before it.
 func (e *Engine) Retry() error {
+	if err := e.retry(false); err != nil {
+		return err
+	}
+	e.note(Command{Kind: OpRetry})
+	return nil
+}
+
+// Resortie (재출진) takes a lost battle again from its preparation keeping what the officers grew in the lost try:
+// their levels, experience and the trait points those brought. It makes the battle easier, so the game counts it
+// (State.Resorties), and the saves and the story's end say how many times.
+func (e *Engine) Resortie() error {
+	if err := e.retry(true); err != nil {
+		return err
+	}
+	e.note(Command{Kind: OpResortie})
+	return nil
+}
+
+func (e *Engine) retry(keepGrowth bool) error {
 	if e.state.Phase != "result" || e.state.Result != "defeat" || e.state.Checkpoint == nil {
 		return fail("WrongPhase")
 	}
 	rev := e.state.Revision + 1
-	t, err := Restore(e.data, *e.state.Checkpoint)
+	cp := copyOf(*e.state.Checkpoint)
+	resorties := e.state.Resorties
+	if keepGrowth {
+		resorties++
+		grown := map[string]Character{}
+		for _, c := range e.Snapshot().Characters { // the officers as they stand now, not as last written into the state
+			grown[c.ID] = c
+		}
+		for i := range cp.Characters {
+			c := &cp.Characters[i]
+			if g, ok := grown[c.ID]; ok && g.Level > c.Level || ok && g.Level == c.Level && g.XP > c.XP {
+				c.Level, c.XP, c.XPShareRemainder, c.Points = g.Level, g.XP, g.XPShareRemainder, c.Points+(g.Level-c.Level)*e.data.Rules.PointsPerLevel
+			}
+		}
+	}
+	cp.Resorties = resorties
+	t, err := Restore(e.data, cp)
 	if err != nil {
 		return err
 	}

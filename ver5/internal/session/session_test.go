@@ -68,14 +68,14 @@ func TestSaveLoadMenusAndRevision(t *testing.T) {
 	}
 	request(t, s, Request{Op: "save", Slot: "1", Overwrite: true})
 	before = snapshot(s)
-	p := filepath.Join(s.Store.Dir, "slot-1.json")
+	p := filepath.Join(s.Store.Dir, "save-1.json.gz")
 	_ = os.WriteFile(p, []byte("bad"), 0600)
 	if s.Handle(Request{Op: "load", Slot: "1", Discard: true}).OK || snapshot(s) != before {
 		t.Fatal("bad load replaced game")
 	}
 	bad := s.Engine.Snapshot()
 	bad.Core = "future"
-	if err := s.Store.Save("2", bad, false); err != nil {
+	if err := s.Store.Save("2", bad, nil, false); err != nil {
 		t.Fatal(err)
 	}
 	if s.Handle(Request{Op: "load", Slot: "2", Discard: true}).Error != "IncompatibleSave" || snapshot(s) != before {
@@ -83,7 +83,7 @@ func TestSaveLoadMenusAndRevision(t *testing.T) {
 	}
 	old := s.Engine.Snapshot()
 	old.ContentHash = "before-an-edit"
-	if err := s.Store.Save("3", old, false); err != nil {
+	if err := s.Store.Save("3", old, nil, false); err != nil {
 		t.Fatal(err)
 	}
 	if s.Handle(Request{Op: "load", Slot: "3", Discard: true}).Error != "ChangedContent" || snapshot(s) != before {

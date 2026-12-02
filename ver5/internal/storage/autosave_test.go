@@ -13,14 +13,14 @@ func TestAutosaveRotationAndManualIsolation(t *testing.T) {
 	dir := t.TempDir()
 	store := Store{Dir: dir}
 	manual := core.State{Revision: 999}
-	require.NoError(t, store.Save("1", manual, false))
-	require.NoError(t, store.save("auto1", core.State{Phase: "scenario", Revision: 998}, false, 21))
+	require.NoError(t, store.Save("1", manual, nil, false))
+	require.NoError(t, store.save("auto1", core.State{Phase: "scenario", Revision: 998}, nil, false, 21))
 	for revision := uint64(1); revision <= 12; revision++ {
 		// A new store instance must continue the disk-backed rotation.
 		store = Store{Dir: dir}
-		require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: revision}))
+		require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: revision}, nil))
 		if revision <= 2 {
-			require.NoError(t, store.Autosave(core.State{Phase: "scenario", Revision: revision + 20}))
+			require.NoError(t, store.Autosave(core.State{Phase: "scenario", Revision: revision + 20}, nil))
 		}
 	}
 	for slot, revision := range map[string]uint64{
@@ -35,7 +35,7 @@ func TestAutosaveRotationAndManualIsolation(t *testing.T) {
 	// Reading an older save does not change the next slot.
 	_, err := store.Load("auto-battle3")
 	require.NoError(t, err)
-	require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: 13}))
+	require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: 13}, nil))
 	state, err := store.Load("auto-battle3")
 	require.NoError(t, err)
 	assert.Equal(t, uint64(13), state.Revision)
@@ -43,15 +43,15 @@ func TestAutosaveRotationAndManualIsolation(t *testing.T) {
 
 func TestAutosaveFailurePreservesRotation(t *testing.T) {
 	store := Store{Dir: t.TempDir()}
-	require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: 1}))
-	blocked := filepath.Join(store.Dir, "slot-auto-battle2.json")
+	require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: 1}, nil))
+	blocked := filepath.Join(store.Dir, "save-auto-battle2.json.gz")
 	require.NoError(t, os.Mkdir(blocked, 0700))
-	require.Error(t, store.Autosave(core.State{Phase: "battle", Revision: 2}))
+	require.Error(t, store.Autosave(core.State{Phase: "battle", Revision: 2}, nil))
 	first, err := store.Load("auto-battle1")
 	require.NoError(t, err)
 	assert.Equal(t, uint64(1), first.Revision)
 	require.NoError(t, os.Remove(blocked))
-	require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: 2}))
+	require.NoError(t, store.Autosave(core.State{Phase: "battle", Revision: 2}, nil))
 	second, err := store.Load("auto-battle2")
 	require.NoError(t, err)
 	assert.Equal(t, uint64(2), second.Revision)

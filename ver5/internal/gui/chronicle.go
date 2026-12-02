@@ -117,6 +117,7 @@ type chronicleView struct {
 	mapOff [2]float64 // where the map is drawn from in its panel, gliding toward the chosen point
 	mapSet bool
 	free   bool // debug: any disc starts a game set up as the waypoint window does (level, battle flags)
+	again  int  // the chosen point's 재출진 count
 }
 
 func chronicleKey(node, route string) string { return node + "@" + route }
@@ -300,7 +301,7 @@ func (v *chronicleView) armReached(arm string, f *content.Fork, d *content.Data)
 // pickChronicle chooses the i-th disc and reads the officers of its point.
 func (g *Game) pickChronicle(i int) {
 	v := &g.chron
-	v.sel, v.party = i, nil
+	v.sel, v.party, v.again = i, nil, 0
 	if i < 0 || !v.nodes[i].reached() {
 		return
 	}
@@ -310,6 +311,7 @@ func (g *Game) pickChronicle(i int) {
 		log.Printf("지난 이야기 %s: %v", n.w.Node, err)
 		return
 	}
+	v.again = state.Resorties
 	for _, c := range state.Characters {
 		if !c.Temp && !c.Dead && len(v.party) < chronOfficers {
 			v.party = append(v.party, c)
@@ -524,6 +526,9 @@ func (g *Game) chronicleDetail(dst *ebiten.Image, r image.Rectangle) {
 	y += 16
 	g.label(dst, "마지막 플레이", left, y, 15, muted)
 	g.label(dst, n.entry.At.Format("2006년 1월 2일 15:04"), left+120, y, 15, ink)
+	if v.again > 0 {
+		g.label(dst, fmt.Sprintf("재출진 %d회", v.again), left+340, y, 15, muted)
+	}
 	y += 34
 	g.label(dst, "주요 장수", left, y, 15, muted)
 	y += 28

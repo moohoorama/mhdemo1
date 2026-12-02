@@ -104,7 +104,7 @@ func TestAutosaveFailureKeepsAppliedCommand(t *testing.T) {
 	s := autosaveBattle(t)
 	request(t, s, Request{Op: "command", Command: core.Command{Kind: "end"}})
 	// Block the next automatic slot; the resolved phase must still reach the new round.
-	require.NoError(t, os.Mkdir(filepath.Join(s.Store.Dir, "slot-auto-battle2.json"), 0700))
+	require.NoError(t, os.Mkdir(filepath.Join(s.Store.Dir, "save-auto-battle2.json.gz"), 0700))
 	actions, err := s.ResolvePhase()
 	require.NoError(t, err)
 	assert.Equal(t, 2, s.Engine.Observe().Round)

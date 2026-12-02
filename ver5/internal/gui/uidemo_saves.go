@@ -47,27 +47,27 @@ func demoSaves(d *Demo) error {
 	}
 	stamp := func(slot string, ago time.Duration) {
 		t := time.Now().Add(-ago)
-		_ = os.Chtimes(filepath.Join(st.Dir, "slot-"+slot+".json"), t, t)
+		_ = os.Chtimes(filepath.Join(st.Dir, "save-"+slot+".json.gz"), t, t)
 	}
 	g.S.Engine, g.S.Screen = core.New(data, 1), "playing"
 	story := g.S.Engine.Snapshot()
-	if err := st.Save("2", story, true); err != nil {
+	if err := st.Save("2", story, nil, true); err != nil {
 		return err
 	}
 	stamp("2", 50*time.Hour)
-	if err := st.Autosave(story); err != nil {
+	if err := st.Autosave(story, nil); err != nil {
 		return err
 	}
 	stamp(storage.AutoScenario.Slots()[0], 2*time.Hour)
 	battle := e.Snapshot()
 	for round := 1; round <= 4; round++ {
 		battle.Round = round
-		if err := st.Autosave(battle); err != nil {
+		if err := st.Autosave(battle, nil); err != nil {
 			return err
 		}
 		stamp(storage.AutoBattle.Slots()[round-1], time.Duration(5-round)*7*time.Minute)
 	}
-	if err := st.Save("1", battle, true); err != nil {
+	if err := st.Save("1", battle, nil, true); err != nil {
 		return err
 	}
 	stamp("1", 3*time.Hour)

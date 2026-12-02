@@ -1277,6 +1277,9 @@ func (g *Game) completeWindow(dst *ebiten.Image, o core.Observation) {
 		g.centered(dst, g.lastWon()+" 완료", float64(uiW/2), 220, 34, gold)
 		g.centered(dst, fmt.Sprintf("%d번의 싸움을 마쳤습니다.", len(g.S.Data.Stages)), float64(uiW/2), 276, 19, ink)
 	}
+	if n := g.S.Engine.Snapshot().Resorties; n > 0 {
+		g.centered(dst, fmt.Sprintf("재출진 %d회", n), float64(uiW/2), 304, 15, muted)
+	}
 	y := 336
 	for _, c := range g.roster(o)[:min(4, len(g.roster(o)))] {
 		g.portrait(dst, c.ID, c.Class, float64(r.Min.X+80), float64(y), 48)

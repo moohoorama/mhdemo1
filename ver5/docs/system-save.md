@@ -3,7 +3,7 @@
 범위: 수동 슬롯, 회전 자동 저장, 불러오기, 재도전 체크포인트, 호환 검사, 저장 파일 위치. 도달한 지점마다 따로 남기는 저장은 [system-chronicle.md](system-chronicle.md)다.
 기준: 값이 다르면 `internal/storage/storage.go`, `internal/session/session.go`, `internal/core/api.go`(`Restore`)·`core/types.go`(`State`, 버전 상수)를 따른다.
 
-저장하는 것은 규칙 엔진의 상태(`core.State`)뿐이다. 카메라·창·연출·선택 상태는 저장하지 않고 불러온 뒤 화면이 상태에서 다시 만든다.
+저장하는 것은 규칙 엔진의 상태(`core.State`)와 새 게임부터 그 상태까지의 리플레이(`core.History`)다. 카메라·창·연출·선택 상태는 저장하지 않고 불러온 뒤 화면이 상태에서 다시 만든다.
 설정(AI 진행·기록 상세·대사 속도·UI 크기·데미지 배율)은 `settings.json`에 따로 있고 세이브에 섞이지 않는다.
 화면의 저장·불러오기 창은 [presentation-ui.md](presentation-ui.md), 구조는 [system-architecture.md](system-architecture.md)에 있다.
 
@@ -11,9 +11,9 @@
 
 | 슬롯 | 쓰는 때 | 파일 |
 |---|---|---|
-| 수동 `1`~`10` | 플레이어가 저장을 누를 때 | `slot-1.json` ~ `slot-10.json` |
-| 자동 시나리오 `auto-scenario1`~`auto-scenario10` | 출진 직전 | `slot-auto-scenario1.json` ~ `slot-auto-scenario10.json` |
-| 자동 전투 `auto-battle1`~`auto-battle10` | 전투 시작, 매 아군 턴 시작 | `slot-auto-battle1.json` ~ `slot-auto-battle10.json` |
+| 수동 `1`~`10` | 플레이어가 저장을 누를 때 | `save-1.json.gz` ~ `save-10.json.gz` |
+| 자동 시나리오 `auto-scenario1`~`auto-scenario10` | 출진 직전 | `save-auto-scenario1.json.gz` ~ |
+| 자동 전투 `auto-battle1`~`auto-battle10` | 전투 시작, 매 아군 턴 시작 | `save-auto-battle1.json.gz` ~ |
 
 - 수동 저장은 수동 슬롯에만 된다(자동 슬롯에 저장을 요청하면 `InvalidSlot`). 모든 슬롯에서 불러올 수 있다.
 - 이전 자동 저장 `auto1`~`auto10`은 원래 ID로 불러올 수 있다. 불러오기 창에서는 저장 단계에 맞는 자동 탭에 `이전` 표시와 함께 나온다.
@@ -24,10 +24,23 @@
 
 ## 파일 형식과 쓰기
 
-슬롯 파일은 봉투 JSON이다: `Sequence`(자동 저장 순번, 수동은 생략), `Format`(1), `Checksum`(상태 JSON의 SHA-256), `State`.
+슬롯 파일은 gzip으로 압축한 봉투 JSON이다: `Sequence`(자동 저장 순번, 수동은 생략), `Format`(2), `Checksum`(상태 JSON의 SHA-256), `State`, `History`.
+
+- `History`는 게임이 시작한 곳(새 게임의 시드·난이도, 또는 리플레이 없이 이어받은 상태 `Start`)과 그 뒤 엔진에 한 조작 전부(`Ops`)다. 조작은 엔진 명령과, 명령 밖에서 상태를 바꾸는 `@retry`(재배치)·`@resortie`(재출진)·`@scale`(피해·경험치 배율)·`@guided`(안내 표시)·`@reseed`다. 엔진이 결정적이라 `History`만으로 모든 상태를 되살린다.
+- 불러오면 저장된 `History`를 이어받아 계속 덧붙인다. 그래서 몇 번을 저장·불러오기 해도 새 게임부터 끊기지 않는다. 리플레이가 없는 옛 세이브나 지점(지난 이야기·디버그 이동)에서 시작한 게임은 그 상태를 `Start`로 둔다.
+- F12 의견 묶음에 `history.json`이 들어가고, `srpg-cli -content <데이터> -replay <세이브 파일 또는 history.json> [-stage B09 …]`로 재생한다([tools-autoplay.md](tools-autoplay.md) 테이프).
+- 크기: 압축해서 10판까지 진행에 10KB 안팎.
+
+### 옛 세이브 (형식 1)
+
+이전 빌드는 `slot-<슬롯>.json`(압축 없는 JSON, `Format` 1, 리플레이 없음)에 저장했다. 폴더는 그대로 두고 파일 이름만 바꿨다.
+
+- 세션을 열 때(`storage.Migrate`) 새 파일이 없는 슬롯의 옛 파일을 새 형식으로 다시 쓰고, 다시 읽어 상태가 같은지 확인한다. 옛 파일은 지우지 않아 이전 빌드로 돌아가도 그 세이브는 남는다(옮긴 뒤의 진행은 옛 파일에 없다).
+- 옮기지 못한 슬롯은 로그에 남기고 건너뛰며, 그 슬롯은 계속 옛 파일에서 읽는다.
+- 저장 폴더는 데스크톱이 `<사용자 설정 폴더>/srpg-cli`(GUI·CLI 같은 곳), 안드로이드가 `<앱 내부 저장소>/saves`이고 바뀌지 않았다.
 
 - 쓰기는 같은 폴더의 임시 파일에 쓰고 `fsync`한 뒤 이름을 바꾸는 방식이라 도중에 끊겨도 기존 파일이 남는다. 폴더는 권한 0700으로 만든다.
-- 읽을 때 JSON이 깨졌거나 체크섬이 다르면 `CorruptSave`, `Format`이 1이 아니면 `IncompatibleSave`다.
+- 읽을 때 JSON이 깨졌거나 체크섬이 다르면 `CorruptSave`, `Format`이 1·2가 아니면 `IncompatibleSave`다.
 - 불러오기 창에서 읽을 수 없는 슬롯은 `읽을 수 없음`으로 보인다.
 
 ## 자동 저장

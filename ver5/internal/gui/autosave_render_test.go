@@ -42,11 +42,11 @@ func TestRenderedAutosaveSlots(t *testing.T) {
 	for round := 1; round <= 4; round++ {
 		state := s.Engine.Snapshot()
 		state.Round = round
-		require.NoError(t, s.Store.Autosave(state))
+		require.NoError(t, s.Store.Autosave(state, nil))
 	}
-	require.NoError(t, s.Store.Autosave(story))
-	require.NoError(t, s.Store.Save("auto1", story, false))
-	require.NoError(t, s.Store.Save("1", s.Engine.Snapshot(), false))
+	require.NoError(t, s.Store.Autosave(story, nil))
+	require.NoError(t, s.Store.Save("auto1", story, nil, false))
+	require.NoError(t, s.Store.Save("1", s.Engine.Snapshot(), nil, false))
 	g, err := New(s, "../../assets/fonts/NotoSansKR.ttf", 17, "")
 	require.NoError(t, err)
 	defer g.Close()
