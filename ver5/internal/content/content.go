@@ -249,6 +249,7 @@ type Trait struct {
 	Cost       int    // learning cost; 0 = given only
 	Requires   []string
 	Effects    map[string]float64
+	Needs      []string `json:",omitempty"` // what the holder's unit must have for it to do anything: every entry, each by one of its "|"-joined Need tokens
 }
 type Skill struct {
 	Name, Desc    string

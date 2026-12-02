@@ -1639,14 +1639,14 @@
    "Level": 20,
    "Playable": true,
    "Traits": [
-    "charge_aim",
-    "do_or_die",
-    "pursuit"
+    "blunt_strike",
+    "onslaught",
+    "side_strike"
    ],
    "Learn": [
-    "charge_aim",
-    "do_or_die",
-    "pursuit"
+    "blunt_strike",
+    "onslaught",
+    "side_strike"
    ],
    "Equipment": [
     "short_bow",

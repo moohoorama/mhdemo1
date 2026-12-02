@@ -345,7 +345,9 @@ func (g *Game) deputyWindow(dst *ebiten.Image, x, y, w, h int) {
 		chips := image.Rect(rx, int(ty), right, y+h-68)
 		folded := y + 64 + 26 + len(statRows)*24 + 6 + 22 // where the chips start under the stats
 		lines := max(1, (y+h-68-folded+smallChipPitch-smallChipH)/smallChipPitch)
+		lead, dep := of.ID, picked.id
 		g.smallChips(dst, picked.traits, chips, lines, g.party.depAll,
+			func(id string) bool { return g.S.Engine.TraitIdle(lead, dep, id) },
 			func() { g.party.depAll = !g.party.depAll },
 			func(id string) { g.deputyInfo = equipChip{"deputy", id} })
 	}

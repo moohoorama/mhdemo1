@@ -6,9 +6,11 @@ import (
 	"image/color"
 	"math"
 	"slices"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/vector"
+	"srpg/internal/content"
 	"srpg/internal/core"
 )
 
@@ -303,6 +305,9 @@ const (
 	smallChipPitch = 36
 )
 
+// idleChip fills a held trait's chip while the unit lacks what the trait needs.
+var idleChip = color.NRGBA{R: 38, G: 36, B: 35, A: 255}
+
 func (g *Game) smallChipW(name string) int {
 	return int(math.Ceil(8 + 18 + 5 + g.width(name, 13) + 10))
 }
@@ -359,7 +364,7 @@ func (g *Game) layoutSmallChips(ids []string, x0, right, lines int, all, fold bo
 
 // smallChips draws the chips laid out by layoutSmallChips from r's top left within r's width: pressing a trait
 // calls press, pressing "+n" or "접기" calls toggle. It gives the height used and the chips where they were drawn.
-func (g *Game) smallChips(dst *ebiten.Image, ids []string, r image.Rectangle, lines int, all bool, toggle func(), press func(id string)) (int, []smallChipAt) {
+func (g *Game) smallChips(dst *ebiten.Image, ids []string, r image.Rectangle, lines int, all bool, idle func(id string) bool, toggle func(), press func(id string)) (int, []smallChipAt) {
 	chips, used := g.layoutSmallChips(ids, r.Min.X, r.Max.X, lines, all, toggle != nil)
 	for i := range chips {
 		chips[i].r = chips[i].r.Add(image.Pt(0, r.Min.Y))
@@ -376,9 +381,16 @@ func (g *Game) smallChips(dst *ebiten.Image, ids []string, r image.Rectangle, li
 			}
 			continue
 		}
-		strokeRect(dst, float32(cr.Min.X)+.5, float32(cr.Min.Y)+.5, float32(cr.Dx()-1), smallChipH-1, 1, goldDim)
-		g.traitIconOf(dst, c.id, float64(cr.Min.X+8), float64(cr.Min.Y)+(smallChipH-18)/2, 18)
-		g.label(dst, c.label, float64(cr.Min.X+31), ty, 13, ink)
+		if idle != nil && idle(c.id) {
+			rect(dst, float32(cr.Min.X), float32(cr.Min.Y), float32(cr.Dx()), smallChipH, idleChip)
+			strokeRect(dst, float32(cr.Min.X)+.5, float32(cr.Min.Y)+.5, float32(cr.Dx()-1), smallChipH-1, 1, muted)
+			g.drawDimmedTraitIcon(dst, c.id, float64(cr.Min.X+8), float64(cr.Min.Y)+(smallChipH-18)/2, 18)
+			g.label(dst, c.label, float64(cr.Min.X+31), ty, 13, faintInk)
+		} else {
+			strokeRect(dst, float32(cr.Min.X)+.5, float32(cr.Min.Y)+.5, float32(cr.Dx()-1), smallChipH-1, 1, goldDim)
+			g.traitIconOf(dst, c.id, float64(cr.Min.X+8), float64(cr.Min.Y)+(smallChipH-18)/2, 18)
+			g.label(dst, c.label, float64(cr.Min.X+31), ty, 13, ink)
+		}
 		if press != nil {
 			id := c.id
 			g.addButton(hit, c.label, func() { press(id) })
@@ -429,6 +441,9 @@ func (g *Game) traitChip(dst *ebiten.Image, x, y int, e traitEntry, picked bool,
 	r := image.Rect(x, y+(touchH-chipH)/2, x+w, y+(touchH+chipH)/2)
 	fg := faintInk
 	switch {
+	case e.have && e.idle:
+		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), chipH, idleChip)
+		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(w-1), chipH-1, 1, muted)
 	case e.have:
 		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), chipH, color.NRGBA{R: 46, G: 32, B: 25, A: 255})
 		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(w-1), chipH-1, 1, gold)
@@ -441,7 +456,7 @@ func (g *Game) traitChip(dst *ebiten.Image, x, y int, e traitEntry, picked bool,
 		strokeRect(dst, float32(r.Min.X)-3, float32(r.Min.Y)-3, float32(w+6), chipH+6, 2, color.NRGBA{R: 255, G: 248, B: 225, A: 230})
 	}
 	iy := float64(r.Min.Y) + (chipH-traitIconSize)/2
-	if e.have || e.affordable {
+	if e.have && !e.idle || e.affordable {
 		g.traitIconOf(dst, e.id, float64(x+10), iy, traitIconSize)
 	} else {
 		g.drawDimmedTraitIcon(dst, e.id, float64(x+10), iy, traitIconSize)
@@ -534,11 +549,44 @@ func (g *Game) traitCard(dst *ebiten.Image, r image.Rectangle, id, from, note st
 	g.traitIconOf(dst, id, x, y+2, 32)
 	name := g.traitName(id)
 	g.label(dst, name, x+44, y-2, 18, gold)
-	g.label(dst, g.traitKindName(id)+" · "+from, x+52+g.width(name, 18), y+4, 12, muted)
+	head := g.traitKindName(id) + " · " + from
+	if n := g.traitNeeds(id); n != "" {
+		head += " · " + n
+	}
+	g.label(dst, head, x+52+g.width(name, 18), y+4, 12, muted)
 	g.label(dst, g.traitCardDesc(id, r.Dx()), x+44, y+26, 14, ink)
 	if note != "" {
 		g.label(dst, note, x+44, float64(r.Max.Y-24), 12, muted)
 	}
+}
+
+// needLabels name the Need tokens of a trait's Needs.
+var needLabels = map[string]string{
+	content.NeedMounted: "기병", content.NeedMelee: "근접 공격", content.NeedNoMelee: "근접 공격 아님", content.NeedRanged: "원거리 사격",
+	content.NeedSpell: "책략", content.NeedSingleSpell: "단일 대상 책략", content.NeedDebuff: "약화·계략",
+	content.NeedSpellOf + content.SpellAttack: "공격 책략", content.NeedSpellOf + content.SpellScheme: "계략",
+	content.NeedSpellOf + content.SpellHeal: "회복 책략", content.NeedSpellOf + content.SpellBuff: "강화 책략",
+}
+
+// traitNeeds says what trait id needs of its holder's unit, as "기병 · 원거리 사격", "" when nothing.
+func (g *Game) traitNeeds(id string) string {
+	all := []string{}
+	for _, need := range g.S.Data.Traits[id].Needs {
+		any := []string{}
+		for _, n := range strings.Split(need, "|") {
+			any = append(any, needLabels[n])
+		}
+		all = append(all, strings.Join(any, " 또는 "))
+	}
+	if len(all) == 0 {
+		return ""
+	}
+	return strings.Join(all, " · ") + "일 때"
+}
+
+// idleNote is the card note for a held trait that does nothing: what it waits for.
+func (g *Game) idleNote(id string) string {
+	return "지금은 발휘되지 않습니다 — " + g.traitNeeds(id) + " 발휘"
 }
 
 // shelvesOf sorts the trait catalog of an officer into the shelves 고유, 병종 and 장비: the equipment shelf holds
@@ -560,6 +608,7 @@ func (g *Game) shelvesOf(of *core.Character) []shelf {
 		for i := range rows {
 			rows[i].learnable = !rows[i].have && slices.Contains(learnable, rows[i].id)
 			rows[i].affordable = rows[i].learnable && rows[i].cost <= of.Points
+			rows[i].idle = rows[i].have && e.TraitIdle(of.ID, "", rows[i].id)
 		}
 	}
 	byID := map[string]traitEntry{}

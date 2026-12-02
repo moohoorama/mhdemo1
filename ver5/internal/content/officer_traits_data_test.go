@@ -53,7 +53,7 @@ func TestOfficerTraitDecisions(t *testing.T) {
 			{"hold_ground", "진지고수", 1000, nil, map[string]float64{"hold_ground": .3}},
 			{"shield_art", "방패술", 1000, nil, map[string]float64{"ranged_defense": .3}},
 			{"ranged_ward", "원거리피해감소", 1500, nil, map[string]float64{"ranged_ward": .5}},
-			{"formation_guard", "밀집대형", 800, nil, map[string]float64{"formation_defense": .04}},
+			{"formation_guard", "밀집대형", 700, nil, map[string]float64{"formation_defense": .04}},
 			{"castle_footing", "성내지형보조", 500, nil, map[string]float64{"castle_factor": .05}},
 			{"water_footing", "물지형보조", 500, nil, map[string]float64{"wet_factor": .05}},
 			{"swiftness", "신속", 1000, nil, map[string]float64{"haste": 2}},
@@ -78,7 +78,7 @@ func TestOfficerTraitDecisions(t *testing.T) {
 		assert.Equal(t, map[string]int{"civil_martial": 10, "ambition": 15, "feint": 20, "hegemony": 30}, cao.TraitAt)
 	})
 
-	t.Run("spells: 응급처치 10, 지형정비 3x3 for 20, 교란 two cells, no 도발", func(t *testing.T) {
+	t.Run("spells: 응급처치 10, 지형정비 3x3 for 20, no 도발", func(t *testing.T) {
 		assert.Equal(t, 10, d.Skills["first_aid"].Cost)
 		assert.Equal(t, ModeSelf, d.Skills["first_aid"].Mode)
 		m := d.Skills["terrain_mend"]
@@ -86,9 +86,6 @@ func TestOfficerTraitDecisions(t *testing.T) {
 		assert.Equal(t, ShapeSquare, m.Shape)
 		assert.Equal(t, 20, m.Cost)
 		assert.Contains(t, d.Classes["mystic"].Pool, "terrain_mend", "선술사 learns 지형정비")
-		dis := d.Skills["disrupt"]
-		assert.Equal(t, ModeAny, dis.Mode)
-		assert.Equal(t, 2, dis.Max)
 		assert.NotContains(t, d.Skills, "provoke")
 		assert.NotContains(t, d.Traits, "provoke_prep")
 	})

@@ -1,0 +1,7268 @@
+<title>특성 발휘 조건표</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; summary bar first, then the rule change, the open decisions, the class matrix, grouped lists, and the full filterable table. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #1b2230; --muted: #5a6474; --line: #dbe1e8; --soft: #eef2f6;
+  --accent: #2d5f8f;
+  --cA: #c4441a; --cB: #b07818; --cC: #2f6db0; --cD: #2a7f7a; --cE: #7a8494; --cF: #a9b1bd;
+  --yes: #2a7f4f; --no: #b8462e; --maybe: #b07818;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151b; --surface: #19202a; --ink: #e5e9ef; --muted: #9aa4b3; --line: #2a3340; --soft: #1f2833;
+    --accent: #7fb0e0;
+    --cA: #f07a52; --cB: #e0a845; --cC: #6ea4e4; --cD: #5cc2b9; --cE: #95a0b0; --cF: #5d6674;
+    --yes: #5cc28a; --no: #ee7a62; --maybe: #e0a845;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151b; --surface: #19202a; --ink: #e5e9ef; --muted: #9aa4b3; --line: #2a3340; --soft: #1f2833;
+  --accent: #7fb0e0;
+  --cA: #f07a52; --cB: #e0a845; --cC: #6ea4e4; --cD: #5cc2b9; --cE: #95a0b0; --cF: #5d6674;
+  --yes: #5cc28a; --no: #ee7a62; --maybe: #e0a845;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0; font-weight: 600; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 68ch; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+section { display: grid; gap: 14px; }
+.sec-head { display: grid; gap: 4px; }
+.sec-head p { color: var(--muted); max-width: 70ch; }
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.principle { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.principle b { font-weight: 600; }
+.principle span { color: var(--muted); font-size: 14px; }
+
+.bar { display: flex; height: 34px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--bg); }
+.bar button { border: 0; padding: 0; cursor: pointer; color: #fff; font: 600 13px var(--sans); min-width: 22px; font-variant-numeric: tabular-nums; }
+.bar button:focus-visible, .legend button:focus-visible, .chip:focus-visible, .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.legend button { background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--ink); font: 14px var(--sans); display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.legend em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.card.stripe { border-left: 4px solid var(--stripe, var(--line)); }
+.ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.ba > div { background: var(--soft); border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.ba small { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; }
+.ba strong { font-weight: 600; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.opts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.opts li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; }
+.opts li b { font-family: var(--mono); color: var(--muted); font-weight: 500; }
+.warn { color: var(--muted); font-size: 14px; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 13px; background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.matrix td.m { text-align: center; white-space: nowrap; font-weight: 600; }
+.matrix th.g { text-align: center; }
+.y { color: var(--yes); } .n { color: var(--no); } .k { color: var(--maybe); }
+.matrix .why { color: var(--muted); font-size: 13px; }
+.matrix tr.after td { background: color-mix(in srgb, var(--cA) 8%, transparent); }
+
+.cond-list { display: grid; gap: 10px; }
+.cond { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 16px; }
+.cond .lab { display: grid; gap: 2px; min-width: 0; }
+.cond .lab b { font-weight: 600; }
+.cond .lab span { color: var(--muted); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; min-width: 0; }
+.chip { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 2px 10px; font: 13px var(--sans); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip.dead { text-decoration: line-through; color: var(--muted); }
+@media (max-width: 640px) { .cond { grid-template-columns: 1fr; } }
+
+.insight { background: color-mix(in srgb, var(--cC) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--cC) 30%, var(--line)); border-radius: 8px; padding: 12px 16px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 5px 10px; font: 13px var(--sans); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); font-weight: 600; }
+.filters i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.filters input { flex: 1 1 200px; min-width: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 6px 10px; font: 14px var(--sans); }
+.full td.nm { white-space: nowrap; font-weight: 600; }
+.full td.nm small { display: block; font-weight: 400; color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.tag { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+.full td.desc { min-width: 240px; }
+.full td.src { color: var(--muted); font-size: 13px; min-width: 160px; }
+.full .extra { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+tr.flash td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px; }
+@media (prefers-reduced-motion: no-preference) { tr td { transition: background 0.4s; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid; gap:10px">
+    <h1>특성 발휘 조건표</h1>
+    <p class="lede"><code>ver5/idea/spe.md</code>(병종 태그와 부관·특성 궁합 설계안)를 적용했을 때 특성 <b id="total">211</b>개가 각각 어떻게 되는지 정리했습니다. 2026-12-02 작업 트리의 <code>traits.json</code>과 엔진 판정 코드를 기준으로 했습니다.</p>
+    <div class="principles">
+      <div class="principle"><b>유효 조건은 게임 규칙</b><span>사람과 AI에 같게, 본인 학습·부관 공유·장비 어디서 왔든 같게 판정합니다. 설계안이 새로 거는 조건은 기마술 하나입니다.</span></div>
+      <div class="principle"><b>행동 조건은 지금 그대로</b><span>원시처럼 그 행동을 할 때만 붙는 효과는 엔진 판정을 유지합니다. 못 쓰는 주장에게는 이유를 표시하고 AI는 가치를 0으로 봅니다.</span></div>
+      <div class="principle"><b>궁합은 AI 평가일 뿐</b><span>궁합이 낮다고 실제 효과를 깎지 않습니다. 이 표는 규칙 쪽만 다루고 AI 점수는 다루지 않습니다.</span></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="s-sum">
+    <div class="sec-head"><h2 id="s-sum">적용 후 분류</h2><p>막대나 범례를 누르면 아래 전체 표가 그 분류로 걸러집니다.</p></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section aria-labelledby="s-a">
+    <div class="sec-head"><h2 id="s-a">규칙이 바뀌는 특성</h2><p>설계안이 직접 정한 규칙 변경입니다.</p></div>
+    <div class="card stripe" style="--stripe: var(--cA)">
+      <h3>기마술 <span class="mono" style="color:var(--muted)">dash</span> · 이동력 +1</h3>
+      <div class="ba">
+        <div><small>지금</small><strong>누가 갖든 이동력 +1</strong><span>엔진이 병종을 보지 않고 이동력에 더합니다(<code>rules.go:222</code>).</span></div>
+        <div><small>적용 후</small><strong>기병만 이동력 +1</strong><span>기병 태그가 붙은 경기병·중기병·친위대·전차대·궁기병·노기병만 발휘합니다. 표시: “기마술 — 기병만 발휘”.</span></div>
+      </div>
+      <ul class="plain">
+        <li>기마술은 기병 계열만 배웁니다(경기병은 습득 목록, 중기병·궁기병·노기병·친위대는 성장 계획). 기마술을 주는 장비는 없고, 적 배치에서 따로 준 곳도 없습니다.</li>
+        <li>그래서 실제로 바뀌는 경우는 <b>기병 장수가 비기병 주장의 부관으로 붙을 때</b> 하나입니다. 지금은 주장이 이동력 +1을 받고, 적용 후에는 0입니다.</li>
+        <li>기병 본인, 기병 주장, 적 부대의 이동력은 그대로입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-b">
+    <div class="sec-head"><h2 id="s-b">함께 정해야 할 특성</h2><p>기마술만 기병 전용으로 바꾸면 같은 원칙과 어긋나는 이동 특성이 둘 있습니다. 설계안에는 없는 내용이라 선택지만 적었습니다.</p></div>
+    <div class="card stripe" style="--stripe: var(--cB)">
+      <h3>질풍 <span class="mono" style="color:var(--muted)">gale</span> · 이동력 +2</h3>
+      <p>배우려면 기마술이 먼저 필요하지만 어느 병종도 배우지 않습니다. 실제로는 말 장신구 <b>절영</b>·<b>백마</b>로만 얻고, 장신구는 병종 제한이 없어 보병·문관도 찹니다. 지금도 보병이 말 장신구를 차면 말 그림은 안 나오고 이동력만 +2가 됩니다.</p>
+      <ul class="opts">
+        <li><b>1</b><span>그대로 둔다. 보병은 기마술 +1은 못 받지만 절영·백마의 +2는 받는다.</span></li>
+        <li><b>2</b><span>질풍도 기병 조건을 건다. 말 장신구의 이동 보너스는 기병만 받는다.</span></li>
+      </ul>
+    </div>
+    <div class="card stripe" style="--stripe: var(--cB)">
+      <h3>마중적토 <span class="mono" style="color:var(--muted)">red_hare</span> · 이동력 +2, 견제 무시</h3>
+      <p>적토마 장신구의 특성입니다. 역시 병종 제한 없이 찰 수 있고, 효과 둘이 한 특성에 들어 있는 혼합 특성입니다.</p>
+      <ul class="opts">
+        <li><b>1</b><span>그대로 둔다.</span></li>
+        <li><b>2</b><span>이동력 +2만 기병 조건, 견제 무시는 누구나. 설계안이 말한 “일부 효과만 제한”에 해당합니다.</span></li>
+        <li><b>3</b><span>특성 전체에 기병 조건. 설계안은 일부만 제한하면 될 때 특성 전체를 끄지 말라고 했으므로, 견제 무시도 기병만의 것이라고 볼 때만 맞습니다.</span></li>
+      </ul>
+      <p class="warn">같은 말 장신구인 적로(답파: 지형 보정 최소 100)는 이동 효과가 아니므로 해당하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-m">
+    <div class="sec-head"><h2 id="s-m">병종별로 발휘되는 조건</h2><p>행동 조건 중 병종이 가르는 것들입니다. 마지막 줄은 적용 후 새로 생기는 조건입니다.</p></div>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    <div class="insight">병종이 스스로 배우는 특성(습득 목록·성장 계획) 가운데 그 병종에서 발휘되지 않는 것은 <b id="mismatch">0</b>개입니다. “발휘 안 됨”은 <b>부관 공유</b>와 <b>장비</b>에서만 생깁니다. 예를 들어 근접 보병 주장이 궁병 부관에게서 원시를 받거나, 궁병 주장이 다재다능을 받아 청홍검(청공)을 들 때입니다.</div>
+  </section>
+
+  <section aria-labelledby="s-c">
+    <div class="sec-head"><h2 id="s-c">행동 조건이 있는 특성</h2><p>규칙은 바뀌지 않습니다. 조건을 못 갖춘 주장에게 “발휘 안 됨 — 조건”을 표시하고, AI는 그 특성의 가치를 0으로 봅니다. 같은 부관이 조건까지 함께 주면(기사 + 원시, 화계 + 화공) 합쳐서 발휘됩니다.</p></div>
+    <h3>병종이 가르는 조건</h3>
+    <div class="cond-list" id="cond-class"></div>
+    <h3 style="margin-top:8px">가진 책략·특성이 가르는 조건</h3>
+    <p class="warn" style="max-width:70ch">병종과 무관하게, 본인과 부관이 가진 특성을 합쳐 판정합니다. 엔진은 지금도 책략 갈래를 주장·부관 특성을 합쳐 엽니다. 주장이 화계, 부관이 화계강화를 가지면 업화가 열립니다.</p>
+    <div class="cond-list" id="cond-spell"></div>
+  </section>
+
+  <section aria-labelledby="s-d">
+    <div class="sec-head"><h2 id="s-d">발휘되지만 쓸 곳이 있어야 하는 특성</h2><p>병법치를 늘리거나 아끼는 효과는 누구에게나 실제로 붙습니다. 다만 병법치를 쓰는 책략·병법이 없으면 쓸 데가 없습니다. 규칙 변화는 없고, 설계안의 궁합(AI 평가)에서만 낮게 봅니다.</p></div>
+    <div class="chips" id="chips-d"></div>
+  </section>
+
+  <section aria-labelledby="s-dep">
+    <div class="sec-head"><h2 id="s-dep">부관 공유에서 따로 보는 것</h2><p>설계안이 “실제 부관 허용·공유·중복·합산 규칙을 재사용한다”고 한 부분의 현재 규칙입니다. 적용 후에도 그대로입니다.</p></div>
+    <div class="card">
+      <ul class="plain">
+        <li>부관이 배운 특성은 종류와 상관없이 모두 넘어옵니다(특기·전법·책략). 부관의 <b>장비가 주는 특성은 넘어오지 않습니다</b>.</li>
+        <li>같은 특성은 한 번만 셉니다. 예외는 능력치 증가 5종으로, 주장과 부관이 둘 다 배우면 합산됩니다.</li>
+        <li>다른 특성끼리 같은 효과는 더해집니다. 원시 + 백보천양은 사거리 +4, 기마술 + 질풍은 이동력 +3, 일기당천 + 일신시담은 +20%, 저지 + 저지 강화는 이동력 −4입니다.</li>
+        <li>용인술은 주장이 직접 배운 것만 셉니다. 부관에게서 받으면 효과가 없습니다.</li>
+        <li>다재다능은 부관에게서 받아도 주장의 무기 장착에 쓰입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-h">
+    <div class="sec-head"><h2 id="s-h">기병만 배우지만 기병 조건이 없는 특성</h2><p>참고용입니다. 기병 계열만 배우는데 효과에는 기병 조건이 없어서 부관 공유로 보병도 발휘합니다. 설계안은 이것들을 바꾸자고 하지 않았습니다.</p></div>
+    <div class="scroll"><table id="horse"></table></div>
+  </section>
+
+  <section aria-labelledby="s-f">
+    <div class="sec-head"><h2 id="s-f">지금도 효과가 없는 특성</h2><p>설계안과 무관하게, 연결된 기술이 폐지되었거나 걸리는 대상이 없어 누구에게도 효과가 없습니다. 어느 병종도 배우지 않습니다.</p></div>
+    <div class="scroll"><table id="dead"></table></div>
+  </section>
+
+  <section aria-labelledby="s-all">
+    <div class="sec-head"><h2 id="s-all">전체 특성</h2><p>칩을 누르면 이 표의 해당 줄로 갑니다.</p></div>
+    <div class="filters" id="filters"></div>
+    <div class="count" id="count"></div>
+    <div class="scroll"><table class="full" id="full"></table></div>
+  </section>
+
+  <footer>
+    <span>분류 기준은 <code>gen.py</code>에 있고, 엔진 판정 위치는 <code>internal/core/rules.go</code>(사거리·근접·기병), <code>combat.go</code>(공격·책략 효과), <code>engine.go</code>(부관 특성 공유)입니다.</span>
+    <span>분류: 규칙 변경 = 설계안이 새로 거는 유효 조건 · 결정 필요 = 같은 원칙으로 다시 봐야 할 것 · 행동 조건 = 엔진이 이미 행동에서 확인 · 쓸 곳 필요 = 효과는 나지만 병법치 기술이 있어야 의미 · 누구나 = 보유자 조건 없음(지형·상대 조건은 있을 수 있음) · 효과 없음 = 지금도 작동하지 않음.</span>
+  </footer>
+</div>
+
+<script id="data" type="application/json">{
+ "traits": [
+  {
+   "id": "diagonal",
+   "name": "대각공격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "대각선 인접 칸도 공격한다(4방 → 8방). 장창·장풍과 함께면 공격 범위가 마름모가 된다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "경보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "경보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "중보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "권사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "long_spear",
+   "name": "장창",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "상하좌우로 2칸까지 찌른다(근접 판정). 공격 범위가 큰 십자가 된다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "palm_wind",
+   "name": "장풍",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "상하좌우로 2칸까지 친다(근접 판정). 공격 범위가 큰 십자가 된다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "권성",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "relentless",
+   "name": "연전",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "반드시 연속 공격에 성공한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "안량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장료",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "국의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "기령",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손관",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "위연",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "자웅일대검",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "deadly",
+   "name": "필살",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1500,
+   "desc": "물리 공격이 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "관우",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "여포",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허저",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장임",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "crit_boost",
+   "name": "치명타강화",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "치명타 피해 배율 +75%p(150% → 225%).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "의적",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "retaliate",
+   "name": "응징",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "원거리·인접을 가리지 않고, 사거리와 관계없이 모든 물리 공격에 반격한다. 책략에는 반응하지 않는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "거리와 상관없이 반격하므로 원거리 병종도 발휘.",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "문추",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "태사자",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "counter_boost",
+   "name": "반격강화",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "반격 피해 비율 +50%p(50% → 100%, 반격술 태세와 함께면 150%).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "assist",
+   "name": "협동",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "자기 차례에 공격범위 안의 적이 아군의 물리 공격을 받으면 같은 대상을 50% 피해로 추가 공격.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "unique",
+     "label": "고람",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "국의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장패",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "ambush_crit",
+   "name": "난전",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "산·숲에 있으면 물리 공격이 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서영",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "황충",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "cross_strike",
+   "name": "사방격(원)",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "원거리 물리 공격이 십자 범위가 된다. 주변 칸의 적은 50% 피해.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "발석거",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "발석거",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "square_strike",
+   "name": "팔방격(원)",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "원거리 물리 공격이 3×3 범위가 된다. 주변 칸의 적은 50% 피해.",
+   "requires": [
+    "사방격(원)"
+   ],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "pierce",
+   "name": "찔러공격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "대상 뒤의 적도 50% 피해를 받는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "equip",
+     "label": "장팔사모",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "breakthrough",
+   "name": "돌파",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "물리 공격의 첫 타가 명중하면 대상을 뒤로 1칸 밀어낸다. 밀 수 없으면 그 타격의 피해 +25%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조운",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장료",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "고순",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "악진",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서황",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장무",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조창",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "siegecraft",
+   "name": "공성",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "물리 공격 때 대상의 지형 보정이 100을 넘으면 100으로 본다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "발석거",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "발석거",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "venom",
+   "name": "독공",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "물리 공격이나 적에게 쓰는 책략이 명중하면 독을 건다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이각",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "정욱",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "drain",
+   "name": "심공",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "실제로 준 물리 피해의 10%만큼 병력을 회복한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "권사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "vital_strike",
+   "name": "급소",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "물리 공격이 빗나가도 피해의 절반이 들어간다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "hundred_foes",
+   "name": "일당백",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "주변 8칸의 적 1기당 공격력·방어력 +3%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장비",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "여포",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손견",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장료",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "악진",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조창",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "intimidate",
+   "name": "위압",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 700,
+   "desc": "적을 퇴각시키면 그 적의 주변 8칸에 있던 적에게 공격력 저하.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "관우",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "정원지",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이각",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "공손찬",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손견",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서영",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장패",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서황",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "lone_warrior",
+   "name": "일기당천",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "주변 8칸에 아군이 없으면 공격력·방어력 +10%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조운",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "태사자",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "위연",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마초",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "뇌동",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "sure_shot",
+   "name": "백발백중",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "원거리 공격이 반드시 명중한다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "황충",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "태사자",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조성",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채중",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "charge_strike",
+   "name": "돌진",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "자기 차례에 이동한 칸 수 × 공격력 +5%. 다음 자기 차례가 오기 전까지 유지되어 적 차례의 반격에도 적용된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "친위대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "charge_aim",
+   "name": "기습",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "이번 차례에 이동한 칸 수 × 물리 공격 명중률 +3%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "관우",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장합",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후돈",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후연",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "여몽",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "관평",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "후성",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "송헌",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "위연",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채중",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진손",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조순",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "감녕",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "양회",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마충",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "impact",
+   "name": "충격",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1000,
+   "desc": "4칸 이상 이동한 뒤 근접 공격하면 대상에게 방어력 저하.",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "친위대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "fallen_phoenix",
+   "name": "낙봉",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "문관 병종을 물리 공격하면 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "상대 조건(문관 병종). 보유자 병종과 무관.",
+   "src": []
+  },
+  {
+   "id": "anti_cavalry",
+   "name": "대기병 전술",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "기병을 물리 공격하면 근접·원거리 모두 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "상대 조건(기병). 보유자 병종과 무관.",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "공손찬",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "국의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진진",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "전예",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "pursuit",
+   "name": "추살",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "병력이 절반 이하인 대상에게 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "상대 조건(병력 절반 이하).",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "화웅",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "공손찬",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "문추",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서영",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "관평",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "송헌",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "전예",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마대",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "opening",
+   "name": "개전",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "대상의 병력이 50%를 넘은 만큼 피해 배율에 더한다(병력 100%면 +50%, 75%면 +25%, 50% 이하면 0).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "관우",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "화웅",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "vanguard",
+   "name": "선봉",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "매 자기 차례 자신에게 공격력 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "화웅",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손견",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "악진",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "위연",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장무",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조창",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마초",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "오란",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "do_or_die",
+   "name": "결사",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "병력이 절반 이하면 주는 피해 +50%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "문추",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손견",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "황개",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후돈",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "관평",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "관해",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "위속",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "방덕",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "뇌동",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "break_line",
+   "name": "함진",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 900,
+   "desc": "물리 공격이 명중하면 대상에게 방어력 저하.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "고순",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "roar",
+   "name": "호통",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 900,
+   "desc": "물리 공격이 명중하면 대상에게 공격력 저하.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "awe",
+   "name": "위진화하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1500,
+   "desc": "적을 퇴각시키면 그 적의 주변 8칸 적에게 공격·정신·방어·순발·사기 저하(-20%).",
+   "requires": [
+    "위압"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "관우",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "bodyguard",
+   "name": "호위",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "인접 아군이 근접 공격을 받으면, 공격자가 자신의 공격범위 안일 때 50%로 반격.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "원거리 병종도 공격자가 자기 사거리 안이면 반격한다.",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "고람",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조홍",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조무",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "우금",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조표",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "위속",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허저",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채화",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "문빙",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후상",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "고패",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조루",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "오의",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "name": "기마술",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "이동력 +1.",
+   "requires": [],
+   "cat": "A",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "경기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "중기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "친위대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "accuracy_up",
+   "name": "공격명중률증가",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "물리 공격 명중률 +5%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "경기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "궁병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "궁병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "발석거",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "evade_up",
+   "name": "회피율보조",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "적의 물리 공격 명중률 −5%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "궁병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "발석거",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "highland_shot",
+   "name": "고지 사격",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 800,
+   "desc": "구릉에 서서 쏘면 원거리 공격의 사거리 +2.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "노병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "grass_footing",
+   "name": "초원지형보조",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "나무·마을·주둔지가 없는 맨 초원에 서면 지형 보정 +5%(공격·방어 모두).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "경기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "경기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "중기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "친위대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "terrain_footing",
+   "name": "전지형보조",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 700,
+   "desc": "어느 지형에 서든 지형 보정 +5%(공격·방어 모두).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조운",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "gale",
+   "name": "질풍",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "이동력 +2.",
+   "requires": [
+    "기마술"
+   ],
+   "cat": "B",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "절영",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "백마",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "rough_terrain",
+   "name": "험지이동",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "지형에 따른 이동력 저하가 없다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "지도",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "charge",
+   "name": "돌격",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "적의 견제(ZOC)에 막히지 않고 이동한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "전해",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조순",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "swiftness",
+   "name": "신속",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 1000,
+   "desc": "매 자기 차례 자신에게 이동력 +2 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "손건",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장료",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진진",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "주창",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조순",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후상",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마대",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "forced_march",
+   "name": "추행진",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "매 자기 차례 자신과 주변 8칸 아군의 이동력 +2.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "하후연",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "사마의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마초",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "far_sight",
+   "name": "원시",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 1000,
+   "desc": "원거리 공격의 사거리 +2.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "황충",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "horse_archery",
+   "name": "기사",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "기병이면 2칸 거리에 사격할 수 있다(원거리 판정).",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee_horse",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "여포",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "ironwall",
+   "name": "철벽",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "한 번의 피격에서 최대 병력 10%를 넘는 피해는 절반만 받는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조인",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서황",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허저",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채모",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채화",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "문빙",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장윤",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "고패",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "오의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이엄",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "iron_armor",
+   "name": "철갑",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "한 번의 피격에서 최대 병력 20%를 넘는 피해는 절반만 받는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "diamond",
+   "name": "금강",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "치명타로 판정된 공격을 막아낸다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "감녕",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "grit",
+   "name": "근성",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "병력 50% 미만에서 공격과 방어가 증가한다. 1%에서 1.5배.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장비",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "안량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "파재",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후돈",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조인",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허탐",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "후성",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조루",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "오란",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "hold_ground",
+   "name": "진지고수",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "자기 차례에 이동하지 않고 끝내면, 다음 자기 차례까지 방어력 +30%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "근위병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "sure_footing",
+   "name": "답파",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 700,
+   "desc": "자신의 지형 보정이 100 미만이면 100으로 본다(공격·방어 모두).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장합",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "황충",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "적로",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "castle_defense",
+   "name": "중갑",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "매 자기 차례 자신에게 방어력 버프(+20%).",
+   "requires": [
+    "대비"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "심배",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "당예개갑",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "composure",
+   "name": "침착",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1200,
+   "desc": "자기 차례가 돌아오면 모든 상태이상이 풀린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이전",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "fortune",
+   "name": "호운",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "전투 중 처음 쓰러질 때 병력 1로 버틴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "유비",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손권",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "미방",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허저",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진손",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "missile_immunity",
+   "name": "간접공격면역",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1200,
+   "desc": "적의 원거리 공격이 명중하지 않는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "여포",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_reflect",
+   "name": "반계",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "공격 책략을 받으면 같은 책략을 시전자에게 되돌린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "심배",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "사마의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진궁",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "counter_scheme",
+   "name": "역계",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "상태이상·디버프 책략도 시전자에게 되돌린다.",
+   "requires": [
+    "반계"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "사마의",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "insight",
+   "name": "간파",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "적의 공격·상태이상·디버프 책략을 받지 않는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "이유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "전풍",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "제갈량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진등",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "가후",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "저수",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "discipline",
+   "name": "군율",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 700,
+   "desc": "해로운 상태이상 책략에 걸리지 않는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "심배",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "주준",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "고순",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "우금",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서황",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후상",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마등",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "왕보",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "전예",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유순",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "오의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이엄",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장완",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "strict_order",
+   "name": "엄명",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "인접 아군도 해로운 상태이상에 걸리지 않는다.",
+   "requires": [
+    "군율"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "우금",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "adaptable",
+   "name": "교변",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "매 자기 차례 책략 피해 −20% 강화가 걸린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장합",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "괴월",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "footwork",
+   "name": "보법",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "적의 물리 공격 명중률 −15%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "번궁",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "self_ward",
+   "name": "수호",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "장비를 반영한 방어력과 정신력 중 낮은 쪽을 두 수치의 평균까지 올린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "한당",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순욱",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "가후",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "half_cost",
+   "name": "백출",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "병법치 소모가 절반.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "황보숭",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "주유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마속",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "백우선",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "cunning",
+   "name": "귀모",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "책략 사거리 +2.",
+   "requires": [],
+   "cat": "C",
+   "cond": "range_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "제갈량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순유",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "feint",
+   "name": "허실",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "공격 책략이 반드시 명중한다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "confusion_debate",
+   "name": "논변",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "단일 혼란 책략이 반드시 명중한다.",
+   "requires": [
+    "혼란"
+   ],
+   "cat": "C",
+   "cond": "confusion",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "firecraft",
+   "name": "화공",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 700,
+   "desc": "화계 공격 책략이 명중하면 반드시 치명타가 된다.",
+   "requires": [
+    "화계"
+   ],
+   "cat": "C",
+   "cond": "fire",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "방통",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "황보숭",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "번궁",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_slowness",
+   "name": "이동속도 저하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1200,
+   "desc": "공격 책략으로 병력 피해를 준 적의 다음 차례 이동력을 2 낮춘다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "방통",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "deep_scheme",
+   "name": "심모",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "성공한 책략이 반드시 치명타.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "전풍",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "제갈량",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "name": "연환",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "단일 대상 책략(공격·상태이상·버프·회복)이 대상 주변 8칸의 같은 편 중 병력이 가장 적은 1기에게도 걸린다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "single_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "방통",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "fire_god",
+   "name": "화신",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "화염계 책략의 위력 +20%, 반드시 성공하고 반드시 치명타.",
+   "requires": [
+    "화계"
+   ],
+   "cat": "C",
+   "cond": "fire",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "주유",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "lasting",
+   "name": "장구",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1000,
+   "desc": "자신이 거는 능력치 약화와 혼란의 지속시간 +2턴.",
+   "requires": [],
+   "cat": "C",
+   "cond": "debuff_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "blood_pay",
+   "name": "고육",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "병법치가 모자라면 모자란 양의 10배만큼 병력으로 대신 낸다.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "황개",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "civil_martial",
+   "name": "문무겸비",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "장비를 반영한 공격력과 정신력 중 낮은 쪽을 두 수치의 평균까지 올린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "육손",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "여몽",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서서",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "단복",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "patience",
+   "name": "인내",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "매 자기 차례 물리 피해 −20% 강화가 걸린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "이전",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "방덕",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "rapid_growth",
+   "name": "괄목상대",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "병법치 회복량이 2배.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "break_formation",
+   "name": "파진",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 1500,
+   "desc": "책략에 맞은 적의 버프를 모두 지운다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "hostile_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "전풍",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "서서",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "단복",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "괴기",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "tenacity",
+   "name": "집요",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "대상이 잃은 병력 비율의 절반만큼 책략 위력이 오른다(병력 60%면 +20%).",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "봉기",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "가후",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "name": "수공",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "수계 책략이 반드시 치명타.",
+   "requires": [
+    "수계"
+   ],
+   "cat": "C",
+   "cond": "water",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "순유",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "deadly_poison",
+   "name": "짐독",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "자신이 건 독의 피해가 2배.",
+   "requires": [
+    "독공"
+   ],
+   "cat": "C",
+   "cond": "poison",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "이유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "정욱",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "chivalry",
+   "name": "의협",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 1000,
+   "desc": "자기 차례 시작에 최대 병력의 10%를 회복한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "유비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "taoism",
+   "name": "도술",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 500,
+   "desc": "자기 차례 시작에 인접 아군이 최대 병력의 10%를 회복한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장각",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "제갈현",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "acupuncture",
+   "name": "침술",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 1000,
+   "desc": "아군에게 책략(회복·버프 등)을 걸면 그 아군의 상태이상이 모두 풀린다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "friendly_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "번아",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "benevolence",
+   "name": "용인술",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 700,
+   "desc": "부관 능력치를 섞을 때 부관의 모든 능력치를 +10으로 본다.",
+   "requires": [
+    "부관임명"
+   ],
+   "cat": "C",
+   "cond": "own_deputy",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "유비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "dispirit",
+   "name": "사기꺾기",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 700,
+   "desc": "물리 공격이 명중하면 대상에게 사기 저하.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "간옹",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "medicine",
+   "name": "의술",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 500,
+   "desc": "회복 책략의 병력 회복량 +50%.",
+   "requires": [
+    "구휼"
+   ],
+   "cat": "C",
+   "cond": "relief",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "번아",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "supply",
+   "name": "보급",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 700,
+   "desc": "쓴 아이템이 대상 주변 8칸의 아군 중 병력이 가장 적은 1기에게도 적용된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "간옹",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순우경",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조홍",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "한복",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "미축",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채모",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장완",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "군량낭",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "generosity",
+   "name": "물심양면",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 500,
+   "desc": "회복 아이템의 회복량 1.5배.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "미축",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "lecture",
+   "name": "강론",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 1000,
+   "desc": "자기 차례 시작에 인접 아군이 최대 병법치의 10%를 회복한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "손건",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "공융",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순욱",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유표",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "향랑",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "노숙",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "비위",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "even_hand",
+   "name": "지균",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 1500,
+   "desc": "매 자기 차례 인접 아군에게 순발 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "손건",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "원소",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "정보",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "추정",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손권",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순욱",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "비위",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 700,
+   "desc": "부관을 둘 수 있다. 부관의 능력치와 특성이 주장을 돕는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "부관을 둘 수 있게 한다. 부관에게서 받는 것으로는 부관을 둘 수 없다.",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "중보병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "중기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "노병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "권사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "versatile",
+   "name": "다재다능",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 700,
+   "desc": "병종의 무기에 더해 검과 창을 모두 장착할 수 있다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "부관에게서 받아도 주장이 검·창을 장착할 수 있다(장착 판정이 부관 특성을 포함).",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조운",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조조",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "four_generations",
+   "name": "사세삼공",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "주변 8칸의 아군 1기당 공격력·방어력 +3%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "원소",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "원술",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "shift_blame",
+   "name": "전가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "자기 차례 시작에 자신에게 걸린 해로운 상태이상·디버프를 인접 적 1기에게 넘긴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조표",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "곽도",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "iron_lock",
+   "name": "금쇄",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "매 자기 차례 주변 8칸 아군에게 방어력 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조인",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "사마의",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순욱",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "곽준",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이엄",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "진법서",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_leech",
+   "name": "유계",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 500,
+   "desc": "공격 책략을 쓸 때마다 자신의 병력이 최대 병력의 10% 회복된다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "정욱",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "heavy_blow",
+   "name": "참격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 0,
+   "desc": "반격·2타째·주변 피해 비율이 각각 +30%p(주변 피해 50% → 80%). 육중한 무게로 어떤 상황에서도 묵직하게 들어간다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "청룡언월도",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "qinggang_edge",
+   "name": "청공",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 0,
+   "desc": "앞을 치면 그 대상의 양옆 두 칸의 적에게도 50% 피해.",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "청홍검",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "heaven_blade",
+   "name": "의천",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 0,
+   "desc": "적의 물리 공격 명중률 −15%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "의천검",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "halberd_sweep",
+   "name": "요극",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 0,
+   "desc": "적을 퇴각시키면 공격범위 안의 적 1기를 피해 50%로 공격하고, 그 적도 퇴각하면 이어서 공격한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "방천화극",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "red_hare",
+   "name": "마중적토",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 0,
+   "desc": "이동력 +2, 견제(ZOC) 무시.",
+   "requires": [],
+   "cat": "B",
+   "cond": "",
+   "mixed": "이동 +2와 견제 무시가 한 특성에 들어 있다.",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "적토마",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "resolve_strike",
+   "name": "회심",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 0,
+   "desc": "일반 공격과 공격 책략이 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "물리 치명은 누구나, 책략 치명은 공격 책략이 있어야 발휘된다.",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "옥쇄",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "keen_edge",
+   "name": "예리",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 0,
+   "desc": "물리 공격 명중률 +15%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "고정도",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "삼첨도",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "bean_pouch",
+   "name": "콩주머니",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 0,
+   "desc": "공격을 받고 버틴 뒤 잃은 병력이 800 이상이면 콩 1개를 먹어 병력을 800 회복한다. 콩이 없으면 먹지 못한다. 물심양면이면 회복량이 늘고, 보급이면 주변 아군 1기도 함께 회복한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "콩주머니",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "sweep_art",
+   "name": "무쌍술",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "무쌍 병법 사용 가능. 공격범위 안의 적을 하나씩 차례로 벤다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "melee",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "volley",
+   "name": "난사",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "난사 병법 사용 가능. 공격범위 안의 모든 적을 쏜다(원거리 전용).",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "황충",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "cross_shot_art",
+   "name": "십자사격",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "십자사격 병법 사용 가능. 선택한 적과 상하좌우의 적을 쏜다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "bow",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "한당",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후연",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "방덕",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "snipe_prep",
+   "name": "저격",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "저격 병법 사용 가능. 사거리가 2 늘어난 원거리 공격.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "궁병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "aim_prep",
+   "name": "조준",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "조준 병법 사용 가능. 자신의 순발·사기를 높인다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "궁병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "penetrate_art",
+   "name": "관통",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "관통 병법 사용 가능. 원거리 공격이 목표 뒤의 적까지 닿는다.",
+   "requires": [
+    "저격"
+   ],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "연노병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "rapid_art",
+   "name": "연발",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "연발 병법 사용 가능. 원거리 공격을 두 번 한다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "연노병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "fire_arrow_art",
+   "name": "화시",
+   "kind": "tactic",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "화시 병법 사용 가능. 물리 70%와 정신력 기반 화염 70% 피해, 맞힌 칸에 불씨.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "발석거",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "plunder",
+   "name": "탈취",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "물리 공격(반격·두 번째 타격 포함)이 명중할 때마다 10원을 얻는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "적병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "화계",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "화염계 책략을 쓴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "경보병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "서생",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "서생",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "무도가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권성",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "황보숭",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "번궁",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허사",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "화계서",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "name": "수계",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "수계 책략을 쓴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "노병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순유",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "earth",
+   "name": "지계",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "토지계 책략을 쓴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "적병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "황건적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유벽",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "법정",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "fire_boost",
+   "name": "화계강화",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "화계 책략의 강한 갈래를 연다. 확산과 함께 있으면 최상위 책략이 열린다.",
+   "requires": [
+    "화계"
+   ],
+   "cat": "C",
+   "cond": "fire",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "권성",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "name": "확산",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "화계·수계·지계 책략의 범위 갈래를 연다. 강화와 함께 있으면 최상위 책략이 열린다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "element",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이적",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "water_boost",
+   "name": "수계강화",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "수계 책략의 강한 갈래를 연다. 확산과 함께 있으면 최상위 책략이 열린다.",
+   "requires": [
+    "수계"
+   ],
+   "cat": "C",
+   "cond": "water",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "earth_boost",
+   "name": "지계강화",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "지계 책략의 강한 갈래를 연다. 확산과 함께 있으면 최상위 책략이 열린다.",
+   "requires": [
+    "지계"
+   ],
+   "cat": "C",
+   "cond": "earth",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유벽",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "hinder",
+   "name": "견제",
+   "kind": "strategy",
+   "tone": "debuff",
+   "cost": 700,
+   "desc": "디버프계 책략을 쓴다.",
+   "requires": [],
+   "cat": "F",
+   "cond": "",
+   "mixed": "",
+   "dead": "디버프 책략이 모두 폐지됨",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "stratagem",
+   "name": "혼란",
+   "kind": "strategy",
+   "tone": "craft",
+   "cost": 700,
+   "desc": "단일 혼란을 사용한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장보",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진궁",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진등",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "괴월",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "stratagem_boost",
+   "name": "계략강화",
+   "kind": "strategy",
+   "tone": "debuff",
+   "cost": 1000,
+   "desc": "계략 계통의 상위 책략을 연다.",
+   "requires": [
+    "혼란"
+   ],
+   "cat": "F",
+   "cond": "",
+   "mixed": "",
+   "dead": "봉쇄·봉격 폐지",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "stratagem_spread",
+   "name": "대혼란",
+   "kind": "strategy",
+   "tone": "craft",
+   "cost": 1500,
+   "desc": "십자 범위 대혼란을 사용한다.",
+   "requires": [
+    "혼란"
+   ],
+   "cat": "C",
+   "cond": "confusion",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "crush",
+   "name": "격파",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "적을 퇴각시키면 그 적이 가진 병법치를 빨아들인다.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "정욱",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "법정",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "status_double",
+   "name": "상태이상연장",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 500,
+   "desc": "자신이 건 디버프와 상태이상이 두 배로 오래 간다.",
+   "requires": [],
+   "cat": "F",
+   "cond": "",
+   "mixed": "",
+   "dead": "혼란 말고 남은 상태이상 책략이 없음(혼란은 제외 대상)",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "weak_point",
+   "name": "약점공략",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1200,
+   "desc": "이미 능력치가 약화된 적에게 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "상대 조건(능력치 약화 상태).",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "disrupt_prep",
+   "name": "교란",
+   "kind": "strategy",
+   "tone": "debuff",
+   "cost": 500,
+   "desc": "교란 책략 사용 가능. 2칸 안의 적 1기의 순발·사기를 3턴 낮춘다.",
+   "requires": [],
+   "cat": "F",
+   "cond": "",
+   "mixed": "",
+   "dead": "교란 기술 폐지",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "press_prep",
+   "name": "압박",
+   "kind": "strategy",
+   "tone": "debuff",
+   "cost": 500,
+   "desc": "압박 책략 사용 가능. 자신을 중심으로 한 십자 5칸의 적에게 순발 저하.",
+   "requires": [],
+   "cat": "F",
+   "cond": "",
+   "mixed": "",
+   "dead": "압박 기술 폐지",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "slander_prep",
+   "name": "참언",
+   "kind": "strategy",
+   "tone": "debuff",
+   "cost": 500,
+   "desc": "참언 책략 사용 가능. 대상에게 걸린 버프를 같은 종류의 디버프로 뒤집는다.",
+   "requires": [],
+   "cat": "F",
+   "cond": "",
+   "mixed": "",
+   "dead": "참언 기술 폐지",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "exhort",
+   "name": "독려",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 700,
+   "desc": "버프계 책략을 쓴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유비",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "원소",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "황보숭",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "정보",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "교모",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손권",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유표",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유기",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "노숙",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조비",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마등",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "진교",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "왕보",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "저수",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "병법입문",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "exhort_boost",
+   "name": "독려강화",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 1000,
+   "desc": "독려 계통의 상위 책략을 연다.",
+   "requires": [
+    "독려"
+   ],
+   "cat": "C",
+   "cond": "exhort",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "선술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "name": "집중",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "집중 책략 사용 가능. 자신에게 정신력·사기 버프를 건다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "guard_prep",
+   "name": "경계",
+   "kind": "strategy",
+   "tone": "guard",
+   "cost": 700,
+   "desc": "경계 책략 사용 가능. 다음 근접 물리 공격 1회를 완전히 피한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "진진",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "하후은",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "brace_prep",
+   "name": "대비",
+   "kind": "strategy",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "대비 책략 사용 가능. 자신의 방어력과 정신력을 3턴 높인다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "경보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "중보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "심배",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "counter_art",
+   "name": "반격술",
+   "kind": "strategy",
+   "tone": "attack",
+   "cost": 500,
+   "desc": "반격술 사용 가능. 다음 적 차례까지 반격 태세(반격 비율 50% → 100%).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "적병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "적병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "황건적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "황건적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "무도가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "무도가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "reload_prep",
+   "name": "장전",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "장전 책략 사용 가능. 자신의 공격력을 3턴 높인다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "노병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spirit_prep",
+   "name": "기합",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "기합 책략 사용 가능. 자신에게 공격력·순발 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "무도가",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "기령",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채양",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spirit_spread",
+   "name": "기합확산",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 1000,
+   "desc": "기합이 자신을 포함한 십자 5칸의 아군에게 걸린다.",
+   "requires": [
+    "기합"
+   ],
+   "cat": "C",
+   "cond": "spirit",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "ambition",
+   "name": "패기",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 1000,
+   "desc": "패기 책략 사용 가능. 자신에게 공격·정신·방어·순발·사기 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "유비",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "주유",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "손권",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "inspire_prep",
+   "name": "휘기",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "휘기 책략 사용 가능. 아군 1기의 다음 물리 공격이 반드시 치명타.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "extend_prep",
+   "name": "사거리 확장",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "사거리 확장 책략 사용 가능. 아군 1기의 공격 사거리 +1(근접은 근접 판정 유지).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "stance_prep",
+   "name": "타격범위 변경",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "아군 1기의 일반 공격 범위를 찔러·사방·팔방 가운데 하나로 바꾸는 책략을 쓴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "relief",
+   "name": "구휼",
+   "kind": "strategy",
+   "tone": "heal",
+   "cost": 800,
+   "desc": "회복계 책략을 쓴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "서생",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "서생",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "의적",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "간옹",
+     "mounted": false
+    },
+    {
+     "kind": "equip",
+     "label": "약주머니",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "relief_boost",
+   "name": "구휼강화",
+   "kind": "strategy",
+   "tone": "heal",
+   "cost": 700,
+   "desc": "구휼 책략의 강한 갈래를 연다. 확산과 함께 있으면 최상위 책략이 열린다.",
+   "requires": [
+    "구휼"
+   ],
+   "cat": "C",
+   "cond": "relief",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "relief_spread",
+   "name": "구휼확산",
+   "kind": "strategy",
+   "tone": "heal",
+   "cost": 700,
+   "desc": "구휼 책략의 범위 갈래를 연다. 강화와 함께 있으면 최상위 책략이 열린다.",
+   "requires": [
+    "구휼"
+   ],
+   "cat": "C",
+   "cond": "relief",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "status_cure",
+   "name": "상태이상치료",
+   "kind": "strategy",
+   "tone": "heal",
+   "cost": 500,
+   "desc": "상태이상을 푸는 책략 각성을 쓴다. 구휼확산과 함께 있으면 십자 범위의 대각성도 쓴다.",
+   "requires": [
+    "구휼"
+   ],
+   "cat": "C",
+   "cond": "relief",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "방술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "first_aid",
+   "name": "응급처치",
+   "kind": "strategy",
+   "tone": "heal",
+   "cost": 500,
+   "desc": "응급처치 사용 가능. 자신의 병력을 회복한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "권사",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "미방",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "eight_formation",
+   "name": "팔진도",
+   "kind": "strategy",
+   "tone": "buff",
+   "cost": 500,
+   "desc": "팔진도 사용 가능. 3×3 범위의 아군은 공격·방어 버프, 적은 공격·방어 디버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "제갈량",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "ranged_ward",
+   "name": "원거리피해감소",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1500,
+   "desc": "원거리 물리 공격으로 받는 피해 −50%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "거울갑옷",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "shield_art",
+   "name": "방패술",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "원거리 물리 공격을 받을 때 방어력 +30%. 다른 방어력 보정과 합산된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중보병",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "근위병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "physical_ward",
+   "name": "물리피해감소",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1500,
+   "desc": "물리 공격(근접·원거리)으로 받는 피해 −20%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "순우경",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "주준",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "미방",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "곽준",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "문빙",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "양회",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유순",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "melee_ward",
+   "name": "근접피해감소",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "근접 물리 공격으로 받는 피해 −15%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중기병",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "mobile_attack",
+   "name": "기동공격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "자기 차례에 이동하면 다음 자기 차례까지 주는 물리 피해 +10%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "mobile_guard",
+   "name": "기동방어",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "자기 차례에 이동하면 다음 자기 차례까지 받는 물리 피해 −10%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "전차대",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "전차대",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "range_power",
+   "name": "원거리 위력",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "원거리 물리 공격의 거리가 2칸을 넘는 1칸마다 피해 +5%(최대 +20%).",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "연노병",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장임",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "dense_fire",
+   "name": "밀집사격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "주변 8칸의 아군 1기당 원거리 물리 피해 +4%(최대 +32%).",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "연노병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "castle_footing",
+   "name": "성내지형보조",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "성·성내·관문·열린 성문에 서면 지형 보정 +5%(공격·방어 모두).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중보병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "water_footing",
+   "name": "물지형보조",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "물·여울·다리·물웅덩이에 서면 지형 보정 +5%(공격·방어 모두).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "권사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "magic_ward",
+   "name": "책략피해감소",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "적의 공격 책략으로 받는 피해 −30%.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중기병",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "block_up",
+   "name": "방어확률증가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 700,
+   "desc": "적의 물리 공격 명중률 −10%p.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "counter_ward",
+   "name": "반격피해감소",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 500,
+   "desc": "공격하고 받는 반격의 피해 비율 −30%p(기본 반격 50% → 20%). 청룡언월도의 +30%p와 맞비긴다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중기병",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "foresight",
+   "name": "선견",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "전투를 병법치 최대치의 1/4로 시작한다.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "서생",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "책사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "허사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "meditate_art",
+   "name": "명상",
+   "kind": "strategy",
+   "tone": "craft",
+   "cost": 500,
+   "desc": "명상 책략 사용 가능. 자신의 병력을 최대치의 5% 깎아 병법치를 최대치의 20% 채운다.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "삼략",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "hegemony",
+   "name": "패도",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 1500,
+   "desc": "매 자기 차례 자신에게 공격·정신·방어·순발·사기 버프(+20%).",
+   "requires": [
+    "패기"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "arrogance",
+   "name": "안하무인",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1500,
+   "desc": "무력이 자신보다 10 이상 낮은 적의 물리 공격 피해 절반.",
+   "requires": [
+    "호통"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "상대 조건(무력 10 이상 낮은 적).",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "장비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "daring",
+   "name": "일신시담",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1500,
+   "desc": "주변 8칸에 아군이 없으면 공격력·방어력 +10%(일기당천과 합쳐 +20%).",
+   "requires": [
+    "일기당천"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "조운",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "fire_star",
+   "name": "화덕성군",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1500,
+   "desc": "화염 책략에 피해를 입지 않고, 치명타도 불씨도 생기지 않는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "미축",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "cheer",
+   "name": "호인",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 1500,
+   "desc": "매 자기 차례 인접 아군에게 사기 버프.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "간옹",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "도겸",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "순욱",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "노숙",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유장",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "비위",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "terrain_mend",
+   "name": "지형정비",
+   "kind": "strategy",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "지형정비 사용 가능. 아군 한 명 주변 3×3의 불씨·물웅덩이·돌무더기를 걷어 낸다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "선술사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "swim",
+   "name": "수영",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1500,
+   "desc": "물(여울·다리 제외)에서 지형 보정 +10%, 수계 책략 피해 절반.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "여몽",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "주창",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채모",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "채중",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유기",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장윤",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "감녕",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "mountain_footing",
+   "name": "산악지형보조",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 500,
+   "desc": "구릉·숲에 서면 지형 보정 +5%(공격·방어 모두).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "흉적",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장패",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "유벽",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "법정",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "hundred_paces",
+   "name": "백보천양",
+   "kind": "talent",
+   "tone": "move",
+   "cost": 0,
+   "desc": "원거리 공격의 사거리 +2. 원시와 합산된다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "양유기의 활",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "silk_grace",
+   "name": "풍채",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 0,
+   "desc": "매력 +10(최대 병력과 부관 보정률이 오른다).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "비단 도포",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "golden_guard",
+   "name": "금흉",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 0,
+   "desc": "적의 치명타와 연속 공격의 둘째 타를 반드시 막아낸다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "금흉갑",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "mengde_notes",
+   "name": "신서",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 0,
+   "desc": "매 차례 병법치 회복량 +10.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "맹덕신서",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "meteor_strike",
+   "name": "유성",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 0,
+   "desc": "물리 공격이 명중하면 대상을 반드시 봉격(2턴, 물리 공격 불가)한다. 상태이상 면역은 막는다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "유성추",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "crane_calm",
+   "name": "학창",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 0,
+   "desc": "매 자기 차례 자신에게 정신력 버프(+20%).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "학창의",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "silk_kerchief",
+   "name": "윤건",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 0,
+   "desc": "최대 병법치 +30.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "equip",
+     "label": "제갈건",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "liaolai",
+   "name": "료래",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1500,
+   "desc": "물리 치명타가 명중하면 혼란을 1턴 건다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "brocade_raider",
+   "name": "금범적",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1500,
+   "desc": "직접 물리 첫 타격이 명중하면 적 최대 병법치의 50%를 한도로 병법치를 깎고 감소량의 절반을 흡수한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "still_recovery",
+   "name": "지구전",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "직전 자기 차례에 이동하지 않았다면 자연 병법치 회복량이 두 배.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "육손",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "ethical_renewal",
+   "name": "교화",
+   "kind": "talent",
+   "tone": "heal",
+   "cost": 1000,
+   "desc": "자신과 주변 8칸 아군의 능력치 약화를 차례 시작에 해제한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "육손",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "erudition",
+   "name": "박학",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "최대 병법치 1.5배.",
+   "requires": [],
+   "cat": "D",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "마량",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "마속",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "noble_house",
+   "name": "명가",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 1500,
+   "desc": "최대 병력 1.5배.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "원소",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "mind_aura",
+   "name": "고무",
+   "kind": "talent",
+   "tone": "buff",
+   "cost": 1000,
+   "desc": "아군 차례 시작에 주변 8칸 아군의 정신력을 20% 높인다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": []
+  },
+  {
+   "id": "suppressing_shot",
+   "name": "저지",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "자기 차례 직접 물리 공격의 첫 타격이 명중하면 대상의 다음 차례 이동력 −2(근접·원거리).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "장창병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "guard_commission",
+   "name": "감군",
+   "kind": "strategy",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "아군에게 인내와 교변을 건다. 구휼확산을 배우면 십자로 시전한다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "저수",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장완",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "terrain_craft",
+   "name": "지형 조성",
+   "kind": "strategy",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "화계·수계·지계에 맞춰 3×3에 지형 흔적을 만든다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "element",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "군사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "lasting_buffs",
+   "name": "강화 연장",
+   "kind": "talent",
+   "tone": "craft",
+   "cost": 1000,
+   "desc": "2턴 이상 지속되는 자신이 건 강화는 3턴 길어진다.",
+   "requires": [
+    "독려"
+   ],
+   "cat": "C",
+   "cond": "buff2",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "선술사",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "선술사",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_lower_agility",
+   "name": "민첩 저하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 700,
+   "desc": "공격 책략으로 피해를 준 상대의 민첩 −20%.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_lower_morale",
+   "name": "사기 저하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 700,
+   "desc": "공격 책략으로 피해를 준 상대의 사기 −20%.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "조비",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_lower_attack",
+   "name": "공격력 저하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1200,
+   "desc": "공격 책략으로 피해를 준 상대의 공격력 −20%.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_lower_defense",
+   "name": "방어력 저하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1200,
+   "desc": "공격 책략으로 피해를 준 상대의 방어력 −20%.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "이적",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "spell_lower_mind",
+   "name": "정신력 저하",
+   "kind": "talent",
+   "tone": "debuff",
+   "cost": 1200,
+   "desc": "공격 책략으로 피해를 준 상대의 정신력 −20%.",
+   "requires": [],
+   "cat": "C",
+   "cond": "atk_spell",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "세객",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "unique",
+     "label": "장량",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "suppression_mastery",
+   "name": "저지 강화",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 1000,
+   "desc": "저지의 이동력 감소가 2만큼 늘어난다.",
+   "requires": [
+    "저지"
+   ],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "하후연",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "formation_guard",
+   "name": "밀집대형",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 800,
+   "desc": "주변 8칸의 아군 1기당 방어력 +4%(최대 +32%).",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "중보병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "castle_mind",
+   "name": "수성",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "성·성내·관문·열린 성문에서 정신력이 더 높으면 방어력을 정신력까지 올린다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "근위병",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "reprisal",
+   "name": "보복",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "피해를 받을 때마다 중첩. 다음 직접 공격의 피해가 중첩당 5% 늘고 사라진다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "법정",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "earthcraft",
+   "name": "지공",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 700,
+   "desc": "지계 공격 책략이 명중하면 반드시 치명타.",
+   "requires": [
+    "지계"
+   ],
+   "cat": "C",
+   "cond": "earth",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "unique",
+     "label": "법정",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "attack_increase",
+   "name": "공격력 증가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "공격력 +10%. 주장과 부관이 모두 배우면 합산된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "주장과 부관이 둘 다 배우면 합산되는 예외.",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "친위대",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "발석거",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "의적",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "defense_increase",
+   "name": "방어력 증가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "방어력 +10%. 주장과 부관이 모두 배우면 합산된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "주장과 부관이 둘 다 배우면 합산되는 예외.",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "근위병",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "mind_increase",
+   "name": "정신력 증가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "정신력 +10%. 주장과 부관이 모두 배우면 합산된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "주장과 부관이 둘 다 배우면 합산되는 예외.",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "군사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "종횡가",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "선술사",
+     "mounted": false
+    },
+    {
+     "kind": "pool",
+     "label": "도독",
+     "mounted": false
+    },
+    {
+     "kind": "plan",
+     "label": "도독",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "agility_increase",
+   "name": "순발력 증가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "순발력 +10%. 주장과 부관이 모두 배우면 합산된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "주장과 부관이 둘 다 배우면 합산되는 예외.",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "노기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "권성",
+     "mounted": false
+    }
+   ]
+  },
+  {
+   "id": "morale_increase",
+   "name": "사기 증가",
+   "kind": "talent",
+   "tone": "guard",
+   "cost": 1000,
+   "desc": "사기 +10%. 주장과 부관이 모두 배우면 합산된다.",
+   "requires": [],
+   "cat": "E",
+   "cond": "",
+   "mixed": "",
+   "dead": "",
+   "note": "주장과 부관이 둘 다 배우면 합산되는 예외.",
+   "src": []
+  },
+  {
+   "id": "mounted_shot",
+   "name": "기마사격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 700,
+   "desc": "자기 차례에 3칸 이상 이동한 뒤 직접 원거리 물리 공격을 하면 명중률 +15%p.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "plan",
+     "label": "노기병",
+     "mounted": true
+    }
+   ]
+  },
+  {
+   "id": "close_shot",
+   "name": "근접사격",
+   "kind": "talent",
+   "tone": "attack",
+   "cost": 800,
+   "desc": "원거리 기본 공격이 거리 1의 적에게도 닿는다. 거리 1에서도 활·노로 쏘며 근접 공격으로 바뀌지 않는다. 부관이 배우면 주장도 쓴다.",
+   "requires": [],
+   "cat": "C",
+   "cond": "ranged_class",
+   "mixed": "",
+   "dead": "",
+   "note": "",
+   "src": [
+    {
+     "kind": "pool",
+     "label": "궁기병",
+     "mounted": true
+    },
+    {
+     "kind": "pool",
+     "label": "노기병",
+     "mounted": true
+    }
+   ]
+  }
+ ],
+ "cond": {
+  "melee": {
+   "label": "근접 공격",
+   "why": "원거리 병종은 근접 공격을 못 해 발휘되지 않는다.",
+   "matrix": {
+    "melee_foot": "y",
+    "melee_horse": "y",
+    "ranged_foot": "n",
+    "ranged_horse": "n",
+    "civil": "y"
+   }
+  },
+  "ranged": {
+   "label": "원거리 사격",
+   "why": "원거리 병종, 또는 기사를 가진 근접 기병만 쏜다.",
+   "matrix": {
+    "melee_foot": "n",
+    "melee_horse": "k",
+    "ranged_foot": "y",
+    "ranged_horse": "y",
+    "civil": "n"
+   }
+  },
+  "bow": {
+   "label": "활 사격",
+   "why": "원거리 사격이면서 무기가 활이어야 한다. 기사로 쏘는 기병은 창이라 안 된다.",
+   "matrix": {
+    "melee_foot": "n",
+    "melee_horse": "n",
+    "ranged_foot": "y",
+    "ranged_horse": "y",
+    "civil": "n"
+   }
+  },
+  "ranged_class": {
+   "label": "원거리 병종",
+   "why": "원거리 병종의 기본 공격에만 붙는다. 기사 사격에는 적용되지 않는다.",
+   "matrix": {
+    "melee_foot": "n",
+    "melee_horse": "n",
+    "ranged_foot": "y",
+    "ranged_horse": "y",
+    "civil": "n"
+   }
+  },
+  "melee_horse": {
+   "label": "근접 기병",
+   "why": "기병이어야 하고, 원거리 기병은 이미 쏘므로 더할 것이 없다.",
+   "matrix": {
+    "melee_foot": "n",
+    "melee_horse": "y",
+    "ranged_foot": "n",
+    "ranged_horse": "n",
+    "civil": "n"
+   }
+  },
+  "atk_spell": {
+   "label": "공격 책략",
+   "why": "화계·수계·지계 중 하나를 본인이나 부관이 가져야 한다.",
+   "matrix": null
+  },
+  "range_spell": {
+   "label": "사거리 있는 책략",
+   "why": "자신에게만 거는 것을 뺀 책략(공격·회복·강화·혼란)이 있어야 한다.",
+   "matrix": null
+  },
+  "single_spell": {
+   "label": "단일 대상 책략",
+   "why": "한 명에게 거는 공격·혼란·강화·회복 책략이 있어야 한다.",
+   "matrix": null
+  },
+  "hostile_spell": {
+   "label": "적에게 거는 책략",
+   "why": "공격 책략이나 혼란이 있어야 한다.",
+   "matrix": null
+  },
+  "fire": {
+   "label": "화계",
+   "why": "화계를 가져야 한다.",
+   "matrix": null
+  },
+  "water": {
+   "label": "수계",
+   "why": "수계를 가져야 한다.",
+   "matrix": null
+  },
+  "earth": {
+   "label": "지계",
+   "why": "지계를 가져야 한다.",
+   "matrix": null
+  },
+  "element": {
+   "label": "화계·수계·지계",
+   "why": "셋 중 하나를 가져야 갈래가 열린다.",
+   "matrix": null
+  },
+  "confusion": {
+   "label": "혼란",
+   "why": "혼란을 가져야 한다.",
+   "matrix": null
+  },
+  "debuff_spell": {
+   "label": "능력치 저하·혼란",
+   "why": "능력치 저하 특성이 붙은 공격 책략, 또는 혼란이 있어야 한다.",
+   "matrix": null
+  },
+  "relief": {
+   "label": "구휼",
+   "why": "구휼을 가져야 한다.",
+   "matrix": null
+  },
+  "friendly_spell": {
+   "label": "아군에게 거는 책략",
+   "why": "회복·강화처럼 자신이나 아군에게 거는 책략이 있어야 한다.",
+   "matrix": null
+  },
+  "buff2": {
+   "label": "2턴 이상 강화",
+   "why": "독려 계열·대비처럼 2턴 이상 가는 강화 책략이 있어야 한다.",
+   "matrix": null
+  },
+  "exhort": {
+   "label": "독려",
+   "why": "독려를 가져야 한다.",
+   "matrix": null
+  },
+  "spirit": {
+   "label": "기합",
+   "why": "기합을 가져야 한다.",
+   "matrix": null
+  },
+  "poison": {
+   "label": "독을 거는 수단",
+   "why": "독공처럼 독을 거는 특성이 있어야 한다.",
+   "matrix": null
+  },
+  "own_deputy": {
+   "label": "본인 학습 + 부관",
+   "why": "본인이 배운 것만 센다. 부관에게서 받으면 효과가 없다.",
+   "matrix": null
+  }
+ },
+ "groups": [
+  {
+   "id": "melee_foot",
+   "name": "근접 보병",
+   "classes": [
+    "경보병",
+    "중보병",
+    "장창병",
+    "근위병",
+    "도독",
+    "적병",
+    "황건적",
+    "흉적",
+    "의적",
+    "무도가",
+    "권사",
+    "권성"
+   ]
+  },
+  {
+   "id": "melee_horse",
+   "name": "근접 기병",
+   "classes": [
+    "경기병",
+    "중기병",
+    "친위대",
+    "전차대"
+   ]
+  },
+  {
+   "id": "ranged_foot",
+   "name": "원거리 보병",
+   "classes": [
+    "궁병",
+    "노병",
+    "연노병",
+    "발석거"
+   ]
+  },
+  {
+   "id": "ranged_horse",
+   "name": "원거리 기병",
+   "classes": [
+    "궁기병",
+    "노기병"
+   ]
+  },
+  {
+   "id": "civil",
+   "name": "문관",
+   "classes": [
+    "서생",
+    "책사",
+    "군사",
+    "세객",
+    "종횡가",
+    "방술사",
+    "선술사"
+   ]
+  }
+ ],
+ "mismatch": []
+}</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const T = D.traits;
+  const CAT = {
+    A: { name: '규칙 변경', color: 'var(--cA)' },
+    B: { name: '결정 필요', color: 'var(--cB)' },
+    C: { name: '행동 조건', color: 'var(--cC)' },
+    D: { name: '쓸 곳 필요', color: 'var(--cD)' },
+    E: { name: '누구나', color: 'var(--cE)' },
+    F: { name: '효과 없음', color: 'var(--cF)' },
+  };
+  const ORDER = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const KIND = { talent: '특기', tactic: '전법', strategy: '책략' };
+  const CLASS_CONDS = ['melee', 'ranged', 'bow', 'ranged_class', 'melee_horse'];
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') n.className = v; else if (k === 'style') n.style.cssText = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+    }
+    for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(c));
+    return n;
+  };
+  const byCat = c => T.filter(t => t.cat === c);
+  document.getElementById('total').textContent = T.length;
+  document.getElementById('mismatch').textContent = D.mismatch.length;
+
+  const srcText = t => {
+    const g = { pool: [], plan: [], unique: [], equip: [] };
+    for (const s of t.src) g[s.kind].push(s.label);
+    const parts = [];
+    const cls = [...new Set([...g.pool, ...g.plan])];
+    if (cls.length) parts.push('병종: ' + cls.join('·'));
+    if (g.unique.length) parts.push('고유: ' + [...new Set(g.unique)].join('·'));
+    if (g.equip.length) parts.push('장비: ' + g.equip.join('·'));
+    return parts.join(' / ') || '얻는 곳 없음';
+  };
+  const condLabel = t => {
+    if (t.cat === 'A') return '기병 (새 조건)';
+    if (t.cat === 'B') return '기병 조건을 걸지 결정';
+    if (t.cat === 'C') return D.cond[t.cond].label;
+    if (t.cat === 'D') return '병법치를 쓰는 기술이 있어야 의미';
+    if (t.cat === 'F') return '없음 — ' + t.dead;
+    return '보유자 조건 없음';
+  };
+
+  let filter = 'all', query = '';
+  const setFilter = f => { filter = f; renderFull(); document.getElementById('s-all').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+  // summary bar and legend
+  const bar = document.getElementById('bar'), legend = document.getElementById('legend');
+  for (const c of ORDER) {
+    const n = byCat(c).length;
+    bar.append(el('button', { style: `flex:${n} 1 0; background:${CAT[c].color}`, title: `${CAT[c].name} ${n}개`, 'aria-label': `${CAT[c].name} ${n}개 보기`, onclick: () => setFilter(c) }, n >= 6 ? String(n) : ''));
+    legend.append(el('button', { onclick: () => setFilter(c) }, el('i', { style: `background:${CAT[c].color}` }), CAT[c].name, ' ', el('em', {}, String(n))));
+  }
+
+  // class matrix
+  const matrix = document.getElementById('matrix');
+  const mark = { y: ['○', 'y', '발휘'], n: ['×', 'n', '발휘 안 됨'], k: ['기사 있으면 ○', 'k', '기사가 있으면 발휘'] };
+  matrix.append(el('thead', {}, el('tr', {}, el('th', {}, '조건'), D.groups.map(g => el('th', { class: 'g', title: g.classes.join('·') }, g.name)), el('th', {}, '해당 특성'))));
+  const tb = el('tbody');
+  const traitsOf = k => T.filter(t => t.cond === k).map(t => t.name).join(', ');
+  for (const k of CLASS_CONDS) {
+    const c = D.cond[k];
+    tb.append(el('tr', {}, el('td', {}, el('b', {}, c.label), el('div', { class: 'why' }, c.why)),
+      D.groups.map(g => { const [s, cl, a] = mark[c.matrix[g.id]]; return el('td', { class: 'm ' + cl, 'aria-label': a }, s); }),
+      el('td', { class: 'why' }, traitsOf(k))));
+  }
+  const after = { melee_foot: 'n', melee_horse: 'y', ranged_foot: 'n', ranged_horse: 'y', civil: 'n' };
+  tb.append(el('tr', { class: 'after' }, el('td', {}, el('b', {}, '기병 (적용 후)'), el('div', { class: 'why' }, '설계안이 기마술에 새로 거는 유효 조건.')),
+    D.groups.map(g => { const [s, cl, a] = mark[after[g.id]]; return el('td', { class: 'm ' + cl, 'aria-label': a }, s); }),
+    el('td', { class: 'why' }, '기마술')));
+  matrix.append(tb);
+  matrix.append(el('tfoot', {}, el('tr', {}, el('td', { colspan: D.groups.length + 2, class: 'why', style: 'color:var(--muted);font-size:13px' },
+    D.groups.map(g => `${g.name}: ${g.classes.join('·')}`).join('  /  ')))));
+
+  // condition groups
+  const chip = t => el('button', { class: 'chip' + (t.cat === 'F' ? ' dead' : ''), title: `${t.desc}\n${srcText(t)}`, onclick: () => jump(t.id) }, t.name);
+  const condBlock = k => {
+    const c = D.cond[k], list = T.filter(t => t.cond === k);
+    return el('div', { class: 'cond' }, el('div', { class: 'lab' }, el('b', {}, `${c.label} · ${list.length}`), el('span', {}, c.why)), el('div', { class: 'chips' }, list.map(chip)));
+  };
+  const used = [...new Set(byCat('C').map(t => t.cond))];
+  for (const k of CLASS_CONDS) document.getElementById('cond-class').append(condBlock(k));
+  for (const k of Object.keys(D.cond)) if (!CLASS_CONDS.includes(k) && used.includes(k)) document.getElementById('cond-spell').append(condBlock(k));
+  for (const t of byCat('D')) document.getElementById('chips-d').append(chip(t));
+
+  // horse-only learned
+  const horse = document.getElementById('horse');
+  horse.append(el('thead', {}, el('tr', {}, el('th', {}, '특성'), el('th', {}, '배우는 병종'), el('th', {}, '효과'), el('th', {}, '적용 후'))));
+  const hb = el('tbody');
+  for (const t of T) {
+    const cs = t.src.filter(s => s.kind === 'pool' || s.kind === 'plan');
+    if (!cs.length || !cs.every(s => s.mounted) || t.cat === 'A') continue;
+    const verdict = t.cat === 'C' ? `행동 조건(${D.cond[t.cond].label})만 있음. 기병이 아니어도 조건을 갖추면 발휘.` : '누구나 발휘. 바뀌지 않음.';
+    hb.append(el('tr', {}, el('td', { style: 'white-space:nowrap;font-weight:600' }, t.name), el('td', {}, [...new Set(cs.map(s => s.label))].join('·')), el('td', {}, t.desc), el('td', { style: 'color:var(--muted)' }, verdict)));
+  }
+  horse.append(hb);
+
+  // dead
+  const dead = document.getElementById('dead');
+  dead.append(el('thead', {}, el('tr', {}, el('th', {}, '특성'), el('th', {}, '종류'), el('th', {}, '설명'), el('th', {}, '효과가 없는 이유'))));
+  const db = el('tbody');
+  for (const t of byCat('F')) db.append(el('tr', {}, el('td', { style: 'white-space:nowrap;font-weight:600' }, t.name), el('td', {}, KIND[t.kind] || t.kind), el('td', {}, t.desc), el('td', { style: 'color:var(--muted)' }, t.dead)));
+  dead.append(db);
+
+  // full table
+  const filters = document.getElementById('filters');
+  const fbtn = (id, label, color) => el('button', { 'aria-pressed': 'false', 'data-f': id, onclick: () => { filter = id; renderFull(); } }, color ? el('i', { style: `background:${color}` }) : null, label);
+  filters.append(fbtn('all', '전체'));
+  for (const c of ORDER) filters.append(fbtn(c, `${CAT[c].name} ${byCat(c).length}`, CAT[c].color));
+  const search = el('input', { id: 'q', type: 'search', placeholder: '이름·효과·병종으로 찾기', 'aria-label': '특성 찾기' });
+  search.addEventListener('input', () => { query = search.value.trim(); renderFull(); });
+  filters.append(search);
+  const full = document.getElementById('full');
+  full.append(el('thead', {}, el('tr', {}, el('th', {}, '특성'), el('th', {}, '적용 후'), el('th', {}, '발휘 조건'), el('th', {}, '효과'), el('th', {}, '얻는 곳'))));
+  const fb = el('tbody');
+  full.append(fb);
+  function renderFull() {
+    for (const b of filters.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.f === filter));
+    fb.replaceChildren();
+    let n = 0;
+    const order = Object.fromEntries(ORDER.map((c, i) => [c, i]));
+    const rows = T.filter(t => (filter === 'all' || t.cat === filter) && (!query || [t.name, t.id, t.desc, srcText(t), condLabel(t)].some(s => s.includes(query))))
+      .sort((a, b) => order[a.cat] - order[b.cat] || (a.cond || '').localeCompare(b.cond || '') || a.name.localeCompare(b.name, 'ko'));
+    for (const t of rows) {
+      n++;
+      const extras = [t.mixed && '혼합: ' + t.mixed, t.note, t.requires.length && '배우려면: ' + t.requires.join('·')].filter(Boolean);
+      fb.append(el('tr', { id: 't-' + t.id },
+        el('td', { class: 'nm' }, t.name, el('small', {}, `${t.id} · ${KIND[t.kind] || t.kind} · ${t.cost}`)),
+        el('td', {}, el('span', { class: 'tag', style: `background:${CAT[t.cat].color}` }, CAT[t.cat].name)),
+        el('td', {}, condLabel(t)),
+        el('td', { class: 'desc' }, t.desc, extras.map(x => el('span', { class: 'extra' }, x))),
+        el('td', { class: 'src' }, srcText(t))));
+    }
+    document.getElementById('count').textContent = `${n}개 표시`;
+  }
+  function jump(id) {
+    filter = 'all'; query = ''; search.value = ''; renderFull();
+    const row = document.getElementById('t-' + id);
+    if (!row) return;
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.add('flash');
+    setTimeout(() => row.classList.remove('flash'), 1600);
+  }
+  renderFull();
+})();
+</script>

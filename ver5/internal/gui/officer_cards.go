@@ -175,6 +175,8 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	note, cardH := "", 0
 	if picked != nil {
 		switch {
+		case picked.have && picked.idle:
+			note = g.idleNote(picked.id)
 		case picked.have:
 		case !picked.learnable && picked.requires != "":
 			note = "선행 특성 " + picked.requires + "을 먼저 배워야 합니다"
@@ -419,7 +421,7 @@ func (g *Game) officerEquipment(dst *ebiten.Image, of *core.Character, r image.R
 			}})
 			w := g.smallChipW(g.traitName(t))
 			small = append(small, gearPiece{w, smallChipH, func(x, y int) {
-				_, placed := g.smallChips(dst, []string{t}, image.Rect(x, y, x+w, y+smallChipH), 1, false, nil, func(id string) {
+				_, placed := g.smallChips(dst, []string{t}, image.Rect(x, y, x+w, y+smallChipH), 1, false, nil, nil, func(id string) {
 					if p.tip == key+"|"+id {
 						p.tip = ""
 					} else {
@@ -646,7 +648,9 @@ func (g *Game) deputyCard(dst *ebiten.Image, o core.Observation, d *deputyRow, r
 		g.label(dst, "더해지는 특성이 없습니다", x, y, 12, faintInk)
 		return
 	}
+	lead := p.depLead
 	g.smallChips(dst, d.traits, image.Rect(r.Min.X+16, int(y), r.Max.X-16, r.Max.Y), lines, all,
+		func(id string) bool { return g.S.Engine != nil && g.S.Engine.TraitIdle(lead, d.id, id) },
 		func() { p.depAll = !p.depAll },
 		func(id string) { g.deputyInfo = equipChip{"deputy", id} })
 }

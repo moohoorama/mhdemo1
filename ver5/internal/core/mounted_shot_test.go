@@ -11,6 +11,7 @@ import (
 func TestMountedShotDirectRangedAccuracy(t *testing.T) {
 	e, _, target := arena(t)
 	u := e.unit("archer1")
+	e.char(u.Character).Class = riderOf(e, e.char(u.Character).Class) // only a rider gains it
 	u.X, u.Y = 4, 6
 	e.data.Traits["mounted_test"] = content.Trait{Effects: map[string]float64{content.FxMountedShot: 15}}
 	with(e, u.Character, "mounted_test")
@@ -36,6 +37,7 @@ func TestMountedShotDirectRangedAccuracy(t *testing.T) {
 func TestMountedShotPreviewMatchesDirectHitChance(t *testing.T) {
 	e, _, target := arena(t)
 	u := e.unit("archer1")
+	e.char(u.Character).Class = riderOf(e, e.char(u.Character).Class)
 	u.X, u.Y, u.Steps = 4, 6, 3
 	e.data.Rules.BasicAttack.Hit = 50
 	e.data.Traits["mounted_test"] = content.Trait{Effects: map[string]float64{content.FxMountedShot: 15}}

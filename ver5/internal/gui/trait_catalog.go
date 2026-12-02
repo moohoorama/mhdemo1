@@ -16,6 +16,7 @@ type traitEntry struct {
 	have                bool
 	learnable           bool // not held and its prerequisites met
 	affordable          bool // learnable with the points the officer has
+	idle                bool // held but doing nothing: the unit lacks what the trait needs
 }
 
 var traitGroups = []string{"고유", "병종", "장비"}

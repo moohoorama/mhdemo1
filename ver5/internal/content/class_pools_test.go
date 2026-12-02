@@ -69,8 +69,7 @@ func TestEveryLearnableSkillTraitOpensASkill(t *testing.T) {
 			}
 		}
 	}
-	for _, trait := range []string{"guard_prep", "brace_prep", "first_aid", "disrupt_prep", "press_prep",
-		"slander_prep", "focus", "spirit_prep", "inspire_prep", "extend_prep", "stance_prep",
+	for _, trait := range []string{"guard_prep", "brace_prep", "first_aid", "focus", "spirit_prep", "inspire_prep", "extend_prep", "stance_prep",
 		"ambition", "snipe_prep", "aim_prep", "fire_arrow_art", "reload_prep", "rapid_art", "penetrate_art"} {
 		if !opens[trait] {
 			t.Errorf("trait %s opens no skill", trait)

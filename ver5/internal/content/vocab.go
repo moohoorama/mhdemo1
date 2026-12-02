@@ -19,6 +19,7 @@ const (
 	FxCritWounded        = "crit_vs_wounded"      // attacks on a target at half HP or less always crit
 	FxLoneCritLeader     = "lone_crit_leader"     // with no ally around, attacks on a commander or boss always crit
 	FxDoubleAlways       = "double_always"        // second strike chance is 100%
+	FxDoubleVsAiling     = "double_vs_ailing"     // second strike chance is 100% against a foe whose stats are lowered
 	FxAssist             = "assist"               // follows an ally's physical attack on a foe in reach; value is the damage share
 	FxRetaliate          = "retaliate"            // counters every physical attack, from any distance
 	FxGuardian           = "guardian"             // counters at this share a melee attacker of an adjacent ally that it can reach
@@ -27,7 +28,8 @@ const (
 	FxSplashSquare       = "splash_square"        // physical attack also hits the 3x3; value is the damage share
 	FxSplashSquareRanged = "splash_square_ranged" // ranged physical attack also hits the 3x3; value is the damage share
 	FxPierce             = "pierce"               // the enemy behind the target takes this share
-	FxFlank              = "flank"                // a melee strike also hits the two cells beside the target; value is the damage share
+	FxFlank              = "flank"                // a physical strike, melee or ranged, also hits the two cells beside the target; value is the damage share
+	FxSweep              = "sweep"                // a melee strike also hits the four cells around the striker on the target's side; value is the damage share
 	FxHeavy              = "heavy"                // added to the share of its counters, second strikes and side blows
 	FxCounterBoost       = "counter_boost"        // added to the share of its counters
 	FxKnockback          = "knockback"            // a landed first blow pushes the target one cell back; where it cannot go, the blow deals this share more
@@ -85,6 +87,7 @@ const (
 	FxReflect            = "reflect"              // returns an attack spell to its caster
 	FxReflectStatus      = "reflect_status"       // returns a harmful status spell to its caster
 	FxMove               = "move"                 // movement points
+	FxMountMove          = "mount_move"           // movement points while the unit is mounted
 	FxIgnoreMoveCost     = "ignore_move_cost"     // terrain never slows
 	FxIgnoreZOC          = "ignore_zoc"           // zone of control never stops
 	FxHaste              = "haste"                // each turn, a movement buff of this many points
@@ -157,12 +160,12 @@ var TraitEffects = map[string]bool{}
 
 func init() {
 	for _, k := range []string{FxDiagonal, FxLongReach, FxRetreatSweep, FxCritAlways, FxCritBoost, FxSpellCrit, FxCritAmbush, FxCritScholar,
-		FxCritMounted, FxCritWounded, FxLoneCritLeader, FxDoubleAlways, FxAssist, FxRetaliate, FxGuardian, FxSplashCross, FxSplashCrossRanged, FxSplashSquare, FxSplashSquareRanged,
-		FxPierce, FxFlank, FxHeavy, FxCounterBoost, FxKnockback, FxTerrainCap, FxTerrainFloor, FxGrassFactor, FxTerrainFactor, FxWetFactor, FxSwimFactor, FxCastleFactor, FxAmbushFactor, FxWard, FxDeputyPlus, FxPoison, FxPoisonBoost, FxLifeSteal, FxPlunder,
+		FxCritMounted, FxCritWounded, FxLoneCritLeader, FxDoubleAlways, FxDoubleVsAiling, FxAssist, FxRetaliate, FxGuardian, FxSplashCross, FxSplashCrossRanged, FxSplashSquare, FxSplashSquareRanged,
+		FxPierce, FxFlank, FxSweep, FxHeavy, FxCounterBoost, FxKnockback, FxTerrainCap, FxTerrainFloor, FxGrassFactor, FxTerrainFactor, FxWetFactor, FxSwimFactor, FxCastleFactor, FxAmbushFactor, FxWard, FxDeputyPlus, FxPoison, FxPoisonBoost, FxLifeSteal, FxPlunder,
 		FxMissHalf, FxOutnumbered, FxCompanions, FxFormationDefense, FxRangedDefense, FxMeleeWard, FxMobileAttack, FxMobileGuard, FxRangePower, FxDenseFire, FxCastleDefenseMind, FxReprisal, FxStatIncrease, FxLone, FxChargePower, FxChargeShock, FxChargeAccuracy, FxMountedShot, FxOpening,
 		FxDesperate, FxGrit, FxHoldGround, FxRangedSure, FxRout,
 		FxHitDebuff, FxTurnBuff, FxCrush, FxScorn, FxImmune, FxAuraBuff, FxBulwark, FxCritImmune, FxRangedImmune, FxRangedWard, FxMagicWard, FxCounterWard, FxStartMana, FxReflect, FxReflectStatus,
-		FxMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxCloseShot, FxSpellRange,
+		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxCloseShot, FxSpellRange,
 		FxSpellSure, FxConfusionSure, FxSpellSlow, FxSpellStat, FxDebuffTurns, FxCritConfusion, FxRangedSlow, FxManaDrain, FxStillRecovery, FxAuraCleanStats, FxHPScale, FxMPScale, FxPhysicalWard, FxLowHPStats, FxSpellWard, FxChain, FxSure, FxCritElement, FxPower, FxPatience, FxFinisher, FxDispelBuffs, FxSpellLeech, FxDispel,
 		FxStatusImmune, FxStatusWard, FxHealBonus, FxAura, FxAuraMana, FxItemShare, FxItemPower, FxManaRegen,
 		FxBloodCost, FxRegen, FxWoundRegen, FxBuffExtend, FxDefenseMindBalance, FxLastStand, FxCostHalf, FxCleanse, FxSpellCure, FxAbsorbMana, FxStatusDouble, FxCritAiling, FxPassAilments,
@@ -211,6 +214,48 @@ const (
 	ItemPromote = "promote"
 	ItemCure    = "cure" // lifts every harmful status
 )
+
+// What a trait may need of its holder's unit (Trait.Needs).
+const (
+	NeedMounted     = "mounted"      // a mounted class
+	NeedMelee       = "melee"        // a class that strikes in melee
+	NeedNoMelee     = "no_melee"     // a class that cannot
+	NeedRanged      = "ranged"       // a class that shoots, or a rider with FxMountedRange
+	NeedSpell       = "spell"        // a spell cast on another unit
+	NeedSingleSpell = "single_spell" // a spell cast on one other unit
+	NeedDebuff      = "debuff"       // a way to lower a foe's stats or confuse it
+	NeedSpellOf     = "spell:"       // + a SpellAttack, SpellScheme, SpellHeal or SpellBuff spell
+)
+
+// The spell categories a trait can name: damage, harm without damage, recovery, and help.
+const (
+	SpellAttack = "attack"
+	SpellScheme = "scheme"
+	SpellHeal   = "heal"
+	SpellBuff   = "buff"
+)
+
+// Needs is every token a trait's Needs may hold.
+var Needs = map[string]bool{NeedMounted: true, NeedMelee: true, NeedNoMelee: true, NeedRanged: true, NeedSpell: true, NeedSingleSpell: true,
+	NeedDebuff: true, NeedSpellOf + SpellAttack: true, NeedSpellOf + SpellScheme: true, NeedSpellOf + SpellHeal: true, NeedSpellOf + SpellBuff: true}
+
+// Categories are the spell categories s falls in: a mixed spell is a scheme on foes and a buff on allies, a
+// physical skill none.
+func (s Skill) Categories() []string {
+	switch s.Kind {
+	case KindMagic:
+		return []string{SpellAttack}
+	case KindStatus:
+		return []string{SpellScheme}
+	case KindHeal:
+		return []string{SpellHeal}
+	case KindBuff:
+		return []string{SpellBuff}
+	case KindMixed:
+		return []string{SpellScheme, SpellBuff}
+	}
+	return nil
+}
 
 // Skill effects: a heal's kind, the status a buff or status skill applies, or what a physical skill adds to its blow.
 // A buff, status or mixed skill may join several stat statuses with '+' ("attack+defense").

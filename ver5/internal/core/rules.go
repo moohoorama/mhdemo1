@@ -219,7 +219,11 @@ func (e *Engine) movement(u *Unit) int {
 		return 0
 	}
 	cl := e.unitClass(u)
-	return cl.Move + u.Status["speed"].Value + int(e.fx(u, content.FxMove))
+	move := cl.Move + u.Status["speed"].Value + int(e.fx(u, content.FxMove))
+	if e.mounted(u) {
+		move += int(e.fx(u, content.FxMountMove))
+	}
+	return move
 }
 
 // reach returns the movement cost of every cell the unit can stop on and the cell each was

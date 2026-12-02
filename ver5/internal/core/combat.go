@@ -194,7 +194,7 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 		}
 		h += curve(e.ratio(e.stats(u).Agility, e.stats(v).Agility), R.HitCurve) - float64(R.BasicAttack.Hit) - e.fx(v, content.FxEvade) + e.fx(u, content.FxAccuracy) +
 			e.fx(u, content.FxChargeAccuracy)*float64(u.Steps)
-		if direct && ranged && u.Steps >= 3 && u.ActsIn(e.state.Turn, e.state.Army) {
+		if direct && ranged && u.Steps >= 3 && e.mounted(u) && u.ActsIn(e.state.Turn, e.state.Army) {
 			h += e.fx(u, content.FxMountedShot)
 		}
 		return clamp(h, R.HitFloor, R.HitCeil)
@@ -261,10 +261,15 @@ func (e *Engine) critChance(u, v *Unit, s content.Skill) float64 {
 
 // doubleChance is the chance in percent that a physical skill strikes the target twice.
 func (e *Engine) doubleChance(u, v *Unit, s content.Skill) float64 {
-	if e.has(u, content.FxDoubleAlways) {
+	if e.has(u, content.FxDoubleAlways) || e.has(u, content.FxDoubleVsAiling) && statWeakened(v) {
 		return 100
 	}
 	return chance(e.data.Rules.Double, e.ratio(e.stats(u).Agility, e.stats(v).Agility))
+}
+
+// debuffTurns is how long a stat debuff u puts on a foe lasts, lengthened by u's FxDebuffTurns.
+func (e *Engine) debuffTurns(u *Unit) int {
+	return e.data.Rules.BuffTurns + int(e.fx(u, content.FxDebuffTurns))
 }
 
 // statusImmune tells whether harmful statuses fail on the unit: its own 군율, or an adjacent ally's 엄명.
@@ -386,7 +391,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		}
 		for id := range content.StatStatuses {
 			if e.has(u, content.FxHitDebuff+id) {
-				e.applyStatus(v, id, R.BuffTurns, -R.BuffPercent)
+				e.applyStatus(v, id, e.debuffTurns(u), -R.BuffPercent)
 			}
 		}
 		if crit && v.HP > 0 && e.has(u, content.FxCritConfusion) {
@@ -676,25 +681,34 @@ func (e *Engine) victims(u, v *Unit, s content.Skill) (out []*Unit, share map[st
 			}
 		}
 	}
-	if k := e.fx(u, content.FxFlank); k > 0 && !e.rangedAttack(u, v, s) {
-		dx, dy := sign(v.X-u.X), sign(v.Y-u.Y)
+	dx, dy := blowDir(u, v)
+	if k := e.fx(u, content.FxFlank); k > 0 {
 		side(v.X-dy, v.Y+dx, k)
 		side(v.X+dy, v.Y-dx, k)
 	}
-	k := math.Max(e.fx(u, content.FxPierce), s.Pierce)
-	if k > 0 {
-		dx, dy := v.X-u.X, v.Y-u.Y // onward in the blow's direction, diagonal when it comes diagonally
-		switch {
-		case abs(dx) > abs(dy):
-			dx, dy = sign(dx), 0
-		case abs(dx) < abs(dy):
-			dx, dy = 0, sign(dy)
-		default:
-			dx, dy = sign(dx), sign(dy)
+	if k := e.fx(u, content.FxSweep); k > 0 && !e.rangedAttack(u, v, s) {
+		for _, p := range ring { // the striker's own ring, on the target's side, but for the cell straight ahead
+			if p.X*dx+p.Y*dy >= 0 && (p.X != dx || p.Y != dy) {
+				side(u.X+p.X, u.Y+p.Y, k)
+			}
 		}
+	}
+	if k := math.Max(e.fx(u, content.FxPierce), s.Pierce); k > 0 {
 		side(v.X+dx, v.Y+dy, k)
 	}
 	return
+}
+
+// blowDir is the one-cell direction of u's blow at v: along the longer axis, diagonal when both are as long.
+func blowDir(u, v *Unit) (int, int) {
+	dx, dy := v.X-u.X, v.Y-u.Y
+	switch {
+	case abs(dx) > abs(dy):
+		return sign(dx), 0
+	case abs(dx) < abs(dy):
+		return 0, sign(dy)
+	}
+	return sign(dx), sign(dy)
 }
 
 // emitArea tells the replay which cells u's coming blow reaches besides its target's, so that nobody is
@@ -862,7 +876,7 @@ func (e *Engine) rout(u, v *Unit) {
 		}
 		for _, p := range ring {
 			if q := e.occupied(v.X+p.X, v.Y+p.Y); q != nil && q.Faction != u.Faction {
-				e.applyStatus(q, id, R.BuffTurns, -R.BuffPercent)
+				e.applyStatus(q, id, e.debuffTurns(u), -R.BuffPercent)
 				e.emit("effect", u.ID, q.ID, 0)
 			}
 		}
@@ -922,7 +936,7 @@ func (e *Engine) physical(u, v *Unit, s content.Skill, c Command) {
 // chargeShock is what 돌격 does when u's melee blow hurt the aim v after u walked far enough: v's defense drops.
 func (e *Engine) chargeShock(u, v *Unit, dealt int, melee bool) {
 	if k := int(e.fx(u, content.FxChargeShock)); k > 0 && u.Steps >= k && melee && dealt > 0 && v.HP > 0 {
-		e.applyStatus(v, "defense", e.data.Rules.BuffTurns, -e.data.Rules.BuffPercent)
+		e.applyStatus(v, "defense", e.debuffTurns(u), -e.data.Rules.BuffPercent)
 	}
 }
 
@@ -1061,7 +1075,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 				stripBuffs(q)
 			}
 			if hit && n > 0 && q.HP > 0 {
-				turns := R.BuffTurns + int(e.fx(u, content.FxDebuffTurns))
+				turns := e.debuffTurns(u)
 				for stat := range content.StatStatuses {
 					if k := int(e.fx(u, content.FxSpellStat+stat)); k > 0 {
 						e.applyStatus(q, stat, turns, -k)
@@ -1090,13 +1104,14 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		useful := false
 		recovered := 0
 		turns := s.Duration
-		if s.Kind == content.KindBuff && turns >= 2 {
+		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
+		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) && turns >= 2 {
 			turns += int(e.fx(u, content.FxBuffExtend))
 		}
 		if s.Kind == content.KindStatus && s.Effect != "confusion" && q.Faction != u.Faction && e.has(u, content.FxStatusDouble) {
 			turns *= 2
 		}
-		if s.Kind == content.KindStatus {
+		if s.Kind == content.KindStatus || s.Kind == content.KindMixed && !ally {
 			turns += int(e.fx(u, content.FxDebuffTurns))
 		}
 		effect := s.Effect
@@ -1147,7 +1162,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && q.Faction != u.Faction {
 			e.poisonOnHit(u, q)
 		}
-		if s.Kind == content.KindStatus && q.Faction != u.Faction && e.has(u, content.FxDispelBuffs) {
+		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && q.Faction != u.Faction && e.has(u, content.FxDispelBuffs) {
 			useful = stripBuffs(q) || useful
 		}
 		if q.Faction == u.Faction && s.Kind != content.KindStatus && e.has(u, content.FxSpellCure) {

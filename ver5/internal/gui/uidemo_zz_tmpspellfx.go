@@ -13,7 +13,7 @@ import (
 var spellFXOrder = []string{
 	"scorch", "fire_dragon", "torrent", "water_dragon", "rockfall", "earth_dragon",
 	"minor_supply", "rouse", "harden", "uplift", "forced_march", "swift_wit", "inspire",
-	"weaken", "confuse", "poison_fog",
+	"confuse", "poison_fog",
 }
 
 const spellFXGap = 170

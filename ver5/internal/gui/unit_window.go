@@ -198,6 +198,11 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 		}
 		s := g.shelvesOf(owner)[:2]
 		s[0].head, s[1].head = "부관 고유", "부관 병종"
+		for _, sh := range s { // what the deputy gives works or not by the leader's unit
+			for i := range sh.traits {
+				sh.traits[i].idle = sh.traits[i].have && g.S.Engine.TraitIdle(of.ID, "", sh.traits[i].id)
+			}
+		}
 		shelves = s
 	}
 	all := []traitEntry{}
@@ -223,6 +228,8 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 	}
 	note := ""
 	switch {
+	case picked.have && picked.idle:
+		note = g.idleNote(picked.id)
 	case picked.have && u.side == 1:
 		note = fmt.Sprintf("%s이 부관인 동안 %s대에 더해집니다", g.name(owner.ID), g.name(of.ID))
 	case picked.have:

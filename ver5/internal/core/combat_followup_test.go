@@ -435,4 +435,23 @@ func TestCrossShot(t *testing.T) {
 		assert.Less(t, arm.HP, 10000)
 		assert.Equal(t, 10000, diagonal.HP)
 	})
+
+	t.Run("a rider shooting with 기사 casts it with a lance", func(t *testing.T) {
+		e, u, center := arena(t)
+		e.data.Skills["cross_shot"] = data.Skills["cross_shot"]
+		e.data.Traits["cross_shot_art"] = data.Traits["cross_shot_art"]
+		e.data.Traits["horse_archery"] = data.Traits["horse_archery"]
+		e.char(u.Character).Class = "rider"
+		e.char(u.Character).Equipment["weapon"] = "spear"
+		with(e, u.ID, "cross_shot_art", "horse_archery")
+		e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
+		center.X, center.Y, center.HP = 7, 6, 10000
+		u.MP = 64
+
+		cmd := Command{Kind: "skill", Actor: u.ID, Target: center.ID, Skill: "cross_shot"}
+		_, err := e.Preview(cmd)
+		require.NoError(t, err)
+		require.NoError(t, e.useSkill(u, cmd))
+		assert.Less(t, center.HP, 10000)
+	})
 }

@@ -25,7 +25,7 @@ func TestCloseShotDataAndPools(t *testing.T) {
 	real, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 	tr := real.Traits["close_shot"]
-	assert.Equal(t, 800, tr.Cost)
+	assert.Equal(t, 700, tr.Cost)
 	assert.Equal(t, 1.0, tr.Effects[content.FxCloseShot])
 	assert.Contains(t, real.Classes["horse_archer"].Pool, "close_shot")
 	assert.Contains(t, real.Classes["horse_crossbow"].Pool, "close_shot")

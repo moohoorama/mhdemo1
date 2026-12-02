@@ -59,6 +59,13 @@ func (d *Data) Validate() error {
 		if !in(t.Kind, "strategy", "tactic", "talent") || !in(t.Tone, "attack", "heal", "buff", "debuff", "guard", "move", "craft") {
 			return fmt.Errorf("trait %s: kind %q or tone %q", id, t.Kind, t.Tone)
 		}
+		for _, need := range t.Needs {
+			for _, n := range strings.Split(need, "|") {
+				if !Needs[n] {
+					return fmt.Errorf("trait %s: need %q", id, n)
+				}
+			}
+		}
 		for k := range t.Effects {
 			if !TraitEffects[k] && !(strings.Contains(k, ":") && TraitEffects[k[:strings.Index(k, ":")+1]]) {
 				return fmt.Errorf("trait %s: unknown effect %s", id, k)

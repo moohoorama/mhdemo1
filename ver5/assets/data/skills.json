@@ -49,7 +49,6 @@
    "Desc": "선택한 적을 중심으로 십자 5칸을 쏜다. 중심은 100%, 주변 적은 50% 피해.",
    "Kind": "physical",
    "Mode": "ranged",
-   "Weapon": "bow",
    "Shape": "cross",
    "Cost": 32,
    "Hit": 90,
@@ -614,112 +613,6 @@
     "exhort_boost"
    ]
   },
-  "slow": {
-   "Name": "둔화",
-   "Desc": "십자 범위 적의 민첩 -20%.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "cross",
-   "Cost": 16,
-   "Hit": 75,
-   "Effect": "agility",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "hinder"
-   ],
-   "Deprecated": true
-  },
-  "unrest": {
-   "Sound": "scheme",
-   "Name": "동요",
-   "Desc": "십자 범위 적의 사기 -20%.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "cross",
-   "Cost": 16,
-   "Hit": 75,
-   "Effect": "morale",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "hinder"
-   ],
-   "Deprecated": true
-  },
-  "weaken": {
-   "Name": "쇠약",
-   "Desc": "적 한 명의 공격력 -20%.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 24,
-   "Hit": 75,
-   "Effect": "attack",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "hinder"
-   ],
-   "Deprecated": true
-  },
-  "enfeeble": {
-   "Name": "약화",
-   "Desc": "적 한 명의 방어력 -20%.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 24,
-   "Hit": 75,
-   "Effect": "defense",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "hinder"
-   ],
-   "Deprecated": true
-  },
-  "shrink": {
-   "Name": "위축",
-   "Desc": "십자 범위 적의 공격력 -20%.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "cross",
-   "Cost": 48,
-   "Hit": 70,
-   "Effect": "attack",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "hinder",
-    "stratagem_spread"
-   ],
-   "Deprecated": true
-  },
-  "collapse": {
-   "Sound": "scheme",
-   "Name": "와해",
-   "Desc": "십자 범위 적의 방어력 -20%.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "cross",
-   "Cost": 48,
-   "Hit": 70,
-   "Effect": "defense",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "hinder",
-    "stratagem_spread"
-   ],
-   "Deprecated": true
-  },
   "seal_spell": {
    "Name": "봉책",
    "Desc": "적 한 명의 책략을 막는다.",
@@ -770,42 +663,6 @@
    "Requires": [
     "stratagem"
    ]
-  },
-  "root_spell": {
-   "Name": "봉쇄",
-   "Desc": "적 한 명의 이동을 막는다.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 44,
-   "Hit": 60,
-   "Effect": "root",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 2,
-   "Requires": [
-    "stratagem",
-    "stratagem_boost"
-   ],
-   "Deprecated": true
-  },
-  "disarm_spell": {
-   "Name": "봉격",
-   "Desc": "적 한 명의 공격을 막는다.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 44,
-   "Hit": 60,
-   "Effect": "disarm",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 2,
-   "Requires": [
-    "stratagem",
-    "stratagem_boost"
-   ],
-   "Deprecated": true
   },
   "great_confusion": {
    "Sound": "scheme",
@@ -976,57 +833,6 @@
    "Requires": [
     "snipe_prep"
    ]
-  },
-  "disrupt": {
-   "Sound": "scheme",
-   "Name": "교란",
-   "Desc": "2칸 안의 적 한 부대의 순발력과 사기를 3턴 낮춘다.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 12,
-   "Hit": 80,
-   "Effect": "disrupt",
-   "Min": 1,
-   "Max": 2,
-   "Duration": 3,
-   "Requires": [
-    "disrupt_prep"
-   ],
-   "Deprecated": true
-  },
-  "pressure": {
-   "Kind": "status",
-   "Mode": "self",
-   "Shape": "cross",
-   "Cost": 12,
-   "Hit": 85,
-   "Duration": 3,
-   "Name": "압박",
-   "Desc": "자신을 중심으로 한 십자 5칸의 적에게 순발 저하.",
-   "Effect": "agility",
-   "Requires": [
-    "press_prep"
-   ],
-   "Deprecated": true
-  },
-  "slander": {
-   "Sound": "scheme",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 30,
-   "Hit": 80,
-   "Duration": 3,
-   "Name": "참언",
-   "Desc": "대상에게 걸린 버프를 같은 종류의 디버프로 뒤집는다.",
-   "Effect": "invert",
-   "Min": 1,
-   "Max": 3,
-   "Requires": [
-    "slander_prep"
-   ],
-   "Deprecated": true
   },
   "focus": {
    "Kind": "buff",

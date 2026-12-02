@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특성치 500 조정안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* One reading column: summary tiles, the cost ladder, the proposal tables by source, the physical-debuff alignment, then everything that will be applied together. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #1b2230; --muted: #5a6474; --line: #dbe1e8; --soft: #eef2f6;
+  --accent: #2d5f8f; --up: #b4501c; --same: #5a6474; --del: #a33a2a; --done: #2a7f4f; --todo: #2f6db0; --ask: #a06a10;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151b; --surface: #19202a; --ink: #e5e9ef; --muted: #9aa4b3; --line: #2a3340; --soft: #1f2833;
+    --accent: #7fb0e0; --up: #f0915c; --same: #9aa4b3; --del: #ee7a62; --done: #5cc28a; --todo: #6ea4e4; --ask: #e0a845;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151b; --surface: #19202a; --ink: #e5e9ef; --muted: #9aa4b3; --line: #2a3340; --soft: #1f2833;
+  --accent: #7fb0e0; --up: #f0915c; --same: #9aa4b3; --del: #ee7a62; --done: #5cc28a; --todo: #6ea4e4; --ask: #e0a845;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0; font-weight: 600; }
+p { margin: 0; }
+header { display: grid; gap: 10px; }
+.lede { color: var(--muted); max-width: 72ch; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+section { display: grid; gap: 14px; }
+.wrap > *, section > *, header > * { min-width: 0; }
+.sec-head { display: grid; gap: 4px; }
+.sec-head p { color: var(--muted); max-width: 72ch; }
+.count { color: var(--muted); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; margin-left: 6px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 6px; }
+.tile small { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.tile strong { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile span { color: var(--muted); }
+.tile.up { border-left: 4px solid var(--up); }
+.tile.del { border-left: 4px solid var(--del); }
+
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.card .muted { color: var(--muted); font-size: 14px; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 13px; background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.full td.nm { white-space: nowrap; font-weight: 600; }
+.full td.nm small { display: block; font-weight: 400; color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.full td.desc { min-width: 220px; }
+.full td.src { color: var(--muted); font-size: 13px; min-width: 170px; }
+.full td.why { color: var(--muted); font-size: 13px; min-width: 200px; }
+td.o { color: var(--ask); font-size: 13px; }
+td.cost { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.old { color: var(--muted); }
+b.up { color: var(--up); }
+b.same { color: var(--same); font-weight: 500; }
+b.del { color: var(--del); }
+.other { display: block; margin-top: 4px; color: var(--ask); font-size: 12px; }
+.clash { background: color-mix(in srgb, var(--ask) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--ask) 40%, var(--line)); border-radius: 8px; padding: 12px 16px; display: grid; gap: 6px; }
+.clash ul { margin: 0; padding-left: 18px; }
+
+.checks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.checks li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: grid; grid-template-columns: 76px 1fr; gap: 4px 12px; }
+.checks .st { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; justify-self: start; align-self: start; color: #fff; white-space: nowrap; }
+.st.done { background: var(--done); } .st.todo { background: var(--todo); } .st.ask { background: var(--ask); } .st.later { background: var(--same); }
+.checks b { font-weight: 600; }
+.checks .sub { grid-column: 2; color: var(--muted); font-size: 14px; }
+.grids { grid-column: 2; display: flex; flex-wrap: wrap; gap: 16px; }
+.grids figure { margin: 0; display: grid; gap: 4px; }
+.grids figcaption { color: var(--muted); font-size: 13px; }
+pre.cells { margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; background: var(--soft); border-radius: 6px; padding: 8px 12px; }
+@media (max-width: 640px) { .checks li { grid-template-columns: 1fr; } .checks .sub, .grids { grid-column: 1; } }
+#dist .scroll { max-width: 460px; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <h1>특성치 500 조정안</h1>
+  <p class="lede">지금 특성치가 500인 특성 전부를 어디서 배우는지로 나누고, 하나씩 새 값을 제안합니다. 기준은 11-15에 정하신 병종 특성 단계와, 강하 전에 합류한 장수의 특성에 직접 맞추신 값입니다. 이 표와 맨 아래 「함께 적용할 것」을 승낙하시면 한 번에 게임에 반영합니다. 처음 70개 가운데 연전은 오늘 1500으로 올렸고, 나머지 넷은 다른 세션이 이미 바꿔서 빠졌습니다.</p>
+  <div class="clash">
+    <b>다른 세션과 겹칩니다</b>
+    <p>「대사 상대 적기·버프 수치」 세션(<code>result/20261202/dialogue-addressee-and-buff-balance</code>)이 버프·디버프 특성의 특성치를 정리해 반영하고 있습니다.</p>
+    <ul>
+      <li>이미 반영: 선봉 1000 · 추행진 1200 · 금쇄 1200 · 고무 1200 · 지균 1200 · 호인 1200, 장구를 상태이상연장(지속 +2턴, 1000)으로 합침, 자오곡 삭제</li>
+      <li>아직 반영 안 한 그쪽 안: 물리·책략 디버프를 모두 1000, 충격 700, 「책략 하나 사용 권한」(팔진도·휘기·사거리 확장·타격범위 변경 등)은 500</li>
+    </ul>
+    <p>디버프는 이 대화에서 「책략 쪽 값이 맞으니 물리를 책략에 맞추자」고 정하셨으므로 그쪽 안과 다릅니다. 어느 쪽을 따를지, 그리고 어느 세션에서 반영할지 정해 주세요. 표에서 그쪽 안과 다른 값은 노란 글씨로 함께 적었습니다.</p>
+  </div>
+<!--SUMMARY-->
+</header>
+
+<section>
+  <div class="sec-head"><h2>값을 정한 기준</h2></div>
+  <div class="ladder">
+    <div class="card">
+      <h3>병종 특성 (배우는 가장 낮은 단계 기준)</h3>
+      <ul>
+        <li>초급: 강 <b>700</b> · 중 <b>500</b> <span class="muted">(이번에 새로 제안)</span></li>
+        <li>중급: 강 1000 · 중 700 <span class="muted">(11-15)</span></li>
+        <li>상급: 강 1200 · 중 1000 <span class="muted">(11-15)</span></li>
+      </ul>
+      <p class="muted">규칙을 바꾸거나 범위를 넓히면 강입니다. 책략 뿌리(화계·수계·지계)와 자기 강화 병법(대비·장전·기합 등)은 500을 유지합니다.</p>
+    </div>
+    <div class="card">
+      <h3>장수 고유 특성 (직접 맞추신 기준)</h3>
+      <ul>
+        <li>1500: 필살</li>
+        <li>1200: 간접공격면역 · 무쌍술 · 난사</li>
+        <li>1000: 의협 · 돌파 · 개전 · 호운 · 근성 · 보법 · 반격강화 · 백발백중 · 침술</li>
+        <li>700: 기습 · 일당백 · 일기당천 · 위압 · 인덕 · 보급 · 군율 · 다재다능 · 답파</li>
+      </ul>
+      <p class="muted">강하 뒤에 합류한 장수의 특성은 이 기준에 효과를 견줘 정했습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!--SECTIONS-->
+
+<section id="debuff">
+  <div class="sec-head">
+    <h2>물리 공격 디버프를 책략에 맞춤</h2>
+    <p>정하신 대로 공격 책략 쪽 특성치에 맞춥니다. 효과 크기는 두 쪽 모두 이미 −20%·3턴으로 같습니다.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>효과</th><th>물리 공격 특성</th><th>가진 곳</th><th>이 대화의 결정</th><th>같은 효과의 책략 특성</th><th>다른 세션 안</th></tr></thead>
+    <tbody>
+      <tr><td>공격력 저하</td><td>호통</td><td>장비</td><td class="cost"><span class="old">900</span> → <b class="up">1200</b></td><td>공격력 저하 1200</td><td class="o">둘 다 1000</td></tr>
+      <tr><td>방어력 저하</td><td>함진</td><td>고순</td><td class="cost"><span class="old">900</span> → <b class="up">1200</b></td><td>방어력 저하 1200</td><td class="o">둘 다 1000</td></tr>
+      <tr><td>다음 차례 이동력 −2</td><td>저지</td><td>장창병·궁기병 풀</td><td class="cost"><span class="old">1000</span> → <b class="up">1200</b></td><td>이동속도 저하 1200</td><td class="o">이동속도 저하 1000, 저지는 표에 없음</td></tr>
+      <tr><td>사기 저하</td><td>사기꺾기</td><td>간옹</td><td class="cost"><b class="same">700 그대로</b></td><td>사기 저하 700</td><td class="o">둘 다 1000</td></tr>
+      <tr><td>민첩 저하</td><td>둔격 (관평 신규)</td><td>관평</td><td class="cost"><span class="old">구상 800</span> → <b class="up">700</b></td><td>민첩 저하 700</td><td class="o">민첩 저하 1000, 둔격은 표에 없음</td></tr>
+      <tr><td>방어력 저하 (4칸 이동 뒤 근접)</td><td>충격</td><td>전차대·친위대 풀</td><td class="cost"><b class="same">1000 그대로</b></td><td>조건이 붙어 함진보다 한 단계 아래로 둠</td><td class="o">충격 700</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lede">하나 더 제안합니다. 상태이상연장(다른 작업에서 장구를 합친 특성, 「자신이 건 능력치 약화·혼란·상태이상 +2턴」)은 지금 책략으로 건 약화에만 붙고 호통·함진 같은 물리 디버프에는 붙지 않습니다. 설명대로 물리 디버프에도 붙게 하면 두 쪽이 완전히 같아집니다.</p>
+</section>
+
+<section id="dist">
+  <div class="sec-head">
+    <h2>특성치별 개수</h2>
+    <p>특성 전체를 적용 전후로 셉니다. 삭제할 특성 5개와 위 물리 디버프 조정까지 반영한 값입니다.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th class="num">특성치</th><th class="num">지금</th><th class="num">적용 후</th></tr></thead>
+    <tbody><!--DIST--></tbody>
+  </table></div>
+</section>
+
+<section id="all">
+  <div class="sec-head">
+    <h2>함께 적용할 것</h2>
+    <p>오늘 정하신 것 전체입니다. 「확인」 표시가 붙은 두 가지는 제가 채운 세부라 보시고 고쳐 주세요.</p>
+  </div>
+  <ul class="checks">
+    <li><span class="st done">완료</span><div><b>질풍의 선행 특성(기마술) 삭제</b></div></li>
+    <li><span class="st done">완료</span><div><b>십자사격의 활 무기 조건 삭제</b> — 원거리 사격으로 합침, 기사 기병도 씀</div></li>
+    <li><span class="st done">완료</span><div><b>연전 1500 · 청공 1500 · 사방격(원) 30% · 팔방격(원) 대각선 20%</b></div></li>
+    <li><span class="st todo">적용</span><div><b>기마술 → 기병기동술</b>, 기병일 때만 발휘 (특성치는 위 표대로 700)</div></li>
+    <li><span class="st todo">적용</span><div><b>기마사격</b>은 기병이면서 원거리 사격일 때만 (궁기병·노기병·기사 가진 근접 기병, 전차대 포함)</div></li>
+    <li><span class="st todo">적용</span><div><b>근접사격</b> 조건 이름 「근접 공격 아님」 — 엔진은 이미 그렇게 동작</div></li>
+    <li><span class="st todo">적용</span><div><b>책략 분류 태그</b>: 공격(화·수·지) · 계략(혼란·대혼란) · 회복 · 강화. 팔진도는 계략+강화, 「혼합」 종류 폐지. 강화 연장·상태이상연장·파진·침술·독은 이 태그로 판정</div></li>
+    <li><span class="st todo">적용</span><div><b>효과 없는 특성 5개 삭제</b> (견제·계략강화·교란·압박·참언) — 그 특성이 필요한 폐지 기술 11개도. 상태이상연장은 다른 작업에서 장구를 합쳐 살아남아 빠짐</div></li>
+    <li><span class="st todo">적용</span><div><b>특성 조건 태그 표시</b>, 발휘되지 않으면 회색 — 특성 화면과 부관 화면</div></li>
+    <li><span class="st ask">확인</span><div><b>물리 디버프 특성치</b> 위 표대로 · 상태이상연장을 물리 디버프에도</div><div class="sub">다른 세션 안(디버프 전부 1000)과 다릅니다. 어느 쪽으로 할지와 반영할 세션을 정해 주세요.</div></li>
+    <li><span class="st todo">적용</span><div><b>특성치 500 조정</b> — 이 페이지의 표</div></li>
+    <li><span class="st ask">확인</span><div><b>청공 → 횡베기</b>: 근접 공격 때 공격자 주변 네 칸의 적에게 30%, 특성치 1500</div>
+      <div class="sub">칸 규칙 제안: 공격자 주변 8칸 가운데 대상 쪽(대상 방향과 90° 안)에서 바로 앞 칸을 뺀 네 칸. 장창처럼 2칸 떨어진 대상도 방향만 보고 같은 네 칸을 칩니다. 날일자는 찔러공격처럼 긴 축을 방향으로 봅니다.</div>
+      <div class="grids">
+        <figure><pre class="cells">30 30  ·
+적 관  ·
+30 30  ·</pre><figcaption>직선 (구상 문서의 예)</figcaption></figure>
+        <figure><pre class="cells">적 30 30
+30 관  ·
+30  ·  ·</pre><figcaption>대각선</figcaption></figure>
+        <figure><pre class="cells"> · 30 30  ·
+적  · 관  ·
+ · 30 30  ·</pre><figcaption>2칸 (장창) — 앞 칸은 안 침</figcaption></figure>
+      </div>
+    </li>
+    <li><span class="st ask">확인</span><div><b>관평 신규 특성</b>: 둔격(물리 명중 시 민첩 −20% 3턴, 700) · 몰아치기(1000) · 횡격(양옆 40%, 근접·원거리, 1200)</div>
+      <div class="sub">관평의 학습 목록에 셋을 더하고 기존 기습·결사·추살은 그대로 두는 것으로 채웠습니다.</div></li>
+    <li><span class="st later">나중</span><div><b>AI 쪽</b> — 궁합 · 회복 수요 · 부관 재배정 (설계안 §5)</div></li>
+  </ul>
+</section>
+
+<footer>
+  <p>원본: <code>ver5/assets/data/traits.json</code> · <code>classes.json</code> · <code>characters*.json</code> · <code>equipment.json</code> (2026-12-02 작업 트리). 강하 전 합류: 유비·관우·장비·간옹·번궁·조운·손건·진진·고순·번아·미축·미방·관평·주창·유벽.</p>
+  <p>생성: <code>result/20261202/trait-cost-500/gen.py</code></p>
+</footer>
+</main>
+</body>
+</html>

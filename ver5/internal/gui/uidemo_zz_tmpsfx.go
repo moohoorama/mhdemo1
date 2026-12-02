@@ -15,7 +15,7 @@ import (
 // sound effects can be heard over a capture (SRPG_SFX_TRACE).
 var sfxDemoOrder = []string{
 	"attack", "block", "crit",
-	"scorch", "blaze", "torrent", "rockfall", "boulder", "minor_supply", "rouse", "weaken", "confuse",
+	"scorch", "blaze", "torrent", "rockfall", "boulder", "minor_supply", "rouse", "confuse",
 }
 
 const sfxDemoGap = 170
