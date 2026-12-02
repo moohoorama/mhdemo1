@@ -31,7 +31,18 @@ const (
 	gXP        = 25 // battle evaluator XP
 	gGearTrait = 26 // a piece's traits and skills, each
 	gReserve   = 27 // at least .5: save points for the best trait, even when not yet affordable
-	GenomeLen  = 28
+	gClassPlan = 28 // a trait the officer's class plan lists (classes.json Plan), the earlier the more
+	gDeputyFx  = 29 // a trait that names or strengthens a deputy (deputy_appoint, deputy_plus)
+	// sortie: levels added to an officer's claim on a place, for its class's tags, range, a family
+	// not yet sent, or the core list; 0 sends by level alone
+	gSortieMounted = 30
+	gSortieCivil   = 31
+	gSortieRanged  = 32
+	gSortieDiverse = 33
+	gSortieCore    = 34
+	gDeputyTrait   = 35 // a deputy is worth this share of the leader's power for each trait score it lends
+	gBuffXP        = 36 // above .5: a buff's experience counts from every ally it does something for (ai.Eval.BuffXP)
+	GenomeLen      = 37
 )
 
 var tones = []string{"attack", "guard", "craft", "buff", "debuff", "heal", "move"}
@@ -51,12 +62,13 @@ func DefaultGenome() Genome {
 	g[gN], g[gM], g[gW], g[gXP] = .5, 1, 1, 0
 	g[gGearTrait] = 3
 	g[gReserve] = 1
+	g[gClassPlan] = 1.8
 	return g
 }
 
 // Eval is the battle evaluator the genome plays with, its experience steered to the officers that count most.
 func (g *Genome) Eval(d *content.Data, e *core.Engine) *ai.Eval {
-	return &ai.Eval{N: max(.05, g[gN]), M: max(0, g[gM]), Threat: "officers-lethal", W: max(0, g[gW]), XP: max(0, g[gXP]), Grow: Grow(d, e)}
+	return &ai.Eval{N: max(.05, g[gN]), M: max(0, g[gM]), Threat: "officers-lethal", W: max(0, g[gW]), XP: max(0, g[gXP]), Grow: Grow(d, e), BuffXP: g[gBuffXP] > .5}
 }
 
 // traitScore is what the genome thinks of officer c learning trait t.
@@ -71,6 +83,20 @@ func (g *Genome) traitScore(d *content.Data, c core.Character, t string) float64
 	}
 	if plan := d.Characters[c.Def].Traits; slices.Contains(plan, t) {
 		s += g[gRecommend] * (1 - .15*float64(slices.Index(plan, t)))
+	}
+	if plan := d.Classes[c.Class].Plan; len(plan) > 0 {
+		if i := slices.IndexFunc(plan, func(p content.LevelTrait) bool { return p.Trait == t }); i >= 0 {
+			w := g[gClassPlan] * (1 - .5*float64(i)/float64(len(plan)))
+			if tr.Kind == "strategy" {
+				w *= 1.5 // a caster's class is for its spells: a scholar without fire or relief has nothing to do
+			}
+			s += w
+		}
+	}
+	for k := range tr.Effects {
+		if k == content.FxDeputyAppoint || k == content.FxDeputyPlus {
+			s += g[gDeputyFx]
+		}
 	}
 	return s
 }
@@ -144,7 +170,6 @@ func (g *Genome) prepare(d *content.Data, e *core.Engine, record func(core.Comma
 		return err == nil
 	}
 	g.prepareBase(d, e, apply)
-	g.gear(d, e, apply)
 	for _, c := range Officers(d, e) {
 		for range 10 {
 			t := g.bestTrait(d, e, c.ID)
@@ -153,6 +178,8 @@ func (g *Genome) prepare(d *content.Data, e *core.Engine, record func(core.Comma
 			}
 		}
 	}
+	g.deputies(d, e, apply) // an officer who has just learned to name a deputy names one now
+	g.gear(d, e, apply)
 }
 
 func (g *Genome) prepareBase(d *content.Data, e *core.Engine, apply func(core.Command) bool) {
@@ -176,15 +203,73 @@ func (g *Genome) sortie(d *content.Data, e *core.Engine, apply func(core.Command
 			ids = append(ids, c.ID)
 		}
 	}
-	for _, c := range party {
-		if len(ids) >= st.Max {
-			break
-		}
-		if !slices.Contains(ids, c.ID) && !isDeputy(e, c.ID) && !slices.Contains(st.Reserve, c.ID) { // the reserve goes on top of the count
-			ids = append(ids, c.ID)
+	for _, id := range st.AutoSortie {
+		for _, c := range party {
+			if c.ID == id && len(ids) < st.Max && !slices.Contains(ids, c.ID) {
+				for _, o := range party {
+					if charOf(e, o.ID).Deputy == id {
+						apply(core.Command{Kind: "undeputy", Actor: o.ID}) // the stage needs them on the field
+					}
+				}
+				ids = append(ids, c.ID)
+			}
 		}
 	}
+	families := map[string]bool{}
+	for _, id := range ids {
+		families[d.ClassFamily(charOf(e, id).Class)] = true
+	}
+	for len(ids) < st.Max {
+		best, score := "", math.Inf(-1)
+		for _, c := range party {
+			if slices.Contains(ids, c.ID) || slices.Contains(st.Reserve, c.ID) { // the reserve goes on top of the count
+				continue
+			}
+			bonus := g.sortieBonus(d, c, families)
+			if isDeputy(e, c.ID) && bonus <= 0 {
+				continue // a deputy stays with its leader unless the strategy wants it on the field
+			}
+			if s := float64(c.Level) + bonus; s > score {
+				best, score = c.ID, s
+			}
+		}
+		if best == "" {
+			break
+		}
+		for _, o := range party {
+			if charOf(e, o.ID).Deputy == best {
+				apply(core.Command{Kind: "undeputy", Actor: o.ID})
+			}
+		}
+		ids = append(ids, best)
+		families[d.ClassFamily(charOf(e, best).Class)] = true
+	}
 	apply(core.Command{Kind: "deploy", Deployment: ids})
+}
+
+// CoreOfficers are the officers the core sortie weight (gSortieCore) favours.
+var CoreOfficers = []string{"guanyu", "zhangfei", "zhaoyun", "jianyong"}
+
+// sortieBonus is the levels the strategy adds to officer c's claim on a place, given the class families sent.
+func (g *Genome) sortieBonus(d *content.Data, c core.Character, families map[string]bool) float64 {
+	cl := d.Classes[c.Class]
+	b := 0.0
+	if slices.Contains(cl.Tags, "mounted") {
+		b += g[gSortieMounted]
+	}
+	if slices.Contains(cl.Tags, "civil") {
+		b += g[gSortieCivil]
+	}
+	if cl.Range > 1 {
+		b += g[gSortieRanged]
+	}
+	if !families[d.ClassFamily(c.Class)] {
+		b += g[gSortieDiverse]
+	}
+	if slices.Contains(CoreOfficers, c.Def) {
+		b += g[gSortieCore]
+	}
+	return b
 }
 
 func (g *Genome) promote(d *content.Data, e *core.Engine, apply func(core.Command) bool) {
@@ -267,7 +352,11 @@ func (g *Genome) deputies(d *content.Data, e *core.Engine, apply func(core.Comma
 			if err != nil {
 				continue
 			}
-			if v := g.statScore(statsVec(s)) - power; v > gain {
+			v := g.statScore(statsVec(s)) - power
+			if g[gDeputyTrait] > 0 {
+				v += g[gDeputyTrait] * power * g.lent(d, charOf(e, c.ID), x)
+			}
+			if v > gain {
 				best, gain = x.ID, v
 			}
 		}
@@ -275,6 +364,17 @@ func (g *Genome) deputies(d *content.Data, e *core.Engine, apply func(core.Comma
 			apply(core.Command{Kind: "deputy", Actor: c.ID, Target: best})
 		}
 	}
+}
+
+// lent is what the traits deputy x would lend officer c are worth to c: the scores of those c lacks.
+func (g *Genome) lent(d *content.Data, c, x core.Character) float64 {
+	sum := 0.0
+	for _, t := range x.Learned {
+		if !slices.Contains(c.Learned, t) && d.Traits[t].Cost > 0 {
+			sum += max(0, g.traitScore(d, c, t))
+		}
+	}
+	return sum
 }
 
 func charOf(e *core.Engine, id string) core.Character {

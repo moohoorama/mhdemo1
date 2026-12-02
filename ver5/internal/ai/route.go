@@ -1,6 +1,8 @@
 package ai
 
 import (
+	"slices"
+
 	"srpg/internal/content"
 	"srpg/internal/core"
 )
@@ -10,7 +12,8 @@ import (
 const RouteEnemyTurns = .5
 
 // routeThreat is an opponent and how near a way has to pass to meet it: four cells, or one for a unit
-// that holds its place, which a walk past it does not wake.
+// that holds its place, which a walk past it does not wake — unless a story event of the stage may still set
+// it going (wakes), when the walk is planned as if it were out already.
 type routeThreat struct {
 	id    string
 	p     content.Point
@@ -22,13 +25,37 @@ func routeThreats(o core.Observation, me *core.UnitView) []routeThreat {
 	for _, v := range o.UnitViews {
 		if v.Faction != me.Faction && v.HP > 0 {
 			reach := 4
-			if v.Policy == "hold" {
+			if v.Policy == "hold" && !wakes(o.Map, v) {
 				reach = 1
 			}
 			out = append(out, routeThreat{v.ID, content.Point{X: v.X, Y: v.Y}, reach})
 		}
 	}
 	return out
+}
+
+// wakes reports whether an "ai" action of the stage's events may give v a policy other than hold: one naming
+// v, its group or its side.
+func wakes(m *content.Stage, v core.UnitView) bool {
+	if m == nil {
+		return false
+	}
+	for _, ev := range m.Events {
+		for _, a := range ev.Do {
+			if a.Kind != "ai" || a.Policy == "hold" {
+				continue
+			}
+			for _, t := range a.Targets {
+				if base, _, ok := content.AreaTarget(t); ok {
+					t = base
+				}
+				if t == "" || t == v.ID || t == v.Group || t == v.Faction {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 func (t routeThreat) near(p content.Point) bool { return abs(p.X-t.p.X)+abs(p.Y-t.p.Y) <= t.reach }
@@ -48,6 +75,7 @@ func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []con
 		return n
 	}
 	step := float64(max(1, e.Data().Classes[me.Class].Move))
+	costs := newSteps(e, o, me)
 	var best map[content.Point]int
 	var bestWay []content.Point
 	bestTurns := 0.0
@@ -56,7 +84,7 @@ func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []con
 		if k > 0 {
 			extra = func(p content.Point) int { return k * danger(p) }
 		}
-		dist := walkingFromWith(e, o, me, goal, extra)
+		dist := walkingFromWith(costs, o, me, goal, extra)
 		way := downhill(dist, content.Point{X: me.X, Y: me.Y})
 		if way == nil {
 			return dist, nil
@@ -64,7 +92,7 @@ func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []con
 		met := map[string]bool{}
 		walked := 0
 		for _, p := range way {
-			walked += max(1, e.StepCost(me.ID, p.X, p.Y))
+			walked += max(1, costs.at(p.X, p.Y))
 			for _, t := range threats {
 				if t.near(p) {
 					met[t.id] = true
@@ -106,7 +134,7 @@ func planCost(e *core.Engine, o core.Observation, me *core.UnitView) func(conten
 // plan is how far each cell is from the goal cells along the walk me would plan there (the ground's costs,
 // around opponents and their reach as planCost prices them), and that whole walk from me's cell.
 func plan(e *core.Engine, o core.Observation, me *core.UnitView, goal []content.Point) (map[content.Point]int, []content.Point) {
-	dist := walkingFromWith(e, o, me, goal, planCost(e, o, me))
+	dist := walkingFromWith(newSteps(e, o, me), o, me, goal, planCost(e, o, me))
 	return dist, downhill(dist, content.Point{X: me.X, Y: me.Y})
 }
 
@@ -164,4 +192,74 @@ func escort(e *core.Engine, o core.Observation, leader *core.UnitView, way []con
 		}
 	}
 	return ahead, blockers
+}
+
+// beside are the cells next to the stretch a unit walks that are on the map and not kept free themselves: where
+// the ones keeping up with it stand.
+func beside(o core.Observation, stretch []content.Point, kept map[content.Point]bool) []content.Point {
+	seen := map[content.Point]bool{}
+	var out []content.Point
+	for _, p := range stretch {
+		for _, d := range []content.Point{{X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
+			q := content.Point{X: p.X + d.X, Y: p.Y + d.Y}
+			if q.X < 0 || q.Y < 0 || q.X >= o.Map.Width || q.Y >= o.Map.Height || kept[q] || seen[q] {
+				continue
+			}
+			seen[q] = true
+			out = append(out, q)
+		}
+	}
+	return out
+}
+
+// MovesFirst is the player's unit that should act before the others this turn, or "": one that stands, not yet
+// done, on a goal cell or on the stretch ahead of another living unit of its side that has to reach one, so it
+// clears the way before that unit walks.
+func MovesFirst(e *core.Engine, o core.Observation) string {
+	if o.Phase != "battle" {
+		return ""
+	}
+	var cells []content.Point
+	var walkers []string
+	for _, m := range e.GoalMarks() {
+		if !m.Win || m.Pending {
+			continue
+		}
+		cells = append(cells, m.Cells...)
+		if m.Unit != "" {
+			walkers = append(walkers, m.Unit)
+		}
+	}
+	if len(cells) == 0 {
+		return ""
+	}
+	kept := map[content.Point]bool{}
+	for _, p := range cells {
+		kept[p] = true
+	}
+	any := false
+	for i := range o.UnitViews {
+		w := &o.UnitViews[i]
+		if !slices.Contains(walkers, w.ID) || w.Faction != "ally" || w.HP <= 0 {
+			continue
+		}
+		any = true
+		_, way := goalRoute(e, o, w, cells)
+		ahead, _ := escort(e, o, w, way)
+		for _, p := range ahead {
+			kept[p] = true
+		}
+	}
+	if !any {
+		return ""
+	}
+	for _, u := range o.UnitViews {
+		if slices.Contains(walkers, u.ID) || u.Faction != "ally" || u.AI || u.HP <= 0 || u.Done || !u.ActsIn(o.Turn, o.Army) {
+			continue
+		}
+		if kept[content.Point{X: u.X, Y: u.Y}] {
+			return u.ID
+		}
+	}
+	return ""
 }

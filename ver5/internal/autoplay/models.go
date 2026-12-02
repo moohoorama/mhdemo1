@@ -250,7 +250,7 @@ func (v *ValuePlayer) Act(e *core.Engine, actor string) core.Command {
 	cands := Candidates(ranked, v.K)
 	grow := Grow(v.D, e)
 	snap := e.Snapshot()
-	best, score := 0, -1e18
+	best, score, win := 0, -1e18, -1
 	for i, c := range cands {
 		eng := After(v.D, snap, c.Command)
 		if eng == nil {
@@ -258,13 +258,22 @@ func (v *ValuePlayer) Act(e *core.Engine, actor string) core.Command {
 		}
 		switch eng.Observe().Result {
 		case "victory":
-			return c.Command
+			if c.Command.Kind != "move" {
+				return c.Command // a win now before a move whose next act would win
+			}
+			if win < 0 {
+				win = i
+			}
+			continue
 		case "defeat":
 			continue
 		}
 		if s := v.Net.Predict(StateFeatures(v.D, eng, grow))[0]; s > score {
 			best, score = i, s
 		}
+	}
+	if win >= 0 {
+		return cands[win].Command
 	}
 	return cands[best].Command
 }

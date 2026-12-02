@@ -151,3 +151,32 @@ func TestASchemerCastsStatusSpellsFirst(t *testing.T) {
 	require.NotEmpty(t, kinds)
 	assert.NotContains(t, kinds, content.KindMagic)
 }
+
+// An ally standing on the cell the lord has to reach acts first this turn and steps off it.
+func TestTheGoalCellIsCleared(t *testing.T) {
+	e := battle(t, func(s *content.Stage) {
+		s.Enemies[0].X, s.Enemies[0].Y = 11, 0
+		s.Areas = append(s.Areas, content.Area{ID: 9, Rect: content.MapRect{X: 3, Y: 3, W: 1, H: 1}, Name: "gate"})
+		s.Victory = []content.Goal{{If: []string{"at:hero:9"}, Text: "reach"}}
+	})
+	e = moveUnit(t, e, "archer1", 3, 3)
+	o := e.Observe()
+	require.Equal(t, "archer1", MovesFirst(e, o), "the ally on the goal cell goes before the lord")
+	r := Rank(e, "archer1", Player, true)
+	require.NotEmpty(t, r)
+	assert.Equal(t, "move", r[0].Command.Kind)
+	assert.NotEqual(t, content.Point{X: 3, Y: 3}, content.Point{X: r[0].Command.X, Y: r[0].Command.Y})
+	_, err := e.Apply(r[0].Command)
+	require.NoError(t, err)
+	assert.Empty(t, MovesFirst(e, e.Observe()), "nobody stands on it any more")
+}
+
+func TestWakes(t *testing.T) {
+	m := &content.Stage{Events: []content.BattleEvent{{Do: []content.Action{
+		{Kind: "ai", Targets: []string{"pikes"}, Policy: "assault"},
+		{Kind: "ai", Targets: []string{"guards"}, Policy: "hold"},
+	}}}}
+	assert.True(t, wakes(m, core.UnitView{Unit: core.Unit{ID: "f1", Group: "pikes", Faction: "enemy"}}), "an event sets its group going")
+	assert.False(t, wakes(m, core.UnitView{Unit: core.Unit{ID: "f2", Group: "guards", Faction: "enemy"}}), "told to hold again only")
+	assert.False(t, wakes(m, core.UnitView{Unit: core.Unit{ID: "f3", Faction: "enemy"}}), "named by no event")
+}

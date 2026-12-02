@@ -5,6 +5,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -29,6 +30,9 @@ var (
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
 	triesFlag   = flag.Int("tries", 5, "attempts per battle; 1 stops the campaign at the first defeat")
+	resortie    = flag.Bool("resortie", false, "run: a lost battle is taken again keeping the levels it gained, as 재출진 does")
+	anyHash     = flag.Bool("any-hash", false, "neural: play with a battle model trained on other game data")
+	turnExtra   = flag.String("turn-extra", "", "run: more turns for some stages, as B21=5,B23=10 (measuring only; the data is not changed)")
 	out         = flag.String("out", "", "file for the reports (JSON)")
 	par         = flag.Int("par", 4, "campaigns played at once")
 	kFlag       = flag.Int("k", 4, "search: candidates per decision")
@@ -43,6 +47,8 @@ var (
 	traceStage  = flag.String("trace-stage", "", "stage ID to trace; empty traces every stage")
 	checkpoint  = flag.String("checkpoint", "", "replay: JSONL trace whose first prepared snapshot to play")
 	shopFlag    = flag.Bool("shop", true, "run: visit shops for promotions and supplies")
+	tapes       = flag.String("tapes", "", "run: zip the campaigns' tapes (every command, for replay) go into; default the -out file's name with .tapes.zip, \"-\" for none")
+	strategy    = flag.String("strategy", "", "rule: strategy flags joined by +, as t-debuff+s-civil+d-trait (autoplay.StrategyFlags)")
 )
 
 func main() {
@@ -56,6 +62,20 @@ func main() {
 		check(fmt.Errorf("k, r, depth and par must be positive"))
 	}
 	d, err := content.Load(*dir)
+	if err == nil && *turnExtra != "" {
+		for _, kv := range strings.Split(*turnExtra, ",") {
+			id, n, _ := strings.Cut(kv, "=")
+			extra, aerr := strconv.Atoi(n)
+			check(aerr)
+			for k, st := range d.Stages {
+				if st.ID == id {
+					st.TurnLimit += extra
+					d.Stages[k] = st
+				}
+			}
+		}
+		d.Hash += "+turn-extra:" + *turnExtra // tapes of this run replay only with the same change
+	}
 	check(err)
 	switch cmd {
 	case "run":
@@ -126,6 +146,17 @@ func run(d *content.Data) {
 	sem := make(chan bool, *par)
 	var wg sync.WaitGroup
 	t := time.Now()
+	var archive *autoplay.TapeArchive
+	if path := *tapes; path != "-" {
+		if path == "" && *out != "" {
+			path = strings.TrimSuffix(*out, ".json") + ".tapes.zip"
+		}
+		if path != "" {
+			var err error
+			archive, err = autoplay.OpenTapeArchive(path)
+			check(err)
+		}
+	}
 	for i, s := range ss {
 		wg.Add(1)
 		go func() {
@@ -136,7 +167,7 @@ func run(d *content.Data) {
 			if !*shopFlag {
 				p = struct{ autoplay.Player }{p}
 			}
-			opt := autoplay.Options{Difficulty: *difficulty, Seed: s, Stages: *stages, Tries: *triesFlag, Log: os.Stdout, TraceStage: *traceStage}
+			opt := autoplay.Options{Difficulty: *difficulty, Seed: s, Stages: *stages, Tries: *triesFlag, Resortie: *resortie, Log: os.Stdout, TraceStage: *traceStage}
 			if *traceDir != "" {
 				check(os.MkdirAll(*traceDir, 0o755))
 				f, err := os.Create(filepath.Join(*traceDir, fmt.Sprintf("%s-%d.jsonl", p.Name(), s)))
@@ -144,12 +175,22 @@ func run(d *content.Data) {
 				defer f.Close()
 				opt.Trace = f
 			}
+			var tape bytes.Buffer
+			if archive != nil {
+				opt.Tape = &tape
+			}
 			r, err := autoplay.Run(d, p, opt)
 			check(err)
 			reps[i] = r
+			if archive != nil {
+				check(archive.Add(fmt.Sprintf("%s-%s-s%d.jsonl", strings.ReplaceAll(p.Name(), "/", "_"), *difficulty, s), tape.Bytes()))
+			}
 		}()
 	}
 	wg.Wait()
+	if archive != nil {
+		check(archive.Close())
+	}
 	for _, r := range reps {
 		fmt.Println(autoplay.Summary(r))
 	}
@@ -165,7 +206,13 @@ func player(d *content.Data, name string) autoplay.Player {
 	case "base":
 		return autoplay.Baseline(d)
 	case "rule":
-		return &autoplay.RulePlayer{Label: "rule", D: d, G: autoplay.DefaultGenome()}
+		g, err := autoplay.Strategy(autoplay.DefaultGenome(), *strategy)
+		check(err)
+		label := "rule"
+		if *strategy != "" {
+			label = *strategy
+		}
+		return &autoplay.RulePlayer{Label: label, D: d, G: g}
 	case "evo":
 		return &autoplay.RulePlayer{Label: "evo", D: d, G: genome()}
 	case "search":
@@ -173,7 +220,7 @@ func player(d *content.Data, name string) autoplay.Player {
 	case "neural":
 		m, err := autoplay.LoadBattleModel(*battleModel)
 		check(err)
-		if m.ContentHash != d.Hash {
+		if m.ContentHash != d.Hash && !*anyHash {
 			check(fmt.Errorf("battle model content hash differs; retrain against current game data"))
 		}
 		return &autoplay.NeuralPlayer{Searcher: autoplay.CampaignPlayer(d), Model: m}

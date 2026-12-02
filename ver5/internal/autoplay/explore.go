@@ -83,6 +83,7 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 			stockMP += n * it.Amount
 		}
 	}
+	reserve := g.sealReserve(d, o, party)
 	var best core.Command
 	bestScore := 0.0
 	for _, id := range d.Shops[shop].Items {
@@ -114,12 +115,46 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 				score = priority * useful / float64(price) * min(1, float64(it.Amount)/max(1, average/2))
 			}
 		}
-		count = min(count, o.Money/price)
+		if it.Effect == content.ItemPromote {
+			count = min(count, o.Money/price)
+		} else {
+			spare := max(0, o.Money-reserve) / price // supplies leave the money promotions soon need
+			if it.Effect == "hp" && it.Amount > 0 && stockHP < hp/minHealStock {
+				// but not the least the party must carry into a battle
+				spare = max(spare, min(o.Money/price, int(math.Ceil(float64(hp/minHealStock-stockHP)/float64(it.Amount)))))
+			}
+			count = min(count, spare)
+		}
 		if count > 0 && score > bestScore {
 			best, bestScore = core.Command{Kind: "buy", Item: id, Count: count}, score
 		}
 	}
 	return best, bestScore
+}
+
+// minHealStock: the party carries healing worth at least 1/minHealStock of its full HP, whatever money promotions
+// are kept for.
+const minHealStock = 4
+
+// sealReserve is the money kept for the promotion items the party will need within a few levels and does not
+// hold yet: each officer who may be promoted at its tier counts one item of the next tier at its price.
+func (g *Genome) sealReserve(d *content.Data, o core.Observation, party []core.Character) int {
+	need := map[int]int{}
+	for _, c := range party {
+		cl := d.Classes[c.Class]
+		if cl.Tier < len(d.Rules.PromoteLevels) && c.Level+3 >= d.Rules.PromoteLevels[cl.Tier] && len(d.Promotes(c.Def, c.Class)) > 0 {
+			need[cl.Tier+1]++
+		}
+	}
+	reserve := 0
+	for id, it := range d.Items {
+		if it.Effect == content.ItemPromote && need[it.Tier] > 0 {
+			n := max(0, need[it.Tier]-o.Inventory[id])
+			reserve += n * it.Price
+			need[it.Tier] = 0
+		}
+	}
+	return reserve
 }
 
 func (r *RulePlayer) Explore(e *core.Engine) []core.Command   { return r.G.Explore(r.D, e) }

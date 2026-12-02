@@ -32,10 +32,12 @@ type Options struct {
 	Difficulty   string
 	Seed         uint64
 	Tries        int                // attempts per battle before the campaign counts as stuck (5)
+	Resortie     bool               // a lost battle is taken again keeping the levels it gained (Engine.Resortie), not from the checkpoint as it was
 	Stages       int                // battles to fight at most; 0 all
 	Log          io.Writer          // one line per battle; nil quiet
 	Trace        io.Writer          // optional JSONL: prepared snapshot, commands, events and units after each command
 	TraceStage   string             // stage ID to trace; empty traces every stage
+	Tape         io.Writer          // optional: the tape of the campaign (TapeHeader, then every command), for Replay
 	BeforeBattle func(*core.Engine) // observe the real, unprepared campaign state; must not mutate it
 }
 
@@ -45,7 +47,14 @@ type StageReport struct {
 	Order           int
 	Tries           int
 	Won, FirstWin   bool
-	Subs, SubsTotal int // bonus objectives met in the battle won, of those the stage has
+	StageLevel      int             // the stage's level
+	SortieLevel     float64         // the mean level of the officers sent out in the last try
+	SortieMin       int             // and the lowest of them
+	Sortie          []SortieOfficer `json:",omitempty"` // the officers sent out in the last try, as they started it
+	Money           int             `json:",omitempty"` // money and items held at the last try's start
+	Inventory       map[string]int  `json:",omitempty"`
+	Losses          []string        `json:",omitempty"` // why each lost try ended: turn (the turn limit), lord (the lord fell) or goal (another defeat goal or the army gone)
+	Subs, SubsTotal int             // bonus objectives met in the battle won, of those the stage has
 	Rounds          int
 	Levels          map[string]int // playable officers' levels after it
 }
@@ -75,6 +84,13 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 	if err != nil {
 		return rep, err
 	}
+	var tape *tapeWriter
+	if opt.Tape != nil {
+		tape = &tapeWriter{w: opt.Tape}
+		h, _ := json.Marshal(TapeHeader{Tape: tapeVersion, Player: p.Name(), ContentHash: d.Hash, Difficulty: opt.Difficulty, Seed: opt.Seed})
+		tape.line(h)
+		e.OnApply(tape.command)
+	}
 	e.SetDamagePct(storage.DefaultScalePct) // the settings the game starts with
 	e.SetXPPct(storage.DefaultScalePct)
 	apply := func(c core.Command) error {
@@ -89,6 +105,8 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 			rep.EndNode = o.Node
 		}
 		switch {
+		case tape != nil && tape.err != nil:
+			return rep, tape.err
 		case o.Phase == "complete":
 			rep.Cleared = len(rep.Stages) == rep.ExpectedBattles
 			if o.Ending != "" {
@@ -131,8 +149,7 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 			if opt.BeforeBattle != nil {
 				opt.BeforeBattle(e)
 			}
-			sr := StageReport{Stage: st.ID, Order: st.Order}
-			before := e.Snapshot()
+			sr := StageReport{Stage: st.ID, Order: st.Order, StageLevel: d.Rules.StageLevel(st.Order)}
 			for try := 1; ; try++ {
 				sr.Tries = try
 				p.Prepare(e, try)
@@ -150,11 +167,17 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 						return rep, err
 					}
 				}
+				sr.SortieLevel, sr.SortieMin = sortieLevel(e)
+				sr.Sortie = sortie(e)
+				sr.Money, sr.Inventory = e.Observe().Money, e.Observe().Inventory
 				if err := apply(core.Command{Kind: "start"}); err != nil {
 					return rep, err
 				}
 				if err := battle(e, p, 20000, trace); err != nil {
 					return rep, err
+				}
+				if e.Observe().Result != "victory" {
+					sr.Losses = append(sr.Losses, lossReason(d, e))
 				}
 				if e.Observe().Result != "victory" && rep.FirstDefeat == "" {
 					rep.FirstDefeat = st.ID
@@ -162,10 +185,16 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 				if e.Observe().Result == "victory" || try == opt.Tries {
 					break
 				}
-				before.RNG += 0x9e3779b97f4a7c15 // a retry plays out differently
-				if e, err = core.Restore(d, before); err != nil {
+				if opt.Resortie {
+					if err := e.Resortie(); err != nil {
+						return rep, err
+					}
+					continue
+				}
+				if err := e.Retry(); err != nil {
 					return rep, err
 				}
+				e.Reseed() // a retry plays out differently
 			}
 			o = e.Observe()
 			sr.Won, sr.FirstWin, sr.Rounds = o.Result == "victory", o.Result == "victory" && sr.Tries == 1, o.Round
@@ -186,8 +215,9 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 				rep.UnbeatenStages++
 			}
 			if opt.Log != nil {
-				fmt.Fprintf(opt.Log, "%-8s %-4s s%d %-4s tries %d subs %d/%d round %d score %.1f\n", p.Name(), st.ID, opt.Seed,
-					map[bool]string{true: "win", false: "LOSS"}[sr.Won], sr.Tries, sr.Subs, sr.SubsTotal, sr.Rounds, LevelScore(d, sr.Levels))
+				fmt.Fprintf(opt.Log, "%-8s %-4s s%d %-4s tries %d subs %d/%d round %d score %.1f lv %d sortie %.1f (min %d) losses %v\n", p.Name(), st.ID, opt.Seed,
+					map[bool]string{true: "win", false: "LOSS"}[sr.Won], sr.Tries, sr.Subs, sr.SubsTotal, sr.Rounds, LevelScore(d, sr.Levels),
+					sr.StageLevel, sr.SortieLevel, sr.SortieMin, sr.Losses)
 			}
 			if !sr.Won {
 				rep.Levels = sr.Levels
@@ -207,6 +237,23 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 // Battle plays the battle on until its result, the player's units by p and every other unit by the game's AI.
 func Battle(e *core.Engine, p Player, limit int) error {
 	return battle(e, p, limit, nil)
+}
+
+// BattleTraced plays the battle as Battle does and writes it to w in the trace format Options.Trace uses (the
+// prepared snapshot first, then every command), so the GUI's autoplay demo can show it. It starts the battle.
+func BattleTraced(e *core.Engine, p Player, limit int, stage string, w io.Writer) error {
+	trace := json.NewEncoder(w)
+	if err := trace.Encode(struct {
+		Stage    string
+		Try      int
+		Snapshot core.State
+	}{stage, 1, e.Snapshot()}); err != nil {
+		return err
+	}
+	if _, err := e.Apply(core.Command{Kind: "start"}); err != nil {
+		return err
+	}
+	return battle(e, p, limit, trace)
 }
 
 func battle(e *core.Engine, p Player, limit int, trace *json.Encoder) error {
@@ -252,6 +299,9 @@ func next(e *core.Engine, o core.Observation, p Player) (core.Command, error) {
 		}
 		return cs[0], nil
 	}
+	if id := ai.MovesFirst(e, o); id != "" {
+		return p.Act(e, id), nil
+	}
 	for _, u := range o.UnitViews {
 		if u.ActsIn(o.Turn, o.Army) && u.HP > 0 && !u.Done {
 			if mine(u) {
@@ -284,6 +334,66 @@ func Officers(d *content.Data, e *core.Engine) []core.Character {
 		return out[i].ID < out[j].ID
 	})
 	return out
+}
+
+// SortieOfficer is an officer sent out to a battle.
+type SortieOfficer struct {
+	ID, Class, Deputy string
+	Level             int
+	Learned           []string
+	Equipment         map[string]string
+}
+
+func sortie(e *core.Engine) []SortieOfficer {
+	s := e.Snapshot()
+	var out []SortieOfficer
+	for _, id := range s.Deployment {
+		for _, c := range s.Characters {
+			if c.ID == id {
+				out = append(out, SortieOfficer{ID: c.ID, Class: c.Class, Deputy: c.Deputy, Level: c.Level, Learned: c.Learned, Equipment: c.Equipment})
+			}
+		}
+	}
+	return out
+}
+
+// lossReason is why a lost battle ended: turn, lord or goal.
+func lossReason(d *content.Data, e *core.Engine) string {
+	o := e.Observe()
+	if limit := d.Stages[o.Stage].TurnLimit; limit > 0 && o.Round > limit {
+		return "turn"
+	}
+	for _, u := range o.UnitViews {
+		if u.HP <= 0 && u.Faction == "ally" && d.Characters[u.Def].Lord {
+			return "lord"
+		}
+	}
+	return "goal"
+}
+
+// sortieLevel is the mean and the lowest level of the officers deployed for the battle about to start.
+func sortieLevel(e *core.Engine) (float64, int) {
+	s := e.Snapshot()
+	level := map[string]int{}
+	for _, c := range s.Characters {
+		level[c.ID] = c.Level
+	}
+	sum, low, n := 0, 0, 0
+	for _, id := range s.Deployment {
+		l, ok := level[id]
+		if !ok {
+			continue
+		}
+		if n == 0 || l < low {
+			low = l
+		}
+		sum += l
+		n++
+	}
+	if n == 0 {
+		return 0, 0
+	}
+	return float64(sum) / float64(n), low
 }
 
 // Levels are the playable officers' levels.

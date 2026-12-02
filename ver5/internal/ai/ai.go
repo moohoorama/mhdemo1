@@ -494,11 +494,35 @@ func walking(e *core.Engine, o core.Observation, me *core.UnitView) map[content.
 
 // walkingFrom is how far each cell is from the nearest seed cell, walking as me would.
 func walkingFrom(e *core.Engine, o core.Observation, me *core.UnitView, seeds []content.Point) map[content.Point]int {
-	return walkingFromWith(e, o, me, seeds, nil)
+	return walkingFromWith(newSteps(e, o, me), o, me, seeds, nil)
+}
+
+// steps is what entering each cell costs me (Engine.StepCost), each cell asked of the engine once: a search
+// relaxes every cell many times, and the engine works the unit's traits out again on every call.
+type steps struct {
+	e    *core.Engine
+	id   string
+	w, h int
+	cost []int // cost+1, 0 not asked yet
+}
+
+func newSteps(e *core.Engine, o core.Observation, me *core.UnitView) *steps {
+	return &steps{e: e, id: me.ID, w: o.Map.Width, h: o.Map.Height, cost: make([]int, o.Map.Width*o.Map.Height)}
+}
+
+func (s *steps) at(x, y int) int {
+	if x < 0 || y < 0 || x >= s.w || y >= s.h {
+		return s.e.StepCost(s.id, x, y)
+	}
+	i := y*s.w + x
+	if s.cost[i] == 0 {
+		s.cost[i] = s.e.StepCost(s.id, x, y) + 1
+	}
+	return s.cost[i] - 1
 }
 
 // walkingFromWith is walkingFrom with extra paid for entering a cell, when extra is set.
-func walkingFromWith(e *core.Engine, o core.Observation, me *core.UnitView, seeds []content.Point, extra func(content.Point) int) map[content.Point]int {
+func walkingFromWith(s *steps, o core.Observation, me *core.UnitView, seeds []content.Point, extra func(content.Point) int) map[content.Point]int {
 	dist := map[content.Point]int{}
 	queue := []content.Point{}
 	for _, p := range seeds {
@@ -516,11 +540,11 @@ func walkingFromWith(e *core.Engine, o core.Observation, me *core.UnitView, seed
 			}
 			// the cost of stepping p → q is paid entering q when walking toward the enemy,
 			// i.e. entering p from q; use p's cost so a blocked cell is never passed through
-			cost := e.StepCost(me.ID, p.X, p.Y)
+			cost := s.at(p.X, p.Y)
 			if dist[p] == 0 {
 				cost = 1 // the enemy's own cell
 			}
-			if cost == 0 || e.StepCost(me.ID, q.X, q.Y) == 0 && (q.X != me.X || q.Y != me.Y) {
+			if cost == 0 || s.at(q.X, q.Y) == 0 && (q.X != me.X || q.Y != me.Y) {
 				continue
 			}
 			if extra != nil {

@@ -8,6 +8,8 @@ package main
 import (
 	"flag"
 	"fmt"
+	"os"
+	"path/filepath"
 
 	"srpg/internal/autoplay"
 	"srpg/internal/content"
@@ -21,6 +23,7 @@ func main() {
 	seeds := flag.Int("seeds", 4, "seeds, from 1")
 	difficulty := flag.String("difficulty", "normal", "difficulty id")
 	level := flag.Int("level", 0, "raise the player's officers to this level (0: the stage level); the user's own hard run reached B16 near 38")
+	traceDir := flag.String("trace", "", "directory for each seed's battle trace (JSONL, the format the autoplay demo replays)")
 	model := flag.String("model", "assets/autoplay/battle.json", "neural: the model")
 	flag.Parse()
 	d, err := content.Load("assets/data")
@@ -51,9 +54,17 @@ func main() {
 			check(err)
 		}
 		p.Prepare(e, 1)
-		_, err = e.Apply(core.Command{Kind: "start"})
-		check(err)
-		check(autoplay.Battle(e, p, 20000))
+		if *traceDir != "" {
+			check(os.MkdirAll(*traceDir, 0o755))
+			f, err := os.Create(filepath.Join(*traceDir, fmt.Sprintf("%s-%d.jsonl", *node, seed)))
+			check(err)
+			check(autoplay.BattleTraced(e, p, 20000, d.Stages[e.Observe().Stage].ID, f))
+			check(f.Close())
+		} else {
+			_, err = e.Apply(core.Command{Kind: "start"})
+			check(err)
+			check(autoplay.Battle(e, p, 20000))
+		}
 		o := e.Observe()
 		if o.Result == "victory" {
 			wins++

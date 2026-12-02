@@ -96,8 +96,16 @@ func TestPlayerCuresAConfusedAlly(t *testing.T) {
 	require.Contains(t, unit(e, "hero").Skills, "bolster")
 
 	t.Run("cures the confused ally", func(t *testing.T) {
+		e, err := core.Restore(e.Data(), e.Snapshot())
+		require.NoError(t, err)
 		c, err := Choose(e, "hero")
 		require.NoError(t, err)
+		if c.Kind == "move" { // the lord beside the boss steps back first, then acts
+			_, err = e.Apply(c)
+			require.NoError(t, err)
+			c, err = Choose(e, "hero")
+			require.NoError(t, err)
+		}
 		assert.Equal(t, "cure", c.Skill)
 		assert.Equal(t, "archer1", c.Target)
 	})

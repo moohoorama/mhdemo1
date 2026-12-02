@@ -178,7 +178,60 @@ go run ./cmd/_autoplay run -player search -genome reports/autoplay/followup/geno
 go run ./cmd/_autoplay run -player value -models reports/autoplay/followup -genome reports/autoplay/followup/genome-reserve.json -seeds 11,12,13 -out reports/autoplay/followup/reproduce-value.json
 ```
 
+### 재출진으로 끝까지 (레벨로 본 밸런스)
+
+`-resortie`는 진 전투를 체크포인트 그대로가 아니라 게임의 재출진(`Engine.Resortie`)처럼 오른 레벨을 지닌 채 다시 한다. `-tries`를 넉넉히(30) 주면 AI가 끝까지 가므로, 판마다 **재출진 횟수**와 **이긴 시도의 출전 장수 평균 레벨 − 판 기준 레벨**로 난이도를 읽는다. 로그 줄 끝의 `lv 기준 sortie 평균 (min 최저)`가 그 값이다. `-any-hash`는 다른 데이터로 학습한 neural 모델도 돌린다(측정용).
+
+```sh
+for d in casual easy normal hard; do
+  go run ./cmd/_autoplay run -player rule -difficulty $d -resortie -tries 30 -seeds 1,2,3 -par 3 -out out/rule-$d.json
+done
+```
+
 검증: `go test ./internal/autoplay ./internal/ai ./cmd/_autoplay`, `go vet ./internal/autoplay ./internal/ai ./cmd/_autoplay` 통과. 추적 명령의 재생 일치, 상점 접근·지불·승급, 출전 갱신, 조기 엔딩 회피, 가치망의 확정 승리 우선을 포함한다. 난이도·맵·적·보상·피해 및 경험치 배율은 이 작업에서 변경하지 않았다.
+
+### 전략 플래그 (2026-12-01)
+
+규칙 AI(`-player rule`)의 준비를 `-strategy`로 바꾼다. 플래그를 `+`로 잇고, 각 플래그는 유전자 가중치에 더하기만 해서 여럿 켤 수 있다(`internal/autoplay/strategy.go`). 판단은 특성의 Tone·효과와 병종의 Tags·Range·계열로 하고, 이름을 받는 것은 `s-core`(`CoreOfficers`) 하나다.
+
+| 묶음 | 플래그 |
+|---|---|
+| 특성 | `t-attack` `t-guard` `t-heal` `t-debuff` (그 Tone +2), `t-deputy` (부관임명·용인술 +3), `t-unique` (고유 목록 가산 2→4) |
+| 출전 (기본 레벨 순, 레벨에 더하는 가산) | `s-mounted` 기병 +10, `s-civil` 서생 계열 +10, `s-ranged` 사거리 2 이상 +10, `s-diverse` 아직 안 뽑은 병종 계열 +8, `s-core` 핵심 명단 +20 |
+| 부관 (하나만) | `d-none` 안 씀, `d-trait` 부관이 빌려줄 특성의 점수만큼 더 (`gDeputyTrait`), 없으면 능력치 방식 |
+
+공통 바탕(모든 전략): 특성 점수에 병종 학습 계획(`classes.json` `Plan`) 가산(`gClassPlan` 1.8, 앞 항목일수록 큼, 책략 권한 특성은 1.5배), 특성을 산 뒤 부관을 다시 정함, 상점은 3레벨 안에 승급할 장수 몫의 인수 값을 남기고 회복약을 산다(`sealReserve`).
+
+평가 함수(`internal/ai/eval.go`)는 버프·상태이상·혼합 책략을 한 식으로 잰다: 효과마다 대상의 "최선 일격"과 "받을 최악 일격"의 몫(`statusShares`, 예: 공격 20% → 자기 일격 0.2, 방어 20% → 받는 일격 0.2, 혼란 → 상대 일격 전부) × 2턴. 상태이상은 적에게 걸 때 점수가 생기고, 공격 책략이 남기는 `spell_stat` 저하(방어력 저하 등)도 센다.
+
+특성 사용 점검: `go run ./cmd/_traituse -node c23-battle -level 38 -difficulty hard -seeds 4 [-strategy …]`는 장수별로 기술·도구가 쓸 수 있던 횟수, 평가 함수가 점수를 매긴 횟수, 고른 횟수를 세고, 안 고른 결정의 상위 후보 점수를 남긴다. 결과와 전략 통계는 `result/20261201/strategy-flags/`.
+
+### 테이프: 명령만 남기고 재생으로 다시 보기 (2026-12-01)
+
+엔진은 시드·난이도·데이터가 같으면 같은 명령에 늘 같은 결과를 내고 난수 상태도 게임 상태 안에 있다. 그래서 캠페인은 머리줄(시드·난이도·데이터 해시·피해/경험치 배율) 다음에 엔진이 받은 명령만 한 줄씩 적어 두면 전부 되살릴 수 있다(테이프, `internal/autoplay/tape.go`). 실행기가 직접 엔진을 바꾸는 곳(재시도 지점 `#checkpoint`, 재시도 `#retry`, 재출진 `#resortie`)은 표시 줄로 남는다. 엔진의 `OnApply`가 플레이어·적 AI·준비의 모든 명령을 받아 적는다.
+
+- `_autoplay run`은 테이프를 늘 남긴다. `-out x.json`이면 `x.tapes.zip`에 캠페인마다 `<플레이어>-<난이도>-s<시드>.jsonl` 파일 하나. 같은 zip에 다음 실행이 덧붙고, 같은 이름이면 `~2`가 붙는다. `-tapes 경로`로 바꾸고 `-tapes -`로 끈다. 크기는 B10까지 캠페인 둘에 24KB.
+- 다시 보기는 `srpg-cli -content <그때 데이터> -replay x.tapes.zip`:
+  - `-tape` 없이: 든 테이프 목록
+  - `-tape rule-normal-s4`(이름 앞부분이면 됨): 전투 시도마다 한 줄(판, 시도, 승패, 라운드, 진 이유와 유비가 쓰러진 칸)
+  - `-stage B09 [-try 1]`: 그 판의 출전(병종·레벨·특성·장비·부관·소지품), 명령마다 행동·사건·체력 변화·쓰러짐·상태 변화, 진 이유. `-map`은 아군 차례마다 판 그림, `-replay-json`은 명령마다 모든 장수를 JSON 줄로.
+- 데이터 해시가 다르면 경고하고, 명령이 더는 안 맞는 곳에서 멈춘다. 그래서 큰 실행은 데이터 사본과 바이너리를 같이 남긴다(`result/20261201/strategy-flags/snap2`, `big/autoplay`). `-turn-extra`로 판 턴을 늘린 실행은 해시에 그 표시가 붙어 원래 데이터로 재생하면 경고가 난다.
+
+### 전투 AI: 쓰러지면 지는 장수와 길 (2026-12-02)
+
+판당 재출진 10회 이하를 목표로 재생(테이프)을 보며 고친 평가 함수(`internal/ai/eval.go`, `route.go`). 판·장수 이름을 보는 조건은 없다.
+
+- 길: 판 이벤트의 `ai` 행동이 깨울 수 있는 자리 지키기 적은 길을 고를 때 처음부터 움직이는 적으로 본다(`wakes`).
+- 목적지: 다른 장수가 가야 할 목적지 칸과 그 장수의 앞길 칸(다음 두 턴)은 비워 둔다. 호위는 앞길 옆 칸에 서고(`beside`), 그 칸들에 선 장수가 먼저 움직인다(`MovesFirst`, 자동 실행의 차례 고르기).
+- 쓰러지면 지는 장수(군주·패배 조건 장수):
+  - 위험 = 닿는 적 평균 피해 합 + 그중 가장 운 나쁜 한 명의 치명타·연격 추가분(`StrikeAtWorst`, `swing`).
+  - 죽을 칸은 장수 가치의 5배(`lordWeight`)로 무겁고, 남는 체력이 최대의 30% 밑이면 점점 무겁게(`vitalMargin`). 단 목적지로 가는 장수 자신은 1배(가야 하므로).
+  - 먼 적에게 다가가지 않는다(이번 턴에 칠 수 있는 적만 이동 점수에 넣음).
+- 모든 장수: 이동 전에 그 자리에서 행동하면 그 칸에 머무는 위험을 센다. 쓰러지면 지는 장수는 공격이 부르는 반격(최대치)을 뺀 체력으로 센다(`stayRisk`). 근접 공격은 빈 옆칸 수만큼만 들어온다(`sides`).
+- 두 턴 앞: 장수는 두 턴 안에 닿을 적의 공격도 반만큼 위험으로 센다(`coming`, `waveWeight`). 목적지로 가는 장수와 호위는 빼서 마중은 안 나가되 가야 할 길은 간다.
+- 상점: 인수 예비금과 상관없이 파티 최대 체력 합의 1/4어치 회복약은 산다(`minHealStock`).
+
+결과(`result/20261201/strategy-flags/progress.md`, aifix/·ai2~ai6/): 같은 코드에서 고침 전후, 어려움 시드 8 캠페인 평균 재출진 17.1 → 15.1, 판당 최대 12(B09) → 9.
 
 ## 5. 행동 기록을 게임 화면으로 보기
 

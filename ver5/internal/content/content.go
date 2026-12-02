@@ -574,6 +574,7 @@ type Stage struct {
 	Width, Height, Max int               // Max is how many officers may sortie
 	Required           []string          `json:",omitempty"` // officers who must sortie, if the player has them
 	StandIns           map[string]string `json:",omitempty"` // required officer -> who must sortie in their place, in their start group too, when they are not in the party (번궁 for 고순)
+	AutoSortie         []string          `json:",omitempty"` // officers the autoplay AI sends out next after the required, for a stage its own picks cannot solve (only the balance tools read it)
 	Excluded           []string          `json:",omitempty"` // officers absent from this battle, including as deputies
 	Reserve            []string          `json:",omitempty"` // officers who sortie without a starting cell and come in by a join event; they do not count against Max
 	Victory            []Goal            // the battle is won when any goal holds
