@@ -119,6 +119,15 @@ type battleRefs struct {
 	events  map[string]bool // the stage's battle event ids
 }
 
+// listener reports whether a battle line can be said to id: a unit or group of the stage, or a character who is
+// not on the field (a voice from off stage is answered).
+func (r *battleRefs) listener(d *Data) func(string) bool {
+	return func(id string) bool {
+		_, known := d.Characters[id]
+		return r.targets[id] || known
+	}
+}
+
 // AreaTarget splits an event target that names the units standing in an area, "area:N" or "<target>@area:N"
 // (a unit, group or side; none: any unit). ok is false for a plain target.
 func AreaTarget(t string) (base string, area int, ok bool) {

@@ -209,6 +209,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "북해성 · 도구점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     6,
@@ -256,6 +257,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "북해성 · 주점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     7,

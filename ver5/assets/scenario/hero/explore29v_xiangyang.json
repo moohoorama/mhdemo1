@@ -1,0 +1,317 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   19,
+   10
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
+   "Music": "mountains-rivers",
+   "At": [
+    19,
+    10
+   ],
+   "Exits": [
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
+     ],
+     "Object": [
+      10,
+      17
+     ],
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    }
+   ],
+   "People": {
+    "조운": {
+     "At": [
+      16,
+      14
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "상용으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhaoyun",
+       "상용 길 채비는 모두 끝났습니다. 대장간에 남양에서 거둔 강 계열 무구도 내놓았습니다."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      14,
+      15
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "weiyan",
+       "괴월의 성이라니, 어차피 한중에 병사를 다 빼 줬을 테니 단숨에 밀어붙이지요."
+      ]
+     ]
+    },
+    "제갈량": {
+     "At": [
+      20,
+      13
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhugeliang",
+       "자형 괴기에게 전할 편지는 자룡 장군께 맡겼습니다. 신씨 마을은 건드리지 말라 이르십시오."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      17,
+      17
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "pangtong",
+       "나는 주공과 함께 가맹관으로 올라가겠소. 상용만 빨리 떨어뜨려 주면 그쪽 숨통이 트일 것이오."
+      ]
+     ]
+    },
+    "관우": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "guanyu",
+       "형님께서 서쪽으로 가시는 동안 형주는 소장이 굳게 지키겠습니다."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      15,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangfei",
+       "둘째 형, 둘이 먼저 상용 치고 나면 가맹관서 만나유!"
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      22,
+      16
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "huangzhong",
+       "노장도 주공을 모시고 익주로 가겠소. 가맹관의 장합이라던가, 그놈도 활맛을 좀 보여 줘야겠구먼."
+      ]
+     ]
+    },
+    "대장간 견습공": {
+     "At": [
+      14,
+      30
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "강검 팝니다!|강창과 강궁도 새로 들어왔소!|철장갑에 철갑옷, 호피복까지 다 있소!",
+     "Talk": [
+      [
+       "대장간 견습공",
+       "남양 보급고에서 거두어 오신 본을 따서 대장간에서 새 강철 무구를 벼려 내기 시작했소."
+      ],
+      [
+       "대장간 견습공",
+       "강검은 철검보다 날이 훨씬 단단히 서서 베는 맛이 다른 칼이오."
+      ],
+      [
+       "대장간 견습공",
+       "강창은 창날을 강철로 다시 벼려 갑옷 틈도 꿰뚫는 장창이오."
+      ],
+      [
+       "대장간 견습공",
+       "강궁은 탄력이 좋아 대궁보다 멀고 세게 날아가는 활이오."
+      ],
+      [
+       "대장간 견습공",
+       "철장갑은 쇠판을 덧대어 맨손 싸움꾼의 주먹을 단단히 감싸 주는 장갑이오."
+      ],
+      [
+       "대장간 견습공",
+       "철갑옷은 구리 대신 쇠를 두드려 만든 갑옷이라 화살과 칼날을 더 잘 막아 주오."
+      ],
+      [
+       "대장간 견습공",
+       "호피복은 호랑이 가죽을 대어 지은 전포라 몸놀림은 가벼우면서도 튼튼하오."
+      ]
+     ],
+     "Notice": "shop:weapons_steel"
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "liubei"
+  },
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      11,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tavern"
+    }
+   },
+   "Zoom": 3
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "Music": "painted-pavilion",
+   "At": [
+    6,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      11,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      9,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools_cure"
+    }
+   },
+   "Zoom": 3
+  }
+ },
+ "Whereabouts": {
+  "xushu": {
+   "Where": "elsewhere",
+   "Place": "양양 관청",
+   "Reason": "양양 성안 군무와 문서 정리를 맡는다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "형주 상단 (보급선)",
+   "Reason": "가맹관과 상용 두 갈래 출정에 보낼 군량을 챙긴다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "배 출발선",
+   "Reason": "유비 본대가 장강을 거슬러 오를 선단을 준비한다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "배 출발선",
+   "Reason": "선단 행렬과 짐을 챙긴다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "선발 수송대",
+   "Reason": "가맹관으로 먼저 오를 병력을 점검한다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "형주 관청",
+   "Reason": "형주 내정을 정리한다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "형주 군막",
+   "Reason": "지도와 참모 일을 맡는다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉 관청",
+   "Reason": "강릉과 형남 행정을 맡는다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "번성 전선",
+   "Reason": "관우를 따라 형주 북쪽 경계를 지킨다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "번성 전선",
+   "Reason": "관우 곁에서 형주를 지킨다"
+  }
+ }
+}

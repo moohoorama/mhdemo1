@@ -208,7 +208,8 @@
   }
  ],
  "Reward": {
-  "money": 1000
+  "money": 1000,
+  "insu_high": 1
  },
  "Areas": [
   {
@@ -246,7 +247,8 @@
      "Lines": [
       {
        "Actor": "caiyang",
-       "Text": "유비가 이 산에 숨었다! 마을째 쓸어 버려라!"
+       "Text": "유비가 이 산에 숨었다! 마을째 쓸어 버려라!",
+       "Listener": "all"
       }
      ]
     },
@@ -255,7 +257,8 @@
      "Lines": [
       {
        "Actor": "zhangfei",
-       "Text": "형, 마을까지 올라오게 둘 순 없슈. 내려가서 박살 내유!"
+       "Text": "형, 마을까지 올라오게 둘 순 없슈. 내려가서 박살 내유!",
+       "Listener": "liubei"
       }
      ]
     },
@@ -264,7 +267,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "산길을 따라 내려가며 막는다. 마을에 한 놈도 들이지 마라!"
+       "Text": "산길을 따라 내려가며 막는다. 마을에 한 놈도 들이지 마라!",
+       "Listener": "all"
       }
      ]
     }
@@ -281,7 +285,8 @@
      "Lines": [
       {
        "Actor": "caiyang",
-       "Text": "산길 하나 못 뚫느냐! 모두 밀고 올라가라!"
+       "Text": "산길 하나 못 뚫느냐! 모두 밀고 올라가라!",
+       "Listener": "all"
       }
      ]
     },
@@ -334,7 +339,8 @@
      "Lines": [
       {
        "Actor": "caiyang",
-       "Text": "뒤에 남은 기병도 올려 보내라! 유비를 놓치지 마라!"
+       "Text": "뒤에 남은 기병도 올려 보내라! 유비를 놓치지 마라!",
+       "Listener": "all"
       }
      ]
     }
@@ -381,7 +387,8 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "형님! 운장이 왔습니다!"
+       "Text": "형님! 운장이 왔습니다!",
+       "Listener": "liubei"
       }
      ]
     },
@@ -390,7 +397,8 @@
      "Lines": [
       {
        "Actor": "zhangfei",
-       "Text": "둘째 형!"
+       "Text": "둘째 형!",
+       "Listener": "guanyu"
       }
      ]
     }
@@ -408,7 +416,8 @@
      "Lines": [
       {
        "Actor": "caiyang",
-       "Text": "관우! 내 조카 진기를 벤 원수, 여기서 갚아 주마!"
+       "Text": "관우! 내 조카 진기를 벤 원수, 여기서 갚아 주마!",
+       "Listener": "guanyu"
       }
      ]
     },
@@ -436,7 +445,8 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "말이 많구나."
+       "Text": "말이 많구나.",
+       "Listener": "caiyang"
       }
      ]
     },
@@ -457,7 +467,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "채양이 쓰러졌다! 남은 군사를 산 아래로 몰아내라!"
+       "Text": "채양이 쓰러졌다! 남은 군사를 산 아래로 몰아내라!",
+       "Listener": "all"
       }
      ]
     },
@@ -484,7 +495,7 @@
       "enemy"
      ],
      "Stat": "attack",
-     "Value": -10,
+     "Value": -20,
      "Turns": 0
     }
    ]

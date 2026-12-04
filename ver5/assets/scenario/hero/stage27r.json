@@ -507,6 +507,9 @@
    }
   }
  ],
+ "Reward": {
+  "insu_high": 1
+ },
  "Areas": [
   {
    "ID": 81,
@@ -878,7 +881,8 @@
      "Lines": [
       {
        "Actor": "caimao",
-       "Text": "황개의 배다. 항복하러 오는군. 길을 열어라."
+       "Text": "황개의 배다. 항복하러 오는군. 길을 열어라.",
+       "Listener": "all"
       }
      ]
     },
@@ -900,7 +904,8 @@
        {
         "Kind": "say",
         "Unit": "huanggai",
-        "Text": "불을 붙이시오!"
+        "Text": "불을 붙이시오!",
+        "Listener": "all"
        }
       ]
      ]
@@ -923,7 +928,8 @@
      "Lines": [
       {
        "Actor": "caimao",
-       "Text": "불이다! 물을 퍼라! 옆 배에 옮겨붙기 전에 꺼라!"
+       "Text": "불이다! 물을 퍼라! 옆 배에 옮겨붙기 전에 꺼라!",
+       "Listener": "all"
       }
      ]
     },
@@ -961,11 +967,13 @@
      "Lines": [
       {
        "Actor": "ganning",
-       "Text": "불 붙은 적선부터 쳐라!"
+       "Text": "불 붙은 적선부터 쳐라!",
+       "Listener": "all"
       },
       {
        "Actor": "handang",
-       "Text": "강가 진채에도 불을 놓으시오!"
+       "Text": "강가 진채에도 불을 놓으시오!",
+       "Listener": "all"
       }
      ]
     },
@@ -1007,15 +1015,18 @@
      "Lines": [
       {
        "Actor": "caimao",
-       "Text": "바람이다! 동남풍이 불길을 밀고 온다!"
+       "Text": "바람이다! 동남풍이 불길을 밀고 온다!",
+       "Listener": "self"
       },
       {
        "Actor": "caoren",
-       "Text": "강변의 불이 위쪽 진채까지 옮았습니다!"
+       "Text": "강변의 불이 위쪽 진채까지 옮았습니다!",
+       "Listener": "caocao"
       },
       {
        "Actor": "caocao",
-       "Text": "모두 당장 물러나라! 북쪽으로 가라. 목숨부터 보존해라!"
+       "Text": "모두 당장 물러나라! 북쪽으로 가라. 목숨부터 보존해라!",
+       "Listener": "all"
       }
      ]
     },
@@ -1126,7 +1137,8 @@
      "Lines": [
       {
        "Actor": "zhouyu",
-       "Text": "조조의 배가 흐트러졌소. 수군은 전진하시오!"
+       "Text": "조조의 배가 흐트러졌소. 수군은 전진하시오!",
+       "Listener": "all"
       }
      ]
     },
@@ -1150,11 +1162,13 @@
      "Lines": [
       {
        "Actor": "zhangyun",
-       "Text": "우리 배에는 불이 닿지 않았다! 유비가 건너지 못하게 막아라!"
+       "Text": "우리 배에는 불이 닿지 않았다! 유비가 건너지 못하게 막아라!",
+       "Listener": "all"
       },
       {
        "Actor": "zhugeliang",
-       "Text": "장윤의 배만 건너면 적의 북쪽 길에 닿습니다. 서두르십시오."
+       "Text": "장윤의 배만 건너면 적의 북쪽 길에 닿습니다. 서두르십시오.",
+       "Listener": "liubei"
       }
      ]
     }
@@ -1194,7 +1208,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "장윤의 배가 돌아선다! 물길을 건너 조조군을 쳐라!"
+       "Text": "장윤의 배가 돌아선다! 물길을 건너 조조군을 쳐라!",
+       "Listener": "all"
       }
      ]
     }

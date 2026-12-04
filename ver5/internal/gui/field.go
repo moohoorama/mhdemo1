@@ -67,6 +67,8 @@ type Field struct {
 	afloat                       *ebiten.Image            // viewport scratch where a boat and its crew are put together
 	ripples                      map[[3]int]*ebiten.Image // the half rings round wading legs by size, side and zoom (rippleRing)
 	scenePieces                  []scenePiece             // a format 2 scene map's standing layer, see makeScenePlan
+	pieceLights                  [2]int                   // where the standing layer's lights lie in night.props (swingGates swaps them)
+	swung                        *scenemap.Map            // the scene map with its gates as swingGates last swung them; nil: as drawn
 	sceneFlat                    []sceneFlat              // a format 2 scene map's flat layer, see drawSceneFlat
 	groundSheet                  *ebiten.Image            // its ground's pictures, see makeSceneGround
 	clockMS                      float64

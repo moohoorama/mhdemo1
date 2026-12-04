@@ -35,19 +35,19 @@ MMMMMMMMMMMM..................,,,...TRE...MMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMM...TRE............,,,.........MMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMMTRE...............,,,.........MMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMM..................,,,TRE......MMMMMMMMMMMMMMMMMM
-MMMMMMMMM..................,,,.........MMMMMMMMMMMMMMMMMMMMM
-MMMMMMMMMTRE............,,,......TRE...MMMMMMMMMMMMMMMMMMMMM
-MMMMMM...............,,,............MMMMMMMMMMMMMMMMMMMMMMMM
-MMMMMM...............,,,......TRE...MMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMM..................'''.........MMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMTRE............'''......TRE...MMMMMMMMMMMMMMMMMMMMM
+MMMMMM...............'''............MMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMM...............'''......TRE...MMMMMMMMMMMMMMMMMMMMMMMM
 MMMMMMTRE............Trc............MMMMMMMMMMMMMMMMMMMMMMMM
-MMMMMM...TRE.........,,,......TRE...MMMMMMMMMMMMMMMMMMMMMMMM
-MMMMMM...............,,,.........TREMMMMMMMMMMMMMMMMMMMMMMMM
-MMMMMM...............,,,............MMMMMMMMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMM...TRE......,,,............MMMMMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMM...............,,,...TRE...MMMMMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMMMMM............,,,............MMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMMMMM...TRE......,,,............MMMMMMMMMMMMMMMMMM
-MMMMMMMMMMMMMMM............,,,......TRE...MMMMMMMMMMMMMMMMMM
+MMMMMM...TRE.........'''......TRE...MMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMM...............'''.........TREMMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMM...............'''............MMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMM...TRE......'''............MMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMM...............'''...TRE...MMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM............'''............MMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM...TRE......'''............MMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMM............'''......TRE...MMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMMMMM............Trc............MMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMMMMM......TRE...............TREMMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMMMMM...........................MMMMMMMMMMMMMMMMMM
@@ -60,7 +60,7 @@ pl5 Allies[4]  player
 pl6 Allies[5]  player
 pl7 Allies[6]  player
 pl8 Allies[7]  player
-Liu Party[0]  liupi, ally, group liupi, policy hold, faction shu
+Liu Party[0]  liupi, ally, policy hold, faction shu
 fo1 Party[1]  troop_footman, ally, group pigate, policy hold, faction shu
 fo2 Party[2]  troop_footman, ally, group pigate, policy hold, faction shu
 Yue Enemies[0]  yuejin, enemy, group yue, policy assault, rank commander, faction wei

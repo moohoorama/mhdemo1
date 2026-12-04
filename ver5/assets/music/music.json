@@ -35,16 +35,35 @@
   "S_xudu": "echoes-empire"
  },
  "Stages": {
+  "B01": "chinese-traditional",
   "B02": "empress-joy",
+  "B03": "chinese-traditional",
+  "B04": "chinese-traditional",
   "B05": "chinese-dynasty",
   "B06": "suno-boss-battle",
   "B07": "chinese-dynasty",
+  "B08": "empress-joy",
+  "B09": "chinese-traditional",
   "B10": "chinese-dynasty",
+  "B11": "suno-last-stand",
   "B12": "chinese-dynasty",
+  "B13": "chinese-traditional",
   "B14": "suno-last-stand",
   "B15": "chinese-dynasty",
   "B16": "suno-boss-battle",
+  "B17": "chinese-dynasty",
   "B18": "suno-last-stand",
-  "B19": "suno-last-stand"
+  "B19": "suno-last-stand",
+  "B20": "empress-joy",
+  "B21": "suno-last-stand",
+  "B22": "chinese-traditional",
+  "B23": "chinese-traditional",
+  "B24": "empress-joy",
+  "B25": "chinese-dynasty",
+  "B25V": "suno-last-stand",
+  "B26": "suno-last-stand",
+  "B26V": "suno-last-stand",
+  "B27R": "empress-joy",
+  "B27V": "suno-boss-battle"
  }
 }

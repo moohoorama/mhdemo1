@@ -13,9 +13,10 @@ func demoTitleReel(d *Demo) error {
 	if d.node == "" {
 		return nil
 	}
+	r.unlock = nil // previewing a specific shot plays its follow-up shots sequentially without unlock gating
 	for i, s := range r.reel.Shots {
 		if s.ID == d.node {
-			r.i = i
+			d.g.openShot(i)
 			return nil
 		}
 	}

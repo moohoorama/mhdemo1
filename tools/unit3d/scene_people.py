@@ -6,7 +6,8 @@ added to scene sheets: sit (on a stool), throne (on the imperial chair), bow (�
 prostrate (부복), lie (on the back), sitground (slumped on the ground), and two threats (2026-10-29): fist (a fist
 thrown up as after an uppercut) and point (an arm thrust out, jabbing a finger); draw (2026-11-02, held upright
 2026-11-08): a sword drawn and held upright before him like the infantry's idle, for an officer whose sheet carries
-no weapon.
+no weapon. The swaddled baby (2026-12-03): baby() lying on the ground, carrying() someone holding it in both arms in
+every row, with kneel (on one knee) and stoop (bent down, lifting it) rows.
 
 The model is the civilian soldier of units.py. Bending and lying rotate the finished meshes about the hip (or the
 ground) instead of adding joints; a figure lying down stamps its 2D head turned on its side (turned()), and a
@@ -382,7 +383,7 @@ NAMES = {'xiandi': '헌제', 'official': '문관', 'official_black': '중신', '
          'stretcher': '들것'}
 # which rows each sheet carries beyond idle, walk and action (civ3d: (row, frames))
 SHEET_POSES = {'official': ['bow', 'prostrate', 'sit'], 'official_black': ['bow', 'prostrate', 'sit'],
-               'eunuch': ['bow', 'prostrate'], 'wounded': ['lie', 'sitground'], 'stretcher': []}
+               'eunuch': ['bow', 'prostrate', 'lie'], 'wounded': ['lie', 'sitground'], 'stretcher': []}
 # officers whose sheets colour the robe differently from their civilian kit: the kit their poses render with
 # (Liu Bei: the green coat, his sheet's themeB reached through the red cloth ramp, over the team-coloured robe)
 POSE_KITS = {'guanyu': dict(cloth=U.BLUE, guard=U.BLUE, robe=U.BLUE), 'liubei': dict(cloth=U.RED, guard=U.RED, robe=U.BLUE)}
@@ -403,7 +404,7 @@ OFFICER_POSES = {'liubei': ['sit'], 'guanyu': ['sit'], 'zhangfei': ['sit', 'poin
 # they stay sturdy, under the adults' full-size 2D head, so they stand about 70% as tall with a big head. The boy
 # wears his hair in two small knots (總角) and a short coat over trousers, the girl two looped buns tied with
 # ribbons (the gold keys: themeC) and a long robe to the ankles.
-CHILD_SCALE = {'child_boy': (.78, .58), 'child_girl': (.78, .6)}  # (width and depth, height)
+CHILD_SCALE = {'child_boy': (.78, .58), 'child_girl': (.78, .6), 'liuxie': (.76, .56)}  # (width and depth, height)
 
 
 def scaled(build, sxy, sz):
@@ -471,3 +472,257 @@ def girl_hair(rows, d):
 GIRL_HAIR = {d: girl_hair(rows, d) for d, rows in Hd.HAIR.items()}
 BOY_HEAD = Hd.heads(BOY_HAIR)
 GIRL_HEAD = dict(Hd.heads(GIRL_HAIR), anchor=(Hd.ANCHOR[0] + GIRL_PAD, Hd.ANCHOR[1]))
+
+
+# ---- the swaddled baby (2026-12-03) ----------------------------------------------------------------------------
+# 아두 in his 강보 (26장 당양, the burnt village): a bundle of plain unbleached cloth with a small face at the head end.
+# baby() lies on the ground on a sheet of its own; carrying() is a person holding it across the chest in both arms
+# (조운 finds him in the shade of the fallen wall, picks him up and kneels before 미 부인 with him). The cloth renders
+# in keys of its own (SWADDLE_KEYS, dark to light) that civ3d puts in the horseSkin tags, unused on a non-combat sheet.
+# Like the grown-ups, the baby's face is a 2D stamp (BABY_FACE: light brow, two dot eyes) on the modelled head, seen
+# only from the front views; a 3D face at this size renders as a blot.
+SWADDLE, SWADDLE_BAND = '#d6c49a', '#a8926a'
+SWADDLE_KEYS = '¤°±'
+R.COLOR.update({'¤': (140, 118, 80), '°': (205, 185, 138), '±': (238, 226, 194)})
+R.add_ramps({SWADDLE: '¤°±±', SWADDLE_BAND: '¤¤°°'})
+BABY_SIZE = 1.35  # against a life-size newborn: the 2D heads are big, so the baby is too
+FACE_POINT = V([0, .07, .3])  # where BABY_FACE is stamped, in the bundle's frame (times the size)
+# from the front views the face looks up toward the feet; from NW·NE the camera is at the head end and sees it upside
+# down over the hood. Held in the arms (HELD_FACE) it shows from the front only: from behind the carrier hides it.
+BABY_FACE = dict(grids={'SW': ['.iii.', 'j0j0j', '.jjj.'], 'NW': ['.jjj.', 'j0j0j', '.iii.']}, skin='ij', lid='i',
+                 anchor=(2, 1))
+HELD_FACE = dict(BABY_FACE, grids=dict(BABY_FACE['grids'], NW=['.']))
+
+
+def turning(roll=0.0, pitch=0.0, yaw=0.0):
+    """The matrix turning about y (roll, + tips the top toward +x), then x (pitch, + lifts the +y end), then z (yaw)."""
+    def rot(axis, a):
+        c, s = math.cos(a), math.sin(a)
+        return {'x': np.array([[1, 0, 0], [0, c, -s], [0, s, c]]), 'y': np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]),
+                'z': np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])}[axis]
+    return rot('z', yaw) @ rot('x', pitch) @ rot('y', roll)
+
+
+def bundle(k=BABY_SIZE):
+    """The baby in its own frame: lying on its back along y with the head end at +y and the bottom on z=0. The big
+    round head lies in the hood, which frames it at the sides, top and back; a band ties the middle of the short
+    swaddled body."""
+    m.meshes = []
+    m.ell(V([0, -.1, .11])*k, V([.14, .2, .11])*k, SWADDLE)  # the swaddled body
+    m.ell(V([0, .18, .17])*k, V([.19, .13, .19])*k, SWADDLE)  # the hood
+    m.ell(V([0, .1, .2])*k, V([.15, .14, .15])*k, U.SKIN)  # the head, its face out of the hood
+    m.box(V([0, -.12, .11])*k, V([.29, .06, .23])*k, SWADDLE_BAND)
+    return m.meshes
+
+
+def placed_baby(at, **turn):
+    """The bundle turned (turning) and moved to at: (meshes, the point its face is stamped on)."""
+    M = turning(**turn)
+    return [(np.asarray(verts) @ M.T + V(at), color) for verts, color in bundle()], M @ (FACE_POINT*BABY_SIZE) + V(at)
+
+
+def baby():
+    """The baby's sheet builder: lying on its back along the facing, the feet toward it, its walk the same; a small
+    wriggle (rolled to one side, the head lifted) for its action. The head set is BABY_FACE."""
+    rows = ['idle', 'walk', 'wriggle']
+
+    def build(row, f, style=None):
+        turn = dict(roll=.3, pitch=.18) if rows[row] == 'wriggle' else {}
+        faces, face = placed_baby((0, 0, .04), **turn)
+        return U.result(faces, face, 0, f)
+    build.rows = rows
+    build.kit = None
+    return build
+
+
+CRADLE = dict(hands=[[.02, -.5, .9], [.3, -.46, .96]], elbows=[[-.46, -.3, .98], [.52, -.16, 1.04]])
+
+
+def cradle(p, lift=0.0):
+    """The baby held across the chest, its head in the crook of the right (-x) arm, the face tilted up toward the
+    front; seen from the front (SW·SE) the head end is the outer one, clear of the arms."""
+    return placed_baby(U.transform(p)([-.05, -.44, .93 + lift]), roll=-.75, pitch=.15, yaw=math.pi/2)
+
+
+def one_knee_pose():
+    """On one knee: the right knee down with its shin flat behind, the left foot planted ahead, knee up."""
+    p = standing()
+    p['bob'] = -.3
+    p['knees'] = [[-.24, -.08, .12], [.24, -.4, .5]]
+    p['feet'] = [[-.24, .3, .08], [.25, -.43, .1]]
+    return p
+
+
+def carrying(kit):
+    """A scene sheet builder for someone carrying the baby in both arms in every row: idle, walk (the legs stride, the
+    arms keep holding), hush (bending over the baby and lifting it a little: the action), kneel (on one knee, still
+    holding it) and stoop (on one knee, bent forward at the waist, the baby low in both hands: lifting it off the
+    ground). Its frames carry two heads (fr['heads'], drawn by frame()): the sheet's own and the baby's face."""
+    rows = ['idle', 'walk', 'hush', 'kneel', 'stoop']
+
+    def build(row, f, style=None):
+        name = rows[row]
+        lift = 0
+        if name in ('idle', 'walk', 'hush'):
+            p = U.pose(1 if name == 'walk' else 0, f)
+            p.update(copy.deepcopy(C.REST))
+            p['bob'] = U.pose(1, f)['bob'] if name == 'walk' else [0, .02, 0, -.01][f]
+        else:
+            p = one_knee_pose()
+        p.update(copy.deepcopy(CRADLE))
+        if name == 'hush':
+            p['lean'], lift = -.1, .08
+            p['hands'] = [[x, y, z + lift] for x, y, z in p['hands']]
+            p['elbows'] = [[x, y, z + lift/2] for x, y, z in p['elbows']]
+        if name == 'stoop':  # the arms held out before the chest, then the whole top bent forward about the waist
+            p['hands'] = [[-.24, -.5, 1.05], [.24, -.5, 1.05]]
+            p['elbows'] = [[-.5, -.25, 1.15], [.5, -.25, 1.15]]
+            faces, head = U.soldier(p, kit, weapon=False)
+            a, waist = .85, .68
+            T = U.transform(p)
+            hands = [turn_point(T(h), a, waist) for h in p['hands']]
+            held, face = placed_baby((hands[0] + hands[1])/2 + V([0, -.04, -.14]), roll=-.3, yaw=math.pi/2)
+            faces, head = rotate(list(faces), a, waist, above=waist) + held, turn_point(head, a, waist)
+        else:
+            faces, head = U.soldier(p, kit, weapon=False)
+            held, face = cradle(p, lift)
+            faces = list(faces) + held
+        out = U.result(faces, head, 0, f)
+        out['heads'] = [(out['head'], None, out['face']), (face, HELD_FACE, 'normal')]
+        return out
+    build.rows = rows
+    build.kit = kit
+    build.frame = frame
+    return build
+
+
+# ---- 미 부인 (2026-12-03) ----------------------------------------------------------------------------------------
+# 26장 당양, the burnt village: 유비's wife, 미축's sister, a lady of a rich 서주 house in flight. A Han 深衣 to the
+# floor: the robe (kit cloth) with a dark border (緣, kit 'trim') at the hem and along the collar crossing the chest
+# over an ivory inner collar (kit scarf), silk shoes (kit 'shoes') peeping under the hem, wide sleeves hanging from the forearms, a sash with its ends hanging in front,
+# hands folded in the sleeves while she stands and walks; the whole body a tenth slimmer than the men's (LADY_SLIM).
+# Her 2D head: black hair combed smooth over the ears into a high bun on the back of the crown, a gold pin through the
+# bun (one extra row on top: crest 1). Poses: greet (hands raised in the sleeves, a small bow: her action), lean
+# (sitting on the ground, leaning back against a wall behind her, the near knee drawn up, the far, hurt leg stretched
+# out, hands in her lap), lean_baby (the same, 아두 held to her chest as cradle() holds him) and rise (half risen on
+# one knee, a hand out on the wall).
+LADY_HAIR = {
+    'SW': ['.......000...',
+           '......0ghg0..',
+           '.....0ghggf0.',
+           '.ml000gggff0.',
+           '...0ll0fff0l.',
+           '..0ghgg000f0.',
+           '.0ghhggggff0.',
+           '.0gggggggff0.',
+           '.0iiiiiiff0f0',
+           '.0j0jj0iff0f0',
+           '.0j0jj0iff0f0',
+           '..0jjjjiif0..',
+           '...0iiii00...'],
+    'NW': ['.......000...',
+           '......0ghg0..',
+           '.....0ghggf0.',
+           '...m0lgggff0l',
+           '...00ggfff00.',
+           '..0ghgg0000f0',
+           '.0ghhggggfff0',
+           '.0i0ggggffff0',
+           '.0j0fgggfff0.',
+           '.0i0fffffff0.',
+           '..00ffffff00.',
+           '...0fffff0...',
+           '....00000....'],
+}
+LADY_HAIR.update(S=LADY_HAIR['SW'], W=LADY_HAIR['SW'], N=LADY_HAIR['NW'])
+LADY_HEAD = Hd.heads(LADY_HAIR, crest=1)
+LADY_SLIM = .9  # width and depth against the men's body
+FOLDED = dict(hands=[[-.06, -.42, 1.02], [.08, -.4, 1.04]], elbows=[[-.46, -.2, 1.12], [.46, -.2, 1.12]])
+
+
+def lady_parts(p, kit, how):
+    """Robe parts beyond units.soldier: the skirt (how: 'stand' to the floor, 'sit' pooled round the hips and over
+    the legs on the ground, 'kneel' over the thighs and trailing behind) with its border, the wide sleeves and the
+    crossing collar."""
+    T, k = U.transform(p), U.KITS[kit]
+    robe, trim = k['cloth'], k['trim']
+    m.meshes = []
+    for foot in p['feet']:  # silk shoes over the soldier's boots, so the toes show under the dark border
+        m.ell(V(foot) + [0, -.05, 0], [.15, .22, .115], k['shoes'])
+    if how == 'stand':
+        m.ell(T([0, -.01, .5]), [.41, .32, .44], robe)
+        m.ell(T([0, -.01, .13]), [.46, .37, .13], trim)
+    else:
+        for i, sx in enumerate((-.22, .22)):
+            hip, knee, foot = T([sx, 0, .77]), V(p['knees'][i]), V(p['feet'][i])
+            ankle = foot + [0, .17, .08]  # the shoe stays out of the skirt
+            m.rod(hip, knee, .21, robe)
+            m.rod(knee, ankle, .18, robe)
+            m.ell(ankle, [.2, .12, .19], trim)
+        if how == 'sit':
+            m.ell(T([0, .03, .82]), [.48, .4, .2], robe)
+        else:
+            m.ell(T([0, .04, .78]), [.46, .36, .28], robe)
+            m.ell(V([0, .34, .11]), [.42, .4, .11], trim)
+    for i in range(2):
+        el, ha = T(p['elbows'][i]), T(p['hands'][i])
+        m.ell((el + ha)/2 + V([0, .02, -.1]), [.17, .18, .21], robe)  # the sleeve hanging under the forearm
+    m.rod(T([.16, -.25, 1.46]), T([-.16, -.3, 1.06]), .055, trim)  # the collar crossing the chest (右衽)
+    return m.meshes
+
+
+def lady(kit):
+    """미 부인's scene sheet builder: idle and walk (hands folded in the sleeves), greet (the action) and the rest
+    poses lean, lean_baby and rise. lean_baby carries two heads (fr['heads']): hers and the baby's face."""
+    rows = ['idle', 'walk', 'greet', 'lean', 'lean_baby', 'rise', 'sit']
+
+    def build(row, f, style=None):
+        name = rows[row]
+        how = 'stand'
+        if name in ('idle', 'walk', 'greet'):
+            p = U.pose(1 if name == 'walk' else 0, f)
+            p.update(copy.deepcopy(C.REST))
+            p.update(copy.deepcopy(FOLDED))
+            p['bob'] = U.pose(1, f)['bob'] if name == 'walk' else [0, .02, 0, -.01][f]
+            if name == 'greet':
+                p['hands'] = [[x, y - .04, z + .14] for x, y, z in p['hands']]
+                p['lean'], p['bob'] = -.14, -.02
+        elif name == 'sit':
+            how = 'sit'
+            p = standing()
+            p.update(copy.deepcopy(FOLDED))
+            p['bob'], p['lean'] = -.48, .04
+            p['knees'] = [[-.22, -.52, .34], [.22, -.52, .34]]
+            p['feet'] = [[-.22, -.62, .08], [.22, -.62, .08]]
+        elif name in ('lean', 'lean_baby'):
+            how = 'sit'
+            p = standing()
+            p['bob'], p['lean'] = -.62, .3  # on the ground, the back laid against the wall behind
+            p['knees'] = [[-.24, -.55, .17], [.24, -.42, .56]]  # the far (hurt) leg out straight, the near knee up
+            p['feet'] = [[-.26, -1.0, .1], [.24, -.66, .1]]
+            p['hands'] = [[-.1, -.42, 1.0], [.12, -.4, 1.0]]
+            p['elbows'] = [[-.44, -.15, 1.1], [.44, -.15, 1.1]]
+            if name == 'lean_baby':
+                p['hands'] = [[0, -.46, 1.15], [.28, -.42, 1.2]]
+                p['elbows'] = [[-.46, -.22, 1.12], [.5, -.12, 1.18]]
+        else:  # rise
+            how = 'kneel'
+            p = one_knee_pose()
+            p['lean'] = -.1
+            p['hands'] = [[-.2, -.34, .92], [.66, .26, 1.62]]  # one on the knee, one out on the wall
+            p['elbows'] = [[-.48, -.14, 1.1], [.6, .08, 1.36]]
+        faces, head = U.soldier(p, kit, weapon=False)
+        faces = list(faces) + lady_parts(p, kit, how)
+        out = U.result(faces, head, 0, f)
+        if name == 'lean_baby':
+            held, face = placed_baby(U.transform(p)([-.05, -.44, 1.2]), roll=-.75, pitch=.15, yaw=math.pi/2)
+            out['faces'] += held
+            out['heads'] = [(out['head'], None, out['face']), (face, HELD_FACE, 'normal')]
+        return out
+    out = scaled(build, LADY_SLIM, 1)
+    out.rows, out.kit, out.frame = rows, kit, frame
+    return out
+
+
+U.KITS['lady_mi_civ'] = L.kit(cloth=U.RED, guard=U.RED, tabard=U.GOLD, scarf=C.WHITE, scarf_tail=.06, trim=U.BROWN,
+                              shoes=U.GOLD)

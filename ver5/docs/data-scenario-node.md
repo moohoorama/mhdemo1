@@ -48,6 +48,7 @@ assets/scenario/
 | `Text` | `say` `narrate` `choice` `battle` `end` | 화면에 보이는 글. `say`·`narrate`는 비어 있을 수 없다. `end`의 `Text`는 주인공이 쓰러져 이야기가 끝나는 곳(사망 끝)의 제목으로, 완료 창 대신 `끝` 창에 보인다(17장 「허도의 궁문 앞에서」). 이런 `end`는 탐험 이벤트의 갈래를 `back` 대신 닫을 수 있다. |
 | `Card` | `narrate` | 참이면 장 끝 카드다. 앞 장면이 어두워진 검은 화면 가운데 `Text`의 첫 줄이 크게, 다음 줄(`\n`)이 그 아래 떠오른다(16장 `c16-end` 「1장 난세도래 / 끝」). 장면(`assets/scenes`)의 `Nodes`에 넣지 않는다. |
 | `Speaker` | `say` | 말하는 인물 ID. 여럿이 함께 말하면 `·`로 잇는다. 모두 인물이어야 한다. `narrate`에는 쓰지 않는다. |
+| `Listener` | `say` | 그 대사를 듣는 사람. 인물 ID를 `·`로 잇거나, `all`(그 자리의 모두·자기 군사·군중), `foe`(싸움터의 상대편 무리), `self`(혼잣말) 중 하나. 인물은 있어야 하고 화자 자신일 수 없다. 장면에서 화자는 이 사람을 본다([presentation-scene.md](presentation-scene.md)). 비우면 화면이 앞뒤 화자로 짐작한다. 전투 사건의 `say` 줄(`Lines` 항목)과 컷신 `say` 단계에도 같은 `Listener`를 쓰며 값은 유닛 ID다. 값은 `tools/addressee`(대사만 보고 추측한 `guesses.tsv` → `apply.py`)가 써넣고, `go test ./internal/gui -run TestSceneListeners`(스토리 장면)와 `go run ./cmd/_balance -listen`(전투)이 이 값으로 방향·거리·등퇴장을 점검한다. |
 | `Place` | `scene` | 이야기가 지금 있는 장소. 비어 있을 수 없고 화면 배경 위에 표시된다. |
 | `Next` | `say` `narrate` `battle` `scene` `set` `join` `leave` `grant` | 다음 노드 ID. 비어 있지 않으면 노드에 있어야 한다. 비어 있으면 아래의 기본 순서를 따른다. |
 | `Choices` | `choice` | 선택지 이름 → 노드 ID. 가리키는 노드가 모두 있어야 한다. |

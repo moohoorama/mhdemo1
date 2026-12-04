@@ -2,6 +2,7 @@ package gui
 
 import (
 	"image"
+	"slices"
 	"strings"
 	"testing"
 
@@ -57,6 +58,36 @@ func TestScenePlanInField(t *testing.T) {
 		}
 		assert.Less(t, order[behind.key], order[items[wall].key])
 		assert.Greater(t, order[front.key], order[items[wall].key])
+	})
+	t.Run("a scene's Gate step shuts and opens the castle gate without touching the shared map", func(t *testing.T) {
+		art := a.Maps["S_castle_out_siege"]
+		f := NewField(a, art)
+		defer f.dispose()
+		gates := func() (open, closed int) {
+			for _, p := range f.scenePieces {
+				for _, d := range p.Draws {
+					open += strings.Count(d.Name, "gate2_open")
+					closed += strings.Count(d.Name, "gate2_closed")
+				}
+			}
+			return
+		}
+		open, closed := gates()
+		require.Positive(t, open)
+		assert.Zero(t, closed)
+		pieces, lights := len(f.scenePieces), len(f.night.props)
+		require.True(t, f.swingGates(false))
+		open, closed = gates()
+		assert.Zero(t, open)
+		assert.Positive(t, closed)
+		assert.Len(t, f.night.props, lights, "the gate's lanterns are not lit twice")
+		assert.False(t, f.swingGates(false), "a shut gate stays shut")
+		require.True(t, f.swingGates(true))
+		open, closed = gates()
+		assert.Positive(t, open)
+		assert.Zero(t, closed)
+		assert.Len(t, f.scenePieces, pieces)
+		assert.True(t, slices.ContainsFunc(art.SceneMap.Objects, func(o scenemap.Object) bool { return o.Name == "sgate_open" }))
 	})
 }
 

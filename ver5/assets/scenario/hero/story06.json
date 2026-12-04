@@ -14,18 +14,21 @@
    "ID": "c06-a1b",
    "Kind": "say",
    "Speaker": "yuanshu",
+   "Listener": "caocao",
    "Text": "진영이 온통 사수관 이야기로군. 저들이 아주 큰일을 했어."
   },
   {
    "ID": "c06-a2",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "yuanshu",
    "Text": "군량은 늦었어도 현덕은 늦지 않았으니, 다행이오."
   },
   {
    "ID": "c06-a3",
    "Kind": "say",
    "Speaker": "yuanshu",
+   "Listener": "caocao",
    "Text": "지금 내가 군량을 일부러 늦췄다는 거냐!"
   },
   {
@@ -37,12 +40,14 @@
    "ID": "c06-b1",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "all",
    "Text": "여포가 호로관 앞에 진을 치고 싸움을 돋웁니다!"
   },
   {
    "ID": "c06-b2",
    "Kind": "say",
    "Speaker": "yuanshao",
+   "Listener": "messenger",
    "Text": "여포가 직접 나섰단 말이오?"
   },
   {
@@ -54,36 +59,42 @@
    "ID": "c06-b3",
    "Kind": "say",
    "Speaker": "yuanshao",
+   "Listener": "all",
    "Text": "호로관을 넘어야 낙양으로 간다. 누가 선봉을 맡겠소?"
   },
   {
    "ID": "c06-b4",
    "Kind": "say",
    "Speaker": "yuanshu",
+   "Listener": "yuanshao",
    "Text": "사수관에서 공을 세운 이들이 바로 여기 있지 않소."
   },
   {
    "ID": "c06-b5",
    "Kind": "say",
    "Speaker": "yuanshu",
+   "Listener": "all",
    "Text": "맹덕이 그토록 칭찬하니, 이번에도 믿고 맡길 만하겠구려."
   },
   {
    "ID": "c06-b5b",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "yuanshu",
    "Text": "……현덕의 뜻부터 들어보시오."
   },
   {
    "ID": "c06-b5c",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "yuanshao",
    "Text": "제가 가겠습니다."
   },
   {
    "ID": "c06-b6",
    "Kind": "say",
    "Speaker": "yuanshao",
+   "Listener": "liubei",
    "Text": "좋소. 현덕이 선봉에 서시오. 본군은 뒤를 받치겠소."
   },
   {

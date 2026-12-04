@@ -2,6 +2,7 @@
  "Scenes": {
   "c24-start": {
    "Map": "S_xiaopei_office",
+   "Music": "empty-mountain",
    "Nodes": ["c24-start", "c24-s01", "c24-s02", "c24-s03", "c24-s04", "c24-s05", "c24-s06", "c24-s07", "c24-s08"],
    "Cast": {
     "유비": {"At": [2, 1], "Face": "SW"},
@@ -49,6 +50,7 @@
   },
   "c24-banquet": {
    "Map": "S_mansion",
+   "Music": "mystical-china",
    "Nodes": ["c24-banquet", "c24-q01", "c24-q02", "c24-q03", "c24-q04", "c24-q05", "c24-q06", "c24-q07", "c24-q08", "c24-q09", "c24-q10", "c24-q11", "c24-q12", "c24-q13", "c24-q14", "c24-q15"],
    "Cast": {
     "유표": {"At": [4, 1], "Face": "SW", "Hold": true, "Pose": "sit"},
@@ -106,6 +108,7 @@
   },
   "c24-street": {
    "Map": "S_xinye",
+   "Music": "emerald-peaks",
    "Nodes": ["c24-street", "c24-r01", "c24-r02", "c24-r03", "c24-r04"],
    "Ambient": [{"CamAt": [9, 2]}],
    "Cast": {
@@ -130,9 +133,10 @@
   },
   "c24-cottage3": {
    "Map": "S_vil_peace",
+   "Music": "suno-journey",
    "Grass": {"sat": 1.1, "val": 1},
    "Nodes": ["c24-cottage3", "c24-c01", "c24-c02", "c24-c03", "c24-c04", "c24-c05", "c24-c06", "c24-c07"],
-   "Ambient": [{"Effect": "petals"}],
+   "Ambient": [{"Effect": "sunrays", "At": [4, 2]}, {"Effect": "bambooleaves"}],
    "Cast": {
     "유비": {"At": [4, 2], "Face": "NW"},
     "동자": {"At": [3.25, 1.75], "Face": "SE", "Stay": true},
@@ -175,6 +179,7 @@
   },
   "c24-longzhong": {
    "Map": "S_house",
+   "Music": "emerald-peaks",
    "Nodes": ["c24-longzhong", "c24-y01", "c24-y02", "c24-y03", "c24-y04", "c24-y05", "c24-y06", "c24-y07", "c24-y08", "c24-y09", "c24-y10", "c24-y11", "c24-y12", "c24-y13", "c24-n01", "c24-n02", "c24-n03", "c24-n04", "c24-n05", "c24-n06", "c24-n07", "c24-n08", "c24-n09", "c24-v01", "c24-v02", "c24-v03", "c24-v04", "c24-v05", "c24-v06", "c24-v07", "c24-path", "c24-fast", "c24-slow"],
    "Cast": {
     "유비": {"At": [1, 2], "Face": "SE"},
@@ -230,6 +235,7 @@
   },
   "c24-office2": {
    "Map": "S_xiaopei_office",
+   "Music": "empty-mountain",
    "Nodes": ["c24-office2", "c24-e01", "c24-e02", "c24-e03", "c24-e04", "c24-e05", "c24-e06", "c24-e07", "c24-e08", "c24-e09", "c24-e10", "c24-e11", "c24-e12", "c24-e13", "c24-e14", "c24-e15", "c24-e16", "c24-e17", "c24-e18", "c24-e19", "c24-e20", "c24-e21", "c24-e22", "c24-e23", "c24-e24", "c24-e25", "c24-e26", "c24-e27", "c24-e28", "c24-e29", "c24-e30", "c24-e31"],
    "Cast": {
     "유비": {"At": [2, 1], "Face": "SW"},
@@ -304,6 +310,7 @@
   "c24-gate": {
    "Map": "S_castle_out_open",
    "Time": "dusk",
+   "Music": "suno-journey",
    "Nodes": ["c24-gate", "c24-g01", "c24-g02", "c24-g03", "c24-g04", "c24-g05", "c24-h01", "c24-h02", "c24-h03", "c24-h04"],
    "Ambient": [{"Prop": ["table_wine", 3, 4]}],
    "Cast": {

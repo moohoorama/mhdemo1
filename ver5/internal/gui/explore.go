@@ -314,8 +314,10 @@ func settledCast(def *scenes.Scene, at int) map[string]scenes.Actor {
 					if st.Exit {
 						a.Off = true
 					}
-					if st.Face != "" {
+					if scenes.Diagonal(st.Face) {
 						a.Face = st.Face
+					} else if t, ok := cast[st.Face]; ok && len(t.At) == 2 && len(a.At) == 2 && (t.At[0] != a.At[0] || t.At[1] != a.At[1]) {
+						a.Face = facing(t.At[0]-a.At[0], t.At[1]-a.At[1]) // turned toward that cast member
 					}
 					cast[st.Actor] = a
 				}

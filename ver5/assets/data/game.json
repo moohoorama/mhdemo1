@@ -352,6 +352,12 @@
    "Glyph": "n",
    "Surface": 2,
    "Ambush": true
+  },
+  "N": {
+   "Name": "황무지 산",
+   "Glyph": "N",
+   "Surface": 4,
+   "Ambush": true
   }
  },
  "Structures": {

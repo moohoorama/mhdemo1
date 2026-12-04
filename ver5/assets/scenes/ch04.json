@@ -2,6 +2,7 @@
  "Scenes": {
   "c04-start": {
    "Map": "S_danyang_village",
+   "Music": "mountains-rivers",
    "Nodes": ["c04-start", "c04-a1", "c04-a2", "c04-a3", "c04-a4", "c04-a5", "c04-a6", "c04-a8", "c04-a9", "c04-a10", "c04-a11", "c04-a12", "c04-a13", "c04-a14", "c04-a15"],
    "Ambient": [{"Actor": "마을사람#1", "Chatter": "살았다…|고 장사 덕이야|다친 데 없소?"}, {"Actor": "마을사람#4", "Chatter": "아이고…|곡식이 다…"}, {"Actor": "마을사람#7", "Chatter": "웅성웅성|누가 오는구먼"}],
    "Cast": {
@@ -53,6 +54,7 @@
   },
   "c04-peng": {
    "Map": "S_castle_out",
+   "Music": "emerald-peaks",
    "Nodes": ["c04-peng", "c04-b1", "c04-c1", "c04-c2", "c04-c3", "c04-c4", "c04-c5", "c04-c6", "c04-b2", "c04-b3", "c04-b4", "c04-b5"],
    "Cast": {
     "도겸": {"At": [2, 3], "Face": "SE"},

@@ -36,8 +36,10 @@ type suigongShow struct {
 	g       *Game
 	surge   *Surge
 	hill    float64
-	soldier map[[2]int]*unitVis // the army's soldiers by their start cells
-	start   map[string]float64  // and the u each marches from
+	soldier map[[2]int]*unitVis // the army's soldiers by their cells at the cut
+	start   map[string]float64  // and the u each sets out from
+	marches map[string]suigongMarch
+	jumped  bool // the army has walked on out of sight in the dark
 	swept   map[string]*suigongWash
 	cried   map[string]bool
 	cues    []suigongCue
@@ -75,7 +77,7 @@ func (s *suigongShow) place() string {
 const suigongClearSecs = .7
 
 // A story scene darkens for sceneDarken seconds before the flood's first shot and lights up in sceneLighten.
-const sceneDarken, sceneLighten = .35, .5
+const sceneDarken, sceneLighten = .6, .6
 
 // suigongStands are the cells on the right cliff over the dam where the first two of the units a show names stand,
 // looking down the river.
@@ -84,13 +86,17 @@ var suigongStands = []content.Point{
 	{X: suigongRiver + suigongWidth + 2, Y: suigongDam - 1},
 }
 
-// newSuigongShow readies the show on the g.field: the soldiers of the ford are the field's units of the army
-// (cells from suigongArmy) that stand on the ford's rows, stands name the units on the cliff (in the cells of
-// suigongStands), order is what one of them shouts, lines are the other bubbles. The units the field shows are put
-// where the show wants them now.
-func (g *Game) newSuigongShow(surge *Surge, stands []string, order suigongLine, lines []suigongLine, sc *scene) (*suigongShow, error) {
+// suigongMarch is where a soldier of the army (or its leader) walks, along its row: from open, off the screen, as
+// the first shot fades in, and from cut, mid-ford, when the view cuts back to the ford.
+type suigongMarch struct{ open, cut float64 }
+
+// newSuigongShow readies the show on the g.field: the soldiers of the ford are the units marches names, by their
+// ids (the army of suigongArmy and its leader), each standing on its open cell, stands name the units on the cliff
+// (in the cells of suigongStands), order is what one of them shouts, lines are the other bubbles. The units the
+// field shows are put where the show wants them now.
+func (g *Game) newSuigongShow(surge *Surge, stands []string, order suigongLine, lines []suigongLine, marches map[string]suigongMarch, sc *scene) (*suigongShow, error) {
 	s := &suigongShow{g: g, surge: surge, hill: float64(g.field.A.CliffRise), swept: map[string]*suigongWash{}, cried: map[string]bool{},
-		soldier: map[[2]int]*unitVis{}, start: map[string]float64{}, stands: map[string]bool{}, scene: sc}
+		soldier: map[[2]int]*unitVis{}, start: map[string]float64{}, marches: marches, stands: map[string]bool{}, scene: sc}
 	s.saved.zoom, s.saved.camX, s.saved.camY, s.saved.speech, s.saved.unitsHeld = g.zoom, g.camX, g.camY, g.player.SpeechScale, g.unitsHeld
 	g.unitsHeld = true // the soldiers walk on their own, the rules state keeps them on their start cells
 	if sc != nil {
@@ -124,9 +130,9 @@ func (s *suigongShow) units() map[string]*unitVis {
 func (s *suigongShow) arrange(order suigongLine, lines []suigongLine) error {
 	g := s.g
 	for _, u := range s.units() {
-		if !u.ally && u.v >= suigongFord {
-			s.soldier[[2]int{int(u.u), int(u.v)}] = u
-			s.start[u.id] = u.u
+		if m, ok := s.marches[u.id]; ok {
+			s.soldier[[2]int{int(m.cut), int(u.v)}] = u
+			s.start[u.id] = m.open
 		}
 	}
 	if len(s.soldier) < 8 {
@@ -161,7 +167,7 @@ func (s *suigongShow) arrange(order suigongLine, lines []suigongLine) error {
 	cue(s.tCut-1.0/60, func() { g.player.Fading = nil }) // a bubble must not fade across the cut
 	for _, c := range suigongCries {
 		cue(strike+c.at, func() {
-			if u := s.soldier[[2]int{c.u + marchLead, c.v}]; u != nil {
+			if u := s.soldier[[2]int{c.u, c.v}]; u != nil {
 				s.cried[u.id] = true
 				if s.scene != nil {
 					s.scene.emotes[u.id] = &emote{text: c.text, life: 1.6}
@@ -246,10 +252,12 @@ func (s *suigongShow) at(t float64) {
 	if s.scene != nil && t < sceneDarken {
 		return // the scene's own shot, darkening
 	}
-	g.setZoomImmediate(2)
+	g.setZoomImmediate(suigongZoom)
 	switch {
-	case t < tBlack || t >= s.tCut:
+	case t >= s.tCut:
 		g.camX, g.camY = g.field.Center(suigongFordCamU, suigongFordCamV)
+	case t < tBlack:
+		g.camX, g.camY = g.field.Center(suigongOpenCamU, suigongOpenCamV)
 	case t < tScroll:
 		g.camX, g.camY = s.guanyuCam()
 	default:
@@ -271,6 +279,14 @@ func (s *suigongShow) at(t float64) {
 		g.camY += amp * .7 * math.Cos(f*1.9+1)
 	}
 	marching := t < tBlack || t >= s.tCut
+	if !s.jumped && !marching { // in the dark the host walks on out of sight: at the cut it stands mid-ford
+		s.jumped = true
+		for _, u := range s.units() {
+			if m, ok := s.marches[u.id]; ok {
+				u.u, u.walk = m.cut-marchPhase(int(m.open), int(u.v)), nil
+			}
+		}
+	}
 	for id, u := range s.units() {
 		u.actor = true
 		if s.stands[id] {
@@ -279,6 +295,7 @@ func (s *suigongShow) at(t float64) {
 		if u.ally || u.v < suigongFord-1 {
 			continue
 		}
+		_, marches := s.marches[u.id]
 		switch {
 		case u.flood > 4 && s.swept[u.id] == nil: // the water reaches it
 			s.swept[u.id] = &suigongWash{at: t, u: u.u, v: u.v}
@@ -296,8 +313,8 @@ func (s *suigongShow) at(t float64) {
 			if u.anim != "idle" {
 				u.play("idle")
 			}
-		default:
-			g.marchCell(u, s.start[u.id], marchPhase(int(u.v)))
+		case marches:
+			g.marchCell(u, s.start[u.id])
 		}
 	}
 }
@@ -414,24 +431,28 @@ func (g *Game) beginSuigong(name string, group []core.CutStep) {
 	if horse == nil {
 		horse = foot
 	}
+	army := suigongArmy()
+	open, lead := g.suigongOpening(army)
+	marches := map[string]suigongMarch{leader: {float64(lead), suigongLeaderU}}
 	for id, v := range g.vis {
 		if slices.Contains(stands, id) {
 			continue
 		}
 		v.u, v.v, v.walk = suigongW-1, 0, nil // out of the shots, which look at the river and the ford
 		if id == leader {
-			v.u, v.v, v.dir = suigongRiver+2+marchLead, suigongFord+1, "NW"
+			v.u, v.v, v.dir = float64(lead), suigongLeaderV, "NW"
 		}
 	}
 	var extras []string
-	for i, r := range suigongArmy() {
+	for i, r := range army {
 		c := *foot
 		if r.rides {
 			c = *horse
 		}
-		c.ID, c.X, c.Y, c.Facing = fmt.Sprintf("surge#%d", i), r.u, r.v, "NW"
+		c.ID, c.X, c.Y, c.Facing = fmt.Sprintf("surge#%d", i), open[i], r.v, "NW"
 		g.syncUnit(c, o)
 		extras = append(extras, c.ID)
+		marches[c.ID] = suigongMarch{float64(open[i]), float64(r.u)}
 	}
 	var order suigongLine
 	var rest []suigongLine
@@ -445,7 +466,7 @@ func (g *Game) beginSuigong(name string, group []core.CutStep) {
 			rest = append(rest, l)
 		}
 	}
-	show, err := g.newSuigongShow(surge, stands, order, rest, nil)
+	show, err := g.newSuigongShow(surge, stands, order, rest, marches, nil)
 	if err != nil {
 		for _, id := range extras {
 			delete(g.vis, id)

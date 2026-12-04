@@ -27,6 +27,7 @@
   },
   "c25-road": {
    "Map": "S_xiaopei_office",
+   "Music": "suno-story",
    "Nodes": ["c25-road", "c25-yr-00", "c25-yr-00b", "c25-yr-00c", "c25-yr-01", "c25-yr-02", "c25-b01", "c25-b02", "c25-b03", "c25-b04", "c25-b05", "c25-b06", "c25-b07", "c25-b08"],
    "Cast": {
     "유비": {"At": [2, 4], "Face": "NE", "Stay": true},
@@ -70,6 +71,7 @@
   },
   "c25-office": {
    "Map": "S_xiaopei_office",
+   "Music": "suno-story",
    "Nodes": ["c25-office", "c25-z01", "c25-z02", "c25-c01", "c25-c02", "c25-c03", "c25-c04f", "c25-c05f", "c25-c04n", "c25-c05n", "c25-c06", "c25-c07", "c25-c08", "c25-c09", "c25-c10", "c25-c11", "c25-c12", "c25-c13"],
    "Cast": {
     "유비": {"At": [2, 1], "Face": "SW"},
@@ -99,6 +101,7 @@
   "c25-dike": {
    "Map": "S_baihe_dike",
    "Time": "night",
+   "Music": "mountains-rivers",
    "Nodes": ["c25-dike", "c25-d01", "c25-d02"],
    "Ambient": [{"CamAt": [18, 8]}],
    "Cast": {
@@ -128,6 +131,7 @@
   "c25-flash1": {
    "Map": "S_xiapi_siege",
    "Time": "memory",
+   "Music": "emerald-peaks",
    "Nodes": ["c25-flash1", "c25-d03", "c25-d04", "c25-d05", "c25-d06", "c25-d07", "c25-d08", "c25-d09"],
    "Cast": {
     "관우": {"At": [18, 16], "Face": "SE"},
@@ -483,6 +487,7 @@
   "c25-dike2": {
    "Map": "S_baihe_dike",
    "Time": "night",
+   "Music": "mountains-rivers",
    "Nodes": ["c25-dike2", "c25-d14", "c25-d15", "c25-d16", "c25-d17", "c25-d18", "c25-d19", "c25-d20"],
    "Ambient": [{"CamAt": [18, 8]}],
    "Cast": {
@@ -512,6 +517,7 @@
   "c25-night": {
    "Map": "S_xinye_town",
    "Time": "night",
+   "Music": "suno-journey",
    "Nodes": ["c25-night", "c25-e01", "c25-e02", "c25-e03", "c25-e04"],
    "Ambient": [{"CamAt": [7, 6]}],
    "Cast": {
@@ -547,6 +553,7 @@
   },
   "c25-flood": {
    "Map": "S_baihe_dike",
+   "Music": "mountains-rivers",
    "Nodes": ["c25-flood", "c25-e05"],
    "NoSkip": ["c25-e05"],
    "Ambient": [{"CamAt": [15, 33.5]}],
@@ -572,33 +579,113 @@
       [{"Wait": 2.6}]
      ],
      [
-      [{"Actor": "조홍", "Surge": "suigong", "Army": ["조인군#1", "조인군#9"], "DamPlace": "백하 · 상류"}, {"Actor": "관우", "After": 4.1, "Play": "attack"}, {"Actor": "관우", "After": 4.2, "Say": "지금이다!"}]
+      [{"Actor": "조홍", "Surge": "suigong", "Army": ["조인군#1", "조인군#9"], "DamPlace": "백하 · 상류"}, {"Actor": "관우", "After": 6.6, "Play": "attack"}, {"Actor": "관우", "After": 6.7, "Say": "지금이다!"}]
      ]
     ]
    }
   },
   "c25-hill": {
-   "Map": "S_road",
+   "Map": "S_fan_road",
    "Time": "dawn",
-   "Nodes": ["c25-hill", "c25-f01", "c25-f02", "c25-f03", "c25-f04", "c25-f05", "c25-f06", "c25-f07"],
+   "Music": "suno-journey",
+   "Nodes": ["c25-hill", "c25-f01", "c25-f02", "c25-f03", "c25-f04", "c25-f05", "c25-f06", "c25-f07", "c25-f08", "c25-f09", "c25-f10", "c25-f11", "c25-f12", "c25-f13", "c25-f14", "c25-f15", "c25-f16"],
+   "Ambient": [{"CamAt": [7, 13]}],
    "Cast": {
-    "유비": {"At": [4, 2], "Face": "NW"},
-    "장비": {"At": [6, 3], "Face": "NW"},
-    "제갈량": {"At": [3, 3], "Face": "NE"},
-    "간옹": {"At": [5, 1], "Face": "NW"},
-    "관우": {"At": [8, 2], "Face": "NW", "Off": true},
-    "미축": {"At": [8, 3], "Face": "NW", "Off": true}
+    "유비": {"At": [7, 14], "Face": "SW", "Sprite": "liubei_mounted"},
+    "장비": {"At": [9, 13], "Face": "SW", "Sprite": "zhangfei_heavy_cavalry"},
+    "제갈량": {"At": [5, 13], "Face": "SW", "Sprite": "zhugeliang_strategist"},
+    "간옹": {"At": [7, 12], "Face": "SW", "Sprite": "repeating_crossbow"},
+    "유비군#1": {"At": [5, 10], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#2": {"At": [7, 10], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#3": {"At": [9, 10], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#4": {"At": [5, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#5": {"At": [7, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#6": {"At": [9, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#7": {"At": [5, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#8": {"At": [7, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#9": {"At": [9, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#10": {"At": [5, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#11": {"At": [7, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#12": {"At": [9, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#13": {"At": [4, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
+    "유비군#14": {"At": [10, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
+    "관우": {"At": [6, -4], "Face": "SW", "Sprite": "guanyu_heavy_cavalry", "Mount": "red_hare", "Off": true},
+    "미축": {"At": [7, -4], "Face": "SW", "Sprite": "mystic", "Off": true},
+    "백성#1": {"At": [5, 58], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
+    "백성#2": {"At": [6, 58], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
+    "백성#3": {"At": [7, 58], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder", "Off": true},
+    "백성#4": {"At": [5, 60], "Face": "NE", "Faction": "merchant", "Sprite": "child_boy_noncombat", "Off": true},
+    "백성#5": {"At": [6, 60], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
+    "백성#6": {"At": [7, 60], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
+    "백성#7": {"At": [5, 62], "Face": "NE", "Faction": "merchant", "Sprite": "child_girl_noncombat", "Off": true},
+    "백성#8": {"At": [6, 62], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_oldwoman", "Off": true},
+    "백성#9": {"At": [7, 62], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
+    "백성#10": {"At": [5, 64], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
+    "백성#11": {"At": [6, 64], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder", "Off": true},
+    "백성#12": {"At": [7, 64], "Face": "NE", "Faction": "merchant", "Sprite": "child_boy_noncombat", "Off": true},
+    "백성#13": {"At": [5, 66], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
+    "백성#14": {"At": [6, 66], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
+    "노인": {"At": [6, 56], "Face": "NE", "Off": true}
    },
    "Beats": {
-    "c25-f03": [
+    "c25-hill": [
      [
-      [{"Actor": "유비", "Emote": "…"}]
+      [{"Follow": "유비"}, {"Actor": "유비", "Move": [5, 38], "Speed": 0.8, "After": 0.06, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "장비", "Move": [7, 37], "Speed": 0.8, "After": 0.19, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "제갈량", "Move": [3, 37], "Speed": 0.8, "After": 0.18, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "간옹", "Move": [5, 36], "Speed": 0.8, "After": 0.13, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#1", "Move": [3, 34], "Speed": 0.8, "After": 0.33, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#2", "Move": [5, 34], "Speed": 0.8, "After": 0.3, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#3", "Move": [7, 34], "Speed": 0.8, "After": 0.21, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#13", "Move": [2, 33], "Speed": 0.8, "After": 0.39, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#14", "Move": [8, 33], "Speed": 0.8, "After": 0.29, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#4", "Move": [3, 32], "Speed": 0.8, "After": 0.35, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#5", "Move": [5, 32], "Speed": 0.8, "After": 0.36, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#6", "Move": [7, 32], "Speed": 0.8, "After": 0.39, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#7", "Move": [3, 30], "Speed": 0.8, "After": 0.42, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#8", "Move": [5, 30], "Speed": 0.8, "After": 0.5, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#9", "Move": [7, 30], "Speed": 0.8, "After": 0.52, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#10", "Move": [3, 28], "Speed": 0.8, "After": 0.58, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#11", "Move": [5, 28], "Speed": 0.8, "After": 0.62, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#12", "Move": [7, 28], "Speed": 0.8, "After": 0.59, "Ease": "line", "Free": true, "End": "SW"}]
      ]
     ],
     "c25-f04": [
      [
-      [{"Actor": "관우", "Move": [6, 2], "Enter": [9, 2]}, {"Actor": "미축", "Move": [7, 3], "Enter": [9, 3], "After": 0.4}],
-      [{"Actor": "유비", "Face": "SE"}]
+      [{"Actor": "관우", "Move": [7, 39], "Via": [[6, 39]], "Enter": [6, -4], "Speed": 2.4, "End": "유비"}, {"Actor": "미축", "Move": [9, 36], "Via": [[7, 27], [9, 27]], "Enter": [7, -4], "Speed": 1.8, "After": 0.5, "End": "유비"}, {"Actor": "유비", "After": 2.6, "Face": "관우"}]
+     ]
+    ],
+    "c25-f06": [
+     [
+      [{"Actor": "노인", "Move": [5, 40], "Via": [[6, 40]], "Enter": [6, 56], "Speed": 1.05, "End": "NE"}, {"Actor": "백성#1", "Move": [3, 41], "Via": [[5, 41]], "Enter": [5, 58], "Speed": 1.11, "After": 0.28, "End": "NE"}, {"Actor": "백성#2", "Move": [5, 42], "Via": [[6, 42]], "Enter": [6, 58], "Speed": 1.02, "After": 0.52, "End": "NE"}, {"Actor": "백성#3", "Move": [7, 41], "Enter": [7, 58], "Speed": 0.97, "After": 0.8, "End": "NE"}, {"Actor": "백성#4", "Move": [2, 43], "Via": [[5, 43]], "Enter": [5, 60], "Speed": 1.08, "After": 0.86, "End": "NE"}, {"Actor": "백성#5", "Move": [4, 44], "Via": [[6, 44]], "Enter": [6, 60], "Speed": 1.07, "After": 1.11, "End": "NE"}, {"Actor": "백성#6", "Move": [6, 44], "Via": [[7, 44]], "Enter": [7, 60], "Speed": 0.99, "After": 1.27, "End": "NE"}, {"Actor": "백성#7", "Move": [8, 43], "Via": [[5, 43]], "Enter": [5, 62], "Speed": 1.04, "After": 1.46, "End": "NE"}, {"Actor": "백성#8", "Move": [10, 44], "Via": [[10, 62]], "Enter": [6, 62], "Speed": 1.06, "After": 1.73, "End": "NE"}, {"Actor": "백성#9", "Move": [3, 46], "Via": [[7, 46]], "Enter": [7, 62], "Speed": 0.98, "After": 1.98, "End": "NE"}, {"Actor": "백성#10", "Move": [5, 46], "Enter": [5, 64], "Speed": 0.96, "After": 2.08, "End": "NE"}, {"Actor": "백성#11", "Move": [7, 46], "Via": [[6, 46]], "Enter": [6, 64], "Speed": 1.11, "After": 2.28, "End": "NE"}, {"Actor": "백성#12", "Move": [9, 46], "Via": [[9, 64]], "Enter": [7, 64], "Speed": 1.03, "After": 2.53, "End": "NE"}, {"Actor": "백성#13", "Move": [4, 48], "Via": [[5, 48]], "Enter": [5, 66], "Speed": 1.04, "After": 2.72, "End": "NE"}, {"Actor": "백성#14", "Move": [6, 48], "Enter": [6, 66], "Speed": 1.05, "After": 2.92, "End": "NE"}, {"Actor": "백성#2", "After": 1.4, "Say": "애구구, 어서 가자!"}, {"Actor": "백성#6", "After": 2.4, "Say": "얘야, 빨리 따라오너라!"}, {"Actor": "백성#10", "After": 3.4, "Say": "아이고, 다리야……"}, {"Follow": "-"}, {"After": 0.8, "CamAt": [5, 41]}, {"Actor": "유비", "After": 2.6, "Emote": "?"}, {"Actor": "장비", "After": 2.9, "Look": "SW"}],
+      [{"Actor": "노인", "Pose": "exhausted"}, {"Actor": "백성#1", "After": 0.4, "Emote": "!"}, {"Actor": "백성#3", "After": 0.6, "Emote": "!"}]
+     ],
+     [
+      [{"Actor": "백성#9", "After": 0.2, "Say": "서주에서는 조조가 고을마다 사람을 죽여서 사수가 시체로 막혀 흐르지 않았답니다!"}, {"Actor": "백성#8", "After": 1.7, "Say": "여기 남으면 우리도 그 꼴 나요!"}, {"Actor": "백성#11", "After": 3, "Say": "번성에 남은 사람들도 다 짐을 싸고 있어요!"}, {"Actor": "백성#5", "After": 4.2, "Say": "황숙, 제발요!"}]
+     ]
+    ],
+    "c25-f07": [
+     [
+      [{"Actor": "유비", "Face": "노인"}]
+     ]
+    ],
+    "c25-f08": [
+     [
+     ],
+     [
+      [{"Actor": "백성#7", "Emote": "…"}, {"Actor": "백성#12", "After": 0.3, "Emote": "…"}]
+     ]
+    ],
+    "c25-f09": [
+     [
+      [{"Actor": "장비", "Look": "노인"}, {"Actor": "백성#3", "Chatter": "…|!!!||???|…", "Lag": 0.3}, {"Actor": "백성#6", "Chatter": "…|!!!||???|…", "Lag": 0.8}, {"Actor": "백성#9", "Chatter": "…|!!!||???|…", "Lag": 1.3}, {"Actor": "백성#12", "Chatter": "…|!!!||???|…", "Lag": 1.8}]
+     ]
+    ],
+    "c25-f13": [
+     [
+      [{"Actor": "백성#3", "Chatter": "-"}, {"Actor": "백성#6", "Chatter": "-"}, {"Actor": "백성#9", "Chatter": "-"}, {"Actor": "백성#12", "Chatter": "-"}, {"Actor": "유비", "After": 0.2, "Emote": "…"}]
+     ]
+    ],
+    "c25-f14": [
+     [
+     ],
+     [
+      [{"Actor": "노인", "After": 0.2, "Pose": "idle"}, {"Actor": "백성#1", "After": 0.1, "Emote": "!"}, {"Actor": "백성#8", "After": 0.25, "Emote": "!"}, {"Actor": "백성#5", "After": 0.4, "Emote": "!"}, {"Actor": "백성#3", "After": 0.55, "Emote": "!"}, {"Actor": "백성#14", "After": 0.7, "Emote": "!"}, {"Actor": "백성#7", "After": 0.85, "Emote": "!"}, {"Actor": "백성#14", "After": 0.78, "Hop": 2}, {"Actor": "백성#7", "After": 0.31, "Hop": 2}, {"Actor": "백성#11", "After": 0.77, "Hop": 2}]
+     ]
+    ],
+    "c25-f15": [
+     [
+      [{"Actor": "제갈량", "Face": "유비"}]
+     ]
+    ],
+    "c25-f16": [
+     [
+     ],
+     [
+      [{"Actor": "제갈량", "Move": [21, 40], "Via": [[6, 37], [6, 40]], "Exit": true, "Speed": 1.6, "After": 0.2, "Free": true}, {"Actor": "관우", "Move": [20, 39], "Via": [[7, 40], [20, 40]], "Exit": true, "Speed": 1.6, "Free": true}, {"Actor": "유비", "After": 0.4, "Look": "SE"}, {"Actor": "백성#13", "Move": [4, 64], "Speed": 0.8, "After": 1.86, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#14", "Move": [6, 64], "Speed": 0.8, "After": 1.95, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#9", "Move": [3, 62], "Speed": 0.8, "After": 2.17, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#10", "Move": [5, 62], "Speed": 0.8, "After": 2.1, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#11", "Move": [7, 62], "Speed": 0.8, "After": 1.67, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#12", "Move": [9, 62], "Speed": 0.8, "After": 1.74, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#5", "Move": [4, 60], "Speed": 0.8, "After": 1.71, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#6", "Move": [6, 60], "Speed": 0.8, "After": 1.98, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#8", "Move": [10, 60], "Speed": 0.8, "After": 1.68, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#4", "Move": [2, 59], "Speed": 0.8, "After": 2.15, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#7", "Move": [8, 59], "Speed": 0.8, "After": 2.13, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#2", "Move": [5, 58], "Speed": 0.8, "After": 2.06, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#1", "Move": [3, 57], "Speed": 0.8, "After": 1.73, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#3", "Move": [7, 57], "Speed": 0.8, "After": 1.98, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "노인", "Move": [5, 56], "Speed": 0.8, "After": 2.14, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비", "Move": [5, 54], "Speed": 0.8, "After": 2.07, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "장비", "Move": [7, 53], "Speed": 0.8, "After": 1.91, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "간옹", "Move": [5, 52], "Speed": 0.8, "After": 1.82, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "미축", "Move": [9, 52], "Speed": 0.8, "After": 1.82, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#1", "Move": [3, 50], "Speed": 0.8, "After": 1.9, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#2", "Move": [5, 50], "Speed": 0.8, "After": 1.88, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#3", "Move": [7, 50], "Speed": 0.8, "After": 1.85, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#13", "Move": [2, 49], "Speed": 0.8, "After": 1.83, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#14", "Move": [8, 49], "Speed": 0.8, "After": 1.9, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#4", "Move": [3, 48], "Speed": 0.8, "After": 2.16, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#5", "Move": [5, 48], "Speed": 0.8, "After": 2.12, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#6", "Move": [7, 48], "Speed": 0.8, "After": 1.76, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#7", "Move": [3, 46], "Speed": 0.8, "After": 1.79, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#8", "Move": [5, 46], "Speed": 0.8, "After": 1.62, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#9", "Move": [7, 46], "Speed": 0.8, "After": 2.18, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#10", "Move": [3, 44], "Speed": 0.8, "After": 2.09, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#11", "Move": [5, 44], "Speed": 0.8, "After": 2.15, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#12", "Move": [7, 44], "Speed": 0.8, "After": 1.94, "Ease": "line", "Free": true, "End": "SW"}, {"Wait": 3.2}]
      ]
     ]
    }

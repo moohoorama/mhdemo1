@@ -13,7 +13,8 @@
         "Unit": "zhangshiping",
         "Motion": "",
         "Facing": "",
-        "Text": "사, 살려 주시오! 황건 놈들이 쫓아온다!"
+        "Text": "사, 살려 주시오! 황건 놈들이 쫓아온다!",
+        "Listener": "all"
        }
       ],
       [
@@ -22,7 +23,8 @@
         "Unit": "sushuang",
         "Motion": "",
         "Facing": "",
-        "Text": "탁현 성문까지만 가면 됩니다! 조금만 더!"
+        "Text": "탁현 성문까지만 가면 됩니다! 조금만 더!",
+        "Listener": "zhangshiping"
        }
       ],
       [
@@ -31,7 +33,8 @@
         "Unit": "dengmao",
         "Motion": "",
         "Facing": "",
-        "Text": "거기 서라! 봇짐은 두고 가!"
+        "Text": "거기 서라! 봇짐은 두고 가!",
+        "Listener": "zhangshiping·sushuang"
        }
       ],
       [
@@ -75,7 +78,8 @@
         "Unit": "liubei",
         "Motion": "",
         "Facing": "",
-        "Text": "상인들을 쫓는 황건일세! 운장, 익덕, 저들을 구하세!"
+        "Text": "상인들을 쫓는 황건일세! 운장, 익덕, 저들을 구하세!",
+        "Listener": "guanyu·zhangfei"
        }
       ],
       [
@@ -84,7 +88,8 @@
         "Unit": "zhangfei",
         "Motion": "",
         "Facing": "",
-        "Text": "연인 장익덕 납시오! 이놈들아, 상대는 여기여!"
+        "Text": "연인 장익덕 납시오! 이놈들아, 상대는 여기여!",
+        "Listener": "foe"
        }
       ],
       [
@@ -93,7 +98,8 @@
         "Unit": "zhangshiping",
         "Motion": "",
         "Facing": "",
-        "Text": "의병이다……! 고맙소, 은혜는 꼭 갚으리다!"
+        "Text": "의병이다……! 고맙소, 은혜는 꼭 갚으리다!",
+        "Listener": "liubei"
        }
       ]
      ]
@@ -112,7 +118,8 @@
      "Lines": [
       {
        "Actor": "zoujing",
-       "Text": "상인들은 성 안에 들였소! 의병들, 고맙소!"
+       "Text": "상인들은 성 안에 들였소! 의병들, 고맙소!",
+       "Listener": "liubei"
       }
      ]
     }
@@ -130,7 +137,8 @@
      "Lines": [
       {
        "Actor": "chengyuanzhi",
-       "Text": "등무가 당했다고? 이놈들, 내가 직접 상대해 주마!"
+       "Text": "등무가 당했다고? 이놈들, 내가 직접 상대해 주마!",
+       "Listener": "liubei"
       }
      ]
     },

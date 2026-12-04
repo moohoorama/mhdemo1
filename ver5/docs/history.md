@@ -1,3 +1,113 @@
+## 2026-12-04 십상시의 난 3차 마무리 수정 (컷2 실제 황궁 건물·컷3 단일 퇴장 경로·컷4 백문루 성문 구조)
+
+- 사용자: 컷2 환관 도주처를 칸막이 대신 실제 황궁 건물로 교체, 컷3 Y자 복도 퇴장 시 일부 인물이 되돌아오는 현상 수정, 컷4 낙양 성벽 좌하단 성문을 `S_baimen` 백문루 본래 성문·문루 구조로 자연스럽게 교체 요청.
+- `tools/scene_maps/title_eunuchs.py`, `assets/graphics/maps/S_title_eunuchs_{palace,escape}.json`: 컷2 상단 `wall_lacquer_ne` 칸막이 제거 → 실제 황궁 담벼락(`pwall_u`·`pwall_u_gate_*`) + 대형 황궁 문루(`palace_gate`) + 내전 지붕(`hall_u`) 배치. 컷4 억지 `swall`+`sgate_open` 제거 → `S_baimen`과 동일한 성루 문루(`baimen_tower`) + 4단 성벽 좌하단 밀착 성문 4조각(`baimen_gate_0..3`)으로 교체.
+- `tools/title_reel/eunuchs_sim.py`, `assets/scenes/title/reel.json`: 컷2 환관#1 `palace_gate` 입구(`[6, 4]`) 진입, 컷3 퇴장 10인의 분할 `Move`를 단일 `Via`→`Move`→`Exit` 경로로 통일해 되돌아오는 현상 완전 제거. 전체 25샷 `build.py` 검증 0문제.
+- 결과물(`2560×1700` 60fps `eunuchs_4cut_2x.mp4`, 검증 키프레임 4장): `result/20261204/title-reel-eunuchs-fix3/`.
+
+## 2026-12-04 십상시의 난 4컷 연출·황궁 실내 벽 타일(`iwall`)·시체 도트(`lie`) 보완
+
+- 사용자: 컷1 실제 낙양 맵 동북쪽 황궁 진입, 컷2 바닥 불꽃 제거→등불·하진 피살 시 주변 환관 `!`·원소 비전투 지휘·유닛 통과/소멸 제거 및 피격 효과 통일, 하진·장양 엎드린 시체(`lie`) 도트 제작, 컷3 절벽 단차 방식의 황궁 실내 전용 벽 타일로 위쪽 복도 가림, 컷4 낙양 성벽 좌하단 성문 추가·동탁 말 옆 하마, 2배 해상도(`2560×1700`) 60fps 캡처 요청.
+- `tools/unit3d/scene_people.py`, `tools/doteditor/tools/civ3d.py`, `tools/doteditor/units/{hejin,eunuch}_noncombat.yaml`, `assets/sprites/{hejin,eunuch}_noncombat.spr`: `hejin`과 `eunuch`에 `lie` 엎드린 시체 포즈 추가·재빌드.
+- `tools/scene_maps/palace_iwall.py`(신규), `assets_candidate/tiles/{iwall_*,floor_iwall}.png`, `assets/graphics/map/extra.png`, `assets/graphics/index.json`, `assets/graphics/scene.json`: 96px 높이 황궁 실내 벽 타일(`iwall_04/08/12_0..2`, 석재 기단·붉은 옻칠 하부·크림 회벽/목재 기둥 상부·금선 몰딩)과 상단 단면 타일(`floor_iwall`, `I`), 높이 단차 `"8"` 신규 제작·패킹·등록.
+- `tools/scene_maps/title_eunuchs.py`, `assets/graphics/maps/S_title_eunuchs_{palace,hall,escape}.json`: 컷2 등불 배치, 컷3 `height='8'`/`ground='I'` 실체 황궁 벽 Y자 복도(위쪽 복도 가림·장막 제거), 컷4 4단 낙양 성벽 좌하단 `swall` + `sgate_open` 성문 추가.
+- `tools/title_reel/eunuchs_sim.py`, `assets/scenes/title/reel.json`: 컷1 `S_title_luoyang` 동북쪽 `palace_gate` 진입, 컷2 `bigfire` 제거·하진 `Pose='lie'` 시체 유지·주변 환관 `!`·비전투 원소/원술 지휘·지속 교전(`React='hit'` 통일·우회 경로로 통과 0건), 컷4 동탁 말 옆(`[8, 7]`) 하마·선두 환관 `Pose='lie'` 시체 유지. 전체 25샷 `build.py` 검증 0문제.
+- 결과물(`2560×1700` 60fps `eunuchs_4cut_2x.mp4`, 10장 키프레임): `result/20261204/title-reel-eunuchs-polish/`.
+
+## 2026-12-04 십상시의 난 4컷 고정속도 강제스크롤 인게임 구현 (`eunuchs1~4`)
+
+- 사용자: 승인된 4컷 고정속도 강제스크롤(SW→NE) 구도를 실제 인게임 맵·타이틀 릴에 구현. 컷2 하진 이동 중 사방 기습·주변 환관 배치·마지막 환관 도주 시까지 교전 유지, 컷4 영천 황보숭 씬(`S_changshe_wall`) 수준의 4단 높이 낙양 성벽 반영.
+- `tools/scene_maps/title_eunuchs.py`, `assets/graphics/maps/S_title_eunuchs_{gate,palace,hall,escape}.json`, `assets/graphics/index.json`: 4컷 전용 맵 작성·등록 — `S_title_eunuchs_gate`(낙양 궁문), `S_title_eunuchs_palace`(야외 정원 길·양측 복병 공간·내전 입구), `S_title_eunuchs_hall`(뒤편 벽 양끝에 복도가 감싸는 Y자형 실내), `S_title_eunuchs_escape`(`S_changshe_wall`과 동일한 `height: '4'`·`ground: 'Q'` 5칸 두께 낙양 성벽 + 성루 등불·깃발·화로 + 성 밖 끝없는 밤 평원).
+- `tools/title_reel/eunuchs_sim.py`, `tools/title_reel/build.py`, `assets/scenes/title/reel.json`, `assets/scenes/title/unlock.json`: `eunuchs1~4` 4컷 고정속도 스크롤 구현 및 전체 25샷 `build.py` 검증(0문제) 통과 — 컷2 이동 중 기습·주변 환관 8인 추가·3파 교전 지속(도주 중에도 싸움 유지)·환관 1인 끊어 뒷걸음질 후 중앙 부근 급도주, 컷3 스크롤 중 대화·우하단 우회·NE 복도 퇴장, 컷4 4단 성벽 뒤에서 탈출·`dongzhuo_mounted`와 서량 기병 선봉 조우 시 스크롤 정지·하마 처단·0.5초 내 시차 `!` 암전.
+- `internal/gui/uidemo_titlereel.go`: `-ui titlereel -node <id>` 지정 시 잠금 해제 없이 후속 컷을 순서대로 연속 프리뷰할 수 있도록 `r.unlock = nil` 처리.
+- 결과물(60fps 인게임 캡처 `eunuchs_4cut.mp4`, 10장 키프레임): `result/20261204/title-reel-eunuchs-4cut/`.
+
+## 2026-12-04 십상시의 난 강제스크롤 구도 프리뷰, 하진 앉기(`sit`) 및 동탁 기마(`dongzhuo_mounted`) 도트 제작
+
+- 사용자: 십상시의 난 4컷 고정속도 강제스크롤(SW→NE) 구도를 Python 벡터 MP4로 먼저 확인하고, 3장 담양 직전 조조 회상용 하진 도트(`sit` 포함)와 컷4용 말탄 동탁 도트 제작 요청.
+- `tools/doteditor/tools/civ3d.py`, `tools/doteditor/units/hejin_noncombat.yaml`, `assets/sprites/hejin_noncombat.spr`: `STORY_POSES`에 `hejin=['sit']` 추가 후 재생성·빌드 — 3장 조조 회상(`ch03.json`)의 `Pose: "sit"` 및 `Play: "action"` 지원.
+- `assets/data/characters_story.json`: `hejin.Look.Scene`을 `official_black_noncombat` → `hejin_noncombat`으로 연결.
+- `tools/doteditor/tools/mounted_kits/heroes.py`, `tools/doteditor/units/dongzhuo_mounted.yaml`, `assets/sprites/dongzhuo_mounted.spr`: `make_dongzhuo_mounted`(`dongzhuo_mounted`) 추가 및 8방향·6동작(224프레임) 빌드 — 친위대 갑옷(왕관 문양 제거, `belly=True`) + 덥수룩한 수염 관모 + 직검, 흑마(`horseSkin`)·보라(`themeA`) 팔레트.
+- 결과물(벡터 강제스크롤 프리뷰 `eunuchs_plan.mp4`, 4컷 키프레임, 도트 시트): `result/20261204/eunuchs-forced-scroll-plan/`.
+
+## 2026-12-04 가상모드 3막(28v~29v) 주요 장수 6인 초상 제작·v2 구도 개편 및 유기 병상(`liuqi_sick`) 추가
+
+- 사용자: 가상모드 3막(28v~29v) 주요 장수 중 초상이 없는 6인(`pangtong`·`maliang`·`masu`·`jiangwan`·`xiahoushang`·`fazheng`)의 초상을 수묵 담채(`4-ink-wash.png`) 전신 원본 → 상체 크롭 → 256×256 절차로 제작 및 데이터 연결. 이어 2차 피드백으로 생김새를 유지한 채 구도 중복 해소·소품 수정 및 병든 유기(`liuqi_sick`) 초상 신규 추가.
+- `tools/illustrations/portraits/fullbody/{pangtong,maliang,masu,jiangwan,xiahoushang,fazheng,liuqi_sick}.png`: Codex 이미지 생성으로 1254×1254 전신 원본 제작. v1 6인은 `result/20261204/act3v-portraits/v1/`에 백업 후 얼굴 참조를 넘겨 v2로 개편 — `liuqi_sick`(기존 `liuqi.png` 얼굴 유지, 하얀 병상 소복·붕대 끝·은은한 고통과 피로), `pangtong`(술통/호리병 제거), `fazheng`(하이 앵글·아래에서 치켜뜨는 시선), `masu`(고개를 뒤로 젖힌 오만한 구도), `xiahoushang`(정면 반듯한 절도 있는 자세·양손 연노), `maliang`(서안 앞 앉은 학자 구도·256px에서도 뚜렷한 흰 눈썹 강조), `jiangwan`(오른쪽 3/4 재상 구도).
+- `tools/illustrations/portraits/{...}.png`·`ver5/assets/graphics/portraits/{...}.png`: 인물별 자세·소품에 맞춘 상체 정사각 크롭 및 256×256 게임용 초상 저장 (`liuqi.png` 및 `liuqi`의 `Look.Portrait`는 유지).
+- `tools/illustrations/portraits/fullbody-prompts-2026-12-04.md`: 7인 v2 프롬프트 및 크롭 규격 기록.
+- `ver5/assets/data/characters.json`(`pangtong`)·`ver5/assets/data/characters_story.json`(`maliang`, `masu`, `jiangwan`, `xiahoushang`, `fazheng`): 각 `Look.Portrait` 연결. 결과·비교 시트: `result/20261204/act3v-portraits/`.
+
+## 2026-12-04 가상모드 3막 구현 설계서 작성 (도입부 ~ 29v 상용 전투)
+
+- 사용자: `_design_28_end.md`와 앞선 2막 스크립트를 함께 검토해 장면 구성·대사·전투맵·목표·이벤트와 연속성 보강안까지 포함한 29v까지의 구현 설계 `.md` 작성 요청.
+- `docs/story/_impl_28v_29v.md`: 신규 작성 및 보완 — 엔진 조건(`cond.go`)·데이터(`characters_story.json`) 사전 검증 결과, 2막 말미(`story25v`·`explore27v_town`·`story27v`) 연속성 보강안, S#0(유기의 양양 수문 중상·먼저 퇴장 후 유비·제갈량 대화)·S#1(형남 4군 하례·명 받듦, 방통 '봉추' 언급 제거)·S#2(노숙 "군세가 강합니다" → 장비 의문 → 방통의 형주 군사 소모 간파 → 노숙 퇴장 후 내부 군의: 관우·장비·위연 번성 양동으로 남양 원군 유도 + 별동대 남양 보급고 급습)·S#3~S#7 장면·대사, `B28V`(36×28 레이아웃 전면 개편: 북쪽 완성 남벽·동남쪽 번성 큰길 원군 복귀·남서쪽 한수 나루 탈출, `황충 vs 조순` 일기토)·`B29V`(30×26) ASCII 맵·배치·목표·이벤트 설계.
+- `docs/story/README.md`: `_impl_28v_29v.md` 항목 추가. 결과: `result/20261204/act3v-impl-design-28v-29v/`.
+
+## 2026-12-04 유비 보병 전 티어 쌍검술 및 말탄 쌍검술 조형(`liubei_mounted_sword`)
+
+- 사용자: 유비 중보병·근위대가 한 칼로 바뀌는 문제를 고쳐 보병 전 티어를 쌍검술로 통일하고, 비전투 말탄 조형(`liubei_mounted`)을 근간으로 말 탄 채 쌍검술을 쓰는 조형도 제작.
+- `tools/doteditor/tools/grid3d.py`: `guards_twin_armour`(방패 없이 은빛 흉갑·금빛 어깨·긴 진영 망토)와 `HERO_KITS[('liubei', 'guards')]` 추가, `twin_sword_patch`·`TWIN_SWORD_ATTACK`(쌍검 교차 베기 + 쌍궤적)·`TWIN_SWORD_BLOCK`(쌍검 X자 교차 막기) 추가 — 유비 중보병·근위대 모두 8방향·6동작에서 쌍고검이 뚜렷하게 보이도록.
+- `tools/doteditor/units/liubei_heavy_infantry.yaml`, `liubei_guards.yaml`, `assets/sprites/liubei_heavy_infantry.spr`, `liubei_guards.spr`, `internal/sprite/testdata/units/liubei_heavy_infantry.png`, `liubei_guards.png`: 쌍검술 시트로 재생성·빌드·골든 갱신.
+- `tools/doteditor/tools/mounted_kits/heroes.py`: `make_liubei_mounted_sword`(`liubei_mounted_sword`) 등록 — `liubei_mounted`의 아이보리 도포(`themeB` 3단 램프)·금빛 어깨·가죽 띠·작은 금관·검은 상투·염소수염과 갈색 말을 유지하고, `iron` 태그 쌍고검 2자루와 기마 쌍검 교차 베기(쌍궤적)·X자 막기·대기·이동·피격·탈진(8방향)을 구현. 비전투 `liubei_mounted`는 장면용으로 그대로 유지.
+- `tools/doteditor/units/liubei_mounted_sword.yaml`, `assets/sprites/liubei_mounted_sword.spr`, `internal/sprite/testdata/units/liubei_mounted_sword.png`: 신규 생성·빌드·골든 추가. 결과: `result/20261204/liubei-twin-swords-and-mounted-combat/`.
+
+## 2026-12-03 25~26장 연의 흐름: 번성 백성, 양양 성문의 기습, 장판교 언덕, 무너진 마을
+
+- 사용자: 신야 전투 뒤 번성 백성이 길을 막고(서주 학살·원소군 생매장 이야기를 말풍선으로) 유비가 양양으로 가고, 양양에서 채모의 화살은 유비군에 꽂혀 보병이 막고 백성이 당황한 뒤 물러나다 "조조군이다!", 북서쪽에서 조조 기병이 덮쳐 장비·조운(말 탄 전투 차림)이 먼저 베고 막고, 성문이 열리며 채모 "호응한다"·형주병 반문·"닥쳐!!!!", 조조군 일부가 백성에게 달려들어 죽이고, 장비 "형! 도망쳐!". 장판교를 넘어 숨 돌리는 장면(서서 피랍, 부인·공자 실종, 백성 희생, 조운 투항설과 미방의 의심, 유비가 장비에게 다리를 맡김), 마을에서는 미 부인이 이미 숨졌고 조운이 아두만 안고 간다.
+- `docs/story/fullstory.md`: 위 대본(S#1~S#4) — 한 단락씩 승낙받은 그대로.
+- `assets/scenario/hero/story25.json`, `assets/scenes/ch25.json`, `assets/data/characters_story.json`: c25-hill을 `S_field_road`로 옮겨 번성 백성 열다섯이 길을 막는 장면(c25-f06~f13 새 줄, 옛 f06·f07은 f14·f15), 노인 `fan_elder`·아낙 `fan_woman`.
+- `assets/scenario/hero/story26.json`: c26-a04 "모두 물러나라!", c26-a05 채모 "성문을 열어라! 승상의 군사에 호응한다!"(간옹·유비의 두 줄은 25장으로), 새 장면 c26-hill(c26-h01~h09), c26-village는 조운 세 줄(c26-b01~b03, 미 부인 대사 삭제).
+- `tools/scene_beats/xiangyang_gate.py`(새): 양양 성문 장면을 시각으로 계산해 쓰는 생성기 — 화살이 앞줄 방패에 닿는 때 막기, 퇴각, 외침, 기병 돌입 시각에 장비·조운이 닿게, 성문 열림, 형주병 출격, 백성 추격·도주, 유비 이탈. `S_castle_out_siege`(나무를 걷은 성문 밖 들판)에 성문을 `Gate`로 닫아 둠.
+- `assets/scenes/ch26.json`: c26-start(생성기 결과), c26-hill(`S_changban` 새벽, 뒤처진 일행이 다리를 건너옴, 장비가 기병을 데리고 다리목으로), c26-village(조운이 말 타고 들어와 내리고, 미 부인은 엎드려 숨진 채, 강보의 아두가 울면 숙여 안아 들고 무릎 꿇은 뒤 흰 빈 말(`Mount: baima`)에 올라 떠남).
+- 엔진: 장면 단계 `Gate`(`internal/scenes`, `Field.swingGates` — 성문 그림만 바꿔 서 있는 층을 다시 굽고 공유 맵은 그대로, 등불 빛은 한 번만), `Hide`(그 자리에서 바로 무대에서 치움). `scenemap.Catalog.IsGate`. 시험 `TestScenePlanInField`의 성문 하위 시험. `check_scenes.py`가 `Hide`를 퇴장으로 셈.
+- 사용자 2차: S#1 맵을 새로(자주 쓴 맵 금지), 유비는 말·장수는 전투 차림·병력과 함께 남서로 행군, 관우 등은 화면 밖에서 들어오기, 백성은 아래쪽에서 올라와 만남, "애구구 어서 가자" 뒤 노인 "저희를 버리지 마십시오!", 유비의 항복 권유와 노인의 생매장 반박, 관우·제갈량은 오른쪽 아래(강하)로; 형주 풀색. → `tools/scene_maps/fan_road.py`(새 맵 `S_fan_road`, 60칸 길, 백하 여울·강하 샛길), `tools/scene_beats/fan_road.py`(생성기), story25 c25-f06~f16 다시, 아낙 인물 삭제.
+- 사용자 2차: S#4 맵도 새로, 아두는 조운이 안아 드는 바로 그 칸에. → `tools/scene_maps/dangyang_village.py`(새 맵 `S_dangyang_village`, 흙담 마당·우물·무너진 틈), c26-village 다시.
+- 사용자 2차: S#2 양양은 구도가 틀림(양양은 남쪽, 성 안에서 벽 너머로 쏘는 것처럼 보임, 조운 옆걸음, 딱딱하고 멀뚱한 병사, 말없이 엉뚱한 쪽으로 도망치는 유비). 맵과 상관없이 평면 구도도부터 → `result/20261203/ch26-rework/s2-plan/index.html`(선·동그라미 애니메이션). 게임 반영은 구도 승낙 뒤.
+- 사용자 3차: S#1 승낙 — 웅성웅성 대신 "…/!!!/???", 유비 마지막 줄 "……안 되겠네. 양양으로 가세. 백성만 받아 달라고 하면 받아 주겠지." S#3은 미축·미방이 다리를 거의 건넌 데서 시작해 유비와 다리 사이에 멈추고, 첫 줄을 미축의 서서 소식으로, 끝에 장비 혼자 다리 3할 지점에. S#4는 남쪽 불탄 집 삭제, ㄷ자 기와담 대신 집마다 담·울타리가 있는 보통 마을, 미 부인은 살아서 다친 다리로 우물 옆 담에 기대 있다가 아두를 건네고 우물에 몸을 던지고, 암전 뒤 무너진 담이 우물을 덮음(새 장면 c26-well, 맵 `S_dangyang_village_buried`), 미 부인 전용 도트(`lady_mi_noncombat`) 제작. 양양 구도도의 병사 움직임은 Fable 에이전트에게.
+- 양양 성문 앞 게임 반영(사용자: 구도도 5판 승낙, "게임맵쪽에 하는걸로"): 새 맵 `S_xiangyang_wall`(`tools/scene_maps/xiangyang_wall.py` — `S_wall_top` 시점에 백문루 누각·안쪽 벽면 통로 입구·성안 포석 길, 성벽에서 네 칸 띄운 해자와 다리, u −52~84 넓은 들판), 생성기 `tools/scene_beats/xiangyang_gate.py`를 새로 씀: 구도도 시뮬레이션(`tools/scene_beats/xiangyang_plan/sim.js`, `export.js`가 node로 돌려 기록을 뽑음)을 0.5초마다 정수 칸으로 옮겨 곧은 걸음(`Move`+`Ease`+`Free`, 뒷걸음 `Back`)·`Strike`(쓰러짐 `Kill`, 기병 낙마 `Drop`)·`Arrow`·`Say`·`Shout`·`Follow`로 바꾼다(배역 187, 단계 약 7,100). 옛 생성기는 `trash/`. `assets/scenes/ch26.json`은 c26-start만 바뀜. 성문 열림은 이 시점에서 보이지 않아(바깥 문짝이 성벽 뒤) `Gate`는 쓰지 않았다. 결과·비교: `result/20261203/ch26-rework/s2-game/`.
+- 양양 게임 장면 2판(12-04, 사용자: 화면 좁은 것·막기 불꽃은 그대로, 성문 열리는 그림 없이 채모를 왼쪽 아래에 두는 화면에서 다리로, 유닛이 갑자기 빨라지고 방향이 틀어짐 → 구도도 위치는 목적지로만 쓰고 8방향·엔진 걸음 빠르기로 걷게, 화살 꽂히는 자리 흩뜨리기): `tools/scene_beats/xiangyang_gate.py`에 사람마다의 걸음 계산(한 칸씩 8방향, 보병 1배·기병 1.5배, 칠 때 상대 쪽, 서서 도는 것은 싸우는 상대 쪽으로만)과 `audit`. 걸음 5,728번 모두 8방향, 가장 빠른 걸음 2배(프레임당 0.119칸). 1판은 `result/20261203/ch26-rework/s2-game-v1/`.
+- `internal/gui/scene_speaker_view_test.go`: 장면마다 남은 수공 연출(`g.show`)을 비움 — 앞 장면의 연출이 카메라 갱신을 막아 따라가는 카메라(`Follow`) 장면이 모두 화면 밖으로 잡혔음.
+- `.claude/skills/scene-staging/check_scenes.py`: 장면 다리(`sbridge_*`)는 바닥으로 셈.
+- S#1 행군: 길이 휘는 만큼의 옆걸음이 칸 경로 끝에 몰려 멈추기 직전 좌상으로 꺾이던 것을 한 번의 곧은 비스듬한 걸음(`Ease`)으로. `internal/gui/scene_walk_test.go`가 `Ease` 걸음을 엔진처럼 곧게(경유점 무시) 따라감. `S_fan_road` 길가 나무를 한 칸 더 물림.
+- S#4: `assets/data/characters_story.json` 미 부인 `Look.Scene` = `lady_mi_noncombat`(새 도트: lean·lean_baby·rise), c26-village·c26-well 연출. `internal/sprite/testdata/units/adou_baby_noncombat.png`·`zhaoyun_adou_noncombat.png` 기준 그림 추가.
+- 양양 구도도 2판(Fable 에이전트): 페이지를 열 때 46초를 시뮬레이션해 기록 — 궁병은 가장 가까운 앞줄로 나란히, 유비군은 원진·옆구리 맞섬·빈 손은 가까운 싸움으로, 돌파 때 기병·형주병 추격.
+- 사용자 4차: 양양 구도 승낙(구도도 3판), 채모 반박·유비 부정 승낙 → story26 c26-a01~a07 다시 번호(유비 새 첫 줄, 채모 "수작", 유비 "아니오! 나는 성에 들지 않겠소. 백성만이오!", 쏴라, 장비, 유비 물러나라, 채모 성문). 진영 장면에서 S#3과 겹치는 손건 두 줄(c26-c05·c06) 삭제 — 조운 보고·미축·유비 줄은 새 흐름(미 부인이 다리를 다쳐 말에 오르지 않음)과 다시 맞음.
+- `tools/unit3d/scene_props3d.py`, `assets_candidate/tiles/well_rubble*.png`, `tiles.json`, `assets/graphics/map/extra.png`, `index.json`: 26장 우물을 덮은 흙더미 소품 `well_rubble`(3D 흙더미+흙담 덩이+기와 갓+드러난 우물 돌테·부러진 기둥, 모델 그림자) — 돌무더기(rubble_*)를 흩은 것이 어색하다는 의견에 한 무더기로 읽히게. `S_dangyang_village*`는 towngen 원칙대로 보통 마을(길을 향한 초가 셋, 우물 광장·흙담, 남쪽 밭)로 다시, 미 부인은 우물에 기대앉았다가 반 걸음 기울어 우물로.
+- (해결) 남은 일: 26장 마지막 진영 장면(c26-camp)의 조운 "다리를 다치셔서" 줄과 손건 두 줄은 새 흐름과 맞지 않음 — 수정안 승낙 대기.
+
+## 2026-12-03 수공 조홍군 절반·엇박 행군, 첫 샷은 대군이 걸어 들어오기
+
+- 사용자(2): 조홍의 "건너라!" 뒤 대군이 이미 강을 메운 채로 보이는 대신, 페이드아웃·인 뒤 병사들이 오른쪽 아래에서 걸어와 강을 건너는 것부터.
+- `uidemo_suigong.go`: `suigongArmy`는 컷 때의 칸(`suigongSoldier`), `suigongOpening`이 첫 샷 출발 칸 — 행마다 첫 병사를 첫 샷 화면(`suigongOpenCam`, `suigongZoom`, 게임 화면 크기) 밖 한두 칸에, 뒤는 컷 간격 그대로, 조홍은 한 칸 앞. `marchLead` 삭제. 첫 샷 2.5→5.0초(`tFadeOut`, 뒤 시각은 그만큼 밀림), 장면 어두워짐·밝아짐 .35/.5→.6/.6.
+- `field_surge_show.go`·`field_surge_scene.go`: `suigongMarch{open, cut}`를 병사 id로 쇼에 넘김, 화면이 까매지는 순간 모두 컷 자리로(`jumped`), 외치는 병사는 컷 칸으로 찾음, 행군은 이 병사들만. `assets/scenes/ch25.json` 관우 `After` 4.1/4.2 → 6.6/6.7.
+- 사용자: 25장 수공에서 조홍군이 너무 많고 딱딱 간격 맞춰 촘촘히 행군한다. 병력은 절반, 걸음은 약간 엇박으로.
+- `internal/gui/uidemo_suigong.go`: `marchKeeps` — 행마다 시작점을 달리한 4칸 묶음에서 둘(여울 첫 두 행은 셋)을 `marchNoise`로 남기고 외치는 병사 칸은 늘 남김, 552명 → 298명. `marchPhase(u, v)` — 첫 칸 출발점을 행마다 + 병사마다(반 칸 미만) 다르게. `marchCell` — 출발할 때마다(처음, 언덕 샷 뒤) 걷기 동작을 병사마다 다른 지점에서 시작(전엔 언덕 샷 뒤 모두 0프레임부터 걸어 발이 맞았다). 물은 다시 굽지 않음(구운 수공에 병사 없음).
+- `field_surge_show.go`·`field_surge_test.go`(행군 테스트 병사는 `surge#` id로 고름)·`docs/logic-suigong.md`(5.2 행군, 데모 `-frames 1120` — 937은 11-28 여울 샷이 길어진 뒤 물이 닿기 전에 끝남).
+
+## 2026-12-02 (2) 장구→상태이상연장 통합, 장면의 바라보는 대상, 걸린 장면 수정
+
+- 사용자: 물리·책략 명중 시 디버프 특성의 특성치는 그대로. 장구는 없애고 상태이상연장을 약화·혼란·상태이상 전부 +2턴, 1000으로. 장면의 "무엇을 바라본다"를 고치고 바라보는 대상을 스크립트에 넣기. 장면은 고치기 전·후 캡처로 확인. 피난민 방어 +20 유지.
+- `assets/data/traits.json`: `lasting`(장구) 삭제, `status_double`(상태이상연장) 효과 `debuff_turns: 2`·1000. 선봉 500→1000, 금쇄·추행진 500→1200, 고무 1000→1200, 지균·호인 1500→1200(같은 일을 하는 강화 특성끼리 한 값). `classes.json`: 종횡가 풀·계획의 장구 → 상태이상연장.
+- `internal/core/combat.go`·`internal/content/vocab.go`: 두 배 연장(`FxStatusDouble`) 삭제, `debuff_turns` 하나로. `internal/testdata/mini/traits.json`·`traits_test.go`·`officer_traits_data_test.go` 기대값.
+- `internal/scenes/scenes.go`·`check.go`·`internal/gui/scene.go`·`explore.go`: 단계 `Face`·`Look`·`End`에 배역 이름을 적으면 그 사람 쪽을 봄(`scene.toward`). `Move`+`Face` 한 단계는 걸음이 끝난 뒤 방향 — 161곳이 그렇게 적혀 있었는데 걷는 동안 덮어써져 도착 방향이 걸음 방향이었다. 건너뛰기(`skipBeats`)도 도착 방향을 적용.
+- `assets/scenes`: ch05 손견(병사를 잠깐 `Look` 뒤 유비에게)·장비(`Look` 관우), ch13 장비(`Face` 유비), ch15 순유(`Face` 조조), ch19 진진(`Face` 원소), ch17 정원 밖 목소리 다섯 줄 `Mute`, ch27 말하는 엑스트라 `군사#1` → `병사`(화자와 배역 이름 일치).
+- `tools/addressee/guesses.tsv`: 곽도 c19-y11c는 원소에게, 다른 세션이 다시 쓴 23장 저잣거리 16줄 재추측. `scene_listener_test.go`: 여럿에게 하는 말은 그중 하나만 보면 됨.
+- `internal/gui/uidemo_sceneline.go`: 노드의 첫 줄이 뜬 순간을 한 장씩 찍는 데모(`-ui sceneline -stage 노드,노드 -at 50,110,…`), `settleScene`을 시험 파일에서 옮김.
+- 점검 결과: 스토리 화자 등 돌림 36→21, 화자 무대 밖 9→2, 비껴 봄 76→53. 전·후 캡처는 결과 폴더 `before/`·`after/`·`compare/`.
+
+## 2026-12-02 대사마다 듣는 이 적기·장면 점검, 이벤트 버프 ±20% 고정
+
+- 사용자: 대사마다 누구에게 하는 말인지를 대사·화자·장소만으로 추측해 적고, 그 값으로 이동·방향을 평가해 이상한 스크립트를 걸러 내자. 이벤트 버프·디버프 수치는 20%로 고정. 버프·디버프 특성의 특성치는 제각각이라 정리(안만 냄, 승낙 대기).
+- `internal/content/content.go`·`validate.go`·`battle_events.go`·`cond.go`: `Node.Listener`, 전투 `Speech.Listener`·컷신 `Step.Listener`(인물/유닛 ID를 `·`로, 또는 `all`·`foe`·`self`), `content.Listeners`, 로드 검증 — 대사 상대를 자료에 남겨 연출과 점검이 같은 값을 보게 함.
+- `storyNN.json` 30개·`stageNN.json` 30개: 대사 1,917줄 중 1,912줄에 `Listener`(이름을 못 푼 5줄은 비움). 추측 원본은 `tools/addressee/guesses.tsv`(확신 상/하·메모 포함).
+- `tools/addressee/`(`lines.py`·`dump.py`·`apply.py`·`report.py`·`report_head.html`): 대사만 뽑기 → 추측 써넣기 → 점검 결과 페이지 만들기.
+- `internal/gui/scene.go` `faceSpeaker`·`addressees`: 화자가 앞서 말한 사람 대신 `Listener`의 사람을 봄(없으면 예전 짐작), `self`면 돌지 않음, 멀리 있는 듣는 이도 화자를 봄.
+- `internal/gui/scene_listener_test.go` `TestSceneListeners`: 모든 장면을 줄 단위로 재생해 화자·듣는 이의 무대 유무, 등 돌림, 비껴 봄, 8칸 초과, 멀어지며 말함을 기록(`SRPG_LISTEN_REPORT`). 실패시키지 않고 목록만 냄 — 의도한 연출이 섞여 있어 사람이 고름.
+- `internal/core/engine.go`·`battle_events.go`: `Engine.OnLine` 점검 고리(전투 대사가 나올 때 화자·듣는 이의 그 순간 위치). `cmd/_balance -listen`이 자동 전투 중 나온 대사를 같은 기준으로 찍음.
+- `internal/content/content.go` `EventBuffPercent`·`BuffPercentStats`, `battle_events.go`: 이벤트의 퍼센트 버프는 ±20만(다른 값은 로드 오류). `stage17`·`stage20`(−10→−20), `stage23`(−15→−20), `stage25`(−30→−20), `stage25v` 피난민 방어(+100→+20), `stage27v` 주유 방어(+30→+20), `plan/_engine_22_27.md` 예제.
+- `docs/data-scenario-node.md`·`presentation-scene.md`·`logic-battle-event.md`: 위 규칙.
+
 ## 2026-12-01 여남·양양 피드백, 출전창 복병, 구휼·궁병·노병 특성, 합류 장비, 책략 공식 비교
 
 - 사용자: 여남 직전 조운의 "두 분 다녀오십시오"가 관우·장비가 나간 뒤라 어색, 여남 아군은 성 중앙에서, 손건은 이탈 대신 복병, 복병도 출전창 왼쪽에 보여 장비·특성·부관을 고치게, 손건 등장 때 카메라, 여남 뒤 유벽 방향. 구휼 800·간옹 고유, 궁병은 회피율보조, 노병에 구릉 사거리 +2(800). 신규 합류 장수는 최하위 장비. 22장 채모 "약졸", 연회 "정도대로", 이적 길안내 합류, 성 밖 진영 회의(관우+고순 또는 관우+번궁 별동대), 미방 이벤트.
@@ -40,6 +150,13 @@
 - `internal/gui/chronicle.go` `layoutChronicle`: 기록이 있는(읽을 수 있는) 지점만 그래프에 깔고, 갈림길은 기록이 있는 갈래만 레인으로(없으면 갈림길째 생략). 막 사이 요약은 뒤 지점 기록이 있으면 남김. 디버그 `설정하고 시작`을 켜면 전부 다시 깖. `internal/gui/uidemo_chronicle.go`: 디버그 켤 때 다시 깔기. `docs/system-chronicle.md`.
 - 확인: `_uidemo-vm -ui chronicle` 캡처(`result/20261201/chronicle-hide-unplayed/`).
 
+## 2026-11-30 19~27장 승리 보상에 상급 인수, 가상 27v 유기 생존 정리
+
+- `assets/scenario/hero/stage19~27v.json`(stage19·20·21·22·23·24·25·25v·26·26v·27r·27v) `Reward`: 승리 보상에 `insu_high` 1 — 사용자: 19~27에서는 꾸준히 상급 인수를 줘야 함, 승리 조건에 걸기. 부목표 보상은 그대로 둠(더 얹는 몫). B27R은 승리 보상이 없어 새로 둠.
+- `tools/mapgen/layouts/hero/stage24gen.py`·`stage25gen.py`·`stage26gen.py`·`southern_battles.py`·`stage27vgen.py`: 같은 보상. `stage25gen.py`는 지금 `stage25.json`(11-24 옛 지도 복원)과 맞지 않아 다시 돌리면 안 됨, `stage27vgen.py`는 `KeyError: 'Group'`으로 지금도 돌지 않음(이번 변경과 무관).
+- `docs/fullstory.md` 18장 앞에 상급 인수 규칙. `docs/story-branches-outline.md`: 27v에서 유기가 죽는 옛 줄거리를 지우고 유기 생존·3장 유언 추대로, 가상 3장 앞머리(번성 보급로→상용→유기 유언·한중 기습→익주), 하후연 전사, 연의 형주 군부 시각(반골=충성 확인) — 사용자 11-30.
+- 확인: `go test -p 1 ./internal/content/`, `./internal/core -run 'Merit|Objective|Reward|Campaign|Stage'`.
+
 ## 2026-11-30 당양 돌파 마지막 베기에 검 궤적
 
 - 사용자 지적: 마지막에 칼을 꺼내 휘두를 때 번쩍은 하는데 휘둘렀다는 느낌이 없음 — 소드 트레일 모션 추가 요청.
@@ -76,9 +193,21 @@
 - `internal/gui/scene_sword.go`(새)·`scene.go`·`internal/scenes/scenes.go`·`check.go`: 장면 효과 `sword_throw`(배우에게서 튕겨 돌며 날아가 `At`에 비스듬히 꽂힘)·`sword_take`(뽑아 감). 장면 검사는 장면 안 `Sprite` 단계로 바꾼 시트의 동작도 `Pose`로 인정. 영향 문서: presentation-scene.md 효과, presentation-scene-action.md "달리며 싸우기".
 - 확인: `go test ./internal/scenes/ ./internal/content/ ./internal/sprite/`, `./internal/gui -run 'TestScene|TestScenario|TestUIContent'`, `./internal/core -run 'TestStageChangban|TestCampaign|Waypoint'`, `_uidemo-vm -ui scenenode -stage c26-break,c26-e01` 녹화 `result/20261129/changban-breakthrough/`.
 
+## 2026-11-29 장판파 자동실행 속도, 융중 꽃잎, 화면 밖 화자
+
+- `internal/ai/ai.go`(`steps`)·`route.go`: 도달 목표 경로 탐색이 칸을 고칠 때마다 `Engine.StepCost`로 그 유닛의 특성 효과를 다시 계산하던 것 — 한 번의 탐색(과 `goalRoute`의 다섯 번)에서 칸당 한 번만 묻고 기억. 결정은 같음(B26 2라운드 최종 위치·HP 동일). `cmd/_actprof`(임시) B26 2라운드 46.6초 → 5.6초 — 사용자: 장판파 자동 진행이 느림.
+- `assets/scenes/ch24.json`(`c24-cottage3`), `explore24.json`·`explore24_return.json`(융중): 복숭아 꽃잎 효과 뺌 — 사용자: 대나무 초록에 분홍 꽃잎이 어색함, 좋은 효과를 찾기 전까지 빼 둠.
+- `internal/gui/scene_bamboo.go`(새, `sunrays`·`bambooleaves`), `scene.go`·`scenario.go`(잎은 대화창 뒤에 한 번 더 그림), `internal/scenes/check.go`, `scene_edit_side.go`, `../tools/spritetool/assets/ver5-fx/bamboo_leaf.py`(새)·`pixels.json`·`settings.json` → `assets/graphics/effects/fx.*`(fx만 구움), `assets/scenes/ch24.json`(`c24-cottage3` Ambient): 융중 셋째 방문에 봄볕 줄기(스크롤에 따라 줄기마다 기울기가 바뀜, 가장 크게)와 렌더한 대나무 잎(그림자·착륙 없이 떨어지다 사라짐, 대화창 앞) — 사용자가 시안 `result/20261129/longzhong-fx/`에서 A+B를 고름.
+- `internal/gui/scene.go`(`turnToSpeakers`·`outOfShot`·`offShot`, `scene.framed`): 말하는 사람이 화면 밖이면 그 줄에서 포커스를 옮김(직접 잡은 카메라·`Mute` 노드 제외) — 사용자: 형주 즈음부터 아군이 말하는데 화면에 안 나옴. 11-21에 자동 포커스를 `Focus` 노드에만 쓰게 바꾼 뒤, 탐험에서 이어지는 장면(`adoptScene`)은 카메라가 걷던 자리에 남아 `c22-meet`·`c22-rice` 등에서 화자가 화면 밖이었음. `internal/gui/scene_speaker_view_test.go`(`TestSceneSpeakersInView`), `campaign_e2e_test.go`(`SRPG_E2E_VIEW=1`) · 영향 문서: presentation-scene.md `Focus`
+
 ## 2026-11-28 make android-install: 연결된 기기마다 한 번씩
 
 - `tools/android_install.sh`(새), `Makefile`: adb에 같은 폰이 무선 IP와 mDNS 이름으로 두 번 잡혀 "more than one device"로 설치가 멈추던 것 — 연결마다 `ro.serialno`를 읽어 같은 기기는 한 번만, 여러 기기면 모두에 설치하고 기기마다 결과를 출력. `ANDROID_SERIAL`이 있으면 그 기기만. 사용자 요청.
+
+## 2026-11-28 장면 액션·바닥 무늬 문서와 스킬
+
+- `docs/presentation-scene-action.md`(색인 등록): 점프·쓰러짐·일기토·교전의 지켜야 할 것(사용자 지적 모음), 엔진 단계, 생성 도우미와 검사, 고친 함정. `docs/presentation-scene.md` "바닥 무늬": `smooth_ground`·`mottle_ground`.
+- `~/orca/mhdemo1/.claude/skills/scene-action`, `ground-patches`: 위 문서를 따라 같은 일을 하는 스킬 — 사용자 요청(황건적보다 이런 연출 기술을 스킬로).
 
 ## 2026-11-28 세력 모습 정리 문서·스킬
 
@@ -5072,16 +5201,84 @@
 - `tools/scene_maps/jiangxia_camp.py`, `assets/graphics/maps/S_jiangxia_camp.json`, `index.json`: 강을 사이에 두고 북쪽 본진·남쪽 별동대 진지를 둔 새 맵 — 대사·줄거리에 강하 진지 맵을 맞추기 위해.
 - `assets/scenario/hero/explore22.json`, `explore22b.json`, `assets/scenes/ch22.json`: 강하 진지를 새 맵으로 바꾸고 남쪽 구역(관우·고순)과 나룻배 출구 추가, 회의 장면의 관우·고순이 나루에서 걸어 들고 나게 함 — 사용자가 고른 (b)안.
 
-## 2026-12-02 특성 발휘 조건(spe.md)·특성치 500 정리·관평 특성
-- `assets/data/traits.json`·`internal/core/needs.go`(새, `TraitIdle`·`abilities`)·`internal/content`(`Trait.Needs`, `Need*`, `Skill.Categories`, 검증): 특성마다 보유자 부대에 바라는 조건을 태그로(기병·근접 공격·근접 공격 아님·원거리 사격·책략·단일 대상 책략·약화·계략·공격/계략/회복/강화 책략, 42개) — 사용자 "특성에 태그를 붙이는 식으로 표현하고, 발휘 안 되면 회색". 판정은 병종과 부관 것까지 합친 책략으로.
-- `internal/gui/ui_kit.go`(`traitChip`·`smallChips`의 회색, `traitNeeds`·`idleNote`, 카드 머리에 "○○일 때"), `officer_cards.go`·`unit_window.go`·`deputy_window.go`: 발휘되지 않는 보유 특성을 회색 칩과 "지금은 발휘되지 않습니다" 안내로. 부관이 주는 특성은 주장 부대로 판정. 게임 캡처(특성 탭·부관 임명 창)로 확인.
-- 규칙 변경은 둘: 기마술 → 기병기동술(`mount_move`, 기병일 때만 이동력 +1, 500 그대로 — 사용자 "이동력 1밖에 안 되고 한 기만"), 기마사격은 기병일 때만(`combat.go`). 질풍(절영·백마)·마중적토(적토마)는 장군이 탄 말이라 누구나 — 사용자 결정. 질풍의 선행 특성(기마술) 삭제. 십자사격의 활 무기 조건 삭제(기사 기병도 씀) — 사용자 "활 사격은 원거리 사격으로 합쳐야".
-- 책략 분류 공격·계략·회복·강화(사용자: 혼란은 계략으로 따로). 팔진도(`mixed`)는 아군 쪽 강화·적 쪽 계략이라 강화 연장·상태이상연장·파진이 쪽마다 붙음(`castSpell`).
-- 상태이상연장(+2턴)이 물리 명중 약화·충격·위압에도 붙음(`debuffTurns`) — 설명 "자신이 건 능력치 약화"대로.
-- 효과 없는 특성 5개 삭제(견제·계략강화·교란·압박·참언)와 그것을 요구하던 폐지 기술 11개(`skills.json`). 상태이상연장은 다른 작업에서 장구를 합쳐 살아남음.
-- 특성치(사용자 지정): 특성치 500인 특성을 출처별로 다시 매김(안·근거: `result/20261202/trait-cost-500`, https://claude.ai/artifact/UFCzEdxRzujVMBjMZ3N8yb). 초급 병종 강 700·중 500, 심공 1000, 800 → 700(고지 사격·구휼·밀집대형·근접사격), 약화는 공격력·방어력·정신력 저하류 1200(호통·함진·충격 포함)·그 밖 700(저지·이동속도 저하 포함), 연전 1500, 청공 1500. 의협·도술 회복 10% → 20%(사용자 "10%가 너무 약하더라").
-- 청공 → 횡베기(`sweep` 0.3, 근접 공격 때 공격자 주변 8칸 중 대상 쪽 좌우 90° 안의 네 칸, 바로 앞 칸 제외). 관평 고유를 기습·결사·추살에서 둔격(물리 명중 시 민첩 저하, 700)·몰아치기(약화된 적에게 연속 공격 확정, `double_vs_ailing`, 1000)·횡격(`flank` 0.4, 근접·원거리 대상 양옆, 1200)으로 — 사용자 "신규 셋이 들어가고 기존 셋은 없어져서 셋 유지". 사방격(원) 30%·팔방격(원) 대각선 20%. 옆 칸 방향은 찔러공격처럼 긴 축(`blowDir`).
-- `internal/core/trait_rules_test.go`(새): 기병기동술·기마사격·횡베기·횡격·몰아치기·물리 약화 연장·팔진도 양쪽·회색 판정(부관 책략 포함)·데이터. 기존 테스트의 근접사격·밀집대형 특성치, 기마사격(기병으로), 지운 교란 검사 고침.
+- `result/20261201/deputy-trait-combinations/index.html`: 전략별 부관 방침과 실제 배정·출전 장수의 특성을 한글 이름으로 정리 — 실험 조합을 쉽게 비교하기 위해.
+- `result/20261201/deputy-trait-combinations/index.html`: 기본 장수 데이터의 이름을 추가해 장수 ID를 한글로 표시 — 장수와 부관을 알아볼 수 있도록 수정.
+- `result/20261201/deputy-trait-combinations/index.html`: 상단 전략 표를 제거하고 접기 제목에 특성·부관·출전 방침을 표시 — 전략 번호만 보고도 의미를 찾을 수 있도록 정리.
+- `result/20261201/zhugeliang-gaoshun-deputy/summary.md`: 제갈량·고순 부관 배정의 AI 선택 기준과 기록의 한계 정리 — 실제 배정 이유와 추정을 구분하기 위해.
+- `result/20261201/trait-class-tags-analysis/summary.md`: 원거리·기병 특성의 현행 판정과 병종 태그·궁합 설계 관점 기록 — 부관 조합 개선 논의를 위한 근거 정리.
+- `result/20261201/trait-affinity-design/design.md`: 병종별 특성 유효 조건과 상황별 부관 궁합·회복 수요 평가 설계 및 사례 작성 — 초반 회복 부족과 후반 회복 중복을 함께 고려하기 위해.
+- `result/20261201/steam-release-path/summary.md`: 스팀 출시 준비의 우선순위와 공식 절차·확인 사항 기록 — 출시 범위와 실행 순서를 판단할 수 있도록 정리.
+- `result/20261201/steam-onboarding-details/summary.md`: 스팀 개인 판매자 계좌·세무·심사 절차와 국내 확인 사항 기록 — 가입 준비물을 구체적으로 확인하기 위해.
+- `result/20261201/korean-solo-steam-cases/summary.md`: 한국 1인 개발자의 스팀 등록과 국내 등급·심사 경험 및 출처 정리 — 실제 행정 절차를 살펴보기 위해.
+- `result/20261201/steam-rating-fee-check/summary.md`: 국내 게임 등급분류 수수료 표와 감면·간소화 공지 확인 — 사례 비용과 실제 적용 금액을 구별하기 위해.
+- `result/20261201/stove-game-rating/summary.md`: 스토브 자체등급분류와 과거 비용 지원 및 스팀 병행 시 확인 사항 정리 — 국내 심사 비용의 대안을 검토하기 위해.
+- `result/20261201/stove-exclusivity-rating-options/summary.md`: 스토브 공개 계약의 타 플랫폼 동시 출시 조항과 에픽·마이크로소프트 등급분류 경로 조사 — 독점 여부와 대안을 비교하기 위해.
+- `result/20261201/ai-solo-steam-release-cases/summary.md`: AI 활용 1인 개발 게임의 실제 스팀 출시 사례와 국내 행정 정보의 확인 한계 기록 — 출시 절차에 관한 추정을 줄이기 위해.
+- `result/20261201/indie-rating-cost-reality/summary.md`: 1인 개발자의 무료 등급분류 이용 사례와 미분류 유통 가능성 및 확인 한계 정리 — 실제 심사비 부담 경로를 파악하기 위해.
+- `result/20261201/strategy-flags-status/summary.md`: 전략별 AI 실험 완료 상태와 최종 결과 요약 — 추가 확인 실행의 현재 상태를 파악하기 위해.
+
+## 2026-12-01 문명에서 비롯한 재미의 의도 분석
+
+- `result/20261201/civilization-fun-intent/analysis.md`: 현재 설계에 비춘 장기 성장과 다음 목표의 순환에 대한 추론 기록 — 게임의 핵심 재미에 관한 질문을 살피기 위함.
+- `request/civilization-fun-intent.md`: 요청 내용과 결과 경로 기록 — 작업 추적을 위함.
+
+## 2026-12-01 엇갈린 보상과 체험 관점 검토
+
+- `result/20261201/staggered-rewards-review/analysis.md`: 초기 보상 순서와 체험·다음 기대의 개선 가설 기록 — 전투를 이어 가고 싶은 흐름을 점검하기 위함.
+- `request/staggered-rewards-review.md`: 요청과 결과 경로 기록 — 작업 추적을 위함.
+
+## 2026-12-01 그래픽 첫인상 비교 시안
+
+- `graphics-pixel-unify/index.html`, `1-1.html…3-5.html`, `img/`, `README.md`: 여섯 화면의 전경과 열다섯 가지 원본·후보 확대 비교를 작성 — 그래픽 변경을 항목별로 고르기 위함.
+- `assets_candidate/graphics-pixel-unify/preview.py`: 캡처 합성과 HTML 생성 절차를 보존 — 같은 프레임으로 비교를 재현하기 위함.
+
+## 2026-12-01 나무·산 게임 캡처 재작업
+
+- `redraw/render.py`, `redraw/pages.py`, `graphics-pixel-redraw/trees/index.html`, `graphics-pixel-redraw/mountains/index.html`: 별도 자산 루트에서 수관과 산 타일을 교체하고 원본·후보를 같은 프레임에서 캡처 — 장면 전체 필터에서 생긴 왜곡을 없애고 실제 자산 교체 결과를 판단하기 위함.
+- `graphics-pixel-unify/index.html`, `first-review.html`: 첫 화면에 새 비교를 올리고 이전 합성 시안을 별도 링크로 보존 — 검증한 후보를 먼저 볼 수 있게 함.
+
+## 2026-12-01 전투맵 산을 그린 조각으로
+
+- `tools/spritetool/assets/ver5-mountains/sheet1.png`, `sheet2.png`, `README.md`: codex로 그린 산 그림 원본 두 장(한 칸짜리 7, 큰 산 5, 낮은 능선·숲 언덕 3) — 칸마다 같은 원뿔을 세우던 산이 못판처럼 보여, 사용자가 시안 셋 중 그린 조각 안을 골랐다.
+- `tools/mountains/pixelize.py`, `tools/mountains/build_mountains.py`: 마젠타 바탕 그림을 조각으로 자르고 전투맵 팔레트로 바꿔 도트로 줄이고 발치의 외곽선을 지움 — 아이템 아이콘과 같은 그림→도트 변환을 산에 쓰기 위함.
+- `assets/graphics/map/mountains.png`, `mountains.json`, `assets/graphics/index.json`: 산 조각 시트와 그 목록(`mountains`) 추가.
+- `internal/gui/assets.go`: `index.json`의 `mountains` 시트를 지형 시트처럼 소품으로 읽음.
+- `internal/gui/field_native.go`: `nativeMountains`가 2×2 산 자리에 큰 조각(가장자리는 낮은 조각)을 먼저 놓고 남은 칸을 한 칸짜리로 채움, `mountainDepth` 추가 — 산에 크기 위계와 산줄기 느낌을 주기 위함. 평지·구릉과 덜 구별되는 점은 사용자가 그대로 두기로 함.
+- `tools/worldmap/gen_terrain.py`, `docs/data-map.md`: 전투맵 산이 이제 어느 그림을 쓰는지로 설명 고침. 월드맵 시안과 장면맵 먼 산(`sc_mtn_*`)은 예전 원뿔 그대로.
+
+## 2026-12-01 직육면체 절벽을 산으로
+
+- `assets/scenario/hero/maps/map20.json`(망탕산): 절벽(`h`) 25칸을 모두 산(`n`)으로 — 네모난 흙덩이 절벽이 그린 산 조각 옆에서 가장 어색하다는 사용자 판단. 절벽과 산은 모든 병과가 못 들어가는 칸이라 전투 규칙은 그대로다.
+- `assets/scenario/hero/maps/map05.json`(사수관): 숲 가장자리의 절벽 13칸을 산으로(이 맵에는 관문 칸이 없다).
+- `assets/scenario/hero/maps/map06.json`(호로관): 관문 성벽이 박힌 줄과 그 뒤(y ≤ 1)의 절벽 126칸만 남기고 골짜기 벽 332칸을 산으로 — 관문에 붙은 절벽만 남기라는 지시.
+
+## 2026-12-01 장면맵 잎나무·대나무 색 가라앉히기
+
+- `tools/tree_tone.py`: 잎나무 8종(`stree_broad_*`, `stree_old`, `stree_bush_*`, `stree_willow`, `stree_pine_*`)의 초록 다섯 단계와 대나무 4종(`stree_bamboo_*`, `stree_sasa`)의 잎·줄기 색을 정확한 색 치환으로 바꾸는 도구 — 나무가 장면 바닥·지붕보다 훨씬 밝아 따로 놀고, 대나무는 혼자 청록·연노랑이라 가장 이질적이라는 사용자 판단. 꽃나무(`stree_plum_*`, `peach_bloom_*`)는 화사함을 지키려고 그대로 둠.
+- `assets_candidate/tiles/stree_*.png`(12종), `assets/graphics/map/extra.png`: 위 도구로 원본과 시트의 같은 칸을 함께 바꿈.
+- `tools/build_tree_sway.py`: 잎 색 단계(`RAMPS`)와 대나무 줄기·잎 색(`BAMBOO_WOOD`, `BAMBOO_RAMP`)을 새 색으로 — 흔들림 시트를 새 색으로 굽기 위함. `assets/graphics/map/sway.png`, `assets_candidate/tiles/sway/*.png` 다시 구움(`index.json`의 칸 위치는 그대로).
+- `assets/graphics/map/props_snow.png`, `props_snow.json`: `tools/snow_props.py`로 눈 버전 다시 구움.
+
+## 2026-12-02 호로관 절벽을 그린 암벽으로, 복숭아나무 색
+
+- `internal/gui/field_native.go` `nativeMountains`: 절벽(`h`) 칸을 직육면체 블록 대신 그린 암벽 조각으로 — 산을 그린 조각으로 바꾼 뒤 관문 옆에만 남은 직육면체가 어색하다는 사용자 판단, 시안 나안(관문 양옆 높은 암벽) 채택. 2×2칸마다 `mtn_cb*`, 남은 칸에 `mtn_cs*`. `nativeObjects`는 절벽 블록을 더 그리지 않는다(`drawCliffTop`은 부르는 곳이 없어짐).
+- `tools/mountains/build_mountains.py`: 시트마다 배율을 두고 조각 종류 `c`(한 칸 암벽)·`C`(2×2 암벽)를 추가, 시트를 1024 폭 선반으로 — 암벽 조각 6개를 같은 빌드에 넣기 위함. 원본 `tools/spritetool/assets/ver5-mountains/sheet3.png`.
+- `assets/scenario/hero/maps/map06.json`(호로관): 성벽에서 두 칸 안의 산·절벽은 절벽으로, 그 밖의 절벽은 산으로 — 암벽을 관문 둘레에만 세움.
+- `tools/tree_tone.py`, `tools/build_tree_sway.py`: 복숭아나무(`peach_bloom_*`) 분홍 네 단계도 가라앉힘 — 색만 바꾸는 안에 복숭아나무도 포함이라는 사용자 지시. 매화는 그대로. `extra.png`, `sway.png`, 눈 버전 다시 구움.
+- 성벽 끝 전용 암벽 블록, 성벽 아래 바위 덧그림, 바위 셋, 성벽·암벽을 이어 그린 조각을 차례로 시도했으나 모두 어색하다는 사용자 판단으로 빼고 시안 나안 그대로 둠.
+
+## 2026-12-02 산·구릉·대나무 추가 손질
+
+- `assets/data/game.json`, `terrain.json`, `internal/gui/field_native.go`, `hud.go`, `internal/cli/ascii.go`, `tools/mapgen/stage_ascii.py`: 땅 `N`(황무지 산) 추가, 값은 산과 같고 바닥 층만 황무지 — 황무지 맵에서 산 아래 초록 바닥과 초록 발치가 얼룩처럼 보여서(사용자 승낙 1번). 조각은 풀색을 흙색으로 바꾼 `mtd_*`(`tools/mountains/build_mountains.py`).
+- `assets/scenario/hero/maps/map22.json`(강하 107칸), `map03`·`06`·`09`·`12`(1~6칸): 황무지와 맞닿은 산 칸을 `N`으로.
+- `tools/mountains/build_mountains.py`, `nativeMountains`: 2×2 산 4개(`sheet5.png`)와 3×3 산 2개(`sheet6.png`, `mtn_h*`) 추가, 산줄기 안쪽 3×3 자리에 먼저 놓음 — 큰 조각이 다섯뿐이라 같은 봉우리가 반복돼서(3번). ㄱ자·긴 능선은 그림 생성이 대각선을 못 맞춰 만들지 않음.
+- `internal/gui/worldmap.go` `relief`: 월드맵 산을 같은 조각으로(북서쪽은 돌색 `mts_*`·눈색 `mtw_*`) — 아직 쓰지 않는 화면이지만 나중을 위해 맞춰 두라는 지시(2번). 화면으로 확인 못 함.
+- `tools/worldmap/gen_terrain.py` `knoll`: 구릉의 밝은 면·그늘 면 차이를 키우고 바위색 돌을 드문드문 — 그린 산 옆에서 매끈한 얼룩으로 보여서(5번). 높이·이어짐은 그대로.
+- `tools/bamboo_redraw.py`, `tools/spritetool/assets/ver5-trees/bamboo.png`: 대나무 4종을 그림에서 다시 구움, 잎은 덩어리·외곽선은 둘레만 — 잎마다 검은 선이라 숲이 지글거려서(6번). `extra.png`, `sway.png`, 눈 버전 다시 구움.
+- 되돌림(같은 날): 다시 그린 대나무는 버림 — 사용자 "대나무는 버려. 후 엄청 별로야." 타일 4종·`extra.png`의 네 칸·`sway.png`·눈 버전을 다시 그리기 전(색만 바꾼 판)으로 되돌리고 `tools/bamboo_redraw.py`와 그림 원본은 trash로 옮김. 황무지 산·큰 산 조각·구릉은 그대로 반영.
+- 전투맵 숲(4번)은 소나무가 산 조각 속 소나무와 이미 같은 팔레트라 바꾸지 않음. 장면맵 먼 산(`sc_mtn_*`)은 쓰는 맵이 없음.
+
+- result/20261202/trait-discussion/특성-구상.md: 횡격 범위 예시를 문서에 직접 추가 — 별도 그림 없이 구상을 이해하도록 함.
 
 ## 2026-12-02 23~24장 피드백 (출전 수·승급 선택·부관 장비·융중·서서 동선)
 - `assets/scenario/hero/stage22.json`, `stage25.json`: 출전 `Max` 10→8 — 세력을 얻기 전(적벽 전)엔 8명이면 충분(사용자 12-02).
@@ -5097,3 +5294,62 @@
 - 남아 있던 검사 실패 수리: 22장 양양 탐험에 관우를 세우고 조운·손건·미축은 성 밖 진영(Whereabouts), 양양·신야 탐험의 미축 행방 기록, 양양 장터 상인 대사 둘(말 걸 수 있는 비율), 19장 간옹 관도 소식 말풍선, 강하 진지 남쪽 PopulationNote(고순·번궁은 한 명만), 유표의 저택 크기는 같은 공백 목록에 추가(큰 실내 지도는 따로). autoplay의 핵심 장수 목록을 scenario.json SortieCore로 옮김(엔진에 인물 id 금지). 21장 유벽 걷기가 덤불을 피해 돌아감. 23장 동자·제갈균 반 칸 → [3,2].
 
 - 24장 성문 술상: 제갈량이 술상 옆([5,4])에 서 있다가 유기의 하인이 들판 쪽에서 오고, "다녀오겠습니다" 뒤 하인과 함께 성 밖 들판으로 나간다(전에는 성안으로 들어감). 25장 문병: 양양에는 조운만 따라가고 관우·장비(신야 성문)·손건·간옹·미축(신야 관청)은 신야에서 배웅, 문병 뒤 양양에서도 조운만. 양양 장터 상인·우물가 아낙 대사로 말 걸기 비율 유지.
+## 2026-12-02 특성 발휘 조건(spe.md)·특성치 500 정리·관평 특성
+- `assets/data/traits.json`·`internal/core/needs.go`(새, `TraitIdle`·`abilities`)·`internal/content`(`Trait.Needs`, `Need*`, `Skill.Categories`, 검증): 특성마다 보유자 부대에 바라는 조건을 태그로(기병·근접 공격·근접 공격 아님·원거리 사격·책략·단일 대상 책략·약화·계략·공격/계략/회복/강화 책략, 42개) — 사용자 "특성에 태그를 붙이는 식으로 표현하고, 발휘 안 되면 회색". 판정은 병종과 부관 것까지 합친 책략으로.
+- `internal/gui/ui_kit.go`(`traitChip`·`smallChips`의 회색, `traitNeeds`·`idleNote`, 카드 머리에 "○○일 때"), `officer_cards.go`·`unit_window.go`·`deputy_window.go`: 발휘되지 않는 보유 특성을 회색 칩과 "지금은 발휘되지 않습니다" 안내로. 부관이 주는 특성은 주장 부대로 판정. 게임 캡처(특성 탭·부관 임명 창)로 확인.
+- 규칙 변경은 둘: 기마술 → 기병기동술(`mount_move`, 기병일 때만 이동력 +1, 500 그대로 — 사용자 "이동력 1밖에 안 되고 한 기만"), 기마사격은 기병일 때만(`combat.go`). 질풍(절영·백마)·마중적토(적토마)는 장군이 탄 말이라 누구나 — 사용자 결정. 질풍의 선행 특성(기마술) 삭제. 십자사격의 활 무기 조건 삭제(기사 기병도 씀) — 사용자 "활 사격은 원거리 사격으로 합쳐야".
+- 책략 분류 공격·계략·회복·강화(사용자: 혼란은 계략으로 따로). 팔진도(`mixed`)는 아군 쪽 강화·적 쪽 계략이라 강화 연장·상태이상연장·파진이 쪽마다 붙음(`castSpell`).
+- 상태이상연장(+2턴)이 물리 명중 약화·충격·위압에도 붙음(`debuffTurns`) — 설명 "자신이 건 능력치 약화"대로.
+- 효과 없는 특성 5개 삭제(견제·계략강화·교란·압박·참언)와 그것을 요구하던 폐지 기술 11개(`skills.json`). 상태이상연장은 다른 작업에서 장구를 합쳐 살아남음.
+- 특성치(사용자 지정): 특성치 500인 특성을 출처별로 다시 매김(안·근거: `result/20261202/trait-cost-500`, https://claude.ai/artifact/UFCzEdxRzujVMBjMZ3N8yb). 초급 병종 강 700·중 500, 심공 1000, 800 → 700(고지 사격·구휼·밀집대형·근접사격), 약화는 공격력·방어력·정신력 저하류 1200(호통·함진·충격 포함)·그 밖 700(저지·이동속도 저하 포함), 연전 1500, 청공 1500. 의협·도술 회복 10% → 20%(사용자 "10%가 너무 약하더라").
+- 청공 → 횡베기(`sweep` 0.3, 근접 공격 때 공격자 주변 8칸 중 대상 쪽 좌우 90° 안의 네 칸, 바로 앞 칸 제외). 관평 고유를 기습·결사·추살에서 둔격(물리 명중 시 민첩 저하, 700)·몰아치기(약화된 적에게 연속 공격 확정, `double_vs_ailing`, 1000)·횡격(`flank` 0.4, 근접·원거리 대상 양옆, 1200)으로 — 사용자 "신규 셋이 들어가고 기존 셋은 없어져서 셋 유지". 사방격(원) 30%·팔방격(원) 대각선 20%. 옆 칸 방향은 찔러공격처럼 긴 축(`blowDir`).
+- `internal/core/trait_rules_test.go`(새): 기병기동술·기마사격·횡베기·횡격·몰아치기·물리 약화 연장·팔진도 양쪽·회색 판정(부관 책략 포함)·데이터. 기존 테스트의 근접사격·밀집대형 특성치, 기마사격(기병으로), 지운 교란 검사 고침.
+
+- `docs/story/fullstory.md`, `docs/story/story-branches-outline.md`, `docs/story/_design_28_end.md`: 핵심 이야기 문서 이동; `docs/story/README.md`: 문서 위치·역할·결정과 초안 상태 기록 — 흩어진 이야기 기준을 한곳에서 찾도록 함.
+- `AGENTS.md`, `docs/README.md`, 관련 문서·도구 주석: 이야기 문서의 새 위치와 목차 연결 — 작업자가 현재 경로를 찾도록 함.
+- `tools/storydb/storydb.py`, `tools/script_edit/apply.py`: 전체 이야기 파일 경로 변경 — 검색과 대사 반영 도구가 이동한 문서를 읽도록 함.
+
+## 2026-12-03 박망파 이후 장판파까지 변경 확인
+- `result/20261203/ch25-changban-status/summary.md`: 관련 요청·결과 기록과 현재 이야기 데이터의 확인 결과를 기록 — 기존 요청 반영 여부와 확인 한계 전달.
+- `result/20261203/ch25-changban-status/summary.md`: 대상이 신야 전투 이후이며 요청 시점이 오늘 아침이라는 정정과 재검색 결과 추가 — 이전 작업과 오늘 요청을 구분.
+
+## 2026-12-03 신야 전투 후 장판파 직전 녹화
+- `result/20261203/xinye-changban-video/story.mp4`·`summary.md`: 연의 모드 신야 전투 직후부터 장판 들길까지 현재 이야기 장면을 녹화 — 장면 확인 요청.
+
+## 2026-12-03 아두(강보) 비전투 도트
+- `../tools/unit3d/scene_people.py`(저장소 루트): 강보에 싸인 갓난아기 3D 모형(`bundle`·`baby`)과 아기를 두 팔로 안은 사람 빌더(`carrying`: idle·walk·hush·kneel·stoop, 한쪽 무릎 `one_knee_pose`), 아기 얼굴 2D 도장(`BABY_FACE`·`HELD_FACE`) 추가 — 26장 무너진 마을에서 조운이 아두를 찾아 안고 미 부인 앞에 무릎 꿇는 장면에 아기 그림이 없었음.
+- `tools/doteditor/tools/civ3d.py`: `adou_baby`·`zhaoyun_adou` 등록, 강보 색을 horseSkin 태그로(`SWADDLE_COLORS`) — 비전투 시트가 쓰지 않는 태그라 다른 색과 겹치지 않게.
+- `tools/doteditor/units/adou_baby_noncombat.yaml`·`zhaoyun_adou_noncombat.yaml`, `assets/sprites/adou_baby_noncombat.spr`·`zhaoyun_adou_noncombat.spr`: 새 시트(조운 쪽은 `zhaoyun_noncombat`과 같은 머리·태그 색, `Pose: kneel`·`stoop` 줄) — 장면에서 바로 쓸 수 있게. 미리보기 `result/20261203/adou-sprites/`.
+
+## 2026-12-03 미 부인 비전투 도트
+- `../tools/unit3d/scene_people.py`(저장소 루트): 미 부인 빌더 `lady` 추가 — 2D 머리 `LADY_HEAD`(검은 머리를 귀 덮어 빗어 뒤통수 위로 높이 튼 쪽, 금비녀), 바닥까지 끌리는 심의(深衣)에 짙은 단(緣)·상아색 속깃·교령, 아래로 처진 넓은 소매, 비단신, 남자보다 1할 가는 몸(`LADY_SLIM`), 줄 idle·walk(소매 속 두 손 모음)·greet(액션, 고개 숙임)·lean(담에 기대 앉아 다친 다리 뻗음)·lean_baby(같은 자세로 아두 안기, `placed_baby`·`HELD_FACE` 재사용)·rise(한 무릎 세우고 벽 짚으며 반쯤 일어남) — 26장 당양에서 미 부인이 일반 아낙네 시트(`commoner_woman`)를 써 귀부인으로 보이지 않았음.
+- `tools/doteditor/tools/civ3d.py`: `lady_mi` 등록(자줏빛 themeB·자두빛 단 themeA·상아 iron·바랜 금 themeC·검은 머리·강보 horseSkin), 포즈 lean·lean_baby·rise, 액션 greet — 삼국지 14 그림을 구하지 못해 연의·한대 복식으로 지음.
+- `tools/doteditor/units/lady_mi_noncombat.yaml`, `assets/sprites/lady_mi_noncombat.spr`, `internal/sprite/testdata/units/lady_mi_noncombat.png`: 새 시트와 골든 — 장면에서 `Look.Scene`과 `"Pose": "lean"`·`"lean_baby"`·`"rise"`로 쓰게(연결은 데이터 작업에서). 미리보기 `result/20261203/lady-mi-sprite/`.
+
+## 2026-12-04 26장 양양 성문 앞(c26-start) 연출 보강 및 1초 키프레임 MP4
+- `cmd/_uidemo-vm/main.go`: MP4 인코딩(`libx264`)에 `-g 60` 추가 — 60fps 영상에서 1초마다 키프레임을 넣어 seek가 매끄럽게 되도록.
+- `internal/gui/scene_arrow.go`: `arrowLands`에서 화살 피격(`hit`) 시에도 스파크 이펙트(`block`)가 나오도록 보강 — 화살 착탄 시 시각 반응이 분명하게 보이도록.
+- `tools/scene_beats/xiangyang_gate.py`, `assets/scenes/ch26.json`: 목적지 진행 속도 상향(`K=1.6`, `LEAD=0.7`), 유비 셀 우선 예약·체류 반경(`0.95`)·속보 히스테리시스로 포커스 구간 흔들림/끊김 해소, `c26-a04` 일제사격 앞줄 14명 전체 분산 배치 및 착탄 대기 연장(`V1=9.0`), 교전 화살 근접 반응 반경 확대(`0.55`→`0.9`), 채모 성문 개방 직전(`ORDER-0.6*K`) 스크롤 정렬. 결과 `result/20261204/ch26-s2-polish/`.
+- `tools/scene_beats/xiangyang_plan/sim.js`, `export.js`, `tools/scene_beats/xiangyang_gate.py`, `assets/scenes/ch26.json`: 채모 합류 명령 지연(`ORDER=28.2`, 장비·조운 교전 약 5.6초 확보), 형주병이 좌상단 교전선과 우하단 백성 호위대 사이로 파고들어 진열을 무너뜨린 뒤 후퇴(47.8), 유비를 쌍검 전투 보병(`liubei`)으로 바꿔 백성 호위 교전, 추격 기병(`bandD`)·점진적 흩어짐·난전 말풍선 14종 추가로 끝까지 추격 난전 유지. 결과 `result/20261204/ch26-s2-battle-retreat/`.
+- `internal/gui/scene.go`, `internal/gui/scene_strike.go`, `tools/scene_beats/xiangyang_gate.py`, `assets/scenes/ch26.json`: 조운 흰색 진영색(`gongsun`), 유비 기마 쌍검(`liubei_mounted_sword`), 조조군 친위대(`royal_guard`/`royal_guard_horse`), 유비군 근위병(`guards`)·노병(`crossbow`) 개편; 공격 `Tempo=1.6`·`SWING=0.62`로 4프레임(`900ms`) 1-2-3-4 완주; 공격 모션(`s.swing`) 중 이동 방향 덮어쓰기 방지 및 타격/피격 시 대상 방향 유지; `Push`·`Back`·`hit` 시 일기토와 동일한 흙먼지(`dustPuff`) 추가. 결과 `result/20261204/ch26-s2-units-motion-dust/`.
+- `internal/scenes/scenes.go`, `check.go`, `internal/gui/scene.go`, `../.claude/skills/scene-staging/check_scenes.py`, `assets/scenario/hero/story26.json`, `assets/scenes/ch26.json`, `tools/scene_beats/xiangyang_gate.py`: 장면 `CheckIgnore`(Who·Prop·Reason 필수) 예외 시스템 추가 및 `c26-village` 미 부인 우물 투신 예외 기록, `c26-camp` 조운의 미 부인 보고 대사("공자를 제게 맡기시고, 스스로 우물에 몸을 던지셨습니다.") 및 `백성#2` 위치 보정, 장면 `Fade: "out"/"in"` 단계 추가로 `c26-start` `"조조군이 따라붙는다!"` 직후 1.2초 암전 마무리.
+- `../.claude/skills/scene-crowd-sim/SKILL.md`: 2D 벡터 구도 시뮬레이션 → 8방향 격자 보행 및 일기토 참조 전투 변환(`Tempo=1.6`, `Push`/`Back` 흙먼지, `ArrowAt`, `Fade:"out"`, `CheckIgnore`, 1초 키프레임 MP4 검증) 워크플로우를 다른 장면에서도 재사용할 수 있도록 스킬로 정리. 결과 `result/20261204/scene-crowd-sim-skill/`.
+- `tools/title_reel/chibi_shore_plan/sim.js`, `export.js`, `tools/title_reel/chibi_shore_sim.py`, `tools/title_reel/build.py`, `assets/scenes/title/reel.json`, `internal/gui/uidemo_titlereel.go`, `internal/gui/scene_arrow.go`: 타이틀 릴 컷 19 `shore`(적벽 나루·평지 조조군 도주 & 오군 추격)를 `scene-crowd-sim` 방식으로 개편하고, 보행 속도(`pace`)·선행 시야(`LEAD=1.4`, `TICK=0.4`)·대각선 교차 방지로 끊김 해소; `-ui titlereel -node <컷>` 즉시 오픈 및 `scene_arrow.go` 음수 좌표 불화살 인덱스 패닉 수정. 결과 `result/20261204/chibi-shore-sim/`.
+- `tools/scene_beats/xiangyang_gate.py`, `assets/scenes/ch26.json`: `shore`와 동일한 보행 끊김 해소 적용(`TICK=0.4`, `LEAD=1.1`, 보병·백성 기본 속도 `0.8~0.9` 하향) — 1초 미만 멈춤 `701`→`646`건, 걸음 분절 `4354`→`3996`건, 유효 타격 `851`→`887`건으로 개선.
+- `../.claude/skills/scene-crowd-sim/SKILL.md`: 보행 끊김(`꾹꾹 끊김`) 원인·조정 기준(`TICK=0.4`, `LEAD=1.1~1.4`, 거리 히스테리시스 기반 `pace(i, far)` 하향 매칭, 대각선 X-교차 방지, `audit()` 멈춤/타격 동시 측정) 보강.
+- `../tools/unit3d/scene_people.py`, `tools/doteditor/tools/civ3d.py`, `assets/sprites/{hejin,empress_he,liuxie,palace_maid}_noncombat.spr`, `tools/scene_maps/title_eunuchs.py`, `assets/graphics/maps/S_title_eunuchs_{palace,hall,escape}.json`, `assets/graphics/index.json`, `tools/title_reel/eunuchs_sim.py`, `build.py`, `assets/scenes/title/{reel,unlock}.json`: 십상시의 난 타이틀 릴을 3부작(`eunuchs1` 하진 피살·원소/원술 돌입·환관 도주 → `eunuchs2` 내전 소제/하태후/유협 뒷문 탈출 → `eunuchs3` 낙양성 밖 동탁 하마·환관 처단·0.5초 시차 `!`)으로 전용 맵 3종·신규 도트 4종(`SP.lady` `sit` 포함)과 함께 개편 (`Shot.check()` 0 problems). 결과 `result/20261204/title-reel-eunuchs/`.
+- `internal/scenes/scenes.go`, `internal/gui/scene_strike.go`, `tools/scene_beats/xiangyang_gate.py`, `tools/title_reel/chibi_shore_sim.py`, `assets/scenes/ch26.json`, `assets/scenes/title/reel.json`, `../.claude/skills/scene-crowd-sim/SKILL.md`: `Step.FaceTarget` 옵션 추가 및 `startStrike` 조건을 `!k.riding || st.FaceTarget`으로 분리, 군중 시뮬레이션 생성기(`xiangyang_gate.py`·`chibi_shore_sim.py`)만 `FaceTarget: true`를 넣도록 수정 — 당양벌 조운 씬(`c26-break`)에서 기마 직진 중 측면 찌르기 때 조운이 좌상(`NW`)으로 돌아서던 부작용 해소. 결과 `result/20261204/crowd-sim-strike-face/`.
+- `internal/gui/chronicle.go`: `layoutChronicle`에서 갈래 공유 지점의 행 높이(`sharedRow`)를 맞추고, 같은 갈래에 이전 기록이 없을 때의 `Recap`(`1막 요약`) 오표시를 막으며, 중간 합류 갈래(`firstRow > 0`, 예: `고순&제갈현 생존` 삼고초려 → `고순 생존` 박망파 전투)는 직전 도달 갈래에서 곡선으로 이어지도록 수정. 결과 `result/20261204/chronicle-cross-branch/`.
+
+## 2026-12-04 가상 3막 28v·29v장 구현 및 신규 초상화
+- `../tools/illustrations/portraits/`(`liuqi_sick`, `pangtong`, `fazheng`, `masu`, `xiahoushang`, `maliang`, `jiangwan`), `assets/graphics/portraits/`, `assets/data/{characters,characters_story}.json`: 가상 3막 신규·개선 초상화 7종 제작(구도·복장 피드백 반영) 및 `liuqi.Look.Later`(`flag-liuqi-sick`) 연결; `kuaiqi`·`shentan`·`troop_hubao`·`huangzhong/maliang/masu Playable` 반영. 결과 `result/20261204/act3v-portraits/`.
+- `assets/scenario/hero/{story25v,explore27v_town,story27v}.json`, `assets/scenes/ch27v.json`: `c25v-mode`를 `c25v-z01`에 직결하고 `27v` 엔딩을 수문 부상·유기 퇴장·내부 대화 중심으로 재정리(`c28v-join-pangtong` 이관).
+- `tools/mapgen/layouts/hero/map{28v,29v}.txt`, `assets/scenario/hero/maps/map{28v,29v}.json`, `assets/scenario/hero/stage{28v,29v}.json`, `assets/data/shops.json`: `28v 남양 보급고 급습`(황충 vs 조순 16합 `draw` 일기토·4턴 회군·8턴 호표기)과 `29v 상용 전투`(6턴 신탐 뒷문 개방·괴기 서신·한중 차출 반영 수비 밸런싱)·`weapons_steel` 상점 추가 및 오프닝·대화 `cutscene` 방향(`face`) 보완.
+- `assets/scenario/hero/{scenario,chronicle,explore28v_xiangyang,explore29v_xiangyang,story28v,story29v}.json`, `assets/scenes/ch{28v,29v}.json`: `3막-가상` 28v·29v 스토리/장면/탐색(야외 `대장간 견습공` 상점 안내 포함)/연대기 구현.
+- `internal/core/api.go`, `cmd/_balance/main.go`, `internal/content/{stock_test,waypoint_acts_test}.go`, `internal/core/{traits_test,shop_advert_test,campaign_content_test}.go`: `_balance`용 `Engine.SimLevel` 추가 및 3막-가상 테스트 기대치 동기화 (`check_scenes.py` 0 problems, `duel`/`content`/`scenes`/`core` 테스트 전체 통과, `B29V` `_balance` 4/5승). 결과 `result/20261204/act3v-impl-28v-29v/`.
+- `internal/gui/uidemo_battlecanvas.go`: 스토리 출진 파티를 배치한 전체 전투맵을 잘림 없이 정확한 1x 배율(`1:1` 유닛 픽셀) PNG(`<out>/<stage>.png`)로 저장하는 `battlecanvas` 데모 추가 (`B28V` `2848×1616`, `B29V` `2592×1488` 캡처). 결과 `result/20261204/act3v-impl-28v-29v/`.
+- `tools/mapgen/layouts/hero/map{28v,29v}.txt`, `assets/scenario/hero/maps/map{28v,29v}.json`, `assets/scenario/hero/stage{28v,29v}.json`: `28v`·`29v` 전투맵 지형·구도 전면 개편 — 두 맵의 구도를 실제 지형에 맞게 분리(`28v` 남양 내륙 정사각 완성+남서 한수 나루 굽이+남동 내륙 번성 큰길, `29v` 남동 양양 방면 출진→북서 산악 정사각 상용성+우측 계곡천+중앙 자연 산줄기+남서 신씨 마을), 성벽이 `y=0` 경계에 닿아 5칸 두께로 복제되던 문제와 성내 어색한 민가(`iv-`) 제거 (`B29V` `_balance` 4/5승·`LISTEN` 0건). 결과 `result/20261204/act3v-impl-28v-29v/captures/b{28v,29v}-map-1x.png`.
+
+## 2026-12-04 자동실행 상점 갑옷·무기 구매 및 불필요 장비 매각
+
+- `ver5/internal/autoplay/explore.go`: `purchase`에 갑옷 우선(점수 30)·무기 차선(점수 20) 상점 구매와 불필요한 창고 무기·갑옷 매각(점수 40, 특성·전용 장비 제외) 추가, `equipNeed` 도우미 추가 — 자동실행 AI가 후반부까지 기본 갑옷만 입고 싸우다 쓰러지는 문제를 줄이기 위해 승급 예비금(`reserve`)을 지키는 범위에서 상점 장비를 업그레이드하도록 함.

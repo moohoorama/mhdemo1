@@ -76,6 +76,7 @@ CAP = {d: [(r.replace('m', 'Y') if y != 3 else r.replace('2', 'X')) for y, r in 
        for d, rows in Hd.HAIR.items()}
 
 CAOCAO = recolor(bearded(slim(CAP), 'bristle'), {**HAIR_KEYS, '1': '7'})
+DONGZHUO = recolor(bearded(slim(CAP), 'bushy'), {**HAIR_KEYS, '1': '7'})
 LUBU = Hd.crested(slim(GOLD_IRON), Hd.FEATHERS)
 YUANSHAO = bearded(slim(GOLD_IRON), 'goatee')
 SUNJIAN = recolor(bearded(slim(Hd.TOPKNOT), 'bristle'), {**HAIR_KEYS, '1': '7'})
@@ -277,6 +278,163 @@ def make_liubei_mounted():
     return M.rider_build(kit, weapon='none'), M.Hd.heads(head)
 
 
+def twin_sword_at(hand, d, side):
+    """Mounted twin sword (쌍고검): grip, gold guard, tapering bright steel blade 1.15 long."""
+    m.rod(hand - d*.14, hand + d*.1, .048, U.SHAFT)
+    base = hand + d*.14
+    m.rod(base - side*.18, base + side*.18, .048, GOLD)
+    tip, mid = base + d*1.15, base + d*.72
+    m.poly([base - side*.08, mid - side*.09, tip, mid + side*.13, base + side*.08], '#bad9f1')
+    m.poly([base, mid, tip, mid + side*.13, base + side*.08], '#e5f4ff')
+
+
+MOUNTED_TWIN_ATTACK = dict(
+    name='기마 쌍검 교차 베기', effect='arc',
+    frames=[
+        dict(hand=[-.72, .12, 1.4], dir=[-.55, .45, .7],
+             off=[.72, .12, 1.35], off_dir=[.55, .45, .7], lean=.08),
+        dict(hand=[-.82, .35, 1.72], dir=[-.5, .5, .7],
+             off=[.82, .35, 1.65], off_dir=[.5, .5, .7], lean=.26, bob=.05, rear=.12),
+        dict(hand=[.22, -.8, 1.22], dir=[.82, -.5, -.15],
+             off=[-.22, -.8, 1.42], off_dir=[-.82, -.5, -.05], lean=-.38, shift=-.15),
+        dict(hand=[.4, -.45, 1.2], dir=[.9, .2, -.12],
+             off=[-.4, -.45, 1.35], off_dir=[-.9, .2, -.05], lean=-.2, shift=-.1),
+    ],
+    via=[
+        dict(hand=[-.8, -.2, 1.5], dir=[-.9, -.15, .3],
+             off=[.8, -.2, 1.52], off_dir=[.9, -.15, .3]),
+        dict(hand=[-.35, -.75, 1.32], dir=[-.35, -.9, .05],
+             off=[.35, -.75, 1.45], off_dir=[.35, -.9, .1]),
+        dict(hand=[.0, -.85, 1.25], dir=[.35, -.92, -.08],
+             off=[.0, -.85, 1.42], off_dir=[-.35, -.92, -.02]),
+    ],
+)
+
+MOUNTED_TWIN_BLOCK = [
+    dict(hand=[-.3, -.42, 1.48], dir=[.78, -.08, .62], off=[.3, -.42, 1.48], off_dir=[-.78, -.08, .62], lean=.04),
+    dict(hand=[-.28, -.46, 1.54], dir=[.8, -.06, .6], off=[.28, -.46, 1.54], off_dir=[-.8, -.06, .6], lean=.1, rear=.05),
+    dict(hand=[-.26, -.4, 1.58], dir=[.82, -.04, .58], off=[.26, -.4, 1.58], off_dir=[-.82, -.04, .58], lean=.24, rear=.14, shift=.14),
+    dict(hand=[-.32, -.42, 1.45], dir=[.75, -.1, .65], off=[.32, -.42, 1.45], off_dir=[-.75, -.1, .65], lean=.1),
+]
+
+
+def make_liubei_mounted_sword():
+    """유비 riding in combat with twin swords (쌍고검): based on liubei_mounted (ivory robe, gold shoulders, leather belt,
+    white collar, small gold crown & goatee), wielding twin steel swords in all 8 directions and all 6 animations."""
+    import civilian as C
+    hair_tags()
+    # Robe uses dedicated 3-shade ivory ramp (~ } | -> themeB1/2/3 = p q r) so iron1/2/3 stay bright steel for the twin swords
+    ROBE_IVORY = '#e9dcb8'
+    U.RAMPS[ROBE_IVORY] = '~~}|'
+    M.R.COLOR.update({'~': (233, 220, 184), '}': (198, 180, 138), '|': (135, 118, 79)})
+    M.R.add_ramps(U.RAMPS)
+    M.KEY2TAG.update({'~': 'p', '}': 'q', '|': 'r', M.MOUTH: 'h'})
+
+    _, walk, _ = C.LOOKS['liubei'][C.SELECTED['liubei']]
+    kit = walk.kit + '_rider_twin'
+    U.KITS[kit] = dict(U.KITS[walk.kit], cloth=ROBE_IVORY, robe=ROBE_IVORY, guard=ROBE_IVORY,
+                       shoulder=U.GOLD, tabard=U.BROWN, scarf=ROBE_IVORY, scarf_tail=.12)
+    U.MOUNT_REACH['twin_sword'] = (.3, 1.32)
+    M.A.SPEAR['mounted_twin'] = MOUNTED_TWIN_ATTACK
+    M.A.SPEAR['block_mounted_twin'] = dict(name='기마 쌍검 막기', effect='none', frames=MOUNTED_TWIN_BLOCK)
+
+    orig_rider_pose = U.rider_pose
+    orig_cavalry = U.cavalry
+
+    def rider_pose(row, f, k=None):
+        p = orig_rider_pose(row, f, k)
+        if k is not None:
+            if 'off' in k:
+                p['hands'][1] = list(k['off'])
+                p['elbows'][1] = ((U.V([.4, 0, 1.42]) + U.V(k['off']))/2 + [.18, 0, -.06]).tolist()
+        elif row in (0, 1):
+            # Both hands hold swords cleanly above the horse's neck/shoulders so both show in all 8 directions
+            p['hands'][0] = [-.52, -.24, 1.08]
+            p['elbows'][0] = [-.52, .04, 1.22]
+            p['hands'][1] = [.54, -.1, 1.08]
+            p['elbows'][1] = [.52, .06, 1.22]
+        elif row == 3:  # hit: both hands out slightly on recoil
+            p['hands'][0] = [-.56, -.15, 1.15]
+            p['hands'][1] = [.56, -.1, 1.15]
+        elif row == 4:  # exhausted: hunched over horse, both hands holding swords at the sides
+            p['hands'][0] = [-.52, -.32, .88]
+            p['hands'][1] = [.52, -.32, .88]
+        return p
+
+    def off_spear_points(k, reach=1.0):
+        p = rider_pose(U.ATTACK, 0, k)
+        hand = U.transform(p)(p['hands'][1])*.8 + U.RIDER_OFFSET
+        d = M.A.unit(k['off_dir'])
+        inner, tip = U.MOUNT_REACH['twin_sword']
+        move = U.horse_move(k.get('rear', 0), k.get('shift', 0))
+        return move(hand), move(hand + d*inner), move(hand + d*tip*reach)
+
+    def twin_cavalry(row, f, style=None, kit=kit, coat='dot', weapon='none'):
+        style = style or 'mounted_twin'
+        is_block = style == 'block_mounted_twin'
+        k = M.A.SPEAR[style]['frames'][f] if row == U.ATTACK else None
+        # Render rider + horse unarmed first, then draw both steel swords in world space before horse_move
+        res = orig_cavalry(row, f, style=style, kit=kit, coat=coat, weapon='none')
+        p = rider_pose(row, f, k)
+        bounce = [.08, 0, .14, .03][f] if row == 1 else 0
+        off = U.V([0, .12, 1.2 + bounce])
+        T = U.transform(p)
+        h0 = T(p['hands'][0])*.8 + off
+        h1 = T(p['hands'][1])*.8 + off
+        if k is not None:
+            d0 = M.A.unit(k['dir'])
+            d1 = M.A.unit(k['off_dir'])
+            if is_block:
+                s0, s1 = U.facing(d0), U.facing(d1)
+            else:
+                s0 = M.A.unit(np.cross(d0, [0, 0, 1])) if abs(d0[2]) < .9 else U.V([1., 0, 0])
+                s1 = M.A.unit(np.cross(d1, [0, 0, 1])) if abs(d1[2]) < .9 else U.V([1., 0, 0])
+        elif row == 4:  # exhausted
+            d0 = M.A.unit([-.45, -.4, -.35])
+            d1 = M.A.unit([.55, -.35, -.3])
+            s0, s1 = U.facing(d0), U.facing(d1)
+        else:  # idle, walk, hit
+            d0 = M.A.unit([-.25, -.28, .92])
+            d1 = M.A.unit([.68, .08, .72])
+            s0, s1 = U.facing(d0), U.facing(d1)
+
+        m.meshes = []
+        twin_sword_at(h0, d0, s0)
+        twin_sword_at(h1, d1, s1)
+        swords = m.meshes
+        if k is not None:
+            move = U.horse_move(k.get('rear', 0), k.get('shift', 0))
+            swords = [(move(v), c) for v, c in swords]
+        res['faces'] = res['faces'] + swords
+
+        if k is not None and not is_block and f >= 2:
+            spec = M.A.SPEAR[style]
+            frames = spec['frames']
+            keys = M.A.sample(M.A.swing_path(spec), 4, U.lerp_key)
+            if f == 3:
+                keys = keys[-6:] + M.A.sample([frames[2], frames[3]], 3, U.lerp_key)[1:]
+            pts0 = [U.spear_points(kk, 1.1, 'twin_sword') for kk in keys]
+            pts1 = [off_spear_points(kk, 1.1) for kk in keys]
+            al = 1 if f == 2 else .45
+            res['effects'] = [M.A.arc([(i, t) for _, i, t in pts0], alpha=al),
+                              M.A.arc([(i, t) for _, i, t in pts1], alpha=al)]
+        return res
+
+    U.rider_pose = rider_pose
+
+    def build(row, f, style=None):
+        if row == B.BLOCK:
+            res = twin_cavalry(U.ATTACK, f, style='block_mounted_twin')
+            res['effects'] = []
+            res['face'] = 'normal'
+            return res
+        return twin_cavalry(row, f, style=style or 'mounted_twin')
+
+    crown = {d: [''.join(r) for r in rows] for d, rows in C.SMALL_CROWN.items()}
+    head = recolor(bearded(slim(crown), 'goatee'), {**HAIR_KEYS, '1': '7'})
+    return build, M.Hd.heads(head)
+
+
 def make_lubu_bow():
     M.UNITS['heavy_cavalry']()
     M.KEY2TAG[M.MOUTH] = 'h'
@@ -417,12 +575,26 @@ def make_yuanshao_heavy():
     return M.rider_build(HC.KIT), M.Hd.heads(YUANSHAO, Hd.PLUME)
 
 
+DONGZHUO_KIT = 'rider_dongzhuo'
+
+
+def make_dongzhuo_mounted():
+    """동탁 기마: 친위대 갑옷(왕관 문양 없음, 두툼한 체형) + 덥수룩한 수염 관모 + 직검."""
+    M.UNITS['royal_guard']()
+    RG.rider_armour = royal_armour(False)
+    hair_tags()
+    U.KITS[DONGZHUO_KIT] = dict(U.KITS[RG.KIT], belly=True)
+    return swordsman(M.rider_build(DONGZHUO_KIT, weapon='glaive')), M.Hd.heads(DONGZHUO)
+
+
 M.register('caocao', make_caocao, vertical_spear=True)
 M.register('caocao_sword', make_caocao_sword)
+M.register('dongzhuo_mounted', make_dongzhuo_mounted)
 M.register('lubu', make_lubu, vertical_spear=True)
 M.register('lubu_bow', make_lubu_bow)
 M.register('lubu_unarmed', make_lubu_unarmed)
 M.register('liubei_mounted', make_liubei_mounted)
+M.register('liubei_mounted_sword', make_liubei_mounted_sword)
 M.register('yuanshao', make_yuanshao, vertical_spear=True)
 M.register('zhaoyun', make_zhaoyun, vertical_spear=True)
 M.register('zhaoyun_sword', make_zhaoyun_sword)

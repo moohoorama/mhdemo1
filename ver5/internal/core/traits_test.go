@@ -343,7 +343,7 @@ func TestCrushTakesTheDefeatedFoesSpellPoints(t *testing.T) {
 	assert.Equal(t, 30-e.unit("sage").MP, e.unit("boss").MP)
 }
 
-func TestStatusDoubleLengthensTheCastersAilments(t *testing.T) {
+func TestLingerLengthensTheCastersAilments(t *testing.T) {
 	for _, linger := range []bool{false, true} {
 		e, _, _ := arena(t)
 		sage(e, 4, 6)
@@ -352,7 +352,7 @@ func TestStatusDoubleLengthensTheCastersAilments(t *testing.T) {
 		}
 		apply(t, e, Command{Kind: "skill", Actor: "sage", Target: "boss", Skill: "seal"})
 		want := map[bool]int{false: 2, true: 4}[linger]
-		assert.Equal(t, want, e.unit("boss").Status["seal"].Turns, "status_double %v", linger)
+		assert.Equal(t, want, e.unit("boss").Status["seal"].Turns, "linger %v", linger)
 	}
 }
 
@@ -539,13 +539,13 @@ func TestOfficerReformBatch(t *testing.T) {
 		assert.Equal(t, .1, contentData.Traits["drain"].Effects[content.FxLifeSteal])
 		assert.Contains(t, contentData.Characters["lumeng"].TraitAt, "drain")
 		assert.Contains(t, contentData.Characters["luxun"].TraitAt, "noble_house")
-		assert.Equal(t, "pangtong", contentData.Node("c27v-join-pangtong").Character)
+		assert.Equal(t, "pangtong", contentData.Node("c28v-join-pangtong").Character)
 		assert.Equal(t, []string{"meditate_art"}, contentData.Equipment["sanlue"].Traits)
 	})
 
 	t.Run("pa jin removes boosts before multiple magical debuffs", func(t *testing.T) {
 		e, u, v := arena(t)
-		for _, id := range []string{"break_formation", "spell_lower_agility", "spell_lower_defense", "lasting"} {
+		for _, id := range []string{"break_formation", "spell_lower_agility", "spell_lower_defense", "status_double"} {
 			e.data.Traits[id] = contentData.Traits[id]
 			with(e, u.ID, id)
 		}
@@ -590,8 +590,8 @@ func TestOfficerReformBatch(t *testing.T) {
 
 	t.Run("confusion duration and fan buff use distinct effects", func(t *testing.T) {
 		e, u, v := arena(t)
-		e.data.Traits["lasting"] = contentData.Traits["lasting"]
-		with(e, u.ID, "lasting")
+		e.data.Traits["status_double"] = contentData.Traits["status_double"]
+		with(e, u.ID, "status_double")
 		confuse := contentData.Skills["confuse"]
 		confuse.Sure = true
 		e.spell(u, v, confuse, Command{Kind: "skill"})
@@ -653,7 +653,7 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 		assert.NotContains(t, e.learnable(yiji), "spread")
 		e.state.Node = "c22-join-yiji"
 		assert.Contains(t, e.learnable(yiji), "spread")
-		e.once(data.Node("c27v-join-pangtong"))
+		e.once(data.Node("c28v-join-pangtong"))
 		require.NotNil(t, e.char("pangtong"))
 		assert.Contains(t, e.def(e.char("pangtong")).Learn, "chain")
 	})

@@ -2,6 +2,7 @@
  "Scenes": {
   "c09-start": {
    "Map": "S_xindu",
+   "Music": "golden-bamboo",
    "Nodes": ["c09-start", "c09-02", "c09-03", "c09-04", "c09-05", "c09-10", "c09-11"],
    "Ambient": [{"Actor": "백성#1", "Chatter": "살았다……|평원 현령이래"}, {"Actor": "백성#3", "Chatter": "에구, 성문이……"}],
    "Cast": {
@@ -39,6 +40,7 @@
   "c09-12": {
    "Map": "S_xindu",
    "Time": "dusk",
+   "Music": "golden-bamboo",
    "Nodes": ["c09-12", "c09-13", "c09-14", "c09-15", "c09-16", "c09-17", "c09-18", "c09-19"],
    "Cast": {
     "유비": {"At": [7, 6], "Face": "NE"},

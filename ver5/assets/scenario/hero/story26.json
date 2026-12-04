@@ -9,43 +9,117 @@
    "ID": "c26-a01",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "조카를 보러 온 것이 아니오. 백성만이라도 성에 들여 주시오!"
+   "Listener": "caimao",
+   "Text": "나 유비 현덕이오. 우리는 다른 곳으로 가겠소. 하지만 여기 형주의 백성들이 왔으니, 백성만이라도 성에 들여보내 주시오."
   },
   {
    "ID": "c26-a02",
    "Kind": "say",
    "Speaker": "caimao",
-   "Text": "쏴라!"
+   "Listener": "liubei",
+   "Text": "백성을 앞세워 성문을 열게 하려는 수작인 줄 모를 줄 아느냐!"
   },
   {
    "ID": "c26-a03",
    "Kind": "say",
-   "Speaker": "zhangfei",
-   "Text": "형! 저 문 내가 부수겄슈!"
+   "Speaker": "liubei",
+   "Listener": "caimao",
+   "Text": "아니오! 나는 성에 들지 않겠소. 백성만이오!"
   },
   {
    "ID": "c26-a04",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Text": "형님의 아들이 있는 성을 칠 수는 없네. 남쪽으로 간다."
+   "Speaker": "caimao",
+   "Listener": "all",
+   "Text": "쏴라!"
   },
   {
    "ID": "c26-a05",
    "Kind": "say",
-   "Speaker": "jianyong",
-   "Text": "현덕, 백성을 데리고는 하루 십 리일세. 조조의 기병은 하루 삼백 리고."
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형! 저 문 내가 부수겄슈!"
   },
   {
    "ID": "c26-a06",
    "Kind": "say",
    "Speaker": "liubei",
-   "Text": "나를 따라 나선 사람들이네. 두고 갈 수는 없네."
+   "Listener": "zhangfei",
+   "Text": "형님의 아들이 있는 성을 칠 수는 없네. 모두 물러나라!"
   },
   {
    "ID": "c26-leave-xushu",
    "Kind": "leave",
    "Character": "xushu",
    "Event": "leave-xushu"
+  },
+  {
+   "ID": "c26-hill",
+   "Kind": "scene",
+   "Place": "장판교 · 동쪽 언덕"
+  },
+  {
+   "ID": "c26-h01",
+   "Kind": "say",
+   "Speaker": "mizhu",
+   "Listener": "liubei",
+   "Text": "서원직이 조조군에 잡혔습니다. 노모와 함께 가다가 조조군에게 당한 것 같습니다."
+  },
+  {
+   "ID": "c26-h02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "……."
+  },
+  {
+   "ID": "c26-h03",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Listener": "liubei",
+   "Text": "현덕, 미 부인과 공자님이 보이지 않네. 수레가 뒤처진 뒤로는 아무도 못 봤다네."
+  },
+  {
+   "ID": "c26-h04",
+   "Kind": "say",
+   "Speaker": "sunqian",
+   "Listener": "liubei",
+   "Text": "백성은 절반도 따라오지 못했습니다. 길마다 쓰러진 사람을 셀 수가 없습니다."
+  },
+  {
+   "ID": "c26-h05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "자룡은? 자룡은 어찌 되었나?"
+  },
+  {
+   "ID": "c26-h06",
+   "Kind": "say",
+   "Speaker": "mizhu",
+   "Listener": "liubei",
+   "Text": "병사들에게 듣기로는…… 조조군 쪽으로 갔다고 합니다."
+  },
+  {
+   "ID": "c26-h07",
+   "Kind": "say",
+   "Speaker": "mifang",
+   "Listener": "mizhu",
+   "Text": "조조군에 갔다고요……? 투항했다는 말입니까?"
+  },
+  {
+   "ID": "c26-h08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "mifang",
+   "Text": "그럴 리 없네."
+  },
+  {
+   "ID": "c26-h09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕, 다리를 막아 지키게. 곧 돌아올 이들을 맞아야 하네."
   },
   {
    "ID": "c26-village",
@@ -56,31 +130,48 @@
    "ID": "c26-b01",
    "Kind": "say",
    "Speaker": "zhaoyun",
-   "Text": "부인! 말에 오르십시오. 저는 걸어서 길을 열겠습니다."
+   "Listener": "all",
+   "Text": "부인! 미 부인! 어디 계십니까!"
   },
   {
    "ID": "c26-b02",
    "Kind": "say",
-   "Speaker": "lady_mi",
-   "Text": "다리를 다쳤소. 장군이 말을 잃으면 이 아이도 못 사오. 아이를 받으시오."
+   "Speaker": "zhaoyun",
+   "Listener": "lady_mi",
+   "Text": "부인! 말에 오르십시오. 저는 걸어서 길을 열겠습니다."
   },
   {
    "ID": "c26-b03",
    "Kind": "say",
-   "Speaker": "zhaoyun",
-   "Text": "부인, 그럴 수는……."
+   "Speaker": "lady_mi",
+   "Listener": "zhaoyun",
+   "Text": "다리를 다쳤소. 장군이 말을 잃으면 이 아이도 못 사오. 아이를 받으시오."
   },
   {
    "ID": "c26-b04",
    "Kind": "say",
-   "Speaker": "lady_mi",
-   "Text": "먼지가 가까워지오. 어서!"
+   "Speaker": "zhaoyun",
+   "Listener": "lady_mi",
+   "Text": "부인, 그럴 수는……."
   },
   {
    "ID": "c26-b05",
    "Kind": "say",
+   "Speaker": "lady_mi",
+   "Listener": "zhaoyun",
+   "Text": "이 다리로는 장군께 짐만 될 뿐이오. 공자를 부탁하오."
+  },
+  {
+   "ID": "c26-b06",
+   "Kind": "say",
    "Speaker": "zhaoyun",
-   "Text": "……부인?"
+   "Listener": "lady_mi",
+   "Text": "부인……!"
+  },
+  {
+   "ID": "c26-well",
+   "Kind": "scene",
+   "Place": "당양 · 무너진 마을"
   },
   {
    "ID": "c26-run",
@@ -97,6 +188,7 @@
    "ID": "c26-e01",
    "Kind": "say",
    "Speaker": "xiahouen",
+   "Listener": "zhaoyun",
    "Text": "패잔병이 여기도 있었군. 죽어라!"
   },
   {
@@ -122,37 +214,29 @@
    "ID": "c26-c01",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei",
    "Text": "공자는 무사합니다."
   },
   {
    "ID": "c26-c02",
    "Kind": "say",
    "Speaker": "zhaoyun",
-   "Text": "미 부인은…… 모시지 못했습니다. 다리를 다치셔서 말에 오르지 않으셨습니다."
+   "Listener": "liubei",
+   "Text": "미 부인은…… 공자를 제게 맡기시고, 스스로 우물에 몸을 던지셨습니다."
   },
   {
    "ID": "c26-c03",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "zhaoyun",
    "Text": "……누이가 그럴 사람이오. 자룡, 고개를 드시오."
   },
   {
    "ID": "c26-c04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhaoyun",
    "Text": "자룡, 다친 데는 없는가."
-  },
-  {
-   "ID": "c26-c05",
-   "Kind": "say",
-   "Speaker": "sunqian",
-   "Text": "주공, 원직도 노모를 모시고 맨 뒤에 있다가 조조군에 잡혔습니다."
-  },
-  {
-   "ID": "c26-c06",
-   "Kind": "say",
-   "Speaker": "sunqian",
-   "Text": "백성도 절반이 돌아오지 못했습니다."
   },
   {
    "ID": "c26-c-path",
@@ -171,6 +255,7 @@
    "ID": "c26-c07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……빠른 길이라 했는데, 잃는 것만 빠르군.",
    "Next": "c27-start"
   },
@@ -178,6 +263,7 @@
    "ID": "c26-c07n",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……힘을 먼저 갖추자 했는데, 남은 힘마저 길에 두고 왔군."
   }
  ]

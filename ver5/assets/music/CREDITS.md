@@ -3,6 +3,7 @@
 게임이 트는 곡은 `themes/`의 Ogg Vorbis 96 kbps다. 원본(마스터)은 `tools/music/sources/`에 두고 git에 보관한다. 원본은 게임에 들어가지 않으며, 지금 쓰지 않는 곡도 지우지 않는다.
 
 - 어디서 트는지: `music.json`(기본 곡, 장면 맵별 `Maps`, 전투별 `Stages`)과 장면 파일(`assets/scenes/chNN.json`)의 `"Music"`.
+- 곡 배분: `python3 tools/music/assign.py [--write]`가 장면·탐험 구역(`Music`)과 전투(`Stages`)를 곡당 20~35회로 나눈다. 횟수는 `python3 tools/music/usage.py`. 탐험 구역도 `Music`으로 곡을 정할 수 있다(`Maps`보다 먼저).
 - 인코딩: `python3 tools/music/encode.py --force`. `music.json`·장면이 부르는 곡만 −16 LUFS(true peak −1.5 dB)로 맞춰 ogg를 만들고, 부르지 않는 ogg는 `themes/`에서 지운다. 원본은 남는다.
 - 새 곡 넣기: 원본을 `tools/music/sources/<이름>.<확장자>`로 두고, `music.json`이나 장면에서 `<이름>`을 부른 뒤 인코딩한다. 이 표에 한 줄을 더한다.
 
@@ -21,7 +22,7 @@
 | azure-cloud | 쓸쓸한 대화 | Ascent To The Azure Cloud · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 관청의 슬픈 이야기 (c07-council, c13-xiaopei) |
 | forbidden-city | 도성 거리 | Tử Cấm Thành (Track 02) · HungTran90 | Pixabay · Pixabay Content License | 낙양 거리 |
 | echoes-empire | 궁궐의 위엄 | Echoes of the Empire · djovan | Pixabay (AI 제작) · Pixabay Content License | 궁궐, 허도 궁문 앞 |
-| empress-joy | 밝은 궁중풍 | The Empress's Joy · djovan | Pixabay (AI 제작) · Pixabay Content License | 영천 전투 (B02) |
+| empress-joy | 스릴 있고 급박한 긴장감의 전투곡 | The Empress's Joy · djovan | Pixabay (AI 제작) · Pixabay Content License | 영천 전투 (B02) |
 | chinese-dynasty | 무거운 전투 | Chinese Dynasty · Roman_Sol | Pixabay · Pixabay Content License | 어려운 전투 (B05, B07, B10, B12, B15) |
 | chinese-traditional | 기본 전투 | Chinese Traditional · moodmode | Pixabay · Pixabay Content License | 그 밖의 전투 |
 | war-drums-duel | 북 위주의 격렬한 일기토 | 일기토 (war drums) · 직접 생성 | ACE-Step v1 (2026-11-10) · Apache 2.0 모델, 생성물 자체 소유 | 일기토 |

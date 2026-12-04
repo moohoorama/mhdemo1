@@ -107,23 +107,27 @@ FLOOD_RES=0.5 uv run --with numpy --with scipy --with pillow python tools/floods
 
 | 초 | 일 |
 |---|---|
-| 0 ~ 0.35 | (장면에서 들어올 때만) 장면이 어두워진다(`sceneDarken`). 이 사이 병사 군이 나타날 준비를 한다 |
-| 0.35 ~ 0.85 | 어둠 속에서 병사 대군이 나타나고 조홍이 행군 자리로 가며 밝아진다(`sceneLighten`) → **여울 첫 샷**(병사가 NW로 행군) |
-| 2.5 ~ 3.2 ~ 3.9 | 여울이 어두워졌다(`tFadeOut`→`tBlack`) 둑 위 관우 샷으로 밝아진다(`tFadeIn`) |
-| 4.1 | 관우가 칼을 휘두르며 "지금이다!" — 장면 비트의 `Play attack`·`Say`(`After`) |
-| 6.6 + 1.0 | 말풍선이 사라진다(`tHush`, `speechFade`) → 7.6부터 카메라가 2초에 걸쳐 둑으로 스크롤(`tScroll`, `scrollSecs`) |
-| 9.6 ~ 11.4 | 화면이 흔들리고 바위 소리(`tShake`, `shakeSecs` 1.8) |
-| 11.4 (`tBurst`) | 하양 번쩍(`flashSecs` .3)·둑 붕괴·물 소리. 여기부터 구운 시간이 2배속(`surgeRate`) |
-| 12.65 (`tCut`) | 컷 — 여울로. 우상단(상류)에서 물이 강을 따라 내려온다 |
+| 0 ~ 0.6 | (장면에서 들어올 때만) 장면이 어두워진다(`sceneDarken`). 이 사이 병사 군이 나타날 준비를 한다 |
+| 0.6 ~ 1.2 | 어둠 속에서 대군과 조홍이 첫 샷 화면 밖 오른쪽 아래(`suigongOpening`)에 서서 걷기 시작하고 밝아진다(`sceneLighten`) → **여울 첫 샷**(카메라 `suigongOpenCam`: 강은 화면 오른쪽 아래 절반). 대군이 오른쪽 아래에서 걸어 들어와 여울을 건넌다 |
+| 5.0 ~ 5.7 ~ 6.4 | 여울이 어두워졌다(`tFadeOut`→`tBlack`) 둑 위 관우 샷으로 밝아진다(`tFadeIn`). 어두워진 순간 대군은 보이지 않는 곳에서 컷 자리(`suigongArmy`, 강 한가운데)로 옮겨진다 |
+| 6.6 | 관우가 칼을 휘두르며 "지금이다!" — 장면 비트의 `Play attack`·`Say`(`After`, `tOrder`) |
+| 9.1 + 1.0 | 말풍선이 사라진다(`tHush`, `speechFade`) → 10.1부터 카메라가 2초에 걸쳐 둑으로 스크롤(`tScroll`, `scrollSecs`) |
+| 12.1 ~ 13.9 | 화면이 흔들리고 바위 소리(`tShake`, `shakeSecs` 1.8) |
+| 13.9 (`tBurst`) | 하양 번쩍(`flashSecs` .3)·둑 붕괴·물 소리. 여기부터 구운 시간이 2배속(`surgeRate`) |
+| 15.15 (`tCut`) | 컷 — 여울로(`suigongFordCam`). 대군이 강 한가운데를 건너는 중이다. 우상단(상류)에서 물이 강을 따라 내려온다 |
 | 물보라 시작(`strike`, 구운 `spray.at`) | 물머리가 병사에 부서진다: `flood-crash`·`flood-spray`. 그 1.4초·1.1초 전에 병사 둘이 상류를 보며 "물이다!" "피해라!"(`suigongCries`) |
 | `tCut + fordSecs − fordWhite` | 흰색이 들어오기 시작 → `fordWhite`(0.6)에 가득 → `fordHold`(0.8) 유지. 이때가 `end`. `fordSecs`는 구운 여울 샷 길이 ÷ `surgeRate` |
 | end + 0.7 | 흰 화면이 걷힌다(`suigongClearSecs`) |
 
 ### 5.2 병사의 행군
 병사는 이야기 장면의 걷기와 같은 방식으로 한 칸씩(`stepTime`) NW(u 감소)로 걷는다(`marchCell`): 걷기 동작을 제 속도로, 칸이 시작될 때 발소리(기병은 말발굽)
-하나. 시작 칸은 행(v)마다 어긋나게(`marchPhase`) 해 한 줄로 발맞추지 않는다. 대군의 칸 목록은 `suigongArmy()` — 4배율 여울 샷에 보이는 칸(과 화면
-밖 조금, 컷 뒤 행군해 들어오는 칸)을 채우도록 계산돼 있다. **병사는 컷 때 행군 선두보다 `marchLead`(11)칸 앞서 서 있다**가 첫 샷 동안 그만큼 걸어
-컷 뒤 화면에서 같은 격자를 이룬다. 물이 닿으면(`u.flood > 4`) 쓰러지는 동작(`hit`)과 흔들림 후 하류로 쓸려 가며(`suigongWash`: 약 2.2~3.4칸, 1.2초,
+하나. 첫 칸에서 출발하는 지점(`marchPhase`)은 행(v)마다, 또 같은 행에서도 병사마다 조금씩(반 칸 미만이라 앞사람에게 붙지 않음) 다르고, 출발할 때마다
+(처음과 언덕 샷 뒤 다시 걸을 때) 걷기 동작도 병사마다 다른 지점에서 시작해 발이 맞지 않는다(2026-12-03, 전엔 행마다 같아 격자처럼 행군). 대군의 칸
+목록은 `suigongArmy()` — 4배율 여울 샷에 보이는 칸(과 화면 밖 조금, 컷 뒤 행군해 들어오는 칸) 중 `marchKeeps`가 남긴 칸이다: 행마다 시작점을 달리한
+4칸 묶음에서 둘(물머리가 부서지는 여울 첫 두 행은 셋)을 `marchNoise`로 골라 대열이 들쭉날쭉하고, 외치는 병사 둘의 칸은 늘 남긴다. 552명 → 298명
+(보병 261·기병 37). **첫 샷에서는 행마다 첫 병사가 화면 밖 오른쪽 아래(그 행의 화면 마지막 칸에서 한두 칸 더)에, 나머지는 컷 때의 간격 그대로 뒤에
+서서**(`suigongOpening`, 화면 크기·배율로 계산) 걸어 들어온다. 조홍은 제 행 첫 병사보다 한 칸 앞. 화면이 까매지면 모두 컷 자리(`suigongArmy`의 칸,
+조홍은 `suigongLeader`)로 옮겨져 컷 뒤 화면에서 그 자리부터 걷는다(2026-12-03, 전엔 첫 샷부터 대군이 강을 메우고 있었다). 물이 닿으면(`u.flood > 4`) 쓰러지는 동작(`hit`)과 흔들림 후 하류로 쓸려 가며(`suigongWash`: 약 2.2~3.4칸, 1.2초,
 흔들리며) 서서히 사라진다. 외친 병사는 걸음을 멈추고 NE(상류)를 본다.
 
 ### 5.3 소리 큐 (`arrange()`)
@@ -142,7 +146,7 @@ FLOOD_RES=0.5 uv run --with numpy --with scipy --with pillow python tools/floods
 - 배역: 조홍, 병사 열(`조인군#1`~`#8` 보병 `light_infantry`, `#9`·`#10` 기병 `light_cavalry`, 위 진영), 관우(전투 조형 `guanyu_heavy_cavalry`+적토마, (19,7)), 미축((20,7)).
 - `NoSkip: ["c25-e05"]` — 클릭으로 비트를 건너뛰지 못한다.
 - `c25-e05`의 줄 앞 비트: 조홍과 병사가 동쪽 기슭에서 서쪽으로 모래톱을 걷는다(`Move`, `Free`), 2.6초 뒤 줄이 뜬다 — **여기까지는 보통 장면 연출**.
-- `c25-e05`의 줄 뒤(닫는) 비트: `Surge` 단계 + `관우 Play attack(After 4.1)` + `관우 Say "지금이다!"(After 4.2)`. 이 비트가 끝나면 다음 노드(전투 노드)로 넘어가고
+- `c25-e05`의 줄 뒤(닫는) 비트: `Surge` 단계 + `관우 Play attack(After 6.6)` + `관우 Say "지금이다!"(After 6.7)`. 이 비트가 끝나면 다음 노드(전투 노드)로 넘어가고
   장면이 검게 어두워진다(`nextNode`의 `leaving`).
 
 조홍의 줄(`story25.json` `c25-e05`): "강바닥이 드러났다! 유비가 달아난 길이다, 놓치지 말고 건너라!"
@@ -157,8 +161,8 @@ FLOOD_RES=0.5 uv run --with numpy --with scipy --with pillow python tools/floods
 1. `startStep`이 `Surge`를 보면 `beginSceneSuigong`: 구운 수공을 읽고, 대군(`수공#N`)을 장면 배우로 `fade = 1`(안 보임)로 만들어 `scene.actors`에 넣고 `free`로 표시해
    비트가 이들의 걷기를 기다리지 않게 한다. 쇼를 만들고 `scene.wait`를 쇼의 `end`로 둔다.
 2. 쇼가 `units()`로 장면의 배우를 움직인다(전투에서는 필드의 `g.vis`). 이 한 함수가 두 모드를 가른다.
-3. 쇼 시작 0.35초 동안 장면이 어두워진다. 어둠에서 `change()`가 한 번 불린다: 걷던 배우의 길을 끊고, 장면의 병사 배역은 `gone`, 대군은 `fade = 0`, 조홍은 행군 자리로.
-   카메라·배율은 그 뒤에야 쇼가 잡는다(0.35초 동안은 장면의 샷 그대로).
+3. 쇼 시작 0.6초 동안 장면이 어두워진다. 어둠에서 `change()`가 한 번 불린다: 걷던 배우의 길을 끊고, 장면의 병사 배역은 `gone`, 대군은 `fade = 0`, 조홍은 행군 자리로.
+   카메라·배율은 그 뒤에야 쇼가 잡는다(0.6초 동안은 장면의 샷 그대로).
 4. 쇼가 도는 동안 장면 카메라는 멈춘다(`updateScene`의 `g.show == nil` 조건). 말풍선은 장면의 `emote`(`Say`·외침)로 그린다.
 5. 쇼가 끝나면(`over`) 비트가 끝나고 이야기가 다음 노드(출전 준비)로 간다. **흰 화면은 이야기가 그 노드를 떠날 때까지 붙들렸다가**(`hold`) 출전 준비 위로 걷힌다.
 
@@ -171,7 +175,7 @@ FLOOD_RES=0.5 uv run --with numpy --with scipy --with pillow python tools/floods
 
 ## 8. 개발용 데모와 테스트
 
-- 전투 지도용 데모(장면 없이 쇼만): `go run ./cmd/_uidemo-vm -ui suigong -stage B25 -frames 937 -mp4 reports/uidemo/suigong.mp4`
+- 전투 지도용 데모(장면 없이 쇼만): `go run ./cmd/_uidemo-vm -ui suigong -stage B25 -frames 1270 -mp4 reports/uidemo/suigong.mp4`
   (`demoSuigong`이 전투 필드에 수공 땅을 코드로 칠하고(`suigongGround`) `beginSuigong`으로 쇼를 연다. 배역은 `suigongDemoGroup`이 25장 장면의 `Surge` 단계에서 읽는다.
   소리 흔적은 `SRPG_SFX_TRACE=...`, 영상에 입히는 건 `tools/sfx/dub.py`.)
 - 장면에서 직접 보려면 `-ui`로 가는 임시 데모에서 노드를 `c25-e05`로 두고 `g.advanceDialogue()`를 눌러 보면 된다(`d.edit`로 노드를 옮기고 `d.playGame = true`).
@@ -186,7 +190,7 @@ FLOOD_RES=0.5 uv run --with numpy --with scipy --with pillow python tools/floods
 | 강·둑·여울 위치, 언덕 높이 | `floodsim.py` 상수 + `uidemo_suigong.go` 상수 + `baihe_dike.py` — 세 곳을 같이, 다시 굽고 장면 지도를 다시 만든다 |
 | 쇼의 길이·암전·흔들림·카메라 | `uidemo_suigong.go`의 `t*`·`ford*` 상수 |
 | 대사·누가 서 있는지 | `ch25.json`·`story25.json`(장면 배역·비트) |
-| 병사 수·행군 | `suigongArmy()`, `marchLead`, `marchAfter` |
+| 병사 수·행군 | `suigongArmy()`, `suigongOpening()`, `suigongOpenCam`, `marchAfter` |
 | 외침 | `suigongCries` |
 | 다른 장에서 쓰기 | 지도를 같은 배치로 두거나, 다른 배치면 굽기부터 새로. 장면에 `Surge`+`Army` 단계 |
 | 물 다시 굽지 않고 되돌리고 싶은 것 | 데이터는 그대로 두고 장면 비트·지도만 고친다(이번 이식이 그랬다) |

@@ -12,6 +12,7 @@
   "pingyuan": {
    "Map": "S_pingyuan",
    "Name": "평원현",
+   "Music": "quiet-water",
    "At": [
     11,
     7
@@ -291,6 +292,7 @@
   "office": {
    "Map": "S_zhuo_office",
    "Name": "평원현 · 현청",
+   "Music": "suno-story",
    "At": [
     9,
     5
@@ -340,6 +342,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "At": [
     6,
     7
@@ -386,6 +389,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7

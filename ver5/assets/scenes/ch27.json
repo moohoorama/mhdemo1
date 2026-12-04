@@ -3,6 +3,7 @@
   "c27-detour": {
    "Map": "S_changban",
    "Time": "dusk",
+   "Music": "suno-story",
    "Nodes": ["c27-detour", "c27-detour-line"],
    "Ambient": [{"CamAt": [7, 4]}],
    "Cast": {
@@ -14,6 +15,7 @@
   },
   "c27-arrive": {
    "Map": "S_jiangxia_harbor",
+   "Music": "mountains-rivers",
    "Nodes": ["c27-arrive", "c27-a01", "c27-a02", "c27-a03", "c27-a04", "c27-a05", "c27-a06", "c27-a07", "c27-a08"],
    "Ambient": [{"CamAt": [7, 5]}],
    "Cast": {
@@ -46,6 +48,7 @@
   },
   "c27-bengkou": {
    "Map": "S_guangling_camp",
+   "Music": "emerald-peaks",
    "Nodes": ["c27-bengkou", "c27-b01", "c27-b02", "c27-b03", "c27-b04", "c27-b05", "c27-b06", "c27-b07", "c27-b08", "c27-b09", "c27-b10", "c27-b11", "c27-b12", "c27-bengkou-depart"],
    "Cast": {
     "주유": {"At": [8, 7], "Face": "SW"},
@@ -86,6 +89,7 @@
   },
   "c27-return": {
    "Map": "S_xiaopei_office",
+   "Music": "empty-mountain",
    "Cut": true,
    "Nodes": ["c27-return", "c27-r01", "c27-r02"],
    "Cast": {
@@ -103,6 +107,7 @@
   },
   "c27-muster": {
    "Map": "S_xiaopei_office",
+   "Music": "empty-mountain",
    "Nodes": ["c27-muster", "c27-m01", "c27-m02", "c27-m03", "c27-m04", "c27-m05", "c27-m06", "c27-m07", "c27-m08", "c27-m09", "c27-m10", "c27-m11", "c27-march"],
    "Cast": {
     "유비": {"At": [3.25, 2.75], "Face": "SW"},
@@ -134,12 +139,13 @@
   },
   "c27-end-camp": {
    "Map": "S_xiaopei_office",
+   "Music": "empty-mountain",
    "Nodes": ["c27-end-camp", "c27-f01", "c27-booty", "c27-f02", "c27-f03", "c27-f04", "c27-f05", "c27-f06", "c27-f07", "c27-f08", "c27-f09", "c27-f10", "c27-f11", "c27-f12", "c27-f13", "c27-f14", "c27-f15", "c27-f16", "c27-f17", "c27-f18", "c27-f19", "c27-f20", "c27-f21", "c27-f22", "c27-f23", "c27-f24", "c27-f25", "c27-f26", "c27-f27", "c27-law-path", "c27-f28", "c27-f28n", "c27-f29", "c27-f30", "c27-f31", "c27-f32", "c27-f33", "c27-f34", "c27-f35", "c27-f36", "c27-f37", "c27-f38", "c27-feast"],
    "Cast": {
     "유비": {"At": [3.25, 2.75], "Face": "SW"},
     "제갈량": {"At": [2.25, 3.75], "Face": "SE"},
     "간옹": {"At": [3.75, 1.75], "Face": "SW"},
-    "군사#1": {"At": [3.25, 4.75], "Face": "NE", "Faction": "shu", "Sprite": "guards", "Off": true},
+    "병사": {"At": [3.25, 4.75], "Face": "NE", "Faction": "shu", "Sprite": "guards", "Off": true},
     "군사#2": {"At": [4.25, 4.75], "Face": "NW", "Faction": "shu", "Sprite": "guards", "Off": true},
     "장비": {"At": [4.25, 4.75], "Face": "NW", "Off": true},
     "조운": {"At": [3.25, 4.75], "Face": "NW", "Off": true},
@@ -148,12 +154,12 @@
    "Beats": {
     "c27-f03": [
      [
-      [{"Actor": "군사#1", "Move": [3.25, 4.25], "Enter": [3.25, 4.75], "Face": "NE"}]
+      [{"Actor": "병사", "Move": [3.25, 4.25], "Enter": [3.25, 4.75], "Face": "NE"}]
      ]
     ],
     "c27-f07": [
      [
-      [{"Actor": "유비", "Move": [3.25, 5.25], "Exit": true, "Face": "SW"}, {"Actor": "군사#1", "Move": [4.25, 5.25], "Exit": true, "Face": "SW"}],
+      [{"Actor": "유비", "Move": [3.25, 5.25], "Exit": true, "Face": "SW"}, {"Actor": "병사", "Move": [4.25, 5.25], "Exit": true, "Face": "SW"}],
       [{"Actor": "장비", "Move": [4.25, 4.25], "Enter": [4.25, 4.75], "Face": "NW"}]
      ]
     ],
@@ -216,6 +222,7 @@
   },
   "c27-summary": {
    "Map": "S_road",
+   "Music": "suno-journey",
    "Nodes": ["c27-summary", "c27-sum1", "c27-sum2", "c27-sum3", "c27-sum4", "c27-sum5"],
    "Cast": {
    },

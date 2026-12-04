@@ -10,7 +10,8 @@
   "P": {"sprite": "floor_palace", "edge": "#222b38"},
   "C": {"sprite": "floor_carpet", "edge": "#650d24"},
   "M": {"sprite": "floor_mat", "edge": "#4a3e30"},
-  "Q": {"sprite": "floor_rampart", "edge": "#686256"}
+  "Q": {"sprite": "floor_rampart", "edge": "#686256"},
+  "I": {"sprite": "floor_iwall", "edge": "#161414"}
  },
  "heights": {
   "2": {"lift": 146, "faces": "tcliff", "foot": "cfoot", "back": "blip"},
@@ -18,7 +19,8 @@
   "4": {"lift": 120, "faces": "rdwall", "foot": "cfoot", "rim": "rrim", "cut": "rwall_cut"},
   "5": {"lift": 16, "faces": "pdeck", "foot": "cfoot", "rim": "prail"},
   "6": {"lift": 8, "faces": "pstep", "foot": "cfoot"},
-  "7": {"lift": 26, "faces": "ccliff", "foot": "cfoot"}
+  "7": {"lift": 26, "faces": "ccliff", "foot": "cfoot"},
+  "8": {"lift": 96, "faces": "iwall", "foot": "cfoot"}
  },
  "walls": {"swall": {"block": "swall2", "parapet": "sparapet", "shade": "swall2_shade", "cut": "swall2_cut"}, "cwall": {"piece": "cwall", "cut": "cwall_cut"},
   "bashu_twall": {"piece": "bashu_twall"},

@@ -59,7 +59,7 @@ stage = {
     'Groups': [{'Name': '본대', 'Area': 1, 'Required': ['liubei']},
                {'Name': '둑의 군사', 'Area': 2, 'Required': ['guanyu', 'mizhu']}],
     'Enemies': enemies,
-    'Reward': {'money': 2000},
+    'Reward': {'money': 2000, 'insu_high': 1},
     'Duels': [{
         'ID': 'xinye-zhangfei-xuchu', 'Ally': 'zhangfei', 'Enemy': 'xuchu', 'Outcome': 'victory', 'AllyResult': 'stay',
         'EnemyResult': 'retreat', 'Text': '허저가 장비와 세 합을 겨루다 불과 물에 지친 군사를 끌고 물러났다.',

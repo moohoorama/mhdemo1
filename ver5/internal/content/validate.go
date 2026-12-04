@@ -351,6 +351,9 @@ func (d *Data) Validate() error {
 					return fmt.Errorf("node %s speaker %s", n.ID, id)
 				}
 			}
+			if !validListener(n.Listener, n.Speaker, d.Has) {
+				return fmt.Errorf("node %s listener %s", n.ID, n.Listener)
+			}
 		case "narrate":
 			if n.Text == "" || n.Speaker != "" {
 				return fmt.Errorf("node %s: narrate needs text and no speaker", n.ID)

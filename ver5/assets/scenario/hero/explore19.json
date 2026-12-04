@@ -12,6 +12,7 @@
   "road": {
    "Map": "S_field_road",
    "Name": "연주 부근",
+   "Music": "suno-journey",
    "Time": "night",
    "At": [
     10,

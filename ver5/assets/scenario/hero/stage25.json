@@ -49,58 +49,58 @@
  "Map": "map25.json",
  "Allies": [
   {
-   "X": 2,
-   "Y": 19
+   "X": 6,
+   "Y": 15
   },
   {
-   "X": 3,
-   "Y": 19
-  },
-  {
-   "X": 2,
-   "Y": 20
-  },
-  {
-   "X": 3,
-   "Y": 20
-  },
-  {
-   "X": 4,
-   "Y": 19
-  },
-  {
-   "X": 4,
-   "Y": 20
-  },
-  {
-   "X": 2,
-   "Y": 21
-  },
-  {
-   "X": 3,
-   "Y": 21
-  },
-  {
-   "X": 4,
-   "Y": 21
+   "X": 7,
+   "Y": 15
   },
   {
    "X": 5,
-   "Y": 20
+   "Y": 15
+  },
+  {
+   "X": 6,
+   "Y": 14
+  },
+  {
+   "X": 7,
+   "Y": 14
+  },
+  {
+   "X": 5,
+   "Y": 14
+  },
+  {
+   "X": 6,
+   "Y": 16
+  },
+  {
+   "X": 7,
+   "Y": 16
+  },
+  {
+   "X": 5,
+   "Y": 16
+  },
+  {
+   "X": 4,
+   "Y": 15
   }
  ],
  "Recommend": {
   "liubei": {
-   "X": 2,
-   "Y": 19
+   "X": 6,
+   "Y": 15
   },
   "guanyu": {
-   "X": 2,
-   "Y": 21
+   "X": 7,
+   "Y": 14
   },
   "mizhu": {
    "X": 5,
-   "Y": 20
+   "Y": 16
   }
  },
  "Groups": [
@@ -141,8 +141,7 @@
    "Character": "xuchu",
    "X": 17,
    "Y": 8,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 60,
    "Rank": "troop",
    "Facing": "SW"
@@ -283,8 +282,7 @@
    "Character": "troop_cavalry",
    "X": 18,
    "Y": 9,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 70,
    "Group": "rearguard",
    "Shift": -0.12,
@@ -294,8 +292,7 @@
    "Character": "troop_cavalry",
    "X": 18,
    "Y": 10,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 70,
    "Group": "rearguard",
    "Shift": -0.12,
@@ -305,8 +302,7 @@
    "Character": "troop_cavalry",
    "X": 17,
    "Y": 10,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 70,
    "Group": "rearguard",
    "Shift": -0.12,
@@ -316,8 +312,7 @@
    "Character": "troop_cavalry",
    "X": 19,
    "Y": 9,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 70,
    "Group": "rearguard",
    "Shift": -0.12,
@@ -327,8 +322,7 @@
    "Character": "troop_cavalry",
    "X": 16,
    "Y": 11,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 70,
    "Group": "rearguard",
    "Shift": -0.12,
@@ -338,8 +332,7 @@
    "Character": "troop_cavalry",
    "X": 19,
    "Y": 7,
-   "Policy": "flee",
-   "GoalArea": 20,
+   "Policy": "assault",
    "HPPct": 70,
    "Group": "rearguard",
    "Shift": -0.12,
@@ -347,7 +340,8 @@
   }
  ],
  "Reward": {
-  "money": 2000
+  "money": 2000,
+  "insu_high": 1
  },
  "Duels": [
   {
@@ -369,7 +363,7 @@
     {
      "Kind": "talk",
      "Title": "허저가 받다",
-     "Speech": "장익덕이냐. 뒤를 막는 김에 네 목도 가져가마!",
+     "Speech": "장익덕이냐. 마침 잘 왔다, 네 목부터 가져가마!",
      "Side": 1,
      "Duration": 3.2
     },
@@ -695,13 +689,13 @@
   {
    "ID": 1,
    "Rect": {
-    "X": 2,
-    "Y": 19,
+    "X": 4,
+    "Y": 14,
     "W": 4,
     "H": 3
    },
    "Name": "본대 자리",
-   "Description": "남서쪽. 유비·관우·미축과 일곱"
+   "Description": "남서쪽 들머리. 유비·관우·미축과 일곱"
   },
   {
    "ID": 20,
@@ -713,17 +707,6 @@
    },
    "Name": "완으로 가는 길",
    "Description": "북서쪽 끝. 조인의 군세가 닿으면 빠져나간다"
-  },
-  {
-   "ID": 21,
-   "Rect": {
-    "X": 0,
-    "Y": 8,
-    "W": 29,
-    "H": 8
-   },
-   "Name": "들판 가운데",
-   "Description": "아군이 들어서면 허저와 기병이 돌아서서 막는다"
   }
  ],
  "Events": [
@@ -737,7 +720,7 @@
       "rearguard"
      ],
      "Stat": "attack",
-     "Value": -30
+     "Value": -20
     },
     {
      "Kind": "buff",
@@ -746,7 +729,7 @@
       "rearguard"
      ],
      "Stat": "defense",
-     "Value": -30
+     "Value": -20
     },
     {
      "Kind": "buff",
@@ -755,7 +738,7 @@
       "rearguard"
      ],
      "Stat": "mind",
-     "Value": -30
+     "Value": -20
     },
     {
      "Kind": "buff",
@@ -764,7 +747,7 @@
       "rearguard"
      ],
      "Stat": "agility",
-     "Value": -30
+     "Value": -20
     },
     {
      "Kind": "buff",
@@ -773,7 +756,7 @@
       "rearguard"
      ],
      "Stat": "morale",
-     "Value": -30
+     "Value": -20
     },
     {
      "Kind": "buff",
@@ -781,7 +764,7 @@
       "xuchu"
      ],
      "Stat": "attack",
-     "Value": -30,
+     "Value": -20,
      "Turns": 1
     },
     {
@@ -790,7 +773,7 @@
       "xuchu"
      ],
      "Stat": "defense",
-     "Value": -30,
+     "Value": -20,
      "Turns": 1
     },
     {
@@ -799,7 +782,7 @@
       "xuchu"
      ],
      "Stat": "mind",
-     "Value": -30,
+     "Value": -20,
      "Turns": 1
     },
     {
@@ -808,7 +791,7 @@
       "xuchu"
      ],
      "Stat": "agility",
-     "Value": -30,
+     "Value": -20,
      "Turns": 1
     },
     {
@@ -817,7 +800,7 @@
       "xuchu"
      ],
      "Stat": "morale",
-     "Value": -30,
+     "Value": -20,
      "Turns": 1
     },
     {
@@ -833,7 +816,18 @@
      "Lines": [
       {
        "Actor": "caoren",
-       "Text": "불에 물까지……. 완으로 물러난다. 대오는 버려라, 살아서 가는 것이 먼저다!"
+       "Text": "불에 물까지……. 완으로 물러난다. 대오는 버려라, 살아서 가는 것이 먼저다!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xuchu",
+       "Text": "자효는 먼저 가시오! 유비는 이 허저가 맡겠소. 기병은 나를 따르라!",
+       "Listener": "caoren"
       }
      ]
     },
@@ -842,7 +836,8 @@
      "Lines": [
       {
        "Actor": "jianyong",
-       "Text": "현덕, 그냥 둬도 달아날 군사일세."
+       "Text": "현덕, 그냥 둬도 달아날 군사일세.",
+       "Listener": "liubei"
       }
      ]
     },
@@ -851,32 +846,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "달아나게 두면 열흘 뒤에 다시 오네. 조인만은 잡아야 하네."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ID": "rearguard-turns",
-   "If": [
-    "at:player:21"
-   ],
-   "Do": [
-    {
-     "Kind": "ai",
-     "Targets": [
-      "xuchu",
-      "rearguard"
-     ],
-     "Policy": "react"
-    },
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "xuchu",
-       "Text": "자효는 먼저 가시오! 뒤는 이 허저가 막소!"
+       "Text": "달아나게 두면 열흘 뒤에 다시 오네. 조인만은 잡아야 하네.",
+       "Listener": "jianyong"
       }
      ]
     }
@@ -894,6 +865,7 @@
       {
        "Actor": "caoren",
        "Text": "신야에서 두 번이나……. 유비, 이 빚은 잊지 않는다!",
+       "Listener": "liubei",
        "Offstage": true
       }
      ]

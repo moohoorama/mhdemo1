@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_jiangling",
    "Name": "강릉성",
+   "Music": "quiet-water",
    "At": [
     6,
     16
@@ -190,6 +191,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "painted-pavilion",
    "At": [
     7,
     7
@@ -231,6 +233,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "At": [
     6,
     7
@@ -263,6 +266,7 @@
   "office": {
    "Map": "S_xiaopei_office",
    "Name": "관청",
+   "Music": "echoes-empire",
    "At": [
     5,
     10

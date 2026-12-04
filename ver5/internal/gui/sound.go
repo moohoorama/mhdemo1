@@ -387,7 +387,11 @@ func (g *Game) musicFor() string {
 		case "battle":
 			return m.Sortie
 		case "explore":
-			return byMap(g.S.Engine.ExploreFile().Areas[o.Spot.Area].Map, m.Explore)
+			area := g.S.Engine.ExploreFile().Areas[o.Spot.Area]
+			if area.Music != "" {
+				return area.Music
+			}
+			return byMap(area.Map, m.Explore)
 		}
 		if def, _ := g.scenes.For(o.Node); def != nil {
 			if def.Music != "" {

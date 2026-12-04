@@ -20,54 +20,63 @@
    "ID": "c27v-a01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "양양은 북쪽과 동쪽이 한수입니다. 뭍으로 닿는 길은 서쪽과 남쪽뿐입니다. 성 안에는 조인이 있습니다."
   },
   {
    "ID": "c27v-a02",
    "Kind": "say",
    "Speaker": "zhouyu",
+   "Listener": "all",
    "Text": "물은 강동이 맡겠소. 채모의 배는 수만 많지 노 젓는 손이 겁을 먹었소. 그것을 치우고 동쪽 수문을 두드리겠소."
   },
   {
    "ID": "c27v-a03",
    "Kind": "say",
    "Speaker": "liuqi",
+   "Listener": "zhouyu",
    "Text": "성 안 수군은 아버님이 기른 사람들입니다. 제가 뱃머리에 서겠습니다."
   },
   {
    "ID": "c27v-a04",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "all",
    "Text": "문제는 뭍입니다. 조조의 본대가 한수 상류를 건너 서쪽으로 돌아오고 있습니다."
   },
   {
    "ID": "c27v-a05",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "all",
    "Text": "서쪽 진채가 뚫리면 포위가 풀리고, 우리는 성과 대군 사이에 낍니다."
   },
   {
    "ID": "c27v-a06",
    "Kind": "say",
    "Speaker": "zhouyu",
+   "Listener": "liubei",
    "Text": "유 예주, 뭍에서 조조를 이길 수 있소?"
   },
   {
    "ID": "c27v-a07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhouyu",
    "Text": "이길 수는 없소. 도독이 성을 떨어뜨릴 때까지 버틸 수는 있소."
   },
   {
    "ID": "c27v-a08",
    "Kind": "say",
    "Speaker": "zhouyu",
+   "Listener": "liubei",
    "Text": "그럼 누가 먼저 뚫느냐의 싸움이군. 조조가 그대의 진채를 먼저 뚫느냐, 내가 양양을 먼저 뚫느냐."
   },
   {
    "ID": "c27v-a09",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhouyu",
    "Text": "도독, 늦으면 우리가 성까지 뚫어 버릴 거유."
   },
   {
@@ -90,49 +99,168 @@
    "ID": "c27v-b01",
    "Kind": "say",
    "Speaker": "liuqi",
-   "Text": "숙부, 저 자리는 제가 앉기에는 큽니다. 몸도 따르지 않습니다."
+   "Listener": "liubei",
+   "Text": "숙부, 저 자리는 제가 앉기에는 큽니다. 아버님이 앓으실 때 문 앞에서 돌려보내졌던 몸입니다."
   },
   {
    "ID": "c27v-b02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liuqi",
    "Text": "조카의 자리일세. 앉게. 일은 우리가 거들겠네."
   },
   {
    "ID": "c27v-b03",
    "Kind": "say",
-   "Speaker": "zhouyu",
-   "Text": "성은 강동의 배가 뚫었소. 그 셈은 따로 해야 할 것이오."
+   "Speaker": "liuqi",
+   "Listener": "all",
+   "Text": "다들 들으시오. 오늘부터 황숙을 정말 제 작은아버지로 모시겠소. 황숙의 명은 곧 내 명이니, 그리 알고 따르시오."
   },
   {
    "ID": "c27v-b04",
    "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Text": "목책은 저희가 지켰습니다. 셈은 조조가 완으로 물러간 뒤에 하시지요."
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형, 대답 소리가 우리 군사들보다 크네유."
   },
   {
    "ID": "c27v-b05",
    "Kind": "say",
-   "Speaker": "lusu",
-   "Text": "도독, 오늘은 술부터 듭시다."
+   "Speaker": "guanyu",
+   "Listener": "zhangfei",
+   "Text": "익덕."
   },
   {
    "ID": "c27v-b06",
    "Kind": "say",
-   "Speaker": "zhangfei",
-   "Text": "형, 지난달엔 저 문 밖에서 화살 받던 성이유."
+   "Speaker": "zhouyu",
+   "Listener": "liuqi",
+   "Text": "성은 강동의 배가 뚫었소. 그 셈은 따로 해야 할 것이오."
   },
   {
    "ID": "c27v-b07",
    "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "zhouyu",
+   "Text": "강하와 하구를 드리겠습니다. 제가 숨어 지내던 땅이니, 제가 드리는 것이 맞습니다. 거기 사람들 잘 부탁드립니다."
+  },
+  {
+   "ID": "c27v-b08",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "zhouyu",
+   "Text": "받는 쪽이 부탁을 듣는구려. 도독, 셈은 끝났소. 오늘은 술부터 듭시다."
+  },
+  {
+   "ID": "c27v-b09",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "liubei",
+   "Text": "숙부, 청이 하나 더 있습니다. 이 몸으로는 형주의 일을 다 볼 수 없습니다. 숙부께서 맡아 주십시오."
+  },
+  {
+   "ID": "c27v-b10",
+   "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liuqi",
+   "Text": "그건 안 되네. 문관을 시켜서라도 조카가 몸소 봐야 하네. 그래야 형주의 주인이네."
+  },
+  {
+   "ID": "c27v-b11",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "liubei",
+   "Text": "……흠. 그럼 공명 선생을 빌려주십시오. 강하로 몸을 피하라 일러 주신 분입니다. 이것만은 들어주십시오."
+  },
+  {
+   "ID": "c27v-b12",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuqi",
+   "Text": "……알겠네. 군사와 이야기해 보겠네."
+  },
+  {
+   "ID": "c27v-b13",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "liubei",
+   "Text": "고맙습니다, 숙부. 양양 수문에서 맞은 상처가 깊어 더는 서 있기 어렵습니다. 저는 먼저 들어가 쉬겠습니다."
+  },
+  {
+   "ID": "c27v-b14",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "군사, 들었소?"
+  },
+  {
+   "ID": "c27v-b15",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "들었습니다. 가겠습니다. 다만 아셔야 할 것이 있습니다."
+  },
+  {
+   "ID": "c27v-b16",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "저는 주공의 사람입니다. 그런 저를 곁에 두시겠다는 것은, 형주의 일을 주공의 뜻에 맞추시겠다는 뜻입니다."
+  },
+  {
+   "ID": "c27v-b17",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "허……."
+  },
+  {
+   "ID": "c27v-b18",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "주공, 빌려 가는 쪽이 더 남는 장사입니다."
+  },
+  {
+   "ID": "c27v-b19",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "한동안 자리를 비웁니다. 그동안은 원직의 힘을 빌리십시오. 그리고 결심을 굳힌 친구를 하나 보내겠습니다."
+  },
+  {
+   "ID": "c27v-b20",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
+   "Text": "친구라믄, 술은 잘 마셔유?"
+  },
+  {
+   "ID": "c27v-b21",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhangfei",
+   "Text": "익덕보다 잘 마십니다. 얼굴은 익덕보다 덜 곱고요."
+  },
+  {
+   "ID": "c27v-b22",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
+   "Text": "……그건 칭찬이유, 욕이유?"
+  },
+  {
+   "ID": "c27v-b23",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
    "Text": "이번에는 안에서 문을 닫는군. ……가세, 할 일이 많네."
   },
   {
-   "ID": "c27v-join-pangtong",
-   "Kind": "join",
-   "Character": "pangtong",
-   "Event": "join-pangtong-27v"
+   "ID": "c27v-leave-zhugeliang",
+   "Kind": "leave",
+   "Character": "zhugeliang",
+   "Event": "leave-zhugeliang-27v"
   },
   {
    "ID": "c27v-card",
@@ -166,18 +294,14 @@
   {
    "ID": "c27v-sum4",
    "Kind": "narrate",
-   "Text": "조조는 남양으로 물러났고, 형주는 유기를 받든 유비의 땅이 되었다.",
+   "Text": "조조는 남양으로 물러났고, 유기는 강릉에서 형주를 다스리며 유비는 양양에 남아 북쪽을 막았다.",
    "Bare": true
   },
   {
    "ID": "c27v-sum5",
    "Kind": "narrate",
-   "Text": "서로가 쉽지 않음을 자각한 세 세력은, 이제 서쪽으로 눈을 돌리기 시작했다.",
+   "Text": "숨 고를 틈도 없이, 온전한 힘을 남긴 조조의 눈이 다시 남쪽으로 향하기 시작했다.",
    "Bare": true
-  },
-  {
-   "ID": "c27v-end",
-   "Kind": "end"
   }
  ],
  "Events": [

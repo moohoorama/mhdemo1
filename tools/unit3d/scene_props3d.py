@@ -1003,6 +1003,118 @@ def well():
     return draw()
 
 
+# The packed earth and roof-tile coping of the regional earth walls (jiangnan_ewall), sampled from their sprites.
+EARTH, EARTH_LOOSE, COPING, COPING_GROOVE = '#5c402a', '#7c583a', '#566466', '#222a2e'
+R.COLOR.update({'η': (0x3c, 0x2a, 0x1e), 'θ': (0x4a, 0x36, 0x29), 'ι': (0x5c, 0x40, 0x2a), 'κ': (0x7c, 0x58, 0x3a),
+                'λ': (0xa0, 0x7a, 0x50), 'μ': (0xc4, 0x9c, 0x68),
+                'ν': (0x22, 0x2a, 0x2e), 'ξ': (0x40, 0x4e, 0x52), 'π': (0x56, 0x64, 0x66), 'φ': (0x8c, 0x9e, 0xa0)})
+R.add_ramps({EARTH: 'ηθικ', EARTH_LOOSE: 'θικλ', COPING: 'νξφφ', COPING_GROOVE: 'ννξξ'})
+
+
+def turn(yaw=0, pitch=0, roll=0):
+    """Rotation matrix in degrees: roll about x, then pitch about y, then yaw about z."""
+    a, b, c = map(math.radians, (roll, pitch, yaw))
+    rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+    ry = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]])
+    rz = np.array([[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]])
+    return rz @ ry @ rx
+
+
+def tbox(c, size, rot, color):
+    """m.box turned by rot about its centre c."""
+    c, h = V(*c), V(*size) / 2
+    pts = [c + rot @ (h * V(x, y, z)) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    for ids in ([0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]):
+        m.poly([pts[i] for i in ids], color)
+
+
+def mound(height, radius, lumps, n=20, sharp=.7):
+    """A heap of loose earth as a height field on the ground: a dome whose outline wobbles with the angle (no
+    ellipse), plus lumps (x, y, r, h) summed in, a negative h a dip; returns its height function."""
+    def z(x, y):
+        a = math.atan2(y, x)
+        reach = radius * (1 + .1 * math.sin(3 * a + .7) + .06 * math.sin(5 * a + 2.1))
+        base = max(0, 1 - (x * x + y * y) / reach ** 2) ** sharp * height
+        bumps = sum(h * max(0, 1 - ((x - lx) ** 2 + (y - ly) ** 2) / r ** 2) ** 2 for lx, ly, r, h in lumps)
+        return max(0, base + bumps) if base > 0 else 0
+    span = radius * 1.2
+    g = np.linspace(-span, span, n + 1)
+    for i in range(n):
+        for j in range(n):
+            q = [(g[i], g[j]), (g[i + 1], g[j]), (g[i + 1], g[j + 1]), (g[i], g[j + 1])]
+            zs = [z(x, y) for x, y in q]
+            if max(zs) > 0:
+                m.poly([V(x, y, h) for (x, y), h in zip(q, zs)], EARTH_LOOSE)
+    return z
+
+
+def ring(z, r0, r1, color, n=16):
+    """A flat annulus at height z (a well curb's top)."""
+    for i in range(n):
+        a, b = i * math.tau / n, (i + 1) * math.tau / n
+        m.poly([V(r0 * math.cos(a), r0 * math.sin(a), z), V(r1 * math.cos(a), r1 * math.sin(a), z),
+                V(r1 * math.cos(b), r1 * math.sin(b), z), V(r0 * math.cos(b), r0 * math.sin(b), z)], color)
+
+
+def coping(c, length, rot):
+    """A run of an earth wall's tile cap broken off its wall, as the wall wears it: two tiled slopes on a ridge, a
+    dark channel between each two rows of tiles; built along local x (its eaves at local z 0, .5 wide) and turned
+    by rot about c."""
+    c = V(*c)
+
+    def at(x, y, z):
+        return c + rot @ V(x, y, z)
+    L, w, rise = length / 2, .25, .1
+    n = max(1, round(length / .3))
+    for s in (-1, 1):
+        for k in range(n):
+            x0, x1, x2 = (-L + 2 * L * (k + f) / n for f in (0, .75, 1))
+            m.poly([at(x0, 0, rise), at(x1, 0, rise), at(x1, s * w, 0), at(x0, s * w, 0)], COPING)
+            m.poly([at(x1, 0, rise), at(x2, 0, rise), at(x2, s * w, 0), at(x1, s * w, 0)], COPING_GROOVE)
+    for x in (-L, L):
+        m.poly([at(x, -w, 0), at(x, w, 0), at(x, 0, rise)], COPING_GROOVE)
+    m.rod(at(-L, 0, rise + .015), at(L, 0, rise + .015), .03, COPING_GROOVE)
+
+
+def wall_piece(c, length, height, rot, capped=False):
+    """A broken slab of the earth wall, its length along local x, 0.16 thick; capped: still wearing its coping on
+    its top (local +z) edge."""
+    tbox(c, (length, .16, height), rot, EARTH)
+    if capped:
+        coping(V(*c) + rot @ V(0, 0, height / 2), length + .04, rot)
+
+
+def well_rubble():
+    """우물 무너진 흙더미: the village well buried under the earth wall pushed over it (26장, 조운): one low heap of
+    loose packed earth and broken slabs of the wall; the top of the wall, still capped with its tiles, lies over the
+    well where it fell (the wall stood behind, at +y, and went over toward -y), loose tiles on the slope, the lip of
+    the well's stone curb showing on the right and a snapped post of its wooden frame sticking out there."""
+    rnd = np.random.default_rng(26)
+    m.meshes = []
+    disc((0, 0, 0), (0, 0, .2), .42, STONE_GREY, n=16, ends=False)  # the well curb, under the earth but its right lip
+    disc((0, 0, .2), (0, 0, .25), .46, S.STONE, n=16, ends=False)
+    ring(.25, .34, .46, S.STONE)
+    clods = [(*rnd.uniform(-.55, .55, 2), rnd.uniform(.1, .18), rnd.uniform(-.04, .06)) for _ in range(10)]
+    z = mound(.4, .74, [(-.05, .25, .35, .12), (.44, -.14, .24, -.24)] + clods, sharp=.7)
+    wall_piece((-.4, -.2, .2), .4, .3, turn(yaw=24, roll=12, pitch=-14))  # chunks of the wall's body
+    wall_piece((-.3, .36, .4), .36, .38, turn(yaw=10, roll=-35))
+    wall_piece((.28, .38, .34), .32, .32, turn(yaw=-22, roll=-48, pitch=14))
+    wall_piece((.16, -.46, .1), .2, .18, turn(yaw=-15, roll=30))
+    wall_piece((-.02, .08, .5), .58, .24, turn(yaw=6, roll=-12, pitch=-6), capped=True)  # its top, cap and all
+    for _ in range(9):  # crumbs of the wall at the foot and on the slope
+        a, d = rnd.uniform(0, math.tau), rnd.uniform(.4, .78)
+        x, y = d * math.cos(a), d * math.sin(a)
+        s = rnd.uniform(.07, .14)
+        tbox((x, y, z(x, y) + s * .3), (s, s * .8, s * .6), turn(*rnd.uniform(-40, 40, 3)), EARTH)
+    for x, y in ((.25, -.5), (-.45, -.4), (-.05, -.7), (.62, .3), (-.55, .4)):  # loose coping tiles
+        tbox((x, y, z(x, y) + .02), (.13, .09, .025), turn(rnd.uniform(0, 180), *rnd.uniform(-25, 25, 2)), COPING)
+    post, top = V(.4, .3, .05), V(.52, .26, .92)  # a post of the well frame, snapped
+    tbox((post + top) / 2, (.08, .08, np.linalg.norm(top - post)), turn(yaw=-12, pitch=8), P.PLANK_DARK)
+    tbox(top + V(.02, 0, .04), (.05, .05, .1), turn(yaw=-12, pitch=40), P.PLANK_DARK)
+    im, pivot = draw()
+    return cast_shadow(im), pivot
+
+
 ROCK, ROCK_DARK = '#9a8660', '#6e5a40'  # the cliff's tan stone, lit and in shade
 R.add_ramps({ROCK: 'UTTS', ROCK_DARK: 'fUUT'})
 
@@ -1230,7 +1342,8 @@ PROPS = {'weapon_rack': weapon_rack, 'armor_stand': armor_stand, 'candle_stand':
          'stree_willow': willow, 'stree_old': old_tree, 'stree_dead': dead_tree, 'stree_bush_0': bush, 'stree_bush_1': lambda: bush(1),
          'stree_bamboo_0': bamboo_grove, 'stree_bamboo_1': lambda: bamboo_grove(1), 'stree_bamboo_thin': bamboo_thin,
          'stree_sasa': bamboo_shoots, 'stree_plum_0': plum_tree, 'stree_plum_1': lambda: plum_tree(1),
-         'flagstones_0': flagstones, 'flagstones_1': lambda: flagstones(1), 'well': well, 'fallen_petals': fallen_petals,
+         'flagstones_0': flagstones, 'flagstones_1': lambda: flagstones(1), 'well': well, 'well_rubble': well_rubble,
+         'fallen_petals': fallen_petals,
          'market_stall': market_stall, 'market_stall_cloth': lambda: market_stall('cloth'),
          'market_stall_jar': lambda: market_stall('jar'), 'soup_stove': soup_stove, 'bench': bench, 'counter': counter,
          'house_tile': house, 'house_thatch': lambda: house('thatch'), 'house_burnt': lambda: house('burnt'),

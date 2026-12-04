@@ -242,7 +242,8 @@
        {
         "Kind": "say",
         "Unit": "liubei",
-        "Text": "후성, 약속대로 문을 열어 주시오."
+        "Text": "후성, 약속대로 문을 열어 주시오.",
+        "Listener": "houcheng"
        }
       ]
      ]
@@ -281,14 +282,16 @@
        {
         "Kind": "say",
         "Unit": "liubei",
-        "Text": "수고했소. 약속대로 목숨은 보장하겠소."
+        "Text": "수고했소. 약속대로 목숨은 보장하겠소.",
+        "Listener": "houcheng"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "houcheng",
-        "Text": "……지금이다!"
+        "Text": "……지금이다!",
+        "Listener": "all"
        }
       ]
      ]
@@ -576,7 +579,8 @@
      "Lines": [
       {
        "Actor": "caoren",
-       "Text": "유비군을 구해라!"
+       "Text": "유비군을 구해라!",
+       "Listener": "all"
       }
      ]
     },
@@ -585,7 +589,8 @@
      "Lines": [
       {
        "Actor": "xiahouyuan",
-       "Text": "우리도 들어가자!"
+       "Text": "우리도 들어가자!",
+       "Listener": "all"
       }
      ]
     },
@@ -594,7 +599,8 @@
      "Lines": [
       {
        "Actor": "chengong",
-       "Text": "잘했소, 후성! 여포님, 장료님! 가장 약한 고리인 유비군을 전멸시키십시오!"
+       "Text": "잘했소, 후성! 여포님, 장료님! 가장 약한 고리인 유비군을 전멸시키십시오!",
+       "Listener": "houcheng·lubu·zhangliao"
       }
      ]
     },
@@ -603,7 +609,8 @@
      "Lines": [
       {
        "Actor": "lubu",
-       "Text": "좋다! 달려라, 적토마! 장문원, 적을 밟아 버리자!"
+       "Text": "좋다! 달려라, 적토마! 장문원, 적을 밟아 버리자!",
+       "Listener": "zhangliao"
       }
      ]
     },
@@ -612,7 +619,8 @@
      "Lines": [
       {
        "Actor": "zhangliao",
-       "Text": "네!"
+       "Text": "네!",
+       "Listener": "lubu"
       }
      ]
     },
@@ -621,7 +629,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "모두 겁먹지 마라! 상처 입은 호랑이의 마지막 발악이다!"
+       "Text": "모두 겁먹지 마라! 상처 입은 호랑이의 마지막 발악이다!",
+       "Listener": "all"
       }
      ]
     },
@@ -630,7 +639,8 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "맞습니다. 적들은 수공에 지쳤고 바닥은 물바다입니다."
+       "Text": "맞습니다. 적들은 수공에 지쳤고 바닥은 물바다입니다.",
+       "Listener": "liubei"
       }
      ]
     },
@@ -639,7 +649,8 @@
      "Lines": [
       {
        "Actor": "zhangfei",
-       "Text": "어찌 됐건 내가 다 쓸어버리면 되는겨!"
+       "Text": "어찌 됐건 내가 다 쓸어버리면 되는겨!",
+       "Listener": "liubei"
       }
      ]
     },
@@ -681,7 +692,8 @@
      "Lines": [
       {
        "Actor": "gaoshun_lu",
-       "Text": "……"
+       "Text": "……",
+       "Listener": "self"
       }
      ]
     }
@@ -698,7 +710,8 @@
      "Lines": [
       {
        "Actor": "lubu",
-       "Text": "문원마저……! 이 물바다 속에서 누가 버티겠느냐!"
+       "Text": "문원마저……! 이 물바다 속에서 누가 버티겠느냐!",
+       "Listener": "self"
       }
      ]
     },

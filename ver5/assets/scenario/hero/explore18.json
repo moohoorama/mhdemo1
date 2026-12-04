@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_xiapi",
    "Name": "하비",
+   "Music": "quiet-water",
    "At": [
     25,
     2
@@ -435,6 +436,7 @@
   "office": {
    "Map": "S_xiaopei_office",
    "Name": "하비 · 관청",
+   "Music": "empty-mountain",
    "Zoom": 3,
    "At": [
     5,
@@ -589,6 +591,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     6,
@@ -636,6 +639,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     7,

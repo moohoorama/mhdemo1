@@ -185,6 +185,7 @@ def redcliff_stage():
         'Defeat': [{'If': ['defeated:liubei'], 'Text': '유비 퇴각'}],
         'Sub': [{'ID': 'zhangyun', 'Text': '장윤 수군을 물리친다', 'If': ['defeated:zhangyun'],
                  'Flag': 'flag-b27r-zhangyun', 'Reward': {'copper_spear': 1, 'rice': 1}}],
+        'Reward': {'insu_high': 1},
         'Areas': [
             area(81, '북쪽 퇴로', 14, 0, 10, 2, '조조 본대의 퇴로'),
             area(82, '선봉 함선', 5, 15, 4, 3, '황개의 화선이 들이받는 곳'),

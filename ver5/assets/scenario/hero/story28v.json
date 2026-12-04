@@ -1,0 +1,449 @@
+{
+ "Nodes": [
+  {
+   "ID": "c28v-card",
+   "Kind": "narrate",
+   "Text": "3막 한실중흥",
+   "Card": true
+  },
+  {
+   "ID": "c28v-walk",
+   "Kind": "explore",
+   "Explore": "explore28v_xiangyang",
+   "Opening": "c28v-open"
+  },
+  {
+   "ID": "c28v-council",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c28v-a01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "자경 선생, 먼 길 오셨소. 강동에 무슨 일이 생겼소?"
+  },
+  {
+   "ID": "c28v-a02",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "조조가 초 땅에서 수군을 모아 회수를 따라 내려왔습니다. 지금 말릉 앞까지 밀어붙이고 있습니다."
+  },
+  {
+   "ID": "c28v-a03",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "조조의 군세가 강합니다. 주 도독이 버티고 있으나, 형주에서 지원을 청하러 왔습니다."
+  },
+  {
+   "ID": "c28v-a04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "뭐여? 우리가 강릉이랑 양양에서 조조를 크게 무찔렀는데, 그놈들 군세가 아직도 강하다구유?"
+  },
+  {
+   "ID": "c28v-a05",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "zhangfei",
+   "Text": "강릉과 양양에서 앞장서 깨진 건 항복한 유종의 형주 군사들이었소. 조조 본대는 끝까지 몸을 사렸지."
+  },
+  {
+   "ID": "c28v-a06",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "all",
+   "Text": "따지고 보면 조조는 제 힘은 거의 쓰지 않고, 형주 군사력만 깎아 먹은 셈이오."
+  },
+  {
+   "ID": "c28v-a07",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "……그 영감탱이, 속이 시커먼 건 여전하구먼."
+  },
+  {
+   "ID": "c28v-a08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "알겠소, 자경 선생. 먼 길 오셨으니 잠시 쉬고 계시오. 먼저 우리끼리 방도를 상의해 보겠소."
+  },
+  {
+   "ID": "c28v-a09",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "황숙만 믿고 기다리겠습니다."
+  },
+  {
+   "ID": "c28v-a10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "동맹이 급할 때 가만있을 수는 없네. 어떻게 움직이면 좋겠소?"
+  },
+  {
+   "ID": "c28v-a11",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "번성을 치면 됩니다. 번성이 흔들리면 조조도 동쪽에만 매달리지 못할 것입니다."
+  },
+  {
+   "ID": "c28v-a12",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "번성은 조인이 지키고 한수가 둘렀습니다. 조인은 신야에서 한 번 데었으니 성문을 열지 않을 것입니다. 성 아래 묶이면 남양에서 원군이 내려옵니다."
+  },
+  {
+   "ID": "c28v-a13",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "all",
+   "Text": "바로 그 원군을 끌어내자는 것이오. 관 장군과 장 장군이 번성을 칠 듯 기세를 올려, 남양의 군사가 번성을 구하러 내려오게 유도합시다."
+  },
+  {
+   "ID": "c28v-a14",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "all",
+   "Text": "그 틈에 별동대가 돌아 들어가, 수비가 빈 남양의 보급고를 급습하는 것이오. 완성과 번성이 한꺼번에 시끄러워지면 조조도 마냥 두고 볼 수 없소. 관 장군이 번성 앞에서 버티며 대치하는 동안, 초 땅 수군으로 회수를 타고 내려가던 조조군의 기세는 분명 약해질 것이오. 남쪽에 쌓아 둔 곡식과 병장기까지 거두어 오면 일거양득이지."
+  },
+  {
+   "ID": "c28v-a15",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "번성으로 눈을 묶고, 남양의 보급고를 친다……. 별동대는 빠르고 날랜 장수가 맡아야겠구려."
+  },
+  {
+   "ID": "c28v-a16",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "제가 가겠습니다. 기병을 이끌고 보급고만 털고 빠져나오겠습니다."
+  },
+  {
+   "ID": "c28v-a17",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "유기 사군께서 황숙을 거들라 보내신 장사 황충이오. 내 활과 말이 아직 녹슬지 않았으니, 조 장군과 함께 가겠소."
+  },
+  {
+   "ID": "c28v-a18",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "huangzhong",
+   "Text": "어허, 수염이 하얀 어르신이 기병을 따라가시겠다고유?"
+  },
+  {
+   "ID": "c28v-a19",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "zhangfei",
+   "Text": "젊은 장수, 활시위 당기는 팔은 수염 색으로 재는 것이 아니오."
+  },
+  {
+   "ID": "c28v-a20",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "zhaoyun·huangzhong",
+   "Text": "남양 군사가 속은 줄 알아채면 곧장 말머리를 돌릴 것입니다. 거두는 대로 남서쪽 한수 나루로 돌아오십시오. 주공과 저희가 나루 진채에서 움직임을 살피며 소식을 보내 드리겠습니다."
+  },
+  {
+   "ID": "c28v-a21",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "운장·익덕·위연은 번성 앞으로 나가 남양 군사를 끌어내 주게. 자룡, 황 노장군, 무리하지 마시오."
+  },
+  {
+   "ID": "c28v-battle",
+   "Kind": "battle",
+   "Stage": "B28V",
+   "Text": "남양 보급고 급습 — 출전 준비"
+  },
+  {
+   "ID": "c28v-after",
+   "Kind": "scene",
+   "Place": "한수 나루 · 진채"
+  },
+  {
+   "ID": "c28v-c01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhaoyun·huangzhong",
+   "Text": "무사히 돌아왔구려! 자룡, 황 노장군, 수고 많았소."
+  },
+  {
+   "ID": "c28v-c02",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "조금 전 강동에서 노숙 선생의 편지가 왔습니다. 번성에서 관 장군이 대치하는 와중에 완성 보급고까지 타 버리니, 조조도 더는 두고 보지 못해 유수구의 배를 돌렸다 합니다. 손 장군께서 깊이 감사드린다는군요."
+  },
+  {
+   "ID": "c28v-c03",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "잘됐군요. 남쪽 동맹이 숨을 돌렸으니 우리도 한숨 놓겠습니다."
+  },
+  {
+   "ID": "c28v-c04",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "주공, 하나 말씀드릴 것이 있습니다. 끝무렵에 번성 쪽에서 말머리를 돌려 내려온 검은 기병대가 있었습니다."
+  },
+  {
+   "ID": "c28v-c05",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "조순의 호표기였습니다. ……저 기병들과는 들판에서 다시 만나고 싶지 않습니다."
+  },
+  {
+   "ID": "c28v-c06",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "황숙께 아룁니다! 강릉의 유기 사군께서 위독하십니다! 공명 선생께서 서둘러 오시라 전하셨습니다!"
+  },
+  {
+   "ID": "c28v-c07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhaoyun·pangtong",
+   "Text": "조카가……! 자룡, 사원, 지금 바로 강릉으로 가세!"
+  },
+  {
+   "ID": "c28v-set-sick",
+   "Kind": "set",
+   "Flags": {
+    "flag-liuqi-sick": 1
+   }
+  },
+  {
+   "ID": "c28v-liuqi-death",
+   "Kind": "scene",
+   "Place": "강릉 · 유기의 침소"
+  },
+  {
+   "ID": "c28v-d01",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "liubei",
+   "Text": "숙부…… 오셨습니까. 양양 수문에서 맞은 상처가 끝내 아물지 않았나 봅니다."
+  },
+  {
+   "ID": "c28v-d02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuqi",
+   "Text": "조카, 기운을 내게. 의원들이 곧 나을 것이라 했네."
+  },
+  {
+   "ID": "c28v-d03",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "all",
+   "Text": "제 몸은 제가 압니다. ……이적, 문빙, 여러 신하들은 들으시오."
+  },
+  {
+   "ID": "c28v-d04",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "all",
+   "Text": "내 뒤를 이을 아이가 없소. 형주를 지킬 사람은 숙부뿐이오. 내가 눈을 감거든, 부디 숙부를 형주목으로 모시오."
+  },
+  {
+   "ID": "c28v-d05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuqi",
+   "Text": "조카, 어찌 그런 말을……!"
+  },
+  {
+   "ID": "c28v-d06",
+   "Kind": "say",
+   "Speaker": "liuqi",
+   "Listener": "liubei",
+   "Text": "양양에서는 주인이 되라 하셨지요. ……주인으로서 남기는 마지막 명입니다, 숙부. 받아 주십시오."
+  },
+  {
+   "ID": "c28v-d07",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Listener": "liubei",
+   "Text": "황숙, 돌아가신 사군의 유언이십니다. 형주 구군의 백성을 버리지 마시고, 형주목 자리에 올라 주십시오."
+  },
+  {
+   "ID": "c28v-d08",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "형남 네 고을도 같은 뜻입니다. 저 황충과 장완도 이제부터 황숙을 주군으로 모시겠습니다."
+  },
+  {
+   "ID": "c28v-d09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "……예전에 경승 공의 위탁은 사양했소. 허나 조카의 마지막 부탁과 여러분의 뜻까지 저버릴 수는 없구려. 형주를 맡겠소."
+  },
+  {
+   "ID": "c28v-d10",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 이제 다시 곁으로 돌아가겠습니다. 강릉의 일은 이적과 향랑, 문빙에게 맡겨 두어도 든든합니다."
+  },
+  {
+   "ID": "c28v-back-zhugeliang",
+   "Kind": "join",
+   "Character": "zhugeliang",
+   "Event": "back-zhugeliang-28v"
+  },
+  {
+   "ID": "c28v-join-huangzhong",
+   "Kind": "join",
+   "Character": "huangzhong",
+   "Event": "join-huangzhong-28v"
+  },
+  {
+   "ID": "c28v-join-jiangwan",
+   "Kind": "join",
+   "Character": "jiangwan",
+   "Event": "join-jiangwan-28v"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c28v-open",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "큰 공자께서는 공명과 함께 강릉에 자리를 잡으셨습니다. 장사·무릉 등 형남 네 고을 태수들도 사자를 보내 하례를 올리고, 예전대로 형주목의 명을 받들겠다 했답니다."
+  },
+  {
+   "ID": "c28v-open-2",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "xushu",
+   "Text": "그러면 다행일세. 성 안을 한 바퀴 돌아보고 관청으로 가세."
+  },
+  {
+   "ID": "c28v-open-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c28v-e-pangtong",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "여기가 유 예주께서 계신 양양이 맞소? 공명이 여기 가면 밥술은 얻어먹을 거라 하더군."
+  },
+  {
+   "ID": "c28v-p02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "아, 공명이 떠나며 말한 친구가 바로 그대시구려! 존함이 어찌 되시오?"
+  },
+  {
+   "ID": "c28v-p03",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "형주에서 놀고 있는 방통, 자는 사원이오. 일자리가 남으면 하나 주시오."
+  },
+  {
+   "ID": "c28v-p04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "어찌 일자리라 하시오. 공명이 천거한 분을 모실 수 있다면 천군만마를 얻은 셈이오."
+  },
+  {
+   "ID": "c28v-p05",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "천군만마까지는 아니고, 밥값은 할 것이오. 다만 관청 구석에 처박아 두지만 마시오."
+  },
+  {
+   "ID": "c28v-join-pangtong",
+   "Kind": "join",
+   "Character": "pangtong",
+   "Event": "join-pangtong-28v"
+  },
+  {
+   "ID": "c28v-p-set",
+   "Kind": "set",
+   "Flags": {
+    "c28v-pangtong": 1
+   }
+  },
+  {
+   "ID": "c28v-p-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c28v-e-ma",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "양양 의성 사람 마량 계상이라 합니다. 옆은 아우 마속입니다."
+  },
+  {
+   "ID": "c28v-m02",
+   "Kind": "say",
+   "Speaker": "masu",
+   "Listener": "liubei",
+   "Text": "형주 사군께서 강릉으로 내려가시고, 양양은 황숙께서 지키신다 들었습니다. 저희 형제를 거두어 주십시오."
+  },
+  {
+   "ID": "c28v-m03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang·masu",
+   "Text": "눈썹이 희고 기품이 남다르구려. 두 분이 함께해 주신다면 양양이 한결 든든하겠소."
+  },
+  {
+   "ID": "c28v-join-maliang",
+   "Kind": "join",
+   "Character": "maliang",
+   "Event": "join-maliang-28v"
+  },
+  {
+   "ID": "c28v-join-masu",
+   "Kind": "join",
+   "Character": "masu",
+   "Event": "join-masu-28v"
+  },
+  {
+   "ID": "c28v-m-set",
+   "Kind": "set",
+   "Flags": {
+    "c28v-ma": 1
+   }
+  },
+  {
+   "ID": "c28v-m-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c28v-hall-out",
+   "Kind": "back",
+   "Leave": true
+  }
+ ]
+}

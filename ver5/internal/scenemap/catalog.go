@@ -276,6 +276,9 @@ func (c *Catalog) surface(g byte) int {
 	return 1
 }
 
+// IsGate reports whether name is a gate the walls set into themselves (rules "gates").
+func (c *Catalog) IsGate(name string) bool { return c.isGate(name) }
+
 func (c *Catalog) isGate(name string) bool {
 	_, ok := c.Rules.Gates[name]
 	return ok

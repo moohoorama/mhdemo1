@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_runan",
    "Name": "여남성",
+   "Music": "golden-bamboo",
    "At": [
     19,
     24
@@ -223,6 +224,7 @@
   "office": {
    "Map": "S_zhuo_office",
    "Name": "여남성 · 관청",
+   "Music": "suno-story",
    "At": [
     9,
     5
@@ -262,6 +264,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "quiet-water",
    "At": [
     6,
     7
@@ -293,6 +296,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "emerald-peaks",
    "At": [
     7,
     7

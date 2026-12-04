@@ -386,7 +386,8 @@
  ],
  "Reward": {
   "money": 2000,
-  "mirror_armor": 1
+  "mirror_armor": 1,
+  "insu_high": 1
  },
  "Areas": [
   {
@@ -478,28 +479,32 @@
        {
         "Kind": "say",
         "Unit": "zhaoyun",
-        "Text": "공자를 모셨다. 곧장 다리로 간다!"
+        "Text": "공자를 모셨다. 곧장 다리로 간다!",
+        "Listener": "all"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "zhaoyun",
-        "Text": "익덕 장군, 상황이 위급합니다! 저를 맞으러 건너오지 마시고 장판교를 지켜 주십시오!"
+        "Text": "익덕 장군, 상황이 위급합니다! 저를 맞으러 건너오지 마시고 장판교를 지켜 주십시오!",
+        "Listener": "zhangfei"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "zhangfei",
-        "Text": "걱정 말유! 이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!"
+        "Text": "걱정 말유! 이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!",
+        "Listener": "zhaoyun"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "caochun",
-        "Text": "호표기는 다리로! 유비군이 빠져나가기 전에 막아라!"
+        "Text": "호표기는 다리로! 유비군이 빠져나가기 전에 막아라!",
+        "Listener": "all"
        }
       ]
      ]
@@ -525,7 +530,8 @@
      "Lines": [
       {
        "Actor": "zhaoyun",
-       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!"
+       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!",
+       "Listener": "zhangfei"
       }
      ]
     }
@@ -544,7 +550,8 @@
      "Lines": [
       {
        "Actor": "zhaoyun",
-       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!"
+       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!",
+       "Listener": "zhangfei"
       }
      ]
     }
@@ -759,7 +766,8 @@
        {
         "Kind": "say",
         "Unit": "xiahoudun",
-        "Text": "길을 비켜라! 내가 뚫겠다."
+        "Text": "길을 비켜라! 내가 뚫겠다.",
+        "Listener": "zhangfei"
        }
       ],
       [
@@ -824,14 +832,16 @@
        {
         "Kind": "say",
         "Unit": "zhangfei",
-        "Text": "난 다리만 지킬 테니, 내 걱정 말고 천천히들 가슈!"
+        "Text": "난 다리만 지킬 테니, 내 걱정 말고 천천히들 가슈!",
+        "Listener": "all"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "xiahoudun",
-        "Text": "제길, 저놈은 지치지도 않는군."
+        "Text": "제길, 저놈은 지치지도 않는군.",
+        "Listener": "self"
        }
       ],
       [
@@ -848,14 +858,16 @@
        {
         "Kind": "say",
         "Unit": "bridge-spotter",
-        "Text": "장군, 다리 뒤에 먼지가 일어납니다. 복병 아닙니까?"
+        "Text": "장군, 다리 뒤에 먼지가 일어납니다. 복병 아닙니까?",
+        "Listener": "xiahoudun"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "xiahoudun",
-        "Text": "여기서 지체할 수 없다. 길을 돌아 강릉으로 간다!"
+        "Text": "여기서 지체할 수 없다. 길을 돌아 강릉으로 간다!",
+        "Listener": "all"
        }
       ],
       [

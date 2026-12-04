@@ -113,11 +113,12 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 	require.NoError(t, err)
 
 	want := map[string][]string{
-		"explore03/luoyang_tavern":  {"콩", "보리", "술", "특급주"},
-		"explore08/tools_cure":      {"만능약"},
-		"explore14/xuzhou":          {"중급 인수"},
-		"explore14/xuzhou_tavern":   {"빼갈"},
-		"explore19_ye/weapons_iron": {"철검", "철창", "대궁", "가죽장갑", "구리갑옷", "가죽옷"},
+		"explore03/luoyang_tavern":          {"콩", "보리", "술", "특급주"},
+		"explore08/tools_cure":              {"만능약"},
+		"explore14/xuzhou":                  {"중급 인수"},
+		"explore14/xuzhou_tavern":           {"빼갈"},
+		"explore19_ye/weapons_iron":         {"철검", "철창", "대궁", "가죽장갑", "구리갑옷", "가죽옷"},
+		"explore29v_xiangyang/weapons_steel": {"강검", "강창", "강궁", "철장갑", "철갑옷", "호피복"},
 	}
 	var seen []string
 	for _, c := range cryingShops(d) {

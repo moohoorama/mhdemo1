@@ -48,6 +48,7 @@
   },
   "c03-road": {
    "Map": "S_road",
+   "Music": "suno-journey",
    "Nodes": ["c03-road", "c03-b1", "c03-b2", "c03-b3", "c03-b4", "c03-b5", "c03-b6", "c03-b7", "c03-b8", "c03-b9", "c03-b10", "c03-b11", "c03-b12", "c03-b13", "c03-b14", "c03-b15", "c03-b16"],
    "Cast": {
     "유비": {"At": [5, 2], "Face": "NW"},
@@ -76,6 +77,7 @@
   "c03-depart": {
    "Map": "S_road",
    "Time": "dawn",
+   "Music": "suno-journey",
    "Nodes": ["c03-depart", "c03-c1", "c03-c2"],
    "Cast": {
     "유비": {"At": [8, 2], "Face": "NW"},
@@ -100,6 +102,7 @@
   },
   "c03-e-in": {
    "Map": "S_mansion",
+   "Music": "empty-mountain",
    "Nodes": ["c03-e-in", "c03-i1", "c03-i2"],
    "Cast": {
     "조조": {"At": [3.75, 1.75], "Face": "SW", "Stay": true},
@@ -117,6 +120,7 @@
   "c03-e-rumor": {
    "Map": "S_tavern",
    "Time": "dusk",
+   "Music": "quiet-water",
    "Nodes": ["c03-e-rumor", "c03-r1", "c03-r2", "c03-r3", "c03-r4", "c03-r5", "c03-r6", "c03-r7", "c03-r8", "c03-r9"],
    "Cast": {
     "술손님": {"At": [0.75, 3.75], "Face": "SE", "Stay": true},
@@ -154,6 +158,7 @@
   "c03-e-night": {
    "Map": "S_mansion",
    "Time": "night",
+   "Music": "empty-mountain",
    "Nodes": ["c03-e-night", "c03-n1", "c03-n2", "c03-n3"],
    "Cast": {
     "조조": {"At": [3.75, 1.75], "Face": "SW", "Stay": true},
@@ -167,6 +172,7 @@
   "c03-e-flash": {
    "Map": "S_council",
    "Time": "memory",
+   "Music": "suno-story",
    "Nodes": ["c03-e-flash", "c03-f1", "c03-f2", "c03-f3", "c03-f4", "c03-f5", "c03-f6", "c03-f7", "c03-f8", "c03-f9", "c03-f10", "c03-f11", "c03-f12", "c03-f13"],
    "Ambient": [{"Actor": "관리#1", "Chatter": "웅성웅성|수군수군"}, {"Actor": "관리#2", "Chatter": "웅성웅성|궁 안이 또 시끄럽다지"}, {"Actor": "관리#3", "Chatter": "수군수군|웅성웅성"}, {"Actor": "무관#1", "Chatter": "웅성웅성|대장군께선 언제 나서시려나"}, {"Actor": "무관#2", "Chatter": "수군수군|웅성웅성"}, {"Actor": "관리#4", "Chatter": "웅성웅성|수군수군"}],
    "Cast": {
@@ -222,6 +228,7 @@
   "c03-e-night2": {
    "Map": "S_mansion",
    "Time": "night",
+   "Music": "empty-mountain",
    "Nodes": ["c03-e-night2", "c03-m1", "c03-m2", "c03-m3", "c03-m4", "c03-m5", "c03-m6"],
    "Cast": {
     "조조": {"At": [4, 2], "Face": "SW"},

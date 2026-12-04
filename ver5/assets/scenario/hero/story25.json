@@ -19,24 +19,28 @@
    "ID": "c25-a01",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "아우, 내 병은 고칠 수 없네. 아이들은 그릇이 못 되네. 내가 죽거든 아우가 형주를 맡게."
   },
   {
    "ID": "c25-a02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "형님, 적자가 있는데 남이 받을 땅이 아닙니다. 조카들을 힘껏 돕겠습니다."
   },
   {
    "ID": "c25-a03",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "……도겸에게도 그리 말했다지. 그때도 세 번을 사양했다고 들었네."
   },
   {
    "ID": "c25-a04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "그때는 서주에 주인이 없었습니다. 지금 형주에는 주인이 있습니다."
   },
   {
@@ -58,78 +62,91 @@
    "ID": "c25-yr-00",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "주공, 다녀오셨습니까. 형주목의 병세는 어떠하십니까?"
   },
   {
    "ID": "c25-yr-00b",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "자리에서 일어나지 못하시오. 오래 버티지 못하실 듯하오."
   },
   {
    "ID": "c25-yr-00c",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "군사도 먼 걸음 하고 돌아왔구려."
   },
   {
    "ID": "c25-yr-01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "유기 공자께서 어찌 그대를 따로 찾으셨소?"
   },
   {
    "ID": "c25-yr-02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "양양에 더 머물기 어렵다 하셨습니다. 강하에 나가 군사를 맡으시라고 말씀드렸습니다."
   },
   {
    "ID": "c25-b01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형, 이 양반이 양양에서 완으로 샛길로 가다 걸렸슈. 품에 조조한테 가는 글이 있어유."
   },
   {
    "ID": "c25-b02",
    "Kind": "say",
    "Speaker": "songzhong",
+   "Listener": "liubei",
    "Text": "사, 살려 주십시오! 유 형주께서는 이미 돌아가셨습니다."
   },
   {
    "ID": "c25-b03",
    "Kind": "say",
    "Speaker": "songzhong",
+   "Listener": "liubei",
    "Text": "둘째 공자가 뒤를 잇고, 채 장군과 괴 공이 형주를 조 승상께 바치기로……."
   },
   {
    "ID": "c25-b04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "songzhong",
    "Text": "형님이 돌아가셨는데 내게는 부고 한 장이 없었단 말이오?"
   },
   {
    "ID": "c25-b05",
    "Kind": "say",
    "Speaker": "songzhong",
+   "Listener": "liubei",
    "Text": "채 장군이 북쪽으로 가는 전령을 모두 거뒀습니다. 신야가 모르는 채로 조 승상의 군사를 맞게 하라고……."
   },
   {
    "ID": "c25-b06",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "all",
    "Text": "우리를 통째로 선물로 싸 두었구먼."
   },
   {
    "ID": "c25-b07",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "이놈부터 베고 양양으로 갑시다!"
   },
   {
    "ID": "c25-b08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "심부름한 사람이네. 놓아주게. 가서 본 대로 전하시오."
   },
   {
@@ -154,30 +171,35 @@
    "ID": "c25-z01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "군사, 며칠 전 유기 공자께 다녀온 일은 어찌 된 것이오?"
   },
   {
    "ID": "c25-z02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "유기 공자께 다녀온 일 말씀이십니까? 처지가 곤란하시다기에 강하로 몸을 피하시라 말씀드렸을 뿐입니다."
   },
   {
    "ID": "c25-c01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "양양 안에 우리 사람이 있습니다. 조문을 간다 하고 들어가 밤에 문을 열면,"
   },
   {
    "ID": "c25-c02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "조조가 닿기 전에 형주가 주공의 것입니다."
   },
   {
    "ID": "c25-c03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "형님의 상중에, 형님의 성을 거짓으로 빼앗을 수는 없소."
   },
   {
@@ -197,12 +219,14 @@
    "ID": "c25-c04f",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "융중에서 빠른 길을 고르셨습니다."
   },
   {
    "ID": "c25-c05f",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "……그 길이 여기서부터인 줄은 몰랐소. 이번은 아니오.",
    "Next": "c25-c06"
   },
@@ -210,60 +234,70 @@
    "ID": "c25-c04n",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "융중에서 힘을 먼저 갖추시라 말씀드렸고, 주공께서도 그러마 하셨습니다."
   },
   {
    "ID": "c25-c05n",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "……그 힘이 여기서부터인 줄은 몰랐소. 이번은 아니오."
   },
   {
    "ID": "c25-c06",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "그럼 신야를 버리고 강릉으로 갑니다. 다만 버리는 성을 조인에게 그냥 내줄 까닭은 없습니다."
   },
   {
    "ID": "c25-c07",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "지붕마다 섶과 유황을 올려 두고, 조인이 성에 들어 잠든 밤에 세 문에 불을 놓습니다."
   },
   {
    "ID": "c25-c08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "성 안에는 백성이 살고 있소."
   },
   {
    "ID": "c25-c09",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "백성은 이미 번성으로 옮기고 있으니 걱정 마십시오."
   },
   {
    "ID": "c25-c10",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "백하 상류를 모래자루로 막았다가, 달아나는 군사가 강을 건널 때 둑을 틉니다."
   },
   {
    "ID": "c25-c11",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형, 우리가 일곱 해를 산 성이유."
   },
   {
    "ID": "c25-c12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "……알겠소. 군사의 말대로 하시오. 둑은 운장이 맡게."
   },
   {
    "ID": "c25-c13",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님. 알겠습니다."
   },
   {
@@ -275,12 +309,14 @@
    "ID": "c25-d01",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "guanyu",
    "Text": "운장, 장수라면 앞에서 적을 맞는 쪽이 더 맞지 않으십니까. 둑은 다른 이에게 맡기셔도 됩니다."
   },
   {
    "ID": "c25-d02",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mizhu",
    "Text": "자중, 하비에서 에워싸였을 때 성 안 곳간을 돌아본 적이 있소. 며칠을 버틸지 세어 보려고."
   },
   {
@@ -292,42 +328,49 @@
    "ID": "c25-d03",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "old_woman",
    "Text": "곳간에 남은 것이 이것뿐이오?"
   },
   {
    "ID": "c25-d04",
    "Kind": "say",
    "Speaker": "old_woman",
+   "Listener": "guanyu",
    "Text": "겨에 느릅 껍질을 빻아 넣은 것입니다. 물이 들었던 해에 묵은 곡식은 다 썩었고,"
   },
   {
    "ID": "c25-d05",
    "Kind": "say",
    "Speaker": "old_woman",
+   "Listener": "guanyu",
    "Text": "씨앗은 그해 겨울에 먹었습니다. 소도 그때 다 죽었지요."
   },
   {
    "ID": "c25-d06",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "old_woman",
    "Text": "저 자루는."
   },
   {
    "ID": "c25-d07",
    "Kind": "say",
    "Speaker": "old_woman",
+   "Listener": "guanyu",
    "Text": "장군께서 오셔서 풀어 주신 것입니다. 이 골목에 멀쩡한 낟알은 그것뿐입니다."
   },
   {
    "ID": "c25-d08",
    "Kind": "say",
    "Speaker": "soldier",
+   "Listener": "guanyu",
    "Text": "장군, 성을 지키려면 집집의 곡식을 거둬야 합니다."
   },
   {
    "ID": "c25-d09",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "soldier",
    "Text": "……거둘 것이 없다."
   },
   {
@@ -339,24 +382,28 @@
    "ID": "c25-d10",
    "Kind": "say",
    "Speaker": "zhangliao",
+   "Listener": "guanyu",
    "Text": "운장, 저 수를 뚫을 수 있다고 보시오?"
   },
   {
    "ID": "c25-d11",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangliao",
    "Text": "못 뚫으면 여기서 죽을 뿐이오."
   },
   {
    "ID": "c25-d12",
    "Kind": "say",
    "Speaker": "zhangliao",
+   "Listener": "guanyu",
    "Text": "한날한시에 죽자고 맹세한 사람들이 있다 들었소. 그대가 먼저 가면 그 맹세는 누가 지키오?"
   },
   {
    "ID": "c25-d13",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangliao",
    "Text": "……세 가지를 들어주면 칼을 내리겠소."
   },
   {
@@ -368,42 +415,49 @@
    "ID": "c25-d14",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "guanyu",
    "Text": "……그래서 승상께 가셨군요."
   },
   {
    "ID": "c25-d15",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mizhu",
    "Text": "승상이 약속을 지켰소. 그래서 형님께 돌아왔고."
   },
   {
    "ID": "c25-d16",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mizhu",
    "Text": "물로 치자는 말을 들으니 그 곳간이 떠올랐소. 우리 군이 물을 써야 한다면 그 뒤를 본 사람이 터야 하오."
   },
   {
    "ID": "c25-d17",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "guanyu",
    "Text": "덜 다치게 틀 수 있습니까."
   },
   {
    "ID": "c25-d18",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mizhu",
    "Text": "나루 쪽 자루만 트겠소. 아랫마을 쪽은 남기고."
   },
   {
    "ID": "c25-d19",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mizhu",
    "Text": "마을에는 사람을 보내 볏단을 높은 데로 올리게 했소."
   },
   {
    "ID": "c25-d20",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mizhu",
    "Text": "형님도 그래서 내게 맡기셨을 것이오."
   },
   {
@@ -415,24 +469,28 @@
    "ID": "c25-e01",
    "Kind": "say",
    "Speaker": "caoren",
+   "Listener": "all",
    "Text": "솥에 불씨도 없다. 유비가 겁을 먹고 달아났구나. 오늘 밤은 지붕 밑에서 잔다."
   },
   {
    "ID": "c25-e02",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "caoren",
    "Text": "자효, 지붕에 섶이 너무 많소."
   },
   {
    "ID": "c25-e03",
    "Kind": "say",
    "Speaker": "caoren",
+   "Listener": "xuchu",
    "Text": "땔감까지 두고 갔으니 고마운 일이지."
   },
   {
    "ID": "c25-e04",
    "Kind": "say",
    "Speaker": "caohong",
+   "Listener": "all",
    "Text": "불이다! 동문도 남문도 북문도……. 서문만 불이 없습니다! 서문으로!"
   },
   {
@@ -444,6 +502,7 @@
    "ID": "c25-e05",
    "Kind": "say",
    "Speaker": "caohong",
+   "Listener": "all",
    "Text": "강바닥이 드러났다! 유비가 달아난 길이다, 놓치지 말고 건너라!"
   },
   {
@@ -455,48 +514,118 @@
   {
    "ID": "c25-hill",
    "Kind": "scene",
-   "Place": "번성 가는 길 · 강 건너 언덕"
+   "Place": "번성 가는 길"
   },
   {
    "ID": "c25-f01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "조인은 열흘은 군사를 다시 세우지 못합니다. 그 열흘에 강릉으로 가야 합니다."
   },
   {
    "ID": "c25-f02",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "이기긴 이겼는디, 형. 돌아갈 데가 없어졌슈."
   },
   {
    "ID": "c25-f03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……."
   },
   {
    "ID": "c25-f04",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 물은 나루에서 멎었습니다. 아랫마을에는 닿지 않았습니다."
   },
   {
    "ID": "c25-f05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "수고했네, 운장."
   },
   {
    "ID": "c25-f06",
    "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Text": "조조의 본대가 완을 떠났습니다. 관 장군과 저는 먼저 강하의 공자께 가서 배와 군사를 빌려 놓겠습니다."
+   "Speaker": "fan_elder",
+   "Listener": "liubei",
+   "Text": "황숙, 저희를 버리지 마십시오! 저희도 데려가 주십시오!"
   },
   {
    "ID": "c25-f07",
    "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fan_elder",
+   "Text": "저희를 따라가시기엔 길이 너무 멉니다. 번성에 남아 계시다가 조조군에게 항복하십시오. 그러면 안전하실 겁니다."
+  },
+  {
+   "ID": "c25-f08",
+   "Kind": "say",
+   "Speaker": "fan_elder",
+   "Listener": "liubei",
+   "Text": "조조는 원소의 항복한 군사들을 전부 생매장했다지요. 저희도 듣는 귀가 있습니다."
+  },
+  {
+   "ID": "c25-f09",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "아니, 이 사람들을 다 어찌 데려가유?"
+  },
+  {
+   "ID": "c25-f10",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Listener": "liubei",
+   "Text": "현덕, 백성을 데리고는 하루 십 리일세. 조조의 기병은 하루 삼백 리고."
+  },
+  {
+   "ID": "c25-f11",
+   "Kind": "say",
+   "Speaker": "mizhu",
+   "Listener": "liubei",
+   "Text": "주공, 번성 사람만 수만입니다. 먹일 곡식도, 건널 배도 없습니다."
+  },
+  {
+   "ID": "c25-f12",
+   "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "강릉까지 열흘 길이 이 걸음으로는 한 달이 넘습니다."
+  },
+  {
+   "ID": "c25-f13",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "나를 믿고 찾아온 사람들이네. 두고 갈 수는 없네."
+  },
+  {
+   "ID": "c25-f14",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "……안 되겠네. 양양으로 가세. 백성만 받아 달라고 하면 받아 주겠지."
+  },
+  {
+   "ID": "c25-f15",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "이대로는 안 됩니다. 제가 강하로 가서 유기 공자께 배라도 빌려 오겠습니다."
+  },
+  {
+   "ID": "c25-f16",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "한진 나루에서 뵙겠습니다."
   },
   {

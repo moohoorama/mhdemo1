@@ -14,42 +14,49 @@
    "ID": "c08-02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "맹덕 공."
   },
   {
    "ID": "c08-03",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "현덕. ……아침에는 부끄러운 꼴을 보였소."
   },
   {
    "ID": "c08-04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "부끄러워할 사람은 맹덕 공이 아니었습니다."
   },
   {
    "ID": "c08-05",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "동탁도 죽이지 못하고, 고향에서 따라온 이들을 저 마당에 눕혔소. 현덕 공을 믿고 따라온 탁군의 의병들까지 잃게 했지."
   },
   {
    "ID": "c08-06",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "내가 생각을 잘못한 것 같소."
   },
   {
    "ID": "c08-07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "생각이 잘못된 게 아닙니다. 힘이 모자랐을 뿐입니다."
   },
   {
    "ID": "c08-08",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "self",
    "Text": "힘이라……."
   },
   {
@@ -61,6 +68,7 @@
    "ID": "c08-10",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "동군으로 가야겠소. 맹주가 내준 땅이지만, 거기서 처음부터 다시 쌓겠소."
   },
   {
@@ -80,30 +88,35 @@
    "ID": "c08-g01",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "길 끝에 매어 둔 검은 말이 보이시오. 절영이라 하오. 그림자조차 따라오지 못한다 해서 붙은 이름이지."
   },
   {
    "ID": "c08-g02",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "그 여울에서 그놈은 나 하나를 태우고 달렸소. 뒤에서 누가 쓰러지는지 돌아보지도 않고."
   },
   {
    "ID": "c08-g03",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "공은 제 말을 다친 군사에게 내주었지. ……그 말은 공 같은 사람이 타야 하오."
   },
   {
    "ID": "c08-g04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "맹덕 공, 이렇게 귀한 것을……."
   },
   {
    "ID": "c08-g05",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "받아 주시오. 이제 나한테는 어울리지 않는 말이오."
   },
   {
@@ -122,6 +135,7 @@
    "ID": "c08-h02",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "self",
    "Text": "……결심했소. 내가 천하를 버릴지언정, 천하가 나를 버리는 일은 없을 것이오."
   },
   {
@@ -133,12 +147,14 @@
    "ID": "c08-h04",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형~ 저 양반, 아침에 허리 굽힐 때보다 지금이 더 무섭구먼유."
   },
   {
    "ID": "c08-h05",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "……뜻을 정한 사람의 걸음이다."
   },
   {
@@ -165,42 +181,49 @@
    "ID": "c08-s5",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "현덕! 너도 짐을 꾸리는구나."
   },
   {
    "ID": "c08-s6",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "맹주가 하는 꼴을 보니 이 연합도 끝이다. 원본초가 기주를 노리니, 곧 북쪽이 시끄러워질 게다."
   },
   {
    "ID": "c08-s7",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "갈 데가 없거든 나와 함께 북쪽으로 가자. 네 아우들 같은 장수가 곁에 있으면 든든하다."
   },
   {
    "ID": "c08-s8",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gongsunzan",
    "Text": "백규 형님께서 불러 주시니, 따르겠습니다."
   },
   {
    "ID": "c08-s9",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "gongsunzan",
    "Text": "장군님, 북평 가면 백마 골라 타게 해 주신다던 거, 아직 유효하쥬?"
   },
   {
    "ID": "c08-s10",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "zhangfei",
    "Text": "하하하! 사내가 한 말이다. 마음껏 골라라!"
   },
   {
    "ID": "c08-s11",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "self",
    "Text": "(작게) 갈 데 없는 식구 넷을 거둬 주신다니, 이 간헌화가 절이라도 올려야겠구먼."
   },
   {
@@ -237,42 +260,49 @@
    "ID": "c08-p6",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "현령님! 공손 장군의 급보입니다!"
   },
   {
    "ID": "c08-p7",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "원소가 별동대를 내어 신도성을 치려 합니다. 성주 번궁 공은 군사가 적어 오래 버티지 못합니다."
   },
   {
    "ID": "c08-p8",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "장군께서는 원소의 본진을 막느라 움직이실 수 없으니, 현덕 공께서 신도를 구해 달라 하십니다."
   },
   {
    "ID": "c08-p9",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "all",
    "Text": "원소 그놈, 연합 때 맹주 노릇 하더니 이젠 남의 땅까지 집어삼키네유!"
   },
   {
    "ID": "c08-p10",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님. 신도가 무너지면 다음은 평원입니다."
   },
   {
    "ID": "c08-p11",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "운장, 군사를 모으게. 채비가 끝나는 대로 떠나세."
   },
   {
    "ID": "c08-p12",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "self",
    "Text": "창고 반 찬 걸 벌써 털어 가는구먼. ……군량은 내가 꾸리지."
   },
   {

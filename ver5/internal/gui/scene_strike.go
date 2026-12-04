@@ -56,7 +56,7 @@ func (g *Game) startStrike(st scenes.Step) {
 	k.blow = k.charge + impactTime(by, k.motion)/k.tempo
 	k.riding = by.walk != nil || len(s.paths[st.Actor]) > 0
 	s.swing[st.Actor] = k.motion // a step taken during the blow does not cut it short
-	if !k.riding {               // a blow dealt in passing keeps facing the way it rides
+	if !k.riding || st.FaceTarget { // a blow dealt in passing keeps facing the way it rides unless FaceTarget is set
 		by.face(at.u, at.v)
 	}
 	s.held[st.Actor] = true
@@ -155,8 +155,11 @@ func (g *Game) updateStrike(k *sceneStrike, dt float64) {
 		return
 	}
 	k.landed = true
-	if k.push > 0 { // a target driven back braces facing the blow
+	if k.push > 0 || (at.walk == nil && !at.fallen()) { // a target driven back or standing braces facing the blow
 		at.face(by.u, by.v)
+	}
+	if k.react == "hit" && !k.kill { // heavy hit kicks up a dust puff even when boxed in
+		s.dust = append(s.dust, dustPuff{u: at.u, v: at.v})
 	}
 	if motion(at.art, k.react) != "" && !at.fallen() {
 		at.playQuick(motion(at.art, k.react), k.tempo)

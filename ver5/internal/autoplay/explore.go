@@ -86,12 +86,45 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 	reserve := g.sealReserve(d, o, party)
 	var best core.Command
 	bestScore := 0.0
+	all := Officers(d, e)
+	for _, id := range sortedKeys(o.Warehouse) {
+		n := o.Warehouse[id]
+		eq, ok := d.Equipment[id]
+		if n < 1 || !ok || (eq.Slot != "armor" && eq.Slot != "weapon") || eq.Owner != "" || len(eq.Traits) > 0 || d.Price(id) <= 0 {
+			continue
+		}
+		need := g.equipNeed(d, all, id, eq)
+		if n > need && 40.0 > bestScore {
+			best, bestScore = core.Command{Kind: "sell", Item: id, Count: n - need}, 40.0
+			break
+		}
+	}
 	for _, id := range d.Shops[shop].Items {
-		it := d.Items[id]
 		price := d.Ask(shop, id)
 		if price <= 0 || o.Money < price {
 			continue
 		}
+		if eq, ok := d.Equipment[id]; ok {
+			if eq.Slot != "armor" && eq.Slot != "weapon" {
+				continue
+			}
+			need := g.equipNeed(d, party, id, eq) - o.Warehouse[id]
+			spare := max(0, o.Money-reserve) / price
+			count := min(need, spare)
+			if count <= 0 {
+				continue
+			}
+			score := 20.0
+			if eq.Slot == "armor" {
+				score = 30.0
+			}
+			score += g.gearScore(eq) * 0.001
+			if score > bestScore {
+				best, bestScore = core.Command{Kind: "buy", Item: id, Count: count}, score
+			}
+			continue
+		}
+		it := d.Items[id]
 		score, count := 0.0, 0
 		switch it.Effect {
 		case content.ItemPromote:
@@ -122,6 +155,7 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 			if it.Effect == "hp" && it.Amount > 0 && stockHP < hp/minHealStock {
 				// but not the least the party must carry into a battle
 				spare = max(spare, min(o.Money/price, int(math.Ceil(float64(hp/minHealStock-stockHP)/float64(it.Amount)))))
+				score = max(score, 25.0)
 			}
 			count = min(count, spare)
 		}
@@ -135,6 +169,27 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 // minHealStock: the party carries healing worth at least 1/minHealStock of its full HP, whatever money promotions
 // are kept for.
 const minHealStock = 4
+
+func (g *Genome) equipNeed(d *content.Data, officers []core.Character, id string, eq content.Equipment) int {
+	s := g.gearScore(eq)
+	need := 0
+	for _, c := range officers {
+		if eq.Owner != "" && eq.Owner != c.Def {
+			continue
+		}
+		if !d.Carries(d.Classes[c.Class], c.Learned, eq) {
+			continue
+		}
+		if curID := c.Equipment[eq.Slot]; curID != "" {
+			cur := d.Equipment[curID]
+			if cur.Owner == c.Def || g.gearScore(cur) >= s {
+				continue
+			}
+		}
+		need++
+	}
+	return need
+}
 
 // sealReserve is the money kept for the promotion items the party will need within a few levels and does not
 // hold yet: each officer who may be promoted at its tier counts one item of the next tier at its price.

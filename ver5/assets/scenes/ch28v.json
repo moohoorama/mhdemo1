@@ -1,0 +1,135 @@
+{
+ "Scenes": {
+  "c28v-council": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": ["c28v-council", "c28v-a01", "c28v-a02", "c28v-a03", "c28v-a04", "c28v-a05", "c28v-a06", "c28v-a07", "c28v-a08", "c28v-a09", "c28v-a10", "c28v-a11", "c28v-a12", "c28v-a13", "c28v-a14", "c28v-a15", "c28v-a16", "c28v-a17", "c28v-a18", "c28v-a19", "c28v-a20", "c28v-a21"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "관우": {"At": [2, 2], "Face": "SE"},
+    "장비": {"At": [2, 3], "Face": "SE"},
+    "조운": {"At": [2, 4], "Face": "SE"},
+    "위연": {"At": [2, 5], "Face": "SE"},
+    "서서": {"At": [6, 2], "Face": "NW"},
+    "방통": {"At": [6, 3], "Face": "NW"},
+    "황충": {"At": [6, 4], "Face": "NW"},
+    "노숙": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c28v-a04": [
+     [
+      [{"Actor": "장비", "Face": "SE"}, {"Actor": "장비", "Play": "action"}]
+     ]
+    ],
+    "c28v-a05": [
+     [
+      [{"Actor": "방통", "Face": "NW"}]
+     ]
+    ],
+    "c28v-a07": [
+     [
+      [{"Actor": "장비", "Emote": "…"}]
+     ]
+    ],
+    "c28v-a10": [
+     [
+      [{"Actor": "노숙", "Move": [4, 10], "Exit": true}],
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Move": [4, 3], "Face": "SW"}]
+     ]
+    ],
+    "c28v-a13": [
+     [
+      [{"Actor": "방통", "Play": "action"}]
+     ]
+    ],
+    "c28v-a17": [
+     [
+      [{"Actor": "황충", "Move": [5, 4], "Face": "NW"}]
+     ]
+    ],
+    "c28v-a18": [
+     [
+      [{"Actor": "장비", "Face": "SE"}]
+     ]
+    ],
+    "c28v-a20": [
+     [
+      [{"Actor": "서서", "Face": "NW"}, {"Actor": "조운", "Face": "SE"}]
+     ]
+    ]
+   }
+  },
+  "c28v-after": {
+   "Map": "S_jiangxia_harbor",
+   "Music": "suno-story",
+   "Nodes": ["c28v-after", "c28v-c01", "c28v-c02", "c28v-c03", "c28v-c04", "c28v-c05", "c28v-c06", "c28v-c07"],
+   "Ambient": [{"CamAt": [7, 6]}],
+   "Cast": {
+    "유비": {"At": [6, 6], "Face": "SW"},
+    "서서": {"At": [5, 6], "Face": "SW"},
+    "방통": {"At": [7, 6], "Face": "SW"},
+    "조운": {"At": [6, 8], "Face": "NE"},
+    "황충": {"At": [7, 8], "Face": "NE"},
+    "전령": {"At": [10, 9], "Face": "NW", "Off": true, "Faction": "jing", "Sprite": "light_infantry"}
+   },
+   "Beats": {
+    "c28v-c04": [
+     [
+      [{"Actor": "조운", "Emote": "…"}]
+     ]
+    ],
+    "c28v-c06": [
+     [
+      [{"Actor": "전령", "Move": [8, 8], "Enter": [10, 9], "Face": "NW", "Speed": 1.6}, {"Actor": "유비", "Face": "SE"}, {"Actor": "서서", "Face": "SE"}, {"Actor": "방통", "Face": "SE"}]
+     ]
+    ],
+    "c28v-c07": [
+     [
+      [{"Actor": "유비", "Emote": "!"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c28v-liuqi-death": {
+   "Map": "S_xuzhou_room",
+   "Music": "suno-farewell",
+   "Nodes": ["c28v-liuqi-death", "c28v-d01", "c28v-d02", "c28v-d03", "c28v-d04", "c28v-d05", "c28v-d06", "c28v-d07", "c28v-d08", "c28v-d09", "c28v-d10"],
+   "Ambient": [{"CamAt": [3, 2]}],
+   "Cast": {
+    "유기": {"At": [2, 1], "Face": "SE", "Hold": true, "Pose": "bed"},
+    "제갈량": {"At": [1, 2], "Face": "NE"},
+    "유비": {"At": [2, 2], "Face": "NE"},
+    "조운": {"At": [2, 3], "Face": "NE"},
+    "방통": {"At": [3, 3], "Face": "NE"},
+    "이적": {"At": [3, 1], "Face": "SW"},
+    "황충": {"At": [4, 1], "Face": "SW"},
+    "장완": {"At": [4, 3], "Face": "NW"},
+    "향랑": {"At": [1, 4], "Face": "NE"},
+    "문빙": {"At": [5, 3], "Face": "NW"}
+   },
+   "Beats": {
+    "c28v-d02": [
+     [
+      [{"Actor": "유비", "Face": "NE"}]
+     ]
+    ],
+    "c28v-d03": [
+     [
+      [{"Actor": "유기", "Face": "SW"}]
+     ]
+    ],
+    "c28v-d07": [
+     [
+      [{"Time": "night"}, {"Actor": "유비", "Pose": "bow"}, {"Actor": "조운", "Pose": "bow"}, {"Actor": "방통", "Pose": "bow"}, {"Actor": "이적", "Pose": "bow"}, {"Actor": "황충", "Pose": "bow"}, {"Actor": "장완", "Pose": "bow"}, {"Actor": "향랑", "Pose": "bow"}, {"Actor": "문빙", "Pose": "bow"}],
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SE"}, {"Actor": "이적", "Pose": "idle"}, {"Actor": "황충", "Pose": "idle"}, {"Actor": "장완", "Pose": "idle"}, {"Actor": "조운", "Pose": "idle"}, {"Actor": "방통", "Pose": "idle"}, {"Actor": "향랑", "Pose": "idle"}, {"Actor": "문빙", "Pose": "idle"}]
+     ]
+    ],
+    "c28v-d10": [
+     [
+      [{"Actor": "제갈량", "Face": "SE"}, {"Actor": "유비", "Face": "NW"}]
+     ]
+    ]
+   }
+  }
+ }
+}

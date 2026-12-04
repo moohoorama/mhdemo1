@@ -1625,6 +1625,12 @@ def chibi():
 # --- 19. 적벽: 불붙은 진영에서 북서로 달아나는 조조군, 남동·남서·북동에서 덮치는 손권군 ----------------------------
 
 def shore():
+    """Crowd-simulated shore rout (scene-crowd-sim: chibi_shore_plan/sim.js -> 8-direction grid walkers + duel FX)."""
+    from chibi_shore_sim import build_shore
+    return build_shore(Shot, ROOT, FOOT)
+
+
+def _shore_legacy():
     """The camp on the shore burning, 조조's men running north-west and 손권's coming on after them: the hindmost are
     the first caught, run down from behind or turning to fight and soon taken two, three, five to one, while the rest
     run on; more of 손권's come in from the south-west and the north-east. The circle runs north-west with the rout."""
@@ -1930,7 +1936,31 @@ def huarong():
     return s
 
 
-SHOTS = [grain, rally, raid, oath, rescue, march, hulao, luoyang, gyeqiao, xuzhou, alarm, emperor, baimen, guandu, visit1, visit2, visit3,
+def eunuchs1():
+    """십상시의 난 1/4: 낙양 궁문 앞 — 고정속도 스크롤 속 하진이 병사들을 뒤로하고 입궁."""
+    from eunuchs_sim import build_eunuchs1
+    return build_eunuchs1(Shot, ROOT)
+
+
+def eunuchs2():
+    """십상시의 난 2/4: 황궁 야외 정원 길 — 하진 기습 피살, 원소·원술 교전 속 환관 뒷걸음질 후 도주."""
+    from eunuchs_sim import build_eunuchs2
+    return build_eunuchs2(Shot, ROOT)
+
+
+def eunuchs3():
+    """십상시의 난 3/4: 황궁 내전 Y자 복도 — 고정속도 스크롤 중 대화, 우하단 우회 후 우상단 복도 탈출."""
+    from eunuchs_sim import build_eunuchs3
+    return build_eunuchs3(Shot, ROOT)
+
+
+def eunuchs4():
+    """십상시의 난 4/4: 높은 낙양 성벽 뒤편 — 동탁 대군 선봉 조우·스크롤 정지, 하마 처단, 시차 '!' 암전."""
+    from eunuchs_sim import build_eunuchs4
+    return build_eunuchs4(Shot, ROOT)
+
+
+SHOTS = [grain, rally, raid, oath, rescue, eunuchs1, eunuchs2, eunuchs3, eunuchs4, march, hulao, luoyang, gyeqiao, xuzhou, alarm, emperor, baimen, guandu, visit1, visit2, visit3,
          talk, chibi, shore, huarong]
 
 

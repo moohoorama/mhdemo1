@@ -256,8 +256,9 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 			Image   string
 			Sprites map[string]propEntry
 		}
-		Terrain string              // the hills, mountains and roads of tools/worldmap/gen_terrain.py: a sheet like Extra, read as props
-		Anims   map[string]struct { // packed by tools/build_extra.py (flames, smoke, incense) and tools/build_tree_sway.py
+		Terrain   string              // the hills, mountains and roads of tools/worldmap/gen_terrain.py: a sheet like Extra, read as props
+		Mountains string              // the battle map's painted mountains of tools/mountains/build_mountains.py, read as props
+		Anims     map[string]struct { // packed by tools/build_extra.py (flames, smoke, incense) and tools/build_tree_sway.py
 			Image   string
 			Rect    [4]int // frame 0; frame i lies i widths to the right
 			Frames  int
@@ -341,16 +342,19 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 		Sprites map[string]propEntry
 	}
 	sheetList := []propSheet{{index.Props.Image, index.Props.Sprites}, {index.Extra.Image, index.Extra.Sprites}}
-	if index.Terrain != "" {
-		raw, err := os.ReadFile(filepath.Join(dir, index.Terrain))
+	for _, path := range []string{index.Terrain, index.Mountains} {
+		if path == "" {
+			continue
+		}
+		raw, err := os.ReadFile(filepath.Join(dir, path))
 		if err != nil {
 			return nil, err
 		}
-		var terrain propSheet
-		if err := json.Unmarshal(raw, &terrain); err != nil {
-			return nil, fmt.Errorf("%s: %w", index.Terrain, err)
+		var sheet propSheet
+		if err := json.Unmarshal(raw, &sheet); err != nil {
+			return nil, fmt.Errorf("%s: %w", path, err)
 		}
-		sheetList = append(sheetList, terrain)
+		sheetList = append(sheetList, sheet)
 	}
 	for _, sheet := range sheetList {
 		if sheet.Image == "" {

@@ -1,0 +1,1240 @@
+{
+ "ID": "B28V",
+ "Name": "남양 보급고 급습",
+ "Faction": "wei",
+ "Armies": [
+  {"Faction": "shu", "Name": "유비군", "Ally": true},
+  {"Faction": "jing", "Name": "황충", "Ally": true},
+  {"Faction": "wei", "Name": "조조군"}
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 5,
+ "Required": [
+  "zhaoyun"
+ ],
+ "Excluded": [
+  "liubei",
+  "xushu",
+  "pangtong",
+  "guanyu",
+  "zhangfei",
+  "weiyan"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "flag:flag-b28v-supply-w",
+    "flag:flag-b28v-supply-n",
+    "flag:flag-b28v-supply-e",
+    "fled:zhaoyun",
+    "fled:huangzhong"
+   ],
+   "Text": "창고 셋을 모두 거두고 조운과 황충이 남서쪽 나루로 물러난다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:zhaoyun",
+    "!fled:zhaoyun"
+   ],
+   "Text": "조운 퇴각"
+  },
+  {
+   "If": [
+    "defeated:huangzhong",
+    "!fled:huangzhong"
+   ],
+   "Text": "황충 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "before-hubao",
+   "Text": "호표기가 닿기 전에 창고 셋을 거두고 물러난다",
+   "If": [
+    "!flag:flag-b28v-hubao"
+   ],
+   "Flag": "flag-b28v-swift",
+   "Reward": {
+    "steel_bow": 1,
+    "money": 2000
+   }
+  }
+ ],
+ "TurnLimit": 16,
+ "Map": "map28v.json",
+ "Allies": [
+  {
+   "X": 7,
+   "Y": 22
+  },
+  {
+   "X": 6,
+   "Y": 23
+  },
+  {
+   "X": 8,
+   "Y": 23
+  },
+  {
+   "X": 10,
+   "Y": 23
+  },
+  {
+   "X": 5,
+   "Y": 22
+  },
+  {
+   "X": 5,
+   "Y": 23
+  }
+ ],
+ "Recommend": {
+  "zhaoyun": {
+   "X": 7,
+   "Y": 22
+  }
+ },
+ "Party": [
+  {
+   "Character": "huangzhong",
+   "X": 9,
+   "Y": 22,
+   "AI": false,
+   "Faction": "jing",
+   "Facing": "NE"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "troop_footman",
+   "X": 4,
+   "Y": 10,
+   "Rank": "officer",
+   "Group": "guard-w",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 5,
+   "Y": 10,
+   "Shift": -0.07,
+   "Group": "guard-w",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 3,
+   "Y": 11,
+   "Shift": -0.07,
+   "Group": "guard-w",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 4,
+   "Y": 12,
+   "Shift": -0.07,
+   "Group": "guard-w",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 5,
+   "Y": 12,
+   "Shift": -0.07,
+   "Group": "guard-w",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 10,
+   "Rank": "officer",
+   "Group": "guard-n",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 10,
+   "Shift": -0.07,
+   "Group": "guard-n",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 14,
+   "Y": 11,
+   "Shift": -0.07,
+   "Group": "guard-n",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 15,
+   "Y": 12,
+   "Shift": -0.07,
+   "Group": "guard-n",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 12,
+   "Shift": -0.07,
+   "Group": "guard-n",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 28,
+   "Y": 6,
+   "Rank": "officer",
+   "Group": "guard-e",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 29,
+   "Y": 6,
+   "Shift": -0.07,
+   "Group": "guard-e",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 27,
+   "Y": 7,
+   "Shift": -0.07,
+   "Group": "guard-e",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 28,
+   "Y": 8,
+   "Shift": -0.07,
+   "Group": "guard-e",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 29,
+   "Y": 8,
+   "Shift": -0.07,
+   "Group": "guard-e",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "caohong",
+   "X": 18,
+   "Y": 16,
+   "Rank": "commander",
+   "Group": "road-caohong",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 17,
+   "Y": 15,
+   "Group": "road-caohong",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 19,
+   "Y": 15,
+   "Group": "road-caohong",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 17,
+   "Y": 17,
+   "Group": "road-caohong",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 19,
+   "Y": 17,
+   "Group": "road-caohong",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 5,
+   "Rank": "officer",
+   "Group": "wan-garrison",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 14,
+   "Y": 6,
+   "Shift": -0.07,
+   "Group": "wan-garrison",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 6,
+   "Shift": -0.07,
+   "Group": "wan-garrison",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 5,
+   "Shift": -0.07,
+   "Group": "wan-garrison",
+   "Policy": "hold",
+   "Facing": "SW"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 1,
+   "Rect": {
+    "X": 3,
+    "Y": 21,
+    "W": 8,
+    "H": 4
+   },
+   "Name": "한수 나루",
+   "Description": "별동대 출진 및 철수 구역"
+  },
+  {
+   "ID": 2,
+   "Rect": {
+    "X": 30,
+    "Y": 20,
+    "W": 6,
+    "H": 5
+   },
+   "Name": "번성 방면 큰길",
+   "Description": "되돌아온 남양 원군과 조순 호표기 등장 구역"
+  },
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 3,
+    "Y": 10,
+    "W": 4,
+    "H": 3
+   },
+   "Name": "서쪽 곡식 창고",
+   "Description": "남양 보급 기지의 곡식 창고"
+  },
+  {
+   "ID": 11,
+   "Rect": {
+    "X": 14,
+    "Y": 10,
+    "W": 4,
+    "H": 3
+   },
+   "Name": "북쪽 병장기 창고",
+   "Description": "남양 보급 기지의 병장기 창고"
+  },
+  {
+   "ID": 12,
+   "Rect": {
+    "X": 27,
+    "Y": 6,
+    "W": 4,
+    "H": 3
+   },
+   "Name": "동쪽 마구간",
+   "Description": "남양 보급 기지의 마구간"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b28v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "zhaoyun",
+        "Facing": "SE"
+       },
+       {
+        "Kind": "face",
+        "Unit": "huangzhong",
+        "Facing": "NW"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "창고는 서쪽·북쪽·동쪽 셋입니다. 한 차례 지켜 물자를 거두는 대로 불을 놓고 나루로 빠집니다.",
+       "Listener": "huangzhong"
+      },
+      {
+       "Actor": "huangzhong",
+       "Text": "좋소. 늙은이 말이 뒤처지지 않게 바짝 붙겠소.",
+       "Listener": "zhaoyun"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "zhaoyun",
+        "Facing": "NE"
+       },
+       {
+        "Kind": "face",
+        "Unit": "huangzhong",
+        "Facing": "NE"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "supply-w-step",
+   "If": [
+    "at:ally:10",
+    "!flag:flag-b28v-supply-w"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "서쪽 곡식 창고에 붙었다! 한 차례만 지켜 물자를 챙겨라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "supply-w-done",
+   "If": [
+    "turnstart:ally",
+    "at:ally:10",
+    "since:supply-w-step>=1",
+    "!flag:flag-b28v-supply-w"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28v-supply-w": 1
+     }
+    },
+    {
+     "Kind": "terrain",
+     "Area": 10,
+     "State": "F",
+     "Vacant": true
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "서쪽 곡식 창고를 거두었다! 남은 것에 불을 붙여라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "supply-n-step",
+   "If": [
+    "at:ally:11",
+    "!flag:flag-b28v-supply-n"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "huangzhong",
+       "Text": "북쪽 병장기 창고다! 한 차례만 지키면 남양 장비가 우리 손에 들어온다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "supply-n-done",
+   "If": [
+    "turnstart:ally",
+    "at:ally:11",
+    "since:supply-n-step>=1",
+    "!flag:flag-b28v-supply-n"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28v-supply-n": 1
+     }
+    },
+    {
+     "Kind": "terrain",
+     "Area": 11,
+     "State": "F",
+     "Vacant": true
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "huangzhong",
+       "Text": "병장기 창고까지 거두었다! 불을 놓고 빠져라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "supply-e-step",
+   "If": [
+    "at:ally:12",
+    "!flag:flag-b28v-supply-e"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "동쪽 마구간이다! 한 차례만 버텨 말과 안장을 거둔다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "supply-e-done",
+   "If": [
+    "turnstart:ally",
+    "at:ally:12",
+    "since:supply-e-step>=1",
+    "!flag:flag-b28v-supply-e"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28v-supply-e": 1
+     }
+    },
+    {
+     "Kind": "terrain",
+     "Area": 12,
+     "State": "F",
+     "Vacant": true
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "동쪽 마구간까지 끝났다! 창고 셋이 다 탔으니 나루로 빠져라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "msg-turn2",
+   "If": [
+    "round>=2",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "messenger",
+       "Text": "나루에서 전합니다! 번성으로 내려가던 남양 원군이 뒤가 찔린 줄 알고 말머리를 돌렸다고 합니다!",
+       "Offstage": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "msg-turn4-return",
+   "If": [
+    "round>=4",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "messenger",
+       "Text": "되돌아오는 원군 선봉이 벌써 번성 길목을 벗어나 절반쯤 왔다고 합니다!",
+       "Offstage": true
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_cavalry",
+       "X": 33,
+       "Y": 22,
+       "Rank": "officer",
+       "Group": "van-return",
+       "Policy": "march",
+       "GoalArea": 1,
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 32,
+       "Y": 21,
+       "Group": "van-return",
+       "Policy": "march",
+       "GoalArea": 1,
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 34,
+       "Y": 21,
+       "Group": "van-return",
+       "Policy": "march",
+       "GoalArea": 1,
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 32,
+       "Y": 23,
+       "Group": "van-return",
+       "Policy": "march",
+       "GoalArea": 1,
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 34,
+       "Y": 23,
+       "Group": "van-return",
+       "Policy": "march",
+       "GoalArea": 1,
+       "Side": "enemy",
+       "Facing": "NW"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wan-garrison"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "troop_cavalry",
+       "Text": "번성 앞의 군사는 양동이었구나! 나루 길을 끊어라, 배에 오르기 전에 잡아라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "msg-turn7",
+   "If": [
+    "round>=7",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "messenger",
+       "Text": "조순의 기병대가 아주 가까이 왔습니다! 동남쪽 큰길에 흙먼지가 솟고 있습니다!",
+       "Offstage": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "spawn-hubao",
+   "If": [
+    "round>=8",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28v-hubao": 1
+     }
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "caochun",
+       "X": 33,
+       "Y": 22,
+       "Rank": "commander",
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "light_cavalry",
+       "X": 31,
+       "Y": 21,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "light_cavalry",
+       "X": 32,
+       "Y": 21,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "light_cavalry",
+       "X": 34,
+       "Y": 21,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "light_cavalry",
+       "X": 35,
+       "Y": 21,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 31,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 32,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 34,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 35,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 31,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 32,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 33,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 34,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      }
+     ]
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "hubao"
+     ],
+     "Stat": "speed",
+     "Value": 1,
+     "Turns": 2
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caochun",
+       "Text": "범과 표범이 왔다. 하나도 돌려보내지 마라.",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "저 깃발…… 조순의 호표기다! 맞서지 말고 나루로 빠져라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "wave-hubao",
+   "Every": 2,
+   "If": [
+    "round>=10",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_hubao",
+       "Class": "light_cavalry",
+       "X": 32,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "light_cavalry",
+       "X": 33,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 34,
+       "Y": 22,
+       "Shift": 0.05,
+       "Group": "hubao-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 32,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 33,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 34,
+       "Y": 23,
+       "Shift": 0.05,
+       "Group": "hubao-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NW"
+      }
+     ]
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "hubao-wave"
+     ],
+     "Stat": "speed",
+     "Value": 1,
+     "Turns": 2
+    }
+   ]
+  },
+  {
+   "ID": "ferry-zhaoyun",
+   "If": [
+    "flag:flag-b28v-supply-w",
+    "flag:flag-b28v-supply-n",
+    "flag:flag-b28v-supply-e",
+    "at:zhaoyun:1"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "say",
+        "Unit": "zhaoyun",
+        "Text": "창고 셋을 모두 거두었다! 배에 오른다!"
+       },
+       {
+        "Kind": "leave",
+        "Unit": "zhaoyun"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "ferry-huangzhong",
+   "If": [
+    "flag:flag-b28v-supply-w",
+    "flag:flag-b28v-supply-n",
+    "flag:flag-b28v-supply-e",
+    "at:huangzhong:1"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "say",
+        "Unit": "huangzhong",
+        "Text": "할 일은 다 했소! 나루로 물러난다!"
+       },
+       {
+        "Kind": "leave",
+        "Unit": "huangzhong"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "steel_spear": 1,
+  "iron_armor": 1,
+  "insu_high": 1
+ },
+ "Duels": [
+  {
+   "ID": "b28v-huangzhong-caochun",
+   "Ally": "huangzhong",
+   "Enemy": "caochun",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "huangzhong": "light_cavalry"
+   },
+   "Text": "노장 황충이 호표기 대장 조순과 맞부딪쳐 한 치도 밀리지 않았다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "조순이 황충을 가로막다",
+     "Speech": "백발 노인이 호표기 앞을 가로막느냐! 물러서라, 뼈도 못 추린다!",
+     "Side": 1,
+     "Duration": 3.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 맞서다",
+     "Speech": "늙은이 활과 칼을 너무 얕보는군! 장사 황충, 네놈 기병대 버릇 좀 고쳐 주마!",
+     "Side": 0,
+     "Duration": 3.4
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 말을 몰아 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 창을 찌르자 황충이 막아내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "황충이 힘을 실어 내리치자 조순이 놀라다",
+     "Speech": "(이 힘…… 늙은이라 얕볼 팔이 아니다!)",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 다시 치고 황충이 되받아치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "황충의 칼끝을 조순이 비켜 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 말머리를 돌려 재차 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조순이 온 힘으로 받아치자 불꽃이 튀다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 기세를 올리다",
+     "Speech": "하앗! 범과 표범이라더니, 아직 이 늙은이도 못 꺾는구나!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조순의 찌르기를 황충이 몸을 비켜 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "황충의 연타에 조순이 한 걸음 밀리다",
+     "Speech": "크윽……!",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 창대를 세워 다음 일격을 막다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "hit",
+     "Title": "조순이 틈을 찔러 황충의 갑옷을 스치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.1
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 흔들리지 않고 창날을 쳐내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-dodge",
+     "Title": "조순의 거센 찌르기를 황충이 아슬아슬하게 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "조순이 노장의 노련함에 혀를 차다",
+     "Speech": "백발이 성성한데도 숨 한 번 흐트러지질 않는군!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "block",
+     "Title": "두 장수가 말을 스치며 병기를 맞대다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "황충이 힘으로 조순의 창을 눌러 버티다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "hit",
+     "Title": "황충이 칼자루로 조순의 어깨를 쳐 물러나게 하다",
+     "Speech": "물렀거라!",
+     "Side": 0,
+     "Duration": 1.1
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "마지막 격돌에 두 장수가 나란히 말을 멈추다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "조순이 퇴로를 경고하다",
+     "Speech": "……제법이군. 허나 내 뒤의 호표기가 너희 퇴로를 다 끊을 것이다!",
+     "Side": 1,
+     "Duration": 3.1
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 받아치다",
+     "Speech": "그 전에 빠져나가면 그만이지!",
+     "Side": 0,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "draw",
+     "Title": "황충과 조순이 승부를 내지 못하고 갈라서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 2.5
+    }
+   ]
+  }
+ ]
+}

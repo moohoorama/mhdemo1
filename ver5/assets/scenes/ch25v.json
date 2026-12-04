@@ -2,6 +2,7 @@
  "Scenes": {
   "c25v-start": {
    "Map": "S_xiaopei_office",
+   "Music": "mystical-china",
    "Nodes": ["c25v-start", "c25v-z01", "c25v-z02", "c25v-o01", "c25v-o02", "c25v-o03", "c25v-o04", "c25v-o05", "c25v-o06", "c25v-o07", "c25v-o08", "c25v-o09"],
    "Cast": {
     "유비": {"At": [2, 1], "Face": "SW"},
@@ -60,6 +61,7 @@
   },
   "c25v-gate": {
    "Map": "S_wall_top",
+   "Music": "emerald-peaks",
    "Nodes": ["c25v-gate", "c25v-g01", "c25v-g02", "c25v-g03", "c25v-g04", "c25v-g05", "c25v-g06"],
    "Ambient": [{"CamAt": [7, -5]}, {"Actor": "백성#1", "Chatter": "문을 열어 주시오…"}, {"Actor": "백성#10", "Chatter": "아이가 굶고 있소"}, {"Actor": "백성#19", "Chatter": "제발…"}, {"Actor": "백성#28", "Chatter": "살려 주시오"}],
    "Cast": {
@@ -246,6 +248,7 @@
   "c25v-camp": {
    "Map": "S_changban_broken",
    "Time": "dusk",
+   "Music": "empty-mountain",
    "Nodes": ["c25v-camp", "c25v-c01", "c25v-c02", "c25v-c03", "c25v-c05", "c25v-c06"],
    "Ambient": [{"CamAt": [7, 4]}],
    "Cast": {

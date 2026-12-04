@@ -105,6 +105,26 @@ def short_armour(p):
     m.ell(T([0, -.02, 1.5]), [.3, .22, .1], U.BLUE)  # cloak collar
 
 
+def guards_twin_armour(p):
+    """The 근위대 body armour without a shield (유비's 쌍검 근위대): silver cuirass with gold trim, pauldrons, vambraces, and long faction cloak."""
+    T = U.transform(p)
+    m.ell(T([0, -.04, 1.12]), [.42, .3, .42], U.STEEL)  # cuirass
+    m.box(T([0, -.06, .78]), [.62, .5, .09], LEATHER)  # belt
+    m.ell(T([0, -.29, .78]), [.12, .06, .08], U.GOLD)  # gold belt buckle
+    for x in (-.18, 0, .18):  # tassets
+        m.box(T([x, -.29, .6]), [.14, .05, .34], LEATHER)
+    for s in (-1, 1):
+        sh = T([s*.4, 0, 1.42])
+        m.ell(sh + V([s*.01, 0, -.02]), [.22, .24, .2], U.BLUE)  # faction pauldron
+        m.ell(sh + V([s*.01, 0, .09]), [.2, .21, .09], U.GOLD)  # gold cap for guards tier
+        el, ha = T(p['elbows'][0 if s < 0 else 1]), T(p['hands'][0 if s < 0 else 1])
+        m.rod(el*.45 + ha*.55, ha*.9 + el*.1, .15, U.STEEL)  # vambrace
+    for z, w, y, h in [(1.52, .82, .29, .2), (1.30, .84, .31, .26), (1.02, .88, .33, .32),
+                       (.72, .92, .35, .32), (.42, .96, .37, .32), (.14, 1.0, .39, .3)]:
+        m.box(T([0, y, z]), [w, .08, h], U.BLUE)  # long cloak, down to feet
+    m.ell(T([0, -.02, 1.5]), [.3, .22, .1], U.GOLD)  # gold collar clasp
+
+
 def decorate_heavy(p):
     decorate_body(p, round_shield)
 
@@ -173,7 +193,128 @@ KITS = {'bandit': (BANDIT_KIT, decorate_bandit), 'heavy': (HEAVY_KIT, decorate_h
 # box comes from the hero sheet (--base) at the place the heavy_infantry sheet it was drawn over has its plume, without
 # the hero's old blades, and the attack trail is stamped from the 3D render.
 HERO_CLOTHES = {'liubei': dict(cloth=IVORY, robe=IVORY)}
-HERO_KITS = {('liubei', 'heavy'): (dict(HEAVY_KIT, twin=True), short_armour)}  # 쌍검: no shield
+HERO_KITS = {
+    ('liubei', 'heavy'): (dict(HEAVY_KIT, twin=True), short_armour),   # 쌍검 중보병: no shield
+    ('liubei', 'guards'): (dict(HEAVY_KIT, twin=True), guards_twin_armour),  # 쌍검 근위대: no shield, long cloak
+}
+
+# Twin-sword attack (쌍검 교차 베기): both hands wind up and slash across in an X with twin trails.
+TWIN_SWORD_ATTACK = dict(
+    name='쌍검 교차 베기', effect='arc',
+    frames=[
+        dict(hand=[-.72, .12, 1.42], elbow=[-.66, .02, 1.28], blade=[-.55, .45, .7],
+             off=[.72, .12, 1.32], off_elbow=[.66, .02, 1.22], off_blade=[.55, .45, .7], lean=.06),
+        dict(hand=[-.82, .35, 1.72], elbow=[-.76, .18, 1.48], blade=[-.5, .5, .7],
+             off=[.82, .35, 1.62], off_elbow=[.76, .18, 1.42], off_blade=[.5, .5, .7],
+             lean=.24, bob=-.09, crouch=.8),
+        dict(hand=[.22, -.85, 1.15], elbow=[-.22, -.5, 1.25], blade=[.75, -.55, -.28],
+             off=[-.22, -.85, 1.38], off_elbow=[.22, -.5, 1.38], off_blade=[-.75, -.55, -.12],
+             lean=-.36, bob=-.06, lunge=.8),
+        dict(hand=[.42, -.55, 1.12], elbow=[.02, -.38, 1.2], blade=[.85, .2, -.22],
+             off=[-.42, -.55, 1.28], off_elbow=[-.02, -.38, 1.3], off_blade=[-.85, .2, -.1],
+             lean=-.2, bob=-.04, lunge=.8),
+    ],
+    via=[
+        dict(hand=[-.8, -.2, 1.48], blade=[-.9, -.15, .35],
+             off=[.8, -.2, 1.52], off_blade=[.9, -.15, .35]),
+        dict(hand=[-.35, -.82, 1.28], blade=[-.35, -.9, .05],
+             off=[.35, -.82, 1.42], off_blade=[.35, -.9, .1]),
+        dict(hand=[.0, -.92, 1.2], blade=[.35, -.92, -.12],
+             off=[.0, -.92, 1.4], off_blade=[-.35, -.92, -.02]),
+    ],
+)
+
+TWIN_SWORD_BLOCK = [
+    dict(hand=[-.32, -.52, 1.35], blade=[.75, -.1, .65], off=[.32, -.52, 1.35], off_blade=[-.75, -.1, .65], lean=.02),
+    dict(hand=[-.28, -.58, 1.42], blade=[.78, -.08, .62], off=[.28, -.58, 1.42], off_blade=[-.78, -.08, .62], crouch=.6, lean=.06, bob=-.06),
+    dict(hand=[-.26, -.48, 1.44], blade=[.8, -.05, .6], off=[.26, -.48, 1.44], off_blade=[-.8, -.05, .6], crouch=.8, lean=.22, bob=-.08, back=.12),
+    dict(hand=[-.34, -.5, 1.32], blade=[.72, -.12, .68], off=[.34, -.5, 1.32], off_blade=[-.72, -.12, .68], crouch=.3, lean=.1),
+]
+
+
+def twin_sword_patch():
+    """Upgrade twin=True kits so both swords are clearly posed in idle/walk/hit/exhausted,
+    swing together with twin trails in attack, and cross in an X in block."""
+    A.SWORD['twin_cross'] = TWIN_SWORD_ATTACK
+    orig_pose = U.pose
+    orig_soldier = U.soldier
+    orig_sword_pose = U.sword_pose
+    orig_sword_effects = U.sword_effects
+
+    def pose(row, f):
+        p = orig_pose(row, f)
+        if row in (0, 1):
+            # Both hands held cleanly at the sides, both blades angled upward & outward so both show in all 8 dirs
+            p['elbows'][0], p['hands'][0] = [-.52, .02, 1.22], [-.55, -.28, 1.05]
+            p['elbows'][1], p['hands'][1] = [.55, .06, 1.2], [.58, -.08, 1.02]
+            p['blade'] = [-.25, -.25, .93]
+            p['off_blade'] = [.72, .12, .68]
+            if row == 1:
+                p['hands'][0][1] += p['feet'][0][1] * .3
+                p['hands'][1][1] += p['feet'][1][1] * .3
+        elif row == 4:  # exhausted: both blades droop outward without leaving the cell
+            p['off_blade'] = [.65, -.35, -.15]
+        return p
+
+    def sword_pose(k):
+        p = orig_sword_pose(k)
+        if 'off' in k:
+            p['hands'][1] = list(k['off'])
+            p['elbows'][1] = list(k.get('off_elbow', (V([.4, 0, 1.42]) + V(k['off']))/2 + [.15, 0, -.05]))
+        if 'off_blade' in k:
+            p['off_blade'] = list(k['off_blade'])
+        return p
+
+    def soldier(p, k, weapon=True):
+        if not (weapon and U.KITS[k].get('twin')):
+            return orig_soldier(p, k, weapon)
+        # Draw body + main sword via orig_soldier without its built-in twin mirror, then draw our explicit off-hand sword
+        saved = U.KITS[k]['twin']
+        U.KITS[k]['twin'] = False
+        try:
+            fs, head = orig_soldier(p, k, weapon)
+        finally:
+            U.KITS[k]['twin'] = saved
+        T = U.transform(p)
+        q = dict(p)
+        q['hands'] = [p['hands'][1], p['hands'][1]]
+        q['blade'] = p.get('off_blade', [.48, -.25, .84])
+        U.WEAPON_DRAW[U.KITS[k]['weapon']](q, T)
+        return U.m.meshes, head
+
+    def off_weapon_edge(k, reach):
+        p = sword_pose(k)
+        inner, tip = U.WEAPONS['sword']
+        hand = U.transform(p)(p['hands'][1])
+        d = A.unit(p.get('off_blade', [.48, -.25, .84]))
+        return hand + d*inner, hand + d*tip*reach
+
+    def sword_effects(style, f, weapon):
+        out = orig_sword_effects(style, f, weapon)
+        if style == 'twin_cross' and f >= 2:
+            spec = A.SWORD[style]
+            keys = A.sample(A.swing_path(spec), 4, U.lerp_key)
+            if f == 3:
+                keys = keys[-6:] + A.sample([spec['frames'][2], spec['frames'][3]], 3, U.lerp_key)[1:]
+            pairs = [off_weapon_edge(k, A.TRAIL_REACH) for k in keys]
+            out.append(A.arc(pairs, alpha=1 if f == 2 else .45))
+        return out
+
+    U.pose = pose
+    U.soldier = soldier
+    U.sword_pose = sword_pose
+    U.sword_effects = sword_effects
+
+
+def twin_block(kit):
+    """Crossed twin-sword block (X-guard in front of chest)."""
+    def build(f, _style):
+        k = TWIN_SWORD_BLOCK[f]
+        p = U.sword_pose(k)
+        p['row'] = 0  # keep flat side facing camera
+        faces, head = U.soldier(p, kit)
+        return Bl.displace(U.result(faces, head, 0, f), k.get('sway', 0), k.get('back', 0))
+    return build
 # 장창병: the cavalry's couched thrust (hand and spear direction of attacks.SPEAR['charge']) on the infantry thrust stance
 A.SWORD['pike'] = dict(name='창 찌르기', effect='pierce', frames=[
     dict(hand=[-.48, .3, 1.2], blade=[0, -1, .12], lean=.1),
@@ -303,7 +444,13 @@ def main():
         U.KITS[kit] = dict(k, **HERO_CLOTHES[a.hero])
     trails = kit in TRAILS or a.hero
     strip_blades = kit == 'bandit' or a.hero
-    A.SELECTED[kit] = ATTACK_STYLE.get(kit) or A.SELECTED['bandit' if kit == 'bandit' else 'infantry']  # the 3D attack style of the base sheet (tools/unit3d's own 'infantry' unit)
+    is_twin = bool(U.KITS[kit].get('twin'))
+    if is_twin:
+        twin_sword_patch()
+        A.SELECTED[kit] = 'twin_cross'
+        A.TRAIL_REACH = 1.15  # keep both crossing arcs inside the 56x46 cell
+    else:
+        A.SELECTED[kit] = ATTACK_STYLE.get(kit) or A.SELECTED['bandit' if kit == 'bandit' else 'infantry']  # the 3D attack style of the base sheet (tools/unit3d's own 'infantry' unit)
     orig_soldier = U.soldier
 
     def soldier(p, k, weapon=True):
@@ -317,7 +464,8 @@ def main():
         U.pose = relaxed_pose(U.pose)
         A.TRAIL_REACH = 1.1  # the default 1.3 sweeps past the 56x46 cell in N and S
         U.grip, U.sword_pose = flat_to_camera(U.grip, U.sword_pose)
-    foot, block = U.foot_unit(kit), Bl.foot(kit)
+    foot = U.foot_unit(kit)
+    block = twin_block(kit) if is_twin else Bl.foot(kit)
 
     view = {}
     effects = []
@@ -415,11 +563,12 @@ def main():
                     for (x, y), c in front_weapon(last['fr'], d).items():
                         if 0 <= x + dx < w and 0 <= y + dy < h and c in KEY2TAG:
                             out[y + dy][x + dx] = KEY2TAG[c]
-                for r0, r1, c0, c1, replace in FIXES.get((kit, anim, d, n), []):
-                    for y in range(r0, r1):
-                        for x in range(c0, c1):
-                            if solid(ref[y][x]) and (replace or out[y + up][x + pad] == '.'):
-                                out[y + up][x + pad] = ref[y][x]
+                if not is_twin:
+                    for r0, r1, c0, c1, replace in FIXES.get((kit, anim, d, n), []):
+                        for y in range(r0, r1):
+                            for x in range(c0, c1):
+                                if solid(ref[y][x]) and (replace or out[y + up][x + pad] == '.'):
+                                    out[y + up][x + pad] = ref[y][x]
                 for y in range(H):
                     for x in range(W):
                         if ref[y][x] in EFFECT and out[y + up][x + pad] == '.' and not (trails and anim == 'attack'):

@@ -770,7 +770,7 @@
    "Cost": 300,
    "Requires": [],
    "Effects": {
-    "status_double": 1
+    "debuff_turns": 2
    }
   },
   "exploit": {

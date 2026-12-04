@@ -14,54 +14,63 @@
    "ID": "c15-g01",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "all",
    "Text": "줄을 서게. 한 사람에 한 되씩일세. 밀치지 말게."
   },
   {
    "ID": "c15-g02",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "mizhu",
    "Text": "형님, 집에서 가져온 곡식은 벌써 바닥이 보입니다."
   },
   {
    "ID": "c15-g03",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "mifang",
    "Text": "근처 고을에서 사들이게."
   },
   {
    "ID": "c15-g04",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "mizhu",
    "Text": "흉년이라 곡식 값이 열 곱절로 뛰었습니다. 이대로 사다가는 우리 집안이 거덜 납니다."
   },
   {
    "ID": "c15-g05",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "mizhu",
    "Text": "이 근방은 곡식 값이 너무 비쌉니다. 다른 고을 상인들도 불러와야겠습니다."
   },
   {
    "ID": "c15-g06",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "mifang",
    "Text": "원술과 여포 사이에 끼인 처지일세. 낯선 자들을 함부로 들였다가 어쩌려고."
   },
   {
    "ID": "c15-g07",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "mizhu",
    "Text": "다 방법이 있습니다, 형님."
   },
   {
    "ID": "c15-g08",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "mifang",
    "Text": "사군께서 위급하시네. 허튼짓은 하지 말게."
   },
   {
    "ID": "c15-g09",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "self",
    "Text": "(……이대로는 손해가 너무 크다. 어떻게든 해야지.)"
   },
   {
@@ -73,72 +82,84 @@
    "ID": "c15-s01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "곡식이 이래서야 열흘을 버티기 어렵겠네."
   },
   {
    "ID": "c15-s02",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mifang",
    "Text": "무릎 꿇어라."
   },
   {
    "ID": "c15-s03",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "mifang",
    "Text": "미방. 이놈……!"
   },
   {
    "ID": "c15-s04",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "둘째 형, 왜 그려유! 진정혀유!"
   },
   {
    "ID": "c15-s05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "운장, 무슨 일인가. 이자는 누군가?"
   },
   {
    "ID": "c15-s06",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "진영 안에서 원술의 첩자를 잡았습니다. 곡식을 판다는 상인들 틈에 섞여 들어왔습니다."
   },
   {
    "ID": "c15-s07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "미방이 사방에 사람을 보내 상인을 불러 모으고, 값을 가장 싸게 부른 자들에게 곡식을 샀습니다. 소문을 그리 멀리 냈으니 원술이 모를 리 없지요."
   },
   {
    "ID": "c15-s08",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "이자들은 상인 행세를 하며 진을 다 둘러보고 갔습니다. 우리가 굶주린다는 것도, 진의 생김새도 이미 원술에게 갔을 겁니다."
   },
   {
    "ID": "c15-s09",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "사군, 아우를 잘못 단속한 제 죄입니다."
   },
   {
    "ID": "c15-s10",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "liubei",
    "Text": "고, 곡식 값을 아끼려던 것뿐이었습니다…… 죽을죄를 지었습니다."
   },
   {
    "ID": "c15-s11",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "mifang",
    "Text": "일부러 그런 것도 아니고, 이미 벌어진 일일세. 지금은 죄를 따질 때가 아니야."
   },
   {
    "ID": "c15-s12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "원술이 알았다면 곧 움직일 걸세. 대책부터 세우세."
   },
   {
@@ -155,6 +176,7 @@
    "ID": "c15-c01",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "all",
    "Text": "굶주린 군사로 어디까지 버티나 보자! 유비의 진을 짓밟아라!"
   },
   {
@@ -167,246 +189,287 @@
    "ID": "c15-c03",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕, 가자."
   },
   {
    "ID": "c15-c04",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "기다리시오!"
   },
   {
    "ID": "c15-c05",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "lubu",
    "Text": "여, 여포……!"
   },
   {
    "ID": "c15-c06",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "all",
    "Text": "저놈이 왜 여기 있는겨!"
   },
   {
    "ID": "c15-c07",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "나 여포는 싸움을 좋아하지 않소. 잠깐 내 이야기를 들어 보시오."
   },
   {
    "ID": "c15-c08",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "양쪽 다 군사를 물려 주시겠소?"
   },
   {
    "ID": "c15-c09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "(운장, 군사들이 굶주리고 지쳤네. 지금이라도 쉬게 해야겠네.)"
   },
   {
    "ID": "c15-c10",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "(형님 뜻대로 하겠습니다.) ……물러나라!"
   },
   {
    "ID": "c15-c11",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "jiling",
    "Text": "기 장군도 어서 물리시오. 내가 저 화극을 다시 뽑아 들어야 하겠소? 나는 싸우는 게 싫소."
   },
   {
    "ID": "c15-c12",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "lubu",
    "Text": "……일단 무슨 말을 하는지 들어나 봅시다. 물러나라!"
   },
   {
    "ID": "c15-c13",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "자, 우리끼리 이야기 좀 합시다."
   },
   {
    "ID": "c15-r01",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "이쯤에서 서로 군사를 물리는 게 어떻겠소?"
   },
   {
    "ID": "c15-r02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "lubu",
    "Text": "나는 좋다고 생각하오만……"
   },
   {
    "ID": "c15-r03",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "lubu",
    "Text": "나는 주공의 명을 받은 몸이오. 어쩔 수 없소."
   },
   {
    "ID": "c15-r04",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "jiling",
    "Text": "명이야 이기라는 것이겠지. 싸우지 않고 물러나게 만드는 것도 이기는 것이오."
   },
   {
    "ID": "c15-r05",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "lubu",
    "Text": "군사를 먼저 낸 건 저쪽이오. 먼저 공격받은 건 우리인데, 왜 우리가 참아야 하오?"
   },
   {
    "ID": "c15-r06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "jiling",
    "Text": "천자의 조서가 와서 어쩔 수 없었소. 우리도 정말 치려던 게 아니라, 조서를 따르는 모습을 보이려 했을 뿐이오."
   },
   {
    "ID": "c15-r07",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "liubei",
    "Text": "조서라니! 그 조서가 누구 손에서 나왔는지 모르는 사람이 어디 있소!"
   },
   {
    "ID": "c15-r08",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "jiling",
    "Text": "이 양반이! 형이 좋게 말할 때 알아들으랑께!"
   },
   {
    "ID": "c15-r09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "익덕, 참게."
   },
   {
    "ID": "c15-r10",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "liubei",
    "Text": "좋게? 남의 땅에 군사를 끌고 와 놓고 좋게라니!"
   },
   {
    "ID": "c15-r11",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "all",
    "Text": "잠깐, 잠깐! 그만들 하시오."
   },
   {
    "ID": "c15-r12",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "all",
    "Text": "이렇게 대립만 하면 끝이 없지 않소. 그럼 하늘의 뜻에 맡깁시다."
   },
   {
    "ID": "c15-r13",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "아까 내 화극을 꽂아 둔 데가 여기서 백오십 보요. 내가 활로 그 화극을 맞히면, 하늘이 싸우지 말라는 뜻으로 알고 군사를 거두시오."
   },
   {
    "ID": "c15-r14",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "lubu",
    "Text": "백오십 보? 말도 안 되는 소리요!"
   },
   {
    "ID": "c15-r15",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "lubu",
    "Text": "……못 맞히면 어찌 되는 것이오?"
   },
   {
    "ID": "c15-r16",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei·jiling",
    "Text": "그땐 마음대로들 싸우시오. 나는 구경이나 하지. 자, 약속하시겠소?"
   },
   {
    "ID": "c15-r17",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "lubu",
    "Text": "……좋소. 약속하리다."
   },
   {
    "ID": "c15-r18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "lubu",
    "Text": "……약속하겠소."
   },
   {
    "ID": "c15-r19",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "all",
    "Text": "활을 가져오너라."
   },
   {
    "ID": "c15-p11",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "self",
    "Text": "마, 맞혔다고……?"
   },
   {
    "ID": "c15-p12",
    "Kind": "say",
    "Speaker": "jiling",
+   "Listener": "all",
    "Text": "(유비에 여포까지 상대할 수는 없다…….) 돌아간다!"
   },
   {
    "ID": "c15-p13",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "lubu",
    "Text": "장군 덕에 피를 보지 않았소. 고맙소…… 고맙기는 한데……"
   },
   {
    "ID": "c15-p14",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei",
    "Text": "하하, 고마울 것까지야. 나는 서주에서 와 달라는 청을 받고 왔을 뿐이오."
   },
   {
    "ID": "c15-p15",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei",
    "Text": "어쩌다 보니 현덕 공의 땅을 차지하게 되었지만, 내 뜻은 아니었소. 조표가 성문을 열어 주더군."
   },
   {
    "ID": "c15-p16",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei",
    "Text": "근거지가 없으면 고생이 많겠지. 소패를 내어 드리리다."
   },
   {
    "ID": "c15-p17",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "liubei",
    "Text": "생각해 보시오. 조조를 쳐서 서주를 구했고, 오늘은 현덕 공을 구했고, 소패까지 내주었으니…… 은혜를 입은 건 그쪽이오. 고마워하시오."
   },
   {
    "ID": "c15-p18",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "lubu",
    "Text": "이 자식이! 활 솜씨에 놀라서 말하는 법을 까먹고 있었더니, 버르장머리가 없구먼!"
   },
   {
    "ID": "c15-p19",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕."
   },
   {
    "ID": "c15-p20",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "lubu",
    "Text": "맞소. 고맙소. 곧 소패로 떠나겠소."
   },
   {
    "ID": "c15-p21",
    "Kind": "say",
    "Speaker": "lubu",
+   "Listener": "all",
    "Text": "하하하!"
   },
   {
@@ -429,108 +492,126 @@
    "ID": "c15-k01",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "현덕! 무사했구려."
   },
   {
    "ID": "c15-k02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "승상이 아니었다면 소패에 뼈를 묻을 뻔했습니다."
   },
   {
    "ID": "c15-k03",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "하하, 그런 말 마시오. 원양이 눈 하나를 내주고 건진 목숨이니, 고맙다는 말은 그 녀석에게 하시오."
   },
   {
    "ID": "c15-k04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "그런데 승상, 어찌 그리 빨리 군사를 내실 수 있었습니까?"
   },
   {
    "ID": "c15-k05",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "서주는 먹음직스러운 고기였소. 범 세 마리가 그 고기를 두고 으르렁거리니, 나는 어느 범이 먼저 물어뜯는지 지켜보고 있었을 뿐이오."
   },
   {
    "ID": "c15-k06",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "헌데 현덕이 곤란해 보이길래 군사를 일으켰소. 지켜만 보기에는 정이 너무 깊었나 보오."
   },
   {
    "ID": "c15-k07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "caocao",
    "Text": "……"
   },
   {
    "ID": "c15-k08",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "xunyou",
    "Text": "공달, 하비 이야기를 해 주게."
   },
   {
    "ID": "c15-k09",
    "Kind": "say",
    "Speaker": "xunyou",
+   "Listener": "caocao",
    "Text": "예. 여포는 하비로 들어갔습니다. 하비는 사수와 기수가 성을 감싸 흐르니, 성벽만 보고 달려들면 물에 막히고 성 위에서 화살을 받습니다."
   },
   {
    "ID": "c15-k10",
    "Kind": "say",
    "Speaker": "xunyou",
+   "Listener": "caocao",
    "Text": "여포는 들에서 싸우면 당할 자가 없으나, 성 안에서는 그 자랑하는 기병도 제 힘을 다 쓰지 못합니다."
   },
   {
    "ID": "c15-k11",
    "Kind": "say",
    "Speaker": "xunyou",
+   "Listener": "caocao",
    "Text": "게다가 말은 젖은 땅에서 더 약합니다. 그 물을 막으려 하지 말고 끌어들이십시오. 두 물줄기를 터 성 안으로 돌리면 땅이 질척해져 기병은 발이 묶입니다."
   },
   {
    "ID": "c15-k12",
    "Kind": "say",
    "Speaker": "guojia",
+   "Listener": "caocao",
    "Text": "물이 차오르면 성 안 장수들 마음부터 흔들릴 것입니다. 여포가 머뭇거리는 사이 안에서 무너집니다."
   },
   {
    "ID": "c15-k13",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "승상, 하비 성 안에는 백성들이 살고 있습니다. 성을 물에 잠그면 백성들의 피해가 심할 것입니다."
   },
   {
    "ID": "c15-k14",
    "Kind": "say",
    "Speaker": "xunyou",
+   "Listener": "liubei",
    "Text": "포위가 길어지면 굶어 죽는 이가 더 많습니다. 빨리 끝내는 편이 차라리 피해가 덜합니다."
   },
   {
    "ID": "c15-k15",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "caocao",
    "Text": "하비 성도 문제지만, 강을 끌어다 쓰면 둘레의 논밭이 모두 잠깁니다. 한 해 농사를 망치면 백성들은 이듬해까지 굶게 됩니다."
   },
   {
    "ID": "c15-k16",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei·guanyu",
    "Text": "그런 일은 이미 따로 준비하고 있으니 걱정 마시오. 여포만 잡으면 이야기는 끝나오."
   },
   {
    "ID": "c15-k17",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "현덕, 하비는 그대가 다스리던 땅이오. 길을 아는 사람이 앞장서 주시오."
   },
   {
    "ID": "c15-k18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "……알겠습니다."
   },
   {
@@ -549,54 +630,63 @@
    "ID": "c15-a01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "all",
    "Text": "아이고, 이제야 발 좀 뻗고 자겠구먼."
   },
   {
    "ID": "c15-a02",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "소패 창고에 곡식이 조금 남아 있습니다. 며칠은 군사들을 먹일 수 있겠습니다."
   },
   {
    "ID": "c15-a03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "여포의 속셈이 무엇이든, 군사들을 먹이고 재울 곳이 생겼으니 다행일세."
   },
   {
    "ID": "c15-a04",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "아뢰오! 여포가 군사를 이끌고 소패로 오고 있습니다! 깃발이 끝도 보이지 않습니다!"
   },
   {
    "ID": "c15-a05",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "뭐여? 여기 있으라고 한 게 엊그제인디!"
   },
   {
    "ID": "c15-a06",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "liubei",
    "Text": "소패를 내준다더니…… 다시 빼앗으려는 겁니까?"
   },
   {
    "ID": "c15-a07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "……무슨 일인지 모르겠네. 만나서 물어봐야겠어."
   },
   {
    "ID": "c15-a08",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 무슨 일이 벌어질지 모릅니다. 만나시더라도 군사부터 정비해 두시지요."
   },
   {
    "ID": "c15-a09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "그러세. 운장, 채비가 되면 알려 주게."
   },
   {
@@ -620,42 +710,49 @@
    "ID": "c15-t01",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "all",
    "Text": "허도에서 소패까지는 아무리 서둘러도 열흘 길입니다. 그런데 조조군은 여포와 거의 같은 날 들이닥쳤습니다."
   },
   {
    "ID": "c15-t02",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "all",
    "Text": "군량 수레까지 끝도 없이 따라왔습니다. 하루 이틀에 꾸릴 수 있는 채비가 아닙니다."
   },
   {
    "ID": "c15-t03",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "all",
    "Text": "역시…… 처음부터 서주를 내려다보고 있었다는 말이겠지."
   },
   {
    "ID": "c15-t04",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "all",
    "Text": "그려! 여포도 원술도 우리도, 다들 그놈 손바닥 위에서 놀아난 거여!"
   },
   {
    "ID": "c15-t05",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "그것만이 아닙니다. 성을 물에 잠그겠다니, 하비 백성과 둘레 논밭은 어찌 되겠습니까."
   },
   {
    "ID": "c15-t06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "……나도 같은 마음일세. 허나 지금 우리 손에는 군사도 군량도 없네. 손쓸 도리가 없어."
   },
   {
    "ID": "c15-t07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "……형님. 알겠습니다. 채비는 제가 해 두겠습니다."
   },
   {

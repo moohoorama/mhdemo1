@@ -228,19 +228,6 @@
     "lone": 0.1
    }
   },
-  "ziwu_valley": {
-   "Name": "자오곡",
-   "Desc": "일기당천 상태에서 지휘관·총대장을 공격하면 반드시 치명타.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 500,
-   "Requires": [
-    "lone_warrior"
-   ],
-   "Effects": {
-    "lone_crit_leader": 1
-   }
-  },
   "sure_shot": {
    "Name": "백발백중",
    "Desc": "원거리 공격이 반드시 명중한다.",
@@ -332,7 +319,7 @@
    "Desc": "매 자기 차례 자신에게 공격력 버프.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
     "turn_buff:attack": 20
    }
@@ -502,7 +489,7 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군의 이동력 +2.",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 500,
+   "Cost": 1200,
    "Effects": {
     "haste": 2,
     "aura_haste": 2
@@ -843,16 +830,6 @@
     "crit:fire": 1
    }
   },
-  "lasting": {
-   "Name": "장구",
-   "Desc": "자신이 거는 능력치 약화와 혼란의 지속시간 +2턴.",
-   "Kind": "talent",
-   "Tone": "debuff",
-   "Cost": 1000,
-   "Effects": {
-    "debuff_turns": 2
-   }
-  },
   "blood_pay": {
    "Name": "고육",
    "Desc": "병법치가 모자라면 모자란 양의 10배만큼 병력으로 대신 낸다.",
@@ -1053,7 +1030,7 @@
    "Desc": "매 자기 차례 인접 아군에게 순발 버프.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1200,
    "Effects": {
     "aura_buff:agility": 20
    }
@@ -1104,7 +1081,7 @@
    "Desc": "매 자기 차례 주변 8칸 아군에게 방어력 버프.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 500,
+   "Cost": 1200,
    "Effects": {
     "aura_buff:defense": 20
    }
@@ -1418,12 +1395,12 @@
   },
   "status_double": {
    "Name": "상태이상연장",
-   "Desc": "자신이 건 디버프와 상태이상이 두 배로 오래 간다.",
+   "Desc": "자신이 건 능력치 약화·혼란·상태이상의 지속시간 +2턴.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
-    "status_double": 1
+    "debuff_turns": 2
    },
    "Needs": [
     "debuff"
@@ -1799,7 +1776,7 @@
    "Desc": "매 자기 차례 인접 아군에게 사기 버프.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1200,
    "Effects": {
     "aura_buff:morale": 20
    }
@@ -1973,7 +1950,7 @@
    "Desc": "아군 차례 시작에 주변 8칸 아군의 정신력을 20% 높인다.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1000,
+   "Cost": 1200,
    "Effects": {
     "aura_buff:mind": 20
    }

@@ -270,10 +270,10 @@ B27 화용도는 같은 틀이다: 조조 무리에 `HPPct`, `Policy: "flee"`, `
   "Sub": [{"ID": "caoren", "Text": "조인이 북서쪽 끝에 닿기 전에 물리친다", "If": ["defeated:caoren", "!fled:caoren"], "Flag": "flag-b25-caoren"}],
   "Events": [
     {"ID": "routed", "Do": [
-      {"Kind": "buff", "Targets": ["rout", "rearguard"], "Stat": "attack", "Value": -30},
-      {"Kind": "buff", "Targets": ["rout", "rearguard"], "Stat": "defense", "Value": -30},
-      {"Kind": "buff", "Targets": ["xuchu"], "Stat": "attack", "Value": -30, "Turns": 1},
-      {"Kind": "buff", "Targets": ["xuchu"], "Stat": "defense", "Value": -30, "Turns": 1},
+      {"Kind": "buff", "Targets": ["rout", "rearguard"], "Stat": "attack", "Value": -20},
+      {"Kind": "buff", "Targets": ["rout", "rearguard"], "Stat": "defense", "Value": -20},
+      {"Kind": "buff", "Targets": ["xuchu"], "Stat": "attack", "Value": -20, "Turns": 1},
+      {"Kind": "buff", "Targets": ["xuchu"], "Stat": "defense", "Value": -20, "Turns": 1},
       {"Kind": "say", "Lines": [{"Actor": "caoren", "Text": "불에 물까지……. 완으로 물러난다. 살아서 가는 것이 먼저다!"}]}]},
     {"ID": "rearguard-turns", "If": ["at:player:21"], "Do": [
       {"Kind": "ai", "Targets": ["xuchu", "rearguard"], "Policy": "assault"},

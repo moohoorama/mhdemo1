@@ -1054,7 +1054,7 @@
    "Pool": [
     "stratagem",
     "stratagem_spread",
-    "lasting",
+    "status_double",
     "weak_point",
     "mind_increase"
    ],
@@ -1097,7 +1097,7 @@
     },
     {
      "Level": 50,
-     "Trait": "lasting"
+     "Trait": "status_double"
     },
     {
      "Level": 55,

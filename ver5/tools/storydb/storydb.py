@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["sqlite-vec"]
 # ///
-"""Searchable index of the story text: docs/fullstory.md and every story, explore and stage file.
+"""Searchable index of the story text: docs/story/fullstory.md and every story, explore and stage file.
 
   uv run tools/storydb/storydb.py index
   uv run tools/storydb/storydb.py search "조조가 유비에게 빚을 지는 장면" [-n 8] [--source story] [--chapter 3] [--speaker 관우]
@@ -31,7 +31,7 @@ import sqlite_vec
 ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = Path(__file__).with_name("storydb.sqlite")
 JARGON = Path(__file__).with_name("jargon.tsv")
-FULLSTORY = ROOT / "docs/fullstory.md"
+FULLSTORY = ROOT / "docs/story/fullstory.md"
 SCENARIO = ROOT / "assets/scenario/hero"
 MODEL = "bge-m3"
 DIM = 1024

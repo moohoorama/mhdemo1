@@ -366,7 +366,38 @@ type Duel struct {
 // is shown in the story's dialogue box with the speaker's name only, instead of a bubble over the speaker.
 type Speech struct {
 	Actor, Text string
-	Offstage    bool `json:",omitempty"`
+	Offstage    bool   `json:",omitempty"`
+	Listener    string `json:",omitempty"` // who the line is said to (Listeners), by unit
+}
+
+// Whom a line can be said to besides people: everyone there (the gathering, one's own troops, a crowd), the other
+// side of a battle as a whole, or no one (a mutter, a thought, a cry at the sky).
+const (
+	ListenAll  = "all"
+	ListenFoe  = "foe"
+	ListenSelf = "self"
+)
+
+// Listeners are the people a line is said to, from its Listener: ids joined by · (characters in the story, units in
+// a battle). It is nil for a line said to everyone, to the foe, to no one, or with no Listener written.
+func Listeners(listener string) []string {
+	switch listener {
+	case "", ListenAll, ListenFoe, ListenSelf:
+		return nil
+	}
+	return strings.Split(listener, "·")
+}
+
+// validListener reports whether a line's Listener is empty, one of the Listen words, or people known to has other
+// than its speakers.
+func validListener(listener, speakers string, has func(string) bool) bool {
+	said := strings.Split(speakers, "·")
+	for _, id := range Listeners(listener) {
+		if !has(id) || contains(said, id) {
+			return false
+		}
+	}
+	return true
 }
 
 // Area is a numbered rectangle of the stage that events and objectives point at by id; Name and
@@ -418,6 +449,7 @@ type Move struct {
 type Step struct {
 	Kind, Unit, Motion, Facing, Text string
 	By                               string  `json:",omitempty"`
+	Listener                         string  `json:",omitempty"` // say: who the line is said to (Listeners), by unit
 	To                               *Point  `json:",omitempty"`
 	Seconds                          float64 `json:",omitempty"`
 	NoFocus                          bool    `json:",omitempty"` // the camera does not go to this step's unit
@@ -425,6 +457,13 @@ type Step struct {
 
 // BuffStats are the stats a buff can change; speed and range count cells, the rest percent.
 var BuffStats = []string{"attack", "defense", "mind", "morale", "agility", "speed", "range"}
+
+// BuffPercentStats are the BuffStats counted in percent. An event's buff of one of them is always EventBuffPercent,
+// up or down: every event strengthens and weakens by the same measure, the one the buff spells use.
+var BuffPercentStats = []string{"attack", "defense", "mind", "morale", "agility"}
+
+// EventBuffPercent is how much an event's buff changes a percent stat.
+const EventBuffPercent = 20
 
 // BuffAilments are the ailments a buff action can lay on its targets for Turns, without a value: confusion stops
 // the unit, seal its spells, root its moves and disarm its attacks.
@@ -679,6 +718,7 @@ type NodeCase struct {
 type Node struct {
 	ID, Kind, Text, Next, Event, Character, Item, Stage string
 	Speaker                                             string         `json:",omitempty"` // say: character ids joined by ·
+	Listener                                            string         `json:",omitempty"` // say: who the line is said to (Listeners)
 	Place                                               string         `json:",omitempty"` // scene: where the story is now
 	Else                                                string         `json:",omitempty"` // branch: where no case matched; none means the next node
 	Cases                                               []NodeCase     `json:",omitempty"`

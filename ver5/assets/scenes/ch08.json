@@ -97,6 +97,7 @@
   },
   "c08-s1": {
    "Map": "S_coalition_camp",
+   "Music": "mountains-rivers",
    "Nodes": ["c08-s1", "c08-s2", "c08-s3", "c08-s4", "c08-s5", "c08-s6", "c08-s7", "c08-s8", "c08-s9", "c08-s10", "c08-s11", "c08-s12"],
    "Cast": {
     "관우": {"At": [26, 18], "Face": "NE"},
@@ -183,6 +184,7 @@
   },
   "c08-p5": {
    "Map": "S_zhuo_office",
+   "Music": "echoes-empire",
    "Nodes": ["c08-p5", "c08-p6", "c08-p7", "c08-p8", "c08-p9", "c08-p10", "c08-p11", "c08-p12"],
    "Cast": {
     "유비": {"At": [4, 2], "Face": "SW", "Pose": "sit"},

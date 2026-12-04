@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read `ver5/README.md` before modifying this repository. The game lives in `ver5/`.
+Read `ver5/README.md` before modifying this repository. The game lives in `ver5/`. Story documents and their status are listed in `ver5/docs/story/README.md`; consult it before working on the plot.
 
 Sprites the game reads are `ver5/assets/sprites/*.spr`, built from the dot editor YAML
 (`ver5/tools/doteditor/units/*.yaml` via `ver5/tools/spritebuild/build.py`; see `ver5/docs/presentation-sprite.md`).
@@ -47,11 +47,11 @@ drafts side by side in an html page, the user picks, then data, then a game capt
 
 To check what the story already says (who said what where, earlier foreshadowing, how someone was addressed), search
 the story index instead of reading whole files: from `ver5/`, `uv run tools/storydb/storydb.py search "<what happened>"`
-finds scenes by meaning across `docs/fullstory.md` and the story, explore and stage files, `... grep <word> [--speaker 관우]`
+finds scenes by meaning across `docs/story/fullstory.md` and the story, explore and stage files, `... grep <word> [--speaker 관우]`
 lists exact lines, both with file:line. Run `... index` first after story edits (only changed chunks are embedded;
 needs Ollama with `bge-m3`).
 
-The core of this game's story (`ver5/docs/fullstory.md` and every scene, explore line and battle line drawn from it) is
+The core of this game's story (`ver5/docs/story/fullstory.md` and every scene, explore line and battle line drawn from it) is
 that it satisfies both the 삼국지 enthusiast and the player who enjoys 삼국지 lightly — in its wording and in its plot:
 - Wording keeps a fitting distance from the period. Not the language of papers, reference works or specialist
   sources (no bare official titles like 상시 or 낭중, no 태학생 or 당고 in a passing line), but words a player today

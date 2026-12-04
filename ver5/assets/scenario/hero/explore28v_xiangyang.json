@@ -1,0 +1,476 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   3,
+   22
+  ],
+  "Face": "SE"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
+   "Music": "mountains-rivers",
+   "At": [
+    3,
+    22
+   ],
+   "Exits": [
+    {
+     "Name": "관청",
+     "At": [
+      19,
+      10
+     ],
+     "Object": [
+      19,
+      8
+     ],
+     "Node": "c28v-hall-out",
+     "If": [
+      "flag:c28v-pangtong",
+      "flag:c28v-ma"
+     ],
+     "Shut": [
+      [
+       "xushu",
+       "거리에서 공명 선생이 보낸 친구와 양양 명사들을 먼저 만나 보고 관청으로 가시지요."
+      ]
+     ],
+     "Face": "NE"
+    },
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
+     ],
+     "Object": [
+      10,
+      17
+     ],
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    },
+    {
+     "Name": "유표의 저택",
+     "At": [
+      8,
+      10
+     ],
+     "Object": [
+      9,
+      7
+     ],
+     "To": "liu",
+     "Residence": "large",
+     "Face": "NE"
+    }
+   ],
+   "People": {
+    "성문 병사#1": {
+     "At": [
+      1,
+      20
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "jing",
+     "Post": [
+      -1,
+      22
+     ]
+    },
+    "방통": {
+     "At": [
+      13,
+      18
+     ],
+     "Face": "SW",
+     "Event": [
+      {
+       "If": [
+        "!flag:c28v-pangtong"
+       ],
+       "Node": "c28v-e-pangtong"
+      }
+     ],
+     "Talk": [
+      [
+       "pangtong",
+       "관청에 들기 전에 양양 성벽이나 한번 둘러보고 오겠소. 밥값은 관청에서 하지."
+      ]
+     ]
+    },
+    "마량": {
+     "At": [
+      22,
+      23
+     ],
+     "Face": "SW",
+     "Event": [
+      {
+       "If": [
+        "!flag:c28v-ma"
+       ],
+       "Node": "c28v-e-ma"
+      }
+     ],
+     "Talk": [
+      [
+       "maliang",
+       "아우와 함께 양양의 군량과 명부를 정리해 두겠습니다."
+      ]
+     ]
+    },
+    "마속": {
+     "At": [
+      24,
+      23
+     ],
+     "Face": "NW",
+     "Event": [
+      {
+       "If": [
+        "!flag:c28v-ma"
+       ],
+       "Node": "c28v-e-ma"
+      }
+     ],
+     "Talk": [
+      [
+       "masu",
+       "황숙께서 부르신다면 언제든 군막에 나가 책략을 보태겠습니다."
+      ]
+     ]
+    },
+    "서서": {
+     "At": [
+      7,
+      22
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "xushu",
+       "공명이 강릉으로 내려간 뒤 북쪽 정세는 제가 살피고 있습니다. 조조의 움직임이 심상치 않습니다."
+      ]
+     ]
+    },
+    "관우": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "guanyu",
+       "번성 쪽 조인의 군사가 성문을 닫고 나오지 않습니다. 물자만 계속 쌓고 있더군요."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      15,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangfei",
+       "형, 강릉서 내려온 백성들이 다들 양양 쪽이 든든하다네유. 우리 이름이 제법 커졌슈."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      6,
+      20
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhaoyun",
+       "강릉의 큰 공자께서 양양 수비를 거들라시며 장사의 노장 한 분을 보내셨다 들었습니다."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      10,
+      24
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "weiyan",
+       "성 밖 진채 손질은 끝냈소. 북쪽에서 적이 내려오면 언제든 나갈 채비가 됐습니다."
+      ]
+     ]
+    },
+    "곽준": {
+     "At": [
+      18,
+      19
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "huojun",
+       "강릉과 양양 사이의 파발이 끊기지 않게 역참마다 사람을 두었습니다."
+      ]
+     ]
+    },
+    "간옹": {
+     "At": [
+      15,
+      15
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "jianyong",
+       "양양 장터에 술꾼이 다시 모이는 걸 보니 이제 좀 사람 사는 고을 같구먼."
+      ]
+     ]
+    },
+    "손건": {
+     "At": [
+      19,
+      24
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "sunqian",
+       "강동에서 배가 쉴 새 없이 오가는 걸 보니, 회수 쪽 사정이 급해진 모양입니다."
+      ]
+     ]
+    },
+    "관평": {
+     "At": [
+      11,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "guanping",
+       "아버님을 모시고 북문 쪽 순찰을 돌고 왔습니다."
+      ]
+     ]
+    },
+    "주창": {
+     "At": [
+      13,
+      23
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "zhoucang",
+       "번성 놈들이 코빼기도 안 비쳐서 칼이 다 심심해합니다."
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_iron"
+    },
+    "양양 백성": {
+     "At": [
+      20,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "큰 공자는 강릉에 계시고, 북쪽 조조는 유 황숙이 막아 주시니 이제야 발 뻗고 자오."
+      ]
+     ]
+    },
+    "나루 뱃사공": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "조조가 동쪽에서 큰 배를 짓고 있다더군. 강동 쪽이 또 시끄럽겠어."
+      ]
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "강릉서 소금 배가 올라왔소|양양 장터가 예전 같아졌네"
+    },
+    "우물가 아낙#1": {
+     "At": [
+      15,
+      33
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Chatter": "이제 밤에도 무섭지 않네|사군께서 잘 막아 주시겠지"
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "liubei"
+  },
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      11,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tavern"
+    },
+    "손님#1": {
+     "At": [
+      9,
+      5
+     ],
+     "Face": "NW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant"
+    }
+   },
+   "Zoom": 3
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "Music": "painted-pavilion",
+   "At": [
+    6,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      11,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      9,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools_cure"
+    }
+   },
+   "Zoom": 3
+  },
+  "liu": {
+   "Map": "S_liu_house",
+   "Name": "유표의 저택",
+   "Music": "emerald-peaks",
+   "At": [
+    9,
+    6
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      7,
+      11
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "저택 문지기#1": {
+     "At": [
+      6,
+      6
+     ],
+     "Face": "SW",
+     "Sprite": "guards",
+     "Faction": "jing"
+    }
+   },
+   "Zoom": 3
+  }
+ },
+ "Whereabouts": {
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "강릉 (유기 보좌)",
+   "Reason": "27v 끝 양양 관청에서 유기의 청으로 당분간 강릉에 내려가 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 곳간 (군량 장부)",
+   "Reason": "양양 성안 곳간과 군량 장부를 맡아 정리한다"
+  }
+ }
+}

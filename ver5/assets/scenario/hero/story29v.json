@@ -1,0 +1,219 @@
+{
+ "Nodes": [
+  {
+   "ID": "c29v-changan",
+   "Kind": "scene",
+   "Place": "장안 · 조조 막사"
+  },
+  {
+   "ID": "c29v-a01",
+   "Kind": "say",
+   "Speaker": "simayi",
+   "Listener": "caocao",
+   "Text": "남양 보급고가 탔으나 다친 것은 곡식뿐, 대군은 그대로입니다. 마등에게는 선물을 보내 달래 두었으니 서량은 당분간 조용할 것입니다. 지금 한중의 장로를 치면 단번에 떨어집니다."
+  },
+  {
+   "ID": "c29v-a02",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "simayi",
+   "Text": "마등이 선물을 받았다 해도 마음을 놓을 수는 없지. 내가 직접 장안에 남아 서량을 지켜보겠다. 한중은 묘재와 장합을 보내라."
+  },
+  {
+   "ID": "c29v-a03",
+   "Kind": "say",
+   "Speaker": "simayi",
+   "Listener": "caocao",
+   "Text": "승상, 한중을 얻으면 그 너머 촉이 보입니다."
+  },
+  {
+   "ID": "c29v-a04",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "simayi",
+   "Text": "사람은 만족을 모른다더니. ……그래, 바라보지."
+  },
+  {
+   "ID": "c29v-hanzhong",
+   "Kind": "scene",
+   "Place": "한중 · 하후연 진막"
+  },
+  {
+   "ID": "c29v-b01",
+   "Kind": "say",
+   "Speaker": "zhanghe",
+   "Listener": "xiahouyuan",
+   "Text": "장로가 항복했습니다. 한중은 이제 우리 손에 들어왔습니다."
+  },
+  {
+   "ID": "c29v-b02",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "zhanghe",
+   "Text": "기세가 올랐을 때 꺾어야 한다. 준예, 파서를 넘어 가맹관으로 내려가라. 익주의 유장은 겁이 많아 문을 열 것이다."
+  },
+  {
+   "ID": "c29v-b03",
+   "Kind": "say",
+   "Speaker": "xiahoushang",
+   "Listener": "xiahouyuan",
+   "Text": "숙부님, 승상께서는 한중만 굳게 지키라 하셨습니다."
+  },
+  {
+   "ID": "c29v-b04",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "xiahoushang·zhanghe",
+   "Text": "장수가 밖에 있으면 임금의 명도 받지 않을 때가 있는 법이다. 승상께서도 익주 땅을 싫어하시지는 않는다. 출병하라!"
+  },
+  {
+   "ID": "c29v-council",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c29v-c01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "익주목 유장 공의 사자로 온 법정 효직이라 합니다. 조조군의 장합이 한중에서 내려와 가맹관을 치고 있습니다."
+  },
+  {
+   "ID": "c29v-c02",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "장임 장군이 막고 있으나 성문이 위태롭습니다. 같은 한실 종친이신 황숙께서 부디 익주를 구해 주십시오."
+  },
+  {
+   "ID": "c29v-c03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "한중이 벌써 떨어졌단 말이오? ……군사, 서량은 가만있소?"
+  },
+  {
+   "ID": "c29v-c04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "마등은 조조의 선물을 받고 참았습니다. 마초가 들고일어나려 했으나 마등이 '때가 아니다'며 눌렀다 합니다."
+  },
+  {
+   "ID": "c29v-c05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "그래도 조조는 못 믿어 장안을 떠나지 않습니다. 장합이 가맹관으로 내려온 것은 조조의 명이 아니라 하후연의 독단입니다. 뒤를 받쳐 줄 본대가 없습니다."
+  },
+  {
+   "ID": "c29v-c06",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "뒤가 비어 있다면 길은 간단합니다. 가맹관으로 구원병을 보내되, 동시에 한중의 동쪽 문인 상용을 치십시오."
+  },
+  {
+   "ID": "c29v-c07",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "그렇습니다. 상용이 떨어지면 하후연은 등이 시려 장합을 불러들일 수밖에 없습니다. 상용은 괴월과 괴기가 지키고 있으나, 병사 상당수가 한중으로 빠져 성이 비어 있습니다."
+  },
+  {
+   "ID": "c29v-c08",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun",
+   "Text": "자룡 장군, 괴기는 제 자형입니다. 이 편지를 품고 가십시오. 싸우기 전에 창을 거둘지도 모릅니다."
+  },
+  {
+   "ID": "c29v-c09",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
+   "Text": "명심하겠습니다."
+  },
+  {
+   "ID": "c29v-c10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "그럼 군사를 나누세. 상용은 자룡과 위연이 맡아 주게. 군사는 형주에서 뒤를 받치다 상용이 떨어지면 올라와 맡아 주시오."
+  },
+  {
+   "ID": "c29v-c11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "나는 익덕·황 노장군·사원·곽준·손건·간옹과 함께 장강을 거슬러 가릉강으로 가맹관을 구하겠소. 운장과 미방은 형주를 지켜 주게."
+  },
+  {
+   "ID": "c29v-c12",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님, 형주는 염려 마십시오."
+  },
+  {
+   "ID": "c29v-walk",
+   "Kind": "explore",
+   "Explore": "explore29v_xiangyang"
+  },
+  {
+   "ID": "c29v-battle",
+   "Kind": "battle",
+   "Stage": "B29V",
+   "Text": "상용 전투 — 출전 준비"
+  },
+  {
+   "ID": "c29v-after",
+   "Kind": "scene",
+   "Place": "상용 · 관청"
+  },
+  {
+   "ID": "c29v-d01",
+   "Kind": "say",
+   "Speaker": "kuaiyue",
+   "Listener": "zhaoyun",
+   "Text": "어찌 베지 않소? 나는 유종 공자를 설득해 조조에게 형주를 넘긴 자요."
+  },
+  {
+   "ID": "c29v-d02",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "kuaiyue",
+   "Text": "주공께서 형주 사람들의 피를 더 보지 말라 하셨습니다. 가고 싶은 곳으로 가십시오."
+  },
+  {
+   "ID": "c29v-d03",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun·weiyan",
+   "Text": "수고하셨습니다, 자룡, 문장. 이제 상용은 제가 맡겠습니다. 한수 길에 깃발을 늘려 하후연의 눈을 이쪽으로 묶어 두지요."
+  },
+  {
+   "ID": "c29v-hanzhong-shock",
+   "Kind": "scene",
+   "Place": "한중 · 하후연 진막"
+  },
+  {
+   "ID": "c29v-e01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "xiahouyuan",
+   "Text": "장군! 상용이 떨어졌습니다! 제갈량의 깃발이 한수 상류에 섰습니다!"
+  },
+  {
+   "ID": "c29v-e02",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "xiahoushang·messenger",
+   "Text": "무엇이라?! ……유비가 가맹관으로만 간 게 아니었군! 당장 장합에게 전령을 보내라. 가맹관에서 발을 빼고 돌아오라 해라!"
+  },
+  {
+   "ID": "c29v-end",
+   "Kind": "end"
+  }
+ ]
+}

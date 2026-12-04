@@ -1,0 +1,25 @@
+# c21-alarm  S_zhuo_office  ch21  origin -1 -1
+Pil##################Pil
+###...BnrCdl###CdlBnrLnt
+###.........Dai.........
+###Lnt...Lei...LiuZha...
+###...TblGua......Tbl...
+###Wpn...Jia............
+Pil............Zun......
+
+Liu 유벽
+Lei 유비
+Gua 관우
+Zha 장비
+Jia 간옹
+Zun 조운
+Mes 전령  (light_infantry, off stage, enters later (cell 7 4))
+
+# c21-a01: Mes -> 5 4
+# c21-a01: Mes -> 7 4 and leaves
+# c21-a03: Mes -> 5 4
+# c21-a04: Liu -> 4 3
+# c21-a08: Zha -> 7 4 and leaves
+# c21-a08: Mes -> 7 4 and leaves
+# c21-a09: Gua -> 7 4 and leaves
+# c21-a10: Zun -> 3 3

@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -52,13 +53,23 @@ func TestSuigongDemo(t *testing.T) {
 
 func TestSuigongMarch(t *testing.T) {
 	for _, r := range suigongArmy() {
-		assert.True(t, r.u >= 0 && r.u < suigongW && r.v >= suigongFord && r.v < suigongH, "start cell (%d,%d) is on the map", r.u, r.v)
+		assert.True(t, r.u < suigongW && r.v >= suigongFord && r.v < suigongH, "cut cell (%d,%d) is on the ford's rows", r.u, r.v)
 	}
 	d, err := NewDemo("../..", DemoOptions{Name: "suigong", Stage: "B25", Frames: 10})
 	require.NoError(t, err)
+	show := d.g.show
+	require.NotNil(t, show)
+	t.Run("the host sets out off the first shot's screen, to the lower right", func(t *testing.T) {
+		cx, cy := d.g.field.Center(suigongOpenCamU, suigongOpenCamV)
+		hw, hh := float64(worldW)/2/suigongZoom, float64(worldH)/2/suigongZoom
+		for id, m := range show.marches {
+			x, y := d.g.field.Center(m.open, d.g.vis[id].v)
+			assert.True(t, x-cx > hw || y-cy > hh+48, "%s sets out from (%v,%v), on the screen", id, m.open, d.g.vis[id].v)
+		}
+	})
 	var soldier *unitVis
 	for _, u := range d.g.vis {
-		if !u.ally && u.v >= suigongFord && !u.mounted && u.u == float64(int(u.u)) && (soldier == nil || u.id < soldier.id) {
+		if strings.HasPrefix(u.id, "surge#") && !u.mounted && (soldier == nil || u.id < soldier.id) { // a footman of the army the show made
 			soldier = u
 		}
 	}
@@ -86,7 +97,7 @@ func TestSuigongMarch(t *testing.T) {
 	}
 	moved := from - soldier.u
 	assert.InDelta(t, secs*marchSpeed, moved, 1, "it walks a cell in stepTime, not at some other pace")
-	assert.Greater(t, d.g.sfxCalls-fed, 600, "a crowd of footsteps")
+	assert.Greater(t, d.g.sfxCalls-fed, 300, "a crowd of footsteps, the host walking in")
 	assert.Greater(t, soldier.animT, 0.0)
 }
 

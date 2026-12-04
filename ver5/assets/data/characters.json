@@ -28,7 +28,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "pangtong"
    }
   },
   "liubei": {

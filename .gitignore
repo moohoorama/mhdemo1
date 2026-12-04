@@ -13,5 +13,15 @@ __pycache__/
 /ver5/_balance
 /ver5/gui.test
 /ver5/srpg-gui
+/ver5/srpg-cli
+/ver5/_autoplay
+/ver5/_reelgrid
+/ver5/go
 /ver5/tools/storydb/storydb.sqlite
 /ver5/output/
+
+/result/
+/process/
+/request/
+/test/
+/assets_candidate/

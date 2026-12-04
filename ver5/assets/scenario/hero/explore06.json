@@ -12,6 +12,7 @@
   "camp": {
    "Map": "S_coalition_camp",
    "Name": "반동탁 연합 · 진영",
+   "Music": "golden-bamboo",
    "At": [
     42,
     37
@@ -544,6 +545,7 @@
   "meng_tent": {
    "Map": "S_council",
    "Name": "맹주의 막사",
+   "Music": "mystical-china",
    "Zoom": 3,
    "At": [
     21,
@@ -563,6 +565,7 @@
   "yuanshu_tent": {
    "Map": "S_tent_lux",
    "Name": "원술의 막사",
+   "Music": "golden-bamboo",
    "Zoom": 3,
    "At": [
     10,
@@ -582,6 +585,7 @@
   "cao_tent": {
    "Map": "S_tent_mid",
    "Name": "조조의 막사",
+   "Music": "mountains-rivers",
    "Zoom": 3,
    "At": [
     10,
@@ -601,6 +605,7 @@
   "our_tent": {
    "Map": "S_tent",
    "Name": "삼형제의 막사",
+   "Music": "golden-bamboo",
    "Zoom": 3,
    "At": [
     6,

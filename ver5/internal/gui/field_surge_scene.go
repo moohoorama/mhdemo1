@@ -32,13 +32,16 @@ func (g *Game) beginSceneSuigong(st scenes.Step) {
 		g.toast("수공: 병사 둘(보병, 기병)의 배역이 필요하다", bad)
 		return
 	}
+	army := suigongArmy()
+	open, lead := g.suigongOpening(army)
+	marches := map[string]suigongMarch{leader.id: {float64(lead), suigongLeaderU}}
 	var extras []string
-	for i, r := range suigongArmy() {
+	for i, r := range army {
 		pattern := s.def.Cast[st.Army[0]]
 		if r.rides {
 			pattern = s.def.Cast[st.Army[1]]
 		}
-		pattern.At, pattern.Face = []float64{float64(r.u), float64(r.v)}, "NW"
+		pattern.At, pattern.Face = []float64{float64(open[i]), float64(r.v)}, "NW"
 		key := fmt.Sprintf("수공#%d", i)
 		v := g.castActor(key, pattern)
 		if v == nil {
@@ -47,9 +50,10 @@ func (g *Game) beginSceneSuigong(st scenes.Step) {
 		v.ally, v.still, v.fade = false, false, 1
 		s.actors[key], s.extra[key], s.free[key] = v, true, true
 		extras = append(extras, key)
+		marches[v.id] = suigongMarch{float64(open[i]), float64(r.u)}
 	}
 	s.free[st.Actor] = true
-	show, err := g.newSuigongShow(surge, stands, suigongLine{}, nil, s)
+	show, err := g.newSuigongShow(surge, stands, suigongLine{}, nil, marches, s)
 	if err != nil {
 		g.toast(err.Error(), bad)
 		return
@@ -66,7 +70,7 @@ func (g *Game) beginSceneSuigong(st scenes.Step) {
 		for _, key := range extras {
 			s.actors[key].fade = 0
 		}
-		leader.u, leader.v, leader.dir, leader.walk, leader.ally, leader.still = suigongRiver+2+marchLead, suigongFord+1, "NW", nil, false, false
+		leader.u, leader.v, leader.dir, leader.walk, leader.ally, leader.still = float64(lead), suigongLeaderV, "NW", nil, false, false
 	}
 	show.node = g.S.View().Node
 	g.show = show

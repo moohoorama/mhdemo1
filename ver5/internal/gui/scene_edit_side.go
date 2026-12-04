@@ -69,7 +69,7 @@ var koNames = map[string]string{
 	"brace": "버팀", "kneel": "무릎 꿇음", "spell": "책략", "item": "도구", "salute": "경례",
 	"fire": "모닥불", "smallfire": "화톳불", "bigfire": "큰불", "smoke": "연기", "steam": "김", "petals": "꽃잎",
 	"birds": "새 떼", "glint": "반짝임", "flash": "번쩍", "lightning": "번개", "none": "효과 모두 지움",
-	"halberd": "화극", "halberd_throw": "화극 던짐",
+	"halberd": "화극", "halberd_throw": "화극 던짐", "sunrays": "햇살 줄기", "bambooleaves": "대나무 잎",
 	"day": "낮", "dusk": "해질녘", "night": "밤", "deepnight": "깊은 밤", "dawn": "새벽", "memory": "회상",
 	"line": "고르게", "in": "점점 빠르게", "out": "점점 느리게",
 }

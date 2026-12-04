@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_xinye",
    "Name": "신야성",
+   "Music": "suno-story",
    "At": [
     19,
     5
@@ -209,6 +210,7 @@
   "office": {
    "Map": "S_xiaopei_office",
    "Name": "신야 · 관청",
+   "Music": "empty-mountain",
    "At": [
     5,
     5
@@ -292,6 +294,7 @@
   "longzhong": {
    "Map": "S_vil_peace",
    "Name": "융중",
+   "Music": "golden-bamboo",
    "Grass": {
     "hue": -40,
     "sat": 0.85,
@@ -434,6 +437,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7
@@ -475,6 +479,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "suno-story",
    "At": [
     6,
     7
@@ -507,6 +512,7 @@
   "home": {
    "Map": "S_liu_house",
    "Name": "신야 · 유비의 거처",
+   "Music": "emerald-peaks",
    "At": [
     9,
     6

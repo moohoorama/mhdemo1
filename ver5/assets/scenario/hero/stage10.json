@@ -26,7 +26,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "국의, 다리를 지켜라."
+       "Text": "국의, 다리를 지켜라.",
+       "Listener": "quyi"
       }
      ]
     },
@@ -49,7 +50,8 @@
      "Lines": [
       {
        "Actor": "quyi",
-       "Text": "맡겨 두십시오. 내 눈부신 승리 기록이 하나 또 추가되겠군요."
+       "Text": "맡겨 두십시오. 내 눈부신 승리 기록이 하나 또 추가되겠군요.",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -58,7 +60,8 @@
      "Lines": [
       {
        "Actor": "tianfeng",
-       "Text": "주공, 공손찬이 물러났다가 다시 온 데는 까닭이 있을 것입니다."
+       "Text": "주공, 공손찬이 물러났다가 다시 온 데는 까닭이 있을 것입니다.",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -81,7 +84,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "까닭이야 무엇이든, 건너오면 쳐부수면 그만이오."
+       "Text": "까닭이야 무엇이든, 건너오면 쳐부수면 그만이오.",
+       "Listener": "tianfeng"
       }
      ]
     },
@@ -111,7 +115,8 @@
      "Lines": [
       {
        "Actor": "gongsunzan",
-       "Text": "백마는 다리 한가운데로 간다! 현덕, 여울로 돌아 노병의 등을 쳐라. 늦으면 내 목이 다리 위에 걸린다!"
+       "Text": "백마는 다리 한가운데로 간다! 현덕, 여울로 돌아 노병의 등을 쳐라. 늦으면 내 목이 다리 위에 걸린다!",
+       "Listener": "liubei"
       }
      ]
     },
@@ -120,7 +125,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "여울을 건너 다리 머리 뒤로! 공손 장군보다 늦어선 안 된다, 서둘러라!"
+       "Text": "여울을 건너 다리 머리 뒤로! 공손 장군보다 늦어선 안 된다, 서둘러라!",
+       "Listener": "all"
       }
      ]
     },
@@ -129,7 +135,8 @@
      "Lines": [
       {
        "Actor": "zhaoyun",
-       "Text": "노병은 바로 곁의 적은 쏘지 못합니다. 바짝 붙으면 무너집니다!"
+       "Text": "노병은 바로 곁의 적은 쏘지 못합니다. 바짝 붙으면 무너집니다!",
+       "Listener": "liubei"
       }
      ]
     },
@@ -159,7 +166,8 @@
      "Lines": [
       {
        "Actor": "tianfeng",
-       "Text": "공손찬이 아직 다리에 오르지 않습니다."
+       "Text": "공손찬이 아직 다리에 오르지 않습니다.",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -168,7 +176,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "조급해할 것 없소. 오면 맞아 주면 되지."
+       "Text": "조급해할 것 없소. 오면 맞아 주면 되지.",
+       "Listener": "tianfeng"
       }
      ]
     }
@@ -253,7 +262,8 @@
      "Lines": [
       {
        "Actor": "wenchou",
-       "Text": "걸렸다! 유비군을 쳐라!"
+       "Text": "걸렸다! 유비군을 쳐라!",
+       "Listener": "all"
       }
      ]
     },
@@ -262,7 +272,8 @@
      "Lines": [
       {
        "Actor": "gongsunzan",
-       "Text": "현덕! 뒤를 조심하게!"
+       "Text": "현덕! 뒤를 조심하게!",
+       "Listener": "liubei"
       }
      ]
     },
@@ -271,7 +282,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "지금이다! 전군, 공격하라!"
+       "Text": "지금이다! 전군, 공격하라!",
+       "Listener": "all"
       }
      ]
     },
@@ -309,7 +321,8 @@
      "Lines": [
       {
        "Actor": "wenchou",
-       "Text": "더는 못 기다리겠다! 공격!"
+       "Text": "더는 못 기다리겠다! 공격!",
+       "Listener": "all"
       }
      ]
     },
@@ -318,7 +331,8 @@
      "Lines": [
       {
        "Actor": "tianfeng",
-       "Text": "주공, 문추 장군이 먼저 나섰습니다!"
+       "Text": "주공, 문추 장군이 먼저 나섰습니다!",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -327,7 +341,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "할 수 없군. 전군, 공격하라!"
+       "Text": "할 수 없군. 전군, 공격하라!",
+       "Listener": "all"
       }
      ]
     },
@@ -336,7 +351,8 @@
      "Lines": [
       {
        "Actor": "gongsunzan",
-       "Text": "적이 움직였다! 전군, 공격하라!"
+       "Text": "적이 움직였다! 전군, 공격하라!",
+       "Listener": "all"
       }
      ]
     },
@@ -391,7 +407,8 @@
      "Lines": [
       {
        "Actor": "yanliang",
-       "Text": "하북의 안량이 왔다! 장익덕은 어디 있느냐!"
+       "Text": "하북의 안량이 왔다! 장익덕은 어디 있느냐!",
+       "Listener": "zhangfei"
       }
      ]
     },
@@ -400,7 +417,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "좋다, 안량. 다리를 밀어붙여라!"
+       "Text": "좋다, 안량. 다리를 밀어붙여라!",
+       "Listener": "yanliang"
       }
      ]
     }
@@ -418,7 +436,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "안량은 아직이냐?"
+       "Text": "안량은 아직이냐?",
+       "Listener": "tianfeng"
       }
      ]
     },
@@ -427,7 +446,8 @@
      "Lines": [
       {
        "Actor": "tianfeng",
-       "Text": "안 장군은 오지 못합니다. 병력이 모자라니 강가를 굳게 지키십시오."
+       "Text": "안 장군은 오지 못합니다. 병력이 모자라니 강가를 굳게 지키십시오.",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -436,7 +456,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "흥, 또 지키라는 소리로군."
+       "Text": "흥, 또 지키라는 소리로군.",
+       "Listener": "tianfeng"
       }
      ]
     }
@@ -454,7 +475,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "문추가 물러났다고……? 내가 직접 나서겠다!"
+       "Text": "문추가 물러났다고……? 내가 직접 나서겠다!",
+       "Listener": "all"
       }
      ]
     },
@@ -463,7 +485,8 @@
      "Lines": [
       {
        "Actor": "tianfeng",
-       "Text": "노병이 아직 백마를 꺾지 못했습니다. 지금 나서시면 다리 위에서 뒤엉킵니다."
+       "Text": "노병이 아직 백마를 꺾지 못했습니다. 지금 나서시면 다리 위에서 뒤엉킵니다.",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -472,7 +495,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "사세삼공의 원본초가 숨어서 싸우란 말이냐!"
+       "Text": "사세삼공의 원본초가 숨어서 싸우란 말이냐!",
+       "Listener": "tianfeng"
       }
      ]
     },
@@ -516,7 +540,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "문추까지 물러났다고……? 내가 직접 나서겠다!"
+       "Text": "문추까지 물러났다고……? 내가 직접 나서겠다!",
+       "Listener": "all"
       }
      ]
     },
@@ -525,7 +550,8 @@
      "Lines": [
       {
        "Actor": "tianfeng",
-       "Text": "노병이 무너졌습니다. 본진을 물려 다음을 기약하십시오."
+       "Text": "노병이 무너졌습니다. 본진을 물려 다음을 기약하십시오.",
+       "Listener": "yuanshao"
       }
      ]
     },
@@ -534,7 +560,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "물러나? 공손찬 앞에서 등을 보이란 말이오!"
+       "Text": "물러나? 공손찬 앞에서 등을 보이란 말이오!",
+       "Listener": "tianfeng"
       }
      ]
     },
@@ -571,7 +598,8 @@
      "Lines": [
       {
        "Actor": "yuanshao",
-       "Text": "국의의 노병까지……! 물러서지 마라! 나는 사세삼공의 원본초다!"
+       "Text": "국의의 노병까지……! 물러서지 마라! 나는 사세삼공의 원본초다!",
+       "Listener": "all"
       }
      ]
     },

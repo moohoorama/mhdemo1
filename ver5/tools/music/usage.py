@@ -2,7 +2,7 @@
 """Counts how often each theme plays: per chapter (scenes, explore areas, battles) and in total.
 
 Resolution follows internal/gui/sound.go musicFor: a scene's Music, else Maps[map], else Story;
-an explore area's Maps[map], else Explore; a battle's Stages[id], else Battle.
+an explore area's Music, else Maps[map], else Explore; a battle's Stages[id], else Battle.
 Usage: python3 tools/music/usage.py [--chapter 12] [--track suno-story]
 """
 import argparse
@@ -57,7 +57,9 @@ def main():
         areas = load(f).get("Areas", [])
         for a in areas.values() if isinstance(areas, dict) else areas:
             mp = a.get("Map") if isinstance(a, dict) else a
-            if maps.get(mp):
+            if isinstance(a, dict) and a.get("Music"):
+                add(ch, "explore", a["Music"], "area")
+            elif maps.get(mp):
                 add(ch, "explore", maps[mp], "map")
             else:
                 add(ch, "explore", m["Explore"], "default")

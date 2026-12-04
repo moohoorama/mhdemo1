@@ -3,6 +3,7 @@
   "c11-start": {
    "Map": "S_gongsun_camp",
    "Time": "night",
+   "Music": "suno-journey",
    "Nodes": ["c11-start", "c11-01", "c11-02", "c11-03", "c11-04", "c11-05", "c11-06", "c11-07"],
    "Ambient": [{"Effect": "smallfire", "At": [12, 3.5]}],
    "Cast": {
@@ -42,6 +43,7 @@
   },
   "c11-envoy": {
    "Map": "S_tent_mid",
+   "Music": "suno-story",
    "Nodes": ["c11-envoy", "c11-e1", "c11-e2", "c11-e2b", "c11-e3", "c11-e4", "c11-e5", "c11-e6", "c11-e7", "c11-e8", "c11-e9", "c11-e10", "c11-e11"],
    "Cast": {
     "공손찬": {"At": [2, 1], "Face": "SE", "Pose": "sit"},
@@ -81,6 +83,7 @@
   },
   "c11-envoy-pingyuan": {
    "Map": "S_zhuo_office",
+   "Music": "empty-mountain",
    "Nodes": ["c11-envoy-pingyuan", "c11-p1", "c11-p2", "c11-p-set", "c11-p-back"],
    "Cast": {
     "유비": {"At": [4, 2], "Face": "NW"},
@@ -100,6 +103,7 @@
   },
   "c11-beiping": {
    "Map": "S_council",
+   "Music": "echoes-empire",
    "Nodes": ["c11-beiping", "c11-b1", "c11-b2", "c11-b3", "c11-b4", "c11-b5"],
    "Cast": {
     "공손찬": {"At": [1, 3], "Face": "SE", "Hold": true, "Pose": "sit"},
@@ -120,6 +124,7 @@
   },
   "c11-road": {
    "Map": "S_field_road",
+   "Music": "suno-journey",
    "Nodes": ["c11-road", "c11-r1", "c11-r2", "c11-r3", "c11-r4", "c11-r5", "c11-r6", "c11-r7"],
    "Cast": {
     "유비": {"At": [5, 11], "Face": "NE", "Sprite": "liubei_mounted", "Off": true},

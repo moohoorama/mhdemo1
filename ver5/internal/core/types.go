@@ -37,7 +37,7 @@ type Unit struct {
 	WalkedLastTurn                       bool   `json:",omitempty"`
 	Steps                                int    `json:",omitempty"` // cells walked this turn (돌진, 충격)
 	LastSteps                            int    `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (돌진, 기동공격, 기동방어)
-	Rank                                 string `json:",omitempty"` // the stage's rank for the spawn: commander and boss lead it (자오곡)
+	Rank                                 string `json:",omitempty"` // the stage's rank for the spawn
 	Status                               map[string]Status
 	Items                                map[string]int
 }

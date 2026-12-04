@@ -75,30 +75,35 @@
    "ID": "c18-f01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei·jianyong",
    "Text": "안 되겄슈. 내가 여기서 막을 테니께, 형이랑 헌화는 먼저 가유!"
   },
   {
    "ID": "c18-f02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "익덕, 안 된다! 내 너를 어찌 두고 가느냐!"
   },
   {
    "ID": "c18-f03",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "아니, 나도 간다니께? 잠깐 저 녀석들 혼 좀 내 줄 테니께 먼저 가랑께!"
   },
   {
    "ID": "c18-f04",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "jianyong",
    "Text": "헌화! 형 잘 모셔야 혀! 절대 죽지 말어! 죽으믄 내가 죽여 버릴 테니께!"
   },
   {
    "ID": "c18-f05",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "현덕! 어서 가세! 난 두 번 죽기 싫어!"
   }
  ],
@@ -112,114 +117,133 @@
    "ID": "c18-n01",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "현덕! 큰일 났네. 허도가 발칵 뒤집혔다는군!"
   },
   {
    "ID": "c18-n02",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "동승 장군이 역모로 몰려, 왕자복이며 충집, 오석까지…… 다섯 집안이 모두 목이 달아났다네."
   },
   {
    "ID": "c18-n03",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "동귀비마저 아이를 가진 몸으로 끌려 나가셨다지."
   },
   {
    "ID": "c18-n04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……"
   },
   {
    "ID": "c18-n05",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "liubei",
    "Text": "그, 그럼 그 조서에 이름을 올린 다른 사람들은……"
   },
   {
    "ID": "c18-n06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "……나도 그 조서에 이름을 올렸네."
   },
   {
    "ID": "c18-n07",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "뭐여?!"
   },
   {
    "ID": "c18-n08",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 이대로는 안 됩니다. 조조는 반드시 군사를 보낼 것입니다."
   },
   {
    "ID": "c18-n09",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "서주를 차주에게 맡겨 둔 채로는 앞뒤로 적을 두게 됩니다. 어서 차주를 베고 서주를 온전히 손에 넣으셔야 합니다."
   },
   {
    "ID": "c18-n10",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "그래도 우리 힘만으로는 조조를 당하기 어렵습니다. 지금 조조와 맞서고 있는 이는 하북의 원소입니다."
   },
   {
    "ID": "c18-n11",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "원소에게 사람을 보내 손을 잡자고 하시지요. 서신은 제가 쓰겠습니다."
   },
   {
    "ID": "c18-n12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "으음……"
   },
   {
    "ID": "c18-n13",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형! 뭘 망설여유! 조조 놈이 먼저 칼을 뽑았는디, 앉아서 목 내밀 거유?"
   },
   {
    "ID": "c18-n14",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "……좋네. 허나 하비를 비워 둘 수는 없지. 운장, 하비를 맡아 주게. 군량도 여기 두겠네."
   },
   {
    "ID": "c18-n15",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님. 알겠습니다."
   },
   {
    "ID": "c18-n16",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "sunqian",
    "Text": "손 공은 원소에게 보낼 서신을 써 주시오."
   },
   {
    "ID": "c18-n17",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "오늘 밤 안으로 사람을 띄우겠습니다."
   },
   {
    "ID": "c18-n18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "익덕, 나와 함께 서주로 가세. 차주를 친다."
   },
   {
    "ID": "c18-n19",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "그 말 기다렸슈!"
   },
   {

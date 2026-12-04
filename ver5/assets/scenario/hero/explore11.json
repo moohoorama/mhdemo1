@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_xindu",
    "Name": "북평성",
+   "Music": "quiet-water",
    "At": [
     14,
     10
@@ -203,6 +204,7 @@
   },
   "office": {
    "Map": "S_zhuo_office",
+   "Music": "empty-mountain",
    "Exits": [
     {
      "Name": "거리로",
@@ -243,6 +245,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "At": [
     6,
     7
@@ -289,6 +292,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7

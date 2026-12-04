@@ -14,48 +14,56 @@
    "ID": "c03-a2",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형……! 저 안에, 스승님 아녀유?"
   },
   {
    "ID": "c03-a3",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "luzhi",
    "Text": "스승님! 이게 어찌 된 일입니까."
   },
   {
    "ID": "c03-a4",
    "Kind": "say",
    "Speaker": "luzhi",
+   "Listener": "liubei",
    "Text": "현덕이냐. 조정에서 온 사신이 진중을 살피러 와서 내게 예물을 청하더구나."
   },
   {
    "ID": "c03-a5",
    "Kind": "say",
    "Speaker": "luzhi",
+   "Listener": "liubei",
    "Text": "군량도 모자란 판에 천자의 사자를 받들 돈이 어디 있느냐 했다."
   },
   {
    "ID": "c03-a6",
    "Kind": "say",
    "Speaker": "luzhi",
+   "Listener": "liubei",
    "Text": "그랬더니 장각을 눈앞에 두고 진채만 높이 쌓아 군심을 게을리했다고 아뢰었다더구나."
   },
   {
    "ID": "c03-a7",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "염병헐……! 형, 저 호송병들부터 쳐내고 스승님 모셔유!"
   },
   {
    "ID": "c03-a8",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "익덕! 조정에도 공론이 있네. 여기서 칼을 뽑으면 스승님이 정말 죄인이 되시네."
   },
   {
    "ID": "c03-a9",
    "Kind": "say",
    "Speaker": "luzhi",
+   "Listener": "zhangfei",
    "Text": "현덕 말이 옳다. 익덕, 칼을 넣어라."
   },
   {
@@ -67,6 +75,7 @@
    "ID": "c03-a12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu·zhangfei",
    "Text": "운장, 익덕. 낙양으로 가세. 스승님 혼자 보낼 수는 없네."
   },
   {
@@ -83,54 +92,63 @@
    "ID": "c03-b2",
    "Kind": "say",
    "Speaker": "attendant",
+   "Listener": "guanyu",
    "Text": "거기 의병들은 어느 고을 군사요?"
   },
   {
    "ID": "c03-b3",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "attendant",
    "Text": "탁현 의병이오."
   },
   {
    "ID": "c03-b4",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "탁현? 그럼 영천 남동쪽 울타리에 처음 불을 놓았다는 그 의병장이 여기 계시겠구려."
   },
   {
    "ID": "c03-b5",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "탁군 탁현 사람 유비, 자는 현덕이라 합니다."
   },
   {
    "ID": "c03-b6",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "패국 초현 사람 조조, 자는 맹덕이오. 기도위로 영천에 있었소."
   },
   {
    "ID": "c03-b7",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "그럼 영천에서 책을 두고 가신 분이……."
   },
   {
    "ID": "c03-b8",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "황보 장군께서 주신 걸 전했을 뿐이오. 공은 그날 불 끄느라 바빠 보였소."
   },
   {
    "ID": "c03-b9",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "낙양 가는 길이면 논공행상이겠구려. 서두를 것 없소. 조정의 셈은 늘 늦으니."
   },
   {
    "ID": "c03-b10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "상을 받으러 가는 길이 아닙니다. 스승 노식 공께서 함거에 실려 가셨습니다."
   },
   {
@@ -142,30 +160,35 @@
    "ID": "c03-b12",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "장각과 싸운 장수를 사신 하나의 말로 수레에 싣는구려."
   },
   {
    "ID": "c03-b13",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "알겠소. 내가 낙양에서 할 수 있는 데까지 해 보리다."
   },
   {
    "ID": "c03-b14",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "묵을 곳은 있소? 낙양에 우리 집이 있으니 거기 머무시오."
   },
   {
    "ID": "c03-b15",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "(작게) 형, 처음 보는 양반이 집까지 내준대유."
   },
   {
    "ID": "c03-b16",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕."
   },
   {
@@ -206,6 +229,7 @@
    "ID": "c03-i1",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "시간이 좀 걸릴 수 있소. 공들은 낙양 구경이라도 하시오."
   },
   {
@@ -233,48 +257,56 @@
    "ID": "c03-r1",
    "Kind": "say",
    "Speaker": "guest_a",
+   "Listener": "guest_b",
    "Text": "요새 궁 안팎이 시끄럽다더군. 대장군 하진하고 십상시가 서로 눈을 흘긴다나."
   },
   {
    "ID": "c03-r2",
    "Kind": "say",
    "Speaker": "guest_b",
+   "Listener": "guest_a",
    "Text": "십상시야 벼슬 팔아 배 불리는 게 일이지. 우리 고을 원님도 그 자리를 돈 주고 샀다던데."
   },
   {
    "ID": "c03-r3",
    "Kind": "say",
    "Speaker": "guest_a",
+   "Listener": "guest_b",
    "Text": "그러니 본전 뽑는다고 세금을 그리 매기지."
   },
   {
    "ID": "c03-r4",
    "Kind": "say",
    "Speaker": "guest_b",
+   "Listener": "guest_a",
    "Text": "황후 오라비가 대장군이니, 그 꼴을 언제까지 두고 보겠나."
   },
   {
    "ID": "c03-r5",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "(작게) 그런 일이 있었구먼유. 그러니 고을마다 사람들이 누런 수건을 둘렀쥬."
   },
   {
    "ID": "c03-r6",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "탁현의 그 술꾼도 쌀 준다는 말에 황건에 붙으려 했었네."
   },
   {
    "ID": "c03-r7",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "노식 장군님을 문 것도 그 환관들의 사람입니다. 이 자리는 오래 앉을 곳이 못 됩니다."
   },
   {
    "ID": "c03-r8",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "날이 저물었습니다. 조 공께서 돌아오셨을지 모르니 저택에 가 보시지요."
   },
   {
@@ -302,18 +334,21 @@
    "ID": "c03-n1",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "왔소? 앉으시오. 좋은 소식이오. 노 공께서 풀려나 상서로 돌아가시오."
   },
   {
    "ID": "c03-n2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "정말입니까! 어찌 이리 빨리……."
   },
   {
    "ID": "c03-n3",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "대장군께서 힘을 써 주셨소. 그 대신 공들께 청할 일이 하나 생겼소."
   },
   {
@@ -330,72 +365,84 @@
    "ID": "c03-f2",
    "Kind": "say",
    "Speaker": "official",
+   "Listener": "hejin",
    "Text": "단양에서 급보입니다. 황건 잔당이 산골 마을들을 휩쓸고 있습니다."
   },
   {
    "ID": "c03-f3",
    "Kind": "say",
    "Speaker": "aide",
+   "Listener": "hejin",
    "Text": "낙양 군사는 뺄 수 없습니다. 궁 안이 이리 어수선한데 도성을 비울 수는 없지요."
   },
   {
    "ID": "c03-f4",
    "Kind": "say",
    "Speaker": "official",
+   "Listener": "hejin",
    "Text": "다른 고을들도 잔당 쫓고 뒷수습하느라 남는 군사가 없다 합니다."
   },
   {
    "ID": "c03-f5",
    "Kind": "say",
    "Speaker": "hejin",
+   "Listener": "all",
    "Text": "그럼 누구를 보내자는 게요."
   },
   {
    "ID": "c03-f6",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "hejin",
    "Text": "제게 방도가 있습니다. 영천에서 함께 싸운 의병이 지금 낙양에 와 있습니다. 그들을 보내시지요."
   },
   {
    "ID": "c03-f7",
    "Kind": "say",
    "Speaker": "hejin",
+   "Listener": "caocao",
    "Text": "의병이라. 군량만 대 주면 되겠군. 하나 단양은 먼 길이오. 순순히 가겠소?"
   },
   {
    "ID": "c03-f8",
    "Kind": "say",
    "Speaker": "hejin",
+   "Listener": "caocao",
    "Text": "바라는 게 많으면 뒤가 귀찮아질 텐데."
   },
   {
    "ID": "c03-f9",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "hejin",
    "Text": "그 의병을 이끄는 유비라는 자의 스승이 노식 공입니다. 지금 옥에 있습니다."
   },
   {
    "ID": "c03-f10",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "hejin",
    "Text": "노 공을 풀어 주시면, 유비는 작은 벼슬로도 기꺼이 따를 것입니다."
   },
   {
    "ID": "c03-f11",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "hejin",
    "Text": "또 장각과 싸운 장수를 환관의 말 한마디로 가둔 일입니다."
   },
   {
    "ID": "c03-f12",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "hejin",
    "Text": "대장군께서 그 억울함을 풀어 주시면, 천하가 대장군의 이름을 다시 볼 것입니다."
   },
   {
    "ID": "c03-f13",
    "Kind": "say",
    "Speaker": "hejin",
+   "Listener": "caocao",
    "Text": "좋소. 그리하시오."
   },
   {
@@ -407,36 +454,42 @@
    "ID": "c03-m1",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "그리된 일이오. 공의 사정을 흥정에 얹은 셈이니, 그건 먼저 사과하리다."
   },
   {
    "ID": "c03-m2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "스승님을 구해 주셨는데 무엇을 마다하겠습니까. 가겠습니다."
   },
   {
    "ID": "c03-m3",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "군량은 관에서 대오. 공을 세우면, 이번만큼은 작게라도 벼슬을 얻을 수 있을 것이오."
   },
   {
    "ID": "c03-m4",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "둘째 형, 단양이 어디유?"
   },
   {
    "ID": "c03-m5",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "강동이다. 멀다."
   },
   {
    "ID": "c03-m6",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "멀어도 고기는 있겄쥬."
   },
   {

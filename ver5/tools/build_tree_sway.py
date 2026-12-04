@@ -30,14 +30,15 @@ WIDTH = 1024
 OUTLINE = (11, 16, 27)
 WOOD = {(61, 33, 29), (102, 55, 32), (142, 51, 38), (108, 88, 60), (168, 146, 102), (217, 198, 152)}
 RAMPS = [  # dark to light
-    [(34, 48, 26), (64, 88, 38), (104, 134, 48), (152, 178, 66), (204, 214, 104)],
-    [(150, 62, 92), (215, 119, 144), (242, 167, 184), (255, 214, 222)],
+    [(38, 50, 32), (62, 82, 44), (92, 116, 56), (124, 146, 72), (158, 172, 96)],  # calmed by tree_tone.py
+    [(150, 62, 92), (215, 119, 144), (242, 167, 184), (255, 214, 222)],  # plum
+    [(140, 70, 92), (196, 122, 140), (222, 164, 176), (238, 204, 210)],  # peach, calmed
     [(196, 210, 217), (241, 246, 245)],
     [(63, 138, 74)],
 ]
-BAMBOO = {'stree_bamboo_0', 'stree_bamboo_1', 'stree_bamboo_thin', 'stree_sasa'}  # yellow-green stems stay, blue-green leaves sway
-BAMBOO_WOOD = {(64, 88, 38), (104, 134, 48), (152, 178, 66), (204, 214, 104)}
-BAMBOO_RAMP = [(42, 94, 53), (63, 138, 74), (121, 184, 102)]
+BAMBOO = {'stree_bamboo_0', 'stree_bamboo_1', 'stree_bamboo_thin', 'stree_sasa'}  # pale stems stay, darker leaves sway
+BAMBOO_WOOD = {(70, 84, 44), (104, 120, 58), (140, 152, 78), (178, 184, 112)}
+BAMBOO_RAMP = [(46, 78, 48), (74, 112, 60), (118, 150, 84)]
 BAMBOO_AMP = 1.7  # a bamboo spray bows further than a crown of leaves
 HANGING = {'stree_willow'}  # strands hang to the ground, so the low leaves move as much as the high ones
 

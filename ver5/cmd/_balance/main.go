@@ -26,6 +26,7 @@ func main() {
 	dir := flag.String("content", "assets/data", "content directory")
 	only := flag.String("stage", "", "only this stage id")
 	player := flag.String("player", "rush", "rush (nearest enemy only), ai (the game's own AI) idle (the player's officers only wait: how long the AI allies hold alone) or idle-late (the AI until 여포 appears, then idle)")
+	flag.BoolVar(&listen, "listen", false, "print what is odd about whom each battle line said during the play is said to")
 	seeds := flag.Int("seeds", 5, "seeds per stage")
 	first := flag.Int("first", 1, "first seed")
 	damage := flag.Int("damage", storage.DefaultScalePct, "damage scale in percent, as the settings set it")
@@ -84,6 +85,44 @@ func main() {
 	}
 }
 
+// listen prints, for every battle line said during the play, what is odd about whom it is said to (-listen).
+var listen bool
+
+var opposite = map[string]string{"NE": "SW", "SW": "NE", "NW": "SE", "SE": "NW"}
+
+// heardCheck prints a row (kind, stage, speaker, listener, where, line) when the listener of a line is not on the
+// field, or the speaker has their back or side to them, or they stand more than eight cells apart.
+func heardCheck(stage string, sp core.Unit, text, listener string, heard []core.Unit) {
+	row := func(kind, to, where string) {
+		fmt.Printf("LISTEN\t%s\t%s\t%s\t%s\t%s\t%s\n", kind, stage, sp.ID, to, where, text)
+	}
+	if len(content.Listeners(listener)) > 0 && len(heard) == 0 {
+		row("listener-off", listener, "")
+	}
+	for _, l := range heard {
+		dx, dy := l.X-sp.X, l.Y-sp.Y
+		where := fmt.Sprintf("%s (%d,%d) %s → %s (%d,%d) %s", sp.ID, sp.X, sp.Y, sp.Facing, l.ID, l.X, l.Y, l.Facing)
+		ways := []string{content.Toward(content.Point{X: sp.X, Y: sp.Y}, content.Point{X: l.X, Y: l.Y})}
+		if max(dx, -dx) == max(dy, -dy) { // on a diagonal either axis looks at them
+			ways = []string{map[bool]string{true: "SE", false: "NW"}[dx > 0], map[bool]string{true: "SW", false: "NE"}[dy > 0]}
+		}
+		switch {
+		case slices.Contains(ways, sp.Facing):
+		case slices.Contains(ways, opposite[sp.Facing]) && len(ways) == 1:
+			row("speaker-back", l.ID, where)
+		case !slices.Contains(ways, opposite[sp.Facing]) || len(ways) == 2:
+			if len(ways) == 2 {
+				row("speaker-back", l.ID, where)
+			} else {
+				row("speaker-side", l.ID, where)
+			}
+		}
+		if max(dx, -dx)+max(dy, -dy) > 8 {
+			row("far", l.ID, where)
+		}
+	}
+}
+
 func count(ids []string) []string {
 	n := map[string]int{}
 	for _, id := range ids {
@@ -123,8 +162,14 @@ func play(d *content.Data, i, level int, seed uint64, player string, damage, xp 
 	dd.Campaign.Deployment = dd.Campaign.Roster
 	e, err := core.NewGame(&dd, seed, difficulty)
 	check(err)
+	e.SimLevel(level)
 	e.SetDamagePct(damage)
 	e.SetXPPct(xp)
+	if listen {
+		e.OnLine = func(sp core.Unit, text, listener string, heard []core.Unit) {
+			heardCheck(d.Stages[i].ID, sp, text, listener, heard)
+		}
+	}
 	for c, ok := e.OwnerPiece(); ok; c, ok = e.OwnerPiece() {
 		_, err := e.Apply(c)
 		check(err)

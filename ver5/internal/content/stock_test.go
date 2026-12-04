@@ -105,11 +105,12 @@ func TestNewStockInTheRealStory(t *testing.T) {
 	}
 	sort.Strings(keys)
 	want := map[string][]string{
-		"explore03/luoyang_tavern":  {"bean", "barley", "liquor", "fine_liquor"},
-		"explore08/tools_cure":      {"cure_all"},
-		"explore14/xuzhou":          {"insu_mid"},
-		"explore14/xuzhou_tavern":   {"baijiu"},
-		"explore19_ye/weapons_iron": {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
+		"explore03/luoyang_tavern":       {"bean", "barley", "liquor", "fine_liquor"},
+		"explore08/tools_cure":           {"cure_all"},
+		"explore14/xuzhou":               {"insu_mid"},
+		"explore14/xuzhou_tavern":        {"baijiu"},
+		"explore19_ye/weapons_iron":      {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
+		"explore29v_xiangyang/weapons_steel": {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
 	}
 	assert.Equal(t, want, got, "every first sale of the story; keys: %v", keys)
 }

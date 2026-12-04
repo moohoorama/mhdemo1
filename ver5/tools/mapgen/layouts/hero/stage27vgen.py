@@ -101,6 +101,7 @@ def place(stage, changban):
     stage['TurnLimit'] = 22
     stage['Sub'] = [sub for sub in stage['Sub'] if sub['ID'] != 'caimao']
     stage['Reward']['treasure_sword'] = 1
+    stage['Reward']['insu_high'] = 1
     stage['Defeat'][1] = dict(If=['defeated:zhouyu'], Text='주유 퇴각')
     stage['Events'] = [e for e in stage['Events']
                        if e['ID'] not in ('cao-waves', 'liuqi-calls', 'camps-lost')

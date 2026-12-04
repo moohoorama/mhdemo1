@@ -1,23 +1,23 @@
 # map23 신야 전투 · 팔문금쇄진 (26x26). 조인의 진: a camp whose north corner lies beyond the play area (the rows/columns outside
-# repeat the edge cells, so the fences run on past (-1,Y) and (X,-1)). Outer fence on x=15 / y=15 (gates at (15,11-12) and (11-12,15)),
-# inner fence on x=9 / y=9 (gates at (9,6-7) and (6-7,9)). 조인 camp (2,2). 군진 camps (14,3) 남동 and (3,14) 남서, each ringed by fence.
-# 신야성 (22,22) at the south corner with a low hill west of it.
+# repeat the edge cells, so the fences run on past (-1,Y) and (X,-1)). Outer fence on x=15 / y=15 (gates at (15,12) and (12,15)),
+# inner fence on x=9 / y=9 (gates at (9,6-7) and (6-7,9)). 조인 camp (2,2). 군진 camps (14,7) 남동 and (7,14) 남서, each ringed by fence.
+# 신야성 (22,22) at the south corner with a low hill west of it. A one-cell road runs from the east gate (15,12) along y=12 and down x=21 to the castle.
 l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- gt- g-- g-- g-- g-- g-- gt- g--
 l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt-
-l-- l-- lk- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- lz- lz- lz- g-- g-- gt- g-- g-- g-- g-- gt- gt- gt-
-l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- lz- lk- lz- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt-
-l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- lz- lz- lz- g-- g-- g-- g-- g-- gt- g-- g-- g-- g--
+l-- l-- lk- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- gt- g-- g-- g-- g-- gt- gt- gt-
+l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt-
+l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- gt- g-- g-- g-- g--
 l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- gt- g-- g-- g-- gt-
-l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- gt- g-- g-- g-- gt- g-- g--
-l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
-l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt-
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- lz- lz- g-- g-- g-- gt- g-- g-- g-- gt- g-- g--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- lk- lz- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- l-- l-- l-- lz- lz- lz- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt-
 lz- lz- lz- lz- lz- lz- l-- l-- lz- lz- l-- l-- l-- l-- l-- lz- g-- gt- g-- g-- g-- gt- g-- g-- g-- g--
 l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- gt- g-- g-- g-- g-- g--
-l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g--
-l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g--
-l-- l-- lz- lz- lz- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
-l-- l-- lz- lk- lz- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- gt- l-- g-- g-- g-- g--
-lz- lz- lz- lz- lz- lz- lz- lz- lz- lz- lz- l-- l-- lz- lz- lz- g-- g-- g-- g-- g-- l-- g-- g-- g-- gt-
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- lz- lz- lz- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- l-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- lz- lk- lz- l-- l-- l-- l-- l-- l-- lz- g-- g-- g-- g-- g-- l-- g-- g-- g-- g--
+lz- lz- lz- lz- lz- lz- lz- lz- lz- lz- lz- lz- l-- lz- lz- lz- g-- g-- g-- g-- g-- l-- g-- g-- g-- gt-
 g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- l-- g-- g-- g-- g--
 g-- gt- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g--
 g-- gt- g-- g-- gt- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g--

@@ -25,7 +25,8 @@ var (
 	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
 	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true,
-		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true}
+		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true,
+		"sunrays": true, "bambooleaves": true}
 	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true, "fade": true,
 		"mark": true, "unmark": true, "clash": true, "unclash": true}
 	inkOne = map[string]bool{"open": true, "close": true, "marks": true} // the verbs that name nothing
@@ -116,14 +117,20 @@ func Check(def *Scene, env Env) []string {
 		if st.Gait != "" && st.Gait != "-" && !posable(st, st.Gait) {
 			fail("%s: %s: gait %q is not a motion of its sprite", where, st.Actor, st.Gait)
 		}
+		if st.Gate != "" && st.Gate != "open" && st.Gate != "closed" {
+			fail("%s: gate %q is neither open nor closed", where, st.Gate)
+		}
+		if st.Fade != "" && st.Fade != "out" && st.Fade != "in" {
+			fail("%s: fade %q is neither out nor in", where, st.Fade)
+		}
 		if st.Actor != "" {
 			if _, ok := def.Cast[st.Actor]; !ok {
 				fail("%s: step for %q, who is not in the cast", where, st.Actor)
 			}
 		}
-		for _, dir := range []string{st.Face, st.Look} {
-			if dir != "" && !diagonal[dir] {
-				fail("%s: %s: %q is not a diagonal", where, st.Actor, dir)
+		for _, dir := range []string{st.Face, st.Look, st.End} {
+			if _, cast := def.Cast[dir]; dir != "" && !diagonal[dir] && (!cast || dir == st.Actor) {
+				fail("%s: %s: %q is neither a diagonal nor another cast member to turn toward", where, st.Actor, dir)
 			}
 		}
 		f := strings.Fields(st.Ink)

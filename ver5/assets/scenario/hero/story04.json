@@ -14,72 +14,84 @@
    "ID": "c04-a2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gaoshun",
    "Text": "마을에 크게 다치신 분은 없는 것 같아 다행이외다. 소인은 유비, 자는 현덕이라 합니다."
   },
   {
    "ID": "c04-a3",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gaoshun",
    "Text": "장군의 이름은 어떻게 되십니까?"
   },
   {
    "ID": "c04-a4",
    "Kind": "say",
    "Speaker": "gaoshun",
+   "Listener": "liubei",
    "Text": "고순이오."
   },
   {
    "ID": "c04-a5",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "(작게) 저 양반은 둘째 형보다 말이 더 없네유."
   },
   {
    "ID": "c04-a6",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "……."
   },
   {
    "ID": "c04-a8",
    "Kind": "say",
    "Speaker": "taoqian",
+   "Listener": "liubei",
    "Text": "단양 사람 도겸, 자는 공조일세. 서주의 난을 수습하던 차에 고향이 도적에게 짓밟힌다는 말을 들었네."
   },
   {
    "ID": "c04-a9",
    "Kind": "say",
    "Speaker": "taoqian",
+   "Listener": "liubei",
    "Text": "수습되자마자 달려왔는데, 그대가 아니었으면 늦을 뻔했어."
   },
   {
    "ID": "c04-a10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "taoqian",
    "Text": "탁군 탁현 사람 유비, 자는 현덕입니다. 대장군부의 명으로 왔습니다."
   },
   {
    "ID": "c04-a11",
    "Kind": "say",
    "Speaker": "taoqian",
+   "Listener": "liubei",
    "Text": "(마을을 둘러보며) 다친 사람이 없어 다행이나, 집은 부서지고 곡식은 다 털렸구먼. 이래서야 겨울을 나겠나."
   },
   {
    "ID": "c04-a12",
    "Kind": "say",
    "Speaker": "taoqian",
+   "Listener": "gaoshun",
    "Text": "고순이라 했나. 같은 단양 물 마시고 자란 사람끼리 어찌 모른 척하겠나."
   },
   {
    "ID": "c04-a13",
    "Kind": "say",
    "Speaker": "taoqian",
+   "Listener": "gaoshun",
    "Text": "마을 사람들과 함께 서주로 오게. 내가 살 곳을 마련하겠네."
   },
   {
    "ID": "c04-a14",
    "Kind": "say",
    "Speaker": "gaoshun",
+   "Listener": "taoqian",
    "Text": "……감사합니다."
   },
   {
@@ -101,30 +113,35 @@
    "ID": "c04-c1",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "현덕! 영천 가면 광종 갔다 하고, 광종 가면 낙양 갔다 하고, 낙양 가니 단양 갔다더군. 발바닥이 다 닳았네."
   },
   {
    "ID": "c04-c2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "jianyong",
    "Text": "헌화! 자네가 어찌 여기까지."
   },
   {
    "ID": "c04-c3",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "발바닥만 닳았겠나, 입도 닳았네. 장세평 공한테 군량 한 수레 더 얻어 냈지."
   },
   {
    "ID": "c04-c4",
    "Kind": "say",
    "Speaker": "zhangshiping",
+   "Listener": "liubei",
    "Text": "북쪽 말을 서주에 팔러 가는 길에, 헌화 선생이 현덕 공을 찾는다기에 함께 왔습니다. 군량도 조금 실어 왔지요."
   },
   {
    "ID": "c04-c5",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "jianyong",
    "Text": "군량! 헌화 형님 오는 길은 늘 반갑구먼유!"
   },
   {
@@ -137,24 +154,28 @@
    "ID": "c04-b2",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "taoqian",
    "Text": "급보입니다! 북쪽에서 오랑캐 기병을 앞세운 도적 떼가 팽성으로 내려오고 있습니다!"
   },
   {
    "ID": "c04-b3",
    "Kind": "say",
    "Speaker": "taoqian",
+   "Listener": "liubei",
    "Text": "장순의 무리로구나……. 현덕, 갈 길이 바쁜 줄 아네만……."
   },
   {
    "ID": "c04-b4",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "taoqian·guanyu·zhangfei",
    "Text": "여기까지 함께 왔는데 등을 돌릴 수는 없지요. 운장, 익덕. 채비하게."
   },
   {
    "ID": "c04-b5",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "말 장사 행렬이 털리게 생겼으니 나도 거들어야겠군."
   },
   {

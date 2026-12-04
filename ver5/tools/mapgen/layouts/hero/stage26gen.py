@@ -124,7 +124,7 @@ stage = {
         {"Name": "장판교", "Area": 73, "Required": ["zhangfei"]},
     ],
     "Enemies": enemies, "Party": remnants,
-    "Reward": {"money": 2000, "mirror_armor": 1},
+    "Reward": {"money": 2000, "mirror_armor": 1, "insu_high": 1},
     "Areas": [
         area(CAMP, 16, 31, 3, 3, "다리 뒤 진영", "조운과 장비가 철수할 곳"),
         area(72, 24, 15, 1, 1, "무너진 마을", "아두를 구한 조운의 출발점"),

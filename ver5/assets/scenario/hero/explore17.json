@@ -599,6 +599,7 @@
   "home": {
    "Map": "S_liu_house",
    "Name": "허도 · 유비의 저택",
+   "Music": "emerald-peaks",
    "Times": [
     {
      "If": [
@@ -742,6 +743,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     6,
@@ -789,6 +791,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     7,

@@ -1,0 +1,27 @@
+# c21-runan  S_zhuo_office  ch21  origin -1 -1
+Pil##################Pil
+###...BnrCdl###CdlBnrLnt
+###.........Dai.........
+###Lnt.........LiuGon...
+###...Tbl.........Tbl...
+###Wpn..................
+Pil.....................
+
+Liu 유벽
+Gon 공도
+Lei 유비  (off stage, enters later (cell 7 4))
+Gua 관우  (off stage, enters later (cell 7 4))
+Zha 장비  (off stage, enters later (cell 7 4))
+Jia 간옹  (off stage, enters later (cell 7 4))
+Sun 손건  (off stage, enters later (cell 7 4))
+Mes 전령  (light_infantry, off stage, enters later (cell 7 4))
+
+# c21-r01: Gua -> 3 4
+# c21-r01: Lei -> 4 4
+# c21-r01: Zha -> 5 4
+# c21-r01: Jia -> 3 5
+# c21-r01: Sun -> 5 5
+# c21-r08: Mes -> 6 4
+# c21-r09: Mes -> 7 4 and leaves
+# c21-r21: Sun -> 7 4 and leaves
+# c21-r23: Gon -> 7 4 and leaves

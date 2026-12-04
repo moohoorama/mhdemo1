@@ -339,6 +339,9 @@ func (g *Game) scenario(dst *ebiten.Image, o core.Observation) {
 	lines := g.nodeLines(o.Dialogue)
 	l := lines[min(g.lineIndex, len(lines)-1)]
 	staged := g.enterScene(o)
+	if staged {
+		defer g.drawFrontEffects(dst) // the bamboo leaves fly in front of the dialogue scroll
+	}
 	if isTalk(o.Dialogue.Kind) {
 		g.addButton(image.Rect(0, 0, uiW, uiH), "", g.advanceDialogue)
 	}

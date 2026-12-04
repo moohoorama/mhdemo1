@@ -2,6 +2,7 @@
  "Scenes": {
   "c19-yuan": {
    "Map": "S_ye_hall",
+   "Music": "suno-story",
    "Nodes": ["c19-yuan", "c19-y01", "c19-y02", "c19-y03", "c19-y03b", "c19-y03c"],
    "Ambient": [{"CamAt": [6, 4]}],
    "Cast": {
@@ -36,6 +37,7 @@
   },
   "c19-yan": {
    "Map": "S_ye_hall",
+   "Music": "suno-story",
    "Nodes": ["c19-yan", "c19-y04", "c19-y05", "c19-y06", "c19-y07", "c19-y08", "c19-y-c1", "c19-y10", "c19-y11", "c19-y11b", "c19-y11c", "c19-y12", "c19-dead1", "c19-dead-a"],
    "Ambient": [{"CamAt": [6, 4]}],
    "Cast": {
@@ -104,6 +106,7 @@
   },
   "c19-yj": {
    "Map": "S_yanjin",
+   "Music": "emerald-peaks",
    "Steps": 0.33,
    "Nodes": ["c19-yj", "c19-yj01", "c19-yj02", "c19-yj03", "c19-yj04", "c19-yj05", "c19-yj06", "c19-yj07", "c19-yj08", "c19-yj09", "c19-yj10", "c19-yj10b", "c19-yj11", "c19-yj12", "c19-yj13"],
    "NoSkip": ["c19-yj11"],
@@ -296,6 +299,7 @@
   },
   "c19-wen": {
    "Map": "S_ye_hall",
+   "Music": "suno-story",
    "Nodes": ["c19-wen", "c19-y13", "c19-y14", "c19-y15", "c19-y15b", "c19-y-c2", "c19-y20", "c19-y21", "c19-y22", "c19-y23", "c19-y24", "c19-y25", "c19-dead2", "c19-dead"],
    "Ambient": [{"CamAt": [6, 4]}],
    "Cast": {
@@ -344,7 +348,7 @@
     ],
     "c19-y25": [
      [
-      [{"Actor": "진진", "Move": [7, 4], "Face": "SW"}]
+      [{"Actor": "진진", "Move": [7, 4], "Face": "원소"}]
      ]
     ],
     "c19-dead2": [
@@ -362,6 +366,7 @@
   },
   "c19-home1": {
    "Map": "S_liu_house",
+   "Music": "golden-bamboo",
    "Nodes": ["c19-home1", "c19-h01", "c19-h02", "c19-h03", "c19-h04", "c19-h05", "c19-h06", "c19-h07", "c19-h08", "c19-h09"],
    "Cast": {
     "간옹": {"At": [3, 3], "Face": "SE"},
@@ -393,6 +398,7 @@
   },
   "c19-mizhu": {
    "Map": "S_liu_house",
+   "Music": "golden-bamboo",
    "Nodes": ["c19-mizhu", "c19-m01", "c19-m02", "c19-m03", "c19-m03b", "c19-m04", "c19-m05", "c19-m06", "c19-m07"],
    "Cast": {
     "미축": {"At": [3, 3], "Face": "SE"},
@@ -437,6 +443,7 @@
   "c19-night": {
    "Map": "S_liu_house",
    "Time": "night",
+   "Music": "golden-bamboo",
    "Nodes": ["c19-night", "c19-n00", "c19-n00b", "c19-n02", "c19-n03", "c19-n03b", "c19-n04", "c19-n04b", "c19-n05", "c19-n05b", "c19-n05c", "c19-n06", "c19-n07"],
    "Cast": {
     "유비": {"At": [4, 3], "Face": "SE"},
@@ -479,6 +486,7 @@
   "c19-road": {
    "Map": "S_field_road",
    "Time": "night",
+   "Music": "suno-journey",
    "Nodes": ["c19-road", "c19-r01", "c19-r02", "c19-r03"],
    "Ambient": [{"CamAt": [4, 5]}],
    "Cast": {
@@ -507,6 +515,7 @@
   },
   "c19-mangdang": {
    "Map": "S_mangdang",
+   "Music": "mountains-rivers",
    "Nodes": ["c19-mangdang", "c19-k01", "c19-k02", "c19-k03", "c19-k03b", "c19-k03e", "c19-k03f", "c19-k04", "c19-k05", "c19-k06", "c19-k07", "c19-k08", "c19-k09"],
    "Ambient": [{"CamAt": [9, 4]}],
    "Cast": {

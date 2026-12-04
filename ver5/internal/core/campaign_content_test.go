@@ -220,7 +220,7 @@ func TestCampaignPlaysThroughWithEveryBonusObjective(t *testing.T) {
 
 func TestCampaignPlaysThroughWithNoBonusObjective(t *testing.T) {
 	e, fought := playCampaign(t, false, "느린 길")
-	assert.Equal(t, []string{"B22", "B23", "B24", "B25V", "B26V", "B27V"}, fought[21:])
+	assert.Equal(t, []string{"B22", "B23", "B24", "B25V", "B26V", "B27V", "B28V", "B29V"}, fought[21:])
 	assert.Equal(t, 1, e.state.Flags["flag-mode-virtual"], "Gao Shun, the Zhuge Xuan flag and the Guan Yu–Mi Fang peace open the slow road")
 	assert.Zero(t, e.state.Flags["flag-mode-yanyi"])
 	assert.NotNil(t, e.char("xushu"), "Xu Shu stays in the other telling")

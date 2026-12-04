@@ -15,6 +15,9 @@ import (
 )
 
 type Engine struct {
+	// OnLine, when set, is told of every battle line as it is said: the speaker as it stands then, the line, its
+	// Listener and the listeners standing on the field. A checking tool's hook; the rules never read it.
+	OnLine           func(speaker Unit, text, listener string, heard []Unit)
 	data             *content.Data
 	state            State
 	world            *ecs.World
@@ -257,7 +260,7 @@ func (e *Engine) Apply(c Command) (r Result, err error) {
 		}
 	}()
 	t := fromState(e.data, e.Snapshot())
-	t.lastActor, t.immortal, t.unchecked = c.Actor, e.immortal, e.unchecked
+	t.lastActor, t.immortal, t.unchecked, t.OnLine = c.Actor, e.immortal, e.unchecked, e.OnLine // the hook hears the lines as execute says them
 	t.pooling = true
 	if err = t.execute(c); err != nil {
 		return Result{}, err
@@ -300,7 +303,7 @@ func (e *Engine) checkInMap() error {
 
 // replace makes e the engine t, keeping what lives outside the state (SetImmortal).
 func (e *Engine) replace(t *Engine) {
-	t.immortal, t.unchecked, t.onApply, t.history = e.immortal, e.unchecked, e.onApply, e.history
+	t.immortal, t.unchecked, t.onApply, t.history, t.OnLine = e.immortal, e.unchecked, e.onApply, e.history, e.OnLine
 	*e = *t
 }
 

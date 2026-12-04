@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_xiangyang",
    "Name": "양양성",
+   "Music": "golden-bamboo",
    "At": [
     3,
     22
@@ -364,6 +365,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7
@@ -405,6 +407,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "suno-story",
    "At": [
     6,
     7
@@ -437,6 +440,7 @@
   "liu": {
    "Map": "S_liu_house",
    "Name": "유표의 저택",
+   "Music": "emerald-peaks",
    "At": [
     9,
     6

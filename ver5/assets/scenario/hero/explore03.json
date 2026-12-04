@@ -12,6 +12,7 @@
   "mansion": {
    "Map": "S_mansion",
    "Name": "낙양 · 조조의 저택",
+   "Music": "empty-mountain",
    "Times": [
     {
      "If": [
@@ -578,6 +579,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "낙양 · 도구점",
+   "Music": "painted-pavilion",
    "Zoom": 3,
    "At": [
     6,
@@ -631,6 +633,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "낙양 · 술집",
+   "Music": "quiet-water",
    "Zoom": 3,
    "Time": "dusk",
    "Times": [

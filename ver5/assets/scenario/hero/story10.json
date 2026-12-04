@@ -33,90 +33,105 @@
    "ID": "c10-03",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "liubei",
    "Text": "현덕 공! 늦지 않으셨습니다. ……아니, 조금 늦으셨습니다."
   },
   {
    "ID": "c10-04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "tiankai",
    "Text": "무슨 일이오?"
   },
   {
    "ID": "c10-05",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "liubei",
    "Text": "오늘 낮 장군께서 백마의종을 이끌고 다리를 건너셨는데, 국의의 노병이 방패 뒤에 엎드려 있다가 일제히 쏘았습니다."
   },
   {
    "ID": "c10-06",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "liubei",
    "Text": "백마들이 한꺼번에 쓰러지고, 장군께서도 말에서—"
   },
   {
    "ID": "c10-07",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "떨어질 뻔한 게 아니라 떨어졌다. 이 젊은이가 아니었으면 지금쯤 원본초의 진영에 내 목이 걸렸겠지."
   },
   {
    "ID": "c10-08",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei·zhaoyun",
    "Text": "원소 밑에 있다가, 원소에게 백성을 구할 뜻이 없다며 나를 찾아왔다. 자룡, 인사하게."
   },
   {
    "ID": "c10-09",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei",
    "Text": "조운입니다. 때를 맞춰서 다행이었습니다."
   },
   {
    "ID": "c10-10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhaoyun",
    "Text": "유비 현덕이오. ……어지러운 때에 섬길 주인을 스스로 고르는 사람은 드물지요."
   },
   {
    "ID": "c10-11",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei",
    "Text": "현덕 공의 이야기는 여기저기서 많이 들었습니다. 백성을 구하고 역적 동탁을 물리치는데 애쓰셨다구요."
   },
   {
    "ID": "c10-12",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형~ 이 양반 눈빛이 보통이 아니유. 형 쳐다보는 눈이 딱 내가 형 처음 볼 때 같구먼유."
   },
   {
    "ID": "c10-13",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕."
   },
   {
    "ID": "c10-14",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "내일 나는 남은 백마를 몰고 다리 한가운데로 들어간다. 현덕, 자네는 자룡과 함께 여울로 돌아 다리 머리의 뒤를 쳐 다오."
   },
   {
    "ID": "c10-15",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "노병이 내 쪽을 보고 있을 때 등을 치면 단번에 무너진다. 늦지 마라."
   },
   {
    "ID": "c10-18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gongsunzan",
    "Text": "형님, 맡겨 주십시오. ……자룡, 잘 부탁하오."
   },
   {
    "ID": "c10-19",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "gongsunzan",
    "Text": "명을 받들겠습니다."
   },
   {
@@ -142,6 +157,7 @@
    "ID": "c10-17",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "liubei",
    "Text": "거록에서 물러난 안량이 원소 진영에 닿았다는 보고도 있습니다. 내일은 그자도 나올 겁니다."
   },
   {

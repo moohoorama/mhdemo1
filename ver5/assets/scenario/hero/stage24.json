@@ -390,7 +390,8 @@
  ],
  "Reward": {
   "money": 2000,
-  "meteor_hammer": 1
+  "meteor_hammer": 1,
+  "insu_high": 1
  },
  "Areas": [
   {
@@ -1355,7 +1356,8 @@
      "Lines": [
       {
        "Actor": "xiahoudun",
-       "Text": "어딜 도망가느냐! 선봉도 중군도 따르라! 쫓아라!"
+       "Text": "어딜 도망가느냐! 선봉도 중군도 따르라! 쫓아라!",
+       "Listener": "all"
       }
      ]
     },
@@ -1403,7 +1405,8 @@
      "Lines": [
       {
        "Actor": "zhugeliang",
-       "Text": "이때입니다! 불을 놓으십시오! 관 장군은 후방 군량을, 장 장군은 중군을 치십시오!"
+       "Text": "이때입니다! 불을 놓으십시오! 관 장군은 후방 군량을, 장 장군은 중군을 치십시오!",
+       "Listener": "all"
       }
      ]
     },
@@ -2040,7 +2043,8 @@
      "Lines": [
       {
        "Actor": "xiahoudun",
-       "Text": "불이다……! 물러나라! 여울 너머까지 물러나라!"
+       "Text": "불이다……! 물러나라! 여울 너머까지 물러나라!",
+       "Listener": "all"
       }
      ]
     },
@@ -2049,7 +2053,8 @@
      "Lines": [
       {
        "Actor": "lidian",
-       "Text": "하후돈 장군을 구하라!"
+       "Text": "하후돈 장군을 구하라!",
+       "Listener": "all"
       }
      ]
     }
@@ -2081,7 +2086,8 @@
      "Lines": [
       {
        "Actor": "xiahoudun",
-       "Text": "여울만 건너면 된다! 만백, 뒤를 막아라!"
+       "Text": "여울만 건너면 된다! 만백, 뒤를 막아라!",
+       "Listener": "lidian"
       }
      ]
     },
@@ -2090,7 +2096,8 @@
      "Lines": [
       {
        "Actor": "lidian",
-       "Text": "어서 건너시오! 남은 군사는 내가 거두겠소!"
+       "Text": "어서 건너시오! 남은 군사는 내가 거두겠소!",
+       "Listener": "xiahoudun"
       }
      ]
     }
@@ -2108,7 +2115,8 @@
      "Lines": [
       {
        "Actor": "xiahoudun",
-       "Text": "만백까지……! 이 하후돈이 서생 하나에게 놀아났단 말이냐!"
+       "Text": "만백까지……! 이 하후돈이 서생 하나에게 놀아났단 말이냐!",
+       "Listener": "self"
       }
      ]
     }

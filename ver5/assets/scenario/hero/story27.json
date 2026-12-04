@@ -26,48 +26,56 @@
    "ID": "c27-a01",
    "Kind": "say",
    "Speaker": "liuqi",
+   "Listener": "liubei",
    "Text": "숙부, 강하는 작지만 성과 배가 있습니다. 우선 군사들부터 쉬게 하십시오."
   },
   {
    "ID": "c27-a02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liuqi",
    "Text": "덕분에 한진을 건넜네. 흩어진 군사들도 나루에 모이고 있소."
   },
   {
    "ID": "c27-a03",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "주공, 강동에서 온 전갈입니다. 군사께서 손 장군을 만나셨답니다."
   },
   {
    "ID": "c27-a04",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "주유 도독이 수군을 이끌고 번구로 오고 있으니, 주공도 와서 함께 의논하자고 하셨습니다."
   },
   {
    "ID": "c27-a05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu·zhangfei",
    "Text": "운장, 익덕. 조카를 도와 강하를 지키게. 자룡과 숙지, 두 사람은 나와 가세."
   },
   {
    "ID": "c27-a06",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님이 돌아오실 때까지 성을 지키겠습니다."
   },
   {
    "ID": "c27-a07",
    "Kind": "say",
    "Speaker": "huojun",
+   "Listener": "liubei",
    "Text": "남군 지강 사람 곽준입니다. 강릉은 조조에게 문을 열었습니다. 저는 형의 부곡을 데리고 나왔습니다."
   },
   {
    "ID": "c27-a08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "huojun",
    "Text": "먼 길 오셨소. 부곡부터 쉬게 하시오. 여기서는 그대들과 함께 막겠소."
   },
   {
@@ -90,66 +98,77 @@
    "ID": "c27-b01",
    "Kind": "say",
    "Speaker": "zhouyu",
+   "Listener": "liubei",
    "Text": "오군의 수군을 맡은 주유요. 배가 도착하는 대로 현덕 공을 뵙고 싶었소."
   },
   {
    "ID": "c27-b02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhouyu",
    "Text": "유비 현덕이오. 자룡과 숙지는 내 곁에서 군사를 이끄는 사람들입니다."
   },
   {
    "ID": "c27-b03",
    "Kind": "say",
    "Speaker": "lusu",
+   "Listener": "liubei",
    "Text": "노숙입니다. 이쪽은 정보 장군과 황개 장군입니다."
   },
   {
    "ID": "c27-b04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "주공, 강동에서 가져온 지도입니다. 강하까지 길을 표시해 두었습니다."
   },
   {
    "ID": "c27-b05",
    "Kind": "say",
    "Speaker": "zhouyu",
+   "Listener": "liubei",
    "Text": "조조의 큰 배는 서쪽에 모여 있소. 물 위는 우리가 맡겠소."
   },
   {
    "ID": "c27-b06",
    "Kind": "say",
    "Speaker": "chengpu",
+   "Listener": "all",
    "Text": "본대가 움직여도 장윤의 배는 강하 앞 물길에 남을 겁니다. 그곳을 지나야 뭍으로 나갈 수 있소."
   },
   {
    "ID": "c27-b07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhouyu",
    "Text": "강하 앞 물길은 우리가 열겠소. 조조의 육군이 움직이면 뭍에서 맞겠습니다."
   },
   {
    "ID": "c27-b08",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "도독의 수군이 먼저 움직일 때 강하도 나서야 합니다. 늦으면 북쪽 큰길이 열립니다."
   },
   {
    "ID": "c27-b09",
    "Kind": "say",
    "Speaker": "huanggai",
+   "Listener": "liubei",
    "Text": "때가 되면 배부터 움직일 겁니다. 그때 뭍에서 길을 잡아 주시오."
   },
   {
    "ID": "c27-b10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "군사, 함께 강하로 돌아갑시다. 낯선 군에 홀로 두고 가자니 마음이 쓰이오."
   },
   {
    "ID": "c27-b11",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "수군이 이겨야 저희도 움직일 수 있습니다. 여기서 도독을 돕다가, 때가 정해지면 바로 돌아가겠습니다."
   },
   {
@@ -177,12 +196,14 @@
    "ID": "c27-r01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang·zhaoyun",
    "Text": "군사! 자룡도 무사하구나."
   },
   {
    "ID": "c27-r02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "주공, 시간이 없습니다. 지금 전군을 모아 주십시오."
   },
   {
@@ -194,66 +215,77 @@
    "ID": "c27-m01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "주유 도독이 곧 화공을 씁니다. 불이 붙는 즉시 우리도 조조의 육군과 퇴로를 쳐야 합니다."
   },
   {
    "ID": "c27-m02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "zhangfei·zhaoyun",
    "Text": "장 장군은 화용도 어귀의 갈밭에, 조 장군은 거기서 북쪽으로 난 샛길에 매복하십시오."
   },
   {
    "ID": "c27-m03",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei·liuqi",
    "Text": "주공과 유 공자께서는 본군을 이끌고 장윤의 수군부터 치십시오. 물길을 열면 달아나는 적의 뒤를 잡을 수 있습니다."
   },
   {
    "ID": "c27-m04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "관 장군께서는 강하를 지켜 주십시오."
   },
   {
    "ID": "c27-m05",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "조조를 치는 일에 나를 어찌 빼시오. 내 적토마를 따라잡을 말은 없소."
   },
   {
    "ID": "c27-m06",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "그 적토마를 조조가 주지 않았습니까. 막상 만나면 옛 정 때문에 길을 열어 주실까 염려됩니다."
   },
   {
    "ID": "c27-m07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "내가 조조를 보내 준다면 이 목을 바치겠소. 군령으로 적으시오."
   },
   {
    "ID": "c27-m08",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "그럼 강하 북쪽에서 강을 건너 화용도로 가십시오. 조조가 그 길로 올 겁니다."
   },
   {
    "ID": "c27-m09",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "알겠소. 지금 떠나겠소."
   },
   {
    "ID": "c27-m10",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhaoyun",
    "Text": "자룡, 우리도 바로 가세. 저 양반한테 늦었다는 소리 듣겠슈."
   },
   {
    "ID": "c27-m11",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei",
    "Text": "주공, 길목에서 기다리겠습니다."
   },
   {
@@ -300,6 +332,7 @@
    "ID": "c27-f01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "조조가 북쪽으로 물러갔습니다. 강하에 남은 배와 군사부터 세어 보겠습니다."
   },
   {
@@ -319,156 +352,182 @@
    "ID": "c27-f02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "장윤의 배에서 건진 병장기는 나루에 내려 두게. 부서진 것은 대장간으로 보내고."
   },
   {
    "ID": "c27-f03",
    "Kind": "say",
    "Speaker": "soldier",
+   "Listener": "liubei",
    "Text": "주공! 유기 공자께서 적의 화살을 맞았습니다. 의원이 와 있으나 위태롭습니다."
   },
   {
    "ID": "c27-f04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "soldier",
    "Text": "공자가 어디서 화살을 맞았느냐?"
   },
   {
    "ID": "c27-f05",
    "Kind": "say",
    "Speaker": "soldier",
+   "Listener": "liubei",
    "Text": "물러나는 채모의 배를 보시고 쫓으셨습니다. 아버님의 원수를 갚겠다 하셨는데, 채모가 쏜 화살이……."
   },
   {
    "ID": "c27-f06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "내가 가 보겠네. 군사, 여기는 부탁하오."
   },
   {
    "ID": "c27-f07",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
    "Text": "군사! 갈밭에서 기다렸더니 제 발로 오더구먼유. 적병은 흩어지고 군량 수레는 우리가 거뒀슈."
   },
   {
    "ID": "c27-f08",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
    "Text": "북쪽 샛길에서 적의 후위를 물리쳤습니다. 군사들이 거둔 깃발과 갑옷은 밖에 내려놓았습니다."
   },
   {
    "ID": "c27-f09",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "관 장군, 조조는 그 길로 왔습니까?"
   },
   {
    "ID": "c27-f10",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "왔습니다. 수급은 얻지 못했습니다."
   },
   {
    "ID": "c27-f11",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "싸우다 대장을 놓치는 일도 있지요. 그럼 포로나 거둔 물자는 있습니까?"
   },
   {
    "ID": "c27-f12",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "장수도 병사도, 거둔 것도 없습니다."
   },
   {
    "ID": "c27-f13",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "싸우지 않으셨습니까?"
   },
   {
    "ID": "c27-f14",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "……."
   },
   {
    "ID": "c27-f15",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "모두 보내 주셨습니까?"
   },
   {
    "ID": "c27-f16",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "……그렇습니다."
   },
   {
    "ID": "c27-f17",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "관 장군의 군령장을 가져오시오. 군법대로 물을 것이니, 형을 집행할 군사들을 부르시오."
   },
   {
    "ID": "c27-f18",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
    "Text": "둘째 형을 벤다고유? 군사, 지금 그게 무슨 소리여!"
   },
   {
    "ID": "c27-f19",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
    "Text": "군사, 주공께 먼저 아뢰어야 하지 않겠습니까?"
   },
   {
    "ID": "c27-f20",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕. 물러서라. 군사의 말이 옳다."
   },
   {
    "ID": "c27-f21",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "밖에서 다 들리오. 무슨 일이오?"
   },
   {
    "ID": "c27-f22",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "관 장군이 조조를 보내 주었습니다. 군령을 어기면 목을 내놓겠다고 온 군 앞에서 약속하셨습니다."
   },
   {
    "ID": "c27-f23",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "운장이 죽는다면 나도 죽겠소. 서로 그렇게 맹세했소."
   },
   {
    "ID": "c27-f24",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "주공, 일어나십시오. 주공께서 군령을 거두시면 다음에는 누구에게 이 약속을 지키라 하겠습니까?"
   },
   {
    "ID": "c27-f25",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "군령을 가벼이 여기는 게 아니오. 허나 운장은 나와 한 몸이오."
   },
   {
    "ID": "c27-f26",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "그렇기에 관 장군도 주공도 지키셔야 합니다. 의기만으로 모인 군사라면 의기로 흩어질 수도 있습니다."
   },
   {
    "ID": "c27-f27",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "이제는 법을 세워 백성을 지킬 나라를 얻으셔야 합니다. 가까운 사람부터 약속을 어기면 누가 그 법을 믿겠습니까?"
   },
   {
@@ -488,6 +547,7 @@
    "ID": "c27-f28",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "옳소. 융중에서 내가 힘을 얻는 길을 택하고도 이제 와 내 정에 끌렸소. 나부터 벌하는 게 맞소.",
    "Next": "c27-f29"
   },
@@ -495,66 +555,77 @@
    "ID": "c27-f28n",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "옳소. 힘을 갖추겠다 해 놓고 내 군령부터 사사로이 다뤘소. 나부터 벌하는 게 맞소."
   },
   {
    "ID": "c27-f29",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님."
   },
   {
    "ID": "c27-f30",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "저도 죄가 있습니다. 관 장군이 조조에게 진 은혜를 잊지 못하리라 알면서도, 따로 길을 막을 군사를 두지 않았습니다."
   },
   {
    "ID": "c27-f31",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
    "Text": "그럼 내 공을 내놓을 테니 둘째 형의 벌에 보태 주슈. 내 이름은 공로 장부에서 빼면 되잖유."
   },
   {
    "ID": "c27-f32",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
    "Text": "제 공도 함께 거두어 주십시오."
   },
   {
    "ID": "c27-f33",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "오늘 거둔 공으로 이번 허물을 덮읍시다. 다음 군령부터는 나도 이 자리의 말을 지키겠소."
   },
   {
    "ID": "c27-f34",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei·zhugeliang",
    "Text": "저도 다시는 군령을 어기지 않겠습니다."
   },
   {
    "ID": "c27-f35",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei·zhugeliang",
    "Text": "나도 그러겄슈."
   },
   {
    "ID": "c27-f36",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei·zhugeliang",
    "Text": "명심하겠습니다."
   },
   {
    "ID": "c27-f37",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "알겠습니다. 군령장에는 그대로 적어 두겠습니다. 오늘은 돌아온 군사들에게 술을 내시지요."
   },
   {
    "ID": "c27-f38",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "jianyong",
    "Text": "아자, 술이다! 헌화, 어디 갔슈!"
   },
   {
@@ -636,6 +707,7 @@
    "ID": "c27-detour-line",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "조조군이 강릉 길을 먼저 잡았네. 한진 나루로 가세. 운장이 배를 마련해 두었을 걸세."
   },
   {

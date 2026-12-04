@@ -2,6 +2,7 @@
  "Scenes": {
   "c23-start": {
    "Map": "S_ye_hall",
+   "Music": "empty-mountain",
    "Nodes": ["c23-start", "c23-h01", "c23-h02", "c23-h03", "c23-h04", "c23-h05", "c23-h06", "c23-shinya-grant"],
    "Ambient": [{"CamAt": [6, 4]}],
    "Cast": {
@@ -38,6 +39,7 @@
   },
   "c23-gate": {
    "Map": "S_xuzhou_gate",
+   "Music": "emerald-peaks",
    "Nodes": ["c23-gate", "c23-g01", "c23-g02", "c23-g03", "c23-g04", "c23-g05", "c23-g06", "c23-g07", "c23-g08", "c23-g09"],
    "Ambient": [{"CamAt": [9, 6]}],
    "Cast": {
@@ -179,6 +181,7 @@
   "c23-tower": {
    "Map": "S_baimen",
    "Time": "dusk",
+   "Music": "suno-journey",
    "Nodes": ["c23-tower", "c23-t01", "c23-t02", "c23-t03", "c23-t04", "c23-t05", "c23-t06", "c23-t07", "c23-t08", "c23-t09"],
    "Ambient": [{"CamAt": [2.6, 0.6]}],
    "Cast": {
@@ -218,6 +221,7 @@
   },
   "c23-visit1": {
    "Map": "S_vil_peace",
+   "Music": "suno-story",
    "Grass": {"hue": -40, "sat": 0.85, "val": 0.95},
    "Nodes": ["c23-visit1", "c23-a01", "c23-a02", "c23-a03", "c23-a04", "c23-a05", "c23-a06", "c23-a07"],
    "Cast": {
@@ -248,6 +252,7 @@
   "c23-visit2": {
    "Map": "S_vil_peace",
    "Time": "dawn",
+   "Music": "suno-story",
    "Grass": {"sat": 0.04, "val": 1.8},
    "Snow": 1,
    "Nodes": ["c23-visit2", "c23-b01", "c23-b02", "c23-b03", "c23-b04", "c23-b05"],
@@ -283,6 +288,7 @@
   },
   "c23-alarm": {
    "Map": "S_xiaopei_office",
+   "Music": "mystical-china",
    "Nodes": ["c23-alarm", "c23-o01", "c23-o02", "c23-o03"],
    "Cast": {
     "유비": {"At": [2, 1], "Face": "SW"},

@@ -161,6 +161,9 @@ func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 			for _, line := range a.Lines {
 				if u := e.unit(line.Actor); line.Offstage || u != nil && u.HP > 0 {
 					speech = append(speech, line)
+					if u != nil {
+						e.said(u, line.Text, line.Listener)
+					}
 				}
 			}
 			if len(speech) > 0 {
@@ -552,6 +555,22 @@ func (e *Engine) standing(target string) *Unit {
 	return nil
 }
 
+// said tells OnLine of a line u says to listener.
+func (e *Engine) said(u *Unit, text, listener string) {
+	if e.OnLine == nil {
+		return
+	}
+	var heard []Unit
+	for _, id := range content.Listeners(listener) {
+		for _, l := range e.matching(id) {
+			if l.HP > 0 && l != u {
+				heard = append(heard, *l)
+			}
+		}
+	}
+	e.OnLine(*u, text, listener, heard)
+}
+
 // playCutscene applies a cutscene's end state and sends the replay what it came to, step by step.
 // Steps about units that are not on the field are left out; a group's moves are carried out together.
 func (e *Engine) playCutscene(groups [][]content.Step) {
@@ -606,6 +625,7 @@ func (e *Engine) playCutscene(groups [][]content.Step) {
 					steps = append(steps, CutStep{Kind: "face", Unit: u.ID, Facing: u.Facing})
 				case "say":
 					steps = append(steps, CutStep{Kind: "say", Unit: u.ID, Text: st.Text, Seconds: st.Seconds})
+					e.said(u, st.Text, st.Listener)
 				case "leave":
 					steps = append(steps, CutStep{Kind: "leave", Unit: u.ID, Path: e.leave(u)})
 				case "fall":

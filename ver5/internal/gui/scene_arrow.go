@@ -21,6 +21,8 @@ type sceneArrow struct {
 	loosed     bool
 	fire       bool    // a fire arrow: it flies burning and burns on where it comes down
 	down       float64 // seconds it has stood in the ground
+	by, at     string  // the archer, and the cast member it comes down on (Step.ArrowAt), if any
+	react      string  // that member's answer as it lands: block (sparks off the shield) or hit
 }
 
 const (
@@ -32,7 +34,7 @@ const (
 )
 
 // looseArrow queues the arrow of an archer playing anim: it leaves after the motion's first two frames, as in battle.
-func (g *Game) looseArrow(v *unitVis, anim string, tu, tv float64, fire bool) {
+func (g *Game) looseArrow(v *unitVis, anim string, tu, tv float64, st scenes.Step) {
 	ms := v.art.Animations[anim].MS
 	release := 0.0
 	for i := 0; i < len(ms) && i < 2; i++ {
@@ -41,7 +43,7 @@ func (g *Game) looseArrow(v *unitVis, anim string, tu, tv float64, fire bool) {
 	d := math.Hypot(tu-v.u, tv-v.v)
 	s := g.scene
 	s.arrows = append(s.arrows, &sceneArrow{fu: v.u, fv: v.v, fh: g.field.Lift(int(math.Round(v.u)), int(math.Round(v.v))) + v.top*.55, tu: tu, tv: tv,
-		delay: release, dur: math.Max(arrowMinFlight, d*arrowFlightCell), fire: fire})
+		delay: release, dur: math.Max(arrowMinFlight, d*arrowFlightCell), fire: st.FireArrow, by: st.Actor, at: st.ArrowAt, react: st.React})
 }
 
 func (g *Game) updateArrows(dt float64) {
@@ -55,6 +57,8 @@ func (g *Game) updateArrows(dt float64) {
 		}
 		if a.t < a.delay+a.dur {
 			kept = append(kept, a)
+		} else if a.at != "" {
+			g.arrowLands(a)
 		} else if len(s.stuck) < maxStuck {
 			s.stuck = append(s.stuck, stuckArrow{a})
 		}
@@ -65,6 +69,27 @@ func (g *Game) updateArrows(dt float64) {
 			a.down += dt
 		}
 	}
+}
+
+// arrowLands is an arrow coming down on a cast member (Step.ArrowAt): they take it on the shield, with the sparks of a
+// blocked blow, or are hit and reel. Someone already down, or gone, takes no notice.
+func (g *Game) arrowLands(a *sceneArrow) {
+	s := g.scene
+	at := s.actors[a.at]
+	if at == nil || at.gone || at.fallen() {
+		return
+	}
+	react, cue := "block", "block"
+	if a.react == "hit" {
+		react, cue = "hit", "hit"
+	}
+	if m := motion(at.art, react); m != "" && at.walk == nil && len(s.paths[a.at]) == 0 {
+		at.playQuick(m, 1)
+	}
+	at.flash = .2
+	at.shakeSign, at.shakeT, at.shakeAmp = 1, shakeTime, 1
+	g.spawn("block", s.actors[a.by], at, .5, spark)
+	g.sfxAtCell(cue, at.u, at.v)
 }
 
 // burnTime is how long a fire arrow burns where it came down: from half to all of arrowBurn, each its own.
@@ -135,7 +160,11 @@ func (g *Game) drawArrows(dst *ebiten.Image) {
 	flame := g.assets.Anims["flame_small"]
 	tongue := func(x, y, t, a float64) { // a small flame licking up from canvas point (x, y)
 		if len(flame.Frames) > 0 {
-			g.drawCanvasSprite(dst, flame.Frames[int(t*1000/float64(flame.MS))%len(flame.Frames)], x, y, a)
+			idx := int(t*1000/float64(flame.MS)) % len(flame.Frames)
+			if idx < 0 {
+				idx += len(flame.Frames)
+			}
+			g.drawCanvasSprite(dst, flame.Frames[idx], x, y, a)
 		}
 	}
 	for _, a := range g.scene.stuck {

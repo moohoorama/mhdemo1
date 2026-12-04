@@ -168,12 +168,21 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 			e, ok := points[chronicleKey(ways[i].Node, route)]
 			return ok && !e.Bad
 		}
-		for _, e := range points { // a recap: a later point on its lane, or anywhere after it off the forks
-			if j, ok := order[e.Node]; ok && j > i && !e.Bad && (route == "" || e.Route == "" || e.Route == route) {
-				return true
+		hasAfter := false
+		hasBefore := route == ""
+		for _, e := range points { // a recap: a later point on its lane (and an earlier one on the same fork lane)
+			j, ok := order[e.Node]
+			if !ok || e.Bad {
+				continue
+			}
+			if j > i && (route == "" || e.Route == "" || e.Route == route) {
+				hasAfter = true
+			}
+			if route != "" && e.Route == route && j < i && d.ForkAt(e.Node) == d.ForkAt(ways[i].Node) {
+				hasBefore = true
 			}
 		}
-		return false
+		return hasAfter && hasBefore
 	}
 	y := chronNodeD/2 + 8
 	var last []int    // the discs the next one is joined to: the one above, or the last of every lane of a fork
@@ -214,11 +223,39 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 			i = end
 			continue
 		}
+		sharedRow := map[string]int{}
+		nextShared := 0
+		for _, wp := range ways[i:end] {
+			shownBy, keptBy := 0, 0
+			for _, a := range f.Arms {
+				if a.Shows(wp) {
+					shownBy++
+					if keep(order[wp.Node], a.ID) {
+						keptBy++
+					}
+				}
+			}
+			if shownBy > 1 && keptBy > 0 {
+				sharedRow[wp.Node] = nextShared
+				nextShared++
+			}
+		}
 		top := y - chronRowH + chronSplitH
 		split := y - chronRowH + chronNodeD/2 + 34 // where the cord from the disc above splits
 		rows := 0
 		var lasts []int
 		stemLit := false
+		type armEntry struct {
+			arm       content.Arm
+			x         int
+			from      []image.Point
+			bend      image.Point
+			cond      string
+			first     int
+			firstRow  int
+		}
+		entries := make([]armEntry, len(f.Arms))
+		forkStart := len(v.nodes)
 		for k, a := range f.Arms { // every arm once the story has passed the fork, so the ways not taken show too
 			x := mid + int((float64(k)-float64(len(f.Arms)-1)/2)*chronLaneGap)
 			from := []image.Point{image.Pt(mid, split)}
@@ -230,11 +267,8 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 			if cond == "" {
 				cond = a.Name
 			}
+			entries[k] = armEntry{arm: a, x: x, from: from, bend: bend, cond: cond, first: -1}
 			if !slices.ContainsFunc(arms, func(b content.Arm) bool { return b.ID == a.ID }) {
-				end := image.Pt(x, top)
-				v.cords = append(v.cords, chronCord{append(from, bend, end), false})
-				v.labels = append(v.labels, chronLabel{cond, image.Pt(x, split+40), false})
-				v.stubs = append(v.stubs, end)
 				continue
 			}
 			prev := -1
@@ -243,12 +277,13 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 				if !a.Shows(wp) || !keep(order[wp.Node], a.ID) {
 					continue
 				}
+				if sr, ok := sharedRow[wp.Node]; ok && sr > row {
+					row = sr
+				}
 				n := add(wp, a.ID, a.Name, image.Pt(x, top+row*chronRowH))
 				if prev < 0 {
-					lit := v.nodes[n].reached()
-					stemLit = stemLit || lit
-					v.cords = append(v.cords, chronCord{append(from, bend, v.nodes[n].at), lit})
-					v.labels = append(v.labels, chronLabel{cond, image.Pt(x, split+40), v.armReached(a.ID, f, d)})
+					entries[k].first = n
+					entries[k].firstRow = row
 				} else {
 					v.join(prev, n, false)
 				}
@@ -259,6 +294,41 @@ func layoutChronicle(d *content.Data, points map[string]storage.ChronicleEntry, 
 			if prev >= 0 {
 				lasts = append(lasts, prev)
 			}
+		}
+		for _, ae := range entries {
+			if ae.first < 0 {
+				stub := image.Pt(ae.x, top)
+				v.cords = append(v.cords, chronCord{append(ae.from, ae.bend, stub), false})
+				v.labels = append(v.labels, chronLabel{ae.cond, image.Pt(ae.x, split+40), false})
+				v.stubs = append(v.stubs, stub)
+				continue
+			}
+			if ae.firstRow > 0 {
+				donor := -1
+				donorOrd := -1
+				firstOrd := order[v.nodes[ae.first].w.Node]
+				for ni := forkStart; ni < len(v.nodes); ni++ {
+					dn := v.nodes[ni]
+					if dn.route == ae.arm.ID || !dn.reached() {
+						continue
+					}
+					if ord := order[dn.w.Node]; ord < firstOrd && ord > donorOrd {
+						donor, donorOrd = ni, ord
+					}
+				}
+				if donor >= 0 {
+					stub := image.Pt(ae.x, top)
+					v.cords = append(v.cords, chronCord{append(ae.from, ae.bend, stub), false})
+					v.labels = append(v.labels, chronLabel{ae.cond, image.Pt(ae.x, split+40), false})
+					v.stubs = append(v.stubs, stub)
+					v.join(donor, ae.first, false)
+					continue
+				}
+			}
+			lit := v.nodes[ae.first].reached()
+			stemLit = stemLit || lit
+			v.cords = append(v.cords, chronCord{append(ae.from, ae.bend, v.nodes[ae.first].at), lit})
+			v.labels = append(v.labels, chronLabel{ae.cond, image.Pt(ae.x, split+40), v.armReached(ae.arm.ID, f, d)})
 		}
 		if len(last) > 1 {
 			for _, p := range last {

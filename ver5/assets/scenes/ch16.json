@@ -2,6 +2,7 @@
  "Scenes": {
   "c16-flood": {
    "Map": "S_xiapi_flood",
+   "Music": "emerald-peaks",
    "Nodes": ["c16-flood", "c16-f01", "c16-f02", "c16-f03", "c16-f04", "c16-f-gao", "c16-f05", "c16-f06", "c16-f07", "c16-f08"],
    "Ambient": [{"CamAt": [2, 1]}],
    "Cast": {
@@ -45,6 +46,7 @@
   },
   "c16-council": {
    "Map": "S_council",
+   "Music": "suno-story",
    "Nodes": ["c16-council", "c16-k01", "c16-k02", "c16-k03", "c16-k04", "c16-k05", "c16-k06", "c16-k07", "c16-k08", "c16-k09", "c16-k10", "c16-k11", "c16-k12", "c16-k13", "c16-k14", "c16-k15", "c16-k16", "c16-k17"],
    "Cast": {
     "조조": {"At": [1, 3], "Face": "SE", "Pose": "sit"},
@@ -99,6 +101,7 @@
   "c16-night": {
    "Map": "S_luzhi_camp",
    "Time": "night",
+   "Music": "suno-journey",
    "Nodes": ["c16-night", "c16-n01", "c16-n02", "c16-n03", "c16-n04"],
    "Cast": {
     "유비": {"At": [23, 9.25], "Face": "NW"},
@@ -242,6 +245,7 @@
   },
   "c16-inner": {
    "Map": "S_xiapi_inner",
+   "Music": "mountains-rivers",
    "Nodes": ["c16-inner", "c16-i01", "c16-i02", "c16-i03", "c16-i04", "c16-i05", "c16-i06", "c16-i07"],
    "Ambient": [{"CamAt": [8, 9]}],
    "Cast": {
@@ -302,6 +306,7 @@
   },
   "c16-summary": {
    "Map": "S_road",
+   "Music": "suno-journey",
    "Nodes": ["c16-summary", "c16-sum1", "c16-sum2", "c16-sum3", "c16-sum4", "c16-sum5", "c16-sum6", "c16-sum7"],
    "Cast": {
    },

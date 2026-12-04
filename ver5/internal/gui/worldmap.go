@@ -168,8 +168,8 @@ func (w *worldWalk) document() *content.MapDocument {
 	return d
 }
 
-// relief names the mountain or hill picture of cell (u, v), or "": stone and snow in the high north-west, green
-// mountains in the wet south, bare rock between; a mountain ringed by mountains may be a big one.
+// relief names the mountain or hill picture of cell (u, v), or "": stone and snow in the high north-west, rock
+// with grassy feet elsewhere; a mountain ringed by mountains may be a big one.
 func (w *worldWalk) relief(u, v int) string {
 	k := w.kind(u, v)
 	if k != 'M' && k != 'h' || w.place(u, v) != nil {
@@ -183,22 +183,18 @@ func (w *worldWalk) relief(u, v int) string {
 	for _, s := range [4][2]int{{-1, 0}, {0, -1}, {1, 0}, {0, 1}} {
 		ringed = ringed && w.kind(u+s[0], v+s[1]) == 'M'
 	}
-	switch {
-	case u+v < 40 && u < 30:
-		if ringed && h%3 == 0 {
-			return fmt.Sprintf("wm_peak_%d", h%2)
-		}
+	// the battle map's painted pieces (tools/mountains): 7 small and 9 big of each colouring
+	kind := "mtn"
+	if u+v < 40 && u < 30 {
+		kind = "mts"
 		if h%4 == 0 {
-			return fmt.Sprintf("wm_mtn_snow_%d", h%2)
+			kind = "mtw"
 		}
-		return fmt.Sprintf("wm_mtn_stone_%d", h%3)
-	case v > 58:
-		return fmt.Sprintf("wm_mtn_green_%d", h%3)
 	}
 	if ringed && h%3 == 0 {
-		return fmt.Sprintf("wm_mtn_big_%d", h%2)
+		return fmt.Sprintf("%s_b%d", kind, h%9)
 	}
-	return fmt.Sprintf("wm_mtn_rock_%d", h%3)
+	return fmt.Sprintf("%s_s%d", kind, h%7)
 }
 
 func (g *Game) updateWorld() error {

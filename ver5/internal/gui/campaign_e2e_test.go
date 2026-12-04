@@ -165,6 +165,40 @@ type campaignRun struct {
 	opened   map[string]bool
 	err      error
 	command  string
+	// the line on screen and, for each of its speakers standing off the screen, where (SRPG_E2E_VIEW=1)
+	viewLine string
+	viewOff  map[string]string
+	viewID   string
+}
+
+// watchView logs, as each line leaves the screen, its speakers who stood on the stage but off the screen while it
+// showed, the camera at rest on its shot.
+func (r *campaignRun) watchView() {
+	g := r.g
+	key, speakers := g.shownSpeakers()
+	if key != r.viewLine {
+		for who, where := range r.viewOff {
+			r.t.Logf("VIEW %s %s %s off screen (%s)", r.viewID, r.viewLine, who, where)
+		}
+		r.viewLine, r.viewOff, r.viewID = key, map[string]string{}, ""
+		if g.scene != nil {
+			r.viewID = g.scene.def.ID
+		}
+	}
+	if key == "" {
+		return
+	}
+	x, y := g.camX, g.camY
+	if g.explore == nil || g.explore.talk == nil {
+		x, y = g.sceneCamTarget()
+	}
+	for _, who := range speakers {
+		if where := g.offScreenFrom(who, x, y); where != "" {
+			r.viewOff[who] = where
+		} else {
+			delete(r.viewOff, who)
+		}
+	}
 }
 
 func (r *campaignRun) Layout(w, h int) (int, int) { return r.g.Layout(w, h) }
@@ -202,6 +236,12 @@ func (r *campaignRun) Update() error {
 		return ebiten.Termination
 	}
 	r.frame++
+	if r.viewOff != nil || os.Getenv("SRPG_E2E_VIEW") == "1" {
+		if r.viewOff == nil {
+			r.viewOff = map[string]string{}
+		}
+		r.watchView()
+	}
 	o := g.S.View()
 	if o.Phase == "complete" {
 		return ebiten.Termination

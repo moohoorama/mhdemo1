@@ -9,48 +9,56 @@
    "ID": "c24-s01",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "신야의 황숙께 아룁니다. 형주목 유 공께서 조인을 물리친 일을 치하하시어 양양에서 연회를 여십니다. 황숙께서 와 주시기를 청하십니다."
   },
   {
    "ID": "c24-s02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "messenger",
    "Text": "형님께서 이리 마음 써 주시니 감사하오. 곧 가서 뵙겠소."
   },
   {
    "ID": "c24-s03",
    "Kind": "say",
    "Speaker": "yiji",
+   "Listener": "liubei",
    "Text": "주공, 양양에는 채 장군과 괴 공도 있습니다. 말씀을 가려 하십시오."
   },
   {
    "ID": "c24-s04",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "성 안의 일은 저희가 맡겠습니다. 다녀오십시오, 주공."
   },
   {
    "ID": "c24-s05",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 제가 보필해 드리겠습니다."
   },
   {
    "ID": "c24-s06",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "저도 같이 가유!"
   },
   {
    "ID": "c24-s07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu·zhangfei",
    "Text": "아닐세. 그러다 괜히 유표 형님께서 경계하실까 두렵네. 자룡 한 사람이면 족하네. 자룡, 같이 가겠는가?"
   },
   {
    "ID": "c24-s08",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei",
    "Text": "명을 받습니다."
   },
   {
@@ -67,78 +75,91 @@
    "ID": "c24-y01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "한실은 기울고 간신이 천명을 훔쳐, 주상께서 거처를 잃고 떠도시오."
   },
   {
    "ID": "c24-y02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "이 비는 덕과 힘을 헤아리지 못하고 천하에 대의를 펴려 하였으나, 지혜가 얕아 넘어지고 쓰러지기를 거듭하다 오늘에 이르렀소."
   },
   {
    "ID": "c24-y03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "허나 뜻만은 아직 꺾이지 않았으니, 선생께 계책을 묻고자 하오."
   },
   {
    "ID": "c24-y04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "동탁 이래 천하는 여러 갈래로 찢겨, 땅을 차지한 자를 헤아릴 수 없습니다."
   },
   {
    "ID": "c24-y05",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "그중 조조는 원소에 비해 이름도 군사도 적었으나 끝내 원소를 꺾었으니, 이는 하늘의 뜻이 아니라 사람의 계책입니다."
   },
   {
    "ID": "c24-y06",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "이제 조조는 천자를 끼고 백만을 거느리니 맞설 수 없고, 손권은 강동을 3대째 다스리니 원군으로 삼을 수는 있어도 도모할 수는 없습니다."
   },
   {
    "ID": "c24-y07",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "그러니 길은 형주와 익주에 있습니다. 형주는 한수와 면수로 북을 막고, 동으로 오와 잇닿고 서로 파촉과 통하니 힘을 쓸 땅입니다."
   },
   {
    "ID": "c24-y08",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "익주는 비옥한 들이 천 리이니 고조께서 제업을 이루신 땅입니다. 그런데 두 곳 모두 주인이 이를 지키지 못하니, 장군을 기다리는 땅이라 하겠습니다."
   },
   {
    "ID": "c24-y09",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "장군께서 선비들을 거두어 형주와 익주를 아우르고, 그 험준함으로 지키며 손권과 우호를 맺으십시오."
   },
   {
    "ID": "c24-y10",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "천하에 변고가 생기면 상장 하나가 형주의 군사로 완과 낙양을 향하고, 장군께서 몸소 익주의 무리로 진천에 나서신다면, 뜻을 이루실 것입니다."
   },
   {
    "ID": "c24-y11",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "형주와 익주는 모두 종친의 땅이고, 그 주인들은 내게 아무 죄도 없소. 지금 나와 물과 불처럼 맞서는 자는 조조요."
   },
   {
    "ID": "c24-y12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "조조가 급하면 나는 너그럽고, 조조가 포악하면 나는 어질고, 조조가 속이면 나는 진실해야 하오."
   },
   {
    "ID": "c24-y13",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "늘 조조와 반대로 해야 일이 이루어질 터인데, 작은 이익을 좇아 천하에 신의를 잃는다면 내가 조조와 무엇이 다르겠소?"
   },
   {
@@ -159,54 +180,63 @@
    "ID": "c24-n01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "형주는 지금 두 무리로 갈라져 다투고, 익주의 유장은 어리석고 약하여 그 부를 쓸 줄 모릅니다."
   },
   {
    "ID": "c24-n02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "이 틈을 노려 꾀를 쓰신다면 어렵지 않습니다."
   },
   {
    "ID": "c24-n03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "……정녕 그 길밖에 없겠소?"
   },
   {
    "ID": "c24-n04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "장군께서는 조조와 반대로 하겠다 하셨으나, 조조는 힘이 있기에 급할 수도 포악할 수도 있는 것이고,"
   },
   {
    "ID": "c24-n05",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "장군께서는 힘이 없기에 너그러울 수밖에 없으신 것입니다. 너그러움도 힘이 있어야 베풀 수 있습니다."
   },
   {
    "ID": "c24-n06",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "서주를 구하려 하셨으나 많은 이가 목숨을 잃었고, 조조의 구호탄랑지계에 걸려 여포에게 서주를 빼앗기셨습니다."
   },
   {
    "ID": "c24-n07",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "뜻이 있어도 힘이 없어 아무것도 하지 못한다면, 그 뜻이 무슨 소용이겠습니까."
   },
   {
    "ID": "c24-n08",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "거슬러 취하더라도 순리로 지키면 됩니다. 힘을 먼저 갖추신 뒤에 뜻을 도모하십시오."
   },
   {
    "ID": "c24-n09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "……알겠소."
   },
   {
@@ -221,42 +251,49 @@
    "ID": "c24-v01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "장군께서 그리 말씀하시니, 길은 둘입니다."
   },
   {
    "ID": "c24-v02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "하나는 빠른 길입니다. 형주는 지금 두 무리로 갈라져 다투고, 익주의 유장은 어리석고 약하니,"
   },
   {
    "ID": "c24-v03",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "이 틈을 노려 꾀를 쓰시면 어렵지 않게 얻으실 것입니다."
   },
   {
    "ID": "c24-v04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "또 하나는 느린 길입니다. 인의와 신의를 지키시어, 장군의 뜻이 잇속에 흔들리지 않음을 보이십시오."
   },
   {
    "ID": "c24-v05",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "장군을 잃은 서주가 어찌 되었는지, 조조가 사람을 어찌 다루는지 천하가 보았으니, 때가 오면 형주와 익주가 스스로 장군을 찾을 것입니다."
   },
   {
    "ID": "c24-v06",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "다만 더디고 험한 길입니다. 장군의 믿음을 저버리고 비수를 겨누는 이도 있을 것입니다."
   },
   {
    "ID": "c24-v07",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "그래도 장군께서 먼저 저버리지 않으셨다면, 천하의 명분은 장군께 있을 것입니다."
   },
   {
@@ -272,6 +309,7 @@
    "ID": "c24-fast",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "……힘이 없어 지키지 못한 이들을 다시는 보고 싶지 않소. 빠른 길로 가겠소."
   },
   {
@@ -286,6 +324,7 @@
    "ID": "c24-slow",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "방금 신의를 말한 입으로 어찌 빠른 길을 고르겠소. 느린 길로 가겠소."
   },
   {
@@ -315,174 +354,203 @@
    "ID": "c24-e01",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "all",
    "Text": "급보요! 하후돈이 우금·이전과 함께 박망 쪽으로 내려오고 있습니다! 엄청난 대군입니다!"
   },
   {
    "ID": "c24-e02",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "all",
    "Text": "우리 군사에 비할 바가 아닙니다. 들판에서 맞설 수는 없으니, 신야 성문을 닫고 농성하는 수밖에 없습니다."
   },
   {
    "ID": "c24-e03",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "all",
    "Text": "성벽이 높지는 않으나 군사들이 지키면 며칠은 버틸 수 있습니다. 허나 원군이 없으면 오래 가지 못합니다."
   },
   {
    "ID": "c24-e04",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "양양의 유 공께 원군을 청해야 하지 않겠습니까. 제가 다녀오겠습니다."
   },
   {
    "ID": "c24-e05",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "sunqian",
    "Text": "양양이 움직일지는 장담할 수 없습니다. 채씨 쪽에서 막을 수도 있습니다."
   },
   {
    "ID": "c24-e06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "sunqian",
    "Text": "군량은 어찌 되오? 성을 닫으면 먹을 것이 가장 걱정이오."
   },
   {
    "ID": "c24-e07",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "성 안에 쌓아 둔 곡식으로는 오래 버티기 어렵습니다. 양양에서 얻어 와야 하는데, 이 또한 저쪽 뜻에 달려 있습니다."
   },
   {
    "ID": "c24-e08",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "주공, 저에게 계책이 있습니다. 저에게 맡겨 주시면 지금의 군사만으로도 단숨에 하후돈을 물리칠 수 있습니다."
   },
   {
    "ID": "c24-e09",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "뭐여? 그 대군을 우리 군사만으로 막는다고? 서생이 책에서 읽은 대로 될 일이 아니유."
   },
   {
    "ID": "c24-e10",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "익덕의 말이 거칠기는 하나 틀리지는 않소. 군사, 적은 우리보다 훨씬 많소. 말만 듣고 맡기기에는 일이 너무 크지 않소?"
   },
   {
    "ID": "c24-e11",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "zhangfei",
    "Text": "아닙니다, 장 장군. 공명은 그럴 수 있는 사람입니다."
   },
   {
    "ID": "c24-e12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "여기 나의 인수와 검일세. 이제 그대의 말은 나의 말과 같네."
   },
   {
    "ID": "c24-e13",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "주공의 믿음에 감사드립니다. 몸을 다해 갚겠습니다."
   },
   {
    "ID": "c24-e14",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "self",
    "Text": "쳇... 별 수 없군."
   },
   {
    "ID": "c24-e15",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕, 일단 솜씨를 보자. 일이 틀어지면 우리가 수습하면 되는 거 아니겠느냐?"
   },
   {
    "ID": "c24-e16",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "이제 요격에 대해 말씀드리겠습니다. 적의 대장은 하후돈, 부장은 우금과 이전입니다. 편제로 추측건대 약 십만의 대군입니다."
   },
   {
    "ID": "c24-e17",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "저들은 신야는 물론 번성까지 손에 넣고 한수의 물길을 장악하려 합니다. 다만 군량은 생각만큼 넉넉하지 않습니다."
   },
   {
    "ID": "c24-e18",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "조조도 이번 출병이 달갑지는 않았을 것입니다. 아끼는 하후돈이 청하자, 준비가 부족한 줄 알면서도 군사를 내어 준 것입니다."
   },
   {
    "ID": "c24-e19",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "그러니 성을 닫고 버텨도 적은 오래지 않아 물러갈 것입니다. 허나 그 사이 요충지를 잃게 되고, 훗날 조조의 본군이 남하할 때 우리가 위태로워집니다."
   },
   {
    "ID": "c24-e20",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
    "Text": "그렇지. 원양 원양 하면서 껌뻑 죽는 게 조조 그놈이니 그럴 수 있지. 그런데 그건 어떻게 알았슈?"
   },
   {
    "ID": "c24-e21",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "zhangfei",
    "Text": "적을 알고 나를 알아야 백번 싸워도 위태롭지 않습니다. 이것이 병법의 기본입니다."
   },
   {
    "ID": "c24-e22",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "이에 우리는 박망파에서 저들을 요격합니다. 하후돈과 안면이 있는 관 장군과 장 장군 대신 조 장군이 맞서 주십시오."
   },
   {
    "ID": "c24-e23",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
    "Text": "분부대로 하겠습니다."
   },
   {
    "ID": "c24-e24",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu·zhangfei",
    "Text": "그동안 관 장군은 산에서 조용히 불 놓을 채비를 해 주십시오. 장 장군도 숲에서 같은 채비를 하고, 군 하나로는 적의 군량이 어디 있는지 지켜봐 주십시오."
   },
   {
    "ID": "c24-e25",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "조 장군이 적당히 싸우다 도망치는 모습을 보이면, 하후돈은 교만한 데다 급한 처지라 주변을 둘러보지 않고 쫓아올 것입니다."
   },
   {
    "ID": "c24-e26",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "all",
    "Text": "그때 불을 놓으십시오. 관 장군은 적의 허리를 끊고, 장 장군은 군량과 후미를 치십시오. 머리와 꼬리가 모두 묶인 적은 손쓸 수 없이 무너질 것입니다."
   },
   {
    "ID": "c24-e27",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "self",
    "Text": "호……."
   },
   {
    "ID": "c24-e28",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "군사의 말을 들었으니, 모두 준비하라."
   },
   {
    "ID": "c24-e29",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "신난다! 형, 먼저 나가 있겄슈!"
   },
   {
@@ -505,54 +573,63 @@
    "ID": "c24-g01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "……둘째 형, 저 사람 진짜배기유."
   },
   {
    "ID": "c24-g02",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhugeliang",
    "Text": "군사, 운장이 사람을 잘못 보았소."
   },
   {
    "ID": "c24-g03",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
    "Text": "나도유. 불 싸지른다는 말은 잊어 주슈."
   },
   {
    "ID": "c24-g04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu·zhangfei",
    "Text": "두 장군께서 불이 오를 때까지 참아 주셨기에 이긴 싸움입니다."
   },
   {
    "ID": "c24-g05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "자, 군사가 차린 상이네. 다들 들게."
   },
   {
    "ID": "c24-h01",
    "Kind": "say",
    "Speaker": "servant",
+   "Listener": "zhugeliang",
    "Text": "제갈 군사께 아룁니다. 유기 공자께서 군사를 와 달라고 하셨습니다."
   },
   {
    "ID": "c24-h02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "servant",
    "Text": "군사만 청하셨소? 나는 부르지 않으시고? ……무슨 일인지 모르겠구려."
   },
   {
    "ID": "c24-h03",
    "Kind": "say",
    "Speaker": "servant",
+   "Listener": "liubei",
    "Text": "군사께서만 와 주십사 하셨습니다."
   },
   {
    "ID": "c24-h04",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "무슨 일인지 알겠습니다. 주공, 다녀오겠습니다."
   },
   {
@@ -573,90 +650,105 @@
    "ID": "c24-q01",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "어서 오게, 현덕 아우. 조인의 대군을 물리쳤다는 소식을 들었네. 형주가 발 뻗고 잘 수 있게 된 것이 다 아우 덕일세."
   },
   {
    "ID": "c24-q02",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "오늘은 그 일을 치하하려고 자리를 마련했네. 마음껏 들게."
   },
   {
    "ID": "c24-q03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "형님, 과찬이십니다. 신야의 군민이 힘을 모았고, 형주의 위세가 뒤에 있었기에 버틴 것입니다. 제가 한 일은 많지 않습니다."
   },
   {
    "ID": "c24-q04",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "허허, 그리 말하니 더 고맙네. 마침 보여 주고 싶은 아이가 있네. 내 아들 기일세. 조조와 싸우는 사람을 한번 만나게 해 주고 싶었네."
   },
   {
    "ID": "c24-q05",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "all",
    "Text": "여봐라, 기를 불러라."
   },
   {
    "ID": "c24-q06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "제가 어찌 공자께 보일 만한 사람이겠습니까. 부끄럽습니다."
   },
   {
    "ID": "c24-q07",
    "Kind": "say",
    "Speaker": "liuqi",
+   "Listener": "liubei",
    "Text": "유기가 황숙을 뵙습니다. 황숙의 이야기를 많이 들었습니다. 이렇게 뵙게 되어 영광입니다."
   },
   {
    "ID": "c24-q08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liuqi",
    "Text": "영광이라니 당치 않소, 공자. 나야말로 형님 곁에 몸을 의탁한 처지요."
   },
   {
    "ID": "c24-q09",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liuqi",
    "Text": "되었다. 기야, 이제 들어가 쉬어라."
   },
   {
    "ID": "c24-q10",
    "Kind": "say",
    "Speaker": "liuqi",
+   "Listener": "liubiao",
    "Text": "예. 물러가겠습니다."
   },
   {
    "ID": "c24-q11",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "이미 자네도 알겠지만, 형주 사정이 복잡하네."
   },
   {
    "ID": "c24-q12",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "……다 내 잘못일세. 이러면 안 된다는 것은 알고 있는데, 나는 아무것도 하고 있지 못하네."
   },
   {
    "ID": "c24-q13",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "내가 형주목이 되었을 때부터 함께한 양양 사람들은 걱정하지 않네. 허나 강릉과 장사 쪽 사람들은 아직 물이 잘 맞지 않는 듯하니, 아우가 그쪽을 좀 부탁하네."
   },
   {
    "ID": "c24-q14",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "제가 어찌 그 일을 하겠습니까. 저는 그럴 자격이 없습니다."
   },
   {
    "ID": "c24-q15",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "아닐세, 현덕. 자네도 차차 알게 될 걸세."
   },
   {
@@ -685,24 +777,28 @@
    "ID": "c24-r01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형! 다녀오셨슈? 그, 제... 제 뭐시기... 제갈 뭐라는 서생 말이유."
   },
   {
    "ID": "c24-r02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "공명 말인가."
   },
   {
    "ID": "c24-r03",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "그거유, 그거. 서서가 그 선생이 융중에 돌아왔다고 하는디, 그 이름이 하도 오르내려서 이제는 얼굴이라도 한번 보고 싶구먼유."
   },
   {
    "ID": "c24-r04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "나도 같은 생각이네. 가세."
   },
   {
@@ -731,42 +827,49 @@
    "ID": "c24-c01",
    "Kind": "say",
    "Speaker": "page_boy",
+   "Listener": "liubei",
    "Text": "선생님은 계십니다. 다만 지금 낮잠을 주무십니다."
   },
   {
    "ID": "c24-c02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "page_boy",
    "Text": "깨우지 마라. 기다리겠다."
   },
   {
    "ID": "c24-c03",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 두 번이면 예는 다했습니다. 이름만 높고 속은 빈 사람일지도 모릅니다."
   },
   {
    "ID": "c24-c04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu·zhangfei",
    "Text": "운장, 익덕. 밖에서 기다리게. 깨우지 말고."
   },
   {
    "ID": "c24-c05",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "self",
    "Text": "큰 꿈을 누가 먼저 깨는가. 평생 일은 내가 스스로 아노라."
   },
   {
    "ID": "c24-c06",
    "Kind": "say",
    "Speaker": "page_boy",
+   "Listener": "zhugeliang",
    "Text": "선생님, 신야의 유 황숙께서 섬돌 아래에서 오래 기다리셨습니다."
   },
   {
    "ID": "c24-c07",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "page_boy·liubei",
    "Text": "……어찌 일찍 깨우지 않았느냐. 장군, 먼 길에 오래 세워 두었습니다. 안으로 드시지요."
   },
   {

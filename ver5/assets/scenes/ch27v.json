@@ -2,6 +2,7 @@
  "Scenes": {
   "c27v-start": {
    "Map": "S_council",
+   "Music": "mystical-china",
    "Nodes": ["c27v-start", "c27v-a01", "c27v-a02", "c27v-a03", "c27v-a04", "c27v-a05", "c27v-a06", "c27v-a07", "c27v-a08", "c27v-a09"],
    "Cast": {
     "주유": {"At": [3, 1], "Face": "SW"},
@@ -40,24 +41,21 @@
   },
   "c27v-hall": {
    "Map": "S_xuzhou_hall",
-   "Nodes": ["c27v-hall", "c27v-b01", "c27v-b02", "c27v-b03", "c27v-b04", "c27v-b05", "c27v-b06", "c27v-b07"],
+   "Music": "suno-story",
+   "Nodes": ["c27v-hall", "c27v-b01", "c27v-b02", "c27v-b03", "c27v-b04", "c27v-b05", "c27v-b06", "c27v-b07", "c27v-b08", "c27v-b09", "c27v-b10", "c27v-b11", "c27v-b12", "c27v-b13", "c27v-b14", "c27v-b15", "c27v-b16", "c27v-b17", "c27v-b18", "c27v-b19", "c27v-b20", "c27v-b21", "c27v-b22", "c27v-b23"],
    "Cast": {
-    "유기": {"At": [4, 3], "Face": "NE"},
+    "유기": {"At": [4, 3], "Face": "NW"},
     "유비": {"At": [2, 3], "Face": "SE"},
-    "제갈량": {"At": [2, 2], "Face": "SE"},
-    "관우": {"At": [2, 4], "Face": "SE"},
-    "장비": {"At": [3, 5], "Face": "NE"},
+    "관우": {"At": [2, 2], "Face": "SE"},
+    "장비": {"At": [2, 4], "Face": "SE"},
+    "제갈량": {"At": [2, 5], "Face": "SE"},
+    "서서": {"At": [1, 5], "Face": "SE"},
     "주유": {"At": [6, 3], "Face": "NW"},
     "노숙": {"At": [6, 4], "Face": "NW"},
     "형주병#1": {"At": [1, 6], "Face": "NE", "Faction": "jing", "Sprite": "light_infantry"},
     "형주병#2": {"At": [7, 6], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"}
    },
    "Beats": {
-    "c27v-b01": [
-     [
-      [{"Actor": "유기", "Face": "SW"}]
-     ]
-    ],
     "c27v-b02": [
      [
       [{"Actor": "유비", "Play": "action"}]
@@ -65,28 +63,63 @@
     ],
     "c27v-b03": [
      [
-      [{"Actor": "유기", "Face": "SE"}]
+      [{"Actor": "유기", "Move": [4, 4], "Face": "SW"}]
      ]
     ],
     "c27v-b04": [
      [
-      [{"Actor": "주유", "Face": "NW"}]
+      [{"Actor": "형주병#1", "Say": "네!"}, {"Actor": "형주병#2", "Say": "명심하겠습니다!"}],
+      [{"Actor": "장비", "Face": "NE"}]
+     ]
+    ],
+    "c27v-b05": [
+     [
+      [{"Actor": "관우", "Face": "SW"}]
      ]
     ],
     "c27v-b06": [
      [
-      [{"Actor": "장비", "Face": "NE"}]
+      [{"Actor": "주유", "Move": [5, 3], "Face": "NW"}, {"Actor": "유기", "Face": "SE"}, {"Actor": "관우", "Face": "SE"}, {"Actor": "장비", "Face": "SE"}]
      ]
     ],
-    "c27v-b07": [
+    "c27v-b09": [
      [
-      [{"Actor": "유비", "Face": "SW"}]
+      [{"Actor": "주유", "Move": [4, 10], "Exit": true}, {"Actor": "노숙", "Move": [4, 10], "Exit": true, "After": 0.35}],
+      [{"Actor": "유기", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}]
+     ]
+    ],
+    "c27v-b13": [
+     [
+      [{"Actor": "유기", "Emote": "…"}]
+     ]
+    ],
+    "c27v-b14": [
+     [
+      [{"Actor": "유기", "Move": [4, 10], "Exit": true}],
+      [{"Actor": "유비", "Face": "SW"}, {"Actor": "제갈량", "Face": "NE"}]
+     ]
+    ],
+    "c27v-b20": [
+     [
+      [{"Actor": "장비", "Face": "SW"}, {"Actor": "제갈량", "Face": "NW"}]
+     ]
+    ],
+    "c27v-b22": [
+     [
+      [{"Actor": "장비", "Emote": "…"}]
+     ]
+    ],
+    "c27v-b23": [
+     [
+      [{"Actor": "제갈량", "Move": [4, 10], "Exit": true}],
+      [{"Actor": "유비", "Face": "SE"}]
      ]
     ]
    }
   },
   "c27v-summary": {
    "Map": "S_road",
+   "Music": "suno-journey",
    "Nodes": ["c27v-summary", "c27v-sum1", "c27v-sum2", "c27v-sum3", "c27v-sum4", "c27v-sum5"],
    "Cast": {
    },

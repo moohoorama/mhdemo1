@@ -12,6 +12,7 @@
   "harbor": {
    "Map": "S_jiangxia_harbor",
    "Name": "강하 · 나루",
+   "Music": "mountains-rivers",
    "At": [
     12,
     17
@@ -207,6 +208,7 @@
   "office": {
    "Map": "S_xiaopei_office",
    "Name": "강하 · 관청",
+   "Music": "empty-mountain",
    "At": [
     9,
     10
@@ -237,6 +239,7 @@
   "supply": {
    "Map": "S_tool_shop",
    "Name": "강하 · 보급소",
+   "Music": "painted-pavilion",
    "At": [
     8,
     8

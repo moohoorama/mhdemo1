@@ -1,6 +1,6 @@
 // _script serves a chapter's script (plan/script/chNN.json: lines, directions in prose, explore talk) in the browser
 // for a person to edit. Edits are written to plan/script/chNN.edited.json next to the original; an agent reads the
-// two and carries the changes into the story files and docs/fullstory.md.
+// two and carries the changes into the story files and docs/story/fullstory.md.
 // Run from ver5: go run ./cmd/_script -ch 10
 package main
 

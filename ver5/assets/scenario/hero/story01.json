@@ -55,18 +55,21 @@
    "ID": "c01-s2",
    "Kind": "say",
    "Speaker": "scout",
+   "Listener": "liubei",
    "Text": "황건 무리가 대흥산 쪽에서 내려옵니다! 탁현으로 피난 오던 상인들이 쫓기고 있습니다!"
   },
   {
    "ID": "c01-s3",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "all",
    "Text": "고기 먹은 값 할 때가 왔구먼!"
   },
   {
    "ID": "c01-s5",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "가세! 상인들부터 구하세."
   },
   {
@@ -90,48 +93,56 @@
    "ID": "c01-n2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "(혼잣말) 오백이면 성문 하나는 지키겠지. 그 오백을 무엇으로 먹이나……."
   },
   {
    "ID": "c01-n3",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형! 방문 앞에서 셈하는 얼굴 하지 마셔유. 그 얼굴 보면 짚신값도 깎아 주고 싶어진다니께."
   },
   {
    "ID": "c01-n4",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "익덕이로군. 고기 썰다 왔는가."
   },
   {
    "ID": "c01-n5",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "오늘 저녁 안주유. 형도 오셔유."
   },
   {
    "ID": "c01-n6",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "근디 운장 형이 오늘 술을 무섭게 마셔유. 안 그래도 얼굴이 무섭게 생긴 양반이 잔 내려놓을 때마다 상이 쿵쿵!"
   },
   {
    "ID": "c01-n7",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "손님들이 아예 그 근처엔 안 앉아유. 장사 망하겄슈."
   },
   {
    "ID": "c01-n8",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "운장이 그렇게 마신다니, 무슨 일이 있긴 있는 모양이군."
   },
   {
    "ID": "c01-n9",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "그러니께 형이 가서 좀 물어보셔유. 지는 고기부터 올려놓고!"
   },
   {
@@ -169,18 +180,21 @@
    "ID": "c01-t3",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "운장, 상 부서지겠네. 익덕이 장사 망한다고 울상이던데, 무슨 일인가?"
   },
   {
    "ID": "c01-t4",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "내일 의병에 이름 올리러 갑니다. 들어가면 언제 다시 마실지 모르니, 오늘 실컷 마셔 두는 거지요."
   },
   {
    "ID": "c01-t5",
    "Kind": "say",
    "Speaker": "drunkard",
+   "Listener": "guanyu",
    "Text": "(비틀거리며) 의병? 흐흐, 주정뱅이가 의병 해 봤자 배만 곯지. 차라리 황건에 붙어. 거긴 쌀이라도 준다더라!"
   },
   {
@@ -192,6 +206,7 @@
    "ID": "c01-t7",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "drunkard",
    "Text": "뭐라 그랬슈? 도적놈 편을 들어? 이놈이 지 가게에서!"
   },
   {
@@ -203,24 +218,28 @@
    "ID": "c01-t9",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "익덕, 놓게."
   },
   {
    "ID": "c01-t10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "drunkard",
    "Text": "(술꾼에게) 쌀을 준다니 솔깃하오? 황건이 그 쌀을 어디서 가져왔는지 아시오. 옆 고을 창고에서, 이웃의 부엌에서요."
   },
   {
    "ID": "c01-t11",
    "Kind": "say",
    "Speaker": "drunkard",
+   "Listener": "liubei",
    "Text": "……그, 그래도 굶는 것보단……."
   },
   {
    "ID": "c01-t12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "drunkard",
    "Text": "굶지 않게 하겠소. 의병에 드는 사람은 누구도 굶기지 않겠소. 내 가산을 다 털어서라도, 고을을 지키러 나선 사람들을 돕겠소."
   },
   {
@@ -232,6 +251,7 @@
    "ID": "c01-t14",
    "Kind": "say",
    "Speaker": "drunkard",
+   "Listener": "liubei",
    "Text": "저 돗자리 장수 물건은 십 년을 깔아도 안 해지더니……. 좋소, 그 말도 믿어 보리다. 나부터 이름 올리리다."
   },
   {
@@ -243,66 +263,77 @@
    "ID": "c01-t16",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "(입을 벌리고) 형 말 한마디에 이게 다 뭐래유……."
   },
   {
    "ID": "c01-t17",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "(다시 앉으며) 나는 병졸로라도 의병에 가려 했습니다. 오늘 보니 병졸로 갈 곳은 정해졌군요."
   },
   {
    "ID": "c01-t18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "운장, 자네는 병졸로 갈 사람이 아니네. 저 사람들을 줄 세울 사람이 필요하네."
   },
   {
    "ID": "c01-t19",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "……좋습니다. 현덕 아래라면."
   },
   {
    "ID": "c01-t20",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei·guanyu",
    "Text": "그럼 형이 대장, 운장 형이 부대장, 지는…… 술 담당!"
   },
   {
    "ID": "c01-t21",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕은 선봉이다."
   },
   {
    "ID": "c01-t22",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "선봉! 그거 좋네유. 맨 앞에서 술 마시는 거쥬?"
   },
   {
    "ID": "c01-t23",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "근디 형, 몰랐는디 모아 둔 재산이 꽤 되나 봐유?"
   },
   {
    "ID": "c01-t24",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "음……. 돗자리 판 돈을 다 털면, 백 명쯤은 어떻게 먹일 수 있을 것 같네."
   },
   {
    "ID": "c01-t25",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "백 명유? 아까 손 든 사람만 해도 그보다 많겄슈. 그걸로 되겄슈?"
   },
   {
    "ID": "c01-t26",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "지 집 뒤 복숭아 숲을 팔면 꽤 될 거유. 팔기 전에 꽃이 한창이니께 거기서 한번 마셔유. 고기는 지가 다 굽겄슈!"
   },
   {
@@ -319,18 +350,21 @@
    "ID": "c01-t29",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "저 친구, 제 고향을 판다는 말을 술상 차린다는 말처럼 하는구먼."
   },
   {
    "ID": "c01-t30",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "술상 차리는 말을 할 때가 익덕이 제일 진지할 때지요."
   },
   {
    "ID": "c01-t31",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "하하, 그렇군. 가세, 운장. 고기 식겠네."
   },
   {
@@ -358,18 +392,21 @@
    "ID": "c01-o1",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "셋이 먹을 양이 아니로군."
   },
   {
    "ID": "c01-o2",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "의병 오백이 먹을 양이유. 연습이쥬, 연습."
   },
   {
    "ID": "c01-o3",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "그럼 오백 명 몫은 익덕이 먹겠군."
   },
   {
@@ -381,42 +418,49 @@
    "ID": "c01-o5",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "근디 형, 그 술꾼 말이유. 벌써 장정을 열이나 데려왔대유."
   },
   {
    "ID": "c01-o6",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "칼로 사람을 겁줄 수는 있어도, 따라오게 하지는 못하지요. 오늘 그걸 보았습니다."
   },
   {
    "ID": "c01-o7",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "(잔을 내려놓으며) 내일부터는 현덕을 주공이라 부르겠습니다. 황실 종친이시고, 우리 셋 중 사람을 가장 잘 이끌 분이시니까요."
   },
   {
    "ID": "c01-o8",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "그럼 지도 주공이라 불러야 돼유? 아이고, 입에 안 붙는디."
   },
   {
    "ID": "c01-o9",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu·zhangfei",
    "Text": "운장, 익덕. 나는 자네 둘을 가족으로 생각했네. 주공과 부하로 생각한 적은 없어."
   },
   {
    "ID": "c01-o10",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "지도 그래유! 성만 다르지, 가족이라고 생각했슈."
   },
   {
    "ID": "c01-o11",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei·guanyu",
    "Text": "이럴 바엔 차라리 진짜 형제가 되는 거 어때유?"
   },
   {
@@ -428,6 +472,7 @@
    "ID": "c01-o13",
    "Kind": "say",
    "Speaker": "liubei·guanyu·zhangfei",
+   "Listener": "self",
    "Text": "같은 날 태어나지 못했으나, 같은 날 죽기를 바라나이다!"
   },
   {
@@ -439,24 +484,28 @@
    "ID": "c01-o18",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei·guanyu",
    "Text": "잠깐, 그럼 지가 막내유? 술은 지가 제일 잘 마시는디."
   },
   {
    "ID": "c01-o19",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕아. 술로 형 아우를 가리는 법이 어디 있느냐."
   },
   {
    "ID": "c01-o20",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "……알겄슈, 둘째 형님."
   },
   {
    "ID": "c01-o21",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "(유비에게 잔을 내밀며) 형님, 한 잔 받으십시오."
   },
   {

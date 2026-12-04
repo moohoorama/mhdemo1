@@ -9,30 +9,35 @@
    "ID": "c09-02",
    "Kind": "say",
    "Speaker": "fangong",
+   "Listener": "liubei",
    "Text": "평원 현령께서 오지 않으셨다면 신도는 함락되었을 것이오."
   },
   {
    "ID": "c09-03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "fangong",
    "Text": "모두 힘써준 덕분이지요."
   },
   {
    "ID": "c09-04",
    "Kind": "say",
    "Speaker": "fangong",
+   "Listener": "liubei",
    "Text": "원소가 공손 장군을 노리는 한, 신도 하나 지켜서는 아무것도 지킬 수 없소. 성은 부장에게 맡기겠소."
   },
   {
    "ID": "c09-05",
    "Kind": "say",
    "Speaker": "fangong",
+   "Listener": "liubei",
    "Text": "지금 더 중요한 것은 계교에서 벌어질 공손 장군과 원소의 대결이오. 계교로 원군을 갑시다. 이 번궁도 함께 가겠소."
   },
   {
    "ID": "c09-10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "fangong",
    "Text": "공 같은 분이라면 내가 청해야 할 일이오. 함께 갑시다."
   },
   {
@@ -50,42 +55,49 @@
    "ID": "c09-13",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "liubei",
    "Text": "현덕 공! 공손 장군의 영입니다. 원소가 계교로 대군을 모으고 있습니다."
   },
   {
    "ID": "c09-14",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "liubei",
    "Text": "장군께서 계교에서 결전을 치르시려 하니, 현덕 공도 계교로 와 달라 하십니다."
   },
   {
    "ID": "c09-15",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 계교로 가려면 거록을 지나야 합니다."
   },
   {
    "ID": "c09-16",
    "Kind": "say",
    "Speaker": "tiankai",
+   "Listener": "guanyu",
    "Text": "그 거록을 원소의 선봉 안량과 장합이 막고 있습니다. 벼랑 사이 길목을 지키니 쉽지 않을 겁니다."
   },
   {
    "ID": "c09-17",
    "Kind": "say",
    "Speaker": "fangong",
+   "Listener": "liubei",
    "Text": "거록은 벼랑 사이로 난 길목 하나, 남쪽 숲길 하나뿐이오. 길목이 막히면 숲길로 돌아야 하오."
   },
   {
    "ID": "c09-18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "거록을 빨리 뚫을수록 계교의 공손 장군이 덜 위태롭겠군."
   },
   {
    "ID": "c09-19",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "서둘러 가되 넘어지지는 말게. 현덕, 자네는 어릴 적부터 서두르다 신발 끈부터 끊어 먹었지."
   },
   {

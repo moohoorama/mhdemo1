@@ -35,6 +35,7 @@ type Spot struct {
 
 type ExploreArea struct {
 	Map, Name string
+	Music     string        `json:",omitempty"` // the theme played here; the map's (music.json Maps) or the Explore default when empty
 	Time      string        `json:",omitempty"` // the scene time of day (night, dusk); day when empty
 	Times     []ExploreTime `json:",omitempty"` // the first whose If holds stands in for Time (night falls)
 	Zoom      float64       `json:",omitempty"` // the camera's zoom on arrival, whole numbers; 2 when 0

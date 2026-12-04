@@ -13,6 +13,6 @@ Jia 간옹
 Sun 손건
 Lpi 유벽
 
-# c21-p01: Lpi -> 7 4
+# c21-p01: Lpi -> 5 3
 # c21-p05: Lpi -> 14 4 and leaves
 # c21-e01: Sun -> 4 1

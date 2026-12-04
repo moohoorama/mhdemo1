@@ -12,6 +12,7 @@
   "road": {
    "Map": "S_xinye",
    "Name": "신야성",
+   "Music": "mountains-rivers",
    "At": [
     26,
     11
@@ -161,6 +162,7 @@
   "office": {
    "Map": "S_xiaopei_office",
    "Name": "신야 · 관청",
+   "Music": "empty-mountain",
    "At": [
     5,
     10
@@ -207,6 +209,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "painted-pavilion",
    "At": [
     7,
     7
@@ -248,6 +251,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "At": [
     6,
     7
@@ -280,6 +284,7 @@
   "home": {
    "Map": "S_liu_house",
    "Name": "신야 · 유비의 거처",
+   "Music": "suno-story",
    "At": [
     9,
     6

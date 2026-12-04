@@ -1137,7 +1137,7 @@
    ],
    "Look": {
     "Faction": "han",
-    "Scene": "official_black_noncombat"
+    "Scene": "hejin_noncombat"
    }
   },
   "turban_chief": {
@@ -1559,6 +1559,7 @@
     82
    ],
    "Level": 9,
+   "Playable": true,
    "Traits": [
     "far_sight",
     "volley",
@@ -1627,7 +1628,7 @@
   "guanping": {
    "Name": "관평",
    "Biography": "관우의 양자. 아버지를 따라 형주를 지키며 방덕과 겨룬다. 맥성에서 관우와 함께 사로잡혀 죽는다. 효성과 충의로 아버지를 끝까지 따른다.",
-   "Class": "horse_archer",
+   "Class": "horse_crossbow",
    "Stats": [
     82,
     85,
@@ -2300,6 +2301,30 @@
    "Look": {
     "Faction": "merchant",
     "Scene": "commoner_woman"
+   }
+  },
+  "fan_elder": {
+   "Name": "노인",
+   "Biography": "번성의 노인. 신야 싸움 뒤 길을 막고 엎드려 유비에게 데려가 달라고 빈다.",
+   "Class": "light_infantry",
+   "Stats": [
+    20,
+    10,
+    30,
+    30,
+    30,
+    40
+   ],
+   "Level": 1,
+   "Traits": [],
+   "Learn": [],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "merchant",
+    "Scene": "commoner_elder"
    }
   },
   "houcheng": {
@@ -3505,7 +3530,15 @@
    "Look": {
     "Faction": "jing",
     "Portrait": "liuqi",
-    "Scene": "official_purple_noncombat"
+    "Scene": "official_purple_noncombat",
+    "Later": [
+     {
+      "If": [
+       "flag:flag-liuqi-sick"
+      ],
+      "Portrait": "liuqi_sick"
+     }
+    ]
    }
   },
   "zhangwu": {
@@ -3799,7 +3832,7 @@
    "Look": {
     "NoPortrait": true,
     "Faction": "shu",
-    "Scene": "commoner_woman"
+    "Scene": "lady_mi_noncombat"
    }
   },
   "lady_gan": {
@@ -4231,7 +4264,8 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "wei"
+    "Faction": "wei",
+    "Portrait": "xiahoushang"
    }
   },
   "mateng": {
@@ -4605,6 +4639,7 @@
     89
    ],
    "Level": 30,
+   "Playable": true,
    "Traits": [
     "erudition",
     "cheer"
@@ -4615,7 +4650,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "maliang"
    }
   },
   "masu": {
@@ -4630,6 +4666,7 @@
     72
    ],
    "Level": 30,
+   "Playable": true,
    "Traits": [
     "half_cost",
     "erudition"
@@ -4640,7 +4677,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "masu"
    }
   },
   "liuxun": {
@@ -4801,7 +4839,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "fazheng"
    }
   },
   "jiangwan": {
@@ -4832,7 +4871,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "jiangwan"
    }
   },
   "feiyi": {
@@ -4864,6 +4904,91 @@
    ],
    "Look": {
     "Faction": "shu"
+   }
+  },
+  "kuaiqi": {
+   "Name": "괴기",
+   "Biography": "양양의 명문 괴씨 일족이자 제갈량의 자형. 상용을 지키다 제갈량의 편지를 받고 창을 거둔다.",
+   "Class": "strategist",
+   "Stats": [
+    68,
+    38,
+    76,
+    58,
+    66,
+    72
+   ],
+   "Level": 30,
+   "Traits": [
+    "adaptable"
+   ],
+   "Learn": [],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wei",
+    "NoPortrait": true
+   }
+  },
+  "shentan": {
+   "Name": "신탐",
+   "Biography": "상용 산기슭의 호족 신씨 우두머리. 아군이 마을을 건드리지 않으면 뒷문을 열어 준다.",
+   "Class": "guards",
+   "Stats": [
+    66,
+    62,
+    64,
+    60,
+    58,
+    70
+   ],
+   "Level": 30,
+   "Traits": [
+    "guard_prep"
+   ],
+   "Learn": [],
+   "Equipment": [
+    "steel_sword",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "han",
+    "NoPortrait": true
+   }
+  },
+  "troop_hubao": {
+   "Name": "호표기",
+   "Class": "royal_guard",
+   "Stats": [
+    66,
+    68,
+    42,
+    56,
+    58,
+    62
+   ],
+   "Level": 4,
+   "Template": true,
+   "Traits": [
+    "dash",
+    "charge_strike",
+    "impact"
+   ],
+   "Learn": [],
+   "Equipment": [
+    "steel_spear",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wei",
+    "Palette": {
+     "themeA": "#1c1c22",
+     "iron": "#545866",
+     "saddle": "#c89828",
+     "horseSkin": "#221c18"
+    }
    }
   }
  }

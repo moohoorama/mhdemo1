@@ -19,96 +19,112 @@
    "ID": "c23-m01",
    "Kind": "say",
    "Speaker": "xushu_youth",
+   "Listener": "self",
    "Text": "(노래) 하늘과 땅이 뒤집히니 불이 꺼지려 하고, 큰 집이 기우니 나무 하나로는 받치기 어렵구나."
   },
   {
    "ID": "c23-m02",
    "Kind": "say",
    "Speaker": "xushu_youth",
+   "Listener": "self",
    "Text": "(노래) 산골에 어진 이가 있어 밝은 주인을 찾건만, 밝은 주인은 어진 이를 찾으면서 나를 알아보지 못하네."
   },
   {
    "ID": "c23-m03",
    "Kind": "say",
    "Speaker": "xushu_youth",
+   "Listener": "liubei",
    "Text": "황숙을 뵙습니다."
   },
   {
    "ID": "c23-m04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu_youth",
    "Text": "……가만, 아는 얼굴인데."
   },
   {
    "ID": "c23-m05",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "그그…… 형, 우리가 마을에 불 끄러 갔을 때…… 그그…… 그 뭐더라……"
   },
   {
    "ID": "c23-m06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu_youth",
    "Text": "어머님을 찾아 불길 속으로 뛰어드셨던 서복 공 아니시오? 어머님께서는 잘 계시오?"
   },
   {
    "ID": "c23-m07",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "사군께는 못 당하겠군요. 네, 맞습니다. 영천에서 은혜를 입은 그 서복입니다. 어머님도 평안하십니다."
   },
   {
    "ID": "c23-m08",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "다만 서복은 젊어서 칼을 차고 제멋대로 다니다 쫓기는 몸이 되었을 때 쓰던 이름입니다. 본명은 서서, 자는 원직입니다."
   },
   {
    "ID": "c23-m09",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "xushu",
    "Text": "맞다, 서복! 그 이름이 혀끝에서 뱅뱅 돌았슈. 반갑슈, 반가워!"
   },
   {
    "ID": "c23-m10",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "사군께서 신야를 맡으셨다기에, 그날의 빚을 갚으러 왔습니다. 부디 곁에서 일할 수 있게 해 주십시오."
   },
   {
    "ID": "c23-m11",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu",
    "Text": "안 그래도 사람이 부족하다 싶던 참이었소. 원직이 와 주니 천하를 얻은 것만 같소."
   },
   {
    "ID": "c23-m12",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "천하를 얻은 것만 같은 게 아니라, 정말로 천하를 얻게 해 줄 벗이 있습니다. 융중에 있는 제갈량, 자는 공명이라 합니다."
   },
   {
    "ID": "c23-m13",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu",
    "Text": "당장 찾아가 보겠소. 원직도 함께 가 주시겠소?"
   },
   {
    "ID": "c23-m14",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "사군께서 막 드신 성을 비워 둘 수는 없습니다. 저는 조 장군과 함께 성을 지키겠습니다."
   },
   {
    "ID": "c23-m15",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 융중에는 저와 익덕이 모시겠습니다."
   },
   {
    "ID": "c23-m16",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "산길이면 내가 앞장서유!"
   },
   {
@@ -131,54 +147,63 @@
    "ID": "c23-t01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu",
    "Text": "원직이 진의 속을 읽어 주지 않았다면 이 싸움은 졌을 것이오. 참으로 놀랐소."
   },
   {
    "ID": "c23-t02",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "병서에서 본 진을 눈앞에 두었을 뿐입니다. 조인은 다시 옵니다. 다음에는 조조가 직접 옵니다. 저 하나로는 거기까지입니다."
   },
   {
    "ID": "c23-t03",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "융중에 제갈량, 자를 공명이라 하는 이가 있습니다. 제가 반딧불이면 그 사람은 달입니다."
   },
   {
    "ID": "c23-t04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu",
    "Text": "지난번에는 뵙지 못했으나, 그대 말이 그러하니 다시 가 보고 싶소."
   },
   {
    "ID": "c23-t05",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "찾아가서 볼 수는 있어도 불러서 올 사람이 아닙니다. 주공께서 몸소 다시 가셔야 합니다."
   },
   {
    "ID": "c23-t06",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "촌에 사는 서생 하나를 형이 또 직접 찾아간단 말이유? 밧줄 하나면 내가 묶어 오겄슈."
   },
   {
    "ID": "c23-t07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕."
   },
   {
    "ID": "c23-t08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei·guanyu",
    "Text": "사람을 얻으러 가는 길이네. 밧줄은 두고 가게. 운장, 익덕, 나와 함께 가세."
   },
   {
    "ID": "c23-t09",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "저는 신야를 지키고 있겠습니다. 부디 좋은 소식 가지고 오십시오."
   },
   {
@@ -203,42 +228,49 @@
    "ID": "c23-a01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "산길을 반나절이나 탔슈. 낙엽에 말발굽이 자꾸 미끄러지는디, 이런 데 사람이 산대유?"
   },
   {
    "ID": "c23-a02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "page_boy",
    "Text": "계시오? 신야의 유비가 공명 선생을 뵈러 왔소."
   },
   {
    "ID": "c23-a03",
    "Kind": "say",
    "Speaker": "page_boy",
+   "Listener": "liubei",
    "Text": "선생님은 나가셨습니다."
   },
   {
    "ID": "c23-a04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "page_boy",
    "Text": "어디로 가셨느냐?"
   },
   {
    "ID": "c23-a05",
    "Kind": "say",
    "Speaker": "page_boy",
+   "Listener": "liubei",
    "Text": "언제 돌아오실지는 모릅니다. 사흘일 수도, 열흘일 수도 있습니다."
   },
   {
    "ID": "c23-a06",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 해가 기웁니다. 오늘은 이만 내려가시지요."
   },
   {
    "ID": "c23-a07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "page_boy",
    "Text": "……신야의 유비가 다녀갔다고 전해 다오."
   },
   {
@@ -261,18 +293,21 @@
    "ID": "c23-o01",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "급보입니다! 적이 왔습니다! 조인이 이전 등과 함께 오고 있다고 합니다!"
   },
   {
    "ID": "c23-o02",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "주공, 저도 함께 가겠습니다."
   },
   {
    "ID": "c23-o03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu",
    "Text": "고맙소, 원직."
   },
   {
@@ -301,30 +336,35 @@
    "ID": "c23-b01",
    "Kind": "say",
    "Speaker": "zhugejun",
+   "Listener": "liubei",
    "Text": "형님을 찾아오셨습니까. 저는 아우 균입니다. 형님은 어제 벗과 함께 길을 나섰습니다."
   },
   {
    "ID": "c23-b02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugejun",
    "Text": "이 눈길에 또 길이 엇갈렸구려. 붓과 종이를 좀 빌려 주시오. 글을 남기고 가겠소."
   },
   {
    "ID": "c23-b03",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "눈이 이리 오는데 또 허탕이유. 형, 저 집에 불을 싸질러 버리면 나오지 않겄슈?"
   },
   {
    "ID": "c23-b04",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕. 손님으로 와서 할 말이 아니다."
   },
   {
    "ID": "c23-b05",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "농이유, 농. ……손이 얼어서 하는 소리유."
   },
   {
@@ -352,36 +392,42 @@
    "ID": "c23-h01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "형님, 강하의 일을 알리러 왔습니다. 장무와 진손의 무리를 쳐서 흩었고, 강하는 다시 조용해졌습니다."
   },
   {
    "ID": "c23-h02",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "허허, 장하네, 현덕 아우. 형주의 근심 하나를 아우가 덜어 주었구먼. 수고 많았네."
   },
   {
    "ID": "c23-h03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "그리고 형님께 드릴 것이 있습니다. 반란군에게서 얻은 말인데, 이마에 흰 점이 박힌 명마입니다. 형님께서 타시면 좋겠습니다."
   },
   {
    "ID": "c23-h04",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "이런 명마를 나에게? 아닐세, 아우. 나는 성 안에 앉아 있는 사람이네. 전장에 자주 나가는 아우에게 어울리는 말이니, 도로 가져가게."
   },
   {
    "ID": "c23-h05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "형님, 저는 여남에서 패하고 몸 둘 곳 없던 사람입니다. 그런 저를 받아 주신 은혜를 갚을 길이 없습니다. 작은 마음이니 부디 받아 주십시오."
   },
   {
    "ID": "c23-h06",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "……허허, 아우가 그리 말하니 어쩌겠는가. 알았네, 고맙게 받겠네.",
    "Next": "c23-shinya-grant"
   },
@@ -389,6 +435,7 @@
    "ID": "c23-shinya-grant",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "그리고 약속한 대로 신야는 아우에게 맡기겠네. 성의 군사들에게도 일러 두겠네."
   },
   {
@@ -417,54 +464,63 @@
    "ID": "c23-g01",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "현덕 아우, 이 말은 도로 가져가게. 나는 성 안에만 있는 사람이라 이런 말은 아깝네."
   },
   {
    "ID": "c23-g02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "형님께 드린 것을 어찌 도로 받겠습니까."
   },
   {
    "ID": "c23-g03",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "liubei",
    "Text": "싸움터에 설 사람이 타야 말도 제 값을 하지. 받게."
   },
   {
    "ID": "c23-g04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "liubiao",
    "Text": "그럼 감사히 타겠습니다. 걸음이 참 좋은 말입니다."
   },
   {
    "ID": "c23-g05",
    "Kind": "say",
    "Speaker": "liubiao",
+   "Listener": "self",
    "Text": "(속으로) ……모르는 모양이구나."
   },
   {
    "ID": "c23-g06",
    "Kind": "say",
    "Speaker": "yiji",
+   "Listener": "liubei",
    "Text": "주공, 괴 공이 그 말을 두고 눈 밑에 눈물 자국이 있어 주인을 해친다고 했답니다."
   },
   {
    "ID": "c23-g07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "yiji",
    "Text": "사람이 죽고 사는 것이 말 한 마리에 달렸겠소."
   },
   {
    "ID": "c23-g08",
    "Kind": "say",
    "Speaker": "yiji",
+   "Listener": "liubei",
    "Text": "말이 아니라, 말을 돌려보내게 한 사람을 조심하시라는 뜻입니다."
   },
   {
    "ID": "c23-g09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "yiji",
    "Text": "……알았소."
   },
   {

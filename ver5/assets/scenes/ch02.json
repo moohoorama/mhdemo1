@@ -3,6 +3,7 @@
   "c02-castle": {
    "Map": "S_changshe_wall",
    "Time": "night",
+   "Music": "mountains-rivers",
    "Nodes": ["c02-castle", "c02-c0", "c02-c1", "c02-c2", "c02-c3"],
    "Ambient": [{"Effect": "smallfire", "At": [1, -6.5]}, {"Effect": "smallfire", "At": [5, -6]}, {"Effect": "smallfire", "At": [10, -6.5]}, {"Effect": "smallfire", "At": [14.5, -6]}, {"Effect": "smallfire", "At": [2.5, -11]}, {"Effect": "smallfire", "At": [9, -11]}, {"Effect": "smallfire", "At": [13, -11.5]}, {"Effect": "smallfire", "At": [-1, -11]}, {"Effect": "smallfire", "At": [7, -14.5]}, {"Effect": "smallfire", "At": [12, -15]}, {"Actor": "수비병#2", "Patrol": [12, 1]}, {"Actor": "부상병#2", "Chatter": "으으…|물…"}],
    "Cast": {
@@ -42,6 +43,7 @@
   "c02-hill": {
    "Map": "S_cliff_camp",
    "Time": "night",
+   "Music": "emerald-peaks",
    "Nodes": ["c02-camp", "c02-t1", "c02-t2", "c02-t3", "c02-hill", "c02-05", "c02-06", "c02-07", "c02-08"],
    "Ambient": [{"CamAt": [2, 5]}, {"Actor": "도적#2", "Chatter": "술이다!|하하하!|창고를 털자!"}, {"Actor": "도적#4", "Chatter": "으하하|더 가져와!"}, {"Actor": "도적#6", "Chatter": "한 잔 더!|크하하"}, {"Actor": "도적#7", "Chatter": "내일은 성 안이다!"}],
    "Cast": {
@@ -106,6 +108,7 @@
   "c02-night": {
    "Map": "S_army_camp",
    "Time": "night",
+   "Music": "empty-mountain",
    "Nodes": ["c02-night", "c02-n1", "c02-n2", "c02-n3", "c02-n4", "c02-n5", "c02-n6", "c02-n7"],
    "Ambient": [{"Effect": "bigfire", "At": [-2, 9]}, {"Effect": "bigfire", "At": [-2, 11]}, {"Effect": "smoke", "At": [-1, 8]}, {"Effect": "smoke", "At": [0, 9]}, {"Effect": "smoke", "At": [-2, 7]}],
    "Cast": {
@@ -148,6 +151,7 @@
   "c02-gate": {
    "Map": "S_castle_out_open_zy",
    "Time": "night",
+   "Music": "suno-story",
    "Nodes": ["c02-gate", "c02-g1", "c02-g2", "c02-g3", "c02-g4", "c02-g5", "c02-g6", "c02-g7", "c02-g8"],
    "Ambient": [{"Effect": "smoke", "At": [6, -2]}],
    "Cast": {
@@ -180,6 +184,7 @@
   "c02-camp-empty": {
    "Map": "S_army_camp",
    "Time": "night",
+   "Music": "empty-mountain",
    "Nodes": ["c02-camp-empty", "c02-e1", "c02-e2", "c02-e3", "c02-e4", "c02-e5", "c02-e6", "c02-e7", "c02-e8", "c02-e9"],
    "Ambient": [{"Effect": "bigfire", "At": [-2, 9]}, {"Effect": "bigfire", "At": [-2, 11]}, {"Effect": "smoke", "At": [-1, 8]}, {"Effect": "smoke", "At": [0, 9]}, {"Effect": "smoke", "At": [-2, 7]}],
    "Cast": {
@@ -240,6 +245,7 @@
   },
   "c02-e-zoujing": {
    "Map": "S_zhuo_office",
+   "Music": "empty-mountain",
    "Nodes": ["c02-e-zoujing", "c02-z1", "c02-z2", "c02-z3", "c02-z4", "c02-z5", "c02-z6", "c02-z7", "c02-z8", "c02-z9"],
    "Cast": {
     "유비": {"At": [5, 3], "Face": "NE"},
@@ -277,6 +283,7 @@
   },
   "c02-e-luzhi": {
    "Map": "S_luzhi_camp",
+   "Music": "mountains-rivers",
    "Nodes": ["c02-e-luzhi", "c02-l1", "c02-l2", "c02-l3", "c02-l4", "c02-l5", "c02-l6", "c02-l7", "c02-l8", "c02-l9", "c02-l10", "c02-l11", "c02-l12", "c02-l13", "c02-l14", "c02-l15", "c02-l16"],
    "Cast": {
     "유비": {"At": [27, 9], "Face": "NW"},
@@ -327,6 +334,7 @@
   },
   "c02-e-mansion": {
    "Map": "S_mansion",
+   "Music": "suno-story",
    "Nodes": ["c02-e-mansion", "c02-m1", "c02-m2", "c02-m3", "c02-m4", "c02-m5", "c02-m6", "c02-m7"],
    "Cast": {
     "유비": {"At": [5, 3], "Face": "NE"},
@@ -360,6 +368,7 @@
   },
   "c02-e-smith": {
    "Map": "S_zhuo",
+   "Music": "golden-bamboo",
    "Nodes": ["c02-e-smith", "c02-k1", "c02-k2", "c02-k4", "c02-k6", "c02-k7", "c02-k8"],
    "Cast": {
     "유비": {"At": [7, 12], "Face": "NW"},
@@ -393,6 +402,7 @@
   "c02-dawn": {
    "Map": "S_village_burnt",
    "Time": "dawn",
+   "Music": "emerald-peaks",
    "Nodes": ["c02-dawn", "c02-d1", "c02-d2", "c02-d3", "c02-d4", "c02-d5", "c02-d6", "c02-d7", "c02-d8", "c02-d9", "c02-d10", "c02-d11", "c02-d12", "c02-d13", "c02-d14"],
    "Ambient": [{"Effect": "smoke", "At": [1, 1]}, {"Effect": "smoke", "At": [4, 1]}, {"Effect": "smoke", "At": [7, 2]}],
    "Cast": {

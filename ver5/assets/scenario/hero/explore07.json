@@ -12,6 +12,7 @@
   "camp": {
    "Map": "S_coalition_camp",
    "Name": "반동탁 연합 · 진영, 밤",
+   "Music": "emerald-peaks",
    "Time": "night",
    "At": [
     42,
@@ -381,6 +382,7 @@
   "meng_tent": {
    "Map": "S_council",
    "Name": "맹주의 막사",
+   "Music": "empty-mountain",
    "Zoom": 3,
    "At": [
     21,
@@ -400,6 +402,7 @@
   "yuanshu_tent": {
    "Map": "S_tent_lux",
    "Name": "원술의 막사",
+   "Music": "mountains-rivers",
    "Zoom": 3,
    "At": [
     10,
@@ -419,6 +422,7 @@
   "cao_tent": {
    "Map": "S_tent_mid",
    "Name": "조조의 막사",
+   "Music": "suno-journey",
    "Zoom": 3,
    "At": [
     10,
@@ -438,6 +442,7 @@
   "our_tent": {
    "Map": "S_tent",
    "Name": "삼형제의 막사",
+   "Music": "golden-bamboo",
    "Zoom": 3,
    "At": [
     6,

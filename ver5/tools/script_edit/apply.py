@@ -5,7 +5,7 @@
   python3 tools/script_edit/apply.py 10         # apply what is safe, report the rest
 
 Safe: a changed line whose old text occurs exactly once in its source file (storyNN.json for scene and event lines,
-the explore file for explore talk) is replaced there, and in docs/fullstory.md when it occurs there exactly once.
+the explore file for explore talk) is replaced there, and in docs/story/fullstory.md when it occurs there exactly once.
 Everything else is listed for the agent to carry by hand: changed directions (Stage → the scene beats in
 assets/scenes/chNN.json), new and deleted lines, changed speakers, lines not found once, and lines fullstory words
 differently. Files are edited by exact string replacement, never rewritten, so other sessions' changes survive.
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERO = ROOT / 'assets/scenario/hero'
-FULL = ROOT / 'docs/fullstory.md'
+FULL = ROOT / 'docs/story/fullstory.md'
 
 
 def main():
@@ -66,7 +66,7 @@ def main():
                 f = read(FULL).count(old) if old else 0
                 if f == 1:
                     texts[FULL] = texts[FULL].replace(old, new)
-                    done.append(f"{where} → docs/fullstory.md")
+                    done.append(f"{where} → docs/story/fullstory.md")
                 elif e.get('Section') != '탐험':
                     manual.append(f"fullstory에서 {'못 찾음' if f == 0 else f'{f}곳'} {where}: 같은 뜻의 줄을 찾아 고칠 것\n    + {new}")
             else:

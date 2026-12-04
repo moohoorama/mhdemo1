@@ -7,6 +7,7 @@ import (
 	"math"
 	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/vector"
@@ -64,6 +65,8 @@ func (f *Field) makeScenePlan() error {
 		}
 		f.sceneFlat = append(f.sceneFlat, fl)
 	}
+	lit := len(f.night.props)
+	defer func() { f.pieceLights = [2]int{lit, len(f.night.props)} }()
 	f.addScenePieces(plan.Solid, 0)
 	for i, l := range plan.Levels {
 		lv := sceneLevel{lift: float64(l.Lift), top: newLayer(f.worldSize.X, f.worldSize.Y),
@@ -78,6 +81,53 @@ func (f *Field) makeScenePlan() error {
 		f.addScenePieces(l.Solid, i+1)
 	}
 	return nil
+}
+
+// swingGates opens (or shuts) every gate of the scene map that has a picture of the other state — sgate_closed and
+// sgate_open — while the scene plays (scenes.Step.Gate): the standing layer is laid out again from the map with those
+// gates swung and baked anew. The map itself, which other fields share, is left as it is. It reports whether any
+// gate swung.
+func (f *Field) swingGates(open bool) bool {
+	if f.Map.SceneMap == nil {
+		return false
+	}
+	from, to := "_open", "_closed"
+	if open {
+		from, to = to, from
+	}
+	if f.swung == nil {
+		f.swung = f.Map.SceneMap
+	}
+	m := *f.swung
+	m.Objects = slices.Clone(m.Objects)
+	swung := false
+	for i, ob := range m.Objects {
+		if stem, ok := strings.CutSuffix(ob.Name, from); ok && f.A.SceneRules.IsGate(stem+to) {
+			m.Objects[i].Name, swung = stem+to, true
+		}
+	}
+	if !swung {
+		return false
+	}
+	f.swung = &m
+	plan, err := scenemap.Build(&m, f.A.SceneRules, scenemap.Options{Decor: true})
+	if err != nil {
+		panic(err) // the same map with the other picture of a gate that is in the catalog
+	}
+	for _, p := range f.scenePieces {
+		if p.image != nil {
+			p.image.Deallocate()
+		}
+	}
+	lights := slices.Clone(f.night.props[f.pieceLights[1]:])
+	f.night.props, f.scenePieces = f.night.props[:f.pieceLights[0]], nil
+	f.addScenePieces(plan.Solid, 0)
+	for i, l := range plan.Levels {
+		f.addScenePieces(l.Solid, i+1)
+	}
+	f.pieceLights[1] = len(f.night.props)
+	f.night.props = append(f.night.props, lights...)
+	return true
 }
 
 // makeSceneGround puts the four 16 x 8 quarters of each small tile of the ground (the plan's flat layer opens with

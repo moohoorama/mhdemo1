@@ -12,6 +12,7 @@
   "street": {
    "Map": "S_ye",
    "Name": "업 · 거리",
+   "Music": "golden-bamboo",
    "Times": [
     {
      "If": [
@@ -627,6 +628,7 @@
   "home": {
    "Map": "S_liu_house",
    "Name": "업 · 유비의 거처",
+   "Music": "emerald-peaks",
    "Zoom": 3,
    "At": [
     9,
@@ -740,6 +742,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "quiet-water",
    "Zoom": 3,
    "At": [
     6,
@@ -772,6 +775,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "golden-bamboo",
    "Zoom": 3,
    "At": [
     7,

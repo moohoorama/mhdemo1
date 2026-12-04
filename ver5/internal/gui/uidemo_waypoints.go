@@ -1,6 +1,11 @@
 package gui
 
-import "srpg/internal/core"
+import (
+	"slices"
+
+	"srpg/internal/content"
+	"srpg/internal/core"
+)
 
 func init() { demos["waypoints"] = demoWaypoints }
 
@@ -22,7 +27,7 @@ func demoWaypoints(d *Demo) error {
 		case frame == 125:
 			g.pickWaypointAct(g.waypointActFor(g.S.Data.WaypointActs()), "2막-가상")
 		case frame == 150:
-			ways := g.S.Data.Waypoints()
+			ways := slices.DeleteFunc(g.S.Data.Waypoints(), func(w content.Waypoint) bool { return w.Stage == "" })
 			g.closeOverlays()
 			g.jump(ways[len(ways)-1].Node, "")
 			g.learn = g.S.View().Learners

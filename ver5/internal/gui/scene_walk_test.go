@@ -111,7 +111,13 @@ func sceneWalkProblems(def *scenes.Scene, m *scenemap.Map, walk *scenemap.Walk, 
 		}
 		if len(st.Move) == 2 {
 			path, u, v := [][2]float64{}, p[0], p[1]
+			if st.Ease != "" { // one straight stroke to the end, as the scene screen walks it (Via is not used)
+				path, u, v = [][2]float64{{st.Move[0], st.Move[1]}}, st.Move[0], st.Move[1]
+			}
 			for _, c := range append(slices.Clone(st.Via), st.Move) {
+				if st.Ease != "" {
+					break
+				}
 				path = append(path, scenePath(u, v, c[0], c[1])...)
 				u, v = c[0], c[1]
 			}

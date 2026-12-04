@@ -12,6 +12,7 @@
   "office": {
    "Map": "S_xiaopei_office",
    "Name": "신야 · 관청",
+   "Music": "empty-mountain",
    "At": [
     5,
     5
@@ -88,6 +89,7 @@
   "town": {
    "Map": "S_xinye",
    "Name": "신야성",
+   "Music": "golden-bamboo",
    "At": [
     19,
     5
@@ -260,6 +262,7 @@
   "xiangyang": {
    "Map": "S_xiangyang",
    "Name": "양양성",
+   "Music": "quiet-water",
    "At": [
     3,
     22
@@ -629,6 +632,7 @@
   "longzhong": {
    "Map": "S_vil_peace",
    "Name": "융중",
+   "Music": "suno-story",
    "Grass": {
     "hue": 0,
     "sat": 1.1,
@@ -719,6 +723,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7
@@ -760,6 +765,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "golden-bamboo",
    "At": [
     6,
     7
@@ -792,6 +798,7 @@
   "liu": {
    "Map": "S_liu_house",
    "Name": "유표의 저택",
+   "Music": "emerald-peaks",
    "At": [
     9,
     6
@@ -823,6 +830,7 @@
   "xinye_tavern": {
    "Map": "S_tavern",
    "Name": "신야 주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7
@@ -864,6 +872,7 @@
   "xinye_tools": {
    "Map": "S_tool_shop",
    "Name": "신야 도구점",
+   "Music": "golden-bamboo",
    "At": [
     6,
     7
@@ -896,6 +905,7 @@
   "home": {
    "Map": "S_liu_house",
    "Name": "신야 · 유비의 거처",
+   "Music": "emerald-peaks",
    "At": [
     9,
     6

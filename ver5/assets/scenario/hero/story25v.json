@@ -12,72 +12,83 @@
     "flag-mode-virtual": 1,
     "flag-mode-yanyi": 0
    },
-   "Next": "c25v-o01"
+   "Next": "c25v-z01"
   },
   {
    "ID": "c25v-z01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "군사, 며칠 전 유기 공자께 다녀온 일은 어찌 된 것이오?"
   },
   {
    "ID": "c25v-z02",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "유기 공자께 다녀온 일 말씀이십니까? 처지가 곤란하시다기에 강하로 몸을 피하시라 말씀드렸을 뿐입니다."
   },
   {
    "ID": "c25v-o01",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "조인의 선봉이 사흘 거리입니다. 신야를 비우고 지붕마다 섶을 올려 두면 조인을 열흘은 묶을 수 있습니다."
   },
   {
    "ID": "c25v-o02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "돌아올 집을 태우고 떠나자는 말이오? 융중에서 느린 길을 골랐소. 태우지 않소."
   },
   {
    "ID": "c25v-o03",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "그러면 조인은 멀쩡한 성을 지나 곧장 쫓아옵니다. 당양 들판에서 따라잡힙니다."
   },
   {
    "ID": "c25v-o04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhugeliang",
    "Text": "그럼 들판에서 막으세."
   },
   {
    "ID": "c25v-o05",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "liubei",
    "Text": "……알겠습니다. 저는 곧장 강동으로 가 손 장군의 군사를 청하겠습니다."
   },
   {
    "ID": "c25v-o06",
    "Kind": "say",
    "Speaker": "zhugeliang",
+   "Listener": "guanyu",
    "Text": "관 장군은 강하로 가 공자의 배를 빌리십시오. 강릉에서 뵙겠습니다."
   },
   {
    "ID": "c25v-o07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 강릉에서 뵙겠습니다."
   },
   {
    "ID": "c25v-o08",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "guanyu",
    "Text": "둘째 형, 배 끌고 늦게 오면 내가 들판 몫까지 다 먹어 버릴 거유."
   },
   {
    "ID": "c25v-o09",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei·guanping",
    "Text": "익덕, 형님 곁을 떠나지 마라. 평아, 가자."
   },
   {
@@ -113,36 +124,42 @@
    "ID": "c25v-g01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caimao",
    "Text": "조카를 보러 온 것이 아니오. 백성만이라도 성에 들여 주시오!"
   },
   {
    "ID": "c25v-g02",
    "Kind": "say",
    "Speaker": "caimao",
+   "Listener": "all",
    "Text": "쏴라!"
   },
   {
    "ID": "c25v-g03",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형! 저 문 내가 부수겄슈!"
   },
   {
    "ID": "c25v-g04",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "형님의 아들이 있는 성을 칠 수는 없네. 남쪽으로 간다."
   },
   {
    "ID": "c25v-g05",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "liubei",
    "Text": "현덕, 백성을 데리고는 하루 십 리일세. 조조의 기병은 하루 삼백 리고."
   },
   {
    "ID": "c25v-g06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "jianyong",
    "Text": "나를 따라 나선 사람들이네. 두고 갈 수는 없네."
   },
   {
@@ -160,6 +177,7 @@
    "ID": "c25v-c01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "다 건넜슈, 형! 한 사람도 빠짐없이!"
   },
   {
@@ -179,12 +197,14 @@
    "ID": "c25v-c02",
    "Kind": "say",
    "Speaker": "zhaoyun",
+   "Listener": "liubei",
    "Text": "좋은 검이라 가져왔습니다."
   },
   {
    "ID": "c25v-c03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhaoyun",
    "Text": "자룡이 거둔 것이니 자룡이 맡아 두게."
   },
   {
@@ -198,12 +218,14 @@
    "ID": "c25v-c05",
    "Kind": "say",
    "Speaker": "xushu",
+   "Listener": "liubei",
    "Text": "강릉까지 사흘입니다. 조조는 다리를 다시 놓는 데 하루면 됩니다."
   },
   {
    "ID": "c25v-c06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xushu",
    "Text": "그럼 이틀을 벌었네. 가세."
   }
  ]

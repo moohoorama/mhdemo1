@@ -11,6 +11,7 @@
  "Areas": {
   "camp": {
    "Map": "S_luzhi_camp",
+   "Music": "golden-bamboo",
    "Grass": {"hue": -16, "sat": 0.8, "val": 1.04},
    "Name": "하비 근처 · 조조의 진영",
    "At": [
@@ -273,6 +274,7 @@
   "our_tent": {
    "Map": "S_tent_mid",
    "Name": "아군 막사",
+   "Music": "emerald-peaks",
    "Zoom": 3,
    "At": [
     10,

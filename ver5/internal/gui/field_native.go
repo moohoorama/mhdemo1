@@ -9,6 +9,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/colorm"
 	"srpg/internal/content"
+	"srpg/internal/scenemap"
 )
 
 func (f *Field) small(x, y int) byte {
@@ -119,33 +120,112 @@ func (f *Field) cellMask(x, y int, t byte) int {
 	return mask
 }
 
-// nativeMountains stands a mountain on every mountain cell (n): bare rock, a big one where mountains ring it.
-func (f *Field) nativeMountains(items *[]drawItem) {
-	f.eachGameCell('n', func(x, y int, px, py float64) {
-		h := ((x*7+y*13+x*y*3)%97 + 97) % 97
-		name := fmt.Sprintf("wm_mtn_rock_%d", h%3)
-		if f.cellMask(x, y, 'n') == 15 && h%3 == 0 {
-			name = fmt.Sprintf("wm_mtn_big_%d", h%2)
+// mountainDepth is how many cells of mountain lie between (x, y) and open ground: 0 on a range's rim, up to 3.
+func (f *Field) mountainDepth(x, y int) int {
+	for d := 1; d <= 3; d++ {
+		for j := -d; j <= d; j++ {
+			for i := -d; i <= d; i++ {
+				if t := f.small(2*(x+i), 2*(y+j)); t != 'n' && t != 'N' {
+					return d - 1
+				}
+			}
 		}
+	}
+	return 3
+}
+
+// nativeMountains covers the mountain cells (n; N on wasteland, the same pieces with earth for grass: mtd_*) and
+// the cliff cells (h) with painted pieces (tools/mountains).
+// Mountains: well inside a range some 3 x 3 cells take a knot of summits (mtn_h*); where 2 x 2 cells are all
+// mountain a massif (mtn_b*) stands on the four, or on a range's rim mostly a
+// low ridge or wooded hill (mtn_l*); some blocks are passed over so the big pieces do not line up, and every cell
+// left gets a small one (mtn_s*). Cliffs, the shoulders of a pass, are twice as tall: a cliff-faced massif (mtn_cb*)
+// on every 2 x 2 and a crag (mtn_cs*) on the rest.
+func (f *Field) nativeMountains(items *[]drawItem) {
+	count := func(format string) int {
+		n := 0
+		for f.A.Props[fmt.Sprintf(format, n)].Sprite.Image != nil {
+			n++
+		}
+		return n
+	}
+	seed := scenemap.NewSeed(f.Map.ID)
+	used := map[image.Point]bool{}
+	put := func(name string, u, v float64) {
 		s := f.A.Props[name].Sprite
+		px, py := f.Center(u, v)
 		*items = append(*items, drawItem{y: py, rect: f.mapRect(s, px/K, py/K), draw: func() { f.blit(f.Canvas, s, px, py, nil) }})
-	})
+	}
+	cell := func(x, y int) byte { return f.small(2*x, 2*y) }
+	lay := func(t byte, huge, big, low, small string, gaps bool) {
+		nh, nb, nl, ns := count(huge), count(big), count(low), count(small)
+		free := func(x, y int) bool {
+			return cell(x, y) == t && f.small(2*x+1, 2*y+1) == t && !used[image.Pt(x, y)]
+		}
+		v := f.Map.Visual
+		// a knot of the range on 3 x 3 cells, well inside it and on about one such place in three
+		for y := v[1] / 2; nh > 0 && y < (v[1]+v[3])/2; y++ {
+			for x := v[0] / 2; x < (v[0]+v[2])/2; x++ {
+				h := int(seed.Hash(x, y, 410) % 97)
+				if h%3 != 0 || f.mountainDepth(x+1, y+1) < 2 {
+					continue
+				}
+				all := true
+				for j := range 3 {
+					for i := range 3 {
+						all = all && free(x+i, y+j)
+					}
+				}
+				if !all {
+					continue
+				}
+				for j := range 3 {
+					for i := range 3 {
+						used[image.Pt(x+i, y+j)] = true
+					}
+				}
+				put(fmt.Sprintf(huge, h%nh), float64(x+1), float64(y+1))
+			}
+		}
+		for y := v[1] / 2; nb > 0 && y < (v[1]+v[3])/2; y++ {
+			for x := v[0] / 2; x < (v[0]+v[2])/2; x++ {
+				if !free(x, y) || !free(x+1, y) || !free(x, y+1) || !free(x+1, y+1) {
+					continue
+				}
+				h := int(seed.Hash(x, y, 411) % 97)
+				if gaps && (h%10 < 2 || (x+y)%2 != 0 && h%10 < 5) {
+					continue
+				}
+				name := fmt.Sprintf(big, h%nb)
+				rim := min(f.mountainDepth(x, y), f.mountainDepth(x+1, y), f.mountainDepth(x, y+1), f.mountainDepth(x+1, y+1)) == 0
+				if rim && nl > 0 && h%3 != 0 {
+					name = fmt.Sprintf(low, h%nl)
+				}
+				for _, c := range []image.Point{{x, y}, {x + 1, y}, {x, y + 1}, {x + 1, y + 1}} {
+					used[c] = true
+				}
+				put(name, float64(x)+.5, float64(y)+.5)
+			}
+		}
+		f.eachGameCell(t, func(x, y int, _, _ float64) {
+			if ns > 0 && !used[image.Pt(x, y)] {
+				put(fmt.Sprintf(small, int(seed.Hash(x, y, 412)%uint32(ns))), float64(x), float64(y))
+			}
+		})
+	}
+	lay('n', "mtn_h%d", "mtn_b%d", "mtn_l%d", "mtn_s%d", true)
+	lay('N', "mtd_h%d", "mtd_b%d", "mtd_l%d", "mtd_s%d", true)
+	lay('h', "", "mtn_cb%d", "", "mtn_cs%d", false)
 }
 
 func (f *Field) nativeObjects(items *[]drawItem) {
 	f.eachSmall(func(u, v int, t byte, x, y float64) {
-		if t != 'c' && t != 'h' && t != 'm' && t != 'g' {
+		if t != 'c' && t != 'm' && t != 'g' {
 			return
 		}
 		s := f.A.Structures[f.smallBlock(u, v)]
-		if t != 'm' && t != 'g' {
-			top := t == 'h'
-			*items = append(*items, drawItem{y: y * K, rect: f.mapRect(s, x, y), hides: t == 'c', draw: func() {
-				f.blitMap(f.Canvas, s, x, y, nil)
-				if top {
-					f.drawCliffTop(x*K, y*K)
-				}
-			}})
+		if t == 'c' {
+			*items = append(*items, drawItem{y: y * K, rect: f.mapRect(s, x, y), hides: true, draw: func() { f.blitMap(f.Canvas, s, x, y, nil) }})
 			return
 		}
 		closed, open := f.gateSprite(u, v, s, "closed"), f.gateSprite(u, v, s, "open")

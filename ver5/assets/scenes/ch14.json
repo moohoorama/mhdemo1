@@ -38,6 +38,7 @@
   },
   "c14-e-sword": {
    "Map": "S_xuzhou_town",
+   "Music": "quiet-water",
    "Nodes": ["c14-e-sword", "c14-sw01", "c14-sw02", "c14-sw03", "c14-sw04", "c14-sw05", "c14-sw06"],
    "Cast": {
     "유비": {"At": [8, 7], "Face": "NW"},
@@ -59,6 +60,7 @@
   },
   "c14-gate": {
    "Map": "S_xuzhou_gate",
+   "Music": "mountains-rivers",
    "Nodes": ["c14-gate", "c14-lg01", "c14-lg02", "c14-lg03", "c14-lg04", "c14-lg05", "c14-lg06", "c14-lg07", "c14-lg08", "c14-lg09", "c14-lg10"],
    "Ambient": [{"CamAt": [8, 7]}],
    "Cast": {
@@ -116,6 +118,7 @@
   },
   "c14-hall": {
    "Map": "S_xuzhou_hall",
+   "Music": "suno-story",
    "Nodes": ["c14-hall", "c14-lh01", "c14-lh02", "c14-lh03", "c14-lh04", "c14-lh05", "c14-lh06", "c14-lh07", "c14-lh08", "c14-lh09", "c14-lh10"],
    "Cast": {
     "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
@@ -164,6 +167,7 @@
   },
   "c14-envoy": {
    "Map": "S_xuzhou_hall",
+   "Music": "suno-story",
    "Nodes": ["c14-envoy", "c14-e00", "c14-e01", "c14-e02", "c14-e02b", "c14-e03", "c14-e03b", "c14-e03c", "c14-e04", "c14-e05", "c14-e06", "c14-e06a", "c14-e06b", "c14-e06c", "c14-e06d", "c14-e06e", "c14-e06f", "c14-e06g", "c14-e07", "c14-e08"],
    "Cast": {
     "유비": {"At": [4, 1], "Face": "SW", "Hold": true, "Pose": "sit"},
@@ -251,6 +255,7 @@
   },
   "c14-yuanshu": {
    "Map": "S_shouchun_hall",
+   "Music": "empty-mountain",
    "Nodes": ["c14-yuanshu", "c14-y01", "c14-y02", "c14-y03", "c14-y04", "c14-y05", "c14-y06", "c14-y07"],
    "Ambient": [{"CamAt": [6, 3]}],
    "Cast": {

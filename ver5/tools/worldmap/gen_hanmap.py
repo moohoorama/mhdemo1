@@ -58,7 +58,7 @@ PLACES = [
     ('호로관', '사례', 50, 32, 'gate'), ('동관', '사례', 37, 33, 'gate'), ('양평관', '익주', 15, 49, 'gate'),
     ('검각', '익주', 17, 56, 'gate'),
     ('탁현', '유주', 54, 7, 'village'),
-    # the story's places (docs/fullstory.md): camps, gates and fields of battle of the common part 1~24
+    # the story's places (docs/story/fullstory.md): camps, gates and fields of battle of the common part 1~24
     ('탁군 들판', '유주', 51, 9, 'field'), ('광종', '기주', 60, 20, 'camp'), ('장사성', '예주', 52, 41, 'city'),
     ('단양', '서주', 78, 48, 'village'), ('팽성', '서주', 71, 41, 'city'), ('산조', '연주', 60, 31, 'camp'),
     ('사수관', '사례', 50, 36, 'gate'), ('신안', '사례', 41, 33, 'field'), ('신도', '기주', 63, 10, 'city'),

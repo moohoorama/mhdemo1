@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'ver5'
 FREE_GLYPHS = json.load(open(ROOT / 'assets/graphics/scene.json'))['walkable']  # ground, paving and the format 2 floors
-NOT_STANDING = ('floor', 'avenue', 'ash', 'carpet', 'wall', 'curtain', 'bridge', 'dais', 'throne', 'straw_mat',
+NOT_STANDING = ('floor', 'avenue', 'ash', 'carpet', 'wall', 'curtain', 'bridge', 'sbridge', 'dais', 'throne', 'straw_mat',
                 'bloody_cloth', 'broken_spear', 'fallen_flag', 'field_bare', 'puddle', 'rubble')  # under, behind or seating the feet
 MIN_GAP = 1.0   # cells between two actors' feet; closer than this the iso sprites overlap
 
@@ -63,12 +63,16 @@ def main():
                 continue
             art, props = load_map(cache, sc['Map'])
             pos = {k: tuple(a['At']) for k, a in sc['Cast'].items() if not a.get('Off') and 'At' in a}  # Stay: from the walk
+            ignored = {(ig['Who'], ig['Prop']) for ig in sc.get('CheckIgnore', [])
+                       if ig.get('Who') and ig.get('Prop') and str(ig.get('Reason', '')).strip()}
             seen = set()
 
             def check(when):
                 names = sorted(pos)
                 for n in names:
                     for p in spot_problems(art, props, *pos[n]):
+                        if p.startswith('on prop ') and (n, p.split()[2]) in ignored:
+                            continue
                         if (n, p) not in seen:
                             seen.add((n, p))
                             problems.append(f'{sid} [{when}] {n} {pos[n]}: {p}')
@@ -100,7 +104,7 @@ def main():
                                 (bu, bv), (tu, tv) = before.get(a, pos[a]), pos[t]
                                 d = max(1e-9, ((tu - bu) ** 2 + (tv - bv) ** 2) ** .5)
                                 pos[t] = (round(tu + (tu - bu) / d * st['Push']), round(tv + (tv - bv) / d * st['Push']))
-                            if st.get('Exit'):
+                            if st.get('Exit') or st.get('Hide'):  # walked off, or taken up into someone's arms
                                 pos.pop(a, None)
                         check(f'{node} line {li} group {gi}')
     print('\n'.join(problems))

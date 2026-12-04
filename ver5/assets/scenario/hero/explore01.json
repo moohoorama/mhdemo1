@@ -12,6 +12,7 @@
   "zhuo": {
    "Map": "S_zhuo",
    "Name": "탁현",
+   "Music": "quiet-water",
    "At": [
     7,
     11
@@ -349,6 +350,7 @@
   "office": {
    "Map": "S_zhuo_office",
    "Name": "관청",
+   "Music": "mystical-china",
    "Zoom": 3,
    "At": [
     7,
@@ -402,6 +404,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "Zoom": 3,
    "At": [
     6,
@@ -449,6 +452,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "장비의 주점",
+   "Music": "painted-pavilion",
    "Zoom": 3,
    "Time": "dusk",
    "At": [
@@ -604,6 +608,7 @@
   "grove": {
    "Map": "S_peach_grove",
    "Name": "복숭아 숲",
+   "Music": "golden-bamboo",
    "At": [
     10,
     14
@@ -666,6 +671,7 @@
   "camp": {
    "Map": "S_militia_camp",
    "Name": "의병 주둔지",
+   "Music": "golden-bamboo",
    "At": [
     10,
     5
@@ -813,6 +819,7 @@
   "camp_tent": {
    "Map": "S_tent",
    "Name": "삼형제의 막사",
+   "Music": "golden-bamboo",
    "Zoom": 3,
    "At": [
     6,

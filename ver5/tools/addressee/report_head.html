@@ -1,0 +1,128 @@
+<title>대사 상대 점검</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+/* layout: one reading column of sections; findings fold by kind, wide tables scroll inside themselves */
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --fg: #23262b; --dim: #666b74; --line: #dcd9d0;
+  --accent: #2f5d8a; --bad: #a8322a; --warn: #9a6a12; --note: #55606e;
+  --bad-bg: #f6e3e0; --warn-bg: #f5ecd6; --note-bg: #e6e9ee;
+  --body: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --display: "Noto Serif KR", "AppleMyungjo", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17191d; --panel: #1f2227; --fg: #e4e5e8; --dim: #9aa0aa; --line: #343841;
+  --accent: #8db6e0; --bad: #ee8e85; --warn: #e2b866; --note: #a9b3c1;
+  --bad-bg: #40211e; --warn-bg: #3b3018; --note-bg: #2a3038; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #17191d; --panel: #1f2227; --fg: #e4e5e8; --dim: #9aa0aa; --line: #343841;
+  --accent: #8db6e0; --bad: #ee8e85; --warn: #e2b866; --note: #a9b3c1;
+  --bad-bg: #40211e; --warn-bg: #3b3018; --note-bg: #2a3038; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.65;
+  padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+h1 { font-family: var(--display); font-size: 28px; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 20px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+p { margin: 0 0 10px; max-width: 70ch; }
+.sub { color: var(--dim); }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.stats div { min-width: 0; }
+.stats b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--dim); font-size: 13px; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; }
+summary { padding: 10px 14px; cursor: pointer; }
+summary:focus-visible { outline: 2px solid var(--accent); }
+.hint { color: var(--dim); font-size: 13px; margin-left: 6px; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.note { background: var(--note-bg); color: var(--note); }
+.low { color: var(--warn); font-size: 12px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+th { color: var(--dim); font-weight: 500; white-space: nowrap; }
+td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.plain { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.up { color: var(--bad); } .down { color: var(--accent); }
+ul { margin: 0 0 10px; padding-left: 20px; max-width: 72ch; }
+code { font-family: var(--mono); font-size: 12.5px; }
+</style>
+<main>
+<header>
+  <h1>대사 상대 점검</h1>
+  <p class="sub">2026-12-02 · 대사마다 듣는 이를 적고, 그 값으로 장면의 방향·거리·등퇴장을 따져 본 결과</p>
+  <div class="stats">
+    <div><b>{{TOTAL}}</b><span>듣는 이를 추측한 대사</span></div>
+    <div><b>{{LOW}}</b><span>대사만으로는 확신이 낮은 줄</span></div>
+    <div><b>{{STORY_N}}</b><span>스토리 장면 발견</span></div>
+    <div><b>{{BATTLE_N}}</b><span>전투 대사 발견</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>어떻게 봤나</h2>
+  <ul>
+    <li>듣는 이는 말하는 사람·대사·장소만 보고 추측했다. 장면 배치는 보여 주지 않았다. 값은 대사 자료의 <code>Listener</code>에 들어 있다(인물, 또는 모두·적·혼잣말).</li>
+    <li>스토리 장면은 게임이 재생하는 그대로 한 줄씩 돌려, 그 줄이 뜨는 순간의 위치와 방향을 쟀다. 이제 화자는 앞사람이 아니라 적힌 듣는 이를 본다.</li>
+    <li>전투 대사는 스테이지마다 자동 전투를 한 번 돌리면서 실제로 나온 대사만 쟀다. 조건이 맞지 않아 안 나온 사건의 대사는 빠져 있다.</li>
+    <li>붉은 항목은 고쳐야 할 가능성이 높고, 노란 항목은 연출 의도일 수 있고, 회색은 참고다. 추측이 틀려서 걸린 줄도 섞여 있다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>고친 것</h2>
+  <ul>
+    <li>걸어가서 누구를 보라고 적은 161곳이 도착한 뒤 걸음 방향 그대로 서 있었다. 이제 도착하면 적힌 방향을 본다.</li>
+    <li>장면 단계에 방향 대신 사람 이름을 적을 수 있다. 진진은 원소를, 순유는 조조를, 장비는 유비·관우를 보도록 이름으로 바꿨다.</li>
+    <li>17장 정원 밖에서 들리는 다섯 줄은 무대 밖 목소리로 표시했고, 27장 끝 진영에서 말하는 병사는 화자와 배역 이름을 맞췄다.</li>
+    <li>화자 등 돌림 36 → 21, 화자가 무대에 없음 9 → 2, 비껴 봄 76 → 53. 아래 목록은 고친 뒤 남은 것이다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>스토리 장면</h2>
+  {{STORY}}
+</section>
+
+<section>
+  <h2>전투 대사</h2>
+  <p class="sub">전투에서는 화자를 저절로 돌리지 않는다. 적을 보며 뒤의 아군에게 명령하는 줄도 여기 걸린다.</p>
+  {{BATTLE}}
+</section>
+
+<section>
+  <h2>이벤트 버프·디버프 수치</h2>
+  <p>퍼센트 능력치(공격·방어·정신·순발·사기)를 바꾸는 이벤트는 모두 ±20%로 맞췄다. 20이 아닌 값은 이제 로드 오류다. 이동력·사거리(칸 단위)와 상태이상은 그대로다.</p>
+  <div class="scroll plain"><table>
+    <thead><tr><th>스테이지</th><th>사건</th><th>대상</th><th>능력치</th><th class="num">전</th><th class="num">후</th></tr></thead>
+    <tbody>
+    <tr><td>B17 광릉</td><td>기령 격파</td><td>적 전체</td><td>공격</td><td class="num">−10</td><td class="num">−20</td></tr>
+    <tr><td>B20 망탕산</td><td>채양 격파</td><td>적 전체</td><td>공격</td><td class="num">−10</td><td class="num">−20</td></tr>
+    <tr><td>B23 신야</td><td>책사 둘 격파</td><td>적 전체</td><td>정신·순발·사기</td><td class="num">−15</td><td class="num">−20</td></tr>
+    <tr><td>B25</td><td>패주(시작)</td><td>패주군·후위</td><td>공격·방어·정신·순발·사기</td><td class="num">−30</td><td class="num">−20</td></tr>
+    <tr><td>B25</td><td>패주(시작)</td><td>허저(1턴)</td><td>공격·방어·정신·순발·사기</td><td class="num">−30</td><td class="num">−20</td></tr>
+    <tr><td>B25V</td><td>시작</td><td>피난민 6무리</td><td>방어</td><td class="num">+100</td><td class="num">+20</td></tr>
+    <tr><td>B27V</td><td>시작</td><td>주유</td><td>방어</td><td class="num">+30</td><td class="num">+20</td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin-top:10px">B25V 피난민의 방어 +100은 연출용 수치가 아니라 피난민이 쉽게 죽지 않게 하는 장치였다. +20으로 내려간 만큼 그 전투는 다시 재 봐야 한다.</p>
+</section>
+
+<section>
+  <h2>특성치 반영 내용</h2>
+  <div class="scroll plain"><table>
+    <thead><tr><th>특성</th><th>효과</th><th class="num">전</th><th class="num">후</th></tr></thead>
+    <tbody>
+    <tr><td>상태이상연장</td><td>약화·혼란·상태이상 +2턴 (전: 2배)</td><td class="num">500</td><td class="num">1000</td></tr>
+    <tr><td>장구</td><td>삭제. 종횡가는 대신 상태이상연장을 배운다</td><td class="num">1000</td><td class="num">–</td></tr>
+    <tr><td>선봉</td><td>매 차례 공격 +20%</td><td class="num">500</td><td class="num">1000</td></tr>
+    <tr><td>금쇄</td><td>주변 8칸 방어 +20%</td><td class="num">500</td><td class="num">1200</td></tr>
+    <tr><td>추행진</td><td>자신과 주변 8칸 이동력 +2</td><td class="num">500</td><td class="num">1200</td></tr>
+    <tr><td>고무</td><td>주변 8칸 정신 +20%</td><td class="num">1000</td><td class="num">1200</td></tr>
+    <tr><td>지균 · 호인</td><td>인접 순발·사기 +20%</td><td class="num">1500</td><td class="num">1200</td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin-top:10px">물리 공격·공격 책략이 맞으면 약화를 거는 특성(호통·함진·사기꺾기·충격·위압, 능력치 저하 다섯, 이동속도 저하)은 손대지 않았다.</p>
+</section>
+</main>

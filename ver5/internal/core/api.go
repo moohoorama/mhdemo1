@@ -287,6 +287,13 @@ func (e *Engine) SetImmortal(who string) { e.immortal = who }
 // (cmd/_campaign -subs, the bonus objectives its AI player misses).
 func (e *Engine) SimGrant(item string, n int) { e.gain(item, n) }
 
+// SimLevel lifts every officer in the party to at least level (promoted and refitted), for balance runs.
+func (e *Engine) SimLevel(level int) {
+	for _, id := range keys(e.charIDs) {
+		e.joinAt(e.char(id), level)
+	}
+}
+
 func (e *Engine) undying(v *Unit) bool {
 	if e.immortal == "" {
 		return false

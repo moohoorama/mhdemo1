@@ -24,6 +24,18 @@
     "leather_clothes"
    ]
   },
+  "weapons_steel": {
+   "Name": "대장간",
+   "Items": [
+    "steel_sword",
+    "steel_spear",
+    "steel_bow",
+    "bamboo_fan",
+    "iron_gloves",
+    "iron_armor",
+    "tiger_skin"
+   ]
+  },
   "tools": {
    "Name": "도구점",
    "Items": [

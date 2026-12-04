@@ -12,6 +12,7 @@
   "camp": {
    "Map": "S_gongsun_camp",
    "Name": "계교 · 공손찬의 진영",
+   "Music": "emerald-peaks",
    "Time": "dusk",
    "At": [
     24,
@@ -280,6 +281,7 @@
   "tent": {
    "Map": "S_tent_mid",
    "Name": "공손찬의 막사",
+   "Music": "mountains-rivers",
    "At": [
     10,
     8

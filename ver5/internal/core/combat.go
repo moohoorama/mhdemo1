@@ -224,7 +224,7 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 
 // critForced tells whether the blow is a certain critical.
 func (e *Engine) critForced(u, v *Unit, s content.Skill) bool {
-	if e.has(u, content.FxCritWounded) && e.wounded(v) || e.has(u, content.FxLoneCritLeader) && e.alone(u) && (v.Rank == "commander" || v.Rank == "boss") ||
+	if e.has(u, content.FxCritWounded) && e.wounded(v) ||
 		e.has(u, content.FxCritAiling) && statWeakened(v) {
 		return true
 	}
@@ -1107,9 +1107,6 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
 		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) && turns >= 2 {
 			turns += int(e.fx(u, content.FxBuffExtend))
-		}
-		if s.Kind == content.KindStatus && s.Effect != "confusion" && q.Faction != u.Faction && e.has(u, content.FxStatusDouble) {
-			turns *= 2
 		}
 		if s.Kind == content.KindStatus || s.Kind == content.KindMixed && !ally {
 			turns += int(e.fx(u, content.FxDebuffTurns))

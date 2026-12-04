@@ -12,6 +12,7 @@
   "camp": {
    "Map": "S_gongsun_camp",
    "Name": "계교 · 공손찬의 진영",
+   "Music": "suno-journey",
    "At": [
     11,
     8
@@ -201,6 +202,7 @@
   "pingyuan": {
    "Map": "S_pingyuan",
    "Name": "평원현",
+   "Music": "quiet-water",
    "At": [
     24,
     2
@@ -462,6 +464,7 @@
   "office": {
    "Map": "S_zhuo_office",
    "Name": "평원현 · 현청",
+   "Music": "empty-mountain",
    "At": [
     9,
     5
@@ -540,6 +543,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "quiet-water",
    "At": [
     7,
     7
@@ -587,6 +591,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "At": [
     6,
     7

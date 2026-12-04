@@ -31,11 +31,12 @@ type Step struct {
 	Push    float64     // cells a Strike drives its target back along the blow, still bracing
 	Crit    bool        // a Strike is a critical blow: a burst of sparks and a double flash as it lands
 	Gather  float64     // seconds a Strike's striker gathers itself, whitening, before the motion
-	Through float64     // a Strike dealt dashing through: the striker comes out this many cells beyond the target as it lands
+	Through    float64     // a Strike dealt dashing through: the striker comes out this many cells beyond the target as it lands
+	FaceTarget bool        // with Strike: turn to face the target even while walking/riding (crowd-sim melee)
 	Speed   float64     // walking speed, 1 when 0 (2 runs, .6 drags)
 	After   float64     // seconds after the group starts
-	Face    string
-	Look    string // turn this way for a moment, then back
+	Face    string // turn this way for good: a diagonal (NE, SE, SW, NW), or a cast member to turn toward wherever they stand then; with Move, once the walk is done
+	Look    string // turn this way, or toward this cast member, for a moment, then back
 	Play    string
 	Emote   string
 	Say     string // a speech bubble on the map, without the dialogue scroll
@@ -50,6 +51,8 @@ type Step struct {
 	Time    string  // day (""), dusk, night or dawn from now on
 	Sprite  string  // the actor stands as this sprite from now on
 	Prop    []any   // [name, u, v] puts a map prop down, [name] takes it away, [name, actor] makes it move with that actor; "name#2" is one more of that prop
+	Gate    string  // "open" or "closed": the scene map's gates that have a picture of both (sgate_open, sgate_closed) swing that way
+	Hide    bool    // the actor is off the stage at once, where it is: taken up into someone's arms (whose Sprite now carries it)
 	Pose    string  // the motion the actor rests in from now on (sit, lie, kneel …); "idle" stands again
 	Gait    string  // the motion the actor walks or rides in from now on, one of its sheet's looping rows; "walk" again when "-"
 	Ease    string  // with Move: one stroke straight to the end at Speed on average, "line" even, "in" checked then gathering speed (a rider closing for the next blow), "out" fast then slowing to a stop
@@ -62,6 +65,7 @@ type Step struct {
 	Shoot     *Shoot    // the actor looses an arrow at the stage's halberd and the camera chases it
 	Arrow     []float64 // with Play "attack": the actor's arrow leaves as the bow is let go and lands on this [u, v] (volleys from a wall)
 	FireArrow bool      // with Arrow: the arrow flies burning and goes on burning a while where it comes down
+	ArrowAt   string    // with Arrow: the cast member the arrow comes down on; as it lands they answer with React ("block" when empty: shield up, the block's sparks; "hit": they reel) and the arrow does not stand in the ground
 	Shout     string    // the actor cries these words out: big bold letters stamped over its head, rising and fading (not a balloon)
 	ShoutSize float64   // with Shout: the letters' size in UI px (30 when 0)
 	Tempo     float64   // with Strike or Play: the motions (the blow and the answer to it) play this many times their speed
@@ -79,8 +83,9 @@ type Step struct {
 	Hop       int       // the actor jumps this many times where it stands (a cheer)
 	Brawl     string    // the actor keeps trading blows with this cast member, without holding up the beats, until either falls; "-" stops
 	Drop      string    // an off-stage cast member that appears where the actor is and falls (a rider thrown from the saddle; Sprite gives the actor its riderless horse)
-	End       string    // with Move: the facing the actor takes once the walk is done
+	End       string    // with Move: the facing the actor takes once the walk is done, a diagonal or a cast member to turn toward
 	Ink       string    // a cue of an ink-map show over the scene: "<show> open|marks|close", "<show> wash|fade|stroke|mark|unmark|clash|unclash <id>" (graphics/inkmap)
+	Fade      string    // "out" fades the stage to black while the action goes on; "in" brings it back
 }
 
 // Shoot is an arrow loosed at the halberd standing on the stage (the scene's halberd effect), flown over the map with
@@ -107,11 +112,18 @@ type Actor struct {
 	Bound   bool     // a prisoner with a rope round his arms: walks and turns, but never gestures, bows or plays a motion
 }
 
+// CheckIgnore records an intentional placement overlap (for check_scenes.py) together with its reason.
+type CheckIgnore struct {
+	Who    string
+	Prop   string
+	Reason string
+}
+
 // Scene is one stretch of story nodes staged on one map.
 type Scene struct {
-	ID             string   `json:"-"`
-	File           string   `json:"-"` // the file it was read from
-	CastOrder      []string `json:"-"` // the cast keys in the order the file lists them
+	ID             string        `json:"-"`
+	File           string        `json:"-"` // the file it was read from
+	CastOrder      []string      `json:"-"` // the cast keys in the order the file lists them
 	Map            string
 	Time           string
 	Cut            bool               `json:",omitempty"` // fade into a fresh scene even when the map stays the same
@@ -121,11 +133,12 @@ type Scene struct {
 	Snow           float64            `json:",omitempty"` // 0..1: snow lies on the scene; its trees and bushes are the snow pictures and the grass white unless Grass says otherwise
 	Steps          float64            `json:",omitempty"` // the walkers' footsteps and hoof beats at this share of their volume; 0 keeps them whole
 	Nodes          []string
-	NoSkip         []string `json:",omitempty"` // nodes whose beats play out whole: a click waits for them (a duel whose blows and pushes land in turn)
-	Mute           []string `json:",omitempty"` // nodes whose speakers get no talking bubble on the map: the dialogue scroll alone carries the line
-	Focus          []string `json:",omitempty"` // nodes whose beats and lines bring their actors into view
-	NarrationBelow []string `json:",omitempty"` // narration nodes that leave the centre of the map visible
-	Ambient        []Step   // run once as the scene opens (fires, braziers, smoke, sentries, chatter)
+	NoSkip         []string      `json:",omitempty"` // nodes whose beats play out whole: a click waits for them (a duel whose blows and pushes land in turn)
+	Mute           []string      `json:",omitempty"` // nodes whose speakers get no talking bubble on the map: the dialogue scroll alone carries the line
+	Focus          []string      `json:",omitempty"` // nodes whose beats and lines bring their actors into view
+	NarrationBelow []string      `json:",omitempty"` // narration nodes that leave the centre of the map visible
+	CheckIgnore    []CheckIgnore `json:",omitempty"` // intentional prop overlaps ignored by check_scenes.py, each with a reason
+	Ambient        []Step        // run once as the scene opens (fires, braziers, smoke, sentries, chatter)
 	Cast           map[string]Actor
 	Beats          map[string][][][]Step // node -> per speaker line -> groups of steps
 }
@@ -311,3 +324,6 @@ func Base(key string) string {
 	base, _, _ := strings.Cut(key, "#")
 	return base
 }
+
+// Diagonal reports whether dir is one of the four ways a person can be told to face.
+func Diagonal(dir string) bool { return diagonal[dir] }

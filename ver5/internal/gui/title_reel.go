@@ -1,13 +1,19 @@
 package gui
 
 import (
+	"encoding/json"
 	"fmt"
 	"image"
 	"image/color"
 	"math"
 	"math/rand/v2"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"srpg/internal/content"
 	"srpg/internal/scenes"
 )
 
@@ -16,13 +22,15 @@ import (
 // round and round while the title is up. A shot is seen as if remembered: bright in a circle, darkening past its
 // rim, the circle somewhere else on the screen each time but never cut by its edge.
 type titleReel struct {
-	reel  *scenes.Reel
-	i     int
-	scene *scene  // the shot on the stage; nil until the title opens one
-	hold  float64 // seconds the finished shot has lingered
-	t     float64 // seconds since the shot's last group began
-	out   float64 // 0 → 1: the finished shot darkening before the next
-	round int     // shots opened so far: picks each circle's place
+	reel   *scenes.Reel
+	unlock map[string]string // shot ID → the waypoint the story must have reached for it to be shown (unlock.json)
+	skip   bool              // a click on the reel: the shot darkens now and the next opens
+	i      int
+	scene  *scene  // the shot on the stage; nil until the title opens one
+	hold   float64 // seconds the finished shot has lingered
+	t      float64 // seconds since the shot's last group began
+	out    float64 // 0 → 1: the finished shot darkening before the next
+	round  int     // shots opened so far: picks each circle's place
 	// the remembered circle, in world px of the battle viewport
 	cx, cy, r float64
 	mask      *ebiten.Image
@@ -43,7 +51,48 @@ const (
 func (g *Game) loadTitleReel(path string) {
 	if r, err := scenes.LoadReel(path); err == nil {
 		g.reel = &titleReel{reel: r}
+		if b, err := os.ReadFile(filepath.Join(filepath.Dir(path), "unlock.json")); err == nil {
+			_ = json.Unmarshal(b, &g.reel.unlock) // its "_" note names no shot
+		}
 	}
+}
+
+// reelShown reports which of the reel's shots the title shows: those whose waypoint (unlock.json) the story has
+// reached, as the chronicle keeps it — a point of that waypoint or of a later one, on the same telling when the
+// waypoint is one telling's (연의 or 가상). The reel grows with the game; a new player sees the Yellow Turbans only.
+func (g *Game) reelShown() []bool {
+	r := g.reel
+	ways := g.S.Data.Waypoints()
+	index := func(node string) int {
+		return slices.IndexFunc(ways, func(w content.Waypoint) bool { return w.Node == node })
+	}
+	var reached []content.Waypoint
+	for _, e := range g.S.Chronicle() {
+		if i := index(e.Node); i >= 0 && !e.Bad {
+			reached = append(reached, ways[i])
+		}
+	}
+	shown := make([]bool, len(r.reel.Shots))
+	for i, shot := range r.reel.Shots {
+		need, ok := r.unlock[shot.ID]
+		at := index(need)
+		shown[i] = !ok || at >= 0 && slices.ContainsFunc(reached, func(w content.Waypoint) bool {
+			telling := strings.Contains(ways[at].Act, "-") // 2막-연의, 2막-가상
+			return index(w.Node) >= at && (!telling || w.Act == ways[at].Act)
+		})
+	}
+	return shown
+}
+
+// nextShot is the shot after i the title shows, round to the first.
+func (g *Game) nextShot(i int) int {
+	shown, n := g.reelShown(), len(g.reel.reel.Shots)
+	for k := 1; k <= n; k++ {
+		if j := (i + k) % n; shown[j] {
+			return j
+		}
+	}
+	return 0
 }
 
 // onTitle reports whether the plain title screen is up: no game, and nothing opened over it from its menu.
@@ -73,14 +122,22 @@ func (g *Game) updateTitleReel(dt float64) {
 		return
 	}
 	if !g.reelPlaying() {
+		if !g.reelShown()[r.i] {
+			r.i = g.nextShot(r.i)
+		}
 		g.openShot(r.i)
 		return
+	}
+	if mouseJustPressed(ebiten.MouseButtonLeft) && g.overlay() == "" { // a touch on the reel, clear of the menu
+		if x, _ := cursorPos(); float64(x) < reelMenuEdge*float64(uiW) {
+			r.skip = true
+		}
 	}
 	if s := g.scene; s.gi >= len(s.groups)-1 {
 		r.t += dt
 	}
 	shot := r.reel.Shots[r.i]
-	ending := shot.End > 0 && r.t >= shot.End // the people play on while it darkens
+	ending := r.skip || shot.End > 0 && r.t >= shot.End // the people play on while it darkens
 	if !ending && g.sceneBusy() {
 		return
 	}
@@ -89,8 +146,7 @@ func (g *Game) updateTitleReel(dt float64) {
 		return
 	}
 	if r.out += dt / reelFade; r.out >= 1 {
-		r.i = (r.i + 1) % len(r.reel.Shots)
-		g.openShot(r.i)
+		g.openShot(g.nextShot(r.i))
 	}
 }
 
@@ -109,7 +165,7 @@ func (g *Game) openShot(i int) {
 	g.setZoomImmediate(max(1, shot.Zoom))
 	g.scene.node, g.scene.held = def.Nodes[0], map[string]bool{}
 	g.startLine(0)
-	r.i, r.scene, r.hold, r.out, r.t = i, g.scene, 0, 0, 0
+	r.i, r.scene, r.hold, r.out, r.t, r.skip = i, g.scene, 0, 0, 0, false
 	const step = 1.0 / 30
 	for t := 0.0; t < shot.Lead; t += step { // played in the dark: it opens with them already on the move
 		g.updateScene(step)

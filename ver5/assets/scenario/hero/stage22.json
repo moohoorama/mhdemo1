@@ -315,7 +315,8 @@
  ],
  "Reward": {
   "money": 1500,
-  "yang_youji_bow": 1
+  "yang_youji_bow": 1,
+  "insu_high": 1
  },
  "Areas": [
   {
@@ -386,7 +387,8 @@
      "Lines": [
       {
        "Actor": "zhangwu",
-       "Text": "유표의 개가 왔구나! 강 건너 진 형이 네놈들 등을 벨 것이다!"
+       "Text": "유표의 개가 왔구나! 강 건너 진 형이 네놈들 등을 벨 것이다!",
+       "Listener": "foe"
       }
      ]
     },
@@ -395,7 +397,8 @@
      "Lines": [
       {
        "Actor": "chensun",
-       "Text": "장 형, 강 이쪽은 염려 마시오. 배 한 척도 못 대게 하겠소."
+       "Text": "장 형, 강 이쪽은 염려 마시오. 배 한 척도 못 대게 하겠소.",
+       "Listener": "zhangwu"
       }
      ]
     },
@@ -404,7 +407,8 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "형님, 강 건너는 이 운장이 맡겠습니다. 같은 때에 치십시오."
+       "Text": "형님, 강 건너는 이 운장이 맡겠습니다. 같은 때에 치십시오.",
+       "Listener": "liubei"
       }
      ]
     }
@@ -442,7 +446,8 @@
      "Lines": [
       {
        "Actor": "caihe",
-       "Text": "형님, 관우는 아직 강 건너에 있소. 지금이오!"
+       "Text": "형님, 관우는 아직 강 건너에 있소. 지금이오!",
+       "Listener": "zhangwu"
       }
      ]
     },
@@ -451,7 +456,8 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "복면 무리가……! 도적이 이런 데까지!"
+       "Text": "복면 무리가……! 도적이 이런 데까지!",
+       "Listener": "self"
       }
      ]
     }
@@ -470,7 +476,8 @@
      "Lines": [
       {
        "Actor": "caihe",
-       "Text": "형님, 관우의 배가 돌아옵니다!"
+       "Text": "형님, 관우의 배가 돌아옵니다!",
+       "Listener": "zhangwu"
       }
      ]
     }

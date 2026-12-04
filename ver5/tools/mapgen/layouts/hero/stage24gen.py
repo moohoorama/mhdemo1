@@ -239,7 +239,7 @@ stage = {
                {'Name': '선봉', 'Area': VAN_SEAT, 'Required': ['zhaoyun']},
 ],
     'Enemies': road_units + ford_units,
-    'Reward': {'money': 2000, 'meteor_hammer': 1},
+    'Reward': {'money': 2000, 'meteor_hammer': 1, 'insu_high': 1},
     'Areas': areas,
     'Events': events,
     'Faction': 'wei',

@@ -130,6 +130,9 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 				if !ailment && !contains(BuffStats, a.Stat) || ailment != (a.Value == 0) || a.Value < -100 || a.Value > 100 || a.Turns < 0 || a.Turns > 99 || len(a.Targets) == 0 {
 					return nil, nil, fmt.Errorf("battle event %s: buff action", event.ID)
 				}
+				if contains(BuffPercentStats, a.Stat) && a.Value != EventBuffPercent && a.Value != -EventBuffPercent {
+					return nil, nil, fmt.Errorf("battle event %s: a %s buff is %d%% either way, not %d", event.ID, a.Stat, EventBuffPercent, a.Value)
+				}
 			case "damage":
 				if a.Value < 1 || a.Value > 99 || len(a.Targets) == 0 {
 					return nil, nil, fmt.Errorf("battle event %s: damage action", event.ID)
@@ -194,6 +197,9 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 				for _, line := range a.Lines {
 					if _, known := d.Characters[line.Actor]; !(actors[line.Actor] || line.Offstage && known) || line.Text == "" || seen[line.Actor] {
 						return nil, nil, fmt.Errorf("battle dialogue %s", event.ID)
+					}
+					if !validListener(line.Listener, line.Actor, refs.listener(d)) {
+						return nil, nil, fmt.Errorf("battle dialogue %s: listener %s", event.ID, line.Listener)
 					}
 					seen[line.Actor] = true
 				}
@@ -347,7 +353,8 @@ func validateCutscene(s Stage, event string, groups [][]Step, refs *battleRefs) 
 			case "face":
 				ok = refs.targets[st.Unit] && (st.By == "") == in(st.Facing, "NE", "SE", "SW", "NW") && (st.By == "" || refs.targets[st.By])
 			case "say":
-				ok = refs.targets[st.Unit] && st.Text != "" && st.Seconds >= 0 && st.Seconds <= 30
+				ok = refs.targets[st.Unit] && st.Text != "" && st.Seconds >= 0 && st.Seconds <= 30 &&
+					validListener(st.Listener, st.Unit, func(id string) bool { return refs.targets[id] })
 			case "leave", "fall":
 				ok = refs.targets[st.Unit]
 			case "look", "dust":

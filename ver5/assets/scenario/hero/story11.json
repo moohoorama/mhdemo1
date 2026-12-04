@@ -14,12 +14,14 @@
    "ID": "c11-02",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "현덕! 오늘 다리를 지킨 건 네 아우들이다. 연합 진영에서 한 약속, 이제야 지키마."
   },
   {
    "ID": "c11-03",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "백마의종의 말 가운데 가장 빠른 놈이다. 운장이든 익덕이든 마음대로 타라."
   },
   {
@@ -33,18 +35,21 @@
    "ID": "c11-05",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "gongsunzan",
    "Text": "진짜 주는 거유? 형, 형! 백마유, 백마!"
   },
   {
    "ID": "c11-06",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "……좋은 말이군. 익덕, 네가 타라. 네 사모에는 빠른 말이 어울린다."
   },
   {
    "ID": "c11-07",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "all",
    "Text": "말 한 마리에 저리 좋아하니, 북평 가면 백 마리 달라 하겠구먼."
   },
   {
@@ -56,60 +61,70 @@
    "ID": "c11-e1",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "self",
    "Text": "……백마가 계수를 건너는 모습이 참으로 볼 만했다고? 다음엔 물에 빠지지 않게 조심하라고?"
   },
   {
    "ID": "c11-e2",
    "Kind": "say",
    "Speaker": "chenzhen",
+   "Listener": "gongsunzan",
    "Text": "장군, 소인은 화친의 글이라고만 들었습니다. 봉인을 뜯어 본 적이—"
   },
   {
    "ID": "c11-e2b",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "chenzhen",
    "Text": "나를 농락하는구나!"
   },
   {
    "ID": "c11-e3",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gongsunzan",
    "Text": "형님, 칼을 거두십시오. 사자를 베면 화친을 깬 사람은 형님이 됩니다."
   },
   {
    "ID": "c11-e4",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "chenzhen",
    "Text": "먼 길 오셨소. 사자께서 쉬실 곳으로 모시겠소."
   },
   {
    "ID": "c11-e5",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "self",
    "Text": "원본초 이놈……. 화친을 하자면서 나를 비웃고, 내가 사자를 베면 화친을 깬 놈으로 만들고. 양쪽으로 나를 갖고 놀았어."
   },
   {
    "ID": "c11-e6",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "……머리가 좀 식으니 정신이 드는군. 백마의종이 반이나 꺾였다. 지금은 화친하고 군사를 추스를 때다."
   },
   {
    "ID": "c11-e7",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "사자에게는 내가 화친을 받아들인다고 전하겠다."
   },
   {
    "ID": "c11-e8",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gongsunzan",
    "Text": "좋은 결정이십니다, 형님."
   },
   {
    "ID": "c11-e9",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "……아까는 네 덕에 원본초 손에 놀아나지 않았다. 이거나 받아 둬라."
   },
   {
@@ -138,30 +153,35 @@
    "ID": "c11-b1",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "gongsunzan",
    "Text": "서주목 도겸 공의 막료, 손건이라 하옵니다."
   },
   {
    "ID": "c11-b2",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "gongsunzan",
    "Text": "조조가 아비의 원수를 갚는다며 서주로 쳐들어왔습니다. 사군께서는 팽성에서 잔을 나누신 공손 장군의 의리를 믿고 구원을 청하라 하셨습니다."
   },
   {
    "ID": "c11-b3",
    "Kind": "say",
    "Speaker": "gongsunzan",
+   "Listener": "liubei",
    "Text": "화친은 했다만 원본초는 믿을 놈이 못 된다. 나는 북평을 비울 수 없어. 현덕, 네가 가라. 자룡도 데려가고."
   },
   {
    "ID": "c11-b4",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "gongsunzan",
    "Text": "팽성에서 도 사군께 받은 곡식 값을 갚을 때가 됐군요."
   },
   {
    "ID": "c11-b5",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "서주까지는 제가 길을 안내하겠습니다. 청주를 지나 북해를 거쳐 가는 길입니다. 북해는 제 고향이라 길이 훤합니다."
   },
   {
@@ -184,42 +204,49 @@
    "ID": "c11-r1",
    "Kind": "say",
    "Speaker": "taishici",
+   "Listener": "liubei",
    "Text": "길을 막아 송구하오. 혹시 평원의 유현덕 공이시오?"
   },
   {
    "ID": "c11-r2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "taishici",
    "Text": "그렇소만."
   },
   {
    "ID": "c11-r3",
    "Kind": "say",
    "Speaker": "taishici",
+   "Listener": "liubei",
    "Text": "동래 사람 태사자, 자는 자의요. 북해 공융 공께서 황건에게 에워싸여 계시오. 어머니께서 공께 입은 은혜를 갚으라 하셔서, 포위를 뚫고 구원을 청하러 나왔소."
   },
   {
    "ID": "c11-r4",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "taishici",
    "Text": "문거 공께서……. 연합 진영에서 뵌 분이오. 서주로 가는 길이 북해를 지나니, 함께 갑시다."
   },
   {
    "ID": "c11-r5",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei·taishici",
    "Text": "성을 에워싼 건 관해의 무리입니다. 성 동쪽에 진채를 세웠다고 들었습니다."
   },
   {
    "ID": "c11-r6",
    "Kind": "say",
    "Speaker": "taishici",
+   "Listener": "liubei",
    "Text": "그럼 나는 먼저 포위를 뚫고 성으로 돌아가, 구원이 온다고 공께 알리겠소. 해자 다리를 걷고 버틸 터이니, 진채만 쳐 주시오."
   },
   {
    "ID": "c11-r7",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "가자. 여울만 건너면 성문 앞이다."
   },
   {
@@ -239,12 +266,14 @@
    "ID": "c11-p1",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "liubei",
    "Text": "공손 장군께서 급히 찾으십니다. 서주에서 사자가 왔습니다."
   },
   {
    "ID": "c11-p2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "messenger",
    "Text": "곧 가겠다."
   },
   {

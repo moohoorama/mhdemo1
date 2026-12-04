@@ -17,7 +17,6 @@ const (
 	FxCritScholar        = "crit_vs_scholar"      // physical attacks on a scholar class always crit
 	FxCritMounted        = "crit_vs_mounted"      // physical attacks on a mounted class always crit
 	FxCritWounded        = "crit_vs_wounded"      // attacks on a target at half HP or less always crit
-	FxLoneCritLeader     = "lone_crit_leader"     // with no ally around, attacks on a commander or boss always crit
 	FxDoubleAlways       = "double_always"        // second strike chance is 100%
 	FxDoubleVsAiling     = "double_vs_ailing"     // second strike chance is 100% against a foe whose stats are lowered
 	FxAssist             = "assist"               // follows an ally's physical attack on a foe in reach; value is the damage share
@@ -100,7 +99,7 @@ const (
 	FxSpellSure          = "spell_sure"           // its damaging spells always hit
 	FxConfusionSure      = "confusion_sure"       // its single-target confusion spell always hits
 	FxSpellStat          = "spell_stat:"          // + stat: decreases that stat after damaging spells
-	FxDebuffTurns        = "debuff_turns"         // extra turns on this unit's debuffs and confusion
+	FxDebuffTurns        = "debuff_turns"         // extra turns on the stat debuffs, confusion and ailments this unit casts
 	FxCritConfusion      = "crit_confusion"       // a physical critical applies confusion
 	FxRangedSlow         = "ranged_slow"          // move reduction from its first direct hit, melee or ranged
 	FxManaDrain          = "mana_drain"           // share of target's max MP drained by its first direct hit
@@ -139,7 +138,6 @@ const (
 	FxCleanse            = "cleanse"              // harmful statuses end at turn start
 	FxSpellCure          = "spell_cure"           // its spells on its own side (heal, buff, ...) also end the target's harmful statuses
 	FxAbsorbMana         = "absorb_mana"          // defeating a foe takes the spell points the foe had left
-	FxStatusDouble       = "status_double"        // the debuffs and ailments it casts last twice as long
 	FxCritAiling         = "crit_vs_ailing"       // attacks and spells on a foe with an ailment always crit
 	FxPassAilments       = "pass_ailments"        // at turn start its harmful statuses pass to an adjacent enemy
 	FxBlendBonus         = "blend_bonus"          // the lower of equipped attack and mind rises to their average
@@ -160,7 +158,7 @@ var TraitEffects = map[string]bool{}
 
 func init() {
 	for _, k := range []string{FxDiagonal, FxLongReach, FxRetreatSweep, FxCritAlways, FxCritBoost, FxSpellCrit, FxCritAmbush, FxCritScholar,
-		FxCritMounted, FxCritWounded, FxLoneCritLeader, FxDoubleAlways, FxDoubleVsAiling, FxAssist, FxRetaliate, FxGuardian, FxSplashCross, FxSplashCrossRanged, FxSplashSquare, FxSplashSquareRanged,
+		FxCritMounted, FxCritWounded, FxDoubleAlways, FxDoubleVsAiling, FxAssist, FxRetaliate, FxGuardian, FxSplashCross, FxSplashCrossRanged, FxSplashSquare, FxSplashSquareRanged,
 		FxPierce, FxFlank, FxSweep, FxHeavy, FxCounterBoost, FxKnockback, FxTerrainCap, FxTerrainFloor, FxGrassFactor, FxTerrainFactor, FxWetFactor, FxSwimFactor, FxCastleFactor, FxAmbushFactor, FxWard, FxDeputyPlus, FxPoison, FxPoisonBoost, FxLifeSteal, FxPlunder,
 		FxMissHalf, FxOutnumbered, FxCompanions, FxFormationDefense, FxRangedDefense, FxMeleeWard, FxMobileAttack, FxMobileGuard, FxRangePower, FxDenseFire, FxCastleDefenseMind, FxReprisal, FxStatIncrease, FxLone, FxChargePower, FxChargeShock, FxChargeAccuracy, FxMountedShot, FxOpening,
 		FxDesperate, FxGrit, FxHoldGround, FxRangedSure, FxRout,
@@ -168,7 +166,7 @@ func init() {
 		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxCloseShot, FxSpellRange,
 		FxSpellSure, FxConfusionSure, FxSpellSlow, FxSpellStat, FxDebuffTurns, FxCritConfusion, FxRangedSlow, FxManaDrain, FxStillRecovery, FxAuraCleanStats, FxHPScale, FxMPScale, FxPhysicalWard, FxLowHPStats, FxSpellWard, FxChain, FxSure, FxCritElement, FxPower, FxPatience, FxFinisher, FxDispelBuffs, FxSpellLeech, FxDispel,
 		FxStatusImmune, FxStatusWard, FxHealBonus, FxAura, FxAuraMana, FxItemShare, FxItemPower, FxManaRegen,
-		FxBloodCost, FxRegen, FxWoundRegen, FxBuffExtend, FxDefenseMindBalance, FxLastStand, FxCostHalf, FxCleanse, FxSpellCure, FxAbsorbMana, FxStatusDouble, FxCritAiling, FxPassAilments,
+		FxBloodCost, FxRegen, FxWoundRegen, FxBuffExtend, FxDefenseMindBalance, FxLastStand, FxCostHalf, FxCleanse, FxSpellCure, FxAbsorbMana, FxCritAiling, FxPassAilments,
 		FxBlendBonus, FxDeputyAppoint, FxWield, FxEvade, FxAccuracy, FxPouchHeal,
 		FxHitStatus, FxDoubleWard, FxCharm, FxManaMax, FxManaPlus} {
 		TraitEffects[k] = true

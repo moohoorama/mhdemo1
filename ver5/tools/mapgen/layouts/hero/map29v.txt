@@ -1,0 +1,27 @@
+# B29V 상용 전투 (30x26): 북서 산악 상용성(남서 뒷문 m--), 남동 양양 방면 출진, 북동 계곡천, 중앙 자연 산악 능선, 남서 신씨 마을
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- gt- s-- w-- w-- w-- s-- gt- u-- u-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- gt- gt- g-- s-- w-- w-- w-- s-- gt- u-- u-- n-- n-- n-- n--
+n-- n-- n-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- d-r gt- g-- g-- g-w s-- w-- w-- w-- s-- gt- u-- u-- n-- n-- n--
+n-- n-- u-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c-- gt- gt- gt- g-- g-- g-- g-w s-- w-- w-- w-- s-- gt- u-- u-- n-- n--
+n-- n-- u-- c-- i-- i-- i-- i-- i-- i-- i-- i-- c-- gt- gt- g-- g-- d-r g-- d-r g-- s-- w-- w-- w-- s-- gt- u-- u-- n--
+n-- n-- u-- c-- i-- i-- i-- i-- i-- i-- i-- i-- c-- g-- g-- g-- gt- gt- gt- gt- g-- g-w s-- w-- w-- w-- s-- gt- u-- u--
+n-- n-- u-- c-- i-- l-- l-- io- l-- l-- l-- l-- ip- l-- l-- l-- gt- gt- gt- gt- d-r g-- g-- s-- w-- w-- w-- s-- gt- gt-
+n-- u-- u-- c-- i-- l-- l-- l-- l-- l-- l-- l-- ip- l-- l-- l-- g-- g-- gt- gt- gt- gt- d-r g-w s-- w-- w-- w-- s-- gt-
+n-- u-- gt- c-- i-- l-- l-- i-- i-- i-- i-- i-- c-- g-- l-- l-- l-- g-- g-- gt- gt- gt- gt- g-- g-- s-- w-- w-- w-- s--
+n-- u-- gt- c-- i-- l-- l-- i-- i-- i-- i-- i-- c-- g-- g-- g-- l-- l-- g-- g-- g-- gt- gt- gt- g-- g-w s-- w-- w-- w--
+n-- u-- gt- c-- c-- m-- m-- c-- c-- c-- c-- c-- c-- g-- g-- g-- g-- gz- l-- g-- gz- g-- gt- gt- gt- g-- g-- s-- w-- w--
+u-- u-- gt- gt- g-- l-- l-- g-- g-- g-- gt- gt- gt- gt- gt- gt- g-- lk- l-- l-- lk- gz- g-- g-- g-- g-- g-- g-w s-- w--
+u-- u-- gt- d-r g-- l-- g-- g-- g-- gt- gt- u-- n-- n-- n-- u-- gt- g-- l-- l-- g-- g-- gt- gt- u-- u-- u-- gt- gt- gt-
+u-- gt- gt- gt- g-- l-- g-- g-- g-- d-r u-- n-- n-- n-- n-- n-- u-- g-- l-- l-- g-- g-- gt- gt- gt- u-- u-- u-- gt- gt-
+u-- gt- d-r gt- g-- l-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- d-r g-- g-- l-- l-- g-- gt- gt- gt- gt- u-- u-- u-- gt-
+gt- gt- gt- g-- g-- l-- l-- g-- g-- gt- u-- n-- n-- n-- n-- u-- u-- g-- g-- l-- l-- g-- gt- gt- gt- gt- gt- u-- u-- gt-
+gt- gt- gt- g-- g-- g-- l-- g-- g-- gt- d-r u-- n-- n-- u-- u-- gt- g-- g-- l-- l-- g-- g-- gt- gt- gv- g-- gt- gt- gt-
+gt- gt- gt- g-- g-- g-- l-- g-- g-- g-- gt- u-- u-- u-- d-r gt- g-- g-- g-- g-- l-- l-- g-- gt- gt- gt- gv- gt- gt- gt-
+gt- gt- gt- g-- g-- l-- l-- g-- g-- g-- g-- gt- gt- gt- gt- g-- g-- g-- g-- g-- l-- l-- g-- g-w g-w gt- gt- gt- gt- gt-
+gt- gt- gt- gt- gt- gv- g-- g-- gv- l-- g-- g-- g-- g-- gt- gv- gv- gt- g-- g-- g-- l-- l-- d-r g-w d-r gt- gt- gt- gt-
+gt- gt- gt- gt- gt- d-r g-- g-- g-- gv- l-- g-- g-- g-- g-- gt- gt- gt- g-- g-- l-- l-- l-- l-- l-- g-- gt- gt- gt- gt-
+gt- gt- gt- gt- gt- g-- g-- g-- g-- g-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- gt- gt- gt- gt-
+gt- gt- gt- gt- gt- gv- g-- gv- d-r g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- l-- g-- gt- gt- gt- gt-
+u-- u-- u-- u-- u-- gt- gt- gt- gt- gt- g-- gt- gt- gt- gt- gt- gt- gt- gt- g-- g-- g-- g-- g-- g-- gt- gt- gt- gt- gt-
+u-- u-- u-- u-- g-- g-- g-- g-- g-- g-- u-- u-- gt- gt- gt- gt- g-- g-- g-- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt-
+u-- u-- u-- g-- g-- g-- g-- g-- g-- g-- u-- u-- u-- gt- gt- u-- u-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- gt-

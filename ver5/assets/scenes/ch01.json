@@ -2,6 +2,7 @@
  "Scenes": {
   "c01-prologue": {
    "Map": "S_road",
+   "Music": "suno-journey",
    "Nodes": ["c01-prologue", "c01-pro1", "c01-pro2", "c01-pro3", "c01-pro4"],
    "Cast": {
    },
@@ -30,6 +31,7 @@
   },
   "c01-e-notice": {
    "Map": "S_zhuo",
+   "Music": "golden-bamboo",
    "Nodes": ["c01-e-notice", "c01-n1", "c01-n2", "c01-n3", "c01-n4", "c01-n5", "c01-n6", "c01-n7", "c01-n8", "c01-n9", "c01-n10"],
    "Cast": {
     "유비": {"At": [1, 5], "Face": "NE"},
@@ -61,6 +63,7 @@
   "c01-e-tavern": {
    "Map": "S_tavern",
    "Time": "dusk",
+   "Music": "quiet-water",
    "Nodes": ["c01-e-tavern", "c01-t1", "c01-t2", "c01-t3", "c01-t4", "c01-t5", "c01-t6", "c01-t7", "c01-t8", "c01-t9", "c01-t10", "c01-t11", "c01-t12", "c01-t13", "c01-t14", "c01-t15", "c01-t16", "c01-t17", "c01-t18", "c01-t19", "c01-t20", "c01-t21", "c01-t22", "c01-t23", "c01-t24", "c01-t25", "c01-t26", "c01-t27", "c01-t28", "c01-t29", "c01-t30", "c01-t31", "c01-t32"],
    "Cast": {
     "유비": {"At": [2.25, 2.25], "Face": "SE"},
@@ -226,6 +229,7 @@
   },
   "c01-sortie": {
    "Map": "S_militia_camp",
+   "Music": "suno-story",
    "Nodes": ["c01-sortie", "c01-s1", "c01-s2", "c01-s3", "c01-s5"],
    "Cast": {
     "유비": {"At": [7, 9], "Face": "NW"},

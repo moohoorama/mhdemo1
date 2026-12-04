@@ -7,7 +7,7 @@
 - `assets/scenario/hero/story06.json`: A안 대사와 입장·전령·시선·수락·퇴장 서술. 기존 `c06-start`부터 이어지는 진행 순서와 출진 흐름을 유지하고 중간 `c06-council` 장면 노드는 제거한다.
 - `assets/scenes/ch06.json`: 두 장면을 `S_coalition_camp`의 한 장면으로 합친다. 원소·조조·원술·유관장·전령, 시선을 피하는 교모·한복, 막사 위병 둘. 등장·시선·양보·퇴장 동작과 카메라를 지정한다.
 - `assets/scenario/hero/explore06.json`: A안의 후속 조조·유비 대화를 반영하고 “저 안” 같은 실내 회의 전제 표현을 고친다. 원소의 수정된 `(40,40)` 배치는 유지한다.
-- `docs/fullstory.md`·`data-speech-style.md`: 확정 대본 및 새 대사 예시를 동기화한다. 안량·문추 이야기는 기존 선택 대화에 남긴다.
+- `docs/story/fullstory.md`·`data-speech-style.md`: 확정 대본 및 새 대사 예시를 동기화한다. 안량·문추 이야기는 기존 선택 대화에 남긴다.
 - `assets/scenes/ascii/c06-start.txt`·`c06-council.txt`: 옛 전체 칸 배치·없어진 실내 장면의 도면 제거. 현재 규칙의 .25/.75 좌표는 옛 `scene_ascii dump`가 거부하므로 실제 배치를 반올림하지 않고 이 문서의 좌표표·도면을 쓴다.
 - `docs/story-ch06-camp-options.html`·`history.md`: A안 선택·적용과 전후 게임 캡처·검증을 기록한다.
 

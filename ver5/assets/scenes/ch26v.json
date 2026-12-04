@@ -189,6 +189,7 @@
   },
   "c26v-office": {
    "Map": "S_xuzhou_hall",
+   "Music": "empty-mountain",
    "Nodes": ["c26v-office", "c26v-b01", "c26v-b02", "c26v-b03", "c26v-b04", "c26v-b05", "c26v-b06", "c26v-b07"],
    "Cast": {
     "호족": {"At": [2, 2], "Face": "SE", "Faction": "jing", "Sprite": "official_noncombat"},
@@ -226,6 +227,7 @@
   },
   "c26v-gate": {
    "Map": "S_castle_out_open",
+   "Music": "mystical-china",
    "Nodes": ["c26v-gate", "c26v-c01", "c26v-c02", "c26v-c03", "c26v-c04", "c26v-c05", "c26v-c06"],
    "Cast": {
     "곽준": {"At": [3, 3], "Face": "SW"},

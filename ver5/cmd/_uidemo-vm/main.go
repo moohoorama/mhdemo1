@@ -286,7 +286,7 @@ func run() error {
 		if *crf == 0 {
 			pix = "yuv444p" // keep full colour detail when lossless
 		}
-		args = append(args, "-c:v", "libx264", "-crf", strconv.Itoa(*crf), "-pix_fmt", pix, "-movflags", "+faststart", *mp4)
+		args = append(args, "-c:v", "libx264", "-g", "60", "-crf", strconv.Itoa(*crf), "-pix_fmt", pix, "-movflags", "+faststart", *mp4)
 		ffmpeg = exec.Command("ffmpeg", args...)
 		ffmpeg.Stderr = os.Stderr
 		if h.video, err = ffmpeg.StdinPipe(); err != nil {

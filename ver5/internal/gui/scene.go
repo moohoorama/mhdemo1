@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"srpg/internal/content"
 	"srpg/internal/core"
 	"srpg/internal/duelview"
 	"srpg/internal/scenes"
@@ -42,7 +43,7 @@ type scene struct {
 	exitVia   map[string]bool   // and found: it walks that way, not to the front edge
 	exitDir   map[string]string // the way out of that exit, which it turns to as it fades
 	exitMoved map[string]bool   // its Exit came with a Move: it leaves straight on the way the scene walked it
-	ground    *exitGround // where an actor leaving the stage can walk to the front edge
+	ground    *exitGround       // where an actor leaving the stage can walk to the front edge
 	plays     map[string]string
 	emotes    map[string]*emote
 	looks     map[string]*look
@@ -56,6 +57,7 @@ type scene struct {
 	fade      float64                 // 1 → 0: the scene opening out of black; 0 → 1 while leaving
 	leaving   bool                    // darkening to black before the next node opens another scene
 	nightfall bool                    // darkening to black before a beat changes the time of day
+	fadeOut   bool                    // darkening to black on a Fade:"out" step while the action plays on
 	patrol    map[string]*patrol      // sentries walking to and fro
 	chatter   map[string]*chatterLine // extras murmuring now and then
 	shot      *sceneShot              // an arrow chased by the camera (a Shoot step)
@@ -65,6 +67,7 @@ type scene struct {
 	heldX     float64
 	heldY     float64
 	focus     string                 // the named actor of the latest beat or line since the last camera step: the camera keeps them in view
+	framed    bool                   // the current line's beats set the camera themselves (Cam, CamAt, Follow)
 	stride    map[string]float64     // cells walked since each walker's last footfall sounded
 	back      map[string]string      // walkers backing away, with the way they keep facing
 	strikes   []*sceneStrike         // Strike steps playing out
@@ -292,7 +295,7 @@ func (g *Game) startLine(i int) {
 	if s == nil {
 		return
 	}
-	s.groups, s.gi, s.begun, s.spoke = s.def.Line(s.node, i), 0, false, map[string]bool{}
+	s.groups, s.gi, s.begun, s.spoke, s.framed = s.def.Line(s.node, i), 0, false, map[string]bool{}, false
 }
 
 // sceneBusy reports whether beats are still playing (the line waits for them).
@@ -351,7 +354,7 @@ func (g *Game) updateScene(dt float64) {
 			s.paths[key] = p[1:]
 		} else if v.walk == nil && len(p) == 0 {
 			if dir := s.arrive[key]; dir != "" {
-				v.dir = dir
+				v.dir = s.toward(v, dir)
 				delete(s.arrive, key)
 			}
 			if pt := s.patrol[key]; pt != nil {
@@ -455,6 +458,8 @@ func (g *Game) updateScene(dt float64) {
 		}
 	} else if s.nightfall {
 		s.fade = math.Min(1, s.fade+dt/fadeTime)
+	} else if s.fadeOut {
+		s.fade = math.Min(1, s.fade+dt/1.2)
 	} else {
 		s.fade = math.Max(0, s.fade-dt/fadeTime)
 	}
@@ -578,6 +583,44 @@ func (g *Game) keepInView(tx, ty float64) (float64, float64) {
 	return tx, ty
 }
 
+// outOfShot reports whether the actor stands off the shot the camera is headed for: beside or above the screen, or
+// down behind the dialogue scroll.
+func (g *Game) outOfShot(v *unitVis) bool {
+	x, y := g.sceneCamTarget()
+	return g.offShot(v, x, y) != ""
+}
+
+// sceneCamTarget is where the story scene's camera is headed: the shot the still zone holds, else the camera cell.
+func (g *Game) sceneCamTarget() (float64, float64) {
+	if g.scene.zoneHeld {
+		return g.scene.heldX, g.scene.heldY
+	}
+	return g.sceneCam()
+}
+
+// offShot says where v stands off the screen with the camera at (camX, camY), by how many canvas px; "" in view.
+// Half of the body has to show above the scroll.
+func (g *Game) offShot(v *unitVis, camX, camY float64) string {
+	x, feet := g.field.Center(v.u, v.v)
+	feet -= v.lift + g.field.groundLift(v.u, v.v)
+	mid := feet - v.top/2
+	vp := g.battleViewport()
+	hw, hh := float64(vp.Dx())/2/g.zoom, float64(vp.Dy())/2/g.zoom
+	scroll := (dialogueBox().top*uiPx/worldPx - float64(vp.Min.Y+vp.Dy()/2)) / g.zoom
+	const margin = 6.0
+	switch {
+	case x < camX-hw+margin:
+		return fmt.Sprintf("left by %.0f", camX-hw+margin-x)
+	case x > camX+hw-margin:
+		return fmt.Sprintf("right by %.0f", x-camX-hw+margin)
+	case mid < camY-hh:
+		return fmt.Sprintf("above by %.0f", camY-hh-mid)
+	case mid > camY+scroll:
+		return fmt.Sprintf("under the scroll by %.0f", mid-camY-scroll)
+	}
+	return ""
+}
+
 // camPanSpeed caps a story scene's camera, in screen widths a second, so a shot far from the last one glides
 // there rather than whipping across the map; a cut in the dark of a fade lands at once.
 const camPanSpeed = 1.2
@@ -660,15 +703,20 @@ func (g *Game) startStep(st scenes.Step) {
 		v.lift = g.field.Lift(int(v.u), int(v.v))
 		v.play(v.rest())
 	}
-	if st.Face != "" {
-		v.dir, s.held[st.Actor] = st.Face, true
+	if st.Face != "" && len(st.Move) == 2 && st.End == "" { // "walk there and face this": the facing waits for the walk
+		if s.arrive == nil {
+			s.arrive = map[string]string{}
+		}
+		s.arrive[st.Actor], s.held[st.Actor] = st.Face, true
+	} else if st.Face != "" {
+		v.dir, s.held[st.Actor] = s.toward(v, st.Face), true
 	}
 	if st.Look != "" {
 		back := v.dir
 		if l := s.looks[st.Actor]; l != nil {
 			back = l.back
 		}
-		v.dir, s.looks[st.Actor], s.held[st.Actor] = st.Look, &look{back: back, t: lookTime}, true
+		v.dir, s.looks[st.Actor], s.held[st.Actor] = s.toward(v, st.Look), &look{back: back, t: lookTime}, true
 	}
 	if anim := motion(v.art, st.Play); anim != "" && s.tied[st.Actor] == nil && !v.fallen() {
 		v.playQuick(anim, max(1, st.Tempo))
@@ -677,7 +725,7 @@ func (g *Game) startStep(st scenes.Step) {
 			s.plays[v.id] = anim
 		}
 		if len(st.Arrow) == 2 {
-			g.looseArrow(v, anim, st.Arrow[0], st.Arrow[1], st.FireArrow)
+			g.looseArrow(v, anim, st.Arrow[0], st.Arrow[1], st)
 		}
 	}
 	if st.Shout != "" {
@@ -776,12 +824,24 @@ func (g *Game) stageStep(st scenes.Step) {
 			s.props = append(s.props, sceneProp{name: name, u: u, v: w})
 		}
 	}
+	if st.Gate != "" && g.field != nil {
+		g.field.swingGates(st.Gate == "open")
+	}
+	if v != nil && st.Hide {
+		s.paths[st.Actor], v.walk, v.gone = nil, nil, true
+	}
 	if st.Time != "" {
 		t := st.Time
 		if t == "day" {
 			t = ""
 		}
 		g.setSceneTime(t)
+	}
+	switch st.Fade {
+	case "out":
+		s.fadeOut = true
+	case "in":
+		s.fadeOut = false
 	}
 	switch {
 	case st.Follow == "-":
@@ -790,7 +850,7 @@ func (g *Game) stageStep(st scenes.Step) {
 		s.follow = st.Follow
 	}
 	if st.Follow != "" || st.Cam != "" || len(st.CamAt) == 2 { // the scene frames its own shot from here
-		s.focus = ""
+		s.focus, s.framed = "", true
 	}
 	if a := s.actors[st.Cam]; a != nil {
 		s.camU, s.camV = a.u, a.v
@@ -891,8 +951,8 @@ func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 		g.sceneFootfall(v.id, v, [2]float64{tu, tv})
 		anim, at, quick := v.anim, v.animT, v.quick
 		g.walkTo(v, tu, tv)
-		if s.swing[v.id] != "" && anim == s.swing[v.id] { // a blow under way plays on
-			v.anim, v.animT, v.quick = anim, at, quick
+		if s.swing[v.id] != "" && anim == s.swing[v.id] { // a blow under way plays on and keeps facing its target
+			v.anim, v.animT, v.quick, v.dir = anim, at, quick, facing
 		}
 		v.walk.dur = math.Max(.01, math.Hypot(tu-v.u, tv-v.v)*stepTime/speed)
 		switch st.Ease {
@@ -928,6 +988,7 @@ func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 	if st.Back && len(st.Move) == 2 {
 		v.dir = facing
 		s.back[v.id] = facing
+		s.dust = append(s.dust, dustPuff{u: v.u, v: v.v})
 	} else if len(st.Move) == 2 { // a walk of its own faces the way it goes again
 		delete(s.back, v.id)
 	}
@@ -958,7 +1019,7 @@ func (g *Game) settleNode(node string) {
 					v.gone = true
 				}
 				if st.Face != "" {
-					v.dir = st.Face
+					v.dir = s.toward(v, st.Face)
 				}
 				if st.Dead {
 					v.killed, v.grey = true, 1
@@ -1044,6 +1105,10 @@ func (g *Game) skipBeats() {
 			} else if v.walk != nil {
 				v.u, v.v = v.walk.tu, v.walk.tv
 			}
+			if dir := s.arrive[key]; dir != "" { // the facing its walk was to end in
+				v.dir = s.toward(v, dir)
+				delete(s.arrive, key)
+			}
 			if s.exits[key] || v.leave != nil {
 				v.gone = true
 			}
@@ -1062,10 +1127,23 @@ func (g *Game) skipBeats() {
 	}
 }
 
+// toward is the way a step's Face, Look or End turns v: the diagonal it names, or the way to the cast member it
+// names from where v stands now (v keeps its way when that one is not on the stage).
+func (s *scene) toward(v *unitVis, dir string) string {
+	if scenes.Diagonal(dir) {
+		return dir
+	}
+	if t := s.actors[dir]; t != nil && !t.gone && (t.u != v.u || t.v != v.v) {
+		return facing(t.u-v.u, t.v-v.v)
+	}
+	return v.dir
+}
+
 // faceSpeaker turns the speaker toward the one they speak to, and the named actors of the cast near the speaker, or
 // spoken to however far, toward the speaker, unless the cast holds them or this node's beats already turned them. A
-// speaker who speaks to no one turns to the nearest of them. People of a walk who stand by an event without being in
-// its cast take no part.
+// speaker who speaks to no one in particular turns to the nearest of them, and one who speaks to themselves (the
+// line's Listener is self) stays as they are. People of a walk who stand by an event without being in its cast take
+// no part.
 func (g *Game) faceSpeaker(name string) {
 	s := g.scene
 	sp := s.actors[name]
@@ -1075,7 +1153,11 @@ func (g *Game) faceSpeaker(name string) {
 	free := func(key string, v *unitVis) bool {
 		return !v.gone && !s.extra[key] && !s.hold[key] && !s.held[key] && v.walk == nil && s.looks[key] == nil
 	}
-	to := s.actors[g.addressee(name)]
+	said := g.addressees(name)
+	var to *unitVis
+	if len(said) > 0 {
+		to = s.actors[said[0]]
+	}
 	var near *unitVis
 	best := 5.0
 	for key, v := range s.actors {
@@ -1083,7 +1165,7 @@ func (g *Game) faceSpeaker(name string) {
 			continue
 		}
 		d := math.Hypot(v.u-sp.u, v.v-sp.v)
-		if d >= 5 && v != to {
+		if d >= 5 && !slices.Contains(said, key) {
 			continue
 		}
 		if d < best {
@@ -1093,12 +1175,37 @@ func (g *Game) faceSpeaker(name string) {
 			v.face(sp.u, sp.v)
 		}
 	}
+	if g.S != nil && g.S.Data.Node(s.node).Listener == content.ListenSelf {
+		return
+	}
 	if to == nil {
 		to = near
 	}
 	if to != nil && free(name, sp) {
 		sp.face(to.u, to.v)
 	}
+}
+
+// addressees are the cast keys of those on the stage a speaker's line is said to: the people its node's Listener
+// names, or, when it names none, the one addressee guesses.
+func (g *Game) addressees(name string) []string {
+	s := g.scene
+	if g.S != nil {
+		var out []string
+		for _, id := range content.Listeners(g.S.Data.Node(s.node).Listener) {
+			key := g.S.Data.Characters[id].Name
+			if v := s.actors[key]; v != nil && !v.gone && key != name {
+				out = append(out, key)
+			}
+		}
+		if len(out) > 0 {
+			return out
+		}
+	}
+	if key := g.addressee(name); key != "" {
+		return []string{key}
+	}
+	return nil
 }
 
 // addressee is the cast key of the one a speaker's line in the scene is said to: the last other speaker on the stage
@@ -1142,6 +1249,32 @@ func (g *Game) drawScene(dst *ebiten.Image, speakers []string) {
 	g.drawBalloons(dst, speakers)
 }
 
+// turnToSpeakers lets each speaker of the line on screen, once the beats have played, turn to the one they speak to
+// and gesture once; a speaker off the shot is brought into it (see outOfShot).
+func (g *Game) turnToSpeakers(speakers []string) {
+	s := g.scene
+	talking := map[string]bool{}
+	if !g.sceneBusy() {
+		for _, name := range speakers {
+			talking[name] = true
+		}
+	}
+	for name, v := range s.actors { // a speaker turns and, standing, gestures once when their line comes up
+		if talking[name] && !s.spoke[name] && v.walk == nil && v.anim == v.rest() && !v.gone {
+			s.spoke[name] = true
+			// a speaker is seen saying their line: off the shot, the camera brings them in, unless the line framed its
+			// own shot or the node is a voice from off the stage (Mute)
+			if slices.Contains(s.def.Focus, s.node) || !s.framed && !slices.Contains(s.def.Mute, s.node) && g.outOfShot(v) {
+				s.focus = name
+			}
+			g.faceSpeaker(name)
+			if v.anim == "idle" && s.tied[name] == nil {
+				v.play("action")
+			}
+		}
+	}
+}
+
 // drawSceneMap draws the scene map and its actors, props and effects, without the balloons: the walk draws its
 // name plates before them, so that no plate covers a balloon.
 func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
@@ -1156,24 +1289,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 		bx, by := g.field.Center(b.u, b.v)
 		return cmp.Or(cmp.Compare(ay, by), cmp.Compare(ax, bx))
 	})
-	talking := map[string]bool{}
-	if !g.sceneBusy() {
-		for _, name := range speakers {
-			talking[name] = true
-		}
-	}
-	for name, v := range s.actors { // a speaker turns and, standing, gestures once when their line comes up
-		if talking[name] && !s.spoke[name] && v.walk == nil && v.anim == v.rest() && !v.gone {
-			s.spoke[name] = true
-			if slices.Contains(s.def.Focus, s.node) {
-				s.focus = name
-			}
-			g.faceSpeaker(name)
-			if v.anim == "idle" && s.tied[name] == nil {
-				v.play("action")
-			}
-		}
-	}
+	g.turnToSpeakers(speakers)
 	g.field.beatShadows = g.field.beatShadows[:0]
 	for _, p := range s.props {
 		if u, v, ok := p.at(s); ok && g.assets.Props[p.art()].Shadow.Image != nil {
@@ -1355,6 +1471,8 @@ func (g *Game) drawSceneEffects(dst *ebiten.Image) {
 		switch e.kind {
 		case "petals":
 			g.drawPetals(dst, e.t)
+		case "sunrays":
+			g.drawSunRays(dst, x, y, e.t)
 		case "fire", "bonfire": // a bonfire is a fire built up high in a brazier: no bigger, but it lights as far as a burning house
 			g.flames(dst, x, y, e.t, true)
 		case "smallfire":

@@ -3,6 +3,7 @@
   "c05-reunion": {
    "Map": "S_pengcheng_field",
    "Time": "dusk",
+   "Music": "mountains-rivers",
    "Nodes": ["c05-reunion", "c05-a1", "c05-a2", "c05-a3", "c05-a4", "c05-a5", "c05-a6", "c05-a7", "c05-carts-s"],
    "Ambient": [{"Prop": ["grain_cart", 7, 5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v", 8.5, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart#2", 7.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v#2", 6, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack", 8.5, 7], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#2", 9, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#3", 6.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}],
    "Cast": {
@@ -33,7 +34,7 @@
     ],
     "c05-a5": [
      [
-      [{"Actor": "장비", "Look": "SW"}]
+      [{"Actor": "장비", "Look": "관우"}]
      ]
     ],
     "c05-a7": [
@@ -86,6 +87,7 @@
   "c05-inn": {
    "Map": "S_tavern",
    "Time": "night",
+   "Music": "painted-pavilion",
    "Nodes": ["c05-inn", "c05-c2", "c05-c3", "c05-c4", "c05-c5", "c05-c6", "c05-c7", "c05-c8", "c05-c8b", "c05-c8c", "c05-c9", "c05-c10", "c05-c11", "c05-c13", "c05-c14", "c05-c15", "c05-c16", "c05-c17", "c05-c17b", "c05-c18", "c05-c19", "c05-c20"],
    "Cast": {
     "유비": {"At": [2, 2], "Face": "NW"},
@@ -142,6 +144,7 @@
   },
   "c05-gate": {
    "Map": "S_checkpoint",
+   "Music": "emerald-peaks",
    "Nodes": ["c05-gate", "c05-d1", "c05-d1b", "c05-d1c", "c05-d1d", "c05-d2", "c05-d3", "c05-d4", "c05-d6", "c05-d7", "c05-d8", "c05-d9", "c05-d10", "c05-d11", "c05-d12", "c05-d13", "c05-d14"],
    "Cast": {
     "관리": {"At": [9, 3], "Face": "SE", "Faction": "han", "Sprite": "official_noncombat"},
@@ -262,6 +265,7 @@
   },
   "c05-council": {
    "Map": "S_council",
+   "Music": "suno-story",
    "Nodes": ["c05-council", "c05-f1", "c05-f1b", "c05-f1c", "c05-f2", "c05-f3", "c05-f3a", "c05-f3b", "c05-f3c", "c05-f4", "c05-f5", "c05-f6", "c05-f8", "c05-f9", "c05-f10", "c05-f12", "c05-f13", "c05-f14", "c05-f15", "c05-f16", "c05-f17", "c05-f18", "c05-f19", "c05-f20", "c05-f21", "c05-f21a", "c05-f22", "c05-f22a", "c05-f22b", "c05-f23"],
    "Cast": {
     "원소": {"At": [1, 3], "Face": "SE", "Hold": true, "Pose": "sit"},
@@ -321,6 +325,7 @@
   },
   "c05-council2": {
    "Map": "S_council",
+   "Music": "suno-story",
    "Nodes": ["c05-council2", "c05-f25", "c05-f26", "c05-f27", "c05-f29", "c05-f30"],
    "Cast": {
     "원소": {"At": [1, 3], "Face": "SE", "Hold": true, "Pose": "sit"},
@@ -362,6 +367,7 @@
   "c05-field": {
    "Map": "S_road",
    "Time": "dusk",
+   "Music": "suno-journey",
    "Nodes": ["c05-field", "c05-n10", "c05-s16", "c05-s17", "c05-s18", "c05-gift-n", "c05-gift-s", "c05-after", "c05-s19"],
    "Cast": {
     "유비": {"At": [5, 2], "Face": "NW"},
@@ -382,7 +388,7 @@
     ],
     "c05-s18": [
      [
-      [{"Actor": "손견", "Face": "NW"}]
+      [{"Actor": "손견", "Look": "NW"}]
      ]
     ],
     "c05-gift-n": [

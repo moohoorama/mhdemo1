@@ -1,0 +1,523 @@
+{
+ "ID": "B29V",
+ "Name": "상용 전투",
+ "Faction": "wei",
+ "Armies": [
+  {"Faction": "shu", "Name": "유비군", "Ally": true},
+  {"Faction": "han", "Name": "신씨 마을", "Ally": true},
+  {"Faction": "wei", "Name": "조조군"}
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 8,
+ "Required": [
+  "zhaoyun",
+  "weiyan"
+ ],
+ "Excluded": [
+  "liubei",
+  "zhangfei",
+  "zhugeliang",
+  "huangzhong",
+  "pangtong",
+  "huojun",
+  "sunqian",
+  "jianyong",
+  "guanyu",
+  "mifang"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "defeated:kuaiyue",
+    "at:zhaoyun:20"
+   ],
+   "Text": "괴월을 물리치고 조운이 상용 관청에 선다"
+  },
+  {
+   "If": [
+    "defeated:kuaiyue",
+    "at:weiyan:20"
+   ],
+   "Text": "괴월을 물리치고 위연이 상용 관청에 선다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:zhaoyun"
+   ],
+   "Text": "조운 퇴각"
+  },
+  {
+   "If": [
+    "defeated:weiyan"
+   ],
+   "Text": "위연 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "swift",
+   "Text": "12턴 안에 상용을 떨어뜨린다",
+   "If": [
+    "!round>=13"
+   ],
+   "Flag": "flag-29v-swift"
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map29v.json",
+ "Allies": [
+  {
+   "X": 22,
+   "Y": 20
+  },
+  {
+   "X": 22,
+   "Y": 22
+  },
+  {
+   "X": 21,
+   "Y": 20
+  },
+  {
+   "X": 23,
+   "Y": 21
+  },
+  {
+   "X": 20,
+   "Y": 21
+  },
+  {
+   "X": 21,
+   "Y": 22
+  },
+  {
+   "X": 24,
+   "Y": 20
+  },
+  {
+   "X": 24,
+   "Y": 22
+  }
+ ],
+ "Recommend": {
+  "zhaoyun": {
+   "X": 22,
+   "Y": 20
+  },
+  "weiyan": {
+   "X": 22,
+   "Y": 22
+  }
+ },
+ "Party": [
+  {
+   "Character": "shentan",
+   "X": 7,
+   "Y": 20,
+   "AI": true,
+   "Group": "shen-village",
+   "Policy": "hold",
+   "Faction": "han",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 6,
+   "Y": 21,
+   "AI": true,
+   "Group": "shen-village",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.07,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 8,
+   "Y": 21,
+   "AI": true,
+   "Group": "shen-village",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.07,
+   "Facing": "NE"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "kuaiqi",
+   "X": 18,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "kuaiqi-guard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 12,
+   "Shift": -0.18,
+   "Group": "kuaiqi-guard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 19,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "kuaiqi-guard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 13,
+   "Y": 6,
+   "Shift": -0.18,
+   "Group": "east-gate",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 13,
+   "Y": 7,
+   "Shift": -0.18,
+   "Group": "east-gate",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 11,
+   "Y": 5,
+   "Shift": -0.18,
+   "Group": "east-gate",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 11,
+   "Y": 8,
+   "Shift": -0.18,
+   "Group": "east-gate",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 5,
+   "Y": 8,
+   "Shift": -0.18,
+   "Group": "west-wall",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 6,
+   "Y": 9,
+   "Shift": -0.18,
+   "Group": "west-wall",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "kuaiyue",
+   "X": 7,
+   "Y": 6,
+   "Shift": -0.15,
+   "Group": "kuaiyue-hq",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 8,
+   "Y": 6,
+   "Shift": -0.20,
+   "Group": "kuaiyue-hq",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 7,
+   "Y": 7,
+   "Shift": -0.20,
+   "Group": "kuaiyue-hq",
+   "Policy": "hold",
+   "Facing": "SE"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 20,
+   "Rect": {
+    "X": 6,
+    "Y": 5,
+    "W": 3,
+    "H": 2
+   },
+   "Name": "상용 관청",
+   "Description": "괴월을 물리치고 점령할 상용 관청"
+  },
+  {
+   "ID": 25,
+   "Rect": {
+    "X": 5,
+    "Y": 10,
+    "W": 2,
+    "H": 1
+   },
+   "Name": "서쪽 뒷문",
+   "Description": "신탐이 열어 주는 상용성 서쪽 뒷문"
+  },
+  {
+   "ID": 30,
+   "Rect": {
+    "X": 5,
+    "Y": 18,
+    "W": 5,
+    "H": 5
+   },
+   "Name": "신씨 마을",
+   "Description": "호족 신탐의 마을"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b29v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "zhaoyun",
+        "Facing": "SW"
+       },
+       {
+        "Kind": "face",
+        "Unit": "weiyan",
+        "Facing": "NE"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "동쪽 큰길은 괴기가 지키고 있고, 서쪽 산기슭에는 호족 신씨의 마을이 있습니다. 마을에 손을 대지 말라고 병사들에게 이르십시오.",
+       "Listener": "weiyan"
+      },
+      {
+       "Actor": "weiyan",
+       "Text": "알았소. 큰길은 내가 앞장서 뚫겠소.",
+       "Listener": "zhaoyun"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "zhaoyun",
+        "Facing": "NW"
+       },
+       {
+        "Kind": "face",
+        "Unit": "weiyan",
+        "Facing": "NW"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "village-trespass",
+   "If": [
+    "at:ally:30",
+    "!round>=6",
+    "!flag:flag-b29v-backdoor"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b29v-village-entered": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "shentan",
+       "Text": "역시 군사란 다 똑같군! 마을 문을 걸어 잠가라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "shentan-backdoor",
+   "If": [
+    "round>=6",
+    "turnstart:ally",
+    "!flag:flag-b29v-village-entered"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b29v-backdoor": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "shentan",
+       "Text": "병사들이 마을 문턱 하나 넘지 않았군. 유 형주목의 군사라면 믿을 만하다. 서쪽 오솔길 끝 뒷문을 열어 두겠소!",
+       "Listener": "zhaoyun"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 25,
+     "State": "O"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "weiyan",
+       "Text": "뒷문이 열렸다! 저기로 돌아가면 성 안이 훤히 비겠군!",
+       "Listener": "zhaoyun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "kuaiqi-letter",
+   "If": [
+    "adjacent:zhaoyun:kuaiqi",
+    "!defeated:kuaiqi"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b29v-kuaiqi-withdrew": 1
+     }
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "zhaoyun",
+        "By": "kuaiqi"
+       },
+       {
+        "Kind": "face",
+        "Unit": "kuaiqi",
+        "By": "zhaoyun"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "괴기 공이시오? 공명 선생께서 편지를 보내셨습니다.",
+       "Listener": "kuaiqi"
+      },
+      {
+       "Actor": "kuaiqi",
+       "Text": "……처남이 이렇게까지 썼군. 형주 사람끼리 조조를 위해 피를 흘릴 까닭이 없지. 모두 창을 거두어라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "leave",
+        "Unit": "kuaiqi-guard"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "kuaiyue-line",
+   "If": [
+    "any:[round>=4, flag:flag-b29v-kuaiqi-withdrew]"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "kuaiyue",
+       "Text": "……괴기마저 창을 거두었나. 형주를 팔았던 내가 이번엔 조조에게 팔리는군. 한중으로 병사를 다 빼 가더니.",
+       "Listener": "self"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "kuaiyue-defeat",
+   "If": [
+    "defeated:kuaiyue"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "kuaiyue",
+       "Text": "여기까지인가…… 내 목을 베시오.",
+       "Listener": "zhaoyun"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "관청부터 장악합니다. 괴 공은 잠시 곁에 머무십시오.",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 1500
+ }
+}

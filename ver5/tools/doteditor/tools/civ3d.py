@@ -5,8 +5,9 @@
   python3 civ3d.py --list
   python3 civ3d.py --poses liubei guanyu     # add the scene poses (sit …) to existing sheets, other rows untouched
 
-People and poses beyond standing (officials, eunuch, wounded, helper pair, stretcher, prone crossbowman; sit,
-throne, bow, prostrate, lie, sitground) come from tools/unit3d/scene_people.py.
+People and poses beyond standing (officials, eunuch, wounded, helper pair, stretcher, prone crossbowman, the swaddled
+baby and 조운 carrying it; sit, throne, bow, prostrate, lie, sitground, kneel, stoop) come from
+tools/unit3d/scene_people.py.
 
 Per unit: `grid.py new light_infantry <id> --noncombat`, the tag colours of the battle sheet (BATTLE) copied in, the
 3D scene model rendered for NW/SW (idle, two walk steps, one action = the held salute), keys mapped to tags, the
@@ -418,8 +419,48 @@ STORY_POSES['xiahoudun'] = ['sit', 'fist']
 STORY_POSES['jianyong'] = ['sit']
 STORY_POSES['taoqian'] = ['sit', 'bed']  # 도겸 on his sickbed (서주 양도, his last words)
 STORY_POSES['liuyan'] = ['sit', 'bed']  # 유표 (who wears 유언's look) on his sickbed (25장, 형주를 맡기려 할 때)
-STORY_POSES.update(child_boy=['bow'], child_girl=['bow'])
-ACTION = {'zhangjiao': ('preach', 0), 'jianyong': ('toast', 2), 'jailer': ('talk', 1), 'innkeeper': ('serve', 0), 'blacksmith': ('hammer', 0)}  # else the salute
+# 아두 in his 강보 (26장 당양, 2026-12-03; tools/unit3d/scene_people.py baby, carrying): the baby lying on the ground,
+# and 조운's own sheet carrying him in both arms — his look, head and tags as zhaoyun_noncombat. The unbleached cloth
+# goes to the horseSkin tags (SWADDLE_COLORS), which neither sheet uses otherwise.
+SWADDLE_COLORS = tags('horseSkin', ['#eee2c2', '#cdb98a', '#8c7650'])
+STORY.update({
+    'adou_baby': ('아두', (SP.baby(), SP.BABY_FACE), 'light_infantry', HAIR + SWADDLE_COLORS),
+    'zhaoyun_adou': ('조운·아두', (SP.carrying(LOOKS['zhaoyun'][0].kit), LOOKS['zhaoyun'][1]), 'zhaoyun', SWADDLE_COLORS),
+})
+# 미 부인 (26장 당양, 2026-12-03; scene_people.lady): no 삼국지 14 picture to be had, so dressed after 연의 and Han
+# dress — a dusty mauve 深衣 (themeB) to the floor with a deep plum border at the hem and collar (themeA), an ivory
+# inner collar (iron), a dull gold sash, hairpin and silk shoes (themeC), black hair in a high bun; the baby's cloth
+# as on 조운's sheet (SWADDLE_COLORS)
+STORY['lady_mi'] = ('미 부인', (SP.lady('lady_mi_civ'), SP.LADY_HEAD), 'light_infantry',
+                    tags('hair', ['#5e4c48', '#3a2e2e', '#221a1c']) + tags('themeB', ['#b29aa6', '#86707e', '#5a4656'])
+                    + tags('iron', ['#efe8d6', '#cfc5ac', '#958b74']) + tags('themeC', ['#dcc68e', '#b09a5c', '#766236'])
+                    + tags('themeA', ['#7a4a56', '#56303c', '#361e26']) + SWADDLE_COLORS)
+# 십상시의 난 (2026-12-04): 대장군 하진, 하태후(화려한 진홍·금 황후 예복), 어린 유협(귀한 비단옷), 궁녀/시녀
+STORY.update({
+    'hejin': ('하진', scene('hejin', 8, Hd.heads(L.bearded(L.CAP, 'full')), cloth=U.RED, robe=U.RED,
+                            shoulder=U.GOLD, guard=U.GOLD, tabard=LEATHER, belly=True),
+              'guards', HAIR + tags('themeB', ['#8c2a2a', '#641c1c', '#401010'])
+              + tags('themeA', ['#543428', '#3a221a', '#24140e']) + tags('themeC', ['#e8c860', '#be9832', '#7e6218'])),
+    'empress_he': ('하태후', (SP.lady('lady_mi_civ'), SP.LADY_HEAD), 'light_infantry',
+                   tags('hair', ['#5a4644', '#36282a', '#1e1618']) + tags('themeB', ['#cc3a3a', '#9c2424', '#661414'])
+                   + tags('iron', ['#f4ede0', '#d6ccb4', '#9c927a']) + tags('themeC', ['#f4d872', '#caa83e', '#866a1e'])
+                   + tags('themeA', ['#7c1a1a', '#541010', '#320808'])),
+    'liuxie': ('유협', SP.child('liuxie', SP.BOY_HEAD, long_robe=True, cloth=U.RED, robe=U.RED, guard=U.GOLD,
+                                tabard=LEATHER, scarf=C.WHITE, scarf_tail=.1),
+               'light_infantry', HAIR + tags('themeB', ['#b84654', '#8a2c38', '#581a24'])
+               + tags('themeA', ['#5e2a30', '#401a20', '#260e12']) + tags('themeC', ['#f2d672', '#c8a43e', '#84681c'])
+               + tags('iron', ['#f2ede0', '#d2c9b4', '#958b76'])),
+    'palace_maid': ('시녀', (SP.lady('lady_mi_civ'), SP.LADY_HEAD), 'light_infantry',
+                    tags('hair', ['#5e4c48', '#3a2e2e', '#221a1c']) + tags('themeB', ['#9ec4b4', '#729a8a', '#48665a'])
+                    + tags('iron', ['#f2ede0', '#d2c9b4', '#958b76']) + tags('themeC', ['#e6ce88', '#b89e56', '#7c6632'])
+                    + tags('themeA', ['#c87a72', '#9c544e', '#683430'])),
+})
+STORY_POSES.update(child_boy=['bow'], child_girl=['bow'], hejin=['sit', 'lie'], empress_he=['sit'], liuxie=['sit'])
+STORY_POSES['zhaoyun_adou'] = ['kneel', 'stoop']
+STORY_POSES['lady_mi'] = ['lean', 'lean_baby', 'rise']
+ACTION = {'zhangjiao': ('preach', 0), 'jianyong': ('toast', 2), 'jailer': ('talk', 1), 'innkeeper': ('serve', 0), 'blacksmith': ('hammer', 0),
+          'adou_baby': ('wriggle', 0), 'zhaoyun_adou': ('hush', 0), 'lady_mi': ('greet', 0),
+          'empress_he': ('greet', 0), 'palace_maid': ('greet', 0)}  # else the salute
 for _key, (_name, _look, _battle, _colors) in STORY.items():
     LOOKS[_key] = _look
 # 유비: in shu his green coat (themeB) and the team robe and sash were one green; gold shoulders and a leather belt as
@@ -496,6 +537,7 @@ FRAMES = [('idle', 'NW', 0, 'idle', 0), ('idle', 'SW', 0, 'idle', 0),
 BODY = {'0': '#', '1': 'c', '2': 'c', '3': 'b', '4': 'b', '5': 'a', '6': 'a', 'i': 'd', 'j': 'e', 'f': 'o', 'g': 'n', 'h': 'm',
         'k': 'u', 'l': 't', 'm': 's', 'W': 'l', 'X': 'l', 'Y': 'k', 'Z': 'j', 'A': 'r', 'B': 'q', 'C': 'p', 'b': 'r', 'c': 'q', 'd': 'p'}
 BODY.update(zip(SP.BLANKET_KEYS, 'DCB'))  # the sickbed quilt (scene_people.sickbed) dark/mid/light -> saddle3/2/1
+BODY.update(zip(SP.SWADDLE_KEYS, 'xwv'))  # the baby's swaddling cloth (scene_people.bundle) dark/mid/light -> horseSkin3/2/1
 HEADMAP = dict(BODY, f='i', g='h', h='g')  # head hair dark/mid/light -> hair3/2/1
 BED_COLORS = tags('saddle', ['#707ea4', '#4e5a7e', '#28304a'])  # the quilt, set on a sheet that gets the bed pose
 BED_CELL = (64, 50, 32, 36)  # w, h, pivot x, y: a sheet with the bed pose is widened to hold the bed

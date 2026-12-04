@@ -15,9 +15,10 @@ diamond, x = 32(u - v), y = 16(u + v) - z with u, v in cells from the cell's cen
 
 terrain.json lists each piece's rect on the sheet, pivot (the cell centre on the ground) and layer (ground/object),
 the way assets/graphics/index.json lists "extra"; index.json's "terrain" names it and the game reads its pieces as
-props. The battle maps use the rolling hills (bt_knoll_*, ground u; bt_knoll_d_* in wasteland earth, ground U) and the mountains (wm_mtn_rock_*, wm_mtn_big_*,
-ground n); the rest (other mountains, hills, roads, the flat-topped bt_hill_*) were drawn for a world map trial and
-are not used yet."""
+props. The battle maps use the rolling hills (bt_knoll_*, ground u; bt_knoll_d_* in wasteland earth, ground U); their
+mountains (ground n) are the painted pieces of tools/mountains now. The rest (the wm_mtn_* mountains, hills, roads, the
+flat-topped bt_hill_*) were drawn for a world map trial; the scene maps' far mountains (tools/towngen sc_mtn_*) are
+copies of wm_mtn_rock_* and wm_mtn_big_*."""
 import argparse
 import json
 import math
@@ -408,11 +409,18 @@ def knoll(mask, seed=47, material='grass'):
             # the battle grass (tone 3) on the flat, lighter on the slopes to the light, darker away from it; the
             # rim fades into the ground round it
             k = min(1, hit[j, i] / 2.5)
-            b = max(.42, .7 + k * (4 * lit[j, i] + .12 * (grain[j, i] - .5)) + .22 * (hit[j, i] / KNOLL - .5))
+            b = max(.3, .7 + k * (5.5 * lit[j, i] + .12 * (grain[j, i] - .5)) + .22 * (hit[j, i] / KNOLL - .5))
             c = tone(grass, b)
             if tuft[j, i] > .8 and b > .62:
                 c = grass[4]
             img[j, i] = (*c, 255)
+    # a few stones lie on the rise, in the mountains' rock, so the hill is rough ground like their feet
+    rock = PAL['rock']
+    for j in range(1, hh - 1):
+        for i in range(1, w - 2):
+            if own[j, i] and own[j + 1, i + 1] and hit[j, i] > 3 and ((i * 73856093) ^ (j * 19349663) ^ (mask * 83492791)) % 131 == 0:
+                img[j, i], img[j, i + 1] = (*rock[4], 255), (*rock[3], 255)
+                img[j + 1, i], img[j + 1, i + 1] = (*rock[2], 255), (*rock[1], 255)
     out = img.copy()  # ink the crest where it stands clear of the ground behind it
     for j in range(hh - 1):
         for i in range(w):

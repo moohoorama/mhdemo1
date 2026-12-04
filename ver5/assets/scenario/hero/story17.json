@@ -21,72 +21,84 @@
    "ID": "c17-q01",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형! 이것 좀 보슈! 수레마다 곡식이고, 궤짝마다 동전이 그득하구먼!"
   },
   {
    "ID": "c17-q02",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "liubei",
    "Text": "이…… 이게 다 돈이고 보물입니다…… 비단에, 농기구까지……"
   },
   {
    "ID": "c17-q03",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "황숙, 궤짝마다 고을 관아의 표가 찍혀 있습니다."
   },
   {
    "ID": "c17-q04",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "원술이 수춘에서 황제 노릇을 하는 동안 이 고을 저 고을에서 빼앗아 쌓아 둔 것들이지요."
   },
   {
    "ID": "c17-q05",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "호미와 괭이까지 거둬 갔으니, 그 고을 사람들은 봄에 씨도 뿌리지 못했을 겁니다."
   },
   {
    "ID": "c17-q06",
    "Kind": "say",
    "Speaker": "sunqian",
+   "Listener": "liubei",
    "Text": "원술은 군사들이 굶는데도 끝까지 이것만은 끌고 다녔군요."
   },
   {
    "ID": "c17-q07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……"
   },
   {
    "ID": "c17-q08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "mizhu",
    "Text": "미 공. 광릉에서 굶는 사람들을 먹이느라 그대 집안 곳간을 다 비웠지요. 이제야 갚게 되었소."
   },
   {
    "ID": "c17-q09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "mizhu",
    "Text": "다만…… 다시 한 번만 그대에게 재물을 빌릴 수 있겠소? 곡식과 기구를 고을에 돌려주고자 하오."
   },
   {
    "ID": "c17-q09b",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "mizhu",
    "Text": "안 그래도 잦은 전란에 흉작까지 겹쳐, 이곳 백성들은 너무 어려운 처지요."
   },
   {
    "ID": "c17-q10",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "liubei",
    "Text": "예? 이제 막 갚으신다더니, 또 빌리신다고요……?"
   },
   {
    "ID": "c17-q11",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "마땅한 일입니다, 황숙. 곡식과 기구는 본래 고을의 것이니 고을로 돌아가야지요. 실어 나르는 일은 저희 상단이 맡겠습니다."
   }
  ],
@@ -107,102 +119,119 @@
    "ID": "c17-c01",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "xiandi",
    "Text": "폐하, 서주에서 여포를 사로잡는 데 큰 공을 세운 유비라는 장수입니다."
   },
   {
    "ID": "c17-c02",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "호오…… 유비라, 유씨군. 혹시 그대의 조상은 어떻게 되는가?"
   },
   {
    "ID": "c17-c03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "신은 중산정왕의 후손이옵니다. 아비를 일찍 여의고, 탁현에서 어미와 돗자리를 엮어 팔며 자랐습니다."
   },
   {
    "ID": "c17-c04",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "zongzheng",
    "Text": "중산정왕이라면 효경황제의 아드님이시오. 여봐라, 어서 가서 확인해 보거라!"
   },
   {
    "ID": "c17-c04b",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "예!"
   },
   {
    "ID": "c17-c04c",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "주변에 종친이 없어 쓸쓸했는데, 참으로 반갑구려."
   },
   {
    "ID": "c17-c04d",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "self",
    "Text": "……"
   },
   {
    "ID": "c17-c05",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "아뢰옵니다. 효경황제께서는 아드님 열넷을 두셨는데, 그 일곱째가 중산정왕 유승이십니다."
   },
   {
    "ID": "c17-c05b",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "유승은 육성정후 유정을 낳고, 유정은 패후 유앙을, 유앙은 장후 유록을, 유록은 기수후 유련을 낳았습니다."
   },
   {
    "ID": "c17-c05c",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "유련은 흠양후 유영을, 유영은 안국후 유건을, 유건은 광릉후 유애를, 유애는 교수후 유헌을 낳았습니다."
   },
   {
    "ID": "c17-c05d",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "유헌은 조읍후 유서를, 유서는 기양후 유의를, 유의는 원택후 유필을, 유필은 영천후 유달을 낳았습니다."
   },
   {
    "ID": "c17-c05e",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "유달은 풍령후 유불의를, 유불의는 제천후 유혜를, 유혜는 동군 범현령 유웅을 낳았습니다."
   },
   {
    "ID": "c17-c05f",
    "Kind": "say",
    "Speaker": "zongzheng",
+   "Listener": "xiandi",
    "Text": "유웅은 유홍을 낳았고, 유홍은 벼슬에 나서지 않았습니다. 유비는 그 유홍의 아들이옵니다."
   },
   {
    "ID": "c17-c06",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "all",
    "Text": "항렬을 따지면…… 짐의 숙부뻘이 아니오."
   },
   {
    "ID": "c17-c07",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "황숙. 짐에게 아직 이런 집안 어른이 계셨구려."
   },
   {
    "ID": "c17-c08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "폐하……"
   },
   {
    "ID": "c17-c09",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "경하드리오, 황숙. 오늘은 한실에 좋은 날이오."
   },
   {
@@ -231,66 +260,77 @@
    "ID": "c17-d00a",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형, 아니 인자는 황숙이라 불러야 허나유?"
   },
   {
    "ID": "c17-d00b",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "실없는 소리. 형은 형이지."
   },
   {
    "ID": "c17-d00c",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "경하드립니다, 형님. 다만 승상 앞에서 얻은 이름이니, 몸가짐을 더 삼가셔야겠습니다."
   },
   {
    "ID": "c17-d01",
    "Kind": "say",
    "Speaker": "servant",
+   "Listener": "liubei",
    "Text": "동승 장군께서 오셨습니다."
   },
   {
    "ID": "c17-d02",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "황숙, 갑자기 찾아와 실례하오. 동승이라 하오. 폐하의 장인 되는 사람이오."
   },
   {
    "ID": "c17-d03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "장군께서 어인 일로 이 누추한 곳까지……"
   },
   {
    "ID": "c17-d04",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "폐하께서 황숙을 따로 뵙고자 하시오. 지금 궁으로 드시오."
   },
   {
    "ID": "c17-d05",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "……사사로운 자리이니, 홀로 오시오."
   },
   {
    "ID": "c17-d06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "알겠습니다. 곧 뒤따르겠습니다."
   },
   {
    "ID": "c17-d07",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형, 저 양반 눈이 왜 저리 바빠유? 들어올 때부터 문간만 힐끔거리든디."
   },
   {
    "ID": "c17-d08",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "……허도에서는 벽에도 귀가 있다 하더이다."
   },
   {
@@ -313,42 +353,49 @@
    "ID": "c17-b01",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "황숙, 가까이 오시오."
   },
   {
    "ID": "c17-b02",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "짐은 장안에서도, 불탄 낙양에서도 곁에 집안 어른이 없었소. 오늘에야 숙부를 만났구려."
   },
   {
    "ID": "c17-b03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "신이 미천하여 이제야 뵙습니다."
   },
   {
    "ID": "c17-b04",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "이 옥대는 짐이 두르던 것이오. 황숙께 드리리다."
   },
   {
    "ID": "c17-b05",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "……돌아가거든, 홀로 찬찬히 살펴보시오. 짐이 손수 매만진 것이니."
   },
   {
    "ID": "c17-b06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "성은이 망극하옵니다."
   },
   {
    "ID": "c17-b07",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "xiandi",
    "Text": "폐하, 바깥에 승상부 사람들이 있습니다. 이만 물러가시지요."
   },
   {
@@ -377,60 +424,70 @@
    "ID": "c17-x00a",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형, 궁에서 뭘 그리 오래 있었슈?"
   },
   {
    "ID": "c17-x00b",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "폐하께서 이 옥대를 내리셨네."
   },
   {
    "ID": "c17-x00c",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "천자께서 손수 두르시던 것을……"
   },
   {
    "ID": "c17-x00d",
    "Kind": "say",
    "Speaker": "servant",
+   "Listener": "liubei",
    "Text": "승상부의 허 장군께서 오셨습니다!"
   },
   {
    "ID": "c17-x01",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "liubei",
    "Text": "황숙. 승상께서 부르시오. 지금 바로 저택으로 오시라 하오."
   },
   {
    "ID": "c17-x02",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "xuchu",
    "Text": "이 밤에? 무슨 일인디?"
   },
   {
    "ID": "c17-x03",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "zhangfei",
    "Text": "나는 모시러 왔을 뿐이오."
   },
   {
    "ID": "c17-x04",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 저희도 따라가겠습니다."
   },
   {
    "ID": "c17-x05",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "guanyu",
    "Text": "황숙 혼자 오시라 하셨소."
   },
   {
    "ID": "c17-x06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu·xuchu",
    "Text": "운장, 괜찮네. 허 장군, 먼저 가시오. 곧 뒤따르리다."
   },
   {
@@ -453,30 +510,35 @@
    "ID": "c17-a01",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "오셨구려, 현덕. 아니, 이제는 황숙이라 불러야 하나? 하하."
   },
   {
    "ID": "c17-a02",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "오늘 또 궁에 드셨다 들었소. 폐하께서 무얼 내리셨소?"
   },
   {
    "ID": "c17-a03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "……폐하께서 두르시던 옥대를 내리셨습니다."
   },
   {
    "ID": "c17-a04",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "옥대라! 어디 좀 봅시다."
   },
   {
    "ID": "c17-a05",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "과연 좋은 물건이오. 이것을 내게 주지 않겠소?"
   },
   {
@@ -492,12 +554,14 @@
    "ID": "c17-keep1",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "폐하께서 손수 내리신 것입니다. 신하가 남에게 넘길 수는 없습니다."
   },
   {
    "ID": "c17-k02",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "하하, 옥대 하나에 그리 굳게 구시오? 황숙이 되더니 인색해지셨구려. 금 백 근이면 어떻소?"
   },
   {
@@ -513,18 +577,21 @@
    "ID": "c17-keep2",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "금 천 근이라도 폐하의 정을 팔 수는 없습니다."
   },
   {
    "ID": "c17-k04",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "……"
   },
   {
    "ID": "c17-k05",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "하하하! 농이었소. 황숙의 충심을 한번 보았을 뿐이오.",
    "Next": "c17-a09"
   },
@@ -532,12 +599,14 @@
    "ID": "c17-give",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "……승상께서 그리 원하신다면."
   },
   {
    "ID": "c17-g02",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "하하, 고맙소. 대신 내 다른 보물로 갚으리다."
   },
   {
@@ -551,6 +620,7 @@
    "ID": "c17-a09",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "자, 후원에 매실이 익었소. 술을 데워 두었으니 함께 갑시다."
   },
   {
@@ -562,198 +632,231 @@
    "ID": "c17-h01",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "매실을 보니 생각나는구려. 전에 장수를 치러 갈 때 물이 떨어져 군사들이 목말라했소."
   },
   {
    "ID": "c17-h02",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "내가 \"저 앞에 매화 숲이 있다!\" 하자 군사들 입에 침이 고여 끝까지 걸었지. 하하."
   },
   {
    "ID": "c17-h03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "승상의 꾀는 늘 들어도 놀랍습니다."
   },
   {
    "ID": "c17-h04",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "현덕, 그대는 오래 사방을 떠돌았으니 영웅을 많이 보았겠지. 지금 천하에 누가 영웅이오?"
   },
   {
    "ID": "c17-h05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "회남의 원술은 군사가 많고 군량이 넉넉하니, 영웅이라 할 만하지 않겠습니까."
   },
   {
    "ID": "c17-h06",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "무덤 속 해골이오. 머지않아 내가 사로잡을 것이오."
   },
   {
    "ID": "c17-h07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "하북의 원소는 사세삼공 집안에, 거느린 인재가 많습니다."
   },
   {
    "ID": "c17-h08",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "겉은 사나우나 담이 작고, 꾀를 좋아하나 결단이 없소. 큰일 앞에선 몸을 아끼고 작은 이익엔 목숨을 거는 자요."
   },
   {
    "ID": "c17-h09",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "형주의 유경승은 어떠십니까?"
   },
   {
    "ID": "c17-h10",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "이름뿐이오."
   },
   {
    "ID": "c17-h11",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "그렇다면…… 저는 더 모르겠습니다."
   },
   {
    "ID": "c17-h12",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "영웅이란 가슴에 큰 뜻을 품고, 배 속에 좋은 꾀를 감추고, 천지를 삼키고 뱉을 기개를 지닌 자요."
   },
   {
    "ID": "c17-h13",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "누가 그런 사람이겠습니까."
   },
   {
    "ID": "c17-h14",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "지금 천하의 영웅은, 그대와 이 조조뿐이오."
   },
   {
    "ID": "c17-h15",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "앗……! 숟가락이……"
   },
   {
    "ID": "c17-h16",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "……천둥이 이리 가까이 칠 줄이야. 어려서부터 천둥이 그렇게 무서웠습니다."
   },
   {
    "ID": "c17-h17",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "하하하! 대장부가 천둥을 무서워하오?"
   },
   {
    "ID": "c17-h18",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "성인께서도 우레와 거센 바람에는 얼굴빛을 바꾸셨다 했습니다. 하물며 저 같은 사람이야……"
   },
   {
    "ID": "c17-h18b",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "……현덕, 너스레가 많이 늘었구려."
   },
   {
    "ID": "c17-h18c",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "승상 곁에 오래 있다 보니 배운 것이지요."
   },
   {
    "ID": "c17-h18d",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "하하하하! 좋소, 좋아! 내 스승 노릇을 했다니 술값은 내가 내야겠구려."
   },
   {
    "ID": "c17-h19",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "guanyu·zhangfei",
    "Text": "멈춰라! 승상께서 손님과 술자리 중이시다!"
   },
   {
    "ID": "c17-h20",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "xuchu",
    "Text": "형님을 모시러 왔소."
   },
   {
    "ID": "c17-h21",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "guanyu",
    "Text": "승상의 허락 없이는 아무도 들일 수 없소."
   },
   {
    "ID": "c17-h22",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "xuchu",
    "Text": "동생이 형 보러 오는 게 무슨 문제 있슈? 뭐 걸리는 거 있슈? 왜 막는 거유?"
   },
   {
    "ID": "c17-h23",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "xuchu",
    "Text": "막을 수는 있을 것 같슈!"
   },
   {
    "ID": "c17-h24",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "xuchu",
    "Text": "하하. 중강, 들여보내게."
   },
   {
    "ID": "c17-h25",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "guanyu·zhangfei",
    "Text": "두 장군, 이 밤에 무슨 일이오?"
   },
   {
    "ID": "c17-h26",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "caocao",
    "Text": "술자리 중이시라 들어, 흥을 돋워 드리려 왔습니다."
   },
   {
    "ID": "c17-h27",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "caocao",
    "Text": "맛난 고기랑 술이라면 내가 전문이유!"
   },
   {
    "ID": "c17-h28",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "zhangfei",
    "Text": "그러시오? 고기와 술을 가져오셨단 말이오?"
   },
   {
    "ID": "c17-h29",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "caocao",
    "Text": "……"
   },
   {
    "ID": "c17-h30",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "all",
    "Text": "하하하하! 현덕에게는 번쾌가 있구려! 여봐라, 술과 고기를 더 가져오너라!"
   },
   {
@@ -782,60 +885,70 @@
    "ID": "c17-o01",
    "Kind": "say",
    "Speaker": "messenger",
+   "Listener": "caocao",
    "Text": "아뢰오! 원소가 역경을 깨뜨렸습니다. 공손찬은 성루에 불을 지르고 스스로 목숨을 끊었습니다."
   },
   {
    "ID": "c17-o02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……백규 형님이."
   },
   {
    "ID": "c17-o03",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "이제 하북은 원소 한 사람의 땅이 되었구려."
   },
   {
    "ID": "c17-o04",
    "Kind": "say",
    "Speaker": "guojia",
+   "Listener": "caocao",
    "Text": "그것만이 아닙니다. 수춘의 원술이 황제 노릇에 군량을 다 써 버리고, 황제의 칭호를 원소에게 넘기겠다며 북으로 간답니다."
   },
   {
    "ID": "c17-o05",
    "Kind": "say",
    "Speaker": "chengyu",
+   "Listener": "caocao",
    "Text": "서주를 지나 청주의 원담에게로 가는 길입니다. 두 원씨가 하나로 합치면 성가시게 됩니다."
   },
   {
    "ID": "c17-o06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "승상. 원술이 북으로 가려면 반드시 서주를 지나야 합니다. 저는 서주의 길을 잘 압니다."
   },
   {
    "ID": "c17-o07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "caocao",
    "Text": "군사를 빌려 주시면, 길목에서 원술을 막겠습니다."
   },
   {
    "ID": "c17-o08",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "liubei",
    "Text": "……좋소. 폐하께 아뢰고, 군사를 내어 주리다."
   },
   {
    "ID": "c17-o09",
    "Kind": "say",
    "Speaker": "chengyu",
+   "Listener": "caocao",
    "Text": "명공, 유비를 내보내시면 범을 산에 놓아 주는 격입니다."
   },
   {
    "ID": "c17-o10",
    "Kind": "say",
    "Speaker": "caocao",
+   "Listener": "chengyu",
    "Text": "무슨 말인지 아오. 하지만 한번 보고 싶소. 늑대인지 개인지."
   },
   {
@@ -855,36 +968,42 @@
    "ID": "c17-e00a",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "형, 아까 그 천둥 말이유. 정말로 놀라신 거유?"
   },
   {
    "ID": "c17-e00b",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "zhangfei",
    "Text": "익덕."
   },
   {
    "ID": "c17-e00c",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "zhangfei",
    "Text": "……벽에도 귀가 있다 하지 않았나."
   },
   {
    "ID": "c17-e00d",
    "Kind": "say",
    "Speaker": "servant",
+   "Listener": "liubei",
    "Text": "동승 장군께서 오셨습니다."
   },
   {
    "ID": "c17-e01",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "황숙, 이 밤에 실례하오. 조 승상 댁에서 돌아오시기를 기다렸소."
   },
   {
    "ID": "c17-e02",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "폐하께서 내리신 옥대는…… 살펴보셨소?"
   },
   {
@@ -904,12 +1023,14 @@
    "ID": "c17-e10",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "……안에 무엇이 있습니다. ……피로 쓴 글?"
   },
   {
    "ID": "c17-e11",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "폐하께서 손가락을 깨물어 쓰신 조서요. 역적 조조를 치라는.",
    "Next": "c17-e30"
   },
@@ -917,30 +1038,35 @@
    "ID": "c17-e20",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "승상이 탐을 내어…… 드렸습니다."
   },
   {
    "ID": "c17-e21",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "……그 안에 폐하의 혈서가 있었소!"
   },
   {
    "ID": "c17-e22",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……!"
   },
   {
    "ID": "c17-e23",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "승상부에서 아직 아무 기척이 없으니, 미처 못 보았는지도 모르오."
   },
   {
    "ID": "c17-e30",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "……알겠습니다. 때를 엿보겠습니다."
   },
   {
@@ -963,84 +1089,98 @@
    "ID": "c17-i01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "폐하, 신이 원술을 막으러 서주로 가게 되었습니다."
   },
   {
    "ID": "c17-i02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "신은 밖에서 힘을 기르다가, 안에서 일이 일어나면 밖에서 호응하겠습니다."
   },
   {
    "ID": "c17-i03",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "안에서는 조조를 찔러 죽이는 수밖에 없소. 기회는 머지않아 올 것이오."
   },
   {
    "ID": "c17-i05",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "동 장군, 그리해 봐야 우리에겐 힘이 없습니다."
   },
   {
    "ID": "c17-i06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "왕 사도께서 동탁을 베었지만 힘이 없어, 이각과 곽사가 장안을 짓밟지 않았습니까."
   },
   {
    "ID": "c17-i07",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "dongcheng",
    "Text": "설령 조조를 몰아낸다 해도, 이번에는 원소가 똑같은 짓을 할 것입니다."
   },
   {
    "ID": "c17-i08",
    "Kind": "say",
    "Speaker": "dongcheng",
+   "Listener": "liubei",
    "Text": "……"
   },
   {
    "ID": "c17-i09",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "안다. 짐도 안다, 황숙. 실패할 가능성이 높다는 것도."
   },
   {
    "ID": "c17-i10",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "허나 이렇게라도 해서, 저 조서들에 찍힌 뜻이 조조의 뜻이지 한의 뜻이 아님을 보여야 하오."
   },
   {
    "ID": "c17-i11",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "짐이 할 수 있는 일은 이것뿐이오."
   },
   {
    "ID": "c17-i12",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "……폐하. 뜻을 받들겠습니다."
   },
   {
    "ID": "c17-i13",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "xiandi",
    "Text": "다만 신은 밖으로 나가겠습니다. 언젠가 힘을 갖추어 돌아와 폐하를 모시겠습니다."
   },
   {
    "ID": "c17-i14",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "좋소. 그것이 짐의 뜻이오. 짐은 유우의 아들 유화도, 유언의 아들 유장도 모두 그렇게 떠나보냈소. 그리고 지금도 기다리고 있소."
   },
   {
    "ID": "c17-i15",
    "Kind": "say",
    "Speaker": "xiandi",
+   "Listener": "liubei",
    "Text": "황숙도…… 기다리겠소."
   },
   {
@@ -1065,18 +1205,21 @@
    "ID": "c17-z01",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "liubei",
    "Text": "황숙. 승상께서 이것을 돌려 드리라 하셨소."
   },
   {
    "ID": "c17-z02",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "self",
    "Text": "……!"
   },
   {
    "ID": "c17-z03",
    "Kind": "say",
    "Speaker": "xuchu",
+   "Listener": "liubei",
    "Text": "이름을 올린 분들은 한 사람도 빠짐없이 모셔 오라 하셨소."
   },
   {
@@ -1098,54 +1241,63 @@
    "ID": "c17-u01",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "all",
    "Text": "내일 아침 원술을 막으러 서주로 떠나네. 다들 채비하게."
   },
   {
    "ID": "c17-u02",
    "Kind": "say",
    "Speaker": "zhangfei",
+   "Listener": "liubei",
    "Text": "드디어! 이놈의 허도, 숨 막혀 죽는 줄 알았슈."
   },
   {
    "ID": "c17-u03",
    "Kind": "say",
    "Speaker": "jianyong",
+   "Listener": "zhangfei",
    "Text": "숨이 막힌 건 술집마다 승상부 사람이 앉아 있어서겠지."
   },
   {
    "ID": "c17-u04",
    "Kind": "say",
    "Speaker": "mizhu",
+   "Listener": "liubei",
    "Text": "하비와 소패의 옛 군사들에게는 미리 기별을 넣어 두겠습니다."
   },
   {
    "ID": "c17-u05",
    "Kind": "say",
    "Speaker": "mifang",
+   "Listener": "liubei",
    "Text": "허도에서 장만한 살림을 옮기려면 인부부터 알아봐야겠습니다. 바삐 움직여야겠군요."
   },
   {
    "ID": "c17-u06",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "mifang",
    "Text": "다 두고 가세. 짐 꾸리다 늦어져 원술을 놓치면 안 되네."
   },
   {
    "ID": "c17-u07",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "형님, 궁에서 무슨 일이 있었습니까."
   },
   {
    "ID": "c17-u08",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
    "Text": "……지금은 묻지 말게. 허도를 벗어나면 이야기하겠네."
   },
   {
    "ID": "c17-u09",
    "Kind": "say",
    "Speaker": "guanyu",
+   "Listener": "liubei",
    "Text": "……알겠습니다. 채비는 제가 해 두겠습니다."
   },
   {

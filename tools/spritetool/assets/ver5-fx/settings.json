@@ -30,7 +30,8 @@
     "petal",
     "clash",
     "clash_crit",
-    "speck"
+    "speck",
+    "bamboo_leaf"
   ],
   "outline": "#000000",
   "sprites": {
@@ -1157,6 +1158,36 @@
           "palette": {
             "y": "#ffd66e",
             "w": "#fffbe8"
+          }
+        }
+      }
+    },
+    "bamboo_leaf": {
+      "cell": [
+        14,
+        14
+      ],
+      "anchor": [
+        7,
+        7
+      ],
+      "frames": 39,
+      "timing": "a tumbling bamboo leaf, not played: three colours (fresh, yellowing, dry) of 12 turns and one lying flat; the game picks the turn by the leaf's angle (bamboo_leaf.py renders it)",
+      "layers": {
+        "leaf": {
+          "palette": {
+            "d": "#3e6222",
+            "m": "#80aa3c",
+            "l": "#bad668",
+            "u": "#c8d892",
+            "e": "#66782c",
+            "n": "#98aa46",
+            "o": "#c4cc70",
+            "v": "#ced096",
+            "f": "#806834",
+            "p": "#b49a54",
+            "q": "#dac47c",
+            "x": "#decea0"
           }
         }
       }

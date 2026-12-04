@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_xiangyang",
    "Name": "양양성",
+   "Music": "mountains-rivers",
    "At": [
     3,
     22
@@ -103,7 +104,7 @@
      "Talk": [
       [
        "zhugeliang",
-       "성 안 곳간과 무기고부터 봉해 두었습니다. 강동과의 셈은 따로 해야 할 테니까요."
+       "성 안 곳간과 무기고부터 봉해 두었습니다. 관청에서 큰 공자와 주 도독을 뵈어야겠습니다."
       ]
      ]
     },
@@ -168,7 +169,7 @@
      "Talk": [
       [
        "sunqian",
-       "주 도독이 동쪽 수문을 내놓지 않으려 합니다. 강동과의 셈이 만만치 않겠습니다."
+       "주 도독이 동쪽 수문을 지켰으니, 관청에서 강하와 하구 이야기가 오갈 것입니다."
       ]
      ]
     },
@@ -319,6 +320,7 @@
   "tavern": {
    "Map": "S_tavern",
    "Name": "주점",
+   "Music": "painted-pavilion",
    "At": [
     7,
     7
@@ -360,6 +362,7 @@
   "tools": {
    "Map": "S_tool_shop",
    "Name": "도구점",
+   "Music": "painted-pavilion",
    "At": [
     6,
     7
@@ -392,6 +395,7 @@
   "liu": {
    "Map": "S_liu_house",
    "Name": "유표의 저택",
+   "Music": "emerald-peaks",
    "At": [
     9,
     6
