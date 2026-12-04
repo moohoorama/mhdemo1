@@ -122,6 +122,7 @@ end where planned and read in the right order. Watch the MP4 for movement.
 
 ## Done
 
-Record the change in `docs/history.md` (`파일이름: 수정내역 — 의도`), move settled rules into
+- **Strike effects & prone/seated poses:** `Strike` with `React: "hit"` spawns the battle `"slash"` hit effect (`scene_strike.go`), whereas `React: "block"` (or empty) spawns the white `"block"` oval. When a non-combat character needs `sit` (flashbacks, courts) or `lie` (prone corpse that stays on the ground instead of vanishing with `Kill: true`), register the pose in `tools/unit3d/scene_people.py` (for built-in archetypes like `eunuch`) or `STORY_POSES` in `ver5/tools/doteditor/tools/civ3d.py`, run `python3 tools/doteditor/tools/civ3d.py --poses <id>`, and rebuild with `python3 tools/spritebuild/build.py tools/doteditor/units/<id>_noncombat.yaml`.
+- Record the change in `docs/history.md` (`파일이름: 수정내역 — 의도`), move settled rules into
 `docs/presentation-scene.md`, and give the user a page with the storyboard, before/after frames and the engine steps
 the stretch still needs.
