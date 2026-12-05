@@ -44,30 +44,30 @@
    "Text": "유비 퇴각"
   }
  ],
- "TurnLimit": 20,
+ "TurnLimit": 24,
  "Map": "map31v.json",
  "Allies": [
-  {"X": 15, "Y": 19},
-  {"X": 14, "Y": 19},
-  {"X": 16, "Y": 19},
-  {"X": 13, "Y": 20},
-  {"X": 15, "Y": 20},
-  {"X": 17, "Y": 20},
-  {"X": 14, "Y": 21},
-  {"X": 16, "Y": 21},
-  {"X": 12, "Y": 20},
-  {"X": 18, "Y": 20}
+  {"X": 7, "Y": 19},
+  {"X": 6, "Y": 19},
+  {"X": 8, "Y": 19},
+  {"X": 5, "Y": 20},
+  {"X": 7, "Y": 20},
+  {"X": 9, "Y": 20},
+  {"X": 6, "Y": 21},
+  {"X": 8, "Y": 21},
+  {"X": 4, "Y": 20},
+  {"X": 10, "Y": 20}
  ],
  "Recommend": {
-  "liubei": {"X": 15, "Y": 19},
-  "fazheng": {"X": 14, "Y": 19},
-  "huangzhong": {"X": 16, "Y": 19}
+  "liubei": {"X": 7, "Y": 19},
+  "fazheng": {"X": 6, "Y": 19},
+  "huangzhong": {"X": 8, "Y": 19}
  },
  "Enemies": [
   {
    "Character": "wangping",
-   "X": 15,
-   "Y": 14,
+   "X": 7,
+   "Y": 11,
    "Rank": "officer",
    "Group": "wangping-outpost",
    "Policy": "react",
@@ -76,130 +76,121 @@
   },
   {
    "Character": "troop_footman",
+   "X": 8,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 7,
+   "Y": 12,
+   "Shift": -0.18,
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 7,
+   "Y": 10,
+   "Shift": -0.18,
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
    "X": 14,
-   "Y": 15,
-   "Shift": -0.15,
-   "Group": "wangping-outpost",
+   "Y": 8,
+   "Shift": -0.18,
+   "Group": "wei-ridge",
    "Policy": "react",
    "Faction": "wei",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 16,
-   "Y": 15,
-   "Shift": -0.15,
-   "Group": "wangping-outpost",
-   "Policy": "react",
-   "Faction": "wei",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
    "Character": "troop_archer",
-   "X": 14,
-   "Y": 13,
-   "Shift": -0.15,
-   "Group": "wangping-outpost",
+   "X": 15,
+   "Y": 7,
+   "Shift": -0.18,
+   "Group": "wei-ridge",
    "Policy": "react",
    "Faction": "wei",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
    "Character": "troop_footman",
-   "X": 13,
-   "Y": 10,
-   "Shift": -0.16,
+   "X": 15,
+   "Y": 9,
+   "Shift": -0.18,
    "Group": "wei-ridge",
    "Policy": "react",
    "Faction": "wei",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 11,
-   "Y": 10,
-   "Shift": -0.16,
-   "Group": "wei-ridge",
-   "Policy": "react",
-   "Faction": "wei",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 17,
-   "Y": 10,
-   "Shift": -0.16,
-   "Group": "wei-ridge",
-   "Policy": "react",
-   "Faction": "wei",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 19,
-   "Y": 10,
-   "Shift": -0.16,
-   "Group": "wei-ridge",
-   "Policy": "react",
-   "Faction": "wei",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
    "Character": "xiahoushang",
-   "X": 15,
-   "Y": 7,
+   "X": 20,
+   "Y": 8,
    "Rank": "commander",
+   "Shift": -0.05,
    "Group": "wei-pass",
    "Policy": "hold",
    "Faction": "wei",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
    "Character": "troop_footman",
-   "X": 14,
+   "X": 19,
    "Y": 8,
-   "Shift": -0.15,
+   "Shift": -0.18,
    "Group": "wei-pass",
    "Policy": "hold",
    "Faction": "wei",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
    "Character": "troop_footman",
-   "X": 16,
+   "X": 20,
+   "Y": 7,
+   "Shift": -0.18,
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 20,
+   "Y": 9,
+   "Shift": -0.18,
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 21,
    "Y": 8,
-   "Shift": -0.15,
+   "Shift": -0.18,
    "Group": "wei-pass",
    "Policy": "hold",
    "Faction": "wei",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 13,
-   "Y": 7,
-   "Shift": -0.15,
-   "Group": "wei-pass",
-   "Policy": "hold",
-   "Faction": "wei",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 17,
-   "Y": 7,
-   "Shift": -0.15,
-   "Group": "wei-pass",
-   "Policy": "hold",
-   "Faction": "wei",
-   "Facing": "SW"
+   "Facing": "NW"
   }
  ],
  "Areas": [
   {
    "ID": 10,
    "Rect": {
-    "X": 14,
+    "X": 19,
     "Y": 7,
     "W": 3,
     "H": 3

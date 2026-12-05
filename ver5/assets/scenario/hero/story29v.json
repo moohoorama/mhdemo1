@@ -124,21 +124,21 @@
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "그렇습니다. 상용이 떨어지면 하후연은 등이 시려 장합을 불러들일 수밖에 없습니다. 상용은 괴월과 괴기가 지키고 있으나, 병사 상당수가 한중으로 빠져 성이 비어 있습니다."
+   "Text": "그렇습니다. 채모와 괴월은 남양으로 달아나고 상용에는 토호 신탐과 괴기만 남아 있습니다. 지세가 워낙 험해 별도 충원 없이도 전방 목책만 지키면 된다고 믿고 있지요."
   },
   {
    "ID": "c29v-c08",
    "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Listener": "zhaoyun",
-   "Text": "자룡 장군, 괴기는 제 자형입니다. 이 편지를 품고 가십시오. 싸우기 전에 창을 거둘지도 모릅니다."
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "신탐은 상용 지리에 밝아 우회로가 없다고 안심할 것입니다. 허나 파 땅 너머 촉에서 한중 쪽 상용 뒤로 넘어가는 험한 산길이 하나 있습니다. 제가 그 길을 압니다."
   },
   {
    "ID": "c29v-c09",
    "Kind": "say",
-   "Speaker": "zhaoyun",
-   "Listener": "zhugeliang",
-   "Text": "명심하겠습니다."
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun",
+   "Text": "자룡 장군이 전방에서 목책을 두드려 시선을 묶고, 별동대가 촉 샛길로 한중 쪽 뒤에서 들이닥치면 적진은 단숨에 혼란에 빠집니다. 괴기는 제 자형이니 이 편지도 품고 가십시오."
   },
   {
    "ID": "c29v-c10",
@@ -207,16 +207,16 @@
   {
    "ID": "c29v-d01",
    "Kind": "say",
-   "Speaker": "kuaiyue",
+   "Speaker": "shentan",
    "Listener": "zhaoyun",
-   "Text": "어찌 베지 않소? 나는 유종 공자를 설득해 조조에게 형주를 넘긴 자요."
+   "Text": "상용 산길은 내가 다 안다고 자부했거늘…… 촉 땅 너머에서 등 뒤로 들이닥칠 줄은 꿈에도 몰랐소. 항복하겠소."
   },
   {
    "ID": "c29v-d02",
    "Kind": "say",
    "Speaker": "zhaoyun",
-   "Listener": "kuaiyue",
-   "Text": "주공께서 형주 사람들의 피를 더 보지 말라 하셨습니다. 가고 싶은 곳으로 가십시오."
+   "Listener": "shentan",
+   "Text": "주공께서 형주와 상용 백성들의 피를 더 보지 말라 하셨습니다. 성을 순순히 내어 주신다면 해치지 않겠습니다."
   },
   {
    "ID": "c29v-d03",

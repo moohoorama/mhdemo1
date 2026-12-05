@@ -1,9 +1,27 @@
+## 2026-12-05 부관이 가진 특성을 주장이 못 배우는 버그 수정
+
+- 사용자: 간옹(부관 고순, 남은 특성치 1000)의 병종 특성 `공성(1000)`이 비활성으로 표시되며 하단에 `특성치가 0 모자랍니다 (1000 필요, 1000 있음)`가 뜨고 배워지지 않는 버그 보고.
+- `internal/core/engine.go`: `learnable`이 이미 보유한 특성을 거를 때 부관 특성까지 포함하는 `e.traits(c)` 대신 본인 보유분(`innate`·`Learned`·장비 `Traits`)만 검사하도록 수정 — 부관이 배운 특성이 주장의 학습을 막는 문제 해소(선행 특성 `Requires` 판정은 기존대로 `e.traits(c)` 유지).
+- `internal/gui/officer_cards.go`, `internal/gui/unit_window.go`: `!picked.learnable`이면서 `picked.requires == ""`인 경우(예: `LearnAfter` 미도달) `!picked.affordable` 분기로 떨어져 `특성치가 0 모자랍니다` 같은 문구가 나오지 않도록 `"아직 배울 수 없습니다"` 분기 추가.
+- `internal/core/core_test.go`: `TestDeputyTraitDoesNotBlockLeaderLearning` 추가.
+- `docs/logic-traits.md`: `learnable` 설명에 부관이 가진 특성은 본인의 학습을 막지 않음을 명시.
+- 결과물: `result/20261205/fix-trait-learn-bug/`.
+
 ## 2026-12-05 장비 술집 술상(`table_wine`) 소품 다시 제작
 
 - 사용자: 장비 술집(`S_tavern`)의 책상(`table_wine`)이 위쪽으로 불룩 튀어나와 보여 이상하므로 다시 제작 요청.
 - `../tools/unit3d/props.py`: `table('wine')`의 상판·에이프런·다리를 또렷하게 다듬고, 나무 상판(`PLANK`)과 같은 갈색으로 뭉개져 혹처럼 보이던 술병(`JAR`)을 주점 카운터(`counter`)·술독(`wine_jar`)과 통일된 적갈색 도기 술병(`CLAY`/`CLAY_DARK`) + 삼베 마개(`HEMP`)와 밝은 백자 술잔(`LINEN`) 2개로 교체, 높이와 위치를 낮춰 상판 윤곽 위로 불룩 튀어나오지 않게 수정.
 - `../tools/spritetool/assets/ver4-props/props.png`, `props.json`, `assets/graphics/map/props.png`, `assets/graphics/index.json`: `props.py` 재빌드 및 `ver5` 반영(`table_wine`: 25×23 pivot [13, 17] → 27×20 pivot [14, 14]; 그 외 모든 소품 픽셀·피벗 동일 검증).
 - 결과물(`c01-e-tavern` 인게임 전/후 캡처 및 8배 스프라이트 비교): `result/20261205/tavern-table-wine-remake/`.
+
+## 2026-12-05 23~25장(강하 전투 후 ~ 신야 수공) 시나리오 스크립트 및 NPC 배치 개선
+
+- 사용자: 강하 전투 이후~신야 수공(23~25장) 구간의 스크립트 자연스러움과 양양 아군 과밀 배치 문제 개선 요청.
+- `assets/scenario/hero/explore23_xiangyang.json`, `explore23.json`, `explore24.json`, `explore24b.json`, `explore25_back.json`, `explore25_report.json`: 양양성 강하 보고 시 아군 5인 배치를 조운·이적으로 슬림화, 23장 융중 관우·장비 분신 해소(`!flag:c23-alarm`), 24장 신야 관청 연회 전후 대사 분기 및 박망파 출진 직전 8인 과밀 정리, 25장 문병 후 양양 복귀 동선은 유지하되 문병 전과 중복된 주민·병사 대사를 삼엄해진 공기로 전면 교체.
+- `assets/scenario/hero/story23.json`, `assets/scenes/ch23.json`: 적로 성문 반환에서 유표 속말·이적 귀띔을 빼고 신야 도착 직후 이적 문답 장면(`c23-dilu-talk`) 신규 추가, 서서 호칭 통일(`황숙`→`주공`) 및 '동굴과 등불' 비유·성루 재천거 중복 제거.
+- `assets/scenario/hero/story24.json`, `assets/scenes/ch24.json`: 양양 연회 출발(`c24-s07`)을 채모 경계로 변경, 삼고초려(`c24-longzhong`)를 문답형 및 제갈현 생존 분기(읍+감사+두 길 제시)로 개편하고 수묵화 지도 `Ink` 비트 동기화, 채모 식량 압박에 대한 이적 설명과 제갈량 역공 장면(`c24-caimao`) 신규 추가, 박망파 브리핑 관우·장비 임무를 `stage24.json` 실제 스폰(관우=후방 군량, 장비=중군)과 일치시키고 말투 정리.
+- `assets/scenario/hero/story25.json`, `assets/scenes/ch25.json`: 유표 병상 유언(`c25-start`)에 문병 인사·작별 인사 보강, `c25-z01~02` dead node 삭제 및 송충 호칭(`유 형주`→`형주목`) 수정, 신야 포기(`c25-office`)에 제갈량으로 인한 변화와 관우의 어색함·아쉬움 대비를 넣어 백하 나루(`c25-dike`)와 직결, 조인 신야 입성(`c25-night`) 호흡 보강.
+- 결과물: `result/20261205/gangha-to-xinye-review/` (`report.md`, `proposal.md`, `script_draft.md`).
 
 ## 2026-12-05 막 시작 카드 제거 (`c01-card`, `c28v-card`)
 
@@ -5478,3 +5496,16 @@
 - `ver5/tools/doteditor/tools/mounted_kits/orator.py`: `세객(orator)`·`종횡가(diplomat)`를 상아색 배자/긴 겉옷 + 붉은 띠 + 사신 절봉(짧은 2단·긴 3단 술)으로 개편하고 절봉 전용 공격 자세로 셀 잘림 제거.
 - `ver5/tools/doteditor/tools/mounted_kits/minister.py`: `종사(clerk)`·`상서(minister)`를 비취색 배자/금테 조복 + 사모·평정 조관 + 양손 목홀/옥홀·금인으로 확정.
 - `ver5/tools/doteditor/units/{strategist,grand_strategist,orator,diplomat,clerk,minister}.yaml`, `ver5/assets/sprites/{strategist,grand_strategist,orator,diplomat,clerk,minister}.spr`: 6개 병종 8방향×6동작(192프레임) 재생성 및 `.spr` 빌드 완료.
+
+## 2026-12-05 종사·상서 병종 데이터 신설 및 방술사·선술사 적 전용 도술 계열 분리
+
+- `ver5/assets/data/classes.json`: `scholar.Promotes`를 `staff_officer·orator·clerk`로 변경, `clerk(종사) → minister(상서)`에 구휼·독려·각성·지형정비(`Prefer: heal`) 이관, `sorcerer(방술사) → mystic(선술사)`를 적 전용 독립 도술 계열(`Prefer: status`, 약화 5종 + 봉책·부동·봉격)로 재편 — 아군 회복·강화 문관과 적 도술 계열의 정체성 분리.
+- `ver5/assets/data/traits.json`, `ver5/assets/data/skills.json`: `spell_seal(봉책)`·`spell_root(부동)`·`spell_disarm(봉격)` 특성 및 `seal_spell`(Deprecated 해제)·`root_spell`·`disarm_spell` 스킬 연결.
+- `ver5/assets/data/characters_story.json`, `ver5/assets/data/mapeditor.json`: `장각·장보·장량`만 `mystic(선술사)` 유지하고 `제갈현·미축·번아·순욱·마량·장완·비위`를 `minister(상서)`로 변경, `mapeditor.json`에 `clerk`·`minister` 추가.
+- `ver5/internal/content/class_pools_test.go`, `spell_roots_test.go`, `officer_traits_data_test.go`: `clerk`·`minister` 병종 풀·스펠 루트·지형정비 검증 반영 (`internal/content`·`internal/ai` 통과).
+
+- 2026-12-05: `ver5/tools/mapgen/layouts/hero/map31v.txt`, `ver5/assets/scenario/hero/maps/map31v.json`, `ver5/assets/scenario/hero/stage31v.json`: 31v 양평관 전투맵을 사용자 스케치 구도(상단·하단 산악 사이에 위아래로 맞물린 우측 이중 관벽 양평관 + 좌측→하단우로 흐르는 한수와 2칸 목교 + 좌하단 유비군 출진→좌중단 왕평 전초→우측 양평관 공략)로 재설계하고 `_balance` 4/5승(13.6턴)·LISTEN 0건·1x `battlecanvas` 검증 완료 — 성처럼 보이던 기존 구도를 실제 관문 구도로 교정
+
+- 2026-12-05: `ver5/internal/gui/uidemo_battleplay.go`: 스테이지 자동 전투 플레이 MP4 녹화용 `battleplay` UI 데모 추가 (`B29V_play.mp4` 3600프레임 60fps 녹화 및 Google Drive 업로드) — 전투 AI 진행 양상 시각 확인
+
+- 2026-12-05: `ver5/tools/mapgen/layouts/hero/map29v.txt`, `ver5/assets/scenario/hero/maps/map29v.json`, `ver5/assets/scenario/hero/{stage29v,story29v,explore29v_xiangyang,chronicle}.json`, `ver5/assets/scenes/ch29v.json`: 29v 상용 전투 전면 개편 — 괴월·신씨 마을·"한중 병력 차출" 모순 제거, 신탐·괴기가 험한 지세와 전방 목책을 믿고 방비하는 상황에서 조운 전방 유인 + 법정·맹달·위연의 촉 산길(서북/한중 방면) 후방 기습으로 적군 혼란 유발, 신탐/괴기 격파 승리로 변경 (`_balance` normal 4/5승·8.4턴·LISTEN 0건, `internal/content`·`internal/scenes` 통과, 1x `battlecanvas` 검증 완료) — 상용 전투의 지리·전략적 개연성 및 양면 기습 재미 강화
