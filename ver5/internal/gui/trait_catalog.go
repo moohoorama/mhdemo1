@@ -5,6 +5,7 @@ import (
 	"sort"
 	"strings"
 
+	"srpg/internal/content"
 	"srpg/internal/core"
 )
 
@@ -17,6 +18,18 @@ type traitEntry struct {
 	learnable           bool // not held and its prerequisites met
 	affordable          bool // learnable with the points the officer has
 	idle                bool // held but doing nothing: the unit lacks what the trait needs
+	deputy              bool // not held itself, but held by the officer's living deputy
+	deputyStack         bool // deputy-held stat-increase trait that stacks with the leader's own
+}
+
+// traitStacksWithDeputy reports whether a trait's effect stacks when both leader and deputy hold it.
+func traitStacksWithDeputy(t content.Trait) bool {
+	for k := range t.Effects {
+		if strings.HasPrefix(k, content.FxStatIncrease) {
+			return true
+		}
+	}
+	return false
 }
 
 var traitGroups = []string{"고유", "병종", "장비"}
@@ -76,7 +89,7 @@ func (g *Game) canLearnNow(id string) bool {
 // updateLearning turns a level-up's learning into the party window: an officer left with points to spend opens the
 // window on their trait list, and closing the window ends the learning of everyone waiting.
 func (g *Game) updateLearning() {
-	if g.party.learning && g.overlay() != "party" {
+	if g.party.learning && !slices.Contains(g.overlays, "party") {
 		for _, l := range g.learn {
 			g.command(core.Command{Kind: "learn_close", Actor: l.ID})
 		}

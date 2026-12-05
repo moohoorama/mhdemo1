@@ -641,6 +641,34 @@ func TestPrerequisitesGateLearning(t *testing.T) {
 		t.Fatal("square should open")
 	}
 }
+func TestDeputyTraitDoesNotBlockLeaderLearning(t *testing.T) {
+	e, _, _ := arena(t)
+	leader := e.char("hero")
+	deputy := e.char("archer1")
+	d := e.data.Characters["hero"]
+	d.Learn = append(d.Learn, "cross_t", "square_t")
+	e.data.Characters["hero"] = d
+	leader.Deputy = deputy.ID
+	deputy.Learned = append(deputy.Learned, "cross_t")
+
+	if !contains(e.Learnable(leader.ID), "cross_t") {
+		t.Fatal("leader should still be able to learn a trait its deputy holds")
+	}
+	if !contains(e.Learnable(leader.ID), "square_t") {
+		t.Fatal("deputy's trait should still satisfy prerequisites")
+	}
+	cost := e.data.Traits["cross_t"].Cost
+	leader.Points = cost
+	e.state.Learning = append(e.state.Learning, leader.ID)
+	apply(t, e, Command{Kind: "learn", Actor: leader.ID, Trait: "cross_t"})
+	leader = e.char("hero")
+	if !contains(leader.Learned, "cross_t") {
+		t.Fatal("leader should have learned cross_t")
+	}
+	if contains(e.Learnable(leader.ID), "cross_t") {
+		t.Fatal("learned trait should leave learnable")
+	}
+}
 func TestRejectedCommandsKeepState(t *testing.T) {
 	e := battle(t)
 	assertRejected(t, e, Command{Kind: "move", Actor: "boss", X: 8, Y: 2})

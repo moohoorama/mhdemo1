@@ -16,7 +16,7 @@ import (
 )
 
 var overlayTitles = map[string]string{"menu": "메뉴", "save": "저장", "load": "불러오기", "settings": "설정",
-	"confirm": "확인", "equipment": "장비", "deputy": "부관 임명", "roster": "병력일람", "shop": "상점", "party": "관리", "unit": "부대", "waypoints": "장면 이동", "chronicle": "지난 이야기", "difficulty": "난이도"}
+	"confirm": "확인", "learn_confirm": "특성 배우기 확인", "equipment": "장비", "deputy": "부관 임명", "roster": "병력일람", "shop": "상점", "party": "관리", "unit": "부대", "waypoints": "장면 이동", "chronicle": "지난 이야기", "difficulty": "난이도"}
 
 func (g *Game) popupPending() bool {
 	return len(g.overlays) > 0 || len(g.modals) > 0 || len(g.learn) > 0 ||
@@ -108,6 +108,18 @@ func (g *Game) askWith(message, yes, no string, ok func()) bool {
 	return true
 }
 
+// learnConfirm holds the duplicate-trait confirmation shown when a leader tries to learn a non-stacking trait their
+// deputy already holds.
+type learnConfirm struct {
+	actor, deputy, trait string
+	cost, points         int
+}
+
+func (g *Game) askLearnConfirm(actor, deputy, trait string, cost, points int) {
+	g.learnAsk = learnConfirm{actor: actor, deputy: deputy, trait: trait, cost: cost, points: points}
+	g.openOverlay("learn_confirm")
+}
+
 // modal is a window shown after a replay, closed with a click.
 type modal struct {
 	kind   string // objective, levelup, promotion, trait, acquire
@@ -158,6 +170,8 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	switch name {
 	case "confirm":
 		w, h, _ = g.confirmLayout(g.question, uiW, uiH)
+	case "learn_confirm":
+		w, h = min(540, uiW-32), 296
 	case "save":
 		w, h = saveW, saveH-46
 	case "load":
@@ -192,7 +206,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case sheetWindows[name]:
 		w, h = sheetSize()
 		pad, strip = 16, 0
-	case name == "confirm":
+	case name == "confirm", name == "learn_confirm":
 		strip = 0
 	}
 	g.popup(dst, "overlay:"+name, 150, w+pad, h+strip+pad, image.Rect(0, 0, w+pad, h+strip+pad), func(dst *ebiten.Image) { g.overlayWindow(dst, name, w, h, strip) })
@@ -239,6 +253,8 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 		g.label(dst, wrapWidth(g.question, g.face(18), float64(w-64)), float64(left), float64(y+44), 18, ink)
 		g.btn(dst, image.Rect(left, y+h-62, left+190, y+h-28), g.yes, g.acceptConfirmation)
 		g.btn(dst, image.Rect(x+w-222, y+h-62, x+w-32, y+h-28), g.no, g.closeOverlay)
+	case "learn_confirm":
+		g.drawLearnConfirm(dst, x, y, w, h)
 	case "menu":
 		items := []menuItem{
 			{"게임으로", func() { g.closeOverlays(); g.request(session.Request{Op: "resume"}) }},
@@ -878,4 +894,39 @@ func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 		g.label(dst, v.Name, float64(x+52), float64(top+10), 22, ink)
 		g.label(dst, wrapWidth(v.Desc, g.face(16), float64(w-104)), float64(x+52), float64(top+42), 16, muted)
 	}
+}
+
+// drawLearnConfirm draws the confirmation popup when a leader is about to learn a non-stacking trait their deputy
+// already holds, highlighting the warning box before spending points.
+func (g *Game) drawLearnConfirm(dst *ebiten.Image, x, y, w, h int) {
+	a := g.learnAsk
+	name := g.traitName(a.trait)
+	g.traitIconOf(dst, a.trait, float64(x+28), float64(y+34), 36)
+	g.label(dst, name, float64(x+76), float64(y+28), 22, gold)
+	g.label(dst, g.traitKindName(a.trait), float64(x+86)+g.width(name, 22), float64(y+37), 12, muted)
+	g.label(dst, fmt.Sprintf("%s  특성치 %d → %d", g.name(a.actor), a.points, a.points-a.cost), float64(x+76), float64(y+59), 13, ink)
+
+	wx, wy, ww, wh := x+24, y+96, w-48, 110
+	rect(dst, float32(wx), float32(wy), float32(ww), float32(wh), color.NRGBA{R: 80, G: 35, B: 24, A: 255})
+	strokeRect(dst, float32(wx)+.5, float32(wy)+.5, float32(ww-1), float32(wh-1), 1, color.NRGBA{R: 204, G: 120, B: 58, A: 255})
+	rect(dst, float32(wx), float32(wy), 5, float32(wh), color.NRGBA{R: 248, G: 176, B: 68, A: 255})
+
+	badgeW := g.width("주의", 12) + 16
+	rect(dst, float32(wx+18), float32(wy+14), float32(badgeW), 21, color.NRGBA{R: 176, G: 62, B: 34, A: 255})
+	strokeRect(dst, float32(wx+18)+.5, float32(wy+14)+.5, float32(badgeW)-1, 20, 1, color.NRGBA{R: 248, G: 176, B: 68, A: 255})
+	g.label(dst, "주의", float64(wx+26), float64(wy+15), 12, color.NRGBA{R: 255, G: 242, B: 210, A: 255})
+
+	headline := fmt.Sprintf("부관 %s이 이미 「%s」을 보유 중입니다.", g.name(a.deputy), name)
+	g.label(dst, headline, float64(wx+26)+badgeW, float64(wy+13), 15, color.NRGBA{R: 255, G: 214, B: 106, A: 255})
+	body := wrapWidth("같은 특성은 중첩되지 않으므로, 부관을 바꾸지 않는 한 지금 배워도 추가 효과가 없습니다. 그래도 배우시겠습니까?", g.face(13), float64(ww-36))
+	g.labelSpaced(dst, body, float64(wx+18), float64(wy+46), 13, 1.55, color.NRGBA{R: 242, G: 228, B: 208, A: 255})
+
+	by := y + h - touchH - 18
+	g.actionRow(dst, x+w-24, by,
+		action{fmt.Sprintf("그래도 배우기 · %d", a.cost), true, func() {
+			g.closeOverlay()
+			g.command(core.Command{Kind: "learn", Actor: a.actor, Trait: a.trait})
+		}},
+		action{"취소", false, g.closeOverlay},
+	)
 }

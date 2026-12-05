@@ -446,8 +446,20 @@ func (e *Engine) ownFx(c *Character, key string) float64 {
 }
 func (e *Engine) hasTrait(c *Character, t string) bool { return contains(e.traits(c), t) }
 
-// learnable lists the traits the character may learn now: in the learn pool, prerequisites met, not yet owned.
+// learnable lists the traits the character may learn now: in the learn pool, prerequisites met, not yet held itself.
 func (e *Engine) learnable(c *Character) []string {
+	self := map[string]bool{}
+	for _, id := range innate(c) {
+		self[id] = true
+	}
+	for _, id := range c.Learned {
+		self[id] = true
+	}
+	for _, eq := range c.Equipment {
+		for _, id := range e.data.Equipment[eq].Traits {
+			self[id] = true
+		}
+	}
 	owned := e.traits(c)
 	pool := map[string]bool{}
 	for _, t := range e.def(c).Learn {
@@ -466,7 +478,7 @@ func (e *Engine) learnable(c *Character) []string {
 		if gate := e.data.Traits[t].LearnAfter; gate != "" && e.data.LastBattleOrder(e.state.Node) < e.data.StageOrder(gate) {
 			continue
 		}
-		if contains(owned, t) {
+		if self[t] {
 			continue
 		}
 		ok := true

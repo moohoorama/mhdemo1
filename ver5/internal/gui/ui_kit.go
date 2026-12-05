@@ -425,21 +425,26 @@ func dashedRect(dst *ebiten.Image, r image.Rectangle, c color.Color) {
 	}
 }
 
-// traitChipW is how wide a trait chip is: the icon, the name and, when not held, the cost.
+// traitChipW is how wide a trait chip is: the icon, the name, when not held the cost, and a deputy badge when held
+// by the officer's deputy.
 func (g *Game) traitChipW(e traitEntry) int {
 	w := 10 + traitIconSize + 6 + g.width(g.traitName(e.id), 14) + 12
 	if !e.have {
 		w += g.width(fmt.Sprint(e.cost), 12) + 6
 	}
+	if e.deputy {
+		w += g.width("부관", 11) + 18
+	}
 	return int(math.Ceil(w))
 }
 
 // traitChip draws a trait at x, y in a band touchH high, chipH of it seen: held ones solid gold rimmed, learnable
-// ones (prerequisites met and points enough) green and dashed, the rest dark without a rim. It gives its width.
+// ones (prerequisites met and points enough) green and dashed (or deputy-blue dashed with a 부관 badge when the
+// officer's deputy already holds a non-stacking trait), the rest dark without a rim. It gives its width.
 func (g *Game) traitChip(dst *ebiten.Image, x, y int, e traitEntry, picked bool, click func()) int {
 	w := g.traitChipW(e)
 	r := image.Rect(x, y+(touchH-chipH)/2, x+w, y+(touchH+chipH)/2)
-	fg := faintInk
+	fg, costC := faintInk, faintInk
 	switch {
 	case e.have && e.idle:
 		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), chipH, idleChip)
@@ -447,10 +452,14 @@ func (g *Game) traitChip(dst *ebiten.Image, x, y int, e traitEntry, picked bool,
 	case e.have:
 		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), chipH, color.NRGBA{R: 46, G: 32, B: 25, A: 255})
 		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(w-1), chipH-1, 1, gold)
-		fg = ink
+		fg, costC = ink, ink
+	case e.affordable && e.deputy && !e.deputyStack:
+		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), chipH, color.NRGBA{R: 35, G: 56, B: 74, A: 215})
+		dashedRect(dst, r, depRim)
+		fg, costC = depInk, color.NRGBA{R: 172, G: 204, B: 228, A: 255}
 	case e.affordable:
 		dashedRect(dst, r, good)
-		fg = good
+		fg, costC = good, good
 	}
 	if picked {
 		strokeRect(dst, float32(r.Min.X)-3, float32(r.Min.Y)-3, float32(w+6), chipH+6, 2, color.NRGBA{R: 255, G: 248, B: 225, A: 230})
@@ -464,8 +473,23 @@ func (g *Game) traitChip(dst *ebiten.Image, x, y int, e traitEntry, picked bool,
 	name := g.traitName(e.id)
 	nx := float64(x + 10 + traitIconSize + 6)
 	g.label(dst, name, nx, float64(r.Min.Y)+(chipH-14*1.45)/2, 14, fg)
+	after := nx + g.width(name, 14)
 	if !e.have {
-		g.label(dst, fmt.Sprint(e.cost), nx+g.width(name, 14)+6, float64(r.Min.Y)+(chipH-12*1.45)/2+1, 12, fg)
+		cost := fmt.Sprint(e.cost)
+		g.label(dst, cost, after+6, float64(r.Min.Y)+(chipH-12*1.45)/2+1, 12, costC)
+		after += 6 + g.width(cost, 12)
+	}
+	if e.deputy {
+		bw := g.width("부관", 11) + 12
+		bx := float32(after + 8)
+		by := float32(r.Min.Y + (chipH-20)/2)
+		bg, rim, inkC := color.NRGBA{R: 24, G: 42, B: 58, A: 255}, depRim, depInk
+		if !e.affordable {
+			bg, rim, inkC = color.NRGBA{R: 28, G: 40, B: 52, A: 200}, color.NRGBA{R: 78, G: 112, B: 140, A: 200}, color.NRGBA{R: 152, G: 176, B: 196, A: 220}
+		}
+		rect(dst, bx, by, float32(bw), 20, bg)
+		strokeRect(dst, bx+.5, by+.5, float32(bw)-1, 19, 1, rim)
+		g.label(dst, "부관", float64(bx)+6, float64(by)+(20-11*1.45)/2, 11, inkC)
 	}
 	if click != nil {
 		g.addButton(image.Rect(x, y, x+w, y+touchH), name, click)
@@ -522,10 +546,10 @@ func ellipsis(g *Game, s string, size float64, w int) string {
 
 // traitCardBelow draws traitCard for trait id under the used height of r, as tall as its description and note
 // need, raised to stay inside r.
-func (g *Game) traitCardBelow(dst *ebiten.Image, r image.Rectangle, used int, id, from, note string) {
+func (g *Game) traitCardBelow(dst *ebiten.Image, r image.Rectangle, used int, id, from, badge, note string, noteC color.Color) {
 	h := g.traitCardHeight(id, note, r.Dx())
 	y := min(r.Min.Y+used+6, r.Max.Y-h)
-	g.traitCard(dst, image.Rect(r.Min.X, y, r.Max.X, y+h), id, from, note)
+	g.traitCardStyled(dst, image.Rect(r.Min.X, y, r.Max.X, y+h), id, from, badge, note, noteC)
 }
 
 // traitCardHeight is the height traitCard needs at width w: the head, every line of the description and the note.
@@ -544,6 +568,11 @@ func (g *Game) traitCardDesc(id string, w int) string {
 
 // traitCard describes trait id in r: its icon, name, kind and where it comes from, what it does, and a note.
 func (g *Game) traitCard(dst *ebiten.Image, r image.Rectangle, id, from, note string) {
+	g.traitCardStyled(dst, r, id, from, "", note, muted)
+}
+
+// traitCardStyled is traitCard with an optional deputy-blue pill badge before the note and a custom note colour.
+func (g *Game) traitCardStyled(dst *ebiten.Image, r image.Rectangle, id, from, badge, note string, noteC color.Color) {
 	g.card(dst, r)
 	x, y := float64(r.Min.X+12), float64(r.Min.Y+10)
 	g.traitIconOf(dst, id, x, y+2, 32)
@@ -556,7 +585,18 @@ func (g *Game) traitCard(dst *ebiten.Image, r image.Rectangle, id, from, note st
 	g.label(dst, head, x+52+g.width(name, 18), y+4, 12, muted)
 	g.label(dst, g.traitCardDesc(id, r.Dx()), x+44, y+26, 14, ink)
 	if note != "" {
-		g.label(dst, note, x+44, float64(r.Max.Y-24), 12, muted)
+		nx, ny := x+44, float64(r.Max.Y-24)
+		if badge != "" {
+			bw := g.width(badge, 11) + 12
+			rect(dst, float32(nx), float32(ny-1), float32(bw), 18, pillDep)
+			strokeRect(dst, float32(nx)+.5, float32(ny-.5), float32(bw)-1, 17, 1, depRim)
+			g.label(dst, badge, nx+6, ny, 11, depInk)
+			nx += bw + 8
+		}
+		if noteC == nil {
+			noteC = muted
+		}
+		g.label(dst, note, nx, ny, 12, noteC)
 	}
 }
 
@@ -603,12 +643,27 @@ func (g *Game) shelvesOf(of *core.Character) []shelf {
 		have = append(have, g.S.Data.Equipment[id].Traits...)
 	}
 	rows := g.traitCatalog(of.Def, of.Class, equip, have)
+	depHas := map[string]bool{}
+	if of.Deputy != "" {
+		if dep := g.officer(g.S.View(), of.Deputy); dep != nil && !dep.Dead {
+			if dep.TraitsOverride != nil {
+				for _, id := range *dep.TraitsOverride {
+					depHas[id] = true
+				}
+			}
+			for _, id := range dep.Learned {
+				depHas[id] = true
+			}
+		}
+	}
 	if e := g.S.Engine; e != nil {
 		learnable := e.Learnable(of.ID)
 		for i := range rows {
 			rows[i].learnable = !rows[i].have && slices.Contains(learnable, rows[i].id)
 			rows[i].affordable = rows[i].learnable && rows[i].cost <= of.Points
 			rows[i].idle = rows[i].have && e.TraitIdle(of.ID, "", rows[i].id)
+			rows[i].deputy = !rows[i].have && depHas[rows[i].id]
+			rows[i].deputyStack = rows[i].deputy && traitStacksWithDeputy(g.S.Data.Traits[rows[i].id])
 		}
 	}
 	byID := map[string]traitEntry{}

@@ -3,6 +3,7 @@ package gui
 import (
 	"fmt"
 	"image"
+	"image/color"
 	"slices"
 	"strings"
 
@@ -226,7 +227,8 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 	if picked == nil {
 		return nil
 	}
-	note := ""
+	badge, note := "", ""
+	var noteC color.Color = muted
 	switch {
 	case picked.have && picked.idle:
 		note = g.idleNote(picked.id)
@@ -235,19 +237,35 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 	case picked.have:
 	case !picked.learnable && picked.requires != "":
 		note = "선행 특성 " + picked.requires + "을 먼저 배워야 합니다"
+	case !picked.learnable:
+		note = "아직 배울 수 없습니다"
 	case !picked.affordable:
 		note = fmt.Sprintf("특성치가 %d 모자랍니다 (%d 필요, %d 있음)", picked.cost-owner.Points, picked.cost, owner.Points)
 	default:
 		note = fmt.Sprintf("%s 특성치 %d → %d", g.name(owner.ID), owner.Points, owner.Points-picked.cost)
 	}
-	g.traitCardBelow(dst, area, used, picked.id, picked.group, note)
+	if picked.deputy && !picked.have && owner.Deputy != "" {
+		badge = "부관 보유"
+		if picked.deputyStack {
+			noteC = good
+			note = fmt.Sprintf("%s도 보유 중 · 각각 +10%% 합산됨 (%s)", g.name(owner.Deputy), note)
+		} else {
+			noteC = color.NRGBA{R: 252, G: 198, B: 102, A: 255}
+			note = fmt.Sprintf("%s이 이미 보유 중 · 중복 적용되지 않습니다 (%s)", g.name(owner.Deputy), note)
+		}
+	}
+	g.traitCardBelow(dst, area, used, picked.id, picked.group, badge, note, noteC)
 	if u.readOnly || picked.have || !picked.learnable {
 		return nil
 	}
 	var learn func()
 	if picked.affordable && g.canLearnNow(owner.ID) {
-		id, trait := owner.ID, picked.id
-		learn = func() { g.command(core.Command{Kind: "learn", Actor: id, Trait: trait}) }
+		id, dep, trait, cost, pts := owner.ID, owner.Deputy, picked.id, picked.cost, owner.Points
+		if picked.deputy && !picked.deputyStack && dep != "" {
+			learn = func() { g.askLearnConfirm(id, dep, trait, cost, pts) }
+		} else {
+			learn = func() { g.command(core.Command{Kind: "learn", Actor: id, Trait: trait}) }
+		}
 	}
 	label := fmt.Sprintf("%s 배우기 · %d", g.traitName(picked.id), picked.cost)
 	if u.side == 1 {

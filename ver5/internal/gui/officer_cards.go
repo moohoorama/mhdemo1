@@ -172,7 +172,8 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	} else if len(all) > 0 {
 		picked = &all[0]
 	}
-	note, cardH := "", 0
+	badge, note, cardH := "", "", 0
+	var noteC color.Color = muted
 	if picked != nil {
 		switch {
 		case picked.have && picked.idle:
@@ -180,12 +181,24 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 		case picked.have:
 		case !picked.learnable && picked.requires != "":
 			note = "선행 특성 " + picked.requires + "을 먼저 배워야 합니다"
+		case !picked.learnable:
+			note = "아직 배울 수 없습니다"
 		case !picked.affordable:
 			note = fmt.Sprintf("특성치가 %d 모자랍니다 (%d 필요, %d 있음)", picked.cost-of.Points, picked.cost, of.Points)
 		case !g.canLearnNow(of.ID):
 			note = "탐험이나 출전 준비 중에 배울 수 있습니다"
 		default:
 			note = fmt.Sprintf("특성치 %d → %d", of.Points, of.Points-picked.cost)
+		}
+		if picked.deputy && !picked.have && of.Deputy != "" {
+			badge = "부관 보유"
+			if picked.deputyStack {
+				noteC = good
+				note = fmt.Sprintf("%s도 보유 중 · 각각 +10%% 합산됨 (%s)", g.name(of.Deputy), note)
+			} else {
+				noteC = color.NRGBA{R: 252, G: 198, B: 102, A: 255}
+				note = fmt.Sprintf("%s이 이미 보유 중 · 중복 적용되지 않습니다 (%s)", g.name(of.Deputy), note)
+			}
 		}
 		cardH = g.traitCardHeight(picked.id, note, r.Dx()) + 10
 	}
@@ -197,14 +210,18 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	if picked == nil {
 		return nil
 	}
-	g.traitCard(dst, image.Rect(r.Min.X, r.Max.Y-cardH+10, r.Max.X, r.Max.Y), picked.id, picked.group, note)
+	g.traitCardStyled(dst, image.Rect(r.Min.X, r.Max.Y-cardH+10, r.Max.X, r.Max.Y), picked.id, picked.group, badge, note, noteC)
 	if picked.have || !picked.learnable {
 		return nil
 	}
 	var learn func()
 	if picked.affordable && g.canLearnNow(of.ID) {
-		id, trait := of.ID, picked.id
-		learn = func() { g.command(core.Command{Kind: "learn", Actor: id, Trait: trait}) }
+		id, dep, trait, cost, pts := of.ID, of.Deputy, picked.id, picked.cost, of.Points
+		if picked.deputy && !picked.deputyStack && dep != "" {
+			learn = func() { g.askLearnConfirm(id, dep, trait, cost, pts) }
+		} else {
+			learn = func() { g.command(core.Command{Kind: "learn", Actor: id, Trait: trait}) }
+		}
 	}
 	return []action{{fmt.Sprintf("%s 배우기 · %d", g.traitName(picked.id), picked.cost), true, learn}}
 }

@@ -1,3 +1,27 @@
+## 2026-12-05 사수관·거록·계교·소패 autoplay 플레이 트레이스·MP4 제작
+
+- 사용자: 사수관(B05)·거록(B09)·계교(B10)·소패(B15) 4개 스테이지의 `autoplay` 플레이를 MP4로 제작 요청.
+- `internal/autoplay/calibrate.go`, `cmd/_autoplay/main.go`: 지정 스테이지·정확한 레벨·`StoryGear` 조건에서 `uidemo-vm -ui autoplay`용 JSONL 트레이스를 기록하는 `TraceStageAtLevel` 및 `trace` 서브커맨드(`-stage`, `-level`, `-want-win`, `-out`) 추가.
+- `B05`(Lv2, 15R), `B09`(Lv20, 9R), `B10`(Lv20, 15R), `B15`(Lv32, 10R) 트레이스 기록 후 `cmd/_uidemo-vm -ui autoplay`로 4개 MP4 렌더링·상태 일치 검증 완료. 결과물: `result/20261205/autoplay-stage-videos/`.
+
+## 2026-12-05 autoplay 스테이지별 난이도 측정(`calibrate`) 기능 추가 및 연의 전 구간 측정
+
+- 사용자: 매우 어려움(`hard`, 기준 레벨 `1 + round(1.5 × (n - 1))`) 기준 연의 끝까지 각 스테이지에서 10회 시도 시 8회 이상 승리하는 최소 레벨(기준 레벨 대비 오프셋)을 자동 측정하는 기능을 `autoplay`에 추가하고 실행 요청.
+- `internal/core/waypoint.go`: `Start`에 `ExactLevel`(합류 레벨보다 낮더라도 정확한 레벨·특성치·승급 병종으로 설정)과 `StoryGear`(미래 장비 전체 지급 대신 해당 시점까지 획득한 스토리 장비 + 장별 일반 장비 티어만 유지) 옵션 추가 — 기존 웨이포인트 점프 동작은 유지하면서 스테이지별 정확한 레벨·장비 조건 측정 지원.
+- `internal/autoplay/calibrate.go`, `calibrate_test.go`: 루트별(`romance`, `virtual`, `all`) 전투 웨이포인트 필터(`RouteBattleNodes`)와 스테이지별 이진 탐색 기반 8/10 달성 오프셋 자동 측정기(`Calibrate`, `CalibrationReport.Markdown`) 구현 및 단위 테스트 추가.
+- `cmd/_autoplay/main.go`: `calibrate` 서브커맨드(`-route`, `-stage`, `-trials`, `-target`, `-min-offset`, `-max-offset`, `-md`, `-out`) 추가.
+- 측정 결과(`hard`, `romance` B01~B27R, `rule`, 오프셋당 10회, 목표 8/10): 27개 전 스테이지 달성(평균 오프셋 -0.11, 중앙값 0.0, 범위 -10 ~ +10). 결과물: `result/20261205/autoplay-difficulty-measure/` (`hard-romance-rule.md`, `hard-romance-rule.json`).
+
+## 2026-12-05 부관 보유 특성 UI 표시 및 중복 학습 확인 팝업 추가
+
+- 사용자: 부관이 이미 배운 특성은 목록에서 UI로 구분해 보여주고, 배우기 클릭 시 하이라이트된 경고 팝업으로 한 번 더 확인하도록 구현 요청(프로토타입 승인).
+- `internal/gui/trait_catalog.go`: `traitEntry`에 `deputy`·`deputyStack` 필드와 `traitStacksWithDeputy` 헬퍼 추가; `updateLearning`이 `"party"` 위에 `"learn_confirm"`이 열려도 레벨업 학습을 닫지 않도록 `!slices.Contains(g.overlays, "party")`로 수정.
+- `internal/gui/ui_kit.go`: `shelvesOf`에서 살아 있는 부관 보유 특성을 채우고, `traitChipW`·`traitChip`이 비합산 중복 특성은 부관 파랑 틴트·파랑 점선 + `부관` 배지(합산 가능한 능력치 증가 특성은 기존 초록 점선 + `부관` 배지)로 그리도록 수정; `traitCardStyled`에 `[부관 보유]` 배지와 안내 색 지원 추가.
+- `internal/gui/officer_cards.go`, `internal/gui/unit_window.go`: 부관 보유 특성 선택 시 설명 카드에 `[부관 보유]` 배지 및 중복/합산 안내를 표시하고, 비합산 중복 특성의 `배우기` 클릭 시 확인 팝업(`askLearnConfirm`)을 열도록 수정.
+- `internal/gui/game.go`, `internal/gui/windows.go`: `learnConfirm` 상태와 `"learn_confirm"` 오버레이(`drawLearnConfirm`, 강조 경고 박스 + `그래도 배우기` / `취소`) 추가.
+- `internal/gui/modal_flow_test.go`, `internal/gui/uidemo_deputy_trait.go`: 단위 테스트(`TestDeputyTraitShelfAndConfirmOverlay`) 및 인게임 캡처용 데모(`deputy_trait`) 추가.
+- 결과물(실제 인게임 캡처 2종): `result/20261205/deputy-trait-ui-confirm/`.
+
 ## 2026-12-05 부관이 가진 특성을 주장이 못 배우는 버그 수정
 
 - 사용자: 간옹(부관 고순, 남은 특성치 1000)의 병종 특성 `공성(1000)`이 비활성으로 표시되며 하단에 `특성치가 0 모자랍니다 (1000 필요, 1000 있음)`가 뜨고 배워지지 않는 버그 보고.
@@ -5509,3 +5533,5 @@
 - 2026-12-05: `ver5/internal/gui/uidemo_battleplay.go`: 스테이지 자동 전투 플레이 MP4 녹화용 `battleplay` UI 데모 추가 (`B29V_play.mp4` 3600프레임 60fps 녹화 및 Google Drive 업로드) — 전투 AI 진행 양상 시각 확인
 
 - 2026-12-05: `ver5/tools/mapgen/layouts/hero/map29v.txt`, `ver5/assets/scenario/hero/maps/map29v.json`, `ver5/assets/scenario/hero/{stage29v,story29v,explore29v_xiangyang,chronicle}.json`, `ver5/assets/scenes/ch29v.json`: 29v 상용 전투 전면 개편 — 괴월·신씨 마을·"한중 병력 차출" 모순 제거, 신탐·괴기가 험한 지세와 전방 목책을 믿고 방비하는 상황에서 조운 전방 유인 + 법정·맹달·위연의 촉 산길(서북/한중 방면) 후방 기습으로 적군 혼란 유발, 신탐/괴기 격파 승리로 변경 (`_balance` normal 4/5승·8.4턴·LISTEN 0건, `internal/content`·`internal/scenes` 통과, 1x `battlecanvas` 검증 완료) — 상용 전투의 지리·전략적 개연성 및 양면 기습 재미 강화
+
+- 2026-12-05: `ver5/internal/gui/scenario.go`: `Bare` 서술(`drawBareNarration`)과 막 마감 카드(`drawCard`)도 일반 서술(`drawNarration`)과 동일하게 `!staged || !g.scene.leaving` 조건으로 가드 — 오프닝 수묵 지도 마지막 서술(`c01-pro4`) 페이드아웃 직후 장면 암전(`g.scene.leaving`) 중에 서술이 다시 밝게 찍히며 재페이드아웃되던 버그 수정

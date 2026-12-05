@@ -149,6 +149,7 @@ type Game struct {
 	question, yes, no         string
 	confirmTitle              string
 	answer                    func()
+	learnAsk                  learnConfirm
 	endAsked                  string          // the battle turn whose "all allies ordered" prompt was shown
 	hudRect, hudBody          image.Rectangle // the HUD panel and its content as last drawn
 	hudInfo                   image.Rectangle // the info panel at the bottom right as last drawn
