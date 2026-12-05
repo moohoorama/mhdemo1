@@ -12,70 +12,112 @@
     "flag-mode-virtual": 1,
     "flag-mode-yanyi": 0
    },
-   "Next": "c25v-z01"
+   "Next": "c25v-a01"
   },
   {
-   "ID": "c25v-z01",
-   "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "zhugeliang",
-   "Text": "군사, 며칠 전 유기 공자께 다녀온 일은 어찌 된 것이오?"
-  },
-  {
-   "ID": "c25v-z02",
+   "ID": "c25v-a01",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "유기 공자께 다녀온 일 말씀이십니까? 처지가 곤란하시다기에 강하로 몸을 피하시라 말씀드렸을 뿐입니다."
+   "Text": "주공, 북쪽 조조 본대가 완을 지나 남하하기 시작했습니다. 양양으로 보낸 기백과 강하로 보낸 공우에게서 곧 소식이 올 것입니다."
+  },
+  {
+   "ID": "c25v-a02",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Listener": "liubei",
+   "Text": "주공, 큰일입니다! 형주목께서는 이미 돌아가셨습니다!"
+  },
+  {
+   "ID": "c25v-a03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "yiji",
+   "Text": "뭐라 하였소……? 형님께서……!"
+  },
+  {
+   "ID": "c25v-a04",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Listener": "liubei",
+   "Text": "채씨와 괴씨가 부고를 숨긴 채 유종 공자의 이름으로 조조에게 항복하기로 했습니다. 양양의 군량과 원군은 기대할 수 없습니다."
+  },
+  {
+   "ID": "c25v-a05",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "이 빌어먹을 채모 놈들이! 형님이 돌아가시자마자 형주를 통째로 갖다 바친다고유?!"
+  },
+  {
+   "ID": "c25v-a06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "……조조 본대가 닿기까지는 아직 며칠 여유가 있습니다. 차라리 잘되었습니다, 주공. 지금 양양으로 내려가 성을 치면 채모가 손쓸 틈도 없이 형주를 얻을 수 있습니다."
+  },
+  {
+   "ID": "c25v-a07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "안 되오, 군사. 형님께서 병상에서 두 아들을 부탁하셨소. 어찌 형님의 성을 치겠소."
+  },
+  {
+   "ID": "c25v-a08",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "……역시 그리 말씀하실 줄 알았습니다. 알겠습니다."
   },
   {
    "ID": "c25v-o01",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "조인의 선봉이 사흘 거리입니다. 신야를 비우고 지붕마다 섶을 올려 두면 조인을 열흘은 묶을 수 있습니다."
+   "Text": "그렇다면 신야를 비우고 지붕마다 섶을 올려 두어 조인을 묶는 편이 어떻습니까?"
   },
   {
    "ID": "c25v-o02",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "돌아올 집을 태우고 떠나자는 말이오? 융중에서 느린 길을 골랐소. 태우지 않소."
+   "Text": "돌아올 집을 태우고 떠나자는 말이오? 융중에서 고되고 느린 길을 골랐소. 성도 백성도 태우지 않소."
   },
   {
    "ID": "c25v-o03",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "그러면 조인은 멀쩡한 성을 지나 곧장 쫓아옵니다. 당양 들판에서 따라잡힙니다."
+   "Text": "알겠습니다. 다행히 박망파 전에 유기 공자를 강하로 보내 두었고, 방금 공우를 보내 수군 지원도 청해 두었습니다."
   },
   {
    "ID": "c25v-o04",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "zhugeliang",
-   "Text": "그럼 들판에서 막으세."
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "강하로 후퇴하여 유기 공자와 함께 강릉·형남의 세력을 규합하고, 강동의 손권과 힘을 합쳐 조조와 채모에 맞서야 합니다."
   },
   {
    "ID": "c25v-o05",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "……알겠습니다. 저는 곧장 강동으로 가 손 장군의 군사를 청하겠습니다."
+   "Text": "저는 곧장 강동으로 가 손 장군의 군사를 청하겠습니다."
   },
   {
    "ID": "c25v-o06",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "guanyu",
-   "Text": "관 장군은 강하로 가 공자의 배를 빌리십시오. 강릉에서 뵙겠습니다."
+   "Text": "관 장군은 먼저 강하로 가 공자의 배를 이끌고 올라와 주십시오. 강릉에서 뵙겠습니다."
   },
   {
    "ID": "c25v-o07",
    "Kind": "say",
    "Speaker": "guanyu",
    "Listener": "liubei",
-   "Text": "형님, 강릉에서 뵙겠습니다."
+   "Text": "형님, 강하에서 배를 갖추어 맞이하겠습니다."
   },
   {
    "ID": "c25v-o08",
@@ -116,51 +158,58 @@
    "Event": "leave-zhoucang-25v"
   },
   {
-   "ID": "c25v-gate",
+   "ID": "c25v-river",
    "Kind": "scene",
-   "Place": "양양 · 성문 앞"
+   "Place": "한수 북쪽 길목"
   },
   {
    "ID": "c25v-g01",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "caimao",
-   "Text": "조카를 보러 온 것이 아니오. 백성만이라도 성에 들여 주시오!"
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "급보입니다! 채모와 장윤이 형주 수군을 조조에게 넘겼습니다! 장윤이 강릉의 수군을 이끌고 한수로 북상해 강하로 내려가는 물길을 통째로 막았습니다!"
   },
   {
    "ID": "c25v-g02",
    "Kind": "say",
-   "Speaker": "caimao",
-   "Listener": "all",
-   "Text": "쏴라!"
+   "Speaker": "jianyong",
+   "Listener": "liubei",
+   "Text": "이런, 한수 물길이 막혔으면 강하에서 올라올 유기 공자 배도 못 들어오겠구먼."
   },
   {
    "ID": "c25v-g03",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "형! 저 문 내가 부수겄슈!"
+   "Text": "형, 물길이 막혔으면 어쩌유? 백성들을 배에 태워 싸울 수도 없는 노릇인디!"
   },
   {
    "ID": "c25v-g04",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "zhangfei",
-   "Text": "형님의 아들이 있는 성을 칠 수는 없네. 남쪽으로 간다."
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "주공, 거꾸로 생각해 보십시오. 장윤이 강릉의 수군을 끌고 한수로 북상했다면, 지금 강릉의 수비와 장강 본류가 비어 있을 것입니다."
   },
   {
    "ID": "c25v-g05",
    "Kind": "say",
-   "Speaker": "jianyong",
-   "Listener": "liubei",
-   "Text": "현덕, 백성을 데리고는 하루 십 리일세. 조조의 기병은 하루 삼백 리고."
+   "Speaker": "liubei",
+   "Listener": "xushu",
+   "Text": "……강릉에는 형주의 군량과 무기고가 모여 있소!"
   },
   {
    "ID": "c25v-g06",
    "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "그렇습니다. 한수 대신 육로로 당양을 지나 강릉으로 들어가십시오. 관 장군과 유기 공자께는 지금 바로 전갈을 띄워, 장강 본류를 거슬러 강릉으로 올라오시라 청하면 됩니다."
+  },
+  {
+   "ID": "c25v-g07",
+   "Kind": "say",
    "Speaker": "liubei",
-   "Listener": "jianyong",
-   "Text": "나를 따라 나선 사람들이네. 두고 갈 수는 없네."
+   "Listener": "all",
+   "Text": "좋소! 대오를 흐트러뜨리지 말고 백성들을 가운데에 두게. 강릉으로 간다!"
   },
   {
    "ID": "c25v-battle",
@@ -178,7 +227,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "다 건넜슈, 형! 한 사람도 빠짐없이!"
+   "Text": "다 건넜슈, 형! 대오를 지키고 싸우니 한 사람도 빠짐없이 다 건넜구먼유!"
   },
   {
    "ID": "c25v-sword",

@@ -198,12 +198,17 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 			h += e.fx(u, content.FxMountedShot)
 		}
 		return clamp(h, R.HitFloor, R.HitCeil)
-	case content.KindMagic, content.KindStatus:
-		if e.has(v, content.FxDispel) && v.Faction != u.Faction {
-			return 0
+	case content.KindMagic, content.KindStatus, content.KindMixed:
+		if v.Faction != u.Faction {
+			if e.has(v, content.FxDispel) {
+				return 0
+			}
+			if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && e.statusImmune(v) {
+				return 0
+			}
 		}
-		if s.Kind == content.KindStatus && e.statusImmune(v) && v.Faction != u.Faction {
-			return 0
+		if s.Kind == content.KindMixed {
+			break
 		}
 		sureAttack := s.Kind == content.KindMagic && e.has(u, content.FxSpellSure)
 		sureConfusion := s.Kind == content.KindStatus && s.Shape == content.ShapeSingle && s.Effect == "confusion" && e.has(u, content.FxConfusionSure)
@@ -225,7 +230,7 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 // critForced tells whether the blow is a certain critical.
 func (e *Engine) critForced(u, v *Unit, s content.Skill) bool {
 	if e.has(u, content.FxCritWounded) && e.wounded(v) ||
-		e.has(u, content.FxCritAiling) && statWeakened(v) {
+		e.has(u, content.FxCritAiling) && ailing(v) {
 		return true
 	}
 	if s.Kind == content.KindMagic {
@@ -266,15 +271,20 @@ func (e *Engine) critChance(u, v *Unit, s content.Skill) float64 {
 
 // doubleChance is the chance in percent that a physical skill strikes the target twice.
 func (e *Engine) doubleChance(u, v *Unit, s content.Skill) float64 {
-	if e.has(u, content.FxDoubleAlways) || e.has(u, content.FxDoubleVsAiling) && statWeakened(v) {
+	if e.has(u, content.FxDoubleAlways) || e.has(u, content.FxDoubleVsAiling) && ailing(v) {
 		return 100
 	}
 	return chance(e.data.Rules.Double, e.ratio(e.stats(u).Agility, e.stats(v).Agility))
 }
 
+// extendHarmful adds u's FxDebuffTurns bonus to base turns for any ailment or debuff u applies.
+func (e *Engine) extendHarmful(u *Unit, base int) int {
+	return base + int(e.fx(u, content.FxDebuffTurns))
+}
+
 // debuffTurns is how long a stat debuff u puts on a foe lasts, lengthened by u's FxDebuffTurns.
 func (e *Engine) debuffTurns(u *Unit) int {
-	return e.data.Rules.BuffTurns + int(e.fx(u, content.FxDebuffTurns))
+	return e.extendHarmful(u, e.data.Rules.BuffTurns)
 }
 
 // statusImmune tells whether harmful statuses fail on the unit: its own 군율, or an adjacent ally's 엄명.
@@ -295,7 +305,7 @@ func (e *Engine) statusImmune(v *Unit) bool {
 // out, the later one ending the earlier, so a stat steps from down to even to up; one of the same side keeps the
 // stronger value and the longer of the two durations.
 func (e *Engine) applyStatus(v *Unit, id string, turns, value int) bool {
-	if content.Harmful[id] && e.statusImmune(v) {
+	if content.IsHarmful(id, value) && e.statusImmune(v) {
 		return false
 	}
 	old := v.Status[id]
@@ -400,11 +410,11 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 			}
 		}
 		if crit && v.HP > 0 && e.has(u, content.FxCritConfusion) {
-			e.applyStatus(v, "confusion", 1, 0)
+			e.applyStatus(v, "confusion", e.extendHarmful(u, 1), 0)
 		}
 		for id := range content.Harmful {
 			if k := int(e.fx(u, content.FxHitStatus+id)); k > 0 {
-				e.applyStatus(v, id, k, 0)
+				e.applyStatus(v, id, e.extendHarmful(u, k), 0)
 			}
 		}
 	}
@@ -412,7 +422,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 }
 
 func (e *Engine) poisonOnHit(u, v *Unit) {
-	if e.has(u, content.FxPoison) && e.applyStatus(v, "poison", 3, 0) {
+	if e.has(u, content.FxPoison) && e.applyStatus(v, "poison", e.extendHarmful(u, 3), 0) {
 		status := v.Status["poison"]
 		status.Source = u.ID
 		v.Status["poison"] = status
@@ -502,7 +512,7 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 					u.MP += min(max(0, e.stats(u).MaxMP-u.MP), lost/2)
 				}
 				if k := int(e.fx(u, content.FxRangedSlow)); k > 0 && v.HP > 0 {
-					e.applyStatus(v, "speed", 1, -k)
+					e.applyStatus(v, "speed", e.extendHarmful(u, 1), -k)
 				}
 			}
 			if hit && s.Mark && !slices.Contains(marked, v) {
@@ -853,15 +863,6 @@ func cure(v *Unit) {
 	}
 }
 
-func statWeakened(v *Unit) bool {
-	for id := range content.StatStatuses {
-		if s := v.Status[id]; s.Turns > 0 && s.Value < 0 {
-			return true
-		}
-	}
-	return false
-}
-
 func ailing(v *Unit) bool {
 	for k, st := range v.Status {
 		if content.IsHarmful(k, st.Value) && (st.Turns > 0 || st.Value < 0) {
@@ -1090,7 +1091,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 				}
 			}
 			if slow := int(e.fx(u, content.FxSpellSlow)); hit && n > 0 && q.HP > 0 && slow > 0 {
-				if e.applyStatus(q, "speed", 1, -slow) {
+				if e.applyStatus(q, "speed", e.extendHarmful(u, 1), -slow) {
 					e.emit("effect", u.ID, q.ID, 0)
 				}
 			}
@@ -1104,14 +1105,14 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			e.emit("miss", u.ID, q.ID, 0)
 			return
 		}
-		if s.Kind == content.KindStatus && !derived && q.Faction != u.Faction && e.has(q, content.FxReflectStatus) && !confused(q) {
+		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
+		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !derived && !ally && e.has(q, content.FxReflectStatus) && !confused(q) {
 			e.emit("effect", q.ID, u.ID, 0)
 			q = u // 역계: the status turns back on its caster
 		}
 		useful := false
 		recovered := 0
 		turns := s.Duration
-		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
 		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) && turns >= 2 {
 			turns += int(e.fx(u, content.FxBuffExtend))
 		}
@@ -1151,9 +1152,9 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		case "speed", "range", "physical_guard", "magic_guard":
 			useful = e.applyStatus(q, effect, turns, int(s.Coeff))
 		default:
-			if parts := strings.Split(effect, "+"); content.StatStatuses[parts[0]] || s.Effect == "disrupt" {
+			if parts := strings.Split(effect, "+"); content.StatStatuses[parts[0]] {
 				p := R.BuffPercent
-				if s.Kind == content.KindStatus || s.Kind == content.KindMixed && q.Faction != u.Faction {
+				if s.Kind == content.KindStatus || s.Kind == content.KindMixed && !ally {
 					p = -p
 				}
 				for _, id := range parts {
@@ -1163,13 +1164,13 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 				useful = e.applyStatus(q, s.Effect, turns, 0)
 			}
 		}
-		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && q.Faction != u.Faction {
+		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally {
 			e.poisonOnHit(u, q)
 		}
-		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && q.Faction != u.Faction && e.has(u, content.FxDispelBuffs) {
+		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && e.has(u, content.FxDispelBuffs) {
 			useful = stripBuffs(q) || useful
 		}
-		if q.Faction == u.Faction && s.Kind != content.KindStatus && e.has(u, content.FxSpellCure) {
+		if ally && s.Kind != content.KindStatus && e.has(u, content.FxSpellCure) {
 			useful = ailing(q) || useful
 			cure(q)
 		}
@@ -1431,9 +1432,7 @@ func (e *Engine) endFaction() {
 			continue
 		}
 		if e.has(u, content.FxCleanse) {
-			for k := range content.Harmful {
-				delete(u.Status, k)
-			}
+			cure(u)
 		}
 		if e.has(u, content.FxPassAilments) {
 			e.passAilments(u)
@@ -1527,9 +1526,9 @@ func (e *Engine) endFaction() {
 			}
 		}
 		if clearStats {
-			for stat := range content.StatStatuses {
-				if v.Status[stat].Value < 0 {
-					delete(v.Status, stat)
+			for k, st := range v.Status {
+				if content.IsDebuff(k, st.Value) {
+					delete(v.Status, k)
 				}
 			}
 		}
@@ -1557,8 +1556,8 @@ func (e *Engine) passAilments(u *Unit) {
 		moved := false
 		for _, k := range keys(u.Status) {
 			st := u.Status[k]
-			if (content.Harmful[k] || content.StatStatuses[k] && st.Value < 0) && e.applyStatus(w, k, st.Turns, st.Value) {
-				if content.Harmful[k] {
+			if content.IsHarmful(k, st.Value) && e.applyStatus(w, k, st.Turns, st.Value) {
+				if content.IsAilment(k) {
 					transferred := w.Status[k]
 					transferred.Source = st.Source
 					w.Status[k] = transferred

@@ -108,10 +108,71 @@
      "Sprite": "merchant_noncombat",
      "Faction": "merchant",
      "Shop": "tools"
+    },
+    "진영 병사#1": {
+     "At": [
+      24,
+      20
+     ],
+     "Face": "SE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "상용에서 신호가 왔답니다! 이제 양평관으로 올라갈 차례입니다."
+      ]
+     ]
+    },
+    "진영 병사#2": {
+     "At": [
+      35,
+      21
+     ],
+     "Face": "NW",
+     "Sprite": "archer",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "익주 군사들과 함께 싸우니 든든합니다."
+      ]
+     ]
     }
    },
-   "Zoom": 1.4,
-   "Lord": "liubei"
+   "Zoom": 1.4
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 수비)",
+   "Reason": "형주 본진을 지키며 조조군 동향을 살피고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 군량 관리)",
+   "Reason": "형주 후방 보급을 맡고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선)",
+   "Reason": "제갈량·위연과 함께 상용에서 하후연을 견제 중이다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선 지휘)",
+   "Reason": "상용에서 한수 길로 하후연의 주력을 끌어내고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정 인수)",
+   "Reason": "성도 관청 문서와 익주 호구 인수를 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (유장 예우)",
+   "Reason": "물러난 유장 일가의 예우와 성 안 정리를 돕고 있다"
   }
  }
 }

@@ -53,13 +53,15 @@ class SceneMap:
 
 def changban(broken=False):
     map_id = 'S_changban_broken' if broken else 'S_changban'
-    scene = SceneMap(map_id, '장판교 · 동쪽 둑', [20, 15], [-12, -18], [65, 59],
+    scene = SceneMap(map_id, '장판교 · 동쪽 둑', [20, 15], [-12, -34], [65, 92],
                      {'hue': 22, 'sat': 0.75, 'val': 0.87})
 
     def terrain(u, v):
         center = math.floor(1.6 * math.sin((u - 16) / 11))
         if center - 5 <= v <= center + 5:
             return '~'
+        if v >= 28:
+            return '.'
         if abs(u - 17) <= 2 or (9 <= v <= 14 and u >= 12):
             return 'd'
         if 5 <= u <= 26 and 10 <= v <= 25 and math.sin(u / 4 + v / 5) > -0.25:
@@ -75,6 +77,7 @@ def changban(broken=False):
         scene.deck(16, -6, 17, 7, 'v')
     scene.props(
         ('stree_pine_1', 10, -8), ('stree_old', 23, -9), ('stree_broad_0', 3, -6),
+        ('stree_pine_0', 2, -22), ('stree_broad_1', 28, -20), ('stree_pine_1', 34, -14),
         ('stree_willow', 28, 6), ('stree_bush_0', 22, 8), ('stree_bush_1', -1, 7),
         ('stree_pine_0', 34, 3), ('stree_pine_1', 41, 5), ('stree_broad_1', -5, 15),
         ('stree_broad_0', 8, 25), ('stree_bush_1', 1, 18), ('stree_bush_0', 38, 18),
@@ -83,6 +86,17 @@ def changban(broken=False):
         ('medicine_pot', 14, 20), ('grain_cart', 25, 16), ('grain_sack', 24, 18),
         ('broken_spear', 20, 9), ('fallen_flag', 12, 7), ('water_jar', 4, 17),
         ('milestone', 31, 9), ('rock_pile_0', 21, 7), ('rock_pile_1', 5, 8),
+        # Deep SW forest behind the bridge camp (small v = 28..48 -> game v = 14..24)
+        ('stree_pine_1', 4, 29), ('stree_broad_0', 11, 28), ('stree_pine_0', 19, 29),
+        ('stree_broad_1', 26, 28), ('stree_pine_1', 33, 29), ('stree_bush_0', 15, 29),
+        ('stree_broad_1', 2, 33), ('stree_pine_0', 8, 33), ('stree_old', 15, 34),
+        ('stree_pine_1', 22, 33), ('stree_broad_0', 29, 34), ('stree_bush_1', 12, 33),
+        ('stree_pine_0', 5, 38), ('stree_broad_0', 12, 39), ('stree_pine_1', 18, 38),
+        ('stree_broad_1', 25, 39), ('stree_pine_0', 32, 38), ('stree_bush_0', 21, 38),
+        ('stree_broad_0', 3, 43), ('stree_pine_1', 10, 44), ('stree_broad_1', 17, 43),
+        ('stree_old', 24, 44), ('stree_pine_0', 30, 43), ('stree_bush_1', 14, 44),
+        ('stree_pine_1', 7, 48), ('stree_broad_0', 15, 48), ('stree_pine_0', 22, 48),
+        ('stree_broad_1', 28, 48),
     )
     return scene
 

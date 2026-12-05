@@ -119,7 +119,21 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhangfei",
-   "Text": "익덕, 다리를 막아 지키게. 곧 돌아올 이들을 맞아야 하네."
+   "Text": "익덕, 저 다리를 막아 지키게. 곧 돌아올 이들을 맞아야 하네."
+  },
+  {
+   "ID": "c26-h10",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "걱정 마슈, 형! 이 연인 장익덕이 저 다리 앞에 버티고 있는 한, 조조 놈들 코빼기도 못 건너오게 할 테니께!"
+  },
+  {
+   "ID": "c26-h11",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "자룡도 금방 돌아올 거유. 형, 기운 내슈! 내가 막고 있겄슈!"
   },
   {
    "ID": "c26-village",
@@ -206,6 +220,46 @@
    "Text": "장판파 전투 — 출전 준비"
   },
   {
+   "ID": "c26-bridge",
+   "Kind": "scene",
+   "Place": "장판교"
+  },
+  {
+   "ID": "c26-br01",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "이 연인 장익덕이 여기 서 있다! 목숨이 아깝지 않은 놈부터 건너와 보슈!"
+  },
+  {
+   "ID": "c26-br02",
+   "Kind": "say",
+   "Speaker": "xiahoudun",
+   "Listener": "zhangfei",
+   "Text": "물러서지 마라! 혼자서 다리를 막고 있을 뿐이다. 내가 뚫겠다!"
+  },
+  {
+   "ID": "c26-br03",
+   "Kind": "say",
+   "Speaker": "xiahoudun",
+   "Listener": "self",
+   "Text": "크윽…… 말에서 떨어질 뻔했군."
+  },
+  {
+   "ID": "c26-br04",
+   "Kind": "say",
+   "Speaker": "xiahoudun",
+   "Listener": "all",
+   "Text": "……저 숲 뒤 먼지는 또 뭐냐. 좁은 다리에서 발이 묶이면 강릉을 놓친다. 전군, 길을 돌려 우회하라!"
+  },
+  {
+   "ID": "c26-br05",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "self",
+   "Text": "……다들 물러갔구먼. 다리를 끊어 놓고 나도 얼른 형님한테 가야겄네."
+  },
+  {
    "ID": "c26-camp",
    "Kind": "scene",
    "Place": "장판교 · 동쪽 진영"
@@ -237,6 +291,27 @@
    "Speaker": "liubei",
    "Listener": "zhaoyun",
    "Text": "자룡, 다친 데는 없는가."
+  },
+  {
+   "ID": "c26-c05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "……신야를 내 손으로 태웠고, 양양 성문 앞에서는 화살을 맞고 쫓겨났네."
+  },
+  {
+   "ID": "c26-c06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "원직도 조조 손에 잃고, 나를 믿고 따른 백성들도 길바닥에 두고 왔으며, 끝내 부인마저 지켜 주지 못했네……."
+  },
+  {
+   "ID": "c26-c06b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "이 모든 것이 내 얕은 셈과 못난 결단 탓이네."
   },
   {
    "ID": "c26-c-path",

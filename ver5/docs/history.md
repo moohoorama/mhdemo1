@@ -1,3 +1,20 @@
+## 2026-12-06 `c26-bridge` 장판교 장면 보강 (맵 확장·흙먼지·조조군 52기·장비 가속)
+
+- 사용자: `c26-bridge` 영상 35초 단축, `S_changban` 서남·동북 확장 및 서남 깊은 숲 조성, 촛불 연기 대신 굵은 흙먼지 이펙트 신설, 조조군 보병·기병 등 50여기 배치, 장비 공격 모션 1프레임/단계(`Tempo: 3`) 가속 요청.
+- `tools/scene_maps/southern_routes.py`, `assets/graphics/maps/S_changban.json`, `assets/graphics/maps/S_changban_broken.json`: `S_changban`을 `origin=[-12, -34], grid=[65, 92]`로 서남(`+v`)·동북(`-v`) 각 8칸 확장하고 서남 깊은 영역(`v=14..24`)에 소나무·활엽수·고목·덤불 숲을 추가해 흙먼지가 숲에서 피어오르도록 재생성.
+- `internal/gui/scene.go`, `internal/gui/scene_edit_side.go`, `internal/scenes/check.go`: 18겹 황토빛 픽셀 구름이 넓게 피어오르는 `dustcloud`(흙먼지) 씬 이펙트 신규 구현 및 검증/에디터 라벨 등록.
+- `assets/scenes/ch26.json`: `c26-bridge`에 하후돈·선봉 3기·본대 48기(경보병·중보병·경기병·궁병) 총 52기 배치(나무 수관 겹침 회피) 및 전원 동북 퇴각 처리, 장비 모든 `attack`/`block`/`Strike`에 `Tempo: 3` 적용, `c26-br04` 카메라를 서남 숲 `[8, 17]`으로 이동해 `dustcloud` 3곳+`birds` 연출.
+- 검증: `go test ./internal/scenes/...` 통과, `cmd/_uidemo-vm -ui scenenode -frames 2100`으로 35초 `c26-bridge-v2.mp4` 및 주요 프레임 시각 검증 완료. 결과물: `result/20261206/c26-bridge-polish/`.
+
+## 2026-12-06 전투 승리 연출 강화 (`victoryBanner`)
+
+- 사용자: 전투 종료 시 단순한 `승리` 사각형 띠만 뜨는 연출을 강화해 달라는 요청.
+- `internal/gui/victory_banner.go`: 풀스크린 수묵·주홍·금선 띠 스윕, 붓글씨 `승리`, 붉은 낙관(`승전`) 타격 및 금빛 번쩍임, 전장 이름·`제N턴 · ○○군 승리` 부제·금빛 밑줄, 광택 스윕, 흩날리는 금빛 불티 연출과 클릭/Enter 건너뛰기·2배속 대응 구현 — 턴 배너·장수 소개와 통일된 수묵·붓글씨 화풍으로 승리의 여운을 강화.
+- `internal/gui/game.go`, `internal/gui/view.go`, `internal/gui/player.go`, `internal/gui/windows.go`: 기존 단순 사각형 `banner`/`bannerT` 제거 및 `victoryBanner` 연결, 연출 동안 `busy()` 유지로 결과 창과 겹침 방지, 승리 효과음 중복 재생 방지(`victorySounded`).
+- `internal/gui/victory_banner_test.go`, `internal/gui/uidemo_victory.go`: 승리 배너 대기·건너뛰기·고속 재생 단위 테스트 및 전장→승리 배너→공훈 시상대 결과 창까지 이어지는 10초 시퀀스 데모(`cmd/_uidemo-vm -ui victory`) 추가.
+- `docs/presentation-ui.md`: 승리 배너 동작 및 확인 방법 기록.
+- 결과물: `result/20261206/victory-banner/`.
+
 ## 2026-12-06 1~10장 시나리오 스크립트 점검 및 일괄 교정
 
 - 사용자: 1~10장 시나리오 스크립트 점검 후 합의된 항목(7장 백마 약속·조조 퇴장 복구, 2장 노식 보병 500 지원, 방향·시간 오기, 8장 변수→동탁 추격전 및 당예개갑 분기, 1~3장 탐험 NPC 조건, 빈 막사 출입 제거, 번궁 하오체 등 말투·무기·지문 오류) 일괄 수정 요청(5장 주막 `Leave: true` 및 장비 개그 톤·간옹 제4의 벽·튜토리얼 NPC는 기존 유지).
@@ -6,6 +23,19 @@
 - `assets/scenario/hero/explore01.json`, `explore02.json`, `explore03.json`, `explore05.json`, `explore05_town.json`, `explore06.json`, `explore07.json`, `explore08.json`, `explore09.json`, `explore10.json`: 1~3장 타이밍 불일치 NPC `If` 조건·사실관계 보완, 1장 `camp_tent` 및 5·6·7장 빈 막사 4곳 출입 제거, `explore05_town.json` 간옹 `Whereabouts` 교정, 5·6장 무안국 스프라이트 `pikeman` 교체 및 하후돈 평어·괄호 지문 정리, 8장 `견습공` `동탁 추격전` 반영 및 `flag-bianshui-lubu` 분기 추가, 9·10장 번궁 합쇼체 및 10장 관우 `"창 쓰는 법"`→`"마상 무예"` 수정.
 - `assets/scenario/hero/stage02.json`, `stage05.json`, `stage06.json`, `stage08.json`, `stage09.json`, `stage10.json`: 2장 유비 파재전 하오체·관우/하후돈 말투 교정, 5장 사수관 승리 문구(`화웅 격파`) 및 관우 마무리 대사 보완, 6장 여포/관우 대사 교정, 8장 유비 하게체 교정, 9장 안량 일기토 제목 `칼`→`창` 통일, 10장 원소 어미 통일.
 - 검증: 40개 JSON 파싱 및 `ch07`/`ch10` 씬-노드 참조 통과, `go test ./internal/scenes/... ./internal/session/...` 전원 통과(`content`·`duel`의 1~10장 관련 테스트 전원 통과). 결과물: `result/20261206/ch01-10-script-fixes/summary.md`.
+
+## 2026-12-06 `c26-bridge` 장판교 스토리 장면 구현 및 캡처
+
+- 사용자: 안 A 바탕에 조조군 선봉 연속 돌파 시도를 장비가 단칼에 격퇴 → 하후돈 돌격 후 돌파 효과로 밀려남 → 뒤쪽 숲 흙먼지 → 조조군 철수 → 장비가 다리를 끊고 퇴장하는 `c26-bridge` 장면 구현 요청.
+- `assets/scenario/hero/story26.json`: `c26-battle`과 `c26-camp` 사이에 `c26-bridge`, `c26-br01`~`c26-br05` 노드 추가.
+- `assets/scenes/ch26.json`: `S_changban` 장판교 구역(`u=8, v=-3..3`)에서 장비(`zhangfei_heavy_cavalry`)·하후돈(`heavy_cavalry`)·조조 선봉 5명 배치, 연속 `Strike+Kill`(`Fall`), 하후돈 `Strike+Crit+Push:3`, 남쪽 숲 `smoke`+`birds`, 조조군 철수, 장비 다리 파괴(`attack`+`Shake`) 후 `Exit` 연출 구현 및 `scenefmt` 포맷.
+- 검증: `go test ./internal/scenes/...` 통과, `cmd/_uidemo-vm -ui scenenode`로 `c26-bridge.mp4` 및 주요 프레임 시각 검증 완료. 결과물: `result/20261206/b26-bridge-scene/`.
+
+## 2026-12-06 B26 장판교 `bridge-roar` 전투 컷신 제거 및 스토리 장면 시안 3종 작성
+
+- 사용자: 조운이 다리를 건넌 뒤 전투 안에서 나오던 장비·하후돈 `bridge-roar` 이벤트를 제거하고, 스토리 장면(`c26-bridge`)으로 옮기기 위한 대본·연출 시안 작성 요청.
+- `assets/scenario/hero/stage26.json`, `internal/core/changban_content_test.go`: `bridge-roar` 이벤트 제거 및 승리 조건을 `at:zhaoyun:70`으로 단순화(장판파 테스트 4/4 통과).
+- `c26-bridge` 대본·연출 시안 3종 HTML 비교 페이지 작성: `result/20261206/b26-bridge-scene-draft/drafts.html`.
 
 ## 2026-12-06 B26 장판파 전투 개편 (보조목표·적 AI·배치·대사·조운 매 턴 패기)
 
@@ -85,6 +115,18 @@
 - `../tools/unit3d/props.py`: `table('wine')`의 상판·에이프런·다리를 또렷하게 다듬고, 나무 상판(`PLANK`)과 같은 갈색으로 뭉개져 혹처럼 보이던 술병(`JAR`)을 주점 카운터(`counter`)·술독(`wine_jar`)과 통일된 적갈색 도기 술병(`CLAY`/`CLAY_DARK`) + 삼베 마개(`HEMP`)와 밝은 백자 술잔(`LINEN`) 2개로 교체, 높이와 위치를 낮춰 상판 윤곽 위로 불룩 튀어나오지 않게 수정.
 - `../tools/spritetool/assets/ver4-props/props.png`, `props.json`, `assets/graphics/map/props.png`, `assets/graphics/index.json`: `props.py` 재빌드 및 `ver5` 반영(`table_wine`: 25×23 pivot [13, 17] → 27×20 pivot [14, 14]; 그 외 모든 소품 픽셀·피벗 동일 검증).
 - 결과물(`c01-e-tavern` 인게임 전/후 캡처 및 8배 스프라이트 비교): `result/20261205/tavern-table-wine-remake/`.
+
+## 2026-12-06 24장 분기 ~ 연의모드(25~26장) & 가상모드(25v~31v) 개편 및 NPC 배치 정비
+
+- 사용자: 연의모드와 가상모드의 분기 핍진성 확보, 26장 장판교/미부인/조운 귀환 연출 보강, 가상모드(25v~31v) 스크립트 자연스러움 및 양양 아군 과밀·`scenegraph` 누락 정비 요청.
+- `assets/scenario/hero/story24.json`, `assets/scenes/ch24.json`: 채모 군량 압박 해결 직후 유비·제갈량 독대 분기(`c24-private`) 신규 추가(연의: "먼저 배신하면 싸우겠다"·박망파 후 유기 호출 유지 / 가상: 박망파 전 유기 강하 선파견·제갈량 신야 잔류).
+- `assets/scenario/hero/story25.json`, `assets/scenes/ch25.json`: 연의모드 양양 야습·신야 화공 승낙(`c25-office`) 보강, 번성 가는 길(`c25-hill`) 백성 동행 변수에 관우·장비 지지 및 서서 영천 회수 대사·제갈량 양양 백성 위탁 및 강하 철수 계획 반영.
+- `assets/scenario/hero/story26.json`, `assets/scenes/ch26.json`: `c26-hill` 유비 일행을 다리에서 남쪽으로 이격 배치하고 장비 공격 모션 대신 씩씩한 대사(`c26-h10~11`) 추가, `c26-village` 바닥 `broken_spear`·시체(`Pose: "lie"`) 배치 및 미부인 안 보이는 위치 탐색 구도 분리, `c26-camp` 조운 귀환 후 유비 실패감·자책(`c26-c05~c06b`) 추가.
+- `assets/scenario/hero/story25v.json`, `assets/scenes/ch25v.json`: `c25v-z01~02` 중복 제거, 제갈량 조조 남하 선제 포착·이적 급보·양양 기습/신야 방화 거절·강동 선출발 반영, `c25v-gate`를 한수 길목 장윤 수군 물길 차단·서서 강릉 선회 판단(`c25v-river`)으로 교체.
+- `assets/scenario/hero/story26v.json`, `story27v.json`, `explore27v_town.json`: 곽준 환영 개문 대사·장강 본류 합류 대사·위연 부곡장 설정 제거(강릉파, 자 문장) 반영, 주유 `"유 예주"`→`"유 황숙"`, `explore27v_town` 아군 슬림화 및 `Whereabouts` 기록.
+- `assets/scenario/hero/story28v.json`, `story29v.json`, `explore28v_xiangyang.json`, `explore29v_xiangyang.json`, `assets/scenes/ch28v.json`: 양양 아군 과밀(13→6명, 9→5명) 해소·주민 보강·`Whereabouts`·`"유비의 관저"`(`Residence: "large"`) 정비, 서서 `"신야에서 데었으니"`·방통 `"유 예주"`·장문 분할·초면 자 자기소개 제거·유기 임종 호흡 보강(+장완 대사)·법정/맹달 상용 샛길 통합.
+- `assets/scenario/hero/story30v.json`, `story31v.json`, `explore30v_jiameng.json`, `explore30v_after.json`(신규), `explore31v_chengdu.json`(신규), `explore31v_camp.json`, `assets/scenes/ch30v.json`, `ch31v.json`: 가맹관 진지 탐험(`explore30v_after`) → 방통 대화 → 보급 차단·익주 장수 탄식(`c30v-shortage`) → 2차 공세 직후 성벽 시체·파서/상용 보급 합류(`c30v-after2`) → 성도 격론·유장 결단·유순 사자(`c30v-chengdu`, `c30v-liuxun`) → 출구 클릭으로 성도 성문 밖 유장 영접(`c30v-surrender`) 구현; 31v 성도 관청 → 성도 탐험(`explore31v_chengdu`) → 성문 클릭 → 가맹관 막사 회의(`c31v-camp-council`) → 하후연·왕평·조운 대사 보강 및 `Whereabouts`·`Population` 정비.
+- 결과물: `result/20261205/virtual-mode-review/` (`report.md`, `divergence_ideas.md`, `revision_plan.md`, `full_script_and_staging.md`).
 
 ## 2026-12-05 23~25장(강하 전투 후 ~ 신야 수공) 시나리오 스크립트 및 NPC 배치 개선
 
@@ -5587,3 +5629,8 @@
 - 2026-12-05: `ver5/assets/data/characters_story.json`, `ver5/internal/content/trait_prerequisite_audit_test.go`: 법정(`earth`)·순유(`water`)·여몽(`swim`)·장패(`mountain_footing`)·유벽(`mountain_footing`)의 자기 병종 중복 특성 제거 및 전수 감사 테스트 `TestOfficerTraitsDoNotDuplicateOwnClass` 추가 (`go test ./internal/content/...` 통과) — 장수 고유 특성과 자기 병종 특성 중복 방지
 
 - 2026-12-06: `ver5/internal/content/vocab.go`(`IsHarmful`), `ver5/internal/core/combat.go`(`cure`, `ailing`), `ver5/internal/ai/ai.go`(`relieve`), `ver5/internal/ai/eval.go`(`relief`), `ver5/assets/data/skills.json`(`awaken`, `great_awaken`), `ver5/assets/data/traits.json`(`status_cure`, `acupuncture`), `ver5/internal/core/confusion_test.go`, `ver5/internal/ai/eval_test.go`: 상태이상 해제 병법(각성·대각성) 및 `cure`/`ailing` 공유 경로(침술·만능약)가 `content.Harmful` 외에 능력치 약화(`attack`·`defense`·`mind`·`morale`·`agility` 음수)와 이동력·사거리 약화(`speed`·`range` 음수)도 해제하고 버프는 유지하도록 수정, AI 평가(`relieve`/`relief`)와 설명 문구 일치 및 단위 테스트 추가 — 상태이상 해제 병법이 아군 약화를 해제하지 못하던 문제 수정
+
+- 2026-12-06: `ver5/internal/content/vocab.go`(`IsAilment`, `IsDebuff`, `IsHarmful`, `disrupt` 제거), `ver5/internal/core/rules.go`, `ver5/internal/core/combat.go`, `ver5/internal/ai/eval.go`, `ver5/internal/gui/events.go`, `ver5/assets/data/traits.json`, `ver5/internal/testdata/mini/skills.json`, `ver5/internal/core/core_test.go`, `ver5/internal/core/status_unify_test.go`(새): 폐지된 `disrupt` 잔재 제거 및 상태이상·약화 관련 특성 일괄 통일 — 침착(`cleanse`)은 `cure()` 공용으로 상태이상+약화 해제, 교화(`aura_clean_stats`)는 `IsDebuff`로 능력치+이동/사거리 약화 해제, 화전(`pass_ailments`)·군율/엄명(`status_immune`/`status_ward`)·몰아치기(`double_vs_ailing`)·약점공략(`crit_vs_ailing`)은 `IsHarmful`/`ailing` 기준으로 상태이상+약화 전체 처리, 간파(`dispel`)·역계(`reflect_status`)는 `KindMixed`(팔진도) 적군 효과 포함(역계 반사 시 시전자에게 버프가 아닌 약화로 적용), 상태이상연장(`debuff_turns`)은 독공·치명타 혼란·물리 상태이상·이속 감소까지 일괄 +2턴 적용 — 상태이상·약화 특성 간 중구난방 불일치 해소
+
+- 2026-12-06: `ver5/tools/spellsim.py`(`SQUARE`, `banghwa`, `RainWater`/`sumol`, `CrackEarth`/`nakjin`), `ver5/assets/graphics/effects/spells/spell_terrain_{fire,water,earth}.{png,json}`, `ver5/internal/gui/player.go`, `ver5/internal/gui/effects.go`: 3×3 원소 지형 조성 책략 3종(방화 불똥 소나기·수몰 빗줄기+동심원 물결·낙진 지면 균열+돌덩이 파쇄) 시뮬레이션 및 스프라이트 시트 추가, 빈 칸 시전(`c.Target == ""`) 시에도 대상 칸 좌표(`c.X, c.Y`) 기준으로 책략 이펙트가 재생되도록 `player.go` 보강 — 지형 조성 3종 책략의 전용 연출 부재 및 빈 땅 시전 무연출 해결
+- 2026-12-06: `ver5/tools/spellsim.py`(`over_blend`, `render_fire_blend`, `render_water_blend`, `CrackEarth` 흙먼지 개편, `FPS_60_SPELLS` 60fps 베이크), `ver5/assets/graphics/effects/spells/spell_terrain_{fire,water,earth}.{png,json}`, `ver5/internal/gui/uidemo_terrain_spell.go`(`terrainspell_water`, `terrainspell_earth` 추가): 지형 조성 3종 책략을 15fps→60fps(1프레임당 1애니메이션)로 상향하고 불·물을 재사용 가능한 알파블렌딩 렌더러로 개편, 낙진은 애매한 작은 돌 대신 지진 균열+자욱한 알파블렌딩 흙먼지로 재구성 — 오버라이트 느낌 제거, 프레임 부드러움 개선, 낙진 시인성 강화

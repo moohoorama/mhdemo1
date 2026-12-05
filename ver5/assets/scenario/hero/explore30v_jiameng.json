@@ -139,8 +139,29 @@
      "Shop": "tools"
     }
    },
-   "Zoom": 1.4,
-   "Lord": "liubei"
+   "Zoom": 1.4
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 수비)",
+   "Reason": "형주 본진을 지키며 북쪽 조인을 견제 중이다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 군량 관리)",
+   "Reason": "관우와 함께 형주 군량과 후방을 맡고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "상용 (별동대 지휘)",
+   "Reason": "위연·맹달과 함께 상용을 공략·수비 중이다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선 지휘)",
+   "Reason": "상용에서 한수 길로 하후연의 시선을 묶고 있다"
   }
  }
 }

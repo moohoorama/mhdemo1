@@ -6,9 +6,13 @@ import (
 	"srpg/internal/core"
 )
 
-func init() { demos["terrainspell"] = demoTerrainSpell }
+func init() {
+	demos["terrainspell"] = func(d *Demo) error { return demoTerrainSpell(d, "fire") }
+	demos["terrainspell_water"] = func(d *Demo) error { return demoTerrainSpell(d, "water") }
+	demos["terrainspell_earth"] = func(d *Demo) error { return demoTerrainSpell(d, "earth") }
+}
 
-func demoTerrainSpell(d *Demo) error {
+func demoTerrainSpell(d *Demo, elem string) error {
 	if err := d.battle(d.stage); err != nil {
 		return err
 	}
@@ -16,13 +20,13 @@ func demoTerrainSpell(d *Demo) error {
 	snapshot := g.S.Engine.Snapshot()
 	var skillID string
 	for id, skill := range g.S.Data.Skills {
-		if skill.TerrainTurns > 0 && skill.Element == "fire" {
+		if skill.TerrainTurns > 0 && skill.Element == elem {
 			skillID = id
 			break
 		}
 	}
 	if skillID == "" {
-		return fmt.Errorf("no fire terrain spell")
+		return fmt.Errorf("no %s terrain spell", elem)
 	}
 	var actor string
 	for i := range snapshot.Units {
@@ -52,7 +56,7 @@ func demoTerrainSpell(d *Demo) error {
 		for y := action.Y - 1; y <= action.Y+1; y++ {
 			for x := action.X - 1; x <= action.X+1; x++ {
 				cell := engine.Cell(x, y)
-				cell.State = g.S.Data.Rules.CritMarks["fire"][0]
+				cell.State = g.S.Data.Rules.CritMarks[elem][0]
 				fits = fits && g.S.Data.ValidCell(cell) == ""
 			}
 		}

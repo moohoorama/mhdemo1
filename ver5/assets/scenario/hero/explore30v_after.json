@@ -1,0 +1,219 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   31,
+   17
+  ],
+  "Face": "SE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_luzhi_camp",
+   "Name": "가맹관 진영",
+   "Music": "empty-mountain",
+   "At": [
+    31,
+    17
+   ],
+   "Exits": [
+    {
+     "Name": "성도로",
+     "At": [
+      63,
+      19
+     ],
+     "Node": "c30v-to-chengdu",
+     "If": [
+      "flag:c30v-liuxun"
+     ],
+     "Shut": [
+      [
+       "",
+       "먼저 방통과 군량 사정을 상의하자."
+      ]
+     ]
+    }
+   ],
+   "People": {
+    "방통@pre": {
+     "At": [
+      29,
+      16
+     ],
+     "Face": "SE",
+     "If": [
+      "!flag:c30v-liuxun"
+     ],
+     "Event": [
+      {
+       "Node": "c30v-shortage"
+      }
+     ]
+    },
+    "방통@post": {
+     "At": [
+      29,
+      16
+     ],
+     "Face": "SE",
+     "If": [
+      "flag:c30v-liuxun"
+     ],
+     "Talk": [
+      [
+       "pangtong",
+       "유순 공자가 뜻을 전했으니 동쪽 출구로 나가 성도로 향하시지요."
+      ]
+     ]
+    },
+    "장비@pre": {
+     "At": [
+      33,
+      16
+     ],
+     "Face": "SW",
+     "If": [
+      "!flag:c30v-liuxun"
+     ],
+     "Talk": [
+      [
+       "zhangfei",
+       "형, 군사들이 사흘째 묽은 죽만 먹고 있슈. 이대로 또 쳐들어오면 창 들 힘도 없겄슈."
+      ]
+     ]
+    },
+    "장비@post": {
+     "At": [
+      33,
+      16
+     ],
+     "Face": "SW",
+     "If": [
+      "flag:c30v-liuxun"
+     ],
+     "Talk": [
+      [
+       "zhangfei",
+       "파서 태수랑 공명 보급 덕에 이제야 배가 좀 차네유! 성도 구경 한번 가 봅시다!"
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      28,
+      20
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "huangzhong",
+       "익주 장수들도 우리와 똑같이 굶고 있더군. 장임 장군 얼굴이 영 어둡소."
+      ]
+     ]
+    },
+    "법정": {
+     "At": [
+      34,
+      19
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "fazheng",
+       "성도에서 보급을 틀어막아 민심이 들끓고 있습니다. 방통 선생과 대책을 논의하시지요."
+      ]
+     ]
+    },
+    "곽준": {
+     "At": [
+      26,
+      18
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "huojun",
+       "군량 자루를 긁어모아도 이틀 치가 안 됩니다."
+      ]
+     ]
+    },
+    "손건": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "sunqian",
+       "백성들이 모아 준 곡식마저 바닥이 보입니다. 상용 보급대 소식을 기다리고 있습니다."
+      ]
+     ]
+    },
+    "간옹": {
+     "At": [
+      35,
+      21
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "jianyong",
+       "허리띠를 두 칸이나 졸라맸네, 현덕. 이러다 내 배가 등에 붙겠어."
+      ]
+     ]
+    },
+    "익주 병사": {
+     "At": [
+      24,
+      21
+     ],
+     "Face": "SE",
+     "Sprite": "light_infantry",
+     "Faction": "han",
+     "Talk": [
+      [
+       "",
+       "황숙 군사들이 우리 대신 앞줄에 서서 싸웠는데, 성도에서는 쌀 한 톨 안 내려보낸다니 면목이 없습니다."
+      ]
+     ]
+    },
+    "보급 상인": {
+     "At": [
+      37,
+      18
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   },
+   "Zoom": 1.4
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 수비)",
+   "Reason": "형주 본진을 지키며 북쪽 조인을 견제 중이다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 군량 관리)",
+   "Reason": "관우와 함께 형주 군량과 후방을 맡고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "상용 (별동대 지휘)",
+   "Reason": "위연·맹달과 함께 상용을 공략·수비 중이다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선 지휘)",
+   "Reason": "상용에서 한수 길로 하후연의 시선을 묶고 있다"
+  }
+ }
+}

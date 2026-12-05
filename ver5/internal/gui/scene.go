@@ -1484,6 +1484,8 @@ func (g *Game) drawSceneEffects(dst *ebiten.Image) {
 			g.smoke(dst, x, y-10, e.t, 3, 1)
 		case "smoke":
 			g.smoke(dst, x, y, e.t, 3, 1)
+		case "dustcloud":
+			g.dustCloud(dst, x, y, e.t)
 		case "steam":
 			g.smoke(dst, x, y+20, e.t, 1, .45)
 		case "birds":
@@ -1562,6 +1564,94 @@ func (g *Game) smoke(dst *ebiten.Image, x, y, t float64, n int, a float64) {
 		life := math.Mod(t*.5+float64(i)/float64(n), 1)
 		f := puff.Frames[min(len(puff.Frames)-1, int(life*float64(len(puff.Frames))))]
 		g.drawCanvasSprite(dst, f, x+math.Sin(float64(i)*1.7+t)*6, y-26-life*30, a*(1-life*.5))
+	}
+}
+
+var dustCloudPuff *ebiten.Image
+
+// dustPuffImage builds a chunky pixel-dithered warm ochre dust billow (48x48) once.
+func dustPuffImage() *ebiten.Image {
+	if dustCloudPuff != nil {
+		return dustCloudPuff
+	}
+	const sz = 48
+	img := image.NewRGBA(image.Rect(0, 0, sz, sz))
+	// Four overlapping lumpy circles for an organic billowing cloud silhouette.
+	blobs := [][3]float64{
+		{24, 24, 15.5},
+		{15, 27, 11.5},
+		{33, 26, 12.0},
+		{23, 16, 11.0},
+	}
+	for py := 0; py < sz; py++ {
+		for px := 0; px < sz; px++ {
+			// Quantize to 2x2 pixel blocks for crisp pixel-art texture.
+			qx, qy := float64((px/2)*2+1), float64((py/2)*2+1)
+			best := 0.0
+			for _, b := range blobs {
+				dx, dy := qx-b[0], qy-b[1]
+				d := math.Hypot(dx, dy) / b[2]
+				if d < 1 {
+					v := 1 - d*d
+					if v > best {
+						best = v
+					}
+				}
+			}
+			if best <= 0.08 {
+				continue
+			}
+			// Bayer-like 2x2 edge dither so the cloud edge feels drawn, not blurry.
+			dither := float64(((px/2)*3+(py/2)*5)%4) * 0.06
+			if best < 0.28+dither {
+				continue
+			}
+			// Warm sunlit sand on top, deeper ochre-brown underneath.
+			shade := clamp01((qy - 10) / 28)
+			r := uint8(224 - shade*58)
+			gr := uint8(198 - shade*64)
+			bl := uint8(152 - shade*62)
+			a := uint8(min(220.0, 90+best*155))
+			img.SetRGBA(px, py, color.RGBA{
+				R: uint8(uint16(r) * uint16(a) / 255),
+				G: uint8(uint16(gr) * uint16(a) / 255),
+				B: uint8(uint16(bl) * uint16(a) / 255),
+				A: a,
+			})
+		}
+	}
+	dustCloudPuff = ebiten.NewImageFromImage(img)
+	return dustCloudPuff
+}
+
+func clamp01(v float64) float64 { return max(0, min(1, v)) }
+
+// dustCloud draws a wide, billowing column of earthy dust rising above a forest canopy at canvas point (x, y).
+func (g *Game) dustCloud(dst *ebiten.Image, x, y, t float64) {
+	puff := dustPuffImage()
+	const n = 18
+	for i := 0; i < n; i++ {
+		fi := float64(i)
+		// Staggered continuous cycle (3.2s per billow) so the plume is already dense and rolling.
+		life := math.Mod(t*0.32+fi/n, 1)
+		// Spread widely across the tree line (-68..+68 px) and rise high (-16..-112 px).
+		baseX := math.Sin(fi*2.37) * 64
+		driftX := life*22 + math.Sin(t*1.1+fi*1.9)*8
+		px := x + baseX + driftX
+		py := y - 16 - life*94 + math.Cos(fi*3.1)*10
+		scale := (0.95 + life*1.35) * (0.85 + 0.3*math.Mod(fi*0.618, 1))
+		fadeIn := min(1.0, life/0.16)
+		fadeOut := min(1.0, (1-life)/0.38)
+		alpha := 0.72 * fadeIn * fadeOut
+		if alpha <= 0.02 {
+			continue
+		}
+		sx, sy := g.toScreen(math.Round(px-24*scale), math.Round(py-24*scale))
+		op := &ebiten.DrawImageOptions{}
+		op.ColorScale.ScaleAlpha(float32(alpha))
+		op.GeoM.Scale(scale*g.zoom, scale*g.zoom)
+		op.GeoM.Translate(math.Round(sx), math.Round(sy))
+		drawScaled(dst, puff, op)
 	}
 }
 

@@ -35,10 +35,11 @@ SUB = 8            # simulation steps a frame
 VOX = 2.0          # voxel edge in world units: 1/16 of a cell, a 4x4 px dot on screen
 SIZE, ORIGIN = (420, 360), (210, 260)   # the working canvas and where the world origin falls on it
 CROSS = [(0, 0), (32, 0), (-32, 0), (0, 32), (0, -32)]
+SQUARE = [(32 * dx, 32 * dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
 LINE = [(32 * i, 0) for i in range(6)]  # 폭염's line (skills.json Length 6) from the cell in front of the caster
 LAYOUTS = {  # cells outlined and where the caster stands
-    "single": ([(0, 0)], (-96, 0)), "cross": (CROSS, (-96, 0)), "line": (LINE, (-32, 0)),
-    "line_back": ([(-x, y) for x, y in LINE], (32, 0)),
+    "single": ([(0, 0)], (-96, 0)), "cross": (CROSS, (-96, 0)), "square": (SQUARE, (-96, 0)),
+    "line": (LINE, (-32, 0)), "line_back": ([(-x, y) for x, y in LINE], (32, 0)),
 }
 LIGHT = np.array([.2, .7, 1.0]) / np.linalg.norm([.2, .7, 1.0])   # from up and screen-left
 VIEW = np.ones(3) / math.sqrt(3)
@@ -456,6 +457,192 @@ def haeil():
     return s, 1.1, "single"
 
 
+def over_blend(dst, src_rgb, src_a):
+    """Alpha-composite (Porter-Duff source-over) float RGB (0..255) and alpha (0..1) onto uint8 RGBA dst in-place."""
+    a = np.clip(src_a, 0.0, 1.0)
+    m = a > 1.0 / 255.0
+    if not m.any():
+        return
+    da = dst[m, 3].astype(np.float32) / 255.0
+    sa = a[m]
+    out_a = sa + da * (1.0 - sa)
+    safe = np.maximum(out_a, 1e-6)
+    out_rgb = (src_rgb[m] * sa[:, None] + dst[m, :3].astype(np.float32) * (da * (1.0 - sa))[:, None]) / safe[:, None]
+    dst[m, :3] = np.clip(out_rgb, 0, 255).astype(np.uint8)
+    dst[m, 3] = np.clip(out_a * 255.0, 0, 255).astype(np.uint8)
+
+
+def render_water_blend(p, v):
+    """Alpha-blended water renderer: translucent shimmering puddles, soft glassy splash body, and tapered
+    rain/spray streaks with no opaque dark outline. Reusable for any Water spell."""
+    w, h = SIZE
+    img = np.zeros((h, w, 4), np.uint8)
+    if not len(p):
+        return img
+    ground = p[:, 2] < 1.5
+    gp = p[ground]
+    if len(gp):
+        sx, sy = screen(gp * (1, 1, 0))
+        ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
+        if ok.any():
+            field = np.zeros((h, w), np.float32)
+            np.add.at(field, (sy[ok].astype(int), sx[ok].astype(int)), 1.0)
+            dens = gaussian_filter(field, (1.8, 3.2))
+            pa = np.clip(dens * 1.85, 0.0, 0.62)
+            # subtle rim highlight where puddle density transitions
+            gy, gx = np.gradient(dens)
+            rim = np.clip(np.hypot(gx, gy) * 4.2, 0.0, 1.0) * (dens > 0.03) * (dens < 0.35)
+            rgb = np.zeros((h, w, 3), np.float32)
+            t = np.clip(dens * 2.2, 0.0, 1.0)
+            # blend from bright sky-cyan at thin edges to rich water-body blue in deeper pools
+            rgb[:, :, 0] = WATER["light"][0] * (1 - t) + WATER["body"][0] * t
+            rgb[:, :, 1] = WATER["light"][1] * (1 - t) + WATER["body"][1] * t
+            rgb[:, :, 2] = WATER["light"][2] * (1 - t) + WATER["body"][2] * t
+            rgb = rgb * (1 - rim[:, :, None] * 0.65) + np.array(WATER["hi"], np.float32) * (rim[:, :, None] * 0.65)
+            over_blend(img, rgb, np.maximum(pa, rim * 0.72))
+    bp, bv = p[~ground], v[~ground]
+    if not len(bp):
+        return img
+    # soft spray/mist body where droplets cluster
+    sx, sy = screen(bp)
+    ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
+    if ok.any():
+        sp = np.zeros((h, w), np.float32)
+        np.add.at(sp, (sy[ok].astype(int), sx[ok].astype(int)), 1.0)
+        mist = gaussian_filter(sp, 1.6)
+        ma = np.clip((mist - 0.04) * 1.4, 0.0, 0.58)
+        if (ma > 0.01).any():
+            hi = np.clip(mist * 2.2, 0.0, 1.0)
+            rgb = np.zeros((h, w, 3), np.float32)
+            rgb[:, :, 0] = WATER["light"][0] * (1 - hi) + WATER["hi"][0] * hi
+            rgb[:, :, 1] = WATER["light"][1] * (1 - hi) + WATER["hi"][1] * hi
+            rgb[:, :, 2] = WATER["light"][2] * (1 - hi) + WATER["hi"][2] * hi
+            over_blend(img, rgb, ma)
+    # silky alpha-tapered rain & splash streaks
+    hx, hy = screen(bp)
+    tx, ty = screen(bp - bv * .026)
+    streak_a = np.zeros((h, w), np.float32)
+    streak_w = np.zeros((h, w), np.float32)
+    for ax, ay, bx, by in zip(hx, hy, tx, ty):
+        ln = max(1.0, math.hypot(bx - ax, by - ay))
+        n = int(min(10, ln)) + 1
+        for j in range(n):
+            frac = j / max(1, n - 1)
+            x, y = int(round(ax + (bx - ax) * j / ln)), int(round(ay + (by - ay) * j / ln))
+            if 0 <= x < w and 0 <= y < h:
+                al = 0.85 * (1.0 - frac * 0.78)
+                wh = max(0.0, 1.0 - frac * 1.8)
+                if al > streak_a[y, x]:
+                    streak_a[y, x] = al
+                    streak_w[y, x] = wh
+    if (streak_a > 0).any():
+        # slight soft cyan-blue halo around streaks
+        halo = gaussian_filter(streak_a, 1.0) * 0.52
+        comb_a = np.maximum(streak_a, halo)
+        rgb = np.zeros((h, w, 3), np.float32)
+        wh = np.clip(streak_w, 0.0, 1.0)
+        # vivid azure-cyan rain body with white specular tips
+        rgb[:, :, 0] = WATER["light"][0] * (1 - wh) + WATER["w"][0] * wh
+        rgb[:, :, 1] = WATER["light"][1] * (1 - wh) + WATER["w"][1] * wh
+        rgb[:, :, 2] = WATER["light"][2] * (1 - wh) + WATER["w"][2] * wh
+        over_blend(img, rgb, comb_a)
+    return img
+
+
+class RainWater(Water):
+    """Alpha-blended downpour water with smooth isometric concentric splash rings on the ground."""
+
+    def __init__(self, seed, colliders=()):
+        super().__init__(seed, colliders)
+        self.ripples = []  # (x, y, t0, r_max, dur)
+        self.blend = True
+
+    def ripple(self, t0, x, y, r_max=14.0, dur=.38):
+        self.ripples.append((x, y, t0, r_max, dur))
+
+    def render(self):
+        on = (self.born <= self.t) & ~self.dead
+        img = render_water_blend(self.p[on], self.v[on]) if self.blend else super().render()
+        h, w = img.shape[:2]
+        ox, oy = ORIGIN
+        ring_a = np.zeros((h, w), np.float32)
+        ring_w = np.zeros((h, w), np.float32)
+        for rx, ry, t0, r_max, dur in self.ripples:
+            age = self.t - t0
+            if age < 0 or age > dur:
+                continue
+            u = age / dur
+            sx = rx - ry + ox
+            sy = (rx + ry) / 2 + oy
+            for ring_i, delay in ((0, 0.0), (1, .18)):
+                k = (u - delay) / (1 - delay)
+                if k <= 0 or k >= 1:
+                    continue
+                rad = 2.0 + r_max * k
+                al = (0.85 if ring_i == 0 else 0.62) * (1.0 - k) ** 1.15
+                if al < 0.04:
+                    continue
+                wh = max(0.0, 1.0 - k * 2.2)
+                steps = max(24, int(rad * 5))
+                ang = np.linspace(0, 2 * math.pi, steps, endpoint=False)
+                px = np.round(sx + np.cos(ang) * rad).astype(int)
+                py = np.round(sy + np.sin(ang) * rad * .5).astype(int)
+                ok = (px >= 0) & (px < w) & (py >= 0) & (py < h)
+                px, py = px[ok], py[ok]
+                ring_a[py, px] = np.maximum(ring_a[py, px], al)
+                ring_w[py, px] = np.maximum(ring_w[py, px], wh)
+        if (ring_a > 0).any():
+            soft = gaussian_filter(ring_a, 0.65) * 0.55
+            comb = np.maximum(ring_a, soft)
+            rgb = np.zeros((h, w, 3), np.float32)
+            rgb[:, :, 0] = WATER["hi"][0] * (1 - ring_w) + WATER["w"][0] * ring_w
+            rgb[:, :, 1] = WATER["hi"][1] * (1 - ring_w) + WATER["w"][1] * ring_w
+            rgb[:, :, 2] = WATER["hi"][2] * (1 - ring_w) + WATER["w"][2] * ring_w
+            over_blend(img, rgb, comb)
+        return img
+
+
+def sumol():
+    """수몰 (3×3): a heavy alpha-blended downpour lashes the 3×3 square with silky rain streaks,
+    throwing up concentric splashes and translucent shimmering puddles across all nine cells."""
+    s = RainWater(16)
+    drops = []
+    for cx, cy in SQUARE:
+        for _ in range(2):
+            drops.append((cx + s.rng.uniform(-10, 10), cy + s.rng.uniform(-10, 10)))
+    for _ in range(5):
+        cx, cy = SQUARE[int(s.rng.integers(0, len(SQUARE)))]
+        drops.append((cx + s.rng.uniform(-9, 9), cy + s.rng.uniform(-9, 9)))
+    s.rng.shuffle(drops)
+    for k, (tx, ty) in enumerate(drops):
+        t0 = k * .013 + s.rng.uniform(0, .009)
+        h0 = s.rng.uniform(115, 155)
+        vz = s.rng.uniform(-420, -350)
+        vx, vy = 32.0, -14.0
+        dt_hit = (vz + math.sqrt(vz * vz + 2 * G * h0)) / G
+        sx, sy = tx - vx * dt_hit, ty - vy * dt_hit
+        # slender rain streaks + puddle/splash droplets
+        n_drop = 16
+        p = np.column_stack([s.rng.normal(sx, 1.5, n_drop), s.rng.normal(sy, 1.5, n_drop),
+                             h0 + s.rng.uniform(-24, 24, n_drop)])
+        v = np.column_stack([s.rng.normal(vx, 6, n_drop), s.rng.normal(vy, 6, n_drop),
+                             s.rng.normal(vz, 22, n_drop)])
+        s.add(t0, p, v, life=(.32, .56))
+        s.ripple(t0 + dt_hit, tx, ty, r_max=s.rng.uniform(12, 17), dur=s.rng.uniform(.34, .44))
+    # dense fine rain streaks across the 3x3
+    n_rain = 240
+    t_r = s.rng.uniform(0, .34, n_rain)
+    tx_r = s.rng.uniform(-44, 44, n_rain)
+    ty_r = s.rng.uniform(-44, 44, n_rain)
+    h_r = s.rng.uniform(110, 170, n_rain)
+    vz_r = s.rng.uniform(-460, -370, n_rain)
+    dt_r = (vz_r + np.sqrt(vz_r * vz_r + 2 * G * h_r)) / G
+    p_r = np.column_stack([tx_r - 32.0 * dt_r, ty_r + 14.0 * dt_r, h_r])
+    v_r = np.column_stack([np.full(n_rain, 32.0), np.full(n_rain, -14.0), vz_r])
+    s.add(t_r, p_r, v_r, life=(.22, .45))
+    return s, .96, "square"
+
+
 # --- fire
 
 FIRE = [(255, 250, 220), (255, 222, 96), (255, 156, 40), (226, 78, 26), (150, 36, 18), (84, 22, 14)]
@@ -477,6 +664,7 @@ class Fire(Particles):
         self.ember = np.zeros(0, bool)
         self.hot = np.zeros(0)
         self.soft_embers = False  # sparks cool through the ramp and add light over the flame instead of painting on it
+        self.blend = False        # smooth alpha-blended fire renderer (glowing core + feathered aura)
 
     def add(self, t, p, v, life=(.35, .7), drag=2.5, heavy=False, ember=False, hot=(.65, 1.0)):
         n = len(p)
@@ -549,6 +737,8 @@ class Fire(Particles):
 
     def render(self):
         on = (self.born <= self.t) & ~self.dead
+        if self.blend:
+            return render_fire_blend(self.p[on], self.v[on], self.heat()[on], self.ember[on], self.heavy[on])
         return render_fire(self.p[on], self.v[on], self.heat()[on], self.ember[on], self.heavy[on], self.soft_embers)
 
 
@@ -715,6 +905,143 @@ def pokyeom(back=False):
 
 def pokyeom_back():
     return pokyeom(back=True)
+
+
+def render_fire_blend(p, v, heat, ember, heavy):
+    """Alpha-blended fire renderer: smooth warm ground illumination, soft drifting smoke, continuous
+    temperature-ramped flame body with feathered glow aura, and luminous tapered spark trails.
+    Reusable for any Fire spell."""
+    w, h = SIZE
+    img = np.zeros((h, w, 4), np.uint8)
+    if not len(p):
+        return img
+    # 1. Smooth warm ground glow under low flames
+    lowp = p[(p[:, 2] < 32) & ~ember]
+    if len(lowp):
+        gx, gy = screen(lowp * (1, 1, 0))
+        ok = (gx >= 0) & (gx < w) & (gy >= 0) & (gy < h)
+        if ok.any():
+            glow = np.zeros((h, w), np.float32)
+            np.add.at(glow, (gy[ok].astype(int), gx[ok].astype(int)), 1.0)
+            glow = gaussian_filter(glow, (4.0, 7.5))
+            ga = np.clip(glow * 0.55, 0.0, 0.34)
+            rgb = np.zeros((h, w, 3), np.float32)
+            rgb[:, :] = (255.0, 138.0, 36.0)
+            over_blend(img, rgb, ga)
+    # 2. Soft translucent smoke where fire has cooled
+    cold = (heat <= .20) & ~ember & ~heavy
+    if cold.any():
+        sx, sy = screen(p[cold])
+        ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
+        if ok.any():
+            sm = np.zeros((h, w), np.float32)
+            np.add.at(sm, (sy[ok].astype(int), sx[ok].astype(int)), 1.0)
+            sm = gaussian_filter(sm, 3.0)
+            sa = np.clip(sm * 0.65, 0.0, 0.30)
+            rgb = np.zeros((h, w, 3), np.float32)
+            rgb[:, :] = SMOKE
+            over_blend(img, rgb, sa)
+    # 3. Luminous alpha-blended flame body + outer warm aura
+    hot = (heat > .14) & ~ember
+    if hot.any():
+        hp, hh, hv = p[hot], heat[hot], v[hot]
+        # stretch along motion for smooth fiery tongues & falling firebrands
+        pts = np.vstack([hp] + [hp - hv * .011 * k for k in (1, 2, 3)])
+        hts = np.concatenate([hh * (1.0 - 0.14 * k) for k in range(4)])
+        sx, sy = screen(pts)
+        ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
+        if ok.any():
+            mass = np.zeros((h, w), np.float32)
+            temp = np.zeros((h, w), np.float32)
+            iy, ix = sy[ok].astype(int), sx[ok].astype(int)
+            np.add.at(mass, (iy, ix), hts[ok])
+            np.add.at(temp, (iy, ix), hts[ok] * hts[ok])
+            # outer warm halo
+            halo = gaussian_filter(mass, 4.2)
+            ha = np.clip(halo * 0.55, 0.0, 0.38)
+            halo_rgb = np.zeros((h, w, 3), np.float32)
+            halo_rgb[:, :] = (255.0, 108.0, 24.0)
+            over_blend(img, halo_rgb, ha)
+            # inner continuous flame
+            cmass = gaussian_filter(mass, 1.55)
+            ctemp = gaussian_filter(temp, 1.55)
+            tt = np.clip(ctemp / np.maximum(cmass, 1e-5), 0.0, 1.0)
+            # boost temperature slightly where flame is thick so core glows white-gold
+            eff = np.clip(tt * 0.72 + np.clip(cmass * 0.32, 0.0, 0.45), 0.0, 1.0)
+            # smooth color interpolation along FIRE ramp (coolest FIRE[4] -> hottest FIRE[0])
+            stops = np.array([FIRE[4], FIRE[3], FIRE[2], FIRE[1], FIRE[0]], np.float32)
+            pos = eff * (len(stops) - 1)
+            i0 = np.clip(np.floor(pos).astype(int), 0, len(stops) - 2)
+            frac = (pos - i0)[:, :, None]
+            rgb = stops[i0] * (1.0 - frac) + stops[i0 + 1] * frac
+            fa = np.clip((cmass - 0.025) * 1.65, 0.0, 0.94)
+            over_blend(img, rgb, fa)
+    # 4. Smooth luminous spark trails
+    if ember.any():
+        ep, ev, eh = p[ember], v[ember], heat[ember]
+        hx, hy = screen(ep)
+        tx, ty = screen(ep - ev * .025)
+        sa = np.zeros((h, w), np.float32)
+        sh = np.zeros((h, w), np.float32)
+        for ax, ay, bx, by, ht in zip(hx, hy, tx, ty, eh):
+            if ht < .12:
+                continue
+            ln = max(1.0, math.hypot(bx - ax, by - ay))
+            n = int(min(6, ln)) + 1
+            for j in range(n):
+                frac = j / max(1, n - 1)
+                x, y = int(round(ax + (bx - ax) * j / ln)), int(round(ay + (by - ay) * j / ln))
+                if 0 <= x < w and 0 <= y < h:
+                    al = min(0.95, ht * 1.25) * (1.0 - frac * 0.75)
+                    if al > sa[y, x]:
+                        sa[y, x] = al
+                        sh[y, x] = ht * (1.0 - frac * 0.4)
+        if (sa > 0).any():
+            glow = gaussian_filter(sa, 0.9) * 0.45
+            comb = np.maximum(sa, glow)
+            stops = np.array([FIRE[3], FIRE[2], FIRE[1], FIRE[0]], np.float32)
+            pos = np.clip(sh, 0.0, 1.0) * (len(stops) - 1)
+            i0 = np.clip(np.floor(pos).astype(int), 0, len(stops) - 2)
+            frac = (pos - i0)[:, :, None]
+            rgb = stops[i0] * (1.0 - frac) + stops[i0 + 1] * frac
+            over_blend(img, rgb, comb)
+    return img
+
+
+def banghwa():
+    """방화 (3×3): ~21 luminous alpha-blended firebrands rain down out of the sky onto the 3×3 square with
+    staggered timing, each flaring into a glowing low ground flame and soft sparks where it lands."""
+    s = Fire(26)
+    s.soft_embers = True
+    s.blend = True
+    spots = []
+    for cx, cy in SQUARE:
+        for _ in range(2):
+            spots.append((cx + s.rng.uniform(-9, 9), cy + s.rng.uniform(-9, 9)))
+    for _ in range(3):
+        cx, cy = SQUARE[int(s.rng.integers(0, len(SQUARE)))]
+        spots.append((cx + s.rng.uniform(-8, 8), cy + s.rng.uniform(-8, 8)))
+    s.rng.shuffle(spots)
+    for k, (tx, ty) in enumerate(spots):
+        t0 = k * .014 + s.rng.uniform(0, .01)
+        h0 = s.rng.uniform(115, 155)
+        dt_hit = s.rng.uniform(.22, .28)
+        src = (tx - s.rng.uniform(22, 34), ty + s.rng.uniform(-8, 12), h0)
+        vel = aim(src, (tx, ty, 0), dt_hit)
+        n_head = 18
+        p = np.asarray(src) + s.rng.normal(0, 1.0, (n_head, 3))
+        v = np.asarray(vel) + s.rng.normal(0, 4, (n_head, 3))
+        s.add(t0, p, v, life=(.3, .5), drag=2.0, heavy=True, hot=(.95, 1.0))
+        for j in range(5):
+            tp = np.asarray(src) + np.asarray(vel) * (j * .022)
+            s.add(t0 + j * .022, tp[None, :] + s.rng.normal(0, 1.1, (2, 3)),
+                  np.asarray(vel)[None, :] * .5 + s.rng.normal(0, 15, (2, 3)),
+                  life=(.22, .36), drag=1.4, ember=True, hot=(.85, 1.0))
+        t_land = t0 + dt_hit
+        for i in range(7):
+            s.burst(t_land + i * .028, (tx, ty), 7.0, 11, up=(38, 86), spread=22, life=(.30, .52), drag=3.0)
+        s.embers(t_land + .02, (tx, ty), 9, speed=92, radius=5, h=(2, 12), life=(.28, .48))
+    return s, .88, "square"
 
 
 # --- earth
@@ -993,32 +1320,180 @@ def jiryong():
     return e, 1.5, "cross"
 
 
-SPELLS = {f.__name__: f for f in (tak, gyeok, sujin, suryong, haeil, choyeol, eophwa, hwajin, hwaryong, pokyeom,
-                                   pokyeom_back, nakseok, sansatae, jijin, geoam, jiryong)}
+class CrackEarth(Earth):
+    """Quake-cracked earth with billowing alpha-blended dust clouds and crisp tiny grit specks."""
+
+    def __init__(self, seed):
+        super().__init__(seed)
+        self.cracks = []  # list of (pts [(x,y), ...], t_start, t_end)
+        self._fade_k = 0.0
+
+    def add_crack(self, pts, t0, t1):
+        self.cracks.append((np.asarray(pts, float), t0, t1))
+
+    def fade(self, k):
+        self._fade_k = k
+        self.grit.fade(k)
+
+    def render(self):
+        w, h = SIZE
+        img = np.zeros((h, w, 4), np.uint8)
+        ox, oy = ORIGIN
+        # 1. Jagged earthquake fissures racing across the 3x3 ground
+        if self.cracks:
+            alpha = 1.0 if self._fade_k <= .62 else max(0.0, 1.0 - (self._fade_k - .62) / .38)
+            if alpha > 0.03:
+                ca = np.zeros((h, w), np.float32)
+                ra = np.zeros((h, w), np.float32)
+                for pts, t0, t1 in self.cracks:
+                    if self.t < t0:
+                        continue
+                    prog = 1.0 if t1 <= t0 else min(1.0, (self.t - t0) / (t1 - t0))
+                    segs = len(pts) - 1
+                    reach = prog * segs
+                    for i in range(segs):
+                        if i >= reach:
+                            break
+                        frac = min(1.0, reach - i)
+                        p0 = pts[i]
+                        p1 = p0 + (pts[i + 1] - p0) * frac
+                        ax, ay = p0[0] - p0[1] + ox, (p0[0] + p0[1]) / 2 + oy
+                        bx, by = p1[0] - p1[1] + ox, (p1[0] + p1[1]) / 2 + oy
+                        steps = max(2, int(math.hypot(bx - ax, by - ay) * 1.5))
+                        xs = np.round(np.linspace(ax, bx, steps)).astype(int)
+                        ys = np.round(np.linspace(ay, by, steps)).astype(int)
+                        for px, py in zip(xs, ys):
+                            if 1 <= px < w - 1 and 1 <= py < h - 1:
+                                ca[py, px] = alpha * 0.95
+                                ra[py + 1, px] = max(ra[py + 1, px], alpha * 0.65)
+                                ra[py, px + 1] = max(ra[py, px + 1], alpha * 0.55)
+                rim_rgb = np.zeros((h, w, 3), np.float32)
+                rim_rgb[:, :] = STONE[2]
+                over_blend(img, rim_rgb, ra)
+                crack_rgb = np.zeros((h, w, 3), np.float32)
+                crack_rgb[:, :] = STONE_EDGE
+                over_blend(img, crack_rgb, ca)
+        # 2. Tiny crisp flying earth grit specks (no blobby rocks)
+        gr = self.grit
+        gon = (gr.born <= self.t) & ~gr.dead
+        if gon.any():
+            sx, sy = screen(gr.p[gon])
+            life = np.clip(gr.life[gon] / 0.35, 0.0, 1.0)
+            for x, y, lf in zip(sx.astype(int), sy.astype(int), life):
+                if 1 <= x < w - 1 and 1 <= y < h - 1 and lf > 0.05:
+                    a = min(0.85, lf)
+                    c = np.array(STONE[1], np.float32)
+                    cur = img[y, x]
+                    da = cur[3] / 255.0
+                    oa = a + da * (1 - a)
+                    img[y, x, :3] = np.clip((c * a + cur[:3] * da * (1 - a)) / max(oa, 1e-6), 0, 255).astype(np.uint8)
+                    img[y, x, 3] = int(oa * 255)
+        # 3. Billowing alpha-blended dust clouds rising softly from the fissures
+        du = self.dust
+        don = (du.born <= self.t) & ~du.dead
+        if don.any():
+            dp = du.p[don]
+            u = np.clip(du.age[don] / np.maximum(du.life[don], 1e-4), 0.0, 1.0)
+            # fast billow-in, slow misty fade-out
+            fresh = np.sin(np.minimum(u * 4.0, 1.0) * math.pi * 0.5) * (1.0 - u) ** 1.35
+            sx, sy = screen(dp)
+            ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
+            if ok.any():
+                iy, ix = sy[ok].astype(int), sx[ok].astype(int)
+                fr = fresh[ok]
+                hh = np.clip(dp[ok, 2] / 36.0, 0.0, 1.0)
+                # broad misty haze layer + dense billowing cloud puffs
+                haze = np.zeros((h, w), np.float32)
+                np.add.at(haze, (iy, ix), fr)
+                broad = gaussian_filter(haze, 5.8)
+                puff = gaussian_filter(haze, 2.5)
+                hi_acc = np.zeros((h, w), np.float32)
+                np.add.at(hi_acc, (iy, ix), fr * hh)
+                hi_map = gaussian_filter(hi_acc, 2.8) / np.maximum(puff, 1e-5)
+                lit = np.clip(hi_map * 0.9 + 0.12, 0.0, 1.0)
+                # warm earth shadow underside -> sandy midtone -> sunlit cream billows on top
+                dark_dust = np.array((136.0, 116.0, 88.0), np.float32)
+                mid_dust = np.array((192.0, 174.0, 140.0), np.float32)
+                lit_dust = np.array((236.0, 224.0, 196.0), np.float32)
+                # broad translucent haze first (thick enough to read as dusty fog)
+                haze_rgb = np.zeros((h, w, 3), np.float32)
+                haze_rgb[:, :] = mid_dust
+                over_blend(img, haze_rgb, np.clip(broad * 7.5, 0.0, 0.56))
+                # billowing cloud puffs on top
+                rgb = np.where(lit[:, :, None] < 0.5,
+                               dark_dust * (1 - lit[:, :, None] * 2) + mid_dust * (lit[:, :, None] * 2),
+                               mid_dust * (2 - lit[:, :, None] * 2) + lit_dust * (lit[:, :, None] * 2 - 1))
+                pa = np.clip((puff - 0.008) * 9.5, 0.0, 0.78)
+                over_blend(img, rgb, pa)
+        return img
+
+
+def nakjin():
+    """낙진 (3×3): jagged quake fissures tear across the 3×3 ground, erupting into thick billowing
+    alpha-blended dust clouds and fine earth grit that settle softly into rubble."""
+    e = CrackEarth(36)
+    # 8 main crack branches radiating from centre across all 9 cells, plus side forks
+    for cx, cy in SQUARE:
+        if (cx, cy) == (0, 0):
+            continue
+        dist = math.hypot(cx, cy)
+        t_end = .05 + (dist / 45.0) * .13
+        steps = 6
+        pts = [(0.0, 0.0)]
+        for i in range(1, steps + 1):
+            f = i / steps
+            jitter = 5.5 if i < steps else 3.0
+            pts.append((cx * f + e.rng.uniform(-jitter, jitter), cy * f + e.rng.uniform(-jitter, jitter)))
+        e.add_crack(pts, 0.0, t_end)
+        mid = pts[steps - 2]
+        ang = math.atan2(cy, cx) + e.rng.choice([-1, 1]) * e.rng.uniform(.6, 1.1)
+        fork_end = (mid[0] + math.cos(ang) * 13, mid[1] + math.sin(ang) * 13)
+        e.add_crack([mid, ((mid[0] + fork_end[0]) / 2 + e.rng.uniform(-3, 3),
+                           (mid[1] + fork_end[1]) / 2 + e.rng.uniform(-3, 3)), fork_end],
+                    t_end * .6, t_end + .06)
+    # thick billowing dust plumes + tiny grit specks erupting along the cracks
+    order = sorted(SQUARE, key=lambda c: math.hypot(c[0], c[1]))
+    for cx, cy in order:
+        dist = math.hypot(cx, cy)
+        t_pop = .06 + (dist / 45.0) * .14
+        for w_i in range(4):
+            e.puff(t_pop + w_i * .04, (cx, cy), 55, out=62, up=(34, 108), life=(.52, .85), ring=4)
+        e.chips(t_pop, (cx, cy, 1.5), 11, speed=120)
+    e.hit = .16
+    return e, 1.0, "square"
+
+
+SPELLS = {f.__name__: f for f in (tak, gyeok, sujin, suryong, haeil, sumol,
+                                   choyeol, eophwa, hwajin, hwaryong, pokyeom, pokyeom_back, banghwa,
+                                   nakseok, sansatae, jijin, geoam, jiryong, nakjin)}
 # the sprite each bakes into (assets/graphics/effects/spells): spell_<skill id in skills.json>
 SKILL = {"tak": "torrent", "gyeok": "rapids", "sujin": "water_array", "suryong": "water_dragon", "haeil": "tsunami",
+         "sumol": "terrain_water",
          "choyeol": "scorch", "eophwa": "blaze", "hwajin": "fire_array", "hwaryong": "fire_dragon",
-         "pokyeom": "inferno", "pokyeom_back": "inferno_back", "nakseok": "rockfall", "sansatae": "landslide",
-         "jijin": "earthquake", "geoam": "boulder", "jiryong": "earth_dragon"}
+         "pokyeom": "inferno", "pokyeom_back": "inferno_back", "banghwa": "terrain_fire",
+         "nakseok": "rockfall", "sansatae": "landslide", "jijin": "earthquake", "geoam": "boulder",
+         "jiryong": "earth_dragon", "nakjin": "terrain_earth"}
 
 
 ELEMENT_SLOW = 2.0  # water, fire and earth spells bake in 2x slow motion: at real speed they were over too soon
+FPS_60_SPELLS = {"banghwa", "sumol", "nakjin"}
 
 
-def run(name, slow=1.0):
-    return simulate(SPELLS[name], slow)
+def run(name, slow=1.0, fps=FPS):
+    return simulate(SPELLS[name], slow, fps)
 
 
-def simulate(spell, slow=1.0):
+def simulate(spell, slow=1.0, fps=FPS):
     """Runs a spell function's sim to its end: (frames, layout); run.hit is when its blow lands. slow plays it in
     slow motion: slow times the frames, each stepping the sim by 1/slow of a frame."""
     sim, secs, layout = spell()
     frames = []
-    n = int(secs * FPS * slow)
+    n = int(secs * fps * slow)
+    sub = max(2, round(SUB * FPS / fps))
     for f in range(n):
         sim.fade(f / n)
-        for _ in range(SUB):
-            sim.step(1 / (FPS * SUB * slow))
+        for _ in range(sub):
+            sim.step(1 / (fps * sub * slow))
         frames.append(sim.render())
     run.hit = (sim.hit if sim.hit is not None else .1) * slow
     return frames, layout
@@ -1088,34 +1563,34 @@ def baked():
     import spellsim_seal as seal
     out = {}
     for name in SPELLS:
-        def element(name=name):
-            frames, _ = run(name, ELEMENT_SLOW)
-            return frames, run.hit, False
+        fps = 60 if name in FPS_60_SPELLS else FPS
+        def element(name=name, fps=fps):
+            frames, _ = run(name, ELEMENT_SLOW, fps)
+            return frames, run.hit, False, fps
         out["spell_" + SKILL[name]] = element
     picked = {"poison_mist": gas.dokyeon_b, "poison_fog": gas.dokmu_b, "seal_spell": seal.bongchaek_c,
               "root_spell": seal.bongswae_a, "disarm_spell": seal.bonggyeok_c}
     for skill, fn in picked.items():
         def status(fn=fn):
             frames, _ = simulate(fn)
-            return frames, run.hit, False
+            return frames, run.hit, False, FPS
         out["spell_" + skill] = status
     for skill, name in {"confuse": "honran_q", "great_confusion": "daehonran_q"}.items():
         def marks(name=name):
             frames, _ = confuse.run(name)
-            return frames, confuse.run.hit, False
+            return frames, confuse.run.hit, False, FPS
         out["spell_" + skill] = marks
     for sprite, frames in confuse.status_marks().items():
-        out[sprite] = lambda frames=frames: (frames, 0, False)
-    out["spell_eightfold"] = lambda: (formation.ground_frames("b"), .55, False)
+        out[sprite] = lambda frames=frames: (frames, 0, False, FPS)
+    out["spell_eightfold"] = lambda: (formation.ground_frames("b"), .55, False, FPS)
     for side in ("ally", "enemy"):
-        out[f"spell_eightfold_{side}"] = lambda side=side: (formation.piece_frames("b", side), 0, True)
+        out[f"spell_eightfold_{side}"] = lambda side=side: (formation.piece_frames("b", side), 0, True, FPS)
     return out
 
 
 def bake(only=()):
     """Writes each look to its own sheet, assets/graphics/effects/spells/<sprite>.{png,json}: the game reads a
     sheet the first time it plays it, so a battle holds only the looks it uses. only limits it to those sprites."""
-    WRAP = 1024
     ox, oy = ORIGIN
     out = ROOT / "assets/graphics/effects/spells"
     out.mkdir(parents=True, exist_ok=True)
@@ -1126,7 +1601,8 @@ def bake(only=()):
         for old in out.glob("*.*"):
             old.unlink()
     for sprite, make in looks.items():
-        frames, hit, trim = make()
+        frames, hit, trim, fps = make()
+        wrap = 2048 if len(frames) > 40 else 1024
         if trim:
             frames = frames[next(i for i, f in enumerate(frames) if f[:, :, 3].any()):]
         crops, anchors = [], []
@@ -1139,12 +1615,12 @@ def bake(only=()):
                 x0, x1, y0, y1 = ox, ox + 1, oy, oy + 1
             crops.append(f[y0:y1, x0:x1])
             anchors.append([int(ox - x0), int(oy - y0)])
-        ms = [round((i + 1) * 1000 / FPS) - round(i * 1000 / FPS) for i in range(len(frames))]
+        ms = [round((i + 1) * 1000 / fps) - round(i * 1000 / fps) for i in range(len(frames))]
         rects = [None] * len(crops)
         x = y = row_h = width = 0
         for i in sorted(range(len(crops)), key=lambda i: -crops[i].shape[0]):  # shelves, tallest first
             h, w = crops[i].shape[:2]
-            if x + w > WRAP:
+            if x + w > wrap:
                 x, y, row_h = 0, y + row_h, 0
             rects[i] = [int(x), int(y), int(w), int(h)]
             x += w
@@ -1156,7 +1632,7 @@ def bake(only=()):
         Image.fromarray(sheet, "RGBA").save(out / f"{sprite}.png", optimize=True)
         entry = {"anchor": anchors[0], "anchors": anchors, "frames": rects, "ms": ms, "hit": round(hit, 3)}
         (out / f"{sprite}.json").write_text(json.dumps({sprite: entry}, indent=1) + "\n")
-        print(f"{sprite}: {len(frames)} frames, hit {hit:.2f}s, {width}x{y + row_h}")
+        print(f"{sprite}: {len(frames)} frames ({fps}fps), hit {hit:.2f}s, {width}x{y + row_h}")
 
 
 def main():

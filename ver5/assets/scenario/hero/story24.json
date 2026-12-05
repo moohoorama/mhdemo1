@@ -531,6 +531,88 @@
    "Text": "며칠 뒤, 양양에서 신야 방비가 우선이니 군량 건은 없던 일로 하라는 회신이 왔다."
   },
   {
+   "ID": "c24-private",
+   "Kind": "scene",
+   "Place": "신야 · 관청"
+  },
+  {
+   "ID": "c24-p01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 채 장군은 이번에 물러났으나 이것으로 끝나지 않습니다. 앞에는 조조, 뒤에서는 양양이 견제하는 지금, 신야에 오래 머물 수는 없습니다. 형주를 얻으셔야 합니다."
+  },
+  {
+   "ID": "c24-p02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "군사, 형님과 싸우는 일은 있을 수 없소. 곤란한 처지에 빠졌던 우리를 받아 주신 분이오."
+  },
+  {
+   "ID": "c24-p-branch",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "flag:flag-mode-virtual"
+     ],
+     "Next": "c24-pv01"
+    }
+   ],
+   "Else": "c24-py01"
+  },
+  {
+   "ID": "c24-py01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "그렇다면 여쭙겠습니다. 만약 형주에서 먼저 주공을 배신한다면, 그때도 그리 말씀하실 수 있겠습니까?"
+  },
+  {
+   "ID": "c24-py02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……먼저 칼을 겨눈다면, 그때는 싸워야지."
+  },
+  {
+   "ID": "c24-py03",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "알겠습니다, 주공. 그 말씀, 기억해 두겠습니다.",
+   "Next": "c24-office2"
+  },
+  {
+   "ID": "c24-pv01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "……알겠습니다. 형주와 싸우지 않고 살 길은 하나뿐입니다."
+  },
+  {
+   "ID": "c24-pv02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "형주목의 기력이 이미 다해 갑니다. 채씨가 판을 뒤집기 전에, 제가 먼저 유기 공자께 사람을 보내 강하로 몸을 피하시게 하겠습니다."
+  },
+  {
+   "ID": "c24-pv03",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "강하의 군사를 공자께서 쥐고 계셔야 형주 안에 우리 편이 남습니다. 그리고 저는 신야에 남아 북쪽 조조의 움직임을 하루도 놓치지 않고 살피겠습니다."
+  },
+  {
+   "ID": "c24-pv04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……고맙소, 군사. 형님 집안에 피를 묻히지 않을 수 있다면, 그리합시다."
+  },
+  {
    "ID": "c24-office2",
    "Kind": "scene",
    "Place": "신야 · 관청"
@@ -788,6 +870,18 @@
    "Speaker": "liubei",
    "Listener": "all",
    "Text": "자, 군사가 차린 상이네. 다들 들게."
+  },
+  {
+   "ID": "c24-h-branch",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "flag:flag-mode-virtual"
+     ],
+     "Next": "c24-done"
+    }
+   ]
   },
   {
    "ID": "c24-h01",

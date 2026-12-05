@@ -223,6 +223,13 @@
    "Place": "신야 · 관청"
   },
   {
+   "ID": "c25-c00",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Listener": "liubei",
+   "Text": "주공, 형주목께서 돌아가시고 양양은 이미 조조에게 항복하기로 했습니다. 이대로 있으면 조조와 양양 사이에 끼어 버틸 수 없습니다."
+  },
+  {
    "ID": "c25-c01",
    "Kind": "say",
    "Speaker": "zhugeliang",
@@ -241,7 +248,7 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "형님의 상중에, 형님의 성을 거짓으로 빼앗을 수는 없소."
+   "Text": "형님의 상중에, 형님의 성을 거짓으로 빼앗자는 말이오……!"
   },
   {
    "ID": "c25-c-path",
@@ -261,14 +268,14 @@
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "융중에서 빠른 길을 고르셨습니다."
+   "Text": "주공, 융중에서 빠른 길을 고르셨고, 형주가 먼저 배신하면 싸우겠다 약속하셨습니다. 채모는 부고조차 끊고 우리를 조조에게 바치려 했습니다."
   },
   {
    "ID": "c25-c05f",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "……그 길이 여기서부터인 줄은 몰랐소. 이번은 아니오.",
+   "Text": "……알겠소. 군사의 말이 맞소.",
    "Next": "c25-c06"
   },
   {
@@ -276,21 +283,21 @@
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "융중에서 힘을 먼저 갖추시라 말씀드렸고, 주공께서도 그러마 하셨습니다."
+   "Text": "주공, 힘을 먼저 갖추시라 말씀드렸고, 형주가 먼저 배신하면 싸우겠다 약속하셨습니다. 채모는 부고조차 끊고 우리를 조조에게 바치려 했습니다."
   },
   {
    "ID": "c25-c05n",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "……그 힘이 여기서부터인 줄은 몰랐소. 이번은 아니오."
+   "Text": "……알겠소. 군사의 말이 맞소."
   },
   {
    "ID": "c25-c06",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "그럼 신야를 버리고 강릉으로 갑니다. 다만 버리는 성을 조인에게 그냥 내줄 까닭은 없습니다."
+   "Text": "다만 조인의 선봉이 코앞입니다. 양양으로 내려갈 시간을 벌려면, 버리는 신야를 조인에게 그냥 내줄 까닭은 없습니다."
   },
   {
    "ID": "c25-c07",
@@ -618,7 +625,7 @@
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "조인은 열흘은 군사를 다시 세우지 못합니다. 그 열흘에 강릉으로 가야 합니다."
+   "Text": "조인은 열흘은 군사를 다시 세우지 못합니다. 그 틈에 곧장 양양으로 내려가 문을 열어야 합니다."
   },
   {
    "ID": "c25-f02",
@@ -695,7 +702,7 @@
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "강릉까지 열흘 길이 이 걸음으로는 한 달이 넘습니다."
+   "Text": "주공, 안 됩니다! 이 수만 백성을 데리고는 양양 기습은커녕 길에서 따라잡혀 너무나 곤란해집니다!"
   },
   {
    "ID": "c25-f13",
@@ -705,25 +712,60 @@
    "Text": "나를 믿고 찾아온 사람들이네. 두고 갈 수는 없네."
   },
   {
+   "ID": "c25-f13b",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
+   "Text": "군사, 신야성을 불태운 것도 우리유! 그 불 때문에 집 잃은 사람들인디, 그 곤란함을 겪어야 하는 것도 우리지 누가 겪어유!"
+  },
+  {
+   "ID": "c25-f13c",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhugeliang",
+   "Text": "익덕의 말이 맞소, 군사. 우리가 저지른 일의 짐을 백성에게만 지우고 도망칠 수는 없소."
+  },
+  {
+   "ID": "c25-f13d",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "zhugeliang",
+   "Text": "공명, 자네의 생각이 무엇인지 안다. 허나 이것이 주군께서 걸어오신 길이다. 나 또한 영천에서 그렇게 구원받았다."
+  },
+  {
+   "ID": "c25-f13e",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "zhugeliang",
+   "Text": "자네가 걱정하는 바를 알지만, 나는 주군과 같은 길을 걸을 것이다."
+  },
+  {
    "ID": "c25-f14",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "all",
-   "Text": "……안 되겠네. 양양으로 가세. 백성만 받아 달라고 하면 받아 주겠지."
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "……어쩔 수 없군요. 허나 번성으로 갈 수는 없습니다. 원래도 작은 성인데 군량도 부족해 백성들과 농성하는 것은 불가능합니다."
+  },
+  {
+   "ID": "c25-f14b",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "차라리 양양으로 가시어 백성만이라도 받아 달라 청하십시오. 어차피 조조에게 항복한 성이니, 그 안의 백성을 조조군이 해치지는 않을 것입니다."
   },
   {
    "ID": "c25-f15",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "이대로는 안 됩니다. 제가 강하로 가서 유기 공자께 배라도 빌려 오겠습니다."
+   "Text": "백성을 맡기시는 대로 곧장 한수로 내려오십시오. 저와 관 장군은 급히 강하의 유기 공자께 가서 배를 빌려 오겠습니다."
   },
   {
    "ID": "c25-f16",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "한진 나루에서 뵙겠습니다."
+   "Text": "그 배를 타고 강하로 후퇴해야 합니다. 한진 나루에서 뵙겠습니다."
   },
   {
    "ID": "c25-leave-guanyu",

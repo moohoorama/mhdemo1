@@ -547,7 +547,7 @@ func statusShares(eff string, caster bool) (out, in float64) {
 		return 1, 0
 	case "root":
 		return .3, 0
-	case "disrupt", "invert":
+	case "invert":
 		return .1, .1
 	}
 	return 0, 0

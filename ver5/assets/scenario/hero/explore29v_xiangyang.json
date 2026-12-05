@@ -43,6 +43,20 @@
      ],
      "To": "tools",
      "Face": "NW"
+    },
+    {
+     "Name": "유비의 저택",
+     "At": [
+      8,
+      10
+     ],
+     "Object": [
+      9,
+      7
+     ],
+     "To": "liu",
+     "Residence": "large",
+     "Face": "NE"
     }
    ],
    "People": {
@@ -88,19 +102,6 @@
       ]
      ]
     },
-    "방통": {
-     "At": [
-      17,
-      17
-     ],
-     "Face": "NE",
-     "Talk": [
-      [
-       "pangtong",
-       "나는 주공과 함께 가맹관으로 올라가겠소. 상용만 빨리 떨어뜨려 주면 그쪽 숨통이 트일 것이오."
-      ]
-     ]
-    },
     "관우": {
      "At": [
       12,
@@ -114,32 +115,6 @@
       ]
      ]
     },
-    "장비": {
-     "At": [
-      15,
-      22
-     ],
-     "Face": "NW",
-     "Talk": [
-      [
-       "zhangfei",
-       "둘째 형, 둘이 먼저 상용 치고 나면 가맹관서 만나유!"
-      ]
-     ]
-    },
-    "황충": {
-     "At": [
-      22,
-      16
-     ],
-     "Face": "NW",
-     "Talk": [
-      [
-       "huangzhong",
-       "노장도 주공을 모시고 익주로 가겠소. 가맹관의 장합이라던가, 그놈도 활맛을 좀 보여 줘야겠구먼."
-      ]
-     ]
-    },
     "맹달": {
      "At": [
       18,
@@ -150,19 +125,6 @@
       [
        "mengda",
        "상용 산길은 험해도 지름길만 알면 의외로 빨리 닿습니다. 자룡 장군, 길 안내는 제게 맡기십시오."
-      ]
-     ]
-    },
-    "법정": {
-     "At": [
-      21,
-      18
-     ],
-     "Face": "NW",
-     "Talk": [
-      [
-       "fazheng",
-       "저는 주공을 모시고 가맹관으로 올라가겠습니다. 상용이 먼저 떨어져야 장합의 발이 묶입니다."
       ]
      ]
     },
@@ -216,6 +178,79 @@
      "Sprite": "blacksmith_noncombat",
      "Faction": "merchant",
      "Shop": "weapons_steel"
+    },
+    "성문 병사#1": {
+     "At": [
+      1,
+      20
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Post": [
+      -1,
+      22
+     ]
+    },
+    "양양 백성": {
+     "At": [
+      20,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "익주에서 사자가 왔다고 성 안이 떠들썩하오. 또 큰 싸움이 나려나 보오."
+      ]
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "상용 쪽 산길로 군량 수레가 줄줄이 나갑디다. 장사꾼들도 덩달아 바빠졌소."
+      ]
+     ]
+    },
+    "우물가 아낙#1": {
+     "At": [
+      15,
+      33
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "황숙께서 익주까지 구하러 가신다지요. 형주는 관 장군께서 지켜 주시니 안심이에요."
+      ]
+     ]
+    },
+    "나루 뱃사공": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "장강 거슬러 가맹관으로 올라갈 배들이 나루에 빽빽하게 섰소."
+      ]
+     ]
     }
    },
    "Zoom": 1.4,
@@ -286,6 +321,39 @@
     }
    },
    "Zoom": 3
+  },
+  "liu": {
+   "Map": "S_ye_hall",
+   "Name": "유비의 저택",
+   "Music": "emerald-peaks",
+   "At": [
+    12,
+    18
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      12,
+      22
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "저택 문지기#1": {
+     "At": [
+      10,
+      14
+     ],
+     "Face": "SW",
+     "Sprite": "guards",
+     "Faction": "shu"
+    }
+   },
+   "Zoom": 3,
+   "PopulationNote": "유비의 저택 실내라 최소한의 호위만 둔다"
   }
  },
  "Whereabouts": {
@@ -338,6 +406,26 @@
    "Where": "elsewhere",
    "Place": "번성 전선",
    "Reason": "관우 곁에서 형주를 지킨다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "양양 나루 (가맹관 출진 준비)",
+   "Reason": "유비 본대와 함께 가맹관으로 올라갈 선단과 군량을 점검 중이다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "양양 나루 (가맹관 선봉 집결)",
+   "Reason": "가맹관 구원군 선봉을 이끌고 나루에서 출진을 대기 중이다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "양양 나루 (궁병대 집결)",
+   "Reason": "가맹관으로 올라갈 궁병과 기병을 챙기고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "양양 나루 (익주 길 안내 준비)",
+   "Reason": "가릉강 수로와 익주 길목 지도를 정리하며 출진을 기다린다"
   }
  }
 }

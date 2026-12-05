@@ -339,7 +339,7 @@
    "Shape": "single",
    "Cost": 10,
    "Hit": 100,
-   "Effect": "disrupt",
+   "Effect": "agility+morale",
    "Min": 1,
    "Max": 1,
    "Duration": 2,

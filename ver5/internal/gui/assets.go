@@ -44,6 +44,9 @@ type Assets struct {
 	Ruyi            *ebiten.Image // grey ruyi pattern for dialogue
 	RuyiMean        float64       // the ruyi pattern's mean grey, 0–1, so a tint can set its mean colour (see ruyiPanel)
 	Shou            *ebiten.Image // grey shou pattern for central windows
+	VictoryRibbon   *ebiten.Image // ink-wash crimson-gold ribbon for the victory banner
+	VictorySeal     *ebiten.Image // hand-carved vermilion "승전" seal for the victory banner
+	VictoryGlow     *ebiten.Image // 32x32 cubic-falloff radial glow particle for additive haze/sparks
 	groundPattern   *ebiten.Image
 	grassTints      map[content.GrassTint]*Assets // the tiles and ground decoration with a map's grass, see grassAssets
 	snowArt         *snowArt                      // the snow pictures of trees and bushes (tools/snow_props.py), nil without the sheet
@@ -455,6 +458,15 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	}
 	if a.UI, err = LoadShots(dir, "ui/ui"); err != nil {
 		return nil, err
+	}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "victory-ribbon.png")); err == nil {
+		a.VictoryRibbon = ebiten.NewImageFromImage(im)
+	}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "victory-seal.png")); err == nil {
+		a.VictorySeal = ebiten.NewImageFromImage(im)
+	}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "victory-glow.png")); err == nil {
+		a.VictoryGlow = ebiten.NewImageFromImage(im)
 	}
 	return a, nil
 }

@@ -245,22 +245,22 @@
   "c26-hill": {
    "Map": "S_changban",
    "Time": "dawn",
-   "Nodes": ["c26-hill", "c26-h01", "c26-h02", "c26-h03", "c26-h04", "c26-h05", "c26-h06", "c26-h07", "c26-h08", "c26-h09"],
-   "Ambient": [{"CamAt": [8, 4]}, {"Effect": "smoke", "At": [5, -6]}, {"Effect": "smoke", "At": [11, -7]}, {"Actor": "유비군#1", "Pose": "exhausted"}, {"Actor": "유비군#2", "Pose": "exhausted"}, {"Actor": "백성#1", "Pose": "exhausted"}, {"Actor": "백성#2", "Pose": "exhausted"}],
+   "Nodes": ["c26-hill", "c26-h01", "c26-h02", "c26-h03", "c26-h04", "c26-h05", "c26-h06", "c26-h07", "c26-h08", "c26-h09", "c26-h10", "c26-h11"],
+   "Ambient": [{"CamAt": [8, 9]}, {"Effect": "smoke", "At": [5, -6]}, {"Effect": "smoke", "At": [11, -7]}, {"Actor": "유비군#1", "Pose": "exhausted"}, {"Actor": "유비군#2", "Pose": "exhausted"}, {"Actor": "백성#1", "Pose": "exhausted"}, {"Actor": "백성#2", "Pose": "exhausted"}],
    "Cast": {
-    "유비": {"At": [8, 6], "Face": "NE"},
-    "장비": {"At": [10, 5], "Face": "NE", "Sprite": "zhangfei_heavy_cavalry"},
-    "간옹": {"At": [6, 6], "Face": "SE"},
-    "손건": {"At": [6, 8], "Face": "NE"},
-    "감 부인": {"At": [4, 8], "Face": "NE"},
+    "유비": {"At": [8, 10], "Face": "NE"},
+    "장비": {"At": [10, 9], "Face": "NE", "Sprite": "zhangfei_heavy_cavalry"},
+    "간옹": {"At": [6, 10], "Face": "SE"},
+    "손건": {"At": [6, 12], "Face": "NE"},
+    "감 부인": {"At": [4, 12], "Face": "NE"},
     "미축": {"At": [8, 0], "Face": "SW"},
     "미방": {"At": [8, -1], "Face": "SW"},
-    "유비군#1": {"At": [4, 6], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#2": {"At": [12, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#1": {"At": [4, 10], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
+    "유비군#2": {"At": [12, 11], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
     "유비군#3": {"At": [8, -2], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "백성#1": {"At": [3, 9], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman"},
-    "백성#2": {"At": [13, 10], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_elder"},
-    "백성#3": {"At": [9, 10], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"},
+    "백성#1": {"At": [3, 13], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "백성#2": {"At": [13, 14], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_elder"},
+    "백성#3": {"At": [9, 14], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"},
     "기병#1": {"At": [12, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
     "기병#2": {"At": [14, 5], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
     "기병#3": {"At": [13, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"}
@@ -268,7 +268,7 @@
    "Beats": {
     "c26-hill": [
      [
-      [{"Actor": "미축", "Move": [7, 4], "Via": [[8, 3]], "Speed": 0.8, "Face": "유비"}, {"Actor": "미방", "Move": [6, 5], "Via": [[8, 3]], "Speed": 0.8, "After": 0.5, "Face": "유비"}, {"Actor": "유비군#3", "Move": [9, 5], "Via": [[8, 3]], "Speed": 0.7, "After": 0.9}],
+      [{"Actor": "미축", "Move": [7, 8], "Via": [[8, 6]], "Speed": 0.8, "Face": "유비"}, {"Actor": "미방", "Move": [6, 9], "Via": [[8, 6]], "Speed": 0.8, "After": 0.5, "Face": "유비"}, {"Actor": "유비군#3", "Move": [9, 9], "Via": [[8, 6]], "Speed": 0.7, "After": 0.9}],
       [{"Actor": "유비군#3", "Pose": "exhausted"}]
      ]
     ],
@@ -279,7 +279,7 @@
     ],
     "c26-h03": [
      [
-      [{"Actor": "간옹", "Move": [7, 6], "Face": "유비"}]
+      [{"Actor": "간옹", "Move": [7, 10], "Face": "유비"}]
      ],
      [
       [{"Actor": "감 부인", "Pose": "exhausted"}, {"Actor": "유비", "After": 0.3, "Look": "감 부인"}]
@@ -287,7 +287,7 @@
     ],
     "c26-h04": [
      [
-      [{"Actor": "손건", "Move": [7, 7], "Face": "유비"}, {"Actor": "백성#3", "Emote": "…"}]
+      [{"Actor": "손건", "Move": [7, 11], "Face": "유비"}, {"Actor": "백성#3", "Emote": "…"}]
      ]
     ],
     "c26-h05": [
@@ -308,9 +308,13 @@
     "c26-h09": [
      [
       [{"Actor": "장비", "Face": "유비"}]
+     ]
+    ],
+    "c26-h11": [
+     [
      ],
      [
-      [{"Actor": "장비", "Play": "attack"}, {"Actor": "장비", "Move": [8, 1], "Via": [[10, 4]], "Speed": 1.3, "After": 0.5, "End": "NE"}, {"After": 0.6, "CamAt": [8, 3]}, {"Actor": "유비", "After": 0.9, "Face": "NE"}, {"Actor": "기병#1", "After": 1.2, "Look": "장비"}, {"Actor": "기병#2", "After": 1.4, "Look": "장비"}]
+      [{"Actor": "장비", "Move": [8, 1], "Via": [[10, 6]], "Speed": 1.4, "End": "NE"}, {"After": 0.6, "CamAt": [8, 4]}, {"Actor": "유비", "After": 0.9, "Face": "NE"}, {"Actor": "기병#1", "After": 1.2, "Look": "장비"}, {"Actor": "기병#2", "After": 1.4, "Look": "장비"}]
      ]
     ]
    }
@@ -321,20 +325,26 @@
    "Music": "suno-story",
    "Nodes": ["c26-village", "c26-b01", "c26-b02", "c26-b03", "c26-b04", "c26-b05", "c26-b06"],
    "CheckIgnore": [{"Who": "미 부인", "Prop": "well", "Reason": "우물에 몸을 던지는 연출로 의도적으로 우물 위치로 이동"}],
-   "Ambient": [{"CamAt": [9, 5]}],
+   "Ambient": [{"CamAt": [1, 7]}, {"Effect": "smoke", "At": [3, 4]}, {"Effect": "smoke", "At": [11, 3]}, {"Prop": ["broken_spear", 2, 6]}, {"Prop": ["broken_spear#2", 6, 7]}, {"Prop": ["broken_spear#3", 10, 8]}],
    "Cast": {
     "조운": {"At": [-5, 7], "Face": "SE", "Sprite": "zhaoyun", "Off": true},
     "미 부인": {"At": [9, 5], "Face": "SE", "Sprite": "lady_mi_noncombat", "Hold": true, "Pose": "lean_baby"},
-    "말#1": {"At": [-5, 6], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry_horse", "Mount": "baima", "Off": true, "Hold": true}
+    "말#1": {"At": [-5, 6], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry_horse", "Mount": "baima", "Off": true, "Hold": true},
+    "유비군#1": {"At": [1, 8], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry", "Hold": true, "Pose": "lie"},
+    "유비군#2": {"At": [7, 8], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry", "Hold": true, "Pose": "lie"},
+    "조조군#1": {"At": [4, 6], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry", "Hold": true, "Pose": "lie"},
+    "백성#1": {"At": [8, 7], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_man", "Hold": true, "Pose": "lie"}
    },
    "Beats": {
     "c26-b01": [
      [
-      [{"Actor": "조운", "Move": [10, 7], "Enter": [-5, 7], "Speed": 1.3, "Ease": "out", "End": "NE"}],
-      [{"Actor": "조운", "Look": "NW"}, {"Actor": "조운", "After": 1, "Look": "SE"}]
-     ],
+      [{"Actor": "조운", "Move": [2, 7], "Enter": [-5, 7], "Speed": 1.3, "Ease": "out", "End": "SE"}],
+      [{"Actor": "조운", "Look": "NE"}, {"Actor": "조운", "After": 0.8, "Look": "SW"}]
+     ]
+    ],
+    "c26-b02": [
      [
-      [{"Wait": 0.6}],
+      [{"CamAt": [9, 5]}, {"Actor": "조운", "Move": [10, 7], "Speed": 1.5, "Ease": "out", "End": "NE"}],
       [{"Actor": "조운", "Face": "미 부인"}, {"Actor": "조운", "After": 0.1, "Emote": "!"}],
       [{"Actor": "말#1", "Face": "NE", "Place": [10, 7]}, {"Actor": "조운", "Sprite": "zhaoyun_noncombat"}, {"Actor": "조운", "Move": [10, 5], "Speed": 1.8, "After": 0.05, "End": "미 부인"}]
      ]
@@ -439,7 +449,7 @@
    "Map": "S_changban",
    "Time": "dusk",
    "Music": "suno-journey",
-   "Nodes": ["c26-camp", "c26-c01", "c26-c02", "c26-c03", "c26-c04", "c26-c07", "c26-c07n"],
+   "Nodes": ["c26-camp", "c26-c01", "c26-c02", "c26-c03", "c26-c04", "c26-c05", "c26-c06", "c26-c06b", "c26-c07", "c26-c07n"],
    "Ambient": [{"CamAt": [7, 4]}],
    "Cast": {
     "유비": {"At": [6, 6], "Face": "SE"},
@@ -469,6 +479,11 @@
       [{"Actor": "유비", "Face": "SE"}]
      ]
     ],
+    "c26-c05": [
+     [
+      [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
     "c26-c07": [
      [
       [{"Actor": "유비", "Emote": "…"}]
@@ -477,6 +492,118 @@
     "c26-c07n": [
      [
       [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ]
+   }
+  },
+  "c26-bridge": {
+   "Map": "S_changban",
+   "Steps": 0.2,
+   "Nodes": ["c26-bridge", "c26-br01", "c26-br02", "c26-br03", "c26-br04", "c26-br05"],
+   "Ambient": [{"CamAt": [8, -1]}],
+   "Cast": {
+    "장비": {"At": [8, 3], "Face": "NE", "Faction": "shu", "Sprite": "zhangfei_heavy_cavalry", "Hold": true},
+    "하후돈": {"At": [8, -6], "Face": "SW", "Faction": "wei", "Sprite": "heavy_cavalry", "Hold": true},
+    "조조병#1": {"At": [8, -4], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조기병#1": {"At": [9, -5], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조병#2": {"At": [7, -5], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#3": {"At": [3, -12], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#4": {"At": [6, -5], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#5": {"At": [8, -5], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#6": {"At": [13, -5], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#7": {"At": [5, -13], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#8": {"At": [5, -6], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#9": {"At": [7, -6], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#10": {"At": [9, -6], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#11": {"At": [9, -13], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#12": {"At": [13, -6], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#13": {"At": [7, -13], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#14": {"At": [4, -7], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#15": {"At": [6, -7], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#16": {"At": [8, -7], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#17": {"At": [11, -13], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#18": {"At": [13, -13], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조병#19": {"At": [14, -7], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "조조중보#1": {"At": [3, -8], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#2": {"At": [5, -8], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#3": {"At": [7, -8], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#4": {"At": [9, -8], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#5": {"At": [11, -8], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#6": {"At": [13, -8], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조기병#2": {"At": [2, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#3": {"At": [4, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#4": {"At": [6, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#5": {"At": [8, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#6": {"At": [10, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#7": {"At": [12, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#8": {"At": [14, -9], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#9": {"At": [3, -10], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#10": {"At": [5, -10], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#11": {"At": [7, -10], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#12": {"At": [9, -10], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#13": {"At": [11, -10], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조기병#14": {"At": [13, -10], "Face": "SW", "Faction": "wei", "Sprite": "light_cavalry"},
+    "조조궁병#1": {"At": [2, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조궁병#2": {"At": [4, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조궁병#3": {"At": [6, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조궁병#4": {"At": [8, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조궁병#5": {"At": [10, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조궁병#6": {"At": [12, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조궁병#7": {"At": [14, -11], "Face": "SW", "Faction": "wei", "Sprite": "archer"},
+    "조조중보#7": {"At": [4, -12], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#8": {"At": [6, -12], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#9": {"At": [8, -12], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#10": {"At": [10, -12], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"},
+    "조조중보#11": {"At": [12, -12], "Face": "SW", "Faction": "wei", "Sprite": "heavy_infantry"}
+   },
+   "Beats": {
+    "c26-br01": [
+     [
+      [{"CamAt": [8, -1]}, {"Actor": "장비", "Play": "attack", "Tempo": 3}, {"Shake": 0.25}]
+     ],
+     [
+      [{"Actor": "조조병#1", "Move": [8, 2], "Speed": 2.2}],
+      [{"Actor": "조조병#1", "Play": "attack", "Tempo": 2}, {"Actor": "장비", "Strike": "조조병#1", "After": 0.1, "Tempo": 3, "Kill": true}],
+      [{"Actor": "조조기병#1", "Move": [8, 1], "Via": [[8, -5]], "Speed": 2.4}, {"Actor": "장비", "Move": [8, 2], "Speed": 1.8, "After": 0.3, "Face": "NE"}],
+      [{"Actor": "조조기병#1", "Play": "attack", "Tempo": 2}, {"Actor": "장비", "Strike": "조조기병#1", "After": 0.1, "Tempo": 3, "Kill": true}],
+      [{"Actor": "조조병#2", "Move": [8, 1], "Via": [[8, -5]], "Speed": 2.2}],
+      [{"Actor": "조조병#2", "Play": "attack", "Tempo": 2}, {"Actor": "장비", "Strike": "조조병#2", "After": 0.1, "Tempo": 3, "Kill": true}],
+      [{"Actor": "조조병#4", "Move": [6, -6], "Back": true, "Speed": 1.6}, {"Actor": "조조병#5", "Move": [9, -5], "Back": true, "Speed": 1.6}, {"Actor": "조조병#4", "Say": "저, 저 괴물은 뭐야…!"}, {"Actor": "조조병#5", "After": 0.35, "Say": "못 뚫겠다!"}]
+     ]
+    ],
+    "c26-br02": [
+     [
+      [{"CamAt": [8, -2]}, {"Actor": "하후돈", "Move": [8, -2], "Speed": 2, "Face": "SW"}]
+     ],
+     [
+      [{"CamAt": [8, 0]}, {"Actor": "하후돈", "Move": [8, 1], "Speed": 2.6, "Face": "SW"}],
+      [{"Actor": "하후돈", "Play": "attack", "Tempo": 2}, {"Actor": "장비", "After": 0.1, "Play": "block", "Tempo": 3}],
+      [{"Actor": "장비", "Strike": "하후돈", "React": "block", "Push": 3, "Crit": true, "Gather": 0.2, "Tempo": 3}]
+     ]
+    ],
+    "c26-br03": [
+     [
+      [{"CamAt": [8, -2]}, {"Actor": "하후돈", "Emote": "!"}, {"Wait": 0.4}]
+     ]
+    ],
+    "c26-br04": [
+     [
+      [{"CamAt": [8, 17]}, {"Effect": "dustcloud", "At": [5, 18]}, {"Effect": "dustcloud", "At": [9, 19]}, {"Effect": "dustcloud", "At": [12, 18]}, {"Effect": "birds", "At": [8, 16]}, {"Wait": 1.5}],
+      [{"CamAt": [8, -4]}, {"Actor": "조조병#4", "Say": "장군! 다리 뒤 숲에서 흙먼지가 치솟습니다! 복병 아닙니까?"}],
+      [{"Wait": 0.5}]
+     ],
+     [
+      [{"Actor": "하후돈", "Move": [8, -17], "Speed": 2.2, "Face": "NE"}, {"Actor": "조조병#3", "Move": [4, -17], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조병#4", "Move": [6, -17], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조병#5", "Move": [10, -17], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조병#6", "Move": [13, -17], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조병#7", "Move": [3, -17], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조병#8", "Move": [5, -17], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조병#9", "Move": [7, -17], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조병#10", "Move": [9, -17], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조병#11", "Move": [11, -17], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조병#12", "Move": [13, -17], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조병#13", "Move": [2, -17], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조병#14", "Move": [4, -17], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조병#15", "Move": [6, -17], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조병#16", "Move": [8, -17], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조병#17", "Move": [10, -17], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조병#18", "Move": [12, -17], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조병#19", "Move": [14, -17], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조중보#1", "Move": [3, -17], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조중보#2", "Move": [5, -17], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조중보#3", "Move": [7, -17], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조중보#4", "Move": [9, -17], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조중보#5", "Move": [11, -17], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조중보#6", "Move": [13, -17], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조기병#2", "Move": [2, -17], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조기병#3", "Move": [4, -17], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조기병#4", "Move": [6, -17], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조기병#5", "Move": [8, -17], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조기병#6", "Move": [10, -17], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조기병#7", "Move": [12, -17], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조기병#8", "Move": [14, -17], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조기병#9", "Move": [3, -18], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조기병#10", "Move": [5, -18], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조기병#11", "Move": [7, -18], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조기병#12", "Move": [9, -18], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조기병#13", "Move": [11, -18], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조기병#14", "Move": [13, -18], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조궁병#1", "Move": [2, -19], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조궁병#2", "Move": [4, -19], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조궁병#3", "Move": [6, -19], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조궁병#4", "Move": [8, -19], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조궁병#5", "Move": [10, -19], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조궁병#6", "Move": [12, -19], "Speed": 2.1, "After": 0.35, "Face": "NE"}, {"Actor": "조조궁병#7", "Move": [14, -19], "Speed": 2.1, "After": 0.05, "Face": "NE"}, {"Actor": "조조중보#7", "Move": [4, -20], "Speed": 2.1, "After": 0.11, "Face": "NE"}, {"Actor": "조조중보#8", "Move": [6, -20], "Speed": 2.1, "After": 0.17, "Face": "NE"}, {"Actor": "조조중보#9", "Move": [8, -20], "Speed": 2.1, "After": 0.23, "Face": "NE"}, {"Actor": "조조중보#10", "Move": [10, -20], "Speed": 2.1, "After": 0.29, "Face": "NE"}, {"Actor": "조조중보#11", "Move": [12, -20], "Speed": 2.1, "After": 0.35, "Face": "NE"}],
+      [{"Actor": "하후돈", "Hide": true}, {"Actor": "조조병#3", "Hide": true}, {"Actor": "조조병#4", "Hide": true}, {"Actor": "조조병#5", "Hide": true}, {"Actor": "조조병#6", "Hide": true}, {"Actor": "조조병#7", "Hide": true}, {"Actor": "조조병#8", "Hide": true}, {"Actor": "조조병#9", "Hide": true}, {"Actor": "조조병#10", "Hide": true}, {"Actor": "조조병#11", "Hide": true}, {"Actor": "조조병#12", "Hide": true}, {"Actor": "조조병#13", "Hide": true}, {"Actor": "조조병#14", "Hide": true}, {"Actor": "조조병#15", "Hide": true}, {"Actor": "조조병#16", "Hide": true}, {"Actor": "조조병#17", "Hide": true}, {"Actor": "조조병#18", "Hide": true}, {"Actor": "조조병#19", "Hide": true}, {"Actor": "조조중보#1", "Hide": true}, {"Actor": "조조중보#2", "Hide": true}, {"Actor": "조조중보#3", "Hide": true}, {"Actor": "조조중보#4", "Hide": true}, {"Actor": "조조중보#5", "Hide": true}, {"Actor": "조조중보#6", "Hide": true}, {"Actor": "조조기병#2", "Hide": true}, {"Actor": "조조기병#3", "Hide": true}, {"Actor": "조조기병#4", "Hide": true}, {"Actor": "조조기병#5", "Hide": true}, {"Actor": "조조기병#6", "Hide": true}, {"Actor": "조조기병#7", "Hide": true}, {"Actor": "조조기병#8", "Hide": true}, {"Actor": "조조기병#9", "Hide": true}, {"Actor": "조조기병#10", "Hide": true}, {"Actor": "조조기병#11", "Hide": true}, {"Actor": "조조기병#12", "Hide": true}, {"Actor": "조조기병#13", "Hide": true}, {"Actor": "조조기병#14", "Hide": true}, {"Actor": "조조궁병#1", "Hide": true}, {"Actor": "조조궁병#2", "Hide": true}, {"Actor": "조조궁병#3", "Hide": true}, {"Actor": "조조궁병#4", "Hide": true}, {"Actor": "조조궁병#5", "Hide": true}, {"Actor": "조조궁병#6", "Hide": true}, {"Actor": "조조궁병#7", "Hide": true}, {"Actor": "조조중보#7", "Hide": true}, {"Actor": "조조중보#8", "Hide": true}, {"Actor": "조조중보#9", "Hide": true}, {"Actor": "조조중보#10", "Hide": true}, {"Actor": "조조중보#11", "Hide": true}]
+     ]
+    ],
+    "c26-br05": [
+     [
+      [{"CamAt": [8, 2]}, {"Wait": 0.4}]
+     ],
+     [
+      [{"Actor": "장비", "Play": "attack", "Tempo": 3}, {"Shake": 0.35}, {"Wait": 0.3}],
+      [{"Actor": "장비", "Move": [8, 6], "Exit": true, "Speed": 1.6, "Face": "SW"}]
      ]
     ]
    }

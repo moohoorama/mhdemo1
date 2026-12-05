@@ -518,7 +518,10 @@ func (g *Game) result(dst *ebiten.Image, o core.Observation) {
 	if g.windows["result:"+o.Result] == nil {
 		g.meritHeard = 0
 		if o.Result == "victory" {
-			g.sfx("victory")
+			if !g.victorySounded {
+				g.sfx("victory")
+			}
+			g.victorySounded = false
 		} else {
 			g.sfx("defeat")
 		}

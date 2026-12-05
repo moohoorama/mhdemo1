@@ -496,6 +496,9 @@ func (g *Game) perform(a *replay.Action) []beat {
 			}
 		case "attack", "skill":
 			target := g.unitAt(c.Target)
+			if target == nil && c.Kind == "skill" && g.S.Data.Skills[c.Skill].TerrainTurns > 0 {
+				target = &unitVis{u: float64(c.X), v: float64(c.Y), lift: g.field.Lift(c.X, c.Y)}
+			}
 			if actor == nil {
 				continue
 			}
@@ -733,7 +736,8 @@ func (g *Game) perform(a *replay.Action) []beat {
 		}
 		for _, e := range events {
 			if e.Kind == "victory" {
-				add(1.2, func() { g.banner, g.bannerT = "승리", 2 })
+				stageID := e.Target
+				add(0, func() { g.showVictory(stageID) })
 			}
 		}
 	}

@@ -5001,7 +5001,8 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "NoPortrait": true
    }
   },
   "wuyi": {

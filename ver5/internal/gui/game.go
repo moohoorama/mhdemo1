@@ -87,10 +87,11 @@ type Game struct {
 	lobs                      []*Lob
 	releases                  map[string]map[string][2]float64 // sprite id -> facing -> where its thrown stone leaves
 	player                    Player
-	banner                    string
 	turnBanner                *turnBanner
+	victoryBanner             *victoryBanner
+	victorySounded            bool
 	openingTurn               bool // the first turn's banner waits for the battle's opening to finish
-	bannerT, clockMS          float64
+	clockMS                   float64
 	shakeT                    float64
 	groundFX                  bool // spell looks lie in the field's ground marks (groundSpells)
 	hitFlashT                 float64
@@ -358,7 +359,7 @@ func (g *Game) send(q session.Request) session.Response {
 		if g.field != nil {
 			g.field.dispose()
 		}
-		g.field, g.scene, g.intro = nil, nil, nil
+		g.field, g.scene, g.intro, g.victoryBanner, g.victorySounded = nil, nil, nil, nil, false
 		g.resetBattleLog()
 		g.resetDeployment()
 	}
@@ -977,6 +978,9 @@ func (g *Game) keys() {
 		}
 	}
 	if pressed(ebiten.KeyEnter) {
+		if g.skipVictory() {
+			return
+		}
 		if dialogue {
 			g.advanceDialogue()
 		}
@@ -994,6 +998,9 @@ func (g *Game) keys() {
 // leftClick presses a button at once; on the battlefield it waits for the release, since
 // holding the button and dragging scrolls the map instead (camera).
 func (g *Game) leftClick() {
+	if g.skipVictory() {
+		return
+	}
 	g.rushSpeech()
 	x, y := cursorPos()
 	for i := len(g.buttons) - 1; i >= 0; i-- {
@@ -1400,13 +1407,6 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 
 func (g *Game) battleHUD(dst *ebiten.Image, o core.Observation) {
 	g.hudRect = image.Rectangle{}
-	if g.bannerT > 0 {
-		w := g.width(g.banner, 30)
-		rect(dst, float32(float64(uiW)/2-w/2-30), 300, float32(w+60), 58, color.NRGBA{R: 40, G: 14, B: 10, A: 200})
-		rect(dst, float32(float64(uiW)/2-w/2-30), 300, float32(w+60), 2, gold)
-		rect(dst, float32(float64(uiW)/2-w/2-30), 356, float32(w+60), 2, gold)
-		g.label(dst, g.banner, float64(uiW/2)-w/2, 308, 30, gold)
-	}
 	g.syncHudFolds(o)
 	if o.Phase == "deployment" {
 		g.drawDeployment(dst, o)
@@ -1421,6 +1421,7 @@ func (g *Game) battleHUD(dst *ebiten.Image, o core.Observation) {
 	g.messages(dst)
 	g.drawBattleSpeech(dst)
 	g.drawTurnBanner(dst)
+	g.drawVictoryBanner(dst)
 }
 
 // mapArt is the map of that id: a scene map from the graphics, or a battle map turned into map art from its

@@ -3,7 +3,7 @@
   "c28v-council": {
    "Map": "S_xuzhou_hall",
    "Music": "mystical-china",
-   "Nodes": ["c28v-council", "c28v-a01", "c28v-a02", "c28v-a03", "c28v-a04", "c28v-a05", "c28v-a06", "c28v-a07", "c28v-a08", "c28v-a09", "c28v-a10", "c28v-a11", "c28v-a12", "c28v-a13", "c28v-a14", "c28v-a15", "c28v-a16", "c28v-a17", "c28v-a18", "c28v-a19", "c28v-a20", "c28v-a21"],
+   "Nodes": ["c28v-council", "c28v-a01", "c28v-a02", "c28v-a03", "c28v-a04", "c28v-a05", "c28v-a06", "c28v-a07", "c28v-a08", "c28v-a09", "c28v-a10", "c28v-a11", "c28v-a12", "c28v-a13", "c28v-a14", "c28v-a14b", "c28v-a15", "c28v-a16", "c28v-a17", "c28v-a18", "c28v-a19", "c28v-a20", "c28v-a21"],
    "Cast": {
     "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
     "관우": {"At": [2, 2], "Face": "SE"},
@@ -93,7 +93,7 @@
   "c28v-liuqi-death": {
    "Map": "S_xuzhou_room",
    "Music": "suno-farewell",
-   "Nodes": ["c28v-liuqi-death", "c28v-d01", "c28v-d02", "c28v-d03", "c28v-d04", "c28v-d05", "c28v-d06", "c28v-d07", "c28v-d08", "c28v-d09", "c28v-d10"],
+   "Nodes": ["c28v-liuqi-death", "c28v-d00", "c28v-d01", "c28v-d02", "c28v-d02b", "c28v-d03", "c28v-d04", "c28v-d05", "c28v-d06", "c28v-d06b", "c28v-d07", "c28v-d08", "c28v-d08b", "c28v-d09", "c28v-d10"],
    "Ambient": [{"CamAt": [3, 2]}],
    "Cast": {
     "유기": {"At": [2, 1], "Face": "SE", "Hold": true, "Pose": "bed"},

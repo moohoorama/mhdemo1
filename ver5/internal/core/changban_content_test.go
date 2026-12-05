@@ -51,15 +51,7 @@ func TestStageChangbanRetreat(t *testing.T) {
 			zhaoyun.X, zhaoyun.Y = 17, 31
 			e.settle()
 			assert.Equal(t, "victory", e.state.Result)
-			assert.True(t, e.inArea(zhangfei, 70))
-			assert.False(t, zhangfei.MoveLocked)
-			assert.True(t, e.state.Executed["battle-B26-bridge-roar"])
-			assert.NotNil(t, e.unit("xiahoudun"))
-			assert.True(t, slices.ContainsFunc(e.events, func(ev Event) bool {
-				return slices.ContainsFunc(ev.Cutscene, func(steps []CutStep) bool {
-					return slices.ContainsFunc(steps, func(st CutStep) bool { return st.Kind == "dust" })
-				})
-			}))
+			assert.Equal(t, content.Point{X: 17, Y: 27}, content.Point{X: zhangfei.X, Y: zhangfei.Y}, "Zhang Fei holds the bridge until the battle ends")
 		})
 	}
 }

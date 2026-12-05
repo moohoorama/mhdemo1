@@ -1,0 +1,396 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   19,
+   12
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "성도성",
+   "Music": "golden-bamboo",
+   "At": [
+    19,
+    12
+   ],
+   "Exits": [
+    {
+     "Name": "가맹관으로",
+     "At": [
+      -1,
+      22
+     ],
+     "Node": "c31v-chengdu-leave"
+    },
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
+     ],
+     "Object": [
+      10,
+      17
+     ],
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    },
+    {
+     "Name": "유비의 저택",
+     "At": [
+      8,
+      10
+     ],
+     "Object": [
+      9,
+      7
+     ],
+     "To": "liu",
+     "Residence": "large",
+     "Face": "NE"
+    }
+   ],
+   "People": {
+    "성문 병사#1": {
+     "At": [
+      1,
+      20
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Post": [
+      -1,
+      22
+     ],
+     "Talk": [
+      [
+       "",
+       "서쪽 성문으로 나가시면 가맹관 진영으로 향하는 길입니다."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      14,
+      15
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "pangtong",
+       "성도 곳간이 생각보다 넉넉하오. 가맹관으로 올라가 한중을 칠 채비를 합시다."
+      ]
+     ]
+    },
+    "법정": {
+     "At": [
+      17,
+      14
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "fazheng",
+       "상용의 공명 선생에게 전령을 보냈습니다. 서쪽 성문으로 나서면 가맹관 막사로 이어집니다."
+      ]
+     ]
+    },
+    "이엄": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "liyan",
+       "익주 병사들도 황숙을 따르며 사기가 높습니다. 가맹관에서 합류하겠습니다."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      15,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangfei",
+       "성도가 양양 못지않게 크구먼유! 근디 술 마실 틈도 없이 또 한중으로 가야 허네."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      10,
+      22
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "huangzhong",
+       "노장의 활이 한중 산바람을 기다리고 있소."
+      ]
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "전쟁 없이 성 주인이 바뀌니 장터도 멀쩡하구먼. 황숙께 고마울 따름이오."
+      ]
+     ]
+    },
+    "성도 백성": {
+     "At": [
+      20,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "가맹관 백성들을 끝까지 지켜 주셨다는 얘기가 성도에도 다 퍼졌소."
+      ]
+     ]
+    },
+    "우물가 아낙#1": {
+     "At": [
+      15,
+      33
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "성 문이 열릴 때 피 한 방울 안 흘렸다니 천만다행이에요."
+      ]
+     ]
+    },
+    "짐꾼": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "가맹관으로 올라갈 군량 수레가 벌써 줄을 섰소."
+      ]
+     ]
+    },
+    "소금 장수": {
+     "At": [
+      21,
+      15
+     ],
+     "Face": "NW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "촉 소금은 값이 넉넉하니 군사들 먹일 걱정은 없겠소."
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "한중 싸움에 쓸 화살촉을 밤새 두드리고 있소."
+      ]
+     ]
+    },
+    "젊은 선비": {
+     "At": [
+      20,
+      27
+     ],
+     "Face": "NW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "유장 공께서도 백성을 위해 물러나셨고, 황숙께서도 예를 갖추셨으니 뒷말이 없을 것입니다."
+      ]
+     ]
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "liubei"
+  },
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
+   "Music": "quiet-water",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      11,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tavern"
+    }
+   },
+   "Zoom": 3
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "Music": "suno-story",
+   "At": [
+    6,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      11,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      9,
+      3
+     ],
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   },
+   "Zoom": 3
+  },
+  "liu": {
+   "Map": "S_ye_hall",
+   "Name": "유비의 저택",
+   "Music": "emerald-peaks",
+   "At": [
+    12,
+    18
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      12,
+      22
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "저택 문지기#1": {
+     "At": [
+      10,
+      14
+     ],
+     "Face": "SW",
+     "Sprite": "guards",
+     "Faction": "shu"
+    }
+   },
+   "Zoom": 3,
+   "PopulationNote": "유비의 저택 실내라 최소한의 호위만 둔다"
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 수비)",
+   "Reason": "형주 본진을 지키며 조조군 동향을 살피고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 (형주 군량 관리)",
+   "Reason": "형주 후방 보급을 맡고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선)",
+   "Reason": "제갈량·위연과 함께 상용에서 하후연을 견제 중이다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선 지휘)",
+   "Reason": "상용에서 한수 길로 하후연의 주력을 끌어내고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정 인수)",
+   "Reason": "성도 관청 문서와 익주 호구 인수를 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (유장 예우)",
+   "Reason": "물러난 유장 일가의 예우와 성 안 정리를 돕고 있다"
+  }
+ }
+}

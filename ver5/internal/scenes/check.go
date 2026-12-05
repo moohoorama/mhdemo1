@@ -24,7 +24,7 @@ type Env struct {
 var (
 	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
 	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
-	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true,
+	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true, "dustcloud": true,
 		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true,
 		"sunrays": true, "bambooleaves": true}
 	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true, "fade": true,

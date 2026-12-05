@@ -294,6 +294,33 @@
     ]
    }
   },
+  "c24-private": {
+   "Map": "S_xiaopei_office",
+   "Time": "dusk",
+   "Music": "empty-mountain",
+   "Nodes": ["c24-private", "c24-p01", "c24-p02", "c24-py01", "c24-py02", "c24-py03", "c24-pv01", "c24-pv02", "c24-pv03", "c24-pv04"],
+   "Cast": {
+    "유비": {"At": [2, 1], "Face": "SW"},
+    "제갈량": {"At": [2, 3], "Face": "NE"}
+   },
+   "Beats": {
+    "c24-p01": [
+     [
+      [{"Actor": "제갈량", "Move": [2, 2], "Face": "NE"}]
+     ]
+    ],
+    "c24-py02": [
+     [
+      [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
+    "c24-pv01": [
+     [
+      [{"Actor": "제갈량", "Play": "action"}]
+     ]
+    ]
+   }
+  },
   "c24-office2": {
    "Map": "S_xiaopei_office",
    "Music": "empty-mountain",

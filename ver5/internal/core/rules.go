@@ -112,8 +112,6 @@ func (e *Engine) stats(u *Unit) Stats {
 	v[2] = max(1, percent(v[2], u.Status["mind"].Value))
 	v[3] = max(1, percent(v[3], u.Status["agility"].Value))
 	v[4] = max(1, percent(v[4], u.Status["morale"].Value))
-	v[3] = max(1, percent(v[3], u.Status["disrupt"].Value))
-	v[4] = max(1, percent(v[4], u.Status["disrupt"].Value))
 	maxMP := int(float64(c.MPBase)+R.ManaMaxFactor*R.StatNumerator/(R.StatDenominator-a[0])) + int(e.fx(u, content.FxManaMax))
 	maxMP = int(float64(maxMP) * (1 + e.fx(u, content.FxMPScale)))
 	return Stats{v[0], v[1], v[2], v[3], v[4], v[5], maxMP,

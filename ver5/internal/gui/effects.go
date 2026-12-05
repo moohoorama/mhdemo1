@@ -62,7 +62,7 @@ var (
 	spellShake = map[string]float64{
 		"spell_tsunami": .3, "spell_blaze": .22, "spell_inferno": .3, "spell_fire_dragon": .3,
 		"spell_water_dragon": .3, "spell_rockfall": .22, "spell_landslide": .35, "spell_earthquake": .6,
-		"spell_boulder": .5, "spell_earth_dragon": .35,
+		"spell_boulder": .5, "spell_earth_dragon": .35, "spell_terrain_earth": .15,
 	}
 	// spellFromSide are drawn coming in from up-left; mirrored when the caster stands to the right.
 	spellFromSide = map[string]bool{"spell_tsunami": true, "spell_landslide": true}

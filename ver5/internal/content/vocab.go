@@ -261,19 +261,29 @@ var SkillEffects = map[string]bool{
 	"heal": true, "cure": true, "dispel": true, "counter": true,
 	"mind": true, "attack": true, "defense": true, "morale": true, "agility": true, "speed": true, "range": true,
 	"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "refill": true,
-	"guard": true, "disrupt": true, "invert": true, "sure_crit": true, "meditate": true,
+	"guard": true, "invert": true, "sure_crit": true, "meditate": true,
 	"stance_pierce": true, "stance_cross": true, "stance_square": true, "clear_marks": true, "physical_guard": true, "magic_guard": true,
 }
 
 // StatStatuses are the statuses that raise or lower a battle stat by a percentage.
 var StatStatuses = map[string]bool{"attack": true, "defense": true, "mind": true, "morale": true, "agility": true}
 
-// Harmful statuses, ended by status immunity and cleansing.
-var Harmful = map[string]bool{"disrupt": true, "poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "weak": true}
+// Harmful statuses (ailments: action restrictions and damage over time).
+var Harmful = map[string]bool{"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "weak": true}
 
-// IsHarmful reports whether status id with value is an ailment or a stat/speed/range debuff.
+// IsAilment reports whether status id is a harmful ailment (action restriction or damage over time).
+func IsAilment(id string) bool {
+	return Harmful[id]
+}
+
+// IsDebuff reports whether status id with value is a stat, movement or range debuff.
+func IsDebuff(id string, value int) bool {
+	return (StatStatuses[id] || id == "speed" || id == "range") && value < 0
+}
+
+// IsHarmful reports whether status id with value is an ailment or a debuff.
 func IsHarmful(id string, value int) bool {
-	return Harmful[id] || (StatStatuses[id] || id == "speed" || id == "range") && value < 0
+	return IsAilment(id) || IsDebuff(id, value)
 }
 
 // Statuses lists every status id a unit can carry.
@@ -282,7 +292,7 @@ var Statuses = map[string]bool{
 	"speed": true, "range": true, "counter": true, "sure_crit": true,
 	"stance_pierce": true, "stance_cross": true, "stance_square": true,
 	"attack": true, "defense": true, "mind": true, "morale": true, "agility": true,
-	"guard": true, "disrupt": true, "hold_ground": true, "physical_guard": true, "magic_guard": true, "reprisal": true,
+	"guard": true, "hold_ground": true, "physical_guard": true, "magic_guard": true, "reprisal": true,
 }
 
 // Class tags the engine reads.

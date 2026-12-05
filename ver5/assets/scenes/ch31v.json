@@ -3,25 +3,89 @@
   "c31v-chengdu": {
    "Map": "S_ye_hall",
    "Music": "mystical-china",
-   "Nodes": ["c31v-chengdu", "c31v-a01", "c31v-a02", "c31v-a03", "c31v-a04", "c31v-a05"],
-   "Ambient": [{"CamAt": [6, 4]}],
+   "Nodes": [
+    "c31v-chengdu",
+    "c31v-a01",
+    "c31v-a02",
+    "c31v-a03",
+    "c31v-a04"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      6,
+      4
+     ]
+    }
+   ],
    "Cast": {
-    "유비": {"At": [6, 1], "Face": "SW", "Pose": "sit"},
-    "법정": {"At": [6, 4], "Face": "NE"},
-    "방통": {"At": [4, 3], "Face": "SE"},
-    "황충": {"At": [8, 3], "Face": "NW"},
-    "장비": {"At": [8, 4], "Face": "NW"},
-    "이엄": {"At": [4, 4], "Face": "SE"}
+    "유비": {
+     "At": [
+      6,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "법정": {
+     "At": [
+      6,
+      4
+     ],
+     "Face": "NE"
+    },
+    "방통": {
+     "At": [
+      4,
+      3
+     ],
+     "Face": "SE"
+    },
+    "황충": {
+     "At": [
+      8,
+      3
+     ],
+     "Face": "NW"
+    },
+    "장비": {
+     "At": [
+      8,
+      4
+     ],
+     "Face": "NW"
+    },
+    "이엄": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "SE"
+    }
    },
    "Beats": {
     "c31v-a02": [
      [
-      [{"Actor": "법정", "Play": "action"}]
+      [
+       {
+        "Actor": "법정",
+        "Play": "action"
+       }
+      ]
      ]
     ],
-    "c31v-a05": [
+    "c31v-a04": [
      [
-      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SW"}]
+      [
+       {
+        "Actor": "유비",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "유비",
+        "Face": "SW"
+       }
+      ]
      ]
     ]
    }
@@ -29,26 +93,89 @@
   "c31v-hanzhong": {
    "Map": "S_tent_mid",
    "Music": "suno-story",
-   "Nodes": ["c31v-hanzhong", "c31v-b01", "c31v-b02", "c31v-b03", "c31v-b04"],
+   "Nodes": [
+    "c31v-hanzhong",
+    "c31v-b01",
+    "c31v-b02",
+    "c31v-b03",
+    "c31v-b04"
+   ],
    "Cast": {
-    "하후연": {"At": [2, 1], "Face": "SE"},
-    "하후상": {"At": [3, 3], "Face": "NW"},
-    "전령": {"At": [3, 4], "Face": "NW", "Off": true, "Faction": "wei", "Sprite": "light_infantry"}
+    "하후연": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SE"
+    },
+    "하후상": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NW"
+    },
+    "전령": {
+     "At": [
+      3,
+      4
+     ],
+     "Face": "NW",
+     "Off": true,
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    }
    },
    "Beats": {
     "c31v-b01": [
      [
-      [{"Actor": "전령", "Move": [2, 3], "Enter": [3, 4], "Face": "NE", "Speed": 1.6}, {"Actor": "하후연", "Face": "SW"}]
+      [
+       {
+        "Actor": "전령",
+        "Move": [
+         2,
+         3
+        ],
+        "Enter": [
+         3,
+         4
+        ],
+        "Face": "NE",
+        "Speed": 1.6
+       },
+       {
+        "Actor": "하후연",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c31v-b03": [
      [
-      [{"Actor": "하후상", "Move": [3, 2], "Face": "NW"}, {"Actor": "하후연", "Face": "SE"}]
+      [
+       {
+        "Actor": "하후상",
+        "Move": [
+         3,
+         2
+        ],
+        "Face": "NW"
+       },
+       {
+        "Actor": "하후연",
+        "Face": "SE"
+       }
+      ]
      ]
     ],
     "c31v-b04": [
      [
-      [{"Actor": "하후연", "Play": "action"}]
+      [
+       {
+        "Actor": "하후연",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }
@@ -56,24 +183,103 @@
   "c31v-after": {
    "Map": "S_xiaopei_office",
    "Music": "suno-story",
-   "Nodes": ["c31v-after", "c31v-c01", "c31v-c02", "c31v-c03", "c31v-c04", "c31v-c05", "c31v-c06"],
+   "Nodes": [
+    "c31v-after",
+    "c31v-c01",
+    "c31v-c02",
+    "c31v-c03",
+    "c31v-c04",
+    "c31v-c05",
+    "c31v-c06"
+   ],
    "Cast": {
-    "유비": {"At": [2, 2], "Face": "SW"},
-    "법정": {"At": [1, 3], "Face": "SE"},
-    "황충": {"At": [3, 3], "Face": "SW"},
-    "왕평": {"At": [2, 4], "Face": "NE"},
-    "번아": {"At": [2, 6], "Face": "NE", "Off": true}
+    "유비": {
+     "At": [
+      2,
+      2
+     ],
+     "Face": "SW"
+    },
+    "법정": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "SE"
+    },
+    "황충": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "SW"
+    },
+    "왕평": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "NE"
+    },
+    "번아": {
+     "At": [
+      2,
+      6
+     ],
+     "Face": "NE",
+     "Off": true
+    }
    },
    "Beats": {
     "c31v-c03": [
      [
-      [{"Actor": "왕평", "Move": [4, 3], "Face": "NW"}],
-      [{"Actor": "번아", "Move": [2, 4], "Enter": [2, 6], "Face": "NE", "Speed": 1.5}, {"Actor": "유비", "Face": "SW"}]
+      [
+       {
+        "Actor": "왕평",
+        "Move": [
+         4,
+         3
+        ],
+        "Face": "NW"
+       }
+      ],
+      [
+       {
+        "Actor": "번아",
+        "Move": [
+         2,
+         4
+        ],
+        "Enter": [
+         2,
+         6
+        ],
+        "Face": "NE",
+        "Speed": 1.5
+       },
+       {
+        "Actor": "유비",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c31v-c05": [
      [
-      [{"Actor": "법정", "Move": [1, 2], "Face": "SE"}, {"Actor": "유비", "Face": "NW"}]
+      [
+       {
+        "Actor": "법정",
+        "Move": [
+         1,
+         2
+        ],
+        "Face": "SE"
+       },
+       {
+        "Actor": "유비",
+        "Face": "NW"
+       }
+      ]
      ]
     ]
    }
@@ -81,16 +287,112 @@
   "c31v-shangyong": {
    "Map": "S_xiaopei_office",
    "Music": "mystical-china",
-   "Nodes": ["c31v-shangyong", "c31v-d01", "c31v-d02"],
+   "Nodes": [
+    "c31v-shangyong",
+    "c31v-d01",
+    "c31v-d02",
+    "c31v-d03"
+   ],
    "Cast": {
-    "제갈량": {"At": [2, 2], "Face": "SW"},
-    "조운": {"At": [1, 4], "Face": "NE"},
-    "위연": {"At": [3, 4], "Face": "NW"}
+    "제갈량": {
+     "At": [
+      2,
+      2
+     ],
+     "Face": "SW"
+    },
+    "조운": {
+     "At": [
+      1,
+      4
+     ],
+     "Face": "NE"
+    },
+    "위연": {
+     "At": [
+      3,
+      4
+     ],
+     "Face": "NW"
+    }
    },
    "Beats": {
     "c31v-d02": [
      [
-      [{"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c31v-camp-council": {
+   "Map": "S_tent_mid",
+   "Music": "suno-story",
+   "Nodes": [
+    "c31v-camp-council",
+    "c31v-a04b",
+    "c31v-a05"
+   ],
+   "Cast": {
+    "유비": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SE"
+    },
+    "방통": {
+     "At": [
+      1,
+      2
+     ],
+     "Face": "SE"
+    },
+    "법정": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "NE"
+    },
+    "황충": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "장비": {
+     "At": [
+      4,
+      3
+     ],
+     "Face": "NW"
+    }
+   },
+   "Beats": {
+    "c31v-a04b": [
+     [
+      [
+       {
+        "Actor": "황충",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c31v-a05": [
+     [
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }

@@ -29,6 +29,23 @@
   {
    "ID": "c31v-a04",
    "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋네. 성도 성 안을 둘러보고, 곧장 가맹관 막사로 올라가 출진 회의를 하세."
+  },
+  {
+   "ID": "c31v-chengdu-walk",
+   "Kind": "explore",
+   "Explore": "explore31v_chengdu"
+  },
+  {
+   "ID": "c31v-camp-council",
+   "Kind": "scene",
+   "Place": "가맹관 · 막사"
+  },
+  {
+   "ID": "c31v-a04b",
+   "Kind": "say",
    "Speaker": "huangzhong",
    "Listener": "liubei",
    "Text": "주공, 선봉은 이 노장에게 맡겨 주십시오. 산마루 관문이라 한들 활과 말로 밀고 올라가겠습니다."
@@ -38,7 +55,7 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "all",
-   "Text": "좋네. 상용의 군사에게 날짜를 맞추라 전령을 띄우고, 우리는 곧장 양평관으로 올라가세."
+   "Text": "상용의 군사에게 날짜를 맞추라 전령을 띄웠네. 이제 곧장 양평관으로 올라가세."
   },
   {
    "ID": "c31v-hanzhong",
@@ -64,14 +81,14 @@
    "Kind": "say",
    "Speaker": "xiahoushang",
    "Listener": "xiahouyuan",
-   "Text": "숙부님, 주력이 동쪽으로 빠지면 서쪽 양평관이 비게 됩니다. 유비가 익주에서 올라오면 어찌하시렵니까."
+   "Text": "숙부님, 주력이 동쪽으로 빠지면 서쪽 양평관이 얇아집니다. 유비가 익주에서 올라오면 어찌하시렵니까."
   },
   {
    "ID": "c31v-b04",
    "Kind": "say",
    "Speaker": "xiahouyuan",
    "Listener": "xiahoushang",
-   "Text": "허허, 유비는 성도에서 곡식이나 세며 새 땅 추스르기에 바쁘다. 백인, 네가 왕평과 함께 양평관만 지키고 있거라. 나는 동쪽부터 정리하고 돌아오마!"
+   "Text": "유비는 성도를 받은 지 얼마 되지 않아 병력과 군량을 추스르려면 아직 멀었다. 그 틈에 제갈량부터 꺾어 놓아야 한중이 편해진다. 백인, 네가 왕평과 함께 양평관을 굳게 지키고 있거라."
   },
   {
    "ID": "c31v-walk",
@@ -94,7 +111,7 @@
    "Kind": "say",
    "Speaker": "wangping",
    "Listener": "liubei",
-   "Text": "파서 사람 왕평 자균이라 합니다. 하후상 장군은 남정 쪽으로 물러났고, 관에 남은 군사들은 더 싸울 뜻이 없습니다. 황숙께 항복하겠습니다."
+   "Text": "파서 사람 왕평이라 합니다. 하후상 장군은 남정 쪽으로 물러났고, 관에 남은 군사들은 더 싸울 뜻이 없습니다. 황숙께 항복하겠습니다."
   },
   {
    "ID": "c31v-c02",
@@ -157,8 +174,18 @@
    "Text": "다만 조조가 가만히 앉아 당할 인물은 아닙니다. 촉에 병력이 쏠린 틈을 노려 형주를 떠볼지도 모릅니다. 형주는 운장께 맡기고, 우리는 여기서 끝까지 눈을 끌어 두지요."
   },
   {
-   "ID": "c31v-end",
-   "Kind": "end"
+   "ID": "c31v-d03",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
+   "Text": "걱정 마십시오, 군사. 남정의 하후연이 서쪽으로 발을 돌리지 못하게 저희가 끝까지 묶어 두겠습니다."
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c31v-chengdu-leave",
+   "Kind": "back",
+   "Leave": true
   }
  ]
 }

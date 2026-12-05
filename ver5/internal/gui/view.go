@@ -14,7 +14,9 @@ import (
 
 // busy is true while something plays that the next command must wait for, the turn
 // banner included: the side to move only starts once its banner is done.
-func (g *Game) busy() bool { return g.player.Busy() || g.sceneBusy() || g.turnBanner != nil }
+func (g *Game) busy() bool {
+	return g.player.Busy() || g.sceneBusy() || g.turnBanner != nil || g.victoryBanner != nil
+}
 
 // briefed reports whether the battle's opening replay is waiting for its first briefing to be read:
 // the briefing is shown and answered then, though a replay is pending.
@@ -47,6 +49,7 @@ func (g *Game) advance(dt float64) {
 	g.uiSeconds += dt
 	g.textSeconds += dt * g.speedRate()
 	g.advanceTurnBanner(dt)
+	g.advanceVictoryBanner(dt)
 	if g.zoomTo != g.zoomFrom && g.zoomT < .5 {
 		g.zoomT = math.Min(.5, g.zoomT+dt)
 		t := 1 - math.Pow(2, -g.zoomT*10)
@@ -101,7 +104,6 @@ func (g *Game) advance(dt float64) {
 		}
 	}
 	g.popups = kept
-	g.bannerT = math.Max(0, g.bannerT-dt)
 	g.hitFlashT = math.Max(0, g.hitFlashT-dt)
 	if !g.busy() {
 		o := g.S.View()

@@ -1030,20 +1030,19 @@ func TestDisruptCutsAgilityAndMorale(t *testing.T) {
 	e, _, b := arena(t)
 	R := e.data.Rules
 	before := e.stats(b)
-	b.Status["disrupt"] = Status{Turns: 2, Value: -R.BuffPercent}
-	after := e.stats(b)
-	if after.Agility != percent(before.Agility, -R.BuffPercent) || after.Morale != percent(before.Morale, -R.BuffPercent) || after.Attack != before.Attack {
-		t.Fatalf("disrupt stats %+v -> %+v", before, after)
-	}
-	delete(b.Status, "disrupt")
 	with(e, "hero", "disrupt_t")
 	e.unit("hero").MP = 50
-	for i := 0; i < 30 && e.unit("boss").Status["disrupt"].Turns == 0; i++ {
+	for i := 0; i < 30 && e.unit("boss").Status["agility"].Turns == 0; i++ {
 		resetActions(e.unit("hero"))
 		apply(t, e, Command{Kind: "skill", Actor: "hero", Target: "boss", Skill: "disrupt_s"})
 	}
-	if s := e.unit("boss").Status["disrupt"]; s.Turns != 2 || s.Value != -R.BuffPercent {
-		t.Fatalf("disrupt status %+v", s)
+	b = e.unit("boss")
+	if a, m := b.Status["agility"], b.Status["morale"]; a.Turns != 2 || a.Value != -R.BuffPercent || m.Turns != 2 || m.Value != -R.BuffPercent {
+		t.Fatalf("agility+morale status %+v %+v", a, m)
+	}
+	after := e.stats(b)
+	if after.Agility != percent(before.Agility, -R.BuffPercent) || after.Morale != percent(before.Morale, -R.BuffPercent) || after.Attack != before.Attack {
+		t.Fatalf("agility+morale stats %+v -> %+v", before, after)
 	}
 }
 func TestAccuracyAddsToThePhysicalHitChance(t *testing.T) {
