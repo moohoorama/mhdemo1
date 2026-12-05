@@ -391,7 +391,8 @@
      ],
      "Face": "NW",
      "If": [
-      "flag:c23-visit1"
+      "flag:c23-visit1",
+      "!flag:c23-alarm"
      ],
      "Talk": [
       [
@@ -423,7 +424,8 @@
      ],
      "Face": "NW",
      "If": [
-      "flag:c23-visit1"
+      "flag:c23-visit1",
+      "!flag:c23-alarm"
      ],
      "Talk": [
       [

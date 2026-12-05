@@ -271,6 +271,11 @@ var StatStatuses = map[string]bool{"attack": true, "defense": true, "mind": true
 // Harmful statuses, ended by status immunity and cleansing.
 var Harmful = map[string]bool{"disrupt": true, "poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "weak": true}
 
+// IsHarmful reports whether status id with value is an ailment or a stat/speed/range debuff.
+func IsHarmful(id string, value int) bool {
+	return Harmful[id] || (StatStatuses[id] || id == "speed" || id == "range") && value < 0
+}
+
 // Statuses lists every status id a unit can carry.
 var Statuses = map[string]bool{
 	"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "weak": true,

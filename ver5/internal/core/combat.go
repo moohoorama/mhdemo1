@@ -243,8 +243,13 @@ func (e *Engine) alone(u *Unit) bool { return e.around(u, true) == 0 }
 // around counts the living allies (or foes) of the unit in the eight cells around it.
 func (e *Engine) around(u *Unit, allies bool) int {
 	n := 0
-	for _, p := range ring {
-		if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && (q.Faction == u.Faction) == allies {
+	for _, h := range e.unitIDs {
+		q := e.units.Get(h)
+		if q.HP <= 0 || (q.Faction == u.Faction) != allies {
+			continue
+		}
+		dx, dy := q.X-u.X, q.Y-u.Y
+		if (dx != 0 || dy != 0) && dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1 {
 			n++
 		}
 	}
@@ -839,10 +844,12 @@ func (e *Engine) absorbMana(u, v *Unit) {
 // guardian, reflection, 경계, 역계).
 func confused(u *Unit) bool { return u.Status["confusion"].Turns > 0 }
 
-// cure lifts every harmful status off the unit.
+// cure lifts every harmful status and stat/speed/range debuff off the unit.
 func cure(v *Unit) {
-	for k := range content.Harmful {
-		delete(v.Status, k)
+	for k, st := range v.Status {
+		if content.IsHarmful(k, st.Value) {
+			delete(v.Status, k)
+		}
 	}
 }
 
@@ -857,7 +864,7 @@ func statWeakened(v *Unit) bool {
 
 func ailing(v *Unit) bool {
 	for k, st := range v.Status {
-		if content.Harmful[k] && st.Turns > 0 {
+		if content.IsHarmful(k, st.Value) && (st.Turns > 0 || st.Value < 0) {
 			return true
 		}
 	}

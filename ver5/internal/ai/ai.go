@@ -319,7 +319,7 @@ func relieve(e *core.Engine, o core.Observation, me *core.UnitView, p core.Previ
 			continue
 		}
 		for k, st := range v.Status {
-			if content.Harmful[k] && st.Turns > 0 {
+			if content.IsHarmful(k, st.Value) && (st.Turns > 0 || st.Value < 0) {
 				sum += burden(e, o, v, k, st.Turns)
 			}
 		}

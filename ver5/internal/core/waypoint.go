@@ -11,8 +11,10 @@ const waypointStock = 9
 
 // Start is what a game started at a waypoint is told about the story before it.
 type Start struct {
-	Flags []string // the battle flags (content.StoryFlags) the battles before the waypoint left
-	Level int      // the level every officer is raised to; none is the level of the next battle
+	Flags      []string // the battle flags (content.StoryFlags) the battles before the waypoint left
+	Level      int      // the level every officer is raised to; none is the level of the next battle
+	ExactLevel bool     // set every playable officer to exact Level (even below their join level), resetting points, traits and class
+	StoryGear  bool     // keep only story-granted gear and chapter-tier plain gear instead of filling the warehouse with all gear
 }
 
 // NewAt starts a game at a waypoint as NewAtWith does with nothing told: no battle left a flag.
@@ -50,7 +52,7 @@ func NewAtWith(d *content.Data, seed uint64, node, difficulty string, start Star
 		at := slices.Index(c.Nodes, node)
 		for j := 0; j < len(c.Nodes); {
 			if j == at {
-				e.arrive(node, start.Level)
+				e.arrive(node, start)
 				return e, nil
 			}
 			n := d.Node(c.Nodes[j])
@@ -157,13 +159,27 @@ func (e *Engine) pass(n content.Node, c content.Chapter) {
 }
 
 // arrive equips the party for the waypoint node and enters it, at the level given or else the next battle's.
-func (e *Engine) arrive(node string, level int) {
+func (e *Engine) arrive(node string, start Start) {
+	level := start.Level
 	if level == 0 {
 		level = e.data.Rules.StageLevel(e.data.NextBattleOrder(node))
 	}
+	tier := e.data.Rules.GearTierOf(e.data.ChapterNumber(node))
 	for _, id := range keys(e.charIDs) {
 		o := e.char(id)
-		e.joinAt(o, level)
+		if start.ExactLevel && !o.Temp && !o.Dead && e.def(o).Playable {
+			o.Level = level
+			o.XP = 0
+			o.Points = e.data.Rules.PointsPerLevel * (level - 1)
+			o.Learned = []string{}
+			o.Class = e.promotedAt(o.Def, e.def(o).Class, level)
+			e.refitGear(o)
+			if start.StoryGear && tier > 0 {
+				e.tierGear(o, tier)
+			}
+		} else {
+			e.joinAt(o, level)
+		}
 		if e.def(o).Playable && e.canLearn(o) {
 			e.state.Learning = append(e.state.Learning, id)
 		}
@@ -171,23 +187,78 @@ func (e *Engine) arrive(node string, level int) {
 	for c, ok := e.OwnerPiece(); ok; c, ok = e.OwnerPiece() { // only what the story has handed over so far
 		e.wear(e.char(c.Actor), c.Item)
 	}
-	for id := range e.data.Items {
-		e.state.Inventory[id] = max(e.state.Inventory[id], waypointStock)
-	}
-	worn := map[string]bool{}
-	for _, id := range keys(e.charIDs) {
-		for _, eq := range e.char(id).Equipment {
-			worn[eq] = true
+	if !start.StoryGear {
+		for id := range e.data.Items {
+			e.state.Inventory[id] = max(e.state.Inventory[id], waypointStock)
 		}
-	}
-	for id := range e.data.Equipment {
-		if !worn[id] {
-			e.state.Warehouse[id] = max(e.state.Warehouse[id], 1)
+		worn := map[string]bool{}
+		for _, id := range keys(e.charIDs) {
+			for _, eq := range e.char(id).Equipment {
+				worn[eq] = true
+			}
 		}
+		for id := range e.data.Equipment {
+			if !worn[id] {
+				e.state.Warehouse[id] = max(e.state.Warehouse[id], 1)
+			}
+		}
+	} else {
+		e.storySupplies(e.data.ChapterNumber(node), tier)
 	}
 	e.state.Node = node
 	e.events = nil
 	e.enter()
+}
+
+// storySupplies stocks a modest, chapter-appropriate pouch of ordinary shop recovery items
+// (no free luxury MP liquor or promotion seals beyond what the story itself granted).
+func (e *Engine) storySupplies(chapter, tier int) {
+	type entry struct {
+		id    string
+		price int
+	}
+	var hpItems, cureItems []entry
+	for id, it := range e.data.Items {
+		if it.Price <= 0 {
+			continue
+		}
+		switch it.Effect {
+		case "hp":
+			hpItems = append(hpItems, entry{id, it.Price})
+		case "cure":
+			cureItems = append(cureItems, entry{id, it.Price})
+		}
+	}
+	slices.SortFunc(hpItems, func(a, b entry) int {
+		if a.price != b.price {
+			return a.price - b.price
+		}
+		if a.id < b.id {
+			return -1
+		}
+		return 1
+	})
+	slices.SortFunc(cureItems, func(a, b entry) int {
+		if a.price != b.price {
+			return a.price - b.price
+		}
+		if a.id < b.id {
+			return -1
+		}
+		return 1
+	})
+	if len(hpItems) > 0 {
+		e.state.Inventory[hpItems[0].id] = max(e.state.Inventory[hpItems[0].id], 3)
+	}
+	if len(hpItems) > 1 && (chapter >= 9 || tier >= 2) {
+		e.state.Inventory[hpItems[1].id] = max(e.state.Inventory[hpItems[1].id], 2)
+	}
+	if len(hpItems) > 2 && tier >= 3 {
+		e.state.Inventory[hpItems[2].id] = max(e.state.Inventory[hpItems[2].id], 1)
+	}
+	if len(cureItems) > 0 {
+		e.state.Inventory[cureItems[0].id] = max(e.state.Inventory[cureItems[0].id], 1)
+	}
 }
 
 // Reached is the last waypoint (content.Waypoints) the story arrived at: a chapter's start (content.ChapterStart) when a

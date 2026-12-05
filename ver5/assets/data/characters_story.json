@@ -46,12 +46,10 @@
    ],
    "Level": 4,
    "Traits": [
-    "tenacity",
-    "spell_lower_mind"
+    "tenacity"
    ],
    "Learn": [
-    "tenacity",
-    "spell_lower_mind"
+    "tenacity"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -1683,7 +1681,6 @@
    ],
    "Level": 9,
    "Traits": [
-    "swim",
     "civil_martial",
     "charge_aim"
    ],
@@ -1691,7 +1688,6 @@
     "drain": 20
    },
    "Learn": [
-    "swim",
     "civil_martial",
     "charge_aim",
     "drain"
@@ -2136,12 +2132,10 @@
    ],
    "Level": 20,
    "Traits": [
-    "mountain_footing",
     "assist",
     "intimidate"
    ],
    "Learn": [
-    "mountain_footing",
     "assist",
     "intimidate"
    ],
@@ -2895,19 +2889,17 @@
    ],
    "Level": 12,
    "Traits": [
-    "water",
-    "flood",
     "half_cost",
-    "cunning"
+    "cunning",
+    "flood"
    ],
    "TraitAt": {
     "erudition": 20
    },
    "Learn": [
-    "water",
-    "flood",
     "half_cost",
     "cunning",
+    "flood",
     "erudition"
    ],
    "Equipment": [
@@ -3259,13 +3251,11 @@
    "Level": 20,
    "Playable": true,
    "Traits": [
-    "mountain_footing",
     "earth",
     "earth_boost"
    ],
    "Learn": [
     "earth_boost",
-    "mountain_footing",
     "earth"
    ],
    "Equipment": [
@@ -5153,17 +5143,15 @@
    "Playable": true,
    "Traits": [
     "crush",
-    "earth",
-    "earthcraft",
     "reprisal",
+    "earthcraft",
     "mountain_footing"
    ],
    "Learn": [
     "crush",
-    "earthcraft",
     "reprisal",
-    "mountain_footing",
-    "earth"
+    "earthcraft",
+    "mountain_footing"
    ],
    "Equipment": [
     "bamboo_fan",

@@ -166,6 +166,9 @@
       23
      ],
      "Face": "NW",
+     "If": [
+      "flag:c01-tavern"
+     ],
      "Sprite": "commoner_woman",
      "Faction": "han",
      "Talk": [
@@ -181,6 +184,9 @@
       11
      ],
      "Face": "SE",
+     "If": [
+      "flag:c01-tavern"
+     ],
      "Sprite": "commoner_elder",
      "Faction": "han",
      "Move": {
@@ -553,6 +559,9 @@
       10
      ],
      "Face": "NE",
+     "If": [
+      "!flag:c01-oath"
+     ],
      "Sprite": "commoner_man",
      "Faction": "han",
      "Talk": [
@@ -684,18 +693,6 @@
       3
      ],
      "To": "zhuo"
-    },
-    {
-     "Name": "삼형제의 막사",
-     "At": [
-      20,
-      26
-     ],
-     "Object": [
-      19,
-      24
-     ],
-     "To": "camp_tent"
     }
    ],
    "People": {
@@ -815,26 +812,6 @@
     }
    },
    "PopulationNote": "줄지어 훈련하는 의병 무리라 말을 걸 사람은 장수와 몇몇뿐이다"
-  },
-  "camp_tent": {
-   "Map": "S_tent",
-   "Name": "삼형제의 막사",
-   "Music": "golden-bamboo",
-   "Zoom": 3,
-   "At": [
-    6,
-    6
-   ],
-   "Exits": [
-    {
-     "Name": "밖으로",
-     "At": [
-      7,
-      7
-     ],
-     "To": "camp"
-    }
-   ]
   }
  }
 }

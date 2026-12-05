@@ -40,7 +40,7 @@
   "c23-gate": {
    "Map": "S_xuzhou_gate",
    "Music": "emerald-peaks",
-   "Nodes": ["c23-gate", "c23-g01", "c23-g02", "c23-g03", "c23-g04", "c23-g05", "c23-g06", "c23-g07", "c23-g08", "c23-g09"],
+   "Nodes": ["c23-gate", "c23-g01", "c23-g02", "c23-g03", "c23-g04", "c23-g05"],
    "Ambient": [{"CamAt": [9, 6]}],
    "Cast": {
     "유비": {"At": [8, 6], "Face": "SE"},
@@ -72,37 +72,56 @@
     ],
     "c23-g05": [
      [
-      [{"Actor": "유비", "Move": [4, 7], "Speed": 0.8}, {"Actor": "적로#1", "Move": [5, 7], "Speed": 0.8, "After": 0.6}, {"Actor": "조운", "Move": [3, 6], "Speed": 0.8, "After": 0.5}, {"Actor": "이적", "Move": [4, 6], "Speed": 0.8, "After": 0.7}],
-      [{"Actor": "유비", "Face": "NW"}, {"Actor": "적로#1", "Face": "NW"}, {"Actor": "유표", "Face": "NW"}]
      ],
      [
-      [{"Actor": "괴월", "Move": [13, 6], "Via": [[12, 6]], "Exit": true}, {"Actor": "유표", "Move": [13, 6], "Exit": true, "After": 0.6}]
+      [{"Actor": "유비", "Move": [4, 7], "Speed": 0.8}, {"Actor": "적로#1", "Move": [5, 7], "Speed": 0.8, "After": 0.4}, {"Actor": "조운", "Move": [3, 6], "Speed": 0.8, "After": 0.3}, {"Actor": "이적", "Move": [4, 6], "Speed": 0.8, "After": 0.5}],
+      [{"Actor": "괴월", "Move": [13, 6], "Via": [[12, 6]], "Exit": true}, {"Actor": "유표", "Move": [13, 6], "Exit": true, "After": 0.5}]
+     ]
+    ]
+   }
+  },
+  "c23-dilu-talk": {
+   "Map": "S_xinye",
+   "Music": "empty-mountain",
+   "Nodes": ["c23-dilu-talk", "c23-dt01", "c23-dt02", "c23-dt03", "c23-dt04", "c23-dt05", "c23-dt06", "c23-dt07", "c23-dt08", "c23-dt09", "c23-dt10", "c23-dt11"],
+   "Ambient": [{"CamAt": [5, 4]}],
+   "Cast": {
+    "유비": {"At": [4, 4], "Face": "SE"},
+    "적로#1": {"At": [3, 5], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry_horse"},
+    "이적": {"At": [8, 4], "Face": "NW", "Off": true}
+   },
+   "Beats": {
+    "c23-dt01": [
+     [
+      [{"Actor": "이적", "Move": [5, 4], "Enter": [8, 4], "Speed": 1.6, "Face": "NW"}],
+      [{"Actor": "유비", "Face": "SE"}]
      ]
     ],
-    "c23-g06": [
-     [
-      [{"Actor": "유비", "Move": [2, 7], "Speed": 0.8}, {"Actor": "적로#1", "Move": [3, 7], "Speed": 0.8, "After": 0.4}, {"Actor": "조운", "Move": [1, 6], "Speed": 0.8, "After": 0.2}, {"Actor": "이적", "Move": [2, 6], "Speed": 0.8, "After": 0.5}],
-      [{"Actor": "이적", "Look": "SE"}, {"Actor": "유비", "Face": "NW"}, {"Actor": "조운", "Face": "NW"}]
-     ]
-    ],
-    "c23-g07": [
-     [
-      [{"Actor": "유비", "Look": "NW"}]
-     ]
-    ],
-    "c23-g08": [
-     [
-      [{"Actor": "이적", "Look": "SE"}]
-     ],
+    "c23-dt04": [
      [
       [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
+    "c23-dt08": [
+     [
+      [{"Actor": "유비", "Emote": "!"}]
+     ]
+    ],
+    "c23-dt10": [
+     [
+      [{"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c23-dt11": [
+     [
+      [{"Actor": "유비", "Face": "SE"}, {"Actor": "유비", "Play": "action"}]
      ]
     ]
    }
   },
   "c23-market": {
    "Map": "S_xiaopei",
-   "Nodes": ["c23-xinye-arrival", "c23-market", "c23-m01", "c23-m02", "c23-m03", "c23-m04", "c23-m05", "c23-m06", "c23-m07", "c23-m08", "c23-m09", "c23-m10", "c23-m11", "c23-m12", "c23-m13", "c23-m14", "c23-m15", "c23-m16"],
+   "Nodes": ["c23-xinye-arrival", "c23-market", "c23-m01", "c23-m02", "c23-m03", "c23-m04", "c23-m05", "c23-m06", "c23-m07", "c23-m08", "c23-m09", "c23-m10", "c23-m11", "c23-m12", "c23-m12b", "c23-m12c", "c23-m12d", "c23-m13", "c23-m14", "c23-m15", "c23-m16"],
    "Ambient": [{"CamAt": [8, 6]}, {"Actor": "백성#1", "Chatter": "노래 한번 구성지네|어디 선비래?"}, {"Actor": "백성#2", "Chatter": "쉿, 들어 봐요|……"}, {"Actor": "백성#3", "Chatter": "허허……"}],
    "Cast": {
     "유비": {"At": [11, 5], "Face": "NW", "Off": true},

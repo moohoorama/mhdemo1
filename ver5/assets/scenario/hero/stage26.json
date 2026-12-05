@@ -48,15 +48,6 @@
     "at:zhaoyun:70"
    ],
    "Text": "조운이 다리를 건넌다"
-  },
-  {
-   "ID": "bridge",
-   "If": [
-    "at:zhaoyun:70",
-    "!since:bridge-left>=0",
-    "!since:bridge-left-alone>=0"
-   ],
-   "Text": "장판교 건너편엔 조운만 간다"
   }
  ],
  "TurnLimit": 20,
@@ -107,13 +98,34 @@
  ],
  "Enemies": [
   {
-   "X": 19,
-   "Y": 12,
+   "X": 20,
+   "Y": 14,
    "Character": "wenpin",
    "Group": "wenpin-force",
    "Policy": "assault",
-   "Facing": "SW",
-   "Rank": "officer"
+   "Facing": "SE",
+   "Rank": "officer",
+   "Shift": -0.15
+  },
+  {
+   "X": 19,
+   "Y": 15,
+   "Character": "troop_footman",
+   "Group": "wenpin-force",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Rank": "rabble",
+   "Shift": -0.07
+  },
+  {
+   "X": 21,
+   "Y": 13,
+   "Character": "troop_cavalry",
+   "Group": "wenpin-force",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Rank": "rabble",
+   "Shift": -0.07
   },
   {
    "X": 18,
@@ -121,214 +133,177 @@
    "Character": "troop_footman",
    "Group": "wenpin-force",
    "Policy": "assault",
-   "Facing": "SW",
-   "Shift": -0.12
+   "Facing": "SE",
+   "Rank": "rabble",
+   "Shift": -0.07
   },
   {
    "X": 20,
-   "Y": 11,
-   "Character": "troop_cavalry",
-   "Group": "wenpin-force",
+   "Y": 17,
+   "Character": "troop_archer",
+   "Group": "archers",
    "Policy": "assault",
-   "Facing": "SW",
-   "Shift": -0.12
+   "Facing": "NE",
+   "Rank": "rabble",
+   "Shift": -0.07
   },
   {
    "X": 17,
-   "Y": 10,
-   "Character": "troop_footman",
-   "Group": "wenpin-force",
+   "Y": 18,
+   "Character": "troop_archer",
+   "Group": "archers",
    "Policy": "assault",
-   "Facing": "SW",
-   "Shift": -0.12
+   "Facing": "SE",
+   "Rank": "rabble",
+   "Shift": -0.07
   },
   {
-   "X": 13,
-   "Y": 17,
+   "X": 15,
+   "Y": 20,
+   "Character": "troop_archer",
+   "Group": "archers",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Rank": "rabble",
+   "Shift": -0.07
+  },
+  {
+   "X": 6,
+   "Y": 6,
    "Character": "zhanghe",
    "Group": "zhanghe-force",
-   "Policy": "march",
-   "Facing": "SE",
-   "Rank": "officer",
-   "GoalArea": 75
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "officer"
+  },
+  {
+   "X": 5,
+   "Y": 7,
+   "Character": "troop_footman",
+   "Group": "zhanghe-force",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "recruit"
+  },
+  {
+   "X": 7,
+   "Y": 7,
+   "Character": "troop_footman",
+   "Group": "zhanghe-force",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "recruit"
+  },
+  {
+   "X": 6,
+   "Y": 5,
+   "Character": "troop_footman",
+   "Group": "zhanghe-force",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "recruit"
   },
   {
    "X": 12,
-   "Y": 18,
-   "Character": "troop_footman",
-   "Group": "zhanghe-force",
-   "Policy": "march",
-   "Facing": "SE",
-   "Shift": -0.12,
-   "GoalArea": 75
-  },
-  {
-   "X": 11,
-   "Y": 15,
-   "Character": "troop_footman",
-   "Group": "zhanghe-force",
-   "Policy": "march",
-   "Facing": "SE",
-   "Shift": -0.12,
-   "GoalArea": 75
-  },
-  {
-   "X": 10,
-   "Y": 13,
-   "Character": "troop_footman",
-   "Group": "zhanghe-force",
-   "Policy": "march",
-   "Facing": "SE",
-   "Shift": -0.12,
-   "GoalArea": 75
-  },
-  {
-   "X": 10,
-   "Y": 19,
+   "Y": 6,
    "Character": "xuchu",
    "Group": "xuchu-force",
-   "Policy": "march",
+   "Policy": "assault",
    "Facing": "SW",
-   "Rank": "officer",
-   "GoalArea": 75
+   "Rank": "officer"
   },
   {
    "X": 11,
-   "Y": 20,
+   "Y": 7,
    "Character": "troop_footman",
    "Group": "xuchu-force",
-   "Policy": "march",
+   "Policy": "assault",
    "Facing": "SW",
-   "Shift": -0.12,
-   "GoalArea": 75
+   "Rank": "recruit"
   },
   {
    "X": 13,
-   "Y": 16,
+   "Y": 7,
    "Character": "troop_footman",
    "Group": "xuchu-force",
-   "Policy": "march",
+   "Policy": "assault",
    "Facing": "SW",
-   "Shift": -0.12,
-   "GoalArea": 75
+   "Rank": "recruit"
   },
   {
-   "X": 16,
-   "Y": 16,
+   "X": 12,
+   "Y": 5,
    "Character": "troop_cavalry",
    "Group": "xuchu-force",
-   "Policy": "march",
+   "Policy": "assault",
    "Facing": "SW",
-   "Shift": -0.12,
-   "GoalArea": 75
+   "Rank": "recruit"
   },
   {
-   "X": 21,
-   "Y": 12,
-   "Character": "troop_archer",
-   "Group": "archers",
-   "Policy": "hold",
+   "X": 4,
+   "Y": 3,
+   "Character": "troop_cavalry",
+   "Group": "rear",
+   "Policy": "assault",
    "Facing": "SW",
-   "Shift": -0.12
+   "Rank": "recruit"
   },
   {
    "X": 14,
-   "Y": 18,
-   "Character": "troop_archer",
-   "Group": "archers",
-   "Policy": "hold",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "X": 5,
-   "Y": 17,
-   "Character": "troop_archer",
-   "Group": "archers",
-   "Policy": "hold",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "X": 5,
-   "Y": 10,
-   "Character": "troop_footman",
+   "Y": 3,
+   "Character": "troop_cavalry",
    "Group": "rear",
-   "Policy": "march",
-   "Facing": "SE",
-   "Shift": -0.12,
-   "GoalArea": 75
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "recruit"
   },
   {
-   "X": 5,
-   "Y": 23,
-   "Character": "troop_footman",
-   "Group": "rear",
-   "Policy": "march",
-   "Facing": "SE",
-   "Shift": -0.12,
-   "GoalArea": 75
-  },
-  {
-   "X": 11,
-   "Y": 17,
+   "X": 9,
+   "Y": 4,
    "Character": "caochun",
    "Group": "tiger",
-   "Policy": "march",
-   "Facing": "SE",
-   "GoalArea": 74,
+   "Policy": "assault",
+   "Facing": "SW",
    "Rank": "commander"
   },
   {
-   "X": 12,
-   "Y": 16,
+   "X": 8,
+   "Y": 4,
    "Character": "troop_cavalry",
    "Group": "tiger",
-   "Policy": "march",
-   "Facing": "SE",
-   "GoalArea": 74,
-   "Shift": -0.19
-  },
-  {
-   "X": 12,
-   "Y": 17,
-   "Character": "troop_cavalry",
-   "Group": "tiger",
-   "Policy": "march",
-   "Facing": "SE",
-   "GoalArea": 74,
-   "Shift": -0.19
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "troop",
+   "Shift": -0.07
   },
   {
    "X": 10,
-   "Y": 17,
+   "Y": 4,
    "Character": "troop_cavalry",
    "Group": "tiger",
-   "Policy": "march",
-   "Facing": "SE",
-   "GoalArea": 74,
-   "Shift": -0.19
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "troop",
+   "Shift": -0.07
+  },
+  {
+   "X": 9,
+   "Y": 3,
+   "Character": "troop_cavalry",
+   "Group": "tiger",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Rank": "troop",
+   "Shift": -0.07
   }
  ],
  "Party": [
   {
-   "X": 16,
-   "Y": 12,
+   "X": 10,
+   "Y": 9,
    "Character": "troop_footman",
    "Group": "remnants",
-   "Policy": "hold",
-   "Facing": "SE",
-   "Rank": "troop",
-   "AI": true,
-   "HPPct": 66,
-   "Faction": "shu"
-  },
-  {
-   "X": 19,
-   "Y": 15,
-   "Character": "troop_footman",
-   "Group": "remnants",
-   "Policy": "hold",
+   "Policy": "assault",
    "Facing": "NE",
    "Rank": "troop",
    "AI": true,
@@ -336,23 +311,35 @@
    "Faction": "shu"
   },
   {
-   "X": 19,
-   "Y": 19,
+   "X": 7,
+   "Y": 11,
    "Character": "troop_footman",
    "Group": "remnants",
-   "Policy": "hold",
-   "Facing": "NW",
+   "Policy": "assault",
+   "Facing": "NE",
    "Rank": "troop",
    "AI": true,
    "HPPct": 66,
    "Faction": "shu"
   },
   {
-   "X": 12,
+   "X": 13,
+   "Y": 11,
+   "Character": "troop_footman",
+   "Group": "remnants",
+   "Policy": "assault",
+   "Facing": "NE",
+   "Rank": "troop",
+   "AI": true,
+   "HPPct": 66,
+   "Faction": "shu"
+  },
+  {
+   "X": 9,
    "Y": 14,
    "Character": "troop_footman",
    "Group": "remnants",
-   "Policy": "hold",
+   "Policy": "assault",
    "Facing": "NE",
    "Rank": "troop",
    "AI": true,
@@ -361,26 +348,98 @@
   },
   {
    "X": 14,
-   "Y": 16,
+   "Y": 15,
    "Character": "troop_footman",
    "Group": "remnants",
-   "Policy": "hold",
-   "Facing": "SW",
+   "Policy": "assault",
+   "Facing": "NE",
    "Rank": "troop",
    "AI": true,
    "HPPct": 66,
    "Faction": "shu"
   },
   {
-   "X": 15,
-   "Y": 22,
+   "X": 12,
+   "Y": 19,
    "Character": "troop_footman",
    "Group": "remnants",
-   "Policy": "hold",
+   "Policy": "assault",
    "Facing": "NE",
    "Rank": "troop",
    "AI": true,
    "HPPct": 66,
+   "Faction": "shu"
+  },
+  {
+   "X": 8,
+   "Y": 10,
+   "Character": "villager",
+   "Group": "refugees",
+   "Policy": "flee",
+   "Facing": "SW",
+   "GoalArea": 70,
+   "Rank": "rabble",
+   "AI": true,
+   "Faction": "shu"
+  },
+  {
+   "X": 11,
+   "Y": 12,
+   "Character": "villager_woman",
+   "Group": "refugees",
+   "Policy": "flee",
+   "Facing": "SW",
+   "GoalArea": 70,
+   "Rank": "rabble",
+   "AI": true,
+   "Faction": "shu"
+  },
+  {
+   "X": 6,
+   "Y": 14,
+   "Character": "villager_elder",
+   "Group": "refugees",
+   "Policy": "flee",
+   "Facing": "SW",
+   "GoalArea": 70,
+   "Rank": "rabble",
+   "AI": true,
+   "Faction": "shu"
+  },
+  {
+   "X": 11,
+   "Y": 16,
+   "Character": "villager",
+   "Group": "refugees",
+   "Policy": "flee",
+   "Facing": "SW",
+   "GoalArea": 70,
+   "Rank": "rabble",
+   "AI": true,
+   "Faction": "shu"
+  },
+  {
+   "X": 15,
+   "Y": 17,
+   "Character": "villager_woman",
+   "Group": "refugees",
+   "Policy": "flee",
+   "Facing": "SW",
+   "GoalArea": 70,
+   "Rank": "rabble",
+   "AI": true,
+   "Faction": "shu"
+  },
+  {
+   "X": 13,
+   "Y": 21,
+   "Character": "villager_elder",
+   "Group": "refugees",
+   "Policy": "flee",
+   "Facing": "SW",
+   "GoalArea": 70,
+   "Rank": "rabble",
+   "AI": true,
    "Faction": "shu"
   }
  ],
@@ -433,28 +492,6 @@
    },
    "Name": "장판교 앞",
    "Description": "추격군이 모이는 곳"
-  },
-  {
-   "ID": 75,
-   "Rect": {
-    "X": 10,
-    "Y": 17,
-    "W": 4,
-    "H": 4
-   },
-   "Name": "들판 서쪽",
-   "Description": "조조군이 흩어진 적을 에워싸는 곳"
-  },
-  {
-   "ID": 76,
-   "Rect": {
-    "X": 0,
-    "Y": 0,
-    "W": 26,
-    "H": 25
-   },
-   "Name": "장판교 북쪽",
-   "Description": "조운 말고는 건너가면 안 되는 다리 건너편"
   }
  ],
  "Events": [
@@ -479,31 +516,23 @@
        {
         "Kind": "say",
         "Unit": "zhaoyun",
-        "Text": "공자를 모셨다. 곧장 다리로 간다!",
-        "Listener": "all"
-       }
-      ],
-      [
-       {
-        "Kind": "say",
-        "Unit": "zhaoyun",
-        "Text": "익덕 장군, 상황이 위급합니다! 저를 맞으러 건너오지 마시고 장판교를 지켜 주십시오!",
-        "Listener": "zhangfei"
+        "Text": "공자는 품에 모셨다. 장판교까지 뚫고 나간다!",
+        "Listener": "self"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "zhangfei",
-        "Text": "걱정 말유! 이 장익덕이 여기 있는 한, 아무도 이 다리를 못 건너유!",
-        "Listener": "zhaoyun"
+        "Text": "이 장익덕이 다리 머리를 막고 있다! 자룡이 건너올 때까지 한 놈도 못 지나가유!",
+        "Listener": "all"
        }
       ],
       [
        {
         "Kind": "say",
         "Unit": "caochun",
-        "Text": "호표기는 다리로! 유비군이 빠져나가기 전에 막아라!",
+        "Text": "유비군이 흩어졌다! 패잔병을 쓸고 장판교를 돌파하라!",
         "Listener": "all"
        }
       ]
@@ -515,45 +544,106 @@
       "zhangfei"
      ],
      "Value": 1
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "attack",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "defense",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "mind",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "agility",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "morale",
+     "Value": 20,
+     "Turns": 2
     }
    ]
   },
   {
-   "ID": "bridge-left",
+   "ID": "zhaoyun-ambition",
+   "Every": 1,
    "If": [
-    "alive:player@area:76>=2",
-    "!since:bridge-left-alone>=0"
+    "turnstart:ally",
+    "alive:zhaoyun"
    ],
    "Do": [
     {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhaoyun",
-       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!",
-       "Listener": "zhangfei"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ID": "bridge-left-alone",
-   "If": [
-    "at:player:76",
-    "!at:zhaoyun:76",
-    "!since:bridge-left>=0"
-   ],
-   "Do": [
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "attack",
+     "Value": 20,
+     "Turns": 2
+    },
     {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhaoyun",
-       "Text": "건너오지 마십시오! 다리를 비우면 주공께서 위태롭습니다!",
-       "Listener": "zhangfei"
-      }
-     ]
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "defense",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "mind",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "agility",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhaoyun"
+     ],
+     "Stat": "morale",
+     "Value": 20,
+     "Turns": 2
     }
    ]
   },
@@ -574,10 +664,10 @@
        "Y": 0,
        "Character": "troop_cavalry",
        "Group": "tiger",
-       "Policy": "march",
+       "Policy": "assault",
        "Facing": "SW",
-       "GoalArea": 74,
-       "Shift": -0.19,
+       "Rank": "troop",
+       "Shift": -0.07,
        "Side": "enemy"
       },
       {
@@ -585,10 +675,10 @@
        "Y": 0,
        "Character": "troop_cavalry",
        "Group": "tiger",
-       "Policy": "march",
+       "Policy": "assault",
        "Facing": "SW",
-       "GoalArea": 74,
-       "Shift": -0.19,
+       "Rank": "troop",
+       "Shift": -0.07,
        "Side": "enemy"
       },
       {
@@ -596,10 +686,10 @@
        "Y": 0,
        "Character": "troop_cavalry",
        "Group": "tiger",
-       "Policy": "march",
+       "Policy": "assault",
        "Facing": "SW",
-       "GoalArea": 74,
-       "Shift": -0.19,
+       "Rank": "troop",
+       "Shift": -0.07,
        "Side": "enemy"
       },
       {
@@ -607,10 +697,10 @@
        "Y": 0,
        "Character": "troop_cavalry",
        "Group": "tiger",
-       "Policy": "march",
+       "Policy": "assault",
        "Facing": "SW",
-       "GoalArea": 74,
-       "Shift": -0.19,
+       "Rank": "troop",
+       "Shift": -0.07,
        "Side": "enemy"
       }
      ]
@@ -621,7 +711,7 @@
    "ID": "tiger-crossing",
    "If": [
     "turnstart:enemy",
-    "round>=5"
+    "round>=4"
    ],
    "Do": [
     {
@@ -631,15 +721,6 @@
      ],
      "Policy": "march",
      "GoalArea": 70
-    },
-    {
-     "Kind": "ai",
-     "Targets": [
-      "zhanghe-force",
-      "xuchu-force",
-      "rear"
-     ],
-     "Policy": "assault"
     }
    ]
   },
@@ -855,6 +936,11 @@
        }
       ],
       [
+       {
+        "Kind": "face",
+        "Unit": "bridge-spotter",
+        "Facing": "NW"
+       },
        {
         "Kind": "say",
         "Unit": "bridge-spotter",

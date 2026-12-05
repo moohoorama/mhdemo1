@@ -420,3 +420,27 @@ func (g *Genome) Act(d *content.Data, e *core.Engine, actor string) core.Command
 	}
 	return core.Command{Kind: "wait", Actor: actor}
 }
+
+// GrowthPlayer is a campaign-oriented variant of RulePlayer that maximizes XP/kills for later stages
+// (XP + BuffXP + FarmKills) and conserves consumable items for genuine emergencies (ConserveItems).
+type GrowthPlayer struct {
+	RulePlayer
+}
+
+// NewGrowthPlayer builds a GrowthPlayer from DefaultGenome with XP and BuffXP enabled.
+func NewGrowthPlayer(d *content.Data) *GrowthPlayer {
+	g := DefaultGenome()
+	g[gXP] = .8
+	g[gBuffXP] = 1
+	return &GrowthPlayer{RulePlayer: RulePlayer{Label: "growth", D: d, G: g}}
+}
+
+func (p *GrowthPlayer) Act(e *core.Engine, actor string) core.Command {
+	ev := p.G.Eval(p.D, e)
+	ev.ConserveItems = true
+	ev.FarmKills = true
+	if r := ai.Rank(e, actor, ev, true); len(r) > 0 {
+		return r[0].Command
+	}
+	return core.Command{Kind: "wait", Actor: actor}
+}

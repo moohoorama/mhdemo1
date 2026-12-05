@@ -1,3 +1,51 @@
+## 2026-12-06 1~10장 시나리오 스크립트 점검 및 일괄 교정
+
+- 사용자: 1~10장 시나리오 스크립트 점검 후 합의된 항목(7장 백마 약속·조조 퇴장 복구, 2장 노식 보병 500 지원, 방향·시간 오기, 8장 변수→동탁 추격전 및 당예개갑 분기, 1~3장 탐험 NPC 조건, 빈 막사 출입 제거, 번궁 하오체 등 말투·무기·지문 오류) 일괄 수정 요청(5장 주막 `Leave: true` 및 장비 개그 톤·간옹 제4의 벽·튜토리얼 NPC는 기존 유지).
+- `assets/scenario/hero/story07.json`, `assets/scenes/ch07.json`: `c07-start` 술자리(`c07-a6`~`c07-a12`)에 공손찬 백마 약속과 조조 막사 밖 퇴장 전환 복구(공손찬 캐스트 및 이동 비트 추가), `c07-e1` 행군 시간 `새벽`→`밤`, 조조 어미(`다행이네`) 교정 및 괄호 지문 5건 제거.
+- `assets/scenario/hero/story01.json`, `story02.json`, `story03.json`, `story04.json`, `story08.json`, `story09.json`, `story10.json`, `assets/scenes/ch10.json`: 2장 장사성 `남·북·동` 및 노식 보병 500 지원 대사 추가, 3장 `영천 동쪽 울타리`·회상 `그날 낮` 수정, 4장 유비 `소인`·도겸 반말·장비 `형님`·괄호 지문 수정, 8장 괄호 지문 제거, 9장 번궁 합쇼체 전환 및 유비 말투 교정, 10장 중복 분기(`c10-01`/`c10-b1`) 정리·조운/유비/공손찬 말투 교정.
+- `assets/scenario/hero/explore01.json`, `explore02.json`, `explore03.json`, `explore05.json`, `explore05_town.json`, `explore06.json`, `explore07.json`, `explore08.json`, `explore09.json`, `explore10.json`: 1~3장 타이밍 불일치 NPC `If` 조건·사실관계 보완, 1장 `camp_tent` 및 5·6·7장 빈 막사 4곳 출입 제거, `explore05_town.json` 간옹 `Whereabouts` 교정, 5·6장 무안국 스프라이트 `pikeman` 교체 및 하후돈 평어·괄호 지문 정리, 8장 `견습공` `동탁 추격전` 반영 및 `flag-bianshui-lubu` 분기 추가, 9·10장 번궁 합쇼체 및 10장 관우 `"창 쓰는 법"`→`"마상 무예"` 수정.
+- `assets/scenario/hero/stage02.json`, `stage05.json`, `stage06.json`, `stage08.json`, `stage09.json`, `stage10.json`: 2장 유비 파재전 하오체·관우/하후돈 말투 교정, 5장 사수관 승리 문구(`화웅 격파`) 및 관우 마무리 대사 보완, 6장 여포/관우 대사 교정, 8장 유비 하게체 교정, 9장 안량 일기토 제목 `칼`→`창` 통일, 10장 원소 어미 통일.
+- 검증: 40개 JSON 파싱 및 `ch07`/`ch10` 씬-노드 참조 통과, `go test ./internal/scenes/... ./internal/session/...` 전원 통과(`content`·`duel`의 1~10장 관련 테스트 전원 통과). 결과물: `result/20261206/ch01-10-script-fixes/summary.md`.
+
+## 2026-12-06 B26 장판파 전투 개편 (보조목표·적 AI·배치·대사·조운 매 턴 패기)
+
+- 사용자: B26 장판파에서 "장판교 건너편엔 조운만 간다" 보조목표 제거, 조운↔장비 원거리 대화 및 소극적/홀드 적 AI 수정, 가까운 조조군 약화 + 멀리서 오는 조조 대군과 흩어진 아군 보병·민중 배치, 조운 매 턴 패기 부여 요청.
+- `assets/scenario/hero/stage26.json`: `bridge` 보조목표·`Area 76`·`bridge-left*` 이벤트 제거, 시작 컷신 대사를 위치에 맞는 독백/외침으로 수정(`bridge-spotter` `NW` 회전 포함, `-listen` 경고 0건), 근접 추격군(`wenpin-force`·`archers`) 전원 `assault` + 약화(`rabble Shift -0.07`, 문빙 `Shift -0.15`), 원거리 조조 대군(`y=3..7`) 1턴부터 `assault` + 흩어진 아군 보병 6기·민중(`refugees`) 6기 배치, 조운 매 아군 턴 패기(`zhaoyun-ambition`, 5능력치 +20) 추가.
+- `internal/core/changban_content_test.go`: 제거된 `TestStageChangbanBridgeObjective`를 `TestStageChangbanAmbitionAndForces`(매 턴 패기, 피난민·패잔병 배치, `hold` 적 없음 검증)로 교체.
+- 검증: 장판파 테스트 4/4 통과, `-listen` 경고 0건, `hard` 기준 Lv39 `10/10` 및 MP4(`B26-changban-lv39.mp4`) 검증 완료. 결과물: `result/20261206/b26-changban-redesign/`.
+
+## 2026-12-05 `calibrate` 고속화, 캠페인 성장·절약형 `growth` AI 추가, 서주·박망파 MP4 제작
+
+- 사용자: `calibrate` 고속화(스냅샷 재사용·조기 중단·코어 풀가동), 기존 `rule`은 유지하면서 경험치·아이템 절약을 노리는 `growth` AI 추가, 서주(B12)·박망파(B24) MP4 녹화 요청.
+- `internal/autoplay/calibrate.go`: `(stage, level)`당 준비 스냅샷 1회 생성 후 시드만 바꿔 재사용(`prepareStageSnapshot`/`playStageFromSnapshot`), 이진 탐색 조기 중단(`earlyStop`), 최대 3개 스테이지 동시 실행으로 코어 유휴 손실 제거.
+- `internal/ai/eval.go`, `tactics.go`, `internal/autoplay/prep.go`, `cmd/_autoplay/main.go`: `Eval.ConserveItems`(긴급 시에만 HP 아이템 사용, MP 아이템 보존)·`Eval.FarmKills`(턴 여유·안전 상태에서 조기 클리어 억제 후 잔여 적 격퇴) 및 `-player growth`(`NewGrowthPlayer`) 추가 — 기존 `rule`/`ai.Player` 동작은 불변.
+- 비교 검증(`hard` 연속 캠페인 시드 1~3): `rule` 0/3 B06 돌파(최고 레벨 점수 10.0, B06 자금 1,400~1,500금) → `growth` **2/3 B06 돌파**(시드 1 B09 거록 도달, 레벨 점수 **16.7**, B06 자금 **2,800~4,400금**).
+- MP4 3편 렌더링·상태 일치 검증 완료: `B12-xuzhou-lv20.mp4`(10R, 13,295f), `B18-xuzhoucheng-lv36.mp4`(14R, 14,865f), `B24-bowang-lv40.mp4`(20R, 23,182f). 결과물: `result/20261205/calibrate-fast-growth-and-videos/`.
+
+## 2026-12-05 전투 엔진 `occupied`·`zoc`·`around` 무할당 순회 및 `swing` 캐시 최적화
+
+- 사용자: `calibrate` 소요 시간 원인 프로파일링 및 단순한 구조의 성능 개선 요청.
+- `internal/core/rules.go`, `combat.go`: 반환값이 정렬 순서에 의존하지 않는 `occupied()`, `zoc()`, `around()`에서 매 호출마다 `keys(e.unitIDs)`로 슬라이스 할당·문자열 정렬하던 부분을 `e.unitIDs` 직접 순회로 변경(`around`는 8칸 × 전체 순회를 1회 순회로 축소).
+- `internal/ai/eval.go`: `swing()`에서 매 칸마다 재계산되던 `e.StrikeAtWorst`를 `x.worsts` 맵에 캐시.
+- `cmd/_autoplay/main.go`: `-cpuprofile`, `-memprofile` 플래그 추가.
+- `internal/core/engine.go`: `fxOf()`가 매 호출마다 `traits()`의 `map[string]bool` 생성과 `keys()` 정렬을 거치던 부분을 스택 버퍼(`[32]string`) 기반 중복 제거로 변경(할당 0).
+- `internal/ai/eval.go`: `rankEval` 시작 시 살아있는 아군/적군 슬라이스(`allyUnits`, `enemyUnits`)를 1회 캐시해 `opponents()`의 반복 슬라이스 할당 제거.
+- 검증(B24 Lv40 20R 1전투): JSONL 트레이스 **100% 비트 일치**, 전투 CPU 시간 **`13.12s → 4.49s`(2.92배 단축)**, 힙 할당 **`8.00GB → 2.47GB`(69% 감소)**.
+
+## 2026-12-05 개량된 전술 AI 거록·계교·소패 MP4 제작 및 연의 27개 전 구간 재측정
+
+- 사용자: 개량된 전술 AI(아이템 제한 + 전술 영향맵)로 거록(B09)·계교(B10)·소패(B15) MP4 제작 및 연의 27개 전 구간 재측정 요청.
+- MP4 3편 렌더링 및 상태 일치 검증 완료: `B09-julu-lv18-v2.mp4`(8R, 7,786f), `B10-jieqiao-lv22-v2.mp4`(6R, 7,961f), `B15-xiaopei-lv26-v2.mp4`(11R, 21,964f).
+- 연의 27개 전 구간 재측정(`hard`, `romance`, `rule`, 아이템 제한 적용, 10회 중 8승): 27개 전부 달성, 평균 오프셋 `+1.63`, 중앙값 `+2.0`, 범위 `-10 ~ +13`. 최난관 구간은 B16 하비(`+13`), B21 여남(`+12`), B18 서주성(`+9`), B19 연주(`+9`). 결과물: `result/20261205/tactical-ai-videos-and-full-calibrate/`.
+
+## 2026-12-05 전투 AI 로직 개선 및 전술 영향맵 도입 (거록·계교 집중 개량)
+
+- 사용자: 아이템 제한 적용과 함께 위협맵·전술맵 도입 및 전투 행동 판단 로직을 거록(B09)·계교(B10) 중심으로 로그 기반 반복 개량 요청.
+- `internal/core/waypoint.go`: `StoryGear` 모드에서 `waypointStock=9` 전체 아이템 지급 대신 시기별 기본 회복약만 소량 지급하는 `storySupplies` 추가(아이템 ID 하드코딩 없이 `Effect`·`Price` 기반).
+- `internal/ai/tactics.go`: 지형 보정맵(`Move.Factor`), 아군 집결맵, 군주 호위/길막맵, 집중 화력 점사맵, 원거리 카이팅, 치유 유도 전술맵(`tacticalMaps`) 신규 추가.
+- `internal/ai/eval.go`: `action`·`stayRisk`의 `risk` 이중 감산 버그 수정, 병법 없는 무장 MP 아이템 금지·가격 반영·AI 동맹 아이템 사용 금지, 사거리 밖 허공 `counter`/버프 금지, 비군주 전위의 2턴 공포 후퇴 제거 및 치명타 안전마진(35%)·반격/막타 위협 제거·`move`/`action`/`wait` 대칭 보정 적용.
+- 측정 결과(`hard`, `rule`, 아이템 제한, 10회 중 8승): B09 거록 `+8(Lv21)` → **`+5(Lv18)`**(-3레벨, 1차 승급 전 8/10), B10 계교 `+8(Lv23)` → **`+7(Lv22)`**(7.2턴), 회귀 검증 B05 사수관 `0(Lv7, 8/10)` 정상화, B15 소패 `+10(Lv32)` → **`+4(Lv26)`**(-6레벨). 결과물: `result/20261205/tactical-ai-improvement/report.md`.
+
 ## 2026-12-05 사수관·거록·계교·소패 autoplay 플레이 트레이스·MP4 제작
 
 - 사용자: 사수관(B05)·거록(B09)·계교(B10)·소패(B15) 4개 스테이지의 `autoplay` 플레이를 MP4로 제작 요청.
@@ -5535,3 +5583,7 @@
 - 2026-12-05: `ver5/tools/mapgen/layouts/hero/map29v.txt`, `ver5/assets/scenario/hero/maps/map29v.json`, `ver5/assets/scenario/hero/{stage29v,story29v,explore29v_xiangyang,chronicle}.json`, `ver5/assets/scenes/ch29v.json`: 29v 상용 전투 전면 개편 — 괴월·신씨 마을·"한중 병력 차출" 모순 제거, 신탐·괴기가 험한 지세와 전방 목책을 믿고 방비하는 상황에서 조운 전방 유인 + 법정·맹달·위연의 촉 산길(서북/한중 방면) 후방 기습으로 적군 혼란 유발, 신탐/괴기 격파 승리로 변경 (`_balance` normal 4/5승·8.4턴·LISTEN 0건, `internal/content`·`internal/scenes` 통과, 1x `battlecanvas` 검증 완료) — 상용 전투의 지리·전략적 개연성 및 양면 기습 재미 강화
 
 - 2026-12-05: `ver5/internal/gui/scenario.go`: `Bare` 서술(`drawBareNarration`)과 막 마감 카드(`drawCard`)도 일반 서술(`drawNarration`)과 동일하게 `!staged || !g.scene.leaving` 조건으로 가드 — 오프닝 수묵 지도 마지막 서술(`c01-pro4`) 페이드아웃 직후 장면 암전(`g.scene.leaving`) 중에 서술이 다시 밝게 찍히며 재페이드아웃되던 버그 수정
+
+- 2026-12-05: `ver5/assets/data/characters_story.json`, `ver5/internal/content/trait_prerequisite_audit_test.go`: 법정(`earth`)·순유(`water`)·여몽(`swim`)·장패(`mountain_footing`)·유벽(`mountain_footing`)의 자기 병종 중복 특성 제거 및 전수 감사 테스트 `TestOfficerTraitsDoNotDuplicateOwnClass` 추가 (`go test ./internal/content/...` 통과) — 장수 고유 특성과 자기 병종 특성 중복 방지
+
+- 2026-12-06: `ver5/internal/content/vocab.go`(`IsHarmful`), `ver5/internal/core/combat.go`(`cure`, `ailing`), `ver5/internal/ai/ai.go`(`relieve`), `ver5/internal/ai/eval.go`(`relief`), `ver5/assets/data/skills.json`(`awaken`, `great_awaken`), `ver5/assets/data/traits.json`(`status_cure`, `acupuncture`), `ver5/internal/core/confusion_test.go`, `ver5/internal/ai/eval_test.go`: 상태이상 해제 병법(각성·대각성) 및 `cure`/`ailing` 공유 경로(침술·만능약)가 `content.Harmful` 외에 능력치 약화(`attack`·`defense`·`mind`·`morale`·`agility` 음수)와 이동력·사거리 약화(`speed`·`range` 음수)도 해제하고 버프는 유지하도록 수정, AI 평가(`relieve`/`relief`)와 설명 문구 일치 및 단위 테스트 추가 — 상태이상 해제 병법이 아군 약화를 해제하지 못하던 문제 수정

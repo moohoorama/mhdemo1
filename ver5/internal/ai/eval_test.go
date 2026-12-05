@@ -122,4 +122,28 @@ func TestPlayerCuresAConfusedAlly(t *testing.T) {
 		require.NoError(t, err)
 		assert.NotEqual(t, "cure", c.Skill)
 	})
+	t.Run("cures stat debuffs on a fighting ally", func(t *testing.T) {
+		snap := e.Snapshot()
+		for i := range snap.Units {
+			if snap.Units[i].ID == "archer1" {
+				snap.Units[i].Status = map[string]core.Status{
+					"attack":  {Turns: 2, Value: -20},
+					"defense": {Turns: 2, Value: -20},
+					"mind":    {Turns: 2, Value: -20},
+				}
+			}
+		}
+		e, err := core.Restore(e.Data(), snap)
+		require.NoError(t, err)
+		c, err := Choose(e, "hero")
+		require.NoError(t, err)
+		if c.Kind == "move" {
+			_, err = e.Apply(c)
+			require.NoError(t, err)
+			c, err = Choose(e, "hero")
+			require.NoError(t, err)
+		}
+		assert.Equal(t, "cure", c.Skill)
+		assert.Equal(t, "archer1", c.Target)
+	})
 }

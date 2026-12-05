@@ -633,14 +633,14 @@
     },
     {
      "Kind": "block",
-     "Title": "안량의 칼을 장비가 막다",
+     "Title": "안량의 창을 장비가 막다",
      "Speech": "무겁구먼! 그래도 이 정도여!",
      "Side": 1,
      "Duration": 1.05
     },
     {
      "Kind": "block",
-     "Title": "안량이 다시 칼을 내리치다",
+     "Title": "안량이 다시 창을 내리치다",
      "Speech": "",
      "Side": 1,
      "Duration": 1.05
@@ -696,7 +696,7 @@
     },
     {
      "Kind": "block",
-     "Title": "안량이 칼을 비껴 베다",
+     "Title": "안량이 창을 비껴 찌르다",
      "Speech": "",
      "Side": 1,
      "Duration": 1.05
@@ -710,7 +710,7 @@
     },
     {
      "Kind": "block",
-     "Title": "안량이 칼을 고쳐 쥐고 내리치다",
+     "Title": "안량이 창을 고쳐 쥐고 내리치다",
      "Speech": "",
      "Side": 1,
      "Duration": 1.05
@@ -766,7 +766,7 @@
     },
     {
      "Kind": "block",
-     "Title": "안량이 거듭 베다",
+     "Title": "안량이 거듭 찌르다",
      "Speech": "",
      "Side": 1,
      "Duration": 1.05

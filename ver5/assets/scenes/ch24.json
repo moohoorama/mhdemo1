@@ -180,43 +180,33 @@
   "c24-longzhong": {
    "Map": "S_house",
    "Music": "emerald-peaks",
-   "Nodes": ["c24-longzhong", "c24-y01", "c24-y02", "c24-y03", "c24-y04", "c24-y05", "c24-y06", "c24-y07", "c24-y08", "c24-y09", "c24-y10", "c24-y11", "c24-y12", "c24-y13", "c24-n01", "c24-n02", "c24-n03", "c24-n04", "c24-n05", "c24-n06", "c24-n07", "c24-n08", "c24-n09", "c24-v01", "c24-v02", "c24-v03", "c24-v04", "c24-v05", "c24-v06", "c24-v07", "c24-path", "c24-fast", "c24-slow"],
+   "Nodes": ["c24-longzhong", "c24-y01", "c24-y02", "c24-y03", "c24-y04", "c24-y05", "c24-y06", "c24-y07", "c24-y08", "c24-y09", "c24-y10", "c24-y11", "c24-y12", "c24-y13", "c24-y14", "c24-y15", "c24-y16", "c24-y17", "c24-y18", "c24-n01", "c24-n02", "c24-n03", "c24-n04", "c24-n05", "c24-n06", "c24-n07", "c24-n08", "c24-v01", "c24-v02", "c24-v03", "c24-v04", "c24-v05", "c24-v06", "c24-v07", "c24-v08", "c24-path", "c24-fast", "c24-slow"],
    "Cast": {
     "유비": {"At": [1, 2], "Face": "SE"},
     "제갈량": {"At": [2, 1], "Face": "NW"}
    },
    "Beats": {
-    "c24-y04": [
+    "c24-y09": [
      [
-      [{"Actor": "제갈량", "Play": "action"}, {"Ink": "longzhong open"}, {"After": 1.2, "Ink": "longzhong marks"}]
+      [{"Actor": "제갈량", "Play": "action"}, {"Ink": "longzhong open"}, {"After": 1.2, "Ink": "longzhong marks"}, {"After": 1.6, "Ink": "longzhong wash cao"}]
      ]
     ],
-    "c24-y05": [
-     [
-      [{"Ink": "longzhong wash cao"}]
-     ]
-    ],
-    "c24-y06": [
+    "c24-y12": [
      [
       [{"Ink": "longzhong wash sun"}]
      ]
     ],
-    "c24-y07": [
+    "c24-y14": [
      [
-      [{"Ink": "longzhong wash jing"}]
+      [{"Ink": "longzhong wash jing"}, {"After": 0.9, "Ink": "longzhong wash yi"}]
      ]
     ],
-    "c24-y08": [
-     [
-      [{"Ink": "longzhong wash yi"}]
-     ]
-    ],
-    "c24-y10": [
+    "c24-y15": [
      [
       [{"Ink": "longzhong stroke wan"}, {"After": 1.4, "Ink": "longzhong stroke qin"}]
      ]
     ],
-    "c24-y11": [
+    "c24-y16": [
      [
       [{"Actor": "유비", "Play": "action"}, {"Ink": "longzhong close"}]
      ]
@@ -226,9 +216,80 @@
       [{"Actor": "유비", "Emote": "…"}]
      ]
     ],
-    "c24-n09": [
+    "c24-n08": [
      [
       [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
+    "c24-v01": [
+     [
+      [{"Actor": "제갈량", "Play": "action"}]
+     ]
+    ],
+    "c24-v02": [
+     [
+      [{"Actor": "유비", "Emote": "?"}]
+     ]
+    ],
+    "c24-v04": [
+     [
+      [{"Actor": "유비", "Emote": "!"}]
+     ]
+    ]
+   }
+  },
+  "c24-caimao": {
+   "Map": "S_xiaopei_office",
+   "Music": "empty-mountain",
+   "Nodes": ["c24-caimao", "c24-cm01", "c24-cm02", "c24-cm03", "c24-cm04", "c24-cm05", "c24-cm06", "c24-cm07", "c24-cm08", "c24-cm09", "c24-cm10", "c24-cm11", "c24-cm12", "c24-cm13", "c24-cm14", "c24-cm15", "c24-cm16", "c24-cm17", "c24-cm18", "c24-cm19", "c24-cm20", "c24-cm-end"],
+   "Cast": {
+    "유비": {"At": [2, 1], "Face": "SW"},
+    "제갈량": {"At": [3, 3], "Face": "NE"},
+    "이적": {"At": [4, 2], "Face": "NW"},
+    "손건": {"At": [3, 4], "Face": "NE"},
+    "미축": {"At": [4, 4], "Face": "NW"},
+    "관우": {"At": [2, 3], "Face": "NE"},
+    "장비": {"At": [1, 3], "Face": "NE"}
+   },
+   "Beats": {
+    "c24-cm02": [
+     [
+      [{"Actor": "장비", "Play": "action"}]
+     ]
+    ],
+    "c24-cm05": [
+     [
+      [{"Actor": "이적", "Look": "SW"}]
+     ]
+    ],
+    "c24-cm09": [
+     [
+      [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
+    "c24-cm10": [
+     [
+      [{"Actor": "제갈량", "Play": "action"}]
+     ]
+    ],
+    "c24-cm13": [
+     [
+      [{"Actor": "장비", "Emote": "!"}]
+     ]
+    ],
+    "c24-cm15": [
+     [
+      [{"Actor": "유비", "Emote": "!"}]
+     ]
+    ],
+    "c24-cm18": [
+     [
+      [{"Actor": "유비", "Play": "action"}]
+     ]
+    ],
+    "c24-cm19": [
+     [
+      [{"Actor": "관우", "Emote": "…"}]
      ]
     ]
    }

@@ -416,19 +416,47 @@ func (e *Engine) fx(u *Unit, key string) float64 {
 	return n
 }
 func (e *Engine) fxOf(c *Character, key string) float64 {
+	var seenBuf [32]string
+	seen := seenBuf[:0]
 	n := 0.0
-	for _, t := range e.traits(c) {
-		n += e.data.Traits[t].Effects[key]
+	add := func(s []string) {
+		for _, id := range s {
+			if slices.Contains(seen, id) {
+				continue
+			}
+			seen = append(seen, id)
+			if v := e.data.Traits[id].Effects[key]; v != 0 {
+				n += v
+			}
+		}
+	}
+	add(innate(c))
+	add(c.Learned)
+	for _, eq := range c.Equipment {
+		add(e.data.Equipment[eq].Traits)
+	}
+	if d := e.char(c.Deputy); d != nil && !d.Dead {
+		add(innate(d))
+		add(d.Learned)
 	}
 	if strings.HasPrefix(key, content.FxStatIncrease) {
 		if d := e.char(c.Deputy); d != nil && !d.Dead {
-			seen := map[string]bool{}
-			for _, t := range append(slices.Clone(innate(d)), d.Learned...) {
-				if !seen[t] && contains(append(slices.Clone(innate(c)), c.Learned...), t) {
-					n += e.data.Traits[t].Effects[key]
-					seen[t] = true
+			var dupBuf [16]string
+			dup := dupBuf[:0]
+			cInnate := innate(c)
+			addDup := func(s []string) {
+				for _, t := range s {
+					if slices.Contains(dup, t) {
+						continue
+					}
+					if slices.Contains(cInnate, t) || slices.Contains(c.Learned, t) {
+						n += e.data.Traits[t].Effects[key]
+						dup = append(dup, t)
+					}
 				}
 			}
+			addDup(innate(d))
+			addDup(d.Learned)
 		}
 	}
 	return n

@@ -364,12 +364,16 @@ func (g *Game) scenario(dst *ebiten.Image, o core.Observation) {
 	}
 	key := lineKey(l.speakers, o.Node, g.lineIndex)
 	if o.Dialogue.Card {
-		g.drawCard(dst, l, key)
-	} else if o.Dialogue.Kind == "narrate" && o.Dialogue.Bare {
-		g.drawBareNarration(dst, l, key)
+		if !staged || !g.scene.leaving {
+			g.drawCard(dst, l, key)
+		}
 	} else if o.Dialogue.Kind == "narrate" {
 		if !staged || !g.scene.leaving { // it already faded out before the scene darkens
-			g.drawNarration(dst, l, key, staged && slices.Contains(g.scene.def.NarrationBelow, o.Node))
+			if o.Dialogue.Bare {
+				g.drawBareNarration(dst, l, key)
+			} else {
+				g.drawNarration(dst, l, key, staged && slices.Contains(g.scene.def.NarrationBelow, o.Node))
+			}
 		}
 	} else {
 		text, done := g.shownText(l)

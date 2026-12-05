@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime/pprof"
 	"strconv"
 	"strings"
 	"sync"
@@ -25,7 +26,7 @@ var (
 	dir         = flag.String("content", "assets/data", "content directory")
 	difficulty  = flag.String("difficulty", "hard", "difficulty id")
 	seedsFlag   = flag.String("seeds", "1", "campaign seeds, comma-separated")
-	playerFlag  = flag.String("player", "rule", "base | rule | evo | search | value | policy | neural")
+	playerFlag  = flag.String("player", "rule", "base | rule | growth | evo | search | value | policy | neural")
 	battleModel = flag.String("battle-model", "assets/autoplay/battle.json", "neural: battle policy and value networks")
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
@@ -49,15 +50,40 @@ var (
 	shopFlag    = flag.Bool("shop", true, "run: visit shops for promotions and supplies")
 	tapes       = flag.String("tapes", "", "run: zip the campaigns' tapes (every command, for replay) go into; default the -out file's name with .tapes.zip, \"-\" for none")
 	strategy    = flag.String("strategy", "", "rule: strategy flags joined by +, as t-debuff+s-civil+d-trait (autoplay.StrategyFlags)")
+	routeFlag   = flag.String("route", "romance", "calibrate: romance | virtual | all")
+	stageFlag   = flag.String("stage", "", "calibrate: optional single stage ID filter")
+	trialsFlag  = flag.Int("trials", 10, "calibrate: seeds per offset")
+	targetFlag  = flag.Int("target", 8, "calibrate: target wins out of -trials")
+	minOffFlag  = flag.Int("min-offset", -10, "calibrate: lowest offset relative to stage reference level")
+	maxOffFlag  = flag.Int("max-offset", 15, "calibrate: highest offset relative to stage reference level")
+	mdOut       = flag.String("md", "", "calibrate: optional path to write Markdown report")
+	levelFlag   = flag.Int("level", 0, "trace: exact party level (0 uses stage reference level)")
+	wantWinFlag = flag.Bool("want-win", false, "trace: try consecutive seeds starting from -seeds until a victory is recorded")
+	cpuProf     = flag.String("cpuprofile", "", "write CPU profile to file")
+	memProf     = flag.String("memprofile", "", "write heap profile to file")
 )
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: _autoplay run|evo|train-value|train-policy|summary|replay [flags]")
+		fmt.Fprintln(os.Stderr, "usage: _autoplay run|evo|train-value|train-policy|summary|replay|calibrate|trace [flags]")
 		os.Exit(2)
 	}
 	cmd := os.Args[1]
 	flag.CommandLine.Parse(os.Args[2:])
+	if *cpuProf != "" {
+		f, err := os.Create(*cpuProf)
+		check(err)
+		check(pprof.StartCPUProfile(f))
+		defer func() { pprof.StopCPUProfile(); f.Close() }()
+	}
+	if *memProf != "" {
+		defer func() {
+			f, err := os.Create(*memProf)
+			check(err)
+			check(pprof.WriteHeapProfile(f))
+			f.Close()
+		}()
+	}
 	if *kFlag < 1 || *rFlag < 1 || *depthFlag < 1 || *par < 1 || *triesFlag < 1 {
 		check(fmt.Errorf("k, r, depth and par must be positive"))
 	}
@@ -90,8 +116,80 @@ func main() {
 		trainPolicy(d)
 	case "replay":
 		replay(d)
+	case "calibrate":
+		calibrate(d)
+	case "trace":
+		traceStageCmd(d)
 	default:
 		check(fmt.Errorf("unknown command %s", cmd))
+	}
+}
+
+func traceStageCmd(d *content.Data) {
+	if *stageFlag == "" || *out == "" {
+		check(fmt.Errorf("trace requires -stage and -out"))
+	}
+	idx := d.StageIndex(*stageFlag)
+	if idx < 0 {
+		check(fmt.Errorf("unknown stage %s", *stageFlag))
+	}
+	lv := *levelFlag
+	if lv <= 0 {
+		lv = d.ForDifficulty(*difficulty).Rules.StageLevel(d.Stages[idx].Order)
+	}
+	startSeed := seeds()[0]
+	maxTries := 1
+	if *wantWinFlag {
+		maxTries = 20
+	}
+	check(os.MkdirAll(filepath.Dir(*out), 0o755))
+	for i := range maxTries {
+		seed := startSeed + uint64(i)
+		var buf bytes.Buffer
+		won, rounds, loss, err := autoplay.TraceStageAtLevel(d, *stageFlag, lv, *difficulty, seed, player(d, *playerFlag), &buf)
+		check(err)
+		if !*wantWinFlag || won {
+			check(os.WriteFile(*out, buf.Bytes(), 0o644))
+			res := "victory"
+			if !won {
+				res = "defeat(" + loss + ")"
+			}
+			fmt.Printf("%s Lv%d seed %d: %s round %d -> %s\n", *stageFlag, lv, seed, res, rounds, *out)
+			return
+		}
+	}
+	check(fmt.Errorf("%s Lv%d did not win in %d seeds from %d", *stageFlag, lv, maxTries, startSeed))
+}
+
+func calibrate(d *content.Data) {
+	t := time.Now()
+	rep, err := autoplay.Calibrate(d, func() autoplay.Player {
+		return player(d, *playerFlag)
+	}, autoplay.CalibrateOptions{
+		Difficulty: *difficulty,
+		Route:      *routeFlag,
+		Stage:      *stageFlag,
+		Trials:     *trialsFlag,
+		Target:     *targetFlag,
+		MinOffset:  *minOffFlag,
+		MaxOffset:  *maxOffFlag,
+		Par:        *par,
+		Log:        os.Stdout,
+	})
+	check(err)
+	md := rep.Markdown()
+	fmt.Println()
+	fmt.Print(md)
+	fmt.Printf("\ncalibrate (%s, %s, %s): %v\n", *playerFlag, *difficulty, *routeFlag, time.Since(t).Round(time.Second))
+	if *out != "" {
+		check(os.MkdirAll(filepath.Dir(*out), 0o755))
+		b, err := json.MarshalIndent(rep, "", " ")
+		check(err)
+		check(os.WriteFile(*out, b, 0o644))
+	}
+	if *mdOut != "" {
+		check(os.MkdirAll(filepath.Dir(*mdOut), 0o755))
+		check(os.WriteFile(*mdOut, []byte(md), 0o644))
 	}
 }
 
@@ -213,6 +311,8 @@ func player(d *content.Data, name string) autoplay.Player {
 			label = *strategy
 		}
 		return &autoplay.RulePlayer{Label: label, D: d, G: g}
+	case "growth":
+		return autoplay.NewGrowthPlayer(d)
 	case "evo":
 		return &autoplay.RulePlayer{Label: "evo", D: d, G: genome()}
 	case "search":

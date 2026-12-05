@@ -29,6 +29,11 @@ type Eval struct {
 	Grow   map[string]float64
 	// BuffXP counts a buff's experience from every ally it does something for, not only those about to fight.
 	BuffXP bool
+	// ConserveItems saves consumable items for genuine emergencies (preferring healing skills and natural MP regen).
+	ConserveItems bool
+	// FarmKills delays early victory finishes (boss kill / reach goal) while safe with turns to spare,
+	// so the party defeats more enemies and earns more XP for later campaign stages.
+	FarmKills bool
 }
 
 // Player scores the choices of the player's own units (auto battle, the balance tools; not the AI
@@ -52,9 +57,12 @@ type evaluator struct {
 	e       *core.Engine
 	o       core.Observation
 	me      *core.UnitView
-	reaches map[string]map[content.Point]bool // opponent → the cells it can strike next turn, as asked
-	strikes map[[2]string]float64             // damage for a unit pair during this evaluation only
-	victory []string
+	reaches    map[string]map[content.Point]bool // opponent → the cells it can strike next turn, as asked
+	strikes    map[[2]string]float64             // damage for a unit pair during this evaluation only
+	worsts     map[[2]string]float64             // worst-roll damage for a unit pair during this evaluation only
+	allyUnits  []core.UnitView                   // living ally units (cached once per rankEval)
+	enemyUnits []core.UnitView                   // living enemy units (cached once per rankEval)
+	victory    []string
 	vital   []string              // own units whose fall loses the battle besides the lord (a defeat goal's defeated:X)
 	goal    map[content.Point]int // walking distance to the area a victory goal sends me to; nil without one
 	escort  map[content.Point]int // walking distance to the stretch of way ahead of another unit a victory goal sends somewhere
@@ -63,6 +71,7 @@ type evaluator struct {
 	stop    content.Point         // the farthest cell this turn's move reaches along my whole walk to that goal
 	onWay   bool                  // a move reaches that walk at all
 	kept    map[content.Point]bool // goal cells another own unit has to reach: not to be stood on
+	tac     *tacticalMaps
 }
 
 func (x *evaluator) strike(actor, target string) float64 {
@@ -79,13 +88,10 @@ func (x *evaluator) strike(actor, target string) float64 {
 }
 
 func (x *evaluator) opponents(u *core.UnitView) []core.UnitView {
-	var out []core.UnitView
-	for _, v := range x.o.UnitViews {
-		if v.Faction != u.Faction && v.HP > 0 {
-			out = append(out, v)
-		}
+	if u.Faction == "ally" {
+		return x.enemyUnits
 	}
-	return out
+	return x.allyUnits
 }
 
 func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
@@ -101,7 +107,13 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 	if u.Faction == x.me.Faction {
 		return w
 	}
-	if slices.Contains(x.victory, u.ID) || slices.Contains(x.clear, u.ID) {
+	if slices.Contains(x.victory, u.ID) {
+		if x.FarmKills && x.canFarm() && !x.menaces(u) {
+			w *= .6
+		} else {
+			w *= 3
+		}
+	} else if slices.Contains(x.clear, u.ID) {
 		w *= 2
 	}
 	if x.menaces(u) {
@@ -189,13 +201,26 @@ func (x *evaluator) wary(u *core.UnitView) bool {
 	return lord(x.e, *u) || strings.HasPrefix(x.Threat, "officers") && !x.e.Data().Characters[u.Def].Template
 }
 
+func (x *evaluator) strikeWorst(actor, target string) float64 {
+	key := [2]string{actor, target}
+	if damage, ok := x.worsts[key]; ok {
+		return damage
+	}
+	damage := x.e.StrikeAtWorst(actor, target)
+	if x.worsts == nil {
+		x.worsts = make(map[[2]string]float64)
+	}
+	x.worsts[key] = damage
+	return damage
+}
+
 // swing is how much more than its expected blow the worst-rolling opponent that can strike u at p deals: one
 // bad roll among the blows a unit whose fall loses the battle has to live through.
 func (x *evaluator) swing(u *core.UnitView, p content.Point) int {
 	most := 0.0
 	for _, v := range x.opponents(x.me) {
 		if x.reachOf(v.ID)[p] {
-			most = max(most, x.e.StrikeAtWorst(v.ID, u.ID)-x.strike(v.ID, u.ID))
+			most = max(most, x.strikeWorst(v.ID, u.ID)-x.strike(v.ID, u.ID))
 		}
 	}
 	return int(most)
@@ -223,18 +248,19 @@ func (x *evaluator) coming(u *core.UnitView, p content.Point) int {
 	return int(sum)
 }
 
-// risk is the strength u stands to lose at p: by the blows that can reach it next turn, or, weighed by half, by
-// those and the ones that can reach it the turn after (a wave a unit should not walk out to meet).
+// risk is the strength u stands to lose at p: by the blows that can reach it next turn, or (for vital units)
+// weighed by waveWeight, by those and the ones that can reach it the turn after.
 func (x *evaluator) risk(u *core.UnitView, p content.Point, hp int) float64 {
 	now := x.riskWith(u, p, hp, 0)
-	if !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil) {
-		return now // a unit on its way to a goal, or keeping up with one, does not wait for the wave
+	vital := lord(x.e, *u) || slices.Contains(x.vital, u.ID)
+	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil) {
+		return now // frontline fighters judge 1-turn threat; units on a goal walk don't stall for the wave
 	}
 	return max(now, waveWeight*x.riskWith(u, p, hp, x.coming(u, p)))
 }
 
-// waveWeight is how much the blows two turns off count against those of the next turn.
-const waveWeight = .5
+// waveWeight is how much the blows two turns off count against those of the next turn for vital units.
+const waveWeight = .35
 
 func (x *evaluator) riskWith(u *core.UnitView, p content.Point, hp, later int) float64 {
 	if !x.wary(u) {
@@ -244,13 +270,16 @@ func (x *evaluator) riskWith(u *core.UnitView, p content.Point, hp, later int) f
 	vital := lord(x.e, *u) || slices.Contains(x.vital, u.ID)
 	if vital {
 		left -= x.swing(u, p)
+	} else {
+		left -= int(.35 * float64(x.swing(u, p)))
 	}
 	if strings.HasSuffix(x.Threat, "-lethal") {
 		if !vital {
-			if left > 0 {
-				return 0
+			if left <= 0 {
+				return x.W * x.worth(u, hp)
 			}
-			return x.W * x.worth(u, max(hp, u.HP))
+			// Survivable damage: gently prefer safer tiles/better trades without fleeing to map corners.
+			return .10 * x.W * (x.worth(u, hp) - x.worth(u, left))
 		}
 		// the battle is lost with it: more than any walk toward the goal gains, and a cell that leaves it
 		// standing on its last few hit points is nearly as bad as one where it falls
@@ -258,7 +287,7 @@ func (x *evaluator) riskWith(u *core.UnitView, p content.Point, hp, later int) f
 		share := min(1, max(0, 1-float64(left)/edge))
 		weight := float64(lordWeight)
 		if u.ID == x.me.ID && x.goal != nil && !x.pending {
-			weight = 1 // a unit whose task is to get somewhere runs the gauntlet rather than wait for it to close in
+			weight = 2.5 // advance toward the goal while still respecting lethal traps
 		}
 		return share * weight * x.W * x.worth(u, max(hp, u.HP)) // what is at stake is the unit, however low hp is
 	}
@@ -296,7 +325,6 @@ func (x *evaluator) reach(u *core.UnitView) (lo, hi int) {
 
 func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 	me := x.me
-	here := content.Point{X: me.X, Y: me.Y}
 	p, err := x.e.Preview(c)
 	if err != nil {
 		return 0, false
@@ -317,6 +345,8 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 			lost := (x.worth(q, q.HP) - x.worth(q, q.HP-d)) * p.Hit / 100
 			if q.Faction == me.Faction {
 				lost = -lost
+			} else {
+				lost *= x.focusOf(id)
 			}
 			gain += lost
 		}
@@ -342,26 +372,51 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 			}
 		}
 		used, urgent := 0, false
+		it, isItem := x.e.Data().Items[c.Item]
 		for _, q := range mine {
+			if c.Kind == "item" && q.AI && !slices.Contains(x.vital, q.ID) {
+				continue // do not spend the party's limited items on disposable AI allies
+			}
 			h := x.standing(q)
 			heal := min(p.Healing/max(1, len(mine)), q.Stats.MaxHP-q.HP)
 			gain += x.worth(q, h+heal) - x.worth(q, h)
-			// liquor fills past the maximum, but what lies above it only waits for the next spell
-			mp := min(p.MPRecovery, q.Stats.MaxMP-q.MP)
-			if !x.nearFight(q) {
-				mp = 0 // far from any opponent the points come back by themselves before they are needed
+			// MP items: only when the unit has MP-costing skills, is near a fight, and actually lacks MP to cast
+			mp := 0
+			if p.MPRecovery > 0 && x.usesMP(q) && x.nearFight(q) {
+				if minCost := x.minSkillCost(q); minCost > 0 && q.MP < minCost {
+					mp = min(p.MPRecovery, q.Stats.MaxMP-q.MP)
+				}
 			}
 			if mp > 0 {
 				gain += .02 * float64(max(q.Stats.Attack, q.Stats.Mind)) * float64(mp) / float64(q.Stats.MaxMP)
 			}
 			used += max(0, heal) + max(0, mp)
-			urgent = urgent || h*10 < q.Stats.MaxHP*3
+			if q.HP*10 < q.Stats.MaxHP*4 {
+				urgent = true
+			} else if h <= 0 && (!isItem || heal*2 >= it.Amount) {
+				urgent = true
+			}
 		}
 		if gain <= 0 {
 			return 0, false // a draught or a meal that changes nothing is not worth an action and a piece
 		}
-		if it, ok := x.e.Data().Items[c.Item]; c.Kind == "item" && ok && used*2 < it.Amount && !urgent {
-			return 0, false // a piece is spent when at least half of it counts, or to save someone in danger
+		if c.Kind == "item" && isItem {
+			if x.ConserveItems {
+				if p.Healing == 0 && p.MPRecovery > 0 {
+					return 0, false // conserve MP liquor for later stages; rely on natural regen
+				}
+				if !urgent {
+					return 0, false // only spend HP items in genuine emergencies
+				}
+				gain -= .08 * float64(it.Price)
+			} else {
+				if used*2 < it.Amount && !urgent {
+					return 0, false // a piece is spent when at least half of it counts, or to save someone in danger
+				}
+				if !urgent {
+					gain -= .015 * float64(it.Price)
+				}
+			}
 		}
 	case skill.Effect == "cure":
 		for _, id := range p.Targets {
@@ -420,7 +475,17 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 	if x.XP > 0 {
 		gain += x.XP * x.Grow[me.Character] * xp / core.XPPerLevel * p.Hit / 100 * x.worth(me, me.HP)
 	}
-	return gain - x.risk(me, here, me.HP), true
+	return gain, true
+}
+
+// usesMP reports whether u has any skill that spends MP.
+func (x *evaluator) usesMP(u *core.UnitView) bool {
+	for _, name := range u.Skills {
+		if x.e.Data().Skills[name].Cost > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // spellStats is the stats a damaging spell of mine lowers on whom it hurts (방어력 저하 and the like), in percent.
@@ -501,11 +566,22 @@ func (x *evaluator) status(q *core.UnitView, eff string, scale float64) float64 
 	}
 	outShare, inShare := statusShares(eff, q.Stats.Mind > q.Stats.Attack)
 	out, in := 0.0, 0.0
+	qPos := content.Point{X: q.X, Y: q.Y}
+	qThreat := map[content.Point]bool{}
+	if outShare > 0 {
+		for _, p := range x.e.Threat(q.ID) {
+			qThreat[p] = true
+		}
+	}
 	for _, v := range x.opponents(q) {
-		hit := x.strike(q.ID, v.ID)
-		out = max(out, x.worth(&v, v.HP)-x.worth(&v, v.HP-int(hit)))
-		back := x.strike(v.ID, q.ID)
-		in = max(in, x.worth(q, q.HP)-x.worth(q, q.HP-int(back)))
+		if outShare > 0 && qThreat[content.Point{X: v.X, Y: v.Y}] {
+			hit := x.strike(q.ID, v.ID)
+			out = max(out, x.worth(&v, v.HP)-x.worth(&v, v.HP-int(hit)))
+		}
+		if inShare > 0 && x.reachOf(v.ID)[qPos] {
+			back := x.strike(v.ID, q.ID)
+			in = max(in, x.worth(q, q.HP)-x.worth(q, q.HP-int(back)))
+		}
 	}
 	return scale * (outShare*out + inShare*in)
 }
@@ -527,6 +603,7 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 	lo, hi := x.reach(me)
 	step := max(1, x.e.Data().Classes[me.Class].Move)
 	best := 0.0
+	killID := ""
 	// a unit whose fall loses the battle does not go looking for a fight: only blows from c this turn draw it
 	keepBack := lord(x.e, *me) || slices.Contains(x.vital, me.ID)
 	for _, v := range x.opponents(me) {
@@ -544,9 +621,25 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 			// near by line but behind a wall or a river does not pull the unit back and forth along it
 			turns = (max(d, far(walk, c.X, c.Y)) - hi + step - 1) / step
 		}
-		best = max(best, .9*(x.worth(&v, v.HP)-x.worth(&v, v.HP-hit))*math.Pow(.5, float64(turns)))
+		val := .9 * x.focusOf(v.ID) * (x.worth(&v, v.HP) - x.worth(&v, v.HP-hit)) * math.Pow(.5, float64(turns))
+		if d <= hi {
+			// Account for counterattack if target survives and can strike back at distance d.
+			if v.HP > hit {
+				vLo, vHi := x.e.AttackRange(v.ID)
+				if d >= vLo && d <= vHi {
+					back := int(x.strike(v.ID, me.ID) * 0.5)
+					val -= .35 * (x.worth(me, me.HP) - x.worth(me, me.HP-back))
+				}
+			} else if val > best {
+				killID = v.ID
+			}
+		}
+		if val > best {
+			best = val
+		}
 	}
 	best += .01 * float64(far(walk, me.X, me.Y)-far(walk, c.X, c.Y)) // walls: a step that walks nearer breaks ties
+	best += x.positionBonus(content.Point{X: c.X, Y: c.Y})
 	if id := x.e.DuelAt(me.ID, c.X, c.Y); duels && id != "" {
 		for _, d := range x.o.Map.Duels {
 			if d.ID == id && d.AllyResult == "stay" {
@@ -562,12 +655,21 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 		need := float64(far(x.goal, me.X, me.Y)) / float64(step)
 		pull := .3 * min(1, max(.2, 2*need/left))
 		w := x.worth(me, me.HP)
-		best += pull * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
-		if far(x.goal, c.X, c.Y) == 0 {
-			best += 10 * w
-		}
-		if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) {
-			best += pull * w // as far along the whole planned walk as this turn goes
+		if x.FarmKills && x.canFarm() && left >= need+4 {
+			// Delay stepping onto the exit while the party is safely farming remaining enemies.
+			if far(x.goal, c.X, c.Y) == 0 {
+				best -= 2 * w
+			} else {
+				best += .05 * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
+			}
+		} else {
+			best += pull * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
+			if far(x.goal, c.X, c.Y) == 0 {
+				best += 10 * w
+			}
+			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) {
+				best += pull * w // as far along the whole planned walk as this turn goes
+			}
 		}
 	}
 	if x.escort != nil {
@@ -576,10 +678,16 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 	if x.kept[content.Point{X: c.X, Y: c.Y}] {
 		best -= keptCell * x.worth(me, me.HP)
 	}
-	if x.goal != nil && !x.pending && far(x.goal, c.X, c.Y) == 0 {
+	if x.goal != nil && !x.pending && far(x.goal, c.X, c.Y) == 0 && !(x.FarmKills && x.canFarm()) {
 		return best // the goal reached ends the battle before any blow
 	}
-	return best - x.risk(me, content.Point{X: c.X, Y: c.Y}, me.HP)
+	p := content.Point{X: c.X, Y: c.Y}
+	hp := me.HP
+	if killID != "" && x.reachOf(killID)[p] {
+		// If we can kill killID from p, its blow won't land next turn.
+		hp = min(me.Stats.MaxHP, hp+int(x.strike(killID, me.ID)))
+	}
+	return best - x.risk(me, p, hp)
 }
 
 // stayRisk is what acting with c where me stands adds to the risk of standing there: all of it for a unit that has
@@ -621,10 +729,10 @@ func (x *evaluator) relief(q *core.UnitView) float64 {
 	whole := x.worth(q, q.HP)
 	sum := 0.0
 	for k, st := range q.Status {
-		if !content.Harmful[k] || st.Turns <= 0 {
+		if !content.IsHarmful(k, st.Value) || (st.Turns <= 0 && st.Value >= 0) {
 			continue
 		}
-		turns := float64(min(st.Turns, 2))
+		turns := float64(min(max(st.Turns, 1), 2))
 		share := float64(rules.BuffPercent) / 100
 		switch k {
 		case "poison", "burn":
@@ -705,6 +813,17 @@ func Rank(e *core.Engine, actor string, x *Eval, duels bool) []Scored {
 
 func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []core.Command, duels bool, weights *Eval) []Scored {
 	x := &evaluator{Eval: weights, e: e, o: o, me: me, victory: o.Map.VictoryTargets(), vital: content.DefeatTargets(o.Map.Defeat)}
+	for _, v := range o.UnitViews {
+		if v.HP <= 0 {
+			continue
+		}
+		if v.Faction == "ally" {
+			x.allyUnits = append(x.allyUnits, v)
+		} else {
+			x.enemyUnits = append(x.enemyUnits, v)
+		}
+	}
+	x.tac = buildTacticalMaps(x)
 	marks := e.GoalMarks()
 	var cells []content.Point
 	for _, n := range marks {
@@ -759,6 +878,9 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 			s, ok = x.action(c, duels)
 			if ok {
 				s -= x.stayRisk(c)
+				if !me.Moved {
+					s += x.positionBonus(content.Point{X: me.X, Y: me.Y})
+				}
 			}
 		case "move":
 			if !duels && e.DuelAt(me.ID, c.X, c.Y) != "" {
@@ -770,7 +892,12 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 			}
 			s = x.move(c, walk, duels)
 		case "wait":
-			s = -.5 - x.risk(me, content.Point{X: me.X, Y: me.Y}, me.HP)
+			here := content.Point{X: me.X, Y: me.Y}
+			waitPen := -.5
+			if !lord(x.e, *me) && !slices.Contains(x.vital, me.ID) && me.HP*10 >= me.Stats.MaxHP*6 {
+				waitPen = -1.5
+			}
+			s = waitPen + x.positionBonus(here) - x.risk(me, here, me.HP)
 		default:
 			ok = false
 		}

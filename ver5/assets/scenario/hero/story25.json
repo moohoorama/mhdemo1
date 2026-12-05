@@ -16,18 +16,46 @@
    "Place": "양양 · 유표의 침소"
   },
   {
+   "ID": "c25-a00",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liubiao",
+   "Text": "형님, 현덕이 왔습니다. 소식을 듣고 서둘러 내려왔습니다. 기력은 좀 어떠십니까."
+  },
+  {
+   "ID": "c25-a00b",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Listener": "liubei",
+   "Text": "……현덕 아우가 왔는가. 먼 길 오느라 고생했네. 저택 앞이 시끄러웠을 텐데……."
+  },
+  {
+   "ID": "c25-a00c",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liubiao",
+   "Text": "염려 마십시오, 형님. 그보다 약은 드셨습니까. 얼굴이 너무 수척하십니다."
+  },
+  {
+   "ID": "c25-a00d",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Listener": "liubei",
+   "Text": "약이 들 병이 아닐세. 내 몸은 내가 아네. ……아우, 가까이 오게."
+  },
+  {
    "ID": "c25-a01",
    "Kind": "say",
    "Speaker": "liubiao",
    "Listener": "liubei",
-   "Text": "아우, 내 병은 고칠 수 없네. 아이들은 그릇이 못 되네. 내가 죽거든 아우가 형주를 맡게."
+   "Text": "내 병은 고칠 수 없네. 아이들은 아직 그릇이 못 되네. 내가 죽거든 아우가 형주를 맡게."
   },
   {
    "ID": "c25-a02",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "liubiao",
-   "Text": "형님, 적자가 있는데 남이 받을 땅이 아닙니다. 조카들을 힘껏 돕겠습니다."
+   "Text": "형님, 말씀이 지나치십니다. 적자가 있는데 어찌 남이 받을 땅이겠습니까. 저는 그저 조카들을 힘껏 돕겠습니다."
   },
   {
    "ID": "c25-a03",
@@ -42,6 +70,34 @@
    "Speaker": "liubei",
    "Listener": "liubiao",
    "Text": "그때는 서주에 주인이 없었습니다. 지금 형주에는 주인이 있습니다."
+  },
+  {
+   "ID": "c25-a05",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Listener": "liubei",
+   "Text": "……허허, 자네다운 답이네. 그럴 줄 알면서도 한 번은 물어보고 싶었네."
+  },
+  {
+   "ID": "c25-a06",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Listener": "liubei",
+   "Text": "아우, 오늘은 이만 돌아가게. 양양 안이 예전 같지 않아. 오래 머물수록 자네가 위태로워지네."
+  },
+  {
+   "ID": "c25-a07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liubiao",
+   "Text": "형님……. 부디 마음 편히 가지시고 기력을 추스르십시오. 가을에 다시 인사 올리겠습니다."
+  },
+  {
+   "ID": "c25-a08",
+   "Kind": "say",
+   "Speaker": "liubiao",
+   "Listener": "liubei",
+   "Text": "그래…… 조심해 돌아가게, 현덕 아우."
   },
   {
    "ID": "c25-back-walk",
@@ -77,14 +133,14 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "군사도 먼 걸음 하고 돌아왔구려."
+   "Text": "그나저나 군사도 내가 양양에 다녀오는 사이 유기 공자를 뵙고 왔구려."
   },
   {
    "ID": "c25-yr-01",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "유기 공자께서 어찌 그대를 따로 찾으셨소?"
+   "Text": "어찌 그대를 따로 찾으셨소?"
   },
   {
    "ID": "c25-yr-02",
@@ -105,7 +161,7 @@
    "Kind": "say",
    "Speaker": "songzhong",
    "Listener": "liubei",
-   "Text": "사, 살려 주십시오! 유 형주께서는 이미 돌아가셨습니다."
+   "Text": "사, 살려 주십시오! 형주목께서는 이미 돌아가셨습니다."
   },
   {
    "ID": "c25-b03",
@@ -164,22 +220,7 @@
   {
    "ID": "c25-office",
    "Kind": "scene",
-   "Place": "신야 · 관청",
-   "Next": "c25-c01"
-  },
-  {
-   "ID": "c25-z01",
-   "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "zhugeliang",
-   "Text": "군사, 며칠 전 유기 공자께 다녀온 일은 어찌 된 것이오?"
-  },
-  {
-   "ID": "c25-z02",
-   "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Listener": "liubei",
-   "Text": "유기 공자께 다녀온 일 말씀이십니까? 처지가 곤란하시다기에 강하로 몸을 피하시라 말씀드렸을 뿐입니다."
+   "Place": "신야 · 관청"
   },
   {
    "ID": "c25-c01",
@@ -277,28 +318,70 @@
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "백하 상류를 모래자루로 막았다가, 달아나는 군사가 강을 건널 때 둑을 틉니다."
+   "Text": "그리고 백하 상류를 모래자루로 막았다가, 불길을 피해 달아나는 군사가 강을 건널 때 둑을 틉니다."
   },
   {
    "ID": "c25-c11",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "형, 우리가 일곱 해를 산 성이유."
+   "Text": "형, 우리가 일곱 해를 산 성이유. 그걸 우리 손으로 태운단 말이유?"
+  },
+  {
+   "ID": "c25-c11b",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "……형님."
+  },
+  {
+   "ID": "c25-c11c",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu",
+   "Text": "운장, 할 말이 있는가."
+  },
+  {
+   "ID": "c25-c11d",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "박망파에서 군사의 계책이 옳았음을 보았습니다. 허나 창 한 번 맞대지 않고 성을 비워 불을 지르고, 강물까지 터뜨려 적을 쓸어 버리는 싸움은……."
+  },
+  {
+   "ID": "c25-c11e",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "이 성에서 일곱 해를 지냈습니다. 저에게는 아직 낯설고, 마음이 가볍지 않습니다."
+  },
+  {
+   "ID": "c25-c11f",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "guanyu",
+   "Text": "관 장군의 마음을 압니다. 허나 조조의 대군을 옛 방식대로 몸으로 막아서는 백성도 군사도 남지 않습니다."
   },
   {
    "ID": "c25-c12",
    "Kind": "say",
    "Speaker": "liubei",
-   "Listener": "all",
-   "Text": "……알겠소. 군사의 말대로 하시오. 둑은 운장이 맡게."
+   "Listener": "guanyu",
+   "Text": "……군사의 말이 맞네, 운장. 나도 이 성을 태우고 싶지 않네. 허나 지금은 살아남아야 다음이 있네."
+  },
+  {
+   "ID": "c25-c12b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu",
+   "Text": "둑을 트는 일은 운장이 맡아 주게."
   },
   {
    "ID": "c25-c13",
    "Kind": "say",
    "Speaker": "guanyu",
    "Listener": "liubei",
-   "Text": "형님. 알겠습니다."
+   "Text": "형님. ……알겠습니다."
   },
   {
    "ID": "c25-dike",
@@ -470,28 +553,42 @@
    "Kind": "say",
    "Speaker": "caoren",
    "Listener": "all",
-   "Text": "솥에 불씨도 없다. 유비가 겁을 먹고 달아났구나. 오늘 밤은 지붕 밑에서 잔다."
+   "Text": "솥에 불씨도 식었다. 유비가 조조 본군이 온다는 소문에 겁을 먹고 달아났구나."
   },
   {
    "ID": "c25-e02",
    "Kind": "say",
    "Speaker": "xuchu",
    "Listener": "caoren",
-   "Text": "자효, 지붕에 섶이 너무 많소."
+   "Text": "자효, 성이 너무 고요하오. 게다가 집집마다 지붕에 섶이 유난히 많이 쌓여 있소."
   },
   {
    "ID": "c25-e03",
    "Kind": "say",
    "Speaker": "caoren",
    "Listener": "xuchu",
-   "Text": "땔감까지 두고 갔으니 고마운 일이지."
+   "Text": "박망파에서 하후돈이 불에 당했다 하니 자네가 조심하는 건 알겠네. 허나 빈 성에 매복할 군사가 어디 있겠나. 며칠을 쉬지 않고 걸은 군사들이네. 오늘 밤만은 지붕 밑에서 재워야지."
+  },
+  {
+   "ID": "c25-e03b",
+   "Kind": "say",
+   "Speaker": "xuchu",
+   "Listener": "caoren",
+   "Text": "……그래도 문마다 파수는 두 배로 세우겠소."
   },
   {
    "ID": "c25-e04",
    "Kind": "say",
    "Speaker": "caohong",
    "Listener": "all",
-   "Text": "불이다! 동문도 남문도 북문도……. 서문만 불이 없습니다! 서문으로!"
+   "Text": "불이다! 동문도 남문도 북문도 불길에 갇혔습니다! 서문만 열려 있습니다! 서문으로!"
+  },
+  {
+   "ID": "c25-e04b",
+   "Kind": "say",
+   "Speaker": "caoren",
+   "Listener": "all",
+   "Text": "젠장, 또 제갈량의 꾀인가! 서문으로 빠져나가라!"
   },
   {
    "ID": "c25-flood",
@@ -503,7 +600,7 @@
    "Kind": "say",
    "Speaker": "caohong",
    "Listener": "all",
-   "Text": "강바닥이 드러났다! 유비가 달아난 길이다, 놓치지 말고 건너라!"
+   "Text": "강물이 말라 바닥이 드러났다! 유비가 달아난 길이다, 불길이 덮치기 전에 어서 건너라!"
   },
   {
    "ID": "c25-battle",

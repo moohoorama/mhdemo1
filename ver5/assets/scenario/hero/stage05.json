@@ -14,7 +14,7 @@
    "If": [
     "defeated:huaxiong"
    ],
-   "Text": "일기토로 화웅을 벤다"
+   "Text": "화웅 격파"
   }
  ],
  "Defeat": [
@@ -431,7 +431,7 @@
     {
      "Kind": "win",
      "Title": "관우가 청룡도로 화웅을 베다",
-     "Speech": "",
+     "Speech": "적장은 쓰러졌다.",
      "Side": 0,
      "Duration": 2.5
     }

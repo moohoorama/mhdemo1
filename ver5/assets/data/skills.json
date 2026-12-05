@@ -392,7 +392,7 @@
   },
   "awaken": {
    "Name": "각성",
-   "Desc": "아군 한 명의 모든 상태이상을 푼다.",
+   "Desc": "아군 한 명의 모든 상태이상과 약화를 푼다.",
    "Kind": "heal",
    "Mode": "any",
    "Shape": "single",
@@ -407,7 +407,7 @@
   },
   "great_awaken": {
    "Name": "대각성",
-   "Desc": "십자 범위 아군의 모든 상태이상을 푼다.",
+   "Desc": "십자 범위 아군의 모든 상태이상과 약화를 푼다.",
    "Kind": "heal",
    "Mode": "any",
    "Shape": "cross",

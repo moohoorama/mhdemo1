@@ -130,3 +130,61 @@ func TestRepeatingCrossbowPlanOrder(t *testing.T) {
 		})
 	}
 }
+
+// TestOfficerTraitsDoNotDuplicateOwnClass catches officers whose own Traits/Learn repeat a trait
+// their own class already provides (AllPool or Plan), unless it is needed earlier as a prerequisite
+// for another officer trait before the class Plan reaches it.
+func TestOfficerTraitsDoNotDuplicateOwnClass(t *testing.T) {
+	d, err := Load("../../assets/data")
+	require.NoError(t, err)
+	for id, officer := range d.Characters {
+		if officer.Template || officer.Class == "" {
+			continue
+		}
+		cls, ok := d.Classes[officer.Class]
+		if !ok {
+			continue
+		}
+		ownPool := cls.AllPool()
+		planLevel := map[string]int{}
+		for _, p := range cls.Plan {
+			if prev, exists := planLevel[p.Trait]; !exists || p.Level < prev {
+				planLevel[p.Trait] = p.Level
+			}
+		}
+		neededEarly := func(trait string) bool {
+			traitIdx := slices.Index(officer.Traits, trait)
+			for i, other := range officer.Traits {
+				if slices.Contains(d.Traits[other].Requires, trait) {
+					idx := i
+					if traitIdx >= 0 && traitIdx < i {
+						idx--
+					}
+					slotLv := idx*d.Rules.TraitPlanStep + 1
+					pl, inPlan := planLevel[trait]
+					if !inPlan || pl > slotLv {
+						return true
+					}
+				}
+			}
+			return false
+		}
+		t.Run(id, func(t *testing.T) {
+			for _, list := range []struct {
+				name   string
+				traits []string
+			}{{"Traits", officer.Traits}, {"Learn", officer.Learn}} {
+				for _, tr := range list.traits {
+					_, inPlan := planLevel[tr]
+					if !slices.Contains(ownPool, tr) && !inPlan {
+						continue
+					}
+					if neededEarly(tr) {
+						continue
+					}
+					t.Errorf("%s (%s) %s duplicates own-class trait %s", id, officer.Class, list.name, tr)
+				}
+			}
+		})
+	}
+}

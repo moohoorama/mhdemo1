@@ -3,7 +3,7 @@
   "c25-start": {
    "Map": "S_xuzhou_room",
    "Music": "suno-farewell",
-   "Nodes": ["c25-sick-news", "c25-start", "c25-a01", "c25-a02", "c25-a03", "c25-a04"],
+   "Nodes": ["c25-sick-news", "c25-start", "c25-a00", "c25-a00b", "c25-a00c", "c25-a00d", "c25-a01", "c25-a02", "c25-a03", "c25-a04", "c25-a05", "c25-a06", "c25-a07", "c25-a08"],
    "Ambient": [{"CamAt": [3, 2]}],
    "Cast": {
     "유표": {"At": [2, 1], "Face": "SE", "Hold": true, "Pose": "bed"},
@@ -12,7 +12,7 @@
     "유비": {"At": [2, 2], "Face": "NE", "Off": true}
    },
    "Beats": {
-    "c25-a01": [
+    "c25-a00": [
      [
       [{"Actor": "유비", "Move": [2, 2], "Via": [[3, 4]], "Enter": [3, 7], "Speed": 1.6}, {"Actor": "의원#1", "Face": "SE"}],
       [{"Actor": "유비", "Face": "NE"}, {"Actor": "의원#1", "Face": "NE"}]
@@ -21,6 +21,11 @@
     "c25-a03": [
      [
       [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
+    "c25-a07": [
+     [
+      [{"Actor": "유비", "Play": "action"}]
      ]
     ]
    }
@@ -72,7 +77,7 @@
   "c25-office": {
    "Map": "S_xiaopei_office",
    "Music": "suno-story",
-   "Nodes": ["c25-office", "c25-z01", "c25-z02", "c25-c01", "c25-c02", "c25-c03", "c25-c04f", "c25-c05f", "c25-c04n", "c25-c05n", "c25-c06", "c25-c07", "c25-c08", "c25-c09", "c25-c10", "c25-c11", "c25-c12", "c25-c13"],
+   "Nodes": ["c25-office", "c25-c01", "c25-c02", "c25-c03", "c25-c04f", "c25-c05f", "c25-c04n", "c25-c05n", "c25-c06", "c25-c07", "c25-c08", "c25-c09", "c25-c10", "c25-c11", "c25-c11b", "c25-c11c", "c25-c11d", "c25-c11e", "c25-c11f", "c25-c12", "c25-c12b", "c25-c13"],
    "Cast": {
     "유비": {"At": [2, 1], "Face": "SW"},
     "제갈량": {"At": [2, 3], "Face": "NE"},
@@ -81,14 +86,24 @@
     "간옹": {"At": [4, 2], "Face": "NW"}
    },
    "Beats": {
-    "c25-z02": [
-     [
-      [{"Actor": "제갈량", "Play": "action"}]
-     ]
-    ],
     "c25-c11": [
      [
       [{"Actor": "장비", "Face": "NE"}]
+     ]
+    ],
+    "c25-c11b": [
+     [
+      [{"Actor": "관우", "Emote": "…"}]
+     ]
+    ],
+    "c25-c11f": [
+     [
+      [{"Actor": "제갈량", "Look": "NW"}]
+     ]
+    ],
+    "c25-c12": [
+     [
+      [{"Actor": "제갈량", "Face": "NE"}]
      ]
     ],
     "c25-c13": [
@@ -518,7 +533,7 @@
    "Map": "S_xinye_town",
    "Time": "night",
    "Music": "suno-journey",
-   "Nodes": ["c25-night", "c25-e01", "c25-e02", "c25-e03", "c25-e04"],
+   "Nodes": ["c25-night", "c25-e01", "c25-e02", "c25-e03", "c25-e03b", "c25-e04", "c25-e04b"],
    "Ambient": [{"CamAt": [7, 6]}],
    "Cast": {
     "조인": {"At": [7, 6], "Face": "NW"},

@@ -15,14 +15,14 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "gaoshun",
-   "Text": "마을에 크게 다치신 분은 없는 것 같아 다행이외다. 소인은 유비, 자는 현덕이라 합니다."
+   "Text": "마을에 크게 다치신 분은 없는 것 같아 다행이오. 탁군 사람 유비, 자는 현덕이라 하오."
   },
   {
    "ID": "c04-a3",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "gaoshun",
-   "Text": "장군의 이름은 어떻게 되십니까?"
+   "Text": "장군의 성함은 어떻게 되시오?"
   },
   {
    "ID": "c04-a4",
@@ -36,7 +36,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "guanyu",
-   "Text": "(작게) 저 양반은 둘째 형보다 말이 더 없네유."
+   "Text": "저 양반은 둘째 형보다 말이 더 없네유."
   },
   {
    "ID": "c04-a6",
@@ -57,7 +57,7 @@
    "Kind": "say",
    "Speaker": "taoqian",
    "Listener": "liubei",
-   "Text": "수습되자마자 달려왔는데, 그대가 아니었으면 늦을 뻔했어."
+   "Text": "수습되자마자 달려왔는데, 그대가 아니었으면 늦을 뻔했네."
   },
   {
    "ID": "c04-a10",
@@ -71,7 +71,7 @@
    "Kind": "say",
    "Speaker": "taoqian",
    "Listener": "liubei",
-   "Text": "(마을을 둘러보며) 다친 사람이 없어 다행이나, 집은 부서지고 곡식은 다 털렸구먼. 이래서야 겨울을 나겠나."
+   "Text": "다친 사람이 없어 다행이나, 집은 부서지고 곡식은 다 털렸구먼. 이래서야 겨울을 나겠나."
   },
   {
    "ID": "c04-a12",
@@ -142,7 +142,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "jianyong",
-   "Text": "군량! 헌화 형님 오는 길은 늘 반갑구먼유!"
+   "Text": "군량! 헌화 형 오는 길은 늘 반갑구먼유!"
   },
   {
    "ID": "c04-c6",

@@ -104,54 +104,43 @@ func TestStageChangbanEvacuation(t *testing.T) {
 	assert.Equal(t, byte('x'), e.Cell(17, 26).State)
 }
 
-func TestStageChangbanBridgeObjective(t *testing.T) {
+func TestStageChangbanAmbitionAndForces(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
-	for _, tc := range []struct {
-		name    string
-		cross   func(e *Engine, helper, zhaoyun *Unit)
-		success bool
-	}{
-		{"held", func(e *Engine, helper, zhaoyun *Unit) {}, true},
-		{"crossed-while-zhaoyun-is-north", func(e *Engine, helper, zhaoyun *Unit) {
-			helper.X, helper.Y = 16, 22
-			e.battleEvents()
-			helper.X, helper.Y = 16, 30
-		}, false},
-		{"crossed-after-zhaoyun", func(e *Engine, helper, zhaoyun *Unit) {
-			zhaoyun.X, zhaoyun.Y = 18, 31
-			helper.X, helper.Y = 16, 22
-			e.battleEvents()
-			helper.X, helper.Y = 16, 30
-		}, false},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			e, err := NewAt(d, 1, "c26-battle", "normal")
-			require.NoError(t, err)
-			for _, id := range e.Observe().Learning {
-				applyOK(t, e, Command{Kind: "learn_close", Actor: id})
-			}
-			applyOK(t, e, Command{Kind: "start"})
-			finishDeployment(t, e)
-			assert.Nil(t, e.unit("xiahouen"))
+	e, err := NewAt(d, 1, "c26-battle", "normal")
+	require.NoError(t, err)
+	for _, id := range e.Observe().Learning {
+		applyOK(t, e, Command{Kind: "learn_close", Actor: id})
+	}
+	applyOK(t, e, Command{Kind: "start"})
+	finishDeployment(t, e)
+	assert.Nil(t, e.unit("xiahouen"))
 
-			var helper *Unit
-			for _, u := range e.matching("player") {
-				if u.ID != "zhaoyun" && u.ID != "zhangfei" {
-					helper = u
-				}
-			}
-			require.NotNil(t, helper, "the sortie takes someone beside Zhao Yun and Zhang Fei")
-			zhaoyun := e.unit("zhaoyun")
-			tc.cross(e, helper, zhaoyun)
-			for _, u := range e.matching("enemy") {
-				u.HP = 0
-			}
-			zhaoyun.X, zhaoyun.Y = 17, 31
-			e.settle()
-			require.Equal(t, "victory", e.state.Result)
-			assert.Equal(t, tc.success, e.state.Executed["sub-B26-bridge"])
-		})
+	// Solo-crossing "bridge" sub-objective was removed; only crossing remains.
+	st := d.Stages[e.state.Stage]
+	assert.Len(t, st.Sub, 1)
+	assert.Equal(t, "crossing", st.Sub[0].ID)
+
+	// Zhao Yun starts with 패기 (all 5 stats +20) and refreshes it every ally turn.
+	zy := e.unit("zhaoyun")
+	require.NotNil(t, zy)
+	for _, stat := range []string{"attack", "defense", "mind", "agility", "morale"} {
+		assert.Equal(t, 20, zy.Status[stat].Value, "turn 1 패기 %s", stat)
+		assert.Positive(t, zy.Status[stat].Turns, "turn 1 패기 %s turns", stat)
+	}
+	clear(zy.Status)
+	e.turnStarted = "ally"
+	e.state.Round = 2
+	e.battleEvents()
+	for _, stat := range []string{"attack", "defense", "mind", "agility", "morale"} {
+		assert.Equal(t, 20, zy.Status[stat].Value, "turn 2 패기 refresh %s", stat)
+	}
+
+	// Scattered refugees and remnants exist, and no enemy starts on passive "hold".
+	assert.Len(t, e.matching("refugees"), 6)
+	assert.Len(t, e.matching("remnants"), 6)
+	for _, u := range e.matching("enemy") {
+		assert.NotEqual(t, "hold", u.Policy, "enemy %s should not be passive hold", u.ID)
 	}
 }
 

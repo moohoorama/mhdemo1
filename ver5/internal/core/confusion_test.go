@@ -64,10 +64,40 @@ func TestCureAllLiftsHarmfulStatuses(t *testing.T) {
 	e.stock(a)["cure_all"] = 1
 	a.Status["root"] = Status{Turns: 2}
 	a.Status["seal"] = Status{Turns: 2}
+	a.Status["defense"] = Status{Turns: 2, Value: -20}
+	a.Status["speed"] = Status{Turns: 1, Value: -2}
 	a.Status["attack"] = Status{Turns: 2, Value: 20}
 	apply(t, e, Command{Kind: "item", Actor: "hero", Target: "hero", Item: "cure_all"})
 	a = e.unit("hero") // Apply works on a copy of the state
 	assert.Zero(t, a.Status["root"].Turns)
 	assert.Zero(t, a.Status["seal"].Turns)
+	assert.Zero(t, a.Status["defense"].Value, "stat debuff is lifted")
+	assert.Zero(t, a.Status["speed"].Value, "speed debuff is lifted")
 	assert.Equal(t, 2, a.Status["attack"].Turns, "a buff stays")
+}
+
+func TestCureSpellLiftsAllyDebuffs(t *testing.T) {
+	e, a, _ := arena(t)
+	e.data.Traits["cure_t"] = content.Trait{}
+	with(e, a.Character, "cure_t")
+	e.data.Skills["awaken_test"] = content.Skill{
+		Name: "각성", Kind: content.KindHeal, Mode: content.ModeAny, Shape: content.ShapeSingle,
+		Hit: 100, Effect: "cure", Cost: 10, Max: 3, Requires: []string{"cure_t"},
+	}
+	a.MP = 40
+	a.Status["attack"] = Status{Turns: 2, Value: -20}
+	a.Status["defense"] = Status{Turns: 2, Value: -20}
+	a.Status["speed"] = Status{Turns: 1, Value: -2}
+	a.Status["morale"] = Status{Turns: 2, Value: 20}
+	a.Status["guard"] = Status{Turns: 2}
+	xpBefore := e.char(a.Character).XP
+
+	apply(t, e, Command{Kind: "skill", Actor: "hero", Target: "hero", Skill: "awaken_test"})
+	a = e.unit("hero")
+	assert.NotContains(t, a.Status, "attack", "attack debuff is lifted")
+	assert.NotContains(t, a.Status, "defense", "defense debuff is lifted")
+	assert.NotContains(t, a.Status, "speed", "speed debuff is lifted")
+	assert.Equal(t, Status{Turns: 2, Value: 20}, a.Status["morale"], "stat buff stays")
+	assert.Equal(t, Status{Turns: 2}, a.Status["guard"], "non-stat buff stays")
+	assert.Greater(t, e.char(a.Character).XP, xpBefore, "lifting debuffs grants support XP")
 }

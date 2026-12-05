@@ -175,8 +175,8 @@ func (e *Engine) terrain(u *Unit, x, y int) content.Terrain {
 	return t
 }
 func (e *Engine) occupied(x, y int) *Unit {
-	for _, id := range keys(e.unitIDs) {
-		u := e.unit(id)
+	for _, h := range e.unitIDs {
+		u := e.units.Get(h)
 		if u.HP > 0 && u.X == x && u.Y == y {
 			return u
 		}
@@ -184,8 +184,8 @@ func (e *Engine) occupied(x, y int) *Unit {
 	return nil
 }
 func (e *Engine) zoc(u *Unit, x, y int) bool {
-	for _, id := range keys(e.unitIDs) {
-		v := e.unit(id)
+	for _, h := range e.unitIDs {
+		v := e.units.Get(h)
 		if v.HP > 0 && v.Faction != u.Faction && dist(x, y, v.X, v.Y) == 1 {
 			return true
 		}

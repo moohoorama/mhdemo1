@@ -441,7 +441,7 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "guanyu·zhangfei",
-   "Text": "운장, 익덕. 나는 자네 둘을 가족으로 생각했네. 주공과 부하로 생각한 적은 없어."
+   "Text": "운장, 익덕. 나는 자네 둘을 가족으로 생각했네. 주공과 부하로 생각한 적은 없네."
   },
   {
    "ID": "c01-o10",
@@ -493,7 +493,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "guanyu",
-   "Text": "……알겄슈, 둘째 형님."
+   "Text": "……알겄슈, 둘째 형."
   },
   {
    "ID": "c01-o21",

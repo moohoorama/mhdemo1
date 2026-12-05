@@ -96,12 +96,59 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "(작게) 뒤를 받친다더니, 술상만 받쳤네유."
+   "Text": "뒤를 받친다더니, 술상만 받쳤네유."
   },
   {
    "ID": "c07-a5",
    "Kind": "narrate",
    "Text": "장비가 아차 하고 관우를 본다. 관우는 말리지 않는다. 조조가 잔에 코를 박고 웃음을 삼킨다."
+  },
+  {
+   "ID": "c07-a6",
+   "Kind": "say",
+   "Speaker": "gongsunzan",
+   "Listener": "liubei",
+   "Text": "현덕! 호로관에서 네 아우들이 여포와 맞붙는 걸 보았다. 셋이서 그 괴물을 물러나게 했다니, 내 평생 그런 싸움은 처음이다."
+  },
+  {
+   "ID": "c07-a7",
+   "Kind": "say",
+   "Speaker": "gongsunzan",
+   "Listener": "guanyu·zhangfei",
+   "Text": "운장, 익덕. 북평에 오면 내 백마들을 마음껏 골라 타게 해 주마."
+  },
+  {
+   "ID": "c07-a8",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "백마유? 정말이쥬? 형, 들었슈? 이제 여포 놈 말한테 안 밀려유!"
+  },
+  {
+   "ID": "c07-a9",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "여포를 물리친 오늘의 주인공들이시오. 내 한잔 올리리다."
+  },
+  {
+   "ID": "c07-a10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "caocao",
+   "Text": "과분한 말씀입니다. 저희는 길을 열었을 뿐입니다."
+  },
+  {
+   "ID": "c07-a11",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "……취기가 오르는구려. 바람이나 쐽시다."
+  },
+  {
+   "ID": "c07-a12",
+   "Kind": "narrate",
+   "Text": "조조가 잔을 내려놓고 막사 밖으로 걸어 나간다. 유비가 뒤따른다."
   },
   {
    "ID": "c07-out",
@@ -120,7 +167,7 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "caocao",
-   "Text": "(한참 생각하다) 원본초 공은…… 말을 참 곱게 하십니다."
+   "Text": "원본초 공은…… 말을 참 곱게 하십니다."
   },
   {
    "ID": "c07-b3",
@@ -196,7 +243,7 @@
    "Kind": "say",
    "Speaker": "caocao",
    "Listener": "all",
-   "Text": "(잠시 말이 없다가, 웃으며) ……알겠소. 다들 푹 쉬시오."
+   "Text": "……알겠소. 다들 푹 쉬시오."
   },
   {
    "ID": "c07-c6",
@@ -254,7 +301,7 @@
   {
    "ID": "c07-e1",
    "Kind": "narrate",
-   "Text": "새벽. 유비의 군사와 조조의 군사가 나란히 행군한다."
+   "Text": "밤. 유비의 군사와 조조의 군사가 나란히 행군한다."
   },
   {
    "ID": "c07-e2",
@@ -443,7 +490,7 @@
    "Kind": "say",
    "Speaker": "caocao",
    "Listener": "yuanshao",
-   "Text": "(잠시 말이 없다가) ……고맙네, 본초. 자네가 내 오랜 벗이라 다행이야."
+   "Text": "……고맙네, 본초. 자네가 내 오랜 벗이라 다행이네."
   },
   {
    "ID": "c07-y05",
@@ -485,7 +532,7 @@
    "Kind": "say",
    "Speaker": "caocao",
    "Listener": "yuanshao",
-   "Text": "(허리를 깊이 굽히며) ……맹주의 말씀이 옳습니다. 제가 제 처지를 몰랐습니다. 분부대로 하겠습니다."
+   "Text": "……맹주의 말씀이 옳습니다. 제가 제 처지를 몰랐습니다. 분부대로 하겠습니다."
   },
   {
    "ID": "c07-y13",

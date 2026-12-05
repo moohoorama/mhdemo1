@@ -18,56 +18,7 @@
     42,
     37
    ],
-   "Exits": [
-    {
-     "Name": "맹주의 막사",
-     "At": [
-      40,
-      34
-     ],
-     "Object": [
-      40,
-      32
-     ],
-     "To": "meng_tent"
-    },
-    {
-     "Name": "원술의 막사",
-     "At": [
-      30,
-      19
-     ],
-     "Object": [
-      30,
-      17
-     ],
-     "To": "yuanshu_tent"
-    },
-    {
-     "Name": "조조의 막사",
-     "At": [
-      49,
-      19
-     ],
-     "Object": [
-      49,
-      17
-     ],
-     "To": "cao_tent"
-    },
-    {
-     "Name": "삼형제의 막사",
-     "At": [
-      50,
-      53
-     ],
-     "Object": [
-      50,
-      51
-     ],
-     "To": "our_tent"
-    }
-   ],
+   "Exits": [],
    "People": {
     "병사#1": {
      "At": [
@@ -378,86 +329,6 @@
     }
    },
    "PopulationNote": "넓은 연합 진영의 밤이라 막사 밖에는 보초와 몇몇만 나와 있다"
-  },
-  "meng_tent": {
-   "Map": "S_council",
-   "Name": "맹주의 막사",
-   "Music": "empty-mountain",
-   "Zoom": 3,
-   "At": [
-    21,
-    14
-   ],
-   "Exits": [
-    {
-     "Name": "밖으로",
-     "At": [
-      23,
-      15
-     ],
-     "To": "camp"
-    }
-   ]
-  },
-  "yuanshu_tent": {
-   "Map": "S_tent_lux",
-   "Name": "원술의 막사",
-   "Music": "mountains-rivers",
-   "Zoom": 3,
-   "At": [
-    10,
-    8
-   ],
-   "Exits": [
-    {
-     "Name": "밖으로",
-     "At": [
-      11,
-      9
-     ],
-     "To": "camp"
-    }
-   ]
-  },
-  "cao_tent": {
-   "Map": "S_tent_mid",
-   "Name": "조조의 막사",
-   "Music": "suno-journey",
-   "Zoom": 3,
-   "At": [
-    10,
-    8
-   ],
-   "Exits": [
-    {
-     "Name": "밖으로",
-     "At": [
-      11,
-      9
-     ],
-     "To": "camp"
-    }
-   ]
-  },
-  "our_tent": {
-   "Map": "S_tent",
-   "Name": "삼형제의 막사",
-   "Music": "golden-bamboo",
-   "Zoom": 3,
-   "At": [
-    6,
-    6
-   ],
-   "Exits": [
-    {
-     "Name": "밖으로",
-     "At": [
-      7,
-      7
-     ],
-     "To": "camp"
-    }
-   ]
   }
  },
  "Whereabouts": {
