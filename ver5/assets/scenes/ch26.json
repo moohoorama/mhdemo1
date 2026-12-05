@@ -588,8 +588,9 @@
     ],
     "c26-br04": [
      [
-      [{"CamAt": [8, 17]}, {"Effect": "dustcloud", "At": [5, 18]}, {"Effect": "dustcloud", "At": [9, 19]}, {"Effect": "dustcloud", "At": [12, 18]}, {"Effect": "birds", "At": [8, 16]}, {"Wait": 1.5}],
-      [{"CamAt": [8, -4]}, {"Actor": "조조병#4", "Say": "장군! 다리 뒤 숲에서 흙먼지가 치솟습니다! 복병 아닙니까?"}],
+      [{"CamAt": [8, 17]}, {"Effect": "dustcloud", "At": [5, 18]}, {"Effect": "dustcloud", "At": [9, 19]}, {"Effect": "dustcloud", "At": [12, 18]}, {"Effect": "birds", "At": [8, 16]}, {"Wait": 3.5}],
+      [{"CamAt": [8, -4]}, {"Wait": 0.9}],
+      [{"Actor": "조조병#4", "Say": "장군! 다리 뒤 숲에서 흙먼지가 치솟습니다! 복병 아닙니까?"}],
       [{"Wait": 0.5}]
      ],
      [

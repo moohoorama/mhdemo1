@@ -3,8 +3,16 @@
 - 사용자: `c26-bridge` 영상 35초 단축, `S_changban` 서남·동북 확장 및 서남 깊은 숲 조성, 촛불 연기 대신 굵은 흙먼지 이펙트 신설, 조조군 보병·기병 등 50여기 배치, 장비 공격 모션 1프레임/단계(`Tempo: 3`) 가속 요청.
 - `tools/scene_maps/southern_routes.py`, `assets/graphics/maps/S_changban.json`, `assets/graphics/maps/S_changban_broken.json`: `S_changban`을 `origin=[-12, -34], grid=[65, 92]`로 서남(`+v`)·동북(`-v`) 각 8칸 확장하고 서남 깊은 영역(`v=14..24`)에 소나무·활엽수·고목·덤불 숲을 추가해 흙먼지가 숲에서 피어오르도록 재생성.
 - `internal/gui/scene.go`, `internal/gui/scene_edit_side.go`, `internal/scenes/check.go`: 18겹 황토빛 픽셀 구름이 넓게 피어오르는 `dustcloud`(흙먼지) 씬 이펙트 신규 구현 및 검증/에디터 라벨 등록.
-- `assets/scenes/ch26.json`: `c26-bridge`에 하후돈·선봉 3기·본대 48기(경보병·중보병·경기병·궁병) 총 52기 배치(나무 수관 겹침 회피) 및 전원 동북 퇴각 처리, 장비 모든 `attack`/`block`/`Strike`에 `Tempo: 3` 적용, `c26-br04` 카메라를 서남 숲 `[8, 17]`으로 이동해 `dustcloud` 3곳+`birds` 연출.
+- `assets/scenes/ch26.json`: `c26-bridge`에 하후돈·선봉 3기·본대 48기(경보병·중보병·경기병·궁병) 총 52기 배치(나무 수관 겹침 회피) 및 전원 동북 퇴각 처리, 장비 모든 `attack`/`block`/`Strike`에 `Tempo: 3` 적용, `c26-br04` 카메라를 서남 숲 `[8, 17]`으로 이동해 `dustcloud` 3곳+`birds`를 3.5초간 보여준 뒤 `[8, -4]`로 스크롤 복귀(`Wait: 0.9`) 후 대사 출력.
 - 검증: `go test ./internal/scenes/...` 통과, `cmd/_uidemo-vm -ui scenenode -frames 2100`으로 35초 `c26-bridge-v2.mp4` 및 주요 프레임 시각 검증 완료. 결과물: `result/20261206/c26-bridge-polish/`.
+
+## 2026-12-06 전투 승리 연출 프리렌더링 일러스트·가산 빛 파티클 교체 (`victoryBanner`)
+
+- 사용자: 벡터 기반 승리 배너 대신 프리렌더링된 일러스트(수묵·금박 띠, 손각 `승전` 낙관), 중앙 `승리`를 `NotoSerifKR`로 변경, 32×32 세제곱 감쇠(`(1-d/16)^3`) 흰색 빛 이미지를 가산 블렌드(`BlendLighter`)로 그려 아지랑이·빛 입자 연출 요청.
+- `tools/illustrations/ui/victory-ribbon.png`, `victory-seal.png`, `prompts.md`: `codex-image`로 `4-ink-wash.png` 화풍 기준 승리 띠 및 손각 `승전` 낙관 원본 생성 및 프롬프트 기록.
+- `ver5/assets/graphics/ui/victory-ribbon.png`, `victory-seal.png`, `victory-glow.png`: 투명 배경 후처리한 띠(1280×360)·낙관(128×256)과 32×32 세제곱 감쇠 빛 파티클 에셋 저장.
+- `internal/gui/assets.go`, `internal/gui/victory_banner.go`, `internal/gui/victory_banner_test.go`: 벡터 띠·선·낙관·원을 모두 프리렌더링 이미지와 `BlendLighter` 아지랑이·빛 입자로 교체하고, 중앙 `승리`를 `NotoSerifKR` 900으로 통일.
+- 검증: 관련 GUI 테스트·`go vet ./...` 통과, 10초 시퀀스 영상(`victory-10s-v2.mp4`) 및 데스크톱·모바일 캡처 시각 확인 완료. 결과물: `result/20261206/victory-banner/`.
 
 ## 2026-12-06 전투 승리 연출 강화 (`victoryBanner`)
 
