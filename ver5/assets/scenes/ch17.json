@@ -90,13 +90,13 @@
     "장비": {"At": [3, 4], "Face": "NE"},
     "유비": {"At": [5, 3], "Face": "NW"},
     "하인": {"At": [6, 5], "Face": "NW", "Faction": "han", "Sprite": "infantry_noncombat"},
-    "동승": {"At": [8, 3], "Face": "NW", "Off": true}
+    "동승": {"At": [7.25, 1.25], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c17-d01": [
      [
       [{"Actor": "하인", "Face": "NE"}],
-      [{"Actor": "동승", "Move": [6, 3], "Enter": [8, 3], "Face": "NW"}]
+      [{"Actor": "동승", "Move": [6, 3], "Via": [[6, 1.25]], "Enter": [7.25, 1.25], "Face": "NW"}]
      ]
     ],
     "c17-d02": [
@@ -113,7 +113,7 @@
      [
      ],
      [
-      [{"Actor": "동승", "Move": [8, 3], "Exit": true}]
+      [{"Actor": "동승", "Move": [7.25, 1.25], "Via": [[6, 1.25]], "Exit": true}]
      ]
     ],
     "c17-d07": [
@@ -175,13 +175,13 @@
     "장비": {"At": [3, 4], "Face": "NE"},
     "유비": {"At": [5, 3], "Face": "NW"},
     "하인": {"At": [6, 5], "Face": "NW", "Faction": "han", "Sprite": "infantry_noncombat"},
-    "허저": {"At": [8, 3], "Face": "NW", "Off": true}
+    "허저": {"At": [7.25, 1.25], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c17-x00d": [
      [
       [{"Actor": "하인", "Face": "NE"}],
-      [{"Actor": "허저", "Move": [6, 3], "Enter": [8, 3], "Speed": 1.4, "Face": "NW"}],
+      [{"Actor": "허저", "Move": [6, 3], "Via": [[6, 1.25]], "Enter": [7.25, 1.25], "Speed": 1.4, "Face": "NW"}],
       [{"Actor": "유비", "Face": "SE"}]
      ]
     ],
@@ -199,7 +199,7 @@
      [
      ],
      [
-      [{"Actor": "허저", "Move": [8, 3], "Exit": true}]
+      [{"Actor": "허저", "Move": [7.25, 1.25], "Via": [[6, 1.25]], "Exit": true}]
      ]
     ]
    }
@@ -392,13 +392,13 @@
     "장비": {"At": [3, 4], "Face": "NE"},
     "유비": {"At": [5, 3], "Face": "NW"},
     "하인": {"At": [6, 5], "Face": "NW", "Faction": "han", "Sprite": "infantry_noncombat"},
-    "동승": {"At": [8, 3], "Face": "NW", "Off": true}
+    "동승": {"At": [7.25, 1.25], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c17-e00d": [
      [
       [{"Actor": "하인", "Face": "NE"}],
-      [{"Actor": "동승", "Move": [6, 3], "Enter": [8, 3], "Speed": 1.4, "Face": "NW"}],
+      [{"Actor": "동승", "Move": [6, 3], "Via": [[6, 1.25]], "Enter": [7.25, 1.25], "Speed": 1.4, "Face": "NW"}],
       [{"Actor": "유비", "Face": "SE"}]
      ]
     ],
@@ -424,7 +424,7 @@
      [
      ],
      [
-      [{"Actor": "동승", "Move": [8, 3], "Exit": true}]
+      [{"Actor": "동승", "Move": [7.25, 1.25], "Via": [[6, 1.25]], "Exit": true}]
      ]
     ]
    }

@@ -64,6 +64,19 @@ HEADS = Hd.heads({d: crown(d) for d in HAT}, crest=4)
 
 # ---- body ----------------------------------------------------------------------------------
 KIT = dict(cloth=BLUE, tabard=LIGHT_BLUE, guard=BLUE, shield=False, weapon=None, robe=BLUE)
+DARK_VEST = U.BROWN        # themeA -> charcoal outer vest & cape for generic strategist/grand_strategist
+DARK_KIT = dict(KIT, tabard=DARK_VEST)
+
+
+def draw_vest(T, color, trim_col=TRIM, long_vest=False):
+    """Sleeveless outer vest (배자) layered visibly outside the faction robe, leaving faction sleeves & hem visible."""
+    m.ell(T([0, 0, 1.24]), [.49, .36, .35], color)
+    m.ell(T([0, 0, .95]), [.50, .35, .24], color)
+    if long_vest:
+        m.ell(T([0, -.01, .68]), [.50, .36, .28], color)
+        m.box(T([0, -.36, .52]), [.52, .07, .08], trim_col)
+    for s in (-1, 1):
+        m.box(T([s*.14, -.35, 1.24]), [.07, .06, .36], trim_col)
 
 
 def obox(c, x, y, z, color):
@@ -73,35 +86,39 @@ def obox(c, x, y, z, color):
         m.poly([pts[i] for i in ids], color)
 
 
-def panel(top, bottom, width):
-    """Cape panel from the top edge centre to the bottom edge centre: faction cloth, white side edges and hem."""
+def panel(top, bottom, width, color=BLUE):
+    """Cape panel from the top edge centre to the bottom edge centre: cloth, white side edges and hem."""
     across = V([width, 0, 0])
     c, z = (top + bottom)/2, top - bottom
-    obox(c, across, V([0, .07, 0]), z, BLUE)
+    obox(c, across, V([0, .07, 0]), z, color)
     for s in (-1, 1):
         obox(c + across*s/2, V([.06, 0, 0]), V([0, .09, 0]), z, TRIM)
     obox(bottom, across + V([.02, 0, 0]), V([0, .09, 0]), V([0, 0, .07]), TRIM)
 
 
-def cape(p, T, swing=0.):
-    m.ell(T([0, .03, 1.36]), [.47, .32, .2], BLUE)                 # mantle over the shoulders
+def cape(p, T, swing=0., color=BLUE):
+    m.ell(T([0, .03, 1.36]), [.52 if color != BLUE else .47, .37 if color != BLUE else .32, .22 if color != BLUE else .2], color)
     for s in (-1, 1):
-        m.box(T([s*.2, -.27, 1.27]), [.07, .05, .3], TRIM)         # open front edges over the chest
+        m.box(T([s*.2, -.34 if color != BLUE else -.27, 1.25 if color != BLUE else 1.27]), [.07, .06 if color != BLUE else .05, .34 if color != BLUE else .3], TRIM)
     top = T([0, .27, 1.4])
     if p.get('seated'):                                            # stops at the hips, the rest lies behind
         hip = T([0, .3, .8])
-        panel(top, hip, .84)
+        panel(top, hip, .84, color)
         ground = V([0, hip[1] + .5, .06])
-        obox((hip + ground)/2, V([.84, 0, 0]), V([0, 0, .07]), ground - hip, BLUE)
+        obox((hip + ground)/2, V([.84, 0, 0]), V([0, 0, .07]), ground - hip, color)
         obox(ground, V([.86, 0, 0]), V([0, .09, 0]), V([0, 0, .07]), TRIM)
     else:
-        panel(top, T([0, .3 + .1 + swing, .42]), .84)
+        panel(top, T([0, .3 + .1 + swing, .42]), .84, color)
 
 
 def dressed(p, swing=0.):
     _, head = U.soldier(p, 'grand_strategist', weapon=False)
     T = U.transform(p)
-    cape(p, T, swing)
+    if U.KITS.get('grand_strategist') is DARK_KIT:
+        draw_vest(T, DARK_VEST, TRIM, long_vest=False)
+        cape(p, T, swing, color=DARK_VEST)
+    else:
+        cape(p, T, swing)
     return T, head
 
 
@@ -175,7 +192,7 @@ def block(f):
 
 
 def make():
-    U.KITS['grand_strategist'] = KIT
+    U.KITS['grand_strategist'] = DARK_KIT
     R.add_ramps({TRIM: '5566', FAN: 'ABCC', FAN_BACK: 'ABCC'})
     M.KEY2TAG.update({'7': 'g', '8': 'h', '9': 'i'})  # hair keys
     U.WEAPON_COLORS.add(FAN)  # the fan is drawn over the stamped head where it passes in front

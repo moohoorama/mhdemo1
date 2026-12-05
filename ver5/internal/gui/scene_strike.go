@@ -176,6 +176,8 @@ func (g *Game) updateStrike(k *sceneStrike, dt float64) {
 	if k.crit {
 		cue, flash, shake = "crit", "strobe", .45
 		g.spawn("critical", by, at, .7, hot)
+	} else if k.react == "hit" {
+		g.spawn("slash", by, at, .55, spark)
 	} else {
 		g.spawn("block", by, at, .5, spark)
 	}

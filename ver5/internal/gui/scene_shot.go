@@ -408,8 +408,11 @@ var halberdFallen = math.Atan2(-32, -16) + 2*math.Pi
 // drawThrownHalberd draws the "halberd_throw" scene effect at canvas point (x, y), t seconds after it was thrown: it
 // comes in from the south-west on an arc, point first, turns down as it comes and drives its blades slantwise into
 // the ground; once the arrow strikes it (hit >= 0) it is knocked out and falls flat.
-func (g *Game) drawThrownHalberd(dst *ebiten.Image, x, y, t, hit float64) {
-	sx, sy := x-12*32, y+12*16 // twelve cells south-west, where 여포 rides in from
+func (g *Game) drawThrownHalberd(dst *ebiten.Image, x, y, fx, fy float64, hasFrom bool, t, hit float64) {
+	sx, sy := x-12*32, y+12*16 // default: twelve cells south-west, where 여포 rides in from
+	if hasFrom {
+		sx, sy = fx, fy
+	}
 	pos := func(k float64) (float64, float64) {
 		return sx + (x-sx)*k, sy + (y-sy)*k - ShotTune.ThrowPeak*4*k*(1-k)
 	}

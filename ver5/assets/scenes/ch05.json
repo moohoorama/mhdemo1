@@ -94,13 +94,13 @@
     "주인": {"At": [5.25, 1.25], "Face": "SW", "Faction": "merchant", "Sprite": "innkeeper_noncombat", "Stay": true},
     "삿갓 쓴 사내": {"At": [1.25, 2.25], "Face": "SE", "Faction": "wei", "Sprite": "caocao_hat_noncombat", "Off": true, "Pose": "sit"},
     "조조": {"At": [1.25, 2.25], "Face": "SE", "Sprite": "caocao_hat_noncombat", "Pose": "sit"},
-    "관우": {"At": [6.75, 4.75], "Face": "NW", "Off": true},
-    "장비": {"At": [6.75, 4.75], "Face": "NW", "Off": true}
+    "관우": {"At": [6.25, 2.25], "Face": "NW", "Off": true},
+    "장비": {"At": [6.25, 2.25], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c05-c2": [
      [
-      [{"Actor": "유비", "Move": [2.25, 2.25]}, {"Actor": "장비", "Move": [3.25, 1.75], "Via": [[5.75, 4.75], [5.75, 1.75]], "Enter": [6.75, 4.75], "After": 0.3}, {"Actor": "관우", "Move": [3.25, 3.25], "Via": [[5.75, 4.75], [5.75, 3.25]], "Enter": [6.75, 4.75], "After": 0.9}],
+      [{"Actor": "유비", "Move": [2.25, 2.25]}, {"Actor": "장비", "Move": [3.25, 1.75], "Via": [[5.25, 2.25], [5.25, 1.75]], "Enter": [6.25, 2.25], "After": 0.3}, {"Actor": "관우", "Move": [3.25, 3.25], "Via": [[5.25, 2.25], [5.25, 3.25]], "Enter": [6.25, 2.25], "After": 0.9}],
       [{"Actor": "유비", "Face": "NW"}, {"Actor": "장비", "Face": "NW", "Play": "action", "Emote": "!"}, {"Actor": "관우", "Face": "NW"}]
      ]
     ],

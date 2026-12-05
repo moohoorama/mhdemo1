@@ -260,6 +260,50 @@ def make_lubu_unarmed():
     return M.rider_build(HC.KIT, weapon='none'), M.Hd.heads(LUBU, crest=Hd.FEATHER_ROWS)
 
 
+LUBU_FOOT_KIT = 'hero_lubu_foot'
+
+
+def make_lubu_foot():
+    """도보 여포 (방천화극): 말에서 내린 여포 — 금투구·꿩깃, 철갑·금어깨·붉은 망토, 방천화극 6동작 8방향."""
+    lubu_steel()
+    U.KITS[LUBU_FOOT_KIT] = dict(cloth=U.STEEL, robe=U.RED, guard=U.BLUE, shoulder=U.GOLD,
+                                 tabard=U.GOLD, shield=False, weapon='spear')
+    orig_soldier = U.soldier
+
+    def halberd_soldier(p, kit, weapon=True):
+        faces, head = orig_soldier(p, kit, False)
+        if kit != LUBU_FOOT_KIT:
+            return faces, head
+        T = U.transform(p)
+        # Crimson cape down his back (matching lubu_noncombat)
+        m.box(T([0, .29, 1.03]), [.7, .05, .84], U.BROWN)
+        m.box(T([0, .22, 1.42]), [.7, .12, .1], U.BROWN)
+        if weapon:
+            hand = T(p['hands'][1])
+            d = M.A.unit(T(p.get('weapon_dir', [0, -.35, .94])) - T([0, 0, 0]))
+            side = U.facing(d) * .1
+            # Sky Piercer (방천화극) shaft, spear tip, twin crescent blades, gold collar & red tassel
+            m.rod(hand - d*.65, hand + d*1.65, .045, '#966131')
+            tip, base = hand + d*2.15, hand + d*1.70
+            m.poly([base - side*1.2, tip, base + side*1.2, base - d*.06], '#d6e7ec')
+            ts = np.linspace(0, 1, 7)
+            bulge = [np.sin(np.pi * t) for t in ts]
+            for s_ in (1, -1):
+                inner = [base - d*.3 + d*.5*t + side*s_*(1.0 + .9*b) for t, b in zip(ts, bulge)]
+                outer = [base - d*.3 + d*.5*t + side*s_*(1.0 + 3.4*b) for t, b in zip(ts, bulge)]
+                U.strip(inner, outer, '#d6e7ec')
+            m.rod(base - d*.38, base - d*.26, .065, GOLD)
+            m.ell(base - d*.48, [.09, .09, .12], U.RED)
+        return m.meshes, head
+
+    U.soldier = halberd_soldier
+    inner, block = U.foot_unit(LUBU_FOOT_KIT), Bl.foot(LUBU_FOOT_KIT)
+
+    def build(row, f, style=None):
+        return block(f, Bl.SELECTED) if row == B.BLOCK else inner(row, f, style)
+    return build, M.Hd.heads(LUBU, crest=Hd.FEATHER_ROWS)
+
+
 def make_liubei_mounted():
     """유비 riding (story scenes): his scene robe (the white coat, gold shoulders, leather belt, white inner collar of
     civilian.py's chosen look, as civ3d.py dresses it) on the light rider, his black topknot under the small gold
@@ -593,6 +637,7 @@ M.register('dongzhuo_mounted', make_dongzhuo_mounted)
 M.register('lubu', make_lubu, vertical_spear=True)
 M.register('lubu_bow', make_lubu_bow)
 M.register('lubu_unarmed', make_lubu_unarmed)
+M.register('lubu_foot_halberd', make_lubu_foot)
 M.register('liubei_mounted', make_liubei_mounted)
 M.register('liubei_mounted_sword', make_liubei_mounted_sword)
 M.register('yuanshao', make_yuanshao, vertical_spear=True)

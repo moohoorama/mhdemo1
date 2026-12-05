@@ -11,7 +11,7 @@
 | `longzhong` | 24장 융중대(`assets/scenes/ch24.json`의 `c24-longzhong`) | 제갈량의 계책: 군웅 이름 → 조조·손권의 먹 → 형주·익주 금빛 → 완·낙양, 진천으로 붉은 화살. 유비의 반문에 지도가 사라진다 |
 | `act1` | 1막 끝(`story16.json`의 `c16-summary`~`c16-sum7`, `ch16.json`) | 1막 요약. 끝나면 17장 궁궐 알현으로 바로 이어진다 |
 | `act2` | 2막 끝 연의(`story27.json` `c27-summary`~`c27-sum5`)·가상(`story27v.json` `c27v-…`) | 2막 요약과 3막 앞 세력 구도. 마지막 줄은 서쪽(유장·장로·마초)으로 눈을 돌리는 세 세력 |
-| 지난 이야기 | 오른쪽 7할 배경(`assets/graphics/ui/chronicle/map.png`) | 고른 지점이 오른쪽 아래 빈 자리에 오도록 지도를 옮기고 물결 고리를 띄운다 |
+| 지난 이야기 | 오른쪽 7할 배경(공유 `assets/graphics/inkmap/map.png`) | 고른 지점이 오른쪽 아래 빈 자리에 오도록 지도를 옮기고 물결 고리를 띄운다 |
 
 ## 그림을 만드는 방법
 
@@ -26,11 +26,10 @@
   - 땅 = 바탕보다 조금 밝게(잉크 색을 알파로 얹음).
   - 고도를 0–3000m로 정규화해 네 단으로 끊고, 단의 경계에 값 노이즈를 섞어 마른 붓 자국처럼 들쭉날쭉하게 한 뒤 높을수록 덜 밝게 한다(산은 땅보다 어둡지만 바다보다는 밝다).
   - 해안선 근처 띠에 성긴 노이즈 점을 찍어 마른 붓 해안선을 만든다.
-  - 가장자리 50~60px은 알파를 줄여 화면에 스며들게 한다.
-- 결과는 "잉크 색 + 밝기를 알파로" 한 장이다. 배경이 무슨 색이든 그 위에 얹힌다.
+- 결과는 "잉크 색 + 밝기를 알파로" 한 장(`assets/graphics/inkmap/map.png` + `map.json`, 2400×1936, 동경 98.5°~127.5°·북위 23.0°~42.5°, 가장자리 페이드아웃 없음)이다. 모든 쇼(`act1`, `act2`, `longzhong`)와 지난 이야기 배경이 이 한 장을 공유해 런타임에 각자의 `Lon0~Lat1` 범위로 위치·배율만 맞춰 그린다.
 - 시대 보정(`tools/ui/era_han.json`, `chronicle_map_drafts.era`): 자료는 오늘의 지형이라 후한 말(200년 무렵)에 맞게 덧씌운다. 담기양 『중국역사지도집』 동한·삼국 도면을 기준으로 적당히 맞춘 것이다.
   - 뺀다: 후대에 생긴 호수(홍쩌호·가오유호·웨이산호·뤄마호), 현대 저수지(단장커우·관팅·신안장 등 `Shuiku`), 회수가 홍쩌호를 거쳐 장강으로 가는 후대 물길(`Hudi`의 동쪽 구간).
-  - 더한다: 회수가 회포 쪽으로 곧장 바다에 드는 하구, 거야택(연주의 큰 호수), 운몽택(강한평원의 습지: 노이즈로 군데군데 물이 고인 모습).
+  - 더한다: 회수가 회포 쪽으로 곧장 바다에 드는 하구, 운몽택(강한평원의 습지: 노이즈로 군데군데 물이 고인 모습). (거야택은 늪지대 성격을 감안해 생략)
   - 바다로 되돌린다: 황하가 흙을 쌓아 넓힌 장쑤 해안, 황하 삼각주(둥잉), 발해 서안.
 
 ### 2. 세력의 먹 번짐 (region_<id>.png)
@@ -55,8 +54,8 @@ curl -sf -o dem/t_X_Y.png https://s3.amazonaws.com/elevation-tiles-prod/terrariu
 curl -sfL -o ne/rivers.json https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson
 curl -sfL -o ne/lakes.json  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson
 
-python3 -I tools/ui/inkmap_bake.py dem ne assets/graphics/inkmap/act1      # map.png, region_*.png, dab.png, swords.png
-python3 -I tools/ui/chronicle_map_drafts.py --bake dem ne assets/graphics/ui/chronicle   # 지난 이야기 배경
+python3 -I tools/ui/inkmap_bake.py --base dem ne assets/graphics/inkmap    # 공유 바탕 지도 map.png, map.json
+python3 -I tools/ui/inkmap_bake.py dem ne assets/graphics/inkmap/act1      # region_*.png, dab.png, swords.png
 ```
 
 `show.json`의 지도 범위(`Lon0`~`Lat1`)는 굽기와 게임이 같이 쓴다. 화면을 꽉 채우는 쇼(`Solid`)는 범위의 가로세로 비가 화면(1280×850)과 같도록 잡는다.

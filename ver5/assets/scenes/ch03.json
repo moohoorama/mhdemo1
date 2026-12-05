@@ -148,9 +148,9 @@
     ],
     "c03-r9": [
      [
-      [{"Actor": "장비", "Move": [5, 4]}],
-      [{"Actor": "장비", "Move": [7, 4], "Exit": true}, {"Actor": "관우", "Move": [5, 4], "After": 0.3}],
-      [{"Actor": "관우", "Move": [7, 4], "Exit": true}, {"Actor": "유비", "Face": "SE"}]
+      [{"Actor": "장비", "Move": [2.25, 2.75]}],
+      [{"Actor": "장비", "Move": [2.25, 5.25], "Exit": true}, {"Actor": "관우", "Move": [2.25, 2.75], "Via": [[0.25, 2.25], [2.25, 2.25]], "After": 0.3}],
+      [{"Actor": "관우", "Move": [2.25, 5.25], "Exit": true}, {"Actor": "유비", "Face": "SW"}]
      ]
     ]
    }

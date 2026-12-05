@@ -115,8 +115,8 @@
     "Rules": {"StageLevelStep": 1, "ExpAction": 16, "ExpRatioPower": 4, "ExpMaxFactor": 3, "DuelXPPct": 70, "JoinShift": false}},
    {"ID": "flat_normal", "Name": "완만 어려움", "Desc": "2026-11-11~12 완만한 성장 곡선의 어려움입니다(디버그).", "EnemyShift": 0, "XPPct": 110, "Debug": true,
     "Rules": {"StageLevelStep": 1, "ExpAction": 16, "ExpRatioPower": 4, "ExpMaxFactor": 3, "DuelXPPct": 70, "JoinShift": false}},
-   {"ID": "flat_hard", "Name": "완만 매우 어려움", "Desc": "2026-11-11~12 완만한 성장 곡선의 매우 어려움입니다(디버그).", "EnemyShift": 0.12, "XPPct": 65, "Debug": true,
-    "Rules": {"StageLevelStep": 1, "ExpAction": 16, "ExpRatioPower": 4, "ExpMaxFactor": 3, "DuelXPPct": 70, "JoinShift": false}}
+   {"ID": "flat_hard", "Name": "완만 매우 어려움", "Desc": "경험치와 레벨 상승이 완만한 매우 어려움입니다.", "EnemyShift": 0, "XPPct": 53,
+    "Rules": {"StageLevelStep": 1, "TraitCostPct": 67}}
   ],
   "RankLead": {
    "rabble": -0.14,

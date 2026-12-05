@@ -1,7 +1,6 @@
 package gui
 
 import (
-	"encoding/json"
 	"fmt"
 	"image"
 	"image/color"
@@ -614,30 +613,29 @@ func (g *Game) chronicleDetail(dst *ebiten.Image, r image.Rectangle) {
 	g.label(dst, "지금 진행과 저장은 그대로 남습니다.", left, float64(r.Max.Y-8), 13, muted)
 }
 
-// chronMapBounds is the stretch of land the chronicle's map shows (graphics/ui/chronicle/map.json, written with the
-// map by tools/ui/chronicle_map_drafts.py --bake): mercator between those longitudes and latitudes.
-type chronMapBounds struct{ Lon0, Lon1, Lat0, Lat1 float64 }
-
 // chronMapZoom is how much larger than its panel the map is drawn, so it can be moved to bring the point into view;
-// chronMapSpot is where in the panel (fractions of it) the point is brought, the empty space under the words.
-const chronMapZoom = 1.6
+// chronMapSpanLon is the longitude span (degrees) across the panel at zoom 1; chronMapSpot is where in the panel
+// (fractions of it) the point is brought, the empty space under the words.
+const (
+	chronMapZoom    = 1.6
+	chronMapSpanLon = 19.5
+)
 
 var chronMapSpot = [2]float64{.70, .80}
 
-// chronicleMap draws the ink map of the Han lands faintly over r, behind the point's words, moved so that where
-// the point happened sits in the panel's empty lower right (gliding there when another point is chosen), and there
-// rings spreading out like a stone dropped in water.
+// chronicleMap draws the shared ink base map (graphics/inkmap/map.png) faintly over r, behind the point's words,
+// moved so that where the point happened sits in the panel's empty lower right (gliding there when another point is
+// chosen), and there rings spreading out like a stone dropped in water.
 func (g *Game) chronicleMap(dst *ebiten.Image, r image.Rectangle, at [2]float64) {
 	a, v := g.assets, &g.chron
-	img := a.chronicleArt("map")
-	b := a.chronicleMapBounds()
+	img, b := a.inkBaseMap()
 	if img == nil || b.Lon1 == b.Lon0 {
 		return
 	}
-	w, h := float64(r.Dx())*chronMapZoom, float64(r.Dy())*chronMapZoom
-	merc := func(lat float64) float64 { return math.Log(math.Tan(math.Pi/4 + lat*math.Pi/360)) }
+	w := float64(r.Dx()) * chronMapZoom * (b.Lon1 - b.Lon0) / chronMapSpanLon
+	h := w * float64(img.Bounds().Dy()) / float64(img.Bounds().Dx())
 	u := (at[0] - b.Lon0) / (b.Lon1 - b.Lon0)
-	t := (merc(b.Lat1) - merc(at[1])) / (merc(b.Lat1) - merc(b.Lat0))
+	t := (mercY(b.Lat1) - mercY(at[1])) / (mercY(b.Lat1) - mercY(b.Lat0))
 	if at != [2]float64{} {
 		want := [2]float64{chronMapSpot[0]*float64(r.Dx()) - u*w, chronMapSpot[1]*float64(r.Dy()) - t*h}
 		if !v.mapSet {
@@ -664,19 +662,6 @@ func (g *Game) chronicleMap(dst *ebiten.Image, r image.Rectangle, at [2]float64)
 	}
 	pulse := .7 + .3*math.Sin(float64(g.ticks)/30)
 	dot(clip, x, y, 2.6, withAlpha(ring, pulse))
-}
-
-// chronicleMapBounds reads graphics/ui/chronicle/map.json once; zero when it is missing.
-func (a *Assets) chronicleMapBounds() chronMapBounds {
-	if a.chronicleBounds == nil {
-		a.chronicleBounds = &chronMapBounds{}
-		if b, err := os.ReadFile(filepath.Join(a.dir, "ui", "chronicle", "map.json")); err == nil {
-			if err = json.Unmarshal(b, a.chronicleBounds); err != nil {
-				log.Printf("chronicle map: %v", err)
-			}
-		}
-	}
-	return *a.chronicleBounds
 }
 
 func withAlpha(c color.NRGBA, a float64) color.NRGBA {

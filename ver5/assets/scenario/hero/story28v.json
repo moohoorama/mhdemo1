@@ -1,12 +1,6 @@
 {
  "Nodes": [
   {
-   "ID": "c28v-card",
-   "Kind": "narrate",
-   "Text": "3막 한실중흥",
-   "Card": true
-  },
-  {
    "ID": "c28v-walk",
    "Kind": "explore",
    "Explore": "explore28v_xiangyang",

@@ -23773,6 +23773,287 @@
      16
     ]
    }
+  },
+  "well_rubble": {
+   "file": "tiles/well_rubble.png",
+   "size": [
+    37,
+    28
+   ],
+   "pivot": [
+    19,
+    19
+   ],
+   "layer": "object",
+   "shadow_mask": {
+    "file": "tiles/well_rubble_shadow.png",
+    "pivot": [
+     18,
+     10
+    ]
+   }
+  },
+  "iwall_04_0": {
+   "file": "tiles/iwall_04_0.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_04_1": {
+   "file": "tiles/iwall_04_1.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_04_2": {
+   "file": "tiles/iwall_04_2.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_08_0": {
+   "file": "tiles/iwall_08_0.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_08_1": {
+   "file": "tiles/iwall_08_1.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_08_2": {
+   "file": "tiles/iwall_08_2.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_12_0": {
+   "file": "tiles/iwall_12_0.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_12_1": {
+   "file": "tiles/iwall_12_1.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "iwall_12_2": {
+   "file": "tiles/iwall_12_2.png",
+   "size": [
+    32,
+    113
+   ],
+   "pivot": [
+    15,
+    104
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "imperial palace indoor wall height block (palace_iwall.py)",
+   "shadow": false
+  },
+  "floor_iwall": {
+   "file": "tiles/floor_iwall.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    15,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "made": "imperial palace indoor wall-top cap (palace_iwall.py)",
+   "shadow": false
+  },
+  "city_house_0": {
+   "file": "tiles/city_house_0.png",
+   "size": [
+    64,
+    53
+   ],
+   "pivot": [
+    32,
+    37
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "burnt_city_house_0": {
+   "file": "tiles/burnt_city_house_0.png",
+   "size": [
+    64,
+    34
+   ],
+   "pivot": [
+    32,
+    18
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "city_house_1": {
+   "file": "tiles/city_house_1.png",
+   "size": [
+    64,
+    50
+   ],
+   "pivot": [
+    32,
+    34
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "burnt_city_house_1": {
+   "file": "tiles/burnt_city_house_1.png",
+   "size": [
+    64,
+    36
+   ],
+   "pivot": [
+    32,
+    20
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "city_house_2": {
+   "file": "tiles/city_house_2.png",
+   "size": [
+    64,
+    54
+   ],
+   "pivot": [
+    32,
+    38
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "burnt_city_house_2": {
+   "file": "tiles/burnt_city_house_2.png",
+   "size": [
+    64,
+    39
+   ],
+   "pivot": [
+    32,
+    23
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "city_house_3": {
+   "file": "tiles/city_house_3.png",
+   "size": [
+    64,
+    49
+   ],
+   "pivot": [
+    32,
+    33
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
+  },
+  "burnt_city_house_3": {
+   "file": "tiles/burnt_city_house_3.png",
+   "size": [
+    64,
+    36
+   ],
+   "pivot": [
+    32,
+    20
+   ],
+   "layer": "object",
+   "scale": "battle",
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_kit.py)"
   }
  }
 }

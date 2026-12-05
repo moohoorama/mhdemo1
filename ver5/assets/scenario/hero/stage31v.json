@@ -1,0 +1,331 @@
+{
+ "ID": "B31V",
+ "Name": "양평관 확보",
+ "Faction": "wei",
+ "Armies": [
+  {"Faction": "shu", "Name": "유비군", "Ally": true},
+  {"Faction": "wei", "Name": "조조군"}
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "liubei",
+  "huangzhong",
+  "fazheng"
+ ],
+ "Excluded": [
+  "zhugeliang",
+  "zhaoyun",
+  "weiyan",
+  "guanyu",
+  "mifang"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "since:gate-held>=1",
+    "at:ally:10"
+   ],
+   "Text": "양평관 관문에 아군이 서서 한 턴을 넘긴다"
+  },
+  {
+   "If": [
+    "defeated:xiahoushang"
+   ],
+   "Text": "하후상을 물리친다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "TurnLimit": 20,
+ "Map": "map31v.json",
+ "Allies": [
+  {"X": 15, "Y": 19},
+  {"X": 14, "Y": 19},
+  {"X": 16, "Y": 19},
+  {"X": 13, "Y": 20},
+  {"X": 15, "Y": 20},
+  {"X": 17, "Y": 20},
+  {"X": 14, "Y": 21},
+  {"X": 16, "Y": 21},
+  {"X": 12, "Y": 20},
+  {"X": 18, "Y": 20}
+ ],
+ "Recommend": {
+  "liubei": {"X": 15, "Y": 19},
+  "fazheng": {"X": 14, "Y": 19},
+  "huangzhong": {"X": 16, "Y": 19}
+ },
+ "Enemies": [
+  {
+   "Character": "wangping",
+   "X": 15,
+   "Y": 14,
+   "Rank": "officer",
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 14,
+   "Y": 15,
+   "Shift": -0.15,
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 15,
+   "Shift": -0.15,
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 14,
+   "Y": 13,
+   "Shift": -0.15,
+   "Group": "wangping-outpost",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 13,
+   "Y": 10,
+   "Shift": -0.16,
+   "Group": "wei-ridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 11,
+   "Y": 10,
+   "Shift": -0.16,
+   "Group": "wei-ridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 10,
+   "Shift": -0.16,
+   "Group": "wei-ridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 10,
+   "Shift": -0.16,
+   "Group": "wei-ridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "xiahoushang",
+   "X": 15,
+   "Y": 7,
+   "Rank": "commander",
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 14,
+   "Y": 8,
+   "Shift": -0.15,
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 8,
+   "Shift": -0.15,
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 13,
+   "Y": 7,
+   "Shift": -0.15,
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 7,
+   "Shift": -0.15,
+   "Group": "wei-pass",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 14,
+    "Y": 7,
+    "W": 3,
+    "H": 3
+   },
+   "Name": "양평관 관문",
+   "Description": "한 턴 동안 지켜 점령할 양평관 관문과 관청"
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b31v-zhangfei-xiahoushang",
+   "Ally": "zhangfei",
+   "Enemy": "xiahoushang",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "xiahoushang": "guards"
+   },
+   "Text": "장비가 하후상과 열 합을 겨루어 기세를 꺾고 관문 쪽으로 몰아붙였다.",
+   "Beats": [
+    {"Kind": "talk", "Title": "장비가 하후상을 불러 세우다", "Speech": "거기 반듯한 젊은 장수! 하후연은 어딜 가고 네가 문지기냐?", "Side": 0, "Duration": 3.0},
+    {"Kind": "talk", "Title": "하후상이 칼을 뽑아 맞서다", "Speech": "하후상 백인이다! 양평관 문턱은 한 걸음도 넘기지 않겠다!", "Side": 1, "Duration": 3.0},
+    {"Kind": "approach", "Title": "두 장수가 맞부딪치다", "Speech": "", "Side": 0, "Duration": 1.2},
+    {"Kind": "yielding-block", "Title": "장비의 사모를 하후상이 힘겹게 막아 내다", "Speech": "크윽…… 이 무게는 소문 이상이군!", "Side": 0, "Duration": 1.3},
+    {"Kind": "block", "Title": "하후상이 반격하나 장비가 가볍게 받아 내다", "Speech": "제법 곧은 칼솜씨구먼! 근디 힘이 약혀!", "Side": 1, "Duration": 1.2},
+    {"Kind": "dodge", "Title": "장비의 찌르기를 하후상이 간신히 비켜 내다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "block", "Title": "하후상이 틈을 노리나 장비가 끄떡없다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "yielding-block", "Title": "장비의 연타에 하후상이 뒤로 밀리다", "Speech": "(정면으로 버틸 상대가 아니다……)", "Side": 0, "Duration": 1.3},
+    {"Kind": "block", "Title": "하후상이 자세를 가다듬고 맞받다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "dodge", "Title": "장비의 호통과 일격을 하후상이 흘려보내다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "block", "Title": "하후상이 견제하며 거리를 재다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "yielding-block", "Title": "장비가 힘을 실어 내리치다", "Speech": "끄응……!", "Side": 0, "Duration": 1.2},
+    {"Kind": "block", "Title": "하후상이 마지막 합을 막고 물러설 틈을 열다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "draw", "Title": "하후상이 관문 쪽으로 물러나 대열을 정비하다", "Speech": "관문을 지키는 것이 내 임무다! 대열을 모아 막아라!", "Side": 1, "Duration": 2.6}
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b31v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahoushang",
+       "Text": "유비가 성도에 머물러 있을 거라 하시더니…… 직접 양평관으로 올라왔구나! 전초 목책부터 굳게 막아라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "fazheng", "Facing": "SE"},
+       {"Kind": "face", "Unit": "liubei", "Facing": "NW"}
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "fazheng",
+       "Text": "주공, 예상대로 하후연의 주력이 동쪽으로 빠졌습니다. 앞쪽 목책을 뚫고 양평관 관문을 쥐십시오.",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "fazheng", "Facing": "NE"},
+       {"Kind": "face", "Unit": "liubei", "Facing": "NE"}
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "east-feint",
+   "If": [
+    "round>=4",
+    "turnstart:enemy",
+    "alive:xiahoushang"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahoushang",
+       "Text": "동쪽 남정에서 원군이 오려다 되돌아갔다고?! 상용의 제갈량이 한수 길로 밀려온다니…… 숙부님께서는 이쪽으로 못 오시겠군. 우리 손으로 끝까지 버틴다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "gate-held",
+   "If": [
+    "at:ally:10"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "liubei",
+       "Text": "양평관 관문에 발을 디뎠다! 한 턴만 더 버티면 관문은 우리 손에 들어온다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 2000
+ }
+}

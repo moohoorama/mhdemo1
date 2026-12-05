@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Bakes the pictures of an ink-map show (a story scene's map unrolled over the screen, e.g. 융중대) from its
-show.json, in the chronicle map's style (갈필 계단, see chronicle_map_drafts.py):
+"""Bakes the shared base map and per-show overlays of ink-map shows (e.g. act1, act2, longzhong) in the chronicle
+map's style (갈필 계단, see chronicle_map_drafts.py):
 
+  python3 -I tools/ui/inkmap_bake.py --base <dem dir> <natural earth dir> assets/graphics/inkmap
   python3 -I tools/ui/inkmap_bake.py <dem dir> <natural earth dir> assets/graphics/inkmap/longzhong
 
-writes into the show's folder
-  map.png             the land, ink colour with the light as alpha, the sea and rivers left empty
+--base writes the single shared base map used by every ink-map show and the chronicle panel:
+  map.png             the land, ink colour with the light as alpha, the sea and rivers left empty (no edge fade)
+  map.json            the mercator bounds (Lon0, Lon1, Lat0, Lat1) of map.png
+
+Per-show invocation writes into the show's folder:
   region_<id>.png     a region's wash: the ink's density as alpha, ragged like a dry brush, and as its grey when the
                       wash reaches each dot (dark where it starts, the region's From, to light at its far edge); a region
                       with Soft is a veil instead: everything outside its Poly, the edge blurred Soft px wide
@@ -25,6 +29,30 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chronicle_map_drafts as m  # noqa: E402
 
 W = 1600
+BASE_W = 2400
+BASE_BOUNDS = {"Lon0": 98.5, "Lon1": 127.5, "Lat0": 23.0, "Lat1": 42.5}
+
+
+def bake_base(demdir, ne, out):
+    """Bake the single shared base map (map.png + map.json) covering all shows and the chronicle panel."""
+    m.LON0, m.LON1, m.LAT0, m.LAT1 = BASE_BOUNDS["Lon0"], BASE_BOUNDS["Lon1"], BASE_BOUNDS["Lat0"], BASE_BOUNDS["Lat1"]
+    x0, y0 = m.merc(m.LON0, m.LAT1)
+    x1, y1 = m.merc(m.LON1, m.LAT0)
+    h = int(round(BASE_W * (y1 - y0) / (x1 - x0)))
+    e, place = m.crop(m.dem(demdir), BASE_W, h)
+    e, riv = m.era(e, ne, BASE_W, h, place, scale=2.2)
+    light, dark = m.style(2, e, riv, place, BASE_W, h)
+    rgba = np.zeros((h, BASE_W, 4), np.float32)
+    rgba[..., :3] = m.INK[2]
+    rgba[..., 3] = light * 255
+    accent = dark > light
+    rgba[accent, :3] = 0
+    rgba[accent, 3] = dark[accent] * 255
+    os.makedirs(out, exist_ok=True)
+    save(os.path.join(out, "map.png"), rgba)
+    with open(os.path.join(out, "map.json"), "w") as f:
+        json.dump(BASE_BOUNDS, f)
+    print(f"baked base map {BASE_W}x{h} -> {out}/map.png")
 
 
 def save(path, rgba):
@@ -51,6 +79,9 @@ def swords(path, n=192):
 
 
 def main():
+    if sys.argv[1] == "--base":
+        bake_base(*sys.argv[2:5])
+        return
     demdir, ne, out = sys.argv[1:4]
     show = json.load(open(os.path.join(out, "show.json")))
     m.LON0, m.LON1, m.LAT0, m.LAT1 = show["Lon0"], show["Lon1"], show["Lat0"], show["Lat1"]
@@ -59,17 +90,7 @@ def main():
     h = int(round(W * (y1 - y0) / (x1 - x0)))
     e, place = m.crop(m.dem(demdir), W, h)
     e, riv = m.era(e, ne, W, h, place, scale=1.8)
-    light, dark = m.style(2, e, riv, place, W, h)
-    rgba = np.zeros((h, W, 4), np.float32)
-    rgba[..., :3] = m.INK[2]
-    rgba[..., 3] = light * 255
-    accent = dark > light
-    rgba[accent, :3] = 0
-    rgba[accent, 3] = dark[accent] * 255
     yy, xx = np.mgrid[0:h, 0:W]
-    edge = np.minimum.reduce([xx, yy, W - 1 - xx, h - 1 - yy]).astype(np.float32)
-    rgba[..., 3] *= np.clip(edge / 50, 0, 1)
-    save(os.path.join(out, "map.png"), rgba)
 
     land = np.clip((m.blur((e > 0).astype(np.float32), 2.0) - .25) / .5, 0, 1) * (1 - riv)
     # every region's border wanders through the same slow warp, and each dot belongs to one region only (the one

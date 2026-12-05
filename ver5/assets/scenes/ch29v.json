@@ -53,7 +53,7 @@
   "c29v-council": {
    "Map": "S_xuzhou_hall",
    "Music": "mystical-china",
-   "Nodes": ["c29v-council", "c29v-c01", "c29v-c02", "c29v-c03", "c29v-c04", "c29v-c05", "c29v-c06", "c29v-c07", "c29v-c08", "c29v-c09", "c29v-c10", "c29v-c11", "c29v-c12"],
+   "Nodes": ["c29v-council", "c29v-c01", "c29v-c02", "c29v-c03", "c29v-c04", "c29v-c05", "c29v-c06", "c29v-c07", "c29v-c08", "c29v-c09", "c29v-c10", "c29v-c11", "c29v-c12", "c29v-c13", "c29v-c14", "c29v-c15"],
    "Cast": {
     "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
     "관우": {"At": [2, 2], "Face": "SE"},
@@ -64,7 +64,8 @@
     "방통": {"At": [6, 3], "Face": "NW"},
     "서서": {"At": [6, 4], "Face": "NW"},
     "황충": {"At": [6, 5], "Face": "NW"},
-    "법정": {"At": [4, 5], "Face": "NE"}
+    "법정": {"At": [4, 5], "Face": "NE"},
+    "맹달": {"At": [3, 6], "Face": "NE", "Off": true}
    },
    "Beats": {
     "c29v-c03": [
@@ -90,6 +91,16 @@
     "c29v-c12": [
      [
       [{"Actor": "관우", "Play": "action"}]
+     ]
+    ],
+    "c29v-c13": [
+     [
+      [{"Actor": "맹달", "Move": [3, 5], "Enter": [3, 7], "Face": "NE", "Speed": 1.5}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c29v-c15": [
+     [
+      [{"Actor": "유비", "Face": "SW"}, {"Actor": "법정", "Face": "NE"}]
      ]
     ]
    }

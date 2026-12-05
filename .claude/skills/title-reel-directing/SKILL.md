@@ -38,10 +38,10 @@ Before creating maps or sprites for a multi-cut forced-scroll sequence:
    cd ver5 && python3 tools/title_reel/build.py
    ```
 2. Check `ver5/assets/scenes/title/unlock.json` so all cuts in a multi-cut sequence share the same unlock waypoint (or are omitted if meant to show on a fresh title screen). `cmd/_uidemo-vm -ui titlereel -node <first_cut>` clears `r.unlock` automatically so all follow-up cuts play sequentially during capture.
-3. Capture at 60fps (`-crf 10`) and upscale 2× nearest-neighbor to `2560×1700` (`flags=neighbor`, 1-second keyframes `-g 60`) so pixel art stays razor-sharp on Retina displays:
+3. Capture at 60fps (`-crf 10`) and transcode for **instant browser/mobile pseudo-streaming** (`1920×1276` nearest-neighbor, H.264 `main` level 4.1, `-movflags +faststart`, 1-second keyframes `-g 60`, bitrate capped at `2.5 Mbps` so files stay ~5–10 MB and start playing immediately without buffering):
    ```sh
    cd ver5 && caffeinate -d -i go run ./cmd/_uidemo-vm -ui titlereel -node <id> -frames <N> -crf 10 -mp4 <tmp_1x.mp4>
-   ffmpeg -y -loglevel error -i <tmp_1x.mp4> -vf "scale=2560:1700:flags=neighbor" -c:v libx264 -preset fast -r 60 -g 60 -crf 12 -pix_fmt yuv420p -movflags +faststart <out_2x.mp4>
+   ffmpeg -y -loglevel error -i <tmp_1x.mp4> -vf "scale=1920:1276:flags=neighbor" -c:v libx264 -profile:v main -level 4.1 -preset fast -r 60 -g 60 -crf 23 -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -movflags +faststart <out_stream.mp4>
    rm -f <tmp_1x.mp4>
    ```
 4. Extract key frames across every cut with `ffmpeg` and visually inspect them before reporting.

@@ -395,7 +395,7 @@ POSE_COLORS = {'xiandi': ['horseSkin1=#c44a3a', 'horseSkin2=#902c28', 'horseSkin
 POSE_SHEET_HEAD = {'guanyu', 'xiandi'}  # their sheets' heads differ from the civilian pick: pose frames take the sheet's
 # poses added to existing officers' sheets (their other rows are not redrawn)
 OFFICER_POSES = {'liubei': ['sit'], 'guanyu': ['sit'], 'zhangfei': ['sit', 'point'], 'caocao': ['sit', 'bow'], 'sunjian': ['sit'],
-                 'yuanshao': ['sit'], 'zhaoyun': ['sit'], 'dongzhuo': ['sit'], 'yuanshu': ['sit'], 'gongsunzan': ['sit', 'draw'],
+                 'yuanshao': ['sit'], 'zhaoyun': ['sit'], 'dongzhuo': ['sit', 'lie'], 'yuanshu': ['sit'], 'gongsunzan': ['sit', 'draw'],
                  'infantry': ['sit', 'sitground', 'prostrate'], 'xiandi': ['throne']}
 
 

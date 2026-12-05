@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Build the dedicated Title Reel maps for 십상시의 난:
-  (Cut 1 eunuchs1 uses the existing S_title_luoyang map's NE walled palace gate directly.)
-  2. S_title_eunuchs_palace : long SW (+v) -> NE (-v) imperial palace outdoor garden road lit by lanterns (no ground fire)
+"""Build the four dedicated Title Reel maps for 십상시의 난 (A/B/C/D):
+  1. S_title_eunuchs_gate   : S_title_luoyang's avenue & grand NE palace_gate, with B's imperial palace garden
+                              (crimson carpet, red pillars, lanterns, garden trees) visible behind the palace wall
+  2. S_title_eunuchs_palace : long SW (+v) -> NE (-v) imperial palace outdoor garden road lit by lanterns,
+                              ending at a continuous edge-to-edge vermilion palace wall + grand palace_gate + inner halls
   3. S_title_eunuchs_hall   : Y-shaped imperial palace interior using solid 3D imperial indoor wall height blocks
-                              (height '8' / ground 'I', iwall) that physically occlude the upper corridor behind the wall
-  4. S_title_eunuchs_escape : towering height-4 Luoyang city wall (like S_changshe_wall) in SW with an open city gate
-                              (sgate_open) visible on its SW face -> night road NE -> wide plain for Dong Zhuo's army
+                              (height '8' / ground 'I', iwall) with extra-long NE corridors so nobody reaches the end
+  4. S_title_eunuchs_escape : towering height-4 Luoyang city wall with native S_baimen gate tower & SW arched gate
+                              -> night road NE -> wide plain for Dong Zhuo's army
 
   python3 ver5/tools/scene_maps/title_eunuchs.py
 """
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,19 +45,58 @@ def make_grid(W, H, M, fill_ch='.', fill_h='0'):
     return cols, rows, ground, height, fill
 
 
+def build_palace_gate():
+    # Cut A: Clone S_title_luoyang and replace the area behind the NE palace wall (V < 4) with B's imperial palace garden
+    # (grass, stone path, crimson carpet continuing straight NE from palace_gate at su=28, red pillars, lanterns, garden trees)
+    art = json.load(open(MAPS / 'S_title_luoyang.json'))
+    art['id'] = 'S_title_eunuchs_gate'
+    art['name'] = '낙양 황궁 앞(십상시의 난)'
+    ou, ov = art['origin']
+    grid = [list(r) for r in art['ground']]
+    rows, cols = len(grid), len(grid[0])
+
+    def set_sub(su, sv, ch):
+        r, c = sv - ov, su - ou
+        if 0 <= r < rows and 0 <= c < cols:
+            grid[r][c] = ch
+
+    # Behind the palace wall (sv <= 3): garden grass on sides, paved imperial avenue (su=23..33), crimson carpet (su=26..30)
+    for sv in range(ov, 4):
+        for su in range(ou, ou + cols):
+            if 26 <= su <= 30:
+                set_sub(su, sv, 'C')
+            elif 23 <= su <= 33:
+                set_sub(su, sv, 'P')
+            else:
+                set_sub(su, sv, '.')
+    art['ground'] = [''.join(r) for r in grid]
+
+    # Remove the old courtyard halls right behind the wall (sv < 4) and add B-style palace garden props
+    objs = [o for o in art['objects'] if not (o[2] < 4 and o[0] in ('hall_u', 'pavilion'))]
+    for sv in (-2, -8, -14):
+        objs.append(['pillar_red', 22, sv, 0, -4])
+        objs.append(['pillar_red', 34, sv, 0, -4])
+        objs.append(['lantern', 22, sv + 2, 0, 0])
+        objs.append(['lantern', 34, sv + 2, 0, 0])
+    for name, su, sv in (
+        ('stree_willow', 16, -2), ('stree_pine_1', 40, -2),
+        ('stree_broad_1', 14, -10), ('stree_willow', 42, -10),
+        ('stree_pine_0', 18, -16), ('stree_pine_1', 38, -16),
+    ):
+        objs.append([name, su, sv])
+    art['objects'] = objs
+    write_map(art)
+
+
 def build_palace_path():
-    # Cut 2: Long SW (+v) -> NE (-v) imperial palace outdoor garden road lit by palace lanterns (NO ground fires)
+    # Cut B: Long SW (+v) -> NE (-v) imperial palace outdoor garden road lit by palace lanterns (NO ground fires)
     W, H, M = 14, 38, 14
     cols, rows, ground, height, fill = make_grid(W, H, M, '.')
 
-    # Imperial palace paved road running straight SW (+v) -> NE (-v) along u=4..9
     fill(4, -M, 9, H + M - 1, 'P')
-    # Crimson carpet strip down the center (u=6..7)
     fill(6, 2, 7, H + M - 1, 'C')
-    # Wide garden courtyard pockets where ambush & surrounding eunuchs wait (u=1..3 and u=10..12)
     fill(1, 13, 3, 27, 'P')
     fill(10, 13, 12, 27, 'P')
-    # Upper-right inner palace terrace (v=-4..5)
     fill(2, -4, 11, 5, 'P')
 
     obj = []
@@ -64,27 +106,24 @@ def build_palace_path():
             o += [dx, dy]
         obj.append(o)
 
-    # Palace garden red pillars & warm lanterns lining the avenue (replacing all ground fires)
     for v in range(6, 36, 4):
         if not (15 <= v <= 26):
             put('pillar_red', 3, v, 0, -4)
             put('pillar_red', 10, v, 0, -4)
             put('lantern', 3, v + 1, 0, 0)
             put('lantern', 10, v + 1, 0, 0)
-    # Courtyard perimeter lanterns lighting the ambush courtyard cleanly
     for u, v in ((1, 14), (12, 14), (1, 19), (12, 19), (1, 25), (12, 25)):
         put('lantern', u, v, 0, 0)
 
-    # Upper-right real imperial palace building facade (v=2, matching S_luoyang's vermilion palace wall + grand palace_gate + inner palace halls)
-    gate_su, wall_sv = 13, 4  # sub-tile u=13 (cell 6.5), v=4 (cell 2.0)
-    for su in range(-4, 34):
+    # Continuous edge-to-edge vermilion imperial palace wall (su=-28..56, never cut off in the vignette!) + grand palace_gate
+    gate_su, wall_sv = 13, 4
+    for su in range(-28, 56):
         d = su - gate_su
         if abs(d) > 5:
             obj.append(['pwall_u', su, wall_sv])
         elif abs(d) == 5:
             obj.append(['pwall_u_gate_m' if d < 0 else 'pwall_u_gate_p', su, wall_sv])
     obj.append(['palace_gate', gate_su, wall_sv])
-    # Imperial hall roofs rising behind the palace wall
     obj.append(['hall_u', 4, 0])
     obj.append(['hall_u', 22, 0])
     put('lantern', 4, 5, 0, 0)
@@ -92,7 +131,6 @@ def build_palace_path():
     put('banner', 4, 4, 0, 0)
     put('banner', 9, 4, 0, 0)
 
-    # Palace garden trees outside the courtyard
     for name, u, v in (
         ('stree_willow', -1, 10), ('stree_pine_1', -2, 20), ('stree_broad_1', -1, 29),
         ('stree_willow', 14, 10), ('stree_pine_0', 14, 20), ('stree_broad_0', 14, 29),
@@ -114,24 +152,20 @@ def build_palace_path():
 
 
 def build_palace_hall():
-    # Cut 3: Y-shaped imperial hall interior built with SOLID 96px-tall imperial indoor wall height blocks
-    #        (height='8', ground='I', faces='iwall'). The wall behind the Emperor (u=6..9, v<=8) and outer
-    #        corridor walls rise as solid 3D blocks, physically occluding the upper corridor behind them.
-    W, H, M = 16, 26, 12
+    # Cut C: Y-shaped imperial hall interior with SOLID 96px imperial indoor walls (iwall, height '8')
+    #        and EXTRA-LONG NE corridors (down to v=-24) so nobody reaches the end before fade-out!
+    W, H, M = 16, 26, 26
     cols, rows, ground, height, fill = make_grid(W, H, M, fill_ch='I', fill_h='8')
 
-    # Carve out walkable Y-shaped floor at height '0':
-    #   - SW stem: u=5..10, v=12..25 (crimson carpet u=7..8)
+    # SW stem
     fill(5, 12, 10, 27, 'P', h='0')
     fill(7, 12, 8, 27, 'C', h='0')
-    #   - Central throne junction: u=3..12, v=9..12 (crimson carpet u=6..9, v=9..11)
+    # Central throne junction
     fill(3, 9, 12, 12, 'P', h='0')
     fill(6, 9, 9, 11, 'C', h='0')
-    #   - NW corridor (left branch of Y): u=3..5, v=-8..10
-    fill(3, -8, 5, 10, 'P', h='0')
-    #   - SE corridor (right branch of Y — escape path): u=10..12, v=-8..10
-    fill(10, -8, 12, 10, 'P', h='0')
-    # Note: u=6..9, v=-8..8 remains height='8', ground='I' (solid imperial palace wall directly behind the throne!)
+    # Extra-long NW & SE corridors (v=-24..10) so walking characters never reach the corridor end before fade-out
+    fill(3, -24, 5, 10, 'P', h='0')
+    fill(10, -24, 12, 10, 'P', h='0')
 
     obj = []
     def put(name, u, v, dx=0, dy=0):
@@ -140,11 +174,10 @@ def build_palace_hall():
             o += [dx, dy]
         obj.append(o)
 
-    # Throne, incense braziers & warm palace lanterns along the corridors (kept clear of u=11..12 walk path)
     put('throne_u', 7, 9, 10, -6)
     put('incense', 6, 9, 0, -4)
     put('incense', 9, 9, 0, -4)
-    for u, v in ((5, 13), (10, 13), (5, 18), (10, 18), (10, 6), (10, 2)):
+    for u, v in ((5, 13), (10, 13), (5, 18), (10, 18), (10, 6), (10, 2), (10, -2), (10, -6), (10, -10)):
         put('lantern', u, v, 0, 0)
 
     write_map({
@@ -160,20 +193,14 @@ def build_palace_hall():
 
 
 def build_escape_road():
-    # Cut 4: Towering height-4 Luoyang city wall (matching S_changshe_wall) in SW (v=25..29)
-    #        with an open city gate (sgate_open) visible on its SW face aligned with the road!
+    # Cut D: Towering height-4 Luoyang city wall with native S_baimen gate tower & SW arched gate
     W, H, M = 20, 36, 14
     cols, rows, ground, height, fill = make_grid(W, H, M, '.')
 
-    # Dirt road heading NE from behind the towering wall (u=8..11)
     fill(8, -M, 11, 24, 'd')
-    # Wide night plain at NE where Dong Zhuo's vanguard stretches off-screen
     fill(1, -M, 18, 14, 'd')
-    # Inside Luoyang city behind the wall (SW, v >= 30): paved road leading into the SW gate
     fill(-M, 30, W + M - 1, H + M - 1, 'd')
     fill(8, 30, 11, H + M - 1, 'i')
-
-    # Towering Luoyang city wall (v=25..29, height='4', ground='Q' — matching S_changshe_wall!)
     fill(-M, 25, W + M - 1, 29, 'Q', h='4')
 
     obj = []
@@ -183,9 +210,6 @@ def build_escape_road():
             o += [dx, dy]
         obj.append(o)
 
-    # Native baimen-style gate tower on top of the height-4 Luoyang wall + 4 native arched stone gate slices
-    # flush in the SW (+v) face of the wall (exact same construction as S_baimen / xiapi_baimen.py!)
-    import math
     def put_f(name, u, v):
         U, V = math.floor(2 * u + 1), math.floor(2 * v + 1)
         x, y = math.floor((u - v) * 32 + .5), math.floor((u + v + 1) * 16 + .5)
@@ -199,7 +223,6 @@ def build_escape_road():
     put('lantern', 7, 30, 0, 0)
     put('lantern', 12, 30, 0, 0)
 
-    # Battlement lanterns, banners & braziers along the top edge of the high Luoyang wall (v=25)
     for u in range(0, 20, 3):
         put('lantern', u, 25, -4, 0)
     for u in (3, 9, 15):
@@ -207,11 +230,9 @@ def build_escape_road():
     for u in (6, 13):
         put('brazier', u, 26, 0, -6)
 
-    # Luoyang city rooftops inside the wall (SW, v=33..34, kept clear of the SW gate avenue u=7..12)
     for u in (1, 4, 15, 18):
         put('zhongyuan_mansion_4' if u % 2 else 'zhongyuan_mansion_4_r', u, 33, 0, -8)
 
-    # Night roadside pines & bushes outside the road (between wall and plain)
     for name, u, v in (
         ('stree_pine_1', 3, 20), ('stree_pine_0', 15, 20), ('stree_bush_0', 5, 17),
         ('stree_bush_1', 14, 17), ('stree_pine_1', 1, 15), ('stree_pine_0', 17, 15),
@@ -233,6 +254,7 @@ def build_escape_road():
 
 
 if __name__ == '__main__':
+    build_palace_gate()
     build_palace_path()
     build_palace_hall()
     build_escape_road()

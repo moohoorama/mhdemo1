@@ -100,6 +100,14 @@
       "Name": "종횡가"
      },
      {
+      "ID": "clerk",
+      "Name": "종사"
+     },
+     {
+      "ID": "minister",
+      "Name": "상서"
+     },
+     {
       "ID": "sorcerer",
       "Name": "방술사"
      },

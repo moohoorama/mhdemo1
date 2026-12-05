@@ -33,3 +33,26 @@ Suno 무료 v6-mini, Advanced 모드, Lyrics 비움(인스트루멘털). 한 번
 
 ## 폐기
 - 15 야전 행군(2곡): 사용자 "기존 전투곡과 완전 똑같다"(11-26)로 Suno 휴지통에 보냄. 전투곡 3곡 목표는 16 기병 돌격·17 혼전에 하나를 더해야 한다. 기존 chinese-traditional과 겹치지 않게 템포·편성·분위기를 크게 틀 것(쒀나·비파·행군 북 조합 피하기).
+
+## 11-29 추가: 관현악+중국 전통악기 퓨전 전투곡 3종 (각 2곡)
+기준: empress-joy(스릴·급박·긴장의 전투곡)처럼 전투에 어울리고, 중국 악기 선율 + 서양 관현악 뼈대. 공통 꼬리말 `seamless loopable arrangement`.
+| 제목 | 스타일 |
+|---|---|
+| 23 관현악 웅장 쾌활 | 116 BPM, 풀 오케스트라 현·호른 + 디즈·고쟁 아르페지오, 팀파니·태고 행진 |
+| 24 관현악 비장 | 76 BPM 단조, 첼로·현 + 얼후 독주, 낮은 금관, 느린 태고·팀파니 |
+| 25 관현악 다급 | 158 BPM, 스타카토 현 오스티나토 + 비파·고쟁 속주, 금관 스탭, 태고·스네어 |
+
+## 12-01 empress-joy 분석 기반 (26~29)
+
+### 분석 (librosa, 신호 수준 — 악기 이름은 추정)
+- 길이 3:15, 박 **112 BPM**, 박 간격 매우 일정(cv 0.036) → 기계적으로 곧은 추진력. 템포그램에 172(=112×1.5)도 나와 3:2 겹박 느낌 있음
+- 조성 **E 단조(자연단조)**, 으뜸음 E·딸림음 B가 가장 강함. 5음이 59%, 7음이 74% → 선율보다 음 몇 개를 반복하는 오스티나토 성격
+- 에너지의 **67%가 150Hz 이하**, 화성/타악 에너지비 27:1 → 저음 현·드론이 몸통, 타악은 보조. 고음(5kHz↑) 0.4%라 밝은 반짝임 거의 없음
+- 구성: 0:00–0:30 도입(오스티나토) → 0:30–1:00 **얇아지는 브레이크다운** → 1:15 재상승 → 2:00–2:45 가장 촘촘(초당 4.5~5 타격) → 2:45 클라이맥스 → 3:00 급히 줄며 끝
+- 다이내믹 폭 14dB, 저음 타격 1.1/s·고음 타격 1.5/s
+
+### 프롬프트 (Advanced, 가사 없음)
+**26 영천풍 정통** — Styles: `cinematic orchestral battle, relentless low string ostinato in E minor, steady 112 BPM, deep taiko and low drum pulse, dark brooding brass swells, thin breakdown in the middle then rising to a huge climax, tense and urgent, no melody hook, instrumental`
+**27 영천풍 중국 악기** — `cinematic Chinese-orchestral battle, driving guzheng and pipa ostinato over low cellos and basses, E minor, 112 BPM, taiko and low drums, erhu tension line, breakdown then climax, dark urgent, instrumental`
+**28 영천풍 겹박 급박** — `urgent cinematic battle, 6/8 compound feel at 168 BPM, galloping low strings ostinato E minor, war drums, brass stabs, relentless chase tension, abrupt ending, instrumental`
+**29 영천풍 저음 압박(포위·공성)** — `slow-burn dark orchestral siege music, heavy low cellos and contrabass drone in E minor, 100 BPM, sparse low taiko hits, rising dread, minimal high notes, huge final surge, instrumental`

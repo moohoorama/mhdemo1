@@ -1,0 +1,31 @@
+# 32x24 양평관 (B31V 양평관 확보 · B34V 양평관 방어 공용)
+# 북쪽(-v, y=0..4): 진령 산악 능선
+# 북중앙(x=11..20, y=5..9): 산마루 양평관 관문 (서문 11,7 -> 무도 산길, 동문 20,7 -> 남정 큰길, 남문 15,9 -> 익주 골짜기)
+# 서쪽(-u, x=0..10): 무도 방면 좁은 산길 (y=7)
+# 동쪽(+u, x=21..31): 남정·한중 방면 큰길 (y=7) 및 구릉지
+# 남쪽(+v, y=10..23): 가맹관에서 올라오는 산악 골짜기 & 왕평 전초 목책(15,14) & 유비군 출진지
+
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- n-- n-- n-- n-- n-- n--
+n-- n-- u-- u-- u-- u-- g-- g-- g-- g-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- g-- g-- g-- g-- u-- u-- u-- u-- n-- n--
+u-- u-- g-- g-- gt- g-- g-- d-r g-- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- gt- g-- g-- g-- g-- u-- g-- g-- u--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- i-- i-- c-- g-- g-- g-- d-r g-- g-- g-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- ip- l-- l-- l-- io- l-- l-- l-- l-- ip- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l--
+g-- g-- g-- g-- g-- d-r g-- g-- g-- g-- g-- c-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- u-- g-- g-- g-- g-- g--
+u-- u-- g-- gt- g-- g-- u-- u-- g-- g-- g-- c-- c-- c-- c-- ip- c-- c-- c-- c-- c-- g-- g-- u-- u-- g-- u-- gt- g-- g-- u-- u--
+n-- u-- u-- g-- g-- u-- u-- g-- g-- g-- u-- u-- g-- g-- g-- l-- g-- g-- g-- u-- u-- g-- g-- u-- g-- g-- g-- g-- u-- u-- n-- n--
+n-- n-- u-- u-- gt- u-- g-- g-- d-r g-- u-- g-- g-- g-- g-- l-- g-- g-- g-- g-- u-- g-- d-r g-- g-- gt- g-- u-- u-- n-- n-- n--
+n-- n-- n-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gz- l-- gz- gz- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- n-- n-- n-- n--
+n-- n-- n-- u-- gt- g-- g-- u-- g-- g-- g-- g-- g-- gz- g-- l-- g-- gz- g-- g-- g-- u-- g-- g-- g-- gt- u-- n-- n-- n-- n-- n--
+n-- n-- n-- u-- u-- g-- g-- g-- g-- d-r g-- g-- g-- gz- g-- lk- g-- gz- g-- g-- g-- g-- g-- d-r g-- u-- u-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- u-- u-- gt- g-- g-- g-- g-- g-- g-- gz- gz- l-- gz- gz- g-- g-- g-- g-- g-- gt- u-- u-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- u-- g-- g-- g-- g-- u-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- u-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- u-- u-- g-- d-r g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- d-r g-- u-- u-- n-- n-- n-- n-- n--
+n-- n-- n-- u-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- u-- n-- n-- n-- n-- n--
+n-- n-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- n-- n-- n-- n--
+n-- n-- u-- g-- g-- g-- gv- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- d-r g-- g-- u-- n-- n-- n-- n--
+n-- n-- u-- g-- gt- g-- g-- g-- d-r g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- u-- n-- n-- n-- n--
+n-- n-- n-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- n-- n-- n-- n-- n-- n--

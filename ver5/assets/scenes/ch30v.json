@@ -1,0 +1,161 @@
+{
+ "Scenes": {
+  "c30v-wall": {
+   "Map": "S_wall_top",
+   "Music": "emerald-peaks",
+   "Nodes": ["c30v-wall", "c30v-w01", "c30v-w02", "c30v-w03"],
+   "Ambient": [{"CamAt": [7, 1]}],
+   "Cast": {
+    "장임": {"At": [7, 1], "Face": "NE"},
+    "병사": {"At": [5, 1], "Face": "SE", "Faction": "han", "Sprite": "light_infantry"},
+    "익주궁병#1": {"At": [3, 0], "Face": "NE", "Faction": "han", "Sprite": "archer"},
+    "익주궁병#2": {"At": [6, 0], "Face": "NE", "Faction": "han", "Sprite": "archer"},
+    "익주궁병#3": {"At": [9, 0], "Face": "NE", "Faction": "han", "Sprite": "archer"},
+    "익주궁병#4": {"At": [11, 0], "Face": "NE", "Faction": "han", "Sprite": "archer"}
+   },
+   "Beats": {
+    "c30v-w01": [
+     [
+      [{"Actor": "장임", "Play": "action"}]
+     ]
+    ],
+    "c30v-w02": [
+     [
+      [{"Actor": "병사", "Move": [6, 1], "Face": "SE"}, {"Actor": "장임", "Face": "NW"}]
+     ]
+    ],
+    "c30v-w03": [
+     [
+      [{"Actor": "장임", "Face": "NE"}]
+     ]
+    ]
+   }
+  },
+  "c30v-camp": {
+   "Map": "S_tent_mid",
+   "Music": "suno-story",
+   "Nodes": ["c30v-camp", "c30v-a01", "c30v-a02", "c30v-a03", "c30v-a04", "c30v-a05", "c30v-a06"],
+   "Cast": {
+    "유비": {"At": [2, 1], "Face": "SE"},
+    "방통": {"At": [1, 2], "Face": "SE"},
+    "장비": {"At": [4, 2], "Face": "NW"},
+    "황충": {"At": [4, 3], "Face": "NW"},
+    "법정": {"At": [2, 3], "Face": "NE"}
+   },
+   "Beats": {
+    "c30v-a02": [
+     [
+      [{"Actor": "방통", "Face": "SW"}, {"Actor": "법정", "Face": "NW"}]
+     ]
+    ],
+    "c30v-a04": [
+     [
+      [{"Actor": "장비", "Play": "action"}]
+     ]
+    ],
+    "c30v-a06": [
+     [
+      [{"Actor": "유비", "Face": "SW"}, {"Actor": "법정", "Face": "NE"}]
+     ]
+    ]
+   }
+  },
+  "c30v-grain-refuse": {
+   "Map": "S_xiaopei_office",
+   "Music": "suno-story",
+   "Nodes": ["c30v-grain-refuse", "c30v-b01", "c30v-b02", "c30v-b03", "c30v-b04", "c30v-b05", "c30v-b06"],
+   "Cast": {
+    "유비": {"At": [2, 2], "Face": "SW"},
+    "방통": {"At": [1, 3], "Face": "SE"},
+    "장비": {"At": [3, 3], "Face": "SW"},
+    "전령": {"At": [2, 5], "Face": "NE", "Faction": "han", "Sprite": "official_green_noncombat"}
+   },
+   "Beats": {
+    "c30v-b04": [
+     [
+      [{"Actor": "장비", "Move": [3, 4], "Face": "NW"}, {"Actor": "장비", "Play": "action"}]
+     ]
+    ],
+    "c30v-b05": [
+     [
+      [{"Actor": "유비", "Face": "SE"}, {"Actor": "장비", "Face": "NW"}]
+     ]
+    ]
+   }
+  },
+  "c30v-people": {
+   "Map": "S_field_road",
+   "Music": "mountains-rivers",
+   "Nodes": ["c30v-people", "c30v-p01", "c30v-p02", "c30v-p03", "c30v-p04", "c30v-p05", "c30v-p06"],
+   "Ambient": [{"CamAt": [4, 5]}],
+   "Cast": {
+    "유비": {"At": [2, 5], "Face": "SE"},
+    "방통": {"At": [1, 4], "Face": "SE"},
+    "장비": {"At": [1, 6], "Face": "SE"},
+    "마을 사람": {"At": [5, 5], "Face": "NW", "Faction": "han", "Sprite": "elder_noncombat"},
+    "백성#1": {"At": [6, 4], "Face": "NW", "Faction": "han", "Sprite": "commoner_man"},
+    "백성#2": {"At": [6, 6], "Face": "NW", "Faction": "han", "Sprite": "commoner_woman"},
+    "장임": {"At": [-2, 5], "Face": "SE", "Off": true}
+   },
+   "Beats": {
+    "c30v-p01": [
+     [
+      [{"Actor": "마을 사람", "Move": [4, 5], "Face": "NW"}, {"Actor": "백성#1", "Move": [5, 4], "Face": "NW"}, {"Actor": "백성#2", "Move": [5, 6], "Face": "NW"}]
+     ]
+    ],
+    "c30v-p06": [
+     [
+      [{"Actor": "장임", "Move": [0, 5], "Enter": [-2, 5], "Face": "SE", "Speed": 1.4}, {"Actor": "유비", "Face": "NW"}]
+     ]
+    ]
+   }
+  },
+  "c30v-chengdu": {
+   "Map": "S_ye_hall",
+   "Music": "mystical-china",
+   "Nodes": ["c30v-chengdu", "c30v-c01", "c30v-c02", "c30v-c03", "c30v-c04", "c30v-c05", "c30v-c06", "c30v-zhangren-say"],
+   "Ambient": [{"CamAt": [6, 4]}],
+   "Cast": {
+    "유장": {"At": [6, 1], "Face": "SW", "Pose": "sit"},
+    "유비": {"At": [6, 4], "Face": "NE"},
+    "장임": {"At": [4, 3], "Face": "SE"},
+    "이엄": {"At": [4, 4], "Face": "SE"},
+    "오의": {"At": [4, 5], "Face": "SE"},
+    "법정": {"At": [8, 3], "Face": "NW"},
+    "비위": {"At": [8, 4], "Face": "NW"},
+    "오란": {"At": [8, 5], "Face": "NW"},
+    "뇌동": {"At": [8, 6], "Face": "NW"}
+   },
+   "Beats": {
+    "c30v-c02": [
+     [
+      [{"Actor": "유장", "Pose": "idle"}, {"Actor": "유장", "Face": "SW"}]
+     ]
+    ],
+    "c30v-c04": [
+     [
+      [{"Actor": "유비", "Pose": "bow"}]
+     ],
+     [
+      [{"Actor": "유비", "Pose": "idle"}]
+     ]
+    ],
+    "c30v-c05": [
+     [
+      [{"Actor": "이엄", "Face": "SE"}, {"Actor": "유비", "Face": "NW"}]
+     ]
+    ],
+    "c30v-c06": [
+     [
+      [{"Actor": "법정", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}]
+     ]
+    ],
+    "c30v-zhangren-say": [
+     [
+      [{"Actor": "장임", "Move": [5, 4], "Face": "SE"}, {"Actor": "유비", "Face": "NW"}]
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,12 +1,6 @@
 {
  "Nodes": [
   {
-   "ID": "c01-card",
-   "Kind": "narrate",
-   "Text": "1막 난세도래",
-   "Card": true
-  },
-  {
    "ID": "c01-prologue",
    "Kind": "scene",
    "Place": "천하"

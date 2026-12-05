@@ -1,0 +1,164 @@
+{
+ "Nodes": [
+  {
+   "ID": "c31v-chengdu",
+   "Kind": "scene",
+   "Place": "성도 · 관청"
+  },
+  {
+   "ID": "c31v-a01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 익주가 안정되었으니 이제 한중을 칠 차례입니다. 하후연이 남정에 버티고 있으나, 우리에게는 상용이 있습니다."
+  },
+  {
+   "ID": "c31v-a02",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "상용의 공명 선생과 자룡·위연이 한수 길로 나오면 하후연은 동쪽을 봅니다. 그 틈에 주공의 본대가 북상해 서쪽 관문인 양평관을 단숨에 잡는 것입니다."
+  },
+  {
+   "ID": "c31v-a03",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "fazheng·liubei",
+   "Text": "좋소. 동쪽에서 북을 치고 서쪽 문을 여는 수로군. 양평관만 쥐면 한중 서쪽 목줄을 쥔 셈이오."
+  },
+  {
+   "ID": "c31v-a04",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "주공, 선봉은 이 노장에게 맡겨 주십시오. 산마루 관문이라 한들 활과 말로 밀고 올라가겠습니다."
+  },
+  {
+   "ID": "c31v-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋네. 상용의 군사에게 날짜를 맞추라 전령을 띄우고, 우리는 곧장 양평관으로 올라가세."
+  },
+  {
+   "ID": "c31v-hanzhong",
+   "Kind": "scene",
+   "Place": "한중 · 하후연 진막"
+  },
+  {
+   "ID": "c31v-b01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "xiahouyuan",
+   "Text": "장군! 상용에서 제갈량과 조운, 위연의 군사가 한수 길을 따라 서쪽으로 밀려오고 있습니다!"
+  },
+  {
+   "ID": "c31v-b02",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "xiahoushang",
+   "Text": "제갈량이 직접 나왔다고? 잘됐다! 남정의 주력을 동쪽으로 돌려 상용 놈들 코를 납작하게 눌러 주마."
+  },
+  {
+   "ID": "c31v-b03",
+   "Kind": "say",
+   "Speaker": "xiahoushang",
+   "Listener": "xiahouyuan",
+   "Text": "숙부님, 주력이 동쪽으로 빠지면 서쪽 양평관이 비게 됩니다. 유비가 익주에서 올라오면 어찌하시렵니까."
+  },
+  {
+   "ID": "c31v-b04",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "xiahoushang",
+   "Text": "허허, 유비는 성도에서 곡식이나 세며 새 땅 추스르기에 바쁘다. 백인, 네가 왕평과 함께 양평관만 지키고 있거라. 나는 동쪽부터 정리하고 돌아오마!"
+  },
+  {
+   "ID": "c31v-walk",
+   "Kind": "explore",
+   "Explore": "explore31v_camp"
+  },
+  {
+   "ID": "c31v-battle",
+   "Kind": "battle",
+   "Stage": "B31V",
+   "Text": "양평관 확보 — 출전 준비"
+  },
+  {
+   "ID": "c31v-after",
+   "Kind": "scene",
+   "Place": "양평관 · 관청"
+  },
+  {
+   "ID": "c31v-c01",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "파서 사람 왕평 자균이라 합니다. 하후상 장군은 남정 쪽으로 물러났고, 관에 남은 군사들은 더 싸울 뜻이 없습니다. 황숙께 항복하겠습니다."
+  },
+  {
+   "ID": "c31v-c02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "wangping",
+   "Text": "왕 장군, 어서 일어서시오. 한중 산길에 밝은 분을 얻었으니 천군만마를 얻은 셈이오."
+  },
+  {
+   "ID": "c31v-join-wangping",
+   "Kind": "join",
+   "Character": "wangping",
+   "Event": "join-wangping-31v"
+  },
+  {
+   "ID": "c31v-c03",
+   "Kind": "say",
+   "Speaker": "fanya",
+   "Listener": "liubei",
+   "Text": "황숙, 부상병들을 돌보다 장안 쪽에서 넘어온 상인에게 스승님 소식을 들었습니다. 화타 스승님께서 조조 승상의 두통을 고친다며 장안에 붙들려 계신다 합니다."
+  },
+  {
+   "ID": "c31v-c04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fanya",
+   "Text": "조조가 두통 때문에 장안에 머물러 있단 말이오? 화타 선생의 안부가 걱정되는구려."
+  },
+  {
+   "ID": "c31v-c05",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 까닭이야 어떻든 조조가 장안에 묶여 있다면 해볼 만한 수가 있습니다. 양평관 서쪽 길로 무도를 뚫고 산관을 넘어 진창으로 잇는 것입니다."
+  },
+  {
+   "ID": "c31v-c06",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "진창에는 조조군의 곡식이 쌓여 있고 장안까지 지척입니다. 진창만 쥐면 조조군은 함부로 움직이지 못합니다."
+  },
+  {
+   "ID": "c31v-shangyong",
+   "Kind": "scene",
+   "Place": "상용 · 관청"
+  },
+  {
+   "ID": "c31v-d01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun·weiyan",
+   "Text": "주공께서 양평관을 쥐시고 무도로 향하신다는 전갈이 왔습니다. 우리 상용 군사는 한수 길에 깃발을 더 늘려 남정을 칠 듯 묶어 두겠습니다."
+  },
+  {
+   "ID": "c31v-d02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun·weiyan",
+   "Text": "다만 조조가 가만히 앉아 당할 인물은 아닙니다. 촉에 병력이 쏠린 틈을 노려 형주를 떠볼지도 모릅니다. 형주는 운장께 맡기고, 우리는 여기서 끝까지 눈을 끌어 두지요."
+  },
+  {
+   "ID": "c31v-end",
+   "Kind": "end"
+  }
+ ]
+}

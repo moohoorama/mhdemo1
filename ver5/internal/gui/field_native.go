@@ -311,6 +311,14 @@ func (f *Field) nativeSites(items *[]drawItem) {
 				continue
 			}
 			name, burntName := siteSprite[site], burntSite[site]
+			if site == 'v' {
+				for _, d := range [][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}} {
+					if f.small(2*(x+d[0]), 2*(y+d[1])) == 'i' {
+						name, burntName = "city_house", "burnt_city_house"
+						break
+					}
+				}
+			}
 			s := f.A.Sites[name]
 			if n := siteVariants[site]; n > 0 {
 				k := fmt.Sprintf("_%d", ((x+2*y)%n+n)%n)

@@ -1,0 +1,261 @@
+{
+ "Nodes": [
+  {
+   "ID": "c30v-wall",
+   "Kind": "scene",
+   "Place": "가맹관 · 성루"
+  },
+  {
+   "ID": "c30v-w01",
+   "Kind": "say",
+   "Speaker": "zhangren",
+   "Listener": "all",
+   "Text": "조조군 선봉이 또 북문 앞까지 붙었다! 성벽 궁병들은 화살을 아끼지 말고 쏘아라!"
+  },
+  {
+   "ID": "c30v-w02",
+   "Kind": "say",
+   "Speaker": "soldier",
+   "Listener": "zhangren",
+   "Text": "장군! 남쪽 산길 너머로 형주 깃발이 올라오고 있습니다! 유비의 구원병인가 봅니다!"
+  },
+  {
+   "ID": "c30v-w03",
+   "Kind": "say",
+   "Speaker": "zhangren",
+   "Listener": "soldier",
+   "Text": "……왔군. 허나 사군께서 나를 이곳에 두신 까닭은 장합만 막으라는 게 아니다. 형주 손님들도 함부로 믿어서는 안 된다. 먼저 우리 손으로 북문을 지켜 낸다!"
+  },
+  {
+   "ID": "c30v-camp",
+   "Kind": "scene",
+   "Place": "가맹관 남쪽 · 유비 진영"
+  },
+  {
+   "ID": "c30v-a01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "황숙, 가릉강을 거슬러 험한 산길까지 넘어오시느라 고생 많으셨습니다. 북쪽 협곡을 막아 선 저 관문이 바로 가맹관입니다."
+  },
+  {
+   "ID": "c30v-a02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "fazheng",
+   "Text": "효직 공, 성도에서 내려보내겠다던 군량 수레는 어찌 되었소? 산길로 지고 온 쌀이 열흘 치도 남지 않았소."
+  },
+  {
+   "ID": "c30v-a03",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "pangtong·liubei",
+   "Text": "……면목 없습니다. 사군 곁의 신하들이 외군에게 군량을 함부로 내줄 수 없다며 막고 있어, 수레가 아직 검각도 넘지 못했다 합니다."
+  },
+  {
+   "ID": "c30v-a04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "fazheng",
+   "Text": "아니, 급하다고 불러다 놓고 밥도 안 준다구유? 이러다 장합이랑 싸우다 배가 먼저 꼬르륵거리겠슈!"
+  },
+  {
+   "ID": "c30v-a05",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "그래도 관문이 뚫리면 파촉 백성들이 고스란히 조조군 발밑에 놓입니다. 군량은 싸우고 나서 따져도 늦지 않소."
+  },
+  {
+   "ID": "c30v-a06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "황 노장군 말씀이 옳소. 지켜 달라 청한 땅을 두고 셈부터 따질 수는 없네. 자룡과 문장이 상용을 떨어뜨릴 때까지, 우리 손으로 가맹관을 지켜 내세."
+  },
+  {
+   "ID": "c30v-walk",
+   "Kind": "explore",
+   "Explore": "explore30v_jiameng"
+  },
+  {
+   "ID": "c30v-battle",
+   "Kind": "battle",
+   "Stage": "B30V",
+   "Text": "가맹관 구원 — 출전 준비"
+  },
+  {
+   "ID": "c30v-grain-refuse",
+   "Kind": "scene",
+   "Place": "가맹관 · 관청"
+  },
+  {
+   "ID": "c30v-b01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "익주목 사군의 명을 전하러 왔습니다. 장합을 물리쳐 주신 공은 깊이 감사드리오나, 이제 위험이 가셨으니 형주로 돌아가 주시라 하셨습니다."
+  },
+  {
+   "ID": "c30v-b02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "messenger",
+   "Text": "돌아가는 길 군량이라도 내어 주셔야지 않겠소? 우리 군사들이 며칠째 죽으로 버텼소."
+  },
+  {
+   "ID": "c30v-b03",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "pangtong·liubei",
+   "Text": "익주도 흉년이 겹쳐 곳간이 비었습니다. 따로 내어 드릴 군량은 없다 하셨습니다."
+  },
+  {
+   "ID": "c30v-b04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "messenger",
+   "Text": "뭐여?! 목숨 걸고 관문 막아 줬더니 쌀 한 톨 없이 쫓아내겠다는 겨?!"
+  },
+  {
+   "ID": "c30v-b05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕, 그만하게. ……주인이 돌아가라 하니 돌아가는 것이 손님의 도리요. 사원, 병사들에게 짐을 꾸리라 이르시오. 내일 아침 가릉강으로 내려가세."
+  },
+  {
+   "ID": "c30v-b06",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "……알겠습니다, 주공."
+  },
+  {
+   "ID": "c30v-people",
+   "Kind": "scene",
+   "Place": "가맹관 남쪽 · 큰길"
+  },
+  {
+   "ID": "c30v-p01",
+   "Kind": "say",
+   "Speaker": "villager",
+   "Listener": "liubei",
+   "Text": "황숙! 잠깐만 걸음을 멈춰 주십시오! 이대로 형주로 가시면 안 됩니다!"
+  },
+  {
+   "ID": "c30v-p02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "villager",
+   "Text": "어르신, 무슨 일이시오? 길바닥에 어찌 이리 많이 나오셨소?"
+  },
+  {
+   "ID": "c30v-p03",
+   "Kind": "say",
+   "Speaker": "villager",
+   "Listener": "liubei",
+   "Text": "군량이 떨어져 떠나신다는 말을 들었습니다. 조조군이 다시 내려오면 성도에서는 아무도 우리를 지켜 주지 못합니다. 보잘것없으나 고을 집집마다 모은 곡식입니다. 부디 받으시고 여기 남아 주십시오!"
+  },
+  {
+   "ID": "c30v-p04",
+   "Kind": "say",
+   "Speaker": "villager",
+   "Listener": "liubei",
+   "Text": "황숙, 우리 식구들 목숨을 살려 주셨습니다! 제발 떠나지 마십시오!"
+  },
+  {
+   "ID": "c30v-p05",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "……형, 또 먼지가 눈에 들어갔나 봐유."
+  },
+  {
+   "ID": "c30v-p06",
+   "Kind": "say",
+   "Speaker": "zhangren",
+   "Listener": "liubei",
+   "Text": "……황숙. 내 두 눈으로 보았소. 성도로 돌아가 사군께 이대로 아뢰겠소."
+  },
+  {
+   "ID": "c30v-chengdu",
+   "Kind": "scene",
+   "Place": "성도 · 관청"
+  },
+  {
+   "ID": "c30v-c01",
+   "Kind": "say",
+   "Speaker": "zhangren",
+   "Listener": "liuzhang",
+   "Text": "사군, 황숙은 군량이 끊긴 채로도 앞줄에 서서 가맹관을 지켜 냈고, 돌아가라는 명에 한 톨도 빼앗지 않고 짐을 쌌습니다. 허나 백성들이 길을 막고 곡식을 바치며 붙들고 있습니다."
+  },
+  {
+   "ID": "c30v-c02",
+   "Kind": "say",
+   "Speaker": "liuzhang",
+   "Listener": "all",
+   "Text": "……내 잘못이오. 조조가 한중까지 밀고 내려왔는데, 나에게는 이 백성들을 지킬 힘이 없구려."
+  },
+  {
+   "ID": "c30v-c03",
+   "Kind": "say",
+   "Speaker": "liuzhang",
+   "Listener": "liubei",
+   "Text": "황숙, 같은 한실 종친이시니 부디 익주의 인수를 받아 주시오. 내가 아니라 황숙이라면 이 땅 백성들이 안심하고 살 수 있을 것이오."
+  },
+  {
+   "ID": "c30v-c04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuzhang",
+   "Text": "계옥 공, 이리 무거운 짐을…… 허나 조조가 북쪽에서 엿보는 지금, 사양만 하고 물러설 수는 없구려. 익주 백성들을 지키겠소."
+  },
+  {
+   "ID": "c30v-c05",
+   "Kind": "say",
+   "Speaker": "liyan",
+   "Listener": "liubei",
+   "Text": "사군께서 친히 넘기신 자리입니다. 저 이엄도 이제부터 황숙을 모시고 익주를 지키겠습니다."
+  },
+  {
+   "ID": "c30v-c06",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 이제 익주와 형주가 하나로 이어졌습니다. 한중의 하후연을 몰아낼 판을 짤 때입니다."
+  },
+  {
+   "ID": "c30v-check-zhangren",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "flag:flag-30v-zhangren"
+     ],
+     "Next": "c30v-zhangren-say"
+    }
+   ],
+   "Else": "c30v-join-liyan"
+  },
+  {
+   "ID": "c30v-zhangren-say",
+   "Kind": "say",
+   "Speaker": "zhangren",
+   "Listener": "liubei",
+   "Text": "사군께서 몸소 물러나시며 백성을 부탁하셨소. 충신은 두 주인을 섬기지 않는다 하나, 백성을 지키는 뜻은 하나요. 저 장임도 황숙의 창이 되겠소."
+  },
+  {
+   "ID": "c30v-join-zhangren",
+   "Kind": "join",
+   "Character": "zhangren",
+   "Event": "join-zhangren-30v"
+  },
+  {
+   "ID": "c30v-join-liyan",
+   "Kind": "join",
+   "Character": "liyan",
+   "Event": "join-liyan-30v"
+  }
+ ]
+}

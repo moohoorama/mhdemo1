@@ -286,6 +286,8 @@ pc.PAL.update({
     # village extras: sauce jars, the plot's crop, earth walls, washing
     "jA": (118, 70, 40), "ja": (84, 48, 30), "jT": (60, 36, 24), "jR": (150, 100, 62), "gV": (104, 140, 64), "gv": (82, 116, 50),
     "eW": (186, 150, 100), "ew": (150, 118, 76), "lB": (92, 120, 168), "lb": (66, 88, 128),
+    # castle-interior urban house stone courtyard (matches structures.png floor exactly)
+    "iA": (147, 163, 175), "iD": (99, 114, 128), "iL": (196, 210, 217),
 })
 SITE_BB = (-50, -60, 50, 50)
 SITE_PIVOT = (0, 16)
@@ -512,6 +514,92 @@ VILLAGES = (village_0, village_1, village_2, village_3)
 def village(n):
     """village n on its yard of packed earth"""
     return lambda burnt=False: [Body(box(.04, 1.96, .04, 1.96, 0, 1), yard)] + VILLAGES[n](burnt)
+
+
+def stone_yard(f, u, v, z, s, h):
+    """flagstone courtyard matching the castle floor tile (i--)"""
+    if f == "+z":
+        i, j = np.floor(16 * u).astype(int), np.floor(16 * v).astype(int)
+        seam = (i % 8 == 0) | (j % 8 == 0)
+        hi = (i % 8 == 1) & (j % 8 == 1)
+        return np.where(seam, "iD", np.where(hi, "iL", "iA"))
+    return np.full(u.shape, "iD")
+
+
+def plaster_wall(f, u, v, z, s, h):
+    """whitewashed urban courtyard wall on a stone plinth"""
+    if f == "+z":
+        return np.full(u.shape, "vL")
+    base = np.where(h <= 2, "sW" if pc.lit(f) else "sw", "vL" if pc.lit(f) else "vl")
+    return base
+
+
+def awning(f, u, v, z, s, h):
+    """red-and-ivory striped shop awning"""
+    i = np.floor(16 * u).astype(int)
+    lit = pc.lit(f) or f == "+z" or f.startswith("r")
+    red = "nR" if lit else "nr"
+    cream = "vL" if lit else "vl"
+    return np.where((i // 2) % 2 == 0, red, cream)
+
+
+def city_house_0(burnt):
+    """tiled courtyard residence (사합원): main tiled hall, side wing, plaster courtyard walls with grey tile cap"""
+    out = house(pc.Line("u"), .16, 1.56, .14, .78, "tiles", burnt, wall=14, rise=30, door=[("+v", .76, .96)],
+                window=[("+v", .36, .52), ("+v", 1.18, 1.34), ("+u", .38, .54)])
+    out += house(pc.Line("v"), 1.08, 1.68, .18, .72, "tiles", burnt, wall=10, rise=30, door=[("+u", 1.28, 1.48)])
+    for b in (box(.88, 1.46, 1.84, 1.94, 0, 7), box(1.84, 1.94, .22, .96, 0, 7)):
+        out.append(Body(b, plaster_wall))
+    if not burnt:
+        out += [Body(box(.86, 1.48, 1.82, 1.96, 7, 9), cap), Body(box(1.82, 1.96, .20, .98, 7, 9), cap)]
+    return out
+
+
+def city_house_1(burnt):
+    """urban tiled shopfront: L-shaped tiled town buildings with a red-and-cream awning and timber stall"""
+    out = house(pc.Line("v"), .18, 1.24, .14, .74, "tiles", burnt, wall=12, rise=28, door=[("+v", .36, .54)],
+                window=[("+u", .42, .62), ("+u", .86, 1.04)])
+    out += house(pc.Line("u"), .88, 1.82, .14, .72, "tiles", burnt, wall=11, rise=28, door=[("+u", .36, .54)],
+                 window=[("+v", 1.08, 1.26), ("+v", 1.48, 1.66)])
+    if not burnt:
+        out.append(Body(box(.96, 1.68, .72, 1.04, 8, 10), awning))
+        out.append(Body(box(1.04, 1.60, .82, .96, 0, 4), wood))
+        out.append(Body(box(.24, .74, 1.76, 1.88, 0, 6), plaster_wall))
+        out.append(Body(box(.22, .76, 1.74, 1.90, 6, 8), cap))
+    return out
+
+
+def city_house_2(burnt):
+    """broad tiled manor with a side storehouse and a stone courtyard well"""
+    out = house(pc.Line("u"), .22, 1.76, .14, .78, "tiles", burnt, wall=15, rise=30, door=[("+v", .88, 1.10)],
+                window=[("+v", .44, .62), ("+v", 1.36, 1.54), ("+u", .38, .54)])
+    out += house(pc.Line("v"), 1.18, 1.74, .18, .68, "tiles", burnt, wall=10, rise=28, door=[("+u", 1.36, 1.54)])
+    out.append(Body(box(1.42, 1.74, 1.06, 1.38, 0, 5), well_top))
+    out.append(Body(box(1.02, 1.82, 1.84, 1.94, 0, 6), plaster_wall))
+    if not burnt:
+        out.append(Body(box(1.00, 1.84, 1.82, 1.96, 6, 8), cap))
+    return out
+
+
+def city_house_3(burnt):
+    """two neat grey-tiled townhouses framing a stone lane with a low courtyard wall"""
+    out = house(pc.Line("u"), .16, 1.06, .16, .74, "tiles", burnt, wall=11, rise=28, door=[("+v", .52, .70)],
+                window=[("+v", .26, .40)])
+    out += house(pc.Line("v"), 1.08, 1.82, .16, .74, "tiles", burnt, wall=11, rise=28, door=[("+u", 1.36, 1.54)],
+                 window=[("+u", 1.14, 1.28)])
+    out += house(pc.Line("u"), 1.14, 1.82, 1.10, 1.66, "tiles", burnt, wall=10, rise=26, door=[("+v", 1.38, 1.56)])
+    out.append(Body(box(.18, .78, 1.82, 1.92, 0, 6), plaster_wall))
+    if not burnt:
+        out.append(Body(box(.16, .80, 1.80, 1.94, 6, 8), cap))
+    return out
+
+
+CITY_HOUSES = (city_house_0, city_house_1, city_house_2, city_house_3)
+
+
+def city_house(n):
+    """urban castle-interior townhouse n on a castle-floor flagstone courtyard"""
+    return lambda burnt=False: [Body(box(.04, 1.96, .04, 1.96, 0, 1), stone_yard)] + CITY_HOUSES[n](burnt)
 SMOKE = (   # (u, v) and height of each smoke source, per village: chimney tops, or a hut roof's smoke hole
     [((.45, 1.05), 23), ((1.55, .25), 22)],
     [((.42, .95), 23), ((1.6, .4), 23)],
@@ -691,9 +779,12 @@ def charred(im):
 
 
 def sites():
-    """name -> (image, pivot): fence_00..15, village, camp and their burnt forms"""
+    """name -> (image, pivot): fence_00..15, village, city_house, camp and their burnt forms"""
     out = {"fence_%02d" % m: fence(m) for m in range(16)}
-    for n, f in [("village_%d" % i, village(i)) for i in range(len(VILLAGES))] + [("camp", camp)]:
+    pieces = ([("village_%d" % i, village(i)) for i in range(len(VILLAGES))] +
+              [("city_house_%d" % i, city_house(i)) for i in range(len(CITY_HOUSES))] +
+              [("camp", camp)])
+    for n, f in pieces:
         out[n] = site_piece(f(False))
         im, pv = site_piece(f(True))
         out["burnt_" + n] = (charred(im), pv)

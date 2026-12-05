@@ -2,6 +2,7 @@ package gui
 
 import (
 	"encoding/json"
+	"fmt"
 	"image/color"
 	"log"
 	"maps"
@@ -70,6 +71,31 @@ type inkStroke struct {
 	Arrow  bool `json:",omitempty"`
 }
 
+// inkMapBounds is the mercator stretch of the shared base map (graphics/inkmap/map.json, written with map.png by
+// tools/ui/inkmap_bake.py --base).
+type inkMapBounds struct{ Lon0, Lon1, Lat0, Lat1 float64 }
+
+func mercY(lat float64) float64 { return math.Log(math.Tan(math.Pi/4 + lat*math.Pi/360)) }
+
+// inkBaseMap loads the single shared ink-wash base map (graphics/inkmap/map.png + map.json) once.
+func (a *Assets) inkBaseMap() (*ebiten.Image, inkMapBounds) {
+	if a.inkMapBounds == nil {
+		a.inkMapBounds = &inkMapBounds{}
+		dir := filepath.Join(a.dir, "inkmap")
+		if b, err := os.ReadFile(filepath.Join(dir, "map.json")); err == nil {
+			if err = json.Unmarshal(b, a.inkMapBounds); err != nil {
+				log.Printf("ink base map bounds: %v", err)
+			}
+		}
+		if pix, err := loadRGBA(filepath.Join(dir, "map.png")); err == nil {
+			a.inkMapImg = ebiten.NewImageFromImage(pix)
+		} else {
+			log.Printf("ink base map: %v", err)
+		}
+	}
+	return a.inkMapImg, *a.inkMapBounds
+}
+
 // inkShow is a show playing in the scene: when each cue began, in frames.
 type inkShow struct {
 	name               string
@@ -78,6 +104,7 @@ type inkShow struct {
 	wash, stroke       map[string]int
 	fade, on, off      map[string]int // a region's wash fading; a mark (by ID) or a clash put down and taken away
 	mapImg, dab, layer *ebiten.Image
+	mapBounds          inkMapBounds
 	swords             *ebiten.Image
 	regions            map[string]*ebiten.Image
 }
@@ -181,10 +208,12 @@ func (g *Game) loadInkShow(name string) (*inkShow, error) {
 	}
 	k := &inkShow{name: name, def: def, open: -1, close: -1, marks: -1, wash: map[string]int{}, stroke: map[string]int{},
 		fade: map[string]int{}, on: map[string]int{}, off: map[string]int{}, regions: map[string]*ebiten.Image{}}
-	for file, dst := range map[string]**ebiten.Image{"map": &k.mapImg, "dab": &k.dab} {
-		if *dst, err = pic(file); err != nil {
-			return nil, err
-		}
+	k.mapImg, k.mapBounds = g.assets.inkBaseMap()
+	if k.mapImg == nil || k.mapBounds.Lon1 == k.mapBounds.Lon0 {
+		return nil, fmt.Errorf("shared ink base map missing")
+	}
+	if k.dab, err = pic("dab"); err != nil {
+		return nil, err
 	}
 	if len(def.Clashes) > 0 {
 		if k.swords, err = pic("swords"); err != nil {
@@ -269,19 +298,24 @@ func (g *Game) drawInkShow(dst *ebiten.Image, k *inkShow) bool {
 	if k.def.Solid {
 		height = 1
 	}
-	sc := float64(uiH) * height / float64(k.mapImg.Bounds().Dy())
-	mw := float64(k.mapImg.Bounds().Dx()) * sc
+	d, mb := k.def, k.mapBounds
+	mh := float64(uiH) * height
+	mw := mh * ((d.Lon1 - d.Lon0) * math.Pi / 180) / (mercY(d.Lat1) - mercY(d.Lat0))
 	mx := (float64(uiW) - mw) / 2
+	bw, bh := float64(k.mapImg.Bounds().Dx()), float64(k.mapImg.Bounds().Dy())
+	u0 := (d.Lon0 - mb.Lon0) / (mb.Lon1 - mb.Lon0)
+	u1 := (d.Lon1 - mb.Lon0) / (mb.Lon1 - mb.Lon0)
+	v0 := (mercY(mb.Lat1) - mercY(d.Lat1)) / (mercY(mb.Lat1) - mercY(mb.Lat0))
+	v1 := (mercY(mb.Lat1) - mercY(d.Lat0)) / (mercY(mb.Lat1) - mercY(mb.Lat0))
+	sx, sy := mw/((u1-u0)*bw), mh/((v1-v0)*bh)
 	op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-	op.GeoM.Scale(sc, sc)
-	op.GeoM.Translate(mx, 0)
+	op.GeoM.Scale(sx, sy)
+	op.GeoM.Translate(mx-u0*bw*sx, -v0*bh*sy)
 	drawScaled(layer, k.mapImg, op)
 	at := func(p [2]float64) (float64, float64) {
-		d := k.def
-		merc := func(lat float64) float64 { return math.Log(math.Tan(math.Pi/4 + lat*math.Pi/360)) }
-		return mx + (p[0]-d.Lon0)/(d.Lon1-d.Lon0)*mw, (merc(d.Lat1) - merc(p[1])) / (merc(d.Lat1) - merc(d.Lat0)) * float64(uiH) * height
+		return mx + (p[0]-d.Lon0)/(d.Lon1-d.Lon0)*mw, (mercY(d.Lat1) - mercY(p[1])) / (mercY(d.Lat1) - mercY(d.Lat0)) * mh
 	}
-	g.drawInkWashes(layer, k, sc, mx, at)
+	g.drawInkWashes(layer, k, mh, mx, at)
 	g.drawInkStrokes(layer, k, at)
 	g.drawInkClashes(layer, k, at)
 	g.drawInkMarks(layer, k, at)
@@ -293,7 +327,7 @@ func (g *Game) drawInkShow(dst *ebiten.Image, k *inkShow) bool {
 }
 
 // drawInkWashes spreads each washed region's ink as far as it has come, and writes its name once it has mostly come.
-func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, sc, mx float64, at func([2]float64) (float64, float64)) {
+func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, mh, mx float64, at func([2]float64) (float64, float64)) {
 	if inkShader == nil {
 		sh, err := ebiten.NewShader([]byte(inkShaderSrc))
 		if err != nil {
@@ -325,10 +359,11 @@ func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, sc, mx float64, at f
 		thick *= gone
 		a := float32(thick)
 		tint := []float32{float32(c.R) / 255 * a, float32(c.G) / 255 * a, float32(c.B) / 255 * a, a}
+		b := r.Bounds()
+		sc := mh / float64(b.Dy())
 		op := &ebiten.DrawRectShaderOptions{Images: [4]*ebiten.Image{r}, Uniforms: map[string]any{"Progress": float32(p), "Tint": tint}}
 		op.GeoM.Scale(sc*drawPx, sc*drawPx)
 		op.GeoM.Translate(mx*drawPx+drawOX, drawOY)
-		b := r.Bounds()
 		dst.DrawRectShader(b.Dx(), b.Dy(), inkShader, op)
 		if p > .55 && def.Label != "" {
 			x, y := at(def.At)

@@ -59,8 +59,9 @@ type Assets struct {
 	CliffRise       int // how far a cliff block's top stands above its ground cell
 	Maps            map[string]*MapArt
 	portraits       map[string]*ebiten.Image // Look.Portrait -> ink-wash portrait, read through portrait on first use
-	chronicle       map[string]*ebiten.Image // the chronicle graph's pictures, read through chronicleArt on first use
-	chronicleBounds *chronMapBounds          // the stretch the chronicle's map shows, read through chronicleMapBounds
+	chronicle    map[string]*ebiten.Image // the chronicle graph's pictures, read through chronicleArt on first use
+	inkMapImg    *ebiten.Image            // shared ink-wash base map (graphics/inkmap/map.png), read through inkBaseMap
+	inkMapBounds *inkMapBounds            // its mercator bounds (graphics/inkmap/map.json)
 	Props           map[string]Prop
 	Scenery         *Scenery                 // ground decoration and pines; nil when graphics/map/scenery.json is absent
 	diamonds        map[string]*ebiten.Image // game cell diamonds by colour (field_scene.go)

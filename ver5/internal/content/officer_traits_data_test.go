@@ -85,7 +85,7 @@ func TestOfficerTraitDecisions(t *testing.T) {
 		assert.Equal(t, "clear_marks", m.Effect)
 		assert.Equal(t, ShapeSquare, m.Shape)
 		assert.Equal(t, 20, m.Cost)
-		assert.Contains(t, d.Classes["mystic"].Pool, "terrain_mend", "선술사 learns 지형정비")
+		assert.Contains(t, d.Classes["minister"].Pool, "terrain_mend", "상서 learns 지형정비")
 		assert.NotContains(t, d.Skills, "provoke")
 		assert.NotContains(t, d.Traits, "provoke_prep")
 	})

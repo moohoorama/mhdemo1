@@ -1,0 +1,720 @@
+{
+ "ID": "B30V",
+ "Name": "가맹관 구원",
+ "Faction": "wei",
+ "Armies": [
+  {"Faction": "shu", "Name": "유비군", "Ally": true},
+  {"Faction": "han", "Name": "익주군", "Ally": true},
+  {"Faction": "wei", "Name": "조조군"}
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "liubei",
+  "pangtong",
+  "zhangfei"
+ ],
+ "Excluded": [
+  "zhaoyun",
+  "weiyan",
+  "zhugeliang",
+  "guanyu",
+  "mifang"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "since:zhanghe-retreat>=3"
+   ],
+   "Text": "장합군이 물러난 뒤 3턴을 버틴다"
+  },
+  {
+   "If": [
+    "defeated:zhanghe"
+   ],
+   "Text": "장합을 물리친다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "at:enemy:10"
+   ],
+   "Text": "적군이 가맹관 관청에 선다"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "zhangren",
+   "Text": "장임이 끝까지 쓰러지지 않는다",
+   "If": [
+    "alive:zhangren"
+   ],
+   "Flag": "flag-30v-zhangren"
+  }
+ ],
+ "TurnLimit": 22,
+ "Map": "map30v.json",
+ "Allies": [
+  {"X": 11, "Y": 19},
+  {"X": 10, "Y": 19},
+  {"X": 12, "Y": 19},
+  {"X": 9, "Y": 20},
+  {"X": 11, "Y": 20},
+  {"X": 13, "Y": 20},
+  {"X": 10, "Y": 21},
+  {"X": 12, "Y": 21},
+  {"X": 14, "Y": 20},
+  {"X": 8, "Y": 20}
+ ],
+ "Recommend": {
+  "liubei": {"X": 11, "Y": 19},
+  "pangtong": {"X": 10, "Y": 19},
+  "zhangfei": {"X": 12, "Y": 19}
+ },
+ "Party": [
+  {
+   "Character": "zhangren",
+   "X": 11,
+   "Y": 14,
+   "AI": true,
+   "Rank": "officer",
+   "Group": "yizhou-guard",
+   "Policy": "hold",
+   "Faction": "han",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 10,
+   "Y": 14,
+   "AI": true,
+   "Group": "yizhou-guard",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.05,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 14,
+   "AI": true,
+   "Group": "yizhou-guard",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.05,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 9,
+   "Y": 15,
+   "AI": true,
+   "Group": "yizhou-guard",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.07,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 13,
+   "Y": 15,
+   "AI": true,
+   "Group": "yizhou-guard",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.07,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 11,
+   "Y": 15,
+   "AI": true,
+   "Group": "yizhou-guard",
+   "Policy": "hold",
+   "Faction": "han",
+   "Shift": -0.05,
+   "Facing": "NE"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "caohong",
+   "X": 11,
+   "Y": 11,
+   "Rank": "officer",
+   "Group": "wei-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 10,
+   "Y": 12,
+   "Shift": -0.10,
+   "Group": "wei-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 12,
+   "Shift": -0.10,
+   "Group": "wei-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 9,
+   "Y": 11,
+   "Shift": -0.10,
+   "Group": "wei-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 13,
+   "Y": 11,
+   "Shift": -0.10,
+   "Group": "wei-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 11,
+   "Y": 10,
+   "Shift": -0.10,
+   "Group": "wei-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "xiahoushang",
+   "X": 8,
+   "Y": 9,
+   "Rank": "officer",
+   "Group": "wei-west",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 7,
+   "Y": 9,
+   "Shift": -0.12,
+   "Group": "wei-west",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 9,
+   "Y": 9,
+   "Shift": -0.12,
+   "Group": "wei-west",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 8,
+   "Y": 10,
+   "Shift": -0.12,
+   "Group": "wei-west",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "zhanghe",
+   "X": 11,
+   "Y": 4,
+   "Rank": "commander",
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 10,
+   "Y": 4,
+   "Shift": -0.10,
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 12,
+   "Y": 4,
+   "Shift": -0.10,
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 10,
+   "Y": 6,
+   "Shift": -0.10,
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 6,
+   "Shift": -0.10,
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 9,
+   "Y": 6,
+   "Shift": -0.12,
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 13,
+   "Y": 6,
+   "Shift": -0.12,
+   "Group": "wei-zhanghe",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 1,
+   "Rect": {
+    "X": 10,
+    "Y": 0,
+    "W": 3,
+    "H": 2
+   },
+   "Name": "한중 방면 북쪽 길",
+   "Description": "장합군이 퇴각하는 북쪽 금우도"
+  },
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 10,
+    "Y": 15,
+    "W": 3,
+    "H": 1
+   },
+   "Name": "가맹관 관청",
+   "Description": "적이 들어서면 관문이 무너지는 관청 안뜰"
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b30v-zhangfei-zhanghe",
+   "Ally": "zhangfei",
+   "Enemy": "zhanghe",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "zhanghe": "light_cavalry"
+   },
+   "Text": "장비가 장합과 스물한 합을 겨루어 장합의 기세를 꺾었다.",
+   "Beats": [
+    {"Kind": "talk", "Title": "장비가 장합을 불러 세우다", "Speech": "장합! 연주서 못 끝낸 셈, 여기서 마저 치르자구!", "Side": 0, "Duration": 3.0},
+    {"Kind": "talk", "Title": "장합이 맞서다", "Speech": "장익덕인가. 익주 땅까지 쫓아와 앞을 막는구나!", "Side": 1, "Duration": 3.0},
+    {"Kind": "approach", "Title": "두 장수가 말을 몰아 맞부딪치다", "Speech": "", "Side": 0, "Duration": 1.2},
+    {"Kind": "block", "Title": "장비의 사모를 장합이 받아 내다", "Speech": "기세만 앞서는군!", "Side": 0, "Duration": 1.2},
+    {"Kind": "dodge", "Title": "장합의 창을 장비가 비켜 내다", "Speech": "어림없슈!", "Side": 1, "Duration": 1.1},
+    {"Kind": "yielding-block", "Title": "장비가 힘을 실어 내리치다", "Speech": "크윽, 힘 한번 여전하군!", "Side": 0, "Duration": 1.3},
+    {"Kind": "block", "Title": "장합이 되받아치다", "Speech": "간지럽구먼!", "Side": 1, "Duration": 1.1},
+    {"Kind": "dodge", "Title": "장비의 찌르기를 장합이 피하다", "Speech": "무게만 실은 창은 읽힌다!", "Side": 0, "Duration": 1.2},
+    {"Kind": "block", "Title": "장합의 연타를 장비가 막다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "block", "Title": "장비와 장합의 창이 부딪치다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "block", "Title": "장합이 틈을 노리나 장비가 막아 내다", "Speech": "허허, 제법 버티는구먼!", "Side": 1, "Duration": 1.2},
+    {"Kind": "yielding-block", "Title": "장비의 강타에 장합이 밀리다", "Speech": "(팔이 저린다… 정면으로 받으면 밀린다!)", "Side": 0, "Duration": 1.4},
+    {"Kind": "dodge", "Title": "장합의 반격을 장비가 흘려보내다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "block", "Title": "장비가 몰아붙이다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "block", "Title": "장합이 자세를 바로잡고 막다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "dodge", "Title": "장비의 옆치기를 장합이 피하다", "Speech": "헛수고다!", "Side": 0, "Duration": 1.1},
+    {"Kind": "block", "Title": "장합이 찔러 오나 장비가 끄떡없다", "Speech": "그게 다여?", "Side": 1, "Duration": 1.1},
+    {"Kind": "block", "Title": "두 장수의 창끝이 불꽃을 튀기다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "block", "Title": "장합이 말머리를 돌려 찌르다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "yielding-block", "Title": "장비의 일격에 장합의 창이 흔들리다", "Speech": "", "Side": 0, "Duration": 1.1},
+    {"Kind": "block", "Title": "장합이 거리 벌릴 틈을 노리다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "dodge", "Title": "장비의 마지막 돌격을 장합이 피하다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "block", "Title": "장합이 창을 거두며 맞받다", "Speech": "", "Side": 1, "Duration": 1.0},
+    {"Kind": "yielding-block", "Title": "장비가 마지막 일격을 밀어 넣다", "Speech": "", "Side": 0, "Duration": 1.1},
+    {"Kind": "draw", "Title": "장합이 말머리를 돌려 진영으로 물러나다", "Speech": "여기서 억지 승부를 낼 까닭은 없다. 물러나라!", "Side": 1, "Duration": 2.6}
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b30v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangren",
+       "Text": "북문 너머로 조조군이 또 밀려옵니다! 관청 안뜰만은 끝까지 내주지 마라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "장임 장군, 형주에서 구원병이 도착했소! 남문을 통해 들어가 북문을 함께 막겠소!",
+       "Listener": "zhangren"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "pangtong", "Facing": "SE"},
+       {"Kind": "face", "Unit": "liubei", "Facing": "NW"}
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "주공, 상용에서 소식이 닿으면 하후연이 장합을 불러들일 것입니다. 그때까지 관문을 지켜 내십시오.",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "pangtong", "Facing": "NE"},
+       {"Kind": "face", "Unit": "liubei", "Facing": "NE"}
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "wei-main-advance",
+   "If": [
+    "round>=4",
+    "!flag:flag-b30v-retreat",
+    "!defeated:zhanghe"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wei-west",
+      "wei-zhanghe"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "형주 구원병이 왔구나. 전군, 북문을 밀어붙여 관 안으로 들어가라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "wei-wave",
+   "If": [
+    "round>=3",
+    "!round>=9",
+    "!flag:flag-b30v-retreat",
+    "!defeated:zhanghe"
+   ],
+   "Every": 3,
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_cavalry",
+       "X": 10,
+       "Y": 1,
+       "Shift": -0.12,
+       "Group": "wei-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Faction": "wei",
+       "Facing": "SW"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 11,
+       "Y": 1,
+       "Shift": -0.12,
+       "Group": "wei-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Faction": "wei",
+       "Facing": "SW"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 12,
+       "Y": 1,
+       "Shift": -0.12,
+       "Group": "wei-wave",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Faction": "wei",
+       "Facing": "SW"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "zhangren-trust",
+   "If": [
+    "round>=5",
+    "turnstart:ally",
+    "alive:zhangren"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "zhangren", "By": "liubei"},
+       {"Kind": "face", "Unit": "liubei", "By": "zhangren"}
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangren",
+       "Text": "형주 사람들은 뒤로 물러나 있어도 될 텐데, 어찌 앞줄에 서시오?",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "지켜 달라 하셨으니 지키는 것이오. 장 장군, 조금만 더 함께 버팁시다.",
+       "Listener": "zhangren"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "zhanghe-retreat-swift",
+   "If": [
+    "round>=8",
+    "turnstart:enemy",
+    "flag:flag-29v-swift",
+    "!flag:flag-b30v-retreat",
+    "!defeated:zhanghe"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b30v-retreat": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "무엇이라, 상용이 벌써 떨어졌단 말이냐?! 하후연 장군이 당장 회군하라 하신다! 전군, 북쪽으로 물러나라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "pangtong", "By": "liubei"},
+       {"Kind": "face", "Unit": "liubei", "By": "pangtong"}
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "자룡과 문장이 상용을 일찍 떨어뜨려 주었군요! 이제 세 턴만 더 버티면 가맹관은 우리 것입니다!",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "zhanghe-retreat-normal",
+   "If": [
+    "round>=12",
+    "turnstart:enemy",
+    "!flag:flag-29v-swift",
+    "!flag:flag-b30v-retreat",
+    "!defeated:zhanghe"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b30v-retreat": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "상용이 떨어져 한중 뒤가 비었다고?! ……하후연 장군의 명이다. 전군, 북쪽으로 물러나라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "pangtong", "By": "liubei"},
+       {"Kind": "face", "Unit": "liubei", "By": "pangtong"}
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "마침내 상용 소식이 닿았습니다! 주공, 세 턴만 더 관문을 지켜 내십시오!",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "zhanghe-retreat",
+   "If": [
+    "flag:flag-b30v-retreat"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wei-zhanghe",
+      "wei-west"
+     ],
+     "Policy": "flee",
+     "GoalArea": 1
+    }
+   ]
+  },
+  {
+   "ID": "grain-out-warn",
+   "If": [
+    "round>=10",
+    "turnstart:ally",
+    "alive:pangtong"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {"Kind": "face", "Unit": "pangtong", "By": "liubei"},
+       {"Kind": "face", "Unit": "liubei", "By": "pangtong"}
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "주공, 들고 온 군량이 바닥났습니다. 성도에서는 아직도 소식이 없군요. 병사들 사기가 떨어지고 있습니다.",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "조금만 더 버티게. 백성과 관문을 두고 물러설 수는 없네.",
+       "Listener": "pangtong"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "grain-out-drain",
+   "If": [
+    "round>=10",
+    "turnstart:ally"
+   ],
+   "Every": 1,
+   "Do": [
+    {
+     "Kind": "buff",
+     "Targets": [
+      "ally"
+     ],
+     "Stat": "morale",
+     "Value": -20,
+     "Turns": 2
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 2000
+ }
+}

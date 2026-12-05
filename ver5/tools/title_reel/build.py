@@ -1960,7 +1960,25 @@ def eunuchs4():
     return build_eunuchs4(Shot, ROOT)
 
 
-SHOTS = [grain, rally, raid, oath, rescue, eunuchs1, eunuchs2, eunuchs3, eunuchs4, march, hulao, luoyang, gyeqiao, xuzhou, alarm, emperor, baimen, guandu, visit1, visit2, visit3,
+def dongzhuo1():
+    """동탁의 죽음 1/3: 봉의정 정원 — 초선과 여포, 동탁의 화극 투척, 여포 쳐내고 NW로 도주."""
+    from dongzhuo_sim import build_dongzhuo1
+    return build_dongzhuo1(Shot, ROOT)
+
+
+def dongzhuo2():
+    """동탁의 죽음 2/3: 장안 궁문 앞(하진 암살 동일 맵) — 고정속도 스크롤 속 여포의 동탁 처단(시체 잔류)."""
+    from dongzhuo_sim import build_dongzhuo2
+    return build_dongzhuo2(Shot, ROOT)
+
+
+def dongzhuo3():
+    """동탁의 죽음 3/3: 장안성 앞 — 여포 vs 이각 일기토 압도, 성내 화재·성문 보병 후방 기습, 여포와 여포군 동반 도주."""
+    from dongzhuo_sim import build_dongzhuo3
+    return build_dongzhuo3(Shot, ROOT)
+
+
+SHOTS = [grain, rally, raid, oath, rescue, eunuchs1, eunuchs2, eunuchs3, eunuchs4, march, hulao, luoyang, dongzhuo1, dongzhuo2, dongzhuo3, gyeqiao, xuzhou, alarm, emperor, baimen, guandu, visit1, visit2, visit3,
          talk, chibi, shore, huarong]
 
 

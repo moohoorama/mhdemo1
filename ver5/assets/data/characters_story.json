@@ -16,7 +16,9 @@
    "Traits": [
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "grit"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -47,7 +49,10 @@
     "tenacity",
     "spell_lower_mind"
    ],
-   "Learn": [],
+   "Learn": [
+    "tenacity",
+    "spell_lower_mind"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -78,7 +83,9 @@
    "Traits": [
     "stratagem"
    ],
-   "Learn": [],
+   "Learn": [
+    "stratagem"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -141,7 +148,12 @@
     "firecraft",
     "exhort"
    ],
-   "Learn": [],
+   "Learn": [
+    "half_cost",
+    "fire",
+    "firecraft",
+    "exhort"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -173,7 +185,10 @@
     "physical_ward",
     "discipline"
    ],
-   "Learn": [],
+   "Learn": [
+    "physical_ward",
+    "discipline"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -204,7 +219,10 @@
     "exhort",
     "even_hand"
    ],
-   "Learn": [],
+   "Learn": [
+    "exhort",
+    "even_hand"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -236,7 +254,10 @@
     "blood_pay",
     "do_or_die"
    ],
-   "Learn": [],
+   "Learn": [
+    "blood_pay",
+    "do_or_die"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -267,7 +288,10 @@
     "cross_shot_art",
     "self_ward"
    ],
-   "Learn": [],
+   "Learn": [
+    "cross_shot_art",
+    "self_ward"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -356,7 +380,11 @@
     "pursuit",
     "intimidate"
    ],
-   "Learn": [],
+   "Learn": [
+    "ambush_crit",
+    "pursuit",
+    "intimidate"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -384,7 +412,11 @@
     "do_or_die",
     "charge_aim"
    ],
-   "Learn": [],
+   "Learn": [
+    "grit",
+    "do_or_die",
+    "charge_aim"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -429,7 +461,12 @@
     "cross_shot_art",
     "suppression_mastery"
    ],
-   "Learn": [],
+   "Learn": [
+    "charge_aim",
+    "forced_march",
+    "cross_shot_art",
+    "suppression_mastery"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor",
@@ -463,7 +500,11 @@
     "iron_lock",
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "ironwall",
+    "iron_lock",
+    "grit"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -494,7 +535,10 @@
     "supply",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "supply",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -524,7 +568,9 @@
    "Traits": [
     "exhort"
    ],
-   "Learn": [],
+   "Learn": [
+    "exhort"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -553,7 +599,9 @@
    "Traits": [
     "supply"
    ],
-   "Learn": [],
+   "Learn": [
+    "supply"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -614,7 +662,8 @@
    ],
    "Learn": [
     "footwork",
-    "firecraft"
+    "firecraft",
+    "fire"
    ],
    "Equipment": [
     "cloth_gloves",
@@ -644,7 +693,11 @@
     "assist",
     "relentless"
    ],
-   "Learn": [],
+   "Learn": [
+    "anti_cavalry",
+    "assist",
+    "relentless"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -712,7 +765,9 @@
    "Traits": [
     "charge"
    ],
-   "Learn": [],
+   "Learn": [
+    "charge"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -790,7 +845,9 @@
    "Traits": [
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -820,7 +877,9 @@
    "Traits": [
     "even_hand"
    ],
-   "Learn": [],
+   "Learn": [
+    "even_hand"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1046,7 +1105,9 @@
    "Traits": [
     "cheer"
    ],
-   "Learn": [],
+   "Learn": [
+    "cheer"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1104,7 +1165,9 @@
    "Traits": [
     "lecture"
    ],
-   "Learn": [],
+   "Learn": [
+    "lecture"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes",
@@ -1452,7 +1515,12 @@
     "forced_march",
     "iron_lock"
    ],
-   "Learn": [],
+   "Learn": [
+    "spell_reflect",
+    "counter_scheme",
+    "forced_march",
+    "iron_lock"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes",
@@ -1475,11 +1543,11 @@
    "Biography": "자는 공근. 손책의 의형제로 미주랑이라 불린 오의 대도독. 적벽에서 화공으로 조조의 대군을 불사른다.",
    "Class": "dudu",
    "Stats": [
-    96,
+    98,
     72,
     97,
     87,
-    85,
+    28,
     96
    ],
    "Level": 9,
@@ -1492,7 +1560,13 @@
     "break_formation": 24,
     "mind_aura": 27
    },
-   "Learn": [],
+   "Learn": [
+    "fire_god",
+    "half_cost",
+    "ambition",
+    "break_formation",
+    "mind_aura"
+   ],
    "Equipment": [
     "treasure_sword",
     "leather_armor",
@@ -1530,7 +1604,13 @@
     "castle_defense": 25,
     "noble_house": 25
    },
-   "Learn": [],
+   "Learn": [
+    "still_recovery",
+    "ethical_renewal",
+    "civil_martial",
+    "castle_defense",
+    "noble_house"
+   ],
    "Equipment": [
     "treasure_sword",
     "leather_armor",
@@ -1610,7 +1690,12 @@
    "TraitAt": {
     "drain": 20
    },
-   "Learn": [],
+   "Learn": [
+    "swim",
+    "civil_martial",
+    "charge_aim",
+    "drain"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1677,7 +1762,12 @@
     "fortune",
     "ambition"
    ],
-   "Learn": [],
+   "Learn": [
+    "exhort",
+    "even_hand",
+    "fortune",
+    "ambition"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1709,7 +1799,12 @@
    "TraitAt": {
     "volley": 20
    },
-   "Learn": [],
+   "Learn": [
+    "sure_shot",
+    "lone_warrior",
+    "retaliate",
+    "volley"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -1739,7 +1834,9 @@
    "Traits": [
     "do_or_die"
    ],
-   "Learn": [],
+   "Learn": [
+    "do_or_die"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -1757,12 +1854,12 @@
    "Biography": "조조군의 장수. 군령이 엄해 명을 어기는 법이 없다.",
    "Class": "guards",
    "Stats": [
-    84,
-    80,
+    92,
+    78,
     60,
-    60,
-    60,
-    55
+    91,
+    32,
+    48
    ],
    "Level": 12,
    "Traits": [
@@ -1770,7 +1867,11 @@
     "strict_order",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "strict_order",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1786,11 +1887,11 @@
    "Class": "chariot",
    "Stats": [
     78,
+    86,
+    46,
     82,
-    45,
-    70,
-    60,
-    55
+    88,
+    72
    ],
    "Level": 12,
    "Traits": [
@@ -1798,7 +1899,11 @@
     "breakthrough",
     "hundred_foes"
    ],
-   "Learn": [],
+   "Learn": [
+    "vanguard",
+    "breakthrough",
+    "hundred_foes"
+   ],
    "Equipment": [
     "copper_spear",
     "mirror_armor"
@@ -1811,7 +1916,7 @@
   "zhugexuan": {
    "Name": "제갈현",
    "Biography": "낭야 사람. 피난 중에도 품위를 잃지 않는 선비.",
-   "Class": "mystic",
+   "Class": "minister",
    "Stats": [
     30,
     20,
@@ -1824,7 +1929,9 @@
    "Traits": [
     "taoism"
    ],
-   "Learn": [],
+   "Learn": [
+    "taoism"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -1871,7 +1978,7 @@
   "mizhu": {
    "Name": "미축",
    "Biography": "자는 자중. 서주의 거부로 도겸 사후 유비를 섬기고, 여포에게 근거지를 잃은 유비에게 가산을 털어 군자금을 댄다.",
-   "Class": "mystic",
+   "Class": "minister",
    "Stats": [
     48,
     30,
@@ -1947,7 +2054,7 @@
   "fanya": {
    "Name": "번아",
    "Biography": "화타의 제자. 의술로 병사를 고치고, 훗날 독화살을 맞은 관우의 팔을 치료한다.",
-   "Class": "mystic",
+   "Class": "minister",
    "Stats": [
     52,
     30,
@@ -1997,7 +2104,10 @@
     "spell_reflect",
     "stratagem"
    ],
-   "Learn": [],
+   "Learn": [
+    "spell_reflect",
+    "stratagem"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -2030,7 +2140,11 @@
     "assist",
     "intimidate"
    ],
-   "Learn": [],
+   "Learn": [
+    "mountain_footing",
+    "assist",
+    "intimidate"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -2117,7 +2231,10 @@
     "relentless",
     "spirit_prep"
    ],
-   "Learn": [],
+   "Learn": [
+    "relentless",
+    "spirit_prep"
+   ],
    "Equipment": [
     "sanjian_blade",
     "leather_armor"
@@ -2155,7 +2272,10 @@
     "shift_blame",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "shift_blame",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -2187,7 +2307,10 @@
     "insight",
     "stratagem"
    ],
-   "Learn": [],
+   "Learn": [
+    "insight",
+    "stratagem"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -2214,7 +2337,9 @@
    "Traits": [
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "grit"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -2241,7 +2366,9 @@
    "Traits": [
     "relentless"
    ],
-   "Learn": [],
+   "Learn": [
+    "relentless"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -2344,7 +2471,10 @@
     "charge_aim",
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "charge_aim",
+    "grit"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -2381,7 +2511,10 @@
     "pursuit",
     "charge_aim"
    ],
-   "Learn": [],
+   "Learn": [
+    "pursuit",
+    "charge_aim"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -2418,7 +2551,10 @@
     "bodyguard",
     "do_or_die"
    ],
-   "Learn": [],
+   "Learn": [
+    "bodyguard",
+    "do_or_die"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -2456,7 +2592,11 @@
     "firecraft",
     "foresight"
    ],
-   "Learn": [],
+   "Learn": [
+    "fire",
+    "firecraft",
+    "foresight"
+   ],
    "Equipment": [
     "cloth_gloves",
     "cotton_clothes"
@@ -2482,7 +2622,10 @@
     "snipe_prep",
     "sure_shot"
    ],
-   "Learn": [],
+   "Learn": [
+    "snipe_prep",
+    "sure_shot"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -2594,7 +2737,10 @@
     "patience",
     "composure"
    ],
-   "Learn": [],
+   "Learn": [
+    "patience",
+    "composure"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -2627,7 +2773,12 @@
     "intimidate",
     "breakthrough"
    ],
-   "Learn": [],
+   "Learn": [
+    "ironwall",
+    "discipline",
+    "intimidate",
+    "breakthrough"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -2661,7 +2812,12 @@
     "ironwall",
     "deadly"
    ],
-   "Learn": [],
+   "Learn": [
+    "bodyguard",
+    "fortune",
+    "ironwall",
+    "deadly"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -2687,7 +2843,7 @@
   "xunyu": {
    "Name": "순욱",
    "Biography": "조조의 으뜸 모사. 왕을 보좌할 재목이라 불린다.",
-   "Class": "mystic",
+   "Class": "minister",
    "Stats": [
     70,
     40,
@@ -2704,7 +2860,13 @@
     "iron_lock",
     "cheer"
    ],
-   "Learn": [],
+   "Learn": [
+    "self_ward",
+    "lecture",
+    "even_hand",
+    "iron_lock",
+    "cheer"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -2741,7 +2903,13 @@
    "TraitAt": {
     "erudition": 20
    },
-   "Learn": [],
+   "Learn": [
+    "water",
+    "flood",
+    "half_cost",
+    "cunning",
+    "erudition"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -2771,7 +2939,9 @@
    "TraitAt": {
     "confusion_debate": 40
    },
-   "Learn": [],
+   "Learn": [
+    "confusion_debate"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -2805,7 +2975,12 @@
     "deadly_poison",
     "crush"
    ],
-   "Learn": [],
+   "Learn": [
+    "spell_leech",
+    "venom",
+    "deadly_poison",
+    "crush"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -2838,7 +3013,11 @@
     "discipline",
     "breakthrough"
    ],
-   "Learn": [],
+   "Learn": [
+    "break_line",
+    "discipline",
+    "breakthrough"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -2936,7 +3115,9 @@
    "Traits": [
     "shift_blame"
    ],
-   "Learn": [],
+   "Learn": [
+    "shift_blame"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -3047,7 +3228,9 @@
    "Traits": [
     "spirit_prep"
    ],
-   "Learn": [],
+   "Learn": [
+    "spirit_prep"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -3081,7 +3264,9 @@
     "earth_boost"
    ],
    "Learn": [
-    "earth_boost"
+    "earth_boost",
+    "mountain_footing",
+    "earth"
    ],
    "Equipment": [
     "copper_sword",
@@ -3297,7 +3482,10 @@
     "civil_martial",
     "break_formation"
    ],
-   "Learn": [],
+   "Learn": [
+    "civil_martial",
+    "break_formation"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes",
@@ -3326,7 +3514,10 @@
     "civil_martial",
     "break_formation"
    ],
-   "Learn": [],
+   "Learn": [
+    "civil_martial",
+    "break_formation"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes",
@@ -3355,7 +3546,10 @@
     "lecture",
     "exhort"
    ],
-   "Learn": [],
+   "Learn": [
+    "lecture",
+    "exhort"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -3384,7 +3578,11 @@
     "ironwall",
     "supply"
    ],
-   "Learn": [],
+   "Learn": [
+    "swim",
+    "ironwall",
+    "supply"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -3413,7 +3611,11 @@
     "swim",
     "charge_aim"
    ],
-   "Learn": [],
+   "Learn": [
+    "sure_shot",
+    "swim",
+    "charge_aim"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -3440,7 +3642,10 @@
     "ironwall",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "ironwall",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -3467,7 +3672,10 @@
     "stratagem",
     "adaptable"
    ],
-   "Learn": [],
+   "Learn": [
+    "stratagem",
+    "adaptable"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -3494,7 +3702,9 @@
    "Traits": [
     "lecture"
    ],
-   "Learn": [],
+   "Learn": [
+    "lecture"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -3522,7 +3732,10 @@
     "exhort",
     "swim"
    ],
-   "Learn": [],
+   "Learn": [
+    "exhort",
+    "swim"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -3558,7 +3771,10 @@
     "breakthrough",
     "vanguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "breakthrough",
+    "vanguard"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -3585,7 +3801,10 @@
     "fortune",
     "charge_aim"
    ],
-   "Learn": [],
+   "Learn": [
+    "fortune",
+    "charge_aim"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -3638,7 +3857,11 @@
     "physical_ward",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "ironwall",
+    "physical_ward",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -3665,7 +3888,10 @@
     "swim",
     "ironwall"
    ],
-   "Learn": [],
+   "Learn": [
+    "swim",
+    "ironwall"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -3693,7 +3919,11 @@
     "charge",
     "swiftness"
    ],
-   "Learn": [],
+   "Learn": [
+    "charge_aim",
+    "charge",
+    "swiftness"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -3719,7 +3949,9 @@
    "Traits": [
     "guard_prep"
    ],
-   "Learn": [],
+   "Learn": [
+    "guard_prep"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -3771,7 +4003,12 @@
     "charge_aim",
     "diamond"
    ],
-   "Learn": [],
+   "Learn": [
+    "swim",
+    "charge_aim",
+    "diamond",
+    "brocade_raider"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -3802,7 +4039,11 @@
     "exhort",
     "cheer"
    ],
-   "Learn": [],
+   "Learn": [
+    "lecture",
+    "exhort",
+    "cheer"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -3992,7 +4233,11 @@
     "insight",
     "tenacity"
    ],
-   "Learn": [],
+   "Learn": [
+    "self_ward",
+    "insight",
+    "tenacity"
+   ],
    "Equipment": [
     "bamboo_slips",
     "cotton_clothes"
@@ -4107,7 +4352,11 @@
     "physical_ward",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "ironwall",
+    "physical_ward",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4154,14 +4403,19 @@
     "range_power",
     "deadly"
    ],
-   "Learn": [],
+   "Learn": [
+    "range_power",
+    "deadly"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
-   }
+    "Faction": "shu",
+    "Portrait": "zhangren"
+   },
+   "Playable": true
   },
   "pangde": {
    "Name": "방덕",
@@ -4180,7 +4434,11 @@
     "do_or_die",
     "patience"
    ],
-   "Learn": [],
+   "Learn": [
+    "cross_shot_art",
+    "do_or_die",
+    "patience"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -4206,7 +4464,11 @@
     "exhort",
     "spell_lower_morale"
    ],
-   "Learn": [],
+   "Learn": [
+    "ambition",
+    "exhort",
+    "spell_lower_morale"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4232,7 +4494,11 @@
     "hundred_foes",
     "breakthrough"
    ],
-   "Learn": [],
+   "Learn": [
+    "vanguard",
+    "hundred_foes",
+    "breakthrough"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -4258,7 +4524,11 @@
     "bodyguard",
     "swiftness"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "bodyguard",
+    "swiftness"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -4284,7 +4554,10 @@
     "discipline",
     "exhort"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "exhort"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -4308,13 +4581,16 @@
    "Traits": [
     "cheer"
    ],
-   "Learn": [],
+   "Learn": [
+    "cheer"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "liuzhang"
    }
   },
   "liuba": {
@@ -4354,7 +4630,9 @@
    "Traits": [
     "exhort"
    ],
-   "Learn": [],
+   "Learn": [
+    "exhort"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -4378,7 +4656,9 @@
    "Traits": [
     "break_formation"
    ],
-   "Learn": [],
+   "Learn": [
+    "break_formation"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -4403,7 +4683,10 @@
     "charge_aim",
     "physical_ward"
    ],
-   "Learn": [],
+   "Learn": [
+    "charge_aim",
+    "physical_ward"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4428,7 +4711,10 @@
     "ironwall",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "ironwall",
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4482,7 +4768,10 @@
     "bodyguard",
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "bodyguard",
+    "grit"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4506,7 +4795,9 @@
    "Traits": [
     "charge_aim"
    ],
-   "Learn": [],
+   "Learn": [
+    "charge_aim"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -4532,7 +4823,11 @@
     "pursuit",
     "anti_cavalry"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "pursuit",
+    "anti_cavalry"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -4558,7 +4853,11 @@
     "insight",
     "exhort"
    ],
-   "Learn": [],
+   "Learn": [
+    "guard_commission",
+    "insight",
+    "exhort"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -4629,7 +4928,7 @@
   },
   "maliang": {
    "Name": "마량",
-   "Class": "sorcerer",
+   "Class": "minister",
    "Stats": [
     72,
     35,
@@ -4644,7 +4943,10 @@
     "erudition",
     "cheer"
    ],
-   "Learn": [],
+   "Learn": [
+    "erudition",
+    "cheer"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -4671,7 +4973,10 @@
     "half_cost",
     "erudition"
    ],
-   "Learn": [],
+   "Learn": [
+    "half_cost",
+    "erudition"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -4697,7 +5002,10 @@
     "discipline",
     "physical_ward"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "physical_ward"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4723,14 +5031,20 @@
     "bodyguard",
     "ironwall"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "bodyguard",
+    "ironwall"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
-   }
+    "Faction": "shu",
+    "Portrait": "wuyi"
+   },
+   "Playable": true
   },
   "wulan": {
    "Name": "오란",
@@ -4748,14 +5062,19 @@
     "vanguard",
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "vanguard",
+    "grit"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
-   }
+    "Faction": "shu",
+    "Portrait": "wulan"
+   },
+   "Playable": true
   },
   "leitong": {
    "Name": "뇌동",
@@ -4773,18 +5092,23 @@
     "do_or_die",
     "lone_warrior"
    ],
-   "Learn": [],
+   "Learn": [
+    "do_or_die",
+    "lone_warrior"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
-   }
+    "Faction": "shu",
+    "Portrait": "leitong"
+   },
+   "Playable": true
   },
   "liyan": {
    "Name": "이엄",
-   "Class": "chariot",
+   "Class": "catapult",
    "Stats": [
     84,
     82,
@@ -4799,14 +5123,20 @@
     "ironwall",
     "iron_lock"
    ],
-   "Learn": [],
+   "Learn": [
+    "discipline",
+    "ironwall",
+    "iron_lock"
+   ],
    "Equipment": [
-    "copper_spear",
+    "short_bow",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
-   }
+    "Faction": "shu",
+    "Portrait": "liyan"
+   },
+   "Playable": true
   },
   "fazheng": {
    "Name": "법정",
@@ -4832,7 +5162,8 @@
     "crush",
     "earthcraft",
     "reprisal",
-    "mountain_footing"
+    "mountain_footing",
+    "earth"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -4845,7 +5176,7 @@
   },
   "jiangwan": {
    "Name": "장완",
-   "Class": "mystic",
+   "Class": "minister",
    "Stats": [
     83,
     35,
@@ -4877,7 +5208,7 @@
   },
   "feiyi": {
    "Name": "비위",
-   "Class": "mystic",
+   "Class": "minister",
    "Stats": [
     78,
     32,
@@ -4903,7 +5234,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "feiyi"
    }
   },
   "kuaiqi": {
@@ -4922,7 +5254,9 @@
    "Traits": [
     "adaptable"
    ],
-   "Learn": [],
+   "Learn": [
+    "adaptable"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -4948,7 +5282,9 @@
    "Traits": [
     "guard_prep"
    ],
-   "Learn": [],
+   "Learn": [
+    "guard_prep"
+   ],
    "Equipment": [
     "steel_sword",
     "iron_armor"
@@ -4989,6 +5325,70 @@
      "saddle": "#c89828",
      "horseSkin": "#221c18"
     }
+   }
+  },
+  "mengda": {
+   "Name": "맹달",
+   "Biography": "자는 자경. 부풍 출신으로 법정과 함께 유장을 섬기다 형주로 건너와 유비에게 귀부한다. 상용 일대 산길에 밝아 길잡이로 나선다.",
+   "Class": "chariot",
+   "Stats": [
+    80,
+    81,
+    74,
+    79,
+    70,
+    68
+   ],
+   "Level": 30,
+   "Playable": true,
+   "Traits": [
+    "break_line",
+    "discipline"
+   ],
+   "Learn": [
+    "break_line",
+    "discipline"
+   ],
+   "Equipment": [
+    "copper_spear",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "mengda"
+   }
+  },
+  "wangping": {
+   "Name": "왕평",
+   "Biography": "자는 자균. 파서 출신으로 조조군에 속해 양평관을 지키다 유비군에 항복한다. 한중 지리에 밝고 신중하며, 훗날 무당비군을 이끌어 한중을 굳게 지킨다.",
+   "Class": "repeating_crossbow",
+   "Stats": [
+    86,
+    80,
+    74,
+    82,
+    78,
+    76
+   ],
+   "Level": 32,
+   "Playable": true,
+   "Traits": [
+    "anti_cavalry",
+    "discipline",
+    "guard_prep"
+   ],
+   "Learn": [
+    "anti_cavalry",
+    "discipline",
+    "guard_prep"
+   ],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "wangping"
    }
   }
  }

@@ -454,13 +454,18 @@ STORY.update({
                     tags('hair', ['#5e4c48', '#3a2e2e', '#221a1c']) + tags('themeB', ['#9ec4b4', '#729a8a', '#48665a'])
                     + tags('iron', ['#f2ede0', '#d2c9b4', '#958b76']) + tags('themeC', ['#e6ce88', '#b89e56', '#7c6632'])
                     + tags('themeA', ['#c87a72', '#9c544e', '#683430'])),
+    # 초선 (동탁의 죽음, 2026-12-04): 연분홍 비단 치마저고리(themeB)·진분홍 옷깃/단(themeA)·상아색 속깃(iron)·금비녀/띠(themeC)
+    'diaochan': ('초선', (SP.lady('lady_mi_civ'), SP.LADY_HEAD), 'light_infantry',
+                 tags('hair', ['#564446', '#322428', '#1a1216']) + tags('themeB', ['#e89eb4', '#c26e88', '#844258'])
+                 + tags('iron', ['#f6f0e4', '#d8d0bc', '#9e9480']) + tags('themeC', ['#f6dc7a', '#cca842', '#8a6c20'])
+                 + tags('themeA', ['#b8445c', '#882c40', '#561828'])),
 })
 STORY_POSES.update(child_boy=['bow'], child_girl=['bow'], hejin=['sit', 'lie'], empress_he=['sit'], liuxie=['sit'])
 STORY_POSES['zhaoyun_adou'] = ['kneel', 'stoop']
 STORY_POSES['lady_mi'] = ['lean', 'lean_baby', 'rise']
 ACTION = {'zhangjiao': ('preach', 0), 'jianyong': ('toast', 2), 'jailer': ('talk', 1), 'innkeeper': ('serve', 0), 'blacksmith': ('hammer', 0),
           'adou_baby': ('wriggle', 0), 'zhaoyun_adou': ('hush', 0), 'lady_mi': ('greet', 0),
-          'empress_he': ('greet', 0), 'palace_maid': ('greet', 0)}  # else the salute
+          'empress_he': ('greet', 0), 'palace_maid': ('greet', 0), 'diaochan': ('greet', 0)}  # else the salute
 for _key, (_name, _look, _battle, _colors) in STORY.items():
     LOOKS[_key] = _look
 # 유비: in shu his green coat (themeB) and the team robe and sash were one green; gold shoulders and a leather belt as

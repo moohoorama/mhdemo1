@@ -1,3 +1,64 @@
+## 2026-12-05 막 시작 카드 제거 (`c01-card`, `c28v-card`)
+
+- 사용자: 막 끝 카드만 표시하고 막 시작 카드는 제거 요청.
+- `assets/scenario/hero/scenario.json`: `Start`를 `c01-card`에서 `c01-prologue`로 변경 — 새 게임이 바로 1막 서막 지도 설명으로 시작되도록 함.
+- `assets/scenario/hero/story01.json`, `story28v.json`: 막 시작 카드 노드(`c01-card` "1막 난세도래", `c28v-card` "3막 한실중흥") 제거 — 막 끝 카드(`c16-end`, `c27-card`, `c27v-card`)만 남도록 통일.
+- 결과물: `result/20261205/remove-act-start-cards/`.
+
+## 2026-12-05 수묵 전체 지도 단일 공유 이미지 통합(`inkmap/map.png`)
+
+- 사용자: `act1`, `act2`, `longzhong`, `chronicle`이 각자 들고 있던 `map.png` 4장을 단일 이미지 1장으로 통합하고 런타임에 위치·배율만 바꿔 그리며, 가장자리 페이드아웃 처리는 제거 요청.
+- `tools/ui/inkmap_bake.py`: `--base` 모드 추가(`assets/graphics/inkmap/map.png`·`map.json`, 2400×1936, 동경 98.5°~127.5°·북위 23.0°~42.5°, 가장자리 페이드아웃 제거) 및 쇼별 `map.png` 생성 제거.
+- `assets/graphics/inkmap/map.{png,json}`(신규), `assets/graphics/inkmap/{act1,act2,longzhong}/map.png` 및 `assets/graphics/ui/chronicle/map.{png,json}`(삭제): 중복 지도 4장 제거 후 단일 공유 지도 1장으로 통합.
+- `internal/gui/assets.go`, `internal/gui/scene_inkmap.go`, `internal/gui/chronicle.go`: `Assets.inkBaseMap()`으로 공유 지도와 메르카토르 경계를 1회 로드하고, 각 쇼의 `Lon0~Lat1` 및 `chronicle` 패널 배율에 맞춰 런타임 위치·배율 변환으로 출력.
+- `docs/presentation-inkmap.md`, `docs/system-chronicle.md`: 단일 공유 지도 구조 반영.
+- `assets/graphics/inkmap/act2/show.json`, `region_{cao,yuan,hebei}.png`: 2막 요약의 원소·조조·하북 경계 폴리곤을 1막(`act1/show.json`)의 199년 고증 경계(동관 서쪽 관중 제외, 청주 북부 원소 소유)와 동기화 후 재굽기.
+- 결과물(`act1`, `act2`, `longzhong` 인게임 캡처 및 전후 비교): `result/20261205/inkmap-single-base/`.
+
+## 2026-12-04 수묵 전체 지도에서 거야택(`juye`) 제거
+
+- 사용자: 1막 전체 수묵 지도에서 진류 부근에 과도하게 크게 표시되던 거야택(약 3,200 km², 실제 동한·삼국기 추정치의 약 3배)을 늪지대 성격을 감안해 표현하지 않도록 제거 요청.
+- `tools/ui/era_han.json`: `Lakes.juye` 폴리곤 제거 — 과장된 호수 구멍을 없애고 화북 평원을 자연스럽게 표시.
+- `assets/graphics/inkmap/{act1,act2,longzhong}/map.png`, `region_*.png`, `assets/graphics/ui/chronicle/map.png`: `inkmap_bake.py` 및 `chronicle_map_drafts.py --bake`로 재굽기 완료(거야택 영역과 겹치는 지도·세력 마스크만 갱신).
+- `docs/presentation-inkmap.md`: 시대 보정 항목에서 거야택 추가 설명을 생략 표기로 갱신.
+- 결과물(전후 비교 및 인게임 캡처): `result/20261204/hanmap-remove-juye/`.
+
+## 2026-12-05 동탁 컷 A (`dongzhuo1`) 화극 원거리 투척 타이밍·위치 조정
+
+- 사용자: 동탁이 화면 밖(SW)에서 들어와 화면 왼쪽 살짝 아래에 보이자마자 `!`를 한 번 띄우고 바로 여포에게 화극을 던지도록 조정 요청.
+- `tools/title_reel/dongzhuo_sim.py`, `assets/scenes/title/reel.json`: `dongzhuo1` 동탁 시작 위치를 화면 밖 `(7, 17)`(`Off=True`)으로 옮기고 `After=0.1` 진입 → 좌하단 `(7, 12)` 정지 시점(`2.1s`)에 `!` 후 `2.75s`에 정원을 가로질러 화극 투척하도록 수정. 결과: `result/20261205/dongzhuo1-throw-timing/dongzhuo1_stream.mp4`(2.6MB).
+
+## 2026-12-04 동탁의 죽음 3컷 전면 업그레이드(`lubu_foot_halberd`·돌파 밀쳐내기·50+군세 추격) & 강동 평정 v2 구도
+
+- 사용자: 동탁 컷 A 화극 발사 원점을 동탁 위치로 수정, 컷 B 돌파식 사방 밀쳐내기 → 좌하단 도주 → 말 안 탄 방천화극 여포(`lubu_foot_halberd`) 배신 참살, 컷 C 이각 기병 20기·여포군 보병 30기·장안성문 보병 12기 대규모 군중 교전·치명타 강타 밀침·우하단 동반 후퇴·추격으로 전면 개편, 손책·주유 강동 평정 v2 벡터 프리뷰 제작 요청.
+- `internal/gui/scene.go`, `internal/gui/scene_shot.go`: `halberd_throw`에 `Actor`가 지정되면 `e.from`을 저장해 해당 인물 위치에서 화극이 날아가도록 수정(`Actor` 미지정 시 기존 원문사극 12칸 SW 원점 유지).
+- `tools/doteditor/tools/mounted_kits/heroes.py`, `tools/doteditor/units/lubu_foot_halberd.yaml`, `assets/sprites/lubu_foot_halberd.spr`: 말 안 탄 방천화극 여포(`lubu_foot_halberd`, 8방향·6동작 192프레임) 신규 제작·빌드.
+- `tools/title_reel/dongzhuo_sim.py`, `assets/scenes/title/reel.json`: 컷 B 동탁 사방 `React='block', Push=2` 밀쳐내기 → SW 도주 → `lubu_foot_halberd` 앞 `!!!` → `flash` + `Crit` 참살(`lie` 잔류), 컷 C 20기병+30보병+12기습보병(6명 후방 즉사·24명 동시다발 `!` 교전·여포 치명타 `Push=3` 후 SE 후퇴·여포군 동반 후퇴·양면 추격) 반영. 전체 28샷 `build.py` 검증 0문제.
+- 결과물(모바일·브라우저 즉시 스트리밍 MP4): `result/20261204/dongzhuo-upgrade/dongzhuo_upgrade_stream.mp4`(10MB), `result/20261204/jiangdong-plan-v2/jiangdong_v2_stream.mp4`(1.8MB).
+
+## 2026-12-04 동탁의 죽음 3컷 타이틀 릴(`dongzhuo1~3`) 인게임 구현 및 초선·동탁 시체 도트 제작
+
+- 사용자: 동탁의 죽음 3컷(봉의정 초선·여포·동탁 화극 투척 후 여포 NW 먼 쪽 도주, 하진 암살 동일 맵에서 여포의 동탁 처단, 장안성 앞 여포 vs 이각 일기토 압도 → 성내 화재·성문 보병 후방 기습 → 여포와 여포군 동반 도주) 인게임 구현 요청.
+- `tools/unit3d/scene_people.py`, `tools/doteditor/tools/civ3d.py`, `tools/doteditor/units/{diaochan,dongzhuo}_noncombat.yaml`, `assets/sprites/{diaochan,dongzhuo}_noncombat.spr`: 초선 비전투 도트(`diaochan_noncombat`) 신규 제작 및 동탁(`dongzhuo_noncombat`) 엎드린 시체(`lie`) 포즈 추가·빌드.
+- `tools/scene_maps/title_dongzhuo.py`(신규), `assets/graphics/maps/S_title_dongzhuo_{garden,changan}.json`, `assets/graphics/index.json`: 봉의정 정원(`S_title_dongzhuo_garden`, NW 도주길 포함)과 장안성 앞(`S_title_dongzhuo_changan`, 4단 성벽 + `baimen_tower`/`baimen_gate_0..3`) 맵 제작·등록 (컷 B는 `S_title_eunuchs_palace` 재사용).
+- `tools/title_reel/dongzhuo_sim.py`(신규), `tools/title_reel/build.py`, `assets/scenes/title/reel.json`, `assets/scenes/title/unlock.json`: `dongzhuo1~3` 3컷 추가(`luoyang` 뒤·`gyeqiao` 앞, `c11-start` 해금). 전체 28샷 `build.py` 검증 0문제.
+- 결과물(`2560×1700` 60fps `dongzhuo_3cut_2x.mp4`, 키프레임 6장): `result/20261204/title-reel-dongzhuo/`.
+
+## 2026-12-04 타이틀 릴 연출·실내 높이 벽·피격/시체 포즈 스킬 추가 및 보강
+
+- 사용자: 십상시의 난 4컷 작업에서 익힌 노하우 3가지를 스킬로 반영하고 커밋 요청.
+- `.claude/skills/title-reel-directing/SKILL.md`(신규): 무성 타이틀 릴·고정속도 강제스크롤 연출 절차(선 Python 벡터 구도 검증, `Exit` 역주행·`lie` 시체 잔류·지속 교전·말 옆 하마·3초 여운 체크리스트, `2560×1700` 60fps `flags=neighbor` 2× 캡처 규격) 정리.
+- `.claude/skills/pixel-iso-kit/SKILL.md`: 96px 3D 황궁 실내 벽 높이 타일(`palace_iwall.py`, `height='8'`/`I`)과 4단 성벽 네이티브 성문(`baimen_tower`+`baimen_gate_0..3`) 패턴 추가.
+- `.claude/skills/scene-staging/SKILL.md`: `Strike`의 `React="hit"`(`"slash"`) vs `"block"` 이펙트 구분 및 `scene_people.py`/`civ3d.py --poses` `sit`/`lie` 포즈 추가 레시피 보강. 결과: `result/20261204/skills-title-reel-directing/`.
+
+## 2026-12-04 십상시의 난 A·B·C·D 씬 5가지 정밀 보완 (피격 이펙트·A정원 연계·B장벽 연장·C긴 복도·D 3초 여운)
+
+- 사용자: A씬 황궁 문 도달 전 페이드아웃 당김 및 황궁 너머 B정원 연계, B씬 궁궐 담벼락 양끝 연장, C씬 복도 대폭 연장으로 퇴장 중 역주행 원천 차단, B·D씬 피격 이펙트를 방어 타원 대신 실제 피격 효과로 수정, D씬 `!` 후 3초 여운 유지 요청.
+- `internal/gui/scene_strike.go`: `updateStrike`에서 `k.react == "hit"`일 때 `"block"`(방어 타원) 대신 전투의 실제 피격 이펙트 `"slash"`를 스폰하도록 수정.
+- `tools/scene_maps/title_eunuchs.py`, `assets/graphics/maps/S_title_eunuchs_{gate,palace,hall}.json`: A씬 전용 `S_title_eunuchs_gate`(`S_title_luoyang` 기반 + 황궁 담벼락 너머에 B씬 붉은 카펫·기둥·등불·정원수 배치), B씬 `pwall_u`를 `su=-28..56`으로 화면 끝까지 연장, C씬 NE 복도를 `v=-24`까지 대폭 연장.
+- `tools/title_reel/eunuchs_sim.py`, `assets/scenes/title/reel.json`: A씬 `S_title_eunuchs_gate` 사용·하진 `Exit=True` 제거 및 `End=3.35`로 문 도달 시점에 암전, C씬 전원 `Exit=True` 제거 및 원거리 목표(`v=-18..-23`)로 암전까지 계속 전진, D씬 `End=16.8`(`Wait=17.5`)로 `!` 이후 약 3초 여운 유지. 전체 25샷 `build.py` 검증 0문제.
+- 결과물(`2560×1700` 60fps `eunuchs_abcd_2x.mp4`, 검증 키프레임 5장): `result/20261204/title-reel-eunuchs-abcd/`.
+
 ## 2026-12-04 십상시의 난 3차 마무리 수정 (컷2 실제 황궁 건물·컷3 단일 퇴장 경로·컷4 백문루 성문 구조)
 
 - 사용자: 컷2 환관 도주처를 칸막이 대신 실제 황궁 건물로 교체, 컷3 Y자 복도 퇴장 시 일부 인물이 되돌아오는 현상 수정, 컷4 낙양 성벽 좌하단 성문을 `S_baimen` 백문루 본래 성문·문루 구조로 자연스럽게 교체 요청.
@@ -5349,7 +5410,64 @@
 - `internal/core/api.go`, `cmd/_balance/main.go`, `internal/content/{stock_test,waypoint_acts_test}.go`, `internal/core/{traits_test,shop_advert_test,campaign_content_test}.go`: `_balance`용 `Engine.SimLevel` 추가 및 3막-가상 테스트 기대치 동기화 (`check_scenes.py` 0 problems, `duel`/`content`/`scenes`/`core` 테스트 전체 통과, `B29V` `_balance` 4/5승). 결과 `result/20261204/act3v-impl-28v-29v/`.
 - `internal/gui/uidemo_battlecanvas.go`: 스토리 출진 파티를 배치한 전체 전투맵을 잘림 없이 정확한 1x 배율(`1:1` 유닛 픽셀) PNG(`<out>/<stage>.png`)로 저장하는 `battlecanvas` 데모 추가 (`B28V` `2848×1616`, `B29V` `2592×1488` 캡처). 결과 `result/20261204/act3v-impl-28v-29v/`.
 - `tools/mapgen/layouts/hero/map{28v,29v}.txt`, `assets/scenario/hero/maps/map{28v,29v}.json`, `assets/scenario/hero/stage{28v,29v}.json`: `28v`·`29v` 전투맵 지형·구도 전면 개편 — 두 맵의 구도를 실제 지형에 맞게 분리(`28v` 남양 내륙 정사각 완성+남서 한수 나루 굽이+남동 내륙 번성 큰길, `29v` 남동 양양 방면 출진→북서 산악 정사각 상용성+우측 계곡천+중앙 자연 산줄기+남서 신씨 마을), 성벽이 `y=0` 경계에 닿아 5칸 두께로 복제되던 문제와 성내 어색한 민가(`iv-`) 제거 (`B29V` `_balance` 4/5승·`LISTEN` 0건). 결과 `result/20261204/act3v-impl-28v-29v/captures/b{28v,29v}-map-1x.png`.
+- `../assets_candidate/tools/gen_pixel_kit.py`, `assets/graphics/map/extra.png`, `assets/graphics/index.json`, `internal/gui/field_native.go`: 성내 돌바닥(`i--`)에 자연스럽게 어우러지는 성내용 기와 민가 타일 4종(`city_house_0..3` 및 소각본 `burnt_city_house_0..3`, 청회색 돌마당·기와지붕·백회 담장·상점 차양·우물)을 추가하고, `nativeSites`가 성내 `iv-` 셀에서 이를 자동 선택하도록 연결; `map28v`/`map29v` 성문을 모두 1칸 단일 성문으로 정리하고 교외 뭉친 마을·진영을 1칸 단위(보급고별 진영 1칸, 괴기 관문 진영 1칸+목책, 무소속 진영 제거)로 정비, `28v` 한수 나루 정박 배 3척(`Props`) 및 `29v` 남동쪽 양양 방면 진입 큰길(`l--`) 추가 (`B29V` `_balance` 4/5승·`LISTEN` 0건). 결과 `result/20261204/act3v-impl-28v-29v/captures/`.
+- `../.claude/skills/battle-map/SKILL.md`: 전투맵 설계·제작·검수 전용 `battle-map` 스킬 추가(실제 지리 구도 분리, 진입 경로 핍진성, 성벽 외곽 마진 복제 방지·정사각 성·단일 성문·성내 `city_house`, 자연 산악, 마을/진영 1칸 원칙, `battlecanvas` 1x 전체 맵 육안 검수). 결과 `result/20261204/battle-map-skill/`.
 
 ## 2026-12-04 자동실행 상점 갑옷·무기 구매 및 불필요 장비 매각
 
 - `ver5/internal/autoplay/explore.go`: `purchase`에 갑옷 우선(점수 30)·무기 차선(점수 20) 상점 구매와 불필요한 창고 무기·갑옷 매각(점수 40, 특성·전용 장비 제외) 추가, `equipNeed` 도우미 추가 — 자동실행 AI가 후반부까지 기본 갑옷만 입고 싸우다 쓰러지는 문제를 줄이기 위해 승급 예비금(`reserve`)을 지키는 범위에서 상점 장비를 업그레이드하도록 함.
+
+## 2026-12-04 장료·우금·악진 능력치 수정 및 전 장수 Traits/TraitAt/Learn 검토
+
+- `ver5/assets/data/characters.json`: `zhangliao` 능력치 `[93, 96, 80, 89, 90, 87]` → `[88, 96, 80, 89, 90, 87]` 수정.
+- `ver5/assets/data/characters_story.json`: `yujin` 능력치 `[92, 78, 60, 91, 32, 48]`, `yuejin` 능력치 `[78, 86, 46, 82, 88, 72]` 수정.
+- `result/20261204/officer-traits-learn-audit/summary.md`: 전체 208명 고유 장수의 `Traits`·`TraitAt`·`Learn` 일치 여부 검토 결과 기록.
+
+## 2026-12-04 전 장수 Learn ⊇ Traits ∪ TraitAt 일괄 적용 및 테스트 추가
+
+- `ver5/assets/data/characters.json`, `characters_story.json`: 고유 장수 119명(20명 + 99명)의 `Learn`에 `Traits`와 `TraitAt`의 누락 특성을 모두 포함하도록 정비 — NPC와 플레이어블 여부는 시나리오가 결정하므로 장수 데이터는 동일한 기준으로 관리하기 위함.
+- `ver5/internal/content/character_traits_learn_test.go`: `TestOfficerLearnContainsTraitsAndTraitAt` 추가(규칙 의도 주석 포함) — 앞으로 추가·수정되는 장수도 `Learn ⊇ Traits ∪ TraitAt` 규칙을 지키도록 검증.
+
+## 2026-12-04 주유·장료·조조 능력치 조정
+
+- `ver5/assets/data/characters.json`, `characters_story.json`: 주유 통솔 98·운 28, 장료 운 82·매력 78, 조조 운 96으로 조정.
+
+- 2026-12-04: `ver5/tools/mapgen/layouts/hero/map30v.txt`, `ver5/assets/scenario/hero/maps/map30v.json`, `ver5/assets/scenario/hero/stage30v.json`, `ver5/assets/scenario/hero/story30v.json`, `ver5/assets/scenario/hero/explore30v_jiameng.json`, `ver5/assets/scenes/ch30v.json`, `ver5/assets/scenario/hero/story29v.json`, `ver5/assets/scenario/hero/scenario.json`, `ver5/assets/scenario/hero/chronicle.json`, `ver5/assets/data/characters_story.json`, `ver5/assets/graphics/portraits/{zhangren,liuzhang,liyan,wuyi,wulan,leitong,feiyi}.png`: 가상모드 3막 30v 가맹관 구원(B30V) 전투맵·스테이지·스토리·탐험·장면 연출 및 신규 장수 7인 수묵 초상화 구현 (`flag-29v-swift` 연계 8/12턴 장합 회군, 10턴 군량 고갈, 장비 vs 장합 21합 일기토, 장임 생존 부목표 `flag-30v-zhangren`, 백성 곡식 및 유장 양도 → 익주 장수 합류, `battle-map` 스킬 기준 1x `battlecanvas` 및 `_balance` 4/5승·LISTEN 0건 검증 완료) — 3막 가상모드 29v 상용 전투 직후 익주 구원·인수 전개 완성
+
+## 2026-12-04 완만 매우 어려움(`flat_hard`) 난이도 교체 및 특성 비용 배율 지원
+
+- `ver5/internal/content/content.go`: `Rules.TraitCostPct` 필드 추가 및 `ForDifficulty`에서 양수 특성 비용에 배율 적용 후 100단위 내림(최소 100) 처리 — 난이도별로 완만 성장에 맞춘 특성 비용을 적용하기 위함.
+- `ver5/assets/data/game.json`: `flat_hard`(완만 매우 어려움)를 `EnemyShift: 0`, `XPPct: 53`, `Rules: {"StageLevelStep": 1, "TraitCostPct": 67}`로 교체.
+
+- 2026-12-04: `ver5/tools/mapgen/layouts/hero/map30v.txt`, `ver5/assets/scenario/hero/maps/map30v.json`, `ver5/assets/scenario/hero/stage30v.json`, `ver5/assets/scenario/hero/story30v.json`, `ver5/assets/scenario/hero/explore30v_jiameng.json`, `ver5/assets/graphics/portraits/zhangren.png`: 30v 가맹관 전투맵을 사각형 성+강 구도에서 촉도 금우도 **산악 협곡 관문(`24×26`, 양옆 산악 능선·관벽 맞물림·강/성내 민가 제거)**으로 전면 재설계하고(`_balance` 4/5승, `internal/content`·`internal/scenes` 통과), 장임 초상을 정면 노(쇠뇌) 양손 조준 구도로 재작업 — 가맹관 실제 지형·관문 고증 반영 및 장임 초상 구도 개선
+
+## 2026-12-04 실내 장면 출구·입구 좌표 수정 및 전수 검사 테스트 추가
+
+- `ver5/assets/scenes/ch01.json`: `c01-e-tavern`(`c01-t27`, `c01-t32`) 장비·관우 퇴장 경로를 `explore01.json/tavern`의 현재 `SW` 출구(`[5, 11]` → `[2.25, 5.25]`)로 수정 — 변경된 주점 문 위치가 장면에 반영되지 않았던 문제 해결.
+- `ver5/assets/scenes/ch03.json`: `c03-e-rumor`(`c03-r9`) 장비·관우 퇴장 경로 및 유비 시선(`SW`)을 `explore03.json/tavern`의 현재 `SW` 출구(`[2.25, 5.25]`)로 수정 — 옛 동쪽 출구 좌표를 쓰던 불일치 해결.
+- `ver5/assets/scenes/ch05.json`: `c05-inn`(`c05-c2`) 장비·관우 `Enter` 좌표를 `explore05_town.json/inn`의 `SE` 출구(`[13, 5]` → `[6.25, 2.25]`)로 정렬 — 문 위치와 어긋나게 등장하던 문제 수정.
+- `ver5/assets/scenes/ch17.json`: `c17-dong1`, `c17-dong2`, `c17-xuchu` 동승·허저의 `Enter`/`Exit` 경로를 `explore17.json/home`의 `SE` 출구(`[15, 3]` → `[7.25, 1.25]`)로 정렬 — 문 위치(햇빛)와 어긋나던 입·퇴장 수정.
+- `ver5/assets/scenes/ch25.json`: `c25-road`(`c25-b01`, `c25-b08`) 장비·송충의 `Enter`/`Exit` 경로를 `S_xiaopei_office`의 `SE` 출구(`[15, 9]` → `[7.25, 4.25]`)로 수정 — 테스트에서 추가 검출된 반대쪽 벽 출입 불일치 해결.
+- `ver5/internal/gui/scene_exit_test.go`: `TestRoomSceneEntersAndExitsUseDoors` 추가 — 탐험 구역에서 이어지는 모든 실내 장면의 `Enter`/`Exit`가 해당 구역의 실제 문(`Exits`) 좌표·방향과 일치하는지 자동 검증(안쪽 방 연출 `c05-inn/c05-c18/조조` 1건만 명시적 예외).
+
+- 2026-12-04: `ver5/assets/graphics/portraits/zhangren.png`, `tools/illustrations/portraits/zhangren.png`, `tools/illustrations/portraits/fullbody/zhangren.png`: 장임 초상 v3 재작업 — 상체와 고개를 숙여 눈을 청동 가늠자(왕산)에 맞추고 노를 좌하(왼쪽 아래)로 겨누는 본격 조준 구도로 개선
+
+## 2026-12-05 완만 매우 어려움(`flat_hard`) 정식 난이도 공개
+
+- `ver5/assets/data/game.json`: `flat_hard`의 `"Debug": true`와 설명의 `(디버그)` 제거 — 일반 모드에서도 선택 가능하도록 변경.
+
+## 2026-12-05 종사(`clerk`)·상서(`minister`) 병종 스프라이트 제작
+
+- `ver5/tools/doteditor/tools/mounted_kits/minister.py`: `clerk`(종사: 흑관모·목홀·붉은 인수·상승 빛 고리 2겹)와 `minister`(상서: 평정 조관·붉은/금빛 폐슬·흰 소맷단·금테 옥홀·금인·상승 빛 고리 3겹) 3D 변환 빌더 추가 — 서생의 구휼·독려 문관 계열(`종사 → 상서`) 전용 외형을 기존 책사·세객·방술사 계열과 구분되도록 제작.
+- `ver5/tools/doteditor/units/clerk.yaml`, `ver5/tools/doteditor/units/minister.yaml`, `ver5/assets/sprites/clerk.spr`, `ver5/assets/sprites/minister.spr`: 8방향×6동작(192프레임) 도트 원본 및 런타임 `.spr` 빌드 생성, 진영색 치환 검수 완료.
+
+- 2026-12-05: `ver5/assets/data/characters_story.json`, `ver5/assets/graphics/portraits/mengda.png`, `ver5/assets/scenario/hero/{story29v,stage29v,explore29v_xiangyang,story30v,stage30v}.json`, `ver5/assets/scenes/ch29v.json`: 29v 법정(군사)·맹달(전차대, 신규 초상 추가) 합류 및 상용 출전 제외(`liubei,zhangfei,huangzhong,pangtong,zhugeliang,guanyu,mifang,fazheng`), 30v 가맹관 출전 제외(`zhaoyun,weiyan,zhugeliang,guanyu,mifang`) 및 성도 합류를 이엄(발석거)·장임(부목표 노기병)으로 정비 (`_facecheck B29V/B30V`, `internal/content`·`internal/scenes` 통과) — 29v~30v 합류 규모·병종 균형 및 양동 작전 출전 제한 일치
+
+- 2026-12-05: `ver5/tools/mapgen/layouts/hero/map31v.txt`, `ver5/assets/scenario/hero/maps/map31v.json`, `ver5/assets/scenario/hero/stage31v.json`, `ver5/assets/scenario/hero/story31v.json`, `ver5/assets/scenario/hero/explore31v_camp.json`, `ver5/assets/scenes/ch31v.json`, `ver5/assets/scenario/hero/story30v.json`, `ver5/assets/scenario/hero/scenario.json`, `ver5/assets/scenario/hero/chronicle.json`, `ver5/assets/data/characters_story.json`, `ver5/assets/graphics/portraits/wangping.png`: 가상모드 3막 31v 양평관 확보(B31V) 전투맵(32×24 산마루 관문, 34v 공용)·스테이지·스토리·탐험·장면 및 신규 장수 왕평(연노병) 데이터·수묵 초상화 구현 (`_facecheck B31V`, `_balance` 5/5승·LISTEN 0건, `internal/content`·`internal/scenes` 통과, 1x `battlecanvas` 검수 완료) — 30v 가맹관 이후 한중 두 전선 작전 전개 구현
+
+## 2026-12-05 문관 6종(책사·군사·세객·종횡가·종사·상서) 고정색 덧옷·실루엣 차별화 정식 반영
+
+- `ver5/tools/doteditor/tools/mounted_kits/grand_strategist.py`, `staff_officer.py`: 공용 덧옷(`draw_vest`) 추가 및 `책사(strategist)`·`군사(grand_strategist)` 기본 병종에 먹색 배자·먹색 망토 적용(`story_cast.py` 영웅 호환 유지) — 밀집 전장에서 문관 병종 구분성 강화.
+- `ver5/tools/doteditor/tools/mounted_kits/orator.py`: `세객(orator)`·`종횡가(diplomat)`를 상아색 배자/긴 겉옷 + 붉은 띠 + 사신 절봉(짧은 2단·긴 3단 술)으로 개편하고 절봉 전용 공격 자세로 셀 잘림 제거.
+- `ver5/tools/doteditor/tools/mounted_kits/minister.py`: `종사(clerk)`·`상서(minister)`를 비취색 배자/금테 조복 + 사모·평정 조관 + 양손 목홀/옥홀·금인으로 확정.
+- `ver5/tools/doteditor/units/{strategist,grand_strategist,orator,diplomat,clerk,minister}.yaml`, `ver5/assets/sprites/{strategist,grand_strategist,orator,diplomat,clerk,minister}.spr`: 6개 병종 8방향×6동작(192프레임) 재생성 및 `.spr` 빌드 완료.

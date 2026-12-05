@@ -46,6 +46,15 @@ def robed(kit):
     return lambda p: U.soldier(p, kit, weapon=False)[1]
 
 
+def vested(kit):
+    """dress(p) for the generic 책사: faction robe with a charcoal outer vest (배자) + white lapel trim."""
+    def dress(p):
+        _, head = U.soldier(p, kit, weapon=False)
+        GS.draw_vest(U.transform(p), GS.DARK_VEST, GS.TRIM, long_vest=False)
+        return head
+    return dress
+
+
 def build(dress, prop, colour, back):
     """build(row, f, style=None) for the 참모 drawn by dress(p) (returns the head centre) holding prop(hand, d, colour)
     (returns its tip) in colour, back while raised or guarding."""
@@ -105,11 +114,11 @@ FAN_BACK = '#d7bc7d'  # the same feathers, not a weapon colour: stays behind the
 
 
 def make():
-    U.KITS['staff_officer'] = KIT
-    R.add_ramps({FAN: 'ABCC', FAN_BACK: 'ABCC'})
+    U.KITS['staff_officer'] = dict(GS.DARK_KIT)
+    R.add_ramps({FAN: 'ABCC', FAN_BACK: 'ABCC', GS.TRIM: '5566'})
     M.KEY2TAG.update({'7': 'g', '8': 'h', '9': 'i'})
     U.WEAPON_COLORS.add(FAN)
-    return build(robed('staff_officer'), fan_at, FAN, FAN_BACK), SC.HEADS  # no 참모 cap yet: the 서생's topknot
+    return build(vested('staff_officer'), fan_at, FAN, FAN_BACK), SC.HEADS  # no 참모 cap yet: the 서생's topknot
 
 
 M.register('staff_officer', make)

@@ -2,6 +2,7 @@ package gui
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"testing"
 
@@ -228,4 +229,134 @@ func straightOutProblem(gr *exitGround, at [2]float64, dir string) string {
 		return fmt.Sprintf("stops at (%g, %g) at a cliff's rim, inside the board", prev[0], prev[1])
 	}
 	return ""
+}
+
+// TestRoomSceneEntersAndExitsUseDoors checks every scene adopted from an explore room (a map without its own named
+// exits whose explore area carries a front-wall door with Face SW or SE): every Enter and Exit must go through one of
+// the room's doors (within one cell of smallTileCenter(exit.At) and, on Exit, facing the door's Face), so moving a
+// building's door in an explore file cannot silently leave a scene walking through the wrong wall.
+func TestRoomSceneEntersAndExitsUseDoors(t *testing.T) {
+	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Documented exceptions where an actor intentionally walks to an inner room rather than out the street door.
+	innerRoom := map[string]bool{
+		"c05-inn/c05-c18/조조": true, // "안쪽 방이오, 손님."
+	}
+	type door struct {
+		name string
+		u, v float64
+		face string
+	}
+	checked := 0
+	seen := map[string]bool{}
+	for _, e := range adoptedEdges(t) {
+		art := d.g.assets.Maps[e.area.Map]
+		if art == nil || art.SceneMap == nil || len(art.SceneMap.Exits) > 0 {
+			continue
+		}
+		var doors []door
+		for _, ex := range e.area.Exits {
+			if ex.Face == "SW" || ex.Face == "SE" {
+				u, v := smallTileCenter(ex.At)
+				doors = append(doors, door{name: ex.Name, u: u, v: v, face: ex.Face})
+			}
+		}
+		if len(doors) == 0 {
+			continue
+		}
+		key := e.def.ID + "@" + e.area.Map + "@" + e.area.Name
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		nearDoor := func(u, v float64, needFace string) (bool, door, float64) {
+			best, bestDist := doors[0], 1e9
+			for _, dr := range doors {
+				dist := math.Hypot(u-dr.u, v-dr.v)
+				if dist < bestDist {
+					best, bestDist = dr, dist
+				}
+			}
+			ok := bestDist <= 1.0 && (needFace == "" || needFace == best.face)
+			return ok, best, bestDist
+		}
+		type stand struct {
+			at  [2]float64
+			dir string
+		}
+		at := map[string]*stand{}
+		for k, c := range e.def.Cast {
+			if !c.Off && len(c.At) == 2 {
+				at[k] = &stand{[2]float64{c.At[0], c.At[1]}, c.Face}
+			} else {
+				at[k] = &stand{dir: c.Face}
+			}
+		}
+		play := func(node string, st scenes.Step) {
+			s := at[st.Actor]
+			if st.Actor == "" || s == nil {
+				return
+			}
+			if len(st.Enter) == 2 {
+				s.at = [2]float64{st.Enter[0], st.Enter[1]}
+				checked++
+				if ok, dr, dist := nearDoor(s.at[0], s.at[1], ""); !ok {
+					t.Errorf("%s (%s): %s Enter (%g, %g) is %.2f cells from door %q (%g, %g %s)",
+						e.def.ID, node, st.Actor, s.at[0], s.at[1], dist, dr.name, dr.u, dr.v, dr.face)
+				}
+			}
+			if len(st.Place) == 2 {
+				s.at = [2]float64{st.Place[0], st.Place[1]}
+			}
+			if st.Face != "" {
+				s.dir = st.Face
+			}
+			if len(st.Move) == 2 {
+				before, dir := s.at, s.dir
+				if st.Ease != "" {
+					s.at, s.dir = [2]float64{st.Move[0], st.Move[1]}, facing(st.Move[0]-before[0], st.Move[1]-before[1])
+				} else {
+					for _, c := range append(slices.Clone(st.Via), st.Move) {
+						for _, p := range scenePath(s.at[0], s.at[1], c[0], c[1]) {
+							s.dir, s.at = facing(p[0]-s.at[0], p[1]-s.at[1]), p
+						}
+					}
+				}
+				if s.at == before || st.Back {
+					s.dir = dir
+				}
+			}
+			if !st.Exit {
+				return
+			}
+			if innerRoom[e.def.ID+"/"+node+"/"+st.Actor] {
+				*s = stand{dir: s.dir}
+				return
+			}
+			checked++
+			if ok, dr, dist := nearDoor(s.at[0], s.at[1], s.dir); !ok {
+				t.Errorf("%s (%s): %s Exit (%g, %g) facing %s does not match door %q (%g, %g %s, dist %.2f)",
+					e.def.ID, node, st.Actor, s.at[0], s.at[1], s.dir, dr.name, dr.u, dr.v, dr.face, dist)
+			}
+			*s = stand{dir: s.dir}
+		}
+		for _, st := range e.def.Ambient {
+			play("ambient", st)
+		}
+		for _, node := range e.def.Nodes {
+			for _, line := range e.def.Beats[node] {
+				for _, grp := range line {
+					for _, st := range grp {
+						play(node, st)
+					}
+				}
+			}
+		}
+	}
+	if checked == 0 {
+		t.Fatal("checked 0 room enters/exits")
+	}
+	t.Logf("%d room enters/exits checked", checked)
 }

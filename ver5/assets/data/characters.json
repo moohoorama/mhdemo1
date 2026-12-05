@@ -270,7 +270,9 @@
    "Traits": [
     "intimidate"
    ],
-   "Learn": [],
+   "Learn": [
+    "intimidate"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes",
@@ -330,7 +332,9 @@
    "Traits": [
     "taoism"
    ],
-   "Learn": [],
+   "Learn": [
+    "taoism"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes",
@@ -368,7 +372,11 @@
     "vanguard",
     "pursuit"
    ],
-   "Learn": [],
+   "Learn": [
+    "opening",
+    "vanguard",
+    "pursuit"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -443,7 +451,12 @@
     "horse_archery",
     "missile_immunity"
    ],
-   "Learn": [],
+   "Learn": [
+    "deadly",
+    "hundred_foes",
+    "horse_archery",
+    "missile_immunity"
+   ],
    "Equipment": [
     "fangtian_halberd",
     "red_hare",
@@ -482,7 +495,12 @@
     "venom",
     "deadly_poison"
    ],
-   "Learn": [],
+   "Learn": [
+    "insight",
+    "stratagem",
+    "venom",
+    "deadly_poison"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes",
@@ -517,7 +535,10 @@
     "intimidate",
     "venom"
    ],
-   "Learn": [],
+   "Learn": [
+    "intimidate",
+    "venom"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -642,7 +663,11 @@
     "pursuit",
     "intimidate"
    ],
-   "Learn": [],
+   "Learn": [
+    "anti_cavalry",
+    "pursuit",
+    "intimidate"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -707,7 +732,12 @@
     "even_hand",
     "noble_house"
    ],
-   "Learn": [],
+   "Learn": [
+    "four_generations",
+    "exhort",
+    "even_hand",
+    "noble_house"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -742,7 +772,11 @@
     "pursuit",
     "retaliate"
    ],
-   "Learn": [],
+   "Learn": [
+    "do_or_die",
+    "pursuit",
+    "retaliate"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -774,7 +808,10 @@
     "relentless",
     "grit"
    ],
-   "Learn": [],
+   "Learn": [
+    "relentless",
+    "grit"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -810,7 +847,12 @@
    "TraitAt": {
     "cross_shot_art": 20
    },
-   "Learn": [],
+   "Learn": [
+    "adaptable",
+    "sure_footing",
+    "charge_aim",
+    "cross_shot_art"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -841,7 +883,10 @@
     "physical_ward",
     "supply"
    ],
-   "Learn": [],
+   "Learn": [
+    "physical_ward",
+    "supply"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -872,7 +917,10 @@
     "assist",
     "bodyguard"
    ],
-   "Learn": [],
+   "Learn": [
+    "assist",
+    "bodyguard"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -904,7 +952,11 @@
     "insight",
     "break_formation"
    ],
-   "Learn": [],
+   "Learn": [
+    "deep_scheme",
+    "insight",
+    "break_formation"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -938,7 +990,12 @@
     "discipline",
     "spell_reflect"
    ],
-   "Learn": [],
+   "Learn": [
+    "brace_prep",
+    "castle_defense",
+    "discipline",
+    "spell_reflect"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -968,7 +1025,9 @@
    "Traits": [
     "tenacity"
    ],
-   "Learn": [],
+   "Learn": [
+    "tenacity"
+   ],
    "Equipment": [
     "bamboo_fan",
     "cotton_clothes"
@@ -998,7 +1057,9 @@
    "Traits": [
     "four_generations"
    ],
-   "Learn": [],
+   "Learn": [
+    "four_generations"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1029,7 +1090,12 @@
     "do_or_die",
     "hundred_foes"
    ],
-   "Learn": [],
+   "Learn": [
+    "vanguard",
+    "intimidate",
+    "do_or_die",
+    "hundred_foes"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -1050,7 +1116,7 @@
     72,
     94,
     82,
-    88,
+    96,
     96
    ],
    "Level": 14,
@@ -1063,7 +1129,13 @@
     "feint": 20,
     "hegemony": 30
    },
-   "Learn": [],
+   "Learn": [
+    "versatile",
+    "ambition",
+    "civil_martial",
+    "feint",
+    "hegemony"
+   ],
    "Equipment": [
     "yitian_sword",
     "leather_armor"
@@ -1375,12 +1447,12 @@
    "Biography": "자는 문원. 안문 마읍 사람으로 여포를 따르는 젊은 장수. 호로관에서 여포 곁을 지킨다.",
    "Class": "royal_guard",
    "Stats": [
-    93,
+    88,
     96,
     80,
     89,
-    90,
-    87
+    82,
+    78
    ],
    "Level": 6,
    "Traits": [
@@ -1389,7 +1461,13 @@
     "breakthrough",
     "swiftness"
    ],
-   "Learn": [],
+   "Learn": [
+    "hundred_foes",
+    "relentless",
+    "breakthrough",
+    "swiftness",
+    "liaolai"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"

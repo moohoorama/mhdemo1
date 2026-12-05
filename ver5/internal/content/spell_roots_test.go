@@ -35,7 +35,7 @@ func TestScholarClassesTeachASpellRoot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, class := range []string{"scholar", "staff_officer", "strategist", "orator", "diplomat", "sorcerer", "mystic"} {
+	for _, class := range []string{"scholar", "staff_officer", "strategist", "orator", "diplomat", "clerk", "minister", "sorcerer", "mystic"} {
 		has := false
 		for _, trait := range d.Classes[class].AllPool() {
 			has = has || slices.Contains(spellRoots, trait)

@@ -4929,7 +4929,7 @@
   },
   {
    "ID": "eunuchs1",
-   "Map": "S_title_luoyang",
+   "Map": "S_title_eunuchs_gate",
    "Time": "dusk",
    "Radius": 0.46,
    "Cast": {
@@ -5046,16 +5046,15 @@
       "Ease": "line",
       "Speed": 0.68,
       "After": 0,
-      "Exit": true,
       "Free": true
      },
      {
-      "Wait": 5.4
+      "Wait": 4.2
      }
     ]
    ],
    "Hold": 0.2,
-   "End": 4.9
+   "End": 3.35
   },
   {
    "ID": "eunuchs2",
@@ -6664,11 +6663,10 @@
       ],
       "Move": [
        11,
-       -1
+       -18
       ],
-      "Speed": 1.25,
+      "Speed": 1.2,
       "After": 3.1,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6681,11 +6679,10 @@
       ],
       "Move": [
        11,
-       -2
+       -19
       ],
       "Speed": 1.05,
       "After": 3.35,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6698,11 +6695,10 @@
       ],
       "Move": [
        12,
-       -1
+       -18
       ],
       "Speed": 1.05,
       "After": 3.55,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6715,11 +6711,10 @@
       ],
       "Move": [
        11,
-       -3
+       -20
       ],
       "Speed": 1.0,
       "After": 3.8,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6732,11 +6727,10 @@
       ],
       "Move": [
        11,
-       -4
+       -21
       ],
       "Speed": 1.05,
       "After": 4.2,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6749,11 +6743,10 @@
       ],
       "Move": [
        12,
-       -2
+       -19
       ],
       "Speed": 1.05,
       "After": 4.35,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6766,11 +6759,10 @@
       ],
       "Move": [
        11,
-       -5
+       -22
       ],
       "Speed": 1.15,
       "After": 4.65,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6783,11 +6775,10 @@
       ],
       "Move": [
        12,
-       -3
+       -20
       ],
       "Speed": 1.15,
       "After": 4.85,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6804,11 +6795,10 @@
       ],
       "Move": [
        11,
-       -6
+       -23
       ],
       "Speed": 1.15,
       "After": 5.15,
-      "Exit": true,
       "Free": true
      },
      {
@@ -6825,11 +6815,10 @@
       ],
       "Move": [
        12,
-       -4
+       -21
       ],
       "Speed": 1.15,
       "After": 5.35,
-      "Exit": true,
       "Free": true
      },
      {
@@ -7446,12 +7435,12 @@
       "After": 13.11
      },
      {
-      "Wait": 14.8
+      "Wait": 17.5
      }
     ]
    ],
    "Hold": 0.3,
-   "End": 14.2
+   "End": 16.8
   },
   {
    "ID": "march",
@@ -17581,6 +17570,2553 @@
    ],
    "Hold": 0.4,
    "Glow": "fire_nw"
+  },
+  {
+   "ID": "dongzhuo1",
+   "Map": "S_title_dongzhuo_garden",
+   "Time": "dusk",
+   "Radius": 0.46,
+   "Cast": {
+    "초선": {
+     "At": [
+      7,
+      6
+     ],
+     "Face": "SE",
+     "Sprite": "diaochan_noncombat",
+     "Faction": "han"
+    },
+    "여포": {
+     "At": [
+      8,
+      6
+     ],
+     "Face": "NW",
+     "Sprite": "lubu_noncombat",
+     "Faction": "dong"
+    },
+    "동탁": {
+     "At": [
+      7,
+      17
+     ],
+     "Face": "NE",
+     "Off": true,
+     "Sprite": "dongzhuo_noncombat",
+     "Faction": "dong"
+    }
+   },
+   "Ambient": [
+    {
+     "CamAt": [
+      7.5,
+      7.5
+     ]
+    },
+    {
+     "Effect": "petals"
+    }
+   ],
+   "Groups": [
+    [
+     {
+      "Actor": "여포",
+      "Emote": "…",
+      "After": 0.3
+     },
+     {
+      "Actor": "초선",
+      "Play": "action",
+      "After": 0.5
+     },
+     {
+      "Actor": "동탁",
+      "Enter": [
+       7,
+       17
+      ],
+      "Move": [
+       7,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 0.75,
+      "After": 0.1,
+      "Free": true
+     },
+     {
+      "Actor": "동탁",
+      "Emote": "!",
+      "After": 2.1
+     },
+     {
+      "Actor": "초선",
+      "Emote": "!",
+      "After": 2.45
+     },
+     {
+      "Actor": "여포",
+      "Face": "SW",
+      "After": 2.5
+     },
+     {
+      "Actor": "동탁",
+      "Play": "action",
+      "After": 2.65
+     },
+     {
+      "Actor": "동탁",
+      "Effect": "halberd_throw",
+      "At": [
+       8,
+       6
+      ],
+      "After": 2.75
+     },
+     {
+      "Actor": "여포",
+      "Emote": "!",
+      "After": 3.2
+     },
+     {
+      "Actor": "여포",
+      "Play": "action",
+      "After": 3.25
+     },
+     {
+      "Effect": "glint",
+      "At": [
+       8,
+       6
+      ],
+      "After": 3.3
+     },
+     {
+      "Actor": "여포",
+      "Via": [
+       [
+        8,
+        5
+       ],
+       [
+        -5,
+        5
+       ]
+      ],
+      "Move": [
+       -5,
+       5
+      ],
+      "Speed": 1.65,
+      "After": 3.65,
+      "Free": true
+     },
+     {
+      "Actor": "동탁",
+      "Emote": "!!!",
+      "After": 4.15
+     },
+     {
+      "Actor": "동탁",
+      "Move": [
+       7,
+       8
+      ],
+      "Ease": "line",
+      "Speed": 0.85,
+      "After": 4.35,
+      "Free": true
+     },
+     {
+      "Actor": "초선",
+      "Face": "SW",
+      "After": 4.0
+     },
+     {
+      "Wait": 7.6
+     }
+    ]
+   ],
+   "Hold": 0.2,
+   "End": 7.0
+  },
+  {
+   "ID": "dongzhuo2",
+   "Map": "S_title_eunuchs_palace",
+   "Time": "dusk",
+   "Radius": 0.46,
+   "Cast": {
+    "cam#1": {
+     "At": [
+      6,
+      20
+     ],
+     "Face": "NE",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "동탁": {
+     "At": [
+      6,
+      24
+     ],
+     "Face": "NE",
+     "Sprite": "dongzhuo_noncombat",
+     "Faction": "dong"
+    },
+    "왕윤": {
+     "At": [
+      6,
+      14
+     ],
+     "Face": "SW",
+     "Hold": true,
+     "Sprite": "official_black_noncombat",
+     "Faction": "han"
+    },
+    "여포": {
+     "At": [
+      6,
+      27
+     ],
+     "Face": "NE",
+     "Off": true,
+     "Sprite": "lubu_foot_halberd",
+     "Faction": "han"
+    },
+    "한군#1": {
+     "At": [
+      2,
+      19
+     ],
+     "Face": "SE",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "한군#2": {
+     "At": [
+      10,
+      19
+     ],
+     "Face": "NW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "한군#3": {
+     "At": [
+      6,
+      15
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "한군#4": {
+     "At": [
+      3,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "한군#5": {
+     "At": [
+      9,
+      21
+     ],
+     "Face": "NW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    }
+   },
+   "Ambient": [
+    {
+     "CamAt": [
+      6,
+      20
+     ]
+    },
+    {
+     "Follow": "cam#1"
+    }
+   ],
+   "Groups": [
+    [
+     {
+      "Actor": "동탁",
+      "Move": [
+       6,
+       19
+      ],
+      "Ease": "line",
+      "Speed": 0.85,
+      "After": 0,
+      "Free": true
+     },
+     {
+      "Actor": "cam#1",
+      "Move": [
+       6,
+       19
+      ],
+      "Ease": "line",
+      "Speed": 0.35,
+      "After": 0,
+      "Free": true
+     },
+     {
+      "Actor": "한군#1",
+      "Emote": "!!",
+      "After": 1.75
+     },
+     {
+      "Actor": "한군#1",
+      "Move": [
+       5,
+       19
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 1.8,
+      "Free": true
+     },
+     {
+      "Actor": "한군#2",
+      "Emote": "!!",
+      "After": 1.83
+     },
+     {
+      "Actor": "한군#2",
+      "Move": [
+       7,
+       19
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 1.85,
+      "Free": true
+     },
+     {
+      "Actor": "한군#3",
+      "Emote": "!!",
+      "After": 1.91
+     },
+     {
+      "Actor": "한군#3",
+      "Move": [
+       6,
+       18
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 1.9,
+      "Free": true
+     },
+     {
+      "Actor": "한군#4",
+      "Emote": "!!",
+      "After": 1.75
+     },
+     {
+      "Actor": "한군#4",
+      "Move": [
+       5,
+       20
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 1.95,
+      "Free": true
+     },
+     {
+      "Actor": "한군#5",
+      "Emote": "!!",
+      "After": 1.83
+     },
+     {
+      "Actor": "한군#5",
+      "Move": [
+       7,
+       20
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 2.0,
+      "Free": true
+     },
+     {
+      "Actor": "동탁",
+      "Emote": "!!",
+      "After": 2.85
+     },
+     {
+      "Actor": "동탁",
+      "Strike": "한군#1",
+      "Motion": "action",
+      "React": "block",
+      "Push": 2,
+      "Tempo": 1.6,
+      "After": 3.15
+     },
+     {
+      "Actor": "동탁",
+      "Strike": "한군#2",
+      "Motion": "action",
+      "React": "block",
+      "Push": 2,
+      "Tempo": 1.6,
+      "After": 3.22
+     },
+     {
+      "Actor": "동탁",
+      "Strike": "한군#3",
+      "Motion": "action",
+      "React": "block",
+      "Push": 2,
+      "Tempo": 1.6,
+      "After": 3.29
+     },
+     {
+      "Actor": "동탁",
+      "Strike": "한군#4",
+      "Motion": "action",
+      "React": "block",
+      "Push": 2,
+      "Tempo": 1.6,
+      "After": 3.36
+     },
+     {
+      "Actor": "동탁",
+      "Strike": "한군#5",
+      "Motion": "action",
+      "React": "block",
+      "Push": 2,
+      "Tempo": 1.6,
+      "After": 3.43
+     },
+     {
+      "Actor": "여포",
+      "Enter": [
+       6,
+       27
+      ],
+      "Move": [
+       6,
+       25
+      ],
+      "Ease": "line",
+      "Speed": 1.1,
+      "After": 3.7,
+      "Free": true
+     },
+     {
+      "Actor": "동탁",
+      "Emote": "!!!",
+      "After": 4.4
+     },
+     {
+      "Actor": "동탁",
+      "Move": [
+       6,
+       24
+      ],
+      "Ease": "line",
+      "Speed": 1.15,
+      "After": 4.45,
+      "Free": true
+     },
+     {
+      "Actor": "cam#1",
+      "Move": [
+       6,
+       23
+      ],
+      "Ease": "line",
+      "Speed": 0.75,
+      "After": 4.5,
+      "Free": true
+     },
+     {
+      "Actor": "동탁",
+      "Emote": "!!!",
+      "After": 5.75
+     },
+     {
+      "Effect": "flash",
+      "At": [
+       6,
+       24
+      ],
+      "After": 6.2
+     },
+     {
+      "Actor": "여포",
+      "Strike": "동탁",
+      "React": "hit",
+      "Crit": true,
+      "Tempo": 1.3,
+      "After": 6.15
+     },
+     {
+      "Actor": "동탁",
+      "Pose": "lie",
+      "Hold": true,
+      "After": 6.55
+     },
+     {
+      "Actor": "왕윤",
+      "Emote": "…",
+      "After": 7.2
+     },
+     {
+      "Wait": 10.6
+     }
+    ]
+   ],
+   "Hold": 0.2,
+   "End": 9.9
+  },
+  {
+   "ID": "dongzhuo3",
+   "Map": "S_title_dongzhuo_changan",
+   "Time": "dusk",
+   "Radius": 0.46,
+   "Cast": {
+    "cam#1": {
+     "At": [
+      12,
+      14.5
+     ],
+     "Face": "SE",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포": {
+     "At": [
+      11,
+      15
+     ],
+     "Face": "SW",
+     "Sprite": "lubu",
+     "Faction": "han"
+    },
+    "이각": {
+     "At": [
+      11,
+      17
+     ],
+     "Face": "NE",
+     "Sprite": "royal_guard",
+     "Faction": "dong"
+    },
+    "여포군#1": {
+     "At": [
+      6,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#2": {
+     "At": [
+      7,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#3": {
+     "At": [
+      8,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#4": {
+     "At": [
+      9,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#5": {
+     "At": [
+      10,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#6": {
+     "At": [
+      11,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#7": {
+     "At": [
+      12,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#8": {
+     "At": [
+      13,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#9": {
+     "At": [
+      14,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#10": {
+     "At": [
+      15,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#11": {
+     "At": [
+      16,
+      11
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#12": {
+     "At": [
+      6,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#13": {
+     "At": [
+      7,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#14": {
+     "At": [
+      8,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#15": {
+     "At": [
+      9,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#16": {
+     "At": [
+      10,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#17": {
+     "At": [
+      11,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#18": {
+     "At": [
+      12,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#19": {
+     "At": [
+      13,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#20": {
+     "At": [
+      14,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#21": {
+     "At": [
+      15,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#22": {
+     "At": [
+      16,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#23": {
+     "At": [
+      6,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#24": {
+     "At": [
+      7,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#25": {
+     "At": [
+      8,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#26": {
+     "At": [
+      9,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#27": {
+     "At": [
+      10,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "여포군#28": {
+     "At": [
+      12,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#29": {
+     "At": [
+      13,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "han"
+    },
+    "여포군#30": {
+     "At": [
+      14,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "pikeman",
+     "Faction": "han"
+    },
+    "서량기병#1": {
+     "At": [
+      6,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#2": {
+     "At": [
+      7,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#3": {
+     "At": [
+      8,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#4": {
+     "At": [
+      9,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#5": {
+     "At": [
+      10,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#6": {
+     "At": [
+      11,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#7": {
+     "At": [
+      12,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#8": {
+     "At": [
+      13,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#9": {
+     "At": [
+      14,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#10": {
+     "At": [
+      15,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#11": {
+     "At": [
+      6,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#12": {
+     "At": [
+      7,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#13": {
+     "At": [
+      8,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#14": {
+     "At": [
+      9,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#15": {
+     "At": [
+      10,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#16": {
+     "At": [
+      11,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#17": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#18": {
+     "At": [
+      13,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#19": {
+     "At": [
+      14,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "서량기병#20": {
+     "At": [
+      15,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "light_cavalry",
+     "Faction": "dong"
+    },
+    "이각보병#1": {
+     "At": [
+      10,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "pikeman",
+     "Faction": "dong"
+    },
+    "이각보병#2": {
+     "At": [
+      11,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "dong"
+    },
+    "이각보병#3": {
+     "At": [
+      12,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "pikeman",
+     "Faction": "dong"
+    },
+    "이각보병#4": {
+     "At": [
+      13,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "dong"
+    },
+    "이각보병#5": {
+     "At": [
+      10,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "pikeman",
+     "Faction": "dong"
+    },
+    "이각보병#6": {
+     "At": [
+      11,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "dong"
+    },
+    "이각보병#7": {
+     "At": [
+      12,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "pikeman",
+     "Faction": "dong"
+    },
+    "이각보병#8": {
+     "At": [
+      13,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "dong"
+    },
+    "이각보병#9": {
+     "At": [
+      10,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "pikeman",
+     "Faction": "dong"
+    },
+    "이각보병#10": {
+     "At": [
+      11,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "dong"
+    },
+    "이각보병#11": {
+     "At": [
+      12,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "pikeman",
+     "Faction": "dong"
+    },
+    "이각보병#12": {
+     "At": [
+      13,
+      9
+     ],
+     "Face": "SW",
+     "Off": true,
+     "Sprite": "light_infantry",
+     "Faction": "dong"
+    }
+   },
+   "Ambient": [
+    {
+     "CamAt": [
+      12,
+      14.5
+     ]
+    },
+    {
+     "Follow": "cam#1"
+    }
+   ],
+   "Groups": [
+    [
+     {
+      "Actor": "여포",
+      "Move": [
+       11,
+       16
+      ],
+      "Ease": "line",
+      "Speed": 1.3,
+      "After": 0.3,
+      "Free": true
+     },
+     {
+      "Actor": "여포",
+      "Strike": "이각",
+      "React": "hit",
+      "Tempo": 1.45,
+      "After": 1.1
+     },
+     {
+      "Actor": "이각",
+      "Strike": "여포",
+      "React": "block",
+      "Tempo": 1.45,
+      "After": 2.0
+     },
+     {
+      "Actor": "여포",
+      "Strike": "이각",
+      "React": "hit",
+      "Tempo": 1.45,
+      "After": 2.9
+     },
+     {
+      "Actor": "이각",
+      "Strike": "여포",
+      "React": "block",
+      "Tempo": 1.45,
+      "After": 3.8
+     },
+     {
+      "Actor": "여포",
+      "Strike": "이각",
+      "React": "hit",
+      "Tempo": 1.45,
+      "After": 4.7
+     },
+     {
+      "Actor": "이각",
+      "Strike": "여포",
+      "React": "block",
+      "Tempo": 1.45,
+      "After": 5.6
+     },
+     {
+      "Actor": "여포",
+      "Strike": "이각",
+      "React": "hit",
+      "Tempo": 1.45,
+      "After": 6.5
+     },
+     {
+      "Effect": "bonfire",
+      "At": [
+       8,
+       4
+      ],
+      "After": 5.0
+     },
+     {
+      "Effect": "bonfire",
+      "At": [
+       11,
+       4
+      ],
+      "After": 5.2
+     },
+     {
+      "Effect": "bonfire",
+      "At": [
+       15,
+       4
+      ],
+      "After": 5.4
+     },
+     {
+      "Effect": "fire",
+      "At": [
+       9,
+       5
+      ],
+      "After": 5.1
+     },
+     {
+      "Effect": "fire",
+      "At": [
+       14,
+       5
+      ],
+      "After": 5.3
+     },
+     {
+      "Effect": "smoke",
+      "At": [
+       10,
+       4
+      ],
+      "After": 5.3
+     },
+     {
+      "Effect": "smoke",
+      "At": [
+       13,
+       4
+      ],
+      "After": 5.5
+     },
+     {
+      "Actor": "이각보병#1",
+      "Enter": [
+       10,
+       9
+      ],
+      "Move": [
+       6,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 5.5,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#2",
+      "Enter": [
+       11,
+       9
+      ],
+      "Move": [
+       7,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 5.68,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#3",
+      "Enter": [
+       12,
+       9
+      ],
+      "Move": [
+       8,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 5.86,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#4",
+      "Enter": [
+       13,
+       9
+      ],
+      "Move": [
+       9,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.04,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#5",
+      "Enter": [
+       10,
+       9
+      ],
+      "Move": [
+       10,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 5.78,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#6",
+      "Enter": [
+       11,
+       9
+      ],
+      "Move": [
+       11,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 5.96,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#7",
+      "Enter": [
+       12,
+       9
+      ],
+      "Move": [
+       12,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.14,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#8",
+      "Enter": [
+       13,
+       9
+      ],
+      "Move": [
+       13,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.32,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#9",
+      "Enter": [
+       10,
+       9
+      ],
+      "Move": [
+       14,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.06,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#10",
+      "Enter": [
+       11,
+       9
+      ],
+      "Move": [
+       15,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.24,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#11",
+      "Enter": [
+       12,
+       9
+      ],
+      "Move": [
+       9,
+       9
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.42,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#12",
+      "Enter": [
+       13,
+       9
+      ],
+      "Move": [
+       13,
+       9
+      ],
+      "Ease": "line",
+      "Speed": 1.55,
+      "After": 6.6,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#1",
+      "Strike": "여포군#1",
+      "React": "hit",
+      "Kill": true,
+      "Tempo": 1.6,
+      "After": 6.95
+     },
+     {
+      "Actor": "이각보병#3",
+      "Strike": "여포군#3",
+      "React": "hit",
+      "Kill": true,
+      "Tempo": 1.6,
+      "After": 7.23
+     },
+     {
+      "Actor": "이각보병#5",
+      "Strike": "여포군#5",
+      "React": "hit",
+      "Kill": true,
+      "Tempo": 1.6,
+      "After": 7.09
+     },
+     {
+      "Actor": "이각보병#7",
+      "Strike": "여포군#7",
+      "React": "hit",
+      "Kill": true,
+      "Tempo": 1.6,
+      "After": 6.95
+     },
+     {
+      "Actor": "이각보병#9",
+      "Strike": "여포군#9",
+      "React": "hit",
+      "Kill": true,
+      "Tempo": 1.6,
+      "After": 7.23
+     },
+     {
+      "Actor": "이각보병#10",
+      "Strike": "여포군#10",
+      "React": "hit",
+      "Kill": true,
+      "Tempo": 1.6,
+      "After": 6.95
+     },
+     {
+      "Actor": "여포군#2",
+      "Emote": "!",
+      "After": 7.42
+     },
+     {
+      "Actor": "여포군#2",
+      "Face": "NE",
+      "After": 7.51
+     },
+     {
+      "Actor": "여포군#4",
+      "Emote": "!",
+      "After": 7.56
+     },
+     {
+      "Actor": "여포군#4",
+      "Face": "NE",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#6",
+      "Emote": "!",
+      "After": 7.35
+     },
+     {
+      "Actor": "여포군#6",
+      "Face": "NE",
+      "After": 7.45
+     },
+     {
+      "Actor": "여포군#8",
+      "Emote": "!",
+      "After": 7.49
+     },
+     {
+      "Actor": "여포군#8",
+      "Face": "NE",
+      "After": 7.57
+     },
+     {
+      "Actor": "여포군#11",
+      "Emote": "!",
+      "After": 7.35
+     },
+     {
+      "Actor": "여포군#11",
+      "Face": "NE",
+      "After": 7.45
+     },
+     {
+      "Actor": "여포군#12",
+      "Emote": "!",
+      "After": 7.42
+     },
+     {
+      "Actor": "여포군#12",
+      "Face": "NE",
+      "After": 7.51
+     },
+     {
+      "Actor": "여포군#13",
+      "Emote": "!",
+      "After": 7.49
+     },
+     {
+      "Actor": "여포군#13",
+      "Face": "NE",
+      "After": 7.57
+     },
+     {
+      "Actor": "여포군#14",
+      "Emote": "!",
+      "After": 7.56
+     },
+     {
+      "Actor": "여포군#14",
+      "Face": "NE",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#15",
+      "Emote": "!",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#15",
+      "Face": "NE",
+      "After": 7.69
+     },
+     {
+      "Actor": "여포군#16",
+      "Emote": "!",
+      "After": 7.35
+     },
+     {
+      "Actor": "여포군#16",
+      "Face": "NE",
+      "After": 7.45
+     },
+     {
+      "Actor": "여포군#17",
+      "Emote": "!",
+      "After": 7.42
+     },
+     {
+      "Actor": "여포군#17",
+      "Face": "NE",
+      "After": 7.51
+     },
+     {
+      "Actor": "여포군#18",
+      "Emote": "!",
+      "After": 7.49
+     },
+     {
+      "Actor": "여포군#18",
+      "Face": "NE",
+      "After": 7.57
+     },
+     {
+      "Actor": "여포군#19",
+      "Emote": "!",
+      "After": 7.56
+     },
+     {
+      "Actor": "여포군#19",
+      "Face": "NE",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#20",
+      "Emote": "!",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#20",
+      "Face": "NE",
+      "After": 7.69
+     },
+     {
+      "Actor": "여포군#21",
+      "Emote": "!",
+      "After": 7.35
+     },
+     {
+      "Actor": "여포군#21",
+      "Face": "NE",
+      "After": 7.45
+     },
+     {
+      "Actor": "여포군#22",
+      "Emote": "!",
+      "After": 7.42
+     },
+     {
+      "Actor": "여포군#22",
+      "Face": "NE",
+      "After": 7.51
+     },
+     {
+      "Actor": "여포군#23",
+      "Emote": "!",
+      "After": 7.49
+     },
+     {
+      "Actor": "여포군#23",
+      "Face": "NE",
+      "After": 7.57
+     },
+     {
+      "Actor": "여포군#24",
+      "Emote": "!",
+      "After": 7.56
+     },
+     {
+      "Actor": "여포군#24",
+      "Face": "NE",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#25",
+      "Emote": "!",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#25",
+      "Face": "NE",
+      "After": 7.69
+     },
+     {
+      "Actor": "여포군#26",
+      "Emote": "!",
+      "After": 7.35
+     },
+     {
+      "Actor": "여포군#26",
+      "Face": "NE",
+      "After": 7.45
+     },
+     {
+      "Actor": "여포군#27",
+      "Emote": "!",
+      "After": 7.42
+     },
+     {
+      "Actor": "여포군#27",
+      "Face": "NE",
+      "After": 7.51
+     },
+     {
+      "Actor": "여포군#28",
+      "Emote": "!",
+      "After": 7.49
+     },
+     {
+      "Actor": "여포군#28",
+      "Face": "NE",
+      "After": 7.57
+     },
+     {
+      "Actor": "여포군#29",
+      "Emote": "!",
+      "After": 7.56
+     },
+     {
+      "Actor": "여포군#29",
+      "Face": "NE",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#30",
+      "Emote": "!",
+      "After": 7.63
+     },
+     {
+      "Actor": "여포군#30",
+      "Face": "NE",
+      "After": 7.69
+     },
+     {
+      "Actor": "여포군#2",
+      "Strike": "이각보병#2",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 7.93
+     },
+     {
+      "Actor": "이각보병#2",
+      "Strike": "여포군#2",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 8.53
+     },
+     {
+      "Actor": "여포군#4",
+      "Strike": "이각보병#4",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 8.09
+     },
+     {
+      "Actor": "이각보병#4",
+      "Strike": "여포군#4",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 8.69
+     },
+     {
+      "Actor": "여포군#6",
+      "Strike": "이각보병#6",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 8.25
+     },
+     {
+      "Actor": "이각보병#6",
+      "Strike": "여포군#6",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 8.85
+     },
+     {
+      "Actor": "여포군#8",
+      "Strike": "이각보병#8",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 8.41
+     },
+     {
+      "Actor": "이각보병#8",
+      "Strike": "여포군#8",
+      "React": "hit",
+      "Tempo": 1.6,
+      "After": 9.01
+     },
+     {
+      "Actor": "여포",
+      "Emote": "!!",
+      "After": 8.1
+     },
+     {
+      "Actor": "여포",
+      "Strike": "이각",
+      "Gather": 0.35,
+      "React": "hit",
+      "Crit": true,
+      "Push": 3,
+      "Tempo": 1.2,
+      "After": 8.35
+     },
+     {
+      "Actor": "이각",
+      "Emote": "!",
+      "After": 8.95
+     },
+     {
+      "Actor": "여포",
+      "Move": [
+       26,
+       16
+      ],
+      "Ease": "line",
+      "Speed": 1.8,
+      "After": 9.35,
+      "Free": true
+     },
+     {
+      "Actor": "cam#1",
+      "Move": [
+       14.5,
+       14.5
+      ],
+      "Ease": "line",
+      "Speed": 0.45,
+      "After": 9.5,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#11",
+      "Move": [
+       24,
+       11
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 9.65,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#22",
+      "Move": [
+       24,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 9.65,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#21",
+      "Move": [
+       25,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 9.77,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#20",
+      "Move": [
+       26,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 9.89,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#30",
+      "Move": [
+       24,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 9.89,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#8",
+      "Move": [
+       25,
+       11
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.01,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#19",
+      "Move": [
+       27,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.01,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#29",
+      "Move": [
+       25,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.01,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#18",
+      "Move": [
+       28,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.13,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#28",
+      "Move": [
+       26,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.13,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#6",
+      "Move": [
+       26,
+       11
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.25,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#17",
+      "Move": [
+       29,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.25,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#16",
+      "Move": [
+       30,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.37,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#27",
+      "Move": [
+       27,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.37,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#4",
+      "Move": [
+       27,
+       11
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.49,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#15",
+      "Move": [
+       31,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.49,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#26",
+      "Move": [
+       28,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.49,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#14",
+      "Move": [
+       32,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.61,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#25",
+      "Move": [
+       29,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.61,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#2",
+      "Move": [
+       28,
+       11
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.73,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#13",
+      "Move": [
+       33,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.73,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#24",
+      "Move": [
+       30,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.73,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#12",
+      "Move": [
+       34,
+       12
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.85,
+      "Free": true
+     },
+     {
+      "Actor": "여포군#23",
+      "Move": [
+       31,
+       13
+      ],
+      "Ease": "line",
+      "Speed": 1.5,
+      "After": 10.85,
+      "Free": true
+     },
+     {
+      "Actor": "이각",
+      "Emote": "!!",
+      "After": 10.4
+     },
+     {
+      "Actor": "이각",
+      "Move": [
+       18,
+       17
+      ],
+      "Ease": "line",
+      "Speed": 1.4,
+      "After": 10.65,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#1",
+      "Via": [
+       [
+        6,
+        18
+       ]
+      ],
+      "Move": [
+       13,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 11.24,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#2",
+      "Via": [
+       [
+        7,
+        18
+       ]
+      ],
+      "Move": [
+       14,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 11.18,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#3",
+      "Via": [
+       [
+        8,
+        18
+       ]
+      ],
+      "Move": [
+       15,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 11.12,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#4",
+      "Via": [
+       [
+        9,
+        18
+       ]
+      ],
+      "Move": [
+       16,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 11.06,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#5",
+      "Via": [
+       [
+        10,
+        18
+       ]
+      ],
+      "Move": [
+       17,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 11.0,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#6",
+      "Via": [
+       [
+        11,
+        18
+       ]
+      ],
+      "Move": [
+       18,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 10.94,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#7",
+      "Via": [
+       [
+        12,
+        18
+       ]
+      ],
+      "Move": [
+       19,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 10.88,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#8",
+      "Via": [
+       [
+        13,
+        18
+       ]
+      ],
+      "Move": [
+       20,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 10.82,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#9",
+      "Via": [
+       [
+        14,
+        18
+       ]
+      ],
+      "Move": [
+       21,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 10.76,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#10",
+      "Via": [
+       [
+        15,
+        18
+       ]
+      ],
+      "Move": [
+       22,
+       18
+      ],
+      "Speed": 1.55,
+      "After": 10.7,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#11",
+      "Via": [
+       [
+        6,
+        19
+       ]
+      ],
+      "Move": [
+       13,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.59,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#12",
+      "Via": [
+       [
+        7,
+        19
+       ]
+      ],
+      "Move": [
+       14,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.53,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#13",
+      "Via": [
+       [
+        8,
+        19
+       ]
+      ],
+      "Move": [
+       15,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.47,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#14",
+      "Via": [
+       [
+        9,
+        19
+       ]
+      ],
+      "Move": [
+       16,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.41,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#15",
+      "Via": [
+       [
+        10,
+        19
+       ]
+      ],
+      "Move": [
+       17,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.35,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#16",
+      "Via": [
+       [
+        11,
+        19
+       ]
+      ],
+      "Move": [
+       18,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.29,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#17",
+      "Via": [
+       [
+        12,
+        19
+       ]
+      ],
+      "Move": [
+       19,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.23,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#18",
+      "Via": [
+       [
+        13,
+        19
+       ]
+      ],
+      "Move": [
+       20,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.17,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#19",
+      "Via": [
+       [
+        14,
+        19
+       ]
+      ],
+      "Move": [
+       21,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.11,
+      "Free": true
+     },
+     {
+      "Actor": "서량기병#20",
+      "Via": [
+       [
+        15,
+        19
+       ]
+      ],
+      "Move": [
+       22,
+       19
+      ],
+      "Speed": 1.55,
+      "After": 11.05,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#1",
+      "Move": [
+       13,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.8,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#2",
+      "Move": [
+       14,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.72,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#3",
+      "Move": [
+       15,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.64,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#4",
+      "Move": [
+       16,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.56,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#5",
+      "Move": [
+       17,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.48,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#6",
+      "Move": [
+       18,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.4,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#7",
+      "Move": [
+       19,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.32,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#8",
+      "Move": [
+       20,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.24,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#9",
+      "Move": [
+       21,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.16,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#10",
+      "Move": [
+       22,
+       10
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.08,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#11",
+      "Move": [
+       16,
+       9
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.56,
+      "Free": true
+     },
+     {
+      "Actor": "이각보병#12",
+      "Move": [
+       20,
+       9
+      ],
+      "Ease": "line",
+      "Speed": 1.35,
+      "After": 11.24,
+      "Free": true
+     },
+     {
+      "Wait": 15.0
+     }
+    ]
+   ],
+   "Hold": 0.2,
+   "End": 14.2
   },
   {
    "ID": "gyeqiao",

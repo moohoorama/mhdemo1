@@ -26,13 +26,14 @@ def r2(x):
 
 
 def build_eunuchs1(Shot, ROOT):
-    # Cut 1: Real Luoyang map (S_title_luoyang) — He Jin leaves his guards on the avenue and enters the NE palace gate
-    s = Shot('eunuchs1', 'S_title_luoyang', (14, 11), radius=.46, time='dusk', hold=.2)
+    # Cut A: Luoyang avenue & grand NE palace_gate with B's imperial palace garden visible behind the wall;
+    #        fade out right as He Jin reaches the palace gate (no Exit=True translucency/speed-up!)
+    s = Shot('eunuchs1', 'S_title_eunuchs_gate', (14, 11), radius=.46, time='dusk', hold=.2)
     s.cams += [(14, 8), (14, 4)]
     s.actor('cam#1', (14, 11), 'NE', 'light_infantry', 'han', Off=True)
     s.ambient.append(dict(Follow='cam#1'))
 
-    # He Jin walking NE along the Luoyang main avenue straight into the grand NE palace_gate (u=14, v=4)
+    # He Jin walking NE along the Luoyang main avenue straight to the grand NE palace_gate (u=14, v=4)
     s.actor('하진', (14, 13), 'NE', 'hejin_noncombat', 'han')
     # 6 guards waiting outside on the Luoyang avenue / square before the palace gate
     guard_spots = [(13, 8), (15, 8), (13, 10), (15, 10), (13, 12), (15, 12)]
@@ -41,13 +42,13 @@ def build_eunuchs1(Shot, ROOT):
         s.actor(f'하진병#{i + 1}', at, 'NE', spr, 'han', Hold=True)
 
     g = [
-        # Constant-speed SW->NE forced scroll: (14, 11) -> (14, 3) at Speed 0.44 (~5.1s)
+        # Constant-speed SW->NE forced scroll: (14, 11) -> (14, 3) at Speed 0.44
         dict(Actor='cam#1', Move=[14, 3], Ease='line', Speed=.44, After=0, Free=True),
-        # He Jin walks faster than the scroll through the square and into the Luoyang palace gate archway
-        dict(Actor='하진', Move=[14, 4], Ease='line', Speed=.68, After=0, Exit=True, Free=True),
-        dict(Wait=5.4),
+        # He Jin walks steadily up to the palace gate (arrives ~3.7s; fade-out begins at End=3.35s right as he reaches the gate)
+        dict(Actor='하진', Move=[14, 4], Ease='line', Speed=.68, After=0, Free=True),
+        dict(Wait=4.2),
     ]
-    s.extra['End'] = 4.9
+    s.extra['End'] = 3.35
     s.group(g)
     return s
 
@@ -223,18 +224,18 @@ def build_eunuchs3(Shot, ROOT):
         dict(Actor='소제', Pose='idle', After=2.95),
         dict(Actor='하태후', Pose='idle', After=3.05),
         dict(Actor='유협', Pose='idle', After=3.10),
-        # Near center, each person walks in ONE continuous Via->Move->Exit stroke SE around the wall and NE up the corridor
-        # (single Via+Move step guarantees nobody stops, reverses, or turns back!)
-        dict(Actor='환관#1', Via=[[11, 12]], Move=[11, -1], Speed=1.25, After=3.10, Exit=True, Free=True),
-        dict(Actor='소제',   Via=[[11, 10]], Move=[11, -2], Speed=1.05, After=3.35, Exit=True, Free=True),
-        dict(Actor='유협',   Via=[[12, 10]], Move=[12, -1], Speed=1.05, After=3.55, Exit=True, Free=True),
-        dict(Actor='하태후', Via=[[11, 10]], Move=[11, -3], Speed=1.00, After=3.80, Exit=True, Free=True),
-        dict(Actor='시녀#1', Via=[[11, 10]], Move=[11, -4], Speed=1.05, After=4.20, Exit=True, Free=True),
-        dict(Actor='시녀#2', Via=[[12, 10]], Move=[12, -2], Speed=1.05, After=4.35, Exit=True, Free=True),
-        dict(Actor='금군#1', Via=[[11, 12]], Move=[11, -5], Speed=1.15, After=4.65, Exit=True, Free=True),
-        dict(Actor='금군#2', Via=[[12, 12]], Move=[12, -3], Speed=1.15, After=4.85, Exit=True, Free=True),
-        dict(Actor='금군#3', Via=[[6, 12], [11, 12]], Move=[11, -6], Speed=1.15, After=5.15, Exit=True, Free=True),
-        dict(Actor='금군#4', Via=[[8, 12], [12, 12]], Move=[12, -4], Speed=1.15, After=5.35, Exit=True, Free=True),
+        # Near center, everyone walks in ONE continuous Via->Move far down the extra-long NE corridor (v=-15..-23)
+        # with NO Exit=True: by fade-out (End=8.2s) nobody has reached the corridor end, so nobody can ever turn back!
+        dict(Actor='환관#1', Via=[[11, 12]], Move=[11, -18], Speed=1.20, After=3.10, Free=True),
+        dict(Actor='소제',   Via=[[11, 10]], Move=[11, -19], Speed=1.05, After=3.35, Free=True),
+        dict(Actor='유협',   Via=[[12, 10]], Move=[12, -18], Speed=1.05, After=3.55, Free=True),
+        dict(Actor='하태후', Via=[[11, 10]], Move=[11, -20], Speed=1.00, After=3.80, Free=True),
+        dict(Actor='시녀#1', Via=[[11, 10]], Move=[11, -21], Speed=1.05, After=4.20, Free=True),
+        dict(Actor='시녀#2', Via=[[12, 10]], Move=[12, -19], Speed=1.05, After=4.35, Free=True),
+        dict(Actor='금군#1', Via=[[11, 12]], Move=[11, -22], Speed=1.15, After=4.65, Free=True),
+        dict(Actor='금군#2', Via=[[12, 12]], Move=[12, -20], Speed=1.15, After=4.85, Free=True),
+        dict(Actor='금군#3', Via=[[6, 12], [11, 12]], Move=[11, -23], Speed=1.15, After=5.15, Free=True),
+        dict(Actor='금군#4', Via=[[8, 12], [12, 12]], Move=[12, -21], Speed=1.15, After=5.35, Free=True),
         dict(Wait=8.8),
     ]
     s.extra['End'] = 8.2
@@ -314,7 +315,8 @@ def build_eunuchs4(Shot, ROOT):
     for k in shocked:
         g.append(dict(Actor=k, Emote='!', After=r2(13.05 + rnd.uniform(0.03, 0.47))))
 
-    g.append(dict(Wait=14.8))
-    s.extra['End'] = 14.2
+    # Hold the post-kill '!' tableau for ~3 full seconds before fade-out!
+    g.append(dict(Wait=17.5))
+    s.extra['End'] = 16.8
     s.group(g)
     return s

@@ -64,6 +64,7 @@ type Rules struct {
 	PromoteLevels         []int // minimum level to promote from tier i
 	StageLevelBase        int   // the n-th battle of the story is fought at StageLevelBase + StageLevelStep×(n−1), rounded; 0 leaves spawns at their characters' levels
 	StageLevelStep        float64
+	TraitCostPct          int   `json:",omitempty"` // percent applied to positive trait costs in ForDifficulty, floored to 100 (min 100); 0 means 100%
 	GearTiers             []GearTier         // the gear tier of ordinary soldiers from each chapter on, by chapter number, ascending
 	SideShareMax          float64            // the most damage share a blow deals to anyone it strikes besides its target (splash, sweep, pierce)
 	RankLead              map[string]float64 // a rank's lead over the stage level, as a share of (stage level + StatLevelBase) so it means the same strength at any level
@@ -944,6 +945,16 @@ func (d *Data) ForDifficulty(id string) *Data {
 	}
 	c := *d
 	c.Rules, c.difficulty = *v.rules, id
+	if p := c.Rules.TraitCostPct; p > 0 && p != 100 {
+		traits := make(map[string]Trait, len(d.Traits))
+		for k, tr := range d.Traits {
+			if tr.Cost > 0 {
+				tr.Cost = max(100, (tr.Cost*p/100/100)*100)
+			}
+			traits[k] = tr
+		}
+		c.Traits = traits
+	}
 	return &c
 }
 

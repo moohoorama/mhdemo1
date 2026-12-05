@@ -1383,6 +1383,27 @@
     "stratagem"
    ]
   },
+  "spell_seal": {
+   "Name": "봉책",
+   "Desc": "적 한 명의 책략을 막는 봉책을 사용한다.",
+   "Kind": "strategy",
+   "Tone": "debuff",
+   "Cost": 600
+  },
+  "spell_root": {
+   "Name": "부동",
+   "Desc": "적 한 명의 이동을 막는 부동을 사용한다.",
+   "Kind": "strategy",
+   "Tone": "debuff",
+   "Cost": 600
+  },
+  "spell_disarm": {
+   "Name": "봉격",
+   "Desc": "적 한 명의 물리 공격을 막는 봉격을 사용한다.",
+   "Kind": "strategy",
+   "Tone": "debuff",
+   "Cost": 600
+  },
   "crush": {
    "Name": "격파",
    "Desc": "적을 퇴각시키면 그 적이 가진 병법치를 빨아들인다.",

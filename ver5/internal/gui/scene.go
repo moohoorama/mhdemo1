@@ -782,7 +782,7 @@ func (g *Game) stageStep(st scenes.Step) {
 		s.effects = nil
 	case st.Effect == "sword_take": // the sword standing in the ground is pulled out
 		s.effects = slices.DeleteFunc(s.effects, func(e sceneEffect) bool { return e.kind == "sword_throw" })
-	case st.Effect == "sword_throw" && v != nil && len(st.At) == 2:
+	case (st.Effect == "sword_throw" || st.Effect == "halberd_throw") && v != nil && len(st.At) == 2:
 		s.effects = append(s.effects, sceneEffect{kind: st.Effect, u: st.At[0], v: st.At[1], hit: -1, from: [2]float64{v.u, v.v}})
 	case len(st.At) == 2:
 		s.effects = append(s.effects, sceneEffect{kind: st.Effect, u: st.At[0], v: st.At[1], hit: -1})
@@ -1491,7 +1491,13 @@ func (g *Game) drawSceneEffects(dst *ebiten.Image) {
 		case "halberd":
 			g.drawPlantedHalberd(dst, x, y, e.t)
 		case "halberd_throw":
-			g.drawThrownHalberd(dst, x, y, e.t, e.hit)
+			var fx, fy float64
+			hasFrom := e.from != [2]float64{}
+			if hasFrom {
+				fx, fy = g.field.Center(e.from[0], e.from[1])
+				fy -= 18
+			}
+			g.drawThrownHalberd(dst, x, y, fx, fy, hasFrom, e.t, e.hit)
 		case "sword_throw":
 			fx, fy := g.field.Center(e.from[0], e.from[1])
 			g.drawThrownSword(dst, x, y, fx, fy, e.t)

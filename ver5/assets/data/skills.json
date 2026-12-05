@@ -614,6 +614,7 @@
    ]
   },
   "seal_spell": {
+   "Sound": "scheme",
    "Name": "봉책",
    "Desc": "적 한 명의 책략을 막는다.",
    "Kind": "status",
@@ -626,9 +627,42 @@
    "Max": 3,
    "Duration": 2,
    "Requires": [
-    "stratagem"
-   ],
-   "Deprecated": true
+    "spell_seal"
+   ]
+  },
+  "root_spell": {
+   "Sound": "scheme",
+   "Name": "부동",
+   "Desc": "적 한 명의 이동을 막는다.",
+   "Kind": "status",
+   "Mode": "any",
+   "Shape": "single",
+   "Cost": 36,
+   "Hit": 60,
+   "Effect": "root",
+   "Min": 1,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "spell_root"
+   ]
+  },
+  "disarm_spell": {
+   "Sound": "scheme",
+   "Name": "봉격",
+   "Desc": "적 한 명의 물리 공격을 막는다.",
+   "Kind": "status",
+   "Mode": "any",
+   "Shape": "single",
+   "Cost": 36,
+   "Hit": 60,
+   "Effect": "disarm",
+   "Min": 1,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "spell_disarm"
+   ]
   },
   "poison_mist": {
    "Name": "독연",
