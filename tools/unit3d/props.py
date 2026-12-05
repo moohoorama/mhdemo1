@@ -34,10 +34,12 @@ CANVAS, CANVAS_DARK, GOLD, ROPE = '#e9e0c4', '#bfb08a', '#d9a23a', '#8f7646'
 BANNER, BANNER_DARK, CARPET = '#c4283c', '#8a1830', '#9a1f34'
 BLOSSOM, BLOSSOM_DARK, BARK, LEAF = '#f2a7b8', '#d77790', '#5a3a28', '#4f8a3c'
 INK, JAR, PAPER = '#2a1d18', '#8a5a3a', '#efe6cc'
+CLAY, CLAY_DARK, HEMP, LINEN = '#b0603a', '#7e3e26', '#c9b48a', '#e8e2d2'
 R.add_ramps({LACQUER: 'bccd', LACQUER_DARK: 'bbcc', PLANK: 'ghhi', PLANK_DARK: 'fggh', CANVAS: 'TS56',
              CANVAS_DARK: 'UTSS', GOLD: 'klmm', ROPE: 'UTkk', BANNER: 'bcde', BANNER_DARK: 'bbcd',
              CARPET: 'bbcc', BLOSSOM: 'BCDD', BLOSSOM_DARK: 'ABCC', BARK: 'fggh', LEAF: 'GHIJ',
-             INK: '0fff', JAR: 'fghh', PAPER: 'S566'})
+             INK: '0fff', JAR: 'fghh', PAPER: 'S566',
+             CLAY: 'KLLM', CLAY_DARK: 'KKLL', HEMP: 'UTSS', LINEN: '4566'})
 
 
 TILE = 2  # model units per map cell: props are drawn at the characters' pixel scale, where a cell is 64 x 32
@@ -174,16 +176,25 @@ def dais(screen=True):
 def table(kind='wine'):
     """Low table; 'wine': a jar and cups, 'altar': incense burner and offerings, 'desk': brush and scroll."""
     m.meshes = []
+    if kind == 'wine':
+        w, d, h, top = .92, .60, .38, .07
+        m.box(V(0, 0, h - top / 2), V(w, d, top), PLANK)
+        m.box(V(0, 0, h - top - .04), V(w - .10, d - .10, .08), PLANK_DARK)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                m.box(V(sx * (w / 2 - .08), sy * (d / 2 - .08), (h - top) / 2), V(.07, .07, h - top), PLANK_DARK)
+        # Compact terracotta wine jar with hemp stopper (matching counter & wine_jar) and two ceramic cups.
+        m.ell(V(-.14, -.04, h + .095), [.10, .10, .10], CLAY)
+        m.rod(V(-.14, -.04, h + .17), V(-.14, -.04, h + .21), .05, CLAY_DARK)
+        m.ell(V(-.14, -.04, h + .225), [.055, .055, .025], HEMP)
+        for x, y in ((.16, -.08), (.28, .05)):
+            m.rod(V(x, y, h), V(x, y, h + .07), .045, LINEN)
+        return draw((44, 48), (22, 38))
     m.box(V(0, 0, .34), V(.86, .56, .07), PLANK if kind != 'altar' else LACQUER)
     for sx in (-1, 1):
         for sy in (-1, 1):
             m.box(V(sx*.36, sy*.22, .16), V(.06, .06, .32), PLANK_DARK if kind != 'altar' else LACQUER_DARK)
-    if kind == 'wine':
-        m.ell(V(-.2, 0, .5), [.13, .13, .15], JAR)
-        m.rod(V(-.2, 0, .6), V(-.2, 0, .68), .06, JAR)
-        for x in (.12, .28):
-            m.rod(V(x, .05, .38), V(x, .05, .44), .05, S.STONE)
-    elif kind == 'altar':
+    if kind == 'altar':
         m.rod(V(0, 0, .38), V(0, 0, .5), .11, GOLD)  # burner
         m.ell(V(0, 0, .52), [.12, .12, .04], GOLD)
         for x in (-.3, .3):

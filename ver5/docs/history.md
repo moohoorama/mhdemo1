@@ -1,3 +1,10 @@
+## 2026-12-05 장비 술집 술상(`table_wine`) 소품 다시 제작
+
+- 사용자: 장비 술집(`S_tavern`)의 책상(`table_wine`)이 위쪽으로 불룩 튀어나와 보여 이상하므로 다시 제작 요청.
+- `../tools/unit3d/props.py`: `table('wine')`의 상판·에이프런·다리를 또렷하게 다듬고, 나무 상판(`PLANK`)과 같은 갈색으로 뭉개져 혹처럼 보이던 술병(`JAR`)을 주점 카운터(`counter`)·술독(`wine_jar`)과 통일된 적갈색 도기 술병(`CLAY`/`CLAY_DARK`) + 삼베 마개(`HEMP`)와 밝은 백자 술잔(`LINEN`) 2개로 교체, 높이와 위치를 낮춰 상판 윤곽 위로 불룩 튀어나오지 않게 수정.
+- `../tools/spritetool/assets/ver4-props/props.png`, `props.json`, `assets/graphics/map/props.png`, `assets/graphics/index.json`: `props.py` 재빌드 및 `ver5` 반영(`table_wine`: 25×23 pivot [13, 17] → 27×20 pivot [14, 14]; 그 외 모든 소품 픽셀·피벗 동일 검증).
+- 결과물(`c01-e-tavern` 인게임 전/후 캡처 및 8배 스프라이트 비교): `result/20261205/tavern-table-wine-remake/`.
+
 ## 2026-12-05 막 시작 카드 제거 (`c01-card`, `c28v-card`)
 
 - 사용자: 막 끝 카드만 표시하고 막 시작 카드는 제거 요청.
