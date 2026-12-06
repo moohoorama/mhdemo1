@@ -10,6 +10,7 @@ func init() {
 	demos["terrainspell"] = func(d *Demo) error { return demoTerrainSpell(d, "fire") }
 	demos["terrainspell_water"] = func(d *Demo) error { return demoTerrainSpell(d, "water") }
 	demos["terrainspell_earth"] = func(d *Demo) error { return demoTerrainSpell(d, "earth") }
+	demos["transport"] = demoTransport
 }
 
 func demoTerrainSpell(d *Demo, elem string) error {
@@ -77,4 +78,55 @@ func demoTerrainSpell(d *Demo, elem string) error {
 		return nil
 	}
 	return fmt.Errorf("no legal terrain target")
+}
+
+func demoTransport(d *Demo) error {
+	if err := d.battle(d.stage); err != nil {
+		return err
+	}
+	g := d.g
+	snap := g.S.Engine.Snapshot()
+	var actor, recv string
+	for i := range snap.Units {
+		u := &snap.Units[i]
+		if u.Faction != "ally" {
+			continue
+		}
+		if actor == "" && !u.AI {
+			actor, u.MP = u.ID, 100
+			for j := range snap.Characters {
+				c := &snap.Characters[j]
+				if c.ID == u.Character {
+					c.Learned = append(c.Learned, g.S.Data.Skills["transport"].Requires...)
+				}
+			}
+		} else if u.ID != actor {
+			recv = u.ID
+			u.HP = max(1, u.HP/2)
+		}
+	}
+	// place recipient 6 cells away so the long-range dynamic flight is clearly visible
+	for i := range snap.Units {
+		if snap.Units[i].ID == recv {
+			snap.Units[i].X += 5
+			snap.Units[i].Y -= 2
+		}
+	}
+	engine, err := core.Restore(g.S.Data, snap)
+	if err != nil {
+		return err
+	}
+	g.S.Engine = engine
+	g.sync(g.S.View())
+	for _, a := range engine.LegalActions(actor).Commands {
+		if a.Skill == "transport" && a.Target == recv {
+			d.step = func(frame int) {
+				if frame == 20 {
+					g.confirm(a)
+				}
+			}
+			return nil
+		}
+	}
+	return fmt.Errorf("no legal transport target")
 }

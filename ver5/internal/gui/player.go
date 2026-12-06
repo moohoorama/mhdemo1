@@ -555,14 +555,16 @@ func (g *Game) perform(a *replay.Action) []beat {
 					if e.Kind != "item" || t == nil {
 						continue
 					}
-					g.spawn("heal", nil, t, 1.1, healC)
 					switch g.S.Data.Items[c.Item].Effect {
 					case content.ItemMP:
+						g.spawn("item_mp", nil, t, .7, white)
 						t.shownMP += e.Amount // a drink pours past the max
 						g.say(t, fmt.Sprintf("MP +%d", e.Amount))
 					case content.ItemCure:
+						g.spawn("item_cure", nil, t, .7, white)
 						g.say(t, "상태 회복")
 					default:
+						g.spawn("item_hp", nil, t, .7, white)
 						t.shownHP = min(t.maxHP, t.shownHP+e.Amount)
 						g.say(t, fmt.Sprintf("HP +%d", e.Amount))
 					}
@@ -653,9 +655,14 @@ func (g *Game) perform(a *replay.Action) []beat {
 				add(1.2, func() {
 					for _, f := range run {
 						t := g.unitAt(f.Target)
-						kind, tint := "debuff", spark
+						kind, tint := "debuff", buffTint[f.Text]
 						if f.Amount > 0 {
-							kind, tint = "buff", healC
+							kind = "buff"
+							if tint.A == 0 {
+								tint = healC
+							}
+						} else if tint.A == 0 {
+							tint = debuffDefaultC
 						}
 						g.spawn(kind, nil, t, 1.1, tint)
 						g.say(t, statusChange(f.Text, f.Amount))
@@ -694,7 +701,10 @@ func (g *Game) perform(a *replay.Action) []beat {
 				}
 				add(wait, func() { g.changeLooks(event) })
 			case "mark":
-				// the marks one spell leaves come up together
+				// spell swings already reveal marks at hit so tiles catch fire beneath the spell effect
+				if c.Kind == "skill" {
+					break
+				}
 				event, wait := e, .3
 				if i > 0 && events[i-1].Kind == "mark" {
 					wait = 0
@@ -842,12 +852,15 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 	if crit {
 		release += chargeTime
 	}
+	transportShot := kind == "transport" && aimed
 	var flight float64
 	switch {
 	case kind == "stone" && aimed:
 		flight = g.lobFlight(actor, target)
 	case (kind == "arrow" || fireShot) && aimed:
 		flight = math.Max(.12, math.Hypot(target.u-actor.u, target.v-actor.v)*arrowSecPerCell)
+	case transportShot:
+		flight = math.Max(.28, math.Min(.75, math.Hypot(target.u-actor.u, target.v-actor.v)*.075))
 	case isSpell(kind) && target != nil:
 		flight = g.assets.effect(kind).Hit
 	}
@@ -926,6 +939,9 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 	if fireShot && aimed {
 		add(flight, func() { g.spawn("burning_shot", actor, target, flight, fireArrowC) })
 	}
+	if transportShot {
+		add(flight, func() { g.spawn("transport_flight", actor, target, flight, white) })
+	}
 	if isSpell(kind) && target != nil {
 		// the look starts as the cast is released; the blow lands (and the damage shows) at its Hit
 		sh := g.assets.effect(kind)
@@ -946,6 +962,11 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 		actor.art = look
 		g.impact(kind, actor, target, hits, tint)
 		g.showStrike(actor, hits)
+		for _, e := range hits {
+			if e.Kind == "mark" {
+				g.markLook(e)
+			}
+		}
 	})
 	if len(heals) == 0 {
 		return

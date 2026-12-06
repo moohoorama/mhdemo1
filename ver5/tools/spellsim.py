@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
-from scipy.spatial import cKDTree
+from scipy.spatial import ConvexHull, cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 G = 900.0          # gravity, units/s^2
@@ -252,6 +252,7 @@ class Water(Particles):
         self.life = np.zeros(0)        # seconds it may lie on the ground before draining away
         self.ground = np.zeros(0)
         self.colliders = list(colliders)  # (x, y, radius, height): units that water parts round
+        self.blend = True              # smooth alpha-blended water renderer
 
     def add(self, t, p, v, life=(.15, .5)):
         n = len(p)
@@ -331,6 +332,8 @@ class Water(Particles):
 
     def render(self):
         on = (self.born <= self.t) & ~self.dead
+        if self.blend:
+            return render_water_blend(self.p[on], self.v[on])
         return render_water(self.p[on], self.v[on])
 
 
@@ -503,27 +506,42 @@ def render_water_blend(p, v):
     bp, bv = p[~ground], v[~ground]
     if not len(bp):
         return img
-    # soft spray/mist body where droplets cluster
-    sx, sy = screen(bp)
+    # soft spray/mist & translucent fluid volume where droplets cluster
+    pts = np.vstack([bp] + [bp - bv * .010 * k for k in (1, 2)])
+    sx, sy = screen(pts)
     ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
     if ok.any():
         sp = np.zeros((h, w), np.float32)
-        np.add.at(sp, (sy[ok].astype(int), sx[ok].astype(int)), 1.0)
-        mist = gaussian_filter(sp, 1.6)
-        ma = np.clip((mist - 0.04) * 1.4, 0.0, 0.58)
+        np.add.at(sp, (sy[ok].astype(int), sx[ok].astype(int)), 1.0 / 3.0)
+        mist = gaussian_filter(sp, 1.8)
+        ma = np.clip((mist - 0.03) * 1.15, 0.0, 0.84)
         if (ma > 0.01).any():
-            hi = np.clip(mist * 2.2, 0.0, 1.0)
+            # directional top-left crest highlight on dense waves/geysers
+            gy, gx = np.gradient(mist)
+            crest = np.clip((-gx * 0.65 - gy * 0.75) * 3.2, 0.0, 1.0) * (mist > 0.12)
+            depth = np.clip((mist - 0.18) * 0.9, 0.0, 1.0)
             rgb = np.zeros((h, w, 3), np.float32)
-            rgb[:, :, 0] = WATER["light"][0] * (1 - hi) + WATER["hi"][0] * hi
-            rgb[:, :, 1] = WATER["light"][1] * (1 - hi) + WATER["hi"][1] * hi
-            rgb[:, :, 2] = WATER["light"][2] * (1 - hi) + WATER["hi"][2] * hi
-            over_blend(img, rgb, ma)
-    # silky alpha-tapered rain & splash streaks
+            # translucent light-blue outer spray -> rich azure body -> deep ocean core -> white-cyan crest
+            base_r = WATER["light"][0] * (1 - depth) + WATER["body"][0] * depth
+            base_g = WATER["light"][1] * (1 - depth) + WATER["body"][1] * depth
+            base_b = WATER["light"][2] * (1 - depth) + WATER["body"][2] * depth
+            rgb[:, :, 0] = base_r * (1 - crest * 0.72) + WATER["hi"][0] * (crest * 0.72)
+            rgb[:, :, 1] = base_g * (1 - crest * 0.72) + WATER["hi"][1] * (crest * 0.72)
+            rgb[:, :, 2] = base_b * (1 - crest * 0.72) + WATER["hi"][2] * (crest * 0.72)
+            # bright specular foam glint at sharpest crest ridges
+            foam = np.clip((crest - 0.55) * 2.4, 0.0, 1.0)
+            rgb = rgb * (1 - foam[:, :, None]) + np.array(WATER["w"], np.float32) * foam[:, :, None]
+            over_blend(img, rgb, np.maximum(ma, crest * 0.78))
+    # silky alpha-tapered rain & splash streaks (skip dense core so big waves stay vivid azure, not white snow)
     hx, hy = screen(bp)
     tx, ty = screen(bp - bv * .026)
     streak_a = np.zeros((h, w), np.float32)
     streak_w = np.zeros((h, w), np.float32)
+    core_mask = mist > 0.72 if ok.any() else np.zeros((h, w), bool)
     for ax, ay, bx, by in zip(hx, hy, tx, ty):
+        ix0, iy0 = int(round(ax)), int(round(ay))
+        if 0 <= ix0 < w and 0 <= iy0 < h and core_mask[iy0, ix0]:
+            continue
         ln = max(1.0, math.hypot(bx - ax, by - ay))
         n = int(min(10, ln)) + 1
         for j in range(n):
@@ -664,7 +682,7 @@ class Fire(Particles):
         self.ember = np.zeros(0, bool)
         self.hot = np.zeros(0)
         self.soft_embers = False  # sparks cool through the ramp and add light over the flame instead of painting on it
-        self.blend = False        # smooth alpha-blended fire renderer (glowing core + feathered aura)
+        self.blend = True         # smooth alpha-blended fire renderer (glowing core + feathered aura)
 
     def add(self, t, p, v, life=(.35, .7), drag=2.5, heavy=False, ember=False, hot=(.65, 1.0)):
         n = len(p)
@@ -1065,14 +1083,42 @@ def chunk(rng, r):
     return g[keep] / VOX
 
 
-def lump(rng, r, parts=1):
-    """An angular rock, or for parts > 1 a heap of them pressed together into one rough block."""
-    out = [chunk(rng, r)]
-    for _ in range(parts - 1):
-        d = rng.normal(size=3) * (1, 1, .5)
-        d /= np.linalg.norm(d)
-        out.append(chunk(rng, r * rng.uniform(.6, .75)) + d * r * rng.uniform(.45, .6) / VOX)
-    return np.unique(np.round(np.vstack(out)), axis=0)
+def poly_rock(rng, r, parts=1):
+    """A rigid 3D angular boulder mesh (vertices, triangles, outward unit normals, per-face shade jitter).
+    Fixed shape: rotates cleanly as a solid stone without voxel boiling."""
+    n_pts = 18 if r >= 8 else 14 if r >= 4 else 11
+    # Fibonacci-ish sphere directions with controlled angular roughness so boulders look chiseled, not spherical
+    pts = rng.normal(size=(n_pts, 3))
+    pts /= np.maximum(np.linalg.norm(pts, axis=1, keepdims=True), 1e-6)
+    rad = r * rng.uniform(.78, 1.12, n_pts)
+    verts = pts * rad[:, None]
+    verts[:, 2] *= rng.uniform(.76, .92)
+    if parts > 1:
+        # slight boulder asymmetry for giant rocks (geoam) without looking like glued gravel
+        verts[:, 0] *= rng.uniform(.92, 1.12)
+        verts[:, 1] *= rng.uniform(.90, 1.08)
+    hull = ConvexHull(verts)
+    v = verts
+    tris = hull.simplices
+    normals = []
+    fixed_tris = []
+    for tri in tris:
+        p0, p1, p2 = v[tri[0]], v[tri[1]], v[tri[2]]
+        n = np.cross(p1 - p0, p2 - p0)
+        ln = np.linalg.norm(n)
+        if ln < 1e-6:
+            continue
+        n /= ln
+        # ensure outward orientation
+        if np.dot(n, (p0 + p1 + p2) / 3.0) < 0:
+            n = -n
+            tri = tri[[0, 2, 1]]
+        normals.append(n)
+        fixed_tris.append(tri)
+    normals = np.asarray(normals, float)
+    fixed_tris = np.asarray(fixed_tris, int)
+    jitter = rng.uniform(-.06, .06, len(fixed_tris))
+    return v, fixed_tris, normals, jitter
 
 
 def rot(axis, a):
@@ -1099,10 +1145,12 @@ class Earth:
         self.hit = None
 
     def rock(self, t, p, v, r, guide=None, frag=False, stay=False, parts=1):
-        self.rocks.append({"p": np.array(p, float), "v": np.array(v, float), "r": r, "shape": lump(self.rng, r, parts),
+        verts, tris, normals, jitter = poly_rock(self.rng, r, parts)
+        self.rocks.append({"p": np.array(p, float), "v": np.array(v, float), "r": r,
+                           "verts": verts, "tris": tris, "normals": normals, "jitter": jitter,
                            "axis": self.rng.normal(size=3), "ang": self.rng.uniform(0, 6.3),
-                           "spin": self.rng.uniform(4, 10) * (6 / max(r, 3)), "born": t, "guide": guide,
-                           "tone": int(self.rng.integers(0, 2)), "rest": 0.0, "frag": frag, "stay": stay})
+                           "spin": self.rng.uniform(2.2, 5.5) * (6 / max(r, 3)), "born": t, "guide": guide,
+                           "tone": float(self.rng.uniform(-.05, .05)), "rest": 0.0, "frag": frag, "stay": stay})
 
     def puff(self, t, at, n, out=90, up=(20, 70), life=(.5, 1.0), ring=0.0):
         a = self.rng.uniform(0, 2 * math.pi, n)
@@ -1197,75 +1245,116 @@ class Earth:
 
     def fade(self, k):
         self.grit.fade(k)
-        if k > .7:  # rocks still lying there sink into the ground
-            for r in self.rocks:
-                r["p"][2] -= 60 / FPS * (k - .7) / .3 * 2
+        self._sink = ((k - .7) / .3 * 16.0) if k > .7 else 0.0
 
     def render(self):
         return render_earth(self)
 
 
 def render_earth(e):
-    """Shadows, then the rocks (faces lit top-left, a rough speckle, a dark outline), the grit as single stones,
-    and the dust over them as soft see-through clouds in two tones."""
+    """Shadows, then rigid 3D faceted stone boulders (fixed polyhedra rotating cleanly with flat chiseled
+    shading and crisp dark outlines), crisp grit specks, and soft alpha-blended billowing dust."""
     w, h = SIZE
     img = np.zeros((h, w, 4), np.uint8)
-    keys, tones, centers = [], [], []
-    for i, k in enumerate(e.rocks):
+    ox, oy = ORIGIN
+    sink = getattr(e, "_sink", 0.0)
+    # Collect active rocks sorted back-to-front by iso depth
+    active = []
+    centers = []
+    for k in e.rocks:
         if k["born"] > e.t:
             continue
-        R = rot(k["axis"], k["ang"])
-        off = (k["shape"] @ R.T) * VOX
-        vox = np.floor((k["p"] + off) / VOX).astype(int)
-        vox = vox[vox[:, 2] >= 0]
-        if not len(vox):
+        p = k["p"] - np.array([0.0, 0.0, sink])
+        if p[2] + k["r"] < 0:
             continue
-        keys.append(vox)
-        tones.append(np.full(len(vox), k["tone"]) + ((vox[:, 0] * 7 + vox[:, 1] * 13 + vox[:, 2] * 5 + i) % 5 == 0))
-        centers.append(k["p"])
+        active.append((p[0] + p[1] + p[2], p, k))
+        centers.append(p)
+    if centers:
+        shadows(img, np.array(centers), 2)
+    # Render rigid faceted polyhedra onto a dedicated rock layer
+    if active:
+        active.sort(key=lambda item: item[0])
+        rock_im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(rock_im)
+        # 5-stop chiseled granite palette (shadowed dark -> sunlit warm stone)
+        stone_stops = np.array([STONE[4], STONE[3], STONE[2], STONE[1], STONE[0]], np.float32)
+        for _, p, k in active:
+            R = rot(k["axis"], k["ang"])
+            wv = k["verts"] @ R.T + p
+            # clamp vertices below ground plane when sinking so boulder embeds cleanly into earth
+            wv[:, 2] = np.maximum(wv[:, 2], 0.0)
+            wn = k["normals"] @ R.T
+            sx = wv[:, 0] - wv[:, 1] + ox
+            sy = (wv[:, 0] + wv[:, 1]) * 0.5 - wv[:, 2] + oy
+            # front-facing triangles sorted back-to-front
+            faces = []
+            for fi, (tri, n, jit) in enumerate(zip(k["tris"], wn, k["jitter"])):
+                if float(n @ VIEW) <= -0.05:
+                    continue
+                c = wv[tri].mean(axis=0)
+                dep = float(c[0] + c[1] + c[2])
+                lit = float(np.clip((n @ LIGHT) * 0.65 + 0.42 + jit + k["tone"], 0.0, 1.0))
+                pos = lit * (len(stone_stops) - 1)
+                i0 = min(int(pos), len(stone_stops) - 2)
+                fr = pos - i0
+                rgb = stone_stops[i0] * (1.0 - fr) + stone_stops[i0 + 1] * fr
+                col = (int(rgb[0]), int(rgb[1]), int(rgb[2]), 255)
+                crease = (int(rgb[0] * 0.78), int(rgb[1] * 0.78), int(rgb[2] * 0.78), 255)
+                poly_pts = [(float(sx[tri[0]]), float(sy[tri[0]])),
+                            (float(sx[tri[1]]), float(sy[tri[1]])),
+                            (float(sx[tri[2]]), float(sy[tri[2]]))]
+                faces.append((dep, poly_pts, col, crease))
+            faces.sort(key=lambda item: item[0])
+            for _, poly_pts, col, crease in faces:
+                dr.polygon(poly_pts, fill=col, outline=crease)
+        rarr = np.array(rock_im)
+        body = rarr[:, :, 3] > 0
+        if body.any():
+            img[body] = rarr[body]
+            edge = ring(body)
+            img[edge, :3] = STONE_EDGE
+            img[edge, 3] = 255
+    # Crisp flying grit specks
     gr = e.grit
     gon = (gr.born <= e.t) & ~gr.dead
     if gon.any():
-        g = np.floor(gr.p[gon] / VOX).astype(int)
-        keys.append(g)
-        tones.append(np.ones(len(g), int))
-    if centers:
-        shadows(img, np.array(centers), 2)
-    if keys:
-        allk = np.vstack(keys)
-        allt = np.concatenate(tones)
-        body, col, _ = zbuffer(allk, lambda face, vox: allt[vox] + face, SIZE)
-        ramp = np.array(STONE)
-        img[body, :3] = ramp[np.clip(col[body], 0, len(STONE) - 1)]
-        img[body, 3] = 255
-        edge = ring(body)
-        img[edge, :3] = STONE_EDGE
-        img[edge, 3] = 255
+        gsx, gsy = screen(gr.p[gon])
+        for x, y in zip(gsx.astype(int), gsy.astype(int)):
+            if 1 <= x < w - 1 and 1 <= y < h - 1:
+                img[y, x] = (*STONE[1], 255)
+                if img[y + 1, x, 3] == 0:
+                    img[y + 1, x] = (*STONE_EDGE, 200)
     du = e.dust
     don = (du.born <= e.t) & ~du.dead
     if don.any():
         dp = du.p[don]
-        fresh = 1 - du.age[don] / du.life[don]
-        idx = np.floor(dp / VOX).astype(int)
-        lo = idx.min(0) - 5
-        grid = np.zeros(idx.max(0) - lo + 6, np.float32)
-        np.add.at(grid, tuple((idx - lo).T), fresh)
-        dens = gaussian_filter(grid, 2.0)
-        at = np.argwhere(dens > .06)
-        if len(at):
-            d = dens[tuple(at.T)]
-            mask, face, thick = zbuffer(at + lo, lambda f, vox: f, SIZE)
-            a = np.clip(90 + thick * 5, 0, 225)
-            a = (a // 45 * 45).astype(np.uint8)
-            m = mask & (a > 0)
-            col = np.where(face == 0, 0, 1)
-            cur = img[m, :3].astype(float)
-            al = a[m, None] / 255.0
-            dc = np.array(DUST)[col[m]]
-            under = img[m, 3] > 0
-            mix = np.where(under[:, None], cur * (1 - al) + dc * al, dc)
-            img[m, :3] = mix.astype(np.uint8)
-            img[m, 3] = np.where(under, 255, a[m])
+        u = np.clip(du.age[don] / np.maximum(du.life[don], 1e-4), 0.0, 1.0)
+        fresh = np.sin(np.minimum(u * 4.0, 1.0) * math.pi * 0.5) * (1.0 - u) ** 1.35
+        sx, sy = screen(dp)
+        ok = (sx >= 0) & (sx < w) & (sy >= 0) & (sy < h)
+        if ok.any():
+            iy, ix = sy[ok].astype(int), sx[ok].astype(int)
+            fr = fresh[ok]
+            hh = np.clip(dp[ok, 2] / 36.0, 0.0, 1.0)
+            haze = np.zeros((h, w), np.float32)
+            np.add.at(haze, (iy, ix), fr)
+            broad = gaussian_filter(haze, 5.4)
+            puff = gaussian_filter(haze, 2.5)
+            hi_acc = np.zeros((h, w), np.float32)
+            np.add.at(hi_acc, (iy, ix), fr * hh)
+            hi_map = gaussian_filter(hi_acc, 2.8) / np.maximum(puff, 1e-5)
+            lit = np.clip(hi_map * 0.9 + 0.12, 0.0, 1.0)
+            dark_dust = np.array((136.0, 116.0, 88.0), np.float32)
+            mid_dust = np.array((192.0, 174.0, 140.0), np.float32)
+            lit_dust = np.array((236.0, 224.0, 196.0), np.float32)
+            haze_rgb = np.zeros((h, w, 3), np.float32)
+            haze_rgb[:, :] = mid_dust
+            over_blend(img, haze_rgb, np.clip(broad * 5.2, 0.0, 0.50))
+            rgb = np.where(lit[:, :, None] < 0.5,
+                           dark_dust * (1 - lit[:, :, None] * 2) + mid_dust * (lit[:, :, None] * 2),
+                           mid_dust * (2 - lit[:, :, None] * 2) + lit_dust * (lit[:, :, None] * 2 - 1))
+            pa = np.clip((puff - 0.01) * 6.8, 0.0, 0.76)
+            over_blend(img, rgb, pa)
     return img
 
 
@@ -1476,7 +1565,7 @@ SKILL = {"tak": "torrent", "gyeok": "rapids", "sujin": "water_array", "suryong":
 
 
 ELEMENT_SLOW = 2.0  # water, fire and earth spells bake in 2x slow motion: at real speed they were over too soon
-FPS_60_SPELLS = {"banghwa", "sumol", "nakjin"}
+FPS_60_SPELLS = set(SPELLS)
 
 
 def run(name, slow=1.0, fps=FPS):
@@ -1561,6 +1650,7 @@ def baked():
     import spellsim_formation as formation
     import spellsim_gas as gas
     import spellsim_seal as seal
+    import spellsim_support as support
     out = {}
     for name in SPELLS:
         fps = 60 if name in FPS_60_SPELLS else FPS
@@ -1572,19 +1662,32 @@ def baked():
               "root_spell": seal.bongswae_a, "disarm_spell": seal.bonggyeok_c}
     for skill, fn in picked.items():
         def status(fn=fn):
-            frames, _ = simulate(fn)
-            return frames, run.hit, False, FPS
+            frames, _ = simulate(fn, fps=60)
+            return frames, run.hit, False, 60
         out["spell_" + skill] = status
     for skill, name in {"confuse": "honran_q", "great_confusion": "daehonran_q"}.items():
         def marks(name=name):
-            frames, _ = confuse.run(name)
-            return frames, confuse.run.hit, False, FPS
+            frames, _ = confuse.run(name, fps=60)
+            return frames, confuse.run.hit, False, 60
         out["spell_" + skill] = marks
     for sprite, frames in confuse.status_marks().items():
         out[sprite] = lambda frames=frames: (frames, 0, False, FPS)
-    out["spell_eightfold"] = lambda: (formation.ground_frames("b"), .55, False, FPS)
+    out["spell_eightfold"] = lambda: (formation.ground_frames("b", fps=60), .55, False, 60)
     for side in ("ally", "enemy"):
-        out[f"spell_eightfold_{side}"] = lambda side=side: (formation.piece_frames("b", side), 0, True, FPS)
+        out[f"spell_eightfold_{side}"] = lambda side=side: (formation.piece_frames("b", side, fps=60), 0, True, 60)
+    out["spell_heal"] = lambda: (support.heal_frames(fps=60), .25, False, 60)
+    out["spell_medium_supply"] = lambda: (support.medium_supply_frames(fps=60), .30, False, 60)
+    out["spell_transport"] = lambda: (support.transport_frames(fps=60), .36, False, 60)
+    out["spell_transport_orb"] = lambda: (support.transport_orb_frames(), 0, False, 60)
+    out["spell_reinforce"] = lambda: (support.reinforce_frames(fps=60), .28, False, 60)
+    out["spell_grand_reinforce"] = lambda: (support.grand_reinforce_frames(fps=60), .30, False, 60)
+    out["spell_mp_heal"] = lambda: (support.mp_heal_frames(fps=60), .28, False, 60)
+    out["spell_cure"] = lambda: (support.cure_frames(fps=60), .25, False, 60)
+    out["spell_item_hp"] = lambda: (support.item_hp_frames(fps=60), .18, False, 60)
+    out["spell_item_mp"] = lambda: (support.item_mp_frames(fps=60), .18, False, 60)
+    out["spell_item_cure"] = lambda: (support.item_cure_frames(fps=60), .18, False, 60)
+    out["spell_buff"] = lambda: (support.buff_frames(fps=60), .25, False, 60)
+    out["spell_debuff"] = lambda: (support.debuff_frames(fps=60), .25, False, 60)
     return out
 
 
@@ -1602,7 +1705,7 @@ def bake(only=()):
             old.unlink()
     for sprite, make in looks.items():
         frames, hit, trim, fps = make()
-        wrap = 2048 if len(frames) > 40 else 1024
+        wrap = 4096 if len(frames) > 40 else 1024
         if trim:
             frames = frames[next(i for i, f in enumerate(frames) if f[:, :, 3].any()):]
         crops, anchors = [], []

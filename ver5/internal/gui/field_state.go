@@ -248,7 +248,7 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 			a := float64(i)/float64(n)*2*math.Pi + hash3(p.X, p.Y, 1)*6.28
 			r := spread * (.5 + float64((i*7)%3)*.25)
 			x, y := cx+math.Cos(a)*r*2, cy+math.Sin(a)*r
-			frame := tongue.Frames[(int(clockMS/float64(tongue.MS))+i*2+p.X+p.Y)%len(tongue.Frames)]
+			frame := tongue.Frames[(int(clockMS/float64(tongue.MS))+i*7+p.X*5+p.Y*11)%len(tongue.Frames)]
 			items = append(items, drawItem{y: y, draw: func() { f.blitK(f.Canvas, frame, x, y, 2) },
 				rect: image.Rect(int(x)-24, int(y)-48, int(x)+24, int(y)+8)})
 		}

@@ -230,12 +230,12 @@ def status_marks():
 SPELLS = {f.__name__: f for f in (honran_q, daehonran_q)}
 
 
-def run(name):
+def run(name, fps=FPS):
     sim, layout = SPELLS[name]()
     frames = []
-    n = int(sim.secs * FPS)
+    n = int(sim.secs * fps)
     for _ in range(n):
-        sim.step(1 / FPS)
+        sim.step(1 / fps)
         frames.append(sim.render())
     run.hit = sim.hit
     return frames, layout

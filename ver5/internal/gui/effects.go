@@ -45,12 +45,18 @@ var (
 	fireArrowGlow = color.NRGBA{R: 255, G: 170, B: 70, A: 255}
 )
 
-// buffTint is the color of a support effect.
+// buffTint is the color of a support or stat-debuff effect.
 var buffTint = map[string]color.NRGBA{
 	"speed": {90, 220, 255, 255}, "counter": {210, 220, 240, 255},
 	"range": {150, 235, 120, 255}, "morale": {255, 210, 90, 255}, "attack": {255, 110, 80, 255},
-	"defense": {100, 160, 255, 255},
+	"defense": {100, 160, 255, 255}, "agility": {110, 235, 185, 255}, "mind": {175, 130, 255, 255},
+	"guard": {130, 195, 255, 255}, "physical_guard": {120, 185, 255, 255}, "magic_guard": {185, 150, 255, 255},
+	"sure_crit": {255, 225, 110, 255}, "defense+mind": {135, 160, 255, 255},
+	"agility+morale": {210, 235, 120, 255}, "mind+morale": {225, 175, 255, 255},
+	"attack+agility": {255, 165, 100, 255}, "attack+defense+mind+agility+morale": {255, 220, 115, 255},
+	"clear_marks": {180, 235, 215, 255},
 }
+var debuffDefaultC = color.NRGBA{210, 100, 245, 255}
 
 // A spell with a baked look (assets/graphics/effects/spells/spell_<skill>, made by tools/spellsim.py) plays it as one
 // effect over its whole area: drawn on the target cell, or for 폭염 from the first cell of its line.
@@ -83,6 +89,9 @@ func (g *Game) effectKind(actor *unitVis, c core.Command) string {
 		}
 		return "slash"
 	}
+	if c.Kind == "skill" && c.Skill == "transport" {
+		return "transport"
+	}
 	if _, ok := g.assets.lookupEffect(spellPrefix + c.Skill); ok {
 		return spellPrefix + c.Skill
 	}
@@ -93,6 +102,12 @@ func (g *Game) effectKind(actor *unitVis, c core.Command) string {
 	case s.Element == "water":
 		return "water"
 	case s.Kind == "heal":
+		if s.Effect == "refill" || s.Effect == "meditate" {
+			return "mp_heal"
+		}
+		if s.Effect == "cure" {
+			return "cure"
+		}
 		return "heal"
 	case s.Kind == "buff":
 		return "buff"
@@ -138,23 +153,29 @@ func (g *Game) spawn(kind string, from, to *unitVis, dur float64, tint color.NRG
 				life: .5 + r.Float64()*.4, sprite: "water_drop", frame: r.IntN(3)})
 		}
 	case "heal":
-		for i := 0; i < 12; i++ {
-			add(particle{x: (r.Float64() - .5) * 22, y: (r.Float64() - .5) * 6, vy: -18 - r.Float64()*26,
-				life: .7 + r.Float64()*.4, sprite: "heal_mote"})
+		if _, ok := g.assets.lookupEffect(spellPrefix + kind); !ok {
+			for i := 0; i < 12; i++ {
+				add(particle{x: (r.Float64() - .5) * 22, y: (r.Float64() - .5) * 6, vy: -18 - r.Float64()*26,
+					life: .7 + r.Float64()*.4, sprite: "heal_mote"})
+			}
 		}
 	case "buff":
-		for i := 0; i < 14; i++ {
-			sprite := "buff_dot"
-			if i%3 == 0 {
-				sprite = "buff_arrow"
+		if _, ok := g.assets.lookupEffect(spellPrefix + kind); !ok {
+			for i := 0; i < 14; i++ {
+				sprite := "buff_dot"
+				if i%3 == 0 {
+					sprite = "buff_arrow"
+				}
+				add(particle{x: (r.Float64() - .5) * 24, y: (r.Float64() - .5) * 6, vy: -24 - r.Float64()*34,
+					life: .7 + r.Float64()*.4, col: tint, sprite: sprite})
 			}
-			add(particle{x: (r.Float64() - .5) * 24, y: (r.Float64() - .5) * 6, vy: -24 - r.Float64()*34,
-				life: .7 + r.Float64()*.4, col: tint, sprite: sprite})
 		}
 	case "debuff":
-		for i := 0; i < 8; i++ {
-			add(particle{x: (r.Float64() - .5) * 20, y: chest - 10 - r.Float64()*8, vy: 14 + r.Float64()*16,
-				life: .7 + r.Float64()*.3, sprite: "debuff_arrow"})
+		if _, ok := g.assets.lookupEffect(spellPrefix + kind); !ok {
+			for i := 0; i < 8; i++ {
+				add(particle{x: (r.Float64() - .5) * 20, y: chest - 10 - r.Float64()*8, vy: 14 + r.Float64()*16,
+					life: .7 + r.Float64()*.3, sprite: "debuff_arrow"})
+			}
 		}
 	case "critical":
 		for i := 0; i < 34; i++ {
@@ -223,7 +244,8 @@ func (g *Game) impact(kind string, actor, target *unitVis, events []core.Event, 
 				g.spellPiece(kind, actor, t)
 				continue
 			}
-			dur := map[string]float64{"slash": .55, "fire": 1.0, "water": .9, "heal": 1.1, "buff": 1.2, "debuff": 1.1}[kind]
+			dur := map[string]float64{"slash": .55, "fire": 1.0, "water": .9, "heal": 1.1, "mp_heal": 1.1, "cure": 1.1,
+				"transport": .9, "buff": 1.2, "debuff": 1.1}[kind]
 			g.spawn(kind, actor, t, dur, tint)
 			if e.Kind == "damage" && t != nil && e.Amount*5 >= t.maxHP {
 				g.shakeT = .22
@@ -305,12 +327,51 @@ func (g *Game) drawEffects(dst *ebiten.Image) {
 		case "slash":
 			sh := g.assets.effect("slash")
 			sh.draw(dst, sh.frameOver(k), x, chest, g.toScreen, z)
-		case "fire", "water", "heal", "debuff":
+		case "fire", "water":
 			sh := g.assets.effect(e.kind)
 			sh.draw(dst, sh.frameOver(k), x, y-e.lift, g.toScreen, z)
-		case "buff":
-			sh := g.assets.effect("buff")
-			sh.drawTint(dst, sh.frameOver(k), x, y-e.lift, g.toScreen, z, e.tint, 1)
+		case "transport_flight": // large radiant golden-emerald light orb & ribbon arcing from caster to target
+			fx, fy := g.field.Center(e.fu, e.fv)
+			ax, ay := fx, fy-e.flift-e.fh*.55
+			bx, by := x, chest
+			arc := math.Min(96, math.Hypot(bx-ax, by-ay)*.28)
+			orb, ok := g.assets.lookupEffect(spellPrefix + "transport_orb")
+			if !ok || len(orb.Frames) < 2 {
+				orb = g.assets.effect("heal_mote")
+			}
+			for j := 22; j >= 0; j-- {
+				t := k - float64(j)*.013
+				if t < 0 || t > 1 {
+					continue
+				}
+				px := ax + (bx-ax)*t
+				py := ay + (by-ay)*t - arc*math.Sin(t*math.Pi)
+				fade := math.Pow(1-float64(j)/23, 1.35)
+				if j == 0 && len(orb.Frames) >= 2 {
+					orb.drawTint(dst, 1, px, py, g.toScreen, z, white, 1)
+				} else {
+					orb.drawTint(dst, 0, px, py, g.toScreen, z, white, fade*.78)
+				}
+			}
+		case "heal", "mp_heal", "cure", "transport", "item_hp", "item_mp", "item_cure":
+			sh, ok := g.assets.lookupEffect(spellPrefix + e.kind)
+			if !ok {
+				sh = g.assets.effect("heal")
+			}
+			sh.draw(dst, sh.frameOver(k), x, y-e.lift, g.toScreen, z)
+		case "buff", "debuff":
+			sh, ok := g.assets.lookupEffect(spellPrefix + e.kind)
+			if !ok {
+				sh = g.assets.effect(e.kind)
+			}
+			c := e.tint
+			if c.A == 0 {
+				c = white
+				if e.kind == "debuff" {
+					c = debuffDefaultC
+				}
+			}
+			sh.drawTint(dst, sh.frameOver(k), x, y-e.lift, g.toScreen, z, c, 1)
 		case "block": // the shield faces the blow
 			fx, _ := g.field.Center(e.fu, e.fv)
 			sh := g.assets.effect("block")

@@ -174,22 +174,86 @@ def strokes_rings(t):
     return out
 
 
-def ground_frames(style):
-    n = int(SECS * FPS)
+def add_vertical_extrusion(img, pattern_a, t, fade):
+    """After the ground formation finishes tracing (t >= 0.48s), flash bright white-gold and extrude
+    the entire formation vertically upward into a translucent golden light curtain + rising glyphs."""
+    from scipy.ndimage import gaussian_filter
+    t0 = 0.48
+    if t < t0:
+        return
+    u = min(1.0, (t - t0) / 0.85)
+    h, w = img.shape[:2]
+    # 1. Brief incandescent flash right when the pattern locks in
+    flash = math.exp(-((t - t0) / 0.14) ** 2) * fade
+    if flash > 0.02:
+        bloom = gaussian_filter(pattern_a, 3.2)
+        fa = np.clip(bloom * flash * 1.8, 0.0, 0.88)
+        rgb = np.zeros((h, w, 3), np.float32)
+        rgb[:, :] = (255.0, 250.0, 212.0)
+        S.over_blend(img, rgb, fa)
+
+    # 2. Vertical light curtain shooting straight up from every line of the formation
+    rise_h = int(round(78.0 * (1.0 - (1.0 - min(1.0, u * 1.45)) ** 2.4)))
+    curtain_env = math.sin(min(1.0, u * 3.5) * math.pi * 0.5) * (1.0 - max(0.0, (u - 0.35) / 0.65) ** 1.4) * fade
+    if rise_h >= 2 and curtain_env > 0.02:
+        # Extrude upward in 2px vertical steps with smooth height falloff
+        curt = np.zeros((h, w), np.float32)
+        base_soft = gaussian_filter(pattern_a, 0.8)
+        for dy in range(1, rise_h + 1, 2):
+            k = 1.0 - dy / (rise_h + 1.0)
+            wgt = (k ** 1.55) * 0.24
+            curt[:h - dy, :] += base_soft[dy:, :] * wgt
+        ca = np.clip(curt * curtain_env, 0.0, 0.72)
+        if (ca > 0.01).any():
+            # Warm gold throughout, glowing white-gold where lines overlap densely
+            wh = np.clip(ca * 1.15, 0.0, 1.0)
+            rgb = np.zeros((h, w, 3), np.float32)
+            rgb[:, :, 0] = 255.0
+            rgb[:, :, 1] = 204.0 * (1.0 - wh) + 250.0 * wh
+            rgb[:, :, 2] = 74.0 * (1.0 - wh) + 218.0 * wh
+            S.over_blend(img, rgb, ca)
+
+    # 3. Rising luminous echoes of the exact formation glyph lifting vertically upward
+    for delay, speed, peak_a in ((0.0, 74.0, 0.88), (0.14, 56.0, 0.62)):
+        age = t - (t0 + delay)
+        if age <= 0.0 or age > 0.85:
+            continue
+        k = age / 0.85
+        dy = int(round(speed * (1.0 - (1.0 - k) ** 1.8)))
+        env = math.sin(min(1.0, k * 5.0) * math.pi * 0.5) * (1.0 - k) ** 1.3 * peak_a * fade
+        if 0 < dy < h and env > 0.03:
+            shifted = np.zeros((h, w), np.float32)
+            shifted[:h - dy, :] = pattern_a[dy:, :]
+            glow = gaussian_filter(shifted, 1.3) * 0.55
+            ga = np.clip(np.maximum(shifted, glow) * env, 0.0, 0.92)
+            wh = np.clip(shifted * 1.2, 0.0, 1.0)
+            rgb = np.zeros((h, w, 3), np.float32)
+            rgb[:, :, 0] = 255.0
+            rgb[:, :, 1] = 216.0 * (1.0 - wh) + 253.0 * wh
+            rgb[:, :, 2] = 96.0 * (1.0 - wh) + 228.0 * wh
+            S.over_blend(img, rgb, ga)
+
+
+def ground_frames(style, fps=FPS):
+    n = int(SECS * fps)
     frames = []
+    # Pre-render the full completed grid formation's alpha mask once for vertical light extrusion
+    full_grid_a = None
+    if style == "b":
+        full_img = np.zeros((SIZE[1], SIZE[0], 4), np.uint8)
+        draw_ground(full_img, strokes_grid(), 100.0, 1.0, 0)
+        full_grid_a = full_img[:, :, 3].astype(np.float32) / 255.0
     for f in range(n):
-        t = f / FPS
+        t = f / fps
         img = np.zeros((SIZE[1], SIZE[0], 4), np.uint8)
         fade = 1.0 if t < 1.05 else max(0.0, 1 - (t - 1.05) / .5)
         if style == "a":
             draw_ground(img, strokes_bagua(), 85 * min(1, t / .45) ** .8, fade, 5)
         elif style == "b":
-            reach = 100 * min(1, t / .5) ** .8
+            reach = 100 * min(1, t / .48) ** .8
             draw_ground(img, strokes_grid(), reach, fade, 6)
-            if t > .5:  # pulses run back out along the finished lines
-                w = (t - .5) * 160 % 110
-                draw_ground(img, [(p, [0] * len(p)) for p, v in strokes_grid() for p in
-                                  [[q for q, vv in zip(p, v) if abs(vv - w) < 4]] if p], 1, fade * .9, 99, glow=False)
+            if t >= .48:
+                add_vertical_extrusion(img, full_grid_a, t, fade)
         else:
             draw_ground(img, strokes_rings(t), 1, fade, 99 if t < .3 else 0)
         frames.append(img)
@@ -257,7 +321,7 @@ def column(img, height, half, pal, a, origin):
             put(img, cx + xx, cy - yy, pal[0] if edge else pal[1], int(a * fall * (1 if edge else .45)))
 
 
-def piece_frames(style, side, origin=ORIGIN, seed=0):
+def piece_frames(style, side, origin=ORIGIN, seed=0, fps=FPS):
     """An ally (gold, rising) or enemy (purple, sinking) piece on one cell, from .45 s."""
     rng = np.random.default_rng(seed + (1 if side == "ally" else 2) + ord(style))
     pal = GOLD if side == "ally" else PURPLE
@@ -270,10 +334,10 @@ def piece_frames(style, side, origin=ORIGIN, seed=0):
         m = motes(rng, int(28 * more), t0 + .1, 55 if up else -45, 0, (2, 10), (.4, .8), (0, 10) if up else (18, 30), big)
     else:
         m = motes(rng, int(46 * more), t0, 50 if up else -40, 7 if up else -7, (8, 14), (.6, 1.0), (0, 4) if up else (22, 34), big)
-    n = int(SECS * FPS)
+    n = int(SECS * fps)
     frames = []
     for f in range(n):
-        t = f / FPS
+        t = f / fps
         img = np.zeros((SIZE[1], SIZE[0], 4), np.uint8)
         k = (t - t0) / .9
         if 0 <= k <= 1:
