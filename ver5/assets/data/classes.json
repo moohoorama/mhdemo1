@@ -1200,7 +1200,11 @@
     "exhort_boost",
     "lasting_buffs",
     "terrain_mend",
-    "mind_increase"
+    "mind_increase",
+    "ward_physical",
+    "ward_physical_spread",
+    "ward_magic",
+    "ward_magic_spread"
    ],
    "Plan": [
     {

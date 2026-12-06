@@ -1081,6 +1081,68 @@
     "relief_spread"
    ]
   },
+  "ward_physical": {
+   "Name": "방호",
+   "Desc": "아군 1기의 다음 물리 공격 1타를 완전히 막는다.",
+   "Kind": "buff",
+   "Mode": "any",
+   "Shape": "single",
+   "Effect": "ward_physical",
+   "Cost": 26,
+   "Hit": 100,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "ward_physical"
+   ]
+  },
+  "ward_physical_spread": {
+   "Name": "방호 확산",
+   "Desc": "십자 범위 아군의 다음 물리 공격 1타를 완전히 막는다.",
+   "Kind": "buff",
+   "Mode": "any",
+   "Shape": "cross",
+   "Effect": "ward_physical",
+   "Cost": 52,
+   "Hit": 100,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "ward_physical",
+    "ward_physical_spread"
+   ]
+  },
+  "ward_magic": {
+   "Name": "방책",
+   "Desc": "아군 1기를 향한 다음 적대 책략 1회를 완전히 막는다.",
+   "Kind": "buff",
+   "Mode": "any",
+   "Shape": "single",
+   "Effect": "ward_magic",
+   "Cost": 30,
+   "Hit": 100,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "ward_magic"
+   ]
+  },
+  "ward_magic_spread": {
+   "Name": "방책 확산",
+   "Desc": "십자 범위 아군을 향한 다음 적대 책략 1회를 완전히 막는다.",
+   "Kind": "buff",
+   "Mode": "any",
+   "Shape": "cross",
+   "Effect": "ward_magic",
+   "Cost": 60,
+   "Hit": 100,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "ward_magic",
+    "ward_magic_spread"
+   ]
+  },
   "terrain_fire": {
    "Name": "방화",
    "Desc": "3×3에 원소 지형을 만들고 범위 내 적에게 약한 피해를 준다.",

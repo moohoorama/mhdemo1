@@ -2213,6 +2213,40 @@
    "Needs": [
     "no_melee"
    ]
+  },
+  "ward_physical": {
+   "Name": "방호",
+   "Desc": "아군 1기의 다음 물리 공격 1타를 막는 방호를 건다.",
+   "Kind": "strategy",
+   "Tone": "guard",
+   "Cost": 800
+  },
+  "ward_physical_spread": {
+   "Name": "방호 확산",
+   "Desc": "십자 범위 아군에게 방호를 건다.",
+   "Kind": "strategy",
+   "Tone": "guard",
+   "Cost": 1000,
+   "Requires": [
+    "ward_physical"
+   ]
+  },
+  "ward_magic": {
+   "Name": "방책",
+   "Desc": "아군 1기를 향한 다음 적대 책략 1회를 막는 방책을 건다.",
+   "Kind": "strategy",
+   "Tone": "guard",
+   "Cost": 900
+  },
+  "ward_magic_spread": {
+   "Name": "방책 확산",
+   "Desc": "십자 범위 아군에게 방책을 건다.",
+   "Kind": "strategy",
+   "Tone": "guard",
+   "Cost": 1100,
+   "Requires": [
+    "ward_magic"
+   ]
   }
  }
 }

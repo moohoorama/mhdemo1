@@ -127,3 +127,26 @@ func (f *Field) drawStatusMarks(u *unitVis, x, y float64, back bool) {
 		f.blit(f.Canvas, Sprite{sh.Frames[0], an[0], an[1]}, math.Round(x+u.shakeOffset()+wx-wy), math.Round(y-u.top+(wx+wy)/2), nil)
 	}
 }
+
+// drawWardAuras draws pre-rendered alpha-blended upper-hemisphere canopies for 방호 and 방책.
+func (f *Field) drawWardAuras(u *unitVis, x, y float64, back bool) {
+	if back || u.gone || !u.visible() || u.actor || u.shownHP <= 0 {
+		return
+	}
+	lift := math.Max(0, u.top-26)
+	draw := func(name string) {
+		sh, ok := f.A.lookupEffect(name)
+		if !ok || len(sh.Frames) == 0 {
+			return
+		}
+		idx := int(f.clockMS/75) % len(sh.Frames)
+		an := sh.anchor(idx)
+		f.blit(f.Canvas, Sprite{sh.Frames[idx], an[0], an[1]}, math.Round(x+u.shakeOffset()), math.Round(y-lift), nil)
+	}
+	if u.status["ward_physical"].Turns > 0 {
+		draw("ward_physical_aura")
+	}
+	if u.status["ward_magic"].Turns > 0 {
+		draw("ward_magic_aura")
+	}
+}

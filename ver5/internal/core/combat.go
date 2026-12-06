@@ -182,6 +182,9 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 	}
 	switch s.Kind {
 	case content.KindPhysical:
+		if v.Status["ward_physical"].Turns > 0 {
+			return 0
+		}
 		ranged := e.rangedAttack(u, v, s)
 		if v.Status["guard"].Turns > 0 && !ranged && !confused(v) {
 			return 0
@@ -200,6 +203,9 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 		return clamp(h, R.HitFloor, R.HitCeil)
 	case content.KindMagic, content.KindStatus, content.KindMixed:
 		if v.Faction != u.Faction {
+			if v.Status["ward_magic"].Turns > 0 {
+				return 0
+			}
 			if e.has(v, content.FxDispel) {
 				return 0
 			}
@@ -356,6 +362,12 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 	}
 	R := e.data.Rules
 	phys := s.Kind == content.KindPhysical
+	if phys && v.Status["ward_physical"].Turns > 0 {
+		delete(v.Status, "ward_physical")
+		e.defenseXP(v, u, false)
+		e.events = append(e.events, Event{Kind: "miss", Actor: u.ID, Target: v.ID, Text: "ward_physical"})
+		return 0, false, false
+	}
 	if s.Kind == content.KindMagic && e.has(v, content.FxImmune+s.Element) {
 		e.hurt(v, 0, u) // 화덕성군: the fire does not touch it
 		return 0, true, false
@@ -1072,6 +1084,13 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 	dealt := map[string]int{}
 	var struck []*Unit
 	apply := func(q *Unit, derived bool) {
+		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
+		if !ally && (s.Kind == content.KindMagic || s.Kind == content.KindStatus || s.Kind == content.KindMixed) && q.Status["ward_magic"].Turns > 0 {
+			delete(q.Status, "ward_magic")
+			e.defenseXP(q, u, true)
+			e.events = append(e.events, Event{Kind: "miss", Actor: u.ID, Target: q.ID, Text: "ward_magic"})
+			return
+		}
 		if s.Kind == content.KindMagic {
 			struck = append(struck, q)
 			n, hit, crit := e.strike(u, q, s, blow{share: 1, derived: reflected})
@@ -1105,7 +1124,6 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			e.emit("miss", u.ID, q.ID, 0)
 			return
 		}
-		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
 		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !derived && !ally && e.has(q, content.FxReflectStatus) && !confused(q) {
 			e.emit("effect", q.ID, u.ID, 0)
 			q = u // 역계: the status turns back on its caster
@@ -1241,7 +1259,8 @@ func (e *Engine) weakestAround(v *Unit, faction string) *Unit {
 
 // buffStatuses are the statuses that help their holder besides stat raises: 파진 strips them with those.
 var buffStatuses = map[string]bool{"speed": true, "range": true, "counter": true, "guard": true, "sure_crit": true, holdGround: true,
-	"stance_pierce": true, "stance_cross": true, "stance_square": true, "physical_guard": true, "magic_guard": true}
+	"stance_pierce": true, "stance_cross": true, "stance_square": true, "physical_guard": true, "magic_guard": true,
+	"ward_physical": true, "ward_magic": true}
 
 // stripBuffs removes every buff the unit holds.
 // stripBuffs ends q's buffs, reporting whether it had any.
@@ -1411,9 +1430,10 @@ func (e *Engine) endFaction() {
 		return false
 	}
 	switch {
-	case ending == "ally" && (next("support", "") || next("enemy", "")):
-	case ending == "support" && (next("support", endingArmy) || next("enemy", "")):
-	case ending == "enemy" && next("enemy", endingArmy):
+	case ending == "ally" && (next("support", "") || next("enemy", "") || next("third", "")):
+	case ending == "support" && (next("support", endingArmy) || next("enemy", "") || next("third", "")):
+	case ending == "enemy" && (next("enemy", endingArmy) || next("third", "")):
+	case ending == "third" && next("third", endingArmy):
 	default:
 		e.state.Turn, e.state.Army = "ally", ""
 		e.state.Round++

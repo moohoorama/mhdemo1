@@ -51,6 +51,7 @@ var buffTint = map[string]color.NRGBA{
 	"range": {150, 235, 120, 255}, "morale": {255, 210, 90, 255}, "attack": {255, 110, 80, 255},
 	"defense": {100, 160, 255, 255}, "agility": {110, 235, 185, 255}, "mind": {175, 130, 255, 255},
 	"guard": {130, 195, 255, 255}, "physical_guard": {120, 185, 255, 255}, "magic_guard": {185, 150, 255, 255},
+	"ward_physical": {250, 206, 98, 255}, "ward_magic": {125, 215, 255, 255},
 	"sure_crit": {255, 225, 110, 255}, "defense+mind": {135, 160, 255, 255},
 	"agility+morale": {210, 235, 120, 255}, "mind+morale": {225, 175, 255, 255},
 	"attack+agility": {255, 165, 100, 255}, "attack+defense+mind+agility+morale": {255, 220, 115, 255},
@@ -110,6 +111,9 @@ func (g *Game) effectKind(actor *unitVis, c core.Command) string {
 		}
 		return "heal"
 	case s.Kind == "buff":
+		if s.Effect == "ward_physical" || s.Effect == "ward_magic" {
+			return s.Effect
+		}
 		return "buff"
 	case s.Kind == "status":
 		return "debuff"
@@ -245,7 +249,7 @@ func (g *Game) impact(kind string, actor, target *unitVis, events []core.Event, 
 				continue
 			}
 			dur := map[string]float64{"slash": .55, "fire": 1.0, "water": .9, "heal": 1.1, "mp_heal": 1.1, "cure": 1.1,
-				"transport": .9, "buff": 1.2, "debuff": 1.1}[kind]
+				"transport": .9, "buff": 1.2, "debuff": 1.1, "ward_physical": .86, "ward_magic": .86}[kind]
 			g.spawn(kind, actor, t, dur, tint)
 			if e.Kind == "damage" && t != nil && e.Amount*5 >= t.maxHP {
 				g.shakeT = .22
@@ -256,7 +260,14 @@ func (g *Game) impact(kind string, actor, target *unitVis, events []core.Event, 
 				if kind == "stone" && t != target {
 					g.dust(t)
 				}
-				g.spawn("block", actor, t, .6, spark)
+				switch e.Text {
+				case "ward_physical":
+					g.spawn("ward_physical_block", actor, t, .65, color.NRGBA{255, 214, 105, 255})
+				case "ward_magic":
+					g.spawn("ward_magic_block", actor, t, .7, color.NRGBA{135, 215, 255, 255})
+				default:
+					g.spawn("block", actor, t, .6, spark)
+				}
 			}
 		}
 	}
@@ -372,6 +383,22 @@ func (g *Game) drawEffects(dst *ebiten.Image) {
 				}
 			}
 			sh.drawTint(dst, sh.frameOver(k), x, y-e.lift, g.toScreen, z, c, 1)
+		case "ward_physical":
+			if sh, ok := g.assets.lookupEffect("ward_physical_cast"); ok && len(sh.Frames) > 0 {
+				sh.draw(dst, sh.frameOver(k), x, y-e.lift-math.Max(0, e.height-26), g.toScreen, z)
+			}
+		case "ward_magic":
+			if sh, ok := g.assets.lookupEffect("ward_magic_cast"); ok && len(sh.Frames) > 0 {
+				sh.draw(dst, sh.frameOver(k), x, y-e.lift-math.Max(0, e.height-26), g.toScreen, z)
+			}
+		case "ward_physical_block":
+			if sh, ok := g.assets.lookupEffect("ward_physical_break"); ok && len(sh.Frames) > 0 {
+				sh.draw(dst, sh.frameOver(k), x, y-e.lift-math.Max(0, e.height-26), g.toScreen, z)
+			}
+		case "ward_magic_block":
+			if sh, ok := g.assets.lookupEffect("ward_magic_break"); ok && len(sh.Frames) > 0 {
+				sh.draw(dst, sh.frameOver(k), x, y-e.lift-math.Max(0, e.height-26), g.toScreen, z)
+			}
 		case "block": // the shield faces the blow
 			fx, _ := g.field.Center(e.fu, e.fv)
 			sh := g.assets.effect("block")

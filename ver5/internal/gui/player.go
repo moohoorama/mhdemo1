@@ -714,7 +714,7 @@ func (g *Game) perform(a *replay.Action) []beat {
 				event := e
 				if e.Unit != nil {
 					cue := "reinforce-ally"
-					if e.Unit.Faction == "enemy" {
+					if e.Unit.Faction != "ally" {
 						cue = "reinforce-enemy"
 					}
 					look("arrival", e.Unit.X, e.Unit.Y, cue)
@@ -899,8 +899,11 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 		if fireShot && slices.ContainsFunc(hits, func(e core.Event) bool { return e.Kind == "damage" }) {
 			p.sfxAt(g.skillCue(c.Skill), release+flight) // the flame takes with 초열's sound
 		}
+		wardBlocked := slices.ContainsFunc(hits, func(e core.Event) bool {
+			return e.Kind == "miss" && (e.Text == "ward_physical" || e.Text == "ward_magic")
+		})
 		for _, cue := range strikeCues(hits) {
-			if spell && cue == "block" { // a stratagem is not blocked but misses
+			if spell && cue == "block" && !wardBlocked { // a stratagem is not blocked but misses unless a ward deflected it
 				cue = "spell-miss"
 			}
 			p.sfxAt(cue, release+flight)
@@ -1182,7 +1185,14 @@ func (g *Game) showStrike(attacker *unitVis, events []core.Event) {
 					t.face(src.u, src.v)
 				}
 			}
-			g.say(t, "막음!")
+			switch e.Text {
+			case "ward_physical":
+				g.say(t, "방호!")
+			case "ward_magic":
+				g.say(t, "방책!")
+			default:
+				g.say(t, "막음!")
+			}
 		case "heal":
 			if t != nil {
 				t.shownHP = min(t.maxHP, t.shownHP+e.Amount)

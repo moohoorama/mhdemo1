@@ -263,6 +263,7 @@ var SkillEffects = map[string]bool{
 	"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "refill": true,
 	"guard": true, "invert": true, "sure_crit": true, "meditate": true,
 	"stance_pierce": true, "stance_cross": true, "stance_square": true, "clear_marks": true, "physical_guard": true, "magic_guard": true,
+	"ward_physical": true, "ward_magic": true,
 }
 
 // StatStatuses are the statuses that raise or lower a battle stat by a percentage.
@@ -292,7 +293,7 @@ var Statuses = map[string]bool{
 	"speed": true, "range": true, "counter": true, "sure_crit": true,
 	"stance_pierce": true, "stance_cross": true, "stance_square": true,
 	"attack": true, "defense": true, "mind": true, "morale": true, "agility": true,
-	"guard": true, "hold_ground": true, "physical_guard": true, "magic_guard": true, "reprisal": true,
+	"guard": true, "hold_ground": true, "physical_guard": true, "magic_guard": true, "ward_physical": true, "ward_magic": true, "reprisal": true,
 }
 
 // Class tags the engine reads.

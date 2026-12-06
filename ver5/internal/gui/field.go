@@ -742,6 +742,7 @@ func (f *Field) drawUnit(u *unitVis, x, y float64, ghost float32) {
 	anim, frame := f.pose(u)
 	s := Sprite{u.art.Frame(u.dir, anim, frame), u.art.Pivot[0], u.art.Pivot[1]}
 	if ghost == 0 {
+		f.drawWardAuras(u, x, y, true)
 		f.drawStatusMarks(u, x, y, true)
 	}
 	y -= u.hopLift()
@@ -759,6 +760,7 @@ func (f *Field) drawUnit(u *unitVis, x, y float64, ghost float32) {
 	}
 	if ghost == 0 {
 		f.drawStatusMarks(u, x, y, false)
+		f.drawWardAuras(u, x, y, false)
 	}
 	if u.grey > 0 && ghost == 0 { // slain: the same sprite drawn over it drained of colour and dimmed
 		var cm colorm.ColorM
