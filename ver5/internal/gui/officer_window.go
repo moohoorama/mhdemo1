@@ -70,12 +70,16 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		}
 		cur := g.belongingsTab(dst, o, x, y+64, w, h-64-64)
 		var acts []action
-		if g.S.Data.Items[cur].Effect == content.ItemPromote {
+		if eff := g.S.Data.Items[cur].Effect; eff == content.ItemPromote || eff == content.ItemLearnTrait {
 			var open func()
 			if g.insuUsable(o, cur) {
 				open = func() { g.openInsu(cur) }
 			}
-			acts = append(acts, action{"승급하기", true, open})
+			lbl := "승급하기"
+			if eff == content.ItemLearnTrait {
+				lbl = "사용하기"
+			}
+			acts = append(acts, action{lbl, true, open})
 		}
 		g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, acts...)
 		if promote && cur == seal {

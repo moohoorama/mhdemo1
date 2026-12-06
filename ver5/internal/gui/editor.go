@@ -132,6 +132,8 @@ func (f *Field) dispose() {
 			}
 		}
 	}
+	f.weather.dispose()
+	f.snowPrints.dispose()
 	for _, im := range append(f.ground[:], f.Canvas, f.shadows, f.groundSheet, f.night.dark, f.night.light, f.afloat, o.tiles, o.layer, o.haze, o.drop, o.rim, o.cloud) {
 		if im != nil && !seen[im] {
 			im.Deallocate()

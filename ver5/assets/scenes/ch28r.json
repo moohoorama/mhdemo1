@@ -1,0 +1,149 @@
+{
+ "Scenes": {
+  "c28r-open": {
+   "Map": "S_jiangxia_harbor",
+   "Music": "mountains-rivers",
+   "Nodes": ["c28r-open", "c28r-o01", "c28r-o02"],
+   "Ambient": [{"CamAt": [6, 8]}],
+   "Cast": {
+    "유비": {"At": [5.75, 8.25], "Face": "NE"},
+    "간옹": {"At": [6.75, 7.25], "Face": "SW"}
+   }
+  },
+  "c28r-council": {
+   "Map": "S_xiaopei_office",
+   "Music": "mystical-china",
+   "Nodes": ["c28r-council", "c28r-a01", "c28r-a02", "c28r-a03", "c28r-a04", "c28r-a05", "c28r-a06", "c28r-a07", "c28r-a08", "c28r-a09", "c28r-a10", "c28r-a11", "c28r-a12", "c28r-a13"],
+   "Cast": {
+    "유비": {"At": [3.25, 2.75], "Face": "SW"},
+    "관우": {"At": [2.25, 3.75], "Face": "SE"},
+    "장비": {"At": [2.25, 4.75], "Face": "SE"},
+    "곽준": {"At": [1.75, 4.25], "Face": "SE"},
+    "제갈량": {"At": [4.25, 3.75], "Face": "NW"},
+    "조운": {"At": [4.25, 4.75], "Face": "NW"},
+    "전령": {"At": [3.25, 5.25], "Face": "NE", "Off": true, "Faction": "shu", "Sprite": "light_infantry"}
+   },
+   "Beats": {
+    "c28r-a01": [
+     [
+      [{"Actor": "전령", "Move": [3.25, 4.25], "Enter": [3.25, 5.25], "Face": "NE", "Speed": 1.6}]
+     ]
+    ],
+    "c28r-a04": [
+     [
+      [{"Actor": "전령", "Move": [3.25, 5.25], "Exit": true, "Face": "SW"}]
+     ]
+    ],
+    "c28r-a07": [
+     [
+      [{"Actor": "제갈량", "Face": "SW"}, {"Actor": "조운", "Face": "NE"}]
+     ]
+    ],
+    "c28r-a09": [
+     [
+      [{"Actor": "장비", "Move": [2.75, 4.75], "Face": "SE"}, {"Actor": "제갈량", "Face": "NW"}]
+     ]
+    ],
+    "c28r-a12": [
+     [
+      [{"Actor": "유비", "Face": "SW"}, {"Actor": "장비", "Emote": "…"}]
+     ]
+    ],
+    "c28r-a13": [
+     [
+      [{"Actor": "유비", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c28r-wall-stealth": {
+   "Map": "S_castle_out_open",
+   "Music": "suno-intrigue",
+   "Nodes": ["c28r-wall-stealth", "c28r-w01", "c28r-w02", "c28r-w03", "c28r-w04"],
+   "Cast": {
+    "조운": {"At": [3, 0], "Face": "SW"},
+    "유비군#1": {"At": [1, 0], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
+    "유비군#2": {"At": [6, 0], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
+    "주유": {"At": [3, 5], "Face": "NE"},
+    "정보": {"At": [2, 5], "Face": "NE"},
+    "여몽": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c28r-w02": [
+     [
+      [{"Actor": "주유", "Emote": "!"}]
+     ]
+    ],
+    "c28r-w03": [
+     [
+      [{"Actor": "정보", "Face": "SE"}, {"Actor": "주유", "Play": "hit"}]
+     ]
+    ]
+   }
+  },
+  "c28r-wall-spotted": {
+   "Map": "S_castle_out_open",
+   "Music": "suno-intrigue",
+   "Nodes": ["c28r-wall-spotted", "c28r-ws01", "c28r-ws02", "c28r-ws03"],
+   "Cast": {
+    "조운": {"At": [3, 3], "Face": "SW"},
+    "유비": {"At": [2, 3], "Face": "SW"},
+    "주유": {"At": [3, 5], "Face": "NE"},
+    "정보": {"At": [2, 5], "Face": "NE"},
+    "여몽": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c28r-ws01": [
+     [
+      [{"Actor": "주유", "Emote": "!"}]
+     ]
+    ],
+    "c28r-ws02": [
+     [
+      [{"Actor": "정보", "Face": "SE"}, {"Actor": "주유", "Play": "hit"}]
+     ]
+    ],
+    "c28r-ws03": [
+     [
+      [{"Actor": "주유", "Move": [3, 7], "Exit": true, "Face": "SW"}, {"Actor": "정보", "Move": [2, 7], "Exit": true, "Face": "SW"}, {"Actor": "여몽", "Move": [4, 7], "Exit": true, "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c28r-after": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-story",
+   "Nodes": ["c28r-after", "c28r-b01", "c28r-b02", "c28r-b03", "c28r-b04", "c28r-b05", "c28r-b06", "c28r-b07", "c28r-b08"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "관우": {"At": [2, 2], "Face": "SE"},
+    "장비": {"At": [2, 3], "Face": "SE"},
+    "조운": {"At": [2, 4], "Face": "SE"},
+    "제갈량": {"At": [6, 2], "Face": "NW"},
+    "노숙": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c28r-b02": [
+     [
+      [{"Actor": "제갈량", "Move": [5, 2], "Face": "SW"}]
+     ]
+    ],
+    "c28r-b06": [
+     [
+      [{"Actor": "노숙", "Move": [4, 10], "Exit": true, "Face": "SW"}]
+     ]
+    ],
+    "c28r-b07": [
+     [
+      [{"Actor": "장비", "Face": "NE"}]
+     ]
+    ],
+    "c28r-b08": [
+     [
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ]
+   }
+  }
+ }
+}

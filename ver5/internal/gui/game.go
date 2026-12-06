@@ -1355,6 +1355,18 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 		g.field.SetLooks(LooksOf(g.S.Data, o))
 	}
 	g.field.setNight(o.Map.Night, lightCells(o.Map.Lights))
+	weather := o.Weather
+	if weather == "" {
+		weather = o.Map.Weather
+	}
+	g.field.SetWeather(weather)
+	if o.FogVision > 0 {
+		g.field.weather.fogVision = o.FogVision
+	} else if o.Map.FogVision > 0 {
+		g.field.weather.fogVision = o.Map.FogVision
+	} else {
+		g.field.weather.fogVision = core.DefaultFogVision
+	}
 	if g.show != nil {
 		g.field.setGoals(nil)
 	} else {

@@ -1,0 +1,35 @@
+# 34x28 낙성 · 낙봉파 전투 (B31R / 32r 재공략 공용 맵)
+# 서쪽(u=0..2): 강과 금안교(v=6, 32r 재공략 활용)
+# 북서(u=6..15, v=3..10): 낙성 (10x8 직각 성벽, 단일 동문 15,6 · 단일 남문 10,10 · 관아 10,6 · 성내 가옥 iv-)
+# 북동~동쪽 평지: 북동 바위산에서 뻗어 내린 구릉(u--)·소나무 숲(gt-)·황무지(d--)로 험준한 촉 지형 구성
+# 남서 낙봉파 샛길(u=5..21, v=17..21): 포장 도로(l--) 없이 양옆 바위산(n--) 사이로 구불구불 이어지는 좁은 산악 샛길(구릉 u--·나무 gt-·거친 흙 d--)
+# 남동 퇴각 출구(Area 70, u=30..33, v=22..25): 부수관 방면 퇴각로
+
+w-- w-- s-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- u-- u-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+w-- w-- s-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- u-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+w-- w-- s-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- u-- u-- u-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n--
+w-- w-- s-- g-- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- u-- u-- gt- u-- u-- u-- n-- n-- n-- n-- n-- n--
+w-- w-- s-- g-- g-- g-- c-- i-- iv- i-- i-- i-- iv- i-- i-- c-- g-- g-- d-- g-- g-- g-- g-- u-- u-- u-- gt- u-- u-- u-- n-- n-- n-- n--
+w-- w-- s-- g-- g-- g-- c-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- d-- d-- g-- g-- g-- g-- g-- g-- u-- u-- u-- u-- u-- u-- n-- n-- n--
+wb- wb- wb- l-- l-- l-- c-- i-- i-- i-- io- l-- l-- l-- l-- ip- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- gt- u-- u-- u-- u-- u-- n-- n--
+w-- w-- s-- g-- g-- g-- c-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- d-- g-- g-- g-- g-- l-- l-- g-- g-- g-- u-- gt- u-- u-- u-- n--
+w-- w-- s-- g-- g-- g-- c-- i-- iv- i-- l-- i-- i-- iv- i-- c-- g-- g-- g-- gt- d-- g-- g-- l-- l-- d-- g-- g-- g-- u-- u-- u-- u-- u--
+w-- w-- s-- g-- g-- g-- c-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- d-- d-- g-- g-- g-- l-- l-- d-- d-- gt- g-- g-- g-- u-- u-- u--
+w-- w-- s-- g-- g-- g-- c-- c-- c-- c-- ip- c-- c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- d-- d-- g-- g-- gt- g-- u-- u--
+w-- w-- s-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- gt- g-- g-- g-- d-- g-- g-- g-- g-- l-- l-- g-- g-- d-- g-- u-- u-- g-- g-- u--
+w-- w-- s-- g-- g-- gt- g-- g-- g-- l-- l-- g-- u-- u-- n-- n-- n-- u-- u-- g-- gt- g-- g-- l-- l-- g-- g-- g-- u-- u-- gt- u-- g-- g--
+w-- w-- s-- g-- g-- g-- g-- g-- l-- l-- u-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- l-- l-- d-- g-- g-- g-- u-- u-- g-- g-- g--
+w-- w-- s-- g-- g-- u-- gt- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- gt- g-- l-- l-- d-- d-- g-- g-- g-- g-- gt- g-- g--
+w-- w-- s-- g-- u-- u-- d-- d-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- l-- l-- g-- d-- g-- gt- g-- d-- d-- g-- g--
+w-- w-- s-- g-- u-- d-- d-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- l-- l-- g-- g-- g-- g-- d-- d-- g-- g-- g--
+w-- w-- s-- g-- u-- d-- u-- u-- gt- n-- n-- n-- n-- n-- n-- n-- n-- u-- gt- u-- u-- g-- g-- l-- l-- g-- g-- d-- g-- g-- g-- g-- gt- g--
+w-- w-- s-- g-- u-- d-- u-- g-- u-- u-- gt- u-- u-- gt- u-- u-- u-- d-- d-- u-- g-- g-- g-- l-- l-- g-- d-- d-- g-- g-- u-- u-- g-- g--
+w-- w-- s-- g-- u-- u-- d-- d-- d-- g-- d-- d-- u-- g-- d-- d-- d-- g-- d-- d-- d-- d-- d-- l-- l-- g-- g-- g-- gt- u-- u-- gt- u-- g--
+w-- w-- s-- g-- g-- u-- gt- u-- u-- d-- d-- u-- gt- d-- d-- u-- gt- u-- u-- gt- d-- g-- g-- l-- l-- g-- g-- d-- g-- g-- u-- u-- g-- g--
+g-- g-- g-- g-- u-- n-- n-- u-- u-- gt- u-- u-- u-- gt- u-- u-- u-- u-- n-- u-- g-- gt- g-- l-- l-- g-- d-- d-- g-- g-- g-- g-- g-- g--
+g-- gt- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- g-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l--
+g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- d-- g-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l--
+g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- d-- d-- g-- g-- g-- gt- g-- d-- g-- g-- g-- g-- g--
+g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- gt- g-- g-- g--
+g-- gt- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--

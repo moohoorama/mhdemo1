@@ -261,6 +261,9 @@ func teamColor(u *core.UnitView) color.NRGBA {
 	if u.Faction == "enemy" {
 		return bad
 	}
+	if u.Faction == "third" {
+		return color.NRGBA{R: 245, G: 166, B: 54, A: 255}
+	}
 	return color.NRGBA{R: 120, G: 180, B: 240, A: 255}
 }
 
@@ -789,6 +792,8 @@ func (g *Game) drawMinimap(dst *ebiten.Image, o core.Observation, x0, y0 float64
 		c := color.NRGBA{R: 120, G: 190, B: 255, A: 255}
 		if u.Faction == "enemy" {
 			c = color.NRGBA{R: 240, G: 80, B: 64, A: 255}
+		} else if u.Faction == "third" {
+			c = color.NRGBA{R: 245, G: 166, B: 54, A: 255}
 		}
 		px, py := at(v.u, v.v)
 		fillCircle(dst, px+float32(s), py+float32(s/2), 2.5, c)

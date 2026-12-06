@@ -127,7 +127,11 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	}
 	g.label(dst, sub, x, headTextY(r.Min.Y, 15)+2, 13, muted)
 	if money != "" {
-		g.moneyLabel(dst, float64(r.Max.X-12), float64(r.Min.Y+8), 15)
+		if strings.HasPrefix(money, "돈 ") {
+			g.moneyLabel(dst, float64(r.Max.X-12), float64(r.Min.Y+8), 15)
+		} else {
+			g.label(dst, money, float64(r.Max.X-12)-g.width(money, 14), headTextY(r.Min.Y, 14), 14, ink)
+		}
 	}
 	if k == 0 || len(slots) == 0 {
 		return
@@ -276,7 +280,15 @@ func (g *Game) storyPanels(dst *ebiten.Image, o core.Observation) {
 // battleLeftPanel is the left panel of a battle and of its deployment, where the head counts who is placed. A
 // battle's lines pass on their own, so it has no auto text; end is the battle's 진영 종료, nil in the deployment.
 func (g *Game) battleLeftPanel(dst *ebiten.Image, o core.Observation, sub string, end *cornerSlot) {
-	g.leftPanel(dst, g.S.Data.Stages[o.Stage].Name, sub, "", g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end)
+	weather := ""
+	w := o.Weather
+	if w == "" && o.Map != nil {
+		w = o.Map.Weather
+	}
+	if name := core.WeatherName(w); name != "" {
+		weather = "기상 · " + name
+	}
+	g.leftPanel(dst, g.S.Data.Stages[o.Stage].Name, sub, weather, g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end)
 }
 
 // endSlot is 진영 종료, pressable on the player's turn once the playback is done.

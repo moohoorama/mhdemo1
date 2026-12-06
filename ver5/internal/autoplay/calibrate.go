@@ -420,6 +420,14 @@ func prepareStageSnapshot(d *content.Data, node string, level int, difficulty st
 	if checked, ok := p.(interface{ AutoplayError() error }); ok && checked.AutoplayError() != nil {
 		return core.State{}, checked.AutoplayError()
 	}
+	for range 200 {
+		if len(e.Observe().Learning) == 0 {
+			break
+		}
+		if _, err := e.Apply(p.Learn(e)); err != nil {
+			return core.State{}, fmt.Errorf("%s post-prepare learn: %w", node, err)
+		}
+	}
 	return e.Snapshot(), nil
 }
 

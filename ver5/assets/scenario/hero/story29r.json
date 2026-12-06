@@ -1,0 +1,460 @@
+{
+ "Nodes": [
+  {
+   "ID": "c29r-start",
+   "Kind": "explore",
+   "Explore": "explore29r_jiangling",
+   "Opening": "c29r-open"
+  },
+  {
+   "ID": "c29r-council",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c29r-a01",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "양양 의성 사람 마량 계상이라 합니다. 옆은 아우 마속입니다."
+  },
+  {
+   "ID": "c29r-a02",
+   "Kind": "say",
+   "Speaker": "masu",
+   "Listener": "liubei",
+   "Text": "황숙께서 강릉을 잡으셨다 듣고 찾아왔습니다. 미력이나마 힘을 보태고 싶습니다."
+  },
+  {
+   "ID": "c29r-a03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang·masu",
+   "Text": "먼 길 오셨소. 형주의 명사를 모실 수 있다면 천군만마를 얻은 셈이오."
+  },
+  {
+   "ID": "c29r-join-maliang",
+   "Kind": "join",
+   "Character": "maliang",
+   "Event": "c29r-join-maliang"
+  },
+  {
+   "ID": "c29r-join-masu",
+   "Kind": "join",
+   "Character": "masu",
+   "Event": "c29r-join-masu"
+  },
+  {
+   "ID": "c29r-a04",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "주공, 형남의 무릉·영릉·계양·장사 네 고을은 유종 공자의 항복 때 조조의 세력 아래 들어가 아직도 위나라 깃발을 내리지 않았습니다."
+  },
+  {
+   "ID": "c29r-a05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "손권은 서주에서 내려오는 장패를 막느라 형주에 손을 쓸 틈이 없습니다. 조조 역시 북쪽으로 물러났으니, 지금이 형남 네 고을을 거둘 때입니다."
+  },
+  {
+   "ID": "c29r-a06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "장사에는 노장 황충이 버티고 있습니다. 소장이 장사를 맡겠습니다."
+  },
+  {
+   "ID": "c29r-a07",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "그럼 영릉의 형도영인가 뭔가 하는 놈은 내가 잡겠슈!"
+  },
+  {
+   "ID": "c29r-a08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 군사를 나누어 네 성을 한꺼번에 들이치세. 조조의 깃발을 내리고 형남을 평정한다!"
+  },
+  {
+   "ID": "c29r-battle",
+   "Kind": "battle",
+   "Stage": "B29R"
+  },
+  {
+   "ID": "c29r-after-public",
+   "Kind": "scene",
+   "Place": "장사 · 관청"
+  },
+  {
+   "ID": "c29r-b03",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "liubei",
+   "Text": "위연 문장입니다. 한현의 폭정에 참지 못해 성문을 열었습니다. 황숙 밑에서 싸우고 싶습니다."
+  },
+  {
+   "ID": "c29r-b04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "weiyan",
+   "Text": "여봐라! 저 위연을 당장 끌어내 목을 베어라!"
+  },
+  {
+   "ID": "c29r-b05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "군사, 갑자기 무슨 말씀이시오! 공을 세우고 항복한 장수에게 어찌 칼을 대려 하시오?"
+  },
+  {
+   "ID": "c29r-b06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "all",
+   "Text": "녹을 먹던 주인을 제 손으로 벤 자입니다. 주인을 벤 장수는 어느 군영에도 둘 수 없습니다."
+  },
+  {
+   "ID": "c29r-b07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "그만하시오, 공명. 항복한 자를 베면 천하에 누가 우리에게 오겠소. 위연은 내가 거두겠소."
+  },
+  {
+   "ID": "c29r-b08",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "liubei",
+   "Text": "……황숙의 은혜, 평생 잊지 않겠습니다."
+  },
+  {
+   "ID": "c29r-join-weiyan",
+   "Kind": "join",
+   "Character": "weiyan",
+   "Event": "c29r-join-weiyan"
+  },
+  {
+   "ID": "c29r-b08b",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님, 황충 노장은 한현의 시신을 거둔 뒤 집에 틀어박혀 나오지 않는다 하옵니다."
+  },
+  {
+   "ID": "c29r-b09",
+   "Kind": "narrate",
+   "Text": "항장들과 장수들이 물러나고, 관청에는 유비와 제갈량 둘만 남았다."
+  },
+  {
+   "ID": "c29r-after-private",
+   "Kind": "scene",
+   "Place": "장사 · 관청"
+  },
+  {
+   "ID": "c29r-c01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명, 아까는 왜 그랬소? 위연이 목숨을 걸고 성문을 열었는데, 여러 장수 앞에서 베라 하니 내 다 놀랐소."
+  },
+  {
+   "ID": "c29r-c02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "형주 남부는 그동안 조조의 지배를 받았습니다. 게다가 아직도 유종 공자를 따르던 옛 세력이 곳곳에 남아 눈치를 보고 있습니다."
+  },
+  {
+   "ID": "c29r-c03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "그렇다면 더더욱 이해가 안 가오. 위연은 형주 출신이면서 우리 쪽에 가장 먼저 손을 내민 사람 아니오? 그런 장수를 품어 줘야 남쪽 사람들이 마음을 놓지 않겠소."
+  },
+  {
+   "ID": "c29r-c04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 옛날 한고조께서 천하를 얻으신 뒤 논공행상 때 가장 미워하던 옹치에게 제일 먼저 상을 내리셨습니다. 상을 주는 데 멀고 가까움이 없다는 것을 보여, 공신들의 불안한 마음을 붙잡으려 하신 것입니다."
+  },
+  {
+   "ID": "c29r-c05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "허나 우리는 이제 막 기틀을 세우는 처지입니다. 상보다 먼저, 법의 지엄함에도 멀고 가까움이 없다는 것을 보여 주어야 합니다."
+  },
+  {
+   "ID": "c29r-c06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "저는 화용도에서 주공과 가장 가까운 관 장군을 군령으로 질타했습니다. 그리고 오늘, 막 우리 편에 선 형주 출신 위연을 모두가 보는 앞에서 꾸짖었습니다."
+  },
+  {
+   "ID": "c29r-c07",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "가장 가까운 형제도, 공을 세우고 들어온 형주 장수도 사사롭게 봐주지 않는다는 것을 저 자리에 서 있던 형주 군부 전체에 새겨 둔 것입니다."
+  },
+  {
+   "ID": "c29r-c08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "그 뜻이었구려. 공명의 생각을 알겠소."
+  },
+  {
+   "ID": "c29r-c09",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 또한 위연을 조심히 살펴야 하는 것 또한 사실입니다. 위연은 반골의 상으로, 지나치게 강직하여, 제가 옳지 않다고 여긴 상급자와 조직을 서슴없이 거스릅니다."
+  },
+  {
+   "ID": "c29r-c10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명의 눈이 맞소. 허나 너무 걱정하지 마시오. 그만큼 위연은 날카로운 창이오. 또한 나를 향해 그 창을 겨눌 일은 절대 없을 것이오."
+  },
+  {
+   "ID": "c29r-c10b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "이제 내가 직접 황충 노장의 집을 찾아가 보겠소."
+  },
+  {
+   "ID": "c29r-huangzhong",
+   "Kind": "scene",
+   "Place": "장사 · 황충의 집"
+  },
+  {
+   "ID": "c29r-h01",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "황숙께서 어찌 이 누추한 곳까지 친히 발걸음을 하셨습니까. 늙은 패장은 면목이 없어 뵐 낯이 없습니다."
+  },
+  {
+   "ID": "c29r-h02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong",
+   "Text": "노장군이 어리석은 주인 밑에서도 끝까지 의리를 저버리지 않은 뜻을 보러 왔소. 한 태수의 장례는 내가 예로 치르게 하겠소."
+  },
+  {
+   "ID": "c29r-h03",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "……죽은 주인의 체면까지 거두어 주시다니. 이 늙은 몸이 아직 활을 당길 힘이 남아 있는 한, 황숙을 위해 목숨을 바치겠습니다."
+  },
+  {
+   "ID": "c29r-join-huangzhong",
+   "Kind": "join",
+   "Character": "huangzhong",
+   "Event": "c29r-join-huangzhong"
+  },
+  {
+   "ID": "c29r-return",
+   "Kind": "scene",
+   "Place": "장사 · 관청"
+  },
+  {
+   "ID": "c29r-r01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명, 황충 노장이 함께하기로 했소. 장사도 이제 자리를 잡겠구려."
+  },
+  {
+   "ID": "c29r-r02",
+   "Kind": "say",
+   "Speaker": "jiangwan",
+   "Listener": "liubei",
+   "Text": "황숙께 아룁니다. 영릉의 장완이라 합니다. 급한 전갈을 들고 왔습니다."
+  },
+  {
+   "ID": "c29r-r03",
+   "Kind": "say",
+   "Speaker": "jiangwan",
+   "Listener": "liubei",
+   "Text": "강하에 계시던 유기 공자께서 간밤에 끝내 눈을 감으셨답니다."
+  },
+  {
+   "ID": "c29r-r04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "jiangwan",
+   "Text": "……조카가. 먼 길 애썼소, 장완 공. 앞으로 곁에서 일을 거들어 주시오."
+  },
+  {
+   "ID": "c29r-join-jiangwan",
+   "Kind": "join",
+   "Character": "jiangwan",
+   "Event": "c29r-join-jiangwan"
+  },
+  {
+   "ID": "c29r-r05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공…… 이제 강동에서 강릉을 돌려달라 찾아올 것입니다. 서둘러 강릉으로 돌아가 대비하셔야 합니다."
+  },
+  {
+   "ID": "c29r-lusu-narrate",
+   "Kind": "narrate",
+   "Text": "며칠 뒤, 강릉 관청에 유기 공자의 조문을 겸해 강동의 노숙이 찾아왔다."
+  },
+  {
+   "ID": "c29r-lusu-1",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c29r-l01",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "유기 공자의 부고는 참으로 안타깝소. 허나 현덕 공, 강릉에서 하신 약조를 기억하실 것이오. 공자께서 돌아가셨으니 이제 형주를 돌려주시오."
+  },
+  {
+   "ID": "c29r-l02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "자경 선생, 조카의 상도 채 마치지 못했소. 게다가 형주 남쪽을 막 추스른 참이라 당장 성을 비워 드리기는 어렵소."
+  },
+  {
+   "ID": "c29r-l03",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "……좋소. 그렇다면 형주는 현덕 공께서 가지시오. 대신 우리 오가 서쪽 익주를 치겠소. 길목만 열어 주시오."
+  },
+  {
+   "ID": "c29r-l04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "……먼 길 오시느라 고단하실 터이니, 우선 숙소로 모시겠소. 하룻밤 쉬시고 내일 다시 깊이 이야기합시다."
+  },
+  {
+   "ID": "c29r-l05",
+   "Kind": "narrate",
+   "Text": "노숙이 숙소로 물러나고, 관청에 유비와 제갈량이 남았다."
+  },
+  {
+   "ID": "c29r-lusu-2",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c29r-l06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명, 들었소? 오나라가 서촉을 치겠다 하오. 익주까지 손권의 손에 넘어가면 우리는 숨 쉴 틈이 없소."
+  },
+  {
+   "ID": "c29r-l07",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "결코 넘겨줄 수 없습니다. 내일 노숙을 만나시면 유장이 한실 종친이라는 명분으로 오군의 출병을 막으십시오."
+  },
+  {
+   "ID": "c29r-l08",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "그러면 노숙은 반드시 형주를 내놓으라 다그칠 것입니다. 그때 우리가 대신 촉을 취한 뒤 형주를 돌려주겠다 하시고, 약조의 뜻으로 강하를 먼저 내어 주십시오."
+  },
+  {
+   "ID": "c29r-l09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……알겠소. 그렇게 하지."
+  },
+  {
+   "ID": "c29r-lusu-3",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c29r-l10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "자경 선생, 밤새 생각해 보았소. 익주의 유장은 나와 같은 한실 종친이오. 유장이 손권 공께 죄를 지은 일도 없는데, 종친이 공격받는 것을 내가 어찌 묵과하겠소."
+  },
+  {
+   "ID": "c29r-l11",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "현덕 공! 적벽에서 피를 흘린 것은 우리 손권 공이오! 그대가 형주를 차지하는 것도 참아 주었거늘, 이제는 우리의 앞길까지 막겠다는 것이오? 유기 공자도 돌아가셨으니 당장 형주를 내놓으시오!"
+  },
+  {
+   "ID": "c29r-l12",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "알겠소. 허나 지금 형주를 내놓으면 우리 군사가 갈 곳이 없지 않소. 차라리 우리가 촉을 치겠소. 촉을 얻으면 형주를 돌려드리리다."
+  },
+  {
+   "ID": "c29r-l13",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "또한 이 말이 빈말이 아니라는 약조의 뜻으로, 지금 먼저 강하를 오나라에 드리겠소."
+  },
+  {
+   "ID": "c29r-l14",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "……강하를 먼저 내어 주신다면, 주공께 아뢸 명분은 서겠소. 허나 촉을 얻으시는 날, 형주 약조만은 반드시 지키셔야 할 것이오.",
+   "Next": "c30r-start"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c29r-open",
+   "Kind": "scene",
+   "Place": "강릉성"
+  },
+  {
+   "ID": "c29r-o01",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Listener": "liubei",
+   "Text": "강릉 무기고에서 나온 강철 장비가 대장간에 다 풀렸다네. 관청에 형주 명사 형제가 찾아왔다니 들러 보세."
+  },
+  {
+   "ID": "c29r-o02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "jianyong",
+   "Text": "알겠네. 성 안을 둘러보고 관청으로 가세."
+  },
+  {
+   "ID": "c29r-open-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c29r-hall-out",
+   "Kind": "back",
+   "Leave": true
+  }
+ ]
+}

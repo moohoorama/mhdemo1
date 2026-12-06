@@ -75,6 +75,15 @@ that it satisfies both the 삼국지 enthusiast and the player who enjoys 삼국
 - Well-known anecdotes (조조's 오색 몽둥이, his feigned stroke, 허소's verdict) go in as townsfolk gossip a fan smiles
   at and a newcomer still follows. Optional talk carries this colour; the line that opens the next event stays one,
   short and plain.
+- Evaluate every story, explore, and stage revision against the 6-axis checklist in `ver5/docs/story-writing.md`
+  (평가 체크리스트): (1) plot plausibility, POV consistency, geography/logistics, and meaningful yanyi-vs-virtual
+  divergence without making rivals cartoonish; (2) natural Q&A dialogue pacing (no summary dumps, proper greetings and
+  farewells, no contradictions between briefings and battle events); (3) character speech, period-accurate titles, and
+  zero `jargon.tsv` hits (allowing lighthearted exaggeration from 장비·간옹 to lift heavy pacing); (4) staging through
+  action, battlefield props/corpses, realistic distances, and updated ambience when revisiting a town; (5) lean explore
+  NPC placement (never cramming allies into another lord's city or small office — record absent allies in `Whereabouts`,
+  prevent flag/duplicate-NPC bugs, and pass `content`/`scenes`/`scenegraph` tests); and (6) battle maps built from the
+  real battlefield's geography and matched 1:1 to every terrain, spawn, and route description in the surrounding story.
 
 Where every person looks matters as much as where they stand: facing is read before any line is. Whenever you
 write or change a battle event, a cutscene, a scene, a stage's placement or its opening, decide each person's facing
@@ -88,6 +97,11 @@ computes the level from the stage's place in the story (3 + round(1.5×(n − 1)
 strength, not a fixed number of levels. Joining officers are raised to the stage level, shifted by the difficulty like a troop (`Rules.JoinLevel`). Then measure with `go run ./cmd/_balance`,
 play it through `go run ./cmd/srpg-cli -slot 9` (numbered menus, letter maps; the slot carries the game
 between runs) to check the placement and the order of the story, and only then capture the GUI.
+When the user asks "전투 난이도 측정해줘" (measure battle difficulty), run
+`go run ./cmd/_autoplay calibrate -player rule -route <romance|virtual> -stage <ID> -trials 5 -target 4 -par 4`
+(which measures under `hard` / "매우 어려움" with the `rule` player and binary-searches the **level offset
+relative to the stage base level at which the player achieves ≥80% win rate**, e.g. 4/5 wins): `-4` (4 levels
+below base) means an easy battle, `+4` means somewhat hard, and `+8` means a very tough battle.
 
 Never force a duel because an officer's HP dropped (a battle event that opens a duel at "HP under half", or a
 victory goal turned into a duel so that only that officer can finish the fight). The user rejected it outright
@@ -110,6 +124,11 @@ user the folder path when you report.
 
 Every time you change something, record it in `ver5/docs/history.md`. Each entry lists the changed
 file name, what was changed, and the intent (or reason): `파일이름: 수정내역 — 의도`.
+
+Tests are split into three complementary tiers in `ver5/Makefile` (`test-design` ∪ `test-balance` ∪ `test-bug` = all `./internal/...`, so no test is missed):
+- `make test-design`: **mandatory** after editing characters, traits, equipment, scenarios, explores, scenes, or maps (`content` static design audits including `TestOfficerTraitsDoNotDuplicateOwnClass`, plus `scenes`, `scenemap`, `scenegraph`).
+- `make test-balance STAGE=<ID> ROUTE=<romance|virtual>`: run after tuning battle maps, spawns, events, or difficulty (`_facecheck`, `_autoplay calibrate -player rule`, plus `ai` and `autoplay` tests).
+- `make test-bug`: exact complement of `test-design` and `test-balance` (`content -skip DESIGN_CONTENT_RE` plus every remaining package under `./internal/...` — `core`, `duel`, `duelview`, `gui`, `cli`, `mapedit`, `maplight`, `replay`, `session`, `sprite`, `storage`, and any future package). Run after changing engine rules, combat formulas, saves, or UI logic.
 
 For each user request, create a descriptively named Markdown file under `~/orca/mhdemo1/request/`
 that summarizes the request, preserving its requirements and linking its result folder when known.

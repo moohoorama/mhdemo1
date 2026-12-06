@@ -567,7 +567,7 @@ func (g *Game) fallCue(id string) string {
 	switch {
 	case u.Faction == "ally" && named:
 		return "ally-fall"
-	case u.Faction == "enemy" && (named || u.Rank == "commander" || u.Rank == "boss"):
+	case u.Faction != "ally" && (named || u.Rank == "commander" || u.Rank == "boss"):
 		return "leader-fall"
 	}
 	return "fall"

@@ -1,0 +1,205 @@
+{
+ "Scenes": {
+  "c33v-fancheng": {
+   "Map": "S_tent_mid",
+   "Music": "suno-story",
+   "Nodes": [
+    "c33v-fancheng",
+    "c33v-a01",
+    "c33v-a02",
+    "c33v-a03"
+   ],
+   "Cast": {
+    "조인": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SE"
+    },
+    "만총": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "조순": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NW"
+    }
+   },
+   "Beats": {
+    "c33v-a01": [
+     [
+      [
+       {
+        "Actor": "조인",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c33v-a02": [
+     [
+      [
+       {
+        "Actor": "만총",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c33v-xiangyang": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c33v-xiangyang",
+    "c33v-b01",
+    "c33v-b02",
+    "c33v-b03",
+    "c33v-b04"
+   ],
+   "Cast": {
+    "관우": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "관평": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NE"
+    },
+    "마량": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    },
+    "주창": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SE"
+    }
+   },
+   "Beats": {
+    "c33v-b02": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "관우",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ],
+    "c33v-b04": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c33v-after": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c33v-after",
+    "c33v-c01",
+    "c33v-c02"
+   ],
+   "Cast": {
+    "관우": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "관평": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NE"
+    },
+    "마량": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    }
+   },
+   "Beats": {
+    "c33v-c02": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "관우",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c33v-wu": {
+   "Map": "S_tent_mid",
+   "Music": "suno-story",
+   "Nodes": [
+    "c33v-wu",
+    "c33v-d01"
+   ],
+   "Cast": {
+    "여몽": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SE"
+    }
+   },
+   "Beats": {
+    "c33v-d01": [
+     [
+      [
+       {
+        "Actor": "여몽",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

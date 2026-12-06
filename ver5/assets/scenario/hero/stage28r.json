@@ -1,0 +1,971 @@
+{
+ "ID": "B28R",
+ "Name": "강릉 탈취전",
+ "Faction": "wei",
+ "StrictVictory": true,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조인군"
+  },
+  {
+   "Faction": "wu",
+   "Name": "주유군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 5,
+ "Required": [
+  "liubei",
+  "zhaoyun"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:garrison-front",
+    "alldefeated:garrison"
+   ],
+   "Text": "강릉성 안의 적을 모두 물리친다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "defeated:zhaoyun"
+   ],
+   "Text": "조운 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "stealth",
+   "Text": "조인·주유에게 들키지 않고 성을 차지한다",
+   "If": [
+    "!flag:flag-b28r-spotted"
+   ],
+   "Flag": "flag-b28r-stealth",
+   "Reward": {
+    "strategist_talisman": 1
+   }
+  }
+ ],
+ "Reward": {
+  "steel_spear": 1,
+  "iron_armor": 1,
+  "insu_high": 1
+ },
+ "TurnLimit": 25,
+ "Map": "map28r.json",
+ "Allies": [
+  {
+   "X": 4,
+   "Y": 14
+  },
+  {
+   "X": 3,
+   "Y": 14
+  },
+  {
+   "X": 2,
+   "Y": 14
+  },
+  {
+   "X": 3,
+   "Y": 15
+  },
+  {
+   "X": 2,
+   "Y": 15
+  }
+ ],
+ "Recommend": {
+  "zhaoyun": {
+   "X": 4,
+   "Y": 14
+  },
+  "liubei": {
+   "X": 3,
+   "Y": 14
+  }
+ },
+ "Areas": [
+  {
+   "ID": 1,
+   "Name": "서문 앞",
+   "Rect": {
+    "X": 5,
+    "Y": 13,
+    "W": 2,
+    "H": 3
+   }
+  },
+  {
+   "ID": 2,
+   "Name": "강릉 서문",
+   "Rect": {
+    "X": 7,
+    "Y": 14,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 3,
+   "Name": "강릉 북문",
+   "Rect": {
+    "X": 12,
+    "Y": 10,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 4,
+   "Name": "강릉 동문",
+   "Rect": {
+    "X": 17,
+    "Y": 14,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 20,
+   "Name": "강릉 관청",
+   "Rect": {
+    "X": 11,
+    "Y": 13,
+    "W": 3,
+    "H": 3
+   }
+  },
+  {
+   "ID": 40,
+   "Name": "북쪽 노출 구역",
+   "Rect": {
+    "X": 10,
+    "Y": 0,
+    "W": 26,
+    "H": 7
+   }
+  },
+  {
+   "ID": 41,
+   "Name": "동쪽 노출 구역",
+   "Rect": {
+    "X": 21,
+    "Y": 7,
+    "W": 15,
+    "H": 16
+   }
+  },
+  {
+   "ID": 50,
+   "Name": "북동쪽 전선",
+   "Rect": {
+    "X": 22,
+    "Y": 6,
+    "W": 7,
+    "H": 6
+   }
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "chenjiao",
+   "X": 13,
+   "Y": 14,
+   "Rank": "commander",
+   "Group": "garrison",
+   "Policy": "hold",
+   "Facing": "NW",
+   "Equipment": [
+    "strategist_talisman",
+    "cotton_clothes"
+   ]
+  },
+  {
+   "Character": "troop_footman",
+   "X": 8,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "garrison-front",
+   "Policy": "hold",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 9,
+   "Y": 13,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "garrison-front",
+   "Policy": "hold",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 10,
+   "Y": 12,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "garrison-front",
+   "Policy": "hold",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 15,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "garrison",
+   "Policy": "hold",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 14,
+   "Y": 13,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "garrison",
+   "Policy": "hold",
+   "Facing": "NW"
+  },
+  {
+   "Character": "caoren",
+   "X": 14,
+   "Y": 3,
+   "Rank": "commander",
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "caohong",
+   "X": 15,
+   "Y": 4,
+   "Rank": "officer",
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 13,
+   "Y": 3,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 13,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 3,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 3,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 18,
+   "Y": 3,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 18,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 19,
+   "Y": 3,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 19,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 20,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_archer",
+   "X": 14,
+   "Y": 2,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_archer",
+   "X": 15,
+   "Y": 2,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "cao-field",
+   "Policy": "march",
+   "Facing": "SE",
+   "GoalArea": 50
+  },
+  {
+   "Character": "zhouyu",
+   "X": 30,
+   "Y": 17,
+   "Rank": "commander",
+   "HPPct": 60,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "chengpu",
+   "X": 29,
+   "Y": 16,
+   "Rank": "officer",
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "ganning",
+   "X": 29,
+   "Y": 15,
+   "Rank": "officer",
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "lumeng",
+   "X": 29,
+   "Y": 18,
+   "Rank": "officer",
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 26,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 27,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 28,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 29,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 30,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 30,
+   "Y": 15,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_footman",
+   "X": 28,
+   "Y": 16,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_archer",
+   "X": 28,
+   "Y": 17,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_archer",
+   "X": 28,
+   "Y": 18,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_archer",
+   "X": 29,
+   "Y": 17,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  },
+  {
+   "Character": "troop_archer",
+   "X": 30,
+   "Y": 16,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Side": "third",
+   "Faction": "wu",
+   "Group": "wu-army",
+   "Policy": "march",
+   "Facing": "NW",
+   "GoalArea": 50
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b28r-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "주유가 화살을 맞고도 동쪽에서 물러나지 않는군! 북동쪽 들판에서 결판을 내자!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhouyu",
+       "Text": "크윽…… 이만한 상처로 강릉을 놓칠 수 없다! 조인을 북쪽으로 몰아붙여라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "주공, 북동쪽에서 둘이 맞붙었습니다. 지금 서문으로 나가 병부를 보이겠습니다!",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "move",
+     "Moves": [
+      {
+       "Unit": "zhaoyun",
+       "To": {
+        "X": 6,
+        "Y": 14
+       },
+       "Facing": "SE"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "조인 장군의 명으로 돌아온 전령이다! 서문을 열어라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 2,
+     "State": "O"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "garrison-front"
+     ],
+     "Policy": "react"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "chenjiao",
+       "Text": "속았다! 저들은 유비군이다! 관청을 지키고 북문과 동문에 불을 올려 조 장군께 알려라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhugeliang",
+       "Text": "서문이 열렸습니다, 주공! 북쪽·동쪽 성 밖에 모습을 보이지 말고 성 안 수비대부터 빠르게 정리하십시오.",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "spotted-north",
+   "If": [
+    "at:ally:40",
+    "!flag:flag-b28r-spotted"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28r-spotted": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "저 깃발은…… 유비군?! 성 안으로 기어들어 갔구나! 북문을 열고 관청으로 쳐들어가라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhouyu",
+       "Text": "유비군이 우리 등 뒤에서 강릉을 가로채려 했구나! 동문을 뚫어라, 성은 오군 것이다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhugeliang",
+       "Text": "들켰습니다, 주공! 조인은 북문으로, 주유는 동문으로 밀려옵니다! 이제는 성 안팎의 적을 모두 꺾어야 합니다!",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 3,
+     "State": "O"
+    },
+    {
+     "Kind": "terrain",
+     "Area": 4,
+     "State": "O"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "cao-field",
+      "wu-army"
+     ],
+     "Policy": "march",
+     "GoalArea": 20
+    },
+    {
+     "Kind": "goals",
+     "Victory": [
+      {
+       "If": [
+        "alldefeated:enemy",
+        "alldefeated:third"
+       ],
+       "Text": "적 전멸 (조인군·주유군·성내 수비대)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "spotted-east",
+   "If": [
+    "at:ally:41",
+    "!flag:flag-b28r-spotted"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28r-spotted": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhouyu",
+       "Text": "유비군이 우리 등 뒤에서 강릉을 가로채려 했구나! 동문을 뚫어라, 성은 오군 것이다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "caoren",
+       "Text": "유비군까지 끼어들었단 말이냐! 북문을 열고 관청을 되찾아라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhugeliang",
+       "Text": "들켰습니다, 주공! 조인은 북문으로, 주유는 동문으로 밀려옵니다! 이제는 성 안팎의 적을 모두 꺾어야 합니다!",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 3,
+     "State": "O"
+    },
+    {
+     "Kind": "terrain",
+     "Area": 4,
+     "State": "O"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "cao-field",
+      "wu-army"
+     ],
+     "Policy": "march",
+     "GoalArea": 20
+    },
+    {
+     "Kind": "goals",
+     "Victory": [
+      {
+       "If": [
+        "alldefeated:enemy",
+        "alldefeated:third"
+       ],
+       "Text": "적 전멸 (조인군·주유군·성내 수비대)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "spotted-turn",
+   "If": [
+    "round>=10",
+    "turnstart:enemy",
+    "!flag:flag-b28r-spotted"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b28r-spotted": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "성 안에서 봉화가 올랐다! 유비군이 서문을 뚫었구나! 전군, 북문으로 들어가 관청을 지켜라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhouyu",
+       "Text": "유비군이 빈 성을 노렸구나! 동문을 뚫어라, 강릉을 빼앗길 수 없다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhugeliang",
+       "Text": "시간이 지체되어 조인과 주유가 모두 눈치챘습니다! 북문과 동문에서 밀려오니 성 안팎의 적을 모두 꺾어야 합니다!",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 3,
+     "State": "O"
+    },
+    {
+     "Kind": "terrain",
+     "Area": 4,
+     "State": "O"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "cao-field",
+      "wu-army"
+     ],
+     "Policy": "march",
+     "GoalArea": 20
+    },
+    {
+     "Kind": "goals",
+     "Victory": [
+      {
+       "If": [
+        "alldefeated:enemy",
+        "alldefeated:third"
+       ],
+       "Text": "적 전멸 (조인군·주유군·성내 수비대)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "chenjiao-defeat",
+   "If": [
+    "defeated:chenjiao"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "chenjiao",
+       "Text": "병부 하나로 성을 빼앗기다니…… 조 장군께 면목이 없군.",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "zhangfei-caohong",
+   "Ally": "zhangfei",
+   "Enemy": "caohong",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "장비가 조홍과 사모와 도를 맞대고 세 합을 겨뤘다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "장비가 조홍을 도발하다",
+     "Speech": "거기 조씨네 장수! 강릉성 비워 두고 어디서 놀다 왔슈? 연인 장익덕이랑 한 판 붙어 보랑께!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "조홍이 응수하다",
+     "Speech": "장비……! 네놈들이 뒤통수를 칠 줄 알았다! 당장 성에서 꺼져라!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "block",
+     "Title": "사모와 도가 정면으로 부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.1
+    },
+    {
+     "Kind": "talk",
+     "Title": "조홍이 사모의 무게에 놀라다",
+     "Speech": "(사모 무게가…… 정면으로 받으면 팔이 부러지겠다!)",
+     "Side": 1,
+     "Duration": 2.5
+    },
+    {
+     "Kind": "block",
+     "Title": "두 장수가 말을 스치며 병기를 맞대다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "hit",
+     "Title": "장비가 호탕하게 웃으며 몰아붙이다",
+     "Speech": "하하하! 주유랑 싸우다 힘 다 뺐구먼! 그게 다여?",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조홍이 겨우 받아내며 말을 돌리다",
+     "Speech": "……이놈, 여기서 물러서면 강릉을 잃는다!",
+     "Side": 1,
+     "Duration": 2.5
+    },
+    {
+     "Kind": "draw",
+     "Title": "장비와 조홍이 승부를 내지 못하고 갈라서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  }
+ ]
+}

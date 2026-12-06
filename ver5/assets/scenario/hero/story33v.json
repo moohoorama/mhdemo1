@@ -1,0 +1,106 @@
+{
+ "Nodes": [
+  {
+   "ID": "c33v-fancheng",
+   "Kind": "scene",
+   "Place": "번성 · 조인 진막"
+  },
+  {
+   "ID": "c33v-a01",
+   "Kind": "say",
+   "Speaker": "caoren",
+   "Listener": "manchong·caochun",
+   "Text": "승상의 명이 내려왔다. 유비가 한중과 촉에 주력을 쏟은 지금, 형주는 틀림없이 비어 있을 터. 대군으로 한수 여울을 넘어 양양 서쪽을 단숨에 밀어붙인다."
+  },
+  {
+   "ID": "c33v-a02",
+   "Kind": "say",
+   "Speaker": "manchong",
+   "Listener": "caoren",
+   "Text": "장군, 관우는 정면에서 쉽게 꺾일 상대가 아닙니다. 장군께서 보병 본대로 여울을 건너 관우의 눈을 묶으시는 사이, 조순 장군의 호표기가 한수 상류 평지로 돌아 뒤를 치게 하시지요."
+  },
+  {
+   "ID": "c33v-a03",
+   "Kind": "say",
+   "Speaker": "caochun",
+   "Listener": "caoren·manchong",
+   "Text": "좋소. 상류 강과 산맥 사이 평지로 달리면 순식간에 관우의 등 뒤를 찌를 수 있소. 내 호표기가 때를 맞춰 들이치리다."
+  },
+  {
+   "ID": "c33v-xiangyang",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c33v-b01",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버지, 급보입니다! 조인이 대규모 보병을 이끌고 한수 중간 여울을 건너 양양 서쪽 단계 들판에 진을 쳤습니다."
+  },
+  {
+   "ID": "c33v-b02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "형님이 한중에서 큰 판을 벌이셨으니, 여기 판은 내가 막는다."
+  },
+  {
+   "ID": "c33v-b03",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "장군, 조인 곁에 만총과 조순이 함께 왔습니다. 정면의 보병만 볼 것이 아니라, 한수 상류 쪽 기병의 움직임도 경계하셔야 합니다."
+  },
+  {
+   "ID": "c33v-b04",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang·guanping",
+   "Text": "적이 스스로 병력을 나눠 주니 오히려 반가운 일이다. 여울 앞 조인부터 맹공으로 꺾고, 뒤늦게 오는 기병까지 차례로 각개격파하면 될 뿐. 서문 밖 진영으로 나가자."
+  },
+  {
+   "ID": "c33v-walk",
+   "Kind": "explore",
+   "Explore": "explore33v_camp"
+  },
+  {
+   "ID": "c33v-battle",
+   "Kind": "battle",
+   "Stage": "B33V",
+   "Text": "단계 회전 — 출전 준비"
+  },
+  {
+   "ID": "c33v-after",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c33v-c01",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버지, 조인은 크게 꺾여 번성 안으로 도망쳤고, 상류로 돌아든 조순의 호표기도 물러났습니다!"
+  },
+  {
+   "ID": "c33v-c02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "guanping·maliang",
+   "Text": "평아, 조순의 호표기를 정면에서 버텨 낸 솜씨가 제법이었다. 조조가 번성을 구하려 또 군사를 보낼 터이니, 강 건너 동태를 놓치지 말고 살피거라."
+  },
+  {
+   "ID": "c33v-wu",
+   "Kind": "scene",
+   "Place": "강동 · 여몽 진막"
+  },
+  {
+   "ID": "c33v-d01",
+   "Kind": "say",
+   "Speaker": "lumeng",
+   "Listener": "all",
+   "Text": "유비는 한중과 진창에 묶여 있고, 관우의 눈은 번성 북쪽에 쏠려 있다…… 지금 형주를 치지 않으면 강동은 영영 강 남쪽에 갇힌다."
+  }
+ ],
+ "Events": []
+}

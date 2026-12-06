@@ -35,7 +35,8 @@ type Unit struct {
 	Moved, Acted, Attacked, Done, Spared bool
 	MoveLocked                           bool   `json:",omitempty"`
 	WalkedLastTurn                       bool   `json:",omitempty"`
-	Steps                                int    `json:",omitempty"` // cells walked this turn (돌진, 충격)
+	Steps                                int            `json:",omitempty"` // cells walked this turn (돌진, 충격)
+	MovedFrom                            *content.Point `json:",omitempty"` // pre-move cell kept until Done in fog so uncommitted moves do not reveal fog
 	LastSteps                            int    `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (돌진, 기동공격, 기동방어)
 	Rank                                 string `json:",omitempty"` // the stage's rank for the spawn
 	Status                               map[string]Status
@@ -77,6 +78,8 @@ type State struct {
 	PendingFlags                      map[string]int    `json:",omitempty"` // flags a battle sets; they join Flags when it is won
 	Fired                             map[string][]int  `json:",omitempty"` // battle event key -> the rounds an event with Every ran in
 	TileStates                        []TileState       `json:",omitempty"` // states an event put on cells, for Turns more rounds (0: for good)
+	Weather                           string            `json:",omitempty"` // active battlefield weather ("", "rain", "wind", "fog", "snow")
+	FogVision                         int               `json:",omitempty"` // ally vision radius in cells when Weather == "fog" (0 defaults to 3)
 	Goals                             *content.Goals    `json:",omitempty"` // the battle's goals once an event changed them; nil keeps the stage's
 	Choices                           map[string]string // choice node -> the option taken
 	DamagePct, XPPct                  int               `json:",omitempty"` // damage dealt and experience gained in percent; 0 is 100
@@ -123,6 +126,7 @@ type UnitView struct {
 	Attributes            [6]int // 통솔/무력/지력/민첩/운/매력 after the deputy blend
 	Points                int
 	Traits, Skills        []string
+	Hidden                bool `json:",omitempty"` // fog: enemy outside allied vision
 }
 
 // Learner is what a learning window shows for one character.

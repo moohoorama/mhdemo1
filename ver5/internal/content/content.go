@@ -239,8 +239,9 @@ type Item struct {
 	Icon       string // the UI sheet's item_<Icon> picture
 	Effect     string
 	Amount     int
-	Tier       int // promotion item: the tier of the class it makes (1 중급, 2 상급); the class is picked on use
-	Price      int `json:",omitempty"` // what a shop asks in money; it buys it back for half
+	Tier       int    // promotion item: the tier of the class it makes (1 중급, 2 상급); the class is picked on use
+	Trait      string `json:",omitempty"` // learn_trait item: trait id taught permanently when consumed
+	Price      int    `json:",omitempty"` // what a shop asks in money; it buys it back for half
 }
 type Trait struct {
 	Name, Desc string
@@ -635,6 +636,8 @@ type Stage struct {
 	Faction            string  `json:",omitempty"` // color of this stage's enemies without a faction of their own
 	Forced             bool    `json:",omitempty"` // the officers sortie straight onto the Allies cells in order: no deployment screen
 	Night              bool    `json:",omitempty"` // the battle is drawn at night, lit only round fires and Lights
+	Weather            string  `json:",omitempty"` // battlefield weather: "", "rain", "wind", "fog", "snow"
+	FogVision          int     `json:",omitempty"` // ally vision radius in cells when Weather == "fog" (0 defaults to 3)
 	Boats              bool    `json:",omitempty"` // water is crossed in boats (terrain.json Boats); without it water stops every unit
 	Lights             []Point `json:",omitempty"` // cells that light the night around them (torches)
 	Armies             []Army  `json:",omitempty"` // the stage's armies in turn order; colors not listed follow in order of appearance

@@ -1,0 +1,209 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   6,
+   16
+  ],
+  "Face": "SE"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_jiangling",
+   "Name": "강릉성",
+   "PopulationNote": "익주 출진 전 마지막 정비·작별을 위해 핵심 잔류·원정 인원과 주민만 배치",
+   "Music": "quiet-water",
+   "At": [
+    6,
+    16
+   ],
+   "Exits": [
+    {
+     "Name": "익주 출진",
+     "At": [
+      31,
+      13
+     ],
+     "Object": [
+      32,
+      7
+     ],
+     "Node": "c30r-sortie-out",
+     "Face": "NE"
+    }
+   ],
+   "People": {
+    "관우": {
+     "At": [
+      5,
+      18
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "guanyu",
+       "형님은 익주만 살펴보십시오. 형주는 아우가 목숨을 걸고 지키겠습니다."
+      ]
+     ]
+    },
+    "미방": {
+     "At": [
+      8,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "mifang",
+       "형주 남군 수비는 제가 관 장군 곁에서 잘 챙기겠습니다. 주공께서도 부디 몸조심하십시오."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      12,
+      16
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "pangtong",
+       "익주는 산이 험하고 길이 좁소. 정면으로 치면 해가 바뀌니, 기회가 오면 망설이지 말아야 하오."
+      ]
+     ]
+    },
+    "법정": {
+     "At": [
+      15,
+      15
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "fazheng",
+       "유장 공은 유약하여 한중의 장로도 막지 못합니다. 황숙께서 들어오시면 익주 백성들도 반길 것입니다."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      25,
+      14
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "huangzhong",
+       "형주 장수들을 앞세워 주시니 몸 둘 바를 모르겠습니다. 서촉에서도 활시위가 녹슬지 않았음을 보여 드리겠습니다."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      28,
+      15
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "weiyan",
+       "관 장군과 장 장군이 남으니, 익주 선봉은 제가 맡겠습니다. 걱정 마십시오."
+      ]
+     ]
+    },
+    "제갈량": {
+     "At": [
+      30,
+      12
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "zhugeliang",
+       "채비가 끝났습니다. 관청 앞 나루로 나가시면 익주로 떠나겠습니다."
+      ]
+     ]
+    },
+    "강릉 대장장이": {
+     "At": [
+      18,
+      16
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "강릉 보급관": {
+     "At": [
+      23,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "jiangxia"
+    },
+    "강릉 상인": {
+     "At": [
+      10,
+      14
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "강릉 상인",
+       "강하를 오나라에 넘겨주고 숨을 돌렸다는구려. 주유 도독도 파구에서 병으로 갔다니, 당분간 강동 쪽은 조용하겠지."
+      ]
+     ]
+    },
+    "강릉 주민": {
+     "At": [
+      15,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "citizen_a",
+     "Faction": "citizen",
+     "Talk": [
+      [
+       "강릉 주민",
+       "유 황숙께서 서쪽 익주로 군사를 보내신다더군. 장로라는 자가 한중에서 내려온다니 원군을 청했다던데."
+      ]
+     ]
+    },
+    "형주 병사": {
+     "At": [
+      22,
+      17
+     ],
+     "Face": "NW",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "형주 병사",
+       "촉 땅으로 가는 길은 절벽과 관문이 겹겹이라더군요. 식량과 약을 넉넉히 챙겨야겠습니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "zhangfei": {"Where": "elsewhere", "Place": "강릉 · 북문", "Reason": "형주 수비대 순찰 중"},
+  "zhaoyun": {"Where": "elsewhere", "Place": "강릉 · 남쪽 나루", "Reason": "오군 동향 경계 중"},
+  "huojun": {"Where": "elsewhere", "Place": "강릉 · 서문", "Reason": "서쪽 출진 부대 대열 점검 중"},
+  "maliang": {"Where": "elsewhere", "Place": "강릉 · 창고", "Reason": "군량 수송 장부 정리 중"},
+  "masu": {"Where": "elsewhere", "Place": "강릉 · 관청", "Reason": "익주 지형도 필사 중"},
+  "jiangwan": {"Where": "elsewhere", "Place": "강릉 · 관청", "Reason": "형주 행정 인수인계 정리 중"},
+  "jianyong": {"Where": "elsewhere", "Place": "강릉 · 객관", "Reason": "익주 사신단 수행 준비 중"},
+  "sunqian": {"Where": "elsewhere", "Place": "강릉 · 서고", "Reason": "관청 서고 정리 중"},
+  "mizhu": {"Where": "elsewhere", "Place": "강릉 · 창고", "Reason": "원정 군자금 꾸리는 중"},
+  "yiji": {"Where": "elsewhere", "Place": "강릉 · 관청", "Reason": "서촉 도로 정찰 보고 정리 중"},
+  "zhoucang": {"Where": "elsewhere", "Place": "강릉 · 성벽", "Reason": "관우 휘하로 형주 수비대 배치 점검 중"}
+ }
+}

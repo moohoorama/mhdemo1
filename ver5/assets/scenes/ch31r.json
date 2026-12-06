@@ -1,0 +1,80 @@
+{
+ "Scenes": {
+  "c31r-start": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-intrigue",
+   "Nodes": ["c31r-start", "c31r-a01", "c31r-a02", "c31r-a03", "c31r-a04", "c31r-a05"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "방통": {"At": [6, 2], "Face": "NW"},
+    "법정": {"At": [2, 2], "Face": "SE"},
+    "황충": {"At": [2, 4], "Face": "SE"},
+    "위연": {"At": [6, 4], "Face": "NW"}
+   },
+   "Beats": {
+    "c31r-a02": [
+     [
+      [{"Actor": "방통", "Move": [5, 2], "Face": "NW"}]
+     ]
+    ],
+    "c31r-a05": [
+     [
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c31r-open": {
+   "Map": "S_wudu_camp",
+   "Music": "golden-bamboo",
+   "Nodes": ["c31r-open", "c31r-o01"],
+   "Ambient": [{"CamAt": [16, 12]}],
+   "Cast": {
+    "유비": {"At": [15.5, 12], "Face": "SE"},
+    "법정": {"At": [16.5, 12], "Face": "NW"}
+   }
+  },
+  "c31r-horse": {
+   "Map": "S_shu_fork",
+   "Music": "suno-story",
+   "Nodes": ["c31r-horse", "c31r-h01", "c31r-h02", "c31r-h03"],
+   "Ambient": [{"CamAt": [10, 9.5]}],
+   "Cast": {
+    "유비": {"At": [9, 9.5], "Face": "SE"},
+    "방통": {"At": [10.5, 9.5], "Face": "NW"},
+    "위연": {"At": [11.5, 10.5], "Face": "NW"}
+   },
+   "Beats": {
+    "c31r-h03": [
+     [
+      [{"Actor": "방통", "Move": [10.5, 15], "Exit": true, "Face": "SW"}, {"Actor": "위연", "Move": [11.5, 15], "Exit": true, "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c31r-after": {
+   "Map": "S_fushui_camp",
+   "Music": "suno-story",
+   "Nodes": ["c31r-after", "c31r-z01", "c31r-z02", "c31r-z03", "c31r-z04", "c31r-z05", "c31r-z06"],
+   "Ambient": [{"CamAt": [11, 10]}],
+   "Cast": {
+    "유비": {"At": [11, 9.5], "Face": "SW"},
+    "위연": {"At": [9.5, 10.5], "Face": "NE"},
+    "법정": {"At": [12.5, 9.5], "Face": "NW"},
+    "관평": {"At": [11, 12], "Face": "NE"}
+   },
+   "Beats": {
+    "c31r-z04": [
+     [
+      [{"Actor": "유비", "Face": "SW"}, {"Actor": "관평", "Move": [11, 11], "Face": "NE"}]
+     ]
+    ],
+    "c31r-z06": [
+     [
+      [{"Actor": "관평", "Move": [11, 16], "Exit": true, "Face": "SW"}]
+     ]
+    ]
+   }
+  }
+ }
+}

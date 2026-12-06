@@ -158,8 +158,10 @@ func (g *Game) belongingDetail(dst *ebiten.Image, b belonging, r image.Rectangle
 	g.itemIcon(dst, g.itemIconOf(b.id), x+3, y+3, 1.5, false)
 	g.label(dst, g.itemName(b.id), x+64, y, 18, gold)
 	kind := g.belongingKind(b.id)
-	if g.S.Data.Items[b.id].Effect == content.ItemPromote {
+	if eff := g.S.Data.Items[b.id].Effect; eff == content.ItemPromote {
 		kind += " · 인수"
+	} else if eff == content.ItemLearnTrait {
+		kind += " · 비법서"
 	}
 	g.label(dst, kind, x+64, y+28, 12, muted)
 	desc := g.S.Data.Items[b.id].Desc
@@ -173,7 +175,7 @@ func (g *Game) belongingDetail(dst *ebiten.Image, b belonging, r image.Rectangle
 	_, dh := measureLines(g, desc, 14)
 	y += dh + 8
 	worn, where := "—", "전투 · 도구 명령"
-	if g.S.Data.Items[b.id].Effect == content.ItemPromote {
+	if eff := g.S.Data.Items[b.id].Effect; eff == content.ItemPromote || eff == content.ItemLearnTrait {
 		where = "탐험 · 관리 · 소지품, 출전 준비 · 소지품"
 	}
 	if isEq {

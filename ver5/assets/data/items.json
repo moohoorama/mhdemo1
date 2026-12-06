@@ -68,7 +68,15 @@
    "Desc": "관인과 인끈. 받은 장수가 상급 병종으로 승급한다. 갈래가 여럿이면 쓸 때 고른다.",
    "Icon": "insu",
    "Effect": "promote",
-   "Tier": 2
+   "Tier": 2,
+   "Price": 5000
+  },
+  "pangtong_manual": {
+   "Name": "봉추의 병법서",
+   "Desc": "방통이 남긴 병법서. 소모하면 장수 1명이 연환 특성을 영구 습득한다.",
+   "Icon": "book",
+   "Effect": "learn_trait",
+   "Trait": "chain"
   }
  }
 }

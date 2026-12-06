@@ -26,7 +26,9 @@ var (
 	dir         = flag.String("content", "assets/data", "content directory")
 	difficulty  = flag.String("difficulty", "hard", "difficulty id")
 	seedsFlag   = flag.String("seeds", "1", "campaign seeds, comma-separated")
-	playerFlag  = flag.String("player", "rule", "base | rule | growth | sub | evo | search | value | policy | neural")
+	// 기본 플레이어: rule(일반 규칙) | growth(성장 중심) | sub(부목표 중심)
+	// 특수용 플레이어: base(구 기준선) | evo(진화 유전자) | search(탐색 롤아웃) | value(가치망) | policy(정책망) | neural(공동 학습 신경망)
+	playerFlag  = flag.String("player", "rule", "기본: rule | growth | sub / 특수용: base | evo | search | value | policy | neural")
 	battleModel = flag.String("battle-model", "assets/autoplay/battle.json", "neural: battle policy and value networks")
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
@@ -352,6 +354,8 @@ func run(d *content.Data) {
 	}
 }
 
+// player는 이름에 맞는 자동 플레이어를 만든다.
+// 기본: rule | growth | sub. 나머지(base, evo, search, value, policy, neural)는 비교·탐색·학습용 특수 플레이어다.
 func player(d *content.Data, name string) autoplay.Player {
 	switch name {
 	case "base":

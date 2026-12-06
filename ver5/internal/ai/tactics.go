@@ -88,16 +88,24 @@ func (x *evaluator) positionBonus(p content.Point) float64 {
 	w := x.worth(me, me.HP)
 	bonus := 0.0
 
-	// 1. Terrain factor bonus (e.g. cavalry prefers grass/plains, infantry prefers woods/forts).
+	// 1. Dynamic terrain factor & hazard penalty (uses live engine cell including fire/wet/rubble marks).
 	if p.X >= 0 && p.Y >= 0 && p.X < x.o.Map.Width && p.Y < x.o.Map.Height {
-		cell := x.o.Map.Cell(p.X, p.Y)
+		cell := x.e.Cell(p.X, p.Y)
 		tf := x.e.Data().Move(x.tac.meFamily, cell, false).Factor
 		if tf != 1.0 {
 			bonus += 0.06 * w * (tf - 1.0)
 		}
+		props := x.e.CellProps(p.X, p.Y)
+		if props.RestHP < 0 {
+			burnDmg := max(1, me.Stats.MaxHP*(-props.RestHP)/100)
+			bonus -= x.worth(me, min(me.HP, burnDmg))
+		}
+		if blaze := x.e.Data().States[string(cell.State)].Blaze; blaze > 0 {
+			bonus -= 0.04 * w * blaze
+		}
 	}
 
-	// 2. Ally cohesion: gentle nudge to stay within mutual support distance (1..3) of allies.
+	// 2. Ally cohesion: stay within mutual support distance (1..3) of allies to avoid scattering.
 	nearAllies := 0
 	for _, a := range x.tac.allies {
 		d := distance(p.X, p.Y, a.X, a.Y)
@@ -106,10 +114,10 @@ func (x *evaluator) positionBonus(p content.Point) float64 {
 		}
 	}
 	if nearAllies > 0 {
-		bonus += 0.015 * w * float64(min(nearAllies, 2))
+		bonus += 0.025 * w * float64(min(nearAllies, 3))
 	}
 
-	// 3. Lord screen / body-block map: non-vital units standing between the lord and nearby threats.
+	// 3. Lord & defend-area screen / body-block map: non-vital units standing between vital targets/defend cells and threats.
 	isVital := lord(x.e, *me) || slices.Contains(x.vital, me.ID)
 	if !isVital && len(x.tac.lordPos) > 0 && len(x.tac.lordThreats) > 0 {
 		screen := 0.0
@@ -125,6 +133,29 @@ func (x *evaluator) positionBonus(p content.Point) float64 {
 					screen = max(screen, 0.04*w)
 					if dEnemyMe == 1 {
 						screen = max(screen, 0.07*w)
+					}
+				}
+			}
+		}
+		bonus += screen
+	}
+	if !isVital && len(x.defendCells) > 0 {
+		screen := 0.0
+		for dc := range x.defendCells {
+			dDef := distance(p.X, p.Y, dc.X, dc.Y)
+			if dDef > 4 {
+				continue
+			}
+			for _, v := range x.opponents(me) {
+				dEnemyDef := distance(v.X, v.Y, dc.X, dc.Y)
+				if dEnemyDef > 8 {
+					continue
+				}
+				dEnemyMe := distance(v.X, v.Y, p.X, p.Y)
+				if dEnemyMe < dEnemyDef {
+					screen = max(screen, 0.06*w)
+					if dEnemyMe == 1 {
+						screen = max(screen, 0.10*w)
 					}
 				}
 			}

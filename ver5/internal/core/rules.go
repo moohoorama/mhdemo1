@@ -66,8 +66,9 @@ func (e *Engine) baseStats(u *Unit) [6]int {
 		v[1] += max(0, (mind-defense)/2)
 		v[2] = max(v[2], mind+(defense-mind)/2)
 	}
-	if e.has(u, content.FxCastleDefenseMind) && e.CellProps(u.X, u.Y).Castle {
-		v[1] = max(v[1], mind)
+	if e.has(u, content.FxCastleDefenseMind) && e.state.Stage >= 0 && e.CellProps(u.X, u.Y).Castle {
+		hi := max(v[1], v[2])
+		v[1], v[2] = hi, hi
 	}
 	for i, stat := range []string{"mind", "agility", "morale"} {
 		v[i+2] = int(float64(v[i+2]) * (1 + e.fx(u, content.FxStatIncrease+stat)))
@@ -86,7 +87,7 @@ func (e *Engine) coefficients(u *Unit, maxHP int) (ka, kd float64) {
 			k += e.fx(u, content.FxLone)
 		}
 		ka += k + e.fx(u, content.FxChargePower)*float64(e.walked(u))
-		kd += k + e.fx(u, content.FxFormationDefense)*float64(allies)
+		kd += k + e.fx(u, content.FxFormationDefense)*float64(allies) + e.fx(u, content.FxSurroundedDefense)*float64(foes)
 	}
 	if k := e.fx(u, content.FxLowHPStats); k > 0 && u.HP > 0 {
 		r := float64(u.HP) / float64(max(1, maxHP))
@@ -182,9 +183,13 @@ func (e *Engine) occupied(x, y int) *Unit {
 	return nil
 }
 func (e *Engine) zoc(u *Unit, x, y int) bool {
+	playerFog := e.weather() == "fog" && u.Faction == "ally" && !u.AI
 	for _, h := range e.unitIDs {
 		v := e.units.Get(h)
 		if v.HP > 0 && v.Faction != u.Faction && dist(x, y, v.X, v.Y) == 1 {
+			if playerFog && e.unitHidden(v) {
+				continue
+			}
 			return true
 		}
 	}
@@ -221,6 +226,9 @@ func (e *Engine) movement(u *Unit) int {
 	if e.mounted(u) {
 		move += int(e.fx(u, content.FxMountMove))
 	}
+	if e.weather() == "snow" && move > 1 {
+		move--
+	}
 	return move
 }
 
@@ -235,6 +243,7 @@ func (e *Engine) reach(u *Unit) (map[content.Point]int, map[content.Point]conten
 	}
 	budget := e.movement(u)
 	ignoreZOC := e.has(u, content.FxIgnoreZOC)
+	playerFog := e.weather() == "fog" && u.Faction == "ally" && !u.AI
 	todo := []content.Point{start}
 	for len(todo) > 0 {
 		p := todo[0]
@@ -249,7 +258,9 @@ func (e *Engine) reach(u *Unit) (map[content.Point]int, map[content.Point]conten
 				continue
 			}
 			if o := e.occupied(q.X, q.Y); o != nil && o.Faction != u.Faction {
-				continue
+				if !playerFog || !e.unitHidden(o) {
+					continue
+				}
 			}
 			n := cost[p] + t.Cost
 			if n > budget {
@@ -265,8 +276,10 @@ func (e *Engine) reach(u *Unit) (map[content.Point]int, map[content.Point]conten
 		}
 	}
 	for p := range cost {
-		if p != start && e.occupied(p.X, p.Y) != nil {
-			delete(cost, p)
+		if p != start {
+			if o := e.occupied(p.X, p.Y); o != nil && (!playerFog || !e.unitHidden(o)) {
+				delete(cost, p)
+			}
 		}
 	}
 	return cost, prev
@@ -402,6 +415,9 @@ func (e *Engine) rangedBand(u *Unit, s content.Skill, from content.Point) (lo, h
 	if k := int(e.fx(u, content.FxHighlandReach)); k > 0 && e.data.Props(e.Cell(from.X, from.Y)).Highland {
 		more += k
 	}
+	if k := int(e.fx(u, content.FxEmplacedReach)); k > 0 && u.Steps == 0 && !u.Moved && from.X == u.X && from.Y == u.Y {
+		more += k
+	}
 	if cl.Attack == content.AttackRanged {
 		lo := max(1, s.Min, cl.MinRange)
 		if e.has(u, content.FxCloseShot) {
@@ -508,6 +524,9 @@ func (e *Engine) validateSkill(u *Unit, c Command, s content.Skill) (*Unit, erro
 	if v == nil || v.HP <= 0 {
 		return nil, fail("InvalidTarget")
 	}
+	if u.Faction == "ally" && !u.AI && e.unitHidden(v) {
+		return nil, fail("InvalidTarget")
+	}
 	if friendly(s) != (v.Faction == u.Faction) && s.Kind != content.KindMixed && s.Mode != content.ModeSelf {
 		return nil, fail("InvalidTarget")
 	}
@@ -529,7 +548,7 @@ func (e *Engine) validateSkillUse(u *Unit, c Command, s content.Skill) error {
 			return fail("ActionSpent")
 		}
 	} else {
-		if !contains(e.skills(e.char(u.Character)), c.Skill) {
+		if !contains(e.unitSkills(u), c.Skill) {
 			return fail("UnavailableSkill")
 		}
 		if u.Status["seal"].Turns > 0 && s.Kind != content.KindPhysical {

@@ -16,7 +16,7 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 	allies := map[string]bool{}
 	enemies := map[string]bool{}
 	actors := map[string]bool{}
-	targets := map[string]bool{"ally": true, "enemy": true, "player": true} // every unit of a side; player: the ally units the player commands
+	targets := map[string]bool{"ally": true, "enemy": true, "third": true, "player": true} // every unit of a side; player: the ally units the player commands
 	for id, c := range d.Characters {
 		if c.Playable {
 			actors[id] = true
@@ -26,7 +26,7 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 	placed := map[string]bool{} // named officers some spawn puts on the map
 	note := func(sp Spawn) error {
 		switch _, named := d.Characters[sp.Group]; {
-		case sp.Group == "ally" || sp.Group == "enemy" || sp.Group == "support" || sp.Group == "player":
+		case sp.Group == "ally" || sp.Group == "enemy" || sp.Group == "third" || sp.Group == "support" || sp.Group == "player":
 			return fmt.Errorf("group name %q is reserved", sp.Group)
 		case named:
 			return fmt.Errorf("group name %q is a character: defeated:%s would match any of the group", sp.Group, sp.Group)
@@ -93,7 +93,7 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 					if err := d.ValidateSpawn(sp); err != nil {
 						return nil, nil, err
 					}
-					enemy := sp.Side == "enemy"
+					enemy := sp.Side == "enemy" || sp.Side == "third"
 					if sp.Policy == "" || !s.ValidPolicy(sp.Policy, sp.Goal, sp.GoalArea) {
 						return nil, nil, fmt.Errorf("battle event spawn %s: policy", sp.Character)
 					}

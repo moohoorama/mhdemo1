@@ -1,0 +1,302 @@
+{
+ "Nodes": [
+  {
+   "ID": "c30r-start",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c30r-a01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 강동에서 급보가 왔습니다. 주유 도독이 파구에서 화살 상처가 도져 끝내 숨을 거두었다 합니다."
+  },
+  {
+   "ID": "c30r-a02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……공근도 천하의 인걸이었소. 애석한 일이구려."
+  },
+  {
+   "ID": "c30r-a03",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형님! 뇌양 현령을 살피러 갔다가 어마어마한 사람을 데려왔슈! 술만 마신다기에 혼내려 했더니, 백 일 치 송사를 반나절 만에 싹 끝내 버리더군유!"
+  },
+  {
+   "ID": "c30r-a04",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "형주에서 놀고 있던 방통, 자는 사원이오. 작은 고을 현령은 제 그릇에 맞지 않아 술이나 마시고 있었더니, 장 장군이 여기까지 끌어왔구려."
+  },
+  {
+   "ID": "c30r-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "사원 선생을 몰라보고 작은 고을에 두어 부끄럽소. 부디 곁에서 공명과 함께 큰일을 도와주시오."
+  },
+  {
+   "ID": "c30r-join-pangtong",
+   "Kind": "join",
+   "Character": "pangtong",
+   "Event": "c30r-join-pangtong"
+  },
+  {
+   "ID": "c30r-a06",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "익주목 유장 공의 사자로 온 법정이라 합니다. 한중의 장로가 익주를 넘보고 있으니, 황숙께서 군사를 이끌어 막아 주시기를 청합니다."
+  },
+  {
+   "ID": "c30r-a07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fazheng",
+   "Text": "유장 공은 한실 종친이오. 어려움을 어찌 외면하겠소. 법정 공, 길을 안내해 주시오."
+  },
+  {
+   "ID": "c30r-join-fazheng",
+   "Kind": "join",
+   "Character": "fazheng",
+   "Event": "c30r-join-fazheng"
+  },
+  {
+   "ID": "c30r-a08",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 익주에는 방통 선생과 법정 공, 그리고 황충·위연·곽준·마량 등 형주 장수들을 데려가십시오. 저와 관 장군, 장 장군, 조 장군, 미방은 형주에 남겠습니다."
+  },
+  {
+   "ID": "c30r-a09",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
+   "Text": "아니 군사, 형님 곁에 우리가 없으면 누가 지키우?"
+  },
+  {
+   "ID": "c30r-a10",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhangfei",
+   "Text": "형주 군사를 형주에 두고 주공이 멀리 가시면, 옛 서주의 단양병처럼 그 군사가 누구의 군사가 될지 모릅니다. 데려가시면 주공의 군사가 되고, 형주는 처음부터 주공의 사람인 우리가 지키는 것이 옳습니다."
+  },
+  {
+   "ID": "c30r-a11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "공명의 말이 옳소. 성 안을 둘러보고 채비를 마치는 대로 익주로 떠나세."
+  },
+  {
+   "ID": "c30r-explore",
+   "Kind": "explore",
+   "Explore": "explore30r_jiangling",
+   "Opening": "c30r-open"
+  },
+  {
+   "ID": "c30r-leave-guanyu",
+   "Kind": "leave",
+   "Character": "guanyu",
+   "Event": "c30r-leave-guanyu"
+  },
+  {
+   "ID": "c30r-leave-zhangfei",
+   "Kind": "leave",
+   "Character": "zhangfei",
+   "Event": "c30r-leave-zhangfei"
+  },
+  {
+   "ID": "c30r-leave-zhaoyun",
+   "Kind": "leave",
+   "Character": "zhaoyun",
+   "Event": "c30r-leave-zhaoyun"
+  },
+  {
+   "ID": "c30r-leave-zhugeliang",
+   "Kind": "leave",
+   "Character": "zhugeliang",
+   "Event": "c30r-leave-zhugeliang"
+  },
+  {
+   "ID": "c30r-leave-mifang",
+   "Kind": "leave",
+   "Character": "mifang",
+   "Event": "c30r-leave-mifang"
+  },
+  {
+   "ID": "c30r-leave-zhoucang",
+   "Kind": "leave",
+   "Character": "zhoucang",
+   "Event": "c30r-leave-zhoucang"
+  },
+  {
+   "ID": "c30r-fucheng-narrate",
+   "Kind": "narrate",
+   "Text": "유비는 형주 장수들과 함께 익주로 들어가 부성에서 유장의 극진한 영접을 받았다."
+  },
+  {
+   "ID": "c30r-fucheng",
+   "Kind": "scene",
+   "Place": "부성 · 연회장"
+  },
+  {
+   "ID": "c30r-f01",
+   "Kind": "say",
+   "Speaker": "liuzhang",
+   "Listener": "liubei",
+   "Text": "황숙께서 먼 길을 마다 않고 와 주시니 익주가 든든합니다. 오늘은 마음껏 드십시오."
+  },
+  {
+   "ID": "c30r-f02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공, 지금이 기회입니다. 이 연회 자리에서 유장을 사로잡으면 피 한 방울 흘리지 않고 익주를 얻을 수 있습니다."
+  },
+  {
+   "ID": "c30r-f03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "지금은 아니오, 사원. 나는 매번 조조와 반대로 해야 일이 이루어지오. 이제 막 남의 땅에 들어와 은혜와 신의도 세우지 않았는데 어찌 그런 짓을 하겠소."
+  },
+  {
+   "ID": "c30r-f04",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "……알겠습니다. 허나 난세에 의리만 지키다 때를 놓치면, 나중에 더 큰 피를 보게 될 것입니다."
+  },
+  {
+   "ID": "c30r-jiameng-narrate",
+   "Kind": "narrate",
+   "Text": "가맹관에 주둔한 지 어느덧 한 해가 지났다. 군량이 바닥나 유장에게 구원을 청했으나, 익주도 빈곤해 줄 수 없다는 답만 돌아왔다."
+  },
+  {
+   "ID": "c30r-jiameng",
+   "Kind": "scene",
+   "Place": "가맹관 · 진영"
+  },
+  {
+   "ID": "c30r-j01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "내가 유장을 위해 한 해 동안 한중을 막아 주었거늘, 군량조차 아껴 거절하다니! 이토록 사람을 얕볼 수 있소?"
+  },
+  {
+   "ID": "c30r-j02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공, 형주로 돌아가겠다며 부수관의 양회와 고패에게 길을 청하십시오. 두 장수가 관문을 열고 배웅 연회를 차리면, 그 자리에서 베고 관을 빼앗는 것입니다."
+  },
+  {
+   "ID": "c30r-j03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "……좋소. 그대로 하세."
+  },
+  {
+   "ID": "c30r-fushui",
+   "Kind": "scene",
+   "Place": "부수관 · 관청"
+  },
+  {
+   "ID": "c30r-fs01",
+   "Kind": "say",
+   "Speaker": "yanghuai",
+   "Listener": "liubei",
+   "Text": "황숙께서 형주로 돌아가신다 하여 작별 술상을 올립니다. 부디 무사히 돌아가십시오."
+  },
+  {
+   "ID": "c30r-fs02",
+   "Kind": "say",
+   "Speaker": "gaopei",
+   "Listener": "liubei",
+   "Text": "관문은 열어 두었습니다. 한 잔 드시고 길을 떠나시지요."
+  },
+  {
+   "ID": "c30r-fs03",
+   "Kind": "narrate",
+   "Text": "유비가 말없이 술잔을 내려놓았다. 그 신호에 방통이 천천히 손을 들어 올렸다."
+  },
+  {
+   "ID": "c30r-fs04",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "all",
+   "Text": "양회·고패는 무례를 저질러 이미 베었다! 지휘관을 잃은 관 안의 익주군을 단숨에 제압하라!"
+  },
+  {
+   "ID": "c30r-battle",
+   "Kind": "battle",
+   "Stage": "B30R"
+  },
+  {
+   "ID": "c30r-after",
+   "Kind": "scene",
+   "Place": "부수관 · 관청"
+  },
+  {
+   "ID": "c30r-z01",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "관 안은 모두 정리했습니다. 허나 항복한 병사들과 성 밖 백성들의 눈빛이 차갑습니다."
+  },
+  {
+   "ID": "c30r-z02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong",
+   "Text": "……알고 있소, 한승. 이미 칼을 뽑았으니 돌이킬 수 없구려."
+  },
+  {
+   "ID": "c30r-z03",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공, 이제 망설일 틈이 없습니다. 유장이 대비를 마치기 전에 낙성으로 단숨에 올라가야 합니다.",
+   "Next": "c31r-start"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c30r-open",
+   "Kind": "scene",
+   "Place": "강릉성"
+  },
+  {
+   "ID": "c30r-o01",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Listener": "liubei",
+   "Text": "형주에 남을 장수들과 작별 인사도 나누고, 대장간에서 장비도 챙기세. 준비되면 관청 앞 제갈량에게 가세."
+  },
+  {
+   "ID": "c30r-o02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "jianyong",
+   "Text": "알겠네. 성 안을 둘러보고 떠나세."
+  },
+  {
+   "ID": "c30r-open-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c30r-sortie-out",
+   "Kind": "back",
+   "Leave": true
+  }
+ ]
+}

@@ -110,6 +110,7 @@ const (
 	FxPhysicalWard       = "physical_ward"        // physical damage this unit ignores
 	FxLowHPStats         = "low_hp_stats"         // attack and defense bonus at one percent HP
 	FxSpellSlow          = "spell_slow"           // movement points lost next turn by enemies damaged by its spells
+	FxSpellRoot          = "spell_root"           // turns of root applied to enemies hit by its hostile spells
 	FxSpellWard          = "spell_ward"           // enemy spells on it succeed this many percentage points less often
 	FxChain              = "chain"                // single-target spells also reach the weakest of the target's side in the eight cells around it
 	FxSure               = "sure:"                // + element: spells of the element never fail
@@ -151,6 +152,14 @@ const (
 	FxCharm              = "charm"                // its 매력 counts this much higher (max HP, deputy blend)
 	FxManaMax            = "mana_max"             // its max spell points grow by this many
 	FxManaPlus           = "mana_plus"            // it recovers this many more spell points each turn
+	FxSpellMimic         = "spell_mimic"          // may use every stratagem of living units orthogonally adjacent (allies and foes)
+	FxStoneMark          = "stone_mark"           // ranged physical hits leave earth rubble ('r') marks on struck cells
+	FxEmplacedReach      = "emplaced_reach"       // extra ranged reach when the unit has not moved this turn
+	FxTrample            = "trample"              // melee blows also strike the two cells at exact ±90° around the attacker
+	FxDoublePower        = "double_power"         // extra damage share on the second strike of a double attack
+	FxSpellInvert        = "spell_invert"         // hostile stratagem hits invert all positive stat buffs on the target into debuffs
+	FxArmorPierce        = "armor_pierce"         // physical attacks (including counters) ignore this share of target defense
+	FxSurroundedDefense  = "surrounded_defense"   // defense bonus per adjacent enemy in the 8 surrounding cells
 )
 
 // TraitEffects lists every trait effect key; keys ending in ':' take a status, element or weapon type after it.
@@ -164,11 +173,12 @@ func init() {
 		FxDesperate, FxGrit, FxHoldGround, FxRangedSure, FxRout,
 		FxHitDebuff, FxTurnBuff, FxCrush, FxScorn, FxImmune, FxAuraBuff, FxBulwark, FxCritImmune, FxRangedImmune, FxRangedWard, FxMagicWard, FxCounterWard, FxStartMana, FxReflect, FxReflectStatus,
 		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxCloseShot, FxSpellRange,
-		FxSpellSure, FxConfusionSure, FxSpellSlow, FxSpellStat, FxDebuffTurns, FxCritConfusion, FxRangedSlow, FxManaDrain, FxStillRecovery, FxAuraCleanStats, FxHPScale, FxMPScale, FxPhysicalWard, FxLowHPStats, FxSpellWard, FxChain, FxSure, FxCritElement, FxPower, FxPatience, FxFinisher, FxDispelBuffs, FxSpellLeech, FxDispel,
+		FxSpellSure, FxConfusionSure, FxSpellSlow, FxSpellRoot, FxSpellStat, FxDebuffTurns, FxCritConfusion, FxRangedSlow, FxManaDrain, FxStillRecovery, FxAuraCleanStats, FxHPScale, FxMPScale, FxPhysicalWard, FxLowHPStats, FxSpellWard, FxChain, FxSure, FxCritElement, FxPower, FxPatience, FxFinisher, FxDispelBuffs, FxSpellLeech, FxDispel,
 		FxStatusImmune, FxStatusWard, FxHealBonus, FxAura, FxAuraMana, FxItemShare, FxItemPower, FxManaRegen,
 		FxBloodCost, FxRegen, FxWoundRegen, FxBuffExtend, FxDefenseMindBalance, FxLastStand, FxCostHalf, FxCleanse, FxSpellCure, FxAbsorbMana, FxCritAiling, FxPassAilments,
 		FxBlendBonus, FxDeputyAppoint, FxWield, FxEvade, FxAccuracy, FxPouchHeal,
-		FxHitStatus, FxDoubleWard, FxCharm, FxManaMax, FxManaPlus} {
+		FxHitStatus, FxDoubleWard, FxCharm, FxManaMax, FxManaPlus, FxSpellMimic,
+		FxStoneMark, FxEmplacedReach, FxTrample, FxDoublePower, FxSpellInvert, FxArmorPierce, FxSurroundedDefense} {
 		TraitEffects[k] = true
 	}
 }
@@ -209,7 +219,8 @@ const (
 
 	ItemHP      = "hp"
 	ItemMP      = "mp"
-	ItemPromote = "promote"
+	ItemPromote    = "promote"
+	ItemLearnTrait = "learn_trait"
 	ItemCure    = "cure" // lifts every harmful status
 )
 

@@ -1,0 +1,37 @@
+# 36x28 강릉 탈취전 (B28R) — 연의모드 3막 첫 전투
+# 방위: +x=SE(동), -x=NW(서), +y=SW(남), -y=NE(북)
+# 남서(x=2..6, y=14..24): 유구 상륙 나루(wb- 2..3,23..24) -> 숲길 서쪽 샛길 -> 서문(7,14 m--)
+# 좌상단 중앙(x=7..17, y=10..18): 강릉성 (서문 7,14 m-- / 북문 12,10 m-- / 동문 17,14 m-- / 관청 12,14 io-)
+# 북쪽 상단(x=11..17, y=1..5): 조인 본채(14,3 lk-) 및 양양 가도(x=14..15, y=0..6) -> 북문(12,10)과 직결
+# 동쪽 우하단(x=27..33, y=15..20): 주유 진채(30,17 lk-) 및 동쪽 나루(wb- 30..31,23..24) -> 동문(17,14)과 직결
+# 우측 북동 전선(x=19..31, y=4..13): 조인군(enemy)·주유군(third) 격전지(황무지·바위·구릉·숲 혼합)
+# 남쪽(y=23..27): 장강(w--), 여울 없이 깔끔한 강변 + 배경용 배(Props)
+
+g-- g-- gt- gt- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- gt- gt- gt- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g--
+g-- u-- u-- u-- gt- gt- gt- g-- g-- g-- g-- gz- gz- gz- l-- l-- gz- gz- g-- g-- g-- gt- gt- g-- g-- gt- u-- u-- u-- gt- gt- g-- g-- g-- g-- g--
+g-- u-- n-- n-- u-- gt- gt- gt- g-- d-- g-- gz- l-- l-- l-- l-- l-- gz- g-- d-- g-- g-- g-- g-- gt- u-- u-- n-- u-- u-- gt- gt- g-- g-- g-- g--
+g-- u-- n-- u-- u-- gt- gt- g-- g-- g-- g-- gz- l-- l-- lk- l-- l-- g-- d-- d-- d-r g-- g-- g-- g-- g-- u-- u-- u-- gt- gt- gt- g-- g-- g-- g--
+g-- gt- u-- u-- gt- gt- gt- g-- g-- g-- g-- gz- l-- l-- l-- l-- l-- g-- d-- d-- d-- d-- g-- g-- g-- g-- gt- gt- gt- g-- gt- g-- g-- gt- g-- g--
+gt- gt- gt- u-- gt- gt- g-- d-r g-- g-- g-- gz- gz- gz- l-- l-- gz- gz- d-- d-r d-- d-- d-- g-- g-- g-- g-- g-- g-- gt- gt- gt- u-- u-- g-- g--
+gt- gt- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- g-- g-- g-- d-- d-- d-- d-- d-r g-- g-- g-- g-- gt- gt- g-- u-- n-- u-- gt- g--
+g-- gt- gt- gt- gt- g-- g-- g-- g-- d-- g-- g-- l-- g-- g-- g-- g-- g-- d-- d-- d-r d-- d-- d-- g-- g-- g-- g-- gt- g-- gt- gt- u-- u-- gt- g--
+g-- u-- u-- gt- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- d-- g-- g-- d-- d-- d-- u-- u-- d-- g-- g-- g-- g-- gt- gt- gt- gt- gt- g-- g--
+g-- u-- gt- gt- g-- g-- g-- d-r g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- d-- d-- d-r d-- gt- d-- d-- g-- g-- g-- g-- gt- gt- gt- g-- g-- g--
+gt- gt- gt- g-- gt- gt- g-- c-- c-- c-- c-- c-- m-- c-- c-- c-- c-- c-- g-- g-- d-- d-- d-- d-- d-- d-- g-- g-- g-- g-- g-- gt- gt- g-- g-- g--
+gt- gt- g-- gt- gt- g-- g-- c-- i-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- g-- d-- d-r d-- d-- d-- d-- g-- g-- g-- gt- gt- g-- g-- g-- g--
+g-- gt- gt- g-- g-- g-- g-- c-- i-- iv- iv- i-- l-- i-- iv- iv- i-- c-- g-- d-- g-- g-- d-- d-- d-- d-- g-- g-- g-- g-- l-- l-- gt- gt- g-- g--
+g-- g-- g-- g-- g-- gt- g-- c-- i-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- l-- l-- gt- gt- g-- g--
+g-- g-- l-- l-- l-- l-- l-- m-- l-- l-- l-- l-- io- l-- l-- l-- l-- m-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- gt- gt- g--
+g-- gt- l-- l-- g-- gt- g-- c-- i-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- g-- d-- g-- g-- g-- g-- g-- gz- gz- l-- l-- gz- gz- g-- gt- g--
+gt- gt- l-- l-- gt- gt- g-- c-- i-- iv- i-- i-- l-- i-- i-- iv- i-- c-- g-- g-- g-- g-- g-- d-r g-- g-- g-- gz- l-- l-- l-- l-- gz- g-- gt- g--
+gt- g-- l-- l-- gt- gt- g-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i-- c-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- l-- l-- lk- l-- gz- g-- g-- g--
+g-- gt- l-- l-- gt- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c-- g-- gt- g-- g-- g-- d-- g-- g-- g-- g-- l-- l-- l-- l-- gz- g-- gt- g--
+g-- g-- l-- l-- g-- gt- g-- g-- g-- gt- gt- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- u-- u-- gt- g-- g-- g-- gz- l-- l-- l-- l-- gz- gt- gt- g--
+g-- gt- l-- l-- g-- gt- gt- g-- gt- gt- g-- g-- d-r g-- gt- gt- g-- g-- g-- gt- gt- gt- gt- g-- g-- g-- g-- gz- gz- l-- l-- gz- gz- gt- g-- g--
+g-- g-- l-- l-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- gt- g-- g-- g-- g-- d-- g-- g-- g-- g-- l-- l-- g-- gt- g-- g-- g--
+g-- g-- l-- l-- g-- g-- g-- g-- gt- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g--
+w-- w-- wb- wb- w-- w-- w-- g-- g-- g-- w-- w-- w-- w-- w-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- g-- g-- g-- w-- wb- wb- w-- w-- w-- w-- w--
+w-- w-- wb- wb- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- wb- wb- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--

@@ -72,6 +72,9 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 			_, kd := e.coefficients(v, b.MaxHP)
 			defense = math.Max(1, math.Floor(float64(e.baseStats(v)[1])*(kd+k))) // 방패술 joins the defense coefficient against shots
 		}
+		if k := e.fx(u, content.FxArmorPierce); k > 0 {
+			defense *= math.Max(0, 1-k)
+		}
 		base = math.Max(1, float64(a.Attack)*af-defense*tf+level*R.PhysicalLevelScale)
 	}
 	out := base * s.Coeff
@@ -88,6 +91,7 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 	}
 	if s.Kind == content.KindMagic {
 		plus += float64(e.data.ElementTerrain(e.Cell(v.X, v.Y), s.Element)) / 100
+		plus += e.weatherSpellMod(s.Element)
 		out *= R.MagicPower
 		if R.MagicWardSpan > 0 {
 			out *= 1 - clamp((e.attributes(e.char(v.Character))[2]-R.MagicWardFrom)/R.MagicWardSpan, 0, 1)
@@ -199,6 +203,9 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 			e.fx(u, content.FxChargeAccuracy)*float64(u.Steps)
 		if direct && ranged && u.Steps >= 3 && e.mounted(u) && u.ActsIn(e.state.Turn, e.state.Army) {
 			h += e.fx(u, content.FxMountedShot)
+		}
+		if ranged && e.weather() == "wind" {
+			h -= 15
 		}
 		return clamp(h, R.HitFloor, R.HitCeil)
 	case content.KindMagic, content.KindStatus, content.KindMixed:
@@ -506,7 +513,7 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 			b := blow{share: share[v.ID], derived: derived, second: i == 1, x: x}
 			if i == 1 {
 				e.emit("double", u.ID, v.ID, 0)
-				b.share *= e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy)
+				b.share *= e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
 			}
 			push, canPush := content.Point{}, false
 			knock := i == 0 && v == aim && knocks && s.Kind == content.KindPhysical && e.has(u, content.FxKnockback)
@@ -530,6 +537,9 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 			if hit && s.Mark && !slices.Contains(marked, v) {
 				marked = append(marked, v)
 			}
+			if hit && s.Kind == content.KindPhysical && !s.Mark && e.has(u, content.FxStoneMark) && e.rangedAttack(u, aim, s) && !slices.Contains(marked, v) {
+				marked = append(marked, v)
+			}
 			if knock && canPush && hit && v.HP > 0 && !v.MoveLocked {
 				from := content.Point{X: v.X, Y: v.Y}
 				v.X, v.Y = push.X, push.Y
@@ -538,7 +548,11 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 		}
 	}
 	for _, v := range marked {
-		e.markCell(v.X, v.Y, s.Element)
+		el := s.Element
+		if el == "" && e.has(u, content.FxStoneMark) {
+			el = "earth"
+		}
+		e.markCell(v.X, v.Y, el)
 	}
 	return dealt
 }
@@ -719,6 +733,10 @@ func (e *Engine) victims(u, v *Unit, s content.Skill) (out []*Unit, share map[st
 				side(u.X+p.X, u.Y+p.Y, k)
 			}
 		}
+	}
+	if k := e.fx(u, content.FxTrample); k > 0 && !e.rangedAttack(u, v, s) {
+		side(u.X-dy, u.Y+dx, k)
+		side(u.X+dy, u.Y-dx, k)
 	}
 	if k := math.Max(e.fx(u, content.FxPierce), s.Pierce); k > 0 {
 		side(v.X+dx, v.Y+dy, k)
@@ -1098,6 +1116,9 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			if crit && s.TerrainTurns == 0 {
 				e.markCell(q.X, q.Y, s.Element)
 			}
+			if hit && q.HP > 0 && !ally && e.has(u, content.FxSpellInvert) {
+				invertBuffs(q)
+			}
 			if hit && q.HP > 0 && e.has(u, content.FxDispelBuffs) {
 				stripBuffs(q)
 			}
@@ -1111,6 +1132,11 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			}
 			if slow := int(e.fx(u, content.FxSpellSlow)); hit && n > 0 && q.HP > 0 && slow > 0 {
 				if e.applyStatus(q, "speed", e.extendHarmful(u, 1), -slow) {
+					e.emit("effect", u.ID, q.ID, 0)
+				}
+			}
+			if root := int(e.fx(u, content.FxSpellRoot)); hit && n > 0 && q.HP > 0 && root > 0 {
+				if e.applyStatus(q, "root", e.extendHarmful(u, root), 0) {
 					e.emit("effect", u.ID, q.ID, 0)
 				}
 			}
@@ -1160,13 +1186,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			q.MP += recovered
 			useful = recovered > 0
 		case "invert":
-			for k, st := range q.Status {
-				if content.StatStatuses[k] && st.Value > 0 {
-					st.Value = -st.Value
-					q.Status[k] = st
-					useful = true
-				}
-			}
+			useful = invertBuffs(q)
 		case "speed", "range", "physical_guard", "magic_guard":
 			useful = e.applyStatus(q, effect, turns, int(s.Coeff))
 		default:
@@ -1183,7 +1203,15 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			}
 		}
 		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally {
+			if root := int(e.fx(u, content.FxSpellRoot)); useful && q.HP > 0 && root > 0 {
+				if e.applyStatus(q, "root", e.extendHarmful(u, root), 0) {
+					e.emit("effect", u.ID, q.ID, 0)
+				}
+			}
 			e.poisonOnHit(u, q)
+		}
+		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && e.has(u, content.FxSpellInvert) {
+			useful = invertBuffs(q) || useful
 		}
 		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && e.has(u, content.FxDispelBuffs) {
 			useful = stripBuffs(q) || useful
@@ -1278,6 +1306,19 @@ func stripBuffs(q *Unit) bool {
 	return any
 }
 
+// invertBuffs flips every positive stat, speed or range buff on q into an equal debuff for the remaining turns.
+func invertBuffs(q *Unit) bool {
+	any := false
+	for k, st := range q.Status {
+		if (content.StatStatuses[k] || k == "speed" || k == "range") && st.Value > 0 {
+			st.Value = -st.Value
+			q.Status[k] = st
+			any = true
+		}
+	}
+	return any
+}
+
 // healAmount is what a heal spell of coefficient coeff restores: a share that grows with the caster's level plus
 // half its mind (Rules.HealLevelScale, HealMindShare), so a low-mind healer still heals and a high-mind one does not
 // outgrow the rest; the caster's medicine adds to it.
@@ -1292,8 +1333,8 @@ func (e *Engine) useItem(u *Unit, c Command) error {
 	if !ok {
 		return fail("InvalidItem")
 	}
-	if it.Effect == content.ItemPromote {
-		return fail("PromoteAway") // a seal is used off the field (promoteAway), where the officer can change weapons
+	if it.Effect == content.ItemPromote || it.Effect == content.ItemLearnTrait {
+		return fail("PromoteAway") // seals and manuals are used off the field (promoteAway)
 	}
 	if u.Acted {
 		return fail("ActionSpent")
@@ -1502,6 +1543,7 @@ func (e *Engine) endFaction() {
 			e.applyStatus(u, "speed", R.BuffTurns, k)
 		}
 		u.Moved = false
+		u.MovedFrom = nil
 		u.Acted = false
 		u.Attacked = false
 		u.Done = false

@@ -454,6 +454,16 @@
     "move": 2
    }
   },
+  "spell_root": {
+   "Name": "결박부",
+   "Desc": "책략이 적중한 적에게 1턴 동안 부동을 건다.",
+   "Kind": "talent",
+   "Tone": "magic",
+   "Cost": 900,
+   "Effects": {
+    "spell_root": 1
+   }
+  },
   "rough_terrain": {
    "Name": "험지이동",
    "Desc": "지형에 따른 이동력 저하가 없다.",
@@ -681,7 +691,7 @@
    }
   },
   "adaptable": {
-   "Name": "교변",
+   "Name": "책략방어",
    "Desc": "매 자기 차례 책략 피해 −20% 강화가 걸린다.",
    "Kind": "talent",
    "Tone": "guard",
@@ -1265,8 +1275,8 @@
    "Cost": 500
   },
   "penetrate_art": {
-   "Name": "관통",
-   "Desc": "관통 병법 사용 가능. 원거리 공격이 목표 뒤의 적까지 닿는다.",
+   "Name": "찌르기",
+   "Desc": "찌르기 병법 사용 가능. 원거리 공격이 목표 뒤의 적까지 닿는다.",
    "Kind": "tactic",
    "Tone": "attack",
    "Cost": 1000,
@@ -2106,7 +2116,7 @@
   },
   "castle_mind": {
    "Name": "수성",
-   "Desc": "성·성내·관문·열린 성문에서 정신력이 더 높으면 방어력을 정신력까지 올린다.",
+   "Desc": "성·성내·관문·열린 성문에서 방어력과 정신력 중 낮은 쪽을 높은 쪽까지 올린다.",
    "Kind": "talent",
    "Tone": "guard",
    "Cost": 1000,
@@ -2247,6 +2257,92 @@
    "Requires": [
     "ward_magic"
    ]
+  },
+  "spell_mimic": {
+   "Name": "책략모방",
+   "Desc": "자신의 4방에 인접한 아군·적군이 쓸 수 있는 책략을 자신도 사용한다.",
+   "Kind": "talent",
+   "Tone": "craft",
+   "Cost": 1200,
+   "Effects": {
+    "spell_mimic": 1
+   }
+  },
+  "stone_mark": {
+   "Name": "투석",
+   "Desc": "원거리 물리 공격이 명중한 모든 칸에 돌무더기 흔적을 남긴다.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 900,
+   "Effects": {
+    "stone_mark": 1
+   },
+   "Needs": [
+    "ranged"
+   ]
+  },
+  "emplaced_reach": {
+   "Name": "거치",
+   "Desc": "이번 차례에 이동하지 않았으면 원거리 공격 사거리 +2.",
+   "Kind": "talent",
+   "Tone": "move",
+   "Cost": 1000,
+   "Effects": {
+    "emplaced_reach": 2
+   },
+   "Needs": [
+    "ranged"
+   ]
+  },
+  "trample": {
+   "Name": "칼날바퀴",
+   "Desc": "근접 공격 때 바퀴 양옆의 칼날로 자신 기준 좌우 90° 인접 두 칸의 적에게도 40% 피해.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 900,
+   "Effects": {
+    "trample": 0.4
+   }
+  },
+  "double_power": {
+   "Name": "연속공격강화",
+   "Desc": "연속 공격(2타째)의 피해 배율 +50%p(기본 50% → 100%).",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 900,
+   "Effects": {
+    "double_power": 0.5
+   }
+  },
+  "spell_invert": {
+   "Name": "반전",
+   "Desc": "책략에 피격된 적의 모든 능력치 강화 상태를 약화 상태로 바꾼다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "spell_invert": 1
+   }
+  },
+  "armor_pierce": {
+   "Name": "관통",
+   "Desc": "물리 공격(반격 포함) 시 대상의 방어력을 10% 낮춰 피해를 계산한다.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "armor_pierce": 0.1
+   }
+  },
+  "surrounded_defense": {
+   "Name": "고군분투",
+   "Desc": "주변 8방의 적 1기마다 방어력 +4%.",
+   "Kind": "talent",
+   "Tone": "guard",
+   "Cost": 1200,
+   "Effects": {
+    "surrounded_defense": 0.04
+   }
   }
  }
 }

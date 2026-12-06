@@ -204,6 +204,9 @@ func (e *Engine) promotion(o *Character, c Command, it content.Item) (string, in
 // 장창병, a spear on a 궁기병) goes back to the warehouse with an unequip event. The promotion event names the
 // officer as Actor and Text and the new class as Target.
 func (e *Engine) promoteAway(c Command) error {
+	if it, ok := e.data.Items[c.Item]; ok && it.Effect == content.ItemLearnTrait {
+		return e.learnTraitAway(c, it)
+	}
 	o, class, required, err := e.awayPromotion(c)
 	if err != nil {
 		return err
@@ -223,6 +226,46 @@ func (e *Engine) promoteAway(c Command) error {
 		}
 	}
 	return nil
+}
+
+// learnTraitAway spends a learn_trait consumable (such as 봉추의 병법서) outside a battle to permanently teach its trait.
+func (e *Engine) learnTraitAway(c Command, it content.Item) error {
+	if !e.preparing() {
+		return fail("WrongPhase")
+	}
+	o := e.char(c.Target)
+	if !e.playable(o) || o.Dead || o.Temp {
+		return fail("InvalidTarget")
+	}
+	if e.state.Inventory[c.Item] < 1 {
+		return fail("MissingItem")
+	}
+	if !e.CanLearnTraitAway(c.Item, o.ID) {
+		return fail("AlreadyLearned")
+	}
+	e.state.Inventory[c.Item]--
+	o.Learned = append(o.Learned, it.Trait)
+	e.events = append(e.events, Event{Kind: "learn", Actor: o.ID, Target: it.Trait, Text: c.Item})
+	return nil
+}
+
+// CanLearnTraitAway reports whether the officer can consume a learn_trait item outside a battle.
+func (e *Engine) CanLearnTraitAway(item, id string) bool {
+	it, ok := e.data.Items[item]
+	if !ok || it.Effect != content.ItemLearnTrait || !e.preparing() || e.state.Inventory[item] < 1 {
+		return false
+	}
+	o := e.char(id)
+	if !e.playable(o) || o.Dead || o.Temp {
+		return false
+	}
+	if contains(o.Learned, it.Trait) {
+		return false
+	}
+	if o.TraitsOverride != nil {
+		return !contains(*o.TraitsOverride, it.Trait)
+	}
+	return !contains(e.data.Characters[o.Def].Traits, it.Trait)
 }
 
 // awayPromotion is the officer promoteAway would promote, into which class at which level, or why it cannot.

@@ -1,0 +1,273 @@
+{
+ "Nodes": [
+  {
+   "ID": "c28r-start",
+   "Kind": "explore",
+   "Explore": "explore28r_jiangxia",
+   "Opening": "c28r-open"
+  },
+  {
+   "ID": "c28r-council",
+   "Kind": "scene",
+   "Place": "강하 · 관청"
+  },
+  {
+   "ID": "c28r-a01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "급보입니다! 주유 도독이 강릉 동쪽에서 조인의 화살을 맞고 진채로 물러났습니다!"
+  },
+  {
+   "ID": "c28r-a02",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "조인이 틈을 타 오군을 밀어붙이려고 성 안 병력을 북쪽 들판으로 빼고 있답니다."
+  },
+  {
+   "ID": "c28r-a03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "주 도독이 다쳤단 말인가. 알았다, 물러가 쉬거라."
+  },
+  {
+   "ID": "c28r-a04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 지금이 때입니다. 조인은 북쪽, 주유는 동쪽에서 북동쪽 들판을 사이에 두고 맞붙었습니다. 강릉 성 안이 비었습니다."
+  },
+  {
+   "ID": "c28r-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "성 안에는 누가 남아 있소?"
+  },
+  {
+   "ID": "c28r-a06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "문관 진교와 남은 수비병뿐입니다. 조금 전 진교가 조인에게 보낸 전령을 잡아 병부를 거두어 두었습니다."
+  },
+  {
+   "ID": "c28r-a07",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun",
+   "Text": "강하에서 쾌선을 띄워 강릉 남서쪽 샛길로 돌아가십시오. 눈에 띄지 않게 정예 다섯만 뽑아 가야 합니다. 자룡 장군이 병부를 내밀면 서문이 열릴 것입니다. 다만 북동쪽 전선에 모습을 보이거나 시간이 지체되면 조인과 주유가 둘 다 성으로 들이닥칩니다."
+  },
+  {
+   "ID": "c28r-a08",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
+   "Text": "알겠습니다. 들키지 않게 서문으로 들어가 성 안 수비대부터 빠르게 정리하겠습니다."
+  },
+  {
+   "ID": "c28r-a09",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "zhugeliang",
+   "Text": "잠깐만유, 군사. 도독이 피 흘려 싸우는 성을 우리가 뒤로 돌아가 줍는 거유?"
+  },
+  {
+   "ID": "c28r-a10",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "익덕의 말이 틀리지 않소. 오군과 등을 돌리는 일이오."
+  },
+  {
+   "ID": "c28r-a11",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "guanyu·zhangfei",
+   "Text": "약조는 오군이 취하지 못하면 우리가 취한다는 것이었습니다. 무엇보다 형주는 본디 유표 공의 땅이지 강동 땅이 아닙니다."
+  },
+  {
+   "ID": "c28r-a12",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "……형주는 경승 공의 아들, 유기 조카의 땅이오. 우리가 대신 받아 지켜 주는 것이오."
+  },
+  {
+   "ID": "c28r-a13",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhaoyun",
+   "Text": "출진하세. 자룡, 병부를 챙겨 앞장서게. 강릉 서문으로 간다."
+  },
+  {
+   "ID": "c28r-battle",
+   "Kind": "battle",
+   "Stage": "B28R"
+  },
+  {
+   "ID": "c28r-wall-branch",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "flag:flag-b28r-spotted"
+     ],
+     "Next": "c28r-wall-spotted"
+    }
+   ],
+   "Else": "c28r-wall-stealth"
+  },
+  {
+   "ID": "c28r-wall-stealth",
+   "Kind": "scene",
+   "Place": "강릉 · 동문 성벽 앞"
+  },
+  {
+   "ID": "c28r-w01",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "zhouyu",
+   "Text": "도독, 수고하셨소. 이 성은 이미 주인이 있소."
+  },
+  {
+   "ID": "c28r-w02",
+   "Kind": "say",
+   "Speaker": "zhouyu",
+   "Listener": "zhaoyun",
+   "Text": "유비…… 제갈량……! 내가 피 흘려 잡은 성을……!"
+  },
+  {
+   "ID": "c28r-w03",
+   "Kind": "say",
+   "Speaker": "chengpu",
+   "Listener": "zhouyu",
+   "Text": "도독! 상처가 터졌습니다! 어서 진채로 물러나십시오!"
+  },
+  {
+   "ID": "c28r-w04",
+   "Kind": "say",
+   "Speaker": "lumeng",
+   "Listener": "zhaoyun",
+   "Text": "……이 셈은 여기서 끝나지 않을 것이오.",
+   "Next": "c28r-after"
+  },
+  {
+   "ID": "c28r-wall-spotted",
+   "Kind": "scene",
+   "Place": "강릉 · 동문 성벽 앞"
+  },
+  {
+   "ID": "c28r-ws01",
+   "Kind": "say",
+   "Speaker": "zhouyu",
+   "Listener": "zhaoyun",
+   "Text": "크윽…… 조인과 싸우다 남은 병력으로 유비군까지 당할 줄이야……!"
+  },
+  {
+   "ID": "c28r-ws02",
+   "Kind": "say",
+   "Speaker": "chengpu",
+   "Listener": "zhouyu",
+   "Text": "도독! 상처가 벌어졌습니다! 일단 동쪽으로 물러나십시오!"
+  },
+  {
+   "ID": "c28r-ws03",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "조인군도 북쪽 양양으로 달아났고, 오군도 물러났습니다. 강릉은 우리 손에 들어왔습니다."
+  },
+  {
+   "ID": "c28r-after",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c28r-b01",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "현덕 공, 우리 오군이 적벽에서 피를 흘리고 강릉 앞에서 도독까지 다쳤소. 그 성에 어찌 유씨 깃발이 꽂혀 있소?"
+  },
+  {
+   "ID": "c28r-b02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "lusu",
+   "Text": "자경 선생, 진정하십시오. 강릉은 본디 유표 공의 땅입니다. 아드님 유기 공자께서 살아 계시는데 숙부가 대신 지키는 것이 어찌 잘못입니까?"
+  },
+  {
+   "ID": "c28r-b03",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "그렇다면 묻겠소. 유기 공자는 지금 자리에 누워 계시오. 만약 공자께서 돌아가시면 어찌하실 작정이오?"
+  },
+  {
+   "ID": "c28r-b04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "lusu",
+   "Text": "조카가 백세수를 누리지 못한다면, 그때는 강릉을 강동에 돌려드리겠소."
+  },
+  {
+   "ID": "c28r-b05",
+   "Kind": "say",
+   "Speaker": "lusu",
+   "Listener": "liubei",
+   "Text": "……현덕 공의 그 말씀, 종이에 적어 두겠소. 도독께는 제가 가서 겨우 달래 보리다."
+  },
+  {
+   "ID": "c28r-b06",
+   "Kind": "narrate",
+   "Text": "노숙이 읍하고 관청을 나섰다."
+  },
+  {
+   "ID": "c28r-b07",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형, 우리 진짜로 돌려줄 거유?"
+  },
+  {
+   "ID": "c28r-b08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "……진교가 지키던 무기고부터 정리하게. 조인이 남기고 간 강철 창과 갑옷이 많다고 하니 군사들에게 나누어 주세."
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c28r-open",
+   "Kind": "scene",
+   "Place": "강하 · 나루"
+  },
+  {
+   "ID": "c28r-o01",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Listener": "liubei",
+   "Text": "주 도독이 강릉 동쪽까지 올라와 조인과 붙었다는군. 관청으로 가 보세. 공명이 기다리고 있네."
+  },
+  {
+   "ID": "c28r-o02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "jianyong",
+   "Text": "알겠네. 군사들 둘러보고 바로 가세."
+  },
+  {
+   "ID": "c28r-open-back",
+   "Kind": "back"
+  },
+  {
+   "ID": "c28r-camp-out",
+   "Kind": "back",
+   "Leave": true
+  }
+ ]
+}

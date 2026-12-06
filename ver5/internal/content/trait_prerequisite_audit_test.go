@@ -188,3 +188,35 @@ func TestOfficerTraitsDoNotDuplicateOwnClass(t *testing.T) {
 		})
 	}
 }
+
+// TestClassPoolDoesNotDuplicateAncestors catches promoted classes whose own Pool repeats a trait
+// already taught by a lower-tier class they promote from (Data.link inherits ancestor Pools automatically).
+func TestClassPoolDoesNotDuplicateAncestors(t *testing.T) {
+	d, err := Load("../../assets/data")
+	require.NoError(t, err)
+	for id, cls := range d.Classes {
+		ancestors := map[string]bool{}
+		var up func(string)
+		up = func(target string) {
+			for from, f := range d.Classes {
+				if slices.Contains(f.Promotes, target) && !ancestors[from] {
+					ancestors[from] = true
+					up(from)
+				}
+			}
+		}
+		up(id)
+		if len(ancestors) == 0 {
+			continue
+		}
+		t.Run(id, func(t *testing.T) {
+			for _, tr := range cls.Pool {
+				for anc := range ancestors {
+					if slices.Contains(d.Classes[anc].Pool, tr) {
+						t.Errorf("%s (%s) Pool duplicates ancestor %s (%s) trait %s", id, cls.Name, anc, d.Classes[anc].Name, tr)
+					}
+				}
+			}
+		})
+	}
+}

@@ -34,7 +34,7 @@ const (
 
 func (g *Game) showTurn(round int, faction, army string) {
 	g.turnBanner = &turnBanner{round: round, faction: faction, army: army}
-	if faction == "enemy" {
+	if faction == "enemy" || faction == "third" {
 		g.sfx("turn-enemy")
 	} else {
 		g.sfx("turn")
@@ -111,7 +111,7 @@ func (g *Game) armyColor(faction, army string) color.NRGBA {
 
 func turnColor(faction string) color.NRGBA {
 	switch faction {
-	case "enemy":
+	case "enemy", "third":
 		return color.NRGBA{R: 232, G: 192, B: 74, A: 255}
 	case "support":
 		return color.NRGBA{R: 120, G: 180, B: 240, A: 255}

@@ -793,7 +793,7 @@
    ]
   },
   "penetrate": {
-   "Name": "관통",
+   "Name": "찌르기",
    "Desc": "목표 뒤의 적도 50% 피해를 받는다.",
    "Kind": "physical",
    "Mode": "ranged",

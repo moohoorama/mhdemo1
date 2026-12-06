@@ -1,0 +1,184 @@
+{
+ "ID": "B31R",
+ "Name": "낙성 · 낙봉파 전투",
+ "Faction": "wei",
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "익주군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "liubei",
+  "pangtong",
+  "weiyan"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "at:weiyan:70",
+    "at:liubei:70"
+   ],
+   "Text": "유비와 위연이 남동쪽 퇴각 출구에 도달 (또는 적 전멸)"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "defeated:weiyan"
+   ],
+   "Text": "위연 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "no-casualty",
+   "Text": "아군 장수 추가 퇴각 없이 탈출",
+   "If": [
+    "!defeated:ally"
+   ],
+   "Flag": "flag-b31r-saved",
+   "Reward": {
+    "pangtong_manual": 1
+   }
+  }
+ ],
+ "Reward": {
+  "money": 3500
+ },
+ "TurnLimit": 22,
+ "Map": "map31r.json",
+ "Allies": [
+  {"X": 23, "Y": 11},
+  {"X": 24, "Y": 11},
+  {"X": 23, "Y": 12},
+  {"X": 24, "Y": 12},
+  {"X": 23, "Y": 13},
+  {"X": 24, "Y": 13},
+  {"X": 19, "Y": 19},
+  {"X": 20, "Y": 19},
+  {"X": 19, "Y": 18},
+  {"X": 20, "Y": 20}
+ ],
+ "Recommend": {
+  "liubei": {"X": 23, "Y": 12},
+  "pangtong": {"X": 19, "Y": 19},
+  "weiyan": {"X": 20, "Y": 19}
+ },
+ "Areas": [
+  {"ID": 1, "Name": "유비 본군", "Rect": {"X": 23, "Y": 11, "W": 2, "H": 3}},
+  {"ID": 2, "Name": "방통 별동대", "Rect": {"X": 19, "Y": 18, "W": 2, "H": 3}},
+  {"ID": 70, "Name": "남동 퇴각 출구", "Rect": {"X": 30, "Y": 22, "W": 4, "H": 3}}
+ ],
+ "Groups": [
+  {
+   "Name": "본군",
+   "Area": 1,
+   "Required": [
+    "liubei"
+   ]
+  },
+  {
+   "Name": "별동대",
+   "Area": 2,
+   "Required": [
+    "pangtong",
+    "weiyan"
+   ]
+  }
+ ],
+ "Enemies": [
+  {"Character": "zhangren", "X": 14, "Y": 19, "Rank": "boss", "Group": "ambush", "Policy": "hold", "Facing": "SE", "Faction": "wei"},
+  {"Character": "liuxun", "X": 17, "Y": 6, "Rank": "commander", "Group": "luocheng", "Policy": "assault", "Facing": "SE", "Faction": "wei"},
+  {"Character": "wuyi", "X": 18, "Y": 7, "Rank": "officer", "Group": "luocheng", "Policy": "assault", "Facing": "SE", "Faction": "wei"},
+  {"Character": "troop_footman", "X": 19, "Y": 6, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 20, "Y": 6, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 19, "Y": 7, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 20, "Y": 7, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 17, "Y": 5, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 18, "Y": 5, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 16, "Y": 7, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 16, "Y": 6, "Rank": "troop", "Group": "luocheng", "Policy": "assault", "Facing": "SE"}
+ ],
+ "Events": [
+  {
+   "ID": "luofengpo-ambush",
+   "If": ["round>=1"],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {"Side": "enemy", "Character": "troop_bandit", "X": 15, "Y": 18, "Rank": "troop", "Group": "ambush-van", "Policy": "assault", "Facing": "SE"},
+      {"Side": "enemy", "Character": "troop_archer", "X": 16, "Y": 18, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "SE"},
+      {"Side": "enemy", "Character": "troop_bandit", "X": 15, "Y": 20, "Rank": "troop", "Group": "ambush-van", "Policy": "assault", "Facing": "NE"},
+      {"Side": "enemy", "Character": "troop_archer", "X": 16, "Y": 20, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "NE"},
+      {"Side": "enemy", "Character": "troop_bandit", "X": 13, "Y": 18, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "SE"},
+      {"Side": "enemy", "Character": "troop_archer", "X": 12, "Y": 19, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "SE"},
+      {"Side": "enemy", "Character": "troop_bandit", "X": 13, "Y": 20, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "NE"},
+      {"Side": "enemy", "Character": "troop_archer", "X": 14, "Y": 20, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "NE"},
+      {"Side": "enemy", "Character": "troop_bandit", "X": 11, "Y": 19, "Rank": "troop", "Group": "ambush", "Policy": "hold", "Facing": "SE"}
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "zhangren", "Text": "흰 말을 탄 자가 유비다! 한 발도 아끼지 말고 쏴라!", "Listener": "pangtong"}
+     ]
+    },
+    {"Kind": "damage", "Targets": ["pangtong"], "Value": 99},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "pangtong", "Text": "크윽…… 낙봉파라더니, 내 명줄이 여기까지인가……!", "Listener": "weiyan"}
+     ]
+    },
+    {"Kind": "remove", "Targets": ["pangtong"]},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "weiyan", "Text": "방 군사! ……복병이다! 동쪽 길로 뚫고 나가야 한다!", "Listener": "liubei"},
+      {"Actor": "liuxun", "Text": "장임 장군이 샛길을 덮쳤다! 우리도 성 밖으로 나가 유비 본군을 쳐라!", "Listener": "all"}
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "se-rear-ambush",
+   "If": ["round>=2"],
+   "Do": [
+    {"Kind": "ai", "Targets": ["ambush"], "Policy": "assault"},
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {"Side": "enemy", "Character": "troop_bandit", "X": 26, "Y": 21, "Rank": "officer", "Group": "rear", "Policy": "assault", "Facing": "NW"},
+      {"Side": "enemy", "Character": "troop_bandit", "X": 27, "Y": 22, "Rank": "troop", "Group": "rear", "Policy": "assault", "Facing": "NW"},
+      {"Side": "enemy", "Character": "troop_archer", "X": 28, "Y": 21, "Rank": "troop", "Group": "rear", "Policy": "assault", "Facing": "NW"},
+      {"Side": "enemy", "Character": "troop_footman", "X": 27, "Y": 23, "Rank": "troop", "Group": "rear", "Policy": "assault", "Facing": "NW"}
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "liubei", "Text": "동남쪽 후방에도 복병이 나타났소! 퇴로가 막히기 전에 별동대를 받아 남동쪽 출구로 돌파하세!", "Listener": "all"}
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": []
+}

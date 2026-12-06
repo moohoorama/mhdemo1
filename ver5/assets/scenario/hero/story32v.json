@@ -1,0 +1,115 @@
+{
+ "Nodes": [
+  {
+   "ID": "c32v-yangping",
+   "Kind": "scene",
+   "Place": "양평관 · 관청"
+  },
+  {
+   "ID": "c32v-a01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 상용의 공명 선생이 한수 길에 깃발을 늘려 남정의 하후연을 묶어 두고 있습니다. 지금이 무도를 넘어 진창을 칠 때입니다."
+  },
+  {
+   "ID": "c32v-a02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fazheng·huangzhong",
+   "Text": "그렇다면 효직과 한승 장군이 양평관을 굳게 지켜 주게. 하후연이 뒤늦게 돌아서더라도 이곳이 뚫리면 안 되네."
+  },
+  {
+   "ID": "c32v-a03",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "걱정 마십시오, 주공. 늙은 뼈마디가 아직 멀쩡합니다. 양평관 문턱은 파리 한 마리 못 넘기게 막겠습니다."
+  },
+  {
+   "ID": "c32v-a04",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "좋소. 양평관은 두 분께 맡기고, 우리는 저족 우두머리 뇌정의 안내를 받아 산맥 소로로 빠져 위수 북안의 진창을 급습하지요."
+  },
+  {
+   "ID": "c32v-a05",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "하하, 진창 창고에 곡식만 아니라 술독도 좀 쌓여 있으면 좋겠구먼! 형님, 어서 갑시다!"
+  },
+  {
+   "ID": "c32v-walk",
+   "Kind": "explore",
+   "Explore": "explore32v_camp"
+  },
+  {
+   "ID": "c32v-battle",
+   "Kind": "battle",
+   "Stage": "B32V",
+   "Text": "진창 급습 — 출전 준비"
+  },
+  {
+   "ID": "c32v-chencang",
+   "Kind": "scene",
+   "Place": "진창 · 관청"
+  },
+  {
+   "ID": "c32v-b01",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공, 진창성의 곡식 창고를 고스란히 손에 넣었습니다. 동쪽 큰길로 나가면 장안이 지척이니 조조도 손 놓고 앉아 있지는 못할 것입니다."
+  },
+  {
+   "ID": "c32v-b02",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "곽회란 놈, 성문을 닫아걸고 꽤 질기게 버티더구먼. 근디 조조 놈은 두통 때문에 장안에 묶여 있는 거 아니유?"
+  },
+  {
+   "ID": "c32v-b03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong·zhangfei",
+   "Text": "방심할 수 없네, 익덕. 조조는 가만히 당하고 있을 사람이 아닐세. 우리가 촉과 한중에 힘을 쏟은 사이 다른 곳을 찔러 올지도 모르니, 양평관과 형주에 전령을 띄워 두게."
+  },
+  {
+   "ID": "c32v-changan",
+   "Kind": "scene",
+   "Place": "장안 · 조조 막사"
+  },
+  {
+   "ID": "c32v-c01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "caocao",
+   "Text": "승상, 급보입니다! 유비군이 무도 산맥 소로로 빠져나와 위수를 건너 진창을 빼앗았습니다!"
+  },
+  {
+   "ID": "c32v-c02",
+   "Kind": "say",
+   "Speaker": "liuye",
+   "Listener": "caocao",
+   "Text": "승상, 진창을 내주면 유비와 서량이 맞닿습니다. 조휴 장군이 잔도로 달려갔으나 이미 늦었습니다."
+  },
+  {
+   "ID": "c32v-c03",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liuye",
+   "Text": "유비가 촉과 한중에 저만큼 병력을 쏟았다면…… 형주는 괜찮은지 보자."
+  },
+  {
+   "ID": "c32v-c04",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liuye",
+   "Text": "자효에게 명을 내려 양양 서쪽으로 밀고 들어가라 이르거라. 그리고 한중의 묘재에게는 한중을 버리고 돌아오라 전하라."
+  }
+ ],
+ "Events": []
+}

@@ -171,9 +171,9 @@
     16,
     12,
     5,
-    10,
-    8,
-    20
+    9,
+    9,
+    19
    ],
    "HPFactor": 3,
    "MPBase": 24,
@@ -185,7 +185,10 @@
     "vital_strike",
     "impact",
     "mobile_attack",
-    "mobile_guard"
+    "mobile_guard",
+    "charge",
+    "trample",
+    "defense_increase"
    ],
    "Plan": [
     {
@@ -463,7 +466,7 @@
     "fire_arrow_art",
     "rapid_art",
     "agility_increase",
-    "close_shot"
+    "armor_pierce"
    ],
    "Plan": [
     {
@@ -510,10 +513,10 @@
    "Move": 6,
    "Range": 1,
    "Bonus": [
-    16,
+    17,
     12,
-    4,
-    10,
+    5,
+    9,
     9,
     16
    ],
@@ -526,10 +529,11 @@
    "Portrait": "royal_guard",
    "Pool": [
     "diagonal",
-    "charge_strike",
     "impact",
     "vital_strike",
-    "attack_increase"
+    "attack_increase",
+    "armor_pierce",
+    "surrounded_defense"
    ],
    "Plan": [
     {
@@ -675,7 +679,8 @@
     "penetrate_art",
     "rapid_art",
     "range_power",
-    "dense_fire"
+    "dense_fire",
+    "double_power"
    ],
    "Plan": [
     {
@@ -731,7 +736,9 @@
    "Pool": [
     "siegecraft",
     "cross_strike",
-    "attack_increase"
+    "morale_increase",
+    "stone_mark",
+    "emplaced_reach"
    ],
    "Plan": [
     {
@@ -1056,7 +1063,9 @@
     "stratagem_spread",
     "status_double",
     "weak_point",
-    "mind_increase"
+    "mind_increase",
+    "spread",
+    "spell_invert"
    ],
    "Plan": [
     {
@@ -1200,7 +1209,6 @@
     "exhort_boost",
     "lasting_buffs",
     "terrain_mend",
-    "mind_increase",
     "ward_physical",
     "ward_physical_spread",
     "ward_magic",
@@ -1616,7 +1624,7 @@
     "vital_strike",
     "crit_boost",
     "relief",
-    "attack_increase",
+    "morale_increase",
     "drain"
    ],
    "Plan": [

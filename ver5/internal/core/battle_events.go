@@ -87,8 +87,8 @@ func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 				p := placements[next]
 				next++
 				side := "ally"
-				if sp.Side == "enemy" {
-					side = "enemy"
+				if sp.Side == "enemy" || sp.Side == "third" {
+					side = sp.Side
 				}
 				u := e.spawn(sp.Character, sp.Character, side, p.X, p.Y, sp)
 				e.faceObjective(u, nil)
@@ -180,6 +180,8 @@ func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 			}
 		case "terrain":
 			e.changeTerrain(stage, a)
+		case "weather":
+			e.state.Weather = a.State
 		case "ai":
 			for _, t := range a.Targets {
 				for _, u := range e.matching(t) {
@@ -375,13 +377,20 @@ func (e *Engine) markState(k string) bool {
 }
 
 // ageTerrain counts a round off every temporary state; the ones that run out turn into what the data says.
+// In rain, burning ground states ("e", "F") lose 2 turns per round (halving duration).
+// In wind, burning tiles have a 50% chance per round to spread 1 cell downwind.
 func (e *Engine) ageTerrain() {
 	stage := e.data.Stages[e.state.Stage]
+	rain := e.weather() == "rain"
 	var done []TileState
 	kept := e.state.TileStates[:0:0]
 	for _, o := range e.state.TileStates {
 		if o.Turns > 0 {
-			if o.Turns--; o.Turns == 0 {
+			step := 1
+			if rain && (o.State == "e" || o.State == "F") {
+				step = 2
+			}
+			if o.Turns -= step; o.Turns <= 0 {
 				done = append(done, o)
 				continue
 			}
@@ -395,6 +404,9 @@ func (e *Engine) ageTerrain() {
 			next = string(content.NoLayer)
 		}
 		e.setState(stage, o.X, o.Y, next, 0)
+	}
+	if e.weather() == "wind" {
+		e.weatherSpreadFire()
 	}
 }
 

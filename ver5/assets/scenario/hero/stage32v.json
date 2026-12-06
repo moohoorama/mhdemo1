@@ -1,0 +1,580 @@
+{
+ "ID": "B32V",
+ "Name": "진창 급습",
+ "Faction": "wei",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "barbarian",
+   "Name": "저족 길잡이",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "liubei",
+  "zhangfei",
+  "pangtong"
+ ],
+ "Excluded": [
+  "huangzhong",
+  "fazheng",
+  "huojun",
+  "guanyu",
+  "mifang",
+  "zhugeliang",
+  "zhaoyun",
+  "weiyan"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "at:ally:10"
+   ],
+   "Text": "아군이 진창 관청에 선다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "defeated:zhangfei"
+   ],
+   "Text": "장비 퇴각"
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map32v.json",
+ "Allies": [
+  {
+   "X": 7,
+   "Y": 19
+  },
+  {
+   "X": 8,
+   "Y": 19
+  },
+  {
+   "X": 6,
+   "Y": 20
+  },
+  {
+   "X": 7,
+   "Y": 20
+  },
+  {
+   "X": 8,
+   "Y": 20
+  },
+  {
+   "X": 5,
+   "Y": 20
+  },
+  {
+   "X": 6,
+   "Y": 19
+  },
+  {
+   "X": 7,
+   "Y": 18
+  },
+  {
+   "X": 8,
+   "Y": 18
+  },
+  {
+   "X": 5,
+   "Y": 21
+  }
+ ],
+ "Recommend": {
+  "liubei": {
+   "X": 7,
+   "Y": 19
+  },
+  "zhangfei": {
+   "X": 8,
+   "Y": 19
+  },
+  "pangtong": {
+   "X": 6,
+   "Y": 20
+  }
+ },
+ "Party": [
+  {
+   "Character": "leiting",
+   "X": 7,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "di-guides",
+   "Policy": "assault",
+   "Faction": "barbarian",
+   "AI": true,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 6,
+   "Y": 16,
+   "Shift": -0.1,
+   "Group": "di-guides",
+   "Policy": "assault",
+   "Faction": "barbarian",
+   "AI": true,
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 8,
+   "Y": 16,
+   "Shift": -0.1,
+   "Group": "di-guides",
+   "Policy": "assault",
+   "Faction": "barbarian",
+   "AI": true,
+   "Facing": "NE"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "wei-bridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "wei-bridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 10,
+   "Shift": -0.18,
+   "Group": "wei-bridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 10,
+   "Shift": -0.18,
+   "Group": "wei-bridge",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 6,
+   "Shift": -0.18,
+   "Group": "wei-west",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 13,
+   "Y": 6,
+   "Shift": -0.18,
+   "Group": "wei-west",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "guohuai",
+   "X": 18,
+   "Y": 5,
+   "Rank": "commander",
+   "Shift": -0.05,
+   "Group": "wei-chencang",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 8,
+   "Shift": -0.18,
+   "Group": "wei-chencang",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 7,
+   "Shift": -0.18,
+   "Group": "wei-chencang",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 6,
+   "Shift": -0.18,
+   "Group": "wei-chencang",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 6,
+   "Shift": -0.18,
+   "Group": "wei-chencang",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 21,
+   "Y": 6,
+   "Shift": -0.18,
+   "Group": "wei-chencang",
+   "Policy": "hold",
+   "Faction": "wei",
+   "Facing": "SW"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 18,
+    "Y": 5,
+    "W": 1,
+    "H": 1
+   },
+   "Name": "진창 관청",
+   "Description": "점령해야 할 진창성 관청"
+  },
+  {
+   "ID": 20,
+   "Rect": {
+    "X": 27,
+    "Y": 17,
+    "W": 1,
+    "H": 1
+   },
+   "Name": "우하단 잔도 남단",
+   "Description": "아군이 서면 잔도에 불을 놓아 끊는다"
+  },
+  {
+   "ID": 21,
+   "Rect": {
+    "X": 27,
+    "Y": 13,
+    "W": 1,
+    "H": 4
+   },
+   "Name": "우하단 잔도",
+   "Description": "조휴 원군이 건너는 4칸 잔도"
+  },
+  {
+   "ID": 30,
+   "Rect": {
+    "X": 10,
+    "Y": 5,
+    "W": 4,
+    "H": 3
+   },
+   "Name": "진창 서문 앞",
+   "Description": "아군이 서문에 접근하는 구역"
+  },
+  {
+   "ID": 31,
+   "Rect": {
+    "X": 14,
+    "Y": 6,
+    "W": 1,
+    "H": 1
+   },
+   "Name": "진창 서문",
+   "Description": "곽회가 닫아걸 진창성 서문"
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b32v-zhangfei-caoxiu",
+   "Ally": "zhangfei",
+   "Enemy": "caoxiu",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "caoxiu": "heavy_cavalry"
+   },
+   "Text": "장비가 급히 달려온 조휴와 맞붙어 기세를 꺾었다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "장비가 조휴 앞을 가로막다",
+     "Speech": "늦게 달려온 위나라 젊은 장수구먼! 진창 구경은 여기서 끝내야겄어!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "조휴가 창을 고쳐 쥐다",
+     "Speech": "조휴 문열이다! 진창은 한 치도 내줄 수 없다!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장비의 사모에 조휴가 밀려나다",
+     "Speech": "크윽…… 이 힘은!",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "조휴가 반격하나 장비가 받아 내다",
+     "Speech": "기세는 좋구먼, 근디 팔심이 모자라유!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조휴가 장비의 찌르기를 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "draw",
+     "Title": "조휴가 말을 돌려 대열을 정비하다",
+     "Speech": "정면으로 밀어붙일 상대가 아니다! 대열을 모아 성을 지켜라!",
+     "Side": 1,
+     "Duration": 2.4
+    }
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b32v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guohuai",
+       "Text": "남서쪽 산맥 소로에서 촉군이?! 위수를 건너기 전에 다리 초소부터 막고, 잔도 쪽 조휴 장군에게 급보를 띄워라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "pangtong",
+        "Facing": "SE"
+       },
+       {
+        "Kind": "face",
+        "Unit": "liubei",
+        "Facing": "NW"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "주공, 서쪽 여울과 중앙 목교로 위수를 건너 진창 관청을 쥐십시오. 우하단 잔도로 조휴의 원군이 달려올 터이니, 날랜 부대로 잔도 남단에 불을 놓아 끊어 두면 한결 수월합니다.",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "pangtong",
+        "Facing": "NE"
+       },
+       {
+        "Kind": "face",
+        "Unit": "liubei",
+        "Facing": "NE"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "burn-se-plank",
+   "If": [
+    "at:ally:20"
+   ],
+   "Do": [
+    {
+     "Kind": "terrain",
+     "Area": 21,
+     "State": "x"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "우하단 잔도를 끊었습니다! 조휴의 원군은 중앙 목교로 크게 돌아와야 할 것입니다.",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "guohuai-close-west",
+   "If": [
+    "at:ally:30",
+    "alive:guohuai"
+   ],
+   "Do": [
+    {
+     "Kind": "terrain",
+     "Area": 31,
+     "State": "-"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guohuai",
+       "Text": "서쪽 여울을 건너왔구나! 서문을 닫아걸고 조휴 장군이 올 때까지 성을 굳게 지켜라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "caoxiu-arrive",
+   "If": [
+    "round>=4",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "caoxiu",
+       "X": 27,
+       "Y": 22,
+       "Rank": "officer",
+       "Shift": -0.05,
+       "Group": "caoxiu-reinforce",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NE"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 27,
+       "Y": 23,
+       "Shift": -0.2,
+       "Group": "caoxiu-reinforce",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NE"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 28,
+       "Y": 23,
+       "Shift": -0.2,
+       "Group": "caoxiu-reinforce",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NE"
+      },
+      {
+       "Character": "troop_horse_archer",
+       "X": 27,
+       "Y": 24,
+       "Shift": -0.2,
+       "Group": "caoxiu-reinforce",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "NE"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoxiu",
+       "Text": "진창이 급습당했다니! 잔도를 타고 단숨에 달려가 곽회 장군을 구한다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 2500
+ },
+ "Weather": "snow"
+}

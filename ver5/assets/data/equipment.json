@@ -585,6 +585,24 @@
     "resolve_strike"
    ]
   },
+  "strategist_talisman": {
+   "Name": "정신부",
+   "Desc": "강릉의 진교가 지니고 있던 부적 달린 부채. 책략이 적중한 적에게 부동을 건다.",
+   "Slot": "weapon",
+   "Type": "fan",
+   "Icon": "talisman",
+   "Bonus": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "spell_root"
+   ]
+  },
   "fangtian_halberd": {
    "Name": "방천화극",
    "Desc": "요극: 적을 퇴각시키면 일반 공격 사거리 내의 적 1기를 피해 50%로 공격하고, 그 적도 퇴각하면 이어서 공격한다.",
@@ -993,6 +1011,78 @@
    ],
    "Traits": [
     "silk_kerchief"
+   ]
+  },
+  "golden_chain_armor": {
+   "Name": "금쇄갑",
+   "Desc": "황금 고리를 촘촘히 엮은 갑옷. 군율: 해로운 상태이상과 약화에 걸리지 않는다.",
+   "Slot": "armor",
+   "Type": "armor",
+   "Icon": "iron_armor",
+   "Bonus": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "discipline"
+   ]
+  },
+  "iron_core_bow": {
+   "Name": "철태궁",
+   "Desc": "쇠심을 박아 만든 강궁. 백발백중: 원거리 공격이 반드시 명중한다.",
+   "Slot": "weapon",
+   "Type": "bow",
+   "Icon": "steel_bow",
+   "Bonus": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "sure_shot"
+   ]
+  },
+  "liguang_bow": {
+   "Name": "이광의 활",
+   "Desc": "전한 비장군 이광이 썼다는 명궁. 하후연이 지니고 다녔다. 십자사격: 선택한 적과 상하좌우의 적을 함께 쏜다.",
+   "Slot": "weapon",
+   "Type": "bow",
+   "Icon": "steel_bow",
+   "Bonus": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "cross_shot_art"
+   ]
+  },
+  "silver_armor": {
+   "Name": "백은갑옷",
+   "Desc": "은빛 미늘을 정교하게 엮어 기운을 흩는 명갑. 책략방어: 매 자기 차례 책략 피해 −20% 강화가 걸린다.",
+   "Slot": "armor",
+   "Type": "armor",
+   "Icon": "mirror",
+   "Bonus": [
+    0,
+    4,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Traits": [
+    "adaptable"
    ]
   }
  }

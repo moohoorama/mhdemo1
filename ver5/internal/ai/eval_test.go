@@ -147,3 +147,34 @@ func TestPlayerCuresAConfusedAlly(t *testing.T) {
 		assert.Equal(t, "archer1", c.Target)
 	})
 }
+
+func TestPlayerDefendsDefeatArea(t *testing.T) {
+	e := battleIn(t, func(d *content.Data) {
+		st := &d.Stages[0]
+		st.Areas = []content.Area{{ID: 10, Rect: content.MapRect{X: 0, Y: 0, W: 1, H: 1}, Name: "hq"}}
+		st.Defeat = append(st.Defeat, content.Goal{If: []string{"at:enemy:10"}, Text: "enemy enters hq"})
+		st.Enemies[0].X, st.Enemies[0].Y = 2, 0
+	})
+	o := e.Observe()
+	var me *core.UnitView
+	for i := range o.UnitViews {
+		if o.UnitViews[i].ID == "archer1" {
+			me = &o.UnitViews[i]
+		}
+	}
+	require.NotNil(t, me)
+	// Rank builds defendCells from Defeat at:enemy:10 even when SubGoals is false.
+	ranked := Rank(e, me.ID, Player, true)
+	require.NotEmpty(t, ranked)
+	x := &evaluator{
+		Eval:        Player,
+		e:           e,
+		o:           o,
+		me:          me,
+		defendCells: map[content.Point]bool{{X: 0, Y: 0}: true},
+	}
+	boss := x.unit("boss")
+	require.NotNil(t, boss)
+	assert.True(t, x.nearDefendArea(boss.X, boss.Y, 4))
+	assert.True(t, x.menaces(boss))
+}

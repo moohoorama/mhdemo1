@@ -1,0 +1,158 @@
+{
+ "Nodes": [
+  {
+   "ID": "c31r-start",
+   "Kind": "scene",
+   "Place": "부수관 · 관청"
+  },
+  {
+   "ID": "c31r-a01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "낙성으로 가는 길은 둘입니다. 동쪽 큰길은 넓어 대군이 지나기 좋고, 남서쪽 산 사이 샛길은 좁지만 낙성 뒤쪽으로 곧장 닿습니다."
+  },
+  {
+   "ID": "c31r-a02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공께서 본군을 이끌고 큰길로 나가십시오. 제가 위연과 별동대를 이끌고 산 사이 샛길로 돌아 낙성의 뒤를 치겠습니다."
+  },
+  {
+   "ID": "c31r-a03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "샛길은 험하다 들었소. 사원이 직접 나설 것까지야 있겠소?"
+  },
+  {
+   "ID": "c31r-a04",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "큰일을 앞두고 몸을 사릴 수야 없지요. 양쪽에서 동시에 들이쳐야 장임도 버티지 못합니다."
+  },
+  {
+   "ID": "c31r-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 진영에서 채비를 마치는 대로 두 길로 나누어 출진하세."
+  },
+  {
+   "ID": "c31r-explore",
+   "Kind": "explore",
+   "Explore": "explore31r_camp",
+   "Opening": "c31r-open"
+  },
+  {
+   "ID": "c31r-horse",
+   "Kind": "scene",
+   "Place": "부수관 밖 · 갈림길"
+  },
+  {
+   "ID": "c31r-h01",
+   "Kind": "narrate",
+   "Text": "출발하려는 순간, 방통이 탄 말이 돌부리에 걸려 앞다리를 꺾고 넘어졌다."
+  },
+  {
+   "ID": "c31r-h02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "사원, 다친 데는 없소? 말이 영 불안하구려. 내 말을 타시오. 순하고 산길에서도 발이 빠르오."
+  },
+  {
+   "ID": "c31r-h03",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공의 흰 말을 제가 어찌…… 고맙습니다. 낙성 성문 앞에서 뵙겠습니다."
+  },
+  {
+   "ID": "c31r-battle",
+   "Kind": "battle",
+   "Stage": "B31R"
+  },
+  {
+   "ID": "c31r-leave-pangtong",
+   "Kind": "leave",
+   "Character": "pangtong",
+   "Event": "c31r-leave-pangtong"
+  },
+  {
+   "ID": "c31r-after",
+   "Kind": "scene",
+   "Place": "부수관 · 진영"
+  },
+  {
+   "ID": "c31r-z01",
+   "Kind": "narrate",
+   "Text": "부수관 진영으로 물러난 유비는 방통에게 빌려주었던 말의 빈 안장 앞에 한참을 말없이 서 있었다."
+  },
+  {
+   "ID": "c31r-z02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "weiyan",
+   "Text": "……내 말을 빌려주지만 않았어도. 사원이 내 대신 화살을 맞았구려."
+  },
+  {
+   "ID": "c31r-z03",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 슬퍼만 하실 때가 아닙니다. 장임이 기세를 타고 밀고 내려옵니다. 지금 병력만으로는 낙성을 뚫기 어렵습니다."
+  },
+  {
+   "ID": "c31r-z04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanping",
+   "Text": "관평, 네가 지금 즉시 형주로 달려가거라. 공명과 장비, 조운에게 군사를 이끌고 익주로 올라오라 전하라."
+  },
+  {
+   "ID": "c31r-z05",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "liubei",
+   "Text": "예, 백부님! 그러면 형주는……?"
+  },
+  {
+   "ID": "c31r-z06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanping",
+   "Text": "운장 혼자 형주를 지키라 전하라. 미방과 주창이 곁에 있으니 당분간 버틸 수 있을 것이다."
+  },
+  {
+   "ID": "c31r-leave-guanping",
+   "Kind": "leave",
+   "Character": "guanping",
+   "Event": "c31r-leave-guanping"
+  },
+  {
+   "ID": "c31r-end",
+   "Kind": "end"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c31r-open",
+   "Kind": "scene",
+   "Place": "부수관 남쪽 진영"
+  },
+  {
+   "ID": "c31r-o01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "진영을 둘러보고 장비를 챙기십시오. 준비가 끝나면 방통 선생께 말씀하시면 출진합니다."
+  },
+  {
+   "ID": "c31r-open-back",
+   "Kind": "back"
+  }
+ ]
+}

@@ -140,7 +140,7 @@ var unitFilters = []struct{ id, title string }{{"ally", "아군"}, {"enemy", "�
 func unitListRows(o core.Observation, l *unitList) []core.UnitView {
 	rows := []core.UnitView{}
 	for _, u := range o.UnitViews {
-		if l.filter == "all" || u.Faction == l.filter || l.filter == "" && u.Faction == "ally" {
+		if l.filter == "all" || u.Faction == l.filter || l.filter == "enemy" && u.Faction == "third" || l.filter == "" && u.Faction == "ally" {
 			rows = append(rows, u)
 		}
 	}

@@ -1,0 +1,174 @@
+{
+ "Scenes": {
+  "c29r-open": {
+   "Map": "S_jiangling",
+   "Music": "quiet-water",
+   "Nodes": ["c29r-open", "c29r-o01", "c29r-o02"],
+   "Ambient": [{"CamAt": [6, 8]}],
+   "Cast": {
+    "유비": {"At": [5.75, 7.75], "Face": "SE"},
+    "간옹": {"At": [6.75, 7.75], "Face": "NW"}
+   }
+  },
+  "c29r-council": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": ["c29r-council", "c29r-a01", "c29r-a02", "c29r-a03", "c29r-a04", "c29r-a05", "c29r-a06", "c29r-a07", "c29r-a08"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "관우": {"At": [2, 2], "Face": "SE"},
+    "장비": {"At": [2, 3], "Face": "SE"},
+    "조운": {"At": [2, 4], "Face": "SE"},
+    "제갈량": {"At": [6, 2], "Face": "NW"},
+    "마량": {"At": [3.5, 5], "Face": "NE"},
+    "마속": {"At": [4.5, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c29r-a06": [
+     [
+      [{"Actor": "관우", "Face": "NE"}]
+     ]
+    ],
+    "c29r-a07": [
+     [
+      [{"Actor": "장비", "Play": "action"}]
+     ]
+    ],
+    "c29r-a08": [
+     [
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c29r-after-public": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-intrigue",
+   "Nodes": ["c29r-after-public", "c29r-b03", "c29r-b04", "c29r-b05", "c29r-b06", "c29r-b07", "c29r-b08", "c29r-b08b", "c29r-b09"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "관우": {"At": [2, 2], "Face": "SE"},
+    "장비": {"At": [2, 3], "Face": "SE"},
+    "제갈량": {"At": [6, 2], "Face": "NW"},
+    "위연": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c29r-b04": [
+     [
+      [{"Actor": "제갈량", "Move": [5, 2], "Face": "SW"}, {"Actor": "위연", "Emote": "!"}]
+     ]
+    ],
+    "c29r-b05": [
+     [
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SE"}]
+     ]
+    ],
+    "c29r-b08b": [
+     [
+      [{"Actor": "관우", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c29r-b09": [
+     [
+      [{"Actor": "위연", "Move": [4, 10], "Exit": true, "Face": "SW"}, {"Actor": "관우", "Move": [2, 10], "Exit": true, "Face": "SW"}, {"Actor": "장비", "Move": [2, 10], "Exit": true, "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c29r-after-private": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-story",
+   "Nodes": ["c29r-after-private", "c29r-c01", "c29r-c02", "c29r-c03", "c29r-c04", "c29r-c05", "c29r-c06", "c29r-c07", "c29r-c08", "c29r-c09", "c29r-c10", "c29r-c10b"],
+   "Cast": {
+    "유비": {"At": [4, 2], "Face": "SE"},
+    "제갈량": {"At": [5, 2], "Face": "NW"}
+   }
+  },
+  "c29r-huangzhong": {
+   "Map": "S_house",
+   "Music": "emerald-peaks",
+   "Nodes": ["c29r-huangzhong", "c29r-h01", "c29r-h02", "c29r-h03"],
+   "Cast": {
+    "유비": {"At": [1, 2], "Face": "SE"},
+    "황충": {"At": [2, 1], "Face": "NW"}
+   },
+   "Beats": {
+    "c29r-h03": [
+     [
+      [{"Actor": "황충", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c29r-return": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-story",
+   "Nodes": ["c29r-return", "c29r-r01", "c29r-r02", "c29r-r03", "c29r-r04", "c29r-r05", "c29r-lusu-narrate"],
+   "Cast": {
+    "유비": {"At": [4, 2], "Face": "SE"},
+    "제갈량": {"At": [5, 2], "Face": "NW"},
+    "장완": {"At": [4, 8], "Face": "NE", "Off": true}
+   },
+   "Beats": {
+    "c29r-r02": [
+     [
+      [{"Actor": "장완", "Move": [4, 5], "Enter": [4, 8], "Face": "NE", "Speed": 1.4}, {"Actor": "유비", "Face": "SW"}, {"Actor": "제갈량", "Face": "SW"}]
+     ]
+    ],
+    "c29r-r05": [
+     [
+      [{"Actor": "유비", "Face": "SE"}, {"Actor": "제갈량", "Face": "NW"}]
+     ]
+    ]
+   }
+  },
+  "c29r-lusu-1": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-intrigue",
+   "Nodes": ["c29r-lusu-1", "c29r-l01", "c29r-l02", "c29r-l03", "c29r-l04", "c29r-l05"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "제갈량": {"At": [6, 2], "Face": "NW"},
+    "노숙": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c29r-l05": [
+     [
+      [{"Actor": "노숙", "Move": [4, 10], "Exit": true, "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c29r-lusu-2": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-story",
+   "Nodes": ["c29r-lusu-2", "c29r-l06", "c29r-l07", "c29r-l08", "c29r-l09"],
+   "Cast": {
+    "유비": {"At": [4, 2], "Face": "SE"},
+    "제갈량": {"At": [5, 2], "Face": "NW"}
+   }
+  },
+  "c29r-lusu-3": {
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-intrigue",
+   "Nodes": ["c29r-lusu-3", "c29r-l10", "c29r-l11", "c29r-l12", "c29r-l13", "c29r-l14"],
+   "Cast": {
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "제갈량": {"At": [6, 2], "Face": "NW"},
+    "노숙": {"At": [4, 5], "Face": "NE"}
+   },
+   "Beats": {
+    "c29r-l11": [
+     [
+      [{"Actor": "노숙", "Move": [4, 4], "Face": "NE"}, {"Actor": "노숙", "Emote": "!"}]
+     ]
+    ],
+    "c29r-l12": [
+     [
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ]
+   }
+  }
+ }
+}

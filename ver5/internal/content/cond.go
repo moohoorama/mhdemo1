@@ -21,7 +21,7 @@ var storyConds = map[string]bool{"flag": true, "alive": true, "dead": true, "par
 var battleConds = map[string]bool{"flag": true, "choice": true, "won": true, "party": true, "round": true, "turnstart": true, "defeated": true,
 	"alldefeated": true, "alive": true, "at": true, "allat": true, "adjacent": true, "hp": true, "duel": true, "fled": true, "since": true, "any": true}
 
-var turnNames = []string{"ally", "support", "enemy"}
+var turnNames = []string{"ally", "support", "enemy", "third"}
 
 // ParseCond reads "!?op:args". The forms are flag:key[>=N], alive:X[>=N] (in battle, at least N of X
 // stand), dead|party|defeated|alldefeated:X,

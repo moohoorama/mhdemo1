@@ -26,7 +26,7 @@ func (e *Engine) actionXP(u, v *Unit, spell, defeated bool) {
 }
 func (e *Engine) actionXPAmount(u, v *Unit, spell, defeated bool) int {
 	R := e.data.Rules
-	if u.Faction != "ally" || v.Faction != "enemy" {
+	if u.Faction != "ally" || v.Faction == "ally" {
 		return 0
 	}
 	a, b := e.char(u.Character), e.char(v.Character)

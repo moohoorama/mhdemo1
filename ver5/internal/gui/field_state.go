@@ -247,14 +247,29 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 		}
 		cx, cy := f.Center(float64(p.X), float64(p.Y))
 		cy -= f.Lift(p.X, p.Y)
+		wind := f.weather.kind == "wind"
 		for i := 0; i < n; i++ {
 			a := float64(i)/float64(n)*2*math.Pi + hash3(p.X, p.Y, 1)*6.28
 			r := spread * (.48 + float64((i*7)%3)*.26)
 			x, y := cx+math.Cos(a)*r*2, cy+math.Sin(a)*r
 			k := kScale * (0.88 + 0.24*hash3(p.X+i*3, p.Y+i*5, 13))
 			frame := tongue.Frames[(int(clockMS/float64(tongue.MS))+i*7+p.X*5+p.Y*11)%len(tongue.Frames)]
-			items = append(items, drawItem{y: y, draw: func() { f.blitK(f.Canvas, frame, x, y, k) },
-				rect: image.Rect(int(x)-24, int(y)-48, int(x)+24, int(y)+8)})
+			if wind {
+				lean := 0.28 + 0.10*math.Sin(clockMS/180+float64(i)*1.9+float64(p.X)*0.7)
+				items = append(items, drawItem{y: y, draw: func() {
+					op := &ebiten.DrawImageOptions{}
+					f.shadeScenery(f.Canvas, op, x, y)
+					op.GeoM.Translate(-frame.PivotX, -frame.PivotY)
+					op.GeoM.Skew(lean, 0)
+					op.GeoM.Scale(k, k)
+					op.GeoM.Translate(math.Round(x), math.Round(y))
+					f.renderOp(f.Canvas, op)
+					f.Canvas.DrawImage(frame.Image, op)
+				}, rect: image.Rect(int(x)-28, int(y)-48, int(x)+24, int(y)+8)})
+			} else {
+				items = append(items, drawItem{y: y, draw: func() { f.blitK(f.Canvas, frame, x, y, k) },
+					rect: image.Rect(int(x)-24, int(y)-48, int(x)+24, int(y)+8)})
+			}
 		}
 		if look == "flame" {
 			items = append(items, f.smoke(p, cx, cy, clockMS)...)
@@ -270,10 +285,16 @@ func (f *Field) smoke(p image.Point, cx, cy, clockMS float64) []drawItem {
 		return nil
 	}
 	var items []drawItem
-	const life = 3.6
+	life := 3.6
+	vx, vy := 8.0/life, -16.0
+	if f.weather.kind == "wind" {
+		// Strong SE -> NW wind blows smoke sharply downwind
+		life = 2.4
+		vx, vy = -48.0, -18.0
+	}
 	for k := 0; k < 2; k++ {
 		age := math.Mod(clockMS/1000/life+float64(k)/2+hash3(p.X, p.Y, 9), 1)
-		x, y := cx+(hash3(p.X, p.Y, k)-.5)*22+age*8, cy-20-age*life*16
+		x, y := cx+(hash3(p.X, p.Y, k)-.5)*22+age*life*vx, cy-20+age*life*vy
 		frame := puff.Frames[min(len(puff.Frames)-1, int(age*float64(len(puff.Frames))))]
 		items = append(items, drawItem{y: cy + 40, draw: func() {
 			op := &ebiten.DrawImageOptions{}

@@ -205,6 +205,10 @@ func (d *Data) Validate() error {
 			if it.Tier < 1 || it.Tier > len(r.PromoteLevels) {
 				return fmt.Errorf("item %s: tier %d", id, it.Tier)
 			}
+		case ItemLearnTrait:
+			if _, ok := d.Traits[it.Trait]; !ok {
+				return fmt.Errorf("item %s: trait %q", id, it.Trait)
+			}
 		default:
 			return fmt.Errorf("item %s: effect %q", id, it.Effect)
 		}

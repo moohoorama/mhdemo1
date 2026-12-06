@@ -423,6 +423,13 @@ func (g *Game) modalWindow(dst *ebiten.Image, m *modal) {
 		}
 		g.titledPattern(dst, r, "전투 목표")
 		g.centered(dst, st.Name, float64(uiW/2), float64(r.Min.Y+32), 30, gold)
+		w := o.Weather
+		if w == "" {
+			w = st.Weather
+		}
+		if name := core.WeatherName(w); name != "" {
+			g.centered(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(w)), float64(uiW/2), float64(r.Min.Y+68), 14, ink)
+		}
 		y := float64(r.Min.Y + 96)
 		for _, row := range g.objectiveRows(o, brief) {
 			tw := float64(r.Dx() - 208)
@@ -692,6 +699,10 @@ func (g *Game) objectiveLayout(rows []objectiveRow, width, height int) (image.Re
 	for w := 520; w <= maxW; w += 16 {
 		h := 96 + 80 // title above, the buttons below
 		longest := 0
+		minRow, pad := 36.0, 9.0
+		if len(rows) > 6 {
+			minRow, pad = 28.0, 3.0
+		}
 		for _, row := range rows {
 			tw := float64(w - 208)
 			if row.state != "" {
@@ -700,7 +711,7 @@ func (g *Game) objectiveLayout(rows []objectiveRow, width, height int) (image.Re
 			wrapped := wrapWidth(row.text, g.face(19), tw)
 			lines := strings.Count(wrapped, "\n") + 1
 			longest = max(longest, lines)
-			h += int(max(36, float64(lines)*19*1.45+9))
+			h += int(max(minRow, float64(lines)*19*1.45+pad))
 		}
 		if h <= maxH {
 			r := image.Rect(width/2-w/2, height/2-h/2, width/2+w/2, height/2+h/2)

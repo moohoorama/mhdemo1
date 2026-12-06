@@ -1,0 +1,342 @@
+{
+ "Hero": "guanyu",
+ "Start": {
+  "Area": "town",
+  "At": [
+   19,
+   12
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
+   "Music": "golden-bamboo",
+   "At": [
+    3,
+    22
+   ],
+   "Exits": [
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
+     ],
+     "Object": [
+      10,
+      17
+     ],
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    }
+   ],
+   "People": {
+    "성문 병사#1": {
+     "At": [
+      1,
+      20
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Post": [
+      -1,
+      22
+     ],
+     "Talk": [
+      [
+       "",
+       "강 건너 번성에서 조인의 깃발이 새까맣게 건너왔답니다!"
+      ]
+     ]
+    },
+    "관평": {
+     "At": [
+      13,
+      18
+     ],
+     "Face": "SW",
+     "Sortie": {
+      "Ask": "단계 들판으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "guanping",
+       "조인의 보병 본대가 한수 중간 여울을 이미 건넜습니다. 제가 선봉에 서서 조인의 기세부터 꺾겠습니다."
+      ]
+     ]
+    },
+    "주창": {
+     "At": [
+      7,
+      22
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhoucang",
+       "장군, 호표기든 뭐든 등 뒤로 기어오면 제가 대도를 들고 싹 쓸어 버리겠습니다!"
+      ]
+     ]
+    },
+    "마량": {
+     "At": [
+      22,
+      23
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "maliang",
+       "만총은 계략이 치밀한 자입니다. 여울 앞 조인과 맞붙은 뒤 서북 상류 평지 쪽에서 기병이 나타나면 바로 방향을 돌려 맞으셔야 합니다."
+      ]
+     ]
+    },
+    "마속": {
+     "At": [
+      24,
+      23
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "masu",
+       "적이 둘로 나뉘어 온다면 각개격파하기 딱 좋은 판입니다. 여울 앞 본대부터 빠르게 무너뜨려야 합니다."
+      ]
+     ]
+    },
+    "장완": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "jiangwan",
+       "양양성 안에는 수비 병사를 남겨 두었습니다. 성 걱정은 놓으시고 들판에서 조인군을 꺾어 주십시오."
+      ]
+     ]
+    },
+    "미방": {
+     "At": [
+      15,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "mifang",
+       "군량과 화살은 빠짐없이 챙겨 두었습니다. 형주 수비에 빈틈은 없을 겁니다."
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_iron"
+    },
+    "양양 백성": {
+     "At": [
+      20,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "관 장군께서 계시니 조인이 건너와도 양양성은 끄떡없을 것이오!"
+      ]
+     ]
+    },
+    "나루 뱃사공": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "한수 여울 쪽에 위군 배와 보병이 잔뜩 몰렸소. 나루는 잠시 묶어 두었소."
+      ]
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "번성 쪽 북소리가 여기까지 들리네|관 장군께서 곧 물리치실 거야",
+     "Talk": [
+      [
+       "",
+       "전쟁 통에도 군량과 도구는 넉넉히 대 두었소."
+      ]
+     ]
+    },
+    "우물가 아낙#1": {
+     "At": [
+      15,
+      33
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Chatter": "관 장군님 믿고 성 안에 있자|큰 싸움이 곧 벌어지겠네",
+     "Talk": [
+      [
+       "",
+       "강 건너가 시끄럽지만 관 장군님이 계시니 다들 마음을 놓고 있어요."
+      ]
+     ]
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "guanyu"
+  },
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "SE",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "조인군이 강을 건넜다는데, 장군께서 단번에 물리쳐 주십시오!"
+      ]
+     ]
+    }
+   }
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "진창 (한중 서쪽 전선)",
+   "Reason": "장비·방통과 함께 진창을 확보하고 장안 쪽을 견제 중이다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "진창 (한중 서쪽 전선)",
+   "Reason": "유비와 함께 진창 전선에 머물고 있다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "진창 (한중 서쪽 전선)",
+   "Reason": "유비를 보좌하며 진창 방어와 서량 연락을 맡고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "양평관 (관문 수비)",
+   "Reason": "법정과 함께 양평관을 지키며 하후연을 경계하고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "양평관 (관문 수비)",
+   "Reason": "황충과 함께 양평관 방어를 지휘하고 있다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선 지휘)",
+   "Reason": "조운·위연과 함께 상용에서 남정의 하후연을 묶어 두고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "상용 (한수 전선)",
+   "Reason": "제갈량·위연과 함께 상용 전선을 지키고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정 인수)",
+   "Reason": "성도 관청 문서와 익주 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (유장 예우)",
+   "Reason": "성도 정리를 돕고 있다"
+  }
+ }
+}

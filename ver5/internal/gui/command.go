@@ -347,7 +347,7 @@ func (g *Game) subItems() []entry {
 			it := entry{help: g.itemHelp(id), note: fmt.Sprintf("×%d", o.Inventory[id])}
 			it.label = g.itemName(id)
 			switch {
-			case g.S.Data.Items[id].Effect == content.ItemPromote: // seals are used off the field, where the weapon can change too
+			case g.S.Data.Items[id].Effect == content.ItemPromote || g.S.Data.Items[id].Effect == content.ItemLearnTrait: // seals and manuals are used off the field
 				it.help, it.tip = insuInBattle+"\n"+g.S.Data.Items[id].Desc, insuInBattle
 			case ok[id]:
 				it.click = func() { g.ord.pick, g.ord.stage = pick, "target" }
@@ -707,7 +707,7 @@ func (g *Game) ranges(id string) core.Ranges {
 func (g *Game) threatUnion(o core.Observation) []content.Point {
 	set := map[content.Point]bool{}
 	for _, u := range o.UnitViews {
-		if u.Faction == "enemy" && u.HP > 0 {
+		if u.Faction != "ally" && u.HP > 0 {
 			r := g.ranges(u.ID)
 			for _, p := range append(r.Attack, r.Spell...) {
 				set[p] = true
@@ -843,6 +843,8 @@ func (g *Game) side(dst *ebiten.Image, u *core.UnitView, x, y int, ch sideChange
 	team := color.NRGBA{R: 120, G: 180, B: 240, A: 255}
 	if u.Faction == "enemy" {
 		team = bad
+	} else if u.Faction == "third" {
+		team = color.NRGBA{R: 245, G: 166, B: 54, A: 255}
 	}
 	g.label(dst, u.Name, float64(x), float64(y), 16, team)
 	lv, def := fmt.Sprintf("Lv%d  ", u.Level), ""

@@ -1,0 +1,690 @@
+{
+ "ID": "B34V",
+ "Name": "양평관 방어",
+ "Faction": "wei",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "양평관 수비대",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "하후연군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 5,
+ "Required": [
+  "huangzhong",
+  "fazheng",
+  "huojun"
+ ],
+ "Reserve": [
+  "zhangfei",
+  "pangtong",
+  "zhugeliang",
+  "zhaoyun",
+  "weiyan"
+ ],
+ "Excluded": [
+  "liubei",
+  "guanyu",
+  "guanping",
+  "zhoucang",
+  "mifang",
+  "mizhu",
+  "maliang",
+  "masu",
+  "jiangwan"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:enemy"
+   ],
+   "Text": "적 전멸"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:huangzhong"
+   ],
+   "Text": "황충 퇴각"
+  },
+  {
+   "If": [
+    "defeated:fazheng"
+   ],
+   "Text": "법정 퇴각"
+  },
+  {
+   "If": [
+    "at:enemy:10"
+   ],
+   "Text": "적이 양평관 관청에 선다"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "huangzhong-slays-xiahouyuan",
+   "Text": "황충이 하후연을 벤다",
+   "If": [
+    "duel:b34v-huangzhong-xiahouyuan"
+   ],
+   "Flag": "flag-b34v-huangzhong-kill",
+   "Reward": {
+    "liguang_bow": 1
+   }
+  },
+  {
+   "ID": "defeat-zhanghe",
+   "Text": "퇴각하는 장합을 격파한다",
+   "If": [
+    "defeated:zhanghe",
+    "!fled:zhanghe"
+   ],
+   "Flag": "flag-b34v-zhanghe-defeated",
+   "Reward": {
+    "silver_armor": 1
+   }
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map34v.json",
+ "Allies": [
+  {
+   "X": 5,
+   "Y": 11
+  },
+  {
+   "X": 4,
+   "Y": 11
+  },
+  {
+   "X": 6,
+   "Y": 11
+  },
+  {
+   "X": 5,
+   "Y": 10
+  },
+  {
+   "X": 5,
+   "Y": 12
+  }
+ ],
+ "Recommend": {
+  "huangzhong": {
+   "X": 5,
+   "Y": 11
+  },
+  "fazheng": {
+   "X": 4,
+   "Y": 11
+  },
+  "huojun": {
+   "X": 6,
+   "Y": 11
+  }
+ },
+ "Enemies": [
+  {
+   "Character": "zhanghe",
+   "Class": "horse_crossbow",
+   "X": 14,
+   "Y": 11,
+   "Rank": "officer",
+   "Shift": -0.12,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 13,
+   "Y": 10,
+   "Shift": -0.18,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 13,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 13,
+   "Y": 12,
+   "Shift": -0.18,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "Class": "horse_crossbow",
+   "X": 14,
+   "Y": 9,
+   "Shift": -0.18,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "Class": "horse_crossbow",
+   "X": 14,
+   "Y": 13,
+   "Shift": -0.18,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 15,
+   "Y": 11,
+   "Shift": -0.18,
+   "Group": "zhanghe-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "xiahoushang",
+   "Class": "repeating_crossbow",
+   "X": 16,
+   "Y": 15,
+   "Rank": "officer",
+   "Shift": -0.12,
+   "Group": "xiahoushang-south",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 14,
+   "Shift": -0.18,
+   "Group": "xiahoushang-south",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 16,
+   "Shift": -0.18,
+   "Group": "xiahoushang-south",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 14,
+   "Y": 15,
+   "Shift": -0.18,
+   "Group": "xiahoushang-south",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 16,
+   "Y": 16,
+   "Shift": -0.18,
+   "Group": "xiahoushang-south",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 17,
+   "Y": 15,
+   "Shift": -0.18,
+   "Group": "xiahoushang-south",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "xiahouyuan",
+   "Class": "horse_crossbow",
+   "X": 20,
+   "Y": 11,
+   "Rank": "commander",
+   "Shift": -0.12,
+   "Group": "xiahouyuan-rearguard",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "guohuai",
+   "Class": "guards",
+   "X": 19,
+   "Y": 11,
+   "Rank": "officer",
+   "Shift": -0.12,
+   "Group": "xiahouyuan-retreat",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 19,
+   "Y": 10,
+   "Shift": -0.18,
+   "Group": "xiahouyuan-retreat",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 19,
+   "Y": 12,
+   "Shift": -0.18,
+   "Group": "xiahouyuan-retreat",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "Class": "horse_crossbow",
+   "X": 18,
+   "Y": 9,
+   "Shift": -0.18,
+   "Group": "xiahouyuan-rearguard",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "Class": "horse_crossbow",
+   "X": 18,
+   "Y": 13,
+   "Shift": -0.18,
+   "Group": "xiahouyuan-rearguard",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "Class": "horse_crossbow",
+   "X": 21,
+   "Y": 10,
+   "Shift": -0.18,
+   "Group": "xiahouyuan-rearguard",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 21,
+   "Y": 12,
+   "Shift": -0.18,
+   "Group": "xiahouyuan-retreat",
+   "Policy": "react",
+   "Faction": "wei",
+   "Facing": "NW"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 4,
+    "Y": 11,
+    "W": 1,
+    "H": 1
+   },
+   "Name": "양평관 관청",
+   "Description": "하후연군으로부터 지켜야 할 양평관 관청"
+  },
+  {
+   "ID": 20,
+   "Rect": {
+    "X": 24,
+    "Y": 0,
+    "W": 3,
+    "H": 2
+   },
+   "Name": "흥세산 산길 끝",
+   "Description": "장안으로 통하는 흥세산 협도 입구(위군 퇴각로)"
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b34v-huangzhong-xiahouyuan",
+   "Ally": "huangzhong",
+   "Enemy": "xiahouyuan",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "death",
+   "Melee": {
+    "huangzhong": "heavy_cavalry",
+    "xiahouyuan": "heavy_cavalry"
+   },
+   "Text": "황충이 벼락같은 일격으로 하후연을 베어 넘어뜨렸다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "황충이 말을 몰아 하후연을 불러 세우다",
+     "Speech": "하후연! 늙은이 칼날이 아직 시퍼렇다! 승상의 명까지 어기고 온 대가를 치르거라!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "하후연이 창을 겨누어 맞서다",
+     "Speech": "늙은 황충 따위가 감히! 한중의 길은 내가 끊는다!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 전속력으로 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.1
+    },
+    {
+     "Kind": "hit",
+     "Title": "황충의 칼날이 하후연의 빈틈을 꿰뚫다",
+     "Speech": "크윽…… 이 늙은이의 칼이 이리 빠를 줄이야……!",
+     "Side": 1,
+     "Duration": 1.8
+    },
+    {
+     "Kind": "win",
+     "Title": "하후연이 말에서 떨어지다",
+     "Speech": "한중은 이제 주공의 것이다!",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b34v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahouyuan",
+       "Text": "전군 돌격하라! 양평관만 끊으면 진창으로 간 유비는 독 안에 든 쥐다!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "fazheng",
+       "Text": "하후연이 한중의 전 병력을 끌고 밀려옵니다. 한승 장군, 동문을 버텨 주시면 동쪽 상용과 북쪽 산관에서 우리 원군이 곧 들이닥칠 것입니다!",
+       "Listener": "huangzhong"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "east-relief",
+   "If": [
+    "round>=2",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhaoyun",
+       "X": 27,
+       "Y": 11,
+       "Facing": "NW"
+      },
+      {
+       "Character": "weiyan",
+       "X": 27,
+       "Y": 12,
+       "Facing": "NW"
+      },
+      {
+       "Character": "zhugeliang",
+       "X": 28,
+       "Y": 11,
+       "Facing": "NW"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_cavalry",
+       "Class": "heavy_cavalry",
+       "X": 27,
+       "Y": 10,
+       "Side": "ally",
+       "Faction": "shu",
+       "AI": true,
+       "Policy": "assault",
+       "Facing": "NW"
+      },
+      {
+       "Character": "troop_footman",
+       "Class": "guards",
+       "X": 28,
+       "Y": 12,
+       "Side": "ally",
+       "Faction": "shu",
+       "AI": true,
+       "Policy": "assault",
+       "Facing": "NW"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhugeliang",
+       "Text": "상용에서 한중 배후로 올라왔습니다. 동쪽 대로는 우리가 끊었으니, 하후연 군의 뒤를 치십시오.",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "한승 장군, 늦지 않았습니다! 동쪽에서 하후연 본대의 배후를 찌르겠습니다!",
+       "Listener": "huangzhong"
+      },
+      {
+       "Actor": "xiahouyuan",
+       "Text": "뭐라, 상용에서 제갈량과 조운이 벌써 올라왔다고?! 동요하지 마라, 진형을 돌려 막아라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "north-relief",
+   "If": [
+    "round>=4",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhangfei",
+       "X": 16,
+       "Y": 2,
+       "Facing": "SW"
+      },
+      {
+       "Character": "pangtong",
+       "X": 17,
+       "Y": 2,
+       "Facing": "SW"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_cavalry",
+       "Class": "heavy_cavalry",
+       "X": 15,
+       "Y": 3,
+       "Side": "ally",
+       "Faction": "shu",
+       "AI": true,
+       "Policy": "assault",
+       "Facing": "SW"
+      },
+      {
+       "Character": "troop_footman",
+       "Class": "heavy_infantry",
+       "X": 16,
+       "Y": 3,
+       "Side": "ally",
+       "Faction": "shu",
+       "AI": true,
+       "Policy": "assault",
+       "Facing": "SW"
+      },
+      {
+       "Character": "troop_horse_archer",
+       "Class": "horse_crossbow",
+       "X": 17,
+       "Y": 3,
+       "Side": "ally",
+       "Faction": "shu",
+       "AI": true,
+       "Policy": "assault",
+       "Facing": "SW"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangfei",
+       "Text": "하후연 이놈! 진창 산관을 넘어 이 장비가 북쪽에서 내려왔다! 이제 어디로 도망갈 테냐!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "pangtong",
+       "Text": "진창 선봉대가 산길을 뚫었소. 세 방향이 모두 막혔으니 단숨에 몰아붙이시오!",
+       "Listener": "zhangfei"
+      },
+      {
+       "Actor": "xiahouyuan",
+       "Text": "서쪽은 양평관, 동쪽은 상용군, 이제 북쪽 진창 산관까지 막혔단 말인가……! 장합, 하후상, 곽회! 남은 군사를 거두어 흥세산 좁은 길로 빠져 장안으로 돌아가라! 뒤는 내가 친위 궁기병과 막겠다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "guohuai",
+       "Text": "하후 장군! 혼자 남으시면 안 됩니다!",
+       "Listener": "xiahouyuan"
+      },
+      {
+       "Actor": "zhanghe",
+       "Text": "묘재 장군……! 알겠소, 이 군사는 반드시 살려 승상께 돌아가겠소. 전군, 흥세산 산길로 빠져라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "zhanghe-vanguard",
+      "xiahoushang-south",
+      "xiahouyuan-retreat"
+     ],
+     "Policy": "run",
+     "GoalArea": 20
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "xiahouyuan-rearguard"
+     ],
+     "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "xiahouyuan-fallen",
+   "If": [
+    "defeated:xiahouyuan",
+    "alive:zhanghe"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "묘재 장군, 그러게 승상의 명대로 돌아가자 했거늘…… 서둘러 흥세산 길을 빠져나가라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 3000
+ },
+ "Weather": "snow"
+}

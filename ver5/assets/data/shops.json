@@ -171,6 +171,17 @@
     "liquor"
    ],
    "Rate": 75
+  },
+  "jiangxia": {
+   "Name": "강하 보급소",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
   }
  }
 }

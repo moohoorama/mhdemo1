@@ -5,6 +5,7 @@ import (
 	"math"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"srpg/internal/content"
@@ -74,9 +75,10 @@ type evaluator struct {
 	pending bool                  // that goal's story condition does not hold yet
 	stop    content.Point         // the farthest cell this turn's move reaches along my whole walk to that goal
 	onWay   bool                  // a move reaches that walk at all
-	kept    map[content.Point]bool // goal cells another own unit has to reach: not to be stood on
-	tac     *tacticalMaps
-	sub     *subPlan
+	kept        map[content.Point]bool // goal cells another own unit has to reach: not to be stood on
+	defendCells map[content.Point]bool // area cells enemies must not enter (Defeat at:enemy:<area>)
+	tac         *tacticalMaps
+	sub         *subPlan
 }
 
 func (x *evaluator) strike(actor, target string) float64 {
@@ -146,17 +148,36 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 	} else if slices.Contains(x.clear, u.ID) {
 		w *= 2
 	}
+	if x.nearDefendArea(u.X, u.Y, 4) {
+		w *= 2.0
+	}
 	if x.menaces(u) {
 		w *= 2
 	}
 	return w
 }
 
-// menaces reports whether opponent v can strike, next turn, an own unit whose fall loses the battle.
+// nearDefendArea reports whether (px, py) is within radius Manhattan distance of any Defeat defend area cell.
+func (x *evaluator) nearDefendArea(px, py, radius int) bool {
+	for c := range x.defendCells {
+		if distance(px, py, c.X, c.Y) <= radius {
+			return true
+		}
+	}
+	return false
+}
+
+// menaces reports whether opponent v can strike, next turn, an own unit whose fall loses the battle,
+// or threatens an area whose occupation loses the battle.
 func (x *evaluator) menaces(v *core.UnitView) bool {
 	reach := x.reachOf(v.ID)
 	for _, u := range x.o.UnitViews {
 		if u.Faction == x.me.Faction && u.HP > 0 && (lord(x.e, u) || slices.Contains(x.vital, u.ID)) && reach[content.Point{X: u.X, Y: u.Y}] {
+			return true
+		}
+	}
+	for c := range x.defendCells {
+		if reach[c] || distance(v.X, v.Y, c.X, c.Y) <= 4 {
 			return true
 		}
 	}
@@ -184,13 +205,25 @@ func (x *evaluator) reachOf(id string) map[content.Point]bool {
 
 // incoming is the damage u may take standing at p before its side moves again.
 func (x *evaluator) incoming(u *core.UnitView, p content.Point) int {
+	vital := lord(x.e, *u) || slices.Contains(x.vital, u.ID)
 	var blows, close []float64
 	for _, v := range x.opponents(x.me) {
 		if x.reachOf(v.ID)[p] {
+			dmg := x.strike(v.ID, u.ID)
+			if !vital {
+				// An opponent already engaged with a closer ally is less likely to divert all fire onto u.
+				dToP := distance(v.X, v.Y, p.X, p.Y)
+				for _, a := range x.allyUnits {
+					if a.ID != u.ID && distance(v.X, v.Y, a.X, a.Y) <= 2 && distance(v.X, v.Y, a.X, a.Y) < dToP {
+						dmg *= 0.55
+						break
+					}
+				}
+			}
 			if _, hi := x.reach(&v); hi <= 1 {
-				close = append(close, x.strike(v.ID, u.ID))
+				close = append(close, dmg)
 			} else {
-				blows = append(blows, x.strike(v.ID, u.ID))
+				blows = append(blows, dmg)
 			}
 		}
 	}
@@ -201,9 +234,24 @@ func (x *evaluator) incoming(u *core.UnitView, p content.Point) int {
 	if x.Top > 0 && len(blows) > x.Top {
 		blows = blows[:x.Top]
 	}
+	// For non-vital frontline units fighting alongside nearby allies, enemy fire splits across the line
+	// instead of every ranged/cavalry unit on the map focusing a single tile at 100%.
+	supported := false
+	if !vital {
+		for _, a := range x.allyUnits {
+			if a.ID != u.ID && distance(p.X, p.Y, a.X, a.Y) <= 3 {
+				supported = true
+				break
+			}
+		}
+	}
 	sum := 0.0
-	for _, b := range blows {
-		sum += b
+	for i, b := range blows {
+		if supported && i >= 3 {
+			sum += b * 0.4
+		} else {
+			sum += b
+		}
 	}
 	return int(sum)
 }
@@ -289,7 +337,16 @@ func (x *evaluator) risk(u *core.UnitView, p content.Point, hp int) float64 {
 	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil || (x.sub != nil && x.sub.goalArea != nil)) {
 		return now // frontline fighters judge 1-turn threat; units on a goal walk don't stall for the wave
 	}
-	return max(now, waveWeight*x.riskWith(u, p, hp, x.coming(u, p)))
+	ww := waveWeight
+	if now == 0 && hp*10 >= u.Stats.MaxHP*7 {
+		for _, a := range x.allyUnits {
+			if a.ID != u.ID && distance(p.X, p.Y, a.X, a.Y) <= 3 {
+				ww = .15 // behind an ally screen with no immediate threat: hold formation instead of fleeing to map edges
+				break
+			}
+		}
+	}
+	return max(now, ww*x.riskWith(u, p, hp, x.coming(u, p)))
 }
 
 // waveWeight is how much the blows two turns off count against those of the next turn for vital units.
@@ -691,14 +748,14 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 		hit := int(x.strike(me.ID, v.ID))
 		turns := 0
 		if d > hi {
-			if keepBack {
-				continue
-			}
 			// out of reach from c: the walk there is at least the walk to the nearest opponent, so a cell
 			// near by line but behind a wall or a river does not pull the unit back and forth along it
 			turns = (max(d, far(walk, c.X, c.Y)) - hi + step - 1) / step
 		}
 		val := .9 * x.focusOf(v.ID) * (x.worth(&v, v.HP) - x.worth(&v, v.HP-hit)) * math.Pow(.5, float64(turns))
+		if d > hi && keepBack {
+			val *= .35 // stay near the front safely instead of fleeing to map corners when no target is in range
+		}
 		if d <= hi {
 			// Account for counterattack if target survives and can strike back at distance d.
 			if v.HP > hit {
@@ -977,6 +1034,28 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 			x.allyUnits = append(x.allyUnits, v)
 		} else {
 			x.enemyUnits = append(x.enemyUnits, v)
+		}
+	}
+	if o.Map != nil {
+		for _, g := range o.Map.Defeat {
+			for _, cond := range g.If {
+				if rest, ok := strings.CutPrefix(cond, "at:enemy:"); ok {
+					if areaID, err := strconv.Atoi(rest); err == nil {
+						for _, a := range o.Map.Areas {
+							if a.ID == areaID {
+								if x.defendCells == nil {
+									x.defendCells = map[content.Point]bool{}
+								}
+								for yy := a.Rect.Y; yy < a.Rect.Y+a.Rect.H; yy++ {
+									for xx := a.Rect.X; xx < a.Rect.X+a.Rect.W; xx++ {
+										x.defendCells[content.Point{X: xx, Y: yy}] = true
+									}
+								}
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 	x.sub = buildSubPlan(x)

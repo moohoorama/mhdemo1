@@ -3649,5 +3649,47 @@
     "kkkkkkkkkk"
    ]
   }
+ ],
+ "item_talisman": [
+  {
+   "icon": [
+    "....................................",
+    "....................................",
+    "...........kkkkk....................",
+    "........kkkkkkkkkkkkk...............",
+    "......kkkkkwvvwwvkkkkk..............",
+    "....kkkbcwwwvvvwvvvwkkkk............",
+    "...kkkbbbwwwvvvwvvwwwwvkk...........",
+    "...kkaabbwwwvvvwvvwwwvvvkk..........",
+    "....kkaabbwwwvvwvvwwwvvvvkk.........",
+    "....kkkabbwwwvwwvvwwvvvvvwkk........",
+    ".....kkaabwwwvwwvwwvvvvvwwwkk.......",
+    "......kkabbwwvwvvwwvvvvwwwwwkk......",
+    "......kkabbwwvwvvwvvvvwwwwwwwkk.....",
+    ".......kkabwwvwvwwvvvwwwwwwwvkk.....",
+    ".......kkabkwvwvwvvvwwwwwwvvvvkk....",
+    "........kkkkgkhkhvvwwwwwvvvvvwkk....",
+    "........kkkkghggkkwwwwvvvvvwwwkk....",
+    ".........kkghhggkkkwwvvvwwwwwwwkk...",
+    "..........kghggggkkkvvwwwwvvvvvkk...",
+    "..........kkggggggkkvvvvvvvvvvvkk...",
+    "..........kgkggggggghvvvvvvvvvvkk...",
+    "..........khsggggggkkwwwwwwwwwwkk...",
+    ".........kksshggggkkkawwwwwwwwwkk...",
+    "........kkkkhhkkkggkbbaaawwwwwwkk...",
+    ".......kkkkkkkkkkkkkbbbbbaaaawwkk...",
+    ".......kkkkk.....kkkkbbbbbbbaack....",
+    "......kkgskkk......kkkkbbbbbbbkk....",
+    "......kyyyykk.........kkkkbbbbkk....",
+    "......kyyrykk...........kkkkckk.....",
+    "......kyyrykk.............kkkk......",
+    "......kyyyykk.......................",
+    "......kyyyykk.......................",
+    "......kkgkkkk.......................",
+    ".......kkkkk........................",
+    "....................................",
+    "...................................."
+   ]
+  }
  ]
 }

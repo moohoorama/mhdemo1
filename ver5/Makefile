@@ -25,7 +25,8 @@ LLVM_RC ?= llvm-rc
 LLVM_CVTRES ?= llvm-cvtres
 
 .PHONY: help android android-arm64 android-release android-install \
-	desktop desktop-mac desktop-mac-intel desktop-win desktop-win-plain windows-portable-plain windows-installer windows-installer-plain windows-icon e2e scenario-doc scenario-admin
+	desktop desktop-mac desktop-mac-intel desktop-win desktop-win-plain windows-portable-plain windows-installer windows-installer-plain windows-icon e2e scenario-doc scenario-admin \
+	test-design test-balance test-bug
 
 help:
 	@echo 'make desktop         Build obfuscated macOS (arm64) and Windows (amd64) binaries'
@@ -47,6 +48,9 @@ help:
 	@echo 'make e2e             Play a new game on 쉬움 from start to the ending through the GUI (about 6 min)'
 	@echo 'make e2e E2E_SEED=7  Another seed: other sorties, deputies, pieces and traits'
 	@echo 'make e2e E2E_ROUTE=virtual  The 가상 telling from 24장 (「느린 길」) instead of 연의'
+	@echo 'make test-design     Fast (~5s) static audit for characters, traits, scenarios, scenes, and maps'
+	@echo 'make test-balance    Battle balance check (STAGE=B28R ROUTE=romance PLAYER=rule TRIALS=5 TARGET=4)'
+	@echo 'make test-bug        Engine/UI/storage regression tests (core, duel, gui, storage, session, replay)'
 
 desktop: desktop-mac desktop-win
 
@@ -112,3 +116,24 @@ scenario-doc:
 
 scenario-admin:
 	go run ./cmd/scenario-admin -addr $(ADMIN_ADDR) -scenario $(SCENARIO)
+
+# 3-tier test suites: design (fast static audits), balance (stage difficulty + AI),
+# bug (exact complement of design & balance across all ./internal/... so no test is ever missed).
+DESIGN_CONTENT_RE := TestOfficerTraitsDoNotDuplicateOwnClass|TestClassPoolDoesNotDuplicateAncestors|TestCharacterTraits|TestTraitPrerequisite|TestOfficerTraitsData|TestLoad|TestScenario|TestStageLevel|TestBattleEvents|TestPromotes|TestSpellCosts|TestSpellRoots
+test-design:
+	go test ./internal/content -run '$(DESIGN_CONTENT_RE)'
+	go test ./internal/scenes ./internal/scenemap ./internal/scenegraph
+
+STAGE ?= B28R
+ROUTE ?= romance
+PLAYER ?= rule
+TRIALS ?= 5
+TARGET ?= 4
+test-balance:
+	go run ./cmd/_facecheck $(STAGE)
+	go run ./cmd/_autoplay calibrate -player $(PLAYER) -route $(ROUTE) -stage $(STAGE) -trials $(TRIALS) -target $(TARGET) -par 4
+	go test ./internal/ai ./internal/autoplay
+
+test-bug:
+	go test ./internal/content -skip '$(DESIGN_CONTENT_RE)'
+	go test $$(go list ./internal/... | grep -Ev '/(content|scenes|scenemap|scenegraph|ai|autoplay)$$')

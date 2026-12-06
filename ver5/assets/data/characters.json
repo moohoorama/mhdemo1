@@ -300,8 +300,12 @@
     39
    ],
    "Level": 2,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "charge_aim"
+   ],
+   "Learn": [
+    "charge_aim"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes",
@@ -1372,8 +1376,12 @@
     46
    ],
    "Level": 1,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "block_up"
+   ],
+   "Learn": [
+    "block_up"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -1428,8 +1436,12 @@
     40
    ],
    "Level": 1,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "break_line"
+   ],
+   "Learn": [
+    "break_line"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"

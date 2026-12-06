@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"math"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -11,7 +12,7 @@ func TestVictoryBannerHoldsResultUntilDone(t *testing.T) {
 	g.showVictory("B01")
 	assert.True(t, g.busy(), "the result window waits while the victory banner plays")
 	assert.True(t, g.victorySounded, "victory sound triggers with the banner")
-	for i := 0; i < int(vicLength*60)+2; i++ {
+	for i := 0; i < int(math.Ceil(vicLength*60))+2; i++ {
 		g.advanceVictoryBanner(1.0 / 60)
 	}
 	assert.False(t, g.busy(), "and opens once the banner is done")
@@ -34,7 +35,7 @@ func TestVictoryBannerSkipAndFastTest(t *testing.T) {
 func TestVictoryBannerRunsFasterOnHighSpeed(t *testing.T) {
 	g := &Game{speed: 2}
 	g.showVictory("B01")
-	for i := 0; i < int(vicLength*30)+2; i++ {
+	for i := 0; i < int(math.Ceil(vicLength*30))+2; i++ {
 		g.advanceVictoryBanner(1.0 / 60)
 	}
 	assert.Nil(t, g.victoryBanner)

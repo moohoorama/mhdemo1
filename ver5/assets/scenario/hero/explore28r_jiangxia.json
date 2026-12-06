@@ -1,0 +1,187 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   12,
+   17
+  ],
+  "Face": "NE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_jiangxia_harbor",
+   "Name": "강하 · 나루",
+   "PopulationNote": "강릉 서문 기습 출진 직전의 정예와 강하 나루 보급 인원만 배치한 진영",
+   "Music": "mountains-rivers",
+   "At": [
+    12,
+    17
+   ],
+   "Exits": [
+    {
+     "Name": "강하 관청",
+     "At": [
+      12,
+      3
+     ],
+     "Node": "c28r-camp-out",
+     "Object": [
+      16,
+      4
+     ]
+    }
+   ],
+   "People": {
+    "곽준": {
+     "At": [
+      10,
+      16
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "huojun",
+       "강릉성은 동문과 북문이 두껍습니다. 대신 서쪽 샛길 끝 서문은 원래 군량을 들이던 작은 문이라 수비가 얇습니다. 강하에서 배를 띄워 강릉 남서쪽 강변으로 돌아 들어가면 동쪽 오군 눈에 띄지 않습니다."
+      ]
+     ]
+    },
+    "관우": {
+     "At": [
+      16,
+      15
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "guanyu",
+       "오군이 강릉 동쪽에서 피를 흘리고 있다 들었습니다. ……형님, 우리가 지금 움직이는 것이 옳은지 모르겠습니다."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      8,
+      15
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhangfei",
+       "적벽에서 불은 오군이 질렀어도, 우리도 길목 막느라 고생했잖유. 언제까지 강하 구석에만 박혀 있을 순 없슈."
+      ]
+     ]
+    },
+    "간옹": {
+     "At": [
+      20,
+      13
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "jianyong",
+       "주 도독이 강릉 동쪽까지 올라와 조인과 붙었다는군. 관청으로 가 보세. 공명이 기다리고 있네."
+      ]
+     ]
+    },
+    "손건": {
+     "At": [
+      12,
+      19
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "sunqian",
+       "유기 공자께서는 어젯밤에도 기침이 멎지 않으셨습니다. 의원들이 당분간 자리에서 일어나지 말라더군요."
+      ]
+     ]
+    },
+    "강하 보급관": {
+     "At": [
+      22,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "jiangxia"
+    },
+    "강하 병사": {
+     "At": [
+      14,
+      11
+     ],
+     "Face": "SE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "조인은 강릉 북쪽, 주유는 동쪽에 진을 치고 북동쪽 들판에서 날마다 부딪힌다더군요."
+      ]
+     ]
+    },
+    "강릉 피난민": {
+     "At": [
+      10,
+      11
+     ],
+     "Face": "SE",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "조조가 도망치며 강릉 무기고에 쇠 창과 갑옷을 산더미처럼 두고 갔다더군요."
+      ]
+     ]
+    },
+    "군사#1": {
+     "At": [
+      19,
+      22
+     ],
+     "Face": "NE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Chatter": "강릉 쪽 배 채비는 다 끝났어|상급 인수도 보급소에 들어왔다더라"
+    },
+    "일꾼#1": {
+     "At": [
+      2,
+      16
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "노 묶어라!|돛 점검해"
+    }
+   },
+   "Time": "dusk"
+  }
+ },
+ "Whereabouts": {
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "강하 · 관청",
+   "Reason": "강릉성 지형도와 병부를 챙겨 두고 군의를 기다리고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "강하 · 서쪽 선착장",
+   "Reason": "강릉 남서쪽 상륙에 쓸 쾌선과 정예 다섯을 점검하고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "강하 · 내실",
+   "Reason": "군량을 관리하고 병석의 유기 공자를 보살피고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "강하 · 외곽 진채",
+   "Reason": "강릉 방면 정찰과 함진영 정비를 맡고 있다"
+  }
+ }
+}

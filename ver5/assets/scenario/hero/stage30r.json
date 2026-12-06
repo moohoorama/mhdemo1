@@ -1,0 +1,156 @@
+{
+ "ID": "B30R",
+ "Name": "부수관 전투",
+ "Faction": "wei",
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "익주군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 8,
+ "Required": [
+  "liubei",
+  "pangtong",
+  "huangzhong",
+  "weiyan"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:garrison"
+   ],
+   "Text": "관 안의 익주군 전원 격파"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "block-messengers",
+   "Text": "성도로 달아나는 전령 셋을 모두 차단",
+   "If": [
+    "!flag:flag-b30r-msg-escaped"
+   ],
+   "Flag": "flag-b30r-blocked",
+   "Reward": {
+    "money": 5000
+   }
+  }
+ ],
+ "Reward": {
+  "money": 3000
+ },
+ "TurnLimit": 18,
+ "Map": "map30r.json",
+ "Allies": [
+  {"X": 11, "Y": 7},
+  {"X": 10, "Y": 7},
+  {"X": 12, "Y": 7},
+  {"X": 11, "Y": 6},
+  {"X": 11, "Y": 5},
+  {"X": 10, "Y": 5},
+  {"X": 12, "Y": 5},
+  {"X": 11, "Y": 4}
+ ],
+ "Recommend": {
+  "liubei": {"X": 11, "Y": 5},
+  "pangtong": {"X": 10, "Y": 5},
+  "huangzhong": {"X": 12, "Y": 7},
+  "weiyan": {"X": 11, "Y": 7}
+ },
+ "Areas": [
+  {"ID": 70, "Name": "성도 방면 탈출구", "Rect": {"X": 6, "Y": 19, "W": 12, "H": 1}}
+ ],
+ "Enemies": [
+  {"Character": "troop_footman", "X": 8, "Y": 8, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 9, "Y": 9, "Rank": "officer", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 7, "Y": 9, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 8, "Y": 10, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+  {"Character": "troop_archer", "X": 6, "Y": 8, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 6, "Y": 10, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 7, "Y": 11, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+
+  {"Character": "troop_footman", "X": 14, "Y": 8, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NW"},
+  {"Character": "troop_footman", "X": 13, "Y": 9, "Rank": "officer", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 15, "Y": 9, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NW"},
+  {"Character": "troop_footman", "X": 14, "Y": 10, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+  {"Character": "troop_archer", "X": 16, "Y": 8, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NW"},
+  {"Character": "troop_archer", "X": 16, "Y": 10, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 15, "Y": 11, "Rank": "troop", "Group": "garrison", "Policy": "assault", "Facing": "NE"},
+
+  {"Character": "troop_footman", "X": 10, "Y": 11, "Rank": "rabble", "Group": "msg1", "Policy": "hold", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 11, "Y": 11, "Rank": "rabble", "Group": "msg2", "Policy": "hold", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 12, "Y": 11, "Rank": "rabble", "Group": "msg3", "Policy": "hold", "Facing": "NE"}
+ ],
+ "Events": [
+  {
+   "ID": "opening-confuse",
+   "If": ["round>=1"],
+   "Do": [
+    {"Kind": "buff", "Targets": ["garrison"], "Stat": "confusion", "Turns": 1},
+    {"Kind": "buff", "Targets": ["garrison"], "Stat": "root", "Turns": 3},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "troop_footman", "Text": "장군들이 연회에서 나오시지 않는다! 누가 명을 내리느냐!", "Listener": "all"},
+      {"Actor": "huangzhong", "Text": "……이건 싸움이 아니오. 빨리 끝냅시다.", "Listener": "liubei"}
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "messengers-flee",
+   "If": ["round>=3"],
+   "Do": [
+    {"Kind": "ai", "Targets": ["msg1", "msg2", "msg3"], "Policy": "flee", "GoalArea": 70},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "troop_footman", "Text": "성도에 알려야 한다! 유비가 반란을 일으켰다!", "Listener": "all"},
+      {"Actor": "pangtong", "Text": "전령이 성도로 빠져나가면 유장이 대비하오. 한 놈도 남쪽으로 보내지 마시오.", "Listener": "liubei"}
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "msg1-escaped",
+   "If": ["at:msg1:70"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b30r-msg-escaped": 1}},
+    {"Kind": "remove", "Targets": ["msg1"]}
+   ]
+  },
+  {
+   "ID": "msg2-escaped",
+   "If": ["at:msg2:70"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b30r-msg-escaped": 1}},
+    {"Kind": "remove", "Targets": ["msg2"]}
+   ]
+  },
+  {
+   "ID": "msg3-escaped",
+   "If": ["at:msg3:70"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b30r-msg-escaped": 1}},
+    {"Kind": "remove", "Targets": ["msg3"]}
+   ]
+  }
+ ],
+ "Duels": []
+}

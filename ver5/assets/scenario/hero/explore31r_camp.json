@@ -1,0 +1,128 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   24,
+   17
+  ],
+  "Face": "SE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_wudu_camp",
+   "Name": "부수관 남쪽 진영",
+   "PopulationNote": "낙성 출진 직전 별동대와 본군 핵심 인원, 보급관만 배치",
+   "Music": "golden-bamboo",
+   "At": [
+    24,
+    17
+   ],
+   "People": {
+    "방통": {
+     "At": [
+      22,
+      16
+     ],
+     "Face": "SE",
+     "Sortie": {
+      "Ask": "낙성으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "pangtong",
+       "말안장만 살피면 곧 떠납니다. 저는 샛길로 돌아 낙성 뒤를 치겠습니다."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      26,
+      16
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "weiyan",
+       "별동대 선봉은 제가 맡겠습니다. 험한 산길이라도 단숨에 뚫어 보이지요."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      21,
+      18
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "huangzhong",
+       "촉 땅의 골짜기는 숲이 깊고 언덕이 가파르오. 샛길은 매복이 가장 쉬운 자리니 방 군사께 조심하라 일러 두시오."
+      ]
+     ]
+    },
+    "법정": {
+     "At": [
+      27,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "fazheng",
+       "낙성을 지키는 장임은 유장 휘하에서 가장 용병이 까다로운 장수입니다. 방심해서는 안 됩니다."
+      ]
+     ]
+    },
+    "관평": {
+     "At": [
+      25,
+      19
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "guanping",
+       "아버지께서 형주를 지키고 계시니, 이쪽도 어서 낙성을 떨어뜨려야 마음이 놓이겠습니다."
+      ]
+     ]
+    },
+    "군량 보급관": {
+     "At": [
+      19,
+      16
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "jiangxia"
+    },
+    "원정 병사": {
+     "At": [
+      23,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "원정 병사",
+       "남서쪽 샛길은 이름이 낙봉파라더군요. 봉황이 떨어지는 언덕이라니 영 찜찜한 이름입니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "huojun": {"Where": "elsewhere", "Place": "부수관 · 성벽", "Reason": "부수관 후방 수비대 점검 중"},
+  "maliang": {"Where": "elsewhere", "Place": "부수관 · 군량고", "Reason": "진격 군량 분배 중"},
+  "masu": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "낙성 주변 지형도 정리 중"},
+  "jiangwan": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "항복한 익주 병사 편제 정리 중"},
+  "jianyong": {"Where": "elsewhere", "Place": "부수관 · 막사", "Reason": "성도 동향 첩보 확인 중"},
+  "sunqian": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "후방 보급 문서 정리 중"},
+  "mizhu": {"Where": "elsewhere", "Place": "부수관 · 창고", "Reason": "원정 군자금 관리 중"},
+  "yiji": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "형주 연락선 유지 중"}
+ }
+}

@@ -51,6 +51,7 @@
     "item_redhare",
     "item_robe",
     "item_seal",
+    "item_talisman",
     "item_spear",
     "item_sword",
     "item_yitian",
@@ -1896,6 +1897,39 @@
             "h": "#b4862e",
             "r": "#c43a2c",
             "s": "#7a1c16"
+          }
+        }
+      }
+    },
+    "item_talisman": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_talisman.png",
+      "solid": 0.35,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#1c120c",
+            "w": "#f7f1d5",
+            "v": "#dfd2ae",
+            "u": "#b8a47c",
+            "y": "#f5d842",
+            "g": "#d49a2a",
+            "h": "#966418",
+            "r": "#d42a1e",
+            "s": "#821812",
+            "a": "#7ecfa0",
+            "b": "#4da674",
+            "c": "#2c6e4c"
           }
         }
       }

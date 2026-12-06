@@ -1,0 +1,103 @@
+{
+ "Nodes": [
+  {
+   "ID": "c34v-hanzhong",
+   "Kind": "scene",
+   "Place": "한중 · 하후연 진막"
+  },
+  {
+   "ID": "c34v-a01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "xiahouyuan",
+   "Text": "장군, 장안에서 승상의 명이 내려왔습니다. 진창이 떨어졌으니 한중을 버리고 전군 철수하라 하십니다!"
+  },
+  {
+   "ID": "c34v-a02",
+   "Kind": "say",
+   "Speaker": "xiahoushang",
+   "Listener": "xiahouyuan",
+   "Text": "숙부님, 승상의 엄명입니다. 지금이라도 군사를 거두어 장안으로 돌아가시지요."
+  },
+  {
+   "ID": "c34v-a03",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "xiahoushang·zhanghe",
+   "Text": "장수가 밖에 있으면 임금의 명도 받지 않을 때가 있는 법이다. 유비는 진창으로 올라갔다. 지금 양평관만 끊어 놓으면 유비의 주력은 돌아갈 곳이 없다."
+  },
+  {
+   "ID": "c34v-a04",
+   "Kind": "say",
+   "Speaker": "zhanghe",
+   "Listener": "xiahouyuan",
+   "Text": "묘재 장군, 양평관에는 황충과 법정이 버티고 있습니다. 승상의 명을 어기고 무리하게 쳤다가는 되레 덫에 걸릴 수 있습니다."
+  },
+  {
+   "ID": "c34v-a05",
+   "Kind": "say",
+   "Speaker": "xiahouyuan",
+   "Listener": "zhanghe",
+   "Text": "늙은 황충 하나에 겁을 먹을 하후연이 아니다! 전군, 동쪽 남정 길로 양평관을 단숨에 들이쳐라!"
+  },
+  {
+   "ID": "c34v-walk",
+   "Kind": "explore",
+   "Explore": "explore34v_yangping"
+  },
+  {
+   "ID": "c34v-battle",
+   "Kind": "battle",
+   "Stage": "B34V",
+   "Text": "양평관 방어 — 출전 준비"
+  },
+  {
+   "ID": "c34v-nanzheng",
+   "Kind": "scene",
+   "Place": "남정 · 관청"
+  },
+  {
+   "ID": "c34v-b01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 하후연이 쓰러지고 장합마저 북쪽으로 물러나면서 한중 전역이 우리 손에 들어왔습니다."
+  },
+  {
+   "ID": "c34v-b02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong·zhugeliang",
+   "Text": "한승 장군과 효직이 양평관을 끝까지 지켜 주었고, 공명 선생과 자룡·위연이 상용에서 제때 달려와 동쪽을 끊었으며, 익덕과 사원이 북쪽 산관을 넘어 들이닥친 덕분이네. 이제야 모두 한 진영에 모였구려."
+  },
+  {
+   "ID": "c34v-b03",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "주공께서 진창에서 제때 돌아와 주신 덕분입니다. 늙은이 체면은 겨우 세웠습니다그려."
+  },
+  {
+   "ID": "c34v-b04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 이제 한중왕의 자리에 오르셔야 합니다. 조조가 스스로 위왕이라 칭하며 천하를 누르고 있으니, 우리도 조조를 꺾은 이 승리를 만방에 분명히 알려야 합니다."
+  },
+  {
+   "ID": "c34v-b05",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "공명의 말이 옳소. 한실의 기둥이 살아 있음을 천하에 보여 줄 때요. 형주의 운장에게도 승전 소식을 띄워 기세를 잇지요."
+  },
+  {
+   "ID": "c34v-b06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "……좋네. 조조에게 빼앗긴 한실의 위엄을 되찾기 위해서라면, 내가 한중왕의 이름을 짊어지겠네."
+  }
+ ],
+ "Events": []
+}

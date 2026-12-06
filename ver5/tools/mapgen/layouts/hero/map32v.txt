@@ -1,0 +1,33 @@
+# 34x26 진창 급습 (B32V) — 남서 진령 산맥 소로 -> 위수 도하 -> 북안 구릉 위 진창성 (+ 우하단 잔도 조휴 원군)
+# 남서(x=2..10, y=17..22): 진령 산맥 소로 출구, 유비·장비·방통 급습대 & 저족 길잡이 출진
+# 중앙(y=12..16): 서->동으로 흐르는 위수(w--) — 서쪽 여울(6..8, 13..14), 중앙 2칸 목교(17..18, 12..14)
+# 북안 구릉 위(x=14..22, y=3..9): 진창성 (서문 14,6 · 남문 18,9 · 동문 22,6 · 관청 18,5 io- · 군량고 iv-)
+# 동쪽(x=23..33, y=3..11): 관중 평원 · 장안 방면 대로(y=6)
+# 우하단(x=27, y=13..24): 진령 쪽 한 줄 4칸 잔도(27,13..16) — 4턴 조휴 원군 진입(방화 시 wbx, 중앙 목교로 우회)
+
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- g-- g-- g-- g-- g-- g-- g--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- g-- g-- g-- g--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- g-- u-- g-- u-- g-- g--
+n-- n-- n-- u-- u-- u-- u-- u-- u-- u-- u-- u-- g-- u-- c-- c-- c-- c-- c-- c-- c-- c-- c-- u-- g-- g-- gt- g-- gt- g-- g-- g-- u-- g--
+n-- n-- n-- u-- g-- g-- g-- g-- u-- g-- u-- g-- u-- u-- c-- i-- iv- i-- i-- i-- iv- i-- c-- u-- g-- gt- g-- g-- g-- gv- g-- g-- gt- g--
+n-- n-- n-- u-- g-- u-- g-- g-- d-r g-- g-- d-r u-- g-- c-- i-- i-- i-- io- i-- i-- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+n-- n-- n-- u-- g-- g-- g-- l-- l-- l-- l-- l-- l-- l-- m-O l-- l-- l-- l-- l-- l-- l-- m-O l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l--
+n-- n-- n-- u-- g-- g-- g-- l-- g-- g-- g-- gt- g-- g-- c-- i-- i-- i-- l-- i-- i-- i-- c-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g--
+n-- n-- n-- u-- g-- gt- g-- l-- g-- gt- g-- g-- g-- u-- c-- i-- iv- i-- l-- i-- iv- i-- c-- g-- g-- d-r g-- l-- g-- g-- gt- g-- g-- g--
+n-- n-- n-- u-- g-- g-- gt- l-- g-- g-- gt- g-- g-- u-- c-- c-- c-- c-- m-O c-- c-- c-- c-- u-- gt- g-- g-- l-- g-- g-- g-- gt- g-- g--
+n-- n-- n-- u-- u-- g-- g-- l-- g-- g-- g-- g-- gt- g-- u-- u-- g-- g-- l-- g-- g-- u-- u-- g-- g-- gt- g-- l-- g-- d-r g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- l-- g-- g-w g-w g-w g-w g-w g-w gz- gz- l-- l-- gz- gz- g-w g-w g-w g-w g-w g-- l-- g-- g-- g-- g-- g-- g--
+g-w g-w g-w g-w g-w g-w g-- l-- g-- w-- w-- w-- w-- w-- w-- w-- w-- wb- wb- w-- w-- w-- w-- w-- w-- w-- g-w l-- g-w g-w g-w g-w g-w g-w
+w-- w-- w-- w-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- wb- wb- w-- w-- w-- w-- w-- w-- w-- w-- wb- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- wb- wb- w-- w-- w-- w-- w-- w-- w-- w-- wb- w-- w-- w-- w-- w-- w--
+g-w g-w g-w g-w g-w g-w g-- l-- g-- g-w g-w g-w g-w g-w g-w g-w g-w l-- l-- w-- w-- w-- w-- w-- w-- w-- w-- wb- w-- w-- w-- w-- w-- w--
+n-- n-- n-- g-- g-- gt- g-- l-- g-- gt- g-- gt- g-- g-- g-- g-- g-- l-- l-- g-w g-w g-w g-w g-w g-w g-w w-- wb- w-- w-- w-- w-- w-- w--
+n-- n-- n-- u-- gt- g-- g-- l-- g-- g-- g-- g-- gt- g-- g-- g-- g-- l-- l-- g-- g-- g-- d-r g-- g-- g-- u-- l-- u-- g-w u-- n-- n-- n--
+n-- n-- n-- u-- g-- g-- g-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- u-- n-- n-- n--
+n-- n-- n-- u-- g-- d-r g-- l-- l-- g-- d-r g-- g-- g-- g-- d-r g-- g-- g-- g-- gt- g-- g-- gt- g-- gt- g-- l-- g-- gt- u-- n-- n-- n--
+n-- u-- u-- u-- u-- l-- l-- g-- g-- gv- g-- g-- g-- g-- gt- g-- g-- g-- g-- u-- u-- u-- u-- u-- g-- g-- g-- l-- g-- g-- u-- n-- n-- n--
+d-- d-- l-- l-- l-- d-- g-- g-- g-- g-- g-- g-- u-- g-- g-- g-- gt- g-- u-- n-- n-- n-- n-- n-- u-- g-- g-- l-- g-- gt- u-- n-- n-- n--
+n-- n-- n-- u-- u-- u-- u-- u-- u-- u-- u-- g-- g-- g-- g-- u-- g-- g-- u-- n-- n-- n-- n-- n-- u-- u-- g-- l-- l-- g-- u-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- u-- u-- g-- n-- n-- n-- n-- n-- n-- n-- n-- u-- l-- l-- g-- u-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- l-- l-- g-- u-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- u-- n-- n-- n-- n--

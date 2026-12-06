@@ -1,19 +1,19 @@
 {
  "Scenes": {
   "c29v-changan": {
-   "Map": "S_tent_lux",
+   "Map": "S_changan_hall",
    "Music": "mystical-china",
    "Nodes": ["c29v-changan", "c29v-a01", "c29v-a02", "c29v-a03", "c29v-a04"],
    "Cast": {
-    "조조": {"At": [2, 1], "Face": "SE", "Pose": "sit"},
-    "사마의": {"At": [3, 3], "Face": "NW"},
-    "친위병#1": {"At": [1, 3], "Face": "SE", "Faction": "wei", "Sprite": "guards"},
-    "친위병#2": {"At": [4, 2], "Face": "SW", "Faction": "wei", "Sprite": "guards"}
+    "조조": {"At": [6, 1], "Face": "SW", "Pose": "sit"},
+    "사마의": {"At": [6, 4], "Face": "NE"},
+    "친위병#1": {"At": [3, 3], "Face": "SE", "Faction": "wei", "Sprite": "guards"},
+    "친위병#2": {"At": [9, 3], "Face": "SW", "Faction": "wei", "Sprite": "guards"}
    },
    "Beats": {
     "c29v-a02": [
      [
-      [{"Actor": "조조", "Pose": "idle"}, {"Actor": "조조", "Face": "SE"}]
+      [{"Actor": "조조", "Pose": "idle"}, {"Actor": "조조", "Face": "SW"}]
      ]
     ],
     "c29v-a04": [

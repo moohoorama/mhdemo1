@@ -1,0 +1,36 @@
+# 40x30 형남 4군 전투 (B29R) — 북쪽 강가 상륙 나루 + 네 성(무릉·영릉·계양·장사)
+# 방위: +x=SE(동), -x=NW(서), +y=SW(남), -y=NE(북)
+# 북쪽(x=16..24, y=0..6): 동정호·장강 강가 나루(wb- 19..20,1..2) + 유비군 출진
+# 무릉(북서 x=2..9, y=6..12, 관아 5,9) / 영릉(남서 x=4..11, y=20..26, 관아 7,23)
+# 계양(남동 x=28..35, y=20..26, 관아 31,23) / 장사(북동 x=30..37, y=6..12, 관아 33,9)
+
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- wb- wb- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- g-- g-- g-- g-- g-- wb- wb- g-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- u-- u-- gt- gt- gt- gt- g-- g-- g-- gt- gt- g-- gt- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- gt- gt- gt- gt- gt- g-- g-- g-- g-- g-- gt- gt- u-- u-- g--
+g-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- gt- gt- gt- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g--
+g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g--
+g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- gt- gt- g-- g-- g-- g-- d-- d-- l-- l-- d-- d-- g-- g-- g-- g-- gt- gt- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- g--
+g-- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- g-- gt- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- gt- g-- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- g--
+g-- g-- c-- l-- l-- io- l-- l-- l-- m-O l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- m-O l-- l-- io- l-- l-- l-- c-- g-- g--
+g-- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- g-- g-- d-- d-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- d-- d-r g-- g-- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- g--
+g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- g-- g-- d-- d-r g-- g-- g-- g-- l-- l-- u-- u-- g-- g-- d-- d-- g-- g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- g--
+g-- g-- c-- c-- c-- c-- c-- m-O c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- gt- gt- u-- u-- g-- g-- l-- l-- g-- gt- gt- g-- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g--
+g-- u-- u-- gt- gt- g-- g-- l-- g-- g-- g-- g-- g-- g-- gt- n-- u-- g-- g-- l-- l-- g-- g-- u-- u-- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- gt- gt- g-- g-- g--
+g-- n-- n-- g-- gt- gt- g-- l-- g-- g-- gt- gt- g-- gt- gt- g-- gt- g-- g-- l-- l-- g-- g-- u-- n-- gt- g-- gt- gt- g-- g-- g-- g-- l-- g-- g-- gt- u-- u-- g--
+g-- g-- u-- u-- g-- gt- g-- l-- g-- g-- g-- gt- gt- g-- g-- gt- gt- g-- g-- l-- l-- g-- gt- gt- gt- g-- g-- g-- gt- gt- g-- g-- g-- l-- g-- g-- g-- n-- u-- g--
+g-- g-- g-- g-- gt- gt- g-- l-- g-- g-- g-- g-- gt- g-- g-- g-- g-- u-- u-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- l-- g-- gt- gt- g-- g-- g--
+g-- g-- g-- gt- gt- g-- g-- l-- g-- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- l-- l-- g-- d-- d-- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- g-- g-- g--
+g-- g-- g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- g-- d-- d-- g-- g-- g-- l-- l-- g-- g-- g-- d-r d-- g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- g-- g-- g--
+g-- gt- gt- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- g-- g-- d-r g-- g-- g-- l-- l-- g-- g-- g-- d-- g-- g-- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- gt- gt- g--
+g-- g-- gt- g-- c-- l-- l-- io- l-- l-- l-- m-O l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- m-O l-- l-- io- l-- l-- l-- c-- g-- gt- g-- g--
+g-- g-- gt- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- iv- l-- i-- iv- i-- c-- g-- gt- g-- g--
+g-- gt- gt- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- gt- g-- g--
+g-- g-- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- g-- gt- gt- gt- g-- g-- g-- g-- gt- gt- g-- g-- gt- g-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- g-- g--
+g-- g-- g-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- gt- gt- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- g-- g--
+g-- g-- g-- u-- g-- g-- g-- g-- gt- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- gt- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--

@@ -316,8 +316,12 @@
     40
    ],
    "Level": 5,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "vanguard"
+   ],
+   "Learn": [
+    "vanguard"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -345,8 +349,12 @@
     54
    ],
    "Level": 5,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "charge"
+   ],
+   "Learn": [
+    "charge"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
@@ -626,8 +634,12 @@
     46
    ],
    "Level": 3,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "cheer"
+   ],
+   "Learn": [
+    "cheer"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -1129,8 +1141,12 @@
     48
    ],
    "Level": 7,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "charge_aim"
+   ],
+   "Learn": [
+    "charge_aim"
+   ],
    "Equipment": [
     "copper_spear",
     "leather_armor",
@@ -1214,8 +1230,12 @@
     30
    ],
    "Level": 5,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "break_line"
+   ],
+   "Learn": [
+    "break_line"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -1469,13 +1489,15 @@
     "eight_formation",
     "deep_scheme",
     "cunning",
-    "insight"
+    "insight",
+    "spell_mimic"
    ],
    "Learn": [
     "eight_formation",
     "deep_scheme",
     "cunning",
-    "insight"
+    "insight",
+    "spell_mimic"
    ],
    "Equipment": [
     "white_feather_fan",
@@ -1653,7 +1675,7 @@
     "sure_footing"
    ],
    "Equipment": [
-    "short_bow",
+    "iron_core_bow",
     "leather_armor"
    ],
    "Look": {
@@ -2167,8 +2189,12 @@
     48
    ],
    "Level": 10,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "break_line"
+   ],
+   "Learn": [
+    "break_line"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -2194,8 +2220,12 @@
     50
    ],
    "Level": 10,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "break_line"
+   ],
+   "Learn": [
+    "break_line"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -2927,12 +2957,18 @@
     80
    ],
    "Level": 12,
-   "Traits": [],
+   "Traits": [
+    "confusion_debate",
+    "tenacity",
+    "cunning"
+   ],
    "TraitAt": {
     "confusion_debate": 40
    },
    "Learn": [
-    "confusion_debate"
+    "confusion_debate",
+    "tenacity",
+    "cunning"
    ],
    "Equipment": [
     "bamboo_slips",
@@ -3157,8 +3193,12 @@
     50
    ],
    "Level": 1,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "bodyguard"
+   ],
+   "Learn": [
+    "bodyguard"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -3279,8 +3319,12 @@
     52
    ],
    "Level": 1,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "assist"
+   ],
+   "Learn": [
+    "assist"
+   ],
    "Equipment": [
     "copper_sword",
     "cotton_clothes"
@@ -4248,14 +4292,23 @@
     67
    ],
    "Level": 30,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "square_strike",
+    "spread",
+    "cunning"
+   ],
+   "Learn": [
+    "square_strike",
+    "spread",
+    "cunning"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "wei"
+    "Faction": "wei",
+    "NoPortrait": true
    }
   },
   "hanhao": {
@@ -4270,8 +4323,14 @@
     68
    ],
    "Level": 30,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "bodyguard",
+    "discipline"
+   ],
+   "Learn": [
+    "bodyguard",
+    "discipline"
+   ],
    "Equipment": [
     "copper_sword",
     "leather_armor"
@@ -4292,8 +4351,14 @@
     62
    ],
    "Level": 30,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "swiftness",
+    "cross_shot_art"
+   ],
+   "Learn": [
+    "swiftness",
+    "cross_shot_art"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -4314,8 +4379,14 @@
     65
    ],
    "Level": 30,
-   "Traits": [],
-   "Learn": [],
+   "Traits": [
+    "sure_shot",
+    "suppression_mastery"
+   ],
+   "Learn": [
+    "sure_shot",
+    "suppression_mastery"
+   ],
    "Equipment": [
     "short_bow",
     "leather_armor"
@@ -5018,14 +5089,14 @@
    ],
    "Level": 30,
    "Traits": [
-    "discipline",
-    "bodyguard",
-    "ironwall"
+    "square_strike",
+    "range_power",
+    "suppressing_shot"
    ],
    "Learn": [
-    "discipline",
-    "bodyguard",
-    "ironwall"
+    "square_strike",
+    "range_power",
+    "suppressing_shot"
    ],
    "Equipment": [
     "short_bow",
@@ -5099,7 +5170,7 @@
   },
   "liyan": {
    "Name": "이엄",
-   "Class": "catapult",
+   "Class": "guards",
    "Stats": [
     84,
     82,
@@ -5120,7 +5191,7 @@
     "iron_lock"
    ],
    "Equipment": [
-    "short_bow",
+    "copper_sword",
     "leather_armor"
    ],
    "Look": {
@@ -5378,6 +5449,260 @@
    "Look": {
     "Faction": "shu",
     "Portrait": "wangping"
+   }
+  },
+  "guohuai": {
+   "Name": "곽회",
+   "Biography": "자는 백제. 위나라의 서북 방면을 지키는 침착한 장수. 진창을 지키며 급습해 온 유비군을 막아 선다.",
+   "Class": "guards",
+   "Stats": [
+    84,
+    81,
+    82,
+    78,
+    80,
+    79
+   ],
+   "Level": 34,
+   "Traits": [
+    "bodyguard",
+    "adaptable",
+    "discipline"
+   ],
+   "Learn": [
+    "bodyguard",
+    "adaptable",
+    "discipline"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wei",
+    "Portrait": "guohuai"
+   }
+  },
+  "leiting": {
+   "Name": "뇌정",
+   "Biography": "무도 일대의 저족 우두머리. 뇌동의 청으로 유비군을 진령 산맥 소로로 안내해 위수 남안에 이르게 한다.",
+   "Class": "horse_archer",
+   "Stats": [
+    78,
+    76,
+    62,
+    82,
+    74,
+    70
+   ],
+   "Level": 32,
+   "Traits": [
+    "ambush_crit",
+    "charge_aim"
+   ],
+   "Learn": [
+    "ambush_crit",
+    "charge_aim"
+   ],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "barbarian",
+    "NoPortrait": true
+   }
+  },
+  "manchong": {
+   "Name": "만총",
+   "Biography": "자는 백녕. 조조 휘하의 냉철하고 강직한 책사. 조인을 도와 번성과 양양 전선에서 호표기를 이용한 협공을 짠다.",
+   "Class": "strategist",
+   "Stats": [
+    74,
+    66,
+    86,
+    70,
+    84,
+    78
+   ],
+   "Level": 34,
+   "Traits": [
+    "castle_mind",
+    "castle_footing",
+    "ward_magic"
+   ],
+   "Learn": [
+    "castle_mind",
+    "castle_footing",
+    "ward_magic"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wei",
+    "Portrait": "manchong"
+   }
+  },
+  "jinxuan": {
+   "Name": "금선",
+   "Class": "guards",
+   "Stats": [
+    72,
+    68,
+    56,
+    62,
+    60,
+    64
+   ],
+   "Level": 35,
+   "Traits": [
+    "cheer"
+   ],
+   "Learn": [
+    "cheer"
+   ],
+   "Equipment": [
+    "iron_sword",
+    "bronze_armor"
+   ],
+   "Look": {
+    "Faction": "wei"
+   }
+  },
+  "liudu": {
+   "Name": "유도",
+   "Class": "diplomat",
+   "Stats": [
+    62,
+    48,
+    66,
+    60,
+    58,
+    64
+   ],
+   "Level": 35,
+   "Traits": [
+    "ward_magic"
+   ],
+   "Learn": [
+    "ward_magic"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wei"
+   }
+  },
+  "xingdaorong": {
+   "Name": "형도영",
+   "Class": "heavy_infantry",
+   "Stats": [
+    76,
+    82,
+    38,
+    68,
+    66,
+    70
+   ],
+   "Level": 36,
+   "Traits": [
+    "vanguard",
+    "break_line"
+   ],
+   "Learn": [
+    "vanguard",
+    "break_line"
+   ],
+   "Equipment": [
+    "steel_sword",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wei"
+   }
+  },
+  "zhaofan": {
+   "Name": "조범",
+   "Class": "diplomat",
+   "Stats": [
+    64,
+    52,
+    70,
+    62,
+    60,
+    66
+   ],
+   "Level": 35,
+   "Traits": [
+    "tenacity"
+   ],
+   "Learn": [
+    "tenacity"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wei"
+   }
+  },
+  "chenying": {
+   "Name": "진응",
+   "Class": "horse_archer",
+   "Stats": [
+    72,
+    78,
+    46,
+    72,
+    70,
+    68
+   ],
+   "Level": 36,
+   "Traits": [
+    "ambush_crit",
+    "charge_aim"
+   ],
+   "Learn": [
+    "ambush_crit",
+    "charge_aim"
+   ],
+   "Equipment": [
+    "steel_bow",
+    "bronze_armor"
+   ],
+   "Look": {
+    "Faction": "wei"
+   }
+  },
+  "hanxuan": {
+   "Name": "한현",
+   "Class": "guards",
+   "Stats": [
+    68,
+    64,
+    54,
+    60,
+    58,
+    56
+   ],
+   "Level": 35,
+   "Traits": [
+    "discipline"
+   ],
+   "Learn": [
+    "discipline"
+   ],
+   "Equipment": [
+    "iron_sword",
+    "bronze_armor"
+   ],
+   "Look": {
+    "Faction": "wei"
    }
   }
  }

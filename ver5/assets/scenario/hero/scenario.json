@@ -197,6 +197,26 @@
    "File": "story27.json"
   },
   {
+   "ID": "28r",
+   "Act": "3막-연의",
+   "File": "story28r.json"
+  },
+  {
+   "ID": "29r",
+   "Act": "3막-연의",
+   "File": "story29r.json"
+  },
+  {
+   "ID": "30r",
+   "Act": "3막-연의",
+   "File": "story30r.json"
+  },
+  {
+   "ID": "31r",
+   "Act": "3막-연의",
+   "File": "story31r.json"
+  },
+  {
    "ID": "25v",
    "Act": "2막-가상",
    "File": "story25v.json"
@@ -230,6 +250,21 @@
    "ID": "31v",
    "Act": "3막-가상",
    "File": "story31v.json"
+  },
+  {
+   "ID": "32v",
+   "Act": "3막-가상",
+   "File": "story32v.json"
+  },
+  {
+   "ID": "33v",
+   "Act": "3막-가상",
+   "File": "story33v.json"
+  },
+  {
+   "ID": "34v",
+   "Act": "3막-가상",
+   "File": "story34v.json"
   }
  ],
  "Forks": [
@@ -310,7 +345,8 @@
      "Acts": [
       "1막",
       "2막",
-      "2막-연의"
+      "2막-연의",
+      "3막-연의"
      ]
     },
     {
@@ -321,7 +357,8 @@
      "Acts": [
       "1막",
       "2막",
-      "2막-연의"
+      "2막-연의",
+      "3막-연의"
      ]
     },
     {

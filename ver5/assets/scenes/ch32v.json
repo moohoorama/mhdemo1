@@ -1,0 +1,230 @@
+{
+ "Scenes": {
+  "c32v-yangping": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c32v-yangping",
+    "c32v-a01",
+    "c32v-a02",
+    "c32v-a03",
+    "c32v-a04",
+    "c32v-a05"
+   ],
+   "Cast": {
+    "유비": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "법정": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    },
+    "황충": {
+     "At": [
+      6,
+      4
+     ],
+     "Face": "NW"
+    },
+    "방통": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SE"
+    },
+    "장비": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "SE"
+    }
+   },
+   "Beats": {
+    "c32v-a01": [
+     [
+      [
+       {
+        "Actor": "법정",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c32v-a02": [
+     [
+      [
+       {
+        "Actor": "유비",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "유비",
+        "Face": "SE"
+       }
+      ]
+     ]
+    ],
+    "c32v-a03": [
+     [
+      [
+       {
+        "Actor": "황충",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c32v-a05": [
+     [
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c32v-chencang": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c32v-chencang",
+    "c32v-b01",
+    "c32v-b02",
+    "c32v-b03"
+   ],
+   "Cast": {
+    "유비": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "방통": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SE"
+    },
+    "장비": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    }
+   },
+   "Beats": {
+    "c32v-b01": [
+     [
+      [
+       {
+        "Actor": "방통",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c32v-b03": [
+     [
+      [
+       {
+        "Actor": "유비",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "유비",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c32v-changan": {
+   "Map": "S_changan_hall",
+   "Music": "suno-story",
+   "Nodes": [
+    "c32v-changan",
+    "c32v-c01",
+    "c32v-c02",
+    "c32v-c03",
+    "c32v-c04"
+   ],
+   "Cast": {
+    "조조": {
+     "At": [
+      6,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "유엽": {
+     "At": [
+      5,
+      4
+     ],
+     "Face": "NE"
+    },
+    "전령": {
+     "At": [
+      7,
+      5
+     ],
+     "Face": "NE"
+    },
+    "친위병#1": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "guards"
+    }
+   },
+   "Beats": {
+    "c32v-c03": [
+     [
+      [
+       {
+        "Actor": "조조",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "조조",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ],
+    "c32v-c04": [
+     [
+      [
+       {
+        "Actor": "조조",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

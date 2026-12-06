@@ -128,7 +128,18 @@ func (g *Game) ensureField(o core.Observation) {
 	if g.field != nil {
 		g.field.dispose()
 	}
-	g.field = NewField(g.assets, g.mapArt(o.Map.ID))
+	art := g.mapArt(o.Map.ID)
+	w := o.Weather
+	if w == "" {
+		w = o.Map.Weather
+	}
+	if w == "snow" && art != nil {
+		cp := *art
+		cp.Snow = 1
+		cp.Grass = &snowGrass
+		art = &cp
+	}
+	g.field = NewField(g.assets, art)
 	g.vis, g.scene = map[string]*unitVis{}, nil
 	g.setZoomImmediate(g.savedZoom(false, battleZoom))
 	g.pan = nil
@@ -479,7 +490,7 @@ func (g *Game) syncUnit(u core.UnitView, o core.Observation) {
 	}
 	v.siege = slices.Contains(g.S.Data.Classes[u.Class].Tags, content.TagSiege)
 	v.mounted = slices.Contains(g.S.Data.Classes[u.Class].Tags, content.TagMounted)
-	v.gone = u.HP <= 0
+	v.gone = u.HP <= 0 || u.Hidden
 	if !v.gone {
 		v.dying, v.leave = -1, nil
 		if v.anim == "idle" || v.anim == "exhausted" || v.anim == "walk" {

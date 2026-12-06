@@ -43,11 +43,16 @@ func (g *Game) insuClasses(item, id string) []string {
 
 // insuUsable reports whether the seal is one some officer of the party can take now.
 func (g *Game) insuUsable(o core.Observation, item string) bool {
-	if g.S.Data.Items[item].Effect != content.ItemPromote || o.Inventory[item] < 1 {
+	eff := g.S.Data.Items[item].Effect
+	if (eff != content.ItemPromote && eff != content.ItemLearnTrait) || o.Inventory[item] < 1 {
 		return false
 	}
 	for _, c := range g.roster(o) {
-		if len(g.insuClasses(item, c.ID)) > 0 {
+		if eff == content.ItemLearnTrait {
+			if g.S.Engine.CanLearnTraitAway(item, c.ID) {
+				return true
+			}
+		} else if len(g.insuClasses(item, c.ID)) > 0 {
 			return true
 		}
 	}
@@ -70,7 +75,15 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 	}
 	var rows []row
 	for _, c := range g.roster(o) {
-		rows = append(rows, row{c, g.insuClasses(s.item, c.ID)})
+		if it.Effect == content.ItemLearnTrait {
+			if g.S.Engine.CanLearnTraitAway(s.item, c.ID) {
+				rows = append(rows, row{c, []string{it.Trait}})
+			} else {
+				rows = append(rows, row{c, nil})
+			}
+		} else {
+			rows = append(rows, row{c, g.insuClasses(s.item, c.ID)})
+		}
 	}
 	open := func(r *row) bool { return len(r.classes) > 0 }
 	var picked *row // a copy: the table sorts rows in place
@@ -82,7 +95,13 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 	}
 	g.itemIcon(dst, g.itemIconOf(s.item), float64(x+19), float64(y+3), .75, false)
 	g.label(dst, it.Name+" — 누구에게 쓸까요?", float64(x+56), float64(y), 16, gold)
-	g.label(dst, fmt.Sprintf("남은 수 ×%d · 승급 레벨 %d 이상", o.Inventory[s.item], g.S.Data.Rules.PromoteLevels[it.Tier-1]), float64(x+56), float64(y+24), 12, muted)
+	sub := fmt.Sprintf("남은 수 ×%d", o.Inventory[s.item])
+	if it.Effect == content.ItemPromote {
+		sub += fmt.Sprintf(" · 승급 레벨 %d 이상", g.S.Data.Rules.PromoteLevels[it.Tier-1])
+	} else if tr, ok := g.S.Data.Traits[it.Trait]; ok {
+		sub += " · 습득 특성: " + tr.Name
+	}
+	g.label(dst, sub, float64(x+56), float64(y+24), 12, muted)
 	detailW := min(320, w/3)
 	tableW := w - 32 - detailW - 16
 	num := func(key, label string, f func(*row) int) column[row] {
@@ -111,7 +130,11 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 	cx, cy := float64(card.Min.X+14), float64(card.Min.Y+14)
 	g.itemIcon(dst, g.itemIconOf(s.item), cx+3, cy+3, 1.5, false)
 	g.label(dst, it.Name, cx+64, cy, 18, gold)
-	g.label(dst, "소모품 · 인수", cx+64, cy+28, 12, muted)
+	kindLabel := "소모품 · 인수"
+	if it.Effect == content.ItemLearnTrait {
+		kindLabel = "소모품 · 비법서"
+	}
+	g.label(dst, kindLabel, cx+64, cy+28, 12, muted)
 	cy += 62
 	desc := wrapWidth(it.Desc, g.face(14), float64(card.Dx()-28))
 	g.label(dst, desc, cx, cy, 14, ink)
@@ -119,6 +142,15 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 	cy += dh + 14
 	if picked == nil {
 		g.label(dst, wrapWidth("밝게 보이는 장수를 고르세요.", g.face(14), float64(card.Dx()-28)), cx, cy, 14, muted)
+		return
+	}
+	if it.Effect == content.ItemLearnTrait {
+		tr := g.S.Data.Traits[it.Trait]
+		for _, line := range [][2]string{{"장수", fmt.Sprintf("%s · Lv%d", g.name(picked.c.ID), picked.c.Level)}, {"병종", g.className(picked.c.Class)}, {"습득", tr.Name}} {
+			g.label(dst, line[0], cx, cy, 13, muted)
+			g.label(dst, ellipsis(g, line[1], 13, card.Dx()-100), cx+70, cy, 13, ink)
+			cy += 22
+		}
 		return
 	}
 	names := make([]string, len(picked.classes))
@@ -135,6 +167,13 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 // insuActs is the picker's 미리 보기: the promotion window, with a tab for each class when the seal leads to several.
 func (g *Game) insuActs() []action {
 	s := &g.party.insu
+	if it := g.S.Data.Items[s.item]; it.Effect == content.ItemLearnTrait {
+		if !g.S.Engine.CanLearnTraitAway(s.item, s.pick) {
+			return []action{{"습득하기", true, nil}}
+		}
+		cmd := core.Command{Kind: "item", Actor: s.pick, Target: s.pick, Item: s.item}
+		return []action{{"습득하기", true, func() { g.useInsu(cmd) }}}
+	}
 	classes := g.insuClasses(s.item, s.pick)
 	if len(classes) == 0 {
 		return []action{{insuPreviewLabel, true, nil}}

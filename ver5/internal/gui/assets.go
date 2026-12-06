@@ -48,7 +48,7 @@ type Assets struct {
 	VictorySeal     *ebiten.Image // hand-carved vermilion "승전" seal for the victory banner
 	VictoryGlow     *ebiten.Image // 32x32 cubic-falloff radial glow particle for additive haze/sparks
 	groundPattern   *ebiten.Image
-	grassTints      map[content.GrassTint]*Assets // the tiles and ground decoration with a map's grass, see grassAssets
+	grassTints      map[grassTintKey]*Assets      // the tiles and ground decoration with a map's grass, see grassAssets
 	snowArt         *snowArt                      // the snow pictures of trees and bushes (tools/snow_props.py), nil without the sheet
 	snowCopy        *Assets                       // these assets with the snow pictures put in the trees' places
 	StatusIcons     map[string]*ebiten.Image

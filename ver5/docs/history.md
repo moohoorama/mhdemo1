@@ -1,3 +1,172 @@
+## 2026-12-06 전장 날씨 시스템(`rain`/`wind`/`fog`/`snow`) 구현 및 `B16` 하비 전투 난이도(`+8`) 조정
+
+- `internal/content/content.go`, `internal/core/{types,weather,combat,rules,engine,battle_events,weather_test}.go`: 전장 날씨 4종 구현 — `rain`(화계 −30%·수계 +30%·화재 2배 빠르게 진화), `wind`(화계 +30%·원거리 물리 명중 −15%·화재 풍하 SE→NW 50% 번짐), `fog`(3칸 시야 외 적 은신·이동 중 조우 시 1턴 혼란), `snow`(전 병종 이동력 −1, 최소 1·수계 +15%) 및 `weather` 이벤트 액션·단위 테스트 6종 추가.
+- `internal/gui/{field_weather,field,field_state,editor,view,game,hud_corner,windows,sortie,uidemo_weather}.go`: 비·강풍(불꽃/연기 기울임 포함)·안개(3칸 시야 밖 밀키 안개)·눈(설원 팔레트 자동 전환) 시각 효과 및 좌상단 HUD·출진 준비·전투 목표 모달 날씨 안내 UI 구현.
+- `assets/scenario/hero/stage{02,09,16,21,24,26v,27r,32v,33v,34v}.json`: 10개 스테이지 날씨 적용(`wind`: B02·B24·B27R, `rain`: B16·B21·B26V·B33V, `snow`: B09·B32V·B34V) 및 B02·B09·B16 개전 1줄 대사 단서 추가.
+- `assets/scenario/hero/stage16.json`: 하비 전투(`B16`)의 적군 23기는 원판 그대로 유지하고, 우군 조조군(`cao-nw`·`cao-se` 8기)의 레벨을 상향(조인·허저·하후연·이전 `commander` + `Shift: 0.06` hard Lv36, 보병 4기 `Shift: 0.06` hard Lv31)하고 개전 시 조조군 전체에 이동력 `+2`(`speed: +2`) 버프를 부여해 성안 구원 합류를 앞당김 (`rule` AI `hard · romance` `+14` → **`+7`**, Lv31, 4/5승, 평균 9.8턴).
+- 결과물: `result/20261206/battle-weather-fx/` (`weather_all_2x2.mp4`, `weather_all_2x2.png`, `difficulty_calibration.md`).
+
+## 2026-12-06 신규 장면 산악 타일(`sc_mtn_*` 12종) 전면 삭제 및 `extra.png`·씬 맵 7종 정리
+
+- `assets_candidate/tiles/sc_mtn_*.png`(12종 삭제)·`assets_candidate/tiles/tiles.json`·`ver5/assets/graphics/scene.json`·`ver5/assets/graphics/map/extra.png`·`ver5/assets/graphics/index.json`: 사용자 지적에 따라 새로 추가된 장면용 산악 그래픽 12종(`sc_mtn_peak_0..2`, `sc_mtn_huge_0`, `sc_mtn_cliff_0..2`, `sc_mtn_spire_0..1`, `sc_mtn_slate_0..1`, `sc_mtn_ridge_0`) 자체를 완전 삭제하고 `build_extra.py`로 `extra.png`와 `index.json`을 재패킹.
+- `ver5/tools/scene_maps/shu_luofengpo.py`·`ver5/assets/graphics/maps/{S_shu_fork,S_fushui_camp,S_jiameng_pass,S_jiameng_road,S_yangping_pass,S_chengdu,S_wudu_camp}.json`: 7개 씬 맵에서 해당 12종 오브젝트 참조를 전면 제거(`S_shu_fork`·`S_fushui_camp`는 대나무·소나무 숲으로 재구성) 및 `scene_2_horse.png`·`scene_3_guanping.png` 재캡처 확인(`go test ./internal/scenes/...` PASS).
+
+## 2026-12-06 연의 31r 낙성 · 낙봉파 전면 개편 (좁은 산악 샛길·복병 등장 연출·촉 전용 씬 맵 2종)
+
+- `tools/mapgen/layouts/hero/map31r.txt`·`assets/scenario/hero/maps/map31r.json`: 낙봉파 구간에서 넓고 반듯한 포장 도로(`l--`)를 전면 제거하고 양옆 바위산(`n--`) 사이 구릉(`u--`)·나무(`gt-`)·거친 흙(`d--`)으로 이루어진 좁은 산악 샛길로 재설계; 동쪽 평지에 황무지(`d--`)·소나무 숲(`gt-`)·북동쪽 산맥에서 뻗어 내린 구릉 능선(`u--`) 배치.
+- `assets/scenario/hero/stage31r.json`: 1턴 개전 시 방통·위연이 산길을 지나다 장임의 매복대 9기가 사방에서 갑자기 등장(`spawn`)하고 장임의 일격 화살(`damage` 99 + `remove`)로 방통이 즉사하는 연출로 전면 개편; 낙성 수비군(10기) 출격 + 2턴 남동쪽 후방 퇴로에 복병 4기(`spawn`) 출현으로 후방 차단. `rule` AI 캘리브레이션 결과 `+2` (`Lv48`, 4/5, 목표 등급 중 `+2 ~ +5` 달성).
+- `tools/scene_maps/shu_luofengpo.py`·`assets/graphics/maps/S_shu_fork.json`·`S_fushui_camp.json`·`assets/graphics/index.json`·`assets/scenes/ch31r.json`: 기존 재사용 맵(`S_field_road`, `S_army_camp`)을 폐기하고 촉 산악 절벽(`sc_mtn_*`)·대나무(`stree_bamboo_*`)·소나무(`stree_pine_*`)·파촉 목책(`bashu_fence`)으로 `c31r-horse`(촉도 갈림길 `S_shu_fork`)와 `c31r-after`(부수관 촉 진영 `S_fushui_camp`) 씬 맵 2종을 백지부터 신규 제작.
+- 결과물: `result/20261206/31r-luocheng-impl/report.md`, `battlemap_B31R.png`, `scene_2_horse.png`, `scene_3_guanping.png`, `B31R_lv48_clear.mp4`.
+
+## 2026-12-07 32v 무도 진지·34v 양평관 탐험맵 설원(`Snow: 1`) 적용
+
+- `assets/scenario/hero/explore32v_camp.json`·`explore34v_yangping.json`: 직후 전투(`B32V`, `B34V`)의 `"Weather": "snow"`와 계절감을 일치시키기 위해 탐험 구역에 `"Snow": 1` 적용.
+- 검증: `go test ./internal/scenes`, `mapaudit` 1배율 설원 캡처 육안 확인(`result/20261207/32v-34v-snow-explore/`).
+
+## 2026-12-06 `scenario-plan`·`scenario-impl` 스킬에 탐험·장면 맵 신규 제작 원칙 반영
+
+- `.claude/skills/scenario-plan/SKILL.md`·`.claude/skills/scenario-impl/SKILL.md`: 탐험·장면 맵(`S_*.json`)은 이미 해당 지역·장소의 전용 맵이 존재할 때만 재사용하고, 새로운 지형·장소는 실제 지형 모습·지역 상징(지역별 건물·나무·색감)·스토리 묘사를 반영해 전용 맵을 새로 제작하도록 규칙 갱신(관문·산악 맵 외곽 비보행 타일 `g`/`h` 봉쇄 포함).
+
+## 2026-12-06 가맹관·양평관·무도 진지 외곽 비보행 지형(`g`/`h`) 봉쇄 적용
+
+- `assets/graphics/maps/S_jiameng_pass.json`·`S_yangping_pass.json`·`S_wudu_camp.json`: 산악 외곽·관문 바깥 구간 바닥을 시각적으로 동일한 비보행 타일(`g` 풀밭·`h` 흙길)로 설정해, 탐험 시 주인공이 산 모서리나 관문 옆을 우회해 성벽 뒤로 돌아가는 문제를 완전 차단(`_walkcheck` 30v~34v 오류 0건).
+
+## 2026-12-06 전투맵 산 타일 복원 및 가맹관·양평관·무도·큰길 연속 산맥 협곡 확장·성도성 북쪽 자연 군락 재구성
+
+- `assets_candidate/tiles/sc_mtn_*.png`·`ver5/assets/graphics/map/extra.png`: 기존 전투맵 `mountains.png` 기반 산·절벽 타일 12종으로 복원 패킹.
+- `assets/graphics/maps/S_jiameng_pass.json`·`S_yangping_pass.json`·`S_wudu_camp.json`·`S_jiameng_road.json`: 외곽 여백을 대폭 확장(`108×76`, `104×96`, `96×80`, `72×58`)하고 관문·진지 양옆을 겹겹이 이어지는 **연속 산맥(골짜기 협곡)**으로 채워 산이 일찍 끊기거나 경계를 삐져나가는 문제 완전 해소.
+- `assets/graphics/maps/S_chengdu.json`: 규칙적 외곽 배치를 제거하고 북쪽 성벽 뒤편에 디더링 브러쉬 형태로 자연스럽게 모인 산맥 군락과 불규칙한 대나무·소나무 숲으로 재구성.
+- 검증: `mapaudit` 5종 1배율 전체 육안 확인 완료. 리포트: `result/20261206/act3v-maps-remake/report.md`.
+
+## 2026-12-06 장면용 1:1 네이티브 픽셀 산악·관문 절벽 타일 12종 신설 및 성도성 북쪽 산맥·경계 삐져나감 수정
+
+- `assets_candidate/tiles/sc_mtn_*.png`·`tiles.json`·`ver5/assets/graphics/scene.json`·`map/extra.png`: 전투맵 2배 확대(`2×2` 뭉개짐·미니 나무)를 폐기하고, 장면 1:1 픽셀 해상도·넓은 명암 면 분할·이끼 낀 관문 수직 암벽(`sc_mtn_cliff_0..2`)·산봉우리(`sc_mtn_peak_0..2`, `sc_mtn_huge_0`)·첨봉(`sc_mtn_spire_0..1`)·회청색 바위산(`sc_mtn_slate_0..1`, `sc_mtn_ridge_0`) 12종을 신규 제작해 `extra.png`에 패킹.
+- `assets/graphics/maps/S_chengdu.json`: 서·동·남 외곽의 산발적 산을 제거하고 북쪽 성벽 뒤로 연속 산맥(민산 산맥)을 배치, 서·동·남 외곽은 대나무·소나무 평야로 정리.
+- `assets/graphics/maps/S_jiameng_road.json`: 외곽 경계를 삐져나가던 산·능선 좌표를 맵 안쪽으로 보정해 5종 맵 모두 경계 삐져나감 0건 확인.
+- 결과물: `result/20261206/act3v-maps-remake/report.md`, `result/20261206/act3v-maps-remake/mountain_tiles_sheet.png`.
+
+## 2026-12-06 성도성 4배 확장·무도 경계 보정·가맹관 중앙 정렬·양평관 일체형 대칭 성루(`baimen_tower_v`) 적용
+
+- `assets_candidate/tiles/baimen_tower_v.png`·`baimen_gate_v_0..3.png`·`tiles.json`·`ver5/assets/graphics/scene.json`·`map/extra.png`: 좌하↔우상(SW-NE) 흑석 성벽 전용 대칭 성루·아치 관문 타일 5종 제작 및 패킹.
+- `assets/graphics/maps/S_chengdu.json`·`explore31v_chengdu.json`: 성도성을 가로·세로 2배(`48×40`, 총 4배 면적)로 대폭 확장하고 외곽 사방에 촉 산봉우리 배치.
+- `assets/graphics/maps/S_wudu_camp.json`·`explore31v_camp.json`·`explore32v_camp.json`: 맵 외곽 여백을 `34×26`으로 확장해 좌하단 등 경계 삐져나감 완전 제거.
+- `assets/graphics/maps/S_jiameng_pass.json`·`explore30v_jiameng.json`·`explore30v_after.json`·`ch30v.json`: 성벽·성루·관문을 정중앙(`u=17..20`)에 정렬하고 양끝을 산악 암벽 어깨에 밀착 연결.
+- `assets/graphics/maps/S_yangping_pass.json`: 좁은 `swall` 틈을 제거하고 끊김 없는 일체형 `rdwall` 성벽 + `baimen_tower_v`·`baimen_gate_v_0..3` + 남북 산악 암벽 연결로 전면 개편.
+- 검증: `go test ./internal/scenes`, `mapaudit` 1배율 4종 육안 확인 완료. 리포트: `result/20261206/act3v-maps-remake/report.md`.
+
+## 2026-12-06 장면용 산악·암벽 타일 12종 신설 및 가맹관 통합 대맵·대형 양평관·가맹관 큰길·무도 산악 진지 리메이크
+
+- `assets_candidate/tiles/sc_mtn_*.png`·`tiles.json`·`ver5/assets/graphics/scene.json`·`map/extra.png`·`index.json`: 장면 맵 전용 2배율 픽셀 산악·수직 암벽·첨봉·회청색 바위산 타일 12종(`sc_mtn_peak_0..2`, `sc_mtn_huge_0`, `sc_mtn_cliff_0..2`, `sc_mtn_spire_0..1`, `sc_mtn_slate_0..1`, `sc_mtn_ridge_0`) 신설 및 `build_extra.py` 패킹 — 네모난 `tcliff` 박스 대체.
+- `assets/graphics/maps/S_jiameng_pass.json`, `assets/scenes/ch30v.json`, `assets/scenario/hero/explore30v_jiameng.json`·`explore30v_after.json`: 가맹관 성벽 위 씬(`c30v-wall`, `c30v-after2`)과 가맹관 남쪽 진영 탐험을 하나의 `36×28` 좌상↔우하 흑석 요새 대맵(`S_jiameng_pass`)으로 통합.
+- `assets/graphics/maps/S_yangping_pass.json`, `assets/scenario/hero/explore34v_yangping.json`: 양평관을 `36×28` 좌하↔우상 흑석 요새 성벽 + 남북 수직 암벽 + 대형 내성 수비 기지로 대폭 확장.
+- `assets/graphics/maps/S_jiameng_road.json`·`S_wudu_camp.json`, `assets/scenario/hero/explore31v_camp.json`·`explore32v_camp.json`: `S_jiameng_road`를 강 없는 촉 산협 큰길로 백지 재설계, `S_wudu_camp`를 `30×22` 회청색 산봉우리·암벽 협곡 야전 진지로 재설계.
+- 검증: `_mapcheck`(0건), `go test ./internal/scenes`, `mapaudit` 1배율 육안 확인. 리포트: `result/20261206/act3v-maps-remake/report.md`.
+
+## 2026-12-06 가상 3막 (`29v`~`34v`) 전용 탐험·시나리오 맵 7종 신규 제작 및 `33v` 양양성 전환
+
+- `assets/graphics/maps/S_changan_hall.json`, `assets/scenes/ch29v.json`·`ch32v.json`: `S_tent_lux` 대신 수춘 대전급 화려한 붉은 칠벽·금병풍·단상·전략 지도탁자 `S_changan_hall` 신규 제작 및 적용.
+- `assets/graphics/maps/S_jiameng_camp.json`·`S_jiameng_road.json`·`S_jiameng_wall.json`, `assets/scenario/hero/explore30v_jiameng.json`·`explore30v_after.json`, `assets/scenes/ch30v.json`: 해자 없는 **좌상↔우하(NW-SE)** 절벽 관문·촉땅 색감·대나무·파촉 건물(`bashu_*`)로 가맹관 진영·남쪽 큰길·성벽 위 전용 맵 제작.
+- `assets/graphics/maps/S_chengdu.json`, `assets/scenario/hero/explore31v_chengdu.json`: 양양성 재사용을 폐기하고 100% 파촉 건물·대나무·매화 기반 내륙 대도시 `S_chengdu` 신규 제작.
+- `assets/graphics/maps/S_wudu_camp.json`·`S_yangping_pass.json`, `assets/scenario/hero/explore31v_camp.json`·`explore32v_camp.json`·`explore34v_yangping.json`: 무도·양평관 남쪽을 성벽·해자 없는 산악 협곡 야전 진지(`S_wudu_camp`)로, 양평관 방어를 **좌하↔우상(SW-NE)** 절벽 관문(`S_yangping_pass`)으로 신규 제작해 `S_luzhi_camp` 중복 도배 전면 제거.
+- `assets/scenario/hero/explore33v_camp.json`: 단계 회전 탐험을 관우 시점 양양성(`S_xiangyang`)으로 전환. `assets/graphics/index.json`에 신규 7종 등록.
+- 검증: `_mapcheck`(7종 모두 경고 0건), `go test ./internal/scenes`, `mapaudit` 1배율 51장 렌더링 및 육안 확인. 리포트: `result/20261206/act3v-maps-remake/report.md`.
+
+## 2026-12-06 가상 3막 (`28v`~`34v`) 탐험맵·시나리오 씬 1배율 전체 감사 캡처 도구(`mapaudit`) 및 리포트
+
+- `internal/gui/uidemo_mapaudit.go`: 지정한 챕터(`-stage 28v,29v,...`)의 모든 탐험 구역(주인공+NPC)과 시나리오 씬(출연 인물 전원)을 1프레임·1배율 원본 캔버스로 일괄 PNG 저장하는 `mapaudit` 데모 추가.
+- 결과물: `result/20261206/act3v-maps-audit/report.md` (탐험 18장 + 씬 31장 = 총 49장 1배율 임베드 및 부조화 재사용 요약).
+
+## 2026-12-06 34v 양평관 방어(`B34V`) 수비대 5명 조정 및 `scenario-impl` 리포트·트레이스 MP4 완료
+
+- `assets/scenario/hero/stage34v.json`: 초기 양평관 수비대를 5명(`Max: 5`, 동문 곽준·황충·법정 + 내성 2명)으로 축소하고, 장합 선봉대 2칸 이격(`x=13..15`)·하후상 남익대 `react` 전환으로 `rule` AI 기준 난이도 `중`(**`+2`**, Lv53, 4/5승, 평균 11.0턴)에 맞춤.
+- 검증·산출물 (`scenario-impl` 절차): `_autoplay trace -want-win`(Lv53 seed 2, 12라운드 승리) → `_uidemo-vm -ui autoplay` 검증 리플레이 MP4(`b34v_clear.mp4`, 17497f), 전투맵·탐험맵·한중/남정 씬 PNG 캡처 및 `result/20261206/34v-impl/report.md` 작성.
+
+## 2026-12-06 가상 3막 34v 양평관 방어(`B34V`) 전용 맵(`map34v.json`) 및 삼면 포위 개편
+
+- `assets/scenario/hero/maps/map34v.json`: 양평관을 서쪽(`x=2..6`)에 두고 북쪽 진창 산관 도로(`x=15..18`), 남쪽 정군산 구릉(`y=16..20`), 동쪽 한중 대로(`x=8..29`)를 배치한 전용 맵(`30×22`) 제작 — `map31v.json` 공유 시 서쪽 절반이 비어 보이던 문제 해소.
+- `assets/scenario/hero/stage34v.json`·`explore34v_yangping.json`·`story34v.json`: 하후연군을 21기 3제대(장합 선봉 7 + 하후상 남익 6 + 하후연 본대 8) 대군으로 증강, 2턴 북쪽 산관(장비·방통 + 진창 선봉 NPC 3기)과 3턴 동쪽 대로(제갈량·조운·위연 + 상용 선봉 NPC 2기) 원군 합류로 삼면 포위 구도 구현, 탐험·전후 대사 정합성 반영.
+- 검증: `jargon.tsv`(0건), `_facecheck B34V`, `go test ./internal/scenes`, `_autoplay calibrate -player rule -route virtual -stage B34V`(`+1`, Lv52, 5/5승, 평균 8.4턴), `B34V.png`·`B34V_play.mp4`(Lv52, 10800f) 갱신.
+
+## 2026-12-06 가상 3막 34v 양평관 방어(`B34V`) 구현 및 `battleplay` 스케일 일치
+
+- `assets/scenario/hero/story34v.json`·`explore34v_yangping.json`·`stage34v.json`·`assets/scenes/ch34v.json`·`scenario.json`·`chronicle.json`: 가상 3막 34v 양평관 방어 추가 — 한중 본영(하후연의 철군령 거역) → 황충 시점 양평관 수비 탐험 → `B34V`(양평관 `map31v.json` 공유, 3막 상위 병종 하후연·장합·하후상군, 관청 `(19,8)` 방어, 6턴 장비·방통 서쪽 원군 합류, 황충-하후연 일기토) → 남정 한중왕 즉위.
+- `internal/gui/uidemo_battleplay.go`: `e.SetDamagePct(storage.DefaultScalePct)`·`e.SetXPPct(storage.DefaultScalePct)` 적용 — `_autoplay calibrate`와 동일한 피해·경험치 스케일로 플레이 영상을 녹화하도록 일치.
+- 검증: `jargon.tsv`(0건), `_facecheck B34V`, `go test ./internal/scenes`, `scenegraph`(34v 0건), `_autoplay calibrate -player rule -route virtual -stage B34V`(`+3`, Lv54, 4/5승, 4.0턴), `B34V:hard:54` 60fps 승리 영상(`4라운드 승리`, `result/20261206/34v-yangping-defense/B34V_play.mp4`).
+
+## 2026-12-06 연의 31r 낙성 · 낙봉파 전투 구현 및 특성 습득 소모품(`봉추의 병법서`) 추가
+
+- 사용자: `31r 낙성 · 낙봉파 전투` 기획·구현 및 보조목표 보상으로 소모 시 `연환`(`chain`) 특성을 영구 습득하는 `봉추의 병법서` 구현 요청.
+- `internal/content/{vocab,content,validate}.go`, `internal/core/{api,combat,formation}.go`, `learn_trait_item_test.go`, `internal/gui/{command,party,officer_window,insu}.go`, `assets/data/items.json`: 비전투 소모품 효과 `learn_trait`(`ItemLearnTrait`)과 `pangtong_manual`(`봉추의 병법서`, 소모 시 `연환` 습득) 엔진·GUI·단위 테스트 구현.
+- `tools/mapgen/layouts/hero/map31r.txt`, `assets/scenario/hero/maps/map31r.json`: `34×28` 직교 낙성·낙봉파 맵(32r 재공략 공용, 서쪽 강·금안교 `wb-` 포함) 신규 제작.
+- `assets/scenario/hero/{scenario,story30r,story31r,explore31r_camp,stage31r}.json`, `assets/scenes/ch31r.json`: `31r` 등록·연결, 부수관 군의·진영 탐험·흰 말 대여·1턴 방통 전사(`remove`) 및 위연 혼란·장임 매복/동쪽 차단 돌파·전후 빈 안장 및 관평 형주 급파(`leave`) 구현.
+- 검증: `internal/content`, `internal/scenes`, `TestLearnTraitConsumableItem`, `jargon.tsv`(0건), `_facecheck B31R` 통과, `rule` AI(`hard · romance`) **`+2 (Lv48, 4/5, 3.8턴)`**으로 목표 난이도(중 `+2~+5`) 달성, 전투맵·탐험맵·씬 3장 PNG 및 Lv48 4턴 클리어 MP4(`B31R_lv48_clear.mp4`, 5,216프레임 검증) 완료. 결과물: `result/20261206/31r-luocheng-impl/report.md`.
+
+## 2026-12-06 연의 30r 부성·부수관 전투 구현 (`scenario-plan` → `scenario-impl`)
+
+- 사용자: 공안 전투를 생략하고 29r 노숙 외교 담판에서 이어지는 30r 부성·부수관 전투(빼앗은 익주편 시작)를 `scenario-plan`으로 기획(직교 타일 그리드 산악 협곡 관문, 미방 포함 5인 형주 잔류)한 뒤 `scenario-impl`로 구현·캘리브레이션·PNG/MP4 리포트 생성 요청.
+- `tools/mapgen/layouts/hero/map30r.txt`, `assets/scenario/hero/maps/map30r.json`: `24×20` 직교 산악 협곡 관문(양옆 `n--` 바위산에 직각 `c--` 관벽 맞물림, 성내 민가 없음, 단일 북문·남문·관아) 신규 제작.
+- `assets/scenario/hero/scenario.json`, `story29r.json`, `story30r.json`, `explore30r_jiangling.json`, `assets/scenes/ch30r.json`: `30r` 챕터 등록 및 `29r` 연결, 방통·법정 합류, 관우·장비·조운·제갈량·미방 5인 형주 잔류(`leave`), 부성 연회·가맹관 군량 거절·부수관 배웅 연회·전후 익주의 차가운 시선 씬 구현.
+- `internal/gui/status_visual.go`: 머리 위 상태이상 마크(`confusion`·`disarm`·`seal`·`root`·`poison`) 회전 주기를 `statusMarkTurn` `1.2s → 4.8s`(회전 속도 1/4)로 완화.
+- `tools/spellsim_confuse.py`, `assets/graphics/effects/spells/status_mark_{disarm,seal,root}.{png,json}`: 시인성이 떨어지던 기존 빨간 X 겹침 마크를 고대비 도트 아이콘으로 전면 개편 — `root`(부동: 은빛 고리·금빛 자물쇠), `disarm`(봉격: 붉은 사선으로 부러진 검), `seal`(봉책: 황지·주홍 글씨 도사 부적). 결과물: `result/20261206/status-visual-preview/status_marks_polished.png`.
+- `assets/scenario/hero/story30r.json`, `explore30r_jiangling.json`: `c30r-leave-*` 6개 노드에 고유 `"Event"` ID 부여(`guanyu`·`zhangfei`·`zhaoyun`·`zhugeliang`·`mifang`·`zhoucang` 형주 잔류, 방통 사후 공명 원군 요청용 `guanping`은 익주 원정 유지).
+- `assets/scenario/hero/stage30r.json`, `tools/mapgen/layouts/hero/map30r.txt`, `assets/scenario/hero/maps/map30r.json`: 평지 돌무더기(`d-r`) 4곳 제거, 개전 관내 익주군 14기 `confusion` 1턴 + `root`(부동) 3턴 적용, 성도 전령 3기 위치를 남문 밖(`y=13..14`)에서 관내 남문 앞(`10..12, 11`)으로 옮기고 3턴부터 `y=19` 탈출구로 도주하도록 조정해 차단 가능하게 개선 (`rule` AI `-1`, Lv44 4/5).
+- `.claude/skills/scenario-plan/SKILL.md`, `.claude/skills/scenario-impl/SKILL.md`: 전술 맵 SVG의 `(u, v)` 직교 좌표·관문 규칙 및 `autoplay trace` 출력 경로(`reports/autoplay/`) 보완.
+- 검증: `internal/content`, `internal/scenes`, `jargon.tsv`(0건), `_facecheck B30R` 통과, `rule` AI(`hard · romance`) **`+1 (Lv46, 5/5, 8.2턴)`**으로 목표 난이도(하 `-2~+1`) 달성, 1x 전투맵·탐험맵·씬 4장 PNG 및 Lv46 7턴 클리어 MP4(`B30R_lv46_clear.mp4`, 8,416프레임 일치 검증) 완료. 결과물: `result/20261206/30r-fushui-impl/report.md`.
+
+## 2026-12-06 29r 황충 방문 합류·장완 부고·노숙 외교 담판 반영 및 `scenario-plan` SVG 임베드 규칙 보완
+
+- 사용자: 29r 전후 서사에서 황충 합류를 위연 합류 후 유비의 황충 자택 방문(한현 장례 예우)으로 분리하고 `철태궁`을 황충 초기 장착 무기로 변경, 관청 복귀 시 장완이 유기 부고를 전하도록 수정, 공안 전투 대신 유기 사후 노숙 조문·입촉 저지·강하 할양 외교 담판으로 다음 스토리 연결, `scenario-plan` 스킬에서 전술 맵 SVG를 기획서 MD 본문에 임베드하도록 수정 요청.
+- `.claude/skills/scenario-plan/SKILL.md`: 산출물 `plan.md` 본문 안에 `![전술 맵 개략도](./map_overview.svg)`를 직접 임베드하도록 규칙 갱신.
+- `assets/data/characters_story.json`: `huangzhong`의 기본 장착 무기를 `short_bow`에서 `iron_core_bow`(`철태궁`)로 변경 — 합류 시 별도 바침 이벤트 없이 바로 장착 상태로 합류.
+- `assets/scenario/hero/story29r.json`, `assets/scenes/ch29r.json`: `B29R` 전후 흐름을 위연 합류·반골 독대 → `c29r-huangzhong`(장사 황충의 집 `S_house`, 한현 장례 예우로 황충 합류) → `c29r-return`(관청 복귀, 장완 합류 및 유기 부고) → `c29r-lusu-1~3`(강릉 관청, 노숙 조문·형주 요구·오의 입촉 선언→숙소 안내→유비·제갈량 밀담→유장 종친 명분 저지→우리가 촉을 취하고 형주 반환·약조로 강하 선할양)으로 개편.
+- 검증: `internal/content`(관련 로드·스토리·장비·특성 테스트), `internal/scenes/...`, `jargon.tsv`(0건) 통과. 결과물: `result/20261206/29r-huangzhong-and-lusu/summary.md`.
+
+## 2026-12-06 시나리오 기획·구현 2단계 스킬(`scenario-plan`, `scenario-impl`) 추가
+
+- 사용자: 향후 시나리오 개발 절차를 기획 스킬(배경·오리지널 스토리 정리, 단계별 이벤트/탐험/전투 흐름, 목표 난이도 하 `-2~+1`/중 `+2~+5`/상 `+6~+10`, 전술 맵 개략도 SVG)과 구현 스킬(컨셉 보호 규칙 하 `rule` AI 난이도 조정, 전투맵·탐험맵·씬 PNG + 80% 승률 레벨 클리어 MP4 리포트 MD 생성) 2개로 구성하고 Claude Code와 Antigravity 양쪽에 등록 요청.
+- `.claude/skills/scenario-plan/SKILL.md`: 정사·연의 배경 조사, `storydb.py`/`fullstory.md` 기반 오리지널 해석 정리, `이벤트→탐험→전투` 단계별 흐름, 난이도 등급(하/중/상)·불변 컨셉 목록, 나침반 기준 전술 맵 개략도 SVG 제작 절차 정의.
+- `.claude/skills/scenario-impl/SKILL.md`: 확정 기획안 기반 구현 순서(기존 세부 스킬 연계), `make test-design`/`jargon`/`_facecheck` 게이트, `rule` AI 난이도 캘리브레이션 및 **컨셉 훼손 시 중단·협의 규칙**, 전투맵·탐험맵·씬 PNG + `_autoplay trace`→`_uidemo-vm -ui autoplay -mp4` 클리어 영상 포함 최종 리포트 생성 절차 정의.
+- `.agents/skills/scenario-plan`, `.agents/skills/scenario-impl`: Antigravity 워크스페이스 자동 인식을 위해 `.claude/skills/` 대상 심볼릭 링크 연결.
+- 결과물: `result/20261206/scenario-workflow-skills/summary.md`.
+
+## 2026-12-06 `수성` 양방향 개편, 친위대 `고군분투` 추가 및 상급 능력치 증가 특성 정리
+
+- 사용자: `수성`을 성내 방어·정신 중 낮은 쪽을 높은 쪽까지 올리는 양방향으로 수정, `친위대`에 주변 8방 적 1기당 방어력 +4%인 `고군분투`(Cost 1200) 추가, `상서` `정신력 증가` 제거, `전차대` `방어력 증가` 추가, `발석거`·`의적` `공격력 증가`→`사기 증가` 교체 요청.
+- `internal/content/vocab.go`, `assets/data/traits.json`, `internal/core/rules.go`, `internal/core/tier2_traits_test.go`: `FxSurroundedDefense`(`고군분투`, Cost 1200) 구현 및 `FxCastleDefenseMind`(`수성`)를 `hi := max(v[1], v[2]); v[1], v[2] = hi, hi` 양방향으로 수정, 단위 테스트 추가.
+- `assets/data/classes.json`: `친위대`(6개, `surrounded_defense` 추가), `상서`(7개, `mind_increase` 제거), `전차대`(7개, `defense_increase` 추가), `발석거`(5개, `morale_increase` 교체), `의적`(5개, `morale_increase` 교체).
+- 검증: `TestClassPoolDoesNotDuplicateAncestors`, `TestTier2NewTraits`(8/8), `go vet ./...` 통과.
+
+## 2026-12-06 병종 풀 중복 감사 테스트, 전차·친위대 스탯 조정 및 종횡가 `확산`·`반전` 추가
+
+- 사용자: 상위 병종 `Pool`의 하위 병종 특성 중복을 막는 `make test-design` 테스트 추가, `전차대`(`[16,12,5,9,9,19]`)·`친위대`(`[17,12,5,9,9,16]`) 스탯 조정, `종횡가`에 `확산`과 `반전`(책략 피격 시 적의 모든 강화 상태를 약화로 전환) 추가 요청.
+- `internal/content/trait_prerequisite_audit_test.go`, `Makefile`: `TestClassPoolDoesNotDuplicateAncestors`를 신설하고 `DESIGN_CONTENT_RE`(`make test-design`)에 편입.
+- `internal/content/vocab.go`, `assets/data/traits.json`, `assets/data/skills.json`, `internal/core/combat.go`, `internal/core/tier2_traits_test.go`: `FxSpellInvert`(`반전`, Cost 1000) 효과 및 `invertBuffs` 공용 헬퍼로 적대 책략 적중 시 강화→약화 반전 구현, 기존 원거리 `관통`(`penetrate_art`/`penetrate`)을 `찌르기`로 개명하고 신규 방어력 10% 무시 패시브 `FxArmorPierce`(`관통`, Cost 1000, 반격 포함) 구현 및 단위 테스트 추가.
+- `assets/data/classes.json`: `전차대`·`친위대` 스탯 조정, `친위대`(중복 `charge_strike` 제거 → `armor_pierce` 추가, 5개)·`노기병`(중복 `close_shot` 제거 → `armor_pierce` 추가, 5개), `종횡가` 풀에 `spread`(`확산`)·`spell_invert`(`반전`) 추가.
+- 검증: `TestClassPoolDoesNotDuplicateAncestors`, `TestTier2NewTraits`(6/6), `go vet ./...` 통과.
+
+## 2026-12-06 상급 병종(발석거·전차대·연노병) 특성 보강 및 이엄·오의·유엽 개편
+
+- 사용자: 5개 미만이던 상급 병종 3곳(`발석거`·`전차대`·`연노병`) 특성 보강(`투석`·`거치`·`돌격(ZOC무시)`·`칼날바퀴`·`연속공격강화`), `이엄` 근위병 전환, `오의` 발석거 특화(`팔방격(원)` 포함), `유엽` 책사+발석거 특성 3개 부여 요청.
+- `internal/content/vocab.go`, `assets/data/traits.json`, `assets/data/classes.json`: `FxStoneMark`(`투석`, 피격 칸 돌무더기 `r` 생성), `FxEmplacedReach`(`거치`, 미이동 시 원거리 사거리 +2), `FxTrample`(`칼날바퀴`, 근접 공격 시 바퀴 양옆 칼날로 자신 기준 좌우 90° 2칸 40% 피해), `FxDoublePower`(`연속공격강화`, 2타째 피해 배율 +50%p) 신설 및 `발석거`(5개)·`전차대`(6개, `charge`+`trample`)·`연노병`(5개) 특성 풀 보강.
+- `internal/core/rules.go`, `internal/core/combat.go`, `internal/core/api.go`, `internal/core/tier2_traits_test.go`: 4개 신규 효과 엔진 구현 및 단위 테스트 추가.
+- `assets/data/characters_story.json`: `이엄`(`liyan`) 병종 `guards`(근위병)·장비(`copper_sword`) 전환, `오의`(`wuyi`) 특성을 `팔방격(원)`·`원거리 위력`·`저지`로 개편, `유엽`(`liuye`)에 `팔방격(원)`·`확산`·`귀모` 3종 부여.
+- 검증: `TestTier2NewTraits`(4/4), `go vet ./...` 통과. 결과물: `result/20261206/tier2-pool-and-catapult-officers/`.
+
+## 2026-12-06 제갈량 신규 특성 `책략모방` 추가
+
+- 사용자: 제갈량(기존 특성 4개)에 4방 인접한 아군·적군의 책략을 사용할 수 있는 `책략모방`(특성치 1200) 특성 추가 요청.
+- `internal/content/vocab.go`, `assets/data/traits.json`, `assets/data/characters_story.json`: `FxSpellMimic`(`spell_mimic`) 효과 키 및 `책략모방` 특성(`Cost: 1200`, `Kind: "talent"`, `Tone: "craft"`)을 신설하고 제갈량(`zhugeliang`)의 `Traits`·`Learn`에 5번째 특성으로 추가.
+- `internal/core/engine.go`, `internal/core/rules.go`, `internal/core/api.go`, `internal/core/spell_mimic_test.go`: `Engine.unitSkills(u)`를 신설해 `FxSpellMimic` 보유 유닛이 4방(맨해튼 거리 1)에 인접한 생존 아군·적군의 책략(`Kind != physical && Tab != martial`)을 함께 사용할 수 있도록 `LegalActions`·`validateSkillUse`·`unitView`·`Strike`·`StrikeAtWorst`·`Threat`에 연동하고 단위 테스트 추가.
+- 검증: `TestSpellMimic`, `internal/content` 로드·검증, `go vet ./...` 통과. 결과물: `result/20261206/zhugeliang-spell-mimic/`.
+
+## 2026-12-06 상서 1회 방어 책략(`방호`·`방책`) 및 그래픽·효과음 추가
+
+- 사용자: 회복계 상급 병종 `상서`에 물리 공격 1타를 막는 `방호`와 적대 책략(피해·혼란·약화 포함) 1회를 막는 `방책`, 각각의 십자 확산 책략(선행→후행 특성 4개)을 부여하고, 별개 버프 중첩·기본 1턴(연장 시 4턴)·기존 버프 효과음·시전/유지/차단 그래픽 효과를 함께 구현 요청.
+- `assets/data/traits.json`, `assets/data/skills.json`, `assets/data/classes.json`, `internal/content/vocab.go`: `ward_physical`(`방호`, MP 26), `ward_physical_spread`(`방호 확산`, MP 52), `ward_magic`(`방책`, MP 30), `ward_magic_spread`(`방책 확산`, MP 60) 특성·책략 4종(`Duration: 2`, `Kind: "buff"`)을 추가하고 `상서`(`minister`) 특성 풀에 편입.
+- `internal/core/combat.go`, `internal/core/ward_test.go`, `internal/ai/eval.go`: `ward_physical`의 물리 1타 완전 차단(`strike` 단위 소모로 연발 1타만 차단), `ward_magic`의 적대 책략(피해·상태이상·약화·혼합 적대) 1회 완전 차단(아군 회복·버프 비소모), 별개 버프 중첩 및 `lasting_buffs` 4턴 연장 검증 테스트와 AI 평가 가중치 추가.
+- `tools/spellsim_ward.py`, `assets/graphics/effects/spells/ward_{physical,magic}_{aura,cast,break}.{png,json}`, `internal/gui/effects.go`, `internal/gui/status_visual.go`, `internal/gui/field.go`, `internal/gui/events.go`, `internal/gui/player.go`, `internal/gui/uidemo_wardfx.go`: 벡터 그리기를 전면 제거하고 알파블렌딩 기반 프리렌더링 스프라이트 시트 6종으로 교체 — 위쪽만 은은하게 막으며 외곽·하단으로 자연스럽게 퍼지는 3D 반구 지속 오라(`*_aura`), 흐릿한 빛·안개가 안쪽으로 뭉쳐지며 또렷해지는 시전 연출(`*_cast`), 피격 시 균열이 빛나며 반투명 파편과 빛가루로 깨져 발산하는 차단 연출(`*_break`) 및 기존 버프(`buff`)·차단(`block`) 효과음 연결.
+- 검증: `TestWardPhysicalAndMagic`, `internal/content` 로드 검증, `internal/ai`, `go vet ./...`, `_uidemo-vm -ui wardfx -frames 560` 캡처(`wardfx-v4.mp4`, 주요 프레임 및 `wardfx-v3-sheet.png`) 시각 확인 완료. 결과물: `result/20261206/minister-ward-spells/`.
+
 ## 2026-12-06 `c26-bridge` 장판교 장면 보강 (맵 확장·흙먼지·조조군 52기·장비 가속)
 
 - 사용자: `c26-bridge` 영상 35초 단축, `S_changban` 서남·동북 확장 및 서남 깊은 숲 조성, 촛불 연기 대신 굵은 흙먼지 이펙트 신설, 조조군 보병·기병 등 50여기 배치, 장비 공격 모션 1프레임/단계(`Tempo: 3`) 가속 요청.
@@ -5656,4 +5825,54 @@
 - 2026-12-06: `ver5/tools/spellsim_support.py`, `ver5/tools/spellsim.py`, `ver5/assets/graphics/effects/spells/spell_{medium_supply,transport,reinforce,grand_reinforce,mp_heal,cure,item_hp,item_mp,item_cure,debuff}.{png,json}`, `ver5/internal/gui/effects.go`, `ver5/internal/gui/player.go`: 회복 책략 6종(소보급·대보급 천광·수송 유성·원군 십자파동·대원군 3×3파동·MP회복 수렴·각성 정화고리) 및 아이템 3종(식량 원기방울·술 청색기포·만능약 정화파문)을 60fps 알파블렌딩 시트로 세분화·연동하고, `spell_debuff`도 `buffTint` 색상 틴트 체계로 통일(전체 능력치 색상 보강) — 회복 등급·종류 및 아이템·강화/약화 시각 구분 강화
 - 2026-12-06: `ver5/internal/gui/effects.go`(`transport_flight`), `ver5/internal/gui/player.go`(`transportShot`), `ver5/tools/spellsim_support.py`(`transport_frames` 착탄 파동 분리), `ver5/assets/graphics/effects/spells/spell_transport.{png,json}`, `ver5/internal/gui/uidemo_terrain_spell.go`(`transport` 데모): `수송` 책략이 실제 시전자 좌표(`e.fu, e.fv`)에서 대상 좌표(`e.tu, e.tv`)까지 거리에 비례하는 포물선 금록빛 유성으로 동적 비행한 뒤 착탄 시 `spell_transport` 치유 파동이 터지도록 개편 — 원거리 보급의 출발·도착 연결감 강화
 - 2026-12-06: `ver5/tools/spellsim_support.py`(`transport_orb_frames`), `ver5/tools/spellsim.py`, `ver5/assets/graphics/effects/spells/spell_transport_orb.{png,json}`, `ver5/internal/gui/effects.go`: `수송` 동적 비행 빛줄기를 작은 `heal_mote` 점 대신 대형 발광 구체·십자 광채(`spell_transport_orb`) 23중 알파 궤적으로 교체 — 멀리서도 빛줄기처럼 크고 화사하게 보이도록 보강
+
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map32v.txt`, `ver5/assets/scenario/hero/maps/map32v.json`, `ver5/internal/gui/uidemo_mapcanvas.go`: 가상모드 3막 32v 무도 돌파(B32V) 34×26 전투맵 초안 제작(하변·저족 마을 → 4칸 한 줄 고도 잔도 / 서쪽 여울·산길 저족 샛길 우회로 → 이중 관벽 대산관 → 진창성) 및 `mapcanvas`가 단독 맵 JSON 파일도 바로 렌더링할 수 있도록 지원 — 잔도 파괴 시 우회로 강제(1안) 구도를 전장 맵에 먼저 구현하고 1x 게임 캡처로 검수
+
+- 2026-12-06: `ver5/docs/story/_impl_28r.md`(새), `ver5/docs/story/_design_28_end.md`, `ver5/docs/story/README.md`: 연의모드 3막 첫 전투 이름을 가상모드 강릉 방어전과 구별되는 `강릉 탈취전`으로 확정하고, 2막 말미(`story27.json`) 연결 정비·탐험(`explore28r_jiangxia`)·장면 대본(`S#1~S#4`)·32×26 전투맵(`map28r.json`)·전투 배치/3단계 흐름/이벤트/장비 대 조홍 일기토 구현 설계서 작성 — 연의모드 3막 첫 전투 착수 전 설계 확정
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map28r.txt`(새), `ver5/assets/scenario/hero/maps/map28r.json`(새), `ver5/docs/story/_impl_28r.md`: 연의모드 28r 강릉 탈취전 32×26 전투맵 제작(남서 유구 상륙 나루·서쪽 샛길·서문, 중앙 강릉성·관청, 북쪽 조인 본채·북문, 동쪽 주유 진채·동문, 북동쪽 전선, 남쪽 장강) 및 `cmd/_uidemo-vm -ui mapcanvas` 시각 검수(단일 성문·모서리 패딩·들판 정리 반영) — 3진영 적대 및 영역 침범/턴 경과 발각 구도 구현 준비
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map28r.txt`, `ver5/assets/scenario/hero/maps/map28r.json`, `ver5/docs/story/_impl_28r.md`: `map28r`을 `36×26`으로 확장해 강릉성을 좌상단(`x=7..17, y=8..16`)으로 당기고, 조인 본채(`24,4`)·주유 진채(`30,16`)를 오른쪽으로 충분히 벌려 성과 전선 사이 완충 평야 확보 및 `map28r.png` 재검수 — 성에 진영이 너무 가깝던 문제 해결
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map28r.txt`, `ver5/assets/scenario/hero/maps/map28r.json`, `ver5/docs/story/_impl_28r.md`: `map28r`을 `36×28`로 다듬어 조인 본채를 북문 직결 상단(`14,3`)으로 올리고, 서쪽·동쪽 길 끝에 다리 타일(`wb-`) 나루 및 배경용 배(`boat_l_u`·`boat_u` 5척 `Props`) 배치, 강변 여울(`s--`) 제거, 북서·북동·들판 구릉(`u--`) 및 산(`n--`) 장식 추가 후 `map28r.png` 재검수 — 사용자 피드백 반영
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map32v.txt`, `ver5/assets/scenario/hero/maps/map32v.json`: 32v 전투맵을 실제 진창(보계) 지형 기반의 '진창 급습' 구도(남서 진령 산맥 소로 출진 → 서→동 위수 서쪽 여울·중앙 2칸 목교 → 북안 구릉 위 진창성·동쪽 관중 평원 + 우하단 4칸 잔도 4턴 조휴 원군 진입)로 전면 재설계하고 1x `mapcanvas` 검수 완료 — 무도 돌파 이후 진창 급습 구도와 실제 진창 지형(진령·위수·북안 대원) 일치
+- 2026-12-06: `ver5/assets/data/characters_story.json`, `tools/illustrations/portraits/fullbody/guohuai.png`, `tools/illustrations/portraits/guohuai.png`, `ver5/assets/graphics/portraits/guohuai.png`, `ver5/assets/scenario/hero/{story32v,explore32v_camp,stage32v,scenario,chronicle}.json`, `ver5/assets/scenes/ch32v.json`: 가상모드 3막 32v 진창 급습(B32V) 전체 구현 — 신규 장수 곽회(근위병, 수묵 전신→256×256 초상)·뇌정(저족 궁기병) 데이터 추가, 양평관 수비(황충·법정·곽준 제외) vs 진창 급습(유비·장비·방통 필수 + 저족 동맹) 분담, 4턴 우하단 잔도 조휴 원군·잔도 방화(`wbx`)·곽회 서문 봉쇄·장비 vs 조휴 일기토 및 진창·장안(조조·유엽) 후속 장면 구현 (`jargon.tsv` 0건; 병렬 작업 중인 `stage28r.json` 파싱 오류 해소 뒤 `go test`/`_facecheck`/`_balance`/`battlecanvas` 검수 예정)
 - 2026-12-06: `ver5/internal/ai/subgoals.go`(새), `ver5/internal/ai/eval.go`, `ver5/internal/autoplay/{prep,story,run,calibrate}.go`, `ver5/cmd/_autoplay/main.go`, `ver5/internal/core/engine.go`(`Engine.spawn`): 스테이지·장수 하드코딩 없이 `Sub`/`Victory`/`Defeat`/`Duels`/`Events`/`Areas`에서 전술 신호를 자동 추출하는 보조목표 달성 AI(`-player sub`)와 `-route`/`-require-subs`/`subcheck` 러너를 구현하고, `Party` 게스트 장수(`AI: false`, 예: `B28V` 황충)가 신규 스폰 시 `SpawnLevel` 보정을 받지 못하던 엔진 버그(`wasNew → c.Temp = true`)를 수정 — 가상모드 자동플레이에서 보조목표 달성률 개선(`B01`~`B20` 12/12 100%, `B01`~`B27V` 27연승 19/21 90.5% 달성) 및 게스트 장수 레벨 불일치 해소
+- 2026-12-06: `ver5/docs/story-writing.md`: 평가 체크리스트 6번(전투맵과 실제 전장·서사 묘사의 일치)에 새 전투맵 착수 전 실제 지리·수계·방위 사전 조사, 관문(산악 관벽)과 성곽(강안·구릉·평원 입지) 형태 구분, 단독 `mapcanvas` 1x 선검수 절차를 명문화 — 향후 전투맵 제작 시 실제 지형과 화면 방위를 일관되게 반영
+- 2026-12-06: `ver5/assets/scenario/hero/{explore32v_camp,stage32v}.json`, `ver5/assets/data/characters_story.json`: `stage28r.json` 파싱 복구 후 32v 검증 완료 — `explore32v_camp` NPC 규모·상인/병사 화자 정비, `liuye`·`leiting` `NoPortrait` 설정, 조휴 4턴 원군 4기(`Shift: -0.2`)로 조정 (`_facecheck B32V` 통과, `_balance` 4/5승·평균 18.8턴, `internal/scenes`·32v `scenegraph` 0건 통과) — 32v 진창 급습 밸런스 및 데이터 무결성 확정
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map33v.txt`, `ver5/assets/scenario/hero/maps/map33v.json`: 가상모드 3막 33v 단계 회전(B33V) 34×26 전투맵 제작(북쪽 한수 상류 여울·본 여울 → 서북 만산 구릉 → 중앙 단계 들판·단계 개울 → 동쪽 양양성 서벽·서문) 및 1x `mapcanvas` 검수 완료 — 실제 양양 서쪽(한수·만산·단계·양양성) 지형과 조인 정면 도하 + 조순 상류 우회 각개격파 구도 일치
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map33v.txt`, `ver5/assets/scenario/hero/maps/map33v.json`: 33v 단계 회전 전투맵을 사용자 구도(아래쪽 3×3 실내 양양성, 양양성 우상단을 두르며 남쪽으로 흐르는 한수·중앙 여울, 양양성 좌하단 산과 언덕, 좌상단 강·산맥 사이 3턴 기병 출현 평지)로 재제작 및 1x `mapcanvas` 검수 완료 — 실제 양양·한수 유로와 단계 회전 각개격파 구도 일치
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map33v.txt`, `ver5/assets/scenario/hero/maps/map33v.json`: 33v 단계 회전 맵에 한수 건너편 북안 번성(3×3 실내, 서문·남문) 추가 및 들판 전역에 마을·목책/울타리·숲 무리·황무지·전략 언덕을 보강하고 1x `mapcanvas` 검수 완료 — 양양·번성 쌍성 구도 완성 및 평지 시인성·전술 밀도 강화
+- 2026-12-06: `ver5/internal/content/{cond,battle_events,vocab}.go`, `ver5/internal/core/{engine,battle_events,combat,growth}.go`, `ver5/internal/gui/{turn_banner,events,hud,hud_units,command,sound,player}.go`: 제3진영 상호 적대(`third`) 지원(턴 순환·스폰·경험치·GUI) 및 책략 적중 적에게 부동을 부여하는 `FxSpellRoot`(`spell_root`) 추가 — 28r 강릉 탈취전 3파전 및 보물 `책사의 부적` 구현
+- 2026-12-06: `ver5/assets/data/{traits,equipment}.json`, `ver5/assets/scenario/hero/{scenario,story27,story28r,explore28r_youkou,stage28r}.json`, `ver5/assets/scenes/ch28r.json`, `ver5/cmd/_autoplay/main.go`: 연의모드 3막 `28r 강릉 탈취전` 스토리·탐험·장면·전투 구현 완료(아군 5명 기습 vs 성내 6명 + 북쪽 조인군 15기 + 동쪽 주유군 15기 `third`, 발각 전 북동쪽 전선 `Area 50` 행군, 영역 침범/10턴 경과 시 북·동문 개방 및 적 전멸 전환, 비노출 보조목표 보물 `책사의 부적` 지급), `_autoplay` `-player` 플래그 기본/특수용 주석 정리 — `rule` 플레이어 `hard` 캘리브레이션 오프셋 `+1`(Lv43 4/5, +3 5/5) 달성
+- 2026-12-06: `ver5/assets/scenario/hero/maps/map33v.json`, `ver5/tools/mapgen/layouts/hero/map33v.txt`: 33v 단계 회전 전투 영역(`Play`)을 `34×26` → `29×22`로 줄여 북쪽·동쪽 빈 초원 여백을 전투 영역 밖(`Visual`)으로 정리하고 번성(`23..27, 1..5`)이 음영 경계에 걸리지 않도록 정렬 및 1x `mapcanvas` 재검수 완료 — 불필요한 빈 초원 제거 및 전장 집중도 향상
+- 2026-12-06: `ver5/assets/data/equipment.json`, `ver5/assets/scenario/hero/stage28r.json`, `tools/spritetool/assets/ver5-ui/{settings.json,pixels.json,sources/item_talisman.png}`, `ver5/assets/graphics/ui/{ui.png,ui.json}`: 보물 `strategist_talisman`을 `정신부`(부채 무기 `Slot: weapon, Type: fan, Bonus: [0,0,3,0,0,0]`)로 확정하고, 부채 손잡이 끝에 황금 도가 부적이 달린 36×36 도트 아이콘(`item_talisman`)을 제작·아틀라스 빌드 — 부채 분류에 맞는 보물 정체성과 전용 아이콘 완성
+- 2026-12-06: `ver5/assets/data/characters_story.json`, `tools/illustrations/portraits/fullbody/manchong.png`, `tools/illustrations/portraits/manchong.png`, `ver5/assets/graphics/portraits/manchong.png`, `ver5/assets/scenario/hero/{story33v,explore33v_camp,stage33v,scenario,chronicle}.json`, `ver5/assets/scenes/ch33v.json`: 가상모드 3막 33v 단계 회전(B33V) 전체 구현 — 신규 장수 만총(책사, 위 남색 조복·먹색 배자 수묵 전신→256×256 초상) 추가, 관우·관평·주창 필수(+ 형주 잔류 장수, 한중·상용·성도 20명 제외), 양양성 NPC 보병 1 배치, 조인 대규모 보병 여울 도하 + 3턴 좌상단 상류 평지 조순 호표기 측후방 기습(적 증원 없음) + 관평 vs 조순 무승부 일기토 구현 (`_facecheck B33V`, `_balance` rush 5/5승·LISTEN 0건, `internal/scenes` 통과, 1x `battlecanvas` `B33V.png` 검수 완료) — 32v 진창 급습 직후 형주 전선 각개격파 회전 완성
+- 2026-12-06: `AGENTS.md`: "전투 난이도 측정해줘" 요청의 측정 기준 명문화 — `hard`(매우 어려움) 기준 `-offset`을 탐색해 승률 약 80%에 도달하는 기준 레벨 대비 오프셋(예: `-4` 쉬움, `+4` 다소 어려움, `+8` 매우 힘듦)으로 보고
+- 2026-12-06: `ver5/assets/data/{characters,characters_story}.json`, `ver5/Makefile`, `AGENTS.md`: 전투 출전 NPC 중 특성이 비어 있던 19명(`곽가·조휴·곽회·만총·한호·주령·뇌정` + 초·중반 단역 12명)에게 병종 중복 없는 `Traits`/`Learn`을 채우고 `TestOfficerTraitsDoNotDuplicateOwnClass` 및 선행 특성 테스트(1.09s) 통과 확인; `ver5/Makefile`과 `AGENTS.md`에 3분류 테스트 타깃(`make test-design`, `make test-balance`, `make test-bug`) 추가 — 장수·시나리오 설계 시 초고속 정적 검증 강제
+- 2026-12-06: `ver5/Makefile`, `AGENTS.md`: `test-bug`가 `test-design`과 `test-balance`의 정확한 여집합(`content -skip DESIGN_CONTENT_RE` + `go list ./internal/...` 나머지 전체 패키지 동적 포함)이 되도록 3분류 테스트 구조 보강 — 신규 패키지 추가 시에도 테스트 누락 방지
+- 2026-12-06: `ver5/assets/data/{items,shops}.json`, `ver5/assets/scenario/hero/{explore28r_jiangxia,story28r}.json` (`explore28r_youkou.json` 삭제): 28r 탐험을 유구 나루에서 강하 나루(`강하 · 나루` → `강하 · 관청`)로 변경하고, `insu_high`(상급 인수, 가격 5000)를 판매하는 `jiangxia`(강하 보급소) 상점 신설 및 5인 정예 기습 브리핑 반영 — `test-design` 통과 확인
+- 2026-12-06: `AGENTS.md`: "전투 난이도 측정해줘" 명령을 `_balance -player ai` 대신 `go run ./cmd/_autoplay calibrate -player rule -route <romance|virtual> -stage <ID> -trials 5 -target 4 -par 4`로 정정 — 실제 장비·특성·룰 기반 AI 기준의 80% 승률 오프셋 측정으로 통일
+- 2026-12-06: `ver5/assets/scenario/hero/stage33v.json`: `B33V 단계 회전`의 적 병력 및 `Shift`를 원래 규모(조인·만총 `Shift: 0`, 보병 6·궁병 3 `Shift: -0.05`, 3턴 조순·호표기 3 `Shift: 0`)로 복구 — `_autoplay calibrate -player rule` 기준 `-10`으로 지나치게 쉬워졌던 난이도를 `+2`~`+4` 목표로 정상화 (현재 병렬 작업 중인 `internal/core` 변경 정리 뒤 캘리브레이션·`battleplay` 녹화 재실행 예정)
+- 2026-12-06: `ver5/internal/core/rules.go` (`baseStats`), `ver5/internal/autoplay/calibrate.go` (`prepareStageState`): `SpawnPreview`(`Stage == -1`) 시 `FxCastleDefenseMind`의 `CellProps` 호출 경계 가드(`e.state.Stage >= 0`) 추가 및 `p.Prepare` 이후 새로 열린 전직 특성 학습 창(`LearningPending`) 해소 루프 추가 — `battleplay` 녹화 패닉 및 `_autoplay calibrate` 중단 버그 수정
+- 2026-12-06: `result/20261206/33v-tanxi-battle/B33V_play.mp4`: `B33V 단계 회전` 3600프레임 60fps `battleplay` 영상 녹화 완료 및 `_autoplay calibrate -player rule -route virtual -stage B33V` 측정(`+12`, base 2/5, +7 3/5, +12 4/5) 기록
+- 2026-12-06: `ver5/internal/gui/uidemo_battleplay.go`, `ver5/assets/scenario/hero/stage33v.json`: (1) `battleplay`가 `editorTrial`(Lv1 초기 장비) 대신 `core.NewAtWith(..., StageLevel, StoryGear: true)`로 실제 스테이지 레벨·3막 장비·전직 상태로 전투를 시작하도록 수정, (2) `B33V`의 적 일반병·호표기·양양성 NPC 수비병을 3막 상위 병종(`guards`·`heavy_infantry`·`repeating_crossbow`·`crossbow`·`royal_guard`·`heavy_cavalry`)으로 전직 적용 후 `B33V_play.mp4` 60fps 재녹화 완료 — Lv1 아군이 싸우지 않고 도망만 치던 녹화 버그와 3막 최하급 병종 노출 해결
+- 2026-12-06: `ver5/tools/mapgen/layouts/hero/map29r.txt`(새), `ver5/assets/scenario/hero/maps/map29r.json`(새), `ver5/assets/data/{characters_story,equipment}.json`, `ver5/assets/scenario/hero/{scenario,story28r,story29r,explore29r_jiangling,stage29r}.json`, `ver5/assets/scenes/ch29r.json`: 연의모드 3막 `29r 형남 4군 전투` 전체 구현 완료 — 40×30 네 성(무릉·영릉·계양·장사) 전투맵, 초상 없는 단역 6명(`금선·유도·형도영·조범·진응·한현`), 보물 2종(`금쇄갑` 12턴 내 4성 점령 보상·`철태궁` 관우·황충 일기토 보상), 장사 관우·황충 단판 일기토 직후 위연의 한현 격살·장사군 혼란·위연 합류·황충 퇴각, 뒤 장면 공개 자리("주인을 벤 장수")와 유비·제갈량 독대(한고조 옹치 봉후 역발상·반골의 상 경고·날카로운 창 응답·유기 부고) 반영 및 `test-design`·`jargon.tsv` 0건 통과
+- 2026-12-06: `ver5/internal/gui/uidemo_battleplay.go`: `battleplay`의 아군 턴을 인게임 기본 `ai`(`g.autoplay`) 대신 `autoplay.RulePlayer`(`Prepare`·`Learn`·`Act`)로 교체 — `rule` 플레이어 기준으로 실제 적극적인 전투 플레이를 60fps MP4로 녹화하도록 개선
+- 2026-12-06: `ver5/assets/scenario/hero/stage29r.json`: `StrictVictory: false`로 조정해 4성 관아 점령(잔병 항복)과 적 전멸 모두 승리 처리되도록 보강 — `rule` 플레이어 `hard` 캘리브레이션 기준 `L=43` `5/5`, 4/5 달성 오프셋 **`-3`**(`Lv40`, `-4: 0/5`, `-3: 4/5`, `0: 5/5`) 확인
+- 2026-12-06: `ver5/internal/gui/window_anim.go`, `ver5/internal/gui/transition.go`, `ver5/internal/gui/title_reel.go`, `ver5/internal/gui/transition_test.go`, `ver5/internal/gui/uidemo_transition.go`: 화면 전환(`watchScreen`) 시 이전 화면의 팝업 캐시(`g.windows`)를 `dropPopups()`로 즉시 정리하고, 팝업이 그려진 프레임이나 타이틀 배경 릴의 암전이 전체 화면 암전(`g.darkness`)으로 오인되지 않도록 수정 — 난이도 창·불러오기·결과 창 등 팝업이 열린 상태에서 페이드 아웃 후 새 화면 페이드 인 직전에 이전 팝업이 닫히는 애니메이션으로 다시 번쩍이던 현상 해결
+- 2026-12-06: `ver5/internal/gui/uidemo_battleplay.go`, `result/20261206/33v-tanxi-battle/B33V_play.mp4`: 아군 턴 판별(`o.Army == ""`, `u.ActsIn`, `!u.Done`, `Kind: "end"`) 교정 후 `autoplay.RulePlayer`(Lv49·상위 병종·3막 장비·특성 학습) 기준 `B33V 단계 회전` 60fps(3600프레임) 전투 플레이 영상 재녹화 완료 — 실제 `rule` 플레이어 전투 양상 확인용
+- 2026-12-06: `ver5/assets/scenes/ch02.json`, `ver5/assets/scenes/ch01.json`, `ver5/internal/gui/{player,scene_exit,scene,scene_exit_pace_test}.go`: (1) 2장 노식의 진영(`c02-e-luzhi`, `c02-l7`) 사신의 이동 끝 칸을 `[30, 10]` → `[30, 9]`로 고쳐 마지막 걸음이 `SW`로 꺾이며 망루·울타리로 나가던 문제를 동쪽 출구 길(`SE`)로 곧게 나가도록 수정, (2) 1장 방문 앞(`c01-e-notice`, `c01-n3`) 장비 등장 좌표를 주점 뒤 풀밭 `[4, 7]` → 주점 문 `[4, 10]`으로 옮겨 주점에서 나오도록 수정, (3) 건물 문(`Door: true`) 출입 시 투명화 거리를 `leaveCells`(1.5칸) 대신 `doorLeaveCells`(0.65칸)로 단축하고 문 `Enter` 페이드인도 같은 속도로 맞춰 실내로 들어가는 느낌 강화 및 `TestDoorExitFadesWithinOneCell` 추가 — `_uidemo-vm` 전·후 영상/프레임 검증 완료
+- 2026-12-06: `ver5/assets/scenario/hero/maps/map33v.json`, `ver5/tools/mapgen/layouts/hero/map33v.txt`: 조인군이 막 여울을 건너온 남안에 있던 진채·목책(`14,8` 일대) 및 들판 울타리를 제거하고 목책·울타리를 번성 앞 북안(`21..26, 1..6`)으로 이동 — 방금 도하한 적군이 아군 영토 남안에 미리 울타리를 쳐 둔 부자연스러운 구도 교정
+- 2026-12-06: `ver5/internal/gui/explore.go`, `ver5/internal/gui/uidemo_transition.go`: 탐험 출구(`w.fade`)로 같은 맵의 다른 구역(`layOutExplore`)이나 이벤트(`adoptScene`)로 진입할 때 `g.explore.fade`를 새 장면의 `s.fade`로 이어받도록 수정하고 `victory-transition` 데모 추가 — 암전 직후 페이드 인 없이 화면이 갑자기 확 밝아지던 현상 해소 및 전투 승리 후 화면 전환 검증
+- 2026-12-06: `ver5/internal/scenemap/{order,plan_test}.go`: `Key.behind`에서 인물(`RankPerson`)은 1×1 박스 전체가 아니라 발 중심점(`sortBox`)으로 넓은 건물과 앞뒤를 판정하도록 수정 및 `TestOrder` 케이스 추가 — 주점 남서쪽 앞길(정수 칸 `v=10`, 소타일 경계 `cv=21.0`)을 걷는 장비의 상자가 주점 발자국(`v1=21.0`)과 0.5타일 겹쳐 건물 뒤에 그려지며 반투명 고스트가 되던 깊이 정렬 버그 해결
+- 2026-12-06: `ver5/internal/ai/tactics.go` (`positionBonus`), `ver5/internal/ai/tactics_fire_test.go`(새): 정적 맵(`o.Map.Cell`) 대신 동적 타일 상태(`e.Cell`, `e.CellProps`)를 읽도록 변경해 물웅덩이(`w`)·돌무더기(`r`)의 실시간 지형 보정을 반영하고, 불씨(`e`)·화염(`F`) 타일(`RestHP < 0`, `Blaze > 0`)에 예상 화상 피해 및 화계 취약 페널티를 추가 (`go test ./internal/ai` 통과) — 적 AI 및 `RulePlayer`가 불타는 칸에 무턱대고 들어가는 문제 해결
+- 2026-12-06: `ver5/internal/gui/transition.go`: 비강제 출진 준비 화면(`o.Dialogue.Kind == "battle" && !g.sortieForced(o)`)이 `screenKey()`에서 빈 문자열 대신 `"sortie:<stageID>"`를 반환하도록 수정 — 출진 준비 화면 진입 시 페이드 인이 생략되거나, 장수 선택 후 "출진 ›" 클릭 시 `g.lastFrame`이 갱신되지 않아 이전 이야기 화면·암전 프레임이 튀던 현상 해결
+- 2026-12-06: `ver5/assets/scenes/{ch03,ch07,ch08,ch09,ch11,ch18,ch21,ch22,ch23,ch25v}.json`: 전수 점검으로 발견된 13개 장면의 `Exit` 마지막 축 꺾임(9개 장면 11건: `c03-e-in` 조조, `c07-start` 조조·유비, `c07-council` 조조, `c08-p5` 장비, `c18-flight` 간옹, `c21-runan` 공도, `c21-alarm` 장비, `c21-south` 유벽, `c22-mifang` 관우)과 맵 한가운데 `Enter` 등장(4건: `c09-start` 번궁, `c11-road` 태사자, `c23-dilu-talk` 이적, `c25v-camp` 장비) 일괄 수정 — `internal/scenes`, `TestSceneExitsWalkToFrontEdge`, `TestRoomSceneEntersAndExitsUseDoors` 통과 및 `c23-dilu-talk` 막힌 땅 걷기 오류도 함께 해소
+- 2026-12-06: `ver5/assets/scenario/hero/stage33v.json`, `ver5/internal/gui/uidemo_battleplay.go`, `result/20261206/33v-tanxi-battle/B33V_play.mp4`: 조인군을 한수 중간 여울(`y=3..6`)로, 관우군을 여울 남서쪽 5칸(`y=11..13`)으로 재배치하고 적 `Shift`를 `-0.22/-0.16`으로 조정해 `_autoplay calibrate -player rule` 기준 **`+5`(Lv54, 5/5승, 평균 8.2턴; +4 3/5승)** 80% 승률 밸런스 확정, `battleplay`에 `stage:difficulty:level` 인자 지원을 추가해 `B33V:hard:54` 60fps(5400프레임) 영상 녹화 완료 — 여울 도하 직후 육지 접전 구도 및 80% 승률 기준 실제 전투 영상 확보
+- 2026-12-06: `ver5/tools/gen_tile_flames.py`, `ver5/assets/graphics/effects/{flame_t,flame_t_small}.png`, `ver5/assets/graphics/index.json`, `ver5/internal/gui/field_state.go`, `assets_candidate/tools/gen_ground_marks.py`, `assets_candidate/tiles/{wet,rubble}_*.png`, `ver5/assets/graphics/map/extra.png`: (1) 바닥 불꽃을 도트 하이브리드 + 낮고 선명한 잔불 입자 스타일로 전면 개편하여 치명타 불씨(`flame_t_small`: `24×28` 48f @ 40ms, 타일당 3개 `k=1.18`)는 안 4 큰불 규격으로, 대형 불길(`flame_t`: `28×36` 48f @ 40ms, 타일당 5개 `k=1.38` + 느리고 옅은 연기 `life=3.6s, alpha=0.52`)은 그보다 한 단계 큰 불로 계층화하고, (2) 물웅덩이(`wet_0..4`)와 돌무더기(`rubble_0..4`)를 반해상도 2배 확대 대신 네이티브 `64×32`·`64×40` 도트(젖은 테두리·하늘 반사광·각진 다면 바위·1px 외곽선·접지 그림자)로 재제작해 `extra.png`에 패킹 — 과도하게 세고 빠르던 바닥 불꽃의 가독성·속도 개선 및 지형 상태 마크 도트 품질 향상
+- 2026-12-06: `ver5/internal/gui/field_state.go`, `assets_candidate/tools/gen_ground_marks.py`, `assets_candidate/tiles/{wet,rubble}_*.png`, `ver5/assets/graphics/map/extra.png`, `ver5/assets/graphics/index.json`, `ver5/internal/gui/uidemo_marks.go`: (1) 큰불(`flame`)도 불씨(`ember`)와 동일하게 비불연(`!ashless`) 지형 위에 `charred_0..4` 바닥 그을음을 그리도록 추가, (2) 물웅덩이(`wet_0..4`)와 돌무더기(`rubble_0..4`)를 각각 5종의 뚜렷하게 다른 배치 패턴(대각선·쌍둥이·곡선·산개·비대칭)으로 재설계해 다수 타일 배치 시 반복감을 제거, (3) `uidemo_marks`를 6개 지형(`g·d·l·i·u·U`)×4상태(`e·F·w·r`) 3×2 패치 쇼케이스로 확장해 전 지형 캡처 검증 완료
+- 2026-12-06: `ver5/internal/gui/{field_weather,uidemo_weather,field,editor}.go`: 전장 날씨 4종(`rain` 비, `wind` 강풍, `fog` 안개 5타일 아군 시야 개방+운무, `snow` 눈) 그래픽 오버레이와 `-ui weather -stage <rain|wind|fog|snow>` 데모 구현 및 60fps MP4 시안 촬영(`result/20261206/battle-weather-fx/`) — 규칙 구현 전 날씨 시각 연출 검수용
+- 2026-12-06: `ver5/internal/gui/{field_state,field_weather,uidemo_weather}.go`: 날씨 연출 3종 보강 — (1) 강풍 시 불길 기울임(`Skew`)과 연기 이동 벡터를 풍향(`SE→NW`)에 맞춰 연동하고 바람결 선명도 상향, (2) 안개를 아군 기준 3칸 내 옅은 운무 / 3칸 밖 짙은 장막(`A=215`, 경계 선명한 `makeFogDisc`)으로 분리, (3) 눈 데모에 `snowGrass` 설원 초원 팔레트 적용 및 2×2 비교 MP4 재촬영 완료
+- 2026-12-06: `ver5/internal/content/content.go`, `ver5/internal/core/{types,weather,weather_test,combat,rules,engine,battle_events}.go`, `ver5/internal/gui/{view,game,hud_corner,windows,sortie}.go`, `ver5/assets/scenario/hero/stage{02,09,16,21,24,26v,27r,32v,33v,34v}.json`: 전장 날씨 시스템(`rain`/`wind`/`fog`/`snow`) 규칙·UI·스테이지 반영 완료 — (1) 비(화계−30%·수계+30%·바닥불 2배속 소멸), 강풍(화계+30%·매 턴 50% `SE→NW` 불꽃 확산·원거리 명중−15%), 안개(아군 3칸 시야·대기 전 시야 미갱신·미확인 적 조우 시 직전 칸 정지+혼란), 눈(전 병종 이동력−1·수계+15%·설경 자동 적용), (2) 출진 준비 화면·전투 상단 HUD(`기상 · <날씨>`)·전투 목표 모달에 기상 및 효과 표시, (3) 10개 스테이지(`B02/B24/B27R` 강풍, `B16/B21/B26V/B33V` 비, `B09/B32V/B34V` 눈) 적용 및 첫 등장 3전투(`B02/B09/B16`) 개전 대사 1줄씩 보강, (4) `weather_test.go` 6개 단위 테스트 및 `internal/core`·`internal/gui` 검증 완료
+- 2026-12-06: `ver5/assets/scenario/hero/stage34v.json`, `ver5/internal/ai/{eval,tactics,eval_test}.go`: (1) `B34V 양평관 방어`의 승리 조건을 `defeated:xiahouyuan`에서 적 전멸(`alldefeated:enemy`)로 변경하고 `xiahouyuan-fallen` 대사를 전투 지속에 맞게 보완, (2) `eval.go`·`tactics.go`에서 `Defeat` 방어 구역(`at:enemy:<area>`)을 `rule` AI도 상시 인식·스크리닝하도록 추가, 비-vital 전위 유닛이 아군과 함께 전선을 형성할 때의 과잉 위협 합산(`incoming`) 완화, `vital` 유닛이 안전한 칸 중 구석 도주 대신 아군 전선 뒤 안전지대를 유지하도록 개선 — `B34V` `rule` AI가 사방으로 분산 도주 후 하후연만 암살하던 비정상 플레이를 해소하고 기준 레벨(Lv51) 적 전멸 `5/5` 승(`-2` Lv49 5/5승, 평균 12.4턴) 달성 및 `TestPlayerDefendsDefeatArea` 추가 (`result/20261206/34v-rule-ai-play-fix/`)
+- 2026-12-06: `ver5/assets/scenario/hero/stage16.json`: `B16 하비 전투`(`rain`)의 적 일반 부대 14명 `Shift`를 `-0.07` → `-0.32`, 보조 장수 5명(후성·송헌·위속·조성·허사) `Shift`를 `-0.07`로 조정(여포·장료·고순·진궁은 유지)해 `hard · rule` 80% 승률 오프셋을 `+14` → **`+8` (Lv32, 4/5승, 평균 9.4턴)**으로 교정 — 1막 최종전다운 초고난도(`+8`) 유지 및 비 날씨 반영 밸런스 안정화
+- 2026-12-06: `ver5/internal/gui/{field_grass,field,assets,editor}.go`, `ver5/internal/gui/field_snowprints.go`(새): (1) 설경(`Snow > 0`) 팔레트 셰이더(`grassShaderSrc`)를 초원뿐 아니라 `Props`의 자연 지형 소품(`bt_knoll_*` 구릉, `mtn_*`/`mtd_*` 산·절벽, `forest_*` 숲, `wall_grass_*`)과 `Scenery.pines`·`Scenery.anim`(흔들리는 소나무)까지 확장하고, 눈 날씨 시 따뜻한 바위·황무지 흙 위에도 서리/설산 톤을 적용, (2) 눈 날씨에서 병력이 눈 쌓인 지형(초원·숲·구릉·황무지·도로)을 이동할 때 보병 발자국/기병 말발굽 눈길 흔적이 실시간으로 남고 눈이 내리며 서서히 옅어지는 `snowPrints` 연출 추가 및 `B34V` 캡처·영상 검증 완료 (`result/20261206/snow-palette-footprints/`)
+- 2026-12-06: `ver5/assets/data/{traits,equipment}.json`, `ver5/assets/scenario/hero/{maps/map34v,stage34v,story34v}.json`: `B34V 양평관 방어` 전면 개편 — (1) `adaptable` 특성명을 `교변` → `책략방어`로 변경하고, 보물 2종 `이광의 활`(`liguang_bow`, 십자사격 `cross_shot_art`)과 `백은갑옷`(`silver_armor`, 책략방어 `adaptable`) 추가, (2) `map34v.json` 우상단(`x=24..26, y=0..6`)에 흥세산 좁은 산길(퇴각 구역 `Area 20`) 개설, (3) 원군 순서를 2턴 상용(제갈량·조운·위연) → 4턴 진창 산관(장비·방통)으로 변경하고 사마 곽회(`guohuai`) 합류, 4턴 장비 등장 시 하후연이 장합·하후상·곽회 및 일반 위군에게 흥세산 길 퇴각(`run`, `GoalArea: 20`)을 명하고 하후연과 친위 궁기병 3기가 후위 결사 항전(`assault`)하는 전개 구현, (4) 부목표 2종(황충 vs 하후연 일기토 → 이광의 활, 퇴각 전 장합 격파 → 백은갑옷) 반영 및 `_autoplay calibrate` (`L=51 5/5`, `-4` Lv47 4/5)·`jargon.tsv` 0건·60fps 클리어 영상 검증 (`result/20261206/34v-retreat-overhaul/`)

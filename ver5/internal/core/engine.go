@@ -220,7 +220,7 @@ func (e *Engine) Observe() Observation {
 		c := e.char(u.Character)
 		o.UnitViews = append(o.UnitViews, UnitView{Unit: u, Name: e.name(c), Class: c.Class, Def: c.Def, Shoot: e.shootClass(&u), Weapon: e.weaponType(&u), Mount: e.mount(&u), Level: c.Level, XP: c.XP, XPRequired: XPPerLevel,
 			XPProgress: ExperienceProgress(c.XP), Stats: e.stats(&u), Attributes: attributes(e.attributes(c)), Points: c.Points,
-			Traits: e.traits(c), Skills: e.skills(c)})
+			Traits: e.traits(c), Skills: e.skills(c), Hidden: e.unitHidden(&u)})
 	}
 	for _, id := range s.Learning {
 		c := e.char(id)
@@ -553,6 +553,35 @@ func (e *Engine) skills(c *Character) []string {
 	for id := range set {
 		if e.data.Skills[id].Deprecated {
 			delete(set, id)
+		}
+	}
+	return keys(set)
+}
+
+// unitSkills is every skill unit u may use right now: its character's own skills plus,
+// with 책략모방 (FxSpellMimic), every stratagem of any living unit orthogonally adjacent to u (allies and foes).
+func (e *Engine) unitSkills(u *Unit) []string {
+	if u == nil {
+		return nil
+	}
+	own := e.skills(e.char(u.Character))
+	if u.HP <= 0 || !e.has(u, content.FxSpellMimic) {
+		return own
+	}
+	set := map[string]bool{}
+	for _, id := range own {
+		set[id] = true
+	}
+	for _, id := range keys(e.unitIDs) {
+		v := e.unit(id)
+		if v == nil || v.HP <= 0 || v.ID == u.ID || dist(u.X, u.Y, v.X, v.Y) != 1 {
+			continue
+		}
+		for _, sid := range e.skills(e.char(v.Character)) {
+			s := e.data.Skills[sid]
+			if s.Kind != content.KindPhysical && s.Tab != content.TabMartial {
+				set[sid] = true
+			}
 		}
 	}
 	return keys(set)
@@ -922,6 +951,7 @@ func (e *Engine) execute(c Command) error {
 	case "wait":
 		delete(u.Status, "reprisal")
 		u.Moved = true
+		u.MovedFrom = nil
 		u.Acted = true
 		u.Done = true
 		e.standFast(u)
@@ -937,7 +967,25 @@ func (e *Engine) execute(c Command) error {
 		if !containsPoint(e.moves(u), p) {
 			return fail("OutOfRange")
 		}
+		orig := content.Point{X: u.X, Y: u.Y}
 		path := e.route(u, p)
+		if e.weather() == "fog" && u.Faction == "ally" && !u.AI {
+			for i := 1; i < len(path); i++ {
+				if o := e.occupied(path[i].X, path[i].Y); o != nil && o.Faction != u.Faction {
+					// Ambush in fog: stop right before the hidden enemy, become confused, and end action
+					stop := path[i-1]
+					u.X, u.Y = stop.X, stop.Y
+					u.Moved, u.Acted, u.Done = true, true, true
+					u.MovedFrom = nil
+					u.Steps = i - 1
+					e.applyStatus(u, "confusion", 1, 0)
+					e.events = append(e.events, Event{Kind: "move", Actor: u.ID, Path: path[:i]})
+					e.events = append(e.events, Event{Kind: "status", Actor: u.ID, Target: "confusion", Amount: 1})
+					return nil
+				}
+			}
+			u.MovedFrom = &orig
+		}
 		u.X = c.X
 		u.Y = c.Y
 		u.Moved = true
@@ -954,6 +1002,7 @@ func (e *Engine) execute(c Command) error {
 		if err == nil {
 			delete(u.Status, "reprisal")
 			u.Moved, u.Acted, u.Done = true, true, true
+			u.MovedFrom = nil
 			e.standFast(u)
 		}
 		return err
@@ -1046,6 +1095,8 @@ func (e *Engine) prepare(c Command) error {
 	e.state.Round = 1
 	e.state.Result = ""
 	stage := e.data.Stages[e.state.Stage]
+	e.state.Weather = stage.Weather
+	e.state.FogVision = stage.FogVision
 	for _, sp := range stage.Party {
 		if !e.data.Characters[sp.Character].Template && contains(e.state.Deployment, sp.Character) {
 			return fail("InvalidDeployment")
@@ -1053,7 +1104,11 @@ func (e *Engine) prepare(c Command) error {
 		e.spawn(sp.Character, sp.Character, "ally", sp.X, sp.Y, sp)
 	}
 	for _, sp := range stage.Enemies {
-		e.spawn(sp.Character, sp.Character, "enemy", sp.X, sp.Y, sp)
+		side := "enemy"
+		if sp.Side == "third" {
+			side = "third"
+		}
+		e.spawn(sp.Character, sp.Character, side, sp.X, sp.Y, sp)
 	}
 	for _, id := range keys(e.unitIDs) {
 		e.faceObjective(e.unit(id), nil)
@@ -1098,11 +1153,11 @@ func (e *Engine) spawn(id, def, side string, x, y int, sp content.Spawn) *Unit {
 	}
 	wasNew := e.char(id) == nil
 	c := e.addCharacter(id, def)
-	if side == "enemy" || d.Template || sp.AI || wasNew {
+	if side != "ally" || d.Template || sp.AI || wasNew {
 		c.Temp = true
 		c.Placement = true
 	}
-	if side == "enemy" || sp.AI { // an allied army fights beside the player at the enemy's difficulty, not a step behind it
+	if side != "ally" || sp.AI { // an allied army fights beside the player at the enemy's difficulty, not a step behind it
 		sp.Shift += e.difficulty().EnemyShift
 	}
 	if c.Temp || sp.Level > 0 {
@@ -1282,7 +1337,7 @@ func (e *Engine) settle() {
 	}
 	goals := e.battleGoals()
 	loss = loss || !alive["ally"] || e.anyGoal(goals.Defeat)
-	win := e.anyGoal(goals.Victory) || !stage.StrictVictory && fielded["enemy"] && !alive["enemy"]
+	win := e.anyGoal(goals.Victory) || !stage.StrictVictory && (fielded["enemy"] || fielded["third"]) && !alive["enemy"] && !alive["third"]
 	if !loss && !win {
 		return
 	}
@@ -1392,7 +1447,7 @@ func SpawnPreview(d *content.Data, stage string, sp content.Spawn) UnitView {
 	u := e.spawn(sp.Character, sp.Character, "enemy", sp.X, sp.Y, sp)
 	c := e.char(u.Character)
 	c.Level = d.SpawnLevel(d.StageOrder(stage), sp)
-	return UnitView{Unit: *u, Name: e.name(c), Class: c.Class, Def: c.Def, Shoot: e.shootClass(u), Weapon: e.weaponType(u), Mount: e.mount(u), Level: c.Level, Stats: e.stats(u), Traits: e.traits(c), Skills: e.skills(c)}
+	return UnitView{Unit: *u, Name: e.name(c), Class: c.Class, Def: c.Def, Shoot: e.shootClass(u), Weapon: e.weaponType(u), Mount: e.mount(u), Level: c.Level, Stats: e.stats(u), Traits: e.traits(c), Skills: e.unitSkills(u)}
 }
 
 // stage is the current battle's stage with the stand-ins of the required officers who are not in the party.

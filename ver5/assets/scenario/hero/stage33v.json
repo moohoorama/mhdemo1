@@ -1,0 +1,443 @@
+{
+ "ID": "B33V",
+ "Name": "단계 회전",
+ "Faction": "wei",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "관우군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "guanyu",
+  "guanping",
+  "zhoucang"
+ ],
+ "Excluded": [
+  "liubei",
+  "zhangfei",
+  "pangtong",
+  "huangzhong",
+  "fazheng",
+  "huojun",
+  "zhugeliang",
+  "zhaoyun",
+  "weiyan",
+  "liyan",
+  "zhangren",
+  "wangping",
+  "mengda",
+  "fanya",
+  "wuyi",
+  "wulan",
+  "leitong",
+  "sunqian",
+  "jianyong",
+  "feiyi"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "defeated:caoren",
+    "flag:flag-b33v-caochun",
+    "defeated:caochun"
+   ],
+   "Text": "조인과 조순을 모두 물리친다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:guanyu"
+   ],
+   "Text": "관우 퇴각"
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map33v.json",
+ "Allies": [
+  {
+   "X": 13,
+   "Y": 11
+  },
+  {
+   "X": 14,
+   "Y": 11
+  },
+  {
+   "X": 12,
+   "Y": 11
+  },
+  {
+   "X": 11,
+   "Y": 11
+  },
+  {
+   "X": 15,
+   "Y": 11
+  },
+  {
+   "X": 12,
+   "Y": 12
+  },
+  {
+   "X": 13,
+   "Y": 12
+  },
+  {
+   "X": 14,
+   "Y": 12
+  },
+  {
+   "X": 11,
+   "Y": 12
+  },
+  {
+   "X": 13,
+   "Y": 13
+  }
+ ],
+ "Recommend": {
+  "guanyu": {
+   "X": 13,
+   "Y": 11
+  },
+  "guanping": {
+   "X": 14,
+   "Y": 11
+  },
+  "zhoucang": {
+   "X": 12,
+   "Y": 11
+  }
+ },
+ "Party": [
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 22,
+   "Y": 17,
+   "Shift": -0.1,
+   "Group": "xiangyang-guard",
+   "Policy": "hold",
+   "Faction": "shu",
+   "AI": true,
+   "Facing": "NW"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "caoren",
+   "X": 14,
+   "Y": 4,
+   "Rank": "commander",
+   "Shift": -0.16,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "manchong",
+   "X": 15,
+   "Y": 4,
+   "Rank": "officer",
+   "Shift": -0.16,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 13,
+   "Y": 5,
+   "Shift": -0.22,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 5,
+   "Shift": -0.22,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 12,
+   "Y": 5,
+   "Shift": -0.22,
+   "Group": "caoren-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 14,
+   "Y": 5,
+   "Shift": -0.22,
+   "Group": "caoren-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 14,
+   "Y": 6,
+   "Shift": -0.22,
+   "Group": "caoren-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 15,
+   "Y": 6,
+   "Shift": -0.22,
+   "Group": "caoren-vanguard",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 13,
+   "Y": 4,
+   "Shift": -0.22,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 14,
+   "Y": 3,
+   "Shift": -0.22,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 16,
+   "Y": 4,
+   "Shift": -0.22,
+   "Group": "caoren-rear",
+   "Policy": "assault",
+   "Faction": "wei",
+   "Facing": "SW"
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b33v-guanping-caochun",
+   "Ally": "guanping",
+   "Enemy": "caochun",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "guanping": "heavy_cavalry"
+   },
+   "Text": "관평이 호표기를 이끄는 조순과 호각으로 맞붙어 돌파를 막아 냈다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "관평이 호표기 앞을 막아서다",
+     "Speech": "아버지의 등 뒤는 내가 지킨다! 호표기라 한들 이 칼을 넘지는 못한다!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "조순이 창을 겨누며 응수하다",
+     "Speech": "관우의 아들이로구나! 네 솜씨가 얼마나 되는지 시험해 보마!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "조순의 찌르기를 관평이 단단히 막아 내다",
+     "Speech": "어린 장수 치고 손목이 단단하군!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관평의 반격을 조순이 힘껏 받아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조순의 연격을 관평이 비켜 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "draw",
+     "Title": "두 장수가 승부를 가리지 못하고 말을 물리다",
+     "Speech": "호표기의 발을 묶을 줄이야…… 결코 만만히 볼 상대가 아니군!",
+     "Side": 1,
+     "Duration": 2.4
+    }
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b33v-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "전군 들어라! 형주의 주력이 한중으로 빠진 지금, 단계 들판에서 관우군을 뿌리 뽑아 주마!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanyu",
+       "Text": "조인이 보병을 몰고 여울을 건넜구나. 전군, 앞선 보병들부터 한꺼번에 밟아 버려라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "caochun-flank",
+   "If": [
+    "round>=3",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b33v-caochun": 1
+     }
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "caochun",
+       "X": 2,
+       "Y": 6,
+       "Rank": "officer",
+       "Shift": -0.16,
+       "Group": "caochun-hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "royal_guard",
+       "X": 1,
+       "Y": 5,
+       "Shift": -0.22,
+       "Group": "caochun-hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "royal_guard",
+       "X": 1,
+       "Y": 6,
+       "Shift": -0.22,
+       "Group": "caochun-hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_hubao",
+       "Class": "heavy_cavalry",
+       "X": 1,
+       "Y": 7,
+       "Shift": -0.22,
+       "Group": "caochun-hubao",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caochun",
+       "Text": "만총 공의 계책대로다! 호표기 전원, 상류 평지를 뚫고 관우의 뒤를 쳐라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanyu",
+       "Text": "과연 상류에서 기병을 돌렸군. 병력을 나눠 주니 오히려 좋다. 조인부터 꺾고 저 호표기까지 각개격파한다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 2500
+ },
+ "Weather": "rain"
+}

@@ -86,7 +86,7 @@ var statusMarks = []string{"confusion", "disarm", "seal", "root", "poison"}
 
 const (
 	statusMarkRadius = 13.0 // the ring's radius in map units, round the top of the sprite
-	statusMarkTurn   = 1.2  // seconds a mark takes round the ring
+	statusMarkTurn   = 4.8  // seconds a mark takes round the ring (1/4 speed of original 1.2s)
 )
 
 // drawStatusMarks draws the marks of the unit's statuses turning round its head, upright, on one ring: four of a

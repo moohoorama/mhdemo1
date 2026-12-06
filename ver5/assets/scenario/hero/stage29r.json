@@ -1,0 +1,251 @@
+{
+ "ID": "B29R",
+ "Name": "형남 4군 전투",
+ "Faction": "wei",
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "형남 4군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 12,
+ "Required": [
+  "liubei",
+  "guanyu"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "flag:flag-b29r-wuling",
+    "flag:flag-b29r-lingling",
+    "flag:flag-b29r-guiyang",
+    "flag:flag-b29r-changsha"
+   ],
+   "Text": "네 성 관아 점령"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "swift",
+   "Text": "12턴 내 네 성 점령",
+   "If": [
+    "!round>=13"
+   ],
+   "Flag": "flag-b29r-swift",
+   "Reward": {
+    "golden_chain_armor": 1
+   }
+  }
+ ],
+ "Reward": {
+  "money": 3000
+ },
+ "TurnLimit": 25,
+ "Map": "map29r.json",
+ "Allies": [
+  {"X": 19, "Y": 4},
+  {"X": 20, "Y": 4},
+  {"X": 18, "Y": 4},
+  {"X": 21, "Y": 4},
+  {"X": 17, "Y": 4},
+  {"X": 22, "Y": 4},
+  {"X": 19, "Y": 5},
+  {"X": 20, "Y": 5},
+  {"X": 18, "Y": 5},
+  {"X": 21, "Y": 5},
+  {"X": 17, "Y": 5},
+  {"X": 22, "Y": 5}
+ ],
+ "Recommend": {
+  "liubei": {"X": 19, "Y": 4},
+  "guanyu": {"X": 21, "Y": 4},
+  "zhangfei": {"X": 18, "Y": 4},
+  "zhaoyun": {"X": 20, "Y": 5}
+ },
+ "Areas": [
+  {"ID": 1, "Name": "무릉 관아", "Rect": {"X": 5, "Y": 9, "W": 1, "H": 1}},
+  {"ID": 2, "Name": "영릉 관아", "Rect": {"X": 7, "Y": 23, "W": 1, "H": 1}},
+  {"ID": 3, "Name": "계양 관아", "Rect": {"X": 31, "Y": 23, "W": 1, "H": 1}},
+  {"ID": 4, "Name": "장사 관아", "Rect": {"X": 33, "Y": 9, "W": 1, "H": 1}}
+ ],
+ "Enemies": [
+  {"Character": "jinxuan", "X": 5, "Y": 9, "Rank": "commander", "Group": "wuling", "Policy": "hold", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 8, "Y": 9, "Rank": "troop", "Shift": -0.07, "Group": "wuling", "Policy": "react", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 6, "Y": 10, "Rank": "troop", "Shift": -0.07, "Group": "wuling", "Policy": "react", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 7, "Y": 8, "Rank": "troop", "Shift": -0.07, "Group": "wuling", "Policy": "react", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 4, "Y": 8, "Rank": "troop", "Shift": -0.07, "Group": "wuling", "Policy": "hold", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 6, "Y": 11, "Rank": "troop", "Shift": -0.07, "Group": "wuling", "Policy": "hold", "Facing": "SE"},
+
+  {"Character": "liudu", "X": 7, "Y": 23, "Rank": "commander", "Group": "lingling", "Policy": "hold", "Facing": "NE"},
+  {"Character": "xingdaorong", "X": 10, "Y": 23, "Rank": "officer", "Group": "lingling", "Policy": "react", "Facing": "SE", "DuelFirst": true},
+  {"Character": "troop_footman", "X": 7, "Y": 21, "Rank": "troop", "Shift": -0.07, "Group": "lingling", "Policy": "react", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 9, "Y": 22, "Rank": "troop", "Shift": -0.07, "Group": "lingling", "Policy": "react", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 6, "Y": 22, "Rank": "troop", "Shift": -0.07, "Group": "lingling", "Policy": "hold", "Facing": "NE"},
+  {"Character": "troop_archer", "X": 8, "Y": 24, "Rank": "troop", "Shift": -0.07, "Group": "lingling", "Policy": "hold", "Facing": "SE"},
+
+  {"Character": "zhaofan", "X": 31, "Y": 23, "Rank": "commander", "Group": "guiyang", "Policy": "hold", "Facing": "NW"},
+  {"Character": "chenying", "X": 29, "Y": 23, "Rank": "officer", "Group": "guiyang", "Policy": "react", "Facing": "NW", "DuelFirst": true},
+  {"Character": "troop_footman", "X": 31, "Y": 21, "Rank": "troop", "Shift": -0.07, "Group": "guiyang", "Policy": "react", "Facing": "NE"},
+  {"Character": "troop_footman", "X": 30, "Y": 22, "Rank": "troop", "Shift": -0.07, "Group": "guiyang", "Policy": "react", "Facing": "NW"},
+  {"Character": "troop_archer", "X": 32, "Y": 22, "Rank": "troop", "Shift": -0.07, "Group": "guiyang", "Policy": "hold", "Facing": "NW"},
+  {"Character": "troop_archer", "X": 30, "Y": 24, "Rank": "troop", "Shift": -0.07, "Group": "guiyang", "Policy": "hold", "Facing": "NW"},
+
+  {"Character": "hanxuan", "X": 33, "Y": 9, "Rank": "commander", "Group": "changsha", "Policy": "hold", "Facing": "NW"},
+  {"Character": "huangzhong", "X": 31, "Y": 9, "Rank": "officer", "Faction": "wei", "Group": "changsha", "Policy": "react", "Facing": "NW", "DuelFirst": true},
+  {"Character": "troop_footman", "X": 32, "Y": 8, "Rank": "troop", "Shift": -0.07, "Group": "changsha-troops", "Policy": "react", "Facing": "NW"},
+  {"Character": "troop_footman", "X": 33, "Y": 11, "Rank": "troop", "Shift": -0.07, "Group": "changsha-troops", "Policy": "react", "Facing": "SW"},
+  {"Character": "troop_footman", "X": 32, "Y": 10, "Rank": "troop", "Shift": -0.07, "Group": "changsha-troops", "Policy": "react", "Facing": "NW"},
+  {"Character": "troop_archer", "X": 34, "Y": 10, "Rank": "troop", "Shift": -0.07, "Group": "changsha-troops", "Policy": "hold", "Facing": "NW"}
+ ],
+ "Events": [
+  {
+   "ID": "b29r-open",
+   "If": ["round>=1"],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "liubei", "Text": "무릉·영릉·계양·장사 네 성이다. 부대를 나누어 동시에 밀어붙이세!", "Listener": "all"},
+      {"Actor": "guanyu", "Text": "소장은 동쪽 장사로 향하겠습니다. 황충을 만나 보겠습니다.", "Listener": "liubei"}
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "capture-wuling",
+   "If": ["at:ally:1", "!flag:flag-b29r-wuling"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b29r-wuling": 1}},
+    {"Kind": "say", "Lines": [{"Actor": "jinxuan", "Text": "성 안이 뚫렸군…… 무릉은 여기까지인가!", "Listener": "all"}]},
+    {"Kind": "remove", "Targets": ["wuling"]}
+   ]
+  },
+  {
+   "ID": "capture-lingling",
+   "If": ["at:ally:2", "!flag:flag-b29r-lingling"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b29r-lingling": 1}},
+    {"Kind": "say", "Lines": [{"Actor": "liudu", "Text": "영릉은 항복하겠소! 더는 피를 보지 마시오!", "Listener": "all"}]},
+    {"Kind": "remove", "Targets": ["lingling"]}
+   ]
+  },
+  {
+   "ID": "capture-guiyang",
+   "If": ["at:ally:3", "!flag:flag-b29r-guiyang"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b29r-guiyang": 1}},
+    {"Kind": "say", "Lines": [{"Actor": "zhaofan", "Text": "계양 성문을 열겠소! 항복하겠소!", "Listener": "all"}]},
+    {"Kind": "remove", "Targets": ["guiyang"]}
+   ]
+  },
+  {
+   "ID": "capture-changsha",
+   "If": ["at:ally:4", "!flag:flag-b29r-changsha"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b29r-changsha": 1}},
+    {"Kind": "say", "Lines": [{"Actor": "liubei", "Text": "장사 관아까지 장악했소!", "Listener": "all"}]},
+    {"Kind": "remove", "Targets": ["changsha", "changsha-troops"]}
+   ]
+  },
+  {
+   "ID": "changsha-revolt",
+   "If": ["duel:guanyu-huangzhong", "!flag:flag-b29r-changsha"],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "hanxuan", "Text": "황충 이 늙은이가 적장과 내통해 싸움을 늦추었구나! 여봐라, 당장 끌어내 목을 베어라!", "Listener": "all"}
+     ]
+    },
+    {
+     "Kind": "join",
+     "Spawns": [
+      {"Character": "weiyan", "X": 32, "Y": 9, "Facing": "SE"}
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "weiyan", "Text": "충신을 베려는 태수는 주군이 아니다! 한현, 네 목부터 받아라!", "Listener": "hanxuan"}
+     ]
+    },
+    {"Kind": "remove", "Targets": ["hanxuan"]},
+    {"Kind": "buff", "Targets": ["changsha-troops"], "Stat": "confusion", "Turns": 3},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "huangzhong", "Text": "주군을 지키지 못해 부끄럽소…… 더는 칼을 들 면목이 없소.", "Listener": "guanyu"}
+     ]
+    },
+    {"Kind": "remove", "Targets": ["huangzhong"]}
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "zhangfei-xingdaorong",
+   "Ally": "zhangfei",
+   "Enemy": "xingdaorong",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Text": "장비가 형도영을 세 합 만에 꺾었다.",
+   "Beats": [
+    {"Kind": "talk", "Title": "형도영이 큰소리치다", "Speech": "영릉 상장 형도영이다! 제갈량도 내 도끼 앞에서는 못 버틸 터, 네놈부터 베어 주마!", "Side": 1, "Duration": 2.9},
+    {"Kind": "talk", "Title": "장비가 웃으며 받다", "Speech": "하하하! 입만 살았구먼! 연인 장익덕 사모 맛이나 보고 가랑께!", "Side": 0, "Duration": 2.6},
+    {"Kind": "block", "Title": "첫 합", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "hit", "Title": "장비의 일격에 형도영이 밀리다", "Speech": "크악! 이 괴력은……!", "Side": 1, "Duration": 1.6},
+    {"Kind": "win", "Title": "장비가 형도영을 꺾다", "Speech": "에잇, 시시하구먼!", "Side": 0, "Duration": 2.2}
+   ]
+  },
+  {
+   "ID": "zhaoyun-chenying",
+   "Ally": "zhaoyun",
+   "Enemy": "chenying",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Text": "조운이 진응의 기습을 가볍게 꺾었다.",
+   "Beats": [
+    {"Kind": "talk", "Title": "진응이 덤벼들다", "Speech": "비창의 명수 진응이다! 네놈 목을 조범 태수께 바치겠다!", "Side": 1, "Duration": 2.5},
+    {"Kind": "talk", "Title": "조운이 차분히 맞서다", "Speech": "상산 조자룡이오. 거짓 항복으로 속이려 들다니 부끄럽지 않소!", "Side": 0, "Duration": 2.6},
+    {"Kind": "block", "Title": "창이 맞부딪히다", "Speech": "", "Side": 0, "Duration": 1.0},
+    {"Kind": "hit", "Title": "조운이 진응을 제압하다", "Speech": "으윽…… 이 창술을 당할 수가 없다!", "Side": 1, "Duration": 1.8},
+    {"Kind": "win", "Title": "조운이 진응을 꺾다", "Speech": "승부는 끝났소.", "Side": 0, "Duration": 2.0}
+   ]
+  },
+  {
+   "ID": "guanyu-huangzhong",
+   "Ally": "guanyu",
+   "Enemy": "huangzhong",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "관우와 노장 황충이 백중의 승부를 겨루고 물러났다.",
+   "Beats": [
+    {"Kind": "talk", "Title": "관우가 예를 갖추다", "Speech": "노장군, 관운장이오. 장사에 명장이 있다 들었소. 한 수 청하겠소.", "Side": 0, "Duration": 2.8},
+    {"Kind": "talk", "Title": "황충이 응수하다", "Speech": "장사 황충 한승이오! 늙었다고 봐줄 생각은 마시오!", "Side": 1, "Duration": 2.6},
+    {"Kind": "block", "Title": "청룡도와 황충의 도가 부딪히다", "Speech": "", "Side": 0, "Duration": 1.1},
+    {"Kind": "yielding-block", "Title": "황충이 정면으로 받아내다", "Speech": "하앗!", "Side": 1, "Duration": 1.1},
+    {"Kind": "critical-block", "Title": "서로 힘을 인정하고 말을 멈추다", "Speech": "과연 이름값은 하는군. 노장군의 무예, 가볍게 볼 것이 아니오.", "Side": 0, "Duration": 2.8},
+    {"Kind": "draw", "Title": "승부를 가리지 못하고 갈라서다", "Speech": "", "Side": 0, "Duration": 2.0}
+   ]
+  }
+ ]
+}

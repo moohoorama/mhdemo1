@@ -54,6 +54,8 @@ type Field struct {
 	dimOutside                   bool // a battle map: past the battle area lies the dark outside (makeOutside)
 	outside                      outsideLayers
 	night                        nightLayers
+	weather                      weatherLayers
+	snowPrints                   snowPrints
 	looks                        map[image.Point]string // the look of the state on a cell, by cell
 	decor                        []placed               // ground decoration, see makeScenery
 	treeShadows                  []placed               // the pines' ground shadows, laid over the decoration as one
@@ -97,9 +99,9 @@ func NewField(a *Assets, m *MapArt) *Field {
 		if grass == nil {
 			grass = &snowGrass
 		}
-		a = a.snowAssets().grassAssets(grass)
+		a = a.snowAssets().grassAssets(grass, true)
 	} else {
-		a = a.grassAssets(m.Grass)
+		a = a.grassAssets(m.Grass, false)
 	}
 	w, h := (m.Bounds.Dx()+2*margin)*K, (m.Bounds.Dy()+2*margin)*K
 	f := &Field{worldSize: image.Pt(w, h), A: a, Map: m, OriginX: float64(margin - m.Bounds.Min.X), OriginY: float64(margin - m.Bounds.Min.Y),
@@ -416,6 +418,7 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 		f.drawOutsideGround(clockMS)
 	}
 	if f.Map.Native {
+		f.updateAndDrawSnowPrints(c, clockMS, units)
 		f.drawStateGround(c)
 	}
 	f.drawDeploymentGround()
@@ -634,6 +637,7 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 		f.drawCloudShadows(clockMS)
 	}
 	f.drawNight(clockMS, units)
+	f.drawWeather(clockMS, units)
 	for _, u := range units {
 		x, y := f.Center(u.u, u.v)
 		if f.night.on && !u.gone && u.visible() {

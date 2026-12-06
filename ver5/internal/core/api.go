@@ -55,7 +55,7 @@ func (e *Engine) LegalActions(actor string) Options {
 		out.Commands = append(out.Commands, Command{Kind: "move", Actor: actor, X: p.X, Y: p.Y})
 	}
 	kinds := []string{""}
-	kinds = append(kinds, e.skills(e.char(u.Character))...)
+	kinds = append(kinds, e.unitSkills(u)...)
 	for _, sk := range kinds {
 		k := "skill"
 		if sk == "" {
@@ -86,7 +86,7 @@ func (e *Engine) LegalActions(actor string) Options {
 	if !u.Acted && !confused(u) {
 		stock := e.stock(u)
 		for _, item := range keys(stock) {
-			if stock[item] < 1 || e.data.Items[item].Effect == content.ItemPromote { // seals are used off the field
+			if stock[item] < 1 || e.data.Items[item].Effect == content.ItemPromote || e.data.Items[item].Effect == content.ItemLearnTrait { // seals and manuals are used off the field
 				continue
 			}
 			for _, id := range keys(e.unitIDs) {
@@ -936,7 +936,7 @@ func (e *Engine) strikeEstimate(a, b string, cureConfusion bool) float64 {
 		u = &cured
 	}
 	best := e.damage(u, v, e.basic()) * e.hitChanceFor(u, v, e.basic(), true) / 100
-	for _, name := range e.skills(e.char(u.Character)) {
+	for _, name := range e.unitSkills(u) {
 		s := e.data.Skills[name]
 		if (s.Kind == content.KindPhysical || s.Kind == content.KindMagic) && e.cost(u, s) <= u.MP {
 			best = max(best, e.damage(u, v, s)*e.hitChanceFor(u, v, s, true)/100)
@@ -958,12 +958,12 @@ func (e *Engine) StrikeAtWorst(a, b string) float64 {
 			d *= e.data.Rules.CritMultiplier + e.fx(u, content.FxCritBoost)
 		}
 		if s.Kind == content.KindPhysical && (s.Strikes > 1 || e.doubleChance(u, v, s) > 0) {
-			d *= 1 + e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy)
+			d *= 1 + e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
 		}
 		return d
 	}
 	best := worst(e.basic())
-	for _, name := range e.skills(e.char(u.Character)) {
+	for _, name := range e.unitSkills(u) {
 		s := e.data.Skills[name]
 		if (s.Kind == content.KindPhysical || s.Kind == content.KindMagic) && e.cost(u, s) <= u.MP {
 			best = max(best, worst(s))
@@ -1128,7 +1128,7 @@ func (e *Engine) Ranges(id string) Ranges {
 	for _, d := range e.offsets(&u, e.basic()) {
 		attack[d] = true
 	}
-	for _, name := range e.skills(e.char(u.Character)) {
+	for _, name := range e.unitSkills(&u) {
 		s := e.data.Skills[name]
 		switch {
 		case s.Mode == content.ModeSelf:

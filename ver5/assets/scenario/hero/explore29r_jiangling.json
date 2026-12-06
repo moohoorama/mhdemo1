@@ -1,0 +1,172 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   6,
+   16
+  ],
+  "Face": "SE"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_jiangling",
+   "Name": "강릉성",
+   "PopulationNote": "강릉 점령 직후 형남 원정 준비를 위해 핵심 장수와 상인만 배치",
+   "Music": "quiet-water",
+   "At": [
+    6,
+    16
+   ],
+   "Exits": [
+    {
+     "Name": "강릉 관청",
+     "At": [
+      31,
+      13
+     ],
+     "Object": [
+      32,
+      7
+     ],
+     "Node": "c29r-hall-out",
+     "Face": "NE"
+    }
+   ],
+   "People": {
+    "관우": {
+     "At": [
+      5,
+      18
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "guanyu",
+       "장사의 노장 황충은 예전부터 이름이 높았습니다. 가볍게 볼 상대가 아닙니다."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      12,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangfei",
+       "형남 네 고을 태수들이 아직도 조조 깃발을 달고 버틴대유? 내가 가서 한꺼번에 엎어 놓을게유!"
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      8,
+      16
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhaoyun",
+       "네 성을 하나씩 치면 오래 걸립니다. 병력을 나누어 동시에 밀어붙이면 금세 정리될 것입니다."
+      ]
+     ]
+    },
+    "곽준": {
+     "At": [
+      27,
+      14
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "huojun",
+       "무릉·영릉·계양·장사 모두 조조에게 항복했던 곳이나, 각자 자기 성만 지키려 들어 서로 도울 생각은 없는 눈치입니다."
+      ]
+     ]
+    },
+    "간옹": {
+     "At": [
+      14,
+      15
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "jianyong",
+       "강릉 무기고에서 나온 강철 장비가 대장간에 다 풀렸다네. 관청에 형주 명사 형제가 찾아왔다니 들러 보세."
+      ]
+     ]
+    },
+    "강릉 대장장이": {
+     "At": [
+      18,
+      16
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "강릉 보급관": {
+     "At": [
+      23,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "jiangxia"
+    },
+    "강릉 백성#1": {
+     "At": [
+      20,
+      14
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "조인 군사가 물러가고 성 안이 조용해졌습니다. 이제야 장터가 좀 열리네요."
+      ]
+     ]
+    },
+    "강릉 병사#1": {
+     "At": [
+      2,
+      16
+     ],
+     "Face": "SE",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Chatter": "강철 창이 묵직하군|형남 원정이 곧 시작된다더라"
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 관청",
+   "Reason": "형주 명사 마량·마속을 맞이하며 형남 4군 정세를 정리 중이다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "강하 · 내실",
+   "Reason": "강하에 남아 군량을 관리하고 병석의 유기 공자를 보살피고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 창고",
+   "Reason": "강릉 무기고와 호구 장부를 정리하고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 북문",
+   "Reason": "양양 방면 조인군의 동향을 살피고 있다"
+  }
+ }
+}
