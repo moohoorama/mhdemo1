@@ -403,14 +403,19 @@ func (g *Game) updateScene(dt float64) {
 					}
 					d := sceneStep[v.dir]
 					v.play(v.walking())
-					// on at the walk's own pace, Speed and all, fading as it goes; never on over a cliff's rim: there it
-					// fades where it stands
-					tu, tv := v.u+d[0]*leaveCells, v.v+d[1]*leaveCells
+					// on at the walk's own pace, Speed and all, fading as it goes; into a building door it
+					// fades within the doorway (doorLeaveCells) rather than walking on through the wall;
+					// never on over a cliff's rim: there it fades where it stands
+					dist := leaveCells
+					if s.ground.atDoor([2]float64{v.u, v.v}, v.dir) {
+						dist = doorLeaveCells
+					}
+					tu, tv := v.u+d[0]*dist, v.v+d[1]*dist
 					if s.ground.cliffAhead([2]float64{v.u, v.v}, [2]float64{tu, tv}) {
 						tu, tv = v.u, v.v
 					}
 					v.leave = &walkState{fu: v.u, fv: v.v, tu: tu, tv: tv,
-						dur: leaveCells * stepTime / math.Max(.1, s.walkSpeed(key))}
+						dur: dist * stepTime / math.Max(.1, s.walkSpeed(key))}
 				}
 				delete(s.speed, key)
 				delete(s.stride, key)
@@ -936,7 +941,15 @@ var sceneStep = map[string][2]float64{"SE": {1, 0}, "SW": {0, 1}, "NW": {-1, 0},
 func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 	s := g.scene
 	if len(st.Enter) == 2 {
-		v.u, v.v, v.gone, v.walk, v.leave, v.arriving = st.Enter[0], st.Enter[1], false, nil, nil, leaveTime
+		arrive := leaveTime
+		if s.ground.atDoor([2]float64{st.Enter[0], st.Enter[1]}, "") {
+			sp := st.Speed
+			if sp <= 0 {
+				sp = 1
+			}
+			arrive = doorLeaveCells * stepTime / math.Max(.1, sp)
+		}
+		v.u, v.v, v.gone, v.walk, v.leave, v.arriving, v.arrivingDur = st.Enter[0], st.Enter[1], false, nil, nil, arrive, arrive
 		v.lift = g.field.Lift(int(v.u), int(v.v))
 	}
 	// a walk backing away keeps the way it faced (Back)

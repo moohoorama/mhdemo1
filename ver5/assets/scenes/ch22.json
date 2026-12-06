@@ -305,7 +305,7 @@
      [
      ],
      [
-      [{"Actor": "관우", "Move": [24, 14], "Exit": true, "Face": "SW"}]
+      [{"Actor": "관우", "Move": [5, 3], "Exit": true}]
      ]
     ],
     "c22-m13": [

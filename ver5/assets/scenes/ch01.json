@@ -37,7 +37,7 @@
     "유비": {"At": [1, 5], "Face": "NE"},
     "백성": {"At": [2.25, 11.25], "Face": "NW", "Faction": "han", "Sprite": "commoner_man", "Stay": true},
     "아낙": {"At": [1.25, 11.25], "Face": "NW", "Faction": "han", "Sprite": "commoner_woman", "Stay": true},
-    "장비": {"At": [4, 7], "Face": "NW", "Off": true}
+    "장비": {"At": [4, 10], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c01-n1": [
@@ -48,7 +48,7 @@
     ],
     "c01-n3": [
      [
-      [{"Actor": "장비", "Move": [1, 6], "Enter": [4, 7]}],
+      [{"Actor": "장비", "Move": [1, 6], "Enter": [4, 10]}],
       [{"Actor": "장비", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
      ]
     ],

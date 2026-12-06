@@ -26,8 +26,9 @@ const (
 	greyTime        = .6  // seconds a slain scene actor's colours take to drain
 	shakeHz         = 11.0
 	blinkTime       = 1.2
-	leaveTime       = 1.0 // seconds a unit takes to walk off the battle area when it leaves by flight
-	leaveCells      = 1.5 // how far past its cell it walks out
+	leaveTime       = 1.0  // seconds a unit takes to walk off the battle area when it leaves by flight
+	leaveCells      = 1.5  // how far past its cell it walks out
+	doorLeaveCells  = 0.65 // how far into a building doorway a scene actor walks while fading out
 	arrowSecPerCell = .07 // an arrow's flight time per cell of distance
 	healPause       = .3  // seconds a pouch heal's number is read before the next swing
 )
@@ -69,7 +70,8 @@ type unitVis struct {
 	dying        float64    // < 0: alive
 	leave        *walkState // walking off the battle area, fading out; t runs to leaveTime
 	noFocus      bool       // the camera does not follow this unit's walk (a cutscene step's NoFocus)
-	arriving     float64    // a scene actor walking on: seconds left of fading in, from leaveTime
+	arriving     float64    // a scene actor walking on: seconds left of fading in, from arrivingDur (or leaveTime)
+	arrivingDur  float64    // total fade-in seconds for arriving (0 means leaveTime)
 	gone, greyed bool
 	ranged       bool
 	shoot        *sprite.Art // the look it shoots from range in (mounted_range), nil when it has none
@@ -239,7 +241,11 @@ func (u *unitVis) update(dt float64) {
 // actor still has to fade in; 0 when it is neither leaving nor arriving.
 func (u *unitVis) leaving() float64 {
 	if u.leave == nil {
-		return u.arriving / leaveTime
+		dur := u.arrivingDur
+		if dur <= 0 {
+			dur = leaveTime
+		}
+		return u.arriving / dur
 	}
 	return u.leave.t / u.leave.leaveDur()
 }

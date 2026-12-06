@@ -101,7 +101,7 @@
      [
      ],
      [
-      [{"Actor": "공도", "Move": [7, 4], "Via": [[5, 3], [6, 3]], "Exit": true}]
+      [{"Actor": "공도", "Move": [7, 4], "Via": [[5, 4]], "Exit": true}]
      ]
     ]
    }
@@ -151,7 +151,7 @@
      [
      ],
      [
-      [{"Actor": "장비", "Move": [7, 4], "Via": [[5, 3], [6, 3]], "Exit": true, "Speed": 1.4}, {"Actor": "전령", "Move": [7, 4], "Exit": true, "Speed": 1.4, "After": 0.4}]
+      [{"Actor": "장비", "Move": [7, 4], "Via": [[5, 4]], "Exit": true, "Speed": 1.4}, {"Actor": "전령", "Move": [7, 4], "Exit": true, "Speed": 1.4, "After": 0.4}]
      ]
     ],
     "c21-a09": [
@@ -275,7 +275,7 @@
       [{"Actor": "유벽", "Play": "action"}]
      ],
      [
-      [{"Actor": "유벽", "Face": "SE"}, {"Actor": "유벽", "Move": [14, 4], "Exit": true}]
+      [{"Actor": "유벽", "Face": "SE"}, {"Actor": "유벽", "Move": [14, 2], "Exit": true}]
      ]
     ],
     "c21-d01": [

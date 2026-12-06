@@ -72,7 +72,7 @@
     ],
     "c07-a12": [
      [
-      [{"Actor": "조조", "Move": [12, 4], "Exit": true}, {"Actor": "유비", "Move": [12, 4], "Exit": true, "After": 0.4}]
+      [{"Actor": "조조", "Move": [12, 4], "Via": [[7, 4]], "Exit": true}, {"Actor": "유비", "Move": [12, 4], "Via": [[9, 6], [9, 4]], "Exit": true, "After": 0.4}]
      ]
     ]
    }
@@ -126,7 +126,7 @@
    "Beats": {
     "c07-c6": [
      [
-      [{"Actor": "조조", "Move": [12, 4], "Exit": true}]
+      [{"Actor": "조조", "Move": [12, 4], "Via": [[7, 4]], "Exit": true}]
      ]
     ]
    }

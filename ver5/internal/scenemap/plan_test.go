@@ -66,6 +66,13 @@ func TestOrder(t *testing.T) {
 		assert.Less(t, pos[2], pos[1], "behind before the hall")
 		assert.Less(t, pos[1], pos[0], "the hall before what stands past its end")
 	})
+	t.Run("a person standing on a wide building's front edge comes after the building", func(t *testing.T) {
+		tavern := box(6, 18, 12, 21)
+		person := box(8.5, 20.5, 9.5, 21.5) // feet at (9, 21), on tavern's front edge v=21
+		person.Rank = RankPerson
+		order := Order([]Key{person, tavern})
+		assert.Equal(t, []int{1, 0}, order, "tavern drawn before person in front of its door")
+	})
 }
 
 func TestCheckpoint(t *testing.T) {

@@ -132,12 +132,12 @@
     "장비": {"At": [6, 11], "Face": "NE", "Sprite": "zhangfei", "Off": true},
     "조운": {"At": [4, 12], "Face": "NE", "Sprite": "zhaoyun_light", "Off": true},
     "손건": {"At": [6, 12], "Face": "NE", "Off": true},
-    "태사자": {"At": [11, 3], "Face": "SW", "Faction": "han", "Sprite": "horse_archer", "Off": true}
+    "태사자": {"At": [14, 3], "Face": "SW", "Faction": "han", "Sprite": "horse_archer", "Off": true}
    },
    "Beats": {
     "c11-r1": [
      [
-      [{"Actor": "유비", "Move": [5, 5], "Enter": [5, 11]}, {"Actor": "관우", "Move": [4, 5], "Enter": [4, 11]}, {"Actor": "장비", "Move": [6, 5], "Enter": [6, 11]}, {"Actor": "조운", "Move": [4, 6], "Enter": [4, 12]}, {"Actor": "손건", "Move": [6, 6], "Enter": [6, 12]}, {"Actor": "태사자", "Move": [5, 3], "Enter": [11, 3], "Speed": 2, "After": 1.2}],
+      [{"Actor": "유비", "Move": [5, 5], "Enter": [5, 11]}, {"Actor": "관우", "Move": [4, 5], "Enter": [4, 11]}, {"Actor": "장비", "Move": [6, 5], "Enter": [6, 11]}, {"Actor": "조운", "Move": [4, 6], "Enter": [4, 12]}, {"Actor": "손건", "Move": [6, 6], "Enter": [6, 12]}, {"Actor": "태사자", "Move": [5, 3], "Enter": [14, 3], "Speed": 2, "After": 1.2}],
       [{"Actor": "태사자", "Face": "SW"}, {"Actor": "유비", "Face": "NE"}, {"Actor": "관우", "Face": "NE"}, {"Actor": "장비", "Face": "NE"}, {"Actor": "조운", "Face": "NE"}, {"Actor": "손건", "Face": "NE"}]
      ]
     ],

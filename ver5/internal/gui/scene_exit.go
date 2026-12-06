@@ -211,6 +211,22 @@ func exitCell(e scenemap.Exit) [2]float64 {
 	return [2]float64{float64(e.At[0]-1) / 2, float64(e.At[1]-1) / 2}
 }
 
+// atDoor reports whether p lies at a building door exit of the map (within 0.6 cells of its cell).
+// When dir is non-empty, the door's entry direction must also match dir (distinguishing a door from a
+// street exit sharing the same cell).
+func (gr *exitGround) atDoor(p [2]float64, dir string) bool {
+	for _, e := range gr.mapExits() {
+		if !e.Door || dir != "" && e.Dir != dir {
+			continue
+		}
+		ec := exitCell(e)
+		if math.Hypot(p[0]-ec[0], p[1]-ec[1]) <= 0.6 {
+			return true
+		}
+	}
+	return false
+}
+
 // throughExit is the cells an actor at from walks to leave by the map exit named name (by the nearest one when
 // name is ""): over open ground to the cell exitApproach cells inside the exit, turning as little as it can, then
 // straight on in the exit's way through the exit's cell and on to the edge of the board, where it fades out (a

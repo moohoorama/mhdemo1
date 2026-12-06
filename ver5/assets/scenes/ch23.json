@@ -88,12 +88,12 @@
    "Cast": {
     "유비": {"At": [4, 4], "Face": "SE"},
     "적로#1": {"At": [3, 5], "Face": "SE", "Faction": "shu", "Sprite": "light_cavalry_horse"},
-    "이적": {"At": [8, 4], "Face": "NW", "Off": true}
+    "이적": {"At": [15, 5], "Face": "NW", "Off": true}
    },
    "Beats": {
     "c23-dt01": [
      [
-      [{"Actor": "이적", "Move": [5, 4], "Enter": [8, 4], "Speed": 1.6, "Face": "NW"}],
+      [{"Actor": "이적", "Move": [5, 5], "Enter": [15, 5], "Speed": 2, "Face": "NW"}],
       [{"Actor": "유비", "Face": "SE"}]
      ]
     ],

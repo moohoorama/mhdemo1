@@ -97,7 +97,7 @@
      ],
      [
       [{"Actor": "장비", "Face": "SE"}, {"Actor": "장비", "Play": "attack"}],
-      [{"Actor": "장비", "Move": [9, 3], "Exit": true, "Speed": 2.2}, {"Actor": "유비", "Move": [-1, 2], "Exit": true, "Speed": 1.4, "After": 0.6}, {"Actor": "간옹", "Move": [1, 2], "Exit": true, "Speed": 1.4, "After": 0.8}, {"Actor": "손건", "Move": [0, 3], "Exit": true, "Speed": 1.4, "After": 0.9}]
+      [{"Actor": "장비", "Move": [9, 3], "Exit": true, "Speed": 2.2}, {"Actor": "유비", "Move": [-1, 2], "Exit": true, "Speed": 1.4, "After": 0.6}, {"Actor": "간옹", "Move": [1, 2], "Via": [[4, 2]], "Exit": true, "Speed": 1.4, "After": 0.8}, {"Actor": "손건", "Move": [0, 3], "Exit": true, "Speed": 1.4, "After": 0.9}]
      ]
     ]
    }

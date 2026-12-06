@@ -45,11 +45,21 @@ func (k Key) before(o Key) bool {
 }
 
 // behind reports whether k's footprint lies wholly behind o's: on the smaller side along u or along v, and not
-// wholly in front of it along the other axis.
+// wholly in front of it along the other axis. A person is tested at its feet (the centre of its box) so that
+// standing on a wide building's front edge (e.g. a scene cell in front of a door) sorts in front of it.
 func (k Key) behind(o Key) bool {
-	byU := k.Box[2] <= o.Box[0] && !(o.Box[3] <= k.Box[1])
-	byV := k.Box[3] <= o.Box[1] && !(o.Box[2] <= k.Box[0])
+	kb, ob := k.sortBox(), o.sortBox()
+	byU := kb[2] <= ob[0] && !(ob[3] <= kb[1])
+	byV := kb[3] <= ob[1] && !(ob[2] <= kb[0])
 	return byU || byV
+}
+
+func (k Key) sortBox() [4]float64 {
+	if k.Rank == RankPerson {
+		cu, cv := (k.Box[0]+k.Box[2])/2, (k.Box[1]+k.Box[3])/2
+		return [4]float64{cu, cv, cu, cv}
+	}
+	return k.Box
 }
 
 // Order is the drawing order of keys: the plain order, except that an item covering more than one small tile is

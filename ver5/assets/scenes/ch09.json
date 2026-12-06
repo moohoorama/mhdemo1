@@ -6,7 +6,7 @@
    "Nodes": ["c09-start", "c09-02", "c09-03", "c09-04", "c09-05", "c09-10", "c09-11"],
    "Ambient": [{"Actor": "백성#1", "Chatter": "살았다……|평원 현령이래"}, {"Actor": "백성#3", "Chatter": "에구, 성문이……"}],
    "Cast": {
-    "번궁": {"At": [7, 2], "Face": "SW", "Off": true},
+    "번궁": {"At": [6, 0], "Face": "SW", "Off": true},
     "유비": {"At": [7, 6], "Face": "NE"},
     "관우": {"At": [6, 6], "Face": "NE"},
     "장비": {"At": [6, 7], "Face": "NE"},
@@ -21,7 +21,7 @@
     "c09-02": [
      [
       [{"CamAt": [7, 6]}, {"Zoom": 2}, {"Wait": 1}],
-      [{"Actor": "번궁", "Move": [7, 4], "Enter": [7, 2], "Speed": 0.8}],
+      [{"Actor": "번궁", "Move": [7, 4], "Via": [[6, 4]], "Enter": [6, 0], "Speed": 0.8}],
       [{"Actor": "번궁", "Face": "SW"}, {"Actor": "번궁", "Play": "action"}]
      ]
     ],

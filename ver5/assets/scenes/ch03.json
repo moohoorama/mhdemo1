@@ -112,7 +112,7 @@
    "Beats": {
     "c03-i2": [
      [
-      [{"Actor": "조조", "Move": [8, 2], "Exit": true}]
+      [{"Actor": "조조", "Move": [8, 1.75], "Exit": true}]
      ]
     ]
    }

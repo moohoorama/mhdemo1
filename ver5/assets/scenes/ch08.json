@@ -222,7 +222,7 @@
      ],
      [
       [{"Actor": "전령", "Pose": "idle"}, {"Wait": 0.4}],
-      [{"Actor": "전령", "Move": [7, 4], "Exit": true, "Speed": 1.2}, {"Actor": "관우", "After": 0.6, "Face": "SE"}, {"Actor": "장비", "Move": [7, 4], "Via": [[5, 3], [6, 3]], "Exit": true, "Speed": 1, "After": 1.2}, {"Actor": "간옹", "Move": [7, 4], "Exit": true, "Speed": 1, "After": 1.8}],
+      [{"Actor": "전령", "Move": [7, 4], "Exit": true, "Speed": 1.2}, {"Actor": "관우", "After": 0.6, "Face": "SE"}, {"Actor": "장비", "Move": [7, 4], "Via": [[5, 4]], "Exit": true, "Speed": 1, "After": 1.2}, {"Actor": "간옹", "Move": [7, 4], "Exit": true, "Speed": 1, "After": 1.8}],
       [{"Wait": 0.5}]
      ]
     ]
