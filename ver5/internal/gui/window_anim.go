@@ -51,24 +51,32 @@ func (g *Game) popup(dst *ebiten.Image, key string, dim uint8, w, h int, box ima
 // (every window not laid out this frame starts to close), then the open ones in the order
 // they were laid out.
 func (g *Game) showWindows(dst *ebiten.Image) {
+	drew := false
 	for key, a := range g.windows {
 		if !a.seen && !a.closing {
 			a.closing, a.closedAt = true, g.uiSeconds
 		}
 		if a.closing {
 			if g.uiSeconds-a.closedAt >= windowClose {
-				a.img.Deallocate()
+				if a.img != nil {
+					a.img.Deallocate()
+				}
 				delete(g.windows, key)
 				continue
 			}
 			a.drawOn(dst, g.uiSeconds)
+			drew = true
 		}
 		a.seen = false
 	}
 	for _, a := range g.shown {
 		a.drawOn(dst, g.uiSeconds)
+		drew = true
 	}
 	g.shown = g.shown[:0]
+	if drew {
+		g.darkness = 0
+	}
 }
 
 // drawOn draws the dim and the window at time now.
@@ -104,7 +112,21 @@ func (a *windowAnim) drawOn(dst *ebiten.Image, now float64) {
 // whatever the click just changed.
 func (g *Game) dropPopup(key string) {
 	if a := g.windows[key]; a != nil {
-		a.img.Deallocate()
+		if a.img != nil {
+			a.img.Deallocate()
+		}
 		delete(g.windows, key)
 	}
+}
+
+// dropPopups clears every cached popup image so a screen change does not replay the old screen's
+// closing roll-up over the new screen as it fades in.
+func (g *Game) dropPopups() {
+	for key, a := range g.windows {
+		if a.img != nil {
+			a.img.Deallocate()
+		}
+		delete(g.windows, key)
+	}
+	g.shown = g.shown[:0]
 }

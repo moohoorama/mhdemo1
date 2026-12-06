@@ -90,6 +90,9 @@ func (g *Game) layOutExplore(o core.Observation) {
 	if g.field != nil && g.scene != nil && g.field.Map.ID == a.Map {
 		left = g.scene.actors[g.S.Data.Characters[x.Hero].Name]
 		fade = g.scene.fade
+		if g.explore != nil {
+			fade = max(fade, g.explore.fade)
+		}
 	}
 	w := &exploreWalk{engine: e, node: o.Node, area: o.Spot.Area, hero: g.S.Data.Characters[x.Hero].Name, people: map[string]string{},
 		homes: map[string]string{}, rest: map[string]float64{}, leg: map[string]int{}, markT: math.Inf(1), rng: rand.New(rand.NewPCG(7, 11))}
@@ -227,6 +230,7 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 		return false
 	}
 	s.def, s.held = def, map[string]bool{}
+	s.fade = max(s.fade, g.explore.fade)
 	for key := range s.actors {
 		if a, cast := def.Cast[key]; !cast || a.Stay {
 			delete(s.patrol, key)

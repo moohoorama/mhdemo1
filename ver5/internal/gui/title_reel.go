@@ -231,7 +231,9 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 		rect(dst, 0, y0, x0+3, y1-y0, color.Black)
 		rect(dst, x1-3, y0, w-x1+3, y1-y0, color.Black)
 	})
-	g.blackOut(dst, max(g.scene.fade, r.out))
+	if k := max(g.scene.fade, r.out); k > 0 {
+		inWorld(func() { rect(dst, 0, 0, float32(worldW), float32(worldH), color.NRGBA{A: uint8(255 * min(1, k))}) })
+	}
 	const strips = 64
 	for i := range strips {
 		x0, x1 := uiW*i/strips, uiW*(i+1)/strips

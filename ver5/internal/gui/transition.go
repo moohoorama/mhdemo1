@@ -20,9 +20,9 @@ type transition struct {
 }
 
 // screenKey names what the screen shows, so that a change between two of them fades through black: the title, a
-// story on one map (a scene, the walk, an event on the walk's map), a story without a map, a battle from its
-// deployment to its result. Empty while a duel or the battle node on its way to the deployment holds the screen:
-// those keep the screen they found.
+// story on one map (a scene, the walk, an event on the walk's map), a story without a map, the sortie preparation,
+// a battle from its deployment to its result. Empty while a duel or a forced battle node on its way to deployment
+// holds the screen: those keep the screen they found.
 func (g *Game) screenKey() string {
 	switch {
 	case g.gallery != nil:
@@ -43,7 +43,10 @@ func (g *Game) screenKey() string {
 	case "scenario":
 		switch o.Dialogue.Kind {
 		case "battle":
-			return ""
+			if g.sortieForced(o) {
+				return ""
+			}
+			return "sortie:" + g.S.Data.Stages[o.Stage].ID
 		case "explore":
 			return "map:" + g.S.Engine.ExploreFile().Areas[o.Spot.Area].Map
 		}
@@ -69,8 +72,15 @@ func (g *Game) watchScreen() {
 	}
 	first := g.shownScreen == ""
 	g.shownScreen = k
+	if !first {
+		g.dropPopups()
+	}
 	if first || g.Verify || g.lastFrame == nil {
 		return
+	}
+	if g.trans != nil && g.trans.still != nil {
+		g.trans.still.Deallocate()
+		g.trans.still = nil
 	}
 	t := &transition{out: 0, in: 1}
 	if g.darkness > .9 {
