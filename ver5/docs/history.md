@@ -1,3 +1,17 @@
+## 2026-12-07 4방위 바람·불씨 전용 번짐, B안 불씨·화염 초열 그래픽 적용 및 지형 카드 기상 보정 표시
+
+- `internal/content/content.go`, `internal/core/{types,engine,battle_events,weather,weather_test}.go`: `WindDir`(`"E"` 동풍·우하→좌상 / `"S"` 남풍·좌하→우상 / `"W"` 서풍·좌상→우하 / `"N"` 북풍·우상→좌하) 4방위 바람 체계 추가; `weatherSpreadFire`가 정확히 풍하 1칸으로만 번지며 통행 차단 밸런스 영향을 막기 위해 항상 `불씨("e")`만 생성하도록 변경; `WeatherDisplayName`·`WeatherSpellModPct`·`WindDirName`·`WindDownwind` 및 4방위/불씨 전용 번짐 단위 테스트 추가.
+- `internal/gui/{field,field_state,field_weather,game,hud_corner,sortie,windows,uidemo_firefx}.go`: 4방위 바람 줄기·낙엽·불꽃 기울임(`Skew`)·연기 흐름 연동; 2중(불씨)/3중(화염) `spell_scorch` 0.32배속 크로스페이드 루프(B안)를 전장 불타일 기본 연출로 적용; HUD·출진·전투 목표에 풍향 표시(`강풍(동풍)` 등) 추가.
+- `internal/gui/{hud,editor_test}.go`: 타일 지형 카드(`terrainInfoLinesWithWeather`)에 지형+기상 합산 원소 책략 보정(예: 초원+강풍 → `불 책략 피해 +45% (강풍 +30%)`)과 기상 부가 효과(`동풍 · 원거리 명중 -15%` 등) 추가, 카드 폭 자동 확장 및 단위 테스트 추가.
+- 결과물: `result/20261207/wind-fire-fx-ideas/` (`firefx_compare_all.mp4`, `firefx_b_wind.mp4`, `firefx_4winds.mp4`, `summary.md`).
+
+## 2026-12-07 게임 시작 화면(타이틀) 우하단 빌드 시간 및 Git 태그/커밋 표시
+
+- `internal/gui/build_info.go`, `internal/gui/build_info_test.go`: 링크 타임 `-ldflags`로 주입되는 `BuildTime`·`BuildRef`와 개발 실행(`go run`·`go build`) 폴백(실행 파일 수정 시각 + `git describe --tags --exact-match HEAD` / `vcs.revision` / `git rev-parse --short HEAD`)을 해석·포맷하고 타이틀 화면 우하단에 렌더링하는 `drawBuildStamp` 구현 및 단위 테스트 추가.
+- `internal/gui/game.go`: `title()`에서 `inFrame` 이후 전체 화면(`uiW × uiH`) 기준 우하단에 `drawBuildStamp(dst)`를 호출해 데스크톱·와이드 모바일 화면 모두 우하단에 일관되게 표시되도록 연결.
+- `Makefile`, `tools/build_android.py`: 데스크톱(`desktop-mac`, `desktop-mac-intel`, `desktop-win`, `desktop-win-plain`, `windows-portable-plain`)과 Android(`ebitenmobile bind`) 빌드 `-ldflags`에 `BuildTime`과 `BuildRef`(HEAD에 태그가 있으면 태그, 없으면 short commit)를 자동 주입하도록 추가.
+- 결과물: `result/20261207/title-build-info/` (`summary.md`, `desktop-commit/frame-0030.png`, `phone-tag/frame-0030.png`).
+
 ## 2026-12-06 전장 날씨 시스템(`rain`/`wind`/`fog`/`snow`) 구현 및 `B16` 하비 전투 난이도(`+8`) 조정
 
 - `internal/content/content.go`, `internal/core/{types,weather,combat,rules,engine,battle_events,weather_test}.go`: 전장 날씨 4종 구현 — `rain`(화계 −30%·수계 +30%·화재 2배 빠르게 진화), `wind`(화계 +30%·원거리 물리 명중 −15%·화재 풍하 SE→NW 50% 번짐), `fog`(3칸 시야 외 적 은신·이동 중 조우 시 1턴 혼란), `snow`(전 병종 이동력 −1, 최소 1·수계 +15%) 및 `weather` 이벤트 액션·단위 테스트 6종 추가.

@@ -3,6 +3,7 @@ package gui
 import (
 	"fmt"
 	"image"
+	"image/color"
 	"math"
 	"sort"
 
@@ -248,6 +249,12 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 		cx, cy := f.Center(float64(p.X), float64(p.Y))
 		cy -= f.Lift(p.X, p.Y)
 		wind := f.weather.kind == "wind"
+		leanSign := 1.0
+		if wind {
+			if dx, _ := windScreenVec(f.weather.windDir); dx > 0 {
+				leanSign = -1.0 // blowing right -> top of flame tilts right
+			}
+		}
 		for i := 0; i < n; i++ {
 			a := float64(i)/float64(n)*2*math.Pi + hash3(p.X, p.Y, 1)*6.28
 			r := spread * (.48 + float64((i*7)%3)*.26)
@@ -255,7 +262,7 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 			k := kScale * (0.88 + 0.24*hash3(p.X+i*3, p.Y+i*5, 13))
 			frame := tongue.Frames[(int(clockMS/float64(tongue.MS))+i*7+p.X*5+p.Y*11)%len(tongue.Frames)]
 			if wind {
-				lean := 0.28 + 0.10*math.Sin(clockMS/180+float64(i)*1.9+float64(p.X)*0.7)
+				lean := leanSign * (0.28 + 0.10*math.Sin(clockMS/180+float64(i)*1.9+float64(p.X)*0.7))
 				items = append(items, drawItem{y: y, draw: func() {
 					op := &ebiten.DrawImageOptions{}
 					f.shadeScenery(f.Canvas, op, x, y)
@@ -274,8 +281,200 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 		if look == "flame" {
 			items = append(items, f.smoke(p, cx, cy, clockMS)...)
 		}
+		// Default (fireStyle == 0) uses the confirmed B-style layered scorch glow; negative disables it (for demos).
+		if f.fireStyle >= 0 {
+			items = append(items, f.scorchFireItems(p, look, cx, cy, clockMS, wind, leanSign)...)
+		}
 	}
 	return items
+}
+
+// scorchFireItems adds layered, slowed spell_scorch cross-fade loops to burning tiles.
+// fireStyle == 0 (default) renders the confirmed B-style (2-layer ember / 3-layer flame at 0.32x speed).
+func (f *Field) scorchFireItems(p image.Point, look string, cx, cy, clockMS float64, wind bool, leanSign float64) []drawItem {
+	sh, ok := f.A.lookupEffect("spell_scorch")
+	if !ok || len(sh.Frames) < 80 {
+		return nil
+	}
+	style := f.fireStyle
+	if style == 0 {
+		style = 2 // B-style is the default battlefield fire look
+	}
+	isFlame := look == "flame"
+	var items []drawItem
+
+	// Optional warm ground heat glow (styles 3 and 4)
+	if style == 3 || style == 4 {
+		if f.fireGlowImg == nil {
+			f.fireGlowImg = makeFireGlow()
+		}
+		pulse := 0.86 + 0.14*math.Sin(clockMS/240+hash3(p.X, p.Y, 31)*6.28)
+		gx, gy := 1.15, 0.95
+		alpha := 0.42 * pulse
+		if isFlame {
+			gx, gy = 1.48, 1.22
+			alpha = 0.62 * pulse
+		}
+		if style == 4 {
+			alpha *= 0.72
+		}
+		items = append(items, drawItem{y: cy - 14, draw: func() {
+			op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+			op.GeoM.Translate(-32, -18)
+			op.GeoM.Scale(gx, gy)
+			op.GeoM.Translate(math.Round(cx), math.Round(cy+3))
+			op.ColorScale.ScaleAlpha(float32(alpha))
+			op.Blend = ebiten.BlendLighter
+			f.renderOp(f.Canvas, op)
+			f.Canvas.DrawImage(f.fireGlowImg, op)
+		}, rect: image.Rect(int(cx)-52, int(cy)-28, int(cx)+52, int(cy)+32)})
+	}
+
+	// Helper to append one seamless cross-fading spell_scorch loop (frames 16..76)
+	addScorch := func(ox, oy, scale, alpha, speed, phaseSeed float64) {
+		const fStart, fSpan = 16, 60 // grounded active flame window of spell_scorch
+		baseT := (clockMS/1000.0)*speed + phaseSeed
+		for layer := 0; layer < 2; layer++ {
+			ph := math.Mod(baseT+float64(layer)*0.5, 1.0)
+			if ph < 0 {
+				ph += 1.0
+			}
+			env := math.Sin(ph * math.Pi) // 0 at loop seam, 1 at peak
+			a := alpha * env
+			if a < 0.03 {
+				continue
+			}
+			idx := fStart + int(ph*float64(fSpan))
+			if idx >= len(sh.Frames) {
+				idx = len(sh.Frames) - 1
+			}
+			img := sh.Frames[idx]
+			an := sh.anchor(idx)
+			px, py := cx+ox, cy+oy
+			drawA := float32(a)
+			lean := 0.0
+			if wind {
+				lean = leanSign * (0.24 + 0.08*math.Sin(clockMS/200+phaseSeed*6.28+float64(layer)))
+			}
+			items = append(items, drawItem{y: py + 2, draw: func() {
+				op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+				f.shadeScenery(f.Canvas, op, px, py)
+				op.GeoM.Translate(-an[0], -an[1])
+				if lean != 0 {
+					op.GeoM.Skew(lean, 0)
+				}
+				op.GeoM.Scale(scale, scale)
+				op.GeoM.Translate(math.Round(px), math.Round(py))
+				op.ColorScale.ScaleAlpha(drawA)
+				f.renderOp(f.Canvas, op)
+				f.Canvas.DrawImage(img, op)
+			}, rect: image.Rect(int(px)-48, int(py)-84, int(px)+48, int(py)+20)})
+		}
+	}
+
+	seed := hash3(p.X, p.Y, 19)
+	switch style {
+	case 1: // A안: 은은한 초열 1중 보강 (0.45배속)
+		if isFlame {
+			addScorch(0, 2, 0.68, 0.86, 0.45, seed)
+		} else {
+			addScorch(0, 2, 0.42, 0.72, 0.45, seed)
+		}
+	case 2: // B안 (기본): 2중(화염 3중) 초열 느린 이글거림 (0.32배속)
+		if isFlame {
+			addScorch(-10, -2, 0.56, 0.82, 0.32, seed)
+			addScorch(10, -1, 0.58, 0.82, 0.32, seed+0.33)
+			addScorch(0, 5, 0.66, 0.88, 0.32, seed+0.67)
+		} else {
+			addScorch(-8, 0, 0.34, 0.66, 0.32, seed)
+			addScorch(8, 3, 0.36, 0.66, 0.32, seed+0.47)
+		}
+	case 3: // C안: 초열 + 바닥 열광 글로우 (0.40배속)
+		if isFlame {
+			addScorch(0, 3, 0.78, 0.92, 0.40, seed)
+		} else {
+			addScorch(0, 2, 0.46, 0.78, 0.40, seed)
+		}
+	case 4: // D안: 초열 + 떠오르는 불티 (0.38배속)
+		if isFlame {
+			addScorch(0, 3, 0.70, 0.88, 0.38, seed)
+		} else {
+			addScorch(0, 2, 0.42, 0.75, 0.38, seed)
+		}
+		if f.fireSparkImg == nil {
+			f.fireSparkImg = makeFireSpark()
+		}
+		count, maxH, life := 4, 28.0, 2.2
+		if isFlame {
+			count, maxH, life = 8, 52.0, 1.9
+		}
+		for i := 0; i < count; i++ {
+			age := math.Mod(clockMS/1000.0/life+hash3(p.X+i*7, p.Y+i*13, 41), 1.0)
+			spreadX := (hash3(p.X+i*3, p.Y+i*5, 43) - 0.5) * 32.0
+			sway := math.Sin(age*math.Pi*2.5+float64(i)*1.7) * 5.0
+			wx := 0.0
+			if wind {
+				wx = -leanSign * age * 28.0
+			}
+			sx := cx + spreadX + sway + wx
+			sy := cy + 2 - age*maxH
+			sa := float32(math.Sin(age*math.Pi) * 0.92)
+			sc := 0.75 + 0.55*hash3(p.X+i, p.Y, 47)
+			if isFlame {
+				sc *= 1.15
+			}
+			col := color.NRGBA{R: 255, G: 195, B: 70, A: 255}
+			if i%2 == 1 {
+				col = color.NRGBA{R: 255, G: 120, B: 40, A: 255}
+			}
+			items = append(items, drawItem{y: cy + 36, draw: func() {
+				op := &ebiten.DrawImageOptions{}
+				op.GeoM.Translate(-2, -2)
+				op.GeoM.Scale(sc, sc)
+				op.GeoM.Translate(math.Round(sx), math.Round(sy))
+				op.ColorScale.ScaleWithColor(col)
+				op.ColorScale.ScaleAlpha(sa)
+				op.Blend = ebiten.BlendLighter
+				f.renderOp(f.Canvas, op)
+				f.Canvas.DrawImage(f.fireSparkImg, op)
+			}, rect: image.Rect(int(sx)-8, int(sy)-8, int(sx)+8, int(sy)+8)})
+		}
+	}
+	return items
+}
+
+func makeFireGlow() *ebiten.Image {
+	const w, h = 64, 36
+	img := image.NewNRGBA(image.Rect(0, 0, w, h))
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			dx := (float64(x) + 0.5 - float64(w)/2) / (float64(w) / 2)
+			dy := (float64(y) + 0.5 - float64(h)/2) / (float64(h) / 2)
+			r := math.Hypot(dx, dy)
+			if r >= 1 {
+				continue
+			}
+			k := math.Pow(1-r, 1.8)
+			g := uint8(math.Min(255, 70+130*k))
+			b := uint8(math.Min(255, 18+45*k))
+			a := uint8(math.Min(255, k*220))
+			img.SetNRGBA(x, y, color.NRGBA{R: 255, G: g, B: b, A: a})
+		}
+	}
+	return ebiten.NewImageFromImage(img)
+}
+
+func makeFireSpark() *ebiten.Image {
+	img := image.NewNRGBA(image.Rect(0, 0, 4, 4))
+	img.SetNRGBA(1, 1, color.NRGBA{255, 255, 255, 255})
+	img.SetNRGBA(2, 1, color.NRGBA{255, 255, 255, 255})
+	img.SetNRGBA(1, 2, color.NRGBA{255, 255, 255, 255})
+	img.SetNRGBA(2, 2, color.NRGBA{255, 255, 255, 255})
+	img.SetNRGBA(1, 0, color.NRGBA{255, 255, 255, 130})
+	img.SetNRGBA(0, 1, color.NRGBA{255, 255, 255, 130})
+	img.SetNRGBA(3, 2, color.NRGBA{255, 255, 255, 130})
+	img.SetNRGBA(2, 3, color.NRGBA{255, 255, 255, 130})
+	return ebiten.NewImageFromImage(img)
 }
 
 // smoke lifts two puffs at a time from a burning cell, each rising and thinning through the strip's frames.
@@ -288,9 +487,11 @@ func (f *Field) smoke(p image.Point, cx, cy, clockMS float64) []drawItem {
 	life := 3.6
 	vx, vy := 8.0/life, -16.0
 	if f.weather.kind == "wind" {
-		// Strong SE -> NW wind blows smoke sharply downwind
+		// Blow smoke strongly downwind along the active 4-way wind direction while still rising slightly
+		dx, dy := windScreenVec(f.weather.windDir)
 		life = 2.4
-		vx, vy = -48.0, -18.0
+		vx = dx * 54.0
+		vy = dy*22.0 - 12.0
 	}
 	for k := 0; k < 2; k++ {
 		age := math.Mod(clockMS/1000/life+float64(k)/2+hash3(p.X, p.Y, 9), 1)

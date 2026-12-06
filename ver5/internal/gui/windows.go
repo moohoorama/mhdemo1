@@ -423,11 +423,14 @@ func (g *Game) modalWindow(dst *ebiten.Image, m *modal) {
 		}
 		g.titledPattern(dst, r, "전투 목표")
 		g.centered(dst, st.Name, float64(uiW/2), float64(r.Min.Y+32), 30, gold)
-		w := o.Weather
+		w, wd := o.Weather, o.WindDir
 		if w == "" {
 			w = st.Weather
 		}
-		if name := core.WeatherName(w); name != "" {
+		if wd == "" {
+			wd = st.WindDir
+		}
+		if name := core.WeatherDisplayName(w, wd); name != "" {
 			g.centered(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(w)), float64(uiW/2), float64(r.Min.Y+68), 14, ink)
 		}
 		y := float64(r.Min.Y + 96)

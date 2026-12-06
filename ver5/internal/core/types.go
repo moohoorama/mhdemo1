@@ -79,6 +79,7 @@ type State struct {
 	Fired                             map[string][]int  `json:",omitempty"` // battle event key -> the rounds an event with Every ran in
 	TileStates                        []TileState       `json:",omitempty"` // states an event put on cells, for Turns more rounds (0: for good)
 	Weather                           string            `json:",omitempty"` // active battlefield weather ("", "rain", "wind", "fog", "snow")
+	WindDir                           string            `json:",omitempty"` // active wind direction ("E", "S", "W", "N"; "" defaults to "E")
 	FogVision                         int               `json:",omitempty"` // ally vision radius in cells when Weather == "fog" (0 defaults to 3)
 	Goals                             *content.Goals    `json:",omitempty"` // the battle's goals once an event changed them; nil keeps the stage's
 	Choices                           map[string]string // choice node -> the option taken

@@ -56,6 +56,9 @@ type Field struct {
 	night                        nightLayers
 	weather                      weatherLayers
 	snowPrints                   snowPrints
+	fireStyle                    int           // preview fire tile style: 0=default, 1..4=scorch variants
+	fireGlowImg                  *ebiten.Image // lazily baked warm radial glow for fire tiles
+	fireSparkImg                 *ebiten.Image // lazily baked ember spark dot for fire tiles
 	looks                        map[image.Point]string // the look of the state on a cell, by cell
 	decor                        []placed               // ground decoration, see makeScenery
 	treeShadows                  []placed               // the pines' ground shadows, laid over the decoration as one

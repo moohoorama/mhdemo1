@@ -20,6 +20,9 @@ GARBLE_FLAGS := -tiny -literals
 # ebiten v2.10 uses purego, so macOS and Windows build without CGO and cross-compile.
 DESKTOP_ENV := CGO_ENABLED=0
 DESKTOP_PKG := ./cmd/srpg-gui
+BUILD_TIME ?= $(shell date '+%Y-%m-%d %H:%M')
+BUILD_REF ?= $(shell git describe --tags --exact-match HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
+BUILD_LDFLAGS := -X 'srpg/internal/gui.BuildTime=$(BUILD_TIME)' -X 'srpg/internal/gui.BuildRef=$(BUILD_REF)'
 MAKENSIS ?= makensis
 LLVM_RC ?= llvm-rc
 LLVM_CVTRES ?= llvm-cvtres
@@ -56,21 +59,21 @@ desktop: desktop-mac desktop-win
 
 desktop-mac:
 	$(DESKTOP_ENV) GOOS=darwin GOARCH=arm64 $(GARBLE) $(GARBLE_FLAGS) build \
-		-tags release -trimpath -ldflags="-s -w" -o bin/mac/srpg $(DESKTOP_PKG)
+		-tags release -trimpath -ldflags="-s -w $(BUILD_LDFLAGS)" -o bin/mac/srpg $(DESKTOP_PKG)
 
 desktop-mac-intel:
 	$(DESKTOP_ENV) GOOS=darwin GOARCH=amd64 $(GARBLE) $(GARBLE_FLAGS) build \
-		-tags release -trimpath -ldflags="-s -w" -o bin/mac-intel/srpg $(DESKTOP_PKG)
+		-tags release -trimpath -ldflags="-s -w $(BUILD_LDFLAGS)" -o bin/mac-intel/srpg $(DESKTOP_PKG)
 
 desktop-win:
 	$(DESKTOP_ENV) GOOS=windows GOARCH=amd64 $(GARBLE) $(GARBLE_FLAGS) build \
-		-tags release -trimpath -ldflags="-s -w -H=windowsgui" -o bin/win/srpg.exe $(DESKTOP_PKG)
+		-tags release -trimpath -ldflags="-s -w -H=windowsgui $(BUILD_LDFLAGS)" -o bin/win/srpg.exe $(DESKTOP_PKG)
 
 desktop-win-plain:
-	$(DESKTOP_ENV) GOOS=windows GOARCH=amd64 go build -tags release -trimpath -ldflags="-s -w -H=windowsgui" -o bin/win/plain/srpg.exe $(DESKTOP_PKG)
+	$(DESKTOP_ENV) GOOS=windows GOARCH=amd64 go build -tags release -trimpath -ldflags="-s -w -H=windowsgui $(BUILD_LDFLAGS)" -o bin/win/plain/srpg.exe $(DESKTOP_PKG)
 
 windows-portable-plain:
-	$(DESKTOP_ENV) GOOS=windows GOARCH=amd64 go build -tags 'release portable' -trimpath -ldflags="-s -w -H=windowsgui" -o bin/win/srpg-ver5-portable-plain.exe $(DESKTOP_PKG)
+	$(DESKTOP_ENV) GOOS=windows GOARCH=amd64 go build -tags 'release portable' -trimpath -ldflags="-s -w -H=windowsgui $(BUILD_LDFLAGS)" -o bin/win/srpg-ver5-portable-plain.exe $(DESKTOP_PKG)
 	$(PYTHON) tools/windows/append_assets.py bin/win/srpg-ver5-portable-plain.exe
 
 # The checked-in COFF resource lets release builds run without LLVM or Pillow.

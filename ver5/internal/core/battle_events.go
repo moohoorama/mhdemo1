@@ -182,6 +182,11 @@ func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 			e.changeTerrain(stage, a)
 		case "weather":
 			e.state.Weather = a.State
+			if a.WindDir != "" {
+				e.state.WindDir = a.WindDir
+			} else if a.State != "wind" {
+				e.state.WindDir = ""
+			}
 		case "ai":
 			for _, t := range a.Targets {
 				for _, u := range e.matching(t) {

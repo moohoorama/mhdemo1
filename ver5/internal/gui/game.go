@@ -1193,6 +1193,7 @@ func (g *Game) title(dst *ebiten.Image) {
 		}
 	}
 	g.inFrame(dst, Width, Height, image.Rect(0, 0, Width, Height), 0, g.titleMenu)
+	g.drawBuildStamp(dst)
 }
 
 // titleMenu is the title screen's content, laid out on the Width×Height design: the title and the menu on the right.
@@ -1359,7 +1360,12 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 	if weather == "" {
 		weather = o.Map.Weather
 	}
+	windDir := o.WindDir
+	if windDir == "" {
+		windDir = o.Map.WindDir
+	}
 	g.field.SetWeather(weather)
+	g.field.SetWindDir(windDir)
 	if o.FogVision > 0 {
 		g.field.weather.fogVision = o.FogVision
 	} else if o.Map.FogVision > 0 {

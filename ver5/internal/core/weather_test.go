@@ -90,31 +90,56 @@ func TestWeatherRainHalvesFireDuration(t *testing.T) {
 }
 
 func TestWeatherWindSpreadsFireDownwind(t *testing.T) {
-	e := battle(t)
-	e.state.Weather = "wind"
-	st := e.data.Stages[e.state.Stage]
-	// Find a grass cell with grass to its west and north
-	fx, fy := -1, -1
-	for y := 2; y < st.Height-1 && fx < 0; y++ {
-		for x := 2; x < st.Width-1; x++ {
-			if e.Cell(x, y).Ground == 'g' && e.Cell(x-1, y).Ground == 'g' && e.Cell(x, y-1).Ground == 'g' {
-				fx, fy = x, y
-				break
+	cases := []struct {
+		dir    string
+		dx, dy int
+	}{
+		{"E", -1, 0},
+		{"S", 0, -1},
+		{"W", 1, 0},
+		{"N", 0, 1},
+	}
+	for _, tc := range cases {
+		t.Run("dir_"+tc.dir, func(t *testing.T) {
+			e := battle(t)
+			e.state.Weather = "wind"
+			e.state.WindDir = tc.dir
+			st := e.data.Stages[e.state.Stage]
+			// Find a grass cell surrounded by grass on all 4 cardinal sides
+			fx, fy := -1, -1
+			for y := 2; y < st.Height-2 && fx < 0; y++ {
+				for x := 2; x < st.Width-2; x++ {
+					if e.Cell(x, y).Ground == 'g' &&
+						e.Cell(x-1, y).Ground == 'g' && e.Cell(x+1, y).Ground == 'g' &&
+						e.Cell(x, y-1).Ground == 'g' && e.Cell(x, y+1).Ground == 'g' {
+						fx, fy = x, y
+						break
+					}
+				}
 			}
-		}
-	}
-	require.GreaterOrEqual(t, fx, 0)
-	e.state.TileStates = []TileState{{X: fx, Y: fy, State: "F", Turns: 10}}
+			require.GreaterOrEqual(t, fx, 0)
+			// Source is a blocking flame ("F"); spread must produce ember ("e") only in the exact downwind cell
+			e.state.TileStates = []TileState{{X: fx, Y: fy, State: "F", Turns: 12}}
 
-	spread := false
-	for i := 0; i < 8; i++ {
-		e.ageTerrain()
-		if e.Cell(fx-1, fy).State == 'F' || e.Cell(fx, fy-1).State == 'F' {
-			spread = true
-			break
-		}
+			spread := false
+			for i := 0; i < 12; i++ {
+				e.ageTerrain()
+				if e.Cell(fx+tc.dx, fy+tc.dy).State == 'e' {
+					spread = true
+					break
+				}
+			}
+			assert.True(t, spread, "wind %s should spread ember ('e') to downwind cell (%+d,%+d)", tc.dir, tc.dx, tc.dy)
+			// Verify flame never spread as blocking 'F' and never spread upwind/sideways
+			for _, other := range cases {
+				if other.dir == tc.dir {
+					assert.NotEqual(t, byte('F'), e.Cell(fx+other.dx, fy+other.dy).State, "wind spread must produce ember 'e', never flame 'F'")
+				} else {
+					assert.Equal(t, byte(content.NoLayer), e.Cell(fx+other.dx, fy+other.dy).State, "wind %s must not spread to (%+d,%+d)", tc.dir, other.dx, other.dy)
+				}
+			}
+		})
 	}
-	assert.True(t, spread, "wind should spread fire downwind (west or north) within several rounds")
 }
 
 func TestWeatherFogVisionAndAmbush(t *testing.T) {

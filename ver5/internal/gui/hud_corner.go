@@ -281,11 +281,14 @@ func (g *Game) storyPanels(dst *ebiten.Image, o core.Observation) {
 // battle's lines pass on their own, so it has no auto text; end is the battle's 진영 종료, nil in the deployment.
 func (g *Game) battleLeftPanel(dst *ebiten.Image, o core.Observation, sub string, end *cornerSlot) {
 	weather := ""
-	w := o.Weather
+	w, wd := o.Weather, o.WindDir
 	if w == "" && o.Map != nil {
 		w = o.Map.Weather
 	}
-	if name := core.WeatherName(w); name != "" {
+	if wd == "" && o.Map != nil {
+		wd = o.Map.WindDir
+	}
+	if name := core.WeatherDisplayName(w, wd); name != "" {
 		weather = "기상 · " + name
 	}
 	g.leftPanel(dst, g.S.Data.Stages[o.Stage].Name, sub, weather, g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end)

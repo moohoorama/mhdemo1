@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import hashlib
 import os
 from pathlib import Path
@@ -22,6 +23,17 @@ def run(*args: str | Path, env: dict[str, str]) -> None:
     command = [str(arg) for arg in args]
     print("+ " + " ".join(command), flush=True)
     subprocess.run(command, cwd=ROOT, env=env, check=True)
+
+
+def git_ref() -> str:
+    for cmd in (
+        ["git", "describe", "--tags", "--exact-match", "HEAD"],
+        ["git", "rev-parse", "--short", "HEAD"],
+    ):
+        res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip()
+    return ""
 
 
 def main() -> None:
@@ -82,9 +94,16 @@ def main() -> None:
     run(tool_dir / "gomobile", "init", env=env)
     aar = out / "srpg.aar"
     tags = ["-tags", "release,mobile" if args.release else "mobile"]
+    build_time = datetime.now().strftime("%Y-%m-%d %H:%M")
+    build_ref = git_ref()
+    ldflags = (
+        f"-s -w -extldflags=-Wl,-z,max-page-size=16384"
+        f" -X 'srpg/internal/gui.BuildTime={build_time}'"
+        f" -X 'srpg/internal/gui.BuildRef={build_ref}'"
+    )
     run(tool_dir / "ebitenmobile", "bind", "-target", args.targets, "-androidapi", "23", *tags,
         "-javapkg", "com.orca.srpg", "-trimpath",
-        "-ldflags=-s -w -extldflags=-Wl,-z,max-page-size=16384", "-o", aar, "./mobile", env=env)
+        f"-ldflags={ldflags}", "-o", aar, "./mobile", env=env)
 
     args.output = args.output.expanduser().resolve()
     args.output.parent.mkdir(parents=True, exist_ok=True)

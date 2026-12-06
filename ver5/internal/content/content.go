@@ -424,7 +424,8 @@ type Action struct {
 	Steps    [][]Step       `json:",omitempty"` // cutscene: groups of steps; a group's steps run together, the next group waits for them
 	Duel     string         `json:",omitempty"` // duel: the stage duel to hold now, wherever its officers stand
 	Area     int            `json:",omitempty"` // terrain: the area whose cells change
-	State    string         `json:",omitempty"` // terrain: the state they get; NoLayer clears it
+	State    string         `json:",omitempty"` // terrain: the state they get; NoLayer clears it. weather: weather code
+	WindDir  string         `json:",omitempty"` // weather: wind direction ("E"=우하→좌상, "S"=좌하→우상, "W"=좌상→우하, "N"=우상→좌하)
 	Turns    int            `json:",omitempty"` // terrain: for how many rounds; none is for good (the state then turns into its Then)
 	Vacant   bool           `json:",omitempty"` // terrain: leave the cells a unit stands on as they are; no event comes if none changed
 	Policy   string         `json:",omitempty"` // ai: the new policy of the Targets
@@ -637,6 +638,7 @@ type Stage struct {
 	Forced             bool    `json:",omitempty"` // the officers sortie straight onto the Allies cells in order: no deployment screen
 	Night              bool    `json:",omitempty"` // the battle is drawn at night, lit only round fires and Lights
 	Weather            string  `json:",omitempty"` // battlefield weather: "", "rain", "wind", "fog", "snow"
+	WindDir            string  `json:",omitempty"` // wind direction when Weather == "wind": "E"(동풍:우하→좌상), "S"(남풍:좌하→우상), "W"(서풍:좌상→우하), "N"(북풍:우상→좌하); "" defaults to "E"
 	FogVision          int     `json:",omitempty"` // ally vision radius in cells when Weather == "fog" (0 defaults to 3)
 	Boats              bool    `json:",omitempty"` // water is crossed in boats (terrain.json Boats); without it water stops every unit
 	Lights             []Point `json:",omitempty"` // cells that light the night around them (torches)

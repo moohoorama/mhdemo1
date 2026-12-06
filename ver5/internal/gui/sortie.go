@@ -38,7 +38,7 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 		count += " (이벤트 출전 제외)"
 	}
 	g.label(dst, count, float64(x+120), float64(y+17), 13, muted)
-	if name := core.WeatherName(st.Weather); name != "" {
+	if name := core.WeatherDisplayName(st.Weather, st.WindDir); name != "" {
 		g.label(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(st.Weather)), float64(x+16), float64(y+36), 12, gold)
 	}
 	foot := y + h - 60

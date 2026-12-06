@@ -12,7 +12,8 @@ import (
 // Supported kinds: "" (clear), "rain", "wind", "fog", "snow".
 type weatherLayers struct {
 	kind      string
-	fogVision int // cells visible around each ally in fog (default 5)
+	windDir   string // "E"(우하→좌상), "S"(좌하→우상), "W"(좌상→우하), "N"(우상→좌하)
+	fogVision int    // cells visible around each ally in fog (default 3)
 
 	drop   *ebiten.Image // slanted rain streak
 	splash *ebiten.Image // isometric ground raindrop ring
@@ -29,6 +30,29 @@ func (f *Field) SetWeather(kind string) {
 	f.weather.kind = kind
 	if f.weather.fogVision <= 0 {
 		f.weather.fogVision = 3
+	}
+}
+
+func (f *Field) SetWindDir(dir string) {
+	f.weather.windDir = dir
+}
+
+// windScreenVec returns the normalized screen-space blow vector (dirX, dirY) for the 4 isometric wind directions:
+//   - "E" (동풍, 우하→좌상): (-0.894, -0.447)
+//   - "S" (남풍, 좌하→우상): (+0.894, -0.447)
+//   - "W" (서풍, 좌상→우하): (+0.894, +0.447)
+//   - "N" (북풍, 우상→좌하): (-0.894, +0.447)
+func windScreenVec(dir string) (float64, float64) {
+	const ux, uy = 0.89442719, 0.44721360 // 2:1 isometric axis unit vector
+	switch dir {
+	case "S", "NE":
+		return ux, -uy
+	case "W", "SE":
+		return ux, uy
+	case "N", "SW":
+		return -ux, uy
+	default: // "E", "NW", ""
+		return -ux, -uy
 	}
 }
 
@@ -201,23 +225,29 @@ func (f *Field) drawWind(c *ebiten.Image, bw, bh, z, t float64) {
 	// Very faint warm-dry gust tint
 	f.tintCanvas(c, bw, bh, color.NRGBA{R: 235, G: 220, B: 185, A: 14})
 
-	// Wind blows from lower-right toward upper-left (SE -> NW, classic 동남풍 feeling!)
-	// Angle ~ -158 deg (dx = -0.93, dy = -0.37) -> blowing briskly across the isometric map
-	const dirX, dirY = -0.94, -0.34
-	const angle = -2.79 // atan2(dirY, dirX) ~ -160 deg -> rotated image points along wind
+	// Wind blows along one of the 4 isometric axes (default "E": lower-right -> upper-left)
+	dirX, dirY := windScreenVec(w.windDir)
+	angle := math.Atan2(dirY, dirX)
+	// Perpendicular vector for subtle wave oscillation across the wind path
+	perpX, perpY := -dirY, dirX
 
 	// 1. Sweeping translucent wind ribbons
 	const nStreaks = 28
-	span := bw + 260
+	span := bw + 280
+	startX := bw + 140.0
+	if dirX > 0 {
+		startX = -140.0
+	}
 	for i := 0; i < nStreaks; i++ {
 		speed := 460 + hash3(i, 1, 3)*280
 		period := span / speed
 		phase := math.Mod(t/period+hash3(i, 2, 7), 1.0)
 		cycle := int(math.Floor(t/period + hash3(i, 2, 7)))
-		yBase := hash3(i, cycle, 11) * (bh + 180)
+		yBase := hash3(i, cycle, 11)*(bh+320) - 160
 		dist := phase * span
-		x := bw + 130 + dirX*dist
-		y := yBase + dirY*dist + math.Sin(phase*math.Pi*3+float64(i))*14
+		wave := math.Sin(phase*math.Pi*3+float64(i)) * 12
+		x := startX + dirX*dist + perpX*wave
+		y := yBase + dirY*dist + perpY*wave
 		fade := float32(math.Sin(phase*math.Pi) * (0.40 + hash3(i, 4, 9)*0.26))
 		sx := 1.4 + hash3(i, 5, 13)*1.5
 		sy := 0.7 + hash3(i, 6, 17)*0.6

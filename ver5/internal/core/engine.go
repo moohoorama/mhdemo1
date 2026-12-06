@@ -1096,6 +1096,7 @@ func (e *Engine) prepare(c Command) error {
 	e.state.Result = ""
 	stage := e.data.Stages[e.state.Stage]
 	e.state.Weather = stage.Weather
+	e.state.WindDir = stage.WindDir
 	e.state.FogVision = stage.FogVision
 	for _, sp := range stage.Party {
 		if !e.data.Characters[sp.Character].Template && contains(e.state.Deployment, sp.Character) {

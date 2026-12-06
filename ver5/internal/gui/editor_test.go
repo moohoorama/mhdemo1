@@ -178,3 +178,30 @@ func TestTerrainCardNamesSpellBonuses(t *testing.T) {
 		assert.Equal(t, c.want, got, d.CellName(c.cell))
 	}
 }
+
+func TestTerrainCardIncludesWeatherModifiers(t *testing.T) {
+	d, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	grass := content.Cell{Ground: 'g', Structure: content.NoLayer, State: content.NoLayer}
+	plain := content.Cell{Ground: 'i', Structure: content.NoLayer, State: content.NoLayer}
+
+	windLines := terrainInfoLinesWithWeather(d, grass, nil, "", "wind", "E")
+	assert.Contains(t, windLines, "불 책략 피해 +45% (강풍 +30%)")
+	assert.Contains(t, windLines, "동풍 · 원거리 명중 -15%")
+
+	southWindLines := terrainInfoLinesWithWeather(d, plain, nil, "", "wind", "S")
+	assert.Contains(t, southWindLines, "불 책략 피해 +30% (강풍)")
+	assert.Contains(t, southWindLines, "남풍 · 원거리 명중 -15%")
+
+	rainLines := terrainInfoLinesWithWeather(d, grass, nil, "", "rain", "")
+	assert.Contains(t, rainLines, "불 책략 피해 -15% (비 -30%)")
+	assert.Contains(t, rainLines, "물 책략 피해 +30% (비)")
+	assert.Contains(t, rainLines, "비 · 불꽃 지속시간 절반")
+
+	snowLines := terrainInfoLinesWithWeather(d, plain, nil, "", "snow", "")
+	assert.Contains(t, snowLines, "물 책략 피해 +15% (눈)")
+	assert.Contains(t, snowLines, "눈 · 전 병종 이동력 -1")
+
+	fogLines := terrainInfoLinesWithWeather(d, plain, nil, "", "fog", "")
+	assert.Contains(t, fogLines, "안개 · 시야 3칸 · 조우 시 혼란")
+}

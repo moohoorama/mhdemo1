@@ -285,8 +285,18 @@ func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
 		}
 	}
 	cell := g.engine().Cell(g.hover.x, g.hover.y)
-	lines := terrainInfoLines(g.S.Data, cell, move, class)
+	weather, windDir := o.Weather, o.WindDir
+	if weather == "" && o.Map != nil {
+		weather = o.Map.Weather
+	}
+	if windDir == "" && o.Map != nil {
+		windDir = o.Map.WindDir
+	}
+	lines := terrainInfoLinesWithWeather(g.S.Data, cell, move, class, weather, windDir)
 	w, uh := 226, 0
+	for _, l := range lines {
+		w = max(w, int(math.Ceil(g.width(l, 12)))+26)
+	}
 	var traits []string // the unit's traits, listed under the terrain, briefTraitRows to a column
 	if u != nil {
 		uh = 74
@@ -864,6 +874,11 @@ func (g *Game) unitRecovery(id string, revision uint64) core.RecoveryPreview {
 
 // terrainInfoLines describes the cell; t is what it is to the chosen unit, nil when none is chosen.
 func terrainInfoLines(data *content.Data, cell content.Cell, t *content.Terrain, class string) []string {
+	return terrainInfoLinesWithWeather(data, cell, t, class, "", "")
+}
+
+// terrainInfoLinesWithWeather describes the cell with active battlefield weather modifiers combined in.
+func terrainInfoLinesWithWeather(data *content.Data, cell content.Cell, t *content.Terrain, class, weather, windDir string) []string {
 	d := data.Props(cell)
 	var lines []string
 	if t == nil {
@@ -888,10 +903,30 @@ func terrainInfoLines(data *content.Data, cell content.Cell, t *content.Terrain,
 	if d.RestHP == 0 && d.RestMP <= 1 {
 		lines = append(lines, "지형 회복 효과 없음")
 	}
+	wName := core.WeatherName(weather)
 	for _, el := range elementNames {
-		if p := data.ElementTerrain(cell, el.key); p != 0 {
-			lines = append(lines, fmt.Sprintf("%s 책략 피해 %+d%%", el.name, p))
+		tMod := data.ElementTerrain(cell, el.key)
+		wMod := core.WeatherSpellModPct(weather, el.key)
+		total := tMod + wMod
+		if wMod != 0 {
+			if tMod != 0 {
+				lines = append(lines, fmt.Sprintf("%s 책략 피해 %+d%% (%s %+d%%)", el.name, total, wName, wMod))
+			} else {
+				lines = append(lines, fmt.Sprintf("%s 책략 피해 %+d%% (%s)", el.name, total, wName))
+			}
+		} else if tMod != 0 {
+			lines = append(lines, fmt.Sprintf("%s 책략 피해 %+d%%", el.name, tMod))
 		}
+	}
+	switch weather {
+	case "wind":
+		lines = append(lines, fmt.Sprintf("%s · 원거리 명중 -15%%", core.WindDirName(windDir)))
+	case "rain":
+		lines = append(lines, "비 · 불꽃 지속시간 절반")
+	case "snow":
+		lines = append(lines, "눈 · 전 병종 이동력 -1")
+	case "fog":
+		lines = append(lines, "안개 · 시야 3칸 · 조우 시 혼란")
 	}
 	return lines
 }
