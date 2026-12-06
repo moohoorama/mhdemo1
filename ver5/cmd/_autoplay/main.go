@@ -26,12 +26,13 @@ var (
 	dir         = flag.String("content", "assets/data", "content directory")
 	difficulty  = flag.String("difficulty", "hard", "difficulty id")
 	seedsFlag   = flag.String("seeds", "1", "campaign seeds, comma-separated")
-	playerFlag  = flag.String("player", "rule", "base | rule | growth | evo | search | value | policy | neural")
+	playerFlag  = flag.String("player", "rule", "base | rule | growth | sub | evo | search | value | policy | neural")
 	battleModel = flag.String("battle-model", "assets/autoplay/battle.json", "neural: battle policy and value networks")
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
 	triesFlag   = flag.Int("tries", 5, "attempts per battle; 1 stops the campaign at the first defeat")
 	resortie    = flag.Bool("resortie", false, "run: a lost battle is taken again keeping the levels it gained, as 재출진 does")
+	requireSubs = flag.Bool("require-subs", false, "run: retry won battles (up to -tries) when any secondary objective is missed")
 	anyHash     = flag.Bool("any-hash", false, "neural: play with a battle model trained on other game data")
 	turnExtra   = flag.String("turn-extra", "", "run: more turns for some stages, as B21=5,B23=10 (measuring only; the data is not changed)")
 	out         = flag.String("out", "", "file for the reports (JSON)")
@@ -120,9 +121,60 @@ func main() {
 		calibrate(d)
 	case "trace":
 		traceStageCmd(d)
+	case "subcheck":
+		subcheckCmd(d)
 	default:
 		check(fmt.Errorf("unknown command %s", cmd))
 	}
+}
+
+func subcheckCmd(d *content.Data) {
+	wps, err := autoplay.RouteBattleNodes(d, *routeFlag)
+	check(err)
+	if *stageFlag != "" {
+		var f []content.Waypoint
+		for _, w := range wps {
+			if w.Stage == *stageFlag {
+				f = append(f, w)
+			}
+		}
+		wps = f
+	}
+	seed := seeds()[0]
+	results := make([]autoplay.SubCheckResult, len(wps))
+	sem := make(chan bool, *par)
+	var wg sync.WaitGroup
+	t := time.Now()
+	for i, wp := range wps {
+		wg.Add(1)
+		go func(i int, wp content.Waypoint) {
+			defer wg.Done()
+			sem <- true
+			defer func() { <-sem }()
+			r, err := autoplay.EvalStageSubs(d, wp, *difficulty, seed, player(d, *playerFlag))
+			check(err)
+			results[i] = r
+		}(i, wp)
+	}
+	wg.Wait()
+	wins, subs, total := 0, 0, 0
+	for _, r := range results {
+		st := "win "
+		if !r.Won {
+			st = "LOSS(" + r.Loss + ")"
+		} else {
+			wins++
+		}
+		subs += r.Subs
+		total += r.SubsTotal
+		missed := ""
+		if len(r.MissedSubs) > 0 {
+			missed = fmt.Sprintf(" missed=%v", r.MissedSubs)
+		}
+		fmt.Printf("%-5s Lv%-2d %-12s r%-2d subs %d/%d%s\n", r.Stage, r.Level, st, r.Rounds, r.Subs, r.SubsTotal, missed)
+	}
+	fmt.Printf("\nsubcheck (%s, %s, %s, s%d): wins %d/%d  subs %d/%d  (%v)\n",
+		*playerFlag, *difficulty, *routeFlag, seed, wins, len(results), subs, total, time.Since(t).Round(time.Second))
 }
 
 func traceStageCmd(d *content.Data) {
@@ -265,7 +317,7 @@ func run(d *content.Data) {
 			if !*shopFlag {
 				p = struct{ autoplay.Player }{p}
 			}
-			opt := autoplay.Options{Difficulty: *difficulty, Seed: s, Stages: *stages, Tries: *triesFlag, Resortie: *resortie, Log: os.Stdout, TraceStage: *traceStage}
+			opt := autoplay.Options{Difficulty: *difficulty, Route: *routeFlag, Seed: s, Stages: *stages, Tries: *triesFlag, Resortie: *resortie, RequireSubs: *requireSubs, Log: os.Stdout, TraceStage: *traceStage}
 			if *traceDir != "" {
 				check(os.MkdirAll(*traceDir, 0o755))
 				f, err := os.Create(filepath.Join(*traceDir, fmt.Sprintf("%s-%d.jsonl", p.Name(), s)))
@@ -294,6 +346,7 @@ func run(d *content.Data) {
 	}
 	fmt.Printf("%s: %v\n", *playerFlag, time.Since(t).Round(time.Second))
 	if *out != "" {
+		check(os.MkdirAll(filepath.Dir(*out), 0o755))
 		b, _ := json.MarshalIndent(reps, "", " ")
 		check(os.WriteFile(*out, b, 0o644))
 	}
@@ -313,6 +366,8 @@ func player(d *content.Data, name string) autoplay.Player {
 		return &autoplay.RulePlayer{Label: label, D: d, G: g}
 	case "growth":
 		return autoplay.NewGrowthPlayer(d)
+	case "sub":
+		return autoplay.NewSubPlayer(d)
 	case "evo":
 		return &autoplay.RulePlayer{Label: "evo", D: d, G: genome()}
 	case "search":

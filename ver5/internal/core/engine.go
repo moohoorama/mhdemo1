@@ -1096,8 +1096,9 @@ func (e *Engine) spawn(id, def, side string, x, y int, sp content.Spawn) *Unit {
 		}
 		id = def + "#" + strconv.Itoa(n)
 	}
+	wasNew := e.char(id) == nil
 	c := e.addCharacter(id, def)
-	if side == "enemy" || d.Template || sp.AI {
+	if side == "enemy" || d.Template || sp.AI || wasNew {
 		c.Temp = true
 		c.Placement = true
 	}

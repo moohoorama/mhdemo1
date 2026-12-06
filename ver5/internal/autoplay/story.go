@@ -17,7 +17,25 @@ func choices(e *core.Engine) []string {
 
 // ChooseStory avoids a premature ending by reading ahead through dialogue on copies of the engine.
 func ChooseStory(e *core.Engine, p Player) core.Command {
+	return ChooseStoryForRoute(e, p, "")
+}
+
+// ChooseStoryForRoute prefers the choice matching route ("virtual" -> 느린 길, "romance" -> 빠른 길)
+// when present, while still avoiding premature endings.
+func ChooseStoryForRoute(e *core.Engine, p Player, route string) core.Command {
 	options := choices(e)
+	if route == "virtual" || route == "romance" {
+		want := "빠른 길"
+		if route == "virtual" {
+			want = "느린 길"
+		}
+		for i, opt := range options {
+			if opt == want {
+				options[0], options[i] = options[i], options[0]
+				break
+			}
+		}
+	}
 	best := options[0]
 	for _, option := range options {
 		trial, err := core.Restore(e.Data(), e.Snapshot())

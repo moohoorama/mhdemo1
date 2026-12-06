@@ -444,3 +444,26 @@ func (p *GrowthPlayer) Act(e *core.Engine, actor string) core.Command {
 	}
 	return core.Command{Kind: "wait", Actor: actor}
 }
+
+// SubPlayer extends GrowthPlayer with active secondary (bonus) objective pursuit (SubGoals).
+type SubPlayer struct {
+	GrowthPlayer
+}
+
+// NewSubPlayer builds a SubPlayer that actively pursues all stage secondary objectives.
+func NewSubPlayer(d *content.Data) *SubPlayer {
+	gp := NewGrowthPlayer(d)
+	gp.Label = "sub"
+	return &SubPlayer{GrowthPlayer: *gp}
+}
+
+func (p *SubPlayer) Act(e *core.Engine, actor string) core.Command {
+	ev := p.G.Eval(p.D, e)
+	ev.ConserveItems = true
+	ev.FarmKills = true
+	ev.SubGoals = true
+	if r := ai.Rank(e, actor, ev, true); len(r) > 0 {
+		return r[0].Command
+	}
+	return core.Command{Kind: "wait", Actor: actor}
+}

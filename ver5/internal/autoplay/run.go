@@ -30,9 +30,11 @@ type Player interface {
 // Options sets how a campaign is played.
 type Options struct {
 	Difficulty   string
+	Route        string // "", "romance", or "virtual"
 	Seed         uint64
 	Tries        int                // attempts per battle before the campaign counts as stuck (5)
 	Resortie     bool               // a lost battle is taken again keeping the levels it gained (Engine.Resortie), not from the checkpoint as it was
+	RequireSubs  bool               // retry a won battle (up to Tries) if any secondary objective was missed
 	Stages       int                // battles to fight at most; 0 all
 	Log          io.Writer          // one line per battle; nil quiet
 	Trace        io.Writer          // optional JSONL: prepared snapshot, commands, events and units after each command
@@ -55,6 +57,7 @@ type StageReport struct {
 	Inventory       map[string]int  `json:",omitempty"`
 	Losses          []string        `json:",omitempty"` // why each lost try ended: turn (the turn limit), lord (the lord fell) or goal (another defeat goal or the army gone)
 	Subs, SubsTotal int             // bonus objectives met in the battle won, of those the stage has
+	MissedSubs      []string        `json:",omitempty"` // IDs of bonus objectives missed in the battle won
 	Rounds          int
 	Levels          map[string]int // playable officers' levels after it
 }
@@ -79,7 +82,13 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 	if opt.Tries == 0 {
 		opt.Tries = 5
 	}
-	rep := Report{Player: p.Name(), Seed: opt.Seed, ContentHash: d.Hash, ExpectedBattles: len(BattleNodes(d))}
+	expected := len(BattleNodes(d))
+	if opt.Route != "" {
+		if wps, err := RouteBattleNodes(d, opt.Route); err == nil {
+			expected = len(wps)
+		}
+	}
+	rep := Report{Player: p.Name(), Seed: opt.Seed, ContentHash: d.Hash, ExpectedBattles: expected}
 	e, err := core.NewGame(d, opt.Seed, opt.Difficulty)
 	if err != nil {
 		return rep, err
@@ -136,7 +145,7 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 				}
 			}
 		case o.Phase == "scenario" && o.Dialogue.Kind == "choice":
-			if err := apply(ChooseStory(e, p)); err != nil {
+			if err := apply(ChooseStoryForRoute(e, p, opt.Route)); err != nil {
 				return rep, err
 			}
 		case o.Phase == "scenario" && o.Dialogue.Kind == "battle":
@@ -150,6 +159,10 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 				opt.BeforeBattle(e)
 			}
 			sr := StageReport{Stage: st.ID, Order: st.Order, StageLevel: d.Rules.StageLevel(st.Order)}
+			var preBattle core.State
+			if opt.RequireSubs {
+				preBattle = e.Snapshot()
+			}
 			for try := 1; ; try++ {
 				sr.Tries = try
 				p.Prepare(e, try)
@@ -182,8 +195,33 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 				if e.Observe().Result != "victory" && rep.FirstDefeat == "" {
 					rep.FirstDefeat = st.ID
 				}
-				if e.Observe().Result == "victory" || try == opt.Tries {
+				allSubsDone := true
+				if opt.RequireSubs && e.Observe().Result == "victory" {
+					for _, ok := range e.SubDone() {
+						if !ok {
+							allSubsDone = false
+							break
+						}
+					}
+				}
+				if (e.Observe().Result == "victory" && allSubsDone) || try == opt.Tries {
 					break
+				}
+				if e.Observe().Result == "victory" {
+					restored, err := core.Restore(d, preBattle)
+					if err != nil {
+						return rep, err
+					}
+					e = restored
+					if tape != nil {
+						e.OnApply(tape.command)
+					}
+					e.SetDamagePct(storage.DefaultScalePct)
+					e.SetXPPct(storage.DefaultScalePct)
+					for range try {
+						e.Reseed()
+					}
+					continue
 				}
 				if opt.Resortie {
 					if err := e.Resortie(); err != nil {
@@ -198,10 +236,13 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 			}
 			o = e.Observe()
 			sr.Won, sr.FirstWin, sr.Rounds = o.Result == "victory", o.Result == "victory" && sr.Tries == 1, o.Round
-			for _, ok := range e.SubDone() {
+			subDone := e.SubDone()
+			for i, ok := range subDone {
 				sr.SubsTotal++
 				if ok {
 					sr.Subs++
+				} else if i < len(o.Map.Sub) {
+					sr.MissedSubs = append(sr.MissedSubs, o.Map.Sub[i].ID)
 				}
 			}
 			for len(e.Observe().Learning) > 0 {
@@ -215,8 +256,12 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 				rep.UnbeatenStages++
 			}
 			if opt.Log != nil {
-				fmt.Fprintf(opt.Log, "%-8s %-4s s%d %-4s tries %d subs %d/%d round %d score %.1f lv %d sortie %.1f (min %d) losses %v\n", p.Name(), st.ID, opt.Seed,
-					map[bool]string{true: "win", false: "LOSS"}[sr.Won], sr.Tries, sr.Subs, sr.SubsTotal, sr.Rounds, LevelScore(d, sr.Levels),
+				missed := ""
+				if len(sr.MissedSubs) > 0 {
+					missed = fmt.Sprintf(" missed=%v", sr.MissedSubs)
+				}
+				fmt.Fprintf(opt.Log, "%-8s %-4s s%d %-4s tries %d subs %d/%d%s round %d score %.1f lv %d sortie %.1f (min %d) losses %v\n", p.Name(), st.ID, opt.Seed,
+					map[bool]string{true: "win", false: "LOSS"}[sr.Won], sr.Tries, sr.Subs, sr.SubsTotal, missed, sr.Rounds, LevelScore(d, sr.Levels),
 					sr.StageLevel, sr.SortieLevel, sr.SortieMin, sr.Losses)
 			}
 			if !sr.Won {

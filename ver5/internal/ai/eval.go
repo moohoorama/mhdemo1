@@ -34,6 +34,10 @@ type Eval struct {
 	// FarmKills delays early victory finishes (boss kill / reach goal) while safe with turns to spare,
 	// so the party defeats more enemies and earns more XP for later campaign stages.
 	FarmKills bool
+	// SubGoals actively pursues the stage's secondary (bonus) objectives: protecting alive/fled allies,
+	// steering duelists to duel partners without allies stealing the kill, hunting sub-kill targets,
+	// reaching sub-goal areas, defending threatened areas, and respecting turn-limit sub goals.
+	SubGoals bool
 }
 
 // Player scores the choices of the player's own units (auto battle, the balance tools; not the AI
@@ -72,6 +76,7 @@ type evaluator struct {
 	onWay   bool                  // a move reaches that walk at all
 	kept    map[content.Point]bool // goal cells another own unit has to reach: not to be stood on
 	tac     *tacticalMaps
+	sub     *subPlan
 }
 
 func (x *evaluator) strike(actor, target string) float64 {
@@ -103,11 +108,36 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 	if u.Faction == x.me.Faction && (lord(x.e, *u) || slices.Contains(x.vital, u.ID)) {
 		alive *= lordWeight // its fall loses the battle; its wounds weigh like anyone's
 	}
-	w := float64(max(u.Stats.Attack, u.Stats.Mind)) * (math.Pow(r, x.N) + alive) / (x.M + 1)
+	basePower := float64(max(u.Stats.Attack, u.Stats.Mind))
+	if u.Faction != x.me.Faction && x.sub != nil && x.sub.kill[u.ID] > 0 {
+		// Non-combat sub-kill targets (e.g. loot carts) may have 0 Attack/Mind; give them a real power floor.
+		floor := float64(max(x.me.Stats.Attack, x.me.Stats.Mind))
+		if basePower < floor {
+			basePower = floor
+		}
+	}
+	w := basePower * (math.Pow(r, x.N) + alive) / (x.M + 1)
 	if u.Faction == x.me.Faction {
 		return w
 	}
-	if slices.Contains(x.victory, u.ID) {
+	if x.sub != nil {
+		if mult, ok := x.sub.kill[u.ID]; ok {
+			w *= mult
+		} else if x.sub.delayWin && slices.Contains(x.victory, u.ID) && !x.menaces(u) {
+			w *= .25
+		} else if slices.Contains(x.victory, u.ID) {
+			if x.FarmKills && x.canFarm() && !x.sub.noFarm && !x.menaces(u) {
+				w *= .6
+			} else {
+				w *= 3
+			}
+		} else if slices.Contains(x.clear, u.ID) {
+			w *= 2
+		}
+		if x.sub.nearDefendArea(u.X, u.Y, 4) {
+			w *= 2.5
+		}
+	} else if slices.Contains(x.victory, u.ID) {
 		if x.FarmKills && x.canFarm() && !x.menaces(u) {
 			w *= .6
 		} else {
@@ -129,6 +159,9 @@ func (x *evaluator) menaces(v *core.UnitView) bool {
 		if u.Faction == x.me.Faction && u.HP > 0 && (lord(x.e, u) || slices.Contains(x.vital, u.ID)) && reach[content.Point{X: u.X, Y: u.Y}] {
 			return true
 		}
+	}
+	if x.sub != nil && x.sub.nearDefendArea(v.X, v.Y, 4) {
+		return true
 	}
 	return false
 }
@@ -253,7 +286,7 @@ func (x *evaluator) coming(u *core.UnitView, p content.Point) int {
 func (x *evaluator) risk(u *core.UnitView, p content.Point, hp int) float64 {
 	now := x.riskWith(u, p, hp, 0)
 	vital := lord(x.e, *u) || slices.Contains(x.vital, u.ID)
-	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil) {
+	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil || (x.sub != nil && x.sub.goalArea != nil)) {
 		return now // frontline fighters judge 1-turn threat; units on a goal walk don't stall for the wave
 	}
 	return max(now, waveWeight*x.riskWith(u, p, hp, x.coming(u, p)))
@@ -337,6 +370,27 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 		if duels && me.DuelFirst && x.e.DuelPending(me.ID, c.Target) {
 			return 0, false
 		}
+		if x.sub != nil {
+			if duels && x.sub.duelTarget != "" && x.sub.duelTarget == c.Target {
+				return 0, false // walk adjacent to trigger the sub-goal duel instead of striking from afar
+			}
+			for id, d := range p.Damage {
+				if x.sub.noHit[id] {
+					return 0, false // prerequisite sub goal requires not damaging this unit yet
+				}
+				if x.sub.noKill[id] {
+					if q := x.unit(id); q != nil && int(float64(d)*1.25) >= q.HP {
+						return 0, false // do not steal the kill from a pending sub-goal duel
+					}
+				}
+				// Avoid ending the battle by killing a victory boss (even via counterattack/crit) while an achievable sub goal remains.
+				if x.sub.delayWin && slices.Contains(x.victory, id) && x.sub.kill[id] == 0 {
+					if q := x.unit(id); q != nil && (int(float64(d)*1.5) >= q.HP || q.HP*10 <= q.Stats.MaxHP*5) {
+						return 0, false
+					}
+				}
+			}
+		}
 		for id, d := range p.Damage {
 			q := x.unit(id)
 			if q == nil {
@@ -347,6 +401,10 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 				lost = -lost
 			} else {
 				lost *= x.focusOf(id)
+				// Avoid ending the battle via victory target kill while an achievable sub goal is still undone.
+				if x.sub != nil && x.sub.delayWin && slices.Contains(x.victory, id) && x.sub.kill[id] == 0 && d >= q.HP {
+					lost -= 3 * x.worth(me, me.HP)
+				}
 			}
 			gain += lost
 		}
@@ -392,6 +450,8 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 			}
 			used += max(0, heal) + max(0, mp)
 			if q.HP*10 < q.Stats.MaxHP*4 {
+				urgent = true
+			} else if x.sub != nil && x.sub.protect[q.ID] && q.HP*10 < q.Stats.MaxHP*7 && x.nearFight(q) {
 				urgent = true
 			} else if h <= 0 && (!isItem || heal*2 >= it.Amount) {
 				urgent = true
@@ -456,7 +516,7 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 				}
 			}
 		}
-		if x.BuffXP && allies > 0 {
+		if x.BuffXP && allies > 0 && (x.sub == nil || (x.sub.rushLimit == 0 && !x.sub.noFarm)) {
 			// The experience of a support spell comes from every ally it does something for, fighting or not,
 			// a buff renewed before it runs out included.
 			xp = xp * float64(useful) / float64(allies)
@@ -527,8 +587,12 @@ func statusShares(eff string, caster bool) (out, in float64) {
 		return .5, 0
 	case "guard", "physical_guard":
 		return 0, .3
+	case "ward_physical":
+		return 0, .35
 	case "magic_guard":
 		return 0, .15
+	case "ward_magic":
+		return 0, .25
 	case "counter":
 		return 0, .2
 	case "stance_pierce", "stance_cross", "stance_square":
@@ -600,6 +664,11 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 			}
 		}
 	}
+	if duels && x.sub != nil && x.sub.duelTarget != "" {
+		if enemy := x.unit(x.sub.duelTarget); enemy != nil && enemy.HP > 0 && distance(c.X, c.Y, enemy.X, enemy.Y) == 1 {
+			return 1e6
+		}
+	}
 	lo, hi := x.reach(me)
 	step := max(1, x.e.Data().Classes[me.Class].Move)
 	best := 0.0
@@ -610,6 +679,14 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 		d := distance(c.X, c.Y, v.X, v.Y)
 		if d < lo || duels && me.DuelFirst && x.e.DuelPending(me.ID, v.ID) {
 			continue
+		}
+		if x.sub != nil {
+			if x.sub.noHit[v.ID] || (duels && x.sub.duelTarget == v.ID) {
+				continue
+			}
+			if x.sub.delayWin && slices.Contains(x.victory, v.ID) && x.sub.kill[v.ID] == 0 && !x.menaces(&v) {
+				continue
+			}
 		}
 		hit := int(x.strike(me.ID, v.ID))
 		turns := 0
@@ -647,15 +724,93 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 			}
 		}
 	}
+	if x.sub != nil {
+		w := x.worth(me, me.HP)
+		fStep := float64(step)
+		if x.sub.duelWalk != nil {
+			delta := float64(far(x.sub.duelWalk, me.X, me.Y) - far(x.sub.duelWalk, c.X, c.Y))
+			best += min(.85*w, max(-.85*w, (.85*w/fStep)*delta))
+		}
+		if x.sub.goalArea != nil {
+			delta := float64(far(x.sub.goalArea, me.X, me.Y) - far(x.sub.goalArea, c.X, c.Y))
+			capVal := 1.10 * w
+			if x.sub.rushLimit > 0 && !keepBack {
+				capVal = 1.25 * w
+			} else if keepBack {
+				capVal = 1.05 * w
+			}
+			best += min(capVal, max(-capVal, (capVal/fStep)*delta))
+			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) && (!keepBack || me.HP*10 >= me.Stats.MaxHP*7) {
+				best += .8 * w // step along the planned route to the objective area
+			}
+			if far(x.sub.goalArea, c.X, c.Y) == 0 {
+				if x.sub.goalLeaves {
+					// Stepping onto an escape/ferry area immediately removes the unit safely from the battle.
+					return best + 10*w
+				}
+				// Only award the full capture bonus on perimeter cells with a passable exit outside the area,
+				// so terrain changes (e.g. fire on Vacant cells) never trap the capturing unit inside.
+				hasExit := false
+				for _, d := range []content.Point{{X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
+					if nd := far(x.sub.goalArea, c.X+d.X, c.Y+d.Y); nd > 0 && nd < 900 {
+						hasExit = true
+						break
+					}
+				}
+				if hasExit {
+					if keepBack {
+						best += 1.8 * w // stay well below lord/vital lethal risk (-5*w) so vital units never suicide
+					} else {
+						best += 10 * w
+					}
+				} else {
+					best += 1 * w
+				}
+			}
+		}
+		if x.sub.killWalk != nil && !keepBack {
+			delta := float64(far(x.sub.killWalk, me.X, me.Y) - far(x.sub.killWalk, c.X, c.Y))
+			if x.sub.killUrgent {
+				best += 1.8 * w * delta
+			} else if x.escort == nil || far(x.sub.killWalk, me.X, me.Y) <= 9 {
+				best += min(.80*w, max(-.80*w, .35*w*delta))
+			}
+		}
+		if x.sub.protectWalk != nil && !keepBack {
+			delta := float64(far(x.sub.protectWalk, me.X, me.Y) - far(x.sub.protectWalk, c.X, c.Y))
+			capVal, slope := .65*w, .30*w
+			if x.sub.protectUrgent {
+				capVal, slope = .85*w, .45*w
+			}
+			best += min(capVal, max(-capVal, slope*delta))
+		}
+	}
 	if x.goal != nil && !x.pending {
 		left := 8.0 // without a turn limit, as if eight rounds were left
 		if limit := x.o.Map.TurnLimit; limit > 0 {
 			left = float64(max(1, limit-x.o.Round+1))
 		}
+		if x.sub != nil && x.sub.rushLimit > 0 {
+			left = min(left, float64(max(1, x.sub.rushLimit-x.o.Round+1)))
+		}
 		need := float64(far(x.goal, me.X, me.Y)) / float64(step)
 		pull := .3 * min(1, max(.2, 2*need/left))
+		if x.sub != nil && x.sub.noFarm && !x.sub.delayWin {
+			// Finish promptly while protected allies / defended areas are still intact.
+			pull = max(pull, .45)
+		}
 		w := x.worth(me, me.HP)
-		if x.FarmKills && x.canFarm() && left >= need+4 {
+		delayForSub := x.sub != nil && x.sub.delayWin && left > need+3
+		farmDelay := x.FarmKills && x.canFarm() && (x.sub == nil || !x.sub.noFarm) && left >= need+4
+		if delayForSub {
+			// Keep walking safely toward the exit, but hold just outside the exit tile until sub goals are done.
+			// Keep the hold penalty (-2.5*w) below lord lethal risk (-5*w) so the lord exits rather than dying.
+			if far(x.goal, c.X, c.Y) == 0 {
+				best -= 2.5 * w
+			} else if far(x.goal, me.X, me.Y) > 2 {
+				best += pull * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
+			}
+		} else if farmDelay {
 			// Delay stepping onto the exit while the party is safely farming remaining enemies.
 			if far(x.goal, c.X, c.Y) == 0 {
 				best -= 2 * w
@@ -672,14 +827,15 @@ func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool)
 			}
 		}
 	}
-	if x.escort != nil {
+	if x.escort != nil && (x.sub == nil || (x.sub.duelTarget == "" && x.sub.goalArea == nil && !x.sub.protectUrgent)) {
 		best += escortPull * x.worth(me, me.HP) * float64(far(x.escort, me.X, me.Y)-far(x.escort, c.X, c.Y))
 	}
 	if x.kept[content.Point{X: c.X, Y: c.Y}] {
 		best -= keptCell * x.worth(me, me.HP)
 	}
-	if x.goal != nil && !x.pending && far(x.goal, c.X, c.Y) == 0 && !(x.FarmKills && x.canFarm()) {
-		return best // the goal reached ends the battle before any blow
+	if x.goal != nil && !x.pending && far(x.goal, c.X, c.Y) == 0 {
+		// Stepping onto the exit ends the battle before enemy phase, so no enemy risk applies on that tile.
+		return best
 	}
 	p := content.Point{X: c.X, Y: c.Y}
 	hp := me.HP
@@ -823,6 +979,7 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 			x.enemyUnits = append(x.enemyUnits, v)
 		}
 	}
+	x.sub = buildSubPlan(x)
 	x.tac = buildTacticalMaps(x)
 	marks := e.GoalMarks()
 	var cells []content.Point
@@ -838,7 +995,7 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 		if m.Unit == me.ID {
 			x.goal, _ = goalRoute(e, o, me, cells)
 			x.pending, x.escort, x.clear, x.kept = m.Pending, nil, nil, nil
-			if !x.pending {
+			if !x.pending && (x.sub == nil || !x.sub.delayWin) {
 				_, way := plan(e, o, me, cells)
 				x.stop, x.onWay = farthest(way, options)
 			}
@@ -865,8 +1022,32 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 			}
 		}
 	}
+	if x.sub != nil && x.sub.clearGoal {
+		x.goal, x.escort, x.clear, x.onWay = nil, nil, nil, false
+	}
+	if x.sub != nil && (x.sub.rushLimit > 0 || x.sub.goalLeaves) && len(x.sub.goalCells) > 0 && far(x.sub.goalArea, me.X, me.Y) > 0 && !me.Moved {
+		if (x.sub.goalLeaves && me.HP*10 >= me.Stats.MaxHP*5) || (!lord(x.e, *me) && !slices.Contains(x.vital, me.ID)) || (x.e.Data().Classes[me.Class].Move >= 6 && me.HP*10 >= me.Stats.MaxHP*7) {
+			_, way := plan(e, o, me, x.sub.goalCells)
+			if stop, ok := farthest(way, options); ok {
+				x.stop, x.onWay = stop, true
+			}
+		}
+	}
 	var out []Scored
 	var walk map[content.Point]int
+	// If a vital unit / lord hasn't moved yet and stands in enemy threat, check whether a safer move exists.
+	canRetreatFirst := false
+	if x.SubGoals && !me.Moved && (lord(x.e, *me) || slices.Contains(x.vital, me.ID)) && me.HP*10 < me.Stats.MaxHP*7 {
+		hereInc := x.incoming(me, content.Point{X: me.X, Y: me.Y})
+		if hereInc > 0 {
+			for _, c := range options {
+				if c.Kind == "move" && x.incoming(me, content.Point{X: c.X, Y: c.Y}) < hereInc {
+					canRetreatFirst = true
+					break
+				}
+			}
+		}
+	}
 	for _, c := range options {
 		s, ok := 0.0, true
 		switch c.Kind {
@@ -875,11 +1056,22 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 				ok = false // a unit walking to its goal walks first and acts where it stops
 				break
 			}
+			if canRetreatFirst && (c.Kind == "item" || c.Kind == "skill") && c.Target == me.ID {
+				ok = false // step to safety first, then self-heal/self-buff
+				break
+			}
 			s, ok = x.action(c, duels)
 			if ok {
 				s -= x.stayRisk(c)
 				if !me.Moved {
 					s += x.positionBonus(content.Point{X: me.X, Y: me.Y})
+					if x.sub != nil && x.sub.goalArea != nil && far(x.sub.goalArea, me.X, me.Y) == 0 {
+						holdBonus := 10 * x.worth(me, me.HP)
+						if lord(x.e, *me) || slices.Contains(x.vital, me.ID) {
+							holdBonus = 2.5 * x.worth(me, me.HP)
+						}
+						s += holdBonus // hold an uncaptured objective area while acting
+					}
 				}
 			}
 		case "move":
@@ -898,6 +1090,13 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 				waitPen = -1.5
 			}
 			s = waitPen + x.positionBonus(here) - x.risk(me, here, me.HP)
+			if x.sub != nil && x.sub.goalArea != nil && far(x.sub.goalArea, me.X, me.Y) == 0 {
+				holdBonus := 10 * x.worth(me, me.HP)
+				if lord(x.e, *me) || slices.Contains(x.vital, me.ID) {
+					holdBonus = 2.5 * x.worth(me, me.HP)
+				}
+				s += holdBonus // hold an uncaptured objective area until its flag triggers
+			}
 		default:
 			ok = false
 		}

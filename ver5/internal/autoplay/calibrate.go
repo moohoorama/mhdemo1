@@ -446,6 +446,68 @@ func playStageFromSnapshot(d *content.Data, baseSnap core.State, seed uint64, p 
 
 // TraceStageAtLevel prepares stage at exact level (with StoryGear) and records one battle trace to w
 // in the format cmd/_uidemo-vm -ui autoplay expects.
+// SubCheckResult is one stage's outcome and secondary-objective tally at reference level.
+type SubCheckResult struct {
+	Stage      string
+	Level      int
+	Won        bool
+	Rounds     int
+	Loss       string
+	Subs       int
+	SubsTotal  int
+	MissedSubs []string
+}
+
+// EvalStageSubs runs one stage at its reference level and reports victory and secondary objectives.
+func EvalStageSubs(d *content.Data, wp content.Waypoint, difficulty string, seed uint64, p Player) (SubCheckResult, error) {
+	idx := d.StageIndex(wp.Stage)
+	if idx < 0 {
+		return SubCheckResult{}, fmt.Errorf("unknown stage %s", wp.Stage)
+	}
+	lv := d.ForDifficulty(difficulty).Rules.StageLevel(d.Stages[idx].Order)
+	res := SubCheckResult{Stage: wp.Stage, Level: lv}
+	e, err := core.NewAtWith(d, seed, wp.Node, difficulty, core.Start{
+		Level:      lv,
+		ExactLevel: true,
+		StoryGear:  true,
+	})
+	if err != nil {
+		return res, err
+	}
+	e.SetDamagePct(storage.DefaultScalePct)
+	e.SetXPPct(storage.DefaultScalePct)
+	for range 200 {
+		if len(e.Observe().Learning) == 0 {
+			break
+		}
+		if _, err := e.Apply(p.Learn(e)); err != nil {
+			return res, err
+		}
+	}
+	p.Prepare(e, 1)
+	if _, err := e.Apply(core.Command{Kind: "start"}); err != nil {
+		return res, err
+	}
+	if err := Battle(e, p, 20000); err != nil {
+		return res, err
+	}
+	o := e.Observe()
+	res.Won = o.Result == "victory"
+	res.Rounds = o.Round
+	if !res.Won {
+		res.Loss = lossReason(d, e)
+	}
+	for i, ok := range e.SubDone() {
+		res.SubsTotal++
+		if ok {
+			res.Subs++
+		} else if i < len(o.Map.Sub) {
+			res.MissedSubs = append(res.MissedSubs, o.Map.Sub[i].ID)
+		}
+	}
+	return res, nil
+}
+
 func TraceStageAtLevel(d *content.Data, stageID string, level int, difficulty string, seed uint64, p Player, w io.Writer) (won bool, rounds int, loss string, err error) {
 	var node string
 	for _, wp := range d.Waypoints() {
