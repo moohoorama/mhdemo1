@@ -171,7 +171,7 @@ func ashless(g byte) bool { return g == 'c' || g == 'h' || g == 'm' || g == '~' 
 
 // markSprites are the ground pictures of the states a critical spell leaves, by look: markVariants of each,
 // one to a cell (assets_candidate/tools/gen_ground_marks.py).
-var markSprites = map[string]string{"ember": "charred", "wet": "wet", "rubble": "rubble"}
+var markSprites = map[string]string{"ember": "charred", "flame": "charred", "wet": "wet", "rubble": "rubble"}
 
 const markVariants = 5
 
@@ -197,6 +197,9 @@ func (f *Field) drawStateGround(dst *ebiten.Image) {
 	for _, p := range f.looksInOrder() {
 		look := f.looks[p]
 		if name, ok := markSprites[look]; ok {
+			if look == "flame" && ashless(f.small(2*p.X, 2*p.Y)) {
+				continue
+			}
 			if s, ok := f.A.Props[fmt.Sprintf("%s_%d", name, int(hash3(p.X, p.Y, 7)*markVariants))]; ok {
 				px, py := f.mapCenter(float64(p.X), float64(p.Y))
 				f.blitMap(dst, s.Sprite, px, py, nil)
@@ -235,9 +238,9 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 		if look != "ember" && look != "flame" {
 			continue
 		}
-		tongue, n, spread := f.A.Anims["flame_t_small"], 4, 10.0
+		tongue, n, spread, kScale := f.A.Anims["flame_t_small"], 3, 10.5, 1.18
 		if look == "flame" {
-			tongue, n, spread = f.A.Anims["flame_t"], 7, 13.0
+			tongue, n, spread, kScale = f.A.Anims["flame_t"], 5, 12.5, 1.38
 		}
 		if len(tongue.Frames) == 0 {
 			continue
@@ -246,10 +249,11 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 		cy -= f.Lift(p.X, p.Y)
 		for i := 0; i < n; i++ {
 			a := float64(i)/float64(n)*2*math.Pi + hash3(p.X, p.Y, 1)*6.28
-			r := spread * (.5 + float64((i*7)%3)*.25)
+			r := spread * (.48 + float64((i*7)%3)*.26)
 			x, y := cx+math.Cos(a)*r*2, cy+math.Sin(a)*r
+			k := kScale * (0.88 + 0.24*hash3(p.X+i*3, p.Y+i*5, 13))
 			frame := tongue.Frames[(int(clockMS/float64(tongue.MS))+i*7+p.X*5+p.Y*11)%len(tongue.Frames)]
-			items = append(items, drawItem{y: y, draw: func() { f.blitK(f.Canvas, frame, x, y, 2) },
+			items = append(items, drawItem{y: y, draw: func() { f.blitK(f.Canvas, frame, x, y, k) },
 				rect: image.Rect(int(x)-24, int(y)-48, int(x)+24, int(y)+8)})
 		}
 		if look == "flame" {
@@ -266,13 +270,21 @@ func (f *Field) smoke(p image.Point, cx, cy, clockMS float64) []drawItem {
 		return nil
 	}
 	var items []drawItem
-	const life = 2.4
+	const life = 3.6
 	for k := 0; k < 2; k++ {
 		age := math.Mod(clockMS/1000/life+float64(k)/2+hash3(p.X, p.Y, 9), 1)
-		x, y := cx+(hash3(p.X, p.Y, k)-.5)*24+age*10, cy-24-age*life*24
+		x, y := cx+(hash3(p.X, p.Y, k)-.5)*22+age*8, cy-20-age*life*16
 		frame := puff.Frames[min(len(puff.Frames)-1, int(age*float64(len(puff.Frames))))]
-		items = append(items, drawItem{y: cy + 40, draw: func() { f.blitK(f.Canvas, frame, x, y, 2) },
-			rect: image.Rect(int(x)-32, int(y)-32, int(x)+32, int(y)+32)})
+		items = append(items, drawItem{y: cy + 40, draw: func() {
+			op := &ebiten.DrawImageOptions{}
+			f.shadeScenery(f.Canvas, op, x, y)
+			op.ColorScale.ScaleAlpha(0.52)
+			const sk = 1.55
+			op.GeoM.Scale(sk, sk)
+			op.GeoM.Translate(math.Round(x-frame.PivotX*sk), math.Round(y-frame.PivotY*sk))
+			f.renderOp(f.Canvas, op)
+			f.Canvas.DrawImage(frame.Image, op)
+		}, rect: image.Rect(int(x)-32, int(y)-32, int(x)+32, int(y)+32)})
 	}
 	return items
 }

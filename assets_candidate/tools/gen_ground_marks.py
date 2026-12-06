@@ -72,96 +72,295 @@ def charred(seed):
     return im
 
 
-def wet(seed):
+def wet(seed, variant=0):
+    """Native 64x32 pixel-art water puddle with 5 distinct layout archetypes (variant 0..4)
+    so adjacent wet tiles look organic rather than repetitive."""
+    W2, H2 = W * 2, H * 2
     rnd = random.Random(seed)
-    ovals = []
-    for _ in range(rnd.randint(2, 4)):
-        x, y = rnd.uniform(7, 25), rnd.uniform(4, 12)
-        size = rnd.uniform(.6, 1.2)
-        for _ in range(rnd.randint(2, 5)):  # a patch wanders a little as it spreads
-            ovals.append((x, y, rnd.uniform(2.5, 5) * size, rnd.uniform(1.2, 2.4) * size))
-            x, y = x + rnd.uniform(-3.5, 3.5), y + rnd.uniform(-1.2, 1.2)
-    im = Image.new('RGBA', (W, H))
-    px = im.load()
-    for y in range(H):
-        for x in range(W):
-            if not inside(x, y):
+    blobs = []
+    # 5 distinct puddle archetypes
+    v = variant % 5
+    if v == 0:
+        # Diagonal elongated pool (NW -> SE) + 1 tiny droplet NE
+        blobs = [
+            (23, 13, 9.2, 4.4), (32, 16, 10.5, 4.8), (41, 19, 8.2, 3.9),
+            (43, 9, 4.5, 2.2),
+        ]
+    elif v == 1:
+        # Twin puddles (left & right) separated by damp soil
+        blobs = [
+            (19, 16, 8.8, 4.2), (24, 18, 6.5, 3.2),
+            (43, 14, 9.0, 4.3), (38, 13, 6.0, 2.9),
+        ]
+    elif v == 2:
+        # Curved crescent / trickle (NE -> center -> SW) + 2 droplets
+        blobs = [
+            (41, 11, 7.6, 3.6), (34, 15, 8.6, 4.1), (25, 18, 8.4, 4.0), (18, 20, 6.0, 2.9),
+            (20, 11, 3.8, 1.9), (44, 20, 4.2, 2.0),
+        ]
+    elif v == 3:
+        # Scattered small rain puddles (4 separate spots)
+        blobs = [
+            (22, 11, 6.6, 3.2), (40, 12, 6.2, 3.0),
+            (26, 21, 7.2, 3.4), (44, 19, 6.4, 3.1),
+        ]
+    else:
+        # Asymmetric pool shifted lower-left + 2 small pools upper-right
+        blobs = [
+            (24, 18, 10.2, 4.8), (31, 20, 7.8, 3.7), (17, 16, 6.0, 2.9),
+            (37, 10, 5.8, 2.8), (45, 14, 5.2, 2.5),
+        ]
+
+    # Subtle per-blob jitter so shapes stay organic
+    blobs = [
+        (ox + rnd.uniform(-1.0, 1.0), oy + rnd.uniform(-0.6, 0.6),
+         rx * rnd.uniform(0.94, 1.06), ry * rnd.uniform(0.94, 1.06))
+        for (ox, oy, rx, ry) in blobs
+    ]
+
+    phase1 = rnd.uniform(0, 6.28)
+    phase2 = rnd.uniform(0, 6.28)
+    field = [[-9.0] * W2 for _ in range(H2)]
+    for y in range(H2):
+        for x in range(W2):
+            if not inside(x, y, W2, H2, k=.94):
                 continue
-            k = max(1 - math.hypot((x + .5 - ox) / rx, (y + .5 - oy) / ry) for ox, oy, rx, ry in ovals)
-            k += rnd.uniform(-.08, .08)
-            if k > 0:
-                px[x, y] = WET + (int(35 + 70 * min(1, k * 1.6)),)
-    for _ in range(rnd.randint(1, 3)):
-        for _ in range(40):
-            x, y = rnd.randrange(3, 27), rnd.randrange(2, 14)
-            if px[x, y][3] > 75:
-                n = rnd.randint(2, 3)
-                for i in range(n):
-                    if x + i < W and px[x + i, y][3] > 50:
-                        px[x + i, y] = SKY + (110 if i in (0, n - 1) else 150,)
-                break
+            val = max(1.0 - math.hypot((x + .5 - ox) / rx, (y + .5 - oy) / ry) for ox, oy, rx, ry in blobs)
+            wob = 0.055 * math.sin((x * 0.35) + phase1) + 0.045 * math.cos((y * 0.55) + phase2)
+            field[y][x] = val + wob
+
+    im = Image.new('RGBA', (W2, H2))
+    px = im.load()
+
+    DAMP = (26, 38, 36)
+    RIM = (34, 66, 84)
+    SHALLOW = (56, 108, 134)
+    DEEP = (46, 94, 120)
+    SKY_TINT = (76, 136, 160)
+    GLINT_MID = (146, 204, 222)
+    GLINT_HI = (212, 240, 246)
+    RIPPLE = (96, 156, 178)
+
+    for y in range(H2):
+        for x in range(W2):
+            v_val = field[y][x]
+            if v_val > 0.0:
+                if v_val < 0.14:
+                    px[x, y] = RIM + (215,)
+                elif v_val < 0.30:
+                    px[x, y] = SHALLOW + (212,)
+                elif v_val < 0.46:
+                    px[x, y] = SKY_TINT + (218,)
+                else:
+                    px[x, y] = DEEP + (226,)
+            elif v_val > -0.22:
+                t = (v_val + 0.22) / 0.22
+                px[x, y] = DAMP + (int(28 + 68 * t),)
+
+    # Crisp pixel-art sky-reflection streaks inside deeper water
+    deep_pts = [(x, y) for y in range(2, H2 - 2) for x in range(4, W2 - 6) if field[y][x] > 0.24]
+    rnd.shuffle(deep_pts)
+    placed = []
+    want_glints = 3 if v in (1, 3) else 2
+    for x, y in deep_pts:
+        if len(placed) >= want_glints:
+            break
+        if any(abs(y - py) < 2 and abs(x - px0) < 8 for px0, py in placed):
+            continue
+        length = rnd.randint(3, 5)
+        if all(x + i < W2 and field[y][x + i] > 0.18 for i in range(length)):
+            for i in range(length):
+                if i == 0 or i == length - 1:
+                    px[x + i, y] = GLINT_MID + (215,)
+                else:
+                    px[x + i, y] = GLINT_HI + (240,)
+            if y + 1 < H2 and field[y + 1][x + 1] > 0.18:
+                px[x + 1, y + 1] = RIPPLE + (195,)
+            placed.append((x, y))
+
+    for x, y in deep_pts:
+        if any(abs(y - py) < 2 and abs(x - px0) < 6 for px0, py in placed):
+            continue
+        if x + 3 < W2 and all(field[y][x + i] > 0.14 for i in range(3)):
+            for i in range(3):
+                px[x + i, y] = RIPPLE + (175 if i == 1 else 135,)
+            break
+
     return im
 
 
-LIFT = 4  # rows above the diamond for the stones' tops
+LIFT = 4  # rows above the diamond at 1x (8px at native 2x)
 
 
-def stone(px, size, cx, by, r, rnd):
-    """A lumpy rock sitting on (cx, by), r pixels wide each side, lit from the upper left, outlined."""
-    hgt = r * rnd.uniform(.8, 1.1)
+def angular_stone(px, size, cx, by, rx, ry, rnd):
+    """A faceted, angular pixel-art rock at native 64x40 resolution, lit from upper-left with 1px crisp outline
+    and subtle ground contact shadow."""
+    W2, H2 = size
+    # Facet angular distortion (4..5 lobes so rocks look chipped/angular, not round pills)
+    n_facets = 5
+    f_phase = rnd.uniform(0, 6.28)
+    f_amp = rnd.uniform(0.06, 0.12)
+    skew = rnd.uniform(-0.18, 0.18)
+    ridge_x = rnd.uniform(-0.22, 0.22)
+
+    # Palette matching the map's rocks & castle stone
+    ROCK_HI = (196, 188, 174)
+    ROCK_LT = (156, 146, 134)
+    ROCK_MD = (114, 105, 95)
+    ROCK_DK = (74, 67, 61)
+    OUT_DK = (36, 31, 28, 240)
+    OUT_LT = (58, 52, 46, 220)
+    SHAD = (22, 18, 16, 115)
+
     pts = {}
-    for y in range(int(by - hgt * 1.4) - 1, by + 1):
-        for x in range(cx - r - 1, cx + r + 2):
-            dx, dy = (x + .5 - cx) / (r + .3), (by + .3 - (y + .5)) / (hgt + .3)
-            if dy < 0 or dx * dx + dy * dy > 1:
+    y0 = max(1, int(by - ry * 1.45) - 1)
+    y1 = min(H2 - 2, int(by) + 1)
+    x0 = max(1, int(cx - rx * 1.35) - 1)
+    x1 = min(W2 - 2, int(cx + rx * 1.35) + 1)
+
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            dy = (by + 0.4 - (y + 0.5)) / max(ry, 0.8)
+            if dy < 0.0:
                 continue
-            light = -dx * .6 + dy * .8 + rnd.uniform(-.2, .2)
-            pts[x, y] = ROCK[3] if light > .75 else ROCK[2] if light > .3 else ROCK[1] if light > -.2 else ROCK[0]
+            dx = (x + 0.5 - cx - skew * dy * rx * 0.4) / max(rx, 0.8)
+            ang = math.atan2(dy, dx)
+            r_lim = 1.0 + f_amp * math.cos(n_facets * ang + f_phase)
+            dist = math.hypot(dx, dy) / r_lim
+            if dist > 1.0:
+                continue
+            # Faceted upper-left lighting: top plane + left plane lit, right/bottom plane in shadow
+            facet_step = 0.16 if (dx < ridge_x) else -0.18
+            light = -dx * 0.55 + dy * 0.80 + facet_step + rnd.uniform(-0.08, 0.08)
+            if light > 0.72:
+                col = ROCK_HI
+            elif light > 0.30:
+                col = ROCK_LT
+            elif light > -0.15:
+                col = ROCK_MD
+            else:
+                col = ROCK_DK
+            pts[x, y] = col
+
+    if not pts:
+        return
+
+    # 1. Subtle ground contact shadow underneath & slightly lower-right
+    for (x, y) in pts:
+        if y >= int(by) - 1:
+            for ox, oy in ((1, 1), (2, 1), (0, 1)):
+                qx, qy = x + ox, y + oy
+                if (qx, qy) not in pts and 0 <= qx < W2 and 0 <= qy < H2 and px[qx, qy][3] < 120:
+                    px[qx, qy] = SHAD
+
+    # 2. Fill rock pixels
     for (x, y), c in pts.items():
         px[x, y] = c + (255,)
-    for x, y in pts:
+
+    # 3. Crisp 1px outline (softer on upper-left lit edge, deeper on lower-right)
+    for (x, y) in pts:
         for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             q = (x + ox, y + oy)
-            if q not in pts and 0 <= q[0] < size[0] and 0 <= q[1] < size[1] and px[q][3] < 255:
-                px[q] = OUTLINE
+            if q not in pts and 0 <= q[0] < W2 and 0 <= q[1] < H2 and px[q][3] < 230:
+                px[q] = OUT_LT if (ox < 0 or oy < 0) else OUT_DK
 
 
-def rubble(seed):
+def rubble(seed, variant=0):
+    """Native 64x40 pixel-art rock rubble with 5 distinct layout archetypes (variant 0..4)
+    so adjacent rubble tiles look varied and natural."""
+    W2, H2 = W * 2, H * 2
+    LIFT2 = LIFT * 2
+    size = (W2, H2 + LIFT2)
     rnd = random.Random(seed)
-    size = (W, H + LIFT)
-    im = Image.new('RGBA', size)
-    px = im.load()
-    spots = []
-    want = rnd.randint(7, 10)
-    for _ in range(400):
-        if len(spots) == want:
-            break
-        x, y = rnd.uniform(5, 27), rnd.uniform(3, 13)
-        if inside(x, y, k=.85) and all(math.hypot((x - a) / 2, y - b) > 1.8 for a, b, _ in spots):
-            spots.append((x, y, rnd.choice([1, 1, 2, 2, 2])))
-    for x, y, r in sorted(spots, key=lambda s: s[1]):
-        stone(px, size, int(x), int(y) + LIFT, r, rnd)
-    # soil under the stones: their mask, blurred, is its alpha
-    mask = blur21(im.getchannel('A').point(lambda a: 255 if a else 0), 2.6).load()
+
+    rocks_im = Image.new('RGBA', size)
+    px = rocks_im.load()
+
+    v = variant % 5
+    if v == 0:
+        # Tight central boulder pile (2 large + 4 flanking small stones)
+        raw_spots = [
+            (29, 15, 5.2, 4.1), (37, 17, 4.6, 3.6),
+            (21, 17, 2.8, 2.2), (33, 21, 3.0, 2.2), (43, 14, 2.4, 1.9), (26, 11, 2.3, 1.8),
+        ]
+        n_pebbles = 8
+    elif v == 1:
+        # Twin split clusters (left & right with open gap in middle)
+        raw_spots = [
+            (18, 15, 4.3, 3.4), (24, 18, 3.0, 2.3), (14, 18, 2.3, 1.8),
+            (44, 14, 4.5, 3.5), (39, 17, 2.8, 2.1), (48, 17, 2.5, 1.9),
+        ]
+        n_pebbles = 8
+    elif v == 2:
+        # Diagonal rolling debris trail (NW -> SE)
+        raw_spots = [
+            (20, 11, 3.4, 2.7), (27, 14, 4.4, 3.4), (35, 17, 3.8, 3.0),
+            (44, 20, 3.2, 2.4), (23, 16, 2.3, 1.8), (39, 13, 2.2, 1.7),
+        ]
+        n_pebbles = 9
+    elif v == 3:
+        # Many small scattered stones & crushed gravel (no single big boulder)
+        raw_spots = [
+            (22, 11, 2.8, 2.1), (36, 10, 3.1, 2.4), (16, 16, 2.6, 2.0),
+            (29, 15, 3.2, 2.5), (43, 15, 2.9, 2.2), (24, 21, 2.7, 2.0),
+            (37, 21, 3.0, 2.3), (48, 18, 2.2, 1.7),
+        ]
+        n_pebbles = 13
+    else:
+        # Asymmetric: 1 prominent boulder upper-right + scattered fragments lower-left
+        raw_spots = [
+            (40, 13, 5.4, 4.3), (46, 16, 2.7, 2.1), (33, 11, 2.4, 1.8),
+            (20, 17, 3.3, 2.5), (27, 20, 2.8, 2.1), (15, 15, 2.1, 1.6), (34, 21, 2.3, 1.8),
+        ]
+        n_pebbles = 9
+
+    spots = [
+        (x + rnd.uniform(-1.2, 1.2), y + rnd.uniform(-0.8, 0.8),
+         rx * rnd.uniform(0.92, 1.08), ry * rnd.uniform(0.92, 1.08))
+        for (x, y, rx, ry) in raw_spots
+        if inside(x, y, W2, H2, k=.88)
+    ]
+
+    for x, y, rx, ry in sorted(spots, key=lambda s: s[1]):
+        angular_stone(px, size, x, y + LIFT2, rx, ry, rnd)
+
+    PEBBLE_COLS = [(164, 154, 140, 240), (124, 114, 102, 235), (86, 78, 70, 225)]
+    for _ in range(n_pebbles):
+        gx, gy = rnd.uniform(10, 54), rnd.uniform(6, 26)
+        if inside(gx, gy, W2, H2, k=.86):
+            ix, iy = int(gx), int(gy) + LIFT2
+            if 1 <= ix < W2 - 2 and 1 <= iy < size[1] - 2 and px[ix, iy][3] == 0:
+                col = rnd.choice(PEBBLE_COLS)
+                px[ix, iy] = col
+                if rnd.random() < 0.6 and px[ix + 1, iy][3] == 0:
+                    px[ix + 1, iy] = (92, 84, 76, 210)
+                if px[ix, iy + 1][3] == 0:
+                    px[ix, iy + 1] = (28, 24, 20, 95)
+
+    mask = blur21(rocks_im.getchannel('A').point(lambda a: 255 if a > 120 else 0), 3.4).load()
     soil = Image.new('RGBA', size)
     sp = soil.load()
+    SOIL_SUB = [(128, 108, 78), (116, 98, 70)]
     for y in range(size[1]):
         for x in range(size[0]):
-            a = min(255, int(mask[x, y] * 2.4))
-            if a > 12:
-                sp[x, y] = rnd.choice(SOIL) + (a,)
-    soil.alpha_composite(im)
+            if not inside(x, y - LIFT2, W2, H2, k=.96):
+                continue
+            a = min(130, int(mask[x, y] * 1.12))
+            if a > 14:
+                sp[x, y] = rnd.choice(SOIL_SUB) + (a,)
+    soil.alpha_composite(rocks_im)
     return soil
 
 
 def sprites():
-    """name -> (image doubled, pivot)"""
+    """name -> (image at 64x32 or 64x40, pivot)"""
     out = {}
     for v in range(VARIANTS):
-        out[f'charred_{v}'] = (charred(30 + v), (W, H))
-        out[f'wet_{v}'] = (wet(10 + v), (W, H))
-        out[f'rubble_{v}'] = (rubble(20 + v), (W, H + 2 * LIFT))
-    return {n: (im.resize((im.width * 2, im.height * 2), Image.NEAREST), p) for n, (im, p) in out.items()}
+        ch = charred(30 + v)
+        out[f'charred_{v}'] = (ch.resize((ch.width * 2, ch.height * 2), Image.NEAREST), (W, H))
+        out[f'wet_{v}'] = (wet(10 + v, variant=v), (W, H))
+        out[f'rubble_{v}'] = (rubble(20 + v, variant=v), (W, H + 2 * LIFT))
+    return out
 
 
 def main():
