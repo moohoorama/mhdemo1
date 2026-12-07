@@ -1,0 +1,696 @@
+{
+ "ID": "B36V",
+ "Name": "강릉 구원",
+ "Faction": "wu",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "관우군",
+   "Ally": true
+  },
+  {
+   "Faction": "wu",
+   "Name": "손권군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 8,
+ "Required": [
+  "mifang",
+  "guanyu",
+  "guanping",
+  "zhoucang"
+ ],
+ "Excluded": [
+  "liubei",
+  "zhangfei",
+  "pangtong",
+  "huangzhong",
+  "fazheng",
+  "huojun",
+  "zhugeliang",
+  "zhaoyun",
+  "weiyan",
+  "liyan",
+  "zhangren",
+  "wangping",
+  "mengda",
+  "fanya",
+  "wuyi",
+  "wulan",
+  "leitong",
+  "sunqian",
+  "jianyong",
+  "feiyi"
+ ],
+ "Groups": [
+  {
+   "Name": "강릉 수비대",
+   "Area": 1,
+   "Required": [
+    "mifang"
+   ]
+  },
+  {
+   "Name": "관우 본군",
+   "Area": 2,
+   "Required": [
+    "guanyu",
+    "guanping",
+    "zhoucang"
+   ]
+  }
+ ],
+ "Victory": [
+  {
+   "If": [
+    "defeated:lumeng"
+   ],
+   "Text": "여몽을 물리친다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:mifang"
+   ],
+   "Text": "미방 퇴각"
+  },
+  {
+   "If": [
+    "defeated:guanyu"
+   ],
+   "Text": "관우 퇴각"
+  },
+  {
+   "If": [
+    "at:enemy:10"
+   ],
+   "Text": "오군이 강릉 성타일에 도달"
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map36v.json",
+ "Areas": [
+  {
+   "ID": 1,
+   "Name": "강릉 수비대",
+   "Rect": {
+    "X": 15,
+    "Y": 15,
+    "W": 4,
+    "H": 3
+   }
+  },
+  {
+   "ID": 2,
+   "Name": "관우 본군",
+   "Rect": {
+    "X": 14,
+    "Y": 0,
+    "W": 5,
+    "H": 4
+   }
+  },
+  {
+   "ID": 10,
+   "Name": "강릉 성타일",
+   "Rect": {
+    "X": 16,
+    "Y": 16,
+    "W": 1,
+    "H": 1
+   }
+  }
+ ],
+ "Allies": [
+  {
+   "X": 16,
+   "Y": 16
+  },
+  {
+   "X": 17,
+   "Y": 16
+  },
+  {
+   "X": 16,
+   "Y": 1
+  },
+  {
+   "X": 15,
+   "Y": 1
+  },
+  {
+   "X": 17,
+   "Y": 1
+  },
+  {
+   "X": 16,
+   "Y": 2
+  },
+  {
+   "X": 15,
+   "Y": 2
+  },
+  {
+   "X": 17,
+   "Y": 2
+  }
+ ],
+ "Recommend": {
+  "mifang": {
+   "X": 16,
+   "Y": 16
+  },
+  "guanyu": {
+   "X": 16,
+   "Y": 1
+  },
+  "guanping": {
+   "X": 15,
+   "Y": 1
+  },
+  "zhoucang": {
+   "X": 17,
+   "Y": 1
+  }
+ },
+ "Party": [
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 12,
+   "Y": 16,
+   "AI": true,
+   "Rank": "commander",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 16,
+   "Y": 12,
+   "AI": true,
+   "Rank": "commander",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 21,
+   "Y": 16,
+   "AI": true,
+   "Rank": "commander",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "SE"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "lumeng",
+   "X": 16,
+   "Y": 8,
+   "Rank": "commander",
+   "Group": "wu-north",
+   "Policy": "react",
+   "Side": "enemy",
+   "Facing": "SW"
+  },
+  {
+   "Character": "ganning",
+   "X": 17,
+   "Y": 9,
+   "Rank": "commander",
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 16,
+   "Y": 10,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 15,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 17,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 14,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 18,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NE"
+  },
+  {
+   "Character": "troop_scholar",
+   "Class": "strategist",
+   "X": 16,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-north",
+   "Policy": "react",
+   "Side": "enemy",
+   "Facing": "NE"
+  },
+  {
+   "Character": "xusheng",
+   "X": 8,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 9,
+   "Y": 15,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 9,
+   "Y": 17,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "heavy_infantry",
+   "X": 10,
+   "Y": 16,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 7,
+   "Y": 15,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 7,
+   "Y": 17,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_bandit",
+   "Class": "outlaw",
+   "X": 8,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-west",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "SE"
+  },
+  {
+   "Character": "panzhang",
+   "X": 25,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 24,
+   "Y": 15,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 24,
+   "Y": 17,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 23,
+   "Y": 16,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 26,
+   "Y": 15,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 26,
+   "Y": 17,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_bandit",
+   "Class": "outlaw",
+   "X": 25,
+   "Y": 14,
+   "Rank": "troop",
+   "Shift": -0.13,
+   "Group": "wu-east",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b36v-guanping-xusheng",
+   "Ally": "guanping",
+   "Enemy": "xusheng",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Melee": {
+    "guanping": "heavy_cavalry",
+    "xusheng": "guards"
+   },
+   "Text": "관평이 거센 기세로 서성의 창을 밀어내고 포위망을 열어젖혔다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "관평이 서문 앞 서성을 향해 말을 몰다",
+     "Speech": "오나라 장수 서성! 동맹을 배신하고 남의 성을 훔치려 들다니, 나 관평이 용서치 않는다!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "서성이 침착하게 창을 겨누다",
+     "Speech": "관우의 아들이로군. 허나 강릉은 이미 우리 손안에 들었다!",
+     "Side": 1,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "approach",
+     "Title": "관평과 서성이 정면으로 맞부딪치다",
+     "Speech": "이얍!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "block",
+     "Title": "서성이 관평의 맹공을 받아 내다",
+     "Speech": "제법 묵직한 창끝이군!",
+     "Side": 1,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "hit",
+     "Title": "관평의 연타가 서성의 방어를 뚫다",
+     "Speech": "물러나라!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "win",
+     "Title": "서성이 기세에 밀려 뒤로 물러나다",
+     "Speech": "크윽…… 이대로는 버티기 어렵군. 일단 물러난다!",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  },
+  {
+   "ID": "b36v-zhoucang-panzhang",
+   "Ally": "zhoucang",
+   "Enemy": "panzhang",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Melee": {
+    "zhoucang": "outlaw",
+    "panzhang": "heavy_cavalry"
+   },
+   "Text": "주창이 괴력을 앞세워 반장의 대도를 꺾고 동쪽 포위망을 무너뜨렸다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "주창이 대도를 휘두르며 반장 앞에 서다",
+     "Speech": "네놈이 동쪽 문을 넘보는 반장이냐! 나 주창의 대도 맛 좀 보아라!",
+     "Side": 0,
+     "Duration": 2.5
+    },
+    {
+     "Kind": "talk",
+     "Title": "반장이 코웃음을 치며 대도를 들다",
+     "Speech": "관우의 수하 따위가 감히 앞을 막아? 한 칼에 베어 주마!",
+     "Side": 1,
+     "Duration": 2.3
+    },
+    {
+     "Kind": "approach",
+     "Title": "주창과 반장이 대도를 맞부딪치다",
+     "Speech": "으라앗!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "반장이 주창의 괴력에 팔이 밀리다",
+     "Speech": "윽, 이 무슨 놈의 힘이냐!",
+     "Side": 1,
+     "Duration": 1.7
+    },
+    {
+     "Kind": "hit",
+     "Title": "주창의 일격이 반장의 투구를 스치다",
+     "Speech": "내 주인을 우습게 본 대가다!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "win",
+     "Title": "반장이 말머리를 돌려 달아나다",
+     "Speech": "칫, 미친 놈이로군! 여기서 물러난다!",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "opening-siege",
+   "If": [
+    "round>=1",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "lockmove",
+     "Targets": [
+      "gate-guards"
+     ],
+     "Value": 1
+    },
+    {
+     "Kind": "damage",
+     "Targets": [
+      "lumeng"
+     ],
+     "Value": 30
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanyu",
+       "Text": "자방! 문을 닫고 있으시오! 내가 북쪽에서 여몽의 등을 친다!",
+       "Listener": "mifang"
+      },
+      {
+       "Actor": "mifang",
+       "Text": "관 장군께서 오셨다! 성문 근위병들은 한 발짝도 물러서지 말고 문턱을 지켜라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "lumeng",
+       "Text": "콜록…… 관우가 벌써 내려왔단 말인가! 전군, 북쪽을 막으며 강릉 성안을 밀어붙여라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "mifang-refuse",
+   "If": [
+    "round>=2",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "panzhang",
+       "Text": "미방! 성을 지켜도 관우가 군량 늦춘 죄로 네 목을 칠 것이다! 지금 성문을 열면 목숨은 살려 주마!",
+       "Listener": "mifang"
+      },
+      {
+       "Actor": "mifang",
+       "Text": "닥쳐라! 관 장군은 내게 부끄럽다며 사과하러 온 분이다. 내 후방을 맡기겠다 하셨지. 성문 값은 못 받겠소!",
+       "Listener": "panzhang"
+      }
+     ]
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "defense",
+     "Value": 20,
+     "Turns": 5
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "morale",
+     "Value": 20,
+     "Turns": 5
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "brocade_bell": 1,
+  "money": 4000
+ }
+}

@@ -51,7 +51,12 @@ func New(d *content.Data, seed uint64) *Engine {
 
 // NewGame is a new game at the given difficulty ("" is normal).
 func NewGame(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
-	e, err := beginAt(d, seed, difficulty)
+	return NewGameWithRandom(d, seed, difficulty, content.RandomOptions{})
+}
+
+// NewGameWithRandom is a new game at the given difficulty and optional trait randomization.
+func NewGameWithRandom(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) (*Engine, error) {
+	e, err := beginAtWith(d, seed, difficulty, randOpt)
 	if err != nil {
 		return nil, err
 	}
@@ -61,13 +66,17 @@ func NewGame(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
 
 // beginAt is begin at the given difficulty ("" is normal).
 func beginAt(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
+	return beginAtWith(d, seed, difficulty, content.RandomOptions{})
+}
+
+func beginAtWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) (*Engine, error) {
 	if difficulty == "" {
 		difficulty = "normal"
 	}
 	if _, ok := d.Rules.DifficultyOf(difficulty); !ok && difficulty != "normal" {
 		return nil, fail("UnknownDifficulty")
 	}
-	return begin(d, seed, difficulty), nil
+	return beginWith(d, seed, difficulty, randOpt), nil
 }
 
 // difficulty is what the campaign's difficulty changes; a game whose rules name none plays as normal.
@@ -89,8 +98,12 @@ func (e *Engine) xpScale() float64 {
 
 // begin is a new game before it enters its first node.
 func begin(d *content.Data, seed uint64, difficulty string) *Engine {
+	return beginWith(d, seed, difficulty, content.RandomOptions{})
+}
+
+func beginWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) *Engine {
 	c := d.Campaign
-	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
+	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
 		Seed: seed, RNG: seed, Phase: "scenario", Node: c.Start, Inventory: copyOf(c.Inventory), Warehouse: copyOf(c.Warehouse),
 		Deployment: append([]string{}, c.Deployment...), Executed: map[string]bool{}, Flags: map[string]int{}, Choices: map[string]string{}, Money: c.Money}
 	if s.Inventory == nil {
@@ -112,7 +125,7 @@ func begin(d *content.Data, seed uint64, difficulty string) *Engine {
 	return e
 }
 func fromState(d *content.Data, s State) *Engine {
-	d = d.ForDifficulty(s.Difficulty)
+	d = d.ForDifficulty(s.Difficulty).ForRandom(s.Random)
 	e := &Engine{data: d, state: s, world: ecs.NewWorld(), charIDs: map[string]ecs.Entity{}, unitIDs: map[string]ecs.Entity{}}
 	e.chars = ecs.NewMap1[Character](e.world)
 	e.units = ecs.NewMap1[Unit](e.world)

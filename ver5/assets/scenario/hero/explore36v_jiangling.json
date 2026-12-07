@@ -1,0 +1,204 @@
+{
+ "Hero": "mifang",
+ "Start": {
+  "Area": "town",
+  "At": [
+   10,
+   16
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_jiangling",
+   "Name": "강릉성",
+   "PopulationNote": "오군 삼면 포위 직전 강릉 성안 수비 점검을 위해 핵심 인원과 수비병·주민만 배치",
+   "Music": "quiet-water",
+   "At": [
+    10,
+    16
+   ],
+   "People": {
+    "이적": {
+     "At": [
+      6,
+      16
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "성벽으로 올라 오군의 포위를 막으시겠습니까?"
+     },
+     "Talk": [
+      [
+       "yiji",
+       "서·북·동 세 성문에 근위병을 모두 세워 두었습니다. 오군 선봉이 코앞입니다!"
+      ]
+     ]
+    },
+    "미축": {
+     "At": [
+      14,
+      16
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "mizhu",
+       "자방, 곳간의 군량과 화살은 넉넉하네. 자네가 가운데 관청을 지키면 성문은 쉽게 뚫리지 않을 걸세."
+      ]
+     ]
+    },
+    "성문 근위병#1": {
+     "At": [
+      4,
+      14
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "태수님, 서문 문턱은 저희가 한 발짝도 물러서지 않고 막겠습니다!"
+      ]
+     ]
+    },
+    "성문 근위병#2": {
+     "At": [
+      18,
+      14
+     ],
+     "Face": "NE",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "동쪽과 북쪽에서도 오나라 깃발이 보입니다! 하지만 성벽이 높으니 버틸 수 있습니다!"
+      ]
+     ]
+    },
+    "강릉 백성": {
+     "At": [
+      12,
+      20
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "유기 사군께서 맡기신 성이오|오나라에 넘길 순 없소",
+     "Talk": [
+      [
+       "",
+       "강릉은 예전에 조조의 대군 앞에서도 지켜 낸 성이오! 이번에도 절대 문을 열어 줄 수 없소!"
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      16,
+      20
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "도구 상인": {
+     "At": [
+      20,
+      20
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "mifang"
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "강릉 북쪽 대로 (급행 남하 중)",
+   "Reason": "군량 미도착을 이상하게 여겨 본군을 이끌고 강릉 북쪽까지 내려오고 있다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "강릉 북쪽 대로",
+   "Reason": "관우 본군과 함께 강릉 구원을 위해 급행 중이다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "강릉 북쪽 대로",
+   "Reason": "관우 본군과 함께 강릉으로 달려오고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "강릉 북쪽 대로",
+   "Reason": "관우 본군을 보좌하며 남하 중이다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "강릉 북쪽 대로",
+   "Reason": "관우 본군과 함께 이동 중이다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉 북쪽 대로",
+   "Reason": "양양에서 관우 본군과 함께 강릉으로 내려오고 있다"
+  },
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중왕)",
+   "Reason": "한중을 평정하고 전선을 정비 중이다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 전선)",
+   "Reason": "유비 곁에서 한중을 지키고 있다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 군정)",
+   "Reason": "유비를 보좌하고 있다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 군정)",
+   "Reason": "익주와 한중 정무를 총괄 중이다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 수비)",
+   "Reason": "한중 방어선을 지키고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "양평관 (관문 수비)",
+   "Reason": "한중 관문을 지키고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 군정)",
+   "Reason": "유비 곁에서 한중 방책을 정리 중이다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "한중 (북방 수비)",
+   "Reason": "한중 요충지를 지키고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "익주 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "성도 정리를 돕고 있다"
+  }
+ }
+}

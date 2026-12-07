@@ -1,15 +1,20 @@
-# B01 탁군 (16x13): 남쪽이 탁현 성벽(10행)과 성문 (7~8,10), 그 안에 추정. 성문 앞에 형제가 길 양쪽으로 서고, 그 북쪽에서
-# 두 상인(장세평·소쌍)이 성문으로 달아나며, 등무 조가 그 뒤를, 정원지가 맨 북쪽 끝에서 따라온다. 상인은 성문 구역에 닿으면 성 안으로 빠져나간다.
-gt- gt- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- gt- gt- gt-
-gt- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- gt- gt-
-g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- g-- gt-
-g-- g-- g-- gt- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- g-- g--
-g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- gt- g-- g-- g--
-g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- g-- g--
-g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- gt- g--
-g-- g-- g-- g-- gt- g-- g-- d-- d-- g-- g-- g-- g-- g-- g-- g--
-g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- g-- g--
-g-- g-- g-- g-- g-- g-- g-- d-- d-- g-- g-- g-- g-- g-- g-- g--
-c-- c-- c-- c-- c-- c-- c-- ip- ip- c-- c-- c-- c-- c-- c-- c--
-i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i--
-i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+# B01 탁군 (18x17): 남쪽에 닫힌 탁현 성곽(x=2..12, y=10..15)과 북문(7,10), 성내 현아(7,13)·민가·도로.
+# 북쪽 정원지 진영(7,0)에서 성문으로 이어지는 완만한 가도, 서쪽 태항산 기슭 산줄기·구릉·숲과 성 밖 객잔(3,8),
+# 동쪽 탁수 지류 개울·여울·나무다리(14,7)와 성 밖 민가(11,8). 모든 기존 stage01 좌표(상인·유관장·등무·정원지·추정) 유지.
+n-- n-- n-- gt- gz- gz- dx- l-- l-- gz- gz- gt- gt- g-- w-- g-- u-- n--
+n-- n-- u-- u-- gt- d-- d-- l-- l-- dx- g-- g-- gt- g-- w-- g-- u-- n--
+n-- u-- u-- g-- g-- g-- g-- d-- l-- l-- u-- u-- gt- g-- w-- g-- u-- u--
+gt- u-- u-- u-- g-- g-- d-r l-- l-- d-- g-- u-- u-- g-- s-- g-- u-- g--
+gt- g-- u-- u-- u-- g-- d-- l-- l-- g-- g-- g-- g-- g-- s-- g-- g-- g--
+gt- gt- u-- u-- g-- g-- g-- l-- l-- g-w g-- g-- gt- g-- w-- g-- g-- gt-
+gt- gt- g-- g-- g-- d-- l-- l-- l-- g-- g-- g-- g-- g-- w-- g-- gt- gt-
+g-- gt- g-- g-- g-- d-- l-- l-- l-- l-- l-- l-- l-- l-- wb- l-- l-- l--
+gt- g-- g-- gv- dx- d-- l-- l-- l-- l-- d-- gv- g-- g-- w-- g-- g-- g--
+g-- g-- g-- d-- gz- gz- l-- l-- l-- d-- gz- gz- g-- g-- w-- g-- g-- g--
+g-- g-- c-- c-- c-- c-- c-- ip- c-- c-- c-- c-- c-- g-- w-- g-- g-- g--
+g-- gt- c-- i-- iv- i-- i-- l-- i-- i-- iv- i-- c-- g-- w-- g-- gt- g--
+gt- g-- c-- i-- i-- l-- l-- l-- l-- l-- i-- i-- c-- g-- w-- g-- g-- g--
+gt- g-- c-- i-- iv- i-- i-- io- i-- i-- iv- i-- c-- g-- w-- g-- g-- g--
+g-- gt- c-- i-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- w-- g-- g-- gt-
+g-- g-- c-- c-- c-- c-- c-- m-- c-- c-- c-- c-- c-- g-- w-- g-- g-- g--
+g-- gt- g-- gt- g-- g-- g-- l-- g-- g-- g-- gt- g-- gt- w-- g-- g-- g--

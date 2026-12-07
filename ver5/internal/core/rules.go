@@ -384,7 +384,7 @@ func (e *Engine) shootClass(u *Unit) string {
 
 // canRange and canMelee tell which attack modes the unit's class and traits allow.
 func (e *Engine) canRange(u *Unit) bool {
-	return e.unitClass(u).Attack == content.AttackRanged || e.mounted(u) && e.fx(u, content.FxMountedRange) > 0
+	return e.unitClass(u).Attack == content.AttackRanged || e.fx(u, content.FxPalmRange) > 0 || e.mounted(u) && e.fx(u, content.FxMountedRange) > 0
 }
 func (e *Engine) canMelee(u *Unit) bool { return e.unitClass(u).Attack == content.AttackMelee }
 
@@ -424,6 +424,13 @@ func (e *Engine) rangedBand(u *Unit, s content.Skill, from content.Point) (lo, h
 			lo = max(1, s.Min)
 		}
 		return lo, cl.Range + more
+	}
+	if k := int(e.fx(u, content.FxPalmRange)); k > 0 {
+		hi := k
+		if m := int(e.fx(u, content.FxMountedRange)); m > hi && e.mounted(u) {
+			hi = m
+		}
+		return 2, hi + more
 	}
 	if k := int(e.fx(u, content.FxMountedRange)); k > 0 && e.mounted(u) {
 		return 2, k + more

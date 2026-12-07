@@ -1,0 +1,33 @@
+# 34x28 번성 수전 (B35V, 공용: 연의 38r / 가상 41v)
+# 남쪽 한수(w--, v=21..27), 북서~중앙 침수 저지대(s--/g-w, u=1..19, v=4..19), 제방 고지 2곳
+# 동쪽 직각 번성(u=22..31, v=6..16): 성안도 여울(s--)·물웅덩이(g-w)로 침수, 중앙 관청(26,11)
+# 북쪽 북진 대로(u=26, v=0..5, Area 70 예약)
+
+gt- gt- gt- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- u-- u--
+gt- gt- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- u-- u--
+gt- u-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- l-- g-- g-- gt- g-- g-- u-- u--
+g-w u-- u-- u-- g-w g-- g-w g-- g-w g-- g-w g-- g-w g-- g-w g-- g-w g-- g-w g-- g-w g-- g-- g-- g-- g-- l-- g-- g-- g-- gt- g-- u-- u--
+g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-w g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- gt- gt-
+g-w g-w s-- s-- s-- g-w g-w g-w g-w s-- s-- g-w g-w g-w g-w s-- s-- s-- g-w g-w g-w g-w g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- gt- gt-
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w c-- c-- c-- c-- m-O c-- c-- c-- c-- c-- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w c-- s-- g-w g-w i-- g-w g-w s-- g-w c-- g-- g--
+g-w g-w s-- s-- s-- d-- d-- d-- d-- s-- s-- g-w g-w g-w g-w s-- s-- s-- g-w g-w g-w g-w c-- g-w g-w s-- i-- g-w s-- g-w g-w c-- g-- g--
+g-w g-w s-- s-- s-- d-- u-- u-- d-- s-- s-- g-w g-w g-w g-w s-- s-- s-- g-w g-w g-w g-w c-- g-w s-- g-w i-- s-- g-w g-w s-- c-- g-- g--
+g-w g-w s-- s-- s-- d-- d-- d-- d-- s-- s-- g-w g-w g-w g-w s-- s-- s-- g-w g-w g-w g-w c-- s-- g-w i-- i-- i-- g-w s-- g-w c-- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- l-- l-- m-O i-- i-- i-- io- i-- s-- g-w g-w c-- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w c-- g-w s-- i-- i-- i-- g-w g-w s-- c-- g-- g--
+g-w g-w s-- s-- s-- g-w g-w g-w g-w s-- s-- d-- d-- d-- d-- s-- s-- s-- g-w g-w g-w g-w c-- s-- s-- s-- s-- s-- s-- s-- s-- c-- g-- g--
+g-w g-w s-- s-- s-- g-w g-w g-w g-w s-- s-- d-- u-- u-- d-- s-- s-- s-- g-w g-w g-w g-w c-- s-- s-- s-- s-- s-- s-- s-- s-- c-- g-- g--
+g-w g-w s-- s-- s-- g-w g-w g-w g-w s-- s-- d-- d-- d-- d-- s-- s-- s-- g-w g-w g-w g-w c-- s-- s-- s-- i-- s-- s-- s-- s-- c-- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w c-- c-- c-- c-- m-O c-- c-- c-- c-- c-- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w g-- g-- g-- g-- l-- g-- g-- gt- g-- gt- g-- g--
+g-w s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- g-w g-w g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g--
+s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--

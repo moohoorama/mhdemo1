@@ -5,7 +5,9 @@ import (
 	"image"
 	"image/color"
 	"math"
+	mathrand "math/rand/v2"
 	"strings"
+	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"srpg/internal/content"
@@ -198,7 +200,11 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case "menu":
 		h += 54
 	case "difficulty":
-		w, h = 640, 84+len(g.difficulties())*difficultyRowH
+		extra := 66
+		if g.randMode {
+			extra = 156
+		}
+		w, h = 640, 84+len(g.difficulties())*difficultyRowH+extra
 	}
 	// the window in a frame with room for its title plate and shadow; a sheet has no plate
 	pad, strip := 40, closeStrip
@@ -894,22 +900,108 @@ func (g *Game) difficulties() []content.Difficulty {
 	return out
 }
 
+// rollRandomSeed picks a fresh Three Kingdoms phrase seed ("지역 형용사 장수").
+func (g *Game) rollRandomSeed() {
+	r := mathrand.New(mathrand.NewPCG(uint64(time.Now().UnixNano()), uint64(g.ticks)+1))
+	g.randSeed = newTextEntry(content.GenerateRandomSeed(r), false)
+}
+
+// currentRandomOptions returns the active RandomOptions for a new game (auto-rolling if blank).
+func (g *Game) currentRandomOptions() content.RandomOptions {
+	if !g.randMode {
+		return content.RandomOptions{}
+	}
+	seed := ""
+	if g.randSeed != nil {
+		seed = strings.TrimSpace(g.randSeed.finish())
+	}
+	if seed == "" {
+		g.rollRandomSeed()
+		seed = strings.TrimSpace(g.randSeed.text)
+	}
+	return content.RandomOptions{Seed: seed, Enemies: g.randEnemies}
+}
+
 // difficultyWindow picks the difficulty of a new game, or of one started at the picked waypoint: each one a
-// button with its name over its description.
+// button with its name over its description, plus the optional trait randomizer mode panel below.
 func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
-	for i, v := range g.difficulties() {
+	diffs := g.difficulties()
+	for i, v := range diffs {
 		id := v.ID
 		top := y + 64 + i*difficultyRowH
 		g.btn(dst, image.Rect(x+32, top, x+w-32, top+difficultyRowH-14), "", func() {
+			randOpt := g.currentRandomOptions()
+			g.randEditing = false
 			g.closeOverlays()
 			if g.jumpNode != "" {
 				g.jump(g.jumpNode, id)
 				return
 			}
-			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id})
+			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id, Random: randOpt})
 		})
 		g.label(dst, v.Name, float64(x+52), float64(top+10), 22, ink)
 		g.label(dst, wrapWidth(v.Desc, g.face(16), float64(w-104)), float64(x+52), float64(top+42), 16, muted)
+	}
+
+	// Randomizer mode section
+	ry := y + 64 + len(diffs)*difficultyRowH + 8
+	strokeLine(dst, float32(x+32), float32(ry-6), float32(x+w-32), float32(ry-6), 1, color.NRGBA{R: 130, G: 112, B: 88, A: 120})
+
+	modeLabel := "☐ 특성 랜덤 모드"
+	if g.randMode {
+		modeLabel = "☑ 특성 랜덤 모드"
+	}
+	g.btn(dst, image.Rect(x+32, ry+4, x+252, ry+44), modeLabel, func() {
+		g.randMode = !g.randMode
+		if g.randMode && g.randSeed == nil {
+			g.rollRandomSeed()
+		}
+		if !g.randMode {
+			g.randEditing = false
+		}
+	})
+
+	if g.randMode {
+		if g.randSeed == nil {
+			g.rollRandomSeed()
+		}
+		enemyLabel := "☐ 적 장수도 랜덤"
+		if g.randEnemies {
+			enemyLabel = "☑ 적 장수도 랜덤"
+		}
+		g.btn(dst, image.Rect(x+266, ry+4, x+486, ry+44), enemyLabel, func() {
+			g.randEnemies = !g.randEnemies
+		})
+
+		sy := ry + 56
+		g.label(dst, "시드", float64(x+36), float64(sy+10), 16, muted)
+		box := image.Rect(x+84, sy, x+w-156, sy+40)
+		bg := color.NRGBA{R: 28, G: 24, B: 20, A: 220}
+		bd := color.NRGBA{R: 140, G: 122, B: 96, A: 200}
+		if g.randEditing {
+			bd = gold
+		}
+		rect(dst, float32(box.Min.X), float32(box.Min.Y), float32(box.Dx()), float32(box.Dy()), bg)
+		strokeRect(dst, float32(box.Min.X)+.5, float32(box.Min.Y)+.5, float32(box.Dx())-1, float32(box.Dy())-1, 1.5, bd)
+		g.btn(dst, box, "", func() {
+			g.randEditing = true
+		})
+		if g.randEditing {
+			g.drawEntry(dst, g.randSeed, box.Inset(2), 16)
+		} else {
+			txt := g.randSeed.text
+			col := ink
+			if strings.TrimSpace(txt) == "" {
+				txt = "(비워 두면 시작 시 자동 생성)"
+				col = muted
+			}
+			g.label(dst, txt, float64(box.Min.X+10), float64(box.Min.Y+10), 16, col)
+		}
+		g.btn(dst, image.Rect(x+w-144, sy, x+w-32, sy+40), "다시 뽑기", func() {
+			g.randEditing = false
+			g.rollRandomSeed()
+		})
+		g.label(dst, "장비·장수 특성이 시드 기준으로 섞입니다. 클릭해 직접 입력하거나 다시 뽑을 수 있습니다.", float64(x+36), float64(sy+48), 13, muted)
 	}
 }
 

@@ -774,6 +774,11 @@ func (f *Field) drawUnit(u *unitVis, x, y float64, ghost float32) {
 		cm.ChangeHSV(0, 0, .72)
 		cm.Scale(1, 1, 1, u.grey)
 		gop := &colorm.DrawImageOptions{}
+		if _, angle := u.toppled(); angle != 0 {
+			gop.GeoM.Translate(-s.PivotX, -s.PivotY)
+			gop.GeoM.Rotate(angle)
+			gop.GeoM.Translate(s.PivotX, s.PivotY)
+		}
 		gop.GeoM.Translate(math.Round(x-s.PivotX), math.Round(y-s.PivotY))
 		if f.renderZoom > 0 {
 			gop.GeoM.Translate(-f.renderX, -f.renderY)

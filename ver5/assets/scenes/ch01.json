@@ -2,7 +2,7 @@
  "Scenes": {
   "c01-prologue": {
    "Map": "S_road",
-   "Music": "suno-journey",
+   "Music": "mountains-rivers",
    "Nodes": ["c01-prologue", "c01-pro1", "c01-pro2", "c01-pro3", "c01-pro4"],
    "Cast": {
    },
@@ -156,7 +156,7 @@
   },
   "c01-e-oath": {
    "Map": "S_peach_grove",
-   "Music": "china-trailer",
+   "Music": "emerald-peaks",
    "Nodes": ["c01-e-oath", "c01-o1", "c01-o2", "c01-o3", "c01-o4", "c01-o5", "c01-o6", "c01-o7", "c01-o8", "c01-o9", "c01-o10", "c01-o11", "c01-o12", "c01-o13", "c01-o14", "c01-o18", "c01-o19", "c01-o20", "c01-o21", "c01-o22"],
    "NarrationBelow": ["c01-o12", "c01-o14"],
    "Ambient": [{"Effect": "petals", "At": [4.75, 3.75]}],

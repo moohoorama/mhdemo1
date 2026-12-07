@@ -1,0 +1,30 @@
+# 34x26 강릉 구원 · 열지 않은 문 (B36V)
+# 남쪽만 장강(w--, v=22..25), 중앙 강릉성(u=12..21, v=12..21, 서·북·동 3문 + 중앙 성타일 16,16)
+# 서(서성)·북(여몽·감녕)·동(반장) 삼면 포위, 북쪽 끝(u=13..20, v=0..2) 관우 본군 출진
+
+u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u--
+u-- gt- gt- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- g-- u--
+g-- gt- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- g--
+g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g--
+g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- c-- m-O c-- c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- iv- iv- i-- l-- i-- i-- iv- iv- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- d-- g-- g-- g-- g-- g-- c-- iv- i-- i-- l-- i-- i-- i-- iv- c-- g-- g-- g-- g-- d-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- l-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- m-O l-- l-- l-- io- l-- l-- l-- l-- m-O l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- d-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- d-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- iv- iv- i-- i-- i-- i-- iv- iv- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- c-- iv- i-- i-- i-- i-- i-- i-- iv- c-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--

@@ -57,6 +57,8 @@ func (e *Engine) abilities(c *Character) map[string]bool {
 			case v <= 0:
 			case k == content.FxMountedRange:
 				has[content.NeedRanged] = has[content.NeedRanged] || mounted
+			case k == content.FxPalmRange:
+				has[content.NeedRanged] = true
 			case strings.HasPrefix(k, content.FxHitDebuff), strings.HasPrefix(k, content.FxRout), k == content.FxChargeShock,
 				strings.HasPrefix(k, content.FxSpellStat) && has[content.NeedSpellOf+content.SpellAttack]:
 				has[content.NeedDebuff] = true

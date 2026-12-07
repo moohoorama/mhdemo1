@@ -59,6 +59,7 @@ type State struct {
 	Format                            int
 	Core, Rules, Content, ContentHash string
 	AI, Difficulty                    string
+	Random                            content.RandomOptions `json:",omitempty"`
 	Revision                          uint64
 	Seed, RNG                         uint64
 	Phase, Node, Turn, Result, Place  string

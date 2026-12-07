@@ -100,6 +100,7 @@ func TestGatesFencesAndBrokenBridgesBlockTheWay(t *testing.T) {
 	for _, g := range []string{foot, cav} {
 		assert.Zero(t, d.Move(g, cell("m--"), false).Cost, "a gate wall")
 		assert.Zero(t, d.Move(g, cell("gz-"), false).Cost, "a fence")
+		assert.Zero(t, d.Move(g, cell("dx-"), false).Cost, "an obstacle")
 		assert.Zero(t, d.Move(g, cell("wbx"), false).Cost, "a broken bridge")
 		assert.Positive(t, d.Move(g, cell("wb-"), false).Cost, "a whole bridge")
 		assert.Positive(t, d.Move(g, cell("wbd"), false).Cost, "a damaged bridge can still be crossed")

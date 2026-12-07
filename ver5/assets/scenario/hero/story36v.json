@@ -1,0 +1,122 @@
+{
+ "Nodes": [
+  {
+   "ID": "c36v-wucamp",
+   "Kind": "scene",
+   "Place": "강릉 외곽 · 여몽 진영"
+  },
+  {
+   "ID": "c36v-a01",
+   "Kind": "say",
+   "Speaker": "lumeng",
+   "Listener": "ganning·xusheng·panzhang",
+   "Text": "콜록…… 상인 배로 위장해 봉화대를 모두 끊고 여기까지 왔다. 지금 관우의 눈은 번성에 묶여 있다. 서·북·동 세 방향으로 강릉을 에워싼다."
+  },
+  {
+   "ID": "c36v-a02",
+   "Kind": "say",
+   "Speaker": "xusheng",
+   "Listener": "lumeng",
+   "Text": "도독, 안색이 좋지 않으십니다. 서쪽 성문은 제가 맡아 압박하겠습니다."
+  },
+  {
+   "ID": "c36v-a03",
+   "Kind": "say",
+   "Speaker": "panzhang",
+   "Listener": "lumeng",
+   "Text": "동쪽 문은 내게 맡기시오. 강릉 태수 미방은 관우에게 앙심이 깊다 들었으니, 성문 앞에서 흔들면 싸우지도 않고 문을 열 것이오."
+  },
+  {
+   "ID": "c36v-a04",
+   "Kind": "say",
+   "Speaker": "ganning",
+   "Listener": "lumeng",
+   "Text": "흥, 열어 주면 고맙고 안 열면 부수고 들어가면 그만이지. 북쪽 길은 나와 도독이 틀어막고 있겠소."
+  },
+  {
+   "ID": "c36v-hall",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c36v-b01",
+   "Kind": "say",
+   "Speaker": "yiji",
+   "Listener": "mifang·mizhu",
+   "Text": "태수! 오나라 여몽의 군사가 봉화대를 끊고 서·북·동 세 방향으로 강릉성을 에워쌌습니다! 군량 배도 모두 막혔습니다!"
+  },
+  {
+   "ID": "c36v-b02",
+   "Kind": "say",
+   "Speaker": "mizhu",
+   "Listener": "mifang",
+   "Text": "자방, 북쪽 관 장군께 보낼 군량이 끊겼으니 어쩌면 좋겠나…… 성안 군사만으로는 오래 버티기 벅차네."
+  },
+  {
+   "ID": "c36v-b03",
+   "Kind": "say",
+   "Speaker": "mifang",
+   "Listener": "mizhu·yiji",
+   "Text": "형님, 걱정 마십시오. 관 장군은 예전 강하에서 제게 부끄럽다며 직접 찾아와 사과하시고 후방을 맡기신 분입니다. 군량이 끊기면 분명 이상하게 여겨 돌아오실 겁니다."
+  },
+  {
+   "ID": "c36v-b04",
+   "Kind": "say",
+   "Speaker": "mifang",
+   "Listener": "yiji",
+   "Text": "서·북·동 세 성문에 근위병을 세워 문턱을 단단히 막으시오. 관 장군이 오실 때까지 강릉 성문을 단 한 뼘도 열지 않겠소!"
+  },
+  {
+   "ID": "c36v-walk",
+   "Kind": "explore",
+   "Explore": "explore36v_jiangling"
+  },
+  {
+   "ID": "c36v-battle",
+   "Kind": "battle",
+   "Stage": "B36V",
+   "Text": "강릉 구원 — 출전 준비"
+  },
+  {
+   "ID": "c36v-after",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c36v-c01",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버지, 여몽이 병이 깊어 피를 토하며 동쪽 장강 배로 물러났습니다! 서성과 반장도 모두 달아났습니다!"
+  },
+  {
+   "ID": "c36v-c02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "mifang",
+   "Text": "자방, 자네가 끝까지 성문을 지켜 주었네. 덕분에 강릉도, 형주의 군량도 모두 온전하네. 고맙네."
+  },
+  {
+   "ID": "c36v-c03",
+   "Kind": "say",
+   "Speaker": "mifang",
+   "Listener": "guanyu",
+   "Text": "장군께서 저를 믿고 번성에서 먼저 돌아와 주신 덕분입니다. 문을 닫고 기다렸을 뿐입니다."
+  },
+  {
+   "ID": "c36v-c04",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "장군, 손권이 동맹을 깨고 등 뒤를 쳤습니다. 이 일을 당장 한중의 주공께 아뢰어 강동에 그 값을 물어야 합니다."
+  },
+  {
+   "ID": "c36v-c05",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "그래. 형님께 급보를 띄우라. 손권이 신의를 저버린 대가는 장강 아래까지 내려가 반드시 받겠다."
+  }
+ ],
+ "Events": []
+}

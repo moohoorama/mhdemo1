@@ -14,7 +14,8 @@ type Start struct {
 	Flags      []string // the battle flags (content.StoryFlags) the battles before the waypoint left
 	Level      int      // the level every officer is raised to; none is the level of the next battle
 	ExactLevel bool     // set every playable officer to exact Level (even below their join level), resetting points, traits and class
-	StoryGear  bool     // keep only story-granted gear and chapter-tier plain gear instead of filling the warehouse with all gear
+	StoryGear  bool                  // keep only story-granted gear and chapter-tier plain gear instead of filling the warehouse with all gear
+	Random     content.RandomOptions // optional trait randomizer mode
 }
 
 // NewAt starts a game at a waypoint as NewAtWith does with nothing told: no battle left a flag.
@@ -36,7 +37,7 @@ func NewAtWith(d *content.Data, seed uint64, node, difficulty string, start Star
 	if start.Level < 0 || start.Level > d.Rules.MaxLevel {
 		return nil, fail("BadLevel")
 	}
-	e, err := beginAt(d, seed, difficulty)
+	e, err := beginAtWith(d, seed, difficulty, start.Random)
 	if err != nil {
 		return nil, err
 	}

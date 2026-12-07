@@ -1,0 +1,142 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   22,
+   20
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_fushui_camp",
+   "Name": "부수관 · 촉 진영",
+   "PopulationNote": "낙성 재공략 출진 직전 핵심 장수(제갈량·장비·엄안·조운·황충·위연)와 보급관만 배치",
+   "Music": "golden-bamboo",
+   "At": [
+    22,
+    20
+   ],
+   "People": {
+    "제갈량": {
+     "At": [
+      22,
+      24
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "낙성 재공략에 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhugeliang",
+       "저와 자룡은 먼저 서쪽 금안교 건너편에 복병을 두겠습니다. 준비되셨으면 출진하시지요."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      18,
+      22
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhangfei",
+       "파군 성문을 열 때 엄 노인장 덕을 톡톡히 봤지. 이번엔 장임 놈을 금안교까지 몰아붙여 주겠소!"
+      ]
+     ]
+    },
+    "엄안": {
+     "At": [
+      16,
+      20
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "yanyan",
+       "장비 장군의 기개와 의리에 감복해 따랐소. 늙은이 쇠뇌가 아직 녹슬지 않았으니 낙성 성벽을 뚫는 데 보태겠소."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      26,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhaoyun",
+       "금안교 건너편에서 장임의 퇴로를 막겠습니다. 장임을 잡은 뒤에는 곧장 서문으로 합류하겠습니다."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      19,
+      18
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "huangzhong",
+       "엄안 공의 명성은 익히 들었소. 늙은이 둘이 나란히 활과 쇠뇌를 당기면 젊은이들도 따르지 못할 것이오."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      25,
+      18
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "weiyan",
+       "낙봉파에서 방 군사를 지키지 못한 빚을 오늘 갚겠습니다. 동쪽 성문은 제가 먼저 열지요."
+      ]
+     ]
+    },
+    "군량 보급관": {
+     "At": [
+      17,
+      25
+     ],
+     "Face": "NE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "jiangxia"
+    },
+    "원정 병사": {
+     "At": [
+      27,
+      25
+     ],
+     "Face": "NW",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "원정 병사",
+       "파군 태수 엄안 장군이 목을 내밀고도 눈 하나 깜짝 안 했다더군요. 장비 장군이 손수 줄을 풀어 주셨다니 군사들 사기가 크게 올랐습니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "fazheng": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "낙성 성내 호응 세력과 연락 정리 중"},
+  "huojun": {"Where": "elsewhere", "Place": "부수관 · 성벽", "Reason": "부수관 후방 수비 점검 중"},
+  "maliang": {"Where": "elsewhere", "Place": "부수관 · 군량고", "Reason": "형주 원군 군량 분배 중"},
+  "masu": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "금안교 주변 지형도 정리 중"},
+  "jiangwan": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "파군 귀순 병사 편제 정리 중"},
+  "jianyong": {"Where": "elsewhere", "Place": "부수관 · 막사", "Reason": "성도 동향 첩보 확인 중"},
+  "sunqian": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "후방 보급 문서 정리 중"},
+  "mizhu": {"Where": "elsewhere", "Place": "부수관 · 창고", "Reason": "원정 군자금 관리 중"},
+  "yiji": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "형주 관우 군과 연락 유지 중"}
+ }
+}

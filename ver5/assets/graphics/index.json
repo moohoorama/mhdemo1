@@ -1728,7 +1728,10 @@
   "maps/S_zhuo.json",
   "maps/S_zhuo_office.json",
   "maps/S_shu_fork.json",
-  "maps/S_fushui_camp.json"
+  "maps/S_fushui_camp.json",
+  "maps/S_fancheng_camp.json",
+  "maps/S_luocheng_hall.json",
+  "maps/S_jiangling_camp.json"
  ],
  "extra": {
   "version": 1,

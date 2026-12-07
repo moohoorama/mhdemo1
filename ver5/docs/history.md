@@ -1,3 +1,64 @@
+## 2026-12-07 가상 35v 번성 수전 · 큰비와 칠군 (`B35V`) 구현
+
+- `tools/illustrations/portraits/fullbody/pangde.png`, `tools/illustrations/portraits/pangde.png`, `ver5/assets/graphics/portraits/pangde.png`, `ver5/assets/data/characters_story.json`: 백마장군 방덕(`pangde`) 수묵 담채 전신 원본 및 256×256 게임용 초상 제작·연결.
+- `ver5/assets/data/equipment.json`: 신규 보물 장신구 `yujin_tally`(우금의 절월, 방어+2, `patience` 인내) 추가.
+- `ver5/tools/mapgen/layouts/hero/map35v.txt`, `ver5/assets/scenario/hero/maps/map35v.json`: `34×28` 번성 수전 전투맵 제작(남쪽 한수 `w--`, 북서~중앙 대규모 여울·물웅덩이 침수 저지대 + 제방 2곳, 동쪽 직각 번성 내부 침수 묘사, 북쪽 북진 대로 — `35v`·`38r`·`41v` 공용).
+- `ver5/tools/scene_maps/fancheng_camp.py`, `ver5/assets/graphics/maps/S_fancheng_camp.json`, `ver5/assets/graphics/index.json`: 번성 북쪽 침수 진영 전용 씬 맵 신규 제작·등록.
+- `ver5/assets/scenario/hero/{story35v,explore35v_xiangyang,stage35v,scenario}.json`, `ver5/assets/scenes/ch35v.json`: `35v` 스토리·탐험(양양성 `Hero: guanyu`, 미방·미축·이적 강릉 수비 제외)·씬(우금·방덕 개전, 한중왕 승전보, 전후 우금 압송 → fade out & in → 군량 미도착 → 미방 신뢰 양양 후퇴)·전투(`Weather: rain`, `Boats: true`, 칠군 전 능력치 -20%·HP 60% 시작, 우금 본대 `assault`, 방덕 매 턴 패기, 관우 대 방덕 일기토, 10턴 내 격파 보조목표 보상 우금의 절월 + 군자금 3000) 구현. `rule` AI `hard · virtual` 캘리브레이션: 우금 `react` 기준 `+1` (Lv53, 5/5승, 12.8턴, 클리어 MP4 생성) → 우금 `assault` 전환 후 `+7` (Lv59, 5/5승, 평균 9.8턴).
+
+## 2026-12-07 `scenario-plan` 스킬에 SVG XML 유효성 검증 규칙 추가
+
+- `.agents/skills/scenario-plan/SKILL.md`, `.claude/skills/scenario-plan/SKILL.md`: 전술 맵 개략도 SVG 작성 시 XML 주석(`<!-- ... -->`) 내 타일 코드 `--` 혼입으로 이미지가 깨지는 문제를 방지하기 위해 XML 파싱 검증(`ET.parse`) 규칙 추가.
+
+## 2026-12-07 특성 랜덤 모드 연의 20시드 벤치마크 (`rule` · `hard` · 아군+장비)
+
+- `cmd/_autoplay/main.go`: `random-bench`에 `-random-count` 플래그와 20개 시드 풀 지원 추가.
+- `result/20261207/random-romance-rule-20/`: `rule` · `hard` · `romance` 기준 1회 + 아군·장비 랜덤 20시드(총 21회, 11분 17초) 측정 결과(`report.md`, `bench.json`) — 완주율 19/20(95%, 나머지 1건도 최종전 B31R 30/31 도달), 기준 16회 대비 중앙값 17회·평균 19.4회(11~36회).
+
+## 2026-12-07 특성 랜덤 모드 캠페인 난이도(총 재도전) 벤치마크 추가 및 실행
+
+- `cmd/_autoplay/main.go`: `-random-seed` · `-random-enemies` 플래그와 `random-bench` 서브커맨드 추가 — `growth` 플레이어 · `hard` 난이도(`-resortie -tries 15`)로 기준 1회 + 랜덤 시드 10개(아군+장비 5, 적 포함 5) 캠페인 완주율 및 총 재도전 횟수 측정.
+- 결과물: `result/20261207/random-campaign-bench/` (`report.md`, `bench.json`).
+
+## 2026-12-07 장비·장수 특성 랜덤 모드 및 삼국지 시드 UI 추가
+
+- `internal/content/randomize.go`, `internal/content/randomize_test.go`: 결정론적 특성 랜덤화(`Data.ForRandom(RandomOptions)`) 및 `지역(128) × 형용사(64) × 장수(128)`(1,048,576조합) 시드 생성기(`GenerateRandomSeed`, FNV-1a `HashSeed`) 구현 — 비용 ±1단계 밴드 매칭, 장비 아이콘(`Kind`·`Tone`) 우선 + `subkind`/`subtone`(예: `move` 부족 시 지형 특성) 단계적 폴백, 장비 선행 특성 제외 및 아이템 간 중복 금지, 장수 남은 슬롯 기준 선행 특성 묶음 배치, `Enemies` 플래그 분기 및 단위 테스트 추가.
+- `internal/core/{types,engine,waypoint,randomize_test}.go`, `internal/session/session.go`: `State.Random` (`content.RandomOptions`) 저장·복원 및 `fromState`의 `ForRandom` 적용, `NewGameWithRandom`·`Start.Random`·`session.Request.Random` 연동과 세이브/로드 시 `s.Data` 동기화 구현.
+- `internal/gui/{game,windows,waypoints}.go`: 새 게임 난이도 선택 창에 `특성 랜덤 모드` · `적 장수도 랜덤` 토글, 한글 IME 입력 가능한 시드 입력창, `다시 뽑기` 버튼 추가.
+- 결과물: `result/20261207/trait-random-mode/summary.md`.
+
+## 2026-12-07 특성 비용 표준화(27종) 및 장풍(`palm_wind`) 원거리 판정 전환
+
+- `internal/content/vocab.go`, `internal/core/{rules,needs,palm_range_test}.go`: 근접 병종에 거리 2 원거리 물리 공격을 여는 `FxPalmRange` (`palm_range`) 효과 키 및 `canRange`·`rangedBand`·`NeedRanged` 연동 구현과 단위 테스트(`TestPalmRange`) 추가 — 장풍이 거리 1은 근접, 거리 2 이상은 원거리 판정으로 `원시`·`난사`·`사방격(원)` 등 원거리 특성과 조합되도록 개선.
+- `assets/data/traits.json`, `docs/logic-traits.md`: `palm_wind` 효과를 `palm_range: 2`로 전환; `화공`·`지공`·`수공` 1000 통일, `괄목상대` 1500, `구휼강화`·`구휼확산` 1000, 800·900·1100 특성(`방호`·`방책`·`연속공격강화`·`칼날바퀴`·`투석` → 1000, `방호 확산`·`방책 확산` → 1200) 정리 및 비용 0 장비 전용 14종 비용 부여(0·800·900·1100 구간 제거).
+- 결과물: `result/20261207/trait-cost-and-palm-wind/summary.md`.
+
+## 2026-12-07 전체 특성(223종) 탐욕 AI 10:10 50전 정밀 시뮬레이션
+
+- `result/20261207/trait-all-greedy-10v10-50/`: 재배정된 병종 기준으로 탐욕 AI(`both-greedy`) 10:10 항목당 50전(총 11,200전, 7분 48초)을 돌려 표본 편차를 줄인 전체 Score 순위 리포트(`report.md`, `index.html`, `sim.json`) 생성.
+
+## 2026-12-07 전체 특성(223종) RulePlayer(w=0.05) + 병종 재배정 시뮬레이션
+
+- `cmd/_traitsim_mixed/main.go`: `RulePlayer` 위협 회피 완화(`-ai both-rule -rule-w 0.05`) 및 역할에 맞지 않던 특성 대상 병종 재배정(`인내`·`명가`·`호운`·`경계`·`수호` → 근위병, `화공`·`백출`·`봉격` → 군사, `구휼/강화/확산`·`상태이상치료`·`독려/강화` → 선술사, `질풍`·`마중적토`·`횡격`·`답파` → 친위대, `독공` → 의적 등) 적용 후 전체 223종(10:10·20:20, 4,480전) 재측정.
+- 결과물: `result/20261207/trait-all-rule-sim/` (`report.md`, `index.html`, `sim.json`).
+
+## 2026-12-07 전체 특성(223종) 혼합 부대 16×16 시뮬레이터 확장 및 Score 측정
+
+- `cmd/_traitsim_mixed/main.go`: 전체 특성 자동 병종 배정(`Pool`·`Learn`·`Needs` 기반), 선행·발휘 전제 특성 양측 공통 부여(`resolveBaseTraits`), `-cost -1`(전체 실행) 및 `Score = 0.5×(승률%−50) + 1.5×HP차(%p)` 출력 추가 — 전체 223종(10:10·20:20, 총 4,480전)을 동일 기준으로 측정해 비용대별 밸런스 이상치 도출.
+- 결과물: `result/20261207/trait-all-mixed-sim/` (`report.md`, `index.html`, `sim.json`).
+
+## 2026-12-07 특성치 500 혼합 부대 16×16 시뮬레이터 추가 및 측정
+
+- `cmd/_traitsim_mixed/main.go`: Lv40 10병종 혼합 부대(10:10·20:20)를 16×16 점대칭 4지형(초원·성내·언덕·여울) 맵에서 대전시켜 승률·남은 유닛 수 차이·HP 비율 차이를 측정하는 시뮬레이터 추가 — 특성치 500 전체 22종(항목당 20전, 총 920전)의 실전 전투 기여도 검증.
+- 결과물: `result/20261207/trait-500-mixed-sim/` (`report.md`, `sim.json`).
+
+## 2026-12-07 영천 전투 후 조조·하후돈 퇴장 방향 수정, 승리 띠 색상 완화, 도원결의 BGM 후보 정리
+
+- `assets/scenes/ch01.json`, `ch16.json`, `ch27.json`, `ch27v.json`, `assets/music/CREDITS.md`: 도원결의(`c01-e-oath`) BGM을 `china-trailer` → `emerald-peaks`로 변경(미사용 `themes/china-trailer.ogg` 제거, 원본은 `tools/music/sources/` 보관); 1·2막 수묵 지도 해설 장면(`c01-prologue`, `c16-summary`, `c27-summary`, `c27v-summary`) BGM을 `suno-journey` → `mountains-rivers`로 통일.
+- `assets/scenes/ch02.json`: `c02-camp-empty`의 `c02-e9` 퇴장 스텝에 `"Move": [3, -18]`(조조)·`"Move": [4, -19]`(하후돈)을 명시해, 화계서를 건넨 뒤 기본 출구(좌하/SW) 대신 원래 입장했던 우상(NE) 길로 돌아가도록 수정.
+- `assets/graphics/ui/victory-ribbon.png`: 과도하게 강한 적색 채도를 부드러운 수묵 고동·자주 톤으로 완화하고 금박 장식·먹선·투명 윤곽은 보존(`victory` UI 데모 캡처로 전후 확인).
+- 결과물: `result/20261207/yingchuan-exit-oath-bgm-victory-ribbon/` (`oath-bgm-candidates.md`, `summary.md`, `c02-e9-exit/`, `victory-before/`, `victory-after/`).
+
 ## 2026-12-07 4방위 바람·불씨 전용 번짐, B안 불씨·화염 초열 그래픽 적용 및 지형 카드 기상 보정 표시
 
 - `internal/content/content.go`, `internal/core/{types,engine,battle_events,weather,weather_test}.go`: `WindDir`(`"E"` 동풍·우하→좌상 / `"S"` 남풍·좌하→우상 / `"W"` 서풍·좌상→우하 / `"N"` 북풍·우상→좌하) 4방위 바람 체계 추가; `weatherSpreadFire`가 정확히 풍하 1칸으로만 번지며 통행 차단 밸런스 영향을 막기 위해 항상 `불씨("e")`만 생성하도록 변경; `WeatherDisplayName`·`WeatherSpellModPct`·`WindDirName`·`WindDownwind` 및 4방위/불씨 전용 번짐 단위 테스트 추가.
@@ -5890,3 +5951,14 @@
 - 2026-12-06: `ver5/assets/scenario/hero/stage16.json`: `B16 하비 전투`(`rain`)의 적 일반 부대 14명 `Shift`를 `-0.07` → `-0.32`, 보조 장수 5명(후성·송헌·위속·조성·허사) `Shift`를 `-0.07`로 조정(여포·장료·고순·진궁은 유지)해 `hard · rule` 80% 승률 오프셋을 `+14` → **`+8` (Lv32, 4/5승, 평균 9.4턴)**으로 교정 — 1막 최종전다운 초고난도(`+8`) 유지 및 비 날씨 반영 밸런스 안정화
 - 2026-12-06: `ver5/internal/gui/{field_grass,field,assets,editor}.go`, `ver5/internal/gui/field_snowprints.go`(새): (1) 설경(`Snow > 0`) 팔레트 셰이더(`grassShaderSrc`)를 초원뿐 아니라 `Props`의 자연 지형 소품(`bt_knoll_*` 구릉, `mtn_*`/`mtd_*` 산·절벽, `forest_*` 숲, `wall_grass_*`)과 `Scenery.pines`·`Scenery.anim`(흔들리는 소나무)까지 확장하고, 눈 날씨 시 따뜻한 바위·황무지 흙 위에도 서리/설산 톤을 적용, (2) 눈 날씨에서 병력이 눈 쌓인 지형(초원·숲·구릉·황무지·도로)을 이동할 때 보병 발자국/기병 말발굽 눈길 흔적이 실시간으로 남고 눈이 내리며 서서히 옅어지는 `snowPrints` 연출 추가 및 `B34V` 캡처·영상 검증 완료 (`result/20261206/snow-palette-footprints/`)
 - 2026-12-06: `ver5/assets/data/{traits,equipment}.json`, `ver5/assets/scenario/hero/{maps/map34v,stage34v,story34v}.json`: `B34V 양평관 방어` 전면 개편 — (1) `adaptable` 특성명을 `교변` → `책략방어`로 변경하고, 보물 2종 `이광의 활`(`liguang_bow`, 십자사격 `cross_shot_art`)과 `백은갑옷`(`silver_armor`, 책략방어 `adaptable`) 추가, (2) `map34v.json` 우상단(`x=24..26, y=0..6`)에 흥세산 좁은 산길(퇴각 구역 `Area 20`) 개설, (3) 원군 순서를 2턴 상용(제갈량·조운·위연) → 4턴 진창 산관(장비·방통)으로 변경하고 사마 곽회(`guohuai`) 합류, 4턴 장비 등장 시 하후연이 장합·하후상·곽회 및 일반 위군에게 흥세산 길 퇴각(`run`, `GoalArea: 20`)을 명하고 하후연과 친위 궁기병 3기가 후위 결사 항전(`assault`)하는 전개 구현, (4) 부목표 2종(황충 vs 하후연 일기토 → 이광의 활, 퇴각 전 장합 격파 → 백은갑옷) 반영 및 `_autoplay calibrate` (`L=51 5/5`, `-4` Lv47 4/5)·`jargon.tsv` 0건·60fps 클리어 영상 검증 (`result/20261206/34v-retreat-overhaul/`)
+- 2026-12-07: `ver5/assets/scenes/{ch15,ch19}.json`: (1) `ch15.json` `c15-c11` 유비군 병사 44명의 퇴장 스텝에 서쪽 후방(`Move: [-10, v]`)을 추가해 원술군 쪽으로 돌진하던 퇴장 버그 수정, (2) `ch19.json` `c19-yj13` 문추 격파 씬에서 Cast 키를 `낙마#문추`→`문추#낙마`(`Sprite: guards`, 문추 금빛 갑주 팔레트 상속) + `Dead: true`(grayscale 사망)로 교체, 문추 도주 목적지 `[6, 14]` 연장 및 `Drop` `After: 1.18` 동기화로 빈 말 `NE` 방향 유지 및 관우 베기 선행 낙마·시신 90도 회전 버그 수정 (`go test ./internal/scenes` 통과; `stage32r.json`의 `b32r-zhangfei-zhangren` `"clash"` 로드 오류 해소 후 MP4 재녹화 예정, `result/20261207/fix-yanjin-wenchou-fall/`)
+- 2026-12-07: `ver5/assets/scenes/ch25.json` (`c25-flood` / `c25-e05`): 초반 백하 좌상단 정찰 이동 시 `조홍·조인군#1~#10` 11명 중 5명이 `[8,30]`·`[8,32]`·`[8,35]`에 2~3중으로 겹쳐 멈추던 좌표를 11개 고유 진형 좌표(`u=6..10, v=29..36`, 기병 선봉·조홍 중앙·보병 2열)로 분리 — 정찰병·기병 겹침 버그 수정
+- 2026-12-07: `ver5/assets/scenes/ch26.json` (`c26-start`): 장판파 직전 양양성문 앞 씬의 유비 스프라이트를 `liubei_mounted_sword` → `liubei`(보병 전투 조형)로 변경 — 백성·보병 대열 앞에서의 시각적 어색함 해소
+- 2026-12-07: `ver5/internal/gui/{field,scene}.go`: (1) `field.go`의 사망 회색조(`u.grey`) 덮어쓰기 패스에 `u.toppled()` 회전 변환이 누락되어 바닥에 눕혀진 시체 위에 회색 탈진 병사가 이중(귀신처럼) 겹쳐 보이던 렌더링 버그 수정, (2) `scene.go` `castActor`에서 `Pose: "lie"`인데 `lie` 모션이 없는 전투 병사 스프라이트(`c26-village` 등)를 쓰러진 회색조 시신 상태로 자동 배치하도록 수정
+- 2026-12-07: `.agents/skills/scenario-plan/SKILL.md`, `ver5/assets/data/characters_story.json`, `tools/illustrations/portraits/{fullbody/yanyan.png,yanyan.png}`, `ver5/assets/graphics/portraits/yanyan.png`, `ver5/tools/mapgen/layouts/hero/map32r.txt`, `ver5/assets/scenario/hero/maps/map32r.json`, `ver5/tools/scene_maps/shu_luocheng_hall.py`, `ver5/assets/graphics/maps/S_luocheng_hall.json`, `ver5/assets/graphics/index.json`, `ver5/assets/scenario/hero/{story31r,story32r,explore32r_camp,stage32r,scenario,chronicle}.json`, `ver5/assets/scenes/ch32r.json`: 연의모드 3막 `32r 낙성 재공략 · 금안교(B32R)` 전체 구현 — 신규 아군 장수 엄안(`yanyan`, 연노병 Tier 2, 수묵 전신→256×256 초상), 서안 5칸 확장·서문 개방·금안교 통행 유지 `map32r.json(38×28)`, 신규 파촉 관아 씬 맵 `S_luocheng_hall.json`, 전투 전 장비·엄안·제갈량·조운 합류 및 총 10명 편성(필수 4명 유비·장비·조운·제갈량 + 자유 6명, 제갈량·조운 8턴 서안 `Reserve` 매복), 장비 vs 장임 5합 무승부 일기토 및 금안교 포획 보조목표(오의·오란·뇌동 합류) 구현, `rule` AI `hard` 캘리브레이션 **`+3`(Lv51, 5/5승, 평균 17.4턴, 목표 중)** 달성 및 60fps 클리어 영상·리포트 작성 (`result/20261207/32r-luocheng-retake-impl/`)
+- 2026-12-07: `ver5/assets/data/characters_story.json`: 엄안(`yanyan`) `Traits`/`Learn`에서 `sure_shot`(백발백중)·`grit`(근성)을 제거해 `["ambush_crit", "mountain_footing"]`(난전·산악지형보조) 2개로 간결화 — 사용자 요청 반영
+- 2026-12-07: `ver5/assets/scenario/hero/story32r.json`: 금안교 포획 보조목표 달성 시 오란·뇌동 합류를 제거하고 **오의(`wuyi`)만 합류**하도록 수정 — 사용자 요청 반영
+- 2026-12-07: `ver5/tools/mapgen/layouts/hero/map01.txt`, `ver5/assets/scenario/hero/maps/map01.json`: 1장 첫 전투 `B01 탁군 전투` 전투맵 전면 미관 개편(16×13 → 18×17, 기존 `stage01.json` 좌표 100% 유지) — 허공에 ㄷ자로 끊겨 있던 성벽과 텅 빈 성내 돌바닥을 닫힌 탁현 성곽(`x=2..12, y=10..15`, 현아 `io-`·민가 `iv-` 4채·성내 십자로 `l--`·단일 북문 `ip-`·남문 `m--`)으로 완성하고, 완만히 굽어지는 가도·성문 앞 광장·성 밖 객잔/민가(`gv-`)·2칸 연결 목책(`gz-`)·서쪽 태항산 기슭 산줄기(`n--`)·구릉(`u--`)·숲 군락(`gt-`)·동쪽 탁수 지류 개울(`w--`·여울 `s--`·나무다리 `wb-`) 및 외곽 자연 프레이밍·소품 `Props` 5종(`command_flag_yellow`, `banner_yellow`, `campfire`, `grain_cart`, `grain_sack`) 배치 (`internal/content`, `internal/scenes`, `internal/mapedit`, `internal/ai`, `_facecheck B01`, `_autoplay calibrate B01` Lv1 5/5승·평균 3.6턴 통과, 전후 JPG 캡처: `result/20261207/ch01-battle1-map-improvement/`)
+- 2026-12-08: `ver5/tools/mapgen/layouts/hero/map01.txt`, `ver5/assets/scenario/hero/maps/map01.json`: `B01` 동쪽 나무다리 `(14,7)` 양측 끊긴 길(`(9,7)`, `(17,7)`)을 평지(`l--`)로 이어 중앙 가도에서 동쪽 맵 끝까지 자연스럽게 연결 및 JPG 재캡처 (`result/20261207/ch01-battle1-map-improvement/B01_after.jpg`)
+- 2026-12-08: `ver5/assets/data/{characters_story,traits,equipment}.json`, `ver5/assets/scenario/hero/stage32r.json`: (1) 황충(`huangzhong`) 고유 특성 `sure_shot`(백발백중) → `range_power`(원거리 위력)으로 교체해 철태궁(`sure_shot`)과 중복 해소, (2) 피격 시 2턴 봉책 부여 특성 `hit_seal`(`봉책사격`, `hit_status:seal: 2`) 추가 및 `liguang_bow`(`이광의 활`) 특성을 `hit_seal`로 설정, (3) `B32R` 승리 보상에 `liguang_bow` 1개 추가 — 사용자 요청 반영
+- 2026-12-08: `ver5/assets/data/{game,terrain}.json`, `ver5/internal/cli/ascii.go`, `ver5/internal/content/terrain_test.go`, `ver5/tools/mapgen/layouts/hero/map01.txt`, `ver5/assets/scenario/hero/maps/map01.json`: 투명 이동 불가 구조물 `x`(**장애물**, 전 병종 `Cost: 0`) 추가 및 `B01`의 소품(`banner_yellow`, `command_flag_yellow`, `campfire`, `grain_cart`)을 소수점 좌표에서 정수 칸 중심 `(6,0)`·`(9,0)`·`(9,1)`·`(4,8)`으로 정렬해 `dx-`(장애물)·`gz-`(울타리) 칸과 1:1 일치시킴 — 소품 타일 어긋남 및 유닛 겹침 방지 (`result/20261207/ch01-battle1-map-improvement/B01_after.jpg`)

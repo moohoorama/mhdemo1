@@ -17,7 +17,7 @@ import (
 // a glyph tells the side: ' ' the player, '+' an AI ally, '!' the enemy.
 
 var groundGlyph = map[byte]string{'g': "   ", 'd': " . ", 'l': " ' ", 's': " ; ", 'w': "~~~", 'c': "###", 'i': " _ ", 'h': "^^^", 'm': "[ ]", 'u': " n ", 'U': " N ", 'n': "MMM", 'N': "MMM"}
-var structureGlyph = map[byte]string{'t': "TRE", 'v': "VIL", 'k': "CMP", 'o': "CST", 'p': "PAS", 'b': "BRG", 'z': "FNC"}
+var structureGlyph = map[byte]string{'t': "TRE", 'v': "VIL", 'k': "CMP", 'o': "CST", 'p': "PAS", 'b': "BRG", 'z': "FNC", 'x': "OBS"}
 var stateGlyph = map[byte]string{'e': "EMB", 'F': "FIR", 'x': "xxx", 'O': "[O]"}
 
 // cellGlyph is a battle cell's glyph: its state, else its structure, else its ground. Soot and

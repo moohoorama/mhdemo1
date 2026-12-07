@@ -406,6 +406,11 @@
    "Name": "울타리",
    "Glyph": "z",
    "Grounds": "gdisl"
+  },
+  "x": {
+   "Name": "장애물",
+   "Glyph": "x",
+   "Grounds": "gdisl"
   }
  },
  "States": {

@@ -1,0 +1,349 @@
+{
+ "Hero": "guanyu",
+ "Start": {
+  "Area": "town",
+  "At": [
+   19,
+   12
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
+   "Music": "golden-bamboo",
+   "At": [
+    3,
+    22
+   ],
+   "Exits": [
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
+     ],
+     "Object": [
+      10,
+      17
+     ],
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    }
+   ],
+   "People": {
+    "성문 병사#1": {
+     "At": [
+      1,
+      20
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Post": [
+      -1,
+      22
+     ],
+     "Talk": [
+      [
+       "",
+       "열흘째 큰비가 쏟아져 한수가 둑 끝까지 차올랐습니다. 번성 성안까지 물이 들어찼다더군요!"
+      ]
+     ]
+    },
+    "관평": {
+     "At": [
+      27,
+      21
+     ],
+     "Face": "SW",
+     "Sortie": {
+      "Ask": "번성 앞 물길로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "guanping",
+       "배마다 노꾼과 병사를 다 실어 두었습니다. 명령만 내리시면 곧바로 강을 건너 칠군을 치겠습니다."
+      ]
+     ]
+    },
+    "주창": {
+     "At": [
+      13,
+      19
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhoucang",
+       "헤엄이라면 누구에게도 안 집니다! 물에 빠진 위군 놈들은 제가 대도로 싹 건져 올리지요!"
+      ]
+     ]
+    },
+    "마량": {
+     "At": [
+      22,
+      23
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "maliang",
+       "우금은 근위병 정예를, 방덕은 기병과 궁기병을 이끌고 있습니다. 비와 물웅덩이에 갇힌 지금이 칠군을 단번에 꺾을 때입니다."
+      ]
+     ]
+    },
+    "마속": {
+     "At": [
+      24,
+      23
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "masu",
+       "방덕이란 자는 서량 출신으로 백마를 타고 관까지 짊어지고 왔다더군요. 물에 잠겨도 끝까지 버틸 놈이니 조심하셔야 합니다."
+      ]
+     ]
+    },
+    "장완": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "jiangwan",
+       "주공께서 한중왕에 오르셨다는 소식에 성안 사기가 하늘을 찌릅니다. 양양 군량과 뱃길 보급은 제가 챙기겠습니다."
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "양양 백성": {
+     "At": [
+      20,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "우리 주공께서 마침내 한중왕이 되셨다네! 이제 조조도 함부로 못 덤빌 거야!"
+      ]
+     ]
+    },
+    "나루 뱃사공": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "큰비에 물살이 거세지만 형주 배는 끄떡없소. 강 건너 번성 성안까지 물이 찼다더군."
+      ]
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "손권 군사가 서주에서 또 막혔다던데|그래서 요즘 강동이 조용한가 봐",
+     "Talk": [
+      [
+       "",
+       "오나라 손권이 서주 쪽에서 진척이 없다더군. 강동이 잠잠하니 우리도 북쪽에만 집중할 수 있겠소."
+      ]
+     ]
+    },
+    "우물가 아낙#1": {
+     "At": [
+      15,
+      33
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Chatter": "열흘째 비가 안 그치네|관 장군님이 계시니 걱정은 없어",
+     "Talk": [
+      [
+       "",
+       "장맛비가 이렇게 쏟아지는데도 장군님께서 앞장서 주시니 마음이 놓여요."
+      ]
+     ]
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "guanyu"
+  },
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "SE",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "비 오는 날엔 따뜻한 술이 최고지! 출진 전에 한 잔씩들 챙겨 가시오!"
+      ]
+     ]
+    }
+   }
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "mifang": {
+   "Where": "elsewhere",
+   "Place": "강릉 (형주 후방 수비)",
+   "Reason": "형주 후방 강릉성과 군량 보급을 지키고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "강릉 (군량 보급)",
+   "Reason": "미방과 함께 강릉에서 형주 후방 보급을 맡고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉 (성곽 수비)",
+   "Reason": "강릉성 방비를 맡고 있다"
+  },
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중왕 즉위)",
+   "Reason": "한중을 평정하고 한중왕에 올라 전선을 정비 중이다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 전선)",
+   "Reason": "유비 곁에서 한중 수비를 맡고 있다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 군정)",
+   "Reason": "유비를 보좌하며 한중 정비를 돕고 있다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 군정)",
+   "Reason": "한중왕 즉위 뒤 익주와 한중의 정무를 총괄하고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 수비)",
+   "Reason": "한중 방어선을 지키고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "양평관 (관문 수비)",
+   "Reason": "양평관 방어를 마치고 한중 수비를 맡고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "남정 (한중 군정)",
+   "Reason": "유비 곁에서 한중 방책을 정리하고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "한중 (북방 수비)",
+   "Reason": "한중 요충지를 지키고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정)",
+   "Reason": "성도 관청 문서와 익주 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정)",
+   "Reason": "성도 정리를 돕고 있다"
+  }
+ }
+}

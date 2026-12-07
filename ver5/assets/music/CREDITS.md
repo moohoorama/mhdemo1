@@ -12,9 +12,8 @@
 | 이름 | 어떤 음악 | 곡명 · 만든 이 | 출처 · 라이선스 | 쓰는 곳 |
 |---|---|---|---|---|
 | imperial-china-cinematic | 웅장한 관현악 주제곡 | Imperial China Cinematic · Shane Ivers | silvermansound.com · CC BY 4.0 (표기 필요, 아래) | 타이틀 |
-| china-trailer | 짧고 힘찬 예고편풍 | China Trailer · VitalSource | Pixabay · Pixabay Content License | 도원결의 (c01-e-oath) |
 | the-march | 행진하는 북과 관악 | 出征 (The March) · shanghaistoneman | Pixabay (AI 제작) · Pixabay Content License | 출진 준비 |
-| mountains-rivers | 넓고 느린 산수풍 | Mountains And Rivers Have Dreams · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 세계 지도 |
+| mountains-rivers | 넓고 느린 산수풍 | Mountains And Rivers Have Dreams · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 세계 지도, 1·2막 수묵 지도 해설 (`c01-prologue`, `c16-summary`, `c27-summary`, `c27v-summary`) |
 | golden-bamboo | 가볍고 평화로운 피리·현 | Breezes Through The Golden Bamboo · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 탐험, 평화로운 고을 |
 | quiet-water | 잔잔한 실내 | By The Quiet Water · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 주막, 상점 |
 | mystical-china | 어둡고 신비로운 | Mystical China · MusicInMedia | Pixabay · Pixabay Content License | 음울한 고을(길가 마을, 북해, 소패), 간옹의 급보 (c18-news) |
@@ -27,7 +26,7 @@
 | chinese-traditional | 기본 전투 | Chinese Traditional · moodmode | Pixabay · Pixabay Content License | 그 밖의 전투 |
 | war-drums-duel | 북 위주의 격렬한 일기토 | 일기토 (war drums) · 직접 생성 | ACE-Step v1 (2026-11-10) · Apache 2.0 모델, 생성물 자체 소유 | 일기토 |
 | painted-pavilion | 밝고 흐뭇한 | The Painted Pavilion · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 승리, 일이 잘 풀릴 때 (c08-p1) |
-| emerald-peaks | 고쟁·얼후의 평온한 아침 | Dawn Over The Emerald Peaks · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 유비의 거처, 복숭아 숲 (`S_liu_house`, `S_peach_grove`) |
+| emerald-peaks | 고쟁·얼후의 평온한 아침 | Dawn Over The Emerald Peaks · kaazoom | Pixabay (AI 제작) · Pixabay Content License | 유비의 거처, 복숭아 숲 (`S_liu_house`, `S_peach_grove`), 도원결의 (`c01-e-oath`) |
 | sad-melody | 슬픈 동양풍 선율 | Sad, melancolic, oriental melody · fidelfortune | Pixabay · Pixabay Content License | 슬픈 장면 (c03-start, c08-start) |
 
 ## Suno로 만든 곡
@@ -51,6 +50,7 @@
 | 01-village … 06-victory | 마을·관청·음모·전투·다급함·환희 여섯 테마 (GM 음색 MIDI) | `tools/music/compose.py`로 직접 작곡·렌더, 음색 TimGM6mb (GPL-2.0), `tools/music/README.md` |
 | sipmyeon-maebok | 십면매복 MIDI 렌더 | `tools/music/sipmyeon.py`로 직접 렌더 |
 | gosan-yusu, maehwa-samnong, yangchun-baekseol | 고산유수·매화삼농·양춘백설 렌더 | musics.zip 렌더, 출처 기록 없음 |
+| china-trailer | 짧고 힘찬 예고편풍 (이전 도원결의 곡) | China Trailer · VitalSource · Pixabay Content License |
 
 ## 표기 의무
 

@@ -238,7 +238,7 @@
      [
      ],
      [
-      [{"Actor": "조조", "Exit": true, "Speed": 1.6}, {"Actor": "하후돈", "Exit": true, "Speed": 1.6, "After": 0.5}]
+      [{"Actor": "조조", "Move": [3, -18], "Exit": true, "Speed": 1.6}, {"Actor": "하후돈", "Move": [4, -19], "Exit": true, "Speed": 1.6, "After": 0.1}]
      ]
     ]
    }

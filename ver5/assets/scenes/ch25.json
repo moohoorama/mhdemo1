@@ -3,29 +3,124 @@
   "c25-start": {
    "Map": "S_xuzhou_room",
    "Music": "suno-farewell",
-   "Nodes": ["c25-sick-news", "c25-start", "c25-a00", "c25-a00b", "c25-a00c", "c25-a00d", "c25-a01", "c25-a02", "c25-a03", "c25-a04", "c25-a05", "c25-a06", "c25-a07", "c25-a08"],
-   "Ambient": [{"CamAt": [3, 2]}],
+   "Nodes": [
+    "c25-sick-news",
+    "c25-start",
+    "c25-a00",
+    "c25-a00b",
+    "c25-a00c",
+    "c25-a00d",
+    "c25-a01",
+    "c25-a02",
+    "c25-a03",
+    "c25-a04",
+    "c25-a05",
+    "c25-a06",
+    "c25-a07",
+    "c25-a08"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      3,
+      2
+     ]
+    }
+   ],
    "Cast": {
-    "유표": {"At": [2, 1], "Face": "SE", "Hold": true, "Pose": "bed"},
-    "의원#1": {"At": [1, 2], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder"},
-    "시녀#1": {"At": [3, 1], "Face": "SW", "Faction": "merchant", "Sprite": "commoner_woman"},
-    "유비": {"At": [2, 2], "Face": "NE", "Off": true}
+    "유표": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SE",
+     "Hold": true,
+     "Pose": "bed"
+    },
+    "의원#1": {
+     "At": [
+      1,
+      2
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_elder"
+    },
+    "시녀#1": {
+     "At": [
+      3,
+      1
+     ],
+     "Face": "SW",
+     "Faction": "merchant",
+     "Sprite": "commoner_woman"
+    },
+    "유비": {
+     "At": [
+      2,
+      2
+     ],
+     "Face": "NE",
+     "Off": true
+    }
    },
    "Beats": {
     "c25-a00": [
      [
-      [{"Actor": "유비", "Move": [2, 2], "Via": [[3, 4]], "Enter": [3, 7], "Speed": 1.6}, {"Actor": "의원#1", "Face": "SE"}],
-      [{"Actor": "유비", "Face": "NE"}, {"Actor": "의원#1", "Face": "NE"}]
+      [
+       {
+        "Actor": "유비",
+        "Move": [
+         2,
+         2
+        ],
+        "Via": [
+         [
+          3,
+          4
+         ]
+        ],
+        "Enter": [
+         3,
+         7
+        ],
+        "Speed": 1.6
+       },
+       {
+        "Actor": "의원#1",
+        "Face": "SE"
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Face": "NE"
+       },
+       {
+        "Actor": "의원#1",
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c25-a03": [
      [
-      [{"Actor": "유비", "Emote": "…"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c25-a07": [
      [
-      [{"Actor": "유비", "Play": "action"}]
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }
@@ -33,43 +128,189 @@
   "c25-road": {
    "Map": "S_xiaopei_office",
    "Music": "suno-story",
-   "Nodes": ["c25-road", "c25-yr-00", "c25-yr-00b", "c25-yr-00c", "c25-yr-01", "c25-yr-02", "c25-b01", "c25-b02", "c25-b03", "c25-b04", "c25-b05", "c25-b06", "c25-b07", "c25-b08"],
+   "Nodes": [
+    "c25-road",
+    "c25-yr-00",
+    "c25-yr-00b",
+    "c25-yr-00c",
+    "c25-yr-01",
+    "c25-yr-02",
+    "c25-b01",
+    "c25-b02",
+    "c25-b03",
+    "c25-b04",
+    "c25-b05",
+    "c25-b06",
+    "c25-b07",
+    "c25-b08"
+   ],
    "Cast": {
-    "유비": {"At": [2, 4], "Face": "NE", "Stay": true},
-    "간옹": {"At": [1, 3], "Face": "SE"},
-    "장비": {"At": [7.25, 4.25], "Face": "NW", "Off": true},
-    "송충": {"At": [7.25, 4.25], "Face": "NW", "Off": true},
-    "제갈량": {"At": [2, 3], "Face": "SW"}
+    "유비": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "NE",
+     "Stay": true
+    },
+    "간옹": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "SE"
+    },
+    "장비": {
+     "At": [
+      7.25,
+      4.25
+     ],
+     "Face": "NW",
+     "Off": true
+    },
+    "송충": {
+     "At": [
+      7.25,
+      4.25
+     ],
+     "Face": "NW",
+     "Off": true
+    },
+    "제갈량": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SW"
+    }
    },
    "Beats": {
     "c25-yr-00": [
      [
-      [{"Actor": "유비", "Move": [2, 4], "Speed": 1.6}, {"Actor": "제갈량", "Face": "SW"}, {"Actor": "간옹", "Face": "SE"}],
-      [{"Actor": "유비", "Face": "NE"}, {"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "유비",
+        "Move": [
+         2,
+         4
+        ],
+        "Speed": 1.6
+       },
+       {
+        "Actor": "제갈량",
+        "Face": "SW"
+       },
+       {
+        "Actor": "간옹",
+        "Face": "SE"
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Face": "NE"
+       },
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c25-b01": [
      [
-      [{"Actor": "장비", "Move": [3, 4], "Via": [[3, 4.25]], "Enter": [7.25, 4.25], "Face": "NW"}, {"Actor": "송충", "Move": [3, 5], "Enter": [7.25, 4.25], "After": 0.45, "Face": "NW"}],
-      [{"Actor": "유비", "Face": "SE"}, {"Actor": "제갈량", "Face": "SW"}]
+      [
+       {
+        "Actor": "장비",
+        "Move": [
+         3,
+         4
+        ],
+        "Via": [
+         [
+          3,
+          4.25
+         ]
+        ],
+        "Enter": [
+         7.25,
+         4.25
+        ],
+        "Face": "NW"
+       },
+       {
+        "Actor": "송충",
+        "Move": [
+         3,
+         5
+        ],
+        "Enter": [
+         7.25,
+         4.25
+        ],
+        "After": 0.45,
+        "Face": "NW"
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Face": "SE"
+       },
+       {
+        "Actor": "제갈량",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c25-b02": [
      [
-      [{"Actor": "송충", "Play": "action"}]
+      [
+       {
+        "Actor": "송충",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c25-b07": [
      [
-      [{"Actor": "장비", "Face": "SW"}]
+      [
+       {
+        "Actor": "장비",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c25-b08": [
      [
-      [{"Actor": "장비", "Face": "NW"}]
+      [
+       {
+        "Actor": "장비",
+        "Face": "NW"
+       }
+      ]
      ],
      [
-      [{"Actor": "송충", "Move": [7.25, 4.25], "Via": [[3, 4.25]], "Exit": true, "Speed": 2}]
+      [
+       {
+        "Actor": "송충",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          3,
+          4.25
+         ]
+        ],
+        "Exit": true,
+        "Speed": 2
+       }
+      ]
      ]
     ]
    }
@@ -77,39 +318,124 @@
   "c25-office": {
    "Map": "S_xiaopei_office",
    "Music": "suno-story",
-   "Nodes": ["c25-office", "c25-c00", "c25-c01", "c25-c02", "c25-c03", "c25-c04f", "c25-c05f", "c25-c04n", "c25-c05n", "c25-c06", "c25-c07", "c25-c08", "c25-c09", "c25-c10", "c25-c11", "c25-c11b", "c25-c11c", "c25-c11d", "c25-c11e", "c25-c11f", "c25-c12", "c25-c12b", "c25-c13"],
+   "Nodes": [
+    "c25-office",
+    "c25-c00",
+    "c25-c01",
+    "c25-c02",
+    "c25-c03",
+    "c25-c04f",
+    "c25-c05f",
+    "c25-c04n",
+    "c25-c05n",
+    "c25-c06",
+    "c25-c07",
+    "c25-c08",
+    "c25-c09",
+    "c25-c10",
+    "c25-c11",
+    "c25-c11b",
+    "c25-c11c",
+    "c25-c11d",
+    "c25-c11e",
+    "c25-c11f",
+    "c25-c12",
+    "c25-c12b",
+    "c25-c13"
+   ],
    "Cast": {
-    "유비": {"At": [2, 1], "Face": "SW"},
-    "제갈량": {"At": [2, 3], "Face": "NE"},
-    "관우": {"At": [1, 3], "Face": "NE"},
-    "장비": {"At": [3, 3], "Face": "NW"},
-    "간옹": {"At": [4, 2], "Face": "NW"},
-    "이적": {"At": [4, 3], "Face": "NW"}
+    "유비": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SW"
+    },
+    "제갈량": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "NE"
+    },
+    "관우": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "NE"
+    },
+    "장비": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NW"
+    },
+    "간옹": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "이적": {
+     "At": [
+      4,
+      3
+     ],
+     "Face": "NW"
+    }
    },
    "Beats": {
     "c25-c11": [
      [
-      [{"Actor": "장비", "Face": "NE"}]
+      [
+       {
+        "Actor": "장비",
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c25-c11b": [
      [
-      [{"Actor": "관우", "Emote": "…"}]
+      [
+       {
+        "Actor": "관우",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c25-c11f": [
      [
-      [{"Actor": "제갈량", "Look": "NW"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Look": "NW"
+       }
+      ]
      ]
     ],
     "c25-c12": [
      [
-      [{"Actor": "제갈량", "Face": "NE"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c25-c13": [
      [
-      [{"Actor": "관우", "Play": "action"}]
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }
@@ -118,28 +444,121 @@
    "Map": "S_baihe_dike",
    "Time": "night",
    "Music": "mountains-rivers",
-   "Nodes": ["c25-dike", "c25-d01", "c25-d02"],
-   "Ambient": [{"CamAt": [18, 8]}],
+   "Nodes": [
+    "c25-dike",
+    "c25-d01",
+    "c25-d02"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      18,
+      8
+     ]
+    }
+   ],
    "Cast": {
-    "관우": {"At": [19, 7], "Face": "SE"},
-    "미축": {"At": [20, 7], "Face": "NW"},
-    "병사#1": {"At": [13, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#2": {"At": [16, 8], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#3": {"At": [15, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#4": {"At": [21, 11], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#5": {"At": [9, 9], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#6": {"At": [23, 11], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#7": {"At": [22, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"}
+    "관우": {
+     "At": [
+      19,
+      7
+     ],
+     "Face": "SE"
+    },
+    "미축": {
+     "At": [
+      20,
+      7
+     ],
+     "Face": "NW"
+    },
+    "병사#1": {
+     "At": [
+      13,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#2": {
+     "At": [
+      16,
+      8
+     ],
+     "Face": "NE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#3": {
+     "At": [
+      15,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#4": {
+     "At": [
+      21,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#5": {
+     "At": [
+      9,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#6": {
+     "At": [
+      23,
+      11
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#7": {
+     "At": [
+      22,
+      9
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    }
    },
    "Beats": {
     "c25-d01": [
      [
-      [{"Actor": "병사#1", "Chatter": "영차|영차"}, {"Actor": "병사#2", "Chatter": "하나 더!"}]
+      [
+       {
+        "Actor": "병사#1",
+        "Chatter": "영차|영차"
+       },
+       {
+        "Actor": "병사#2",
+        "Chatter": "하나 더!"
+       }
+      ]
      ]
     ],
     "c25-d02": [
      [
-      [{"Actor": "관우", "Face": "NE"}]
+      [
+       {
+        "Actor": "관우",
+        "Face": "NE"
+       }
+      ]
      ]
     ]
    }
@@ -148,17 +567,59 @@
    "Map": "S_xiapi_siege",
    "Time": "memory",
    "Music": "emerald-peaks",
-   "Nodes": ["c25-flash1", "c25-d03", "c25-d04", "c25-d05", "c25-d06", "c25-d07", "c25-d08", "c25-d09"],
+   "Nodes": [
+    "c25-flash1",
+    "c25-d03",
+    "c25-d04",
+    "c25-d05",
+    "c25-d06",
+    "c25-d07",
+    "c25-d08",
+    "c25-d09"
+   ],
    "Cast": {
-    "관우": {"At": [18, 16], "Face": "SE"},
-    "병사": {"At": [17, 15], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#1": {"At": [17, 17], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
-    "노파": {"At": [20, 16], "Face": "NW"}
+    "관우": {
+     "At": [
+      18,
+      16
+     ],
+     "Face": "SE"
+    },
+    "병사": {
+     "At": [
+      17,
+      15
+     ],
+     "Face": "SE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#1": {
+     "At": [
+      17,
+      17
+     ],
+     "Face": "SE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "노파": {
+     "At": [
+      20,
+      16
+     ],
+     "Face": "NW"
+    }
    },
    "Beats": {
     "c25-d09": [
      [
-      [{"Actor": "관우", "Face": "NW"}]
+      [
+       {
+        "Actor": "관우",
+        "Face": "NW"
+       }
+      ]
      ]
     ]
    }
@@ -168,334 +629,2887 @@
    "Time": "memory",
    "Music": "suno-last-stand",
    "Steps": 0.33,
-   "Nodes": ["c25-flash2", "c25-d10", "c25-d11", "c25-d12", "c25-d13"],
-   "Ambient": [{"CamAt": [3, 8]}, {"Zoom": 2}],
+   "Nodes": [
+    "c25-flash2",
+    "c25-d10",
+    "c25-d11",
+    "c25-d12",
+    "c25-d13"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      3,
+      8
+     ]
+    },
+    {
+     "Zoom": 2
+    }
+   ],
    "Cast": {
-    "관우": {"At": [3, 9], "Face": "SW", "Sprite": "guanyu"},
-    "장료": {"At": [3, 30], "Face": "NE", "Sprite": "zhangliao", "Off": true},
-    "병사#1": {"At": [1, 4], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
-    "병사#2": {"At": [2, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#3": {"At": [3, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#4": {"At": [4, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#5": {"At": [5, 4], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
-    "병사#6": {"At": [1, 5], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#7": {"At": [2, 5], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#8": {"At": [3, 5], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#9": {"At": [4, 5], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#10": {"At": [5, 5], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#11": {"At": [1, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#12": {"At": [2, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#13": {"At": [3, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#14": {"At": [4, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#15": {"At": [5, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#16": {"At": [1, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
-    "병사#17": {"At": [2, 7], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
-    "병사#18": {"At": [3, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
-    "병사#19": {"At": [4, 7], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
-    "병사#20": {"At": [5, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
-    "조조군#1": {"At": [-5, 6], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#2": {"At": [11, 6], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#3": {"At": [-6, 6], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#4": {"At": [12, 6], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#5": {"At": [-7, 6], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#6": {"At": [13, 6], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#7": {"At": [-8, 6], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#8": {"At": [14, 6], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#9": {"At": [-9, 6], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#10": {"At": [15, 6], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#11": {"At": [-5, 7], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#12": {"At": [11, 7], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#13": {"At": [-6, 7], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#14": {"At": [12, 7], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#15": {"At": [-7, 7], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#16": {"At": [13, 7], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#17": {"At": [-8, 7], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#18": {"At": [14, 7], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#19": {"At": [-9, 7], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#20": {"At": [15, 7], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#21": {"At": [-5, 8], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#22": {"At": [11, 8], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#23": {"At": [-6, 8], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#24": {"At": [12, 8], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#25": {"At": [-7, 8], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#26": {"At": [13, 8], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#27": {"At": [-8, 8], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#28": {"At": [14, 8], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#29": {"At": [-9, 8], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#30": {"At": [15, 8], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#31": {"At": [-5, 9], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#32": {"At": [11, 9], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#33": {"At": [-6, 9], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#34": {"At": [12, 9], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#35": {"At": [-7, 9], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#36": {"At": [13, 9], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#37": {"At": [-8, 9], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#38": {"At": [14, 9], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#39": {"At": [-9, 9], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#40": {"At": [15, 9], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#41": {"At": [-5, 10], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#42": {"At": [11, 10], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#43": {"At": [-6, 10], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#44": {"At": [12, 10], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#45": {"At": [-7, 10], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#46": {"At": [13, 10], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#47": {"At": [-8, 10], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#48": {"At": [14, 10], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#49": {"At": [-9, 10], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#50": {"At": [15, 10], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#51": {"At": [-5, 11], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#52": {"At": [11, 11], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#53": {"At": [-6, 11], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#54": {"At": [12, 11], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#55": {"At": [-7, 11], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#56": {"At": [13, 11], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#57": {"At": [-8, 11], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#58": {"At": [14, 11], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#59": {"At": [-9, 11], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#60": {"At": [15, 11], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#61": {"At": [-5, 12], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#62": {"At": [11, 12], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#63": {"At": [-6, 12], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#64": {"At": [12, 12], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#65": {"At": [-7, 12], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#66": {"At": [13, 12], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#67": {"At": [-8, 12], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#68": {"At": [14, 12], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#69": {"At": [-9, 12], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#70": {"At": [15, 12], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#71": {"At": [-5, 13], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#72": {"At": [11, 13], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#73": {"At": [-6, 13], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#74": {"At": [12, 13], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#75": {"At": [-7, 13], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#76": {"At": [13, 13], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#77": {"At": [-8, 13], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#78": {"At": [14, 13], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#79": {"At": [-9, 13], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#80": {"At": [15, 13], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#81": {"At": [-5, 14], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#82": {"At": [11, 14], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#83": {"At": [-6, 14], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#84": {"At": [12, 14], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#85": {"At": [-7, 14], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#86": {"At": [13, 14], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#87": {"At": [-8, 14], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#88": {"At": [14, 14], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#89": {"At": [-9, 14], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#90": {"At": [15, 14], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#91": {"At": [-5, 15], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#92": {"At": [11, 15], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#93": {"At": [-6, 15], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#94": {"At": [12, 15], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#95": {"At": [-7, 15], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#96": {"At": [13, 15], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#97": {"At": [-8, 15], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#98": {"At": [14, 15], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#99": {"At": [-9, 15], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#100": {"At": [15, 15], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#101": {"At": [-5, 16], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#102": {"At": [11, 16], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#103": {"At": [-6, 16], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#104": {"At": [12, 16], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#105": {"At": [-7, 16], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#106": {"At": [13, 16], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#107": {"At": [-8, 16], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#108": {"At": [14, 16], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#109": {"At": [-9, 16], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#110": {"At": [15, 16], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#111": {"At": [-5, 17], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#112": {"At": [11, 17], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#113": {"At": [-6, 17], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#114": {"At": [12, 17], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#115": {"At": [-7, 17], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#116": {"At": [13, 17], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#117": {"At": [-8, 17], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#118": {"At": [14, 17], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#119": {"At": [-9, 17], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#120": {"At": [15, 17], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#121": {"At": [-5, 18], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#122": {"At": [11, 18], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#123": {"At": [-6, 18], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#124": {"At": [12, 18], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#125": {"At": [-7, 18], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#126": {"At": [13, 18], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#127": {"At": [-8, 18], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#128": {"At": [14, 18], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#129": {"At": [-9, 18], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#130": {"At": [15, 18], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#131": {"At": [-5, 19], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#132": {"At": [11, 19], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#133": {"At": [-6, 19], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#134": {"At": [12, 19], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#135": {"At": [-7, 19], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#136": {"At": [13, 19], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#137": {"At": [-8, 19], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#138": {"At": [14, 19], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#139": {"At": [-9, 19], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#140": {"At": [15, 19], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#141": {"At": [-5, 20], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#142": {"At": [11, 20], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#143": {"At": [-6, 20], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#144": {"At": [12, 20], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#145": {"At": [-7, 20], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#146": {"At": [13, 20], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#147": {"At": [-8, 20], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#148": {"At": [14, 20], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#149": {"At": [-9, 20], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#150": {"At": [15, 20], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#151": {"At": [-5, 21], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#152": {"At": [11, 21], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#153": {"At": [-6, 21], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#154": {"At": [12, 21], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#155": {"At": [-7, 21], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#156": {"At": [13, 21], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#157": {"At": [-8, 21], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#158": {"At": [14, 21], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#159": {"At": [-9, 21], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#160": {"At": [15, 21], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#161": {"At": [-5, 22], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#162": {"At": [11, 22], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#163": {"At": [-6, 22], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#164": {"At": [12, 22], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#165": {"At": [-7, 22], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#166": {"At": [13, 22], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#167": {"At": [-8, 22], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#168": {"At": [14, 22], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#169": {"At": [-9, 22], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#170": {"At": [15, 22], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#171": {"At": [-5, 23], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#172": {"At": [11, 23], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#173": {"At": [-6, 23], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#174": {"At": [12, 23], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#175": {"At": [-7, 23], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#176": {"At": [13, 23], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#177": {"At": [-8, 23], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#178": {"At": [14, 23], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#179": {"At": [-9, 23], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#180": {"At": [15, 23], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#181": {"At": [-5, 24], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#182": {"At": [11, 24], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#183": {"At": [-6, 24], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#184": {"At": [12, 24], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#185": {"At": [-7, 24], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#186": {"At": [13, 24], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#187": {"At": [-8, 24], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#188": {"At": [14, 24], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#189": {"At": [-9, 24], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#190": {"At": [15, 24], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#191": {"At": [-5, 25], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#192": {"At": [11, 25], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#193": {"At": [-6, 25], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#194": {"At": [12, 25], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#195": {"At": [-7, 25], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#196": {"At": [13, 25], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#197": {"At": [-8, 25], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#198": {"At": [14, 25], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#199": {"At": [-9, 25], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#200": {"At": [15, 25], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#201": {"At": [-5, 26], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#202": {"At": [11, 26], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#203": {"At": [-6, 26], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#204": {"At": [12, 26], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#205": {"At": [-7, 26], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#206": {"At": [13, 26], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#207": {"At": [-8, 26], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#208": {"At": [14, 26], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#209": {"At": [-9, 26], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#210": {"At": [15, 26], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#211": {"At": [-5, 27], "Face": "SE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#212": {"At": [11, 27], "Face": "NW", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#213": {"At": [-6, 27], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#214": {"At": [12, 27], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#215": {"At": [-7, 27], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#216": {"At": [13, 27], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#217": {"At": [-8, 27], "Face": "SE", "Faction": "wei", "Sprite": "archer"},
-    "조조군#218": {"At": [14, 27], "Face": "NW", "Faction": "wei", "Sprite": "archer"},
-    "조조군#219": {"At": [-9, 27], "Face": "SE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#220": {"At": [15, 27], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#221": {"At": [-9, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#222": {"At": [-8, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#223": {"At": [-7, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#224": {"At": [-6, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#225": {"At": [-5, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#226": {"At": [-4, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#227": {"At": [-3, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#228": {"At": [-2, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#229": {"At": [-1, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#230": {"At": [0, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#231": {"At": [1, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#232": {"At": [2, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#233": {"At": [4, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#234": {"At": [5, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#235": {"At": [6, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#236": {"At": [7, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#237": {"At": [8, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#238": {"At": [9, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#239": {"At": [10, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#240": {"At": [11, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#241": {"At": [12, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#242": {"At": [13, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#243": {"At": [14, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#244": {"At": [15, 28], "Face": "NE", "Faction": "wei", "Sprite": "pikeman"},
-    "조조군#245": {"At": [-9, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#246": {"At": [-8, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#247": {"At": [-7, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#248": {"At": [-6, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#249": {"At": [-5, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#250": {"At": [-4, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#251": {"At": [-3, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#252": {"At": [-2, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#253": {"At": [-1, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#254": {"At": [0, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#255": {"At": [1, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#256": {"At": [2, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#257": {"At": [4, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#258": {"At": [5, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#259": {"At": [6, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#260": {"At": [7, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#261": {"At": [8, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#262": {"At": [9, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#263": {"At": [10, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#264": {"At": [11, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#265": {"At": [12, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#266": {"At": [13, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#267": {"At": [14, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#268": {"At": [15, 29], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "조조군#269": {"At": [-9, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#270": {"At": [-8, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#271": {"At": [-7, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#272": {"At": [-6, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#273": {"At": [-5, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#274": {"At": [-4, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#275": {"At": [-3, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#276": {"At": [-2, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#277": {"At": [-1, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#278": {"At": [0, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#279": {"At": [1, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#280": {"At": [2, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#281": {"At": [4, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#282": {"At": [5, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#283": {"At": [6, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#284": {"At": [7, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#285": {"At": [8, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#286": {"At": [9, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#287": {"At": [10, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#288": {"At": [11, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#289": {"At": [12, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#290": {"At": [13, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#291": {"At": [14, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조조군#292": {"At": [15, 30], "Face": "NE", "Faction": "wei", "Sprite": "light_cavalry"}
+    "관우": {
+     "At": [
+      3,
+      9
+     ],
+     "Face": "SW",
+     "Sprite": "guanyu"
+    },
+    "장료": {
+     "At": [
+      3,
+      30
+     ],
+     "Face": "NE",
+     "Sprite": "zhangliao",
+     "Off": true
+    },
+    "병사#1": {
+     "At": [
+      1,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "pikeman"
+    },
+    "병사#2": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#3": {
+     "At": [
+      3,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#4": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#5": {
+     "At": [
+      5,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "pikeman"
+    },
+    "병사#6": {
+     "At": [
+      1,
+      5
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#7": {
+     "At": [
+      2,
+      5
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#8": {
+     "At": [
+      3,
+      5
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#9": {
+     "At": [
+      4,
+      5
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#10": {
+     "At": [
+      5,
+      5
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#11": {
+     "At": [
+      1,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#12": {
+     "At": [
+      2,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#13": {
+     "At": [
+      3,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#14": {
+     "At": [
+      4,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#15": {
+     "At": [
+      5,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#16": {
+     "At": [
+      1,
+      7
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_cavalry"
+    },
+    "병사#17": {
+     "At": [
+      2,
+      7
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "archer"
+    },
+    "병사#18": {
+     "At": [
+      3,
+      7
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_cavalry"
+    },
+    "병사#19": {
+     "At": [
+      4,
+      7
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "archer"
+    },
+    "병사#20": {
+     "At": [
+      5,
+      7
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#1": {
+     "At": [
+      -5,
+      6
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#2": {
+     "At": [
+      11,
+      6
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#3": {
+     "At": [
+      -6,
+      6
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#4": {
+     "At": [
+      12,
+      6
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#5": {
+     "At": [
+      -7,
+      6
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#6": {
+     "At": [
+      13,
+      6
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#7": {
+     "At": [
+      -8,
+      6
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#8": {
+     "At": [
+      14,
+      6
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#9": {
+     "At": [
+      -9,
+      6
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#10": {
+     "At": [
+      15,
+      6
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#11": {
+     "At": [
+      -5,
+      7
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#12": {
+     "At": [
+      11,
+      7
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#13": {
+     "At": [
+      -6,
+      7
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#14": {
+     "At": [
+      12,
+      7
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#15": {
+     "At": [
+      -7,
+      7
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#16": {
+     "At": [
+      13,
+      7
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#17": {
+     "At": [
+      -8,
+      7
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#18": {
+     "At": [
+      14,
+      7
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#19": {
+     "At": [
+      -9,
+      7
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#20": {
+     "At": [
+      15,
+      7
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#21": {
+     "At": [
+      -5,
+      8
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#22": {
+     "At": [
+      11,
+      8
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#23": {
+     "At": [
+      -6,
+      8
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#24": {
+     "At": [
+      12,
+      8
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#25": {
+     "At": [
+      -7,
+      8
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#26": {
+     "At": [
+      13,
+      8
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#27": {
+     "At": [
+      -8,
+      8
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#28": {
+     "At": [
+      14,
+      8
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#29": {
+     "At": [
+      -9,
+      8
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#30": {
+     "At": [
+      15,
+      8
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#31": {
+     "At": [
+      -5,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#32": {
+     "At": [
+      11,
+      9
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#33": {
+     "At": [
+      -6,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#34": {
+     "At": [
+      12,
+      9
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#35": {
+     "At": [
+      -7,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#36": {
+     "At": [
+      13,
+      9
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#37": {
+     "At": [
+      -8,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#38": {
+     "At": [
+      14,
+      9
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#39": {
+     "At": [
+      -9,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#40": {
+     "At": [
+      15,
+      9
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#41": {
+     "At": [
+      -5,
+      10
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#42": {
+     "At": [
+      11,
+      10
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#43": {
+     "At": [
+      -6,
+      10
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#44": {
+     "At": [
+      12,
+      10
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#45": {
+     "At": [
+      -7,
+      10
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#46": {
+     "At": [
+      13,
+      10
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#47": {
+     "At": [
+      -8,
+      10
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#48": {
+     "At": [
+      14,
+      10
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#49": {
+     "At": [
+      -9,
+      10
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#50": {
+     "At": [
+      15,
+      10
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#51": {
+     "At": [
+      -5,
+      11
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#52": {
+     "At": [
+      11,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#53": {
+     "At": [
+      -6,
+      11
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#54": {
+     "At": [
+      12,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#55": {
+     "At": [
+      -7,
+      11
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#56": {
+     "At": [
+      13,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#57": {
+     "At": [
+      -8,
+      11
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#58": {
+     "At": [
+      14,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#59": {
+     "At": [
+      -9,
+      11
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#60": {
+     "At": [
+      15,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#61": {
+     "At": [
+      -5,
+      12
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#62": {
+     "At": [
+      11,
+      12
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#63": {
+     "At": [
+      -6,
+      12
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#64": {
+     "At": [
+      12,
+      12
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#65": {
+     "At": [
+      -7,
+      12
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#66": {
+     "At": [
+      13,
+      12
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#67": {
+     "At": [
+      -8,
+      12
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#68": {
+     "At": [
+      14,
+      12
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#69": {
+     "At": [
+      -9,
+      12
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#70": {
+     "At": [
+      15,
+      12
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#71": {
+     "At": [
+      -5,
+      13
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#72": {
+     "At": [
+      11,
+      13
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#73": {
+     "At": [
+      -6,
+      13
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#74": {
+     "At": [
+      12,
+      13
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#75": {
+     "At": [
+      -7,
+      13
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#76": {
+     "At": [
+      13,
+      13
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#77": {
+     "At": [
+      -8,
+      13
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#78": {
+     "At": [
+      14,
+      13
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#79": {
+     "At": [
+      -9,
+      13
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#80": {
+     "At": [
+      15,
+      13
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#81": {
+     "At": [
+      -5,
+      14
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#82": {
+     "At": [
+      11,
+      14
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#83": {
+     "At": [
+      -6,
+      14
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#84": {
+     "At": [
+      12,
+      14
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#85": {
+     "At": [
+      -7,
+      14
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#86": {
+     "At": [
+      13,
+      14
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#87": {
+     "At": [
+      -8,
+      14
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#88": {
+     "At": [
+      14,
+      14
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#89": {
+     "At": [
+      -9,
+      14
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#90": {
+     "At": [
+      15,
+      14
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#91": {
+     "At": [
+      -5,
+      15
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#92": {
+     "At": [
+      11,
+      15
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#93": {
+     "At": [
+      -6,
+      15
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#94": {
+     "At": [
+      12,
+      15
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#95": {
+     "At": [
+      -7,
+      15
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#96": {
+     "At": [
+      13,
+      15
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#97": {
+     "At": [
+      -8,
+      15
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#98": {
+     "At": [
+      14,
+      15
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#99": {
+     "At": [
+      -9,
+      15
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#100": {
+     "At": [
+      15,
+      15
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#101": {
+     "At": [
+      -5,
+      16
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#102": {
+     "At": [
+      11,
+      16
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#103": {
+     "At": [
+      -6,
+      16
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#104": {
+     "At": [
+      12,
+      16
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#105": {
+     "At": [
+      -7,
+      16
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#106": {
+     "At": [
+      13,
+      16
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#107": {
+     "At": [
+      -8,
+      16
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#108": {
+     "At": [
+      14,
+      16
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#109": {
+     "At": [
+      -9,
+      16
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#110": {
+     "At": [
+      15,
+      16
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#111": {
+     "At": [
+      -5,
+      17
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#112": {
+     "At": [
+      11,
+      17
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#113": {
+     "At": [
+      -6,
+      17
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#114": {
+     "At": [
+      12,
+      17
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#115": {
+     "At": [
+      -7,
+      17
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#116": {
+     "At": [
+      13,
+      17
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#117": {
+     "At": [
+      -8,
+      17
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#118": {
+     "At": [
+      14,
+      17
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#119": {
+     "At": [
+      -9,
+      17
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#120": {
+     "At": [
+      15,
+      17
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#121": {
+     "At": [
+      -5,
+      18
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#122": {
+     "At": [
+      11,
+      18
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#123": {
+     "At": [
+      -6,
+      18
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#124": {
+     "At": [
+      12,
+      18
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#125": {
+     "At": [
+      -7,
+      18
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#126": {
+     "At": [
+      13,
+      18
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#127": {
+     "At": [
+      -8,
+      18
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#128": {
+     "At": [
+      14,
+      18
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#129": {
+     "At": [
+      -9,
+      18
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#130": {
+     "At": [
+      15,
+      18
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#131": {
+     "At": [
+      -5,
+      19
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#132": {
+     "At": [
+      11,
+      19
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#133": {
+     "At": [
+      -6,
+      19
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#134": {
+     "At": [
+      12,
+      19
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#135": {
+     "At": [
+      -7,
+      19
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#136": {
+     "At": [
+      13,
+      19
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#137": {
+     "At": [
+      -8,
+      19
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#138": {
+     "At": [
+      14,
+      19
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#139": {
+     "At": [
+      -9,
+      19
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#140": {
+     "At": [
+      15,
+      19
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#141": {
+     "At": [
+      -5,
+      20
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#142": {
+     "At": [
+      11,
+      20
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#143": {
+     "At": [
+      -6,
+      20
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#144": {
+     "At": [
+      12,
+      20
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#145": {
+     "At": [
+      -7,
+      20
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#146": {
+     "At": [
+      13,
+      20
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#147": {
+     "At": [
+      -8,
+      20
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#148": {
+     "At": [
+      14,
+      20
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#149": {
+     "At": [
+      -9,
+      20
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#150": {
+     "At": [
+      15,
+      20
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#151": {
+     "At": [
+      -5,
+      21
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#152": {
+     "At": [
+      11,
+      21
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#153": {
+     "At": [
+      -6,
+      21
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#154": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#155": {
+     "At": [
+      -7,
+      21
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#156": {
+     "At": [
+      13,
+      21
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#157": {
+     "At": [
+      -8,
+      21
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#158": {
+     "At": [
+      14,
+      21
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#159": {
+     "At": [
+      -9,
+      21
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#160": {
+     "At": [
+      15,
+      21
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#161": {
+     "At": [
+      -5,
+      22
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#162": {
+     "At": [
+      11,
+      22
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#163": {
+     "At": [
+      -6,
+      22
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#164": {
+     "At": [
+      12,
+      22
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#165": {
+     "At": [
+      -7,
+      22
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#166": {
+     "At": [
+      13,
+      22
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#167": {
+     "At": [
+      -8,
+      22
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#168": {
+     "At": [
+      14,
+      22
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#169": {
+     "At": [
+      -9,
+      22
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#170": {
+     "At": [
+      15,
+      22
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#171": {
+     "At": [
+      -5,
+      23
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#172": {
+     "At": [
+      11,
+      23
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#173": {
+     "At": [
+      -6,
+      23
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#174": {
+     "At": [
+      12,
+      23
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#175": {
+     "At": [
+      -7,
+      23
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#176": {
+     "At": [
+      13,
+      23
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#177": {
+     "At": [
+      -8,
+      23
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#178": {
+     "At": [
+      14,
+      23
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#179": {
+     "At": [
+      -9,
+      23
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#180": {
+     "At": [
+      15,
+      23
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#181": {
+     "At": [
+      -5,
+      24
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#182": {
+     "At": [
+      11,
+      24
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#183": {
+     "At": [
+      -6,
+      24
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#184": {
+     "At": [
+      12,
+      24
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#185": {
+     "At": [
+      -7,
+      24
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#186": {
+     "At": [
+      13,
+      24
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#187": {
+     "At": [
+      -8,
+      24
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#188": {
+     "At": [
+      14,
+      24
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#189": {
+     "At": [
+      -9,
+      24
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#190": {
+     "At": [
+      15,
+      24
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#191": {
+     "At": [
+      -5,
+      25
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#192": {
+     "At": [
+      11,
+      25
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#193": {
+     "At": [
+      -6,
+      25
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#194": {
+     "At": [
+      12,
+      25
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#195": {
+     "At": [
+      -7,
+      25
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#196": {
+     "At": [
+      13,
+      25
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#197": {
+     "At": [
+      -8,
+      25
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#198": {
+     "At": [
+      14,
+      25
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#199": {
+     "At": [
+      -9,
+      25
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#200": {
+     "At": [
+      15,
+      25
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#201": {
+     "At": [
+      -5,
+      26
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#202": {
+     "At": [
+      11,
+      26
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#203": {
+     "At": [
+      -6,
+      26
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#204": {
+     "At": [
+      12,
+      26
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#205": {
+     "At": [
+      -7,
+      26
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#206": {
+     "At": [
+      13,
+      26
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#207": {
+     "At": [
+      -8,
+      26
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#208": {
+     "At": [
+      14,
+      26
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#209": {
+     "At": [
+      -9,
+      26
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#210": {
+     "At": [
+      15,
+      26
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#211": {
+     "At": [
+      -5,
+      27
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#212": {
+     "At": [
+      11,
+      27
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#213": {
+     "At": [
+      -6,
+      27
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#214": {
+     "At": [
+      12,
+      27
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#215": {
+     "At": [
+      -7,
+      27
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#216": {
+     "At": [
+      13,
+      27
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#217": {
+     "At": [
+      -8,
+      27
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#218": {
+     "At": [
+      14,
+      27
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "archer"
+    },
+    "조조군#219": {
+     "At": [
+      -9,
+      27
+     ],
+     "Face": "SE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#220": {
+     "At": [
+      15,
+      27
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#221": {
+     "At": [
+      -9,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#222": {
+     "At": [
+      -8,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#223": {
+     "At": [
+      -7,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#224": {
+     "At": [
+      -6,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#225": {
+     "At": [
+      -5,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#226": {
+     "At": [
+      -4,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#227": {
+     "At": [
+      -3,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#228": {
+     "At": [
+      -2,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#229": {
+     "At": [
+      -1,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#230": {
+     "At": [
+      0,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#231": {
+     "At": [
+      1,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#232": {
+     "At": [
+      2,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#233": {
+     "At": [
+      4,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#234": {
+     "At": [
+      5,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#235": {
+     "At": [
+      6,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#236": {
+     "At": [
+      7,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#237": {
+     "At": [
+      8,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#238": {
+     "At": [
+      9,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#239": {
+     "At": [
+      10,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#240": {
+     "At": [
+      11,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#241": {
+     "At": [
+      12,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#242": {
+     "At": [
+      13,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#243": {
+     "At": [
+      14,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#244": {
+     "At": [
+      15,
+      28
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "pikeman"
+    },
+    "조조군#245": {
+     "At": [
+      -9,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#246": {
+     "At": [
+      -8,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#247": {
+     "At": [
+      -7,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#248": {
+     "At": [
+      -6,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#249": {
+     "At": [
+      -5,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#250": {
+     "At": [
+      -4,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#251": {
+     "At": [
+      -3,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#252": {
+     "At": [
+      -2,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#253": {
+     "At": [
+      -1,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#254": {
+     "At": [
+      0,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#255": {
+     "At": [
+      1,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#256": {
+     "At": [
+      2,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#257": {
+     "At": [
+      4,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#258": {
+     "At": [
+      5,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#259": {
+     "At": [
+      6,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#260": {
+     "At": [
+      7,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#261": {
+     "At": [
+      8,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#262": {
+     "At": [
+      9,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#263": {
+     "At": [
+      10,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#264": {
+     "At": [
+      11,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#265": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#266": {
+     "At": [
+      13,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#267": {
+     "At": [
+      14,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#268": {
+     "At": [
+      15,
+      29
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조조군#269": {
+     "At": [
+      -9,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#270": {
+     "At": [
+      -8,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#271": {
+     "At": [
+      -7,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#272": {
+     "At": [
+      -6,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#273": {
+     "At": [
+      -5,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#274": {
+     "At": [
+      -4,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#275": {
+     "At": [
+      -3,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#276": {
+     "At": [
+      -2,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#277": {
+     "At": [
+      -1,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#278": {
+     "At": [
+      0,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#279": {
+     "At": [
+      1,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#280": {
+     "At": [
+      2,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#281": {
+     "At": [
+      4,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#282": {
+     "At": [
+      5,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#283": {
+     "At": [
+      6,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#284": {
+     "At": [
+      7,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#285": {
+     "At": [
+      8,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#286": {
+     "At": [
+      9,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#287": {
+     "At": [
+      10,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#288": {
+     "At": [
+      11,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#289": {
+     "At": [
+      12,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#290": {
+     "At": [
+      13,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#291": {
+     "At": [
+      14,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조조군#292": {
+     "At": [
+      15,
+      30
+     ],
+     "Face": "NE",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    }
    },
    "Beats": {
     "c25-d10": [
      [
-      [{"Actor": "장료", "Move": [3, 11], "Enter": [3, 30], "Speed": 1.6, "Face": "NE"}],
-      [{"CamAt": [3, 8]}]
+      [
+       {
+        "Actor": "장료",
+        "Move": [
+         3,
+         11
+        ],
+        "Enter": [
+         3,
+         30
+        ],
+        "Speed": 1.6,
+        "Face": "NE"
+       }
+      ],
+      [
+       {
+        "CamAt": [
+         3,
+         8
+        ]
+       }
+      ]
      ]
     ],
     "c25-d13": [
      [
-      [{"Actor": "관우", "Look": "NE"}]
+      [
+       {
+        "Actor": "관우",
+        "Look": "NE"
+       }
+      ]
      ]
     ]
    }
@@ -504,28 +3518,122 @@
    "Map": "S_baihe_dike",
    "Time": "night",
    "Music": "mountains-rivers",
-   "Nodes": ["c25-dike2", "c25-d14", "c25-d15", "c25-d16", "c25-d17", "c25-d18", "c25-d19", "c25-d20"],
-   "Ambient": [{"CamAt": [18, 8]}],
+   "Nodes": [
+    "c25-dike2",
+    "c25-d14",
+    "c25-d15",
+    "c25-d16",
+    "c25-d17",
+    "c25-d18",
+    "c25-d19",
+    "c25-d20"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      18,
+      8
+     ]
+    }
+   ],
    "Cast": {
-    "관우": {"At": [19, 7], "Face": "NE"},
-    "미축": {"At": [20, 7], "Face": "NW"},
-    "병사#1": {"At": [13, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#2": {"At": [16, 8], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#3": {"At": [15, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#4": {"At": [21, 11], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#5": {"At": [9, 9], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#6": {"At": [23, 11], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "병사#7": {"At": [22, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"}
+    "관우": {
+     "At": [
+      19,
+      7
+     ],
+     "Face": "NE"
+    },
+    "미축": {
+     "At": [
+      20,
+      7
+     ],
+     "Face": "NW"
+    },
+    "병사#1": {
+     "At": [
+      13,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#2": {
+     "At": [
+      16,
+      8
+     ],
+     "Face": "NE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#3": {
+     "At": [
+      15,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#4": {
+     "At": [
+      21,
+      11
+     ],
+     "Face": "NW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#5": {
+     "At": [
+      9,
+      9
+     ],
+     "Face": "SE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#6": {
+     "At": [
+      23,
+      11
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "병사#7": {
+     "At": [
+      22,
+      9
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    }
    },
    "Beats": {
     "c25-d14": [
      [
-      [{"Actor": "관우", "Face": "SE"}]
+      [
+       {
+        "Actor": "관우",
+        "Face": "SE"
+       }
+      ]
      ]
     ],
     "c25-d18": [
      [
-      [{"Actor": "관우", "Look": "NE"}]
+      [
+       {
+        "Actor": "관우",
+        "Look": "NE"
+       }
+      ]
      ]
     ]
    }
@@ -534,35 +3642,198 @@
    "Map": "S_xinye_town",
    "Time": "night",
    "Music": "suno-journey",
-   "Nodes": ["c25-night", "c25-e01", "c25-e02", "c25-e03", "c25-e03b", "c25-e04", "c25-e04b"],
-   "Ambient": [{"CamAt": [7, 6]}],
+   "Nodes": [
+    "c25-night",
+    "c25-e01",
+    "c25-e02",
+    "c25-e03",
+    "c25-e03b",
+    "c25-e04",
+    "c25-e04b"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      7,
+      6
+     ]
+    }
+   ],
    "Cast": {
-    "조인": {"At": [7, 6], "Face": "NW"},
-    "허저": {"At": [8, 6], "Face": "SW"},
-    "조홍": {"At": [6, 6], "Face": "NW"},
-    "조인군#1": {"At": [6, 5], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#2": {"At": [7, 5], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#3": {"At": [8, 7], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"}
+    "조인": {
+     "At": [
+      7,
+      6
+     ],
+     "Face": "NW"
+    },
+    "허저": {
+     "At": [
+      8,
+      6
+     ],
+     "Face": "SW"
+    },
+    "조홍": {
+     "At": [
+      6,
+      6
+     ],
+     "Face": "NW"
+    },
+    "조인군#1": {
+     "At": [
+      6,
+      5
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#2": {
+     "At": [
+      7,
+      5
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#3": {
+     "At": [
+      8,
+      7
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    }
    },
    "Beats": {
     "c25-e01": [
      [
-      [{"Actor": "조인", "Look": "SW"}]
+      [
+       {
+        "Actor": "조인",
+        "Look": "SW"
+       }
+      ]
      ]
     ],
     "c25-e02": [
      [
-      [{"Actor": "허저", "Look": "NE"}]
+      [
+       {
+        "Actor": "허저",
+        "Look": "NE"
+       }
+      ]
      ]
     ],
     "c25-e04": [
      [
-      [{"Zoom": 1}, {"CamAt": [9, 8]}],
-      [{"Effect": "bigfire", "At": [15.5, 5.5]}, {"Shake": 0.6}],
-      [{"Effect": "bigfire", "At": [9.5, -0.5]}, {"Shake": 0.5}],
-      [{"Effect": "bigfire", "At": [9.5, 14]}, {"Shake": 0.5}],
-      [{"Effect": "bigfire", "At": [5.4, 2.4]}, {"After": 0.35, "Effect": "bigfire", "At": [7, 0.4]}, {"After": 0.7, "Effect": "bigfire", "At": [2.9, 0.4]}, {"After": 1.0499999999999998, "Effect": "bigfire", "At": [2.4, 9.4]}, {"After": 1.4, "Effect": "bigfire", "At": [8, 10.4]}],
-      [{"Actor": "조인", "Emote": "!"}, {"Actor": "허저", "Emote": "!"}, {"Actor": "조인군#1", "Say": "불이야!"}]
+      [
+       {
+        "Zoom": 1
+       },
+       {
+        "CamAt": [
+         9,
+         8
+        ]
+       }
+      ],
+      [
+       {
+        "Effect": "bigfire",
+        "At": [
+         15.5,
+         5.5
+        ]
+       },
+       {
+        "Shake": 0.6
+       }
+      ],
+      [
+       {
+        "Effect": "bigfire",
+        "At": [
+         9.5,
+         -0.5
+        ]
+       },
+       {
+        "Shake": 0.5
+       }
+      ],
+      [
+       {
+        "Effect": "bigfire",
+        "At": [
+         9.5,
+         14
+        ]
+       },
+       {
+        "Shake": 0.5
+       }
+      ],
+      [
+       {
+        "Effect": "bigfire",
+        "At": [
+         5.4,
+         2.4
+        ]
+       },
+       {
+        "After": 0.35,
+        "Effect": "bigfire",
+        "At": [
+         7,
+         0.4
+        ]
+       },
+       {
+        "After": 0.7,
+        "Effect": "bigfire",
+        "At": [
+         2.9,
+         0.4
+        ]
+       },
+       {
+        "After": 1.0499999999999998,
+        "Effect": "bigfire",
+        "At": [
+         2.4,
+         9.4
+        ]
+       },
+       {
+        "After": 1.4,
+        "Effect": "bigfire",
+        "At": [
+         8,
+         10.4
+        ]
+       }
+      ],
+      [
+       {
+        "Actor": "조인",
+        "Emote": "!"
+       },
+       {
+        "Actor": "허저",
+        "Emote": "!"
+       },
+       {
+        "Actor": "조인군#1",
+        "Say": "불이야!"
+       }
+      ]
      ]
     ]
    }
@@ -570,32 +3841,278 @@
   "c25-flood": {
    "Map": "S_baihe_dike",
    "Music": "mountains-rivers",
-   "Nodes": ["c25-flood", "c25-e05"],
-   "NoSkip": ["c25-e05"],
-   "Ambient": [{"CamAt": [15, 33.5]}],
+   "Nodes": [
+    "c25-flood",
+    "c25-e05"
+   ],
+   "NoSkip": [
+    "c25-e05"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      15,
+      33.5
+     ]
+    }
+   ],
    "Cast": {
-    "조홍": {"At": [21, 32], "Face": "NW"},
-    "조인군#1": {"At": [20, 30], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#2": {"At": [20, 34], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#3": {"At": [22, 31], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#4": {"At": [22, 33], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#5": {"At": [23, 30], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#6": {"At": [23, 35], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#7": {"At": [24, 32], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#8": {"At": [21, 36], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "조인군#9": {"At": [19, 32], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "조인군#10": {"At": [22, 35], "Face": "NW", "Faction": "wei", "Sprite": "light_cavalry"},
-    "관우": {"At": [19, 7], "Face": "SW", "Sprite": "guanyu_heavy_cavalry", "Mount": "red_hare"},
-    "미축": {"At": [20, 7], "Face": "SW"}
+    "조홍": {
+     "At": [
+      21,
+      32
+     ],
+     "Face": "NW"
+    },
+    "조인군#1": {
+     "At": [
+      20,
+      30
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#2": {
+     "At": [
+      20,
+      34
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#3": {
+     "At": [
+      22,
+      31
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#4": {
+     "At": [
+      22,
+      33
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#5": {
+     "At": [
+      23,
+      30
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#6": {
+     "At": [
+      23,
+      35
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#7": {
+     "At": [
+      24,
+      32
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#8": {
+     "At": [
+      21,
+      36
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_infantry"
+    },
+    "조인군#9": {
+     "At": [
+      19,
+      32
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "조인군#10": {
+     "At": [
+      22,
+      35
+     ],
+     "Face": "NW",
+     "Faction": "wei",
+     "Sprite": "light_cavalry"
+    },
+    "관우": {
+     "At": [
+      19,
+      7
+     ],
+     "Face": "SW",
+     "Sprite": "guanyu_heavy_cavalry",
+     "Mount": "red_hare"
+    },
+    "미축": {
+     "At": [
+      20,
+      7
+     ],
+     "Face": "SW"
+    }
    },
    "Beats": {
     "c25-e05": [
      [
-      [{"Actor": "조홍", "Move": [8, 32], "Speed": 1.1, "Free": true}, {"Actor": "조인군#1", "Move": [8, 30], "Speed": 1, "After": 0.25, "Free": true}, {"Actor": "조인군#2", "Move": [8, 34], "Speed": 1, "After": 0.45, "Free": true}, {"Actor": "조인군#3", "Move": [8, 31], "Speed": 1, "After": 0.65, "Free": true}, {"Actor": "조인군#4", "Move": [8, 33], "Speed": 1, "After": 0.85, "Free": true}, {"Actor": "조인군#5", "Move": [8, 30], "Speed": 1, "After": 1.05, "Free": true}, {"Actor": "조인군#6", "Move": [8, 35], "Speed": 1, "After": 1.25, "Free": true}, {"Actor": "조인군#7", "Move": [8, 32], "Speed": 1, "After": 1.45, "Free": true}, {"Actor": "조인군#8", "Move": [8, 36], "Speed": 1, "After": 1.65, "Free": true}, {"Actor": "조인군#9", "Move": [8, 32], "Speed": 1, "After": 1.85, "Free": true}, {"Actor": "조인군#10", "Move": [8, 35], "Speed": 1, "After": 2.05, "Free": true}],
-      [{"Wait": 2.6}]
+      [
+       {
+        "Actor": "조홍",
+        "Move": [
+         7,
+         32
+        ],
+        "Speed": 1.1,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#1",
+        "Move": [
+         8,
+         29
+        ],
+        "Speed": 1,
+        "After": 0.25,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#2",
+        "Move": [
+         8,
+         35
+        ],
+        "Speed": 1,
+        "After": 0.45,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#3",
+        "Move": [
+         8,
+         31
+        ],
+        "Speed": 1,
+        "After": 0.65,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#4",
+        "Move": [
+         8,
+         33
+        ],
+        "Speed": 1,
+        "After": 0.85,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#5",
+        "Move": [
+         9,
+         30
+        ],
+        "Speed": 1,
+        "After": 1.05,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#6",
+        "Move": [
+         9,
+         34
+        ],
+        "Speed": 1,
+        "After": 1.25,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#7",
+        "Move": [
+         10,
+         32
+        ],
+        "Speed": 1,
+        "After": 1.45,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#8",
+        "Move": [
+         9,
+         36
+        ],
+        "Speed": 1,
+        "After": 1.65,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#9",
+        "Move": [
+         6,
+         30
+        ],
+        "Speed": 1,
+        "After": 1.85,
+        "Free": true
+       },
+       {
+        "Actor": "조인군#10",
+        "Move": [
+         6,
+         34
+        ],
+        "Speed": 1,
+        "After": 2.05,
+        "Free": true
+       }
+      ],
+      [
+       {
+        "Wait": 2.6
+       }
+      ]
      ],
      [
-      [{"Actor": "조홍", "Surge": "suigong", "Army": ["조인군#1", "조인군#9"], "DamPlace": "백하 · 상류"}, {"Actor": "관우", "After": 6.6, "Play": "attack"}, {"Actor": "관우", "After": 6.7, "Say": "지금이다!"}]
+      [
+       {
+        "Actor": "조홍",
+        "Surge": "suigong",
+        "Army": [
+         "조인군#1",
+         "조인군#9"
+        ],
+        "DamPlace": "백하 · 상류"
+       },
+       {
+        "Actor": "관우",
+        "After": 6.6,
+        "Play": "attack"
+       },
+       {
+        "Actor": "관우",
+        "After": 6.7,
+        "Say": "지금이다!"
+       }
+      ]
      ]
     ]
    }
@@ -604,105 +4121,1614 @@
    "Map": "S_fan_road",
    "Time": "dawn",
    "Music": "suno-journey",
-   "Nodes": ["c25-hill", "c25-f01", "c25-f02", "c25-f03", "c25-f04", "c25-f05", "c25-f06", "c25-f07", "c25-f08", "c25-f09", "c25-f10", "c25-f11", "c25-f12", "c25-f13", "c25-f13b", "c25-f13c", "c25-f13d", "c25-f13e", "c25-f14", "c25-f14b", "c25-f15", "c25-f16"],
-   "Ambient": [{"CamAt": [7, 13]}],
+   "Nodes": [
+    "c25-hill",
+    "c25-f01",
+    "c25-f02",
+    "c25-f03",
+    "c25-f04",
+    "c25-f05",
+    "c25-f06",
+    "c25-f07",
+    "c25-f08",
+    "c25-f09",
+    "c25-f10",
+    "c25-f11",
+    "c25-f12",
+    "c25-f13",
+    "c25-f13b",
+    "c25-f13c",
+    "c25-f13d",
+    "c25-f13e",
+    "c25-f14",
+    "c25-f14b",
+    "c25-f15",
+    "c25-f16"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      7,
+      13
+     ]
+    }
+   ],
    "Cast": {
-    "유비": {"At": [7, 14], "Face": "SW", "Sprite": "liubei_mounted"},
-    "장비": {"At": [9, 13], "Face": "SW", "Sprite": "zhangfei_heavy_cavalry"},
-    "제갈량": {"At": [5, 13], "Face": "SW", "Sprite": "zhugeliang_strategist"},
-    "간옹": {"At": [7, 12], "Face": "SW", "Sprite": "repeating_crossbow"},
-    "서서": {"At": [4, 12], "Face": "SW"},
-    "유비군#1": {"At": [5, 10], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#2": {"At": [7, 10], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#3": {"At": [9, 10], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#4": {"At": [5, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#5": {"At": [7, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#6": {"At": [9, 8], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#7": {"At": [5, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#8": {"At": [7, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#9": {"At": [9, 6], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#10": {"At": [5, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#11": {"At": [7, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#12": {"At": [9, 4], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "유비군#13": {"At": [4, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
-    "유비군#14": {"At": [10, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry"},
-    "관우": {"At": [6, -4], "Face": "SW", "Sprite": "guanyu_heavy_cavalry", "Mount": "red_hare", "Off": true},
-    "미축": {"At": [7, -4], "Face": "SW", "Sprite": "mystic", "Off": true},
-    "백성#1": {"At": [5, 58], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
-    "백성#2": {"At": [6, 58], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
-    "백성#3": {"At": [7, 58], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder", "Off": true},
-    "백성#4": {"At": [5, 60], "Face": "NE", "Faction": "merchant", "Sprite": "child_boy_noncombat", "Off": true},
-    "백성#5": {"At": [6, 60], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
-    "백성#6": {"At": [7, 60], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
-    "백성#7": {"At": [5, 62], "Face": "NE", "Faction": "merchant", "Sprite": "child_girl_noncombat", "Off": true},
-    "백성#8": {"At": [6, 62], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_oldwoman", "Off": true},
-    "백성#9": {"At": [7, 62], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
-    "백성#10": {"At": [5, 64], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
-    "백성#11": {"At": [6, 64], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder", "Off": true},
-    "백성#12": {"At": [7, 64], "Face": "NE", "Faction": "merchant", "Sprite": "child_boy_noncombat", "Off": true},
-    "백성#13": {"At": [5, 66], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man", "Off": true},
-    "백성#14": {"At": [6, 66], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_woman", "Off": true},
-    "노인": {"At": [6, 56], "Face": "NE", "Off": true}
+    "유비": {
+     "At": [
+      7,
+      14
+     ],
+     "Face": "SW",
+     "Sprite": "liubei_mounted"
+    },
+    "장비": {
+     "At": [
+      9,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "zhangfei_heavy_cavalry"
+    },
+    "제갈량": {
+     "At": [
+      5,
+      13
+     ],
+     "Face": "SW",
+     "Sprite": "zhugeliang_strategist"
+    },
+    "간옹": {
+     "At": [
+      7,
+      12
+     ],
+     "Face": "SW",
+     "Sprite": "repeating_crossbow"
+    },
+    "서서": {
+     "At": [
+      4,
+      12
+     ],
+     "Face": "SW"
+    },
+    "유비군#1": {
+     "At": [
+      5,
+      10
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#2": {
+     "At": [
+      7,
+      10
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#3": {
+     "At": [
+      9,
+      10
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#4": {
+     "At": [
+      5,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#5": {
+     "At": [
+      7,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#6": {
+     "At": [
+      9,
+      8
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#7": {
+     "At": [
+      5,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#8": {
+     "At": [
+      7,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#9": {
+     "At": [
+      9,
+      6
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#10": {
+     "At": [
+      5,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#11": {
+     "At": [
+      7,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#12": {
+     "At": [
+      9,
+      4
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    },
+    "유비군#13": {
+     "At": [
+      4,
+      9
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_cavalry"
+    },
+    "유비군#14": {
+     "At": [
+      10,
+      9
+     ],
+     "Face": "SW",
+     "Faction": "shu",
+     "Sprite": "light_cavalry"
+    },
+    "관우": {
+     "At": [
+      6,
+      -4
+     ],
+     "Face": "SW",
+     "Sprite": "guanyu_heavy_cavalry",
+     "Mount": "red_hare",
+     "Off": true
+    },
+    "미축": {
+     "At": [
+      7,
+      -4
+     ],
+     "Face": "SW",
+     "Sprite": "mystic",
+     "Off": true
+    },
+    "백성#1": {
+     "At": [
+      5,
+      58
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_man",
+     "Off": true
+    },
+    "백성#2": {
+     "At": [
+      6,
+      58
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_woman",
+     "Off": true
+    },
+    "백성#3": {
+     "At": [
+      7,
+      58
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_elder",
+     "Off": true
+    },
+    "백성#4": {
+     "At": [
+      5,
+      60
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "child_boy_noncombat",
+     "Off": true
+    },
+    "백성#5": {
+     "At": [
+      6,
+      60
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_man",
+     "Off": true
+    },
+    "백성#6": {
+     "At": [
+      7,
+      60
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_woman",
+     "Off": true
+    },
+    "백성#7": {
+     "At": [
+      5,
+      62
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "child_girl_noncombat",
+     "Off": true
+    },
+    "백성#8": {
+     "At": [
+      6,
+      62
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_oldwoman",
+     "Off": true
+    },
+    "백성#9": {
+     "At": [
+      7,
+      62
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_man",
+     "Off": true
+    },
+    "백성#10": {
+     "At": [
+      5,
+      64
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_woman",
+     "Off": true
+    },
+    "백성#11": {
+     "At": [
+      6,
+      64
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_elder",
+     "Off": true
+    },
+    "백성#12": {
+     "At": [
+      7,
+      64
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "child_boy_noncombat",
+     "Off": true
+    },
+    "백성#13": {
+     "At": [
+      5,
+      66
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_man",
+     "Off": true
+    },
+    "백성#14": {
+     "At": [
+      6,
+      66
+     ],
+     "Face": "NE",
+     "Faction": "merchant",
+     "Sprite": "commoner_woman",
+     "Off": true
+    },
+    "노인": {
+     "At": [
+      6,
+      56
+     ],
+     "Face": "NE",
+     "Off": true
+    }
    },
    "Beats": {
     "c25-hill": [
      [
-      [{"Follow": "유비"}, {"Actor": "유비", "Move": [5, 38], "Speed": 0.8, "After": 0.06, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "장비", "Move": [7, 37], "Speed": 0.8, "After": 0.19, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "제갈량", "Move": [3, 37], "Speed": 0.8, "After": 0.18, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "간옹", "Move": [5, 36], "Speed": 0.8, "After": 0.13, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#1", "Move": [3, 34], "Speed": 0.8, "After": 0.33, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#2", "Move": [5, 34], "Speed": 0.8, "After": 0.3, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#3", "Move": [7, 34], "Speed": 0.8, "After": 0.21, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#13", "Move": [2, 33], "Speed": 0.8, "After": 0.39, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#14", "Move": [8, 33], "Speed": 0.8, "After": 0.29, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#4", "Move": [3, 32], "Speed": 0.8, "After": 0.35, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#5", "Move": [5, 32], "Speed": 0.8, "After": 0.36, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#6", "Move": [7, 32], "Speed": 0.8, "After": 0.39, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#7", "Move": [3, 30], "Speed": 0.8, "After": 0.42, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#8", "Move": [5, 30], "Speed": 0.8, "After": 0.5, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#9", "Move": [7, 30], "Speed": 0.8, "After": 0.52, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#10", "Move": [3, 28], "Speed": 0.8, "After": 0.58, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#11", "Move": [5, 28], "Speed": 0.8, "After": 0.62, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#12", "Move": [7, 28], "Speed": 0.8, "After": 0.59, "Ease": "line", "Free": true, "End": "SW"}]
+      [
+       {
+        "Follow": "유비"
+       },
+       {
+        "Actor": "유비",
+        "Move": [
+         5,
+         38
+        ],
+        "Speed": 0.8,
+        "After": 0.06,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "장비",
+        "Move": [
+         7,
+         37
+        ],
+        "Speed": 0.8,
+        "After": 0.19,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "제갈량",
+        "Move": [
+         3,
+         37
+        ],
+        "Speed": 0.8,
+        "After": 0.18,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "간옹",
+        "Move": [
+         5,
+         36
+        ],
+        "Speed": 0.8,
+        "After": 0.13,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#1",
+        "Move": [
+         3,
+         34
+        ],
+        "Speed": 0.8,
+        "After": 0.33,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#2",
+        "Move": [
+         5,
+         34
+        ],
+        "Speed": 0.8,
+        "After": 0.3,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#3",
+        "Move": [
+         7,
+         34
+        ],
+        "Speed": 0.8,
+        "After": 0.21,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#13",
+        "Move": [
+         2,
+         33
+        ],
+        "Speed": 0.8,
+        "After": 0.39,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#14",
+        "Move": [
+         8,
+         33
+        ],
+        "Speed": 0.8,
+        "After": 0.29,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#4",
+        "Move": [
+         3,
+         32
+        ],
+        "Speed": 0.8,
+        "After": 0.35,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#5",
+        "Move": [
+         5,
+         32
+        ],
+        "Speed": 0.8,
+        "After": 0.36,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#6",
+        "Move": [
+         7,
+         32
+        ],
+        "Speed": 0.8,
+        "After": 0.39,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#7",
+        "Move": [
+         3,
+         30
+        ],
+        "Speed": 0.8,
+        "After": 0.42,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#8",
+        "Move": [
+         5,
+         30
+        ],
+        "Speed": 0.8,
+        "After": 0.5,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#9",
+        "Move": [
+         7,
+         30
+        ],
+        "Speed": 0.8,
+        "After": 0.52,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#10",
+        "Move": [
+         3,
+         28
+        ],
+        "Speed": 0.8,
+        "After": 0.58,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#11",
+        "Move": [
+         5,
+         28
+        ],
+        "Speed": 0.8,
+        "After": 0.62,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#12",
+        "Move": [
+         7,
+         28
+        ],
+        "Speed": 0.8,
+        "After": 0.59,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       }
+      ]
      ]
     ],
     "c25-f04": [
      [
-      [{"Actor": "관우", "Move": [7, 39], "Via": [[6, 39]], "Enter": [6, -4], "Speed": 2.4, "End": "유비"}, {"Actor": "미축", "Move": [9, 36], "Via": [[7, 27], [9, 27]], "Enter": [7, -4], "Speed": 1.8, "After": 0.5, "End": "유비"}, {"Actor": "유비", "After": 2.6, "Face": "관우"}]
+      [
+       {
+        "Actor": "관우",
+        "Move": [
+         7,
+         39
+        ],
+        "Via": [
+         [
+          6,
+          39
+         ]
+        ],
+        "Enter": [
+         6,
+         -4
+        ],
+        "Speed": 2.4,
+        "End": "유비"
+       },
+       {
+        "Actor": "미축",
+        "Move": [
+         9,
+         36
+        ],
+        "Via": [
+         [
+          7,
+          27
+         ],
+         [
+          9,
+          27
+         ]
+        ],
+        "Enter": [
+         7,
+         -4
+        ],
+        "Speed": 1.8,
+        "After": 0.5,
+        "End": "유비"
+       },
+       {
+        "Actor": "유비",
+        "After": 2.6,
+        "Face": "관우"
+       }
+      ]
      ]
     ],
     "c25-f06": [
      [
-      [{"Actor": "노인", "Move": [5, 40], "Via": [[6, 40]], "Enter": [6, 56], "Speed": 1.05, "End": "NE"}, {"Actor": "백성#1", "Move": [3, 41], "Via": [[5, 41]], "Enter": [5, 58], "Speed": 1.11, "After": 0.28, "End": "NE"}, {"Actor": "백성#2", "Move": [5, 42], "Via": [[6, 42]], "Enter": [6, 58], "Speed": 1.02, "After": 0.52, "End": "NE"}, {"Actor": "백성#3", "Move": [7, 41], "Enter": [7, 58], "Speed": 0.97, "After": 0.8, "End": "NE"}, {"Actor": "백성#4", "Move": [2, 43], "Via": [[5, 43]], "Enter": [5, 60], "Speed": 1.08, "After": 0.86, "End": "NE"}, {"Actor": "백성#5", "Move": [4, 44], "Via": [[6, 44]], "Enter": [6, 60], "Speed": 1.07, "After": 1.11, "End": "NE"}, {"Actor": "백성#6", "Move": [6, 44], "Via": [[7, 44]], "Enter": [7, 60], "Speed": 0.99, "After": 1.27, "End": "NE"}, {"Actor": "백성#7", "Move": [8, 43], "Via": [[5, 43]], "Enter": [5, 62], "Speed": 1.04, "After": 1.46, "End": "NE"}, {"Actor": "백성#8", "Move": [10, 44], "Via": [[10, 62]], "Enter": [6, 62], "Speed": 1.06, "After": 1.73, "End": "NE"}, {"Actor": "백성#9", "Move": [3, 46], "Via": [[7, 46]], "Enter": [7, 62], "Speed": 0.98, "After": 1.98, "End": "NE"}, {"Actor": "백성#10", "Move": [5, 46], "Enter": [5, 64], "Speed": 0.96, "After": 2.08, "End": "NE"}, {"Actor": "백성#11", "Move": [7, 46], "Via": [[6, 46]], "Enter": [6, 64], "Speed": 1.11, "After": 2.28, "End": "NE"}, {"Actor": "백성#12", "Move": [9, 46], "Via": [[9, 64]], "Enter": [7, 64], "Speed": 1.03, "After": 2.53, "End": "NE"}, {"Actor": "백성#13", "Move": [4, 48], "Via": [[5, 48]], "Enter": [5, 66], "Speed": 1.04, "After": 2.72, "End": "NE"}, {"Actor": "백성#14", "Move": [6, 48], "Enter": [6, 66], "Speed": 1.05, "After": 2.92, "End": "NE"}, {"Actor": "백성#2", "After": 1.4, "Say": "애구구, 어서 가자!"}, {"Actor": "백성#6", "After": 2.4, "Say": "얘야, 빨리 따라오너라!"}, {"Actor": "백성#10", "After": 3.4, "Say": "아이고, 다리야……"}, {"Follow": "-"}, {"After": 0.8, "CamAt": [5, 41]}, {"Actor": "유비", "After": 2.6, "Emote": "?"}, {"Actor": "장비", "After": 2.9, "Look": "SW"}],
-      [{"Actor": "노인", "Pose": "exhausted"}, {"Actor": "백성#1", "After": 0.4, "Emote": "!"}, {"Actor": "백성#3", "After": 0.6, "Emote": "!"}]
+      [
+       {
+        "Actor": "노인",
+        "Move": [
+         5,
+         40
+        ],
+        "Via": [
+         [
+          6,
+          40
+         ]
+        ],
+        "Enter": [
+         6,
+         56
+        ],
+        "Speed": 1.05,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#1",
+        "Move": [
+         3,
+         41
+        ],
+        "Via": [
+         [
+          5,
+          41
+         ]
+        ],
+        "Enter": [
+         5,
+         58
+        ],
+        "Speed": 1.11,
+        "After": 0.28,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#2",
+        "Move": [
+         5,
+         42
+        ],
+        "Via": [
+         [
+          6,
+          42
+         ]
+        ],
+        "Enter": [
+         6,
+         58
+        ],
+        "Speed": 1.02,
+        "After": 0.52,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#3",
+        "Move": [
+         7,
+         41
+        ],
+        "Enter": [
+         7,
+         58
+        ],
+        "Speed": 0.97,
+        "After": 0.8,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#4",
+        "Move": [
+         2,
+         43
+        ],
+        "Via": [
+         [
+          5,
+          43
+         ]
+        ],
+        "Enter": [
+         5,
+         60
+        ],
+        "Speed": 1.08,
+        "After": 0.86,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#5",
+        "Move": [
+         4,
+         44
+        ],
+        "Via": [
+         [
+          6,
+          44
+         ]
+        ],
+        "Enter": [
+         6,
+         60
+        ],
+        "Speed": 1.07,
+        "After": 1.11,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#6",
+        "Move": [
+         6,
+         44
+        ],
+        "Via": [
+         [
+          7,
+          44
+         ]
+        ],
+        "Enter": [
+         7,
+         60
+        ],
+        "Speed": 0.99,
+        "After": 1.27,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#7",
+        "Move": [
+         8,
+         43
+        ],
+        "Via": [
+         [
+          5,
+          43
+         ]
+        ],
+        "Enter": [
+         5,
+         62
+        ],
+        "Speed": 1.04,
+        "After": 1.46,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#8",
+        "Move": [
+         10,
+         44
+        ],
+        "Via": [
+         [
+          10,
+          62
+         ]
+        ],
+        "Enter": [
+         6,
+         62
+        ],
+        "Speed": 1.06,
+        "After": 1.73,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#9",
+        "Move": [
+         3,
+         46
+        ],
+        "Via": [
+         [
+          7,
+          46
+         ]
+        ],
+        "Enter": [
+         7,
+         62
+        ],
+        "Speed": 0.98,
+        "After": 1.98,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#10",
+        "Move": [
+         5,
+         46
+        ],
+        "Enter": [
+         5,
+         64
+        ],
+        "Speed": 0.96,
+        "After": 2.08,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#11",
+        "Move": [
+         7,
+         46
+        ],
+        "Via": [
+         [
+          6,
+          46
+         ]
+        ],
+        "Enter": [
+         6,
+         64
+        ],
+        "Speed": 1.11,
+        "After": 2.28,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#12",
+        "Move": [
+         9,
+         46
+        ],
+        "Via": [
+         [
+          9,
+          64
+         ]
+        ],
+        "Enter": [
+         7,
+         64
+        ],
+        "Speed": 1.03,
+        "After": 2.53,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#13",
+        "Move": [
+         4,
+         48
+        ],
+        "Via": [
+         [
+          5,
+          48
+         ]
+        ],
+        "Enter": [
+         5,
+         66
+        ],
+        "Speed": 1.04,
+        "After": 2.72,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#14",
+        "Move": [
+         6,
+         48
+        ],
+        "Enter": [
+         6,
+         66
+        ],
+        "Speed": 1.05,
+        "After": 2.92,
+        "End": "NE"
+       },
+       {
+        "Actor": "백성#2",
+        "After": 1.4,
+        "Say": "애구구, 어서 가자!"
+       },
+       {
+        "Actor": "백성#6",
+        "After": 2.4,
+        "Say": "얘야, 빨리 따라오너라!"
+       },
+       {
+        "Actor": "백성#10",
+        "After": 3.4,
+        "Say": "아이고, 다리야……"
+       },
+       {
+        "Follow": "-"
+       },
+       {
+        "After": 0.8,
+        "CamAt": [
+         5,
+         41
+        ]
+       },
+       {
+        "Actor": "유비",
+        "After": 2.6,
+        "Emote": "?"
+       },
+       {
+        "Actor": "장비",
+        "After": 2.9,
+        "Look": "SW"
+       }
+      ],
+      [
+       {
+        "Actor": "노인",
+        "Pose": "exhausted"
+       },
+       {
+        "Actor": "백성#1",
+        "After": 0.4,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#3",
+        "After": 0.6,
+        "Emote": "!"
+       }
+      ]
      ],
      [
-      [{"Actor": "백성#9", "After": 0.2, "Say": "서주에서는 조조가 고을마다 사람을 죽여서 사수가 시체로 막혀 흐르지 않았답니다!"}, {"Actor": "백성#8", "After": 1.7, "Say": "여기 남으면 우리도 그 꼴 나요!"}, {"Actor": "백성#11", "After": 3, "Say": "번성에 남은 사람들도 다 짐을 싸고 있어요!"}, {"Actor": "백성#5", "After": 4.2, "Say": "황숙, 제발요!"}]
+      [
+       {
+        "Actor": "백성#9",
+        "After": 0.2,
+        "Say": "서주에서는 조조가 고을마다 사람을 죽여서 사수가 시체로 막혀 흐르지 않았답니다!"
+       },
+       {
+        "Actor": "백성#8",
+        "After": 1.7,
+        "Say": "여기 남으면 우리도 그 꼴 나요!"
+       },
+       {
+        "Actor": "백성#11",
+        "After": 3,
+        "Say": "번성에 남은 사람들도 다 짐을 싸고 있어요!"
+       },
+       {
+        "Actor": "백성#5",
+        "After": 4.2,
+        "Say": "황숙, 제발요!"
+       }
+      ]
      ]
     ],
     "c25-f07": [
      [
-      [{"Actor": "유비", "Face": "노인"}]
+      [
+       {
+        "Actor": "유비",
+        "Face": "노인"
+       }
+      ]
      ]
     ],
     "c25-f08": [
+     [],
      [
-     ],
-     [
-      [{"Actor": "백성#7", "Emote": "…"}, {"Actor": "백성#12", "After": 0.3, "Emote": "…"}]
+      [
+       {
+        "Actor": "백성#7",
+        "Emote": "…"
+       },
+       {
+        "Actor": "백성#12",
+        "After": 0.3,
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c25-f09": [
      [
-      [{"Actor": "장비", "Look": "노인"}, {"Actor": "백성#3", "Chatter": "…|!!!||???|…", "Lag": 0.3}, {"Actor": "백성#6", "Chatter": "…|!!!||???|…", "Lag": 0.8}, {"Actor": "백성#9", "Chatter": "…|!!!||???|…", "Lag": 1.3}, {"Actor": "백성#12", "Chatter": "…|!!!||???|…", "Lag": 1.8}]
+      [
+       {
+        "Actor": "장비",
+        "Look": "노인"
+       },
+       {
+        "Actor": "백성#3",
+        "Chatter": "…|!!!||???|…",
+        "Lag": 0.3
+       },
+       {
+        "Actor": "백성#6",
+        "Chatter": "…|!!!||???|…",
+        "Lag": 0.8
+       },
+       {
+        "Actor": "백성#9",
+        "Chatter": "…|!!!||???|…",
+        "Lag": 1.3
+       },
+       {
+        "Actor": "백성#12",
+        "Chatter": "…|!!!||???|…",
+        "Lag": 1.8
+       }
+      ]
      ]
     ],
     "c25-f13": [
      [
-      [{"Actor": "백성#3", "Chatter": "-"}, {"Actor": "백성#6", "Chatter": "-"}, {"Actor": "백성#9", "Chatter": "-"}, {"Actor": "백성#12", "Chatter": "-"}, {"Actor": "유비", "After": 0.2, "Emote": "…"}]
+      [
+       {
+        "Actor": "백성#3",
+        "Chatter": "-"
+       },
+       {
+        "Actor": "백성#6",
+        "Chatter": "-"
+       },
+       {
+        "Actor": "백성#9",
+        "Chatter": "-"
+       },
+       {
+        "Actor": "백성#12",
+        "Chatter": "-"
+       },
+       {
+        "Actor": "유비",
+        "After": 0.2,
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c25-f14": [
+     [],
      [
-     ],
-     [
-      [{"Actor": "노인", "After": 0.2, "Pose": "idle"}, {"Actor": "백성#1", "After": 0.1, "Emote": "!"}, {"Actor": "백성#8", "After": 0.25, "Emote": "!"}, {"Actor": "백성#5", "After": 0.4, "Emote": "!"}, {"Actor": "백성#3", "After": 0.55, "Emote": "!"}, {"Actor": "백성#14", "After": 0.7, "Emote": "!"}, {"Actor": "백성#7", "After": 0.85, "Emote": "!"}, {"Actor": "백성#14", "After": 0.78, "Hop": 2}, {"Actor": "백성#7", "After": 0.31, "Hop": 2}, {"Actor": "백성#11", "After": 0.77, "Hop": 2}]
+      [
+       {
+        "Actor": "노인",
+        "After": 0.2,
+        "Pose": "idle"
+       },
+       {
+        "Actor": "백성#1",
+        "After": 0.1,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#8",
+        "After": 0.25,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#5",
+        "After": 0.4,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#3",
+        "After": 0.55,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#14",
+        "After": 0.7,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#7",
+        "After": 0.85,
+        "Emote": "!"
+       },
+       {
+        "Actor": "백성#14",
+        "After": 0.78,
+        "Hop": 2
+       },
+       {
+        "Actor": "백성#7",
+        "After": 0.31,
+        "Hop": 2
+       },
+       {
+        "Actor": "백성#11",
+        "After": 0.77,
+        "Hop": 2
+       }
+      ]
      ]
     ],
     "c25-f15": [
      [
-      [{"Actor": "제갈량", "Face": "유비"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Face": "유비"
+       }
+      ]
      ]
     ],
     "c25-f16": [
+     [],
      [
-     ],
-     [
-      [{"Actor": "제갈량", "Move": [21, 40], "Via": [[6, 37], [6, 40]], "Exit": true, "Speed": 1.6, "After": 0.2, "Free": true}, {"Actor": "관우", "Move": [20, 39], "Via": [[7, 40], [20, 40]], "Exit": true, "Speed": 1.6, "Free": true}, {"Actor": "유비", "After": 0.4, "Look": "SE"}, {"Actor": "백성#13", "Move": [4, 64], "Speed": 0.8, "After": 1.86, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#14", "Move": [6, 64], "Speed": 0.8, "After": 1.95, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#9", "Move": [3, 62], "Speed": 0.8, "After": 2.17, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#10", "Move": [5, 62], "Speed": 0.8, "After": 2.1, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#11", "Move": [7, 62], "Speed": 0.8, "After": 1.67, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#12", "Move": [9, 62], "Speed": 0.8, "After": 1.74, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#5", "Move": [4, 60], "Speed": 0.8, "After": 1.71, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#6", "Move": [6, 60], "Speed": 0.8, "After": 1.98, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#8", "Move": [10, 60], "Speed": 0.8, "After": 1.68, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#4", "Move": [2, 59], "Speed": 0.8, "After": 2.15, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#7", "Move": [8, 59], "Speed": 0.8, "After": 2.13, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#2", "Move": [5, 58], "Speed": 0.8, "After": 2.06, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#1", "Move": [3, 57], "Speed": 0.8, "After": 1.73, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "백성#3", "Move": [7, 57], "Speed": 0.8, "After": 1.98, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "노인", "Move": [5, 56], "Speed": 0.8, "After": 2.14, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비", "Move": [5, 54], "Speed": 0.8, "After": 2.07, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "장비", "Move": [7, 53], "Speed": 0.8, "After": 1.91, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "간옹", "Move": [5, 52], "Speed": 0.8, "After": 1.82, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "미축", "Move": [9, 52], "Speed": 0.8, "After": 1.82, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#1", "Move": [3, 50], "Speed": 0.8, "After": 1.9, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#2", "Move": [5, 50], "Speed": 0.8, "After": 1.88, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#3", "Move": [7, 50], "Speed": 0.8, "After": 1.85, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#13", "Move": [2, 49], "Speed": 0.8, "After": 1.83, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#14", "Move": [8, 49], "Speed": 0.8, "After": 1.9, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#4", "Move": [3, 48], "Speed": 0.8, "After": 2.16, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#5", "Move": [5, 48], "Speed": 0.8, "After": 2.12, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#6", "Move": [7, 48], "Speed": 0.8, "After": 1.76, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#7", "Move": [3, 46], "Speed": 0.8, "After": 1.79, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#8", "Move": [5, 46], "Speed": 0.8, "After": 1.62, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#9", "Move": [7, 46], "Speed": 0.8, "After": 2.18, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#10", "Move": [3, 44], "Speed": 0.8, "After": 2.09, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#11", "Move": [5, 44], "Speed": 0.8, "After": 2.15, "Ease": "line", "Free": true, "End": "SW"}, {"Actor": "유비군#12", "Move": [7, 44], "Speed": 0.8, "After": 1.94, "Ease": "line", "Free": true, "End": "SW"}, {"Wait": 3.2}]
+      [
+       {
+        "Actor": "제갈량",
+        "Move": [
+         21,
+         40
+        ],
+        "Via": [
+         [
+          6,
+          37
+         ],
+         [
+          6,
+          40
+         ]
+        ],
+        "Exit": true,
+        "Speed": 1.6,
+        "After": 0.2,
+        "Free": true
+       },
+       {
+        "Actor": "관우",
+        "Move": [
+         20,
+         39
+        ],
+        "Via": [
+         [
+          7,
+          40
+         ],
+         [
+          20,
+          40
+         ]
+        ],
+        "Exit": true,
+        "Speed": 1.6,
+        "Free": true
+       },
+       {
+        "Actor": "유비",
+        "After": 0.4,
+        "Look": "SE"
+       },
+       {
+        "Actor": "백성#13",
+        "Move": [
+         4,
+         64
+        ],
+        "Speed": 0.8,
+        "After": 1.86,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#14",
+        "Move": [
+         6,
+         64
+        ],
+        "Speed": 0.8,
+        "After": 1.95,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#9",
+        "Move": [
+         3,
+         62
+        ],
+        "Speed": 0.8,
+        "After": 2.17,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#10",
+        "Move": [
+         5,
+         62
+        ],
+        "Speed": 0.8,
+        "After": 2.1,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#11",
+        "Move": [
+         7,
+         62
+        ],
+        "Speed": 0.8,
+        "After": 1.67,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#12",
+        "Move": [
+         9,
+         62
+        ],
+        "Speed": 0.8,
+        "After": 1.74,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#5",
+        "Move": [
+         4,
+         60
+        ],
+        "Speed": 0.8,
+        "After": 1.71,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#6",
+        "Move": [
+         6,
+         60
+        ],
+        "Speed": 0.8,
+        "After": 1.98,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#8",
+        "Move": [
+         10,
+         60
+        ],
+        "Speed": 0.8,
+        "After": 1.68,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#4",
+        "Move": [
+         2,
+         59
+        ],
+        "Speed": 0.8,
+        "After": 2.15,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#7",
+        "Move": [
+         8,
+         59
+        ],
+        "Speed": 0.8,
+        "After": 2.13,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#2",
+        "Move": [
+         5,
+         58
+        ],
+        "Speed": 0.8,
+        "After": 2.06,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#1",
+        "Move": [
+         3,
+         57
+        ],
+        "Speed": 0.8,
+        "After": 1.73,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "백성#3",
+        "Move": [
+         7,
+         57
+        ],
+        "Speed": 0.8,
+        "After": 1.98,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "노인",
+        "Move": [
+         5,
+         56
+        ],
+        "Speed": 0.8,
+        "After": 2.14,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비",
+        "Move": [
+         5,
+         54
+        ],
+        "Speed": 0.8,
+        "After": 2.07,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "장비",
+        "Move": [
+         7,
+         53
+        ],
+        "Speed": 0.8,
+        "After": 1.91,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "간옹",
+        "Move": [
+         5,
+         52
+        ],
+        "Speed": 0.8,
+        "After": 1.82,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "미축",
+        "Move": [
+         9,
+         52
+        ],
+        "Speed": 0.8,
+        "After": 1.82,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#1",
+        "Move": [
+         3,
+         50
+        ],
+        "Speed": 0.8,
+        "After": 1.9,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#2",
+        "Move": [
+         5,
+         50
+        ],
+        "Speed": 0.8,
+        "After": 1.88,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#3",
+        "Move": [
+         7,
+         50
+        ],
+        "Speed": 0.8,
+        "After": 1.85,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#13",
+        "Move": [
+         2,
+         49
+        ],
+        "Speed": 0.8,
+        "After": 1.83,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#14",
+        "Move": [
+         8,
+         49
+        ],
+        "Speed": 0.8,
+        "After": 1.9,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#4",
+        "Move": [
+         3,
+         48
+        ],
+        "Speed": 0.8,
+        "After": 2.16,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#5",
+        "Move": [
+         5,
+         48
+        ],
+        "Speed": 0.8,
+        "After": 2.12,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#6",
+        "Move": [
+         7,
+         48
+        ],
+        "Speed": 0.8,
+        "After": 1.76,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#7",
+        "Move": [
+         3,
+         46
+        ],
+        "Speed": 0.8,
+        "After": 1.79,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#8",
+        "Move": [
+         5,
+         46
+        ],
+        "Speed": 0.8,
+        "After": 1.62,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#9",
+        "Move": [
+         7,
+         46
+        ],
+        "Speed": 0.8,
+        "After": 2.18,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#10",
+        "Move": [
+         3,
+         44
+        ],
+        "Speed": 0.8,
+        "After": 2.09,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#11",
+        "Move": [
+         5,
+         44
+        ],
+        "Speed": 0.8,
+        "After": 2.15,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Actor": "유비군#12",
+        "Move": [
+         7,
+         44
+        ],
+        "Speed": 0.8,
+        "After": 1.94,
+        "Ease": "line",
+        "Free": true,
+        "End": "SW"
+       },
+       {
+        "Wait": 3.2
+       }
+      ]
      ]
     ]
    }

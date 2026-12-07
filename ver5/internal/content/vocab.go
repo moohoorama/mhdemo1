@@ -93,6 +93,7 @@ const (
 	FxAuraHaste          = "aura_haste"           // each turn, a movement buff of this many points on the allies around it
 	FxRangedReach        = "ranged_reach"         // ranged attacks reach this many cells farther
 	FxMountedRange       = "mounted_range"        // mounted classes may shoot at this distance
+	FxPalmRange          = "palm_range"           // melee classes may launch ranged physical strikes at this distance (장풍)
 	FxHighlandReach      = "highland_reach"       // ranged attacks shot from high ground reach this many cells farther
 	FxCloseShot          = "close_shot"           // ranged basic attacks may also shoot at distance 1
 	FxSpellRange         = "spell_range"          // spell reach
@@ -172,7 +173,7 @@ func init() {
 		FxMissHalf, FxOutnumbered, FxCompanions, FxFormationDefense, FxRangedDefense, FxMeleeWard, FxMobileAttack, FxMobileGuard, FxRangePower, FxDenseFire, FxCastleDefenseMind, FxReprisal, FxStatIncrease, FxLone, FxChargePower, FxChargeShock, FxChargeAccuracy, FxMountedShot, FxOpening,
 		FxDesperate, FxGrit, FxHoldGround, FxRangedSure, FxRout,
 		FxHitDebuff, FxTurnBuff, FxCrush, FxScorn, FxImmune, FxAuraBuff, FxBulwark, FxCritImmune, FxRangedImmune, FxRangedWard, FxMagicWard, FxCounterWard, FxStartMana, FxReflect, FxReflectStatus,
-		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxCloseShot, FxSpellRange,
+		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxPalmRange, FxCloseShot, FxSpellRange,
 		FxSpellSure, FxConfusionSure, FxSpellSlow, FxSpellRoot, FxSpellStat, FxDebuffTurns, FxCritConfusion, FxRangedSlow, FxManaDrain, FxStillRecovery, FxAuraCleanStats, FxHPScale, FxMPScale, FxPhysicalWard, FxLowHPStats, FxSpellWard, FxChain, FxSure, FxCritElement, FxPower, FxPatience, FxFinisher, FxDispelBuffs, FxSpellLeech, FxDispel,
 		FxStatusImmune, FxStatusWard, FxHealBonus, FxAura, FxAuraMana, FxItemShare, FxItemPower, FxManaRegen,
 		FxBloodCost, FxRegen, FxWoundRegen, FxBuffExtend, FxDefenseMindBalance, FxLastStand, FxCostHalf, FxCleanse, FxSpellCure, FxAbsorbMana, FxCritAiling, FxPassAilments,

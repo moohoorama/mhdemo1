@@ -1051,7 +1051,7 @@
   },
   "liguang_bow": {
    "Name": "이광의 활",
-   "Desc": "전한 비장군 이광이 썼다는 명궁. 하후연이 지니고 다녔다. 십자사격: 선택한 적과 상하좌우의 적을 함께 쏜다.",
+   "Desc": "전한 비장군 이광이 썼다는 명궁. 봉책사격: 물리 공격이 명중하면 대상을 반드시 봉책(2턴, 책략 사용 불가)한다.",
    "Slot": "weapon",
    "Type": "bow",
    "Icon": "steel_bow",
@@ -1064,7 +1064,7 @@
     0
    ],
    "Traits": [
-    "cross_shot_art"
+    "hit_seal"
    ]
   },
   "silver_armor": {
@@ -1083,6 +1083,42 @@
    ],
    "Traits": [
     "adaptable"
+   ]
+  },
+  "yujin_tally": {
+   "Name": "우금의 절월",
+   "Desc": "조조가 칠군 총대장 우금에게 내린 가절월. 인내: 매 자기 차례 물리 피해 −20% 강화가 걸린다.",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "seal",
+   "Bonus": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "patience"
+   ]
+  },
+  "brocade_bell": {
+   "Name": "금범령",
+   "Desc": "감녕의 비단 돛과 방울에서 유래한 전리품. 금범적: 직접 물리 첫 타격이 명중하면 적 최대 병법치의 50%를 한도로 병법치를 깎고 감소량의 절반을 흡수한다.",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "talisman",
+   "Bonus": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "Traits": [
+    "brocade_raider"
    ]
   }
  }

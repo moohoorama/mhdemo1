@@ -81,7 +81,7 @@
     "유비군#36": {"At": [11, -14], "Face": "SW", "Faction": "shu", "Sprite": "guards"},
     "유비군#37": {"At": [12, -14], "Face": "SW", "Faction": "shu", "Sprite": "guards"},
     "유비군#38": {"At": [13, -14], "Face": "SW", "Faction": "shu", "Sprite": "guards"},
-    "유비": {"At": [8, -12], "Face": "SW", "Faction": "shu", "Sprite": "liubei_mounted_sword"},
+    "유비": {"At": [8, -12], "Face": "SW", "Faction": "shu", "Sprite": "liubei"},
     "장비": {"At": [10, -11], "Face": "SW", "Faction": "shu", "Sprite": "zhangfei_heavy_cavalry"},
     "조운": {"At": [5, -11], "Face": "SW", "Faction": "gongsun", "Sprite": "zhaoyun"},
     "간옹": {"At": [8, -13], "Face": "SW", "Faction": "shu", "Sprite": "repeating_crossbow"},

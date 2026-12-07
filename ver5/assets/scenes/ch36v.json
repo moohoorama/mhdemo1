@@ -1,0 +1,192 @@
+{
+ "Scenes": {
+  "c36v-wucamp": {
+   "Map": "S_jiangling_camp",
+   "Music": "suno-story",
+   "Nodes": [
+    "c36v-wucamp",
+    "c36v-a01",
+    "c36v-a02",
+    "c36v-a03",
+    "c36v-a04"
+   ],
+   "Cast": {
+    "여몽": {
+     "At": [
+      10.75,
+      8.25
+     ],
+     "Face": "SW"
+    },
+    "감녕": {
+     "At": [
+      9.25,
+      10.25
+     ],
+     "Face": "NE"
+    },
+    "서성": {
+     "At": [
+      10.75,
+      10.75
+     ],
+     "Face": "NE"
+    },
+    "반장": {
+     "At": [
+      12.25,
+      10.25
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c36v-a01": [
+     [
+      [
+       {
+        "Actor": "여몽",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c36v-a04": [
+     [
+      [
+       {
+        "Actor": "감녕",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c36v-hall": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c36v-hall",
+    "c36v-b01",
+    "c36v-b02",
+    "c36v-b03",
+    "c36v-b04"
+   ],
+   "Cast": {
+    "미방": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "미축": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    },
+    "이적": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c36v-b03": [
+     [
+      [
+       {
+        "Actor": "미방",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "미방",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ],
+    "c36v-b04": [
+     [
+      [
+       {
+        "Actor": "미방",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c36v-after": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c36v-after",
+    "c36v-c01",
+    "c36v-c02",
+    "c36v-c03",
+    "c36v-c04",
+    "c36v-c05"
+   ],
+   "Cast": {
+    "관우": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW"
+    },
+    "미방": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NE"
+    },
+    "관평": {
+     "At": [
+      5,
+      4
+     ],
+     "Face": "NE"
+    },
+    "마량": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    }
+   },
+   "Beats": {
+    "c36v-c02": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ],
+    "c36v-c05": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -62,8 +62,11 @@ var (
 	mdOut       = flag.String("md", "", "calibrate: optional path to write Markdown report")
 	levelFlag   = flag.Int("level", 0, "trace: exact party level (0 uses stage reference level)")
 	wantWinFlag = flag.Bool("want-win", false, "trace: try consecutive seeds starting from -seeds until a victory is recorded")
-	cpuProf     = flag.String("cpuprofile", "", "write CPU profile to file")
-	memProf     = flag.String("memprofile", "", "write heap profile to file")
+	cpuProf       = flag.String("cpuprofile", "", "write CPU profile to file")
+	memProf       = flag.String("memprofile", "", "write heap profile to file")
+	randomSeed    = flag.String("random-seed", "", "trait randomizer seed phrase (empty disables random mode)")
+	randomEnemies = flag.Bool("random-enemies", false, "also randomize enemy/NPC officer traits when -random-seed is set")
+	randomCount   = flag.Int("random-count", 10, "random-bench: number of random seeds to run per route")
 )
 
 func main() {
@@ -106,9 +109,14 @@ func main() {
 		d.Hash += "+turn-extra:" + *turnExtra // tapes of this run replay only with the same change
 	}
 	check(err)
+	if *randomSeed != "" {
+		d = d.ForRandom(content.RandomOptions{Seed: *randomSeed, Enemies: *randomEnemies})
+	}
 	switch cmd {
 	case "run":
 		run(d)
+	case "random-bench":
+		randomBench(d)
 	case "evo":
 		evo(d)
 	case "summary":
@@ -473,4 +481,151 @@ func check(err error) {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+type randomBenchRow struct {
+	Route        string          `json:"route"`
+	Label        string          `json:"label"`
+	RandomSeed   string          `json:"random_seed"`
+	Enemies      bool            `json:"enemies"`
+	Completed    bool            `json:"completed"`
+	StagesWon    int             `json:"stages_won"`
+	TotalStages  int             `json:"total_stages"`
+	TotalTries   int             `json:"total_tries"`
+	TotalRetries int             `json:"total_retries"`
+	FirstTryWins int             `json:"first_try_wins"`
+	TotalRounds  int             `json:"total_rounds"`
+	TotalLosses  int             `json:"total_losses"`
+	StoppedAt    string          `json:"stopped_at,omitempty"`
+	HardStages   map[string]int  `json:"hard_stages,omitempty"` // stage -> retries (>0)
+	Summary      string          `json:"summary"`
+	Report       autoplay.Report `json:"report"`
+}
+
+func randomBench(base *content.Data) {
+	t0 := time.Now()
+	routes := []string{"romance", "virtual"}
+	if *routeFlag != "" && *routeFlag != "all" {
+		routes = strings.Split(*routeFlag, ",")
+	}
+	phrases := []string{
+		"천하 최강 제갈량",
+		"팽성 오합지졸 태사자",
+		"적벽 와신상담 관우",
+		"관도 신출귀몰 조조",
+		"장판파 일기당천 조운",
+		"낙양 파죽지세 여포",
+		"성도 백전백승 장비",
+		"합비 질풍노도 장료",
+		"이릉 화룡점정 육손",
+		"오장원 천의무봉 사마의",
+		"서주 배수진 유비",
+		"한중 만부부당 황충",
+		"형주 금상첨화 방통",
+		"강동 풍림화산 주유",
+		"업성 난공불락 원소",
+		"양양 고군분투 조인",
+		"장안 단기필마 마초",
+		"건업 청출어람 여몽",
+		"하비 절체절명 고순",
+		"기산 권토중래 강유",
+	}
+	nSeeds := min(max(1, *randomCount), len(phrases))
+	type spec struct {
+		route   string
+		label   string
+		seed    string
+		enemies bool
+	}
+	var specs []spec
+	for _, rt := range routes {
+		specs = append(specs, spec{route: rt, label: "기준(일반)", seed: "", enemies: false})
+		for i := 0; i < nSeeds; i++ {
+			ph := phrases[i]
+			en := *randomEnemies
+			tag := "아군+장비"
+			if en {
+				tag = "적포함"
+			}
+			specs = append(specs, spec{route: rt, label: fmt.Sprintf("랜덤%02d(%s)", i+1, tag), seed: ph, enemies: en})
+		}
+	}
+
+	rows := make([]randomBenchRow, len(specs))
+	sem := make(chan bool, *par)
+	var wg sync.WaitGroup
+	for i, sp := range specs {
+		wg.Add(1)
+		go func(idx int, s spec) {
+			defer wg.Done()
+			sem <- true
+			defer func() { <-sem }()
+			dd := base
+			if s.seed != "" {
+				dd = base.ForRandom(content.RandomOptions{Seed: s.seed, Enemies: s.enemies})
+			}
+			p := player(dd, *playerFlag)
+			opt := autoplay.Options{
+				Difficulty: *difficulty,
+				Route:      s.route,
+				Seed:       1,
+				Stages:     *stages,
+				Tries:      *triesFlag,
+				Resortie:   *resortie,
+			}
+			r, err := autoplay.Run(dd, p, opt)
+			check(err)
+			tries, retries, first, rounds, losses, won := 0, 0, 0, 0, 0, 0
+			hard := map[string]int{}
+			stopped := ""
+			for _, st := range r.Stages {
+				tries += st.Tries
+				if st.Won {
+					won++
+					if st.Tries == 1 {
+						first++
+					}
+					if st.Tries > 1 {
+						retries += st.Tries - 1
+						hard[st.Stage] = st.Tries - 1
+					}
+				} else {
+					retries += st.Tries
+					hard[st.Stage] = st.Tries
+					stopped = st.Stage
+				}
+				rounds += st.Rounds
+				losses += len(st.Losses)
+			}
+			row := randomBenchRow{
+				Route:        s.route,
+				Label:        s.label,
+				RandomSeed:   s.seed,
+				Enemies:      s.enemies,
+				Completed:    r.Cleared,
+				StagesWon:    won,
+				TotalStages:  len(r.Stages),
+				TotalTries:   tries,
+				TotalRetries: retries,
+				FirstTryWins: first,
+				TotalRounds:  rounds,
+				TotalLosses:  losses,
+				StoppedAt:    stopped,
+				HardStages:   hard,
+				Summary:      autoplay.Summary(r),
+				Report:       r,
+			}
+			rows[idx] = row
+			fmt.Printf("[%s] %-14s %-16s 완주=%-5v 클리어=%2d/%-2d 총재도전=%2d (1트=%2d) 턴=%3d 퇴각=%2d %s\n",
+				s.route, s.label, s.seed, row.Completed, row.StagesWon, row.TotalStages,
+				row.TotalRetries, row.FirstTryWins, row.TotalRounds, row.TotalLosses, row.StoppedAt)
+		}(i, sp)
+	}
+	wg.Wait()
+	if *out != "" {
+		b, err := json.MarshalIndent(rows, "", "  ")
+		check(err)
+		check(os.WriteFile(*out, b, 0o644))
+	}
+	fmt.Printf("random-bench: %d campaigns done in %v\n", len(specs), time.Since(t0).Round(time.Second))
 }

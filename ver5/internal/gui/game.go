@@ -133,6 +133,10 @@ type Game struct {
 	wheelAreas                []wheelArea
 	unitWin                   unitWindowState
 	overlayActs               []action // the actions an older window's content puts beside 닫기
+	randMode                  bool
+	randEnemies               bool
+	randSeed                  *textEntry
+	randEditing               bool
 	ord                       order
 	menuAnim, subAnim         panelAnim
 	hover                     hoverCell
@@ -844,7 +848,13 @@ func (g *Game) Update() error {
 	logInput := g.updateTableDrag() || g.updateWheelLists() || g.updateBattleLog() || g.updateUnitList() || g.updateWaypoints() || g.updateChronicle() || g.updateShopList()
 	g.updateDeploymentPanel()
 	g.updateHover()
-	g.keys()
+	if g.overlay() == "difficulty" && g.randMode && g.randEditing && g.randSeed != nil {
+		if done, cancel := g.randSeed.update(); done || cancel {
+			g.randEditing = false
+		}
+	} else {
+		g.keys()
+	}
 	g.edgeOn = false
 	if !logInput {
 		g.camera()

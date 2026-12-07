@@ -130,11 +130,8 @@
    "ID": "c31r-leave-guanping",
    "Kind": "leave",
    "Character": "guanping",
-   "Event": "c31r-leave-guanping"
-  },
-  {
-   "ID": "c31r-end",
-   "Kind": "end"
+   "Event": "c31r-leave-guanping",
+   "Next": "c32r-start"
   }
  ],
  "Events": [

@@ -14,6 +14,7 @@ import (
 
 type Session struct {
 	Data         *content.Data
+	baseData     *content.Data
 	Engine       *core.Engine
 	Store        storage.Store
 	Settings     storage.Settings
@@ -31,8 +32,9 @@ type Request struct {
 	Command     core.Command `json:"command"`
 	Actor, Slot string
 	Node        string            `json:"node,omitempty"`       // the waypoint a jump starts at
-	Difficulty  string            `json:"difficulty,omitempty"` // a new game's difficulty; none is normal
-	Flags       []string          `json:"flags,omitempty"`      // a jump: the battle flags the story before left
+	Difficulty  string                `json:"difficulty,omitempty"` // a new game's difficulty; none is normal
+	Random      content.RandomOptions `json:"random,omitempty"`     // optional trait randomizer settings for new/jump
+	Flags       []string              `json:"flags,omitempty"`      // a jump: the battle flags the story before left
 	Level       int               `json:"level,omitempty"`      // a jump: the party's level; none is the next battle's
 	Overwrite   bool              `json:"overwrite"`
 	Discard     bool              `json:"discard_current"`
@@ -54,7 +56,7 @@ type Response struct {
 }
 
 func New(d *content.Data, dir string) (*Session, error) {
-	s := &Session{Data: d, Store: storage.Store{Dir: dir}, Screen: "title"}
+	s := &Session{Data: d, baseData: d, Store: storage.Store{Dir: dir}, Screen: "title"}
 	core.RestoreWarned = func(warnings []string, st core.State) {
 		log.Printf("restore warnings: %s", strings.Join(warnings, "; "))
 		if err := s.Store.ReportRestore(warnings, st); err != nil {
@@ -67,6 +69,13 @@ func New(d *content.Data, dir string) (*Session, error) {
 	v, err := s.Store.LoadSettings()
 	s.Settings = v
 	return s, err
+}
+
+func (s *Session) sourceData() *content.Data {
+	if s.baseData != nil {
+		return s.baseData
+	}
+	return s.Data
 }
 
 // View is what the engine shows now, built once per change of its state; callers only read it.
@@ -123,12 +132,13 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		e, err := core.NewGame(s.Data, q.Seed, q.Difficulty)
+		e, err := core.NewGameWithRandom(s.sourceData(), q.Seed, q.Difficulty, q.Random)
 		if err != nil {
 			return nil, err
 		}
 		e.Record(&core.History{Seed: q.Seed, Difficulty: q.Difficulty})
 		s.Engine = e
+		s.Data = e.Data()
 		s.Screen = "playing"
 		s.Dirty = true
 		s.unchronicled = false
@@ -139,12 +149,13 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		e, err := core.NewAtWith(s.Data, q.Seed, q.Node, q.Difficulty, core.Start{Flags: q.Flags, Level: q.Level})
+		e, err := core.NewAtWith(s.sourceData(), q.Seed, q.Node, q.Difficulty, core.Start{Flags: q.Flags, Level: q.Level, Random: q.Random})
 		if err != nil {
 			return nil, err
 		}
 		recordFrom(e)
 		s.Engine = e
+		s.Data = e.Data()
 		s.Screen = "playing"
 		s.Dirty = true
 		s.unchronicled = true
@@ -178,6 +189,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		s.Screen = q.Op
 		if q.Op == "title" {
 			s.Engine = nil
+			s.Data = s.sourceData()
 			s.Dirty = false
 		}
 		return nil, nil
@@ -205,7 +217,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if q.Changed {
 			restore = core.RestoreChanged
 		}
-		candidate, err := restore(s.Data, snap)
+		candidate, err := restore(s.sourceData(), snap)
 		if err != nil {
 			return nil, err
 		}
@@ -215,6 +227,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 			recordFrom(candidate)
 		}
 		s.Engine = candidate
+		s.Data = candidate.Data()
 		s.unchronicled = false
 		s.Dirty = false
 		s.Screen = "playing"
@@ -225,6 +238,9 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		}
 		if err := s.loadChronicle(q.Node, q.Route, q.Changed); err != nil {
 			return nil, err
+		}
+		if s.Engine != nil {
+			s.Data = s.Engine.Data()
 		}
 		s.Dirty = false
 		s.Screen = "playing"

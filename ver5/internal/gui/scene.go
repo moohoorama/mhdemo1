@@ -229,6 +229,15 @@ func (g *Game) castActor(key string, a scenes.Actor) *unitVis {
 	v := &unitVis{id: key, ally: true, dir: a.Face, anim: "idle", dying: -1, shownHP: 1, maxHP: 1, actor: true, still: true, art: art, top: art.TopOffset(), pose: a.Pose,
 		mounted: g.riderArt(art.ID)}
 	v.play(v.rest())
+	if a.Pose == "lie" {
+		if _, hasLie := art.Animations["lie"]; !hasLie {
+			v.startFall()
+			for range 60 {
+				v.advanceFall(1.0 / 30)
+			}
+			v.killed, v.grey = true, 0.85
+		}
+	}
 	v.animT = float64(len(key)*37%100) / 100 // extras do not all nod at once
 	v.u, v.v, v.gone = a.At[0], a.At[1], a.Off
 	v.lift = g.field.Lift(int(v.u), int(v.v))

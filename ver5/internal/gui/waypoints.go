@@ -395,5 +395,5 @@ func (g *Game) jump(node, difficulty string) {
 			flags = append(flags, f.Flag)
 		}
 	}
-	g.request(session.Request{Op: "jump", Node: node, Seed: g.seed, Difficulty: difficulty, Flags: flags, Level: g.jumpLevel})
+	g.request(session.Request{Op: "jump", Node: node, Seed: g.seed, Difficulty: difficulty, Random: g.currentRandomOptions(), Flags: flags, Level: g.jumpLevel})
 }

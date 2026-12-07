@@ -1,0 +1,193 @@
+{
+ "Nodes": [
+  {
+   "ID": "c32r-start",
+   "Kind": "scene",
+   "Place": "부수관 · 촉 진영"
+  },
+  {
+   "ID": "c32r-a01",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형님! 아우 장비 왔습니다! 방 군사 소식은 길에서 들었소…… 장임 그놈 목은 내가 꼭 따겠소!"
+  },
+  {
+   "ID": "c32r-a02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕, 그리고 공명과 자룡까지 무사히 와 주었구려. 그런데 뒤에 모시고 온 노장은 누구시오?"
+  },
+  {
+   "ID": "c32r-a03",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "yanyan",
+   "Text": "파군 태수 엄안 노인장이오. 목 베는 장군은 있어도 항복하는 장군은 없다며 버티시길래 내가 결박을 풀고 모셨지. 이분 덕분에 파군 관문이 피 한 방울 안 흘리고 다 열렸소!"
+  },
+  {
+   "ID": "c32r-a04",
+   "Kind": "say",
+   "Speaker": "yanyan",
+   "Listener": "liubei",
+   "Text": "늙은 몸이 장비 장군의 의리에 감복해 여기까지 왔습니다. 익주 산길과 낙성의 수비는 소장이 잘 아오니 힘닿는 데까지 돕겠소."
+  },
+  {
+   "ID": "c32r-a05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 장임은 방통이 쓰러진 뒤 우리 기세가 꺾였으리라 믿고 동쪽 들판으로 나와 있을 것입니다. 주공과 익덕이 동쪽 큰길로 낙성을 압박해 장임을 서쪽으로 몰아 주십시오."
+  },
+  {
+   "ID": "c32r-a06",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "군사와 저는 먼저 낙성 서쪽 금안교 건너편에 복병으로 숨어 있겠습니다. 장임이 다리 쪽으로 물러나면 앞뒤로 협공해 사로잡겠습니다."
+  },
+  {
+   "ID": "c32r-a07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 사원의 넋이 아직 이 골짜기에 있소. 채비를 마치는 대로 낙성으로 나가세!"
+  },
+  {
+   "ID": "c32r-join-zhangfei",
+   "Kind": "join",
+   "Character": "zhangfei",
+   "Event": "join-zhangfei-32r"
+  },
+  {
+   "ID": "c32r-join-yanyan",
+   "Kind": "join",
+   "Character": "yanyan",
+   "Event": "join-yanyan-32r"
+  },
+  {
+   "ID": "c32r-join-zhugeliang",
+   "Kind": "join",
+   "Character": "zhugeliang",
+   "Event": "join-zhugeliang-32r"
+  },
+  {
+   "ID": "c32r-join-zhaoyun",
+   "Kind": "join",
+   "Character": "zhaoyun",
+   "Event": "join-zhaoyun-32r"
+  },
+  {
+   "ID": "c32r-explore",
+   "Kind": "explore",
+   "Explore": "explore32r_camp",
+   "Opening": "c32r-open"
+  },
+  {
+   "ID": "c32r-battle",
+   "Kind": "battle",
+   "Stage": "B32R"
+  },
+  {
+   "ID": "c32r-after",
+   "Kind": "scene",
+   "Place": "낙성 · 관아"
+  },
+  {
+   "ID": "c32r-z01",
+   "Kind": "narrate",
+   "Text": "낙성이 떨어지고, 끝까지 싸우다 붙잡힌 장임이 포박된 채 대청 앞으로 끌려왔다."
+  },
+  {
+   "ID": "c32r-z02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangren",
+   "Text": "장임 장군, 익주의 여러 장수들이 이미 마음을 돌렸소. 장군 같은 인재를 잃기 아까우니 나와 함께 익주를 다스려 주시오."
+  },
+  {
+   "ID": "c32r-z03",
+   "Kind": "say",
+   "Speaker": "zhangren",
+   "Listener": "liubei",
+   "Text": "충신은 두 주인을 섬기지 않는다. 늙은 신하는 여기서 죽을 뿐이니, 어서 목을 베어라."
+  },
+  {
+   "ID": "c32r-z04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……장군의 뜻을 꺾을 수 없구려. 예로써 보내 드리고, 금안교 곁에 정성껏 묻어 주어라."
+  },
+  {
+   "ID": "c32r-check-trap",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "flag:flag-b32r-jinan-trap"
+     ],
+     "Next": "c32r-surrender-01"
+    }
+   ],
+   "Else": "c32r-next-01"
+  },
+  {
+   "ID": "c32r-surrender-01",
+   "Kind": "say",
+   "Speaker": "wuyi",
+   "Listener": "liubei",
+   "Text": "금안교에서 끝까지 버티신 장임 장군마저 가셨습니다. 이 이상 성 안 백성과 병사의 피를 흘릴 수 없으니, 저 오의가 항복하겠습니다."
+  },
+  {
+   "ID": "c32r-surrender-02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "wuyi",
+   "Text": "오의 장군의 결단을 고맙게 받겠소. 익주의 안정을 위해 힘을 보태 주시오."
+  },
+  {
+   "ID": "c32r-join-wuyi",
+   "Kind": "join",
+   "Character": "wuyi",
+   "Event": "join-wuyi-32r"
+  },
+  {
+   "ID": "c32r-next-01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "낙성이 열렸으니 이제 성도까지 막을 관문이 없습니다. 다만 유장이 한중의 장로에게 원군을 청했다 하니, 가맹관 쪽 동향을 서둘러 살펴야 합니다."
+  },
+  {
+   "ID": "c32r-next-02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "군사를 추스르는 대로 성도로 나아가세. 공명, 가맹관 쪽 척후를 늘려 두시오."
+  },
+  {
+   "ID": "c32r-end",
+   "Kind": "end"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c32r-open",
+   "Kind": "scene",
+   "Place": "부수관 · 촉 진영"
+  },
+  {
+   "ID": "c32r-o01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "진영을 둘러보고 새로 합류한 장수들의 장비도 챙기십시오. 준비가 끝나면 제게 말씀해 주시면 출진하겠습니다."
+  },
+  {
+   "ID": "c32r-open-back",
+   "Kind": "back"
+  }
+ ]
+}
