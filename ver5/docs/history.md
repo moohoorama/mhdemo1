@@ -1,3 +1,8 @@
+## 2026-12-08 산악지형보조(`mountain_footing`)에 황무지(`d`) +5% 추가
+
+- `ver5/internal/content/terrain.go`, `ver5/internal/core/rules.go`, `ver5/assets/data/traits.json`, `ver5/internal/core/officer_traits_test.go`: `GroundWasteland = 'd'` 상수를 추가하고 `FxAmbushFactor`(`산악지형보조`)가 `Ambush`·`Highland` 외에 구조물 없는 황무지(`d`)에서도 지형 보정 +5%를 주도록 확장(기습·고지사격 판정은 변경 없음), 특성 설명과 회귀 테스트 갱신 — 지계 책략 보정 지형(`d`, `u`, `U`)을 산악지형보조가 빠짐없이 다루도록 일관성 확보.
+- 결과물: `result/20261208/mountain-footing-wasteland/` (`README.md`).
+
 ## 2026-12-08 동탁 추격전(`B07`) 비 날씨 적용 및 스토리 장면 날씨·점진 페이드인 지원
 
 - `ver5/internal/scenes/{scenes,check}.go`, `ver5/internal/gui/{field_weather,scene,explore}.go`: `scenes.Scene.Weather` 및 `scenes.Step.{Weather,WeatherFade}`와 `Field.SetWeatherFade`·`SnapWeatherFade`·`weatherIntensity`(smoothstep 0→1 보간으로 입자 수·알파·분위기 색조 점진 전환)를 추가해 스토리 장면에서도 데이터만으로 비/바람/안개/눈을 서서히 시작·강화·해제할 수 있도록 지원 — `c07-march`에서 비가 서서히 내리기 시작해 빗속 추격전으로 자연스럽게 이어지게 하기 위함.

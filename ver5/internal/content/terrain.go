@@ -8,6 +8,9 @@ const NoLayer = '-'
 // GroundGrass is the grassland ground glyph.
 const GroundGrass = 'g'
 
+// GroundWasteland is the wasteland ground glyph.
+const GroundWasteland = 'd'
+
 // Ground is what a cell stands on. Glyph is the character the map art knows it by.
 type Ground struct {
 	Name     string

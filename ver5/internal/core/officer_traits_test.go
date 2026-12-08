@@ -95,19 +95,22 @@ func TestOfficerTraits(t *testing.T) {
 		assert.InDelta(t, forest+.05, e.terrain(hero, woods.X, woods.Y).Factor, 1e-9)
 	})
 
-	t.Run("산악지형보조 works on both hills without changing ambush", func(t *testing.T) {
+	t.Run("산악지형보조 works on hills and wasteland without changing ambush", func(t *testing.T) {
 		d, err := content.Load("../../assets/data")
 		require.NoError(t, err)
-		for _, ground := range []byte{'u', 'U'} {
-			t.Run(string(ground), func(t *testing.T) {
+		for _, tc := range []struct {
+			ground   byte
+			highland bool
+		}{{'u', true}, {'U', true}, {'d', false}} {
+			t.Run(string(tc.ground), func(t *testing.T) {
 				e, hero, _ := arena(t)
-				e.data.Grounds[string(ground)] = d.Grounds[string(ground)]
+				e.data.Grounds[string(tc.ground)] = d.Grounds[string(tc.ground)]
 				stage := &e.data.Stages[e.state.Stage]
 				row := []byte(stage.Tiles[hero.Y])
 				i := hero.X * content.CellWidth
-				row[i], row[i+1], row[i+2] = ground, '-', '-'
+				row[i], row[i+1], row[i+2] = tc.ground, '-', '-'
 				stage.Tiles[hero.Y] = string(row)
-				require.True(t, e.CellProps(hero.X, hero.Y).Highland)
+				require.Equal(t, tc.highland, e.CellProps(hero.X, hero.Y).Highland)
 				require.False(t, e.CellProps(hero.X, hero.Y).Ambush)
 				before := e.terrain(hero, hero.X, hero.Y).Factor
 				give(e, "hero", "mountain_footing", map[string]float64{content.FxAmbushFactor: .05})

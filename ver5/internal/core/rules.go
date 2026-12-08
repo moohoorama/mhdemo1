@@ -177,7 +177,7 @@ func (e *Engine) terrain(u *Unit, x, y int) content.Terrain {
 	if k := e.fx(u, content.FxCastleFactor); k > 0 && e.data.Props(c).Castle {
 		t.Factor += k
 	}
-	if k, props := e.fx(u, content.FxAmbushFactor), e.data.Props(c); k > 0 && (props.Ambush || props.Highland) {
+	if k, props := e.fx(u, content.FxAmbushFactor), e.data.Props(c); k > 0 && (props.Ambush || props.Highland || (c.Ground == content.GroundWasteland && c.Structure == content.NoLayer)) {
 		t.Factor += k
 	}
 	t.Factor += e.fx(u, content.FxTerrainFactor)
