@@ -72,6 +72,7 @@ type Assets struct {
 	waterlines      map[[4]int]*ebiten.Image // foam lines round what stands in a flood, by shape (field_flood.go)
 	SceneRules      *scenemap.Catalog        // the scene map rules (internal/scenemap) and the decoration's scatter
 	Projectiles     Shots                    // thrown stones, their shadows and their landing dust
+	Weather         Shots                    // battlefield weather pixel-art particles (rain, wind, fog, snow)
 	effects         Shots                    // effects and their particles; read through effect, which adds a spell on first use
 	spells          map[string]bool          // spell effects on disk under effects/spells, read the first time one plays
 	surges          map[string]*Surge        // baked floods under effects/flood, read the first time one plays
@@ -442,6 +443,9 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 		return nil, err
 	}
 	if a.Projectiles, err = LoadShots(dir, "effects/projectiles"); err != nil {
+		return nil, err
+	}
+	if a.Weather, err = LoadShots(dir, "effects/weather"); err != nil {
 		return nil, err
 	}
 	if a.effects, err = LoadShots(dir, "effects/fx"); err != nil {

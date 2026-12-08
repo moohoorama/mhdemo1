@@ -2,6 +2,8 @@ package gui
 
 import (
 	"math"
+	"strconv"
+	"strings"
 
 	"srpg/internal/core"
 )
@@ -9,9 +11,17 @@ import (
 func init() { demos["weather"] = demoWeather }
 
 // demoWeather previews the four battlefield weather overlays ("rain", "wind", "fog", "snow")
-// selected via -stage <kind> (default "rain") on the first battle stage.
+// selected via -stage <kind>[:<1|2|3>] (default "rain:2") on the first battle stage,
+// with a smooth camera pan so 3D weak-perspective parallax and ground-locked effects are visible.
 func demoWeather(d *Demo) error {
 	kind := d.stage
+	style := 0
+	if k, s, ok := strings.Cut(d.stage, ":"); ok {
+		kind = k
+		if v, err := strconv.Atoi(s); err == nil && v >= 1 && v <= 3 {
+			style = v
+		}
+	}
 	switch kind {
 	case "rain", "wind", "fog", "snow":
 	default:
@@ -42,6 +52,10 @@ func demoWeather(d *Demo) error {
 	light(ax+3, ay, "e")
 	light(ax+4, ay-1, "F")
 	light(ax+4, ay, "F")
+	snap.Weather = kind
+	if kind == "wind" {
+		snap.WindDir = "E"
+	}
 	e, err := core.Restore(g.S.Engine.Data(), snap)
 	if err != nil {
 		return err
@@ -60,11 +74,27 @@ func demoWeather(d *Demo) error {
 	}
 	g.sync(obs)
 	g.field.SetWeather(kind)
-	g.zoom = 1.6
+	g.field.SetWeatherStyle(style)
+	g.zoom = 1.55
+	baseX, baseY := g.camX, g.camY
 
-	// For fog preview, visually hide enemies beyond 3 Manhattan tiles of every ally
-	if kind == "fog" {
-		d.step = func(frame int) {
+	d.step = func(frame int) {
+		g.field.SetWeatherStyle(style)
+		// Hold briefly (frames 0..29), then smoothly pan around the battlefield (frames 30..210),
+		// then settle (frames 211+) so the viewer can compare static and scrolling 3D parallax.
+		if frame >= 30 && frame <= 210 {
+			u := float64(frame-30) / 180.0 // 0..1
+			// Smoothstep envelope for ease-in / ease-out
+			ang := u * math.Pi * 2.0
+			env := math.Sin(u * math.Pi)
+			g.camX = baseX + math.Sin(ang)*170.0*env
+			g.camY = baseY + (1.0-math.Cos(ang))*55.0*env
+		} else {
+			g.camX, g.camY = baseX, baseY
+		}
+
+		// For fog preview, visually hide enemies beyond 3 Manhattan tiles of every ally
+		if kind == "fog" {
 			var allies [][2]float64
 			for _, u := range g.vis {
 				if u.ally && !u.gone {

@@ -8,22 +8,16 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 )
 
-// weatherLayers holds the active battlefield weather and its lazily-baked textures.
+// weatherLayers holds the active battlefield weather state.
 // Supported kinds: "" (clear), "rain", "wind", "fog", "snow".
+// Style presets: 1 (subtle), 2 (balanced, default), 3 (dramatic).
 type weatherLayers struct {
 	kind      string
 	windDir   string // "E"(우하→좌상), "S"(좌하→우상), "W"(좌상→우하), "N"(우상→좌하)
 	fogVision int    // cells visible around each ally in fog (default 3)
+	style     int    // 1..3 visual preset (0 defaults to 2)
 
-	drop   *ebiten.Image // slanted rain streak
-	splash *ebiten.Image // isometric ground raindrop ring
-	streak *ebiten.Image // tapered sweeping wind ribbon
-	leaf   *ebiten.Image // tiny tumbling leaf / straw speck
-	mist   *ebiten.Image // soft drifting fog cloud puff
-	flake  *ebiten.Image // soft crisp snowflake
-	veil   *ebiten.Image // canvas-size fog-of-war shroud scratch
-	disc   *ebiten.Image // soft disc for fog vision cutout
-	wash   *ebiten.Image // 1x1 white pixel for subtle atmosphere tint
+	wash *ebiten.Image // 1x1 white pixel for subtle atmosphere tint
 }
 
 func (f *Field) SetWeather(kind string) {
@@ -35,6 +29,31 @@ func (f *Field) SetWeather(kind string) {
 
 func (f *Field) SetWindDir(dir string) {
 	f.weather.windDir = dir
+}
+
+// defaultWeatherStyle returns the confirmed default preset per weather kind
+// (rain: 2, wind/fog/snow: 3).
+func defaultWeatherStyle(kind string) int {
+	if kind == "rain" {
+		return 2
+	}
+	return 3
+}
+
+// SetWeatherStyle selects a visual intensity/perspective preset (1=subtle, 2=balanced, 3=dramatic).
+// Passing 0 resets to the weather kind's default preset.
+func (f *Field) SetWeatherStyle(style int) {
+	if style < 0 || style > 3 {
+		style = 0
+	}
+	f.weather.style = style
+}
+
+func (w *weatherLayers) effectiveStyle() int {
+	if w.style >= 1 && w.style <= 3 {
+		return w.style
+	}
+	return defaultWeatherStyle(w.kind)
 }
 
 // windScreenVec returns the normalized screen-space blow vector (dirX, dirY) for the 4 isometric wind directions:
@@ -56,19 +75,115 @@ func windScreenVec(dir string) (float64, float64) {
 	}
 }
 
-func (w *weatherLayers) dispose() {
-	for _, im := range []*ebiten.Image{w.drop, w.splash, w.streak, w.leaf, w.mist, w.flake, w.veil, w.disc, w.wash} {
-		if im != nil {
-			im.Deallocate()
-		}
+// windMirrorSign returns (flipX, flipY) to orient the base lower-left->upper-right 2:1 diagonal
+// wind streak sprite along any of the 4 isometric directions without rotation.
+func windMirrorSign(dir string) (float64, float64) {
+	switch dir {
+	case "S", "NE": // (+x, -y) matches base sprite
+		return 1, 1
+	case "W", "SE": // (+x, +y) flip vertically
+		return 1, -1
+	case "N", "SW": // (-x, +y) flip both
+		return -1, -1
+	default: // "E", "NW", "" (-x, -y) flip horizontally
+		return -1, 1
 	}
-	w.drop, w.splash, w.streak, w.leaf, w.mist, w.flake, w.veil, w.disc, w.wash = nil, nil, nil, nil, nil, nil, nil, nil, nil
+}
+
+func (w *weatherLayers) dispose() {
+	if w.wash != nil {
+		w.wash.Deallocate()
+		w.wash = nil
+	}
+}
+
+// weatherCam maps 3D world-space particles (wx, wy, h) onto f.Canvas using
+// weak-perspective projection centered on the camera:
+//   p(h) = 1 + h * perspK
+//   sx   = screenCX + (wx - camCX) * z * p(h)
+//   sy   = screenCY + (wy - h - camCY) * z * p(h)
+// At ground level (h == 0), p == 1 and projection matches f.renderPoint(wx, wy) 1:1.
+// Higher particles scroll slightly faster than the ground for a subtle 3D parallax feel.
+type weatherCam struct {
+	camCX, camCY       float64
+	screenCX, screenCY float64
+	bw, bh             float64
+	z                  float64
+	wrapW, wrapH       float64
+}
+
+func (f *Field) newWeatherCam(bw, bh float64) weatherCam {
+	z := f.renderZoom
+	var camCX, camCY float64
+	if z > 0 {
+		camCX = f.renderX + bw/(2*z)
+		camCY = f.renderY + bh/(2*z)
+	} else {
+		z = 1
+		camCX = bw * 0.5
+		camCY = bh * 0.5
+	}
+	// Fixed world wrap tile >= viewport world span + generous margin so particles never pop
+	wrapW := math.Max(1100.0, bw/z+360.0)
+	wrapH := math.Max(720.0, bh/z+320.0)
+	return weatherCam{
+		camCX:    camCX,
+		camCY:    camCY,
+		screenCX: bw * 0.5,
+		screenCY: bh * 0.5,
+		bw:       bw,
+		bh:       bh,
+		z:        z,
+		wrapW:    wrapW,
+		wrapH:    wrapH,
+	}
+}
+
+func (cam weatherCam) project(wx, wy, h, perspK float64) (sx, sy, p float64) {
+	p = 1.0 + h*perspK
+	sx = cam.screenCX + (wx-cam.camCX)*cam.z*p
+	sy = cam.screenCY + (wy-h-cam.camCY)*cam.z*p
+	return sx, sy, p
+}
+
+func (cam weatherCam) visible(sx, sy, pad float64) bool {
+	return sx >= -pad && sx <= cam.bw+pad && sy >= -pad && sy <= cam.bh+pad
+}
+
+// wrapNear wraps a world coordinate smoothly into [center - span/2, center + span/2).
+func wrapNear(val, center, span float64) float64 {
+	d := math.Mod(val-center, span)
+	if d < -span*0.5 {
+		d += span
+	} else if d >= span*0.5 {
+		d -= span
+	}
+	return center + d
+}
+
+// drawWeatherShot blits one pixel-art frame from f.A.Weather with FilterPixelated.
+func drawWeatherShot(c *ebiten.Image, sh Shot, frame int, sx, sy, scaleX, scaleY float64, alpha float32) {
+	if len(sh.Frames) == 0 || alpha <= 0.01 {
+		return
+	}
+	if frame < 0 {
+		frame = 0
+	}
+	frame %= len(sh.Frames)
+	im := sh.Frames[frame]
+	anc := sh.anchor(frame)
+	op := &ebiten.DrawImageOptions{Filter: ebiten.FilterPixelated}
+	op.GeoM.Translate(-anc[0], -anc[1])
+	op.GeoM.Scale(scaleX, scaleY)
+	op.GeoM.Translate(math.Round(sx), math.Round(sy))
+	op.ColorScale.ScaleAlpha(alpha)
+	c.DrawImage(im, op)
 }
 
 // drawWeather renders the active weather overlay on f.Canvas after drawNight and before status badges.
 func (f *Field) drawWeather(clockMS float64, units []*unitVis) {
 	w := &f.weather
-	if w.kind == "" {
+	if w.kind == "" || f.A == nil || len(f.A.Weather) == 0 {
 		return
 	}
 	c := f.Canvas
@@ -77,21 +192,19 @@ func (f *Field) drawWeather(clockMS float64, units []*unitVis) {
 	if bw <= 0 || bh <= 0 {
 		return
 	}
-	z := f.renderZoom
-	if z <= 0 {
-		z = 1
-	}
+	cam := f.newWeatherCam(bw, bh)
 	t := clockMS / 1000.0
+	style := w.effectiveStyle()
 
 	switch w.kind {
 	case "rain":
-		f.drawRain(c, bw, bh, z, t)
+		f.drawRain(c, cam, t, style)
 	case "wind":
-		f.drawWind(c, bw, bh, z, t)
+		f.drawWind(c, cam, t, style)
 	case "fog":
-		f.drawFog(c, b, bw, bh, z, t, units)
+		f.drawFog(c, cam, t, style)
 	case "snow":
-		f.drawSnow(c, bw, bh, z, t)
+		f.drawSnow(c, cam, t, style)
 	}
 }
 
@@ -107,382 +220,513 @@ func (f *Field) tintCanvas(c *ebiten.Image, bw, bh float64, col color.NRGBA) {
 	c.DrawImage(f.weather.wash, op)
 }
 
-// --- 1. RAIN (비) ---
+// --- 1. RAIN (비: 3D 낙하 → 지면 착지 파문 연동) ---
 
-func (f *Field) drawRain(c *ebiten.Image, bw, bh, z, t float64) {
-	w := &f.weather
-	if w.drop == nil {
-		w.drop = makeRainDrop()
-		w.splash = makeRainSplash()
+type rainPreset struct {
+	perspK      float64
+	tint        color.NRGBA
+	count       int
+	hMax        float64
+	fallSpeed   float64
+	windDriftX  float64
+	splashRatio float64 // fraction of drops that trigger a ground splash at h=0
+	bigSplash   bool
+	stormFlash  bool
+	alphaMul    float32
+}
+
+var rainPresets = [3]rainPreset{
+	// v1: 가랑비 · 절제 원근 (전장 시인성 최우선)
+	{
+		perspK:      0.0009,
+		tint:        color.NRGBA{R: 16, G: 28, B: 48, A: 32},
+		count:       190,
+		hMax:        240,
+		fallSpeed:   330,
+		windDriftX:  -65,
+		splashRatio: 0.34,
+		bigSplash:   false,
+		stormFlash:  false,
+		alphaMul:    0.76,
+	},
+	// v2: 표준 장대비 · 균형 3D (낙하→지면 파문 연동 강조)
+	{
+		perspK:      0.0017,
+		tint:        color.NRGBA{R: 14, G: 26, B: 50, A: 48},
+		count:       340,
+		hMax:        280,
+		fallSpeed:   430,
+		windDriftX:  -95,
+		splashRatio: 0.50,
+		bigSplash:   false,
+		stormFlash:  false,
+		alphaMul:    0.90,
+	},
+	// v3: 폭우 · 강한 원근 (굵은 빗줄기 + 큰 파문 + 먼 번개 섬광)
+	{
+		perspK:      0.0026,
+		tint:        color.NRGBA{R: 10, G: 20, B: 42, A: 66},
+		count:       520,
+		hMax:        320,
+		fallSpeed:   540,
+		windDriftX:  -135,
+		splashRatio: 0.65,
+		bigSplash:   true,
+		stormFlash:  true,
+		alphaMul:    1.0,
+	},
+}
+
+func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int) {
+	pr := rainPresets[style-1]
+	sh := f.A.Weather
+	dropS := sh["rain_drop_s"]
+	dropM := sh["rain_drop_m"]
+	dropL := sh["rain_drop_l"]
+	splashS := sh["rain_splash"]
+	splashB := sh["rain_splash_big"]
+
+	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+
+	// Occasional distant lightning flash for v3 storm
+	if pr.stormFlash {
+		flashCycle := math.Mod(t, 4.2)
+		var flashA float64
+		if flashCycle > 3.60 && flashCycle < 3.72 {
+			flashA = math.Sin((flashCycle - 3.60) / 0.12 * math.Pi) * 0.22
+		} else if flashCycle > 3.76 && flashCycle < 3.86 {
+			flashA = math.Sin((flashCycle - 3.76) / 0.10 * math.Pi) * 0.12
+		}
+		if flashA > 0.01 {
+			f.tintCanvas(c, cam.bw, cam.bh, color.NRGBA{R: 215, G: 230, B: 255, A: uint8(flashA * 255)})
+		}
 	}
-	// Cool overcast atmospheric wash
-	f.tintCanvas(c, bw, bh, color.NRGBA{R: 16, G: 28, B: 50, A: 48})
 
-	// 1. Ground splash rings (subtle expanding isometric ripples across the battlefield)
-	const nSplash = 36
-	for i := 0; i < nSplash; i++ {
-		period := 0.55 + hash3(i, 3, 11)*0.45
-		phase := math.Mod(t/period+hash3(i, 7, 13), 1.0)
-		// Pick a deterministic screen spot per cycle
-		cycle := int(math.Floor(t/period + hash3(i, 7, 13)))
-		sx := hash3(i, cycle, 21) * bw
-		sy := (0.14 + hash3(i, cycle, 29)*0.80) * bh
-		scale := (0.45 + phase*0.95) * math.Max(0.75, z*0.55)
-		alpha := float32(math.Sin(phase*math.Pi) * 0.52)
-		if alpha <= 0.02 {
+	// Each raindrop owns a deterministic 3D world landing point (landX, landY, 0) wrapped around cam.
+	// Phase 0..fallEnd: falls from h=hMax down to h=0 while drifting along windDriftX.
+	// Phase fallEnd..1: lands at h=0 and plays the 4-frame isometric pixel splash right on that ground point.
+	const fallEnd = 0.74
+	for i := 0; i < pr.count; i++ {
+		speedMul := 0.84 + hash3(i, 1, 5)*0.34
+		fallDur := pr.hMax / (pr.fallSpeed * speedMul)
+		period := fallDur / fallEnd
+		phaseOffset := hash3(i, 2, 7)
+		u := t/period + phaseOffset
+		cycle := int(math.Floor(u))
+		phase := u - float64(cycle)
+
+		// World landing spot changes every cycle so splashes feel organic, wrapped around camera
+		lx0 := hash3(i, cycle, 11) * cam.wrapW
+		ly0 := hash3(i, cycle, 13) * cam.wrapH
+		landX := wrapNear(lx0, cam.camCX, cam.wrapW)
+		landY := wrapNear(ly0, cam.camCY, cam.wrapH)
+
+		if phase < fallEnd {
+			fp := phase / fallEnd // 0 (top) -> 1 (ground)
+			rem := 1.0 - fp
+			h := pr.hMax * rem
+			wx := landX - pr.windDriftX*rem
+			wy := landY
+			sx, sy, p := cam.project(wx, wy, h, pr.perspK)
+			if !cam.visible(sx, sy, 48) {
+				continue
+			}
+
+			// Select pixel-art drop sprite by style & altitude tier
+			tier := hash3(i, 3, 17)
+			var spr Shot
+			var baseAlpha float32
+			if style == 1 {
+				if tier < 0.55 {
+					spr, baseAlpha = dropS, 0.58
+				} else {
+					spr, baseAlpha = dropM, 0.72
+				}
+			} else if style == 2 {
+				if tier < 0.35 {
+					spr, baseAlpha = dropS, 0.56
+				} else if tier < 0.80 {
+					spr, baseAlpha = dropM, 0.76
+				} else {
+					spr, baseAlpha = dropL, 0.88
+				}
+			} else {
+				if tier < 0.20 {
+					spr, baseAlpha = dropS, 0.60
+				} else if tier < 0.58 {
+					spr, baseAlpha = dropM, 0.80
+				} else {
+					spr, baseAlpha = dropL, 0.94
+				}
+			}
+
+			// Slight fade-in near top of spawn volume
+			fade := float32(1.0)
+			if fp < 0.12 {
+				fade = float32(fp / 0.12)
+			}
+			sc := cam.z * p * 0.80
+			drawWeatherShot(c, spr, i&1, sx, sy, sc, sc, baseAlpha*pr.alphaMul*fade)
+		} else {
+			// Ground splash at exact h = 0 (1:1 locked to world terrain)
+			if hash3(i, 4, 19) > pr.splashRatio {
+				continue
+			}
+			sp := (phase - fallEnd) / (1.0 - fallEnd) // 0..1
+			sx, sy, _ := cam.project(landX, landY, 0, pr.perspK)
+			if !cam.visible(sx, sy, 32) {
+				continue
+			}
+			spr := splashS
+			if pr.bigSplash && hash3(i, 5, 23) < 0.45 {
+				spr = splashB
+			}
+			frame := int(sp * float64(len(spr.Frames)))
+			if frame >= len(spr.Frames) {
+				frame = len(spr.Frames) - 1
+			}
+			sc := cam.z * 0.78
+			drawWeatherShot(c, spr, frame, sx, sy, sc, sc, 0.78*pr.alphaMul)
+		}
+	}
+}
+
+// --- 2. WIND (강풍: 4방위 2:1 도트 바람 띠 + 3D 고도별 낙엽/먼지) ---
+
+type windPreset struct {
+	perspK      float64
+	tint        color.NRGBA
+	streaks     int
+	leaves      int
+	dust        int
+	speedMul    float64
+	hMax        float64
+	largeStreak float64 // probability of wind_streak_l
+	alphaMul    float32
+}
+
+var windPresets = [3]windPreset{
+	// v1: 산들돌풍 · 절제 원근
+	{
+		perspK:      0.0009,
+		tint:        color.NRGBA{R: 235, G: 222, B: 188, A: 10},
+		streaks:     22,
+		leaves:      38,
+		dust:        24,
+		speedMul:    0.85,
+		hMax:        180,
+		largeStreak: 0.22,
+		alphaMul:    0.76,
+	},
+	// v2: 표준 강풍 · 균형 3D
+	{
+		perspK:      0.0018,
+		tint:        color.NRGBA{R: 235, G: 220, B: 182, A: 16},
+		streaks:     38,
+		leaves:      66,
+		dust:        42,
+		speedMul:    1.05,
+		hMax:        220,
+		largeStreak: 0.50,
+		alphaMul:    0.90,
+	},
+	// v3: 태풍급 돌풍 · 강한 원근
+	{
+		perspK:      0.0027,
+		tint:        color.NRGBA{R: 228, G: 206, B: 164, A: 24},
+		streaks:     56,
+		leaves:      98,
+		dust:        64,
+		speedMul:    1.32,
+		hMax:        260,
+		largeStreak: 0.74,
+		alphaMul:    1.0,
+	},
+}
+
+func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int) {
+	pr := windPresets[style-1]
+	sh := f.A.Weather
+	streakS := sh["wind_streak_s"]
+	streakL := sh["wind_streak_l"]
+	leafG := sh["wind_leaf_green"]
+	leafA := sh["wind_leaf_autumn"]
+	straw := sh["wind_straw"]
+	dust := sh["wind_dust"]
+
+	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+
+	dirX, dirY := windScreenVec(f.weather.windDir)
+	perpX, perpY := -dirY, dirX
+	flipX, flipY := windMirrorSign(f.weather.windDir)
+
+	// 1. Pixel-perfect 2:1 isometric diagonal wind streaks at varying 3D heights
+	for i := 0; i < pr.streaks; i++ {
+		spd := (290 + hash3(i, 1, 3)*180) * pr.speedMul
+		h := 24 + hash3(i, 2, 7)*pr.hMax
+		x0 := hash3(i, 3, 11) * cam.wrapW
+		y0 := hash3(i, 4, 13) * cam.wrapH
+		wx := wrapNear(x0+t*dirX*spd, cam.camCX, cam.wrapW)
+		wy := wrapNear(y0+t*dirY*spd, cam.camCY, cam.wrapH)
+
+		// Gentle wave perpendicular to wind axis
+		wave := math.Sin(t*3.2+float64(i)*1.9) * 8.0
+		wx += perpX * wave
+		wy += perpY * wave
+
+		sx, sy, p := cam.project(wx, wy, h, pr.perspK)
+		if !cam.visible(sx, sy, 90) {
 			continue
 		}
-		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		op.GeoM.Translate(-8, -4)
-		op.GeoM.Scale(scale, scale)
-		op.GeoM.Translate(sx, sy)
-		op.ColorScale.ScaleAlpha(alpha)
-		c.DrawImage(w.splash, op)
+
+		// Pulse alpha smoothly so gusts swell and fade naturally
+		gust := 0.35 + 0.65*math.Pow(0.5+0.5*math.Sin(t*(1.4+hash3(i, 5, 17)*1.2)+float64(i)*2.3), 1.4)
+		spr := streakS
+		if hash3(i, 6, 19) < pr.largeStreak {
+			spr = streakL
+		}
+		frame := int(t*9.0+float64(i)) % len(spr.Frames)
+		sc := cam.z * p * (0.85 + hash3(i, 7, 23)*0.45)
+		alpha := float32(gust*(0.42+hash3(i, 8, 29)*0.32)) * pr.alphaMul
+		drawWeatherShot(c, spr, frame, sx, sy, flipX*sc, flipY*sc, alpha)
 	}
 
-	// 2. Two parallax layers of slanted falling raindrops (upper-right -> lower-left)
-	type layer struct {
-		count int
-		vx    float64
-		vy    float64
-		scale float64
-		alpha float32
+	// 2. Tumbling 3D pixel leaves & straw across low-to-high altitudes
+	leafSets := [3]Shot{leafG, leafA, straw}
+	for i := 0; i < pr.leaves; i++ {
+		spd := (180 + hash3(i, 11, 2)*160) * pr.speedMul
+		baseH := 8 + hash3(i, 12, 5)*pr.hMax
+		h := baseH + math.Sin(t*(2.2+hash3(i, 13, 7)*1.8)+float64(i)*1.7)*18.0
+		if h < 2 {
+			h = 2
+		}
+		x0 := hash3(i, 14, 11) * cam.wrapW
+		y0 := hash3(i, 15, 13) * cam.wrapH
+		wx := wrapNear(x0+t*dirX*spd, cam.camCX, cam.wrapW)
+		wy := wrapNear(y0+t*dirY*spd, cam.camCY, cam.wrapH)
+
+		swirl := math.Sin(t*3.8+float64(i)*2.1) * 10.0
+		wx += perpX * swirl
+		wy += perpY * swirl
+
+		sx, sy, p := cam.project(wx, wy, h, pr.perspK)
+		if !cam.visible(sx, sy, 32) {
+			continue
+		}
+		spr := leafSets[i%len(leafSets)]
+		frame := int(t*(7.0+hash3(i, 16, 17)*6.0)+float64(i)) % len(spr.Frames)
+		sc := cam.z * p * (0.68 + hash3(i, 17, 19)*0.34)
+		drawWeatherShot(c, spr, frame, sx, sy, sc, sc, 0.92*pr.alphaMul)
 	}
-	layers := []layer{
-		{count: 110, vx: -190, vy: 620, scale: 0.72, alpha: 0.36}, // far fine rain
-		{count: 85, vx: -275, vy: 890, scale: 1.08, alpha: 0.62},  // near crisp rain
+
+	// 3. Low-altitude ground dust / sand specks skimming over terrain
+	for i := 0; i < pr.dust; i++ {
+		spd := (220 + hash3(i, 21, 3)*140) * pr.speedMul
+		h := 2 + hash3(i, 22, 5)*46.0
+		x0 := hash3(i, 23, 7) * cam.wrapW
+		y0 := hash3(i, 24, 11) * cam.wrapH
+		wx := wrapNear(x0+t*dirX*spd, cam.camCX, cam.wrapW)
+		wy := wrapNear(y0+t*dirY*spd, cam.camCY, cam.wrapH)
+
+		sx, sy, p := cam.project(wx, wy, h, pr.perspK)
+		if !cam.visible(sx, sy, 16) {
+			continue
+		}
+		sc := cam.z * p * 0.72
+		drawWeatherShot(c, dust, i%len(dust.Frames), sx, sy, sc, sc, 0.65*pr.alphaMul)
 	}
-	pad := 60.0
-	for li, ly := range layers {
+}
+
+// --- 3. FOG (안개: 디더링 도트 운무의 3D 저·중·상층 시차) ---
+
+type fogLayerSpec struct {
+	sprite string
+	count  int
+	hMin   float64
+	hMax   float64
+	speed  float64
+	scale  float64
+	alpha  float32
+}
+
+type fogPreset struct {
+	perspK float64
+	tint   color.NRGBA
+	layers []fogLayerSpec
+}
+
+var fogPresets = [3]fogPreset{
+	// v1: 옅은 아침안개 · 절제 원근
+	{
+		perspK: 0.0008,
+		tint:   color.NRGBA{R: 196, G: 210, B: 206, A: 24},
+		layers: []fogLayerSpec{
+			{sprite: "fog_band", count: 16, hMin: 4, hMax: 24, speed: 12, scale: 1.75, alpha: 0.26},
+			{sprite: "fog_wisp", count: 20, hMin: 40, hMax: 110, speed: -16, scale: 1.55, alpha: 0.22},
+		},
+	},
+	// v2: 표준 운무 · 균형 3D (저층 지면 고정 + 중·상층 시차)
+	{
+		perspK: 0.0017,
+		tint:   color.NRGBA{R: 192, G: 206, B: 204, A: 38},
+		layers: []fogLayerSpec{
+			{sprite: "fog_band", count: 20, hMin: 2, hMax: 20, speed: 14, scale: 1.95, alpha: 0.32},
+			{sprite: "fog_cloud", count: 22, hMin: 45, hMax: 115, speed: -18, scale: 1.85, alpha: 0.28},
+			{sprite: "fog_wisp", count: 18, hMin: 125, hMax: 195, speed: 22, scale: 1.65, alpha: 0.24},
+		},
+	},
+	// v3: 짙은 자욱한 안개 · 강한 원근
+	{
+		perspK: 0.0026,
+		tint:   color.NRGBA{R: 186, G: 202, B: 200, A: 54},
+		layers: []fogLayerSpec{
+			{sprite: "fog_band", count: 24, hMin: 2, hMax: 24, speed: 16, scale: 2.15, alpha: 0.38},
+			{sprite: "fog_cloud", count: 28, hMin: 50, hMax: 130, speed: -22, scale: 2.05, alpha: 0.36},
+			{sprite: "fog_cloud", count: 20, hMin: 145, hMax: 230, speed: 26, scale: 1.95, alpha: 0.30},
+		},
+	},
+}
+
+func (f *Field) drawFog(c *ebiten.Image, cam weatherCam, t float64, style int) {
+	pr := fogPresets[style-1]
+	sh := f.A.Weather
+
+	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+
+	// Use slightly larger wrap box for wide fog clouds so they never clip at screen edges
+	wrapW := cam.wrapW + 240
+	wrapH := cam.wrapH + 160
+
+	for li, ly := range pr.layers {
+		spr := sh[ly.sprite]
+		if len(spr.Frames) == 0 {
+			continue
+		}
 		for i := 0; i < ly.count; i++ {
-			sp := 0.85 + hash3(i, li, 5)*0.30
-			x0 := hash3(i, li, 1) * (bw + pad*2)
-			y0 := hash3(i, li, 2) * (bh + pad*2)
-			x := math.Mod(x0+t*ly.vx*sp, bw+pad*2)
-			if x < 0 {
-				x += bw + pad*2
+			spd := ly.speed * (0.75 + hash3(i, li, 5)*0.55)
+			h := ly.hMin + hash3(i, li, 7)*(ly.hMax-ly.hMin)
+			x0 := hash3(i, li, 11) * wrapW
+			y0 := hash3(i, li, 13) * wrapH
+			wx := wrapNear(x0+t*spd, cam.camCX, wrapW)
+			wy := wrapNear(y0+math.Sin(t*0.35+float64(i+li*7))*10.0, cam.camCY, wrapH)
+
+			sx, sy, p := cam.project(wx, wy, h, pr.perspK)
+			if !cam.visible(sx, sy, 220) {
+				continue
 			}
-			y := math.Mod(y0+t*ly.vy*sp, bh+pad*2)
-			x -= pad
-			y -= pad
-			op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-			op.GeoM.Scale(ly.scale, ly.scale*(0.85+hash3(i, li, 9)*0.35))
-			op.GeoM.Translate(x, y)
-			op.ColorScale.ScaleAlpha(ly.alpha)
-			c.DrawImage(w.drop, op)
+			sc := cam.z * p * ly.scale * (0.85 + hash3(i, li, 17)*0.35)
+			pulse := float32(0.82 + 0.18*math.Sin(t*0.6+float64(i)*1.3))
+			drawWeatherShot(c, spr, i%len(spr.Frames), sx, sy, sc, sc, ly.alpha*pulse)
 		}
 	}
 }
 
-func makeRainDrop() *ebiten.Image {
-	const w, h = 14, 38
-	img := image.NewNRGBA(image.Rect(0, 0, w, h))
-	// Diagonal streak from (11, 1) to (2, 36)
-	for y := 0; y < h; y++ {
-		frac := float64(y) / float64(h-1) // 0 at tail, 1 at tip
-		cx := 11.5 - frac*9.5
-		for x := 0; x < w; x++ {
-			d := math.Abs(float64(x) + 0.5 - cx)
-			if d < 1.35 {
-				profile := math.Max(0, 1.0-d/1.35)
-				taper := math.Pow(frac, 1.2) * (1.0 - 0.35*math.Max(0, (frac-0.88)/0.12))
-				a := uint8(math.Min(255, profile*taper*235))
-				if a > 0 {
-					img.SetNRGBA(x, y, color.NRGBA{R: 196, G: 222, B: 248, A: a})
-				}
-			}
-		}
-	}
-	return ebiten.NewImageFromImage(img)
+// --- 4. SNOW (눈: 3D 낙하 + 고도별 도트 눈송이 크기·시차) ---
+
+type snowPreset struct {
+	perspK   float64
+	tint     color.NRGBA
+	count    int
+	hMax     float64
+	fallSpd  float64
+	driftX   float64
+	driftY   float64
+	swayAmp  float64
+	crystals float64 // ratio of large snow_crystal flakes
+	alphaMul float32
 }
 
-func makeRainSplash() *ebiten.Image {
-	const w, h = 16, 8
-	img := image.NewNRGBA(image.Rect(0, 0, w, h))
-	for y := 0; y < h; y++ {
-		for x := 0; x < w; x++ {
-			dx := (float64(x) + 0.5 - 8.0) / 6.5
-			dy := (float64(y) + 0.5 - 4.0) / 3.0
-			r := math.Hypot(dx, dy)
-			d := math.Abs(r - 0.85)
-			if d < 0.28 {
-				a := uint8((1.0 - d/0.28) * 190)
-				img.SetNRGBA(x, y, color.NRGBA{R: 196, G: 226, B: 245, A: a})
-			}
-		}
-	}
-	return ebiten.NewImageFromImage(img)
+var snowPresets = [3]snowPreset{
+	// v1: 싸락눈 · 절제 원근
+	{
+		perspK:   0.0009,
+		tint:     color.NRGBA{R: 185, G: 208, B: 238, A: 18},
+		count:    195,
+		hMax:     220,
+		fallSpd:  34,
+		driftX:   -14,
+		driftY:   6,
+		swayAmp:  12,
+		crystals: 0.08,
+		alphaMul: 0.80,
+	},
+	// v2: 함박눈 · 균형 3D
+	{
+		perspK:   0.0018,
+		tint:     color.NRGBA{R: 185, G: 208, B: 238, A: 26},
+		count:    320,
+		hMax:     270,
+		fallSpd:  46,
+		driftX:   -26,
+		driftY:   10,
+		swayAmp:  18,
+		crystals: 0.26,
+		alphaMul: 0.94,
+	},
+	// v3: 눈보라 · 강한 원근 (상층 큰 결정 눈송이 + 대각선 바람)
+	{
+		perspK:   0.0028,
+		tint:     color.NRGBA{R: 178, G: 204, B: 236, A: 36},
+		count:    460,
+		hMax:     320,
+		fallSpd:  72,
+		driftX:   -88,
+		driftY:   24,
+		swayAmp:  22,
+		crystals: 0.38,
+		alphaMul: 1.0,
+	},
 }
 
-// --- 2. WIND (강풍) ---
+func (f *Field) drawSnow(c *ebiten.Image, cam weatherCam, t float64, style int) {
+	pr := snowPresets[style-1]
+	sh := f.A.Weather
+	dot := sh["snow_dot"]
+	cross := sh["snow_cross"]
+	crystal := sh["snow_crystal"]
 
-func (f *Field) drawWind(c *ebiten.Image, bw, bh, z, t float64) {
-	w := &f.weather
-	if w.streak == nil {
-		w.streak = makeWindStreak()
-		w.leaf = makeWindLeaf()
-	}
-	// Very faint warm-dry gust tint
-	f.tintCanvas(c, bw, bh, color.NRGBA{R: 235, G: 220, B: 185, A: 14})
+	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
 
-	// Wind blows along one of the 4 isometric axes (default "E": lower-right -> upper-left)
-	dirX, dirY := windScreenVec(w.windDir)
-	angle := math.Atan2(dirY, dirX)
-	// Perpendicular vector for subtle wave oscillation across the wind path
-	perpX, perpY := -dirY, dirX
+	for i := 0; i < pr.count; i++ {
+		spdMul := 0.75 + hash3(i, 1, 7)*0.55
+		// Continuous 3D vertical fall loop h in [0, hMax)
+		h := pr.hMax - math.Mod(hash3(i, 2, 11)*pr.hMax+t*pr.fallSpd*spdMul, pr.hMax)
+		hFrac := h / pr.hMax // 0 (near ground) .. 1 (high sky)
 
-	// 1. Sweeping translucent wind ribbons
-	const nStreaks = 28
-	span := bw + 280
-	startX := bw + 140.0
-	if dirX > 0 {
-		startX = -140.0
-	}
-	for i := 0; i < nStreaks; i++ {
-		speed := 460 + hash3(i, 1, 3)*280
-		period := span / speed
-		phase := math.Mod(t/period+hash3(i, 2, 7), 1.0)
-		cycle := int(math.Floor(t/period + hash3(i, 2, 7)))
-		yBase := hash3(i, cycle, 11)*(bh+320) - 160
-		dist := phase * span
-		wave := math.Sin(phase*math.Pi*3+float64(i)) * 12
-		x := startX + dirX*dist + perpX*wave
-		y := yBase + dirY*dist + perpY*wave
-		fade := float32(math.Sin(phase*math.Pi) * (0.40 + hash3(i, 4, 9)*0.26))
-		sx := 1.4 + hash3(i, 5, 13)*1.5
-		sy := 0.7 + hash3(i, 6, 17)*0.6
-		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		op.GeoM.Translate(-32, -5)
-		op.GeoM.Scale(sx, sy)
-		op.GeoM.Rotate(angle)
-		op.GeoM.Translate(x, y)
-		op.ColorScale.ScaleAlpha(fade)
-		c.DrawImage(w.streak, op)
-	}
+		x0 := hash3(i, 3, 13) * cam.wrapW
+		y0 := hash3(i, 4, 17) * cam.wrapH
+		sway := math.Sin(t*(1.1+hash3(i, 5, 19)*1.3)+float64(i)*2.1) * pr.swayAmp
+		wx := wrapNear(x0+t*pr.driftX*spdMul+sway, cam.camCX, cam.wrapW)
+		wy := wrapNear(y0+t*pr.driftY*spdMul, cam.camCY, cam.wrapH)
 
-	// 2. Tumbling leaves & dry grass/dust motes carried by gusts
-	const nLeaves = 42
-	leafCols := []color.NRGBA{
-		{R: 138, G: 162, B: 82, A: 225},  // olive leaf
-		{R: 196, G: 152, B: 74, A: 220},  // autumn dry leaf
-		{R: 214, G: 196, B: 144, A: 180}, // dry straw / dust
-	}
-	for i := 0; i < nLeaves; i++ {
-		speed := 280 + hash3(i, 11, 2)*240
-		x0 := hash3(i, 12, 3) * (bw + 160)
-		y0 := hash3(i, 13, 4) * (bh + 160)
-		x := math.Mod(x0+t*dirX*speed, bw+160)
-		if x < 0 {
-			x += bw + 160
+		sx, sy, p := cam.project(wx, wy, h, pr.perspK)
+		if !cam.visible(sx, sy, 32) {
+			continue
 		}
-		y := math.Mod(y0+t*dirY*speed, bh+160)
-		if y < 0 {
-			y += bh + 160
+
+		// Pick sprite by flake tier (higher / closer flakes show finer crystal detail)
+		tier := hash3(i, 6, 23)
+		var spr Shot
+		var scBase float64
+		var aBase float32
+		if tier < pr.crystals {
+			spr, scBase, aBase = crystal, 0.72, 0.92
+		} else if tier < pr.crystals+0.44 {
+			spr, scBase, aBase = cross, 0.76, 0.84
+		} else {
+			spr, scBase, aBase = dot, 0.85, 0.72
 		}
-		x -= 80
-		y -= 80
-		y += math.Sin(t*4.5+float64(i)*1.7) * 12
-		rot := t*(5.0+hash3(i, 14, 5)*6.0) + float64(i)
-		sc := 0.8 + hash3(i, 15, 6)*0.9
-		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		op.GeoM.Translate(-3, -2)
-		op.GeoM.Scale(sc, sc)
-		op.GeoM.Rotate(rot)
-		op.GeoM.Translate(x, y)
-		op.ColorScale.ScaleWithColor(leafCols[i%len(leafCols)])
-		c.DrawImage(w.leaf, op)
-	}
-}
 
-func makeWindStreak() *ebiten.Image {
-	const w, h = 64, 10
-	img := image.NewNRGBA(image.Rect(0, 0, w, h))
-	for x := 0; x < w; x++ {
-		u := float64(x) / float64(w-1)
-		// Gentle S-curve centerline
-		cy := 5.0 + math.Sin(u*math.Pi*2)*1.4
-		// Tapered alpha along length
-		lenA := math.Sin(u * math.Pi)
-		for y := 0; y < h; y++ {
-			d := math.Abs(float64(y) + 0.5 - cy)
-			if d < 2.2 {
-				a := uint8(math.Min(255, (1.0-d/2.2)*lenA*210))
-				if a > 0 {
-					img.SetNRGBA(x, y, color.NRGBA{R: 244, G: 246, B: 238, A: a})
-				}
-			}
+		// Smooth fade-in at top of volume and soft melt-out right as h approaches 0
+		fade := float32(1.0)
+		if hFrac > 0.90 {
+			fade = float32((1.0 - hFrac) / 0.10)
+		} else if hFrac < 0.08 {
+			fade = float32(hFrac / 0.08)
 		}
-	}
-	return ebiten.NewImageFromImage(img)
-}
 
-func makeWindLeaf() *ebiten.Image {
-	const w, h = 6, 4
-	img := image.NewNRGBA(image.Rect(0, 0, w, h))
-	// Crisp pixel leaf diamond
-	pts := [][2]int{{1, 1}, {2, 1}, {3, 1}, {4, 1}, {2, 0}, {3, 0}, {2, 2}, {3, 2}, {0, 2}, {5, 1}}
-	for _, p := range pts {
-		img.SetNRGBA(p[0], p[1], color.NRGBA{255, 255, 255, 255})
+		frame := int(t*3.0+float64(i)) % len(spr.Frames)
+		sc := cam.z * p * scBase
+		drawWeatherShot(c, spr, frame, sx, sy, sc, sc, aBase*pr.alphaMul*fade)
 	}
-	return ebiten.NewImageFromImage(img)
-}
-
-// --- 3. FOG (안개: 5타일 아군 시야 개방 + 흐르는 운무) ---
-
-func (f *Field) drawFog(c *ebiten.Image, b image.Rectangle, bw, bh, z, t float64, units []*unitVis) {
-	w := &f.weather
-	if w.mist == nil {
-		w.mist = makeMistPuff()
-	}
-	if w.disc == nil {
-		w.disc = makeFogDisc()
-	}
-	if w.veil == nil || w.veil.Bounds() != b {
-		if w.veil != nil {
-			w.veil.Deallocate()
-		}
-		w.veil = newLayer(b.Dx(), b.Dy())
-	}
-
-	// 1. Light uniform misty haze across the battlefield (visual-only fog, no shroud cutout)
-	f.tintCanvas(c, bw, bh, color.NRGBA{R: 196, G: 208, B: 204, A: 36})
-
-	// 2. Slow drifting mist clouds across the battlefield
-	const nMist = 28
-	pad := 180.0
-	for i := 0; i < nMist; i++ {
-		spd := 14.0 + hash3(i, 1, 19)*18.0
-		if i%2 == 1 {
-			spd = -spd * 0.7
-		}
-		x0 := hash3(i, 2, 23) * (bw + pad*2)
-		y0 := hash3(i, 3, 29) * (bh + pad)
-		x := math.Mod(x0+t*spd, bw+pad*2)
-		if x < 0 {
-			x += bw + pad*2
-		}
-		x -= pad
-		y := y0 - pad*0.4 + math.Sin(t*0.45+float64(i))*10
-		sc := (1.5 + hash3(i, 4, 31)*1.8) * math.Max(0.85, z*0.55)
-		alpha := float32(0.12 + hash3(i, 5, 37)*0.12)
-		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		op.GeoM.Translate(-64, -32)
-		op.GeoM.Scale(sc, sc*0.82)
-		op.GeoM.Translate(x, y)
-		op.ColorScale.ScaleAlpha(alpha)
-		c.DrawImage(w.mist, op)
-	}
-}
-
-// makeFogDisc is fully opaque inside 0..0.72 radius (clearing the dense shroud inside 3 tiles)
-// and smoothly falls off to 0 across 0.72..1.0 so the boundary into thick fog is crisp yet organic.
-func makeFogDisc() *ebiten.Image {
-	const s = 128
-	img := image.NewNRGBA(image.Rect(0, 0, s, s))
-	for y := range s {
-		for x := range s {
-			d := math.Hypot(float64(x)+.5-s/2, float64(y)+.5-s/2) / (s / 2)
-			var a float64
-			if d <= 0.68 {
-				a = 1.0
-			} else if d < 1.0 {
-				t := (1.0 - d) / (1.0 - 0.68)
-				a = t * t * (3 - 2*t)
-			}
-			img.SetNRGBA(x, y, color.NRGBA{R: 255, G: 255, B: 255, A: uint8(255 * a)})
-		}
-	}
-	return ebiten.NewImageFromImage(img)
-}
-
-func makeMistPuff() *ebiten.Image {
-	const w, h = 128, 64
-	img := image.NewNRGBA(image.Rect(0, 0, w, h))
-	lobes := [][4]float64{
-		{64, 34, 44, 20},
-		{42, 36, 32, 16},
-		{88, 36, 30, 15},
-		{58, 24, 28, 14},
-	}
-	for y := 0; y < h; y++ {
-		for x := 0; x < w; x++ {
-			var v float64
-			for _, lb := range lobes {
-				d := math.Hypot((float64(x)+0.5-lb[0])/lb[2], (float64(y)+0.5-lb[1])/lb[3])
-				if d < 1 {
-					k := 1 - d
-					k = k * k * (3 - 2*k)
-					if k > v {
-						v = k
-					}
-				}
-			}
-			if v > 0 {
-				img.SetNRGBA(x, y, color.NRGBA{R: 214, G: 224, B: 220, A: uint8(v * 200)})
-			}
-		}
-	}
-	return ebiten.NewImageFromImage(img)
-}
-
-// --- 4. SNOW (눈) ---
-
-func (f *Field) drawSnow(c *ebiten.Image, bw, bh, z, t float64) {
-	w := &f.weather
-	if w.flake == nil {
-		w.flake = makeSnowFlake()
-	}
-	// Subtle crisp winter blue-white atmosphere wash
-	f.tintCanvas(c, bw, bh, color.NRGBA{R: 185, G: 208, B: 238, A: 24})
-
-	type layer struct {
-		count int
-		vx    float64
-		vy    float64
-		sway  float64
-		scale float64
-		alpha float32
-	}
-	layers := []layer{
-		{count: 95, vx: -18, vy: 42, sway: 14, scale: 0.55, alpha: 0.50}, // far tiny snow
-		{count: 70, vx: -28, vy: 68, sway: 20, scale: 0.90, alpha: 0.78}, // mid flakes
-		{count: 35, vx: -40, vy: 96, sway: 26, scale: 1.30, alpha: 0.92}, // near foreground flakes
-	}
-	pad := 40.0
-	for li, ly := range layers {
-		for i := 0; i < ly.count; i++ {
-			sp := 0.80 + hash3(i, li, 7)*0.40
-			x0 := hash3(i, li, 1) * (bw + pad*2)
-			y0 := hash3(i, li, 2) * (bh + pad*2)
-			x := math.Mod(x0+t*ly.vx*sp, bw+pad*2)
-			if x < 0 {
-				x += bw + pad*2
-			}
-			y := math.Mod(y0+t*ly.vy*sp, bh+pad*2)
-			x += math.Sin(t*(1.2+hash3(i, li, 5)*1.4)+float64(i)*2.1) * ly.sway
-			x -= pad
-			y -= pad
-			op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-			op.GeoM.Translate(-3, -3)
-			op.GeoM.Scale(ly.scale, ly.scale)
-			op.GeoM.Translate(x, y)
-			op.ColorScale.ScaleAlpha(ly.alpha)
-			c.DrawImage(w.flake, op)
-		}
-	}
-}
-
-func makeSnowFlake() *ebiten.Image {
-	const s = 6
-	img := image.NewNRGBA(image.Rect(0, 0, s, s))
-	for y := 0; y < s; y++ {
-		for x := 0; x < s; x++ {
-			d := math.Hypot(float64(x)+0.5-3.0, float64(y)+0.5-3.0) / 2.8
-			if d < 1 {
-				a := uint8(math.Pow(1-d, 0.85) * 255)
-				img.SetNRGBA(x, y, color.NRGBA{R: 244, G: 249, B: 255, A: a})
-			}
-		}
-	}
-	return ebiten.NewImageFromImage(img)
 }
