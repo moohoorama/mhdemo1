@@ -1,0 +1,82 @@
+{
+ "Nodes": [
+  {
+   "ID": "c37v-council",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c37v-b01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu·mifang",
+   "Text": "운장, 자방, 두 사람이 형주를 끝까지 지켜 주었네. 북쪽 조조군은 운장이 막아 주게. 동맹을 깬 손권에게는 내가 직접 강을 내려가 값을 묻겠네."
+  },
+  {
+   "ID": "c37v-b02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·xushu",
+   "Text": "주공, 오나라가 강변마다 봉화를 세워 두고 안개 속에 수병을 깔아 놓았습니다. 정면 상륙은 위험하니, 먼저 남쪽 보루를 점거해 발판을 만든 뒤 천천히 강을 건너는 편이 좋겠소."
+  },
+  {
+   "ID": "c37v-b03",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei·pangtong",
+   "Text": "주공, 그렇다면 형남 쪽 샛길로 별동대를 미리 보내 남쪽 보루를 기습하는 것은 어떻겠습니까? 장비 장군과 사원이 때맞춰 남쪽에서 치고 나오면 본대의 도하가 훨씬 수월해질 것입니다."
+  },
+  {
+   "ID": "c37v-b04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei·pangtong·xushu",
+   "Text": "좋은 계책이네. 본대는 강 위에서 오나라 수군과 맞붙어 시선을 끌겠네. 익덕과 사원은 형남 샛길로 돌아 남쪽 보루를 기습하며 호응해 주게."
+  },
+  {
+   "ID": "c37v-yes-say",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei·pangtong",
+   "Text": "하하, 형! 나랑 방통 선생이 형남 샛길로 빙 돌아서 남쪽 성문을 확 열어 놓을게유! 금세 뒤로 돌아 튀어나갈 테니 기대하슈!"
+  },
+  {
+   "ID": "c37v-walk",
+   "Kind": "explore",
+   "Explore": "explore37v_jiangling"
+  },
+  {
+   "ID": "c37v-battle",
+   "Kind": "battle",
+   "Stage": "B37V",
+   "Text": "육구 안개전 — 출전 준비"
+  },
+  {
+   "ID": "c37v-after",
+   "Kind": "scene",
+   "Place": "하구 · 장강 나루"
+  },
+  {
+   "ID": "c37v-c01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 여몽이 싸움 한복판에서 지병으로 숨지고, 오인 봉화로 육손과 오군 수군의 손발이 어긋나면서 하구 앞 방어선이 완전히 무너졌습니다."
+  },
+  {
+   "ID": "c37v-c02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "허허, 남쪽 성을 치려던 우리 셈도 빗나갔지만 오나라 셈은 아예 뒤집혀 버렸소. 육손이 간신히 잔병을 거두어 말릉으로 달아났다는군."
+  },
+  {
+   "ID": "c37v-c03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "여몽은 동맹을 깼다 하나 강동의 명장이었는데 병으로 갔구려……. 이제 강동에 남은 곳은 말릉뿐이네. 전군, 말릉으로 향하세!"
+  }
+ ],
+ "Events": []
+}

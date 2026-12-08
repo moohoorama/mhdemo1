@@ -31,7 +31,7 @@ func (d *Data) Validate() error {
 		return fmt.Errorf("rules: growth incomplete")
 	}
 	for _, v := range r.Difficulties {
-		if v.ID == "" || v.Name == "" || v.XPPct <= 0 || v.DealtPct < 0 || v.TakenPct < 0 {
+		if v.ID == "" || v.Name == "" || v.XPPct <= 0 || v.DealtPct < 0 || v.TakenPct < 0 || v.HitBias < 0 {
 			return fmt.Errorf("rules: difficulty %q incomplete", v.ID)
 		}
 		if v.rules != nil && (!growth(*v.rules) || v.rules.StageLevelStep < 0) {

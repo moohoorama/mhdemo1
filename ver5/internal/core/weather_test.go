@@ -142,48 +142,17 @@ func TestWeatherWindSpreadsFireDownwind(t *testing.T) {
 	}
 }
 
-func TestWeatherFogVisionAndAmbush(t *testing.T) {
+func TestWeatherFogIsVisualOnly(t *testing.T) {
 	e := battle(t)
 	e.state.Weather = "fog"
 	e.state.FogVision = 3
-	// Keep only hero (ally) and boss (enemy) on open grass
 	hero := e.unit("hero")
 	boss := e.unit("boss")
 	require.NotNil(t, hero)
 	require.NotNil(t, boss)
-	for _, id := range keys(e.unitIDs) {
-		if id != "hero" && id != "boss" {
-			e.unit(id).HP = 0
-		}
-	}
 	hero.X, hero.Y = 2, 3
-	boss.X, boss.Y = 6, 3 // Manhattan distance 4 > 3 -> hidden
-
-	assert.True(t, e.unitHidden(boss), "enemy at distance 4 should be hidden in 3-tile fog")
-
-	// Move 1 step closer (to 3, 3): distance becomes 3, but BEFORE waiting vision stays at (2, 3)!
-	apply(t, e, Command{Kind: "move", Actor: "hero", X: 3, Y: 3})
-	assert.True(t, e.unitHidden(e.unit("boss")), "vision must not update before waiting")
-
-	// Wait -> vision updates to (3, 3), revealing boss at (6, 3) (dist 3 <= 3)
-	apply(t, e, Command{Kind: "wait", Actor: "hero"})
-	assert.False(t, e.unitHidden(e.unit("boss")), "waiting updates vision and reveals enemy within 3 tiles")
-
-	// Now test ambush collision: reset turn, place hidden enemy at (6, 3), hero at (2, 3) with enough move to reach (6, 3)
-	hero = e.unit("hero")
-	boss = e.unit("boss")
-	hero.X, hero.Y = 2, 3
-	hero.Moved, hero.Acted, hero.Done, hero.MovedFrom = false, false, false, nil
-	hero.Status["speed"] = Status{Turns: 2, Value: 3}
 	boss.X, boss.Y = 6, 3
-	require.True(t, e.unitHidden(boss))
 
-	// Move directly onto the hidden enemy's cell (6, 3) -> stops right before boss (dist 1), becomes confused, action ends
-	apply(t, e, Command{Kind: "move", Actor: "hero", X: 6, Y: 3})
-	hero = e.unit("hero")
-	boss = e.unit("boss")
-	assert.Equal(t, 1, dist(hero.X, hero.Y, boss.X, boss.Y), "must stop on the cell right before the hidden enemy")
-	assert.True(t, hero.Done)
-	assert.Greater(t, hero.Status["confusion"].Turns, 0, "bumping into hidden enemy in fog causes confusion")
-	assert.False(t, e.unitHidden(boss), "ambushing enemy is now revealed next to the confused ally")
+	assert.True(t, e.fogVisible(boss.X, boss.Y), "fog is visual-only; all cells stay visible")
+	assert.False(t, e.unitHidden(boss), "fog is visual-only; enemies are never hidden")
 }

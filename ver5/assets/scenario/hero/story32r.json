@@ -165,11 +165,8 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "all",
-   "Text": "군사를 추스르는 대로 성도로 나아가세. 공명, 가맹관 쪽 척후를 늘려 두시오."
-  },
-  {
-   "ID": "c32r-end",
-   "Kind": "end"
+   "Text": "군사를 추스르는 대로 성도로 나아가세. 공명, 가맹관 쪽 척후를 늘려 두시오.",
+   "Next": "c33r-start"
   }
  ],
  "Events": [

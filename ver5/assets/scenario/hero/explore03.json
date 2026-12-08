@@ -260,8 +260,8 @@
     },
     "관병": {
      "At": [
-      7,
-      23
+      27,
+      6
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -275,8 +275,8 @@
     },
     "관병#2": {
      "At": [
-      9,
-      23
+      28,
+      8
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -508,7 +508,7 @@
     "순라군#2": {
      "At": [
       6,
-      26
+      25
      ],
      "Face": "SE",
      "Sprite": "light_infantry",

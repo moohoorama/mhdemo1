@@ -41,6 +41,7 @@ type Options struct {
 	TraceStage   string             // stage ID to trace; empty traces every stage
 	Tape         io.Writer          // optional: the tape of the campaign (TapeHeader, then every command), for Replay
 	BeforeBattle func(*core.Engine) // observe the real, unprepared campaign state; must not mutate it
+	Start        *core.State        // optional saved state to resume from instead of NewGame
 }
 
 // StageReport is how one battle went.
@@ -89,7 +90,13 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 		}
 	}
 	rep := Report{Player: p.Name(), Seed: opt.Seed, ContentHash: d.Hash, ExpectedBattles: expected}
-	e, err := core.NewGame(d, opt.Seed, opt.Difficulty)
+	var e *core.Engine
+	var err error
+	if opt.Start != nil {
+		e, err = core.Restore(d, *opt.Start)
+	} else {
+		e, err = core.NewGame(d, opt.Seed, opt.Difficulty)
+	}
 	if err != nil {
 		return rep, err
 	}
@@ -100,8 +107,10 @@ func Run(d *content.Data, p Player, opt Options) (Report, error) {
 		tape.line(h)
 		e.OnApply(tape.command)
 	}
-	e.SetDamagePct(storage.DefaultScalePct) // the settings the game starts with
-	e.SetXPPct(storage.DefaultScalePct)
+	if opt.Start == nil {
+		e.SetDamagePct(storage.DefaultScalePct) // the settings the game starts with
+		e.SetXPPct(storage.DefaultScalePct)
+	}
 	apply := func(c core.Command) error {
 		if _, err := e.Apply(c); err != nil {
 			return fmt.Errorf("%s %+v: %w", e.Observe().Node, c, err)

@@ -4,7 +4,7 @@
    "Map": "S_pengcheng_field",
    "Time": "dusk",
    "Music": "mountains-rivers",
-   "Nodes": ["c05-reunion", "c05-a1", "c05-a2", "c05-a3", "c05-a4", "c05-a5", "c05-a6", "c05-a7", "c05-carts-s"],
+   "Nodes": ["c05-reunion", "c05-a1", "c05-a2", "c05-a3", "c05-a4", "c05-a5", "c05-a6", "c05-a7", "c05-carts-s", "c05-cd1", "c05-cd2", "c05-cd3", "c05-cd4", "c05-cd5", "c05-cd6", "c05-cd7", "c05-cd8", "c05-cd9", "c05-cd10", "c05-cd11"],
    "Ambient": [{"Prop": ["grain_cart", 7, 5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v", 8.5, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart#2", 7.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v#2", 6, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack", 8.5, 7], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#2", 9, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#3", 6.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}],
    "Cast": {
     "도겸": {"At": [4, 3], "Face": "SE"},
@@ -12,6 +12,8 @@
     "유비": {"At": [6, 3], "Face": "NW"},
     "관우": {"At": [7, 3], "Face": "NW"},
     "장비": {"At": [7, 4], "Face": "NW"},
+    "간옹": {"At": [8, 3], "Face": "NW"},
+    "진도": {"At": [3, 4], "Face": "SE"},
     "서주병#1": {"At": [9, 5], "Face": "NW", "Faction": "han", "Sprite": "light_infantry"},
     "서주병#2": {"At": [6, 7], "Face": "NE", "Faction": "han", "Sprite": "light_infantry"},
     "공손찬": {"At": [5, 12], "Face": "NE", "Sprite": "light_cavalry", "Off": true},
@@ -46,6 +48,32 @@
     "c05-carts-s": [
      [
       [{"Actor": "도겸", "Face": "SE"}, {"Actor": "유비", "Face": "NW"}]
+     ]
+    ],
+    "c05-cd1": [
+     [
+      [{"Actor": "진도", "Move": [5, 4]}],
+      [{"Actor": "진도", "Face": "SE"}, {"Actor": "유비", "Face": "NW"}, {"Actor": "공손찬", "Face": "SW"}]
+     ]
+    ],
+    "c05-cd5": [
+     [
+      [{"Actor": "공손찬", "Face": "SE"}]
+     ]
+    ],
+    "c05-cd9": [
+     [
+      [{"Actor": "장비", "Face": "NW"}]
+     ]
+    ],
+    "c05-cd10": [
+     [
+      [{"Actor": "간옹", "Face": "SW"}, {"Actor": "장비", "Face": "NE"}]
+     ]
+    ],
+    "c05-cd11": [
+     [
+      [{"Actor": "관우", "Face": "SW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ]
    }

@@ -549,6 +549,8 @@ func (g *Game) choiceBtn(dst *ebiten.Image, r image.Rectangle, label string, on 
 		if hovered(r) {
 			body, rim = hoverC, gold
 		}
+	default:
+		fg = muted
 	}
 	rect(dst, x, y, w, h, body)
 	strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, rim)

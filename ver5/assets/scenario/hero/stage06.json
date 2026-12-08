@@ -5,7 +5,7 @@
  "Height": 0,
  "Tiles": null,
  "Map": "map06.json",
- "Max": 4,
+ "Max": 5,
  "Required": [
   "liubei",
   "guanyu",

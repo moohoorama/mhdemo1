@@ -26,7 +26,7 @@ import sys
 
 LEGACY = {".": "g--", "d": "d--", "~": "w--", "f": "gt-", "v": "dv-", "k": "dk-", "c": "c--", "i": "i--",
           "b": "wb-", "g": "ip-", "o": "go-", "h": "h--"}
-SINGLE = "kovp"  # camps, castles, villages and gates stand once; the edge copies outside keep only the ground
+SINGLE = "kovpB"  # camps, castles, villages, gates and beacons stand once; the edge copies outside keep only the ground
 
 
 def make(rows, pad=4):

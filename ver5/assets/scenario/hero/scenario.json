@@ -222,6 +222,11 @@
    "File": "story32r.json"
   },
   {
+   "ID": "33r",
+   "Act": "3막-연의",
+   "File": "story33r.json"
+  },
+  {
    "ID": "25v",
    "Act": "2막-가상",
    "File": "story25v.json"
@@ -280,6 +285,11 @@
    "ID": "36v",
    "Act": "3막-가상",
    "File": "story36v.json"
+  },
+  {
+   "ID": "37v",
+   "Act": "3막-가상",
+   "File": "story37v.json"
   }
  ],
  "Forks": [

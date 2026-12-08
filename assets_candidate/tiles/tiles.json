@@ -6995,14 +6995,16 @@
     "beacon": {
       "file": "tiles/beacon.png",
       "size": [
-        35,
-        45
+        64,
+        72
       ],
       "pivot": [
-        18,
-        37
+        32,
+        56
       ],
-      "layer": "object"
+      "layer": "object",
+      "scale": "battle",
+      "made": "pixel art drawn on the small-tile grid (unlit beacon tower)"
     },
     "wall_grass_nw_05_0": {
       "file": "tiles/wall_grass_nw_05_0.png",
@@ -24292,6 +24294,20 @@
       "layer": "object",
       "shadow": false,
       "made": "battle-map mountain tile (mtn_l0 x2)"
+    },
+    "beacon_lit": {
+      "file": "tiles/beacon_lit.png",
+      "size": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        56
+      ],
+      "layer": "object",
+      "scale": "battle",
+      "made": "pixel art drawn on the small-tile grid (lit beacon tower)"
     }
   }
 }

@@ -186,6 +186,9 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 		w, h = 640, 668+64
 		if g.Debug {
 			h += 192
+			if g.S.Engine != nil {
+				h += 64
+			}
 		}
 	case "roster":
 		w, h = uiW-100, uiH-90
@@ -321,30 +324,49 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 			title string
 			opts  []choice
 		}
-		rows := []row{
-			{"AI 동시 진행", []choice{
+		rows := []row{}
+		if g.S.Engine != nil {
+			obs := g.S.View()
+			canChange := g.S.Engine.CanChangeDifficulty()
+			title := "난이도"
+			if !canChange {
+				title = "난이도 (탐험 중에만 변경 가능)"
+			}
+			var diffOpts []choice
+			for _, d := range g.difficulties() {
+				id := d.ID
+				var click func()
+				if canChange {
+					click = func() { g.request(session.Request{Op: "difficulty", Difficulty: id}) }
+				}
+				diffOpts = append(diffOpts, choice{d.Name, obs.Difficulty == id, click})
+			}
+			rows = append(rows, row{title, diffOpts})
+		}
+		rows = append(rows,
+			row{"AI 동시 진행", []choice{
 				{"항상", s.Replay == "together", set(func(v *storage.Settings) { v.Replay = "together" })},
 				{"보통", s.Replay == "spells", set(func(v *storage.Settings) { v.Replay = "spells" })},
 				{"안 함", s.Replay == "one", set(func(v *storage.Settings) { v.Replay = "one" })},
 			}},
-			{"전투 기록", []choice{
+			row{"전투 기록", []choice{
 				{"상세", s.Detail, set(func(v *storage.Settings) { v.Detail = true })},
 				{"주요 사건만", !s.Detail, set(func(v *storage.Settings) { v.Detail = false })},
 			}},
-			{"길 안내", nil},
-			{"대사 속도", []choice{
+			row{"길 안내", nil},
+			row{"대사 속도", []choice{
 				{"한 글자씩", !s.InstantText, set(func(v *storage.Settings) { v.InstantText = false })},
 				{"즉시", s.InstantText, set(func(v *storage.Settings) { v.InstantText = true })},
 			}},
-			{"소리", []choice{
+			row{"소리", []choice{
 				{"모두", s.Sound == "", set(func(v *storage.Settings) { v.Sound = "" })},
 				{"효과음만", s.Sound == "sfx", set(func(v *storage.Settings) { v.Sound = "sfx" })},
 				{"음악만", s.Sound == "music", set(func(v *storage.Settings) { v.Sound = "music" })},
 				{"끄기", s.Sound == "off", set(func(v *storage.Settings) { v.Sound = "off" })},
 			}},
-			{"재생 속도", speeds},
-			{"UI 크기", scales},
-		}
+			row{"재생 속도", speeds},
+			row{"UI 크기", scales},
+		)
 		if g.Debug {
 			rows = append(rows, row{"데미지 배율", damages}, row{"경험치 배율", xps}, row{"장면 카메라 가로", camW}, row{"장면 카메라 세로", camH},
 				row{"전투 글자", []choice{

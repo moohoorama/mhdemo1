@@ -82,10 +82,10 @@
     },
     "성문 병사#1": {
      "At": [
-      2,
-      14
+      1,
+      15
      ],
-     "Face": "NW",
+     "Face": "SE",
      "Sprite": "guards",
      "Faction": "shu",
      "Post": [

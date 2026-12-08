@@ -258,11 +258,7 @@ func (e *Engine) welcome(id string, order int) *Character {
 
 // joinLevel is the level an officer who joins before the order-th battle comes in at, at the game's difficulty.
 func (e *Engine) joinLevel(order int) int {
-	shift := 0.0
-	if e.data.Rules.JoinShift {
-		shift = e.difficulty().EnemyShift
-	}
-	return e.data.Rules.JoinLevel(order, shift)
+	return e.data.Rules.JoinLevel(order, e.data.Rules.JoinLevelShift(e.difficulty()))
 }
 
 // joinAt brings an officer who joins to the level the story has reached, in the class that level reaches on

@@ -274,7 +274,7 @@ func (f *Field) nativeObjects(items *[]drawItem) {
 }
 
 // siteSprite names the strongpoint sprite of each one-cell site tile.
-var siteSprite = map[byte]string{'k': "camp", 'v': "village", 'o': "castle"}
+var siteSprite = map[byte]string{'k': "camp", 'v': "village", 'o': "castle", 'B': "beacon"}
 
 // burntSite names the picture a site burns down to; the castle does not burn.
 var burntSite = map[byte]string{'k': "burnt_camp", 'v': "burnt_village"}
@@ -302,7 +302,7 @@ func (f *Field) nativeSites(items *[]drawItem) {
 		for x := v[0] / 2; x < (v[0]+v[2])/2; x++ {
 			var site byte
 			best := 0
-			for _, t := range []byte{'k', 'v', 'o'} {
+			for _, t := range []byte{'k', 'v', 'o', 'B'} {
 				if n := cellHas(x, y, t); n > best {
 					site, best = t, n
 				}
@@ -336,6 +336,13 @@ func (f *Field) nativeSites(items *[]drawItem) {
 				}
 			}
 			*items = append(*items, drawItem{y: py - .1, rect: f.mapRect(s, px/K, py/K), draw: func() {
+				if f.look(at.X, at.Y) == "lit" {
+					if lit, ok := f.A.Props[name+"_lit"]; ok {
+						f.blit(f.Canvas, lit.Sprite, px, py, nil)
+						f.tintSite(lit.Sprite, px, py, at, 1)
+						return
+					}
+				}
 				if burnt, ok := f.A.Props[burntName]; ok && f.look(at.X, at.Y) == "soot" {
 					f.blit(f.Canvas, burnt.Sprite, px, py, nil)
 					f.tintSite(burnt.Sprite, px, py, at, 1)

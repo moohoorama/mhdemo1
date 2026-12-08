@@ -193,19 +193,69 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 		return Preview{}, fail("ActionSpent")
 	}
 	if c.Kind == "item" {
-		t := fromState(e.data, e.Snapshot())
-		v := t.unit(c.Target)
-		if v == nil {
+		it, ok := e.data.Items[c.Item]
+		if !ok {
+			return Preview{}, fail("InvalidItem")
+		}
+		if it.Effect == content.ItemPromote || it.Effect == content.ItemLearnTrait {
+			return Preview{}, fail("PromoteAway")
+		}
+		if u.Acted {
+			return Preview{}, fail("ActionSpent")
+		}
+		if confused(u) {
+			return Preview{}, fail("Confused")
+		}
+		v := e.unit(c.Target)
+		if v == nil || v.HP <= 0 || v.Faction != u.Faction || dist(u.X, u.Y, v.X, v.Y) > 1 {
 			return Preview{}, fail("InvalidTarget")
 		}
-		hp, mp := v.HP, v.MP
-		if err := t.execute(c); err != nil {
-			return Preview{}, err
+		if e.stock(u)[c.Item] < 1 {
+			return Preview{}, fail("MissingItem")
 		}
-		p := Preview{Healing: v.HP - hp, MPRecovery: v.MP - mp, Hit: 100, Targets: []string{v.ID}}
-		for _, ev := range t.events {
-			if ev.Kind == "experience" && ev.Actor == u.Character {
-				p.XP += ev.Amount
+		users := []*Unit{v}
+		if e.has(u, content.FxItemShare) {
+			if w := e.weakestAround(v, u.Faction); w != nil {
+				users = append(users, w)
+			}
+		}
+		n := int(float64(it.Amount) * (1 + e.fx(u, content.FxItemPower)))
+		p := Preview{Hit: 100, Targets: []string{v.ID}}
+		o := e.char(u.Character)
+		var rem int
+		var hasDep bool
+		if o != nil {
+			rem = o.XPShareRemainder
+			if d := e.char(o.Deputy); d != nil && !d.Dead {
+				hasDep = true
+			}
+		}
+		for i, w := range users {
+			actual, useful := 0, false
+			switch it.Effect {
+			case content.ItemMP:
+				actual = n
+				if i == 0 {
+					p.MPRecovery = actual
+				}
+			case content.ItemCure:
+				useful = ailing(w)
+			default:
+				actual = min(e.stats(w).MaxHP-w.HP, n)
+				if i == 0 {
+					p.Healing = actual
+				}
+			}
+			if (actual > 0 || useful) && u.Faction == "ally" && o != nil && !o.Dead && !u.AI {
+				gained := e.supportXP(u, w)
+				if gained > 0 {
+					if hasDep {
+						s := gained*e.data.Rules.DeputyLeadShare + rem
+						rem = s % 100
+						gained = s / 100
+					}
+					p.XP += gained
+				}
 			}
 		}
 		p.CritXP = p.XP
@@ -332,9 +382,30 @@ func (e *Engine) SetXPPct(pct int) {
 	}
 }
 
+// CanChangeDifficulty tells whether the campaign's difficulty may be changed right now (during exploration).
+func (e *Engine) CanChangeDifficulty() bool {
+	return e.state.Phase == "scenario" && e.state.Explore != ""
+}
+
+// SetDifficulty changes the campaign's difficulty during exploration.
+func (e *Engine) SetDifficulty(id string) error {
+	if !e.CanChangeDifficulty() {
+		return fail("WrongPhase")
+	}
+	if _, ok := e.data.Rules.DifficultyOf(id); !ok {
+		return fail("UnknownDifficulty")
+	}
+	if id != e.state.Difficulty {
+		e.state.Difficulty = id
+		e.state.Revision++
+		e.note(Command{Kind: OpDifficulty, Option: id})
+	}
+	return nil
+}
+
 // Restore rebuilds an engine from a state saved with this data; one saved before the data changed fails
 // with ChangedContent, which RestoreChanged takes anyway.
-func Restore(d *content.Data, s State) (*Engine, error) { return reported(restore(d, copyOf(s), true)) }
+func Restore(d *content.Data, s State) (*Engine, error) { return reported(restore(d, cloneState(s), true)) }
 
 // RestoreChanged restores a state saved before the data last changed (while the game is still being
 // made, a save should outlive an edited line or map); the engine carries the data's hash from then on.
@@ -1083,7 +1154,7 @@ func (e *Engine) StepCost(id string, x, y int) int {
 	if u == nil {
 		return 0
 	}
-	return e.terrain(u, x, y).Cost
+	return e.moveCost(u, x, y, e.has(u, content.FxIgnoreMoveCost))
 }
 
 // Terrain is what the cell at (x, y) is to the unit — its class's cost and factor with the unit's own traits.

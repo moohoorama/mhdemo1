@@ -1,0 +1,131 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   14,
+   22
+  ],
+  "Face": "NE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_jiameng_pass",
+   "Name": "가맹관 · 남쪽 진영",
+   "PopulationNote": "가맹관 출진 직전 핵심 장수(장비·제갈량·조운·엄안·황충)와 군량 보급관·병사 배치",
+   "Music": "golden-bamboo",
+   "At": [
+    14,
+    22
+   ],
+   "People": {
+    "장비": {
+     "At": [
+      14,
+      20
+     ],
+     "Face": "SW",
+     "Sortie": {
+      "Ask": "가맹관 북문으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhangfei",
+       "서량 금마초라지? 해가 지든 말든 오늘 밤 한 번 제대로 붙어 보겠소! 형님, 나가시지요!"
+      ]
+     ]
+    },
+    "제갈량": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhugeliang",
+       "가맹관은 길이 좁아 정예 여섯만으로도 서량 기병을 막기에 충분합니다. 마초의 기세만 꺾어 두면 이회의 설득이 먹힐 것입니다."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      16,
+      21
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "zhaoyun",
+       "마초의 서량 기병은 발이 빠르고 돌파력이 매섭습니다. 관문 안뜰만큼은 내주지 않게 앞을 단단히 막아야 합니다."
+      ]
+     ]
+    },
+    "엄안": {
+     "At": [
+      10,
+      22
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "yanyan",
+       "가맹관은 한중에서 익주로 내려오는 목줄기요. 이 좁은 협곡에서는 기병도 제 속도를 다 못 내니 쇠뇌로 꺾기 딱 좋소."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      18,
+      22
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "huangzhong",
+       "장비 장군이 단단히 벼르고 있구려. 횃불 아래 두 맹장이 맞붙으면 천하가 떠들썩할 싸움이 되겠소."
+      ]
+     ]
+    },
+    "군량 보급관": {
+     "At": [
+      11,
+      24
+     ],
+     "Face": "NE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "jiangxia"
+    },
+    "관문 수비병": {
+     "At": [
+      17,
+      24
+     ],
+     "Face": "NW",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "관문 수비병",
+       "성벽 위에 횃불을 잔뜩 올려 두었습니다. 밤이 되어도 북문 앞은 대낮처럼 환할 겁니다!"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "weiyan": {"Where": "elsewhere", "Place": "성도 남문 밖", "Reason": "성도 포위 진영 유지 중"},
+  "fazheng": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "성도 성내 내응 세력과 연락 중"},
+  "wuyi": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "익주 귀순 병력 정리 중"},
+  "huojun": {"Where": "elsewhere", "Place": "부수관 · 성벽", "Reason": "부수관 후방 수비 담당"},
+  "maliang": {"Where": "elsewhere", "Place": "낙성 · 군량고", "Reason": "성도 포위군 군량 보급 중"},
+  "masu": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "한중 장로 동향 첩보 정리 중"},
+  "jiangwan": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "익주 행정 문서 정리 중"},
+  "jianyong": {"Where": "elsewhere", "Place": "성도 밖 진영", "Reason": "유장 항복 설득 준비 중"},
+  "sunqian": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "후방 보급 정리 중"},
+  "mizhu": {"Where": "elsewhere", "Place": "낙성 · 창고", "Reason": "군자금 관리 중"},
+  "yiji": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "형주 관우 군과 연락 유지 중"}
+ }
+}

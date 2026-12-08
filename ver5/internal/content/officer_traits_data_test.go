@@ -90,15 +90,31 @@ func TestOfficerTraitDecisions(t *testing.T) {
 		assert.NotContains(t, d.Traits, "provoke_prep")
 	})
 
-	t.Run("쉬움: weaker foes, more experience, the player's side dealing 120% and taking 80%", func(t *testing.T) {
-		v, ok := d.Rules.DifficultyOf("casual")
-		require.True(t, ok)
-		assert.Equal(t, "쉬움", v.Name)
-		assert.Equal(t, "casual", d.Rules.Difficulties[0].ID, "first in the list")
-		assert.Equal(t, -.3, v.EnemyShift)
-		assert.Equal(t, 150, v.XPPct)
-		assert.Equal(t, 120, v.DealtPct)
-		assert.Equal(t, 80, v.TakenPct)
+	t.Run("four difficulties share hard growth rate with combat and hidden biases", func(t *testing.T) {
+		require.Len(t, d.Rules.Difficulties, 4)
+		assert.Equal(t, 0.15, d.Rules.JoinShiftFixed)
+		want := []struct {
+			id, name                   string
+			shift                      float64
+			xp, dealt, taken, hitBias  int
+			luckBias                   bool
+		}{
+			{"casual", "쉬움", -0.3, 80, 120, 80, 15, true},
+			{"easy", "일반", -0.15, 80, 110, 90, 10, true},
+			{"normal", "어려움", 0, 80, 0, 0, 0, true},
+			{"hard", "매우 어려움", 0.15, 80, 0, 0, 0, false},
+		}
+		for i, w := range want {
+			v := d.Rules.Difficulties[i]
+			assert.Equal(t, w.id, v.ID)
+			assert.Equal(t, w.name, v.Name)
+			assert.Equal(t, w.shift, v.EnemyShift, w.id)
+			assert.Equal(t, w.xp, v.XPPct, w.id)
+			assert.Equal(t, w.dealt, v.DealtPct, w.id)
+			assert.Equal(t, w.taken, v.TakenPct, w.id)
+			assert.Equal(t, w.hitBias, v.HitBias, w.id)
+			assert.Equal(t, w.luckBias, v.LuckBias, w.id)
+		}
 	})
 
 	t.Run("water, fords and wet patches are wet", func(t *testing.T) {

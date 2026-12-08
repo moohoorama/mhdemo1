@@ -17,13 +17,13 @@ type subPlan struct {
 	noKill      map[string]bool       // enemy unit IDs other allies must not kill (pending duel partner)
 	noHit       map[string]bool       // enemy unit IDs not to damage yet (prerequisite !hp:X<100)
 	duelTarget  string                // enemy unit ID this actor must move adjacent to for a sub duel
-	duelWalk    map[content.Point]int // BFS walk distance toward duelTarget
-	goalArea      map[content.Point]int // BFS walk distance toward a sub goal's at:me:area
+	duelWalk    *walkGrid // BFS walk distance toward duelTarget
+	goalArea    *walkGrid // BFS walk distance toward a sub goal's at:me:area
 	goalCells     []content.Point       // target cells for goalArea (for plan/onWay when rushing)
 	goalLeaves    bool                  // true when stepping into goalArea immediately exits/escapes the unit
-	killWalk    map[content.Point]int // BFS walk distance toward sub-kill targets
+	killWalk    *walkGrid // BFS walk distance toward sub-kill targets
 	killUrgent  bool                  // true when a sub-kill target must not flee (!fled:X)
-	protectWalk   map[content.Point]int // BFS walk distance toward threatened/wounded protected allies
+	protectWalk *walkGrid // BFS walk distance toward threatened/wounded protected allies
 	protectUrgent bool                  // true when a protected ally is actively wounded (<80% HP)
 	defendAreas []int                 // area IDs enemies must not enter (!flag:F events with at:enemy:A)
 	defendCells map[content.Point]bool

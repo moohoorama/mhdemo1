@@ -27,8 +27,9 @@ const (
 	OpRetry    = "@retry"    // Retry
 	OpResortie = "@resortie" // Resortie
 	OpScale    = "@scale"    // SetDamagePct (Option damage) or SetXPPct (Option xp) to Count
-	OpGuided   = "@guided"   // MarkGuided(Option)
-	OpReseed   = "@reseed"   // Reseed
+	OpGuided     = "@guided"     // MarkGuided(Option)
+	OpReseed     = "@reseed"     // Reseed
+	OpDifficulty = "@difficulty" // SetDifficulty(Option)
 )
 
 func (o Op) MarshalJSON() ([]byte, error) {
@@ -84,6 +85,8 @@ func NewFromHistory(d *content.Data, h History) (*Engine, error) {
 func (e *Engine) Do(o Op) (Result, error) {
 	c := Command(o)
 	switch c.Kind {
+	case OpDifficulty:
+		return Result{}, e.SetDifficulty(c.Option)
 	case OpRetry:
 		return Result{}, e.Retry()
 	case OpResortie:

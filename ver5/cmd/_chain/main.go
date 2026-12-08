@@ -42,10 +42,7 @@ func main() {
 			break
 		}
 		L := R.StageLevel(st.Order)
-		shift := 0.0
-		if R.JoinShift {
-			shift = diff.EnemyShift
-		}
+		shift := R.JoinLevelShift(diff)
 		roster, _ := sortie(d, st)
 		for _, id := range roster {
 			if _, ok := lv[id]; !ok {

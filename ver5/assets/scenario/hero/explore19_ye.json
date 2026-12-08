@@ -207,8 +207,8 @@
     },
     "장교": {
      "At": [
-      46,
-      11
+      43,
+      21
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -299,10 +299,10 @@
     },
     "기병 장교": {
      "At": [
-      6,
-      21
+      9,
+      20
      ],
-     "Face": "NE",
+     "Face": "NW",
      "Sprite": "light_cavalry",
      "Faction": "yuan",
      "Talk": [

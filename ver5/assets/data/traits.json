@@ -1049,7 +1049,7 @@
       "Desc": "부관을 둘 수 있다. 부관의 능력치와 특성이 주장을 돕는다.",
       "Kind": "talent",
       "Tone": "craft",
-      "Cost": 700,
+      "Cost": 500,
       "Effects": {
         "deputy_appoint": 1
       }

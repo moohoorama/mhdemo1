@@ -100,10 +100,10 @@
    "People": {
     "관병": {
      "At": [
-      21,
-      13
+      4,
+      10
      ],
-     "Face": "SW",
+     "Face": "SE",
      "Sprite": "light_infantry",
      "Faction": "han",
      "Talk": [

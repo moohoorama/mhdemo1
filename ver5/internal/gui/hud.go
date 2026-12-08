@@ -719,7 +719,7 @@ func (g *Game) statHexagon(dst *ebiten.Image, o core.Observation, u *core.UnitVi
 var miniColors = map[byte]color.NRGBA{
 	'.': {104, 150, 72, 255}, 'd': {164, 142, 96, 255}, 'o': {120, 120, 132, 255}, 'f': {54, 100, 52, 255},
 	'c': {150, 150, 156, 255}, 'i': {190, 180, 160, 255}, 'v': {206, 150, 72, 255}, '~': {60, 110, 170, 255},
-	'b': {150, 100, 60, 255}, 'g': {110, 110, 118, 255}, 'k': {196, 120, 70, 255}, 'h': {132, 108, 72, 255},
+	'b': {150, 100, 60, 255}, 'g': {110, 110, 118, 255}, 'k': {196, 120, 70, 255}, 'h': {132, 108, 72, 255}, 'B': {210, 110, 48, 255},
 	's': {104, 116, 92, 255}, 'l': {150, 150, 90, 255}, 'u': {126, 160, 84, 255}, 'U': {176, 148, 98, 255}, 'n': {118, 100, 76, 255}, 'N': {118, 100, 76, 255},
 }
 
@@ -926,7 +926,7 @@ func terrainInfoLinesWithWeather(data *content.Data, cell content.Cell, t *conte
 	case "snow":
 		lines = append(lines, "눈 · 전 병종 이동력 -1")
 	case "fog":
-		lines = append(lines, "안개 · 시야 3칸 · 조우 시 혼란")
+		lines = append(lines, "안개 · 짙은 안개 (시각 효과)")
 	}
 	return lines
 }

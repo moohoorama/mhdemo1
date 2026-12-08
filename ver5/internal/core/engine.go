@@ -126,7 +126,13 @@ func beginWith(d *content.Data, seed uint64, difficulty string, randOpt content.
 }
 func fromState(d *content.Data, s State) *Engine {
 	d = d.ForDifficulty(s.Difficulty).ForRandom(s.Random)
-	e := &Engine{data: d, state: s, world: ecs.NewWorld(), charIDs: map[string]ecs.Entity{}, unitIDs: map[string]ecs.Entity{}}
+	e := &Engine{
+		data:    d,
+		state:   s,
+		world:   ecs.NewWorld(64),
+		charIDs: make(map[string]ecs.Entity, len(s.Characters)),
+		unitIDs: make(map[string]ecs.Entity, len(s.Units)),
+	}
 	e.chars = ecs.NewMap1[Character](e.world)
 	e.units = ecs.NewMap1[Unit](e.world)
 	for i := range s.Characters {
@@ -141,16 +147,124 @@ func fromState(d *content.Data, s State) *Engine {
 	e.state.Units = nil
 	return e
 }
-func (e *Engine) Snapshot() State { return copyOf(e.current()) }
+func (e *Engine) Snapshot() State { return cloneState(e.current()) }
+
+func cloneState(src State) State {
+	s := src
+	s.Characters = cloneChars(src.Characters)
+	s.Away = cloneChars(src.Away)
+	s.Units = cloneUnits(src.Units)
+	s.Inventory = maps.Clone(src.Inventory)
+	s.Warehouse = maps.Clone(src.Warehouse)
+	s.Deployment = slices.Clone(src.Deployment)
+	s.Executed = maps.Clone(src.Executed)
+	s.Flags = maps.Clone(src.Flags)
+	s.PendingFlags = maps.Clone(src.PendingFlags)
+	if src.Fired != nil {
+		s.Fired = make(map[string][]int, len(src.Fired))
+		for k, v := range src.Fired {
+			s.Fired[k] = slices.Clone(v)
+		}
+	}
+	s.TileStates = slices.Clone(src.TileStates)
+	s.Goals = cloneGoals(src.Goals)
+	s.Choices = maps.Clone(src.Choices)
+	s.Learning = slices.Clone(src.Learning)
+	if src.Merit != nil {
+		m := Merit{
+			XP:     maps.Clone(src.Merit.XP),
+			From:   maps.Clone(src.Merit.From),
+			Spoils: maps.Clone(src.Merit.Spoils),
+		}
+		s.Merit = &m
+	}
+	if src.Checkpoint != nil {
+		cp := cloneState(*src.Checkpoint)
+		s.Checkpoint = &cp
+	}
+	s.Guided = maps.Clone(src.Guided)
+	return s
+}
+
+func cloneChars(src []Character) []Character {
+	if src == nil {
+		return nil
+	}
+	out := make([]Character, len(src))
+	for i, c := range src {
+		c.Learned = slices.Clone(c.Learned)
+		if c.TraitsOverride != nil {
+			cp := slices.Clone(*c.TraitsOverride)
+			c.TraitsOverride = &cp
+		}
+		c.Equipment = maps.Clone(c.Equipment)
+		c.Gifts = slices.Clone(c.Gifts)
+		out[i] = c
+	}
+	return out
+}
+
+func cloneUnits(src []Unit) []Unit {
+	if src == nil {
+		return nil
+	}
+	out := make([]Unit, len(src))
+	for i, u := range src {
+		if u.Goal != nil {
+			p := *u.Goal
+			u.Goal = &p
+		}
+		if u.MovedFrom != nil {
+			p := *u.MovedFrom
+			u.MovedFrom = &p
+		}
+		u.Status = maps.Clone(u.Status)
+		u.Items = maps.Clone(u.Items)
+		out[i] = u
+	}
+	return out
+}
+
+func cloneGoals(src *content.Goals) *content.Goals {
+	if src == nil {
+		return nil
+	}
+	g := &content.Goals{}
+	if src.Victory != nil {
+		g.Victory = make([]content.Goal, len(src.Victory))
+		for i, v := range src.Victory {
+			v.If = slices.Clone(v.If)
+			g.Victory[i] = v
+		}
+	}
+	if src.Defeat != nil {
+		g.Defeat = make([]content.Goal, len(src.Defeat))
+		for i, v := range src.Defeat {
+			v.If = slices.Clone(v.If)
+			g.Defeat[i] = v
+		}
+	}
+	if src.Sub != nil {
+		g.Sub = make([]content.Objective, len(src.Sub))
+		for i, v := range src.Sub {
+			v.If = slices.Clone(v.If)
+			v.Reward = maps.Clone(v.Reward)
+			g.Sub[i] = v
+		}
+	}
+	return g
+}
 
 // current is the state with its characters and units, sharing their maps and slices with the engine.
 // A committed state is never changed in place (Apply runs a command on a copy and swaps it in), so
 // what it shares stays as it was; readers must not change it.
 func (e *Engine) current() State {
 	s := e.state
+	s.Characters = make([]Character, 0, len(e.charIDs))
 	for _, id := range keys(e.charIDs) {
 		s.Characters = append(s.Characters, *e.char(id))
 	}
+	s.Units = make([]Unit, 0, len(e.unitIDs))
 	for _, id := range keys(e.unitIDs) {
 		s.Units = append(s.Units, *e.unit(id))
 	}
@@ -229,6 +343,7 @@ func (e *Engine) Observe() Observation {
 		}
 		o.Map = &m
 	}
+	o.UnitViews = make([]UnitView, 0, len(s.Units))
 	for _, u := range s.Units {
 		c := e.char(u.Character)
 		o.UnitViews = append(o.UnitViews, UnitView{Unit: u, Name: e.name(c), Class: c.Class, Def: c.Def, Shoot: e.shootClass(&u), Weapon: e.weaponType(&u), Mount: e.mount(&u), Level: c.Level, XP: c.XP, XPRequired: XPPerLevel,

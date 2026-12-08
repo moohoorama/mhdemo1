@@ -452,40 +452,30 @@ func TestOfficersJoinInTheClassTheirLevelReaches(t *testing.T) {
 		e := New(&dd, 1)
 		zy := e.char("zhaoyun")
 		require.NotNil(t, zy)
-		assert.Equal(t, d.Rules.StageLevel(d.StageOrder("B10")), zy.Level)
+		assert.Equal(t, d.Rules.JoinLevel(d.StageOrder("B10"), d.Rules.JoinShiftFixed), zy.Level)
 		require.Less(t, zy.Level, d.Rules.PromoteLevels[0])
 		assert.Equal(t, "light_cavalry", zy.Class)
 	})
-	t.Run("the difficulty shifts the join level as it shifts the enemy; the flat debug curve does not", func(t *testing.T) {
+	t.Run("all difficulties share the hard join level shift so mid-game difficulty changes cannot skew recruitment", func(t *testing.T) {
 		dd := *d
 		dd.Campaign.Start = "c10-battle"
-		for difficulty, level := range map[string]int{"easy": 11, "normal": 15, "hard": 19, "flat_easy": 10, "flat_normal": 10, "flat_hard": 10} {
+		for _, difficulty := range []string{"casual", "easy", "normal", "hard"} {
 			e, err := NewGame(&dd, 1, difficulty)
 			require.NoError(t, err)
-			assert.Equal(t, level, e.char("zhaoyun").Level, difficulty)
+			assert.Equal(t, 19, e.char("zhaoyun").Level, difficulty)
 		}
 	})
-	t.Run("Yi Ji joins at the campaign level even below his definition level", func(t *testing.T) {
-		for _, tc := range []struct {
-			difficulty string
-			level      int
-			class      string
-		}{
-			{"casual", 20, "heavy_infantry"},
-			{"easy", 27, "heavy_infantry"},
-			{"normal", 33, "heavy_infantry"},
-			{"hard", 39, "heavy_infantry"},
-			{"flat_hard", 22, "heavy_infantry"},
-		} {
-			t.Run(tc.difficulty, func(t *testing.T) {
-				e, err := NewGame(d, 1, tc.difficulty)
+	t.Run("Yi Ji joins at the unified hard join level across all difficulties", func(t *testing.T) {
+		for _, difficulty := range []string{"casual", "easy", "normal", "hard"} {
+			t.Run(difficulty, func(t *testing.T) {
+				e, err := NewGame(d, 1, difficulty)
 				require.NoError(t, err)
 				e.once(d.Node("c22-join-yiji"))
 				o := e.char("yiji")
 				require.NotNil(t, o)
-				assert.Equal(t, tc.level, o.Level)
-				assert.Equal(t, e.data.Rules.PointsPerLevel*(tc.level-1), o.Points)
-				assert.Equal(t, tc.class, o.Class)
+				assert.Equal(t, 39, o.Level)
+				assert.Equal(t, e.data.Rules.PointsPerLevel*(39-1), o.Points)
+				assert.Equal(t, "heavy_infantry", o.Class)
 			})
 		}
 	})

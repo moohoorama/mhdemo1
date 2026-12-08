@@ -107,7 +107,7 @@ func WeatherDesc(w string) string {
 	case "wind":
 		return "화계 피해 +30% · 매 턴 50% 불씨 확산 · 원거리 명중 −15%"
 	case "fog":
-		return "아군 3칸 이내만 시야 확보 · 안개 속 적 조우 시 혼란"
+		return "짙은 안개 (시각 효과)"
 	case "snow":
 		return "전 병종 이동력 −1 · 수계 피해 +15%"
 	default:
@@ -148,36 +148,14 @@ func (e *Engine) fogVision() int {
 	return DefaultFogVision
 }
 
-// fogVisible reports whether cell (x, y) is within allied vision in fog.
-// An ally that has moved but not yet finalized its action (wait/attack/skill/item) still projects
-// vision from MovedFrom so uncommitted moves cannot scout the fog for free.
+// fogVisible reports whether cell (x, y) is visible. Fog is visual-only (no hidden units or ambush bumps).
 func (e *Engine) fogVisible(x, y int) bool {
-	if e.weather() != "fog" {
-		return true
-	}
-	r := e.fogVision()
-	for _, h := range e.unitIDs {
-		u := e.units.Get(h)
-		if u.HP <= 0 || u.Faction != "ally" {
-			continue
-		}
-		vx, vy := u.X, u.Y
-		if u.Moved && !u.Done && u.MovedFrom != nil {
-			vx, vy = u.MovedFrom.X, u.MovedFrom.Y
-		}
-		if dist(x, y, vx, vy) <= r {
-			return true
-		}
-	}
-	return false
+	return true
 }
 
-// unitHidden reports whether u is an enemy currently hidden from the player by fog.
+// unitHidden reports whether u is hidden from the player. Fog is visual-only, so units are never hidden.
 func (e *Engine) unitHidden(u *Unit) bool {
-	if u == nil || u.HP <= 0 || u.Faction == "ally" {
-		return false
-	}
-	return e.weather() == "fog" && !e.fogVisible(u.X, u.Y)
+	return false
 }
 
 // weatherSpellMod returns the additive damage coefficient bonus/penalty for a magic spell's element.

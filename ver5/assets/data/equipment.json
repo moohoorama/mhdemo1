@@ -1120,6 +1120,24 @@
    "Traits": [
     "brocade_raider"
    ]
+  },
+  "water_manual": {
+   "Name": "수계서",
+   "Desc": "장강 수전의 이치를 담은 병서. 수공: 수계 책략이 반드시 치명타가 된다.",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "primer",
+   "Bonus": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "flood"
+   ]
   }
  }
 }

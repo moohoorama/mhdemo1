@@ -344,33 +344,10 @@ func (f *Field) drawFog(c *ebiten.Image, b image.Rectangle, bw, bh, z, t float64
 		w.veil = newLayer(b.Dx(), b.Dy())
 	}
 
-	// 1. Light uniform haze even inside vision (3 cells) so the whole map feels misty
-	f.tintCanvas(c, bw, bh, color.NRGBA{R: 196, G: 208, B: 204, A: 30})
+	// 1. Light uniform misty haze across the battlefield (visual-only fog, no shroud cutout)
+	f.tintCanvas(c, bw, bh, color.NRGBA{R: 196, G: 208, B: 204, A: 36})
 
-	// 2. Dense milky fog-of-war shroud outside ally vision (3 cells), cleanly cut out inside
-	w.veil.Fill(color.NRGBA{R: 184, G: 196, B: 192, A: 215})
-	visCells := float64(w.fogVision)
-	if visCells <= 0 {
-		visCells = 3
-	}
-	radWorld := (visCells + 0.6) * 64.0
-	dw := float64(w.disc.Bounds().Dx())
-	for _, u := range units {
-		if !u.ally || u.gone || !u.visible() {
-			continue
-		}
-		ux, uy := f.Center(u.u, u.v)
-		rx, ry := f.renderPoint(ux, uy-u.lift)
-		r := radWorld * z
-		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear, Blend: ebiten.BlendDestinationOut}
-		op.GeoM.Translate(-dw/2, -dw/2)
-		op.GeoM.Scale(2*r/dw, 2*r/dw*0.56)
-		op.GeoM.Translate(rx, ry)
-		w.veil.DrawImage(w.disc, op)
-	}
-	c.DrawImage(w.veil, nil)
-
-	// 3. Slow drifting mist clouds (light across visible area, thicker feel over shroud)
+	// 2. Slow drifting mist clouds across the battlefield
 	const nMist = 28
 	pad := 180.0
 	for i := 0; i < nMist; i++ {

@@ -1,0 +1,154 @@
+{
+ "Nodes": [
+  {
+   "ID": "c33r-start",
+   "Kind": "scene",
+   "Place": "가맹관 · 남쪽 진영"
+  },
+  {
+   "ID": "c33r-a01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 낙성이 떨어져 성도가 눈앞인데 한중의 장로가 마초와 마대를 가맹관으로 보냈다는 급보입니다."
+  },
+  {
+   "ID": "c33r-a02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "서량의 금마초라…… 조조에게 고향을 잃고 장로에게 몸을 의탁했다더니, 결국 가맹관으로 내려왔구려."
+  },
+  {
+   "ID": "c33r-a03",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형님, 걱정 마십시오! 서량 제일의 장수라니 이 장익덕이 한 번 겨뤄 보고 싶었습니다. 가맹관 북문은 제가 맡겠습니다!"
+  },
+  {
+   "ID": "c33r-a04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "장로는 이미 마초의 위세를 의심하고 있습니다. 마초의 기세를 한 번 꺾어 놓으면, 뒤이어 이회를 보내 설득할 길이 열릴 것입니다."
+  },
+  {
+   "ID": "c33r-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 정예 여섯만 추려 가맹관 북문을 막으세. 해가 지기 전에 채비를 마치게."
+  },
+  {
+   "ID": "c33r-explore",
+   "Kind": "explore",
+   "Explore": "explore33r_jiameng",
+   "Opening": "c33r-open"
+  },
+  {
+   "ID": "c33r-battle",
+   "Kind": "battle",
+   "Stage": "B33R"
+  },
+  {
+   "ID": "c33r-after",
+   "Kind": "scene",
+   "Place": "성도 · 성문 안 광장"
+  },
+  {
+   "ID": "c33r-z01",
+   "Kind": "narrate",
+   "Text": "가맹관의 밤싸움이 끝난 뒤, 제갈량이 보낸 사자 이회가 마초를 설득해 마초와 마대가 유비에게 귀순했다. 마초가 군사를 이끌고 성도 성문 밖에 서자, 마침내 유장이 성문을 열었다."
+  },
+  {
+   "ID": "c33r-z02",
+   "Kind": "say",
+   "Speaker": "machao",
+   "Listener": "liubei",
+   "Text": "서량의 마초, 이제야 주인을 만났습니다. 아우 마대와 함께 주공을 위해 창을 들겠습니다."
+  },
+  {
+   "ID": "c33r-z03",
+   "Kind": "say",
+   "Speaker": "madai",
+   "Listener": "liubei",
+   "Text": "형님과 함께 주공의 선봉에 서겠습니다."
+  },
+  {
+   "ID": "c33r-join-machao",
+   "Kind": "join",
+   "Character": "machao",
+   "Event": "join-machao-33r"
+  },
+  {
+   "ID": "c33r-join-madai",
+   "Kind": "join",
+   "Character": "madai",
+   "Event": "join-madai-33r"
+  },
+  {
+   "ID": "c33r-z04",
+   "Kind": "say",
+   "Speaker": "liuzhang",
+   "Listener": "liubei",
+   "Text": "더 싸워 보았자 성 안 백성만 죽어 나갈 뿐이오. 익주는 이제 유 공께 맡기겠소. 부디 백성들을 잘 거두어 주시오."
+  },
+  {
+   "ID": "c33r-z05",
+   "Kind": "say",
+   "Speaker": "liyan",
+   "Listener": "liubei",
+   "Text": "전 익주 장수 이엄, 유장 공의 뜻을 받들어 이제부터 주공을 섬기겠습니다."
+  },
+  {
+   "ID": "c33r-join-liyan",
+   "Kind": "join",
+   "Character": "liyan",
+   "Event": "join-liyan-33r"
+  },
+  {
+   "ID": "c33r-z06",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "……인의를 말씀하시며 들어오셨으나, 결국 익주를 손에 넣으셨구려. 앞날이 참으로 볼 만하겠습니다."
+  },
+  {
+   "ID": "c33r-z07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuba",
+   "Text": "유파 공의 꾸짖음, 달게 받겠소. 오래 싸워 지친 익주를 살리는 일부터 함께 의논합시다."
+  },
+  {
+   "ID": "c33r-z08",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 이로써 익주가 평정되었습니다. 다만 조조가 한중을 노리고 있다는 소식이 들려오니, 숨을 고르는 대로 북쪽 방비를 다져야 합니다."
+  },
+  {
+   "ID": "c33r-end",
+   "Kind": "end"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c33r-open",
+   "Kind": "scene",
+   "Place": "가맹관 · 남쪽 진영"
+  },
+  {
+   "ID": "c33r-o01",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형님, 군량 보급관에게 회복약이랑 술도 챙겨 두십시오. 준비되면 북문 앞 저에게 오시면 바로 나갑니다!"
+  },
+  {
+   "ID": "c33r-open-back",
+   "Kind": "back"
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "ID": "B33R",
+ "Name": "가맹관 전투 · 횃불 아래",
+ "Faction": "wei",
+ "Night": true,
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "마초군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 6,
+ "Required": [
+  "liubei",
+  "zhangfei"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:enemy"
+   ],
+   "Text": "적 전멸"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "defeated:zhangfei"
+   ],
+   "Text": "장비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "hold-courtyard",
+   "Text": "서량 기병이 가맹관 안뜰에 들어서지 않고 승리",
+   "If": [
+    "!flag:flag-b33r-breached"
+   ],
+   "Flag": "flag-b33r-clean",
+   "Reward": {
+    "money": 2000
+   }
+  }
+ ],
+ "Reward": {
+  "money": 3000
+ },
+ "TurnLimit": 20,
+ "Map": "map30v.json",
+ "Allies": [
+  {"X": 11, "Y": 12},
+  {"X": 11, "Y": 14},
+  {"X": 10, "Y": 12},
+  {"X": 12, "Y": 12},
+  {"X": 10, "Y": 14},
+  {"X": 12, "Y": 14}
+ ],
+ "Recommend": {
+  "zhangfei": {"X": 11, "Y": 12},
+  "liubei": {"X": 11, "Y": 14}
+ },
+ "Areas": [
+  {"ID": 10, "Name": "가맹관 안뜰", "Rect": {"X": 7, "Y": 14, "W": 10, "H": 3}}
+ ],
+ "Enemies": [
+  {"Character": "machao", "X": 11, "Y": 4, "Rank": "boss", "Shift": -0.24, "Group": "main", "Policy": "react", "Facing": "SW", "Faction": "wei"},
+  {"Character": "madai", "X": 11, "Y": 7, "Rank": "officer", "Shift": -0.22, "Group": "van", "Policy": "assault", "Facing": "SW", "Faction": "wei"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 10, "Y": 7, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 12, "Y": 7, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 9, "Y": 8, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 13, "Y": 8, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 10, "Y": 4, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 12, "Y": 4, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 9, "Y": 5, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 13, "Y": 5, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"}
+ ],
+ "Events": [
+  {
+   "ID": "b33r-opening",
+   "If": ["round>=1"],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "zhangfei", "Text": "서량 금마초가 왔다더구나! 횃불을 높이 밝혀라, 이 장익덕이 밤새도록 상대해 주마!", "Listener": "machao"},
+      {"Actor": "machao", "Text": "네가 연인 장비로구나! 가맹관 북문은 오늘 밤 내 창끝으로 연다. 서량 기병, 돌격하라!", "Listener": "zhangfei"},
+      {"Actor": "liubei", "Text": "기세가 대단하구려…… 관문 안뜰만은 내주지 않도록 다들 발을 맞추세!", "Listener": "all"}
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b33r-courtyard-breach",
+   "If": ["at:enemy:10"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b33r-breached": 1}},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "liubei", "Text": "서량 기병이 관문 안뜰로 밀려들었소! 밀리지 말고 막아 내세!", "Listener": "all"}
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b33r-zhangfei-machao",
+   "Ally": "zhangfei",
+   "Enemy": "machao",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "횃불 아래 장비와 마초가 백여 합 넘게 맞부딪쳤으나 끝내 승부를 가리지 못했다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "장비가 횃불 아래 장팔사모를 세우다",
+     "Speech": "마초! 서량 제일의 창술이라더니 어디 내 사모 좀 받아 보거라!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "마초가 은창을 겨누어 응수하다",
+     "Speech": "연인 장비, 허명이 아닌지 이 자리에서 가려 보자!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 맹장이 횃불 아래 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비가 먼저 맹렬히 치고 들어가다",
+     "Speech": "받아라!",
+     "Side": 0,
+     "Duration": 1.1
+    },
+    {
+     "Kind": "block",
+     "Title": "마초가 번개처럼 창을 받아 치다",
+     "Speech": "겨우 이 정도냐!",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 사모를 돌려 되치다",
+     "Speech": "오호, 손목이 매운걸!",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "장비가 괴력을 실어 내려치다",
+     "Speech": "으라앗!",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "마초가 은창을 휘두르며 반격하다",
+     "Speech": "이것도 막아 보아라!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 불꽃을 튀기며 받아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "block",
+     "Title": "마초가 연이어 급소를 찌르다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "장비가 투구를 벗어 던지며 호탕하게 웃다",
+     "Speech": "하하하! 여포 이후로 이런 상대는 처음이구나! 더 덤벼라!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "마초도 미소를 지으며 창을 고쳐 쥐다",
+     "Speech": "과연 만인지적이라 불릴 만하군. 밤이 새도록 겨뤄 보자!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "마초가 백마를 몰아 다시 돌진하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.1
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "장비가 정면에서 사모로 쳐 올리다",
+     "Speech": "좋다!",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "dodge",
+     "Title": "마초가 몸을 젖혀 일격을 흘려 보내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "두 창끝이 횃불 속에서 맹렬히 맞물리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 힘으로 밀어붙이다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "block",
+     "Title": "마초가 빈틈없이 받아 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "백여 합 끝에 두 장수가 전력을 다해 부딪치다",
+     "Speech": "크아악!",
+     "Side": 0,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "draw",
+     "Title": "횃불 아래 호각의 명승부 끝에 말을 물리다",
+     "Speech": "대단한 호걸이구나…… 허나 전장의 승부는 아직 끝나지 않았다!",
+     "Side": 1,
+     "Duration": 2.6
+    }
+   ]
+  }
+ ]
+}

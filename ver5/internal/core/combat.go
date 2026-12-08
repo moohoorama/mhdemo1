@@ -363,6 +363,79 @@ type blow struct {
 
 // strike is one blow: hit, critical and damage, with a missed blow still landing a share of it for 급소-like traits.
 // It reports the damage dealt, whether the blow hit and whether it was critical.
+// effectiveHit applies the difficulty's hidden hit-chance bias to raw (displayed) hit chance.
+// Chances at 0% or 100% are never altered. Only hostile pairs are biased in the player's favor.
+func (e *Engine) effectiveHit(u, v *Unit, raw float64) float64 {
+	if raw <= 0 || raw >= 100 || u.Faction == v.Faction {
+		return raw
+	}
+	bias := float64(e.difficulty().HitBias)
+	if bias == 0 {
+		return raw
+	}
+	if u.Faction == "ally" {
+		return clamp(raw+bias, 0, 100)
+	}
+	if v.Faction == "ally" {
+		return clamp(raw-bias, 0, 100)
+	}
+	return raw
+}
+
+// blowDamage computes the final rounded damage of a blow (before hit/miss), matching strike.
+func (e *Engine) blowDamage(u, v *Unit, s content.Skill, b blow, crit bool) int {
+	x := b.x
+	x.crit = crit
+	d := e.damageAt(u, v, s, x) * b.share
+	if !b.derived && u.ID == e.reprisalActor {
+		d *= 1 + e.reprisalBonus
+	}
+	return int(math.Floor(e.bulwark(v, d)))
+}
+
+// luckCrit adjusts a non-forced, non-0%/100% critical roll under LuckBias:
+// an enemy critical that would fell an ally never triggers; an ally critical that would fell an enemy always triggers.
+func (e *Engine) luckCrit(u, v *Unit, s content.Skill, b blow, rawCrit float64, crit bool) bool {
+	if !e.difficulty().LuckBias || rawCrit <= 0 || rawCrit >= 100 || u.Faction == v.Faction {
+		return crit
+	}
+	if e.blowDamage(u, v, s, b, true) < v.HP {
+		return crit
+	}
+	if v.Faction == "ally" {
+		return false
+	}
+	if u.Faction == "ally" && !e.has(v, content.FxCritImmune) {
+		return true
+	}
+	return crit
+}
+
+// luckDouble adjusts a non-forced, non-0%/100% double-attack decision after the first strike under LuckBias:
+// an enemy double strike that would fell an ally never triggers; an ally double strike that would fell an enemy always triggers.
+func (e *Engine) luckDouble(u *Unit, vs []*Unit, s content.Skill, share map[string]float64, x ext, derived bool, rawDouble float64, doSecond bool) bool {
+	if !e.difficulty().LuckBias || rawDouble <= 0 || rawDouble >= 100 {
+		return doSecond
+	}
+	secondMult := e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
+	for _, v := range vs {
+		if v.HP <= 0 || u.Faction == v.Faction {
+			continue
+		}
+		b := blow{share: share[v.ID] * secondMult, derived: derived, second: true, x: x}
+		if e.blowDamage(u, v, s, b, false) < v.HP {
+			continue
+		}
+		if v.Faction == "ally" {
+			return false
+		}
+		if u.Faction == "ally" && !e.has(v, content.FxDoubleWard) {
+			return true
+		}
+	}
+	return doSecond
+}
+
 func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 	if u.HP <= 0 || v.HP <= 0 {
 		return 0, false, false
@@ -379,12 +452,14 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		e.hurt(v, 0, u) // 화덕성군: the fire does not touch it
 		return 0, true, false
 	}
-	hit := float64(e.rand(100)) < e.hitChanceFor(u, v, s, !b.derived)
+	hit := float64(e.rand(100)) < e.effectiveHit(u, v, e.hitChanceFor(u, v, s, !b.derived))
 	crit := false
 	if hit {
 		crit = e.critForced(u, v, s)
 		if !crit {
-			crit = float64(e.rand(100)) < e.critChance(u, v, s)
+			rawCrit := e.critChance(u, v, s)
+			crit = float64(e.rand(100)) < rawCrit
+			crit = e.luckCrit(u, v, s, b, rawCrit, crit)
 		}
 		if crit && e.has(v, content.FxCritImmune) || b.second && e.has(v, content.FxDoubleWard) {
 			hit, crit = false, false
@@ -496,14 +571,24 @@ func (e *Engine) leech(u *Unit, dealt int) {
 // it cannot be pushed. A marking skill leaves its element's mark under every victim it hit, after all
 // its strikes, so its own second blow does not gain from it.
 func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[string]float64, x ext, derived, knocks, twice bool) map[string]int {
-	var again []*Unit
-	if twice || float64(e.rand(100)) < e.doubleChance(u, aim, s) || s.Strikes > 1 {
-		again = vs
+	rawDouble := e.doubleChance(u, aim, s)
+	forceSecond := twice || s.Strikes > 1
+	doSecond := forceSecond
+	if !forceSecond {
+		doSecond = float64(e.rand(100)) < rawDouble
 	}
 	dealt := map[string]int{}
 	var marked []*Unit
-	for i, round := range [][]*Unit{vs, again} {
-		for _, v := range round {
+	for i := 0; i < 2; i++ {
+		if i == 1 {
+			if !forceSecond {
+				doSecond = e.luckDouble(u, vs, s, share, x, derived, rawDouble, doSecond)
+			}
+			if !doSecond {
+				break
+			}
+		}
+		for _, v := range vs {
 			if u.HP <= 0 {
 				return dealt
 			}
@@ -1146,7 +1231,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			}
 			return
 		}
-		if float64(e.rand(100)) >= e.hitChance(u, q, s) {
+		if float64(e.rand(100)) >= e.effectiveHit(u, q, e.hitChance(u, q, s)) {
 			e.emit("miss", u.ID, q.ID, 0)
 			return
 		}

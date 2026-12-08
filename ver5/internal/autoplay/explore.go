@@ -83,10 +83,10 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 			stockMP += n * it.Amount
 		}
 	}
-	reserve := g.sealReserve(d, o, party)
+	all := Officers(d, e)
+	reserve := g.sealReserve(d, o, all)
 	var best core.Command
 	bestScore := 0.0
-	all := Officers(d, e)
 	for _, id := range sortedKeys(o.Warehouse) {
 		n := o.Warehouse[id]
 		eq, ok := d.Equipment[id]
@@ -128,7 +128,7 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 		score, count := 0.0, 0
 		switch it.Effect {
 		case content.ItemPromote:
-			for _, c := range party {
+			for _, c := range all {
 				cl := d.Classes[c.Class]
 				if it.Tier == cl.Tier+1 && cl.Tier < len(d.Rules.PromoteLevels) && c.Level >= d.Rules.PromoteLevels[cl.Tier] && len(d.Promotes(c.Def, c.Class)) > 0 {
 					count++

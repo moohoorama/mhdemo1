@@ -260,19 +260,19 @@
     },
     "수비병#1": {
      "At": [
-      23,
-      1
+      24,
+      0
      ],
-     "Face": "SW",
+     "Face": "SE",
      "Sprite": "light_infantry",
      "Faction": "han"
     },
     "수비병#2": {
      "At": [
-      27,
-      1
+      25,
+      2
      ],
-     "Face": "SW",
+     "Face": "NW",
      "Sprite": "light_infantry",
      "Faction": "han"
     },

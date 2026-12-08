@@ -467,7 +467,7 @@
     "양양 병사": {
      "At": [
       17,
-      13
+      11
      ],
      "Face": "SW",
      "Sprite": "guards",
@@ -482,9 +482,9 @@
     "성문 병사#1": {
      "At": [
       1,
-      20
+      21
      ],
-     "Face": "NW",
+     "Face": "SE",
      "Sprite": "guards",
      "Faction": "neutral",
      "Post": [
@@ -874,8 +874,8 @@
    "People": {
     "저택 문지기#1": {
      "At": [
-      6,
-      6
+      5,
+      10
      ],
      "Face": "SW",
      "Sprite": "guards",

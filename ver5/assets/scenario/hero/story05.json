@@ -61,7 +61,7 @@
      "Next": "c05-carts-s"
     }
    ],
-   "Else": "c05-walk-town"
+   "Else": "c05-cd1"
   },
   {
    "ID": "c05-carts-s",
@@ -76,6 +76,86 @@
    "Item": "barley",
    "Count": 4,
    "Event": "grant-pengcheng-barley"
+  },
+  {
+   "ID": "c05-cd1",
+   "Kind": "narrate",
+   "Text": "싸움이 끝난 수레 곁에서 흙먼지를 털던 젊은 무인이 유비 앞으로 걸어와 예를 올린다."
+  },
+  {
+   "ID": "c05-cd2",
+   "Kind": "say",
+   "Speaker": "taoqian",
+   "Listener": "liubei",
+   "Text": "아, 현덕. 저 젊은이가 아까 수레 앞을 끝까지 막아 선 친구일세."
+  },
+  {
+   "ID": "c05-cd3",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "chendao",
+   "Text": "아까 도적들이 몰려올 때 한 걸음도 물러서지 않더군. 자네 이름이 무엇인가?"
+  },
+  {
+   "ID": "c05-cd4",
+   "Kind": "say",
+   "Speaker": "chendao",
+   "Listener": "liubei",
+   "Text": "예주 여남 사람, 진도라 합니다."
+  },
+  {
+   "ID": "c05-cd5",
+   "Kind": "say",
+   "Speaker": "gongsunzan",
+   "Listener": "liubei",
+   "Text": "허, 방패 들고 버티는 꼴이 예사롭지 않더니. 현덕, 탐나는 친구로군."
+  },
+  {
+   "ID": "c05-cd6",
+   "Kind": "say",
+   "Speaker": "chendao",
+   "Listener": "liubei",
+   "Text": "고향은 황건에 휩쓸려 빈터가 된 지 오래입니다. 의탁할 곳을 찾아 떠돌다 오늘 장군을 뵈었습니다."
+  },
+  {
+   "ID": "c05-cd7",
+   "Kind": "say",
+   "Speaker": "chendao",
+   "Listener": "liubei",
+   "Text": "불러 주신다면, 장군의 뒤를 지키겠습니다."
+  },
+  {
+   "ID": "c05-cd8",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "chendao",
+   "Text": "……고맙네. 나도 넉넉한 처지는 못 되지만, 함께 가세."
+  },
+  {
+   "ID": "c05-cd9",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "어허, 단양 고순 나으리도 말이 없더니 또 과묵한 양반이 하나 늘었네유."
+  },
+  {
+   "ID": "c05-cd10",
+   "Kind": "say",
+   "Speaker": "jianyong",
+   "Listener": "zhangfei",
+   "Text": "익덕, 자네가 둘 몫을 떠드니 딱 맞네."
+  },
+  {
+   "ID": "c05-cd11",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "……든든한 벗이 늘었소, 형님."
+  },
+  {
+   "ID": "c05-cd-join",
+   "Kind": "join",
+   "Character": "chendao"
   },
   {
    "ID": "c05-walk-town",

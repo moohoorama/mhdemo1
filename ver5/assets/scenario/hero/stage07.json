@@ -580,7 +580,7 @@
  "Name": "동탁 추격전",
  "Width": 0,
  "Height": 0,
- "Max": 4,
+ "Max": 5,
  "Required": [
   "liubei",
   "guanyu",

@@ -1,0 +1,30 @@
+# 38x26 육구 안개전 (B37V)
+# 좌상단 숲(u=0..9, v=0..8, 육손 복병) · 우측 유비 울타리 주둔지(u=11..21, v=2..9, 본진 16,5)
+# 주둔지 아래 장강(v=12..19, 유비 수군 & 오군 수병) · 남안 서성 미끼 보루(u=19..26, v=21..25)
+
+gt- gt- gt- gt- g-- u-- gt- u-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+gt- gt- gt- gt- g-- gt- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+gt- gt- gt- gt- gt- g-- g-- gt- g-- g-- g-- gz- gz- gz- gz- gz- gz- gz- gz- gz- gz- gz- g-- g-- g-- gt- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g--
+gt- gt- gt- gt- g-- g-- gt- g-- g-- gt- g-- gz- d-- d-- d-- d-- d-- d-- d-- d-- d-- gz- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- gt- g-- g-- g-- g-- g--
+gt- gt- gt- gt- g-- gt- g-- g-- gt- g-- g-- gz- d-- d-- gk- d-- d-- d-- gk- d-- d-- gz- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g--
+u-- gt- g-- d-- d-- d-- d-- d-- d-- d-- g-- l-- l-- l-- l-- l-- gk- l-- l-- l-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- d-- d-- d-- d-- l-- d-- d-- d-- d-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+u-- g-- gt- g-- g-- gt- g-- g-- gt- g-- g-- gz- d-- d-- gk- d-- l-- d-- gk- d-- d-- gz- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g--
+g-- gt- g-- g-- gt- g-- g-- gt- g-- g-- g-- gz- d-- d-- d-- d-- l-- d-- d-- d-- d-- gz- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- u-- u-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gz- gz- gz- gz- l-- gz- gz- gz- gz- gz- g-- g-- g-- g-- g-- g-- g-- g-- u-- gB- u-- u-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- u-- u-- u-- g-- g-- g-- g--
+s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- d-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s-- s--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- g-- g-- g-- g-- g-- c-- i-- i-- l-- i-- i-- i-- c-- g-- g-- gt- g-- g-- g-- gt- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- m-O l-- l-- io- l-- l-- l-- m-O g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- c-- c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--

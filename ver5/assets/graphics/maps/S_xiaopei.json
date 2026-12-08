@@ -97,7 +97,10 @@
   ["sgate_open",19,-1],
   ["huainan_mansion_4",12,6,0,-8],
   ["huainan_cottage_4",15,2,8,-4],
-  ["huainan_cottage_4",26,3,8,-4]
+  ["huainan_cottage_4",26,3,8,-4],
+  ["grain_cart",22,6,0,-8],
+  ["grain_sack",24,6,0,-8],
+  ["grain_sack",25,7,0,-8]
  ],
  "walls": [
   ["swall",[-1,-1],[39,-1]],

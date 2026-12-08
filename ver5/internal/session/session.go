@@ -173,6 +173,15 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 			s.Settings = *q.Settings
 		}
 		return nil, nil
+	case "difficulty":
+		if err := need(); err != nil {
+			return nil, err
+		}
+		if err := s.Engine.SetDifficulty(q.Difficulty); err != nil {
+			return nil, err
+		}
+		s.Dirty = true
+		return nil, nil
 	case "menu":
 		s.Screen = "menu"
 		return nil, nil

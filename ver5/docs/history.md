@@ -25,6 +25,12 @@
 - `ver5/internal/content/officer_palette_test.go`, `ver5/Makefile`, `ver5/docs/presentation-sprite.md`, `AGENTS.md`: 좌하(SW) 대기 모션 기준 병종 재색 면적(`faction ≥ 7%`, 합계 `≥ 30%`)·무효 `Look.Palette`·아군 동병종 쌍 색차(`Mean dE ≥ 25`)·전장 장수 vs 일반 병종 색차(`Mean dE ≥ 30`, `OnlyShrink` 23건 베이스라인)를 자동 검증하는 `TestOfficerPaletteDistinction` 추가 및 `make test-design` 편입, 문서 규칙화 — 신규 병종·장수 추가 시 시인성 회귀를 자동으로 방지하기 위함.
 - 결과물: `result/20261208/officer-class-distinction/` (`report.md`, `report_palette_focus.md`, `ally_same_class_before_after.png`, `enemy_4factions_before.png`, `enemy_4factions_after_plan1.png`, `enemy_4factions_after_plan2.png`).
 
+## 2026-12-08 가상 37v 육구 안개전 오군 진막 제거 · 장비 별동대 확정 · 초반 오군 대기 및 서성 본진 돌격 개편
+
+- `ver5/assets/scenario/hero/story37v.json`, `ver5/assets/scenes/ch37v.json`: 전투 전 오군 수군 진막(`c37v-wuplan`)과 선택지(`c37v-choice`)를 제거해 강릉 관청 군의(`c37v-council`)부터 시작하고 장비·방통 남쪽 보루 기습 별동대를 무조건 확정으로 통합. 유비 수락 대사를 *"본대는 강 위에서 오나라 수군과 맞붙어 시선을 끌겠네. 익덕과 사원은 형남 샛길로 돌아 남쪽 보루를 기습하며 호응해 주게."*로 능동화하고, `leave`/`rejoin` 대신 `Excluded` 예비군 방식으로 전환해 5턴 합류 시 아군 본대 레벨·승급 병종·장비를 그대로 유지하도록 버그 수정.
+- `ver5/assets/scenario/hero/explore37v_jiangling.json`, `ver5/assets/scenario/hero/stage37v.json`: 서서 대사에서 봉화 신호 스포일러 제거, 강릉 백성 대사를 강안개·기후 묘사로 변경, 2턴 봉화 직후 감녕 대사 간결화("별동대가 북안 육지에 고립됐다!") 및 유비 대사를 육상 별동대 우선 섬멸 지시로 다듬음.
+- `ver5/assets/scenario/hero/stage37v.json`: 초반(1턴) 감녕(`wu-rescue`)·서성(`wu-bait`)을 모두 `hold` 대기로 설정해 봉화를 기다리는 유인 태세를 구현, 2턴 봉화 점화 직후 육손 수군 7기(`Shift: 0`, 레벨 저하 없음)를 더 북서쪽(`u=3..5, v=1..3`)에서 출현시키고 감녕(`assault`)·서성(`march`, `GoalArea: 10` 유비 본진 직행)이 남쪽 보루를 즉시 비우고 북안으로 돌격하도록 변경. `rule` AI `hard · virtual` 캘리브레이션 **`+7` (Lv62, 4/5승, 평균 15.6턴)**으로 목표 등급 상(`+6 ~ +10`) 달성.
+
 ## 2026-12-08 가상 37v 육구 안개전 배치·육손 전원 수군·5턴 장비 합류·남쪽 보루 3문 및 점령 디버프 추가
 
 - `ver5/tools/mapgen/layouts/hero/map37v.txt`, `ver5/assets/scenario/hero/maps/map37v.json`: 서성 남쪽 보루에 서문 `(19,22)`·동문 `(26,22)`·북문 `(22,20)` 3문을 개방하고 중앙 성타일 `(22,22)`로 도로를 연결.
@@ -6037,3 +6043,4 @@
 - 2026-12-08: `ver5/assets/scenes/ch05.json`: 5장 팽성 전투 후 장면 `c05-reunion`에서 `진도` 초기 위치(`[5, 6]`)와 `c05-a1` `공손찬` 도착 위치(`[5, 6]`)가 겹치던 버그를 `진도` 초기 위치 `[3, 4]`(`SE`)로 이동해 해소 (`result/20261208/ch05-pengcheng-overlap-fix/c05-a1_after.png`)
 - 2026-12-08: `ver5/assets/scenario/hero/stage04.json`, `ver5/assets/data/characters.json`: 팽성 전투(`B04`)에서 고순(`(16,10)`) 옆 도겸군 보병(`troop_footman`, `(17,10)`)을 진도(`chendao`)로 교체하고, 진도의 `Look.Palette`에 회색조(`themeA/B/C`) 테마색을 지정해 타 병사와 구별되도록 설정 (`internal/content`, `_facecheck B04` 통과, `result/20261208/ch04-pengcheng-chendao-color/`)
 - 2026-12-08: `ver5/assets/data/traits.json`: `deputy_appoint`(부관임명) 습득 비용을 `700` → `500`으로 인하 — 중반 전직 직후 부관 운용 진입 장벽 완화 및 연의 끝(`B33R`)까지 부관 조합 검증
+- 2026-12-08: `ver5/internal/autoplay/explore.go`: 상점 인수 구매(`ItemPromote`) 및 인수 예산 유보(`sealReserve`) 대상을 상위 8명(`party`)에서 전체 아군(`all`)으로 확장 — 레벨 8위 밖 주력·보조 장수들도 자금이 있으면 인수를 구매해 레벨 높은 순으로 빠르게 전직하도록 개선

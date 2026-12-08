@@ -84,9 +84,9 @@
     "성문 병사#1": {
      "At": [
       1,
-      20
+      21
      ],
-     "Face": "NW",
+     "Face": "SE",
      "Sprite": "guards",
      "Faction": "neutral",
      "Post": [
@@ -124,8 +124,8 @@
     },
     "채씨 병사": {
      "At": [
-      17,
-      13
+      10,
+      11
      ],
      "Face": "SW",
      "Sprite": "guards",
@@ -384,8 +384,8 @@
    "People": {
     "저택 문지기#1": {
      "At": [
-      6,
-      6
+      5,
+      10
      ],
      "Face": "SW",
      "Sprite": "guards",

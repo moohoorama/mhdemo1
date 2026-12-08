@@ -188,8 +188,8 @@ def kit(region):
     for g, fn in GATES.items():
         for o in ("u", "v"):
             L = T2.pc.Line(o)
-            own = (lambda u, v: (u >= 0) & (u < 2) & (v >= 0) & (v < 1)) if o == "u" else \
-                  (lambda u, v: (v >= 0) & (v < 2) & (u >= 0) & (u < 1))
+            own = (lambda u, v: (u > 1e-6) & (u <= 2 + 1e-6) & (v > 1e-6) & (v <= 1 + 1e-6)) if o == "u" else \
+                  (lambda u, v: (v > 1e-6) & (v <= 2 + 1e-6) & (u > 1e-6) & (u <= 1 + 1e-6))
             cu, cv = (1, .5) if o == "u" else (.5, 1)
             bodies = fn(L)
             c = (16 * (cu - cv), 8 * (cu + cv))

@@ -1,0 +1,140 @@
+{
+ "Scenes": {
+  "c37v-council": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c37v-council",
+    "c37v-b01",
+    "c37v-b02",
+    "c37v-b03",
+    "c37v-b04",
+    "c37v-yes-say"
+   ],
+   "Cast": {
+    "유비": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "관우": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SE"
+    },
+    "미방": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "SE"
+    },
+    "방통": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    },
+    "서서": {
+     "At": [
+      6,
+      4
+     ],
+     "Face": "NW"
+    },
+    "장비": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c37v-b02": [
+     [
+      [
+       {
+        "Actor": "방통",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c37v-b03": [
+     [
+      [
+       {
+        "Actor": "서서",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c37v-yes-say": [
+     [
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c37v-after": {
+   "Map": "S_jiangxia_harbor",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c37v-after",
+    "c37v-rejoin-zf",
+    "c37v-rejoin-pt",
+    "c37v-c01",
+    "c37v-c02",
+    "c37v-c03"
+   ],
+   "Cast": {
+    "유비": {
+     "At": [
+      9.75,
+      8.25
+     ],
+     "Face": "SW"
+    },
+    "제갈량": {
+     "At": [
+      8.25,
+      10.25
+     ],
+     "Face": "NE"
+    },
+    "방통": {
+     "At": [
+      11.25,
+      10.25
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c37v-c03": [
+     [
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -177,7 +177,7 @@
     },
     "형주 병사": {
      "At": [
-      22,
+      24,
       17
      ],
      "Face": "NW",
@@ -194,16 +194,60 @@
   }
  },
  "Whereabouts": {
-  "zhangfei": {"Where": "elsewhere", "Place": "강릉 · 북문", "Reason": "형주 수비대 순찰 중"},
-  "zhaoyun": {"Where": "elsewhere", "Place": "강릉 · 남쪽 나루", "Reason": "오군 동향 경계 중"},
-  "huojun": {"Where": "elsewhere", "Place": "강릉 · 서문", "Reason": "서쪽 출진 부대 대열 점검 중"},
-  "maliang": {"Where": "elsewhere", "Place": "강릉 · 창고", "Reason": "군량 수송 장부 정리 중"},
-  "masu": {"Where": "elsewhere", "Place": "강릉 · 관청", "Reason": "익주 지형도 필사 중"},
-  "jiangwan": {"Where": "elsewhere", "Place": "강릉 · 관청", "Reason": "형주 행정 인수인계 정리 중"},
-  "jianyong": {"Where": "elsewhere", "Place": "강릉 · 객관", "Reason": "익주 사신단 수행 준비 중"},
-  "sunqian": {"Where": "elsewhere", "Place": "강릉 · 서고", "Reason": "관청 서고 정리 중"},
-  "mizhu": {"Where": "elsewhere", "Place": "강릉 · 창고", "Reason": "원정 군자금 꾸리는 중"},
-  "yiji": {"Where": "elsewhere", "Place": "강릉 · 관청", "Reason": "서촉 도로 정찰 보고 정리 중"},
-  "zhoucang": {"Where": "elsewhere", "Place": "강릉 · 성벽", "Reason": "관우 휘하로 형주 수비대 배치 점검 중"}
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 북문",
+   "Reason": "형주 수비대 순찰 중"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 남쪽 나루",
+   "Reason": "오군 동향 경계 중"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 서문",
+   "Reason": "서쪽 출진 부대 대열 점검 중"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 창고",
+   "Reason": "군량 수송 장부 정리 중"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 관청",
+   "Reason": "익주 지형도 필사 중"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 관청",
+   "Reason": "형주 행정 인수인계 정리 중"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 객관",
+   "Reason": "익주 사신단 수행 준비 중"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 서고",
+   "Reason": "관청 서고 정리 중"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 창고",
+   "Reason": "원정 군자금 꾸리는 중"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 관청",
+   "Reason": "서촉 도로 정찰 보고 정리 중"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "강릉 · 성벽",
+   "Reason": "관우 휘하로 형주 수비대 배치 점검 중"
+  }
  }
 }

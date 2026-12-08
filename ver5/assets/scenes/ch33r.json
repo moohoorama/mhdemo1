@@ -1,0 +1,59 @@
+{
+ "Scenes": {
+  "c33r-start": {
+   "Map": "S_jiameng_pass",
+   "Music": "suno-story",
+   "Nodes": ["c33r-start", "c33r-a01", "c33r-a02", "c33r-a03", "c33r-a04", "c33r-a05"],
+   "Ambient": [{"CamAt": [7, 11]}],
+   "Cast": {
+    "유비": {"At": [7, 10.5], "Face": "SW"},
+    "제갈량": {"At": [6, 11.5], "Face": "NE"},
+    "장비": {"At": [8, 11.5], "Face": "NW"}
+   },
+   "Beats": {
+    "c33r-a03": [
+     [
+      [{"Actor": "장비", "Move": [7.5, 11], "Face": "NW"}]
+     ]
+    ]
+   }
+  },
+  "c33r-open": {
+   "Map": "S_jiameng_pass",
+   "Music": "golden-bamboo",
+   "Nodes": ["c33r-open", "c33r-o01"],
+   "Ambient": [{"CamAt": [7, 11]}],
+   "Cast": {
+    "유비": {"At": [6.5, 11], "Face": "SE"},
+    "장비": {"At": [7.5, 11], "Face": "NW"}
+   }
+  },
+  "c33r-after": {
+   "Map": "S_chengdu",
+   "Music": "suno-story",
+   "Nodes": ["c33r-after", "c33r-z01", "c33r-z02", "c33r-z03", "c33r-z04", "c33r-z05", "c33r-z06", "c33r-z07", "c33r-z08"],
+   "Ambient": [{"CamAt": [22, 12]}],
+   "Cast": {
+    "유비": {"At": [22, 11], "Face": "SW"},
+    "제갈량": {"At": [20.5, 11], "Face": "SE"},
+    "마초": {"At": [21.5, 13], "Face": "NE"},
+    "마대": {"At": [20.5, 13.5], "Face": "NE"},
+    "유장": {"At": [23.5, 12.5], "Face": "NW"},
+    "이엄": {"At": [24.5, 13], "Face": "NW"},
+    "유파": {"At": [25, 12], "Face": "NW"}
+   },
+   "Beats": {
+    "c33r-z04": [
+     [
+      [{"Actor": "유장", "Move": [23, 12], "Face": "NW"}]
+     ]
+    ],
+    "c33r-z06": [
+     [
+      [{"Actor": "유파", "Move": [24, 11.5], "Face": "NW"}]
+     ]
+    ]
+   }
+  }
+ }
+}

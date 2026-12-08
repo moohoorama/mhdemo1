@@ -26,7 +26,7 @@ func rush(e *core.Engine, o core.Observation, me core.UnitView) core.Command {
 	for _, v := range o.UnitViews {
 		at[v.ID] = content.Point{X: v.X, Y: v.Y}
 	}
-	var walk map[content.Point]int
+	var walk *walkGrid
 	best, score := core.Command{Kind: "wait", Actor: me.ID}, 0
 	for _, c := range e.LegalActions(me.ID).Commands {
 		s := 0

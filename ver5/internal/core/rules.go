@@ -146,6 +146,16 @@ func (e *Engine) Boats() bool { return e.data.Stages[e.state.Stage].Boats }
 
 // CellProps is what the cell at (x, y) does besides costing steps: recovery, water, ambush, castle.
 func (e *Engine) CellProps(x, y int) content.CellProps { return e.data.Props(e.Cell(x, y)) }
+func (e *Engine) moveCost(u *Unit, x, y int, ignoreCost bool) int {
+	if s := e.data.Stages[e.state.Stage]; x < 0 || y < 0 || x >= s.Width || y >= s.Height {
+		return 0
+	}
+	t := e.data.Move(e.unitClass(u).Terrain, e.Cell(x, y), e.Boats())
+	if ignoreCost && t.Cost > 0 {
+		return 1
+	}
+	return t.Cost
+}
 func (e *Engine) terrain(u *Unit, x, y int) content.Terrain {
 	if s := e.data.Stages[e.state.Stage]; x < 0 || y < 0 || x >= s.Width || y >= s.Height {
 		return content.Terrain{} // the edge cell is only scenery: nobody enters it, even by boat
@@ -235,52 +245,109 @@ func (e *Engine) movement(u *Unit) int {
 // reach returns the movement cost of every cell the unit can stop on and the cell each was
 // entered from. Allies can be walked through but not stopped on.
 func (e *Engine) reach(u *Unit) (map[content.Point]int, map[content.Point]content.Point) {
-	start := content.Point{X: u.X, Y: u.Y}
-	cost := map[content.Point]int{start: 0}
 	prev := map[content.Point]content.Point{}
 	if u.MoveLocked || u.Policy == "hold" || u.Moved || u.Done || confused(u) || u.Status["root"].Turns > 0 {
 		return map[content.Point]int{}, prev
 	}
+	st := e.data.Stages[e.state.Stage]
+	w, h := st.Width, st.Height
+	if u.X < 0 || u.Y < 0 || u.X >= w || u.Y >= h {
+		return map[content.Point]int{}, prev
+	}
+	start := content.Point{X: u.X, Y: u.Y}
 	budget := e.movement(u)
 	ignoreZOC := e.has(u, content.FxIgnoreZOC)
+	ignoreCost := e.has(u, content.FxIgnoreMoveCost)
 	playerFog := e.weather() == "fog" && u.Faction == "ally" && !u.AI
-	todo := []content.Point{start}
-	for len(todo) > 0 {
-		p := todo[0]
-		todo = todo[1:]
-		if p != start && !ignoreZOC && e.zoc(u, p.X, p.Y) {
-			continue
-		}
-		for _, delta := range []content.Point{{X: 0, Y: -1}, {X: -1, Y: 0}, {X: 1, Y: 0}, {X: 0, Y: 1}} {
-			q := content.Point{X: p.X + delta.X, Y: p.Y + delta.Y}
-			t := e.terrain(u, q.X, q.Y)
-			if t.Cost == 0 {
+
+	occ := make([]*Unit, w*h)
+	for _, id := range e.unitIDs {
+		v := e.units.Get(id)
+		if v.HP > 0 && v.X >= 0 && v.Y >= 0 && v.X < w && v.Y < h {
+			if playerFog && v.Faction != u.Faction && e.unitHidden(v) {
 				continue
 			}
-			if o := e.occupied(q.X, q.Y); o != nil && o.Faction != u.Faction {
-				if !playerFog || !e.unitHidden(o) {
-					continue
-				}
+			occ[v.Y*w+v.X] = v
+		}
+	}
+	hasZOC := func(x, y int) bool {
+		if y > 0 {
+			if v := occ[(y-1)*w+x]; v != nil && v.Faction != u.Faction {
+				return true
 			}
-			n := cost[p] + t.Cost
+		}
+		if x > 0 {
+			if v := occ[y*w+x-1]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		if x+1 < w {
+			if v := occ[y*w+x+1]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		if y+1 < h {
+			if v := occ[(y+1)*w+x]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		return false
+	}
+
+	grid := make([]int, w*h) // 0 = unvisited, else cost+1
+	prevIdx := make([]int, w*h)
+	startIdx := start.Y*w + start.X
+	grid[startIdx] = 1
+	visited := []int{startIdx}
+	todo := []int{startIdx}
+	dirs := [4][2]int{{0, -1}, {-1, 0}, {1, 0}, {0, 1}}
+	for len(todo) > 0 {
+		pi := todo[0]
+		todo = todo[1:]
+		px, py := pi%w, pi/w
+		if pi != startIdx && !ignoreZOC && hasZOC(px, py) {
+			continue
+		}
+		pc := grid[pi] - 1
+		for _, d := range dirs {
+			qx, qy := px+d[0], py+d[1]
+			if qx < 0 || qy < 0 || qx >= w || qy >= h {
+				continue
+			}
+			mc := e.moveCost(u, qx, qy, ignoreCost)
+			if mc == 0 {
+				continue
+			}
+			qi := qy*w + qx
+			if o := occ[qi]; o != nil && o.Faction != u.Faction {
+				continue
+			}
+			n := pc + mc
 			if n > budget {
 				continue
 			}
-			old, ok := cost[q]
-			if ok && old <= n {
+			if old := grid[qi]; old != 0 && old-1 <= n {
 				continue
 			}
-			cost[q] = n
-			prev[q] = p
-			todo = append(todo, q)
+			if grid[qi] == 0 {
+				visited = append(visited, qi)
+			}
+			grid[qi] = n + 1
+			prevIdx[qi] = pi
+			todo = append(todo, qi)
 		}
 	}
-	for p := range cost {
-		if p != start {
-			if o := e.occupied(p.X, p.Y); o != nil && (!playerFog || !e.unitHidden(o)) {
-				delete(cost, p)
+	cost := make(map[content.Point]int, len(visited))
+	for _, idx := range visited {
+		p := content.Point{X: idx % w, Y: idx / w}
+		if idx != startIdx {
+			pi := prevIdx[idx]
+			prev[p] = content.Point{X: pi % w, Y: pi / w}
+			if occ[idx] != nil {
+				continue
 			}
 		}
+		cost[p] = grid[idx] - 1
 	}
 	return cost, prev
 }

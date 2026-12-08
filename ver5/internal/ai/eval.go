@@ -69,8 +69,8 @@ type evaluator struct {
 	enemyUnits []core.UnitView                   // living enemy units (cached once per rankEval)
 	victory    []string
 	vital   []string              // own units whose fall loses the battle besides the lord (a defeat goal's defeated:X)
-	goal    map[content.Point]int // walking distance to the area a victory goal sends me to; nil without one
-	escort  map[content.Point]int // walking distance to the stretch of way ahead of another unit a victory goal sends somewhere
+	goal    *walkGrid // walking distance to the area a victory goal sends me to; nil without one
+	escort  *walkGrid // walking distance to the stretch of way ahead of another unit a victory goal sends somewhere
 	clear   []string              // opponents near that stretch
 	pending bool                  // that goal's story condition does not hold yet
 	stop    content.Point         // the farthest cell this turn's move reaches along my whole walk to that goal
@@ -712,7 +712,7 @@ func (x *evaluator) status(q *core.UnitView, eff string, scale float64) float64 
 // is worth half of him (the duel teaches a whole level), and a victory goal's area pulls its unit the
 // harder the fewer rounds are left for the walk. The turns of walking count the way around walls and rivers,
 // as far as the walk to the nearest opponent tells it. Less what the mover risks standing there.
-func (x *evaluator) move(c core.Command, walk map[content.Point]int, duels bool) float64 {
+func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 	me := x.me
 	if duels && me.DuelFirst {
 		for _, v := range x.o.UnitViews {
@@ -1113,7 +1113,7 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 		}
 	}
 	var out []Scored
-	var walk map[content.Point]int
+	var walk *walkGrid
 	// If a vital unit / lord hasn't moved yet and stands in enemy threat, check whether a safer move exists.
 	canRetreatFirst := false
 	if x.SubGoals && !me.Moved && (lord(x.e, *me) || slices.Contains(x.vital, me.ID)) && me.HP*10 < me.Stats.MaxHP*7 {

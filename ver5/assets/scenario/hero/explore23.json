@@ -141,10 +141,10 @@
     },
     "성문 병사": {
      "At": [
-      17,
+      18,
       1
      ],
-     "Face": "NE",
+     "Face": "SW",
      "Sprite": "light_infantry",
      "Faction": "shu",
      "Talk": [

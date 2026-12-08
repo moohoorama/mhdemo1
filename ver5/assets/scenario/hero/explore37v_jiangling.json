@@ -1,0 +1,208 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   10,
+   16
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_jiangling",
+   "Name": "강릉성",
+   "PopulationNote": "장강 하행 출진 직전 핵심 장수와 상인만 배치",
+   "Music": "quiet-water",
+   "At": [
+    10,
+    16
+   ],
+   "People": {
+    "제갈량": {
+     "At": [
+      6,
+      16
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "안개 낀 육구 앞 장강으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhugeliang",
+       "북안 울타리 주둔지와 강 위 수군 선단 모두 준비를 마쳤습니다. 오나라의 수병은 강 위에서 매우 강하니 주의하십시오."
+      ]
+     ]
+    },
+    "관우": {
+     "At": [
+      14,
+      16
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "guanyu",
+       "형님, 북쪽 조조군은 아우가 막겠습니다. 강동은 형님께 맡깁니다."
+      ]
+     ]
+    },
+    "미방": {
+     "At": [
+      16,
+      16
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "mifang",
+       "주공, 강릉 군량과 배는 빠짐없이 채워 두었습니다. 안심하고 다녀오십시오."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      8,
+      18
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "zhaoyun",
+       "감녕이 강 위에서 날뛴다 들었습니다. 만나게 되면 제가 정면으로 맞서겠습니다."
+      ]
+     ]
+    },
+    "서서": {
+     "At": [
+      12,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "xushu",
+       "강 위에 안개가 짙고 물살도 거셉니다. 성급히 강을 건너기보다, 먼저 주둔지를 굳히며 오군의 움직임을 보셔야 합니다."
+      ]
+     ]
+    },
+    "강릉 백성": {
+     "At": [
+      12,
+      20
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "요즘 새벽마다 강 안개가 한 치 앞도 안 보이게 깔린다네|물안개가 이렇게 짙으면 배 띄우기도 쉽지 않겠어",
+     "Talk": [
+      [
+       "",
+       "요즘 육구 쪽 장강은 날마다 짙은 안개가 끼어 한 치 앞도 분간하기 어렵소. 강바람도 차니 뱃길 조심하시구려."
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      16,
+      20
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "도구 상인": {
+     "At": [
+      20,
+      20
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "tools"
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "liubei"
+  }
+ },
+ "Whereabouts": {
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "번성·양양 전선",
+   "Reason": "관우와 함께 북쪽 조조군을 경계하고 있다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "번성·양양 전선",
+   "Reason": "북쪽 형주 방어선에 남아 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "강릉 외곽 / 형남 우회로",
+   "Reason": "출진 대오(또는 남쪽 성 기습 별동대)를 정비 중이다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "강릉 외곽 / 형남 우회로",
+   "Reason": "도하 작전(또는 남쪽 성 기습 별동대)을 준비 중이다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "강릉 북안 주둔지",
+   "Reason": "주둔지 울타리 방어선을 점검 중이다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "강릉 북안 주둔지",
+   "Reason": "전방 주둔지에서 오군 동태를 살피고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "강릉 북안 주둔지",
+   "Reason": "선봉 대오를 정비하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "강릉 나루",
+   "Reason": "수군 선봉 선박을 점검 중이다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉 나루",
+   "Reason": "수군 선단 출항을 준비 중이다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "강릉 관청",
+   "Reason": "후방 군량 보급을 총괄하고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "강릉 나루",
+   "Reason": "수륙 연락을 조율 중이다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "강릉 나루",
+   "Reason": "선단 편성을 돕고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉 관청",
+   "Reason": "후방 행정을 맡고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "익주 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "익주 정무를 돕고 있다"
+  }
+ }
+}

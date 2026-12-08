@@ -63,7 +63,7 @@ func (t routeThreat) near(p content.Point) bool { return abs(p.X-t.p.X)+abs(p.Y-
 // goalRoute is how far each cell is from the goal cells along the way that costs me the fewest rounds,
 // and that way from my cell: the steps over my movement, and RouteEnemyTurns for every opponent near the
 // way. The ways tried are the shortest walk and walks that keep further and further from the opponents.
-func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []content.Point) (map[content.Point]int, []content.Point) {
+func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []content.Point) (*walkGrid, []content.Point) {
 	threats := routeThreats(o, me)
 	danger := func(p content.Point) int {
 		n := 0
@@ -76,7 +76,7 @@ func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []con
 	}
 	step := float64(max(1, e.Data().Classes[me.Class].Move))
 	costs := newSteps(e, o, me)
-	var best map[content.Point]int
+	var best *walkGrid
 	var bestWay []content.Point
 	bestTurns := 0.0
 	for _, k := range []int{0, 1, 2, 4, 8} {
@@ -133,7 +133,7 @@ func planCost(e *core.Engine, o core.Observation, me *core.UnitView) func(conten
 
 // plan is how far each cell is from the goal cells along the walk me would plan there (the ground's costs,
 // around opponents and their reach as planCost prices them), and that whole walk from me's cell.
-func plan(e *core.Engine, o core.Observation, me *core.UnitView, goal []content.Point) (map[content.Point]int, []content.Point) {
+func plan(e *core.Engine, o core.Observation, me *core.UnitView, goal []content.Point) (*walkGrid, []content.Point) {
 	dist := walkingFromWith(newSteps(e, o, me), o, me, goal, planCost(e, o, me))
 	return dist, downhill(dist, content.Point{X: me.X, Y: me.Y})
 }
@@ -156,23 +156,24 @@ func farthest(way []content.Point, options []core.Command) (content.Point, bool)
 }
 
 // downhill is the way down the field from p to a cell at 0, without p; nil when p is off the field.
-func downhill(dist map[content.Point]int, p content.Point) []content.Point {
-	if _, ok := dist[p]; !ok {
+func downhill(dist *walkGrid, p content.Point) []content.Point {
+	cur, ok := dist.get(p.X, p.Y)
+	if !ok {
 		return nil
 	}
 	var way []content.Point
-	for dist[p] > 0 && len(way) < 999 {
-		next := p
-		for _, d := range []content.Point{{X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
-			q := content.Point{X: p.X + d.X, Y: p.Y + d.Y}
-			if v, ok := dist[q]; ok && v < dist[next] {
-				next = q
+	for cur > 0 && len(way) < 999 {
+		next, best := p, cur
+		for _, d := range [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
+			qx, qy := p.X+d[0], p.Y+d[1]
+			if v, ok := dist.get(qx, qy); ok && v < best {
+				next, best = content.Point{X: qx, Y: qy}, v
 			}
 		}
 		if next == p {
 			break
 		}
-		p = next
+		p, cur = next, best
 		way = append(way, p)
 	}
 	return way

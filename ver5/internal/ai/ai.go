@@ -47,7 +47,7 @@ func ChooseWithDuels(e *core.Engine, actor string, duels bool) (core.Command, er
 	spells := offense(e, me)
 	scheme := prefer == content.KindStatus && schemes(e, o, me, options)
 	reaches := sync.OnceValue(func() bool { return casts(e, o, me, options, spells) })
-	var walk, goal map[content.Point]int
+	var walk, goal *walkGrid
 	var threat map[content.Point]int
 	var stop content.Point
 	onWay := false
@@ -457,7 +457,7 @@ func threatened(e *core.Engine, o core.Observation, faction string) map[content.
 // one of spells from), the farther from the nearest opponent the better, so an archer shoots from the full
 // reach of its bow; then a cell nearer the closest opponent. A cell inside the unit's least reach of an
 // opponent is never taken: from there it could not strike that one at all.
-func approach(e *core.Engine, o core.Observation, me *core.UnitView, x, y int, walk map[content.Point]int, duels bool, spells []string) float64 {
+func approach(e *core.Engine, o core.Observation, me *core.UnitView, x, y int, walk *walkGrid, duels bool, spells []string) float64 {
 	lo, _ := e.AttackRange(me.ID)
 	near, strike := 999, false
 	for _, v := range o.UnitViews {
@@ -482,7 +482,7 @@ func approach(e *core.Engine, o core.Observation, me *core.UnitView, x, y int, w
 
 // walking is how far each cell is from the nearest opposing unit, walking around
 // what me cannot enter (water, trees, walls) at its terrain costs.
-func walking(e *core.Engine, o core.Observation, me *core.UnitView) map[content.Point]int {
+func walking(e *core.Engine, o core.Observation, me *core.UnitView) *walkGrid {
 	var seeds []content.Point
 	for _, v := range o.UnitViews {
 		if v.Faction != me.Faction && v.HP > 0 {
@@ -493,7 +493,7 @@ func walking(e *core.Engine, o core.Observation, me *core.UnitView) map[content.
 }
 
 // walkingFrom is how far each cell is from the nearest seed cell, walking as me would.
-func walkingFrom(e *core.Engine, o core.Observation, me *core.UnitView, seeds []content.Point) map[content.Point]int {
+func walkingFrom(e *core.Engine, o core.Observation, me *core.UnitView, seeds []content.Point) *walkGrid {
 	return walkingFromWith(newSteps(e, o, me), o, me, seeds, nil)
 }
 
@@ -521,46 +521,75 @@ func (s *steps) at(x, y int) int {
 	return s.cost[i] - 1
 }
 
-// walkingFromWith is walkingFrom with extra paid for entering a cell, when extra is set.
-func walkingFromWith(s *steps, o core.Observation, me *core.UnitView, seeds []content.Point, extra func(content.Point) int) map[content.Point]int {
-	dist := map[content.Point]int{}
-	queue := []content.Point{}
-	for _, p := range seeds {
-		dist[p] = 0
-		queue = append(queue, p)
+type walkGrid struct {
+	w, h int
+	d    []int // 0 = unvisited, else dist+1
+}
+
+func (g *walkGrid) get(x, y int) (int, bool) {
+	if g == nil || x < 0 || y < 0 || x >= g.w || y >= g.h {
+		return 0, false
 	}
+	v := g.d[y*g.w+x]
+	if v == 0 {
+		return 0, false
+	}
+	return v - 1, true
+}
+
+// walkingFromWith is walkingFrom with extra paid for entering a cell, when extra is set.
+func walkingFromWith(s *steps, o core.Observation, me *core.UnitView, seeds []content.Point, extra func(content.Point) int) *walkGrid {
+	w, h := o.Map.Width, o.Map.Height
+	grid := make([]int, w*h) // 0 = unvisited, else dist+1
+	queue := make([]int, 0, len(seeds)*4)
+	for _, p := range seeds {
+		if p.X < 0 || p.Y < 0 || p.X >= w || p.Y >= h {
+			continue
+		}
+		idx := p.Y*w + p.X
+		grid[idx] = 1
+		queue = append(queue, idx)
+	}
+	dirs := [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
 	// costs are small integers, so a relaxing FIFO search settles quickly
 	for len(queue) > 0 {
-		p := queue[0]
+		pi := queue[0]
 		queue = queue[1:]
-		for _, d := range []content.Point{{X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
-			q := content.Point{X: p.X + d.X, Y: p.Y + d.Y}
-			if q.X < 0 || q.Y < 0 || q.X >= o.Map.Width || q.Y >= o.Map.Height {
+		px, py := pi%w, pi/w
+		pd := grid[pi] - 1
+		// the cost of stepping p → q is paid entering q when walking toward the enemy,
+		// i.e. entering p from q; use p's cost so a blocked cell is never passed through
+		cost := s.at(px, py)
+		if pd == 0 {
+			cost = 1 // the enemy's own cell
+		}
+		if cost == 0 {
+			continue
+		}
+		if extra != nil {
+			cost += extra(content.Point{X: px, Y: py})
+		}
+		for _, d := range dirs {
+			qx, qy := px+d[0], py+d[1]
+			if qx < 0 || qy < 0 || qx >= w || qy >= h {
 				continue
 			}
-			// the cost of stepping p → q is paid entering q when walking toward the enemy,
-			// i.e. entering p from q; use p's cost so a blocked cell is never passed through
-			cost := s.at(p.X, p.Y)
-			if dist[p] == 0 {
-				cost = 1 // the enemy's own cell
-			}
-			if cost == 0 || s.at(q.X, q.Y) == 0 && (q.X != me.X || q.Y != me.Y) {
+			if s.at(qx, qy) == 0 && (qx != me.X || qy != me.Y) {
 				continue
 			}
-			if extra != nil {
-				cost += extra(p)
-			}
-			if old, ok := dist[q]; !ok || dist[p]+cost < old {
-				dist[q] = dist[p] + cost
-				queue = append(queue, q)
+			qi := qy*w + qx
+			nd := pd + cost
+			if old := grid[qi]; old == 0 || nd < old-1 {
+				grid[qi] = nd + 1
+				queue = append(queue, qi)
 			}
 		}
 	}
-	return dist
+	return &walkGrid{w: w, h: h, d: grid}
 }
 
-func far(dist map[content.Point]int, x, y int) int {
-	if d, ok := dist[content.Point{X: x, Y: y}]; ok {
+func far(g *walkGrid, x, y int) int {
+	if d, ok := g.get(x, y); ok {
 		return d
 	}
 	return 999

@@ -91,7 +91,7 @@
     "관병": {
      "At": [
       19,
-      13
+      10
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -109,7 +109,7 @@
     "관병@after": {
      "At": [
       19,
-      13
+      10
      ],
      "Face": "SW",
      "Sprite": "light_infantry",

@@ -346,3 +346,35 @@ func TestDamagePctSettingReachesEngine(t *testing.T) {
 	request(t, s, Request{Op: "settings", Settings: &v})
 	assert.Equal(t, 100, s.Engine.Snapshot().XPPct)
 }
+
+func TestSessionDifficultyChangeDuringExplore(t *testing.T) {
+	d, err := content.Load("../../assets/data")
+	if err != nil {
+		t.Fatal(err)
+	}
+	exploreNode := ""
+	for _, n := range d.Nodes {
+		if n.Kind == "explore" {
+			exploreNode = n.ID
+			break
+		}
+	}
+	if exploreNode == "" {
+		t.Fatal("no explore node")
+	}
+	dd := *d
+	dd.Campaign.Start = exploreNode
+	s, err := New(&dd, t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := request(t, s, Request{Op: "new", Seed: 1, Difficulty: "hard"})
+	assert.Equal(t, "hard", r.Observation.Difficulty)
+
+	r = request(t, s, Request{Op: "difficulty", Difficulty: "easy"})
+	assert.Equal(t, "easy", r.Observation.Difficulty)
+	assert.Equal(t, "easy", s.View().Difficulty)
+
+	bad := s.Handle(Request{Op: "difficulty", Difficulty: "unknown"})
+	assert.False(t, bad.OK)
+}

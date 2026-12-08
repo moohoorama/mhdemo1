@@ -49,9 +49,9 @@
     "성문 병사#1": {
      "At": [
       1,
-      20
+      21
      ],
-     "Face": "NW",
+     "Face": "SE",
      "Sprite": "guards",
      "Faction": "shu",
      "Post": [
@@ -238,7 +238,7 @@
       5
      ],
      "To": "town",
-     "Face": "SW"
+     "Face": "SE"
     }
    ],
    "People": {

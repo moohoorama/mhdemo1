@@ -466,6 +466,11 @@
    "Name": "장애물",
    "Glyph": "x",
    "Grounds": "gdisl"
+  },
+  "B": {
+   "Name": "봉화대",
+   "Glyph": "B",
+   "Grounds": "gduUl"
   }
  },
  "States": {
@@ -515,6 +520,11 @@
    "Castle": true,
    "RestHP": 20,
    "RestMP": 3
+  },
+  "L": {
+   "Name": "봉화 점화",
+   "On": "B",
+   "Look": "lit"
   }
  }
 }

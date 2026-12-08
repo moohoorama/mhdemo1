@@ -102,9 +102,9 @@
     "성문 병사": {
      "At": [
       28,
-      9
+      10
      ],
-     "Face": "SW",
+     "Face": "NW",
      "Sprite": "light_infantry",
      "Faction": "shu",
      "Talk": [
@@ -398,9 +398,9 @@
     "성문 병사#1": {
      "At": [
       1,
-      20
+      21
      ],
-     "Face": "NW",
+     "Face": "SE",
      "Sprite": "guards",
      "Faction": "neutral",
      "Post": [
@@ -438,8 +438,8 @@
     },
     "채씨 병사": {
      "At": [
-      17,
-      13
+      10,
+      11
      ],
      "Face": "SW",
      "Sprite": "guards",

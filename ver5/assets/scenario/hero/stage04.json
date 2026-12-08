@@ -333,10 +333,9 @@
    "Policy": "assault",
    "Facing": "NE",
    "Group": "xu",
-   "Character": "troop_footman",
+   "Character": "chendao",
    "X": 17,
    "Y": 10,
-   "Shift": -0.07,
    "Faction": "han"
   },
   {

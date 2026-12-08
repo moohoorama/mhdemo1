@@ -1,0 +1,723 @@
+{
+ "ID": "B37V",
+ "Name": "육구 안개전",
+ "Faction": "wu",
+ "Boats": true,
+ "Weather": "fog",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wu",
+   "Name": "손권군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 12,
+ "Required": [
+  "liubei"
+ ],
+ "Excluded": [
+  "guanyu",
+  "guanping",
+  "zhoucang",
+  "mifang",
+  "zhangfei",
+  "pangtong"
+ ],
+ "Groups": [
+  {
+   "Name": "유비 육군 주둔지",
+   "Area": 1,
+   "Required": [
+    "liubei"
+   ]
+  },
+  {
+   "Name": "유비 수군 선봉",
+   "Area": 2
+  }
+ ],
+ "Victory": [
+  {
+   "If": [
+    "flag:flag-b37v-beacon",
+    "alldefeated:wu-luxun",
+    "alldefeated:wu-rescue",
+    "alldefeated:wu-bait"
+   ],
+   "Text": "적 전멸 (하구 후퇴 부대 제외)"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "at:enemy:10"
+   ],
+   "Text": "유비 진영 점령됨"
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map37v.json",
+ "Areas": [
+  {
+   "ID": 1,
+   "Name": "유비 육군 주둔지",
+   "Rect": {
+    "X": 13,
+    "Y": 3,
+    "W": 7,
+    "H": 6
+   }
+  },
+  {
+   "ID": 2,
+   "Name": "유비 수군 선봉",
+   "Rect": {
+    "X": 2,
+    "Y": 12,
+    "W": 7,
+    "H": 4
+   }
+  },
+  {
+   "ID": 10,
+   "Name": "유비 본진",
+   "Rect": {
+    "X": 16,
+    "Y": 5,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 70,
+   "Name": "하구 퇴로",
+   "Rect": {
+    "X": 35,
+    "Y": 12,
+    "W": 3,
+    "H": 8
+   }
+  },
+  {
+   "ID": 60,
+   "Name": "오군 봉화대",
+   "Rect": {
+    "X": 31,
+    "Y": 9,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 50,
+   "Name": "남쪽 미끼 보루",
+   "Rect": {
+    "X": 22,
+    "Y": 22,
+    "W": 1,
+    "H": 1
+   }
+  }
+ ],
+ "Allies": [
+  {
+   "X": 16,
+   "Y": 5
+  },
+  {
+   "X": 15,
+   "Y": 5
+  },
+  {
+   "X": 17,
+   "Y": 5
+  },
+  {
+   "X": 16,
+   "Y": 6
+  },
+  {
+   "X": 14,
+   "Y": 4
+  },
+  {
+   "X": 18,
+   "Y": 4
+  },
+  {
+   "X": 14,
+   "Y": 7
+  },
+  {
+   "X": 18,
+   "Y": 7
+  },
+  {
+   "X": 4,
+   "Y": 13
+  },
+  {
+   "X": 5,
+   "Y": 13
+  },
+  {
+   "X": 6,
+   "Y": 13
+  },
+  {
+   "X": 5,
+   "Y": 14
+  }
+ ],
+ "Recommend": {
+  "liubei": {
+   "X": 16,
+   "Y": 5
+  }
+ },
+ "Enemies": [
+  {
+   "Character": "lumeng",
+   "X": 31,
+   "Y": 15,
+   "Rank": "commander",
+   "Group": "wu-lumeng",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "panzhang",
+   "X": 32,
+   "Y": 15,
+   "Rank": "officer",
+   "Group": "wu-retreat",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 30,
+   "Y": 14,
+   "Rank": "recruit",
+   "Group": "wu-retreat",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 30,
+   "Y": 16,
+   "Rank": "recruit",
+   "Group": "wu-retreat",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 31,
+   "Y": 14,
+   "Rank": "recruit",
+   "Group": "wu-retreat",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 31,
+   "Y": 16,
+   "Rank": "recruit",
+   "Group": "wu-retreat",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "ganning",
+   "X": 23,
+   "Y": 15,
+   "Rank": "commander",
+   "Group": "wu-rescue",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 22,
+   "Y": 14,
+   "Rank": "recruit",
+   "Group": "wu-rescue",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 22,
+   "Y": 16,
+   "Rank": "recruit",
+   "Group": "wu-rescue",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 24,
+   "Y": 14,
+   "Rank": "recruit",
+   "Group": "wu-rescue",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.18
+  },
+  {
+   "Character": "xusheng",
+   "X": 22,
+   "Y": 22,
+   "Rank": "officer",
+   "Group": "wu-bait",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NE",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 21,
+   "Y": 21,
+   "Rank": "recruit",
+   "Group": "wu-bait",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NE",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_marine",
+   "Class": "marine",
+   "X": 23,
+   "Y": 21,
+   "Rank": "recruit",
+   "Group": "wu-bait",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NE",
+   "Shift": -0.18
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "crossbow",
+   "X": 21,
+   "Y": 23,
+   "Rank": "recruit",
+   "Group": "wu-bait",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "NE",
+   "Shift": -0.18
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b37v-zhaoyun-ganning",
+   "Ally": "zhaoyun",
+   "Enemy": "ganning",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Melee": {
+    "zhaoyun": "royal_guard",
+    "ganning": "outlaw"
+   },
+   "Text": "조운의 날카로운 창끝이 감녕의 칼을 튕겨 내며 강변의 기세를 꺾었다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "조운이 강변에 상륙한 감녕을 가로막다",
+     "Speech": "금범적 감녕! 물 위를 버리고 육지로 올라왔으니, 이제 내 창을 피할 수 없소!",
+     "Side": 0,
+     "Duration": 2.5
+    },
+    {
+     "Kind": "talk",
+     "Title": "감녕이 방울 소리를 울리며 칼을 겨누다",
+     "Speech": "흥, 상산 조자룡인가! 육손 공을 구하러 가는 길이다, 비켜라!",
+     "Side": 1,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "approach",
+     "Title": "창과 칼이 안개 속에서 번쩍이며 맞부딪치다",
+     "Speech": "받아 보시오!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "감녕이 조운의 연격에 한 걸음 물러서다",
+     "Speech": "칫…… 육지라 발판이 미끄럽군!",
+     "Side": 1,
+     "Duration": 1.7
+    },
+    {
+     "Kind": "hit",
+     "Title": "조운의 창끝이 감녕의 어깨갑옷을 스치다",
+     "Speech": "여기까지요!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "win",
+     "Title": "감녕이 물러나며 이를 갈다",
+     "Speech": "크윽…… 오늘은 여기까지다! 다시 보자, 조자룡!",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "opening-fog",
+   "If": [
+    "round>=1",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "liubei",
+       "Text": "강 위에 안개가 짙구나. 먼저 주둔지를 굳히고 강 위 오나라 수병의 동태를 살피세.",
+       "Listener": "all"
+      },
+      {
+       "Actor": "lumeng",
+       "Text": "유비 육군이 아직 주둔지에 머물고 있군. 전군 움직이지 말고 안개 속에서 기다려라. 촉군이 남쪽 보루를 탐내 강 한복판에 들어설 때 봉화를 올린다.",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "shu-south-ambush",
+   "If": [
+    "round>=5",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhangfei",
+       "X": 17,
+       "Y": 22,
+       "Facing": "SE"
+      },
+      {
+       "Character": "pangtong",
+       "X": 16,
+       "Y": 22,
+       "Facing": "SE"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangfei",
+       "Text": "어라?! 형~ 나랑 방통 선생이 형남 샛길로 돌아 남쪽 성 서문 앞에 왔는데, 오나라 놈들이 육손 구하러 죄다 북쪽으로 뛰어가서 성이 텅 비었슈!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "pangtong",
+       "Text": "하하, 빈 보루부터 당장 점령해 버립시다! 보루가 떨어지면 오군 전군의 사기가 꺾여 공방이 크게 무너질 것이오!",
+       "Listener": "zhangfei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "lumeng-death-false-beacon",
+   "If": [
+    "round>=2",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b37v-beacon": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "lumeng",
+       "Text": "콜록…… 아아…… 가슴이…… 백언의 복병이 나오기만 하면……",
+       "Listener": "panzhang"
+      }
+     ]
+    },
+    {
+     "Kind": "remove",
+     "Targets": [
+      "lumeng"
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "panzhang",
+       "Text": "도독! 도독께서 쓰러지셨다! 급하다, 봉화를 올려 전군에 도독의 위급을 알리고 호위선단은 하구로 물러나라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 60,
+     "State": "L"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wu-retreat"
+     ],
+     "Policy": "flee",
+     "GoalArea": 70
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "luxun",
+       "X": 3,
+       "Y": 2,
+       "Rank": "commander",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_marine",
+       "Class": "marine",
+       "X": 4,
+       "Y": 1,
+       "Rank": "recruit",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_marine",
+       "Class": "marine",
+       "X": 4,
+       "Y": 2,
+       "Rank": "recruit",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_marine",
+       "Class": "marine",
+       "X": 4,
+       "Y": 3,
+       "Rank": "recruit",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_marine",
+       "Class": "marine",
+       "X": 5,
+       "Y": 2,
+       "Rank": "recruit",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_marine",
+       "Class": "marine",
+       "X": 3,
+       "Y": 1,
+       "Rank": "recruit",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      },
+      {
+       "Character": "troop_marine",
+       "Class": "marine",
+       "X": 3,
+       "Y": 3,
+       "Rank": "recruit",
+       "Group": "wu-luxun",
+       "Policy": "assault",
+       "Side": "enemy",
+       "Facing": "SE"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "luxun",
+       "Text": "봉화가 올랐다! 전군, 숲에서 치고 나가 유비의 등 뒤를 쳐라! ……아니, 유비 육군이 아직 도하도 안 하고 주둔지에 그대로 있잖아?! 대체 누가 봉화를 올린 거냐!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "ganning",
+       "Text": "제기랄, 별동대가 북안 육지에 고립됐다! 저 부대가 전멸하면 끝장이다! 전군, 육지로 올라가 육손 공을 구해라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "xusheng",
+       "Text": "미끼 보루가 소용없어졌다! 보루 수비대도 북안으로 건너가 육손 공을 구원한다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "오나라 신호가 완전히 엇갈렸군! 전군, 우선 육상에 고립된 별동대부터 섬멸하라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wu-rescue"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wu-bait"
+     ],
+     "Policy": "march",
+     "GoalArea": 10
+    }
+   ]
+  },
+  {
+   "ID": "b37v-fort-captured",
+   "If": [
+    "at:ally:50"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b37v-fort-taken": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "liubei",
+       "Text": "좋아, 남쪽 보루를 빼앗았다! 오군의 퇴로와 군량이 끊겼으니 전군 총공격하라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "xusheng",
+       "Text": "아앗, 비워 둔 남쪽 보루가 촉군 손에 넘어갔다! 병사들이 동요하고 있소!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "wu-luxun",
+      "wu-rescue",
+      "wu-bait"
+     ],
+     "Stat": "attack",
+     "Value": -20,
+     "Turns": 99
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "wu-luxun",
+      "wu-rescue",
+      "wu-bait"
+     ],
+     "Stat": "defense",
+     "Value": -20,
+     "Turns": 99
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "money": 5000
+ },
+ "Sub": [
+  {
+   "ID": "south-fort-capture",
+   "Text": "서성이 지키던 남쪽 보루 점령",
+   "If": [
+    "flag:flag-b37v-fort-taken"
+   ],
+   "Flag": "flag-b37v-sub-fort",
+   "Reward": {
+    "water_manual": 1,
+    "money": 3000
+   }
+  }
+ ]
+}

@@ -3,47 +3,169 @@
   "c24-start": {
    "Map": "S_xiaopei_office",
    "Music": "empty-mountain",
-   "Nodes": ["c24-start", "c24-s01", "c24-s02", "c24-s03", "c24-s04", "c24-s05", "c24-s06", "c24-s07", "c24-s08"],
+   "Nodes": [
+    "c24-start",
+    "c24-s01",
+    "c24-s02",
+    "c24-s03",
+    "c24-s04",
+    "c24-s05",
+    "c24-s06",
+    "c24-s07",
+    "c24-s08"
+   ],
    "Cast": {
-    "유비": {"At": [2, 1], "Face": "SW"},
-    "서서": {"At": [3, 3], "Face": "NE"},
-    "관우": {"At": [1, 3], "Face": "NE"},
-    "장비": {"At": [4, 2], "Face": "NW"},
-    "조운": {"At": [1, 4], "Face": "NE"},
-    "이적": {"At": [2, 3], "Face": "NE"},
-    "전령": {"At": [2, 5], "Face": "NE", "Faction": "jing", "Sprite": "light_infantry", "Off": true}
+    "유비": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SW"
+    },
+    "서서": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NE"
+    },
+    "관우": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "NE"
+    },
+    "장비": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "조운": {
+     "At": [
+      1,
+      4
+     ],
+     "Face": "NE"
+    },
+    "이적": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "NE"
+    },
+    "전령": {
+     "At": [
+      2,
+      5
+     ],
+     "Face": "NE",
+     "Faction": "jing",
+     "Sprite": "light_infantry",
+     "Off": true
+    }
    },
    "Beats": {
     "c24-s01": [
      [
-      [{"Actor": "전령", "Move": [2, 5], "Enter": [2, 6], "Speed": 2}]
+      [
+       {
+        "Actor": "전령",
+        "Move": [
+         2,
+         5
+        ],
+        "Via": [
+         [
+          2,
+          4.25
+         ]
+        ],
+        "Enter": [
+         7.25,
+         4.25
+        ],
+        "Speed": 2
+       }
+      ]
      ]
     ],
     "c24-s02": [
      [
-      [{"Actor": "유비", "Play": "action"}]
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-s03": [
      [
-      [{"Actor": "전령", "Move": [2, 7], "Exit": true}],
-      [{"Actor": "이적", "Look": "SW"}]
+      [
+       {
+        "Actor": "전령",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          2,
+          4.25
+         ]
+        ],
+        "Exit": true
+       }
+      ],
+      [
+       {
+        "Actor": "이적",
+        "Look": "SW"
+       }
+      ]
      ]
     ],
     "c24-s05": [
      [
-      [{"Actor": "관우", "Play": "action"}]
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-s06": [
      [
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-s08": [
      [
-      [{"Actor": "조운", "Move": [2, 4]}],
-      [{"Actor": "조운", "Face": "NE"}]
+      [
+       {
+        "Actor": "조운",
+        "Move": [
+         2,
+         4
+        ]
+       }
+      ],
+      [
+       {
+        "Actor": "조운",
+        "Face": "NE"
+       }
+      ]
      ]
     ]
    }
@@ -51,57 +173,246 @@
   "c24-banquet": {
    "Map": "S_mansion",
    "Music": "mystical-china",
-   "Nodes": ["c24-banquet", "c24-q01", "c24-q02", "c24-q03", "c24-q04", "c24-q05", "c24-q06", "c24-q07", "c24-q08", "c24-q09", "c24-q10", "c24-q11", "c24-q12", "c24-q13", "c24-q14", "c24-q15"],
+   "Nodes": [
+    "c24-banquet",
+    "c24-q01",
+    "c24-q02",
+    "c24-q03",
+    "c24-q04",
+    "c24-q05",
+    "c24-q06",
+    "c24-q07",
+    "c24-q08",
+    "c24-q09",
+    "c24-q10",
+    "c24-q11",
+    "c24-q12",
+    "c24-q13",
+    "c24-q14",
+    "c24-q15"
+   ],
    "Cast": {
-    "유표": {"At": [4, 1], "Face": "SW", "Hold": true, "Pose": "sit"},
-    "채모": {"At": [6, 2], "Face": "NW"},
-    "괴월": {"At": [6, 4], "Face": "NW"},
-    "유비": {"At": [3, 6], "Face": "NE", "Off": true},
-    "유기": {"At": [3, 6], "Face": "NE", "Off": true},
-    "하인#1": {"At": [1, 3], "Face": "SE", "Faction": "jing", "Sprite": "infantry_noncombat"},
-    "하인#2": {"At": [7, 3], "Face": "NW", "Faction": "jing", "Sprite": "infantry_noncombat"}
+    "유표": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Hold": true,
+     "Pose": "sit"
+    },
+    "채모": {
+     "At": [
+      6,
+      2
+     ],
+     "Face": "NW"
+    },
+    "괴월": {
+     "At": [
+      6,
+      4
+     ],
+     "Face": "NW"
+    },
+    "유비": {
+     "At": [
+      3,
+      6
+     ],
+     "Face": "NE",
+     "Off": true
+    },
+    "유기": {
+     "At": [
+      3,
+      6
+     ],
+     "Face": "NE",
+     "Off": true
+    },
+    "하인#1": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "SE",
+     "Faction": "jing",
+     "Sprite": "infantry_noncombat"
+    },
+    "하인#2": {
+     "At": [
+      7,
+      3
+     ],
+     "Face": "NW",
+     "Faction": "jing",
+     "Sprite": "infantry_noncombat"
+    }
    },
    "Beats": {
     "c24-q01": [
      [
-      [{"Actor": "유비", "Move": [3, 3], "Enter": [3, 6], "Speed": 0.7, "Face": "NE"}]
+      [
+       {
+        "Actor": "유비",
+        "Move": [
+         3,
+         3
+        ],
+        "Enter": [
+         3,
+         6
+        ],
+        "Speed": 0.7,
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c24-q04": [
      [
-      [{"Actor": "유표", "Emote": "…"}]
+      [
+       {
+        "Actor": "유표",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-q07": [
      [
-      [{"Actor": "유기", "Move": [3, 4], "Enter": [3, 7], "Face": "NE"}],
-      [{"Actor": "유비", "Look": "SW"}]
+      [
+       {
+        "Actor": "유기",
+        "Move": [
+         3,
+         4
+        ],
+        "Enter": [
+         3,
+         7
+        ],
+        "Face": "NE"
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Look": "SW"
+       }
+      ]
      ]
     ],
     "c24-q10": [
+     [],
      [
-     ],
-     [
-      [{"Actor": "유기", "Move": [3, 7], "Exit": true}],
-      [{"Actor": "채모", "Look": "SW"}, {"Actor": "괴월", "Look": "NW"}],
-      [{"Actor": "채모", "Move": [7, 7], "Via": [[7, 2]], "Exit": true}, {"Actor": "괴월", "Move": [7, 7], "Via": [[7, 4]], "Exit": true, "After": 0.5}, {"Actor": "하인#1", "Move": [1, 8], "Via": [[1, 7]], "Exit": true, "After": 0.2}, {"Actor": "하인#2", "Move": [7, 8], "Exit": true, "After": 0.8}]
+      [
+       {
+        "Actor": "유기",
+        "Move": [
+         3,
+         7
+        ],
+        "Exit": true
+       }
+      ],
+      [
+       {
+        "Actor": "채모",
+        "Look": "SW"
+       },
+       {
+        "Actor": "괴월",
+        "Look": "NW"
+       }
+      ],
+      [
+       {
+        "Actor": "채모",
+        "Move": [
+         7,
+         7
+        ],
+        "Via": [
+         [
+          7,
+          2
+         ]
+        ],
+        "Exit": true
+       },
+       {
+        "Actor": "괴월",
+        "Move": [
+         7,
+         7
+        ],
+        "Via": [
+         [
+          7,
+          4
+         ]
+        ],
+        "Exit": true,
+        "After": 0.5
+       },
+       {
+        "Actor": "하인#1",
+        "Move": [
+         1,
+         8
+        ],
+        "Via": [
+         [
+          1,
+          7
+         ]
+        ],
+        "Exit": true,
+        "After": 0.2
+       },
+       {
+        "Actor": "하인#2",
+        "Move": [
+         7,
+         8
+        ],
+        "Exit": true,
+        "After": 0.8
+       }
+      ]
      ]
     ],
     "c24-q11": [
      [
-      [{"Actor": "유비", "Look": "NE"}]
+      [
+       {
+        "Actor": "유비",
+        "Look": "NE"
+       }
+      ]
      ]
     ],
     "c24-q13": [
      [
-      [{"Actor": "유표", "Emote": "…"}]
+      [
+       {
+        "Actor": "유표",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-q15": [
+     [],
      [
-     ],
-     [
-      [{"Actor": "유비", "Face": "NE"}]
+      [
+       {
+        "Actor": "유비",
+        "Face": "NE"
+       }
+      ]
      ]
     ]
    }
@@ -109,24 +420,96 @@
   "c24-street": {
    "Map": "S_xinye",
    "Music": "emerald-peaks",
-   "Nodes": ["c24-street", "c24-r01", "c24-r02", "c24-r03", "c24-r04"],
-   "Ambient": [{"CamAt": [9, 2]}],
+   "Nodes": [
+    "c24-street",
+    "c24-r01",
+    "c24-r02",
+    "c24-r03",
+    "c24-r04"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      9,
+      2
+     ]
+    }
+   ],
    "Cast": {
-    "유비": {"At": [9, 1], "Face": "SW", "Off": true},
-    "장비": {"At": [9, 3], "Face": "NE", "Off": true},
-    "문지기#1": {"At": [8, 0], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"}
+    "유비": {
+     "At": [
+      9,
+      1
+     ],
+     "Face": "SW",
+     "Off": true
+    },
+    "장비": {
+     "At": [
+      9,
+      3
+     ],
+     "Face": "NE",
+     "Off": true
+    },
+    "문지기#1": {
+     "At": [
+      8,
+      0
+     ],
+     "Face": "SE",
+     "Faction": "shu",
+     "Sprite": "light_infantry"
+    }
    },
    "Beats": {
     "c24-r01": [
      [
-      [{"Actor": "유비", "Move": [9, 1], "Enter": [9, -2], "Face": "SW"}],
-      [{"Actor": "문지기#1", "Say": "돌아오셨습니까, 황숙. 성 안에서 장 장군께서 기다리고 계십니다."}],
-      [{"Actor": "장비", "Move": [9, 3], "Enter": [14, 2], "Speed": 2, "Face": "NE"}]
+      [
+       {
+        "Actor": "유비",
+        "Move": [
+         9,
+         1
+        ],
+        "Enter": [
+         9,
+         -2
+        ],
+        "Face": "SW"
+       }
+      ],
+      [
+       {
+        "Actor": "문지기#1",
+        "Say": "돌아오셨습니까, 황숙. 성 안에서 장 장군께서 기다리고 계십니다."
+       }
+      ],
+      [
+       {
+        "Actor": "장비",
+        "Move": [
+         9,
+         3
+        ],
+        "Enter": [
+         14,
+         2
+        ],
+        "Speed": 2,
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c24-r03": [
      [
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }
@@ -134,45 +517,181 @@
   "c24-cottage3": {
    "Map": "S_vil_peace",
    "Music": "suno-journey",
-   "Grass": {"sat": 1.1, "val": 1},
-   "Nodes": ["c24-cottage3", "c24-c01", "c24-c02", "c24-c03", "c24-c04", "c24-c05", "c24-c06", "c24-c07"],
-   "Ambient": [{"Effect": "sunrays", "At": [4, 2]}, {"Effect": "bambooleaves"}],
+   "Grass": {
+    "sat": 1.1,
+    "val": 1
+   },
+   "Nodes": [
+    "c24-cottage3",
+    "c24-c01",
+    "c24-c02",
+    "c24-c03",
+    "c24-c04",
+    "c24-c05",
+    "c24-c06",
+    "c24-c07"
+   ],
+   "Ambient": [
+    {
+     "Effect": "sunrays",
+     "At": [
+      4,
+      2
+     ]
+    },
+    {
+     "Effect": "bambooleaves"
+    }
+   ],
    "Cast": {
-    "유비": {"At": [4, 2], "Face": "NW"},
-    "동자": {"At": [3.25, 1.75], "Face": "SE", "Stay": true},
-    "관우": {"At": [5, 1], "Face": "NW", "Stay": true},
-    "장비": {"At": [5, 3], "Face": "NW", "Stay": true},
-    "제갈량": {"At": [4, 1], "Face": "SW", "Off": true}
+    "유비": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "동자": {
+     "At": [
+      3.25,
+      1.75
+     ],
+     "Face": "SE",
+     "Stay": true
+    },
+    "관우": {
+     "At": [
+      5,
+      1
+     ],
+     "Face": "NW",
+     "Stay": true
+    },
+    "장비": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "NW",
+     "Stay": true
+    },
+    "제갈량": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Off": true
+    }
    },
    "Beats": {
     "c24-c01": [
      [
-      [{"Actor": "관우", "Move": [5, 1]}, {"Actor": "장비", "Move": [5, 3], "After": 0.4}],
-      [{"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}]
+      [
+       {
+        "Actor": "관우",
+        "Move": [
+         5,
+         1
+        ]
+       },
+       {
+        "Actor": "장비",
+        "Move": [
+         5,
+         3
+        ],
+        "After": 0.4
+       }
+      ],
+      [
+       {
+        "Actor": "관우",
+        "Face": "NW"
+       },
+       {
+        "Actor": "장비",
+        "Face": "NW"
+       }
+      ]
      ]
     ],
     "c24-c03": [
      [
-      [{"Actor": "관우", "Face": "SW"}]
+      [
+       {
+        "Actor": "관우",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c24-c04": [
+     [],
      [
-     ],
-     [
-      [{"Actor": "관우", "Move": [5, 4], "Face": "NW"}, {"Actor": "장비", "Move": [4, 4], "After": 0.3, "Face": "NW"}]
+      [
+       {
+        "Actor": "관우",
+        "Move": [
+         5,
+         4
+        ],
+        "Face": "NW"
+       },
+       {
+        "Actor": "장비",
+        "Move": [
+         4,
+         4
+        ],
+        "After": 0.3,
+        "Face": "NW"
+       }
+      ]
      ]
     ],
     "c24-c05": [
      [
-      [{"Actor": "동자", "Move": [3, 3], "Face": "NE"}],
-      [{"Actor": "제갈량", "Move": [4, 1], "Enter": [3, 1], "Face": "SW"}],
-      [{"Actor": "유비", "Face": "NE"}]
+      [
+       {
+        "Actor": "동자",
+        "Move": [
+         3,
+         3
+        ],
+        "Face": "NE"
+       }
+      ],
+      [
+       {
+        "Actor": "제갈량",
+        "Move": [
+         4,
+         1
+        ],
+        "Enter": [
+         3,
+         1
+        ],
+        "Face": "SW"
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c24-c07": [
      [
-      [{"Actor": "유비", "Play": "action"}]
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }
@@ -180,60 +699,180 @@
   "c24-longzhong": {
    "Map": "S_house",
    "Music": "emerald-peaks",
-   "Nodes": ["c24-longzhong", "c24-y01", "c24-y02", "c24-y03", "c24-y04", "c24-y05", "c24-y06", "c24-y07", "c24-y08", "c24-y09", "c24-y10", "c24-y11", "c24-y12", "c24-y13", "c24-y14", "c24-y15", "c24-y16", "c24-y17", "c24-y18", "c24-n01", "c24-n02", "c24-n03", "c24-n04", "c24-n05", "c24-n06", "c24-n07", "c24-n08", "c24-v01", "c24-v02", "c24-v03", "c24-v04", "c24-v05", "c24-v06", "c24-v07", "c24-v08", "c24-path", "c24-fast", "c24-slow"],
+   "Nodes": [
+    "c24-longzhong",
+    "c24-y01",
+    "c24-y02",
+    "c24-y03",
+    "c24-y04",
+    "c24-y05",
+    "c24-y06",
+    "c24-y07",
+    "c24-y08",
+    "c24-y09",
+    "c24-y10",
+    "c24-y11",
+    "c24-y12",
+    "c24-y13",
+    "c24-y14",
+    "c24-y15",
+    "c24-y16",
+    "c24-y17",
+    "c24-y18",
+    "c24-n01",
+    "c24-n02",
+    "c24-n03",
+    "c24-n04",
+    "c24-n05",
+    "c24-n06",
+    "c24-n07",
+    "c24-n08",
+    "c24-v01",
+    "c24-v02",
+    "c24-v03",
+    "c24-v04",
+    "c24-v05",
+    "c24-v06",
+    "c24-v07",
+    "c24-v08",
+    "c24-path",
+    "c24-fast",
+    "c24-slow"
+   ],
    "Cast": {
-    "유비": {"At": [1, 2], "Face": "SE"},
-    "제갈량": {"At": [2, 1], "Face": "NW"}
+    "유비": {
+     "At": [
+      1,
+      2
+     ],
+     "Face": "SE"
+    },
+    "제갈량": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "NW"
+    }
    },
    "Beats": {
     "c24-y09": [
      [
-      [{"Actor": "제갈량", "Play": "action"}, {"Ink": "longzhong open"}, {"After": 1.2, "Ink": "longzhong marks"}, {"After": 1.6, "Ink": "longzhong wash cao"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       },
+       {
+        "Ink": "longzhong open"
+       },
+       {
+        "After": 1.2,
+        "Ink": "longzhong marks"
+       },
+       {
+        "After": 1.6,
+        "Ink": "longzhong wash cao"
+       }
+      ]
      ]
     ],
     "c24-y12": [
      [
-      [{"Ink": "longzhong wash sun"}]
+      [
+       {
+        "Ink": "longzhong wash sun"
+       }
+      ]
      ]
     ],
     "c24-y14": [
      [
-      [{"Ink": "longzhong wash jing"}, {"After": 0.9, "Ink": "longzhong wash yi"}]
+      [
+       {
+        "Ink": "longzhong wash jing"
+       },
+       {
+        "After": 0.9,
+        "Ink": "longzhong wash yi"
+       }
+      ]
      ]
     ],
     "c24-y15": [
      [
-      [{"Ink": "longzhong stroke wan"}, {"After": 1.4, "Ink": "longzhong stroke qin"}]
+      [
+       {
+        "Ink": "longzhong stroke wan"
+       },
+       {
+        "After": 1.4,
+        "Ink": "longzhong stroke qin"
+       }
+      ]
      ]
     ],
     "c24-y16": [
      [
-      [{"Actor": "유비", "Play": "action"}, {"Ink": "longzhong close"}]
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       },
+       {
+        "Ink": "longzhong close"
+       }
+      ]
      ]
     ],
     "c24-n03": [
      [
-      [{"Actor": "유비", "Emote": "…"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-n08": [
      [
-      [{"Actor": "유비", "Emote": "…"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-v01": [
      [
-      [{"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-v02": [
      [
-      [{"Actor": "유비", "Emote": "?"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "?"
+       }
+      ]
      ]
     ],
     "c24-v04": [
      [
-      [{"Actor": "유비", "Emote": "!"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "!"
+       }
+      ]
      ]
     ]
    }
@@ -241,55 +880,160 @@
   "c24-caimao": {
    "Map": "S_xiaopei_office",
    "Music": "empty-mountain",
-   "Nodes": ["c24-caimao", "c24-cm01", "c24-cm02", "c24-cm03", "c24-cm04", "c24-cm05", "c24-cm06", "c24-cm07", "c24-cm08", "c24-cm09", "c24-cm10", "c24-cm11", "c24-cm12", "c24-cm13", "c24-cm14", "c24-cm15", "c24-cm16", "c24-cm17", "c24-cm18", "c24-cm19", "c24-cm20", "c24-cm-end"],
+   "Nodes": [
+    "c24-caimao",
+    "c24-cm01",
+    "c24-cm02",
+    "c24-cm03",
+    "c24-cm04",
+    "c24-cm05",
+    "c24-cm06",
+    "c24-cm07",
+    "c24-cm08",
+    "c24-cm09",
+    "c24-cm10",
+    "c24-cm11",
+    "c24-cm12",
+    "c24-cm13",
+    "c24-cm14",
+    "c24-cm15",
+    "c24-cm16",
+    "c24-cm17",
+    "c24-cm18",
+    "c24-cm19",
+    "c24-cm20",
+    "c24-cm-end"
+   ],
    "Cast": {
-    "유비": {"At": [2, 1], "Face": "SW"},
-    "제갈량": {"At": [3, 3], "Face": "NE"},
-    "이적": {"At": [4, 2], "Face": "NW"},
-    "손건": {"At": [3, 4], "Face": "NE"},
-    "미축": {"At": [4, 4], "Face": "NW"},
-    "관우": {"At": [2, 3], "Face": "NE"},
-    "장비": {"At": [1, 3], "Face": "NE"}
+    "유비": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SW"
+    },
+    "제갈량": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NE"
+    },
+    "이적": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "손건": {
+     "At": [
+      3,
+      4
+     ],
+     "Face": "NE"
+    },
+    "미축": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NW"
+    },
+    "관우": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "NE"
+    },
+    "장비": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "NE"
+    }
    },
    "Beats": {
     "c24-cm02": [
      [
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-cm05": [
      [
-      [{"Actor": "이적", "Look": "SW"}]
+      [
+       {
+        "Actor": "이적",
+        "Look": "SW"
+       }
+      ]
      ]
     ],
     "c24-cm09": [
      [
-      [{"Actor": "유비", "Emote": "…"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-cm10": [
      [
-      [{"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-cm13": [
      [
-      [{"Actor": "장비", "Emote": "!"}]
+      [
+       {
+        "Actor": "장비",
+        "Emote": "!"
+       }
+      ]
      ]
     ],
     "c24-cm15": [
      [
-      [{"Actor": "유비", "Emote": "!"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "!"
+       }
+      ]
      ]
     ],
     "c24-cm18": [
      [
-      [{"Actor": "유비", "Play": "action"}]
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-cm19": [
      [
-      [{"Actor": "관우", "Emote": "…"}]
+      [
+       {
+        "Actor": "관우",
+        "Emote": "…"
+       }
+      ]
      ]
     ]
    }
@@ -298,25 +1042,67 @@
    "Map": "S_xiaopei_office",
    "Time": "dusk",
    "Music": "empty-mountain",
-   "Nodes": ["c24-private", "c24-p01", "c24-p02", "c24-py01", "c24-py02", "c24-py03", "c24-pv01", "c24-pv02", "c24-pv03", "c24-pv04"],
+   "Nodes": [
+    "c24-private",
+    "c24-p01",
+    "c24-p02",
+    "c24-py01",
+    "c24-py02",
+    "c24-py03",
+    "c24-pv01",
+    "c24-pv02",
+    "c24-pv03",
+    "c24-pv04"
+   ],
    "Cast": {
-    "유비": {"At": [2, 1], "Face": "SW"},
-    "제갈량": {"At": [2, 3], "Face": "NE"}
+    "유비": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SW"
+    },
+    "제갈량": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "NE"
+    }
    },
    "Beats": {
     "c24-p01": [
      [
-      [{"Actor": "제갈량", "Move": [2, 2], "Face": "NE"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Move": [
+         2,
+         2
+        ],
+        "Face": "NE"
+       }
+      ]
      ]
     ],
     "c24-py02": [
      [
-      [{"Actor": "유비", "Emote": "…"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-pv01": [
      [
-      [{"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
      ]
     ]
    }
@@ -324,73 +1110,329 @@
   "c24-office2": {
    "Map": "S_xiaopei_office",
    "Music": "empty-mountain",
-   "Nodes": ["c24-office2", "c24-e01", "c24-e02", "c24-e03", "c24-e04", "c24-e05", "c24-e06", "c24-e07", "c24-e08", "c24-e09", "c24-e10", "c24-e11", "c24-e12", "c24-e13", "c24-e14", "c24-e15", "c24-e16", "c24-e17", "c24-e18", "c24-e19", "c24-e20", "c24-e21", "c24-e22", "c24-e23", "c24-e24", "c24-e25", "c24-e26", "c24-e27", "c24-e28", "c24-e29", "c24-e30", "c24-e31"],
+   "Nodes": [
+    "c24-office2",
+    "c24-e01",
+    "c24-e02",
+    "c24-e03",
+    "c24-e04",
+    "c24-e05",
+    "c24-e06",
+    "c24-e07",
+    "c24-e08",
+    "c24-e09",
+    "c24-e10",
+    "c24-e11",
+    "c24-e12",
+    "c24-e13",
+    "c24-e14",
+    "c24-e15",
+    "c24-e16",
+    "c24-e17",
+    "c24-e18",
+    "c24-e19",
+    "c24-e20",
+    "c24-e21",
+    "c24-e22",
+    "c24-e23",
+    "c24-e24",
+    "c24-e25",
+    "c24-e26",
+    "c24-e27",
+    "c24-e28",
+    "c24-e29",
+    "c24-e30",
+    "c24-e31"
+   ],
    "Cast": {
-    "유비": {"At": [2, 1], "Face": "SW"},
-    "제갈량": {"At": [3, 3], "Face": "NE"},
-    "서서": {"At": [4, 2], "Face": "NW"},
-    "손건": {"At": [3, 4], "Face": "NE"},
-    "장비": {"At": [1, 3], "Face": "NE"},
-    "관우": {"At": [2, 3], "Face": "NE"},
-    "조운": {"At": [1, 4], "Face": "NE"},
-    "전령": {"At": [2, 5], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true}
+    "유비": {
+     "At": [
+      2,
+      1
+     ],
+     "Face": "SW"
+    },
+    "제갈량": {
+     "At": [
+      3,
+      3
+     ],
+     "Face": "NE"
+    },
+    "서서": {
+     "At": [
+      4,
+      2
+     ],
+     "Face": "NW"
+    },
+    "손건": {
+     "At": [
+      3,
+      4
+     ],
+     "Face": "NE"
+    },
+    "장비": {
+     "At": [
+      1,
+      3
+     ],
+     "Face": "NE"
+    },
+    "관우": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "NE"
+    },
+    "조운": {
+     "At": [
+      1,
+      4
+     ],
+     "Face": "NE"
+    },
+    "전령": {
+     "At": [
+      2,
+      5
+     ],
+     "Face": "NE",
+     "Faction": "shu",
+     "Sprite": "light_infantry",
+     "Off": true
+    }
    },
    "Beats": {
     "c24-e01": [
      [
-      [{"Actor": "전령", "Move": [2, 5], "Enter": [2, 7], "Speed": 2, "Face": "NE"}, {"Actor": "관우", "Look": "SE"}, {"Actor": "장비", "Look": "SE"}, {"Actor": "조운", "Look": "SE"}],
-      [{"Actor": "유비", "Emote": "!"}]
+      [
+       {
+        "Actor": "전령",
+        "Move": [
+         2,
+         5
+        ],
+        "Via": [
+         [
+          2,
+          4.25
+         ]
+        ],
+        "Enter": [
+         7.25,
+         4.25
+        ],
+        "Speed": 2,
+        "Face": "NE"
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Emote": "!"
+       }
+      ]
      ],
      [
-      [{"Actor": "전령", "Move": [2, 7], "Exit": true}]
+      [
+       {
+        "Actor": "전령",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          2,
+          4.25
+         ]
+        ],
+        "Exit": true
+       }
+      ]
      ]
     ],
     "c24-e08": [
      [
-      [{"Actor": "제갈량", "Move": [3, 2]}]
+      [
+       {
+        "Actor": "제갈량",
+        "Move": [
+         3,
+         2
+        ]
+       }
+      ]
      ]
     ],
     "c24-e09": [
      [
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-e11": [
      [
-      [{"Actor": "서서", "Look": "SW"}]
+      [
+       {
+        "Actor": "서서",
+        "Look": "SW"
+       }
+      ]
      ]
     ],
     "c24-e12": [
      [
-      [{"Actor": "유비", "Play": "action"}]
+      [
+       {
+        "Actor": "유비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-e14": [
      [
-      [{"Actor": "장비", "Face": "SW"}]
+      [
+       {
+        "Actor": "장비",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c24-e16": [
      [
-      [{"Actor": "제갈량", "Face": "SW"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Face": "SW"
+       }
+      ]
      ]
     ],
     "c24-e21": [
      [
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-e30": [
      [
-      [{"Actor": "관우", "Face": "NE"}, {"Actor": "관우", "Emote": "…"}]
+      [
+       {
+        "Actor": "관우",
+        "Face": "NE"
+       },
+       {
+        "Actor": "관우",
+        "Emote": "…"
+       }
+      ]
      ]
     ],
     "c24-e31": [
      [
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ],
      [
-      [{"Actor": "장비", "Move": [2, 7], "Via": [[1, 5]], "Exit": true, "Speed": 2}, {"Actor": "관우", "Move": [2, 7], "Via": [[2, 5]], "Exit": true, "After": 0.5}, {"Actor": "조운", "Move": [2, 7], "Via": [[1, 5]], "Exit": true, "After": 0.9}, {"Actor": "서서", "Move": [2, 7], "Via": [[3, 2], [3, 5]], "Exit": true, "After": 1.2}, {"Actor": "손건", "Move": [2, 7], "Via": [[3, 5]], "Exit": true, "After": 1.5}]
+      [
+       {
+        "Actor": "장비",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          1,
+          4.25
+         ]
+        ],
+        "Exit": true,
+        "Speed": 2
+       },
+       {
+        "Actor": "관우",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          2,
+          4.25
+         ]
+        ],
+        "Exit": true,
+        "After": 0.5
+       },
+       {
+        "Actor": "조운",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          1,
+          4.25
+         ]
+        ],
+        "Exit": true,
+        "After": 0.9
+       },
+       {
+        "Actor": "서서",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          3,
+          2
+         ],
+         [
+          3,
+          4.25
+         ]
+        ],
+        "Exit": true,
+        "After": 1.2
+       },
+       {
+        "Actor": "손건",
+        "Move": [
+         7.25,
+         4.25
+        ],
+        "Via": [
+         [
+          3,
+          4.25
+         ]
+        ],
+        "Exit": true,
+        "After": 1.5
+       }
+      ]
      ]
     ]
    }
@@ -399,59 +1441,271 @@
    "Map": "S_castle_out_open",
    "Time": "dusk",
    "Music": "suno-journey",
-   "Nodes": ["c24-gate", "c24-g01", "c24-g02", "c24-g03", "c24-g04", "c24-g05", "c24-h01", "c24-h02", "c24-h03", "c24-h04"],
-   "Ambient": [{"Prop": ["table_wine", 3, 4]}],
+   "Nodes": [
+    "c24-gate",
+    "c24-g01",
+    "c24-g02",
+    "c24-g03",
+    "c24-g04",
+    "c24-g05",
+    "c24-h01",
+    "c24-h02",
+    "c24-h03",
+    "c24-h04"
+   ],
+   "Ambient": [
+    {
+     "Prop": [
+      "table_wine",
+      3,
+      4
+     ]
+    }
+   ],
    "Cast": {
-    "제갈량": {"At": [5, 4], "Face": "NW"},
-    "관우": {"At": [2, 4], "Face": "SE", "Off": true},
-    "장비": {"At": [4, 4], "Face": "NW", "Off": true},
-    "유비": {"At": [3, 5], "Face": "NE", "Off": true},
-    "조운": {"At": [1, 5], "Face": "NE", "Off": true},
-    "하인": {"At": [6, 5], "Face": "NW", "Faction": "jing", "Off": true}
+    "제갈량": {
+     "At": [
+      5,
+      4
+     ],
+     "Face": "NW"
+    },
+    "관우": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "SE",
+     "Off": true
+    },
+    "장비": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NW",
+     "Off": true
+    },
+    "유비": {
+     "At": [
+      3,
+      5
+     ],
+     "Face": "NE",
+     "Off": true
+    },
+    "조운": {
+     "At": [
+      1,
+      5
+     ],
+     "Face": "NE",
+     "Off": true
+    },
+    "하인": {
+     "At": [
+      6,
+      5
+     ],
+     "Face": "NW",
+     "Faction": "jing",
+     "Off": true
+    }
    },
    "Beats": {
     "c24-g01": [
      [
-      [{"Actor": "관우", "Move": [2, 4], "Enter": [2, 7], "Face": "SE"}, {"Actor": "장비", "Move": [4, 4], "Enter": [4, 7], "After": 0.2, "Face": "SE"}, {"Actor": "유비", "Move": [3, 5], "Enter": [3, 7], "After": 0.5, "Face": "SE"}, {"Actor": "조운", "Move": [1, 5], "Enter": [1, 7], "After": 0.7, "Face": "SE"}],
-      [{"Actor": "관우", "Face": "SE"}, {"Actor": "장비", "Face": "SE"}]
+      [
+       {
+        "Actor": "관우",
+        "Move": [
+         2,
+         4
+        ],
+        "Enter": [
+         2,
+         7
+        ],
+        "Face": "SE"
+       },
+       {
+        "Actor": "장비",
+        "Move": [
+         4,
+         4
+        ],
+        "Enter": [
+         4,
+         7
+        ],
+        "After": 0.2,
+        "Face": "SE"
+       },
+       {
+        "Actor": "유비",
+        "Move": [
+         3,
+         5
+        ],
+        "Enter": [
+         3,
+         7
+        ],
+        "After": 0.5,
+        "Face": "SE"
+       },
+       {
+        "Actor": "조운",
+        "Move": [
+         1,
+         5
+        ],
+        "Enter": [
+         1,
+         7
+        ],
+        "After": 0.7,
+        "Face": "SE"
+       }
+      ],
+      [
+       {
+        "Actor": "관우",
+        "Face": "SE"
+       },
+       {
+        "Actor": "장비",
+        "Face": "SE"
+       }
+      ]
      ]
     ],
     "c24-g02": [
      [
-      [{"Actor": "관우", "Face": "SE"}],
-      [{"Actor": "관우", "Play": "action"}]
+      [
+       {
+        "Actor": "관우",
+        "Face": "SE"
+       }
+      ],
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-g03": [
      [
-      [{"Actor": "장비", "Face": "SE"}],
-      [{"Actor": "장비", "Play": "action"}]
+      [
+       {
+        "Actor": "장비",
+        "Face": "SE"
+       }
+      ],
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-g04": [
      [
-      [{"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
      ]
     ],
     "c24-h01": [
      [
-      [{"Actor": "하인", "Move": [6, 5], "Enter": [6, 8], "Speed": 1.6, "Face": "NW"}],
-      [{"Actor": "제갈량", "Face": "SE"}, {"Actor": "유비", "Look": "SE"}, {"Actor": "관우", "Look": "SE"}]
+      [
+       {
+        "Actor": "하인",
+        "Move": [
+         6,
+         5
+        ],
+        "Enter": [
+         6,
+         8
+        ],
+        "Speed": 1.6,
+        "Face": "NW"
+       }
+      ],
+      [
+       {
+        "Actor": "제갈량",
+        "Face": "SE"
+       },
+       {
+        "Actor": "유비",
+        "Look": "SE"
+       },
+       {
+        "Actor": "관우",
+        "Look": "SE"
+       }
+      ]
      ]
     ],
     "c24-h02": [
      [
-      [{"Actor": "유비", "Emote": "?"}]
+      [
+       {
+        "Actor": "유비",
+        "Emote": "?"
+       }
+      ]
      ]
     ],
     "c24-h04": [
      [
-      [{"Actor": "제갈량", "Face": "NW"}],
-      [{"Actor": "제갈량", "Play": "action"}]
+      [
+       {
+        "Actor": "제갈량",
+        "Face": "NW"
+       }
+      ],
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
      ],
      [
-      [{"Actor": "하인", "Move": [6, 7], "Exit": true}, {"Actor": "제갈량", "Move": [5, 7], "Exit": true, "After": 0.5}],
-      [{"Actor": "유비", "Face": "SE"}]
+      [
+       {
+        "Actor": "하인",
+        "Move": [
+         6,
+         7
+        ],
+        "Exit": true
+       },
+       {
+        "Actor": "제갈량",
+        "Move": [
+         5,
+         7
+        ],
+        "Exit": true,
+        "After": 0.5
+       }
+      ],
+      [
+       {
+        "Actor": "유비",
+        "Face": "SE"
+       }
+      ]
      ]
     ]
    }
