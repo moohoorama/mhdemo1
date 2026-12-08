@@ -269,6 +269,9 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 	if def.Time != "" {
 		g.setSceneTime(def.Time)
 	}
+	if def.Weather != "" {
+		g.setSceneWeather(def.Weather, 0)
+	}
 	for _, st := range def.Ambient {
 		g.startStep(st)
 	}

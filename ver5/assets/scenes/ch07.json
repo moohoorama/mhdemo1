@@ -169,7 +169,7 @@
    "Map": "S_road",
    "Time": "dawn",
    "Music": "suno-journey",
-   "Nodes": ["c07-march", "c07-e1", "c07-e2", "c07-e3", "c07-e4", "c07-e5", "c07-e6", "c07-e7", "c07-e8", "c07-e9"],
+   "Nodes": ["c07-march", "c07-e1", "c07-e2", "c07-e3", "c07-e4", "c07-e5", "c07-e6", "c07-e7", "c07-e8", "c07-e9", "c07-e10", "c07-e11"],
    "Cast": {
     "유비": {"At": [5, 2], "Face": "NW"},
     "관우": {"At": [6, 2], "Face": "NW"},
@@ -183,7 +183,7 @@
    "Beats": {
     "c07-e2": [
      [
-      [{"Effect": "smoke", "At": [11, 2]}, {"Effect": "smoke", "At": [12, 3]}, {"Actor": "장비", "Face": "SE", "Emote": "!"}]
+      [{"Actor": "장비", "Face": "SE", "Emote": "!"}]
      ]
     ],
     "c07-e3": [
@@ -194,6 +194,17 @@
     "c07-e9": [
      [
       [{"Actor": "조조", "Play": "action"}]
+     ]
+    ],
+    "c07-e10": [
+     [
+      [{"Weather": "rain:1", "WeatherFade": 2.5}, {"Wait": 1.2}],
+      [{"Actor": "유비", "Emote": "…"}]
+     ]
+    ],
+    "c07-e11": [
+     [
+      [{"Weather": "rain:2", "WeatherFade": 2.5}, {"Actor": "조조", "Face": "NW"}]
      ]
     ]
    }

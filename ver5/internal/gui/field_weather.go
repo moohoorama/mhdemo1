@@ -4,6 +4,8 @@ import (
 	"image"
 	"image/color"
 	"math"
+	"strconv"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 )
@@ -12,10 +14,18 @@ import (
 // Supported kinds: "" (clear), "rain", "wind", "fog", "snow".
 // Style presets: 1 (subtle), 2 (balanced, default), 3 (dramatic).
 type weatherLayers struct {
-	kind      string
-	windDir   string // "E"(우하→좌상), "S"(좌하→우상), "W"(좌상→우하), "N"(우상→좌하)
-	fogVision int    // cells visible around each ally in fog (default 3)
-	style     int    // 1..3 visual preset (0 defaults to 2)
+	kind         string
+	windDir      string // "E"(우하→좌상), "S"(좌하→우상), "W"(좌상→우하), "N"(우상→좌하)
+	fogVision    int    // cells visible around each ally in fog (default 3)
+	style        int    // 1..3 visual preset (0 defaults to 2)
+	clockSec     float64
+	hasClock     bool
+	intensity    float64 // 0..1 active visual strength when intensitySet is true
+	intensitySet bool
+	rampStart    float64
+	rampTarget   float64
+	rampStartSec float64
+	rampDur      float64
 
 	wash *ebiten.Image // 1x1 white pixel for subtle atmosphere tint
 }
@@ -29,6 +39,136 @@ func (f *Field) SetWeather(kind string) {
 
 func (f *Field) SetWindDir(dir string) {
 	f.weather.windDir = dir
+}
+
+// SetWeatherClock sets the unscaled real-time clock (in seconds) for weather overlays
+// so rain, wind, fog, and snow always animate at 1x speed regardless of game speed (1x/2x/4x/8x).
+func (f *Field) SetWeatherClock(sec float64) {
+	f.weather.clockSec = sec
+	f.weather.hasClock = true
+}
+
+func (f *Field) weatherTime(clockMS float64) float64 {
+	if f.weather.hasClock {
+		return f.weather.clockSec
+	}
+	return clockMS / 1000.0
+}
+
+func parseWeatherSpec(spec string) (kind string, style int, clear bool) {
+	if spec == "" || spec == "none" || spec == "clear" {
+		return "", 0, true
+	}
+	k, s, has := strings.Cut(spec, ":")
+	if has {
+		if v, err := strconv.Atoi(s); err == nil && v >= 1 && v <= 3 {
+			style = v
+		}
+	}
+	return k, style, false
+}
+
+// SetWeatherFade changes weather to spec ("rain", "rain:1", "rain:2", ..., or "none"/"clear"),
+// smoothly ramping intensity over fadeSec seconds starting at nowSec.
+func (f *Field) SetWeatherFade(spec string, fadeSec, nowSec float64) {
+	w := &f.weather
+	kind, style, clear := parseWeatherSpec(spec)
+	cur := f.weatherIntensity(nowSec)
+	if w.kind == "" {
+		cur = 0
+	}
+	if clear {
+		if fadeSec <= 0 || w.kind == "" || cur <= 0.001 {
+			w.kind = ""
+			w.style = 0
+			w.intensity = 0
+			w.intensitySet = true
+			w.rampDur = 0
+			return
+		}
+		w.intensitySet = true
+		w.rampStart = cur
+		w.rampTarget = 0
+		w.rampStartSec = nowSec
+		w.rampDur = fadeSec
+		return
+	}
+	if fadeSec <= 0 {
+		f.SetWeather(kind)
+		f.SetWeatherStyle(style)
+		w.intensity = 1
+		w.intensitySet = true
+		w.rampDur = 0
+		return
+	}
+	start := 0.0
+	if w.kind == kind && cur > 0.001 {
+		start = cur
+		if style > 0 && style > w.effectiveStyle() {
+			start = math.Min(cur, 0.45)
+		}
+	}
+	f.SetWeather(kind)
+	f.SetWeatherStyle(style)
+	w.intensity = start
+	w.intensitySet = true
+	w.rampStart = start
+	w.rampTarget = 1
+	w.rampStartSec = nowSec
+	w.rampDur = fadeSec
+}
+
+// SnapWeatherFade immediately finishes any in-progress weather ramp (used when settling past beats).
+func (f *Field) SnapWeatherFade() {
+	w := &f.weather
+	if w.rampDur > 0 {
+		w.intensity = w.rampTarget
+		w.rampDur = 0
+		w.intensitySet = true
+		if w.intensity <= 0.001 {
+			w.kind = ""
+		}
+	}
+}
+
+func (f *Field) weatherIntensity(nowSec float64) float64 {
+	w := &f.weather
+	if !w.intensitySet {
+		return 1
+	}
+	if w.rampDur <= 0 {
+		return math.Max(0, math.Min(1, w.intensity))
+	}
+	u := (nowSec - w.rampStartSec) / w.rampDur
+	if u <= 0 {
+		return math.Max(0, math.Min(1, w.rampStart))
+	}
+	if u >= 1 {
+		return math.Max(0, math.Min(1, w.rampTarget))
+	}
+	// Smoothstep easing so rain starts gently with a few drops and builds naturally
+	s := u * u * (3 - 2*u)
+	return math.Max(0, math.Min(1, w.rampStart+(w.rampTarget-w.rampStart)*s))
+}
+
+func scaleTint(col color.NRGBA, intensity float64) color.NRGBA {
+	col.A = uint8(math.Round(float64(col.A) * intensity))
+	return col
+}
+
+func scaleCount(n int, intensity float64) int {
+	c := int(math.Round(float64(n) * intensity))
+	if c < 0 {
+		return 0
+	}
+	if c > n {
+		return n
+	}
+	return c
+}
+
+func particleAlphaMul(intensity float64) float32 {
+	return float32(math.Min(1.0, 0.35+0.65*intensity))
 }
 
 // defaultWeatherStyle returns the confirmed default preset per weather kind
@@ -193,18 +333,22 @@ func (f *Field) drawWeather(clockMS float64, units []*unitVis) {
 		return
 	}
 	cam := f.newWeatherCam(bw, bh)
-	t := clockMS / 1000.0
+	t := f.weatherTime(clockMS)
+	intensity := f.weatherIntensity(t)
+	if intensity <= 0.001 {
+		return
+	}
 	style := w.effectiveStyle()
 
 	switch w.kind {
 	case "rain":
-		f.drawRain(c, cam, t, style)
+		f.drawRain(c, cam, t, style, intensity)
 	case "wind":
-		f.drawWind(c, cam, t, style)
+		f.drawWind(c, cam, t, style, intensity)
 	case "fog":
-		f.drawFog(c, cam, t, style)
+		f.drawFog(c, cam, t, style, intensity)
 	case "snow":
-		f.drawSnow(c, cam, t, style)
+		f.drawSnow(c, cam, t, style, intensity)
 	}
 }
 
@@ -277,7 +421,7 @@ var rainPresets = [3]rainPreset{
 	},
 }
 
-func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int) {
+func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int, intensity float64) {
 	pr := rainPresets[style-1]
 	sh := f.A.Weather
 	dropS := sh["rain_drop_s"]
@@ -286,16 +430,18 @@ func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int) 
 	splashS := sh["rain_splash"]
 	splashB := sh["rain_splash_big"]
 
-	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+	f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
+	aMul := pr.alphaMul * particleAlphaMul(intensity)
+	count := scaleCount(pr.count, intensity)
 
 	// Occasional distant lightning flash for v3 storm
-	if pr.stormFlash {
+	if pr.stormFlash && intensity > 0.5 {
 		flashCycle := math.Mod(t, 4.2)
 		var flashA float64
 		if flashCycle > 3.60 && flashCycle < 3.72 {
-			flashA = math.Sin((flashCycle - 3.60) / 0.12 * math.Pi) * 0.22
+			flashA = math.Sin((flashCycle - 3.60) / 0.12 * math.Pi) * 0.22 * intensity
 		} else if flashCycle > 3.76 && flashCycle < 3.86 {
-			flashA = math.Sin((flashCycle - 3.76) / 0.10 * math.Pi) * 0.12
+			flashA = math.Sin((flashCycle - 3.76) / 0.10 * math.Pi) * 0.12 * intensity
 		}
 		if flashA > 0.01 {
 			f.tintCanvas(c, cam.bw, cam.bh, color.NRGBA{R: 215, G: 230, B: 255, A: uint8(flashA * 255)})
@@ -306,7 +452,7 @@ func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int) 
 	// Phase 0..fallEnd: falls from h=hMax down to h=0 while drifting along windDriftX.
 	// Phase fallEnd..1: lands at h=0 and plays the 4-frame isometric pixel splash right on that ground point.
 	const fallEnd = 0.74
-	for i := 0; i < pr.count; i++ {
+	for i := 0; i < count; i++ {
 		speedMul := 0.84 + hash3(i, 1, 5)*0.34
 		fallDur := pr.hMax / (pr.fallSpeed * speedMul)
 		period := fallDur / fallEnd
@@ -366,7 +512,7 @@ func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int) 
 				fade = float32(fp / 0.12)
 			}
 			sc := cam.z * p * 0.80
-			drawWeatherShot(c, spr, i&1, sx, sy, sc, sc, baseAlpha*pr.alphaMul*fade)
+			drawWeatherShot(c, spr, i&1, sx, sy, sc, sc, baseAlpha*aMul*fade)
 		} else {
 			// Ground splash at exact h = 0 (1:1 locked to world terrain)
 			if hash3(i, 4, 19) > pr.splashRatio {
@@ -386,7 +532,7 @@ func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int) 
 				frame = len(spr.Frames) - 1
 			}
 			sc := cam.z * 0.78
-			drawWeatherShot(c, spr, frame, sx, sy, sc, sc, 0.78*pr.alphaMul)
+			drawWeatherShot(c, spr, frame, sx, sy, sc, sc, 0.78*aMul)
 		}
 	}
 }
@@ -444,7 +590,10 @@ var windPresets = [3]windPreset{
 	},
 }
 
-func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int) {
+const windTimeScale = 0.5
+
+func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int, intensity float64) {
+	t *= windTimeScale
 	pr := windPresets[style-1]
 	sh := f.A.Weather
 	streakS := sh["wind_streak_s"]
@@ -454,14 +603,18 @@ func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int) 
 	straw := sh["wind_straw"]
 	dust := sh["wind_dust"]
 
-	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+	f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
+	aMul := pr.alphaMul * particleAlphaMul(intensity)
+	nStreaks := scaleCount(pr.streaks, intensity)
+	nLeaves := scaleCount(pr.leaves, intensity)
+	nDust := scaleCount(pr.dust, intensity)
 
 	dirX, dirY := windScreenVec(f.weather.windDir)
 	perpX, perpY := -dirY, dirX
 	flipX, flipY := windMirrorSign(f.weather.windDir)
 
 	// 1. Pixel-perfect 2:1 isometric diagonal wind streaks at varying 3D heights
-	for i := 0; i < pr.streaks; i++ {
+	for i := 0; i < nStreaks; i++ {
 		spd := (290 + hash3(i, 1, 3)*180) * pr.speedMul
 		h := 24 + hash3(i, 2, 7)*pr.hMax
 		x0 := hash3(i, 3, 11) * cam.wrapW
@@ -487,13 +640,13 @@ func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int) 
 		}
 		frame := int(t*9.0+float64(i)) % len(spr.Frames)
 		sc := cam.z * p * (0.85 + hash3(i, 7, 23)*0.45)
-		alpha := float32(gust*(0.42+hash3(i, 8, 29)*0.32)) * pr.alphaMul
+		alpha := float32(gust*(0.42+hash3(i, 8, 29)*0.32)) * aMul
 		drawWeatherShot(c, spr, frame, sx, sy, flipX*sc, flipY*sc, alpha)
 	}
 
 	// 2. Tumbling 3D pixel leaves & straw across low-to-high altitudes
 	leafSets := [3]Shot{leafG, leafA, straw}
-	for i := 0; i < pr.leaves; i++ {
+	for i := 0; i < nLeaves; i++ {
 		spd := (180 + hash3(i, 11, 2)*160) * pr.speedMul
 		baseH := 8 + hash3(i, 12, 5)*pr.hMax
 		h := baseH + math.Sin(t*(2.2+hash3(i, 13, 7)*1.8)+float64(i)*1.7)*18.0
@@ -516,11 +669,11 @@ func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int) 
 		spr := leafSets[i%len(leafSets)]
 		frame := int(t*(7.0+hash3(i, 16, 17)*6.0)+float64(i)) % len(spr.Frames)
 		sc := cam.z * p * (0.68 + hash3(i, 17, 19)*0.34)
-		drawWeatherShot(c, spr, frame, sx, sy, sc, sc, 0.92*pr.alphaMul)
+		drawWeatherShot(c, spr, frame, sx, sy, sc, sc, 0.92*aMul)
 	}
 
 	// 3. Low-altitude ground dust / sand specks skimming over terrain
-	for i := 0; i < pr.dust; i++ {
+	for i := 0; i < nDust; i++ {
 		spd := (220 + hash3(i, 21, 3)*140) * pr.speedMul
 		h := 2 + hash3(i, 22, 5)*46.0
 		x0 := hash3(i, 23, 7) * cam.wrapW
@@ -533,7 +686,7 @@ func (f *Field) drawWind(c *ebiten.Image, cam weatherCam, t float64, style int) 
 			continue
 		}
 		sc := cam.z * p * 0.72
-		drawWeatherShot(c, dust, i%len(dust.Frames), sx, sy, sc, sc, 0.65*pr.alphaMul)
+		drawWeatherShot(c, dust, i%len(dust.Frames), sx, sy, sc, sc, 0.65*aMul)
 	}
 }
 
@@ -587,11 +740,12 @@ var fogPresets = [3]fogPreset{
 	},
 }
 
-func (f *Field) drawFog(c *ebiten.Image, cam weatherCam, t float64, style int) {
+func (f *Field) drawFog(c *ebiten.Image, cam weatherCam, t float64, style int, intensity float64) {
 	pr := fogPresets[style-1]
 	sh := f.A.Weather
 
-	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+	f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
+	aMul := float32(intensity)
 
 	// Use slightly larger wrap box for wide fog clouds so they never clip at screen edges
 	wrapW := cam.wrapW + 240
@@ -616,7 +770,7 @@ func (f *Field) drawFog(c *ebiten.Image, cam weatherCam, t float64, style int) {
 			}
 			sc := cam.z * p * ly.scale * (0.85 + hash3(i, li, 17)*0.35)
 			pulse := float32(0.82 + 0.18*math.Sin(t*0.6+float64(i)*1.3))
-			drawWeatherShot(c, spr, i%len(spr.Frames), sx, sy, sc, sc, ly.alpha*pulse)
+			drawWeatherShot(c, spr, i%len(spr.Frames), sx, sy, sc, sc, ly.alpha*pulse*aMul)
 		}
 	}
 }
@@ -678,16 +832,18 @@ var snowPresets = [3]snowPreset{
 	},
 }
 
-func (f *Field) drawSnow(c *ebiten.Image, cam weatherCam, t float64, style int) {
+func (f *Field) drawSnow(c *ebiten.Image, cam weatherCam, t float64, style int, intensity float64) {
 	pr := snowPresets[style-1]
 	sh := f.A.Weather
 	dot := sh["snow_dot"]
 	cross := sh["snow_cross"]
 	crystal := sh["snow_crystal"]
 
-	f.tintCanvas(c, cam.bw, cam.bh, pr.tint)
+	f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
+	aMul := pr.alphaMul * particleAlphaMul(intensity)
+	count := scaleCount(pr.count, intensity)
 
-	for i := 0; i < pr.count; i++ {
+	for i := 0; i < count; i++ {
 		spdMul := 0.75 + hash3(i, 1, 7)*0.55
 		// Continuous 3D vertical fall loop h in [0, hMax)
 		h := pr.hMax - math.Mod(hash3(i, 2, 11)*pr.hMax+t*pr.fallSpd*spdMul, pr.hMax)
@@ -727,6 +883,6 @@ func (f *Field) drawSnow(c *ebiten.Image, cam weatherCam, t float64, style int) 
 
 		frame := int(t*3.0+float64(i)) % len(spr.Frames)
 		sc := cam.z * p * scBase
-		drawWeatherShot(c, spr, frame, sx, sy, sc, sc, aBase*pr.alphaMul*fade)
+		drawWeatherShot(c, spr, frame, sx, sy, sc, sc, aBase*aMul*fade)
 	}
 }

@@ -308,7 +308,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "형! 뒤에서 흙먼지가 일어유! 저번엔 뒤를 받친다더니, 이번엔 진짜로 오네유?"
+   "Text": "형! 저 뒤에서 횃불 줄이 따라오네유! 저번엔 뒤를 받친다더니, 이번엔 진짜로 오네유?"
   },
   {
    "ID": "c07-e3",
@@ -358,6 +358,20 @@
    "Speaker": "caocao",
    "Listener": "liubei",
    "Text": "그게 무슨 문제요? 내가 보물이 있다고 한 것도, 보물을 준다고 한 것도 아닌데."
+  },
+  {
+   "ID": "c07-e10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "caocao",
+   "Text": "비가……. 행군이 좀 고되겠군요."
+  },
+  {
+   "ID": "c07-e11",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "우리도 힘들지만 저들도 마찬가지요. 상황은 똑같소. 어서 추격합시다."
   },
   {
    "ID": "c07-battle",

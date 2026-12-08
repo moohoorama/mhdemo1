@@ -1,3 +1,18 @@
+## 2026-12-08 동탁 추격전(`B07`) 비 날씨 적용 및 스토리 장면 날씨·점진 페이드인 지원
+
+- `ver5/internal/scenes/{scenes,check}.go`, `ver5/internal/gui/{field_weather,scene,explore}.go`: `scenes.Scene.Weather` 및 `scenes.Step.{Weather,WeatherFade}`와 `Field.SetWeatherFade`·`SnapWeatherFade`·`weatherIntensity`(smoothstep 0→1 보간으로 입자 수·알파·분위기 색조 점진 전환)를 추가해 스토리 장면에서도 데이터만으로 비/바람/안개/눈을 서서히 시작·강화·해제할 수 있도록 지원 — `c07-march`에서 비가 서서히 내리기 시작해 빗속 추격전으로 자연스럽게 이어지게 하기 위함.
+- `ver5/assets/scenario/hero/story07.json`, `ver5/assets/scenes/ch07.json`: `c07-march` 행군 장면의 어색한 후방 연기(`smoke`) 먼지 표현을 제거하고 장비 대사를 밤 행군에 맞게 다듬었으며(`c07-e2`), 조조의 `c07-e9` 직후 `rain:1`(2.5초 페이드인) → `rain:2`(2.5초 강화) 연출과 유비(`c07-e10`)·조조(`c07-e11`)의 빗속 추격 대사를 추가.
+- `ver5/assets/scenario/hero/stage07.json`: 동탁 추격전(`B07`)에 `"Weather": "rain"`(화계 피해 −30%, 바닥 불꽃 지속시간 절반)을 적용.
+- `ver5/internal/gui/field_weather_test.go`: `TestWeatherFadeRampAndSnap` 추가.
+- 결과물: `result/20261208/b07-rain-and-scene-weather/` (`README.md`, `c07_march_rain.mp4`, `c07_march_rain_e9_e11.mp4`, `frames/`, `frames_rain/`).
+
+## 2026-12-08 바람 날씨 속도 절반 하향 및 배속 무관 날씨 시계 고정
+
+- `ver5/internal/gui/field_weather.go`: `drawWind`에 `windTimeScale = 0.5`를 적용해 바람 띠·낙엽·먼지 이동 및 흔들림/프레임 속도를 절반으로 하향하고, `Field.SetWeatherClock(sec)` 및 `Field.weatherTime(clockMS)`를 추가해 날씨 오버레이(비·바람·안개·눈)가 배속과 무관한 별도 실초 시계를 사용하도록 변경 — 2·4·8배속 플레이 시 날씨 효과가 지나치게 빨라 어지럽던 문제와 기본 바람이 너무 빠르던 문제를 함께 해소.
+- `ver5/internal/gui/{game,scene,worldmap,uidemo_battlecanvas}.go`: `g.field.Draw` 호출 직전에 `g.field.SetWeatherClock(g.uiSeconds)`를 전달해 1×/2×/4×/8× 배속과 상관없이 날씨가 항상 1배속 속도로 재생되도록 연결.
+- `ver5/internal/gui/field_weather_test.go`: `SetWeatherClock` 폴백·우선 적용, 1/2/4/8배속별 `weatherTime` 동일성 및 `windTimeScale == 0.5` 단위 테스트 추가.
+- 결과물: `result/20261208/weather-wind-speed/` (`README.md`, `wind_half_speed.mp4`, `frames/frame-0030.png`, `frames/frame-0120.png`).
+
 ## 2026-12-08 랜덤 특성(`ForRandom`) 중복 적용 버그 수정
 
 - `ver5/internal/content/content.go`, `ver5/internal/content/randomize.go`: `Data`에 적용된 랜덤 옵션을 보관하는 `random RandomOptions` 필드와 `RandomOptions.normalized()`를 추가하고, `ForRandom`이 이미 동일한 옵션으로 랜덤화된 `Data`에 대해서는 재추첨 없이 그대로 반환(멱등성 보장)하도록 수정 — `fromState`가 `Engine.Apply`, `EquipmentUpgrades`, `core.Restore` 등에서 `e.data`를 재사용할 때마다 장비·장수 특성이 반복 재랜덤화되어 UI 표시(`장풍`)와 추천 문구(`추살 효과`)·엔진 내부 특성이 어긋나던 문제를 해소.

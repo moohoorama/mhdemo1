@@ -1376,6 +1376,7 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 	}
 	g.field.SetWeather(weather)
 	g.field.SetWindDir(windDir)
+	g.field.SetWeatherClock(g.uiSeconds)
 	if o.FogVision > 0 {
 		g.field.weather.fogVision = o.FogVision
 	} else if o.Map.FogVision > 0 {

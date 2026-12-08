@@ -329,6 +329,7 @@ func (g *Game) drawWorldField(dst *ebiten.Image) {
 	for _, v := range g.scene.actors {
 		actors = append(actors, v)
 	}
+	g.field.SetWeatherClock(g.uiSeconds)
 	g.field.Draw(g.clockMS, actors, nil)
 	inWorld(func() { drawScaled(dst, g.field.Canvas, &ebiten.DrawImageOptions{Filter: ebiten.FilterPixelated}) })
 }

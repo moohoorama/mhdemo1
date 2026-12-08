@@ -210,6 +210,7 @@ func (g *Game) openScene(def *scenes.Scene) {
 		}
 	}
 	g.setSceneTime(def.Time)
+	g.setSceneWeather(def.Weather, 0)
 	s.camU, s.camV = g.castCentre() // an Ambient CamAt may open the scene elsewhere
 	for _, st := range def.Ambient {
 		if g.S == nil || g.S.Engine.Holds(st.If) {
@@ -282,6 +283,13 @@ func (g *Game) setSceneTime(t string) {
 		"memory": {R: 112, G: 100, B: 84, A: 165}, "deepnight": {R: 5, G: 8, B: 24, A: 222}}[t]
 	f.night.flat = t == "memory"
 	f.night.torchless = t == "deepnight"
+}
+
+func (g *Game) setSceneWeather(spec string, fadeSec float64) {
+	if g.field == nil {
+		return
+	}
+	g.field.SetWeatherFade(spec, fadeSec, g.uiSeconds)
 }
 
 // actorArt is the sprite a cast member stands in: the cast's own pick (any sprite id: extras, soldiers, or a
@@ -851,6 +859,9 @@ func (g *Game) stageStep(st scenes.Step) {
 		}
 		g.setSceneTime(t)
 	}
+	if st.Weather != "" {
+		g.setSceneWeather(st.Weather, st.WeatherFade)
+	}
 	switch st.Fade {
 	case "out":
 		s.fadeOut = true
@@ -1056,6 +1067,9 @@ func (g *Game) settleNode(node string) {
 				v.lift = g.field.Lift(int(v.u), int(v.v))
 			}
 		}
+	}
+	if g.field != nil {
+		g.field.SnapWeatherFade()
 	}
 }
 
@@ -1329,6 +1343,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 	g.field.prepareRender(1, rx, ry, roundUp(int(2*hw)+6, 64), roundUp(int(2*hh)+6, 64))
 	g.field.DrawBounds = image.Rect(int(g.camX-hw)-64, int(g.camY-hh)-96, int(g.camX+hw)+64, int(g.camY+hh)+96)
 	g.field.night.extra = g.arrowLights(g.field.night.extra[:0])
+	g.field.SetWeatherClock(g.uiSeconds)
 	g.field.Draw(g.clockMS, actors, nil)
 	op := &ebiten.DrawImageOptions{}
 	op.GeoM.Translate(rx-g.camX, ry-g.camY)

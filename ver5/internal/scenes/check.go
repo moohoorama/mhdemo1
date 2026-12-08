@@ -24,6 +24,7 @@ type Env struct {
 var (
 	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
 	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
+	weathers = map[string]bool{"rain": true, "wind": true, "fog": true, "snow": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true, "dustcloud": true,
 		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true,
 		"sunrays": true, "bambooleaves": true}
@@ -57,6 +58,9 @@ func Check(def *Scene, env Env) []string {
 	}
 	if !times[def.Time] {
 		fail("time %q", def.Time)
+	}
+	if !validWeatherSpec(def.Weather, false) {
+		fail("weather %q", def.Weather)
 	}
 	if def.Glow != "" && def.Glow != "fire_nw" {
 		fail("glow %q", def.Glow)
@@ -146,6 +150,12 @@ func Check(def *Scene, env Env) []string {
 		if !effects[st.Effect] || !times[st.Time] {
 			fail("%s: %s: effect %q or time %q", where, st.Actor, st.Effect, st.Time)
 		}
+		if !validWeatherSpec(st.Weather, true) {
+			fail("%s: weather %q", where, st.Weather)
+		}
+		if st.WeatherFade < 0 {
+			fail("%s: weather fade %v < 0", where, st.WeatherFade)
+		}
 		if st.Sprite != "" && !env.Sprite(st.Sprite) {
 			fail("%s: %s: unknown sprite %q", where, st.Actor, st.Sprite)
 		}
@@ -192,4 +202,22 @@ func Check(def *Scene, env Env) []string {
 		}
 	}
 	return errs
+}
+
+func validWeatherSpec(spec string, allowNone bool) bool {
+	if spec == "" {
+		return true
+	}
+	if allowNone && (spec == "none" || spec == "clear") {
+		return true
+	}
+	kind, styleStr, hasStyle := strings.Cut(spec, ":")
+	if !weathers[kind] {
+		return false
+	}
+	if !hasStyle {
+		return true
+	}
+	v, err := strconv.Atoi(styleStr)
+	return err == nil && v >= 1 && v <= 3
 }

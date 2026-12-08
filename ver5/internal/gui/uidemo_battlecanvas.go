@@ -69,6 +69,7 @@ func demoBattleCanvas(d *Demo) error {
 		g.field.setNight(o.Map.Night, lightCells(o.Map.Lights))
 		g.field.setGoals(g.goalShapes(o))
 		g.field.RangeBorder = nil
+		g.field.SetWeatherClock(g.uiSeconds)
 		g.field.Draw(g.clockMS, units, g.marks(o))
 		if !wrote && d.err == nil {
 			dir := d.out

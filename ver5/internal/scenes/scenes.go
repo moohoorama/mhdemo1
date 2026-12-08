@@ -47,8 +47,10 @@ type Step struct {
 	Shake   float64 // seconds of screen shake
 	Cam     string  // look at this actor
 	CamAt   []float64
-	Zoom    float64 // camera zoom, whole numbers only (pixel art)
-	Time    string  // day (""), dusk, night or dawn from now on
+	Zoom        float64 // camera zoom, whole numbers only (pixel art)
+	Time        string  // day (""), dusk, night or dawn from now on
+	Weather     string  `json:",omitempty"` // "rain", "wind", "fog", "snow" (optional ":1"..":3"), or "none"/"clear" to stop
+	WeatherFade float64 `json:",omitempty"` // seconds to ramp weather intensity smoothly (0 = immediate)
 	Sprite  string  // the actor stands as this sprite from now on
 	Prop    []any   // [name, u, v] puts a map prop down, [name] takes it away, [name, actor] makes it move with that actor; "name#2" is one more of that prop
 	Gate    string  // "open" or "closed": the scene map's gates that have a picture of both (sgate_open, sgate_closed) swing that way
@@ -126,6 +128,7 @@ type Scene struct {
 	CastOrder      []string      `json:"-"` // the cast keys in the order the file lists them
 	Map            string
 	Time           string
+	Weather        string             `json:",omitempty"` // initial weather: "", "rain", "wind", "fog", "snow" (optional ":1"..":3")
 	Cut            bool               `json:",omitempty"` // fade into a fresh scene even when the map stays the same
 	Glow           string             // a far light washing over the screen from one corner: "fire_nw" (a city burning beyond the north-west)
 	Music          string             // the theme while it plays (assets/music/themes, no extension): a light-hearted scene's own; empty goes by the map
