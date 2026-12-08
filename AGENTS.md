@@ -126,7 +126,7 @@ Every time you change something, record it in `ver5/docs/history.md`. Each entry
 file name, what was changed, and the intent (or reason): `파일이름: 수정내역 — 의도`.
 
 Tests are split into three complementary tiers in `ver5/Makefile` (`test-design` ∪ `test-balance` ∪ `test-bug` = all `./internal/...`, so no test is missed):
-- `make test-design`: **mandatory** after editing characters, traits, equipment, scenarios, explores, scenes, or maps (`content` static design audits including `TestOfficerTraitsDoNotDuplicateOwnClass`, plus `scenes`, `scenemap`, `scenegraph`).
+- `make test-design`: **mandatory** after editing characters, traits, equipment, scenarios, explores, scenes, or maps (`content` static design audits including `TestOfficerTraitsDoNotDuplicateOwnClass`, `TestOfficerPaletteDistinction`, and `TestFactionColorsStandApartInEveryStage`, plus `scenes`, `scenemap`, `scenegraph`). When adding a new class sprite or a new officer without a unique sprite, follow the palette distinction rules in `ver5/docs/presentation-sprite.md` (장수·병종 시인성 및 팔레트 규칙).
 - `make test-balance STAGE=<ID> ROUTE=<romance|virtual>`: run after tuning battle maps, spawns, events, or difficulty (`_facecheck`, `_autoplay calibrate -player rule`, plus `ai` and `autoplay` tests).
 - `make test-bug`: exact complement of `test-design` and `test-balance` (`content -skip DESIGN_CONTENT_RE` plus every remaining package under `./internal/...` — `core`, `duel`, `duelview`, `gui`, `cli`, `mapedit`, `maplight`, `replay`, `session`, `sprite`, `storage`, and any future package). Run after changing engine rules, combat formulas, saves, or UI logic.
 

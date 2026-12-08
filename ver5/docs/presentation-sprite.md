@@ -66,3 +66,21 @@ YAML에 없는 셀은 전부 0(투명)이다.
 - 기본색 그룹 기본값(모든 유닛 공통): `faction` 1·2·3 = `#5a8fd0 #3567a6 #1b3358`.
   옛 `team_keys`/`ramp`와의 대응: `ramp[3]`=faction1, `ramp[2]`=faction2, `ramp[0]`=faction3(`ramp[1]`은 쓰지 않는다).
   `saddle` 기본색도 같은 파랑이므로 안장은 진영색과 별개로 정해야 한다.
+
+## 장수·병종 시인성 및 팔레트 규칙
+
+장수(특히 고유 조형이 없는 장수)가 일반 병종 및 같은 병종 동료 장수와 전장에서 즉시 구별되도록 아래 규칙을 따른다.
+
+- **팔레트 적용 우선순위** (`internal/gui/look.go`):
+  1. 진영 기본색 `Factions[f].Colors` (장수·지휘관이면 `OfficerColors`) → `faction` 태그
+  2. 진영 장수 기본 팔레트 `Factions[f].OfficerPalette` (장수 전용 기본값)
+  3. 캐릭터 개별 `Character.Look.Palette` (**최우선** — 지정한 태그 그룹만 덮어쓴다)
+- **새 병종 `.spr` 추가 시**:
+  - 좌하(SW) 대기 모션 기준으로 `faction` 태그가 불투명 픽셀의 **7% 이상**, 재색 가능 태그(`faction` + `themeA`/`B`/`C` + `iron` + `horseSkin` + `saddle`) 합계가 **30% 이상**이 되도록 설계한다.
+  - 말 안 탄 보병·문관·의적·수군 병종은 `horseSkin`이 없으므로 `iron`(갑주·무기)과 `themeA`/`themeB`/`themeC`(의복·띠·하의)를 충분히 분리해야 장수 구별이 잘 된다.
+- **새 장수 추가 시 (`characters.json`, `characters_story.json`)**:
+  - 고유 조형이 없으면 반드시 `Look.Palette`를 채워 자기 병종 일반 병사와 좌하(SW) 대기 기준 지각 색차 **`Mean dE ≥ 30`**을 확보한다.
+  - 플레이어블 아군은 같은 병종의 고유 조형 없는 동료 장수들과 **`Mean dE ≥ 25`** 이상 구별되도록 개성 색을 나눈다.
+  - **보병에게 `horseSkin`만 넣는 등 자기 병종에서 0px만 변하는 태그 금지**, 여러 진영에 걸쳐 등장하는 장수에는 `faction` 키를 하드코딩하지 않는다.
+  - 주요 병종별 유효 태그: 보병·친위대(`iron`·`themeA`), 의적·수군(`themeA`·`themeB`/`themeC`·`iron`), 문관(`themeA`·`themeB`/`saddle`/`themeC`), 기병·전차(`horseSkin`·`horseMane`·`iron`·`themeA`).
+- **자동 검증**: `make test-design`의 `TestOfficerPaletteDistinction`과 `TestFactionColorsStandApartInEveryStage`가 위 규칙(병종 태그 면적, 무효 팔레트, 아군 동병종 색차, 전장 장수 vs 일반 병종 색차, 같은 스테이지 진영색 간격)을 자동으로 검사한다.

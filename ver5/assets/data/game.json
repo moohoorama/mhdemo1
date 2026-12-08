@@ -60,9 +60,19 @@
   "CritMarkTurns": 3,
   "CritMarkPower": 45,
   "ElementTerrain": {
-   "fire": {"g": 15, "t": 30},
-   "water": {"s": 15, "w": 30},
-   "earth": {"d": 15, "u": 30, "U": 30}
+   "fire": {
+    "g": 15,
+    "t": 30
+   },
+   "water": {
+    "s": 15,
+    "w": 30
+   },
+   "earth": {
+    "d": 15,
+    "u": 30,
+    "U": 30
+   }
   },
   "BuffPercent": 20,
   "BuffTurns": 3,
@@ -76,6 +86,7 @@
   "ExpMaxFactor": 2,
   "DuelXPPct": 100,
   "JoinShift": true,
+  "JoinShiftFixed": 0.15,
   "RejoinFloor": false,
   "ExpSupportPercent": 16,
   "PointsPerLevel": 100,
@@ -107,16 +118,43 @@
   "SideShareMax": 0.5,
   "TraitPlanStep": 15,
   "Difficulties": [
-   {"ID": "casual", "Name": "쉬움", "Desc": "이야기를 편하게 따라가고 싶은 분들을 위한 난이도입니다.", "EnemyShift": -0.3, "XPPct": 150, "DealtPct": 120, "TakenPct": 80},
-   {"ID": "easy", "Name": "일반", "Desc": "SRPG 장르에 익숙하지 않은 분들을 위한 난이도입니다.", "EnemyShift": -0.15, "XPPct": 130},
-   {"ID": "normal", "Name": "어려움", "Desc": "SRPG 장르와 코에이 삼국지에 익숙한 분들을 위한 난이도입니다.", "EnemyShift": 0, "XPPct": 90},
-   {"ID": "hard", "Name": "매우 어려움", "Desc": "이 게임에 익숙한 분들을 위한 난이도입니다.", "EnemyShift": 0.15, "XPPct": 80},
-   {"ID": "flat_easy", "Name": "완만 일반", "Desc": "2026-11-11~12 완만한 성장 곡선의 일반입니다(디버그).", "EnemyShift": -0.05, "XPPct": 150, "Debug": true,
-    "Rules": {"StageLevelStep": 1, "ExpAction": 16, "ExpRatioPower": 4, "ExpMaxFactor": 3, "DuelXPPct": 70, "JoinShift": false}},
-   {"ID": "flat_normal", "Name": "완만 어려움", "Desc": "2026-11-11~12 완만한 성장 곡선의 어려움입니다(디버그).", "EnemyShift": 0, "XPPct": 110, "Debug": true,
-    "Rules": {"StageLevelStep": 1, "ExpAction": 16, "ExpRatioPower": 4, "ExpMaxFactor": 3, "DuelXPPct": 70, "JoinShift": false}},
-   {"ID": "flat_hard", "Name": "완만 매우 어려움", "Desc": "경험치와 레벨 상승이 완만한 매우 어려움입니다.", "EnemyShift": 0, "XPPct": 53,
-    "Rules": {"StageLevelStep": 1, "TraitCostPct": 67}}
+   {
+    "ID": "casual",
+    "Name": "쉬움",
+    "Desc": "이야기를 편하게 따라가고 싶은 분들을 위한 난이도입니다.",
+    "EnemyShift": -0.3,
+    "XPPct": 80,
+    "DealtPct": 120,
+    "TakenPct": 80,
+    "HitBias": 15,
+    "LuckBias": true
+   },
+   {
+    "ID": "easy",
+    "Name": "일반",
+    "Desc": "SRPG 장르에 익숙하지 않은 분들을 위한 난이도입니다.",
+    "EnemyShift": -0.15,
+    "XPPct": 80,
+    "DealtPct": 110,
+    "TakenPct": 90,
+    "HitBias": 10,
+    "LuckBias": true
+   },
+   {
+    "ID": "normal",
+    "Name": "어려움",
+    "Desc": "SRPG 장르와 코에이 삼국지에 익숙한 분들을 위한 난이도입니다.",
+    "EnemyShift": 0,
+    "XPPct": 80,
+    "LuckBias": true
+   },
+   {
+    "ID": "hard",
+    "Name": "매우 어려움",
+    "Desc": "이 게임에 익숙한 분들을 위한 난이도입니다.",
+    "EnemyShift": 0.15,
+    "XPPct": 80
+   }
   ],
   "RankLead": {
    "rabble": -0.14,
@@ -154,14 +192,26 @@
     "#0c397b"
    ],
    "OfficerColors": [
-    "#97c4fc",
-    "#7da2d0",
-    "#4a5d7b"
+    "#c7e8ff",
+    "#78c8ff",
+    "#266399"
    ],
    "OfficerPalette": {
-    "themeA": ["#565462", "#383642", "#201f27"],
-    "horseSkin": ["#565462", "#383642", "#201f27"],
-    "horseMane": ["#2e2d36", "#1c1b22", "#0f0f13"]
+    "themeA": [
+     "#565462",
+     "#383642",
+     "#201f27"
+    ],
+    "horseSkin": [
+     "#565462",
+     "#383642",
+     "#201f27"
+    ],
+    "horseMane": [
+     "#2e2d36",
+     "#1c1b22",
+     "#0f0f13"
+    ]
    }
   },
   "shu": {
@@ -180,9 +230,9 @@
     "#712722"
    ],
    "OfficerColors": [
-    "#ff7a3a",
-    "#ea5418",
-    "#8a2e0c"
+    "#ffba66",
+    "#ff7b1c",
+    "#993d08"
    ]
   },
   "turban": {
@@ -213,6 +263,11 @@
     "#5f73a7",
     "#3c4d7f",
     "#151e3a"
+   ],
+   "OfficerColors": [
+    "#d6a3ff",
+    "#a45ee8",
+    "#532385"
    ]
   },
   "gongsun": {
@@ -231,9 +286,9 @@
     "#a5670f"
    ],
    "OfficerColors": [
-    "#fff25a",
-    "#e6d814",
-    "#9a8e18"
+    "#ffff8c",
+    "#f5ea22",
+    "#99900c"
    ]
   },
   "han": {

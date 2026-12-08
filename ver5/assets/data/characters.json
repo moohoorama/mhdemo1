@@ -29,7 +29,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "pangtong"
+    "Portrait": "pangtong",
+    "Palette": {
+     "themeA": [
+      "#cf4c42",
+      "#9c2820",
+      "#54120e"
+     ],
+     "themeB": [
+      "#f5d278",
+      "#c79a34",
+      "#6e5014"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa338",
+      "#735414"
+     ]
+    }
    }
   },
   "liubei": {
@@ -515,9 +532,19 @@
     "Faction": "dong",
     "Palette": {
      "themeA": [
-      "#9a8ab8",
-      "#6a5a8a",
-      "#3a2e58"
+      "#9c324a",
+      "#6e182c",
+      "#3d0a16"
+     ],
+     "themeB": [
+      "#f0c869",
+      "#c29632",
+      "#6b4f14"
+     ],
+     "iron": [
+      "#e6ecf5",
+      "#b8c3d4",
+      "#667080"
      ]
     }
    }
@@ -551,10 +578,15 @@
     "Portrait": "lijue",
     "Faction": "dong",
     "Palette": {
-     "horseSkin": [
-      "#a07850",
-      "#785430",
-      "#4c3418"
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ],
+     "themeA": [
+      "#9e3838",
+      "#6e1d1d",
+      "#3d0c0c"
      ]
     }
    }
@@ -1040,8 +1072,21 @@
     "Portrait": "fengji",
     "Faction": "yuan",
     "Palette": {
-     "themeC": "#8a7a3a",
-     "iron": "#d0a030"
+     "themeA": [
+      "#a84056",
+      "#782034",
+      "#420e1a"
+     ],
+     "horseSkin": [
+      "#f2ebd8",
+      "#cfc4ab",
+      "#7d735e"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ]
     }
    }
   },
@@ -1108,7 +1153,24 @@
     "Faction": "wu",
     "Sprite": "sunjian",
     "Scene": "sunjian_noncombat",
-    "Portrait": "sunjian"
+    "Portrait": "sunjian",
+    "Palette": {
+     "iron": [
+      "#fae28c",
+      "#d4a63a",
+      "#785312"
+     ],
+     "horseSkin": [
+      "#f5f6fa",
+      "#d8dce6",
+      "#969dad"
+     ],
+     "horseMane": [
+      "#e8e0c8",
+      "#bfae8a",
+      "#75684e"
+     ]
+    }
    }
   },
   "caocao": {
@@ -1434,8 +1496,21 @@
     "Portrait": "mushun",
     "Faction": "yuan",
     "Palette": {
-     "horseSkin": "#5a3020",
-     "saddle": "#8a8a30"
+     "iron": [
+      "#fae28c",
+      "#d4a63a",
+      "#785312"
+     ],
+     "horseSkin": [
+      "#4d4a57",
+      "#2e2c36",
+      "#16151c"
+     ],
+     "horseMane": [
+      "#28262e",
+      "#17151c",
+      "#0a090d"
+     ]
     }
    }
   },
@@ -1648,10 +1723,15 @@
     "Faction": "shu",
     "Portrait": "chendao",
     "Palette": {
-     "themeA": [
+     "faction": [
       "#b8bcc4",
       "#868b94",
       "#545860"
+     ],
+     "themeA": [
+      "#cfd4dc",
+      "#9aa0aa",
+      "#646a74"
      ],
      "themeB": [
       "#9ea3ac",

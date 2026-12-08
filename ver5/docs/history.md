@@ -1,3 +1,29 @@
+## 2026-12-08 탐험 중 난이도 변경, 성장 속도 통일 및 히든 확률 보정 도입
+
+- `ver5/assets/data/game.json`, `ver5/internal/content/content.go`, `ver5/internal/content/validate.go`: `flat_easy`·`flat_normal`·`flat_hard` 완만 난이도를 삭제하고 4단계(`casual` 쉬움 / `easy` 일반 / `normal` 어려움 / `hard` 매우 어려움)의 성장 속도를 매우 어려움(`XPPct: 80`)으로 통일, `Rules.JoinShiftFixed: 0.15`와 `Rules.JoinLevelShift()`를 추가해 신규 합류 장수 레벨도 매우 어려움 기준으로 고정, `Difficulty`에 공방 보정(`DealtPct`/`TakenPct`)·일반 명중 보정(`HitBias`: 쉬움 15, 일반 10)·행운 보정(`LuckBias`: 쉬움·일반·어려움 true) 필드를 추가 — 시나리오 진행 도중 난이도를 자유롭게 변경해도 성장 곡선 역전이나 영입 꼼수가 생기지 않도록 구조 통일.
+- `ver5/internal/core/combat.go`: 표시 확률은 유지한 채 실제 판정 시점에만 동작하는 히든 확률 보정(`effectiveHit`, `luckCrit`, `luckDouble`)을 구현(0%·100% 및 동일 진영은 미적용; 일반 보정은 적대적 명중에 아군 +HitBias / 적 -HitBias; 행운 보정은 치명타·연속공격으로 아군이 쓰러질 상황이면 발동 차단, 적이 쓰러질 상황이면 반드시 발동) — 체감 난이도를 자연스럽게 조절하기 위함.
+- `ver5/internal/core/api.go`, `ver5/internal/core/history.go`, `ver5/internal/core/growth.go`, `ver5/internal/session/session.go`, `ver5/cmd/_chain/main.go`: `Engine.CanChangeDifficulty()`·`Engine.SetDifficulty()`(탐험 중 `Phase == "scenario" && Explore != ""`만 허용), 리플레이용 `OpDifficulty`, 세션 `Op: "difficulty"` 추가 — 탐험 중 자유 양방향 난이도 변경과 리플레이 재현 지원.
+- `ver5/internal/gui/windows.go`, `ver5/internal/gui/skin.go`, `ver5/internal/gui/uidemo_settings.go`: 설정 창 최상단에 플레이 중 난이도 선택 행을 추가(탐험 중 변경 가능, 전투·이벤트 중에는 `난이도 (탐험 중에만 변경 가능)` 안내 및 비활성화 스타일), `choiceBtn` 비활성 텍스트 색을 `muted`로 구분, `settings_difficulty` 데모 추가.
+- `ver5/internal/content/{officer_traits_data_test,stage_level_test}.go`, `ver5/internal/core/{difficulty_test,campaign_content_test,story_test}.go`, `ver5/internal/session/session_test.go`: 4단계 난이도 통일·히든 보정·탐험 중 변경·리플레이 재현 테스트 추가 및 기존 테스트 갱신.
+- 결과물: `result/20261208/mid-scenario-difficulty-change/` (`proposal.md`, `summary.md`, `settings_difficulty/frame-0020.png`, `settings_difficulty/frame-0055.png`).
+
+## 2026-12-08 장수 vs 일반 병종 시인성 개선 (개별 `Look.Palette` 우선순위 수정 및 4대 진영 `OfficerColors` 선명화)
+
+- `ver5/internal/gui/look.go`, `ver5/internal/gui/look_palette_test.go`: `palette()`가 진영의 `OfficerPalette`를 기본값으로 먼저 깔고 캐릭터 개별 `Look.Palette`를 그 위에 덮어쓰도록 우선순위를 변경(`TestCharacterPaletteOverridesOfficerPalette` 갱신) — 위나라 등에서 `OfficerPalette.themeA`가 장패·손관·순유 등의 개별 옷색을 지워버리던 문제를 해소.
+- `ver5/assets/data/game.json`: 4대 주요 진영(`wei`, `wu`, `dong`, `yuan`)의 `OfficerColors`를 일반 적병과 뚜렷하게 구분되도록 선명화(`wei` 하늘청, `wu` 금주황, `dong` 자보라 신규, `yuan` 레몬황금) — 말 안 탄 보병·문관·수군·의적 장수의 전장 시인성 강화.
+- `ver5/assets/data/characters.json`, `ver5/assets/data/characters_story.json`: 고유 조형 없는 촉 아군 동일 병종 장수 24건(친위대·군사·근위병·연노병·상서·의적·노기병·전차대) 및 위·오·동탁여포·원소 적군 주요 장수 19건(보병·의적·수군·문관 중심, 이각의 보병 `horseSkin` 오기입 수정 포함)에 캐릭터별 `Look.Palette` 부여.
+- `ver5/internal/content/officer_palette_test.go`, `ver5/Makefile`, `ver5/docs/presentation-sprite.md`, `AGENTS.md`: 좌하(SW) 대기 모션 기준 병종 재색 면적(`faction ≥ 7%`, 합계 `≥ 30%`)·무효 `Look.Palette`·아군 동병종 쌍 색차(`Mean dE ≥ 25`)·전장 장수 vs 일반 병종 색차(`Mean dE ≥ 30`, `OnlyShrink` 23건 베이스라인)를 자동 검증하는 `TestOfficerPaletteDistinction` 추가 및 `make test-design` 편입, 문서 규칙화 — 신규 병종·장수 추가 시 시인성 회귀를 자동으로 방지하기 위함.
+- 결과물: `result/20261208/officer-class-distinction/` (`report.md`, `report_palette_focus.md`, `ally_same_class_before_after.png`, `enemy_4factions_before.png`, `enemy_4factions_after_plan1.png`, `enemy_4factions_after_plan2.png`).
+
+## 2026-12-08 가상 37v 육구 안개전 · 오인 봉화와 주둔지 포위 (`B37V`) 구현 및 안개 시각 효과 전환
+
+- `ver5/internal/core/weather.go`, `ver5/internal/core/weather_test.go`, `ver5/internal/gui/field_weather.go`, `ver5/internal/gui/hud.go`: `Weather: "fog"`에서 전장의 안개 시야 숨김·매복 조우 혼란·어두운 장막(`veil`)을 제거하고 짙은 강안개 시각 효과(`mist` + 연무)만 유지하도록 변경 — 안개 전투의 불합리한 부딪힘 혼란을 없애고 시인성과 연출을 살리기 위함.
+- `ver5/assets/scenario/hero/stage36v.json`: 개전 시 여몽 `damage: 30` 이벤트를 제거해 `36v`·`37v` 모두 여몽 HP 100% 시작으로 통일.
+- `ver5/assets/data/equipment.json`: 신규 보물 장신구 `water_manual`(수계서, 지력+2, `flood` 수공) 추가.
+- `ver5/tools/mapgen/layouts/hero/map37v.txt`, `ver5/assets/scenario/hero/maps/map37v.json`: `38×26` 육구 안개전 전투맵 제작(좌상단 육손 복병 숲, 우측 유비 울타리·진영 주둔지 + 본진 `16,5`, 주둔지 아래 장강 + 모래톱 + 유비 수군 선봉/오군 수병, 남안 서성 미끼 보루).
+- `ver5/assets/scenario/hero/{story37v,explore37v_jiangling,stage37v,scenario}.json`, `ver5/assets/scenes/ch37v.json`: `37v` 스토리(오나라 수군 진막 여몽·육손·서성·반장 전략 씬 + 강릉 관청 방통·서서 도하/봉화 논의 및 장비·방통 남쪽 성 기습 별동대 `choice` 분기)·탐험(강릉성)·전투(3턴 여몽 지병 사망 → 반장 오판 봉화·하구 후퇴 → 육손 좌상단 숲 복병 조기 출현으로 유비 주둔지·수군 사이 포위 → 감녕·서성 육손 구원 육지 역공, 승리 조건 적 전멸 / 패배 조건 유비 퇴각·유비 진영 점령·25턴, 조운 대 감녕 일기토, 보상 수계서 + 군자금 5000) 구현. `rule` AI `hard · virtual` 캘리브레이션 **`+7` (Lv62, 5/5승, 평균 20.8턴)**으로 목표 등급 상(`+6 ~ +10`) 달성.
+- 결과물: `result/20261208/37v-yangtze-impl/` (`report.md`, 전투맵·탐험맵·스토리 씬 PNG, `B37V_lv62_clear.mp4`).
+
 ## 2026-12-08 오나라 적 전용 해군 병종 `marine`(수군) 스프라이트 및 데이터 추가
 
 - `ver5/tools/doteditor/tools/mounted_kits/marine.py`, `ver5/tools/doteditor/units/marine.yaml`, `ver5/assets/sprites/marine.spr`: 청린 옻칠 경갑·금테 경투구·휜 수군 만도·청록 둥근 방패 콘셉트(후보 4)로 8방향 × 6동작(192프레임) 도트 스프라이트 신규 제작·빌드 — 진영색(`faction`)과 청록 갑옷(`themeA`)·금테(`themeB`)·감청 속옷(`themeC`) 태그 완전 분리, 셀 잘림 0건 검수.
@@ -5988,3 +6014,5 @@
 - 2026-12-08: `ver5/assets/scenes/ch{03,13,15,18,19,21,23,24}.json`, `ver5/assets/graphics/maps/S_xiaopei.json`, `ver5/assets/scenario/hero/explore*.json`(23개 파일): (1) 실내 장면 12개(`c03-e-in` 조조 저택 퇴장 등)의 `Enter`/`Exit` 좌표·방향을 해당 챕터 탐험 구역의 실제 문 위치·방향에 맞추고 `explore33v_camp`/`explore35v_xiangyang` `tavern` 출구 `Face` 오기(`SW`→`SE`) 수정, (2) `S_xiaopei.json` `창고 병사` 뒤에 `grain_cart`·`grain_sack` 3개 배치, (3) 낙양 궁성 관병·탁군 관병·서주 게시판 겹침·양양 채씨/성문 병사·강릉 성문 근위병·허도 승상부/궁문/저택 병사·업성 장교·실내 저택 문지기 등 병사 NPC 46건의 위치·방향을 실제 지형과 대사에 맞게 일괄 정비 (`TestExplore*`, `TestSceneExits*`, `internal/scenemap`, `internal/content` 통과, `result/20261208/scene-exit-and-soldier-fix/`)
 - 2026-12-08: `ver5/internal/autoplay/run.go`: `Options.Start *core.State` 필드 추가 및 `core.Restore` 분기 재개 지원 — 동일 접두사 스테이지를 스킵하는 스냅샷 분기 탐색(`B08` 재개 vs `B01` 풀런 100% 일치 확인, `B01~B16` 144런 기준 41.7% 스테이지 스킵) 구현 (`result/20261208/habei-b16-trait-branch/`)
 - 2026-12-08: `ver5/assets/scenes/ch05.json`: 5장 팽성 전투 후 장면 `c05-reunion`에서 `진도` 초기 위치(`[5, 6]`)와 `c05-a1` `공손찬` 도착 위치(`[5, 6]`)가 겹치던 버그를 `진도` 초기 위치 `[3, 4]`(`SE`)로 이동해 해소 (`result/20261208/ch05-pengcheng-overlap-fix/c05-a1_after.png`)
+- 2026-12-08: `ver5/assets/scenario/hero/stage04.json`, `ver5/assets/data/characters.json`: 팽성 전투(`B04`)에서 고순(`(16,10)`) 옆 도겸군 보병(`troop_footman`, `(17,10)`)을 진도(`chendao`)로 교체하고, 진도의 `Look.Palette`에 회색조(`themeA/B/C`) 테마색을 지정해 타 병사와 구별되도록 설정 (`internal/content`, `_facecheck B04` 통과, `result/20261208/ch04-pengcheng-chendao-color/`)
+- 2026-12-08: `ver5/assets/data/traits.json`: `deputy_appoint`(부관임명) 습득 비용을 `700` → `500`으로 인하 — 중반 전직 직후 부관 운용 진입 장벽 완화 및 연의 끝(`B33R`)까지 부관 조합 검증

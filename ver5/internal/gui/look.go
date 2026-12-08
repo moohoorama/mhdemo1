@@ -89,28 +89,30 @@ func (g *Game) officerColor(def, faction, rank string) string {
 // unitColor is the faction colour a battle unit is drawn in.
 func (g *Game) unitColor(u core.UnitView) string { return g.officerColor(u.Def, u.Color, u.Rank) }
 
-// palette is the faction's colours (its officer shades for a colour marked with officerMark) with the character's own over them.
+// palette is the faction's colours (its officer shades and officer palette defaults for a colour marked with
+// officerMark) with the character's own Look.Palette applied on top.
 func (g *Game) palette(faction string, look content.Look) sprite.Palette {
 	p := sprite.Palette{}
 	name, officer := strings.CutSuffix(faction, officerMark)
-	if f, ok := g.S.Data.Factions[name]; ok && len(f.Colors) > 0 {
-		cols := f.Colors
-		if officer && len(f.OfficerColors) > 0 {
-			cols = f.OfficerColors
+	if f, ok := g.S.Data.Factions[name]; ok {
+		if len(f.Colors) > 0 {
+			cols := f.Colors
+			if officer && len(f.OfficerColors) > 0 {
+				cols = f.OfficerColors
+			}
+			p["faction"] = colorsOf(cols)
 		}
-		p["faction"] = colorsOf(cols)
+		if officer {
+			for group, c := range f.OfficerPalette {
+				p[group] = colorsOf(c)
+			}
+		}
 	}
 	own := sprite.Palette{}
 	for group, c := range look.Palette {
 		own[group] = colorsOf(c)
 	}
-	p = p.Merge(own)
-	if f, ok := g.S.Data.Factions[name]; ok && officer {
-		for group, c := range f.OfficerPalette {
-			p[group] = colorsOf(c)
-		}
-	}
-	return p
+	return p.Merge(own)
 }
 
 // art draws a sprite in a faction's colours over the character's palette.

@@ -122,7 +122,7 @@ scenario-admin:
 
 # 3-tier test suites: design (fast static audits), balance (stage difficulty + AI),
 # bug (exact complement of design & balance across all ./internal/... so no test is ever missed).
-DESIGN_CONTENT_RE := TestOfficerTraitsDoNotDuplicateOwnClass|TestClassPoolDoesNotDuplicateAncestors|TestCharacterTraits|TestTraitPrerequisite|TestOfficerTraitsData|TestLoad|TestScenario|TestStageLevel|TestBattleEvents|TestPromotes|TestSpellCosts|TestSpellRoots
+DESIGN_CONTENT_RE := TestOfficerTraitsDoNotDuplicateOwnClass|TestClassPoolDoesNotDuplicateAncestors|TestCharacterTraits|TestTraitPrerequisite|TestOfficerTraitsData|TestOfficerPaletteDistinction|TestFactionColorsStandApartInEveryStage|TestLoad|TestScenario|TestStageLevel|TestBattleEvents|TestPromotes|TestSpellCosts|TestSpellRoots
 test-design:
 	go test ./internal/content -run '$(DESIGN_CONTENT_RE)'
 	go test ./internal/scenes ./internal/scenemap ./internal/scenegraph

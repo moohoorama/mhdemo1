@@ -397,7 +397,19 @@
    ],
    "Look": {
     "Portrait": "xurong",
-    "Faction": "dong"
+    "Faction": "dong",
+    "Palette": {
+     "iron": [
+      "#f0f4fa",
+      "#c5d0e0",
+      "#737f91"
+     ],
+     "themeA": [
+      "#f0e8d5",
+      "#ccc0a5",
+      "#7a705b"
+     ]
+    }
    }
   },
   "xiahoudun": {
@@ -1758,7 +1770,24 @@
    ],
    "Look": {
     "Portrait": "guanping",
-    "Faction": "shu"
+    "Faction": "shu",
+    "Palette": {
+     "horseSkin": [
+      "#b84836",
+      "#872a1c",
+      "#4a130b"
+     ],
+     "horseMane": [
+      "#36201c",
+      "#21110e",
+      "#100705"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ]
+    }
    }
   },
   "sunquan": {
@@ -1896,7 +1925,19 @@
    ],
    "Look": {
     "Portrait": "yujin",
-    "Faction": "wei"
+    "Faction": "wei",
+    "Palette": {
+     "iron": [
+      "#464854",
+      "#282a33",
+      "#12131a"
+     ],
+     "themeA": [
+      "#f0ebe1",
+      "#ccc4b4",
+      "#7d7668"
+     ]
+    }
    }
   },
   "yuejin": {
@@ -1990,7 +2031,24 @@
    "Look": {
     "Portrait": "xushu",
     "Faction": "shu",
-    "Scene": "official_noncombat"
+    "Scene": "official_noncombat",
+    "Palette": {
+     "themeA": [
+      "#f5f3ec",
+      "#d9d5c7",
+      "#8c8778"
+     ],
+     "themeB": [
+      "#7da8c9",
+      "#4c789c",
+      "#26435c"
+     ],
+     "iron": [
+      "#e6eef5",
+      "#b5c4d4",
+      "#687687"
+     ]
+    }
    }
   },
   "mizhu": {
@@ -2135,8 +2193,21 @@
     "Faction": "dong",
     "Scene": "official_noncombat",
     "Palette": {
-     "themeA": "#2a3a6a",
-     "themeC": "#8a8aa0"
+     "themeA": [
+      "#f5f2ea",
+      "#d6d0c3",
+      "#858074"
+     ],
+     "themeB": [
+      "#f0c869",
+      "#c29632",
+      "#6b4f14"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ]
     }
    }
   },
@@ -2169,9 +2240,26 @@
     "Faction": "taishan",
     "Scene": "official_noncombat",
     "Palette": {
-     "themeA": "#5a3a20",
-     "hair": "#2a2a2a",
-     "iron": "#8a6a40"
+     "themeA": [
+      "#f2e6cc",
+      "#cfb991",
+      "#7a6848"
+     ],
+     "themeC": [
+      "#9c3a2e",
+      "#6e2017",
+      "#3d0e09"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ],
+     "hair": [
+      "#262429",
+      "#141317",
+      "#08070a"
+     ]
     },
     "Portrait": "zangba"
    }
@@ -2202,8 +2290,21 @@
    "Look": {
     "Faction": "yuan",
     "Palette": {
-     "themeA": "#7a5a2a",
-     "hair": "#2a2a2a"
+     "themeA": [
+      "#526378",
+      "#324154",
+      "#18222e"
+     ],
+     "themeC": [
+      "#f0d478",
+      "#c4a035",
+      "#6e5514"
+     ],
+     "iron": [
+      "#f2f5fa",
+      "#c7d0de",
+      "#768091"
+     ]
     }
    }
   },
@@ -2233,8 +2334,21 @@
    "Look": {
     "Faction": "yuan",
     "Palette": {
-     "themeA": "#5a4a2a",
-     "hair": "#2a2a2a"
+     "themeA": [
+      "#f2ead8",
+      "#cfc4ab",
+      "#7d735e"
+     ],
+     "themeC": [
+      "#8f3830",
+      "#631e18",
+      "#380d09"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ]
     }
    }
   },
@@ -2400,8 +2514,26 @@
    "Look": {
     "Faction": "taishan",
     "Palette": {
-     "themeA": "#6a4a2a",
-     "hair": "#2a2a2a"
+     "themeA": [
+      "#d9a86c",
+      "#ab773c",
+      "#5e3e1b"
+     ],
+     "themeC": [
+      "#4a5a78",
+      "#2d3a52",
+      "#161e2e"
+     ],
+     "iron": [
+      "#e8eef7",
+      "#b8c4d6",
+      "#667080"
+     ],
+     "hair": [
+      "#3d3530",
+      "#241f1c",
+      "#120f0d"
+     ]
     },
     "Portrait": "sunguan"
    }
@@ -2626,7 +2758,24 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "dong"
+    "Faction": "dong",
+    "Palette": {
+     "themeA": [
+      "#f2d57c",
+      "#c49c35",
+      "#6e5214"
+     ],
+     "horseSkin": [
+      "#f2ebd8",
+      "#cfc4ab",
+      "#7d735e"
+     ],
+     "themeC": [
+      "#a83b3b",
+      "#782020",
+      "#420e0e"
+     ]
+    }
    }
   },
   "caoxing": {
@@ -3153,7 +3302,24 @@
    "Look": {
     "Portrait": "guotu",
     "Scene": "official_green_noncombat",
-    "Faction": "yuan"
+    "Faction": "yuan",
+    "Palette": {
+     "themeA": [
+      "#f5f2ea",
+      "#d6d0c3",
+      "#858074"
+     ],
+     "horseSkin": [
+      "#7a3448",
+      "#521c2c",
+      "#2b0c16"
+     ],
+     "themeC": [
+      "#f0c869",
+      "#c29632",
+      "#6b4f14"
+     ]
+    }
    }
   },
   "zongzheng": {
@@ -3239,8 +3405,26 @@
     "Faction": "shu",
     "Scene": "infantry_noncombat",
     "Palette": {
-     "themeA": "#3a3a40",
-     "hair": "#1a1a1a"
+     "themeA": [
+      "#45434d",
+      "#28262e",
+      "#121117"
+     ],
+     "themeC": [
+      "#9e3c34",
+      "#70201a",
+      "#3d0e0a"
+     ],
+     "iron": [
+      "#f5d77a",
+      "#c99b34",
+      "#6e5012"
+     ],
+     "hair": [
+      "#2b292e",
+      "#18171c",
+      "#0a090d"
+     ]
     }
    }
   },
@@ -3303,7 +3487,24 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Palette": {
+     "themeA": [
+      "#f0ece1",
+      "#ccc5b4",
+      "#7d7667"
+     ],
+     "themeC": [
+      "#465878",
+      "#2a3852",
+      "#151d2e"
+     ],
+     "iron": [
+      "#e6ecf5",
+      "#b8c3d4",
+      "#667080"
+     ]
+    }
    }
   },
   "gongdu": {
@@ -3330,7 +3531,24 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Palette": {
+     "themeA": [
+      "#f0d466",
+      "#c4a32f",
+      "#6e5912"
+     ],
+     "themeC": [
+      "#6e5638",
+      "#4a3720",
+      "#291c0e"
+     ],
+     "iron": [
+      "#f2d87c",
+      "#c49c35",
+      "#6b5014"
+     ]
+    }
    }
   },
   "villager": {
@@ -3430,7 +3648,19 @@
    "Look": {
     "Faction": "shu",
     "Portrait": "yiji",
-    "Scene": "official_blue_noncombat"
+    "Scene": "official_blue_noncombat",
+    "Palette": {
+     "iron": [
+      "#e0b478",
+      "#b07e42",
+      "#61411c"
+     ],
+     "themeA": [
+      "#a84646",
+      "#782424",
+      "#421010"
+     ]
+    }
    }
   },
   "huojun": {
@@ -3461,7 +3691,19 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "huojun"
+    "Portrait": "huojun",
+    "Palette": {
+     "iron": [
+      "#5c5b66",
+      "#3a3942",
+      "#1c1b21"
+     ],
+     "themeA": [
+      "#d9b46c",
+      "#a8823c",
+      "#5c451b"
+     ]
+    }
    }
   },
   "weiyan": {
@@ -3496,7 +3738,29 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "weiyan"
+    "Portrait": "weiyan",
+    "Palette": {
+     "iron": [
+      "#54505c",
+      "#34313b",
+      "#18161c"
+     ],
+     "horseSkin": [
+      "#7a342a",
+      "#521e17",
+      "#2b0d09"
+     ],
+     "horseMane": [
+      "#2b2428",
+      "#171316",
+      "#0a080a"
+     ],
+     "saddle": [
+      "#e0604a",
+      "#a83424",
+      "#5c1810"
+     ]
+    }
    }
   },
   "xushu_youth": {
@@ -3560,7 +3824,24 @@
    "Look": {
     "Portrait": "xushu",
     "Faction": "han",
-    "Scene": "official_noncombat"
+    "Scene": "official_noncombat",
+    "Palette": {
+     "themeA": [
+      "#f5f3ec",
+      "#d9d5c7",
+      "#8c8778"
+     ],
+     "themeB": [
+      "#7da8c9",
+      "#4c789c",
+      "#26435c"
+     ],
+     "iron": [
+      "#e6eef5",
+      "#b5c4d4",
+      "#687687"
+     ]
+    }
    }
   },
   "liubiao": {
@@ -4047,7 +4328,24 @@
    ],
    "Look": {
     "Faction": "wu",
-    "Portrait": "ganning"
+    "Portrait": "ganning",
+    "Palette": {
+     "themeA": [
+      "#f5f2ea",
+      "#d6d0c3",
+      "#858074"
+     ],
+     "themeB": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ]
+    }
    },
    "TraitAt": {
     "brocade_raider": 20
@@ -4472,7 +4770,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "zhangren"
+    "Portrait": "zhangren",
+    "Palette": {
+     "horseSkin": [
+      "#f5f7fc",
+      "#d8deeb",
+      "#969fb3"
+     ],
+     "horseMane": [
+      "#cfd5e0",
+      "#a2aab8",
+      "#656c78"
+     ],
+     "iron": [
+      "#4e515e",
+      "#30323d",
+      "#16171f"
+     ]
+    }
    },
    "Playable": true
   },
@@ -4596,7 +4911,19 @@
    ],
    "Look": {
     "Faction": "wei",
-    "Portrait": "xiahoushang"
+    "Portrait": "xiahoushang",
+    "Palette": {
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ],
+     "themeA": [
+      "#f0ebe1",
+      "#ccc4b4",
+      "#7d7668"
+     ]
+    }
    }
   },
   "mateng": {
@@ -4810,7 +5137,19 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Palette": {
+     "iron": [
+      "#f2f5fa",
+      "#cad4e0",
+      "#768291"
+     ],
+     "themeA": [
+      "#f2ead8",
+      "#cfc4ab",
+      "#7d735e"
+     ]
+    }
    },
    "Playable": true
   },
@@ -4958,7 +5297,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "machao"
+    "Portrait": "machao",
+    "Palette": {
+     "iron": [
+      "#f8fbff",
+      "#dde6f2",
+      "#8e9eb5"
+     ],
+     "horseSkin": [
+      "#fafbff",
+      "#e2e6f0",
+      "#a6aec0"
+     ],
+     "horseMane": [
+      "#f2ecd8",
+      "#cfc5a8",
+      "#877d64"
+     ]
+    }
    },
    "Playable": true
   },
@@ -4988,7 +5344,29 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "madai"
+    "Portrait": "madai",
+    "Palette": {
+     "iron": [
+      "#e6be7a",
+      "#b88a3e",
+      "#664818"
+     ],
+     "horseSkin": [
+      "#b8b0a4",
+      "#8f8679",
+      "#544e45"
+     ],
+     "horseMane": [
+      "#4a4540",
+      "#2e2b28",
+      "#171514"
+     ],
+     "themeA": [
+      "#66789c",
+      "#405275",
+      "#202b42"
+     ]
+    }
    },
    "Playable": true
   },
@@ -5019,7 +5397,29 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "maliang"
+    "Portrait": "maliang",
+    "Palette": {
+     "hair": [
+      "#f7f7fa",
+      "#d8dae0",
+      "#90949e"
+     ],
+     "saddle": [
+      "#f5f1e6",
+      "#d6cebc",
+      "#857d6c"
+     ],
+     "themeC": [
+      "#f0cc6e",
+      "#c49831",
+      "#6b4f12"
+     ],
+     "iron": [
+      "#fae28c",
+      "#cfa23a",
+      "#705114"
+     ]
+    }
    }
   },
   "masu": {
@@ -5139,7 +5539,19 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "wulan"
+    "Portrait": "wulan",
+    "Palette": {
+     "horseSkin": [
+      "#f5f6fa",
+      "#d8dce6",
+      "#999fad"
+     ],
+     "themeA": [
+      "#e6c36e",
+      "#b89035",
+      "#664c16"
+     ]
+    }
    },
    "Playable": true
   },
@@ -5169,7 +5581,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "leitong"
+    "Portrait": "leitong",
+    "Palette": {
+     "iron": [
+      "#d48c5e",
+      "#a15c34",
+      "#592e16"
+     ],
+     "horseSkin": [
+      "#d9b478",
+      "#ad8548",
+      "#634922"
+     ],
+     "horseMane": [
+      "#6b4a26",
+      "#452e16",
+      "#24170a"
+     ]
+    }
    },
    "Playable": true
   },
@@ -5201,7 +5630,19 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "liyan"
+    "Portrait": "liyan",
+    "Palette": {
+     "iron": [
+      "#fae28c",
+      "#d4a63a",
+      "#785312"
+     ],
+     "themeA": [
+      "#4a5270",
+      "#2c324a",
+      "#161929"
+     ]
+    }
    },
    "Playable": true
   },
@@ -5236,7 +5677,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "fazheng"
+    "Portrait": "fazheng",
+    "Palette": {
+     "themeA": [
+      "#484c66",
+      "#2a2d42",
+      "#141624"
+     ],
+     "themeB": [
+      "#a88cd4",
+      "#765aa6",
+      "#3e2b5e"
+     ],
+     "iron": [
+      "#e0e6f0",
+      "#aeb8c9",
+      "#606878"
+     ]
+    }
    }
   },
   "jiangwan": {
@@ -5268,7 +5726,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "jiangwan"
+    "Portrait": "jiangwan",
+    "Palette": {
+     "saddle": [
+      "#8f4a5c",
+      "#632838",
+      "#38121c"
+     ],
+     "themeC": [
+      "#d9b273",
+      "#a88042",
+      "#5e441d"
+     ],
+     "iron": [
+      "#e0b878",
+      "#ad8242",
+      "#5e431c"
+     ]
+    }
    }
   },
   "feiyi": {
@@ -5300,7 +5775,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "feiyi"
+    "Portrait": "feiyi",
+    "Palette": {
+     "saddle": [
+      "#5e7ea8",
+      "#3a5780",
+      "#1e304a"
+     ],
+     "themeC": [
+      "#e8edf5",
+      "#bcc7d6",
+      "#6c7685"
+     ],
+     "iron": [
+      "#e8eef7",
+      "#b8c4d6",
+      "#667080"
+     ]
+    }
    }
   },
   "kuaiqi": {
@@ -5420,7 +5912,19 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "mengda"
+    "Portrait": "mengda",
+    "Palette": {
+     "horseSkin": [
+      "#4d4a57",
+      "#2e2c36",
+      "#16151c"
+     ],
+     "themeA": [
+      "#9c3f4a",
+      "#6e222b",
+      "#3d0e14"
+     ]
+    }
    }
   },
   "wangping": {
@@ -5453,7 +5957,19 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "wangping"
+    "Portrait": "wangping",
+    "Palette": {
+     "iron": [
+      "#525663",
+      "#323540",
+      "#181a21"
+     ],
+     "themeA": [
+      "#5678a8",
+      "#34527d",
+      "#1a2b47"
+     ]
+    }
    }
   },
   "guohuai": {
@@ -5547,7 +6063,24 @@
    ],
    "Look": {
     "Faction": "wei",
-    "Portrait": "manchong"
+    "Portrait": "manchong",
+    "Palette": {
+     "themeA": [
+      "#f2f0ea",
+      "#d4d0c5",
+      "#858176"
+     ],
+     "themeB": [
+      "#f0c869",
+      "#c29632",
+      "#6b4f14"
+     ],
+     "iron": [
+      "#fae08a",
+      "#cfa238",
+      "#705014"
+     ]
+    }
    }
   },
   "jinxuan": {
@@ -5738,7 +6271,24 @@
    ],
    "Look": {
     "Faction": "shu",
-    "Portrait": "yanyan"
+    "Portrait": "yanyan",
+    "Palette": {
+     "iron": [
+      "#fae28c",
+      "#cfa23a",
+      "#705114"
+     ],
+     "themeA": [
+      "#f5f2eb",
+      "#d6d0c3",
+      "#878175"
+     ],
+     "hair": [
+      "#f2f2f5",
+      "#cfd2d9",
+      "#878b94"
+     ]
+    }
    }
   },
   "xusheng": {
@@ -5770,7 +6320,24 @@
    ],
    "Look": {
     "Faction": "wu",
-    "Portrait": "xusheng"
+    "Portrait": "xusheng",
+    "Palette": {
+     "themeA": [
+      "#e6c98a",
+      "#b8954f",
+      "#664f22"
+     ],
+     "themeB": [
+      "#f2f5fa",
+      "#c7d0de",
+      "#768091"
+     ],
+     "iron": [
+      "#f2f5fa",
+      "#c7d0de",
+      "#768091"
+     ]
+    }
    }
   },
   "panzhang": {
@@ -5802,7 +6369,24 @@
    ],
    "Look": {
     "Faction": "wu",
-    "Portrait": "panzhang"
+    "Portrait": "panzhang",
+    "Palette": {
+     "themeA": [
+      "#484654",
+      "#2a2833",
+      "#14131a"
+     ],
+     "themeB": [
+      "#eb6854",
+      "#b83b2a",
+      "#661b12"
+     ],
+     "iron": [
+      "#e0b878",
+      "#ad8242",
+      "#5e431c"
+     ]
+    }
    }
   }
  }
