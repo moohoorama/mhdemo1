@@ -4022,7 +4022,7 @@
   "ganning": {
    "Name": "감녕",
    "Biography": "자는 흥패. 장강의 수적 출신으로 비단 돛을 달고 다녔다. 황조를 떠나 손권을 따른다.",
-   "Class": "outlaw",
+   "Class": "marine",
    "Stats": [
     86,
     94,
@@ -4033,19 +4033,17 @@
    ],
    "Level": 30,
    "Traits": [
-    "swim",
     "charge_aim",
     "diamond"
    ],
    "Learn": [
-    "swim",
     "charge_aim",
     "diamond",
     "brocade_raider"
    ],
    "Equipment": [
     "copper_sword",
-    "cotton_clothes"
+    "leather_armor"
    ],
    "Look": {
     "Faction": "wu",
@@ -4675,7 +4673,8 @@
     "cotton_clothes"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "liuba"
    }
   },
   "chenjiao": {
@@ -4934,7 +4933,7 @@
    "Class": "royal_guard",
    "Stats": [
     92,
-    94,
+    97,
     47,
     93,
     73,
@@ -4944,19 +4943,22 @@
    "Traits": [
     "forced_march",
     "vanguard",
-    "lone_warrior"
+    "lone_warrior",
+    "reprisal"
    ],
    "Learn": [
     "forced_march",
     "vanguard",
-    "lone_warrior"
+    "lone_warrior",
+    "reprisal"
    ],
    "Equipment": [
     "copper_spear",
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "machao"
    },
    "Playable": true
   },
@@ -4985,7 +4987,8 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "Portrait": "madai"
    },
    "Playable": true
   },
@@ -5741,7 +5744,7 @@
   "xusheng": {
    "Name": "서성",
    "Biography": "자는 문향. 동오의 명장으로 침착하고 굳세며 수비와 포위전에 능하다.",
-   "Class": "guards",
+   "Class": "marine",
    "Stats": [
     82,
     85,
@@ -5772,8 +5775,8 @@
   },
   "panzhang": {
    "Name": "반장",
-   "Biography": "자는 문규. 동오의 용맹하고 과감한 맹장으로 추격과 기병 돌파에 능하다.",
-   "Class": "heavy_cavalry",
+   "Biography": "자는 문규. 동오의 용맹하고 과감한 맹장으로 추격과 강습에 능하다.",
+   "Class": "marine",
    "Stats": [
     84,
     74,
@@ -5784,17 +5787,17 @@
    ],
    "Level": 34,
    "Traits": [
-    "breakthrough",
+    "pursuit",
     "roar",
     "charge_aim"
    ],
    "Learn": [
-    "breakthrough",
+    "pursuit",
     "roar",
     "charge_aim"
    ],
    "Equipment": [
-    "steel_spear",
+    "steel_sword",
     "iron_armor"
    ],
    "Look": {

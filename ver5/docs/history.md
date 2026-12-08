@@ -2,6 +2,7 @@
 
 - `ver5/tools/doteditor/tools/mounted_kits/marine.py`, `ver5/tools/doteditor/units/marine.yaml`, `ver5/assets/sprites/marine.spr`: 청린 옻칠 경갑·금테 경투구·휜 수군 만도·청록 둥근 방패 콘셉트(후보 4)로 8방향 × 6동작(192프레임) 도트 스프라이트 신규 제작·빌드 — 진영색(`faction`)과 청록 갑옷(`themeA`)·금테(`themeB`)·감청 속옷(`themeC`) 태그 완전 분리, 셀 잘림 0건 검수.
 - `ver5/assets/data/classes.json`, `ver5/assets/data/terrain.json`, `ver5/assets/data/mapeditor.json`, `ver5/assets/data/characters.json`, `ver5/internal/content/terrain_test.go`, `ver5/internal/gui/uidemo_marine.go`: 승급 없는 Tier 2 오군 정예 수군 병종 `marine`(수군, 이동 5, 보너스 `[13,13,6,11,11,20]`, Lv1 `swim` 포함 수전 특화 특성 풀·플랜), 템플릿 캐릭터 `troop_marine`, `navy` 지형 보정(숲·황무지·구릉 90% / 여울 125% / 물웅덩이 +10%p / 배 전투 수상 130%, `swim` 합산 140%), 무도가 계열(`brawler`·`pugilist`·`fist_saint`) 전용 `brawler` 지형 보정(보병과 수군의 중간: 숲 100% / 황무지·구릉 95% / 여울 115% / 물웅덩이 +5%p / 배 전투 수상 120%), 수군 vs 중보병·근위병 전투 데모(`-ui marine`) 추가.
+- `ver5/assets/data/characters_story.json`, `ver5/assets/scenario/hero/{stage27r,stage27v,stage28r,stage36v}.json`: 오군 해군 장수 감녕(`ganning`)·서성(`xusheng`)·반장(`panzhang`) 병종을 `marine`(수군)으로 전환(클래스 풀 중복 특성 `swim`/`breakthrough` 정리 및 검·갑옷 장비 정합), 기존 오군 전투 4곳(`B27R` 적벽 3기, `B27V` 양양 2기, `B28R` 강릉 탈취 3기, `B36V` 강릉 구원 4기)에 `troop_marine`을 보병·궁병과 함께 혼합 배치.
 - 결과물: `result/20261208/wu-navy-unit-candidates/` (후보 5종 비교 시트·HTML 및 최종 8방 6동작·진영색 검수 시트).
 
 ## 2026-12-08 가상 36v 강릉 구원 · 열지 않은 문 (`B36V`) 구현

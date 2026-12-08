@@ -139,7 +139,7 @@
    "Facing": "NW"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 26,
    "Y": 4,
    "AI": true,
@@ -183,7 +183,7 @@
    "Facing": "NW"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 28,
    "Y": 5,
    "AI": true,

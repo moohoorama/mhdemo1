@@ -688,7 +688,7 @@
    "Faction": "wu"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 4,
    "Y": 21,
    "Rank": "troop",
@@ -724,7 +724,7 @@
    "Faction": "wu"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 11,
    "Y": 22,
    "Rank": "troop",
@@ -748,7 +748,7 @@
    "Faction": "wu"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 15,
    "Y": 23,
    "Rank": "troop",

@@ -459,7 +459,7 @@
    "GoalArea": 50
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 26,
    "Y": 14,
    "Rank": "troop",
@@ -498,7 +498,7 @@
    "GoalArea": 50
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 29,
    "Y": 14,
    "Rank": "troop",
@@ -524,7 +524,7 @@
    "GoalArea": 50
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_marine",
    "X": 30,
    "Y": 15,
    "Rank": "troop",
