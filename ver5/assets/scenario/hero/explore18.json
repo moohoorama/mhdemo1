@@ -406,6 +406,27 @@
       ]
      ]
     },
+    "도구점 점원": {
+     "At": [
+      18,
+      33
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "새 병법서가 들어왔소!|새로운 상품이오!",
+     "Talk": [
+      [
+       "도구점 점원",
+       "전장을 누비던 장수들의 병법서가 새로 들어왔소. 장수가 읽으면 그 자리에서 새 특성을 익히게 되지."
+      ],
+      [
+       "도구점 점원",
+       "이미 익힌 특성이거나 병종에 맞지 않으면 읽을 수 없으니, 가게 안에서 누구에게 맞는지 살펴보시오."
+      ]
+     ],
+     "Notice": "shop:xiapi"
+    },
     "대장장이": {
      "At": [
       23,
@@ -617,7 +638,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "xuzhou"
+     "Shop": "xiapi"
     },
     "늙은 점원": {
      "At": [

@@ -408,21 +408,22 @@ func shopIssues(d *content.Data, file, where string, a *content.ExploreArea, x *
 			continue
 		}
 		var talk []string
-		for _, l := range crier.Talk {
+		for _, l := range d.CrierTalk(file, "", crier) {
 			talk = append(talk, l[1])
 		}
+		chatter := d.CrierChatter(file, crier)
 		if len(talk) == 0 {
 			warn(shop, fmt.Sprintf("%s 앞에서 새 물건을 알리는 사람에게 말을 걸어도 할 말이 없습니다. 새 물건(%s)을 설명해야 합니다", e.name, strings.Join(names, ", ")))
 		}
 		if miss := missingNames(names, strings.Join(talk, " ")); len(talk) > 0 && len(miss) > 0 {
 			warn(shop, fmt.Sprintf("%s 앞에서 말을 걸었을 때 새 물건 %s 의 설명이 없습니다", e.name, strings.Join(miss, ", ")))
 		}
-		for _, text := range append(append([]string{}, talk...), strings.Split(crier.Chatter, "|")...) {
+		for _, text := range append(append([]string{}, talk...), strings.Split(chatter, "|")...) {
 			if num := productNumber(text); num != "" {
 				warn(shop, fmt.Sprintf("%s 앞의 안내 %q 에 상품 수치 %q 이(가) 있습니다. 값·회복량·능력치 숫자는 데이터가 바뀌면 어긋나므로 적지 않습니다", e.name, text, num))
 			}
 		}
-		if miss := missingNames(names, strings.Split(crier.Chatter, "|")...); len(miss) > 0 {
+		if miss := missingNames(names, strings.Split(chatter, "|")...); len(miss) > 0 {
 			warn(shop, fmt.Sprintf("%s 앞의 말풍선에 새 물건 %s 이(가) 없습니다", e.name, strings.Join(miss, ", ")))
 		}
 		front := e.at[1] - 2

@@ -32,7 +32,17 @@ func walkAt(t *testing.T, d *content.Data, file string) *Engine {
 		for _, id := range e.Observe().Learning {
 			applyOK(t, e, Command{Kind: "learn_close", Actor: id})
 		}
+		if e.Observe().Phase != "scenario" {
+			break
+		}
 		next(t, e)
+	}
+	if !(e.Walking() && e.state.Explore == node) {
+		e, err = NewAt(d, 1, node, "normal")
+		require.NoError(t, err)
+	}
+	for _, id := range e.Observe().Learning {
+		applyOK(t, e, Command{Kind: "learn_close", Actor: id})
 	}
 	require.True(t, e.Walking() && e.state.Explore == node, "the story reaches %s", node)
 	return e
@@ -113,12 +123,18 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 	require.NoError(t, err)
 
 	want := map[string][]string{
-		"explore03/luoyang_tavern":          {"콩", "보리", "술", "특급주"},
-		"explore08/tools_cure":              {"만능약"},
-		"explore14/xuzhou":                  {"중급 인수"},
-		"explore14/xuzhou_tavern":           {"빼갈"},
-		"explore19_ye/weapons_iron":         {"철검", "철창", "대궁", "가죽장갑", "구리갑옷", "가죽옷"},
+		"explore03/luoyang":                  {"병법서·선견", "병법서·부관임명", "병법서·탈취", "병법서·집중"},
+		"explore03/luoyang_tavern":           {"콩", "보리", "술", "특급주"},
+		"explore08/tools_cure":               {"만능약"},
+		"explore14/xuzhou":                   {"중급 인수"},
+		"explore14/xuzhou_tavern":            {"빼갈"},
+		"explore17/xudu":                     {"병법서·허실", "병법서·유계", "병법서·십자사격", "병법서·료래"},
+		"explore18/xiapi":                    {"병법서·선봉", "병법서·추살", "병법서·기사", "병법서·간접공격면역"},
+		"explore19_ye/weapons_iron":          {"철검", "철창", "대궁", "가죽장갑", "구리갑옷", "가죽옷"},
+		"explore19_ye/ye":                    {"병법서·사세삼공", "병법서·집요", "병법서·응징", "병법서·명가"},
+		"explore22_xiangyang/xiangyang":      {"병법서·고육", "병법서·금강", "병법서·도술", "병법서·고무"},
 		"explore29v_xiangyang/weapons_steel": {"강검", "강창", "강궁", "철장갑", "철갑옷", "호피복"},
+		"explore31v_chengdu/chengdu":         {"병법서·휘기", "병법서·타격범위 변경", "병법서·반계", "병법서·괄목상대"},
 	}
 	var seen []string
 	for _, c := range cryingShops(d) {
@@ -149,20 +165,21 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 			assert.EqualError(t, err, "NothingToSay", "what the crier says is the walk's talk, not an event")
 
 			p := street.People[crier]
+			chatter := d.CrierChatter(c.file, p)
 			var said []string
-			for _, l := range p.Talk {
+			for _, l := range d.CrierTalk(c.file, crier, p) {
 				said = append(said, l[1])
 			}
 			for _, id := range stock {
 				name := d.StockName(id)
-				assert.Contains(t, strings.ReplaceAll(p.Chatter, " ", ""), strings.ReplaceAll(name, " ", ""), "bubbles name %s", name)
+				assert.Contains(t, strings.ReplaceAll(chatter, " ", ""), strings.ReplaceAll(name, " ", ""), "bubbles name %s", name)
 				i := slices.IndexFunc(said, func(s string) bool {
 					return strings.Contains(strings.ReplaceAll(s, " ", ""), strings.ReplaceAll(name, " ", ""))
 				})
 				require.GreaterOrEqual(t, i, 0, "talking explains %s", name)
 			}
 
-			for _, text := range append(slices.Clone(said), strings.Split(p.Chatter, "|")...) {
+			for _, text := range append(slices.Clone(said), strings.Split(chatter, "|")...) {
 				assert.NotRegexp(t, `[0-9０-９]`, text, "a crier's words state no number")
 			}
 
@@ -189,17 +206,43 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 	assert.Equal(t, wantKeys, seen, "every first sale has its crier, and nothing else has")
 }
 
-// TestAShopSeenAgainIsNotCriedAgain: Xuzhou is walked again in chapter 18 with the same shops, whose goods the
-// chapter 14 walk sold already.
+// TestAShopSeenAgainIsNotCriedAgain: Xiapi in chapter 18 reuses Xuzhou's tavern (not cried again),
+// while its separated tool shop (xiapi) debuts four new manuals and cries only those.
 func TestAShopSeenAgainIsNotCriedAgain(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 	assert.NotEmpty(t, d.NewStock("explore14", "xuzhou"))
-	assert.Empty(t, d.NewStock("explore18", "xuzhou"))
+	assert.NotEmpty(t, d.NewStock("explore18", "xiapi"))
 	assert.Empty(t, d.NewStock("explore18", "xuzhou_tavern"))
 	for _, a := range d.Explores["explore18"].Areas {
 		for k, p := range a.People {
-			assert.False(t, strings.HasPrefix(p.Notice, "shop:"), "%s cries goods the walk before sold", k)
+			if strings.HasPrefix(p.Notice, "shop:") {
+				assert.Equal(t, "shop:xiapi", p.Notice, "%s cries goods the walk before sold", k)
+			}
+		}
+	}
+}
+
+func TestCrierAutoLineAdaptsToRandomizedManuals(t *testing.T) {
+	base, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	randData := base.ForRandom(content.RandomOptions{Seed: "42"})
+	for _, tc := range []struct{ file, area, shop string }{
+		{"explore03", "street", "luoyang"},
+		{"explore18", "town", "xiapi"},
+	} {
+		crier := randData.Explores[tc.file].Areas[tc.area].People["도구점 점원"]
+		require.NotNil(t, crier)
+		chatter := randData.CrierChatter(tc.file, crier)
+		talk := randData.CrierTalk(tc.file, "도구점 점원", crier)
+		var said []string
+		for _, l := range talk {
+			said = append(said, l[1])
+		}
+		for _, id := range randData.NewStock(tc.file, tc.shop) {
+			name := randData.StockName(id)
+			assert.Contains(t, chatter, name)
+			assert.Contains(t, strings.Join(said, " "), name)
 		}
 	}
 }

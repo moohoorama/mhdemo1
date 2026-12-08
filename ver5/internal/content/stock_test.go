@@ -105,12 +105,19 @@ func TestNewStockInTheRealStory(t *testing.T) {
 	}
 	sort.Strings(keys)
 	want := map[string][]string{
-		"explore03/luoyang_tavern":       {"bean", "barley", "liquor", "fine_liquor"},
-		"explore08/tools_cure":           {"cure_all"},
-		"explore14/xuzhou":               {"insu_mid"},
-		"explore14/xuzhou_tavern":        {"baijiu"},
-		"explore19_ye/weapons_iron":      {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
-		"explore29v_xiangyang/weapons_steel": {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
+		"explore03/luoyang":                  {"manual_foresight", "manual_deputy_appoint", "manual_plunder", "manual_focus"},
+		"explore03/luoyang_tavern":           {"bean", "barley", "liquor", "fine_liquor"},
+		"explore08/tools_cure":               {"cure_all"},
+		"explore14/xuzhou":                   {"insu_mid"},
+		"explore14/xuzhou_tavern":            {"baijiu"},
+		"explore17/xudu":                     {"manual_feint", "manual_spell_leech", "manual_cross_shot_art", "manual_liaolai"},
+		"explore18/xiapi":                    {"manual_vanguard", "manual_pursuit", "manual_horse_archery", "manual_missile_immunity"},
+		"explore19_ye/weapons_iron":          {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
+		"explore19_ye/ye":                    {"manual_four_generations", "manual_tenacity", "manual_retaliate", "manual_noble_house"},
+		"explore22_xiangyang/xiangyang":      {"manual_blood_pay", "manual_diamond", "manual_taoism", "manual_mind_aura"},
+		"explore28r_jiangxia/jiangxia":       {"insu_high"},
+		"explore29r_jiangling/weapons_steel": {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
+		"explore31v_chengdu/chengdu":         {"manual_inspire_prep", "manual_stance_prep", "manual_spell_reflect", "manual_rapid_growth"},
 	}
 	assert.Equal(t, want, got, "every first sale of the story; keys: %v", keys)
 }

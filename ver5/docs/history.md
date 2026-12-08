@@ -1,3 +1,24 @@
+## 2026-12-09 병법서 신상품 제외 해제, 하비·서주 상점 분리 및 호객꾼 대사/제목 자동 생성
+
+- `ver5/internal/content/stock.go`: `NewStock`에서 `ItemLearnTrait` 제외를 해제하고, `missingStockNames`·`CrierChatter`·`CrierTalk`을 추가해 `Notice: "shop:<id>"` 호객꾼이 아직 언급하지 않은 `NewStock` 상품 제목을 말풍선(`<상품명> 팝니다!`)과 대화 마지막 줄(`새로 들어온 물건은 ... 이오.`)로 자동 생성하도록 개선 — 랜덤 특성 모드에서 병법서 구성이 바뀌어도 이름 안내가 항상 실제 판매 목록과 일치하도록 함.
+- `ver5/internal/gui/explore.go`, `ver5/internal/scenegraph/rules.go`: 탐험 말풍선·대화 및 `shopIssues` 검사가 `CrierChatter`·`CrierTalk`를 사용하도록 연결.
+- `ver5/assets/data/shops.json`, `ver5/assets/scenario/hero/explore18.json`: 하비 도구점(`xiapi`)을 서주 도구점(`xuzhou`)에서 분리해 하비(`explore18`)에 병법서 4종(`선봉`·`추살`·`기사`·`간접공격면역`)이 신상품으로 잡히도록 수정.
+- `ver5/assets/scenario/hero/explore{03,17,18,19_ye,22_xiangyang,31v_chengdu}.json`: 6대 주도 도구점 문 앞에 `도구점 점원` 호객꾼(`Notice: "shop:<id>"`)을 배치하고, 병법서의 공통 용도·제약을 설명하는 대사를 추가(특정 특성명·수치 하드코딩 없음).
+- `ver5/internal/content/stock_test.go`, `ver5/internal/core/shop_advert_test.go`: 6대 주도 병법서 신상품·하비/서주 분리·랜덤 특성 모드 호객꾼 자동 대사 검증(`TestCrierAutoLineAdaptsToRandomizedManuals`) 반영.
+- 결과물: `result/20261209/manual-shop-criers-and-xiapi-split/` (`README.md`).
+
+## 2026-12-08 8장 평원현(`explore08.json`) 장비와 훈련 현병 배치 일치
+
+- `ver5/assets/scenario/hero/explore08.json`: 평원현 거리에서 훈련 대사를 외치는 `장비@town`(`[1, 6]` → `[1, 7]`, `Face: "SE"`)과 달리 현청 앞(`[33, 15]`·`[31, 15]`)에 떨어져 있던 훈련 대상 `현병`·`현병#1`(`Play: "attack"`, `Face: "NW"`)을 장비 앞 돌바닥 마당(`[5, 6]`·`[5, 8]`)으로 이동해 장비와 마주 보고 훈련하도록 수정하고, 현청 앞 경비 `현병#2`는 현청 입구(`[33, 15]`, `Face: "SW"`)에 배치.
+- 결과물: `result/20261208/ch05-pingyuan-zhangfei-soldiers/` (`README.md`, `before/frame-0350.png`, `before/frame-0440.png`, `after/frame-0350.png`, `after/frame-0440.png`).
+
+## 2026-12-08 랜덤 시드 위치 데이터(`random_seeds.json`) 및 천하도 피커 겹침 개선
+
+- `ver5/assets/data/random_seeds.json`: (1) `province` 레이어를 일관된 14주(`주(14)`)로 정비해 중복 `형남`·`형북`·`사주`를 제거하고, `양주`(강동)와 구별되도록 마초 근거지 량주를 `서량`으로 추가; (2) 춘추전국 고국명 13종(`진·초·제·연·조·위·한·오·월·파·촉·송·노`)을 `고국(13)`(`kingdom`) 레이어로 신설; (3) `macro` 레이어에 `형초`·`영남`(`jing`)을 추가하고 추상어 `고금`을 정리해 모든 권역이 비지 않도록 보완; (4) `city` 레이어를 권역별 핵심 도성 38개로 간추려 최소 `0.73°+` 간격을 확보하고, `landmark` 중복 지명(`당양`, `효정`, `사곡`) 정리 및 `번성`을 전장으로 이동.
+- `ver5/internal/gui/seed_picker.go`: 24개 초과 시 라벨을 숨기던 제한을 제거하고 위·아래·오른쪽·왼쪽 4방향 비겹침 배치(`tagCandidates`)와 핀 점 회피를 적용했으며, 그려진 라벨 박스 자체도 클릭/호버 히트박스로 등록해 인접 지명도 쉽게 선택할 수 있도록 개선.
+- `ver5/internal/content/randomize_test.go`: 모든 `(Layer, Region)` 조합 비공백 검증 및 동일 레이어 내 인접 좌표 겹침(`0.11°` 미만) 방지 회귀 테스트 추가.
+- 결과물: `result/20261208/random-seed-place-cleanup/` (`README.md`, `frames_final/frame-0080.png`, `frames_final/frame-0100.png`).
+
 ## 2026-12-08 산악지형보조(`mountain_footing`)에 황무지(`d`) +5% 추가
 
 - `ver5/internal/content/terrain.go`, `ver5/internal/core/rules.go`, `ver5/assets/data/traits.json`, `ver5/internal/core/officer_traits_test.go`: `GroundWasteland = 'd'` 상수를 추가하고 `FxAmbushFactor`(`산악지형보조`)가 `Ambush`·`Highland` 외에 구조물 없는 황무지(`d`)에서도 지형 보정 +5%를 주도록 확장(기습·고지사격 판정은 변경 없음), 특성 설명과 회귀 테스트 갱신 — 지계 책략 보정 지형(`d`, `u`, `U`)을 산악지형보조가 빠짐없이 다루도록 일관성 확보.
@@ -23,6 +44,14 @@
 - `ver5/internal/content/content.go`, `ver5/internal/content/randomize.go`: `Data`에 적용된 랜덤 옵션을 보관하는 `random RandomOptions` 필드와 `RandomOptions.normalized()`를 추가하고, `ForRandom`이 이미 동일한 옵션으로 랜덤화된 `Data`에 대해서는 재추첨 없이 그대로 반환(멱등성 보장)하도록 수정 — `fromState`가 `Engine.Apply`, `EquipmentUpgrades`, `core.Restore` 등에서 `e.data`를 재사용할 때마다 장비·장수 특성이 반복 재랜덤화되어 UI 표시(`장풍`)와 추천 문구(`추살 효과`)·엔진 내부 특성이 어긋나던 문제를 해소.
 - `ver5/internal/content/randomize_test.go`, `ver5/internal/core/equipment_advice_test.go`: `ForRandom` 반복 호출 및 `ForDifficulty` 연계 멱등성 테스트와 랜덤 모드에서 `Apply`/`EquipmentUpgrades` 후에도 `serpent_spear` 특성이 유지·일치함을 검증하는 회귀 테스트 추가.
 - 결과물: `result/20261208/fix-forrandom-double-apply/` (`summary.md`).
+
+## 2026-12-08 일기토 컷신 전용 가로형 JPG 도입, `TestDuelCutInPortraitsExist` 강제 및 서성·맹달 초상 재제작
+
+- `tools/illustrations/portraits/fullbody/{xusheng,mengda}.png`, `tools/illustrations/portraits/{xusheng,mengda}.png`, `ver5/assets/graphics/portraits/{xusheng,mengda}.png`: 화풍 참조 이미지(유비)의 큰 귓불·관모 특징이 전이되었던 서성(`xusheng`)·맹달(`mengda`) 초상을 고유 외형(서성: 의성계 도면·환도·붉은 망토·강변 갈대 가짜 성벽, 맹달: 용지가관 무수염 미남 무장 상체 구도·휘날리는 상투·금동 사자 견갑·철찰갑·자주 망토·검)으로 전면 재제작.
+- `ver5/assets/graphics/portraits/cutin/*.jpg` (53종, 총 2.1 MB), `tools/illustrations/build_duel_cutin.py`, `tools/illustrations/README.md`: 일기토 등장 무장 53명(시기별 `Later`·병종 폴백 포함)에 대해 이미지 모델(B안) 기반 얼굴·눈매 중심 가로형 컷신 JPEG(`560×214`, q86) 생성 및 누락분만 생성하는 자동화 스크립트·문서 추가 — 상체 초상 크롭 시 감녕 등 얼굴이 위로 잘리던 문제와 PNG 용량 부담을 동시에 해소.
+- `ver5/internal/duelview/view.go`, `ver5/internal/gui/{assets,look,duel,duel_cutin}.go`: `Fighter.CutIn`, `Assets.cutInPortrait` (`_ "image/jpeg"` 추가), `Game.cutInArt`를 도입하고 `cutPane`이 가로형 컷신 이미지를 비율 유지 커버·세로 중앙 정렬로 렌더링하도록 수정(없으면 기존 `Portrait` 폴백).
+- `ver5/internal/content/duel_cutin_test.go`, `ver5/Makefile`: 모든 스테이지 `Duels` 참가 무장의 `cutin/<키>.jpg` 존재를 검사하는 `TestDuelCutInPortraitsExist`를 추가해 `make test-design`에 편입 — 컷신 없는 장수로 일기토를 만들면 즉시 테스트 실패하도록 방지.
+- 결과물: `result/20261208/duel-cutin-portrait-samples/` (`comparison_sheet.jpg`, `recent_faces.jpg`, `all_53_cutins.jpg`, `ingame_zhaoyun_ganning/`).
 
 ## 2026-12-08 병법서(특성 습득 소모품) 6대 주도 상점 도입 · 자동 메타 · 아이콘 합성 · 랜덤 연동
 
@@ -6071,3 +6100,16 @@
 - 2026-12-08: `ver5/assets/data/traits.json`: `deputy_appoint`(부관임명) 습득 비용을 `700` → `500`으로 인하 — 중반 전직 직후 부관 운용 진입 장벽 완화 및 연의 끝(`B33R`)까지 부관 조합 검증
 - 2026-12-08: `ver5/internal/autoplay/explore.go`: 상점 인수 구매(`ItemPromote`) 및 인수 예산 유보(`sealReserve`) 대상을 상위 8명(`party`)에서 전체 아군(`all`)으로 확장 — 레벨 8위 밖 주력·보조 장수들도 자금이 있으면 인수를 구매해 레벨 높은 순으로 빠르게 전직하도록 개선
 - 2026-12-08: `tools/spritetool/assets/ver5-weather/{README.md,build.py}`, `ver5/assets/graphics/effects/weather.{png,json}`, `ver5/internal/gui/{assets.go,field_weather.go,uidemo_weather.go}`: 전투 4종 날씨(`rain`, `wind`, `fog`, `snow`)를 런타임 벡터 생성에서 미리 만든 도트 아틀라스(`FilterPixelated`) 기반으로 교체하고, 카메라 중심 약한 원근 3D 좌표계 `(wx, wy, h)`(`p = 1 + k·h`)로 스크롤 연동(지면 파문·저층 안개 1:1 고정, 공중 입자 고도별 시차) 및 3단계 스타일 프리셋(`SetWeatherStyle(1..3)`, 기본값: 비 v2 / 강풍·안개·눈 v3 확정) 적용 — 4종×3버전 스크롤 MP4·JPG 비교 산출 (`result/20261208/weather-3d-dot-sprites/`)
+- 2026-12-08: `ver5/internal/gui/{windows,game,text_entry}.go`, `ver5/internal/gui/{difficulty_window_test,text_entry_test,uidemo_difficulty}.go`: 난이도 선택 창 랜덤 모드·시드 UI 개편 — (1) 글리프가 깨지던 `☐/☑` 체크박스를 `toggleBtn` 토글 버튼(`특성 랜덤 모드`, `적 장수도 랜덤`)으로 교체, (2) 랜덤 모드 ON/OFF 시 창 크기(`w=640, h=84+len*96+136`)가 변하지 않도록 고정하고 비활성 시에도 동일 레이아웃 유지, (3) `g.btn`이 덮어쓰던 시드 입력창을 전용 편집 필드(`addButton`+음각 배경+금색 활성 테두리+클리핑/가로 스크롤+`지우기` 버튼+`Cmd/Ctrl+A`·`Cmd+Backspace`+팝업 기준 `caretRect` 보정)로 수정하고 바깥 클릭/창 닫기 시 편집 커밋 처리 (`result/20261208/difficulty-random-ui/`)
+- 2026-12-08: `ver5/assets/data/random_seeds.json`(새), `ver5/internal/content/{content,randomize,randomize_test}.go`, `ver5/internal/gui/{seed_picker,windows,game,difficulty_window_test,uidemo_difficulty}.go`: 난이도 창 시드 자유 텍스트 입력을 제거하고 3슬롯(`위치`·`형용사`·`장수`) 선택형 피커로 전면 교체 — (1) `randomize.go` 하드코딩 단어 사전을 `assets/data/random_seeds.json`(`Places` 128·`Adjectives` 64·`Officers` 128, 계층·좌표·분류·진영·문무 메타 포함)으로 분리해 엔진 순수성(`TestEngineSourceNamesNoGameContent`) 시드 이름 위반 제거, (2) 천하도(`inkmap/map.png`) 레이어/권역 줌인 선택 창(`seed_place`), 4분류 4×4 형용사 선택 창(`seed_adj`), 진영·문무·초상화 장수 선택 창(`seed_officer`) 구현 및 `gui`/`content`/`core` 테스트·4종 해상도 시트 검증 (`result/20261208/difficulty-random-ui/`)
+- 2026-12-08: `ver5/internal/gui/{windows,seed_picker,difficulty_window_test,uidemo_difficulty}.go`: 사용자 피드백 반영 — (1) `적 장수도 랜덤` 토글 및 적용을 디버그 전용(`g.Debug`)으로 제한해 일반 난이도 창에서 숨김, (2) `seed_officer` 장수 선택 창을 초상화·부제 없이 이름 전용 버튼으로 단순화하고 `golang.org/x/text/collate` 기반 로캘 표시 이름 오름차순 정렬(추후 다국어 확장 대응) 적용 (`result/20261208/difficulty-random-ui/`)
+- 2026-12-08: `ver5/assets/scenario/hero/{story37v,explore37v_jiangling,stage37v}.json`, `ver5/assets/scenes/ch37v.json`: 가상 `37v 육구 안개전`의 3전선 진용·스토리 정합성 정비 — (1) 강릉 구원 급보 직후 남정 관청 씬(`c37v-hanzhong`)을 추가해 장비·법정·오의·이엄·맹달·장임의 한중 잔류(장안 견제)를 명시, (2) 강릉 관청 씬(`c37v-council`)에서 관우·미방 치하 및 관우·서서·관평·미방·주창의 형주 수비 인계 반영, (3) `B37V` 5턴 남쪽 보루 별동대를 장비→위연(+방통)으로 교체하고 `Excluded`·`Whereabouts` 정비 및 육손 복병대 `Shift: -0.03` 재캘리브레이션(`+9`, Lv64, 4/5, 상 등급 유지) (`result/20261208/37v-roster-story-fix/`)
+
+## 2026-12-09 (가상 38v 양양 대공방 구현 및 37v 복선 보강)
+- `ver5/assets/scenario/hero/story37v.json`, `ver5/assets/scenes/ch37v.json`, `ver5/assets/scenario/hero/explore37v_jiangling.json`: 서서의 한중·양양 위협 경고와 제갈량의 양양 집중 예측·상용 원군(이엄·맹달·오의) 대기 복선 추가 — 37v에서 38v 양양 대공방으로 자연스럽게 연결
+- `ver5/tools/mapgen/layouts/hero/map38v.txt`, `ver5/assets/scenario/hero/maps/map38v.json`: `36×28` 양양 대공방 전장 맵 신규 생성 — ㄱ자 한수·서쪽 여울 단독 도하·만산/현산 고개·서/남 강변 진채·중앙 양양성(3×3 내곽 4성문) 구현
+- `ver5/assets/scenario/hero/story38v.json`, `ver5/assets/scenario/hero/explore38v_xiangyang.json`, `ver5/assets/scenes/ch38v.json`, `ver5/assets/scenario/hero/scenario.json`: 38v 시나리오(말릉 본영·번성 위군 본영·양양 작전회의·오의 합류·양양성 탐험·승전 보고) 작성 및 `3막-가상` 등록 — 3전선 구도 및 39v 말릉 연계
+- `ver5/assets/scenario/hero/stage38v.json`: `B38V` 양양 대공방 전투 스테이지 구현 및 난이도 **상 (`+9`, Lv66, 4/5승, 8.2턴)** 캘리브레이션 — 4방향 위군 공세·진채 함락 증원·인접 일기토 2종·비법서 보상 구성
+- `ver5/internal/autoplay/calibrate.go`: `TraceStage`에 `post-prepare learn` 루프 추가 — 신규 합류 장수 승급 시 `LearningPending` 오류 방지
+- `ver5/tools/mapgen/layouts/hero/map38v.txt`, `ver5/assets/scenario/hero/maps/map38v.json`, `ver5/assets/scenario/hero/story38v.json`, `ver5/assets/scenario/hero/explore38v_xiangyang.json`: 한수·만산/현산 지형을 자연 곡선으로 개정하고 산기슭 강변 2칸 평지길(양양-서쪽진채-상용, 양양-남쪽진채-남쪽)만 남기며 대사 지형명 일치 — 직선 강·산 및 도하 도로 어색함 해소
+- `ver5/assets/scenario/hero/stage38v.json`: 위군 4방향 AI를 `Policy: march` + `GoalArea`(진채 점령 후 증원·양양 본진 전환)로 변경, 양양 4성문+본진 수비병 배치, 일기토 2종을 무승부(`draw`) 및 무력 차 합수(22합/25합)로 보강, 난이도 **상 (`+7`, Lv64, 4/5승, 13.6턴)** 재캘리브레이션 — 진채 점령 압박 강화 및 일기토 공식 테스트 충족

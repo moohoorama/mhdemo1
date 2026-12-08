@@ -96,6 +96,16 @@
     "route_map",
     "war_horse",
     "insu_mid",
+    "cure_all"
+   ]
+  },
+  "xiapi": {
+   "Name": "도구점",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
     "cure_all",
     "manual_vanguard",
     "manual_pursuit",

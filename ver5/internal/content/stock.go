@@ -1,6 +1,10 @@
 package content
 
-import "slices"
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
 
 // walkRef is where a walk (an explore file) stands in the story: its chapter, and its place in that chapter's nodes.
 type walkRef struct {
@@ -77,9 +81,6 @@ func (d *Data) NewStock(file, shop string) []string {
 	}
 	var out []string
 	for _, id := range d.Shops[shop].Items {
-		if d.Items[id].Effect == ItemLearnTrait {
-			continue
-		}
 		if !sold[id] {
 			out = append(out, id)
 		}
@@ -93,4 +94,76 @@ func (d *Data) StockName(id string) string {
 		return e.Name
 	}
 	return d.Items[id].Name
+}
+
+// missingManualNames returns the display names of ItemLearnTrait items in NewStock(file, shop)
+// that do not appear in texts (ignoring spaces).
+func (d *Data) missingManualNames(file, shop string, texts ...string) []string {
+	stock := d.NewStock(file, shop)
+	if len(stock) == 0 {
+		return nil
+	}
+	joined := strings.ReplaceAll(strings.Join(texts, " "), " ", "")
+	var miss []string
+	for _, id := range stock {
+		if d.Items[id].Effect != ItemLearnTrait {
+			continue
+		}
+		name := d.StockName(id)
+		if !strings.Contains(joined, strings.ReplaceAll(name, " ", "")) {
+			miss = append(miss, name)
+		}
+	}
+	return miss
+}
+
+// CrierChatter returns p.Chatter with auto-generated "<item> 팝니다!" bubbles appended for any ItemLearnTrait
+// item in NewStock not already named in p.Chatter, so randomized manuals stay accurate.
+func (d *Data) CrierChatter(file string, p *ExplorePerson) string {
+	if p == nil {
+		return ""
+	}
+	shop, ok := strings.CutPrefix(p.Notice, "shop:")
+	if !ok {
+		return p.Chatter
+	}
+	miss := d.missingManualNames(file, shop, strings.Split(p.Chatter, "|")...)
+	if len(miss) == 0 {
+		return p.Chatter
+	}
+	var parts []string
+	if p.Chatter != "" {
+		parts = append(parts, p.Chatter)
+	}
+	for _, name := range miss {
+		parts = append(parts, name+" 팝니다!")
+	}
+	return strings.Join(parts, "|")
+}
+
+// CrierTalk returns p.Talk with one auto-generated line appended that lists any ItemLearnTrait item names in
+// NewStock not already mentioned in p.Talk, keeping the crier's dialogue accurate under randomized manuals.
+func (d *Data) CrierTalk(file, speaker string, p *ExplorePerson) []Line {
+	if p == nil {
+		return nil
+	}
+	shop, ok := strings.CutPrefix(p.Notice, "shop:")
+	if !ok {
+		return p.Talk
+	}
+	var said []string
+	for _, l := range p.Talk {
+		said = append(said, l[1])
+	}
+	miss := d.missingManualNames(file, shop, said...)
+	if len(miss) == 0 {
+		return p.Talk
+	}
+	sp := speaker
+	if sp == "" && len(p.Talk) > 0 {
+		sp = p.Talk[0][0]
+	}
+	out := slices.Clone(p.Talk)
+	out = append(out, Line{sp, fmt.Sprintf("새로 들어온 물건은 %s 이오.", strings.Join(miss, ", "))})
+	return out
 }

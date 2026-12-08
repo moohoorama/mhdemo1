@@ -158,8 +158,8 @@ func (g *Game) exploreDef(e *core.Engine, o core.Observation, w *exploreWalk) *s
 		}
 		def.Cast[key] = scenes.Actor{At: at(p.At), Face: p.Face, Faction: p.Faction, Sprite: p.Sprite, Pose: p.Pose}
 		w.people[key] = v.Key
-		if p.Chatter != "" {
-			def.Ambient = append(def.Ambient, scenes.Step{Actor: key, Chatter: p.Chatter})
+		if ch := g.S.Data.CrierChatter(e.ExploreName(), p); ch != "" {
+			def.Ambient = append(def.Ambient, scenes.Step{Actor: key, Chatter: ch})
 		}
 		w.rest[key] = 1 + float64(len(key)%5)/2
 	}
@@ -575,7 +575,7 @@ func (g *Game) exploreArrive() {
 				g.openOverlay("shop")
 				g.turnBack(aim.person)
 			default:
-				g.startExploreTalk(aim.person, person.Talk)
+				g.startExploreTalk(aim.person, g.S.Data.CrierTalk(g.S.Engine.ExploreName(), aim.person, person))
 			}
 		}
 	case aim.sign != nil:
