@@ -107,7 +107,7 @@
    "Facing": "NW"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_brawler",
    "X": 19,
    "Y": 19,
    "Group": "camp",
@@ -122,7 +122,7 @@
    "Shift": -0.12
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_brawler",
    "X": 20,
    "Y": 18,
    "Group": "camp",

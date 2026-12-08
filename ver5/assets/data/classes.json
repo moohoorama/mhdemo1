@@ -1480,6 +1480,71 @@
     }
    ]
   },
+  "marine": {
+   "Name": "수군",
+   "Desc": "청린 경갑과 만도로 무장한 오의 정예 수군. 강과 여울에서 강하며 승급하지 않는다.",
+   "Terrain": "navy",
+   "Attack": "melee",
+   "Weapon": "sword",
+   "Armor": "armor",
+   "Move": 5,
+   "Range": 1,
+   "Bonus": [
+    13,
+    13,
+    6,
+    11,
+    11,
+    20
+   ],
+   "HPFactor": 3,
+   "MPBase": 22,
+   "RecoveryBase": 2,
+   "Tier": 2,
+   "Sprite": "marine",
+   "Portrait": "guards",
+   "Pool": [
+    "swim",
+    "diagonal",
+    "brace_prep",
+    "shield_art",
+    "footwork",
+    "vital_strike",
+    "breakthrough",
+    "counter_boost",
+    "composure"
+   ],
+   "Plan": [
+    {
+     "Level": 1,
+     "Trait": "swim"
+    },
+    {
+     "Level": 10,
+     "Trait": "diagonal"
+    },
+    {
+     "Level": 20,
+     "Trait": "footwork"
+    },
+    {
+     "Level": 30,
+     "Trait": "breakthrough"
+    },
+    {
+     "Level": 40,
+     "Trait": "shield_art"
+    },
+    {
+     "Level": 50,
+     "Trait": "counter_boost"
+    },
+    {
+     "Level": 60,
+     "Trait": "composure"
+    }
+   ]
+  },
   "bandit": {
    "Name": "적병",
    "Desc": "재물을 노리는 무뢰배.",
@@ -1661,7 +1726,7 @@
   "brawler": {
    "Name": "무도가",
    "Desc": "맨주먹으로 싸우는 무술가.",
-   "Terrain": "infantry",
+   "Terrain": "brawler",
    "Attack": "melee",
    "Weapon": "fist",
    "Armor": "robe",
@@ -1699,7 +1764,7 @@
   "pugilist": {
    "Name": "권사",
    "Desc": "철 장갑을 낀 주먹으로 싸우는 중급 무술가.",
-   "Terrain": "infantry",
+   "Terrain": "brawler",
    "Attack": "melee",
    "Weapon": "fist",
    "Armor": "robe",
@@ -1747,7 +1812,7 @@
   "fist_saint": {
    "Name": "권성",
    "Desc": "사자 갑주를 두른 권법의 달인. '장풍'을 익히면 두 칸 앞의 적까지 친다.",
-   "Terrain": "infantry",
+   "Terrain": "brawler",
    "Attack": "melee",
    "Weapon": "fist",
    "Armor": "robe",

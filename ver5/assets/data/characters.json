@@ -1304,6 +1304,50 @@
    ],
    "Look": {}
   },
+  "troop_marine": {
+   "Name": "수군",
+   "Class": "marine",
+   "Stats": [
+    52,
+    46,
+    34,
+    50,
+    48,
+    46
+   ],
+   "Level": 4,
+   "Template": true,
+   "Traits": [],
+   "Learn": [],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wu"
+   }
+  },
+  "troop_brawler": {
+   "Name": "무도가",
+   "Class": "fist_saint",
+   "Stats": [
+    50,
+    48,
+    30,
+    40,
+    40,
+    45
+   ],
+   "Level": 4,
+   "Template": true,
+   "Traits": [],
+   "Learn": [],
+   "Equipment": [
+    "cloth_gloves",
+    "cotton_clothes"
+   ],
+   "Look": {}
+  },
   "troop_archer": {
    "Name": "일반 부대",
    "Class": "repeating_crossbow",
@@ -1569,6 +1613,56 @@
     "Sprite": "commoner_elder",
     "Sprites": {
      "light_infantry": "commoner_elder"
+    }
+   }
+  },
+  "chendao": {
+   "Name": "진도",
+   "Biography": "자는 숙지. 예주 여남 사람. 말수가 적고 묵묵히 유비의 곁을 지키는 호위무장으로, 훗날 조운에 버금가는 충용으로 이름을 알린다.",
+   "Class": "guards",
+   "Stats": [
+    76,
+    72,
+    65,
+    72,
+    74,
+    72
+   ],
+   "Level": 3,
+   "Playable": true,
+   "Traits": [
+    "physical_ward",
+    "discipline",
+    "bodyguard"
+   ],
+   "Learn": [
+    "physical_ward",
+    "discipline",
+    "bodyguard"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "chendao",
+    "Palette": {
+     "themeA": [
+      "#b8bcc4",
+      "#868b94",
+      "#545860"
+     ],
+     "themeB": [
+      "#9ea3ac",
+      "#6f747d",
+      "#44484f"
+     ],
+     "themeC": [
+      "#7a7e86",
+      "#545860",
+      "#34373c"
+     ]
     }
    }
   }

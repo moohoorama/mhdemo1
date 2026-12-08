@@ -117,6 +117,8 @@ func TestBoatsOpenTheWater(t *testing.T) {
 		}
 	})
 	t.Run("with boats foot soldiers are at home, horses slow, machines stay ashore", func(t *testing.T) {
+		assert.Equal(t, Terrain{Factor: 1.3, Cost: 1}, d.Move("navy", cell("w--"), true))
+		assert.Equal(t, Terrain{Factor: 1.2, Cost: 1}, d.Move("brawler", cell("w--"), true))
 		assert.Equal(t, Terrain{Factor: 1.1, Cost: 1}, d.Move("infantry", cell("w--"), true))
 		assert.Equal(t, Terrain{Factor: 1.1, Cost: 1}, d.Move("bandit", cell("w--"), true))
 		assert.Equal(t, Terrain{Factor: 1, Cost: 1}, d.Move("archer", cell("w--"), true))

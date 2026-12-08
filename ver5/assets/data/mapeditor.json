@@ -24,6 +24,10 @@
      {
       "ID": "chariot",
       "Name": "전차대"
+     },
+     {
+      "ID": "marine",
+      "Name": "수군"
      }
     ]
    },
