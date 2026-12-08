@@ -93,7 +93,7 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 			picked = &r
 		}
 	}
-	g.itemIcon(dst, g.itemIconOf(s.item), float64(x+19), float64(y+3), .75, false)
+	g.itemIconByID(dst, s.item, float64(x+19), float64(y+3), .75, false)
 	g.label(dst, it.Name+" — 누구에게 쓸까요?", float64(x+56), float64(y), 16, gold)
 	sub := fmt.Sprintf("남은 수 ×%d", o.Inventory[s.item])
 	if it.Effect == content.ItemPromote {
@@ -128,11 +128,11 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 	card := image.Rect(x+16+tableW+16, y, x+w-16, y+h)
 	g.card(dst, card)
 	cx, cy := float64(card.Min.X+14), float64(card.Min.Y+14)
-	g.itemIcon(dst, g.itemIconOf(s.item), cx+3, cy+3, 1.5, false)
+	g.itemIconByID(dst, s.item, cx+3, cy+3, 1.5, false)
 	g.label(dst, it.Name, cx+64, cy, 18, gold)
 	kindLabel := "소모품 · 인수"
 	if it.Effect == content.ItemLearnTrait {
-		kindLabel = "소모품 · 비법서"
+		kindLabel = "소모품 · 병법서"
 	}
 	g.label(dst, kindLabel, cx+64, cy+28, 12, muted)
 	cy += 62

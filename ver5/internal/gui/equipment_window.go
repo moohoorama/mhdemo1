@@ -6,6 +6,7 @@ import (
 	"image/color"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"srpg/internal/content"
 	"srpg/internal/core"
 )
 
@@ -331,6 +332,36 @@ func (g *Game) itemIcon(dst *ebiten.Image, icon string, x, y, k float64, dim boo
 		c = color.NRGBA{R: 70, G: 62, B: 56, A: 140}
 	}
 	g.drawUI(dst, "item_"+icon, 0, x, y, k, c)
+}
+
+// itemIconByID draws an item or equipment icon by its content ID; learn_trait manuals overlay
+// their trait's icon (shape by kind, colour by tone) onto the book cover.
+func (g *Game) itemIconByID(dst *ebiten.Image, id string, x, y, k float64, dim bool) {
+	g.itemIcon(dst, g.itemIconOf(id), x, y, k, dim)
+	it, ok := g.S.Data.Items[id]
+	if !ok || it.Effect != content.ItemLearnTrait || it.Trait == "" {
+		return
+	}
+	g.drawManualTraitBadge(dst, it.Trait, x, y, 32*k, dim, 1)
+}
+
+// drawManualTraitBadge stamps a learn_trait manual's trait icon onto the bottom-right corner
+// of the book icon of size s at (x, y) so both the book and the trait emblem read clearly.
+func (g *Game) drawManualTraitBadge(dst *ebiten.Image, traitID string, x, y, s float64, dim bool, alpha float64) {
+	badge := s * .52
+	bx := x + s - badge + s*.04
+	by := y + s - badge + s*.04
+	pad := badge * .10
+	bg := color.NRGBA{R: 16, G: 14, B: 12, A: 185}
+	if alpha < 1 {
+		bg = fade(bg, alpha)
+	}
+	rect(dst, float32(bx-pad), float32(by-pad), float32(badge+pad*2), float32(badge+pad*2), bg)
+	if dim {
+		g.drawDimmedTraitIcon(dst, traitID, bx, by, badge)
+		return
+	}
+	g.traitIconOf(dst, traitID, bx, by, badge)
 }
 
 func (g *Game) openPicker(slot string) {

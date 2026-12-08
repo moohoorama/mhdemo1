@@ -1,3 +1,13 @@
+## 2026-12-08 병법서(특성 습득 소모품) 6대 주도 상점 도입 · 자동 메타 · 아이콘 합성 · 랜덤 연동
+
+- `ver5/internal/content/content.go`, `ver5/internal/content/stock.go`: `ItemLearnTrait` 아이템의 `Icon`(기본 `primer`)·`Name`(`병법서·<특성명>`)·`Desc`를 `Trait` ID에서 자동 생성하는 `fillLearnTraitItem`을 `Data.link()`에 추가하고, 지역 특산 병법서가 전역 신상품 알림(`NewStock`)에 섞이지 않도록 제외 — `Trait` ID와 가격만 적으면 병법서가 자동 구성되도록 단순화.
+- `ver5/internal/content/randomize.go`: `ForRandom`에서 `out.Items`를 복제해 `ItemLearnTrait` 아이템을 `Requires` 없는 동급(`costBand`) 특성으로 중복 없이 랜덤 치환하고 이름·설명을 갱신하며, `pangtong_manual`은 랜덤화된 방통의 `Requires` 없는 최고 비용 특성과 연동 — 랜덤 모드에서도 병법서와 방통의 유품 설정이 일관되게 동작하도록 함.
+- `ver5/internal/core/formation.go`, `ver5/internal/core/learn_trait_item_test.go`: `CanLearnTraitOfficer` 추가 및 `CanLearnTraitAway`에 `!e.TraitIdle`(`Needs` 충족 여부) 검사를 추가, 자동 메타·조건 차단·랜덤화 단위 테스트 추가 — 보병 유비에게 `기사`를 먹이는 등 조건 미달 실수를 방지하고 상점에서도 사용 가능 장수를 조회할 수 있도록 함.
+- `ver5/assets/data/items.json`, `ver5/assets/data/shops.json`, `ver5/assets/scenario/hero/explore{22,23,28v,29v,35v}_xiangyang.json`, `ver5/assets/scenario/hero/explore31v_chengdu.json`: 6개 주(州) 주도(`luoyang`, `xuzhou`, `xudu`, `ye`, `xiangyang`, `chengdu`)에 지역·세력 색깔을 살린 병법서 24종(5,000~15,000금)을 배치하고 양양·성도 전용 상점 연결, `pangtong_manual` 아이콘을 실존 책 스프라이트(`sanlue`)로 교정.
+- `ver5/internal/gui/{equipment_window,acquire,goods,shop,party,insu,uidemo_manuals}.go`: 책 아이콘 우하단에 특성 아이콘을 런타임 합성하는 `itemIconByID`·`drawManualTraitBadge` 추가, 상점 `shopGainStrip` 및 소지품 상세에 사용 가능 동료 목록과 클릭 가능한 특성 칩 표시, `manuals` UI 데모 추가.
+- `ver5/internal/gui/{look,player,look_test}.go`: 고유 스프라이트를 가진 장수(관우·장비·조운 등)가 전용 `horse_archer` 스프라이트 없이 `기사`로 원거리 사격할 때 일반 궁기병으로 변신하지 않고 원래 모습 그대로 공격 모션을 취하며 화살이 나가도록 수정.
+- 결과물: `result/20261208/trait-manuals-and-shops/` (`README.md`, `captures/frame-0080.png`, `captures/frame-0110.png`).
+
 ## 2026-12-08 탐험 중 난이도 변경, 성장 속도 통일 및 히든 확률 보정 도입
 
 - `ver5/assets/data/game.json`, `ver5/internal/content/content.go`, `ver5/internal/content/validate.go`: `flat_easy`·`flat_normal`·`flat_hard` 완만 난이도를 삭제하고 4단계(`casual` 쉬움 / `easy` 일반 / `normal` 어려움 / `hard` 매우 어려움)의 성장 속도를 매우 어려움(`XPPct: 80`)으로 통일, `Rules.JoinShiftFixed: 0.15`와 `Rules.JoinLevelShift()`를 추가해 신규 합류 장수 레벨도 매우 어려움 기준으로 고정, `Difficulty`에 공방 보정(`DealtPct`/`TakenPct`)·일반 명중 보정(`HitBias`: 쉬움 15, 일반 10)·행운 보정(`LuckBias`: 쉬움·일반·어려움 true) 필드를 추가 — 시나리오 진행 도중 난이도를 자유롭게 변경해도 성장 곡선 역전이나 영입 꼼수가 생기지 않도록 구조 통일.
@@ -14,6 +24,17 @@
 - `ver5/assets/data/characters.json`, `ver5/assets/data/characters_story.json`: 고유 조형 없는 촉 아군 동일 병종 장수 24건(친위대·군사·근위병·연노병·상서·의적·노기병·전차대) 및 위·오·동탁여포·원소 적군 주요 장수 19건(보병·의적·수군·문관 중심, 이각의 보병 `horseSkin` 오기입 수정 포함)에 캐릭터별 `Look.Palette` 부여.
 - `ver5/internal/content/officer_palette_test.go`, `ver5/Makefile`, `ver5/docs/presentation-sprite.md`, `AGENTS.md`: 좌하(SW) 대기 모션 기준 병종 재색 면적(`faction ≥ 7%`, 합계 `≥ 30%`)·무효 `Look.Palette`·아군 동병종 쌍 색차(`Mean dE ≥ 25`)·전장 장수 vs 일반 병종 색차(`Mean dE ≥ 30`, `OnlyShrink` 23건 베이스라인)를 자동 검증하는 `TestOfficerPaletteDistinction` 추가 및 `make test-design` 편입, 문서 규칙화 — 신규 병종·장수 추가 시 시인성 회귀를 자동으로 방지하기 위함.
 - 결과물: `result/20261208/officer-class-distinction/` (`report.md`, `report_palette_focus.md`, `ally_same_class_before_after.png`, `enemy_4factions_before.png`, `enemy_4factions_after_plan1.png`, `enemy_4factions_after_plan2.png`).
+
+## 2026-12-08 가상 37v 육구 안개전 배치·육손 전원 수군·5턴 장비 합류·남쪽 보루 3문 및 점령 디버프 추가
+
+- `ver5/tools/mapgen/layouts/hero/map37v.txt`, `ver5/assets/scenario/hero/maps/map37v.json`: 서성 남쪽 보루에 서문 `(19,22)`·동문 `(26,22)`·북문 `(22,20)` 3문을 개방하고 중앙 성타일 `(22,22)`로 도로를 연결.
+- `ver5/assets/scenario/hero/story37v.json`, `ver5/assets/scenario/hero/stage37v.json`: 아군 수군 선봉(`Area 2`, 4명)을 더 서쪽(`u=4..6`)으로 이동해 육손 출현 시 수군과 즉각 충돌하지 않도록 조정, 육손 별동대 10기를 전원 `marine`(수군)으로 통일하고 `Shift` 하향(`luxun -0.10`, 병사 `-0.22`)해 육지전 취약성 반영, 장비·방통 남쪽 별동대 합류를 **5턴 시작** 서문 앞(`17,22`/`16,22`)으로 조정, 보조목표(`Sub`: 서성이 지키던 남쪽 보루 `Area 50` 점령 → 보상 `water_manual` 수계서 + 군자금 3000) 및 점령 시 잔여 오군 전군 공격·방어 `-20` 디버프 이벤트(`b37v-fort-captured`) 추가. `rule` AI `hard · virtual` 캘리브레이션 **`+8` (Lv63, 5/5승, 평균 18.4턴)** 달성.
+
+## 2026-12-08 가상 37v 육구 안개전 봉화대 타일(`beacon`/`beacon_lit`) 추가 및 2턴 역전·육손 10기 개편
+
+- `assets_candidate/tiles/{beacon,beacon_lit,tiles.json}`, `ver5/assets/graphics/map/extra.png`, `ver5/assets/graphics/index.json`: 한대 석조 봉화대 도트 스프라이트(불 꺼진 `beacon.png` / 화염·연기 점화 `beacon_lit.png`, `64×72`, `pivot [32,56]`) 신규 제작 및 `build_extra.py` 패킹.
+- `ver5/assets/data/{game,terrain}.json`, `ver5/internal/gui/{field_native,hud}.go`, `ver5/tools/mapgen/mapgen.py`: 신규 지형 구조물 `B`(봉화대, 이동불가) 및 점화 상태 `L`(`Look: "lit"`) 등록 — 이벤트 `terrain` 액션으로 불 꺼진 봉화대가 불 켜진 봉화대로 즉시 전환되도록 구현.
+- `ver5/tools/mapgen/layouts/hero/map37v.txt`, `ver5/assets/scenario/hero/maps/map37v.json`, `ver5/assets/scenario/hero/stage37v.json`: 동쪽 강변 언덕 `(31,9)`에 봉화대 `gB-`(`Area 60`) 배치, 여몽 사망·반장 오판 봉화 점화(`State: "L"`)·육손 복병 출현 이벤트를 **2턴 시작(`round>=2, turnstart:ally`)**으로 앞당기고, 육손 별동대를 **10기**(육손 + 근위병 3 + 노병 3 + 수군 3)로 증원해 전멸 위기감을 강화. 이에 맞춰 3턴 장비·방통 남쪽 별동대 대사를 2턴 봉화 사건 이후 빈 보루 상황에 맞게 수정. `rule` AI `hard · virtual` 캘리브레이션 **`+8` (Lv63, 4/5승, 평균 20.8턴)**으로 목표 등급 상(`+6 ~ +10`) 유지.
 
 ## 2026-12-08 가상 37v 육구 안개전 · 오인 봉화와 주둔지 포위 (`B37V`) 구현 및 안개 시각 효과 전환
 

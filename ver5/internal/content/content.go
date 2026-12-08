@@ -52,7 +52,8 @@ type Rules struct {
 	ExpMinFactor          float64
 	ExpMaxFactor          float64
 	DuelXPPct             int  // a won duel's experience in percent of a level bar
-	JoinShift             bool // a joining officer takes the difficulty's EnemyShift as the enemy's troops do; otherwise it comes in at the stage level
+	JoinShift             bool    // a joining officer takes the difficulty's EnemyShift as the enemy's troops do; otherwise it comes in at the stage level
+	JoinShiftFixed        float64 `json:",omitempty"` // when non-zero, every difficulty uses this fixed shift for joining officers so mid-game difficulty changes do not alter join levels
 	RejoinFloor           bool // an officer coming back is raised at least to a newcomer's level; otherwise only by the levels of the battles missed
 	ExpSupportPercent     int
 	PointsPerLevel        int
@@ -872,6 +873,37 @@ func (d *Data) link() {
 		c.pool = out
 		d.Classes[id] = c
 	}
+	for id, it := range d.Items {
+		if it.Effect == ItemLearnTrait {
+			fillLearnTraitItem(d, &it, false)
+			d.Items[id] = it
+		}
+	}
+}
+
+// fillLearnTraitItem fills missing Icon, Name and Desc of a learn_trait item from its Trait definition.
+// When forceAuto is true (used after randomization), Name and Desc are rebuilt from the new trait.
+func fillLearnTraitItem(d *Data, it *Item, forceAuto bool) {
+	if it.Effect != ItemLearnTrait {
+		return
+	}
+	if it.Icon == "" {
+		it.Icon = "primer"
+	}
+	tr, ok := d.Traits[it.Trait]
+	if !ok {
+		return
+	}
+	if forceAuto || it.Name == "" {
+		it.Name = "병법서·" + tr.Name
+	}
+	if forceAuto || it.Desc == "" {
+		if tr.Desc != "" {
+			it.Desc = fmt.Sprintf("소모하면 장수 1명이 %s 특성을 영구 습득한다. %s", tr.Name, tr.Desc)
+		} else {
+			it.Desc = fmt.Sprintf("소모하면 장수 1명이 %s 특성을 영구 습득한다.", tr.Name)
+		}
+	}
 }
 func sortedKeys[V any](m map[string]V) []string {
 	k := make([]string, 0, len(m))
@@ -937,9 +969,24 @@ type Difficulty struct {
 	XPPct          int
 	DealtPct       int             `json:",omitempty"` // the player's side deals this percent of its damage to the other (0: 100)
 	TakenPct       int             `json:",omitempty"` // and takes this percent of the damage dealt to it (0: 100); duels keep their own
+	HitBias        int             `json:",omitempty"` // hidden hit-chance adjustment in percentage points in the player's favor when 0 < chance < 100
+	LuckBias       bool            `json:",omitempty"` // hidden lethal crit/double adjustment: prevents enemy lethal crit/double (<100%) and guarantees ally lethal crit/double (>0%)
 	Debug          bool            `json:",omitempty"`
 	Rules          json.RawMessage `json:",omitempty"`
 	rules          *Rules
+}
+
+// JoinLevelShift is the strength-share shift applied to a newly joining officer's level.
+// When JoinShiftFixed is set, all difficulties share that fixed shift so changing difficulty
+// mid-campaign cannot alter join levels.
+func (r Rules) JoinLevelShift(diff Difficulty) float64 {
+	if r.JoinShiftFixed != 0 {
+		return r.JoinShiftFixed
+	}
+	if r.JoinShift {
+		return diff.EnemyShift
+	}
+	return 0
 }
 
 // ForDifficulty is the data a game at the difficulty plays by: d itself, or a copy with the difficulty's rules.

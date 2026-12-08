@@ -322,7 +322,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tools"
+     "Shop": "chengdu"
     }
    },
    "Zoom": 3
@@ -350,7 +350,7 @@
     "저택 문지기#1": {
      "At": [
       10,
-      14
+      21
      ],
      "Face": "SW",
      "Sprite": "guards",

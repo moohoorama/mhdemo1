@@ -20,9 +20,10 @@ func TestLearnTraitConsumableItem(t *testing.T) {
 	e, err := NewAtWith(d, 1, "c30r-battle", "normal", Start{Level: 30})
 	require.NoError(t, err)
 	e.state.Learning = nil
+	e.char("fazheng").Learned = append(e.char("fazheng").Learned, "fire")
 	e.state.Inventory["pangtong_manual"] = 2
 
-	// Officer without chain can learn it during preparation
+	// Officer with a single-target spell and without chain can learn it during preparation
 	require.True(t, e.CanLearnTraitAway("pangtong_manual", "fazheng"))
 	res, err := e.Apply(Command{Kind: "item", Actor: "fazheng", Target: "fazheng", Item: "pangtong_manual"})
 	require.NoError(t, err)
@@ -41,4 +42,45 @@ func TestLearnTraitConsumableItem(t *testing.T) {
 	e.state.Phase = "battle"
 	_, err = e.Apply(Command{Kind: "item", Actor: "liubei", Target: "liubei", Item: "pangtong_manual"})
 	assert.Error(t, err)
+}
+
+func TestManualAutoMetaNeedsAndRandomizer(t *testing.T) {
+	d, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+
+	// Auto-generated name, desc and icon from trait ID
+	m := d.Items["manual_foresight"]
+	assert.Equal(t, "병법서·선견", m.Name)
+	assert.Equal(t, "primer", m.Icon)
+	assert.Contains(t, m.Desc, "선견")
+
+	// Needs enforcement: infantry liubei cannot learn mounted-only horse_archery, mounted guanyu can
+	e, err := NewAtWith(d, 1, "c01-battle", "normal", Start{Level: 10})
+	require.NoError(t, err)
+	e.state.Inventory["manual_horse_archery"] = 1
+	assert.False(t, e.CanLearnTraitOfficer("manual_horse_archery", "liubei"))
+	assert.False(t, e.CanLearnTraitAway("manual_horse_archery", "liubei"))
+	assert.True(t, e.CanLearnTraitOfficer("manual_horse_archery", "guanyu"))
+	assert.True(t, e.CanLearnTraitAway("manual_horse_archery", "guanyu"))
+
+	// Randomizer: manuals get randomized without Requires and without duplicates; pangtong_manual follows pangtong
+	rd := d.ForRandom(content.RandomOptions{Seed: "낙양 최강 방통"})
+	seen := map[string]bool{}
+	for id, it := range rd.Items {
+		if it.Effect != content.ItemLearnTrait {
+			continue
+		}
+		tr, ok := rd.Traits[it.Trait]
+		require.True(t, ok, "manual %s trait %s exists", id, it.Trait)
+		assert.Empty(t, tr.Requires, "manual %s must not pick a trait with Requires", id)
+		assert.False(t, seen[it.Trait], "manual %s duplicate trait %s", id, it.Trait)
+		seen[it.Trait] = true
+		if id == "pangtong_manual" {
+			assert.Equal(t, "봉추의 병법서", it.Name)
+			assert.Contains(t, it.Desc, tr.Name)
+		} else {
+			assert.Equal(t, "병법서·"+tr.Name, it.Name)
+			assert.Contains(t, it.Desc, tr.Name)
+		}
+	}
 }

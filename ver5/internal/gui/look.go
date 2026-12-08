@@ -173,8 +173,9 @@ func (g *Game) mountLook(look content.Look, mount string) content.Look {
 	return look
 }
 
-// shootArt is the look a unit takes while shooting from range: the character's sprite for the
-// shoot class, else that class's own (never the sprite the character carries into every class).
+// shootArt is the look a unit takes while shooting from range: the character's dedicated sprite for
+// the shoot class, nil for officers with their own unique sprite (so they keep their normal look
+// while firing an arrow), else that class's own sprite.
 func (g *Game) shootArt(def, class, mount, faction string) *sprite.Art {
 	c := g.S.Data.Characters[def]
 	faction = g.officerColor(def, faction, "")
@@ -183,6 +184,9 @@ func (g *Game) shootArt(def, class, mount, faction string) *sprite.Art {
 		if a := g.art(id, faction, c.Look); a != nil {
 			return a
 		}
+	}
+	if c.Look.Sprite != "" || len(c.Look.Sprites) > 0 {
+		return nil
 	}
 	return g.art(g.S.Data.Classes[class].Sprite, faction, c.Look)
 }

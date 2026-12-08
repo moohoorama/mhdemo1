@@ -86,9 +86,9 @@
     "성문 병사#1": {
      "At": [
       1,
-      20
+      21
      ],
-     "Face": "NW",
+     "Face": "SE",
      "Sprite": "guards",
      "Faction": "jing",
      "Post": [
@@ -344,7 +344,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tools_cure"
+     "Shop": "xiangyang"
     }
    },
    "Zoom": 3
@@ -372,7 +372,7 @@
     "저택 문지기#1": {
      "At": [
       10,
-      14
+      21
      ],
      "Face": "SW",
      "Sprite": "guards",

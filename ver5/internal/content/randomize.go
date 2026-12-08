@@ -1,6 +1,7 @@
 package content
 
 import (
+	"fmt"
 	"hash/fnv"
 	"maps"
 	"math/rand/v2"
@@ -118,6 +119,7 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 	out := *d
 	out.Equipment = maps.Clone(d.Equipment)
 	out.Characters = maps.Clone(d.Characters)
+	out.Items = maps.Clone(d.Items)
 
 	allTraitIDs := slices.Sorted(maps.Keys(d.Traits))
 
@@ -174,7 +176,81 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 		}
 	}
 
+	// 3. Learn-trait consumable randomization (no Requires allowed, no duplicates across manuals).
+	usedManual := map[string]bool{}
+	// First bind Pang Tong's manual to randomized Pang Tong's highest-cost non-Requires trait.
+	if pm, ok := out.Items["pangtong_manual"]; ok && pm.Effect == ItemLearnTrait {
+		pick := ""
+		if pt, ok := out.Characters["pangtong"]; ok {
+			bestCost := -1
+			for _, tid := range pt.Learn {
+				tr := d.Traits[tid]
+				if len(tr.Requires) > 0 {
+					continue
+				}
+				if tr.Cost > bestCost {
+					bestCost = tr.Cost
+					pick = tid
+				}
+			}
+		}
+		if pick == "" {
+			lo, hi := costBand(d.Traits[pm.Trait].Cost)
+			pick = pickManualTrait(d, rng, allTraitIDs, lo, hi, usedManual)
+		}
+		if pick != "" {
+			pm.Trait = pick
+			tr := d.Traits[pick]
+			if tr.Desc != "" {
+				pm.Desc = fmt.Sprintf("방통이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다. %s", tr.Name, tr.Desc)
+			} else {
+				pm.Desc = fmt.Sprintf("방통이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다.", tr.Name)
+			}
+			usedManual[pick] = true
+			out.Items["pangtong_manual"] = pm
+		}
+	}
+	for _, iid := range slices.Sorted(maps.Keys(out.Items)) {
+		if iid == "pangtong_manual" {
+			continue
+		}
+		it := out.Items[iid]
+		if it.Effect != ItemLearnTrait {
+			continue
+		}
+		origCost := d.Traits[it.Trait].Cost
+		lo, hi := costBand(origCost)
+		pick := pickManualTrait(d, rng, allTraitIDs, lo, hi, usedManual)
+		if pick == "" {
+			pick = pickManualTrait(d, rng, allTraitIDs, 1, 9999, usedManual)
+		}
+		if pick != "" {
+			it.Trait = pick
+			usedManual[pick] = true
+			fillLearnTraitItem(&out, &it, true)
+			out.Items[iid] = it
+		}
+	}
+
 	return &out
+}
+
+func pickManualTrait(d *Data, rng *rand.Rand, all []string, lo, hi int, used map[string]bool) string {
+	var cands []string
+	for _, tid := range all {
+		if used[tid] {
+			continue
+		}
+		tr := d.Traits[tid]
+		if len(tr.Requires) > 0 || tr.Cost < lo || tr.Cost > hi {
+			continue
+		}
+		cands = append(cands, tid)
+	}
+	if len(cands) == 0 {
+		return ""
+	}
+	return cands[rng.IntN(len(cands))]
 }
 
 // isTerrainTrait reports whether tr has a terrain-related effect (used as subkind fallback for move).

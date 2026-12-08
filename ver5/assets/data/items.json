@@ -74,9 +74,129 @@
   "pangtong_manual": {
    "Name": "봉추의 병법서",
    "Desc": "방통이 남긴 병법서. 소모하면 장수 1명이 연환 특성을 영구 습득한다.",
-   "Icon": "book",
+   "Icon": "sanlue",
    "Effect": "learn_trait",
    "Trait": "chain"
+  },
+  "manual_foresight": {
+   "Effect": "learn_trait",
+   "Trait": "foresight",
+   "Price": 5000
+  },
+  "manual_deputy_appoint": {
+   "Effect": "learn_trait",
+   "Trait": "deputy_appoint",
+   "Price": 5000
+  },
+  "manual_plunder": {
+   "Effect": "learn_trait",
+   "Trait": "plunder",
+   "Price": 5000
+  },
+  "manual_focus": {
+   "Effect": "learn_trait",
+   "Trait": "focus",
+   "Price": 5000
+  },
+  "manual_vanguard": {
+   "Effect": "learn_trait",
+   "Trait": "vanguard",
+   "Price": 10000
+  },
+  "manual_pursuit": {
+   "Effect": "learn_trait",
+   "Trait": "pursuit",
+   "Price": 10000
+  },
+  "manual_horse_archery": {
+   "Effect": "learn_trait",
+   "Trait": "horse_archery",
+   "Price": 12000
+  },
+  "manual_missile_immunity": {
+   "Effect": "learn_trait",
+   "Trait": "missile_immunity",
+   "Price": 12000
+  },
+  "manual_feint": {
+   "Effect": "learn_trait",
+   "Trait": "feint",
+   "Price": 10000
+  },
+  "manual_spell_leech": {
+   "Effect": "learn_trait",
+   "Trait": "spell_leech",
+   "Price": 10000
+  },
+  "manual_cross_shot_art": {
+   "Effect": "learn_trait",
+   "Trait": "cross_shot_art",
+   "Price": 12000
+  },
+  "manual_liaolai": {
+   "Effect": "learn_trait",
+   "Trait": "liaolai",
+   "Price": 15000
+  },
+  "manual_four_generations": {
+   "Effect": "learn_trait",
+   "Trait": "four_generations",
+   "Price": 7000
+  },
+  "manual_tenacity": {
+   "Effect": "learn_trait",
+   "Trait": "tenacity",
+   "Price": 10000
+  },
+  "manual_retaliate": {
+   "Effect": "learn_trait",
+   "Trait": "retaliate",
+   "Price": 12000
+  },
+  "manual_noble_house": {
+   "Effect": "learn_trait",
+   "Trait": "noble_house",
+   "Price": 15000
+  },
+  "manual_blood_pay": {
+   "Effect": "learn_trait",
+   "Trait": "blood_pay",
+   "Price": 7000
+  },
+  "manual_diamond": {
+   "Effect": "learn_trait",
+   "Trait": "diamond",
+   "Price": 10000
+  },
+  "manual_taoism": {
+   "Effect": "learn_trait",
+   "Trait": "taoism",
+   "Price": 12000
+  },
+  "manual_mind_aura": {
+   "Effect": "learn_trait",
+   "Trait": "mind_aura",
+   "Price": 12000
+  },
+  "manual_inspire_prep": {
+   "Effect": "learn_trait",
+   "Trait": "inspire_prep",
+   "Price": 10000
+  },
+  "manual_stance_prep": {
+   "Effect": "learn_trait",
+   "Trait": "stance_prep",
+   "Price": 12000
+  },
+  "manual_spell_reflect": {
+   "Effect": "learn_trait",
+   "Trait": "spell_reflect",
+   "Price": 15000
+  },
+  "manual_rapid_growth": {
+   "Effect": "learn_trait",
+   "Trait": "rapid_growth",
+   "Price": 15000
   }
  }
 }

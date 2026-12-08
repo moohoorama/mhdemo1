@@ -35,11 +35,15 @@ func TestSpriteFollowsTheClassAndShootsInItsOwnLook(t *testing.T) {
 
 	shoot := func(def string) string {
 		a := g.shootArt(def, "horse_archer", "", "dong")
-		require.NotNil(t, a)
+		if a == nil {
+			return ""
+		}
 		return a.ID
 	}
 	assert.Equal(t, "lubu_bow", shoot("lubu"))
-	assert.Equal(t, "horse_archer", shoot("zhaoyun"), "no own look for the class: the class's, never the spear sprite")
+	assert.Equal(t, "", shoot("zhaoyun"), "officer with own unique sprite keeps it when shooting without a dedicated horse_archer sheet")
+	assert.Equal(t, "", shoot("guanyu"), "guanyu keeps his own sprite when shooting")
+	assert.Equal(t, "horse_archer", shoot("liaohua"), "officer without unique sprite uses the class shoot sprite")
 }
 
 func TestShootingLookIsUsedBeyondTheMeleeReach(t *testing.T) {

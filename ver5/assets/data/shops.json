@@ -64,7 +64,11 @@
    "Name": "도구점",
    "Items": [
     "ration_bag",
-    "route_map"
+    "route_map",
+    "manual_foresight",
+    "manual_deputy_appoint",
+    "manual_plunder",
+    "manual_focus"
    ]
   },
   "luoyang_tavern": {
@@ -92,7 +96,11 @@
     "route_map",
     "war_horse",
     "insu_mid",
-    "cure_all"
+    "cure_all",
+    "manual_vanguard",
+    "manual_pursuit",
+    "manual_horse_archery",
+    "manual_missile_immunity"
    ]
   },
   "xuzhou_tavern": {
@@ -130,7 +138,11 @@
     "route_map",
     "war_horse",
     "insu_mid",
-    "cure_all"
+    "cure_all",
+    "manual_feint",
+    "manual_spell_leech",
+    "manual_cross_shot_art",
+    "manual_liaolai"
    ]
   },
   "xudu_tavern": {
@@ -150,7 +162,11 @@
     "route_map",
     "war_horse",
     "insu_mid",
-    "cure_all"
+    "cure_all",
+    "manual_four_generations",
+    "manual_tenacity",
+    "manual_retaliate",
+    "manual_noble_house"
    ]
   },
   "ye_tavern": {
@@ -175,12 +191,45 @@
   "jiangxia": {
    "Name": "강하 보급소",
    "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
     "ration_bag",
     "route_map",
     "war_horse",
     "insu_mid",
     "insu_high",
     "cure_all"
+   ]
+  },
+  "xiangyang": {
+   "Name": "도구점",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all",
+    "manual_blood_pay",
+    "manual_diamond",
+    "manual_taoism",
+    "manual_mind_aura"
+   ]
+  },
+  "chengdu": {
+   "Name": "도구점",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all",
+    "manual_inspire_prep",
+    "manual_stance_prep",
+    "manual_spell_reflect",
+    "manual_rapid_growth"
    ]
   }
  }

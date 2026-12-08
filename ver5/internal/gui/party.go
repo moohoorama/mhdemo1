@@ -155,13 +155,13 @@ func (g *Game) belongingsTab(dst *ebiten.Image, o core.Observation, x, y, w, h i
 func (g *Game) belongingDetail(dst *ebiten.Image, b belonging, r image.Rectangle) {
 	g.card(dst, r)
 	x, y := float64(r.Min.X+14), float64(r.Min.Y+14)
-	g.itemIcon(dst, g.itemIconOf(b.id), x+3, y+3, 1.5, false)
+	g.itemIconByID(dst, b.id, x+3, y+3, 1.5, false)
 	g.label(dst, g.itemName(b.id), x+64, y, 18, gold)
 	kind := g.belongingKind(b.id)
 	if eff := g.S.Data.Items[b.id].Effect; eff == content.ItemPromote {
 		kind += " · 인수"
 	} else if eff == content.ItemLearnTrait {
-		kind += " · 비법서"
+		kind += " · 병법서"
 	}
 	g.label(dst, kind, x+64, y+28, 12, muted)
 	desc := g.S.Data.Items[b.id].Desc
@@ -188,7 +188,19 @@ func (g *Game) belongingDetail(dst *ebiten.Image, b belonging, r image.Rectangle
 		}
 	}
 	rows := [][2]string{{"가진 수", fmt.Sprintf("×%d", b.count())}, {"장착", worn}, {"쓰는 곳", where}}
-	if isEq {
+	if it, ok := g.S.Data.Items[b.id]; ok && it.Effect == content.ItemLearnTrait {
+		var eligible []string
+		for _, c := range g.roster(g.S.View()) {
+			if g.S.Engine.CanLearnTraitOfficer(b.id, c.ID) {
+				eligible = append(eligible, g.name(c.ID))
+			}
+		}
+		who := "없음"
+		if len(eligible) > 0 {
+			who = strings.Join(eligible, " · ")
+		}
+		rows = [][2]string{{"가진 수", fmt.Sprintf("×%d", b.count())}, {"사용 가능", who}, {"쓰는 곳", where}}
+	} else if isEq {
 		rows = append([][2]string{{"보정", bonusText(eq.Bonus, nil)}}, rows...)
 	}
 	for _, row := range rows {

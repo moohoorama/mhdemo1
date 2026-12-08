@@ -77,6 +77,9 @@ func (d *Data) NewStock(file, shop string) []string {
 	}
 	var out []string
 	for _, id := range d.Shops[shop].Items {
+		if d.Items[id].Effect == ItemLearnTrait {
+			continue
+		}
 		if !sold[id] {
 			out = append(out, id)
 		}

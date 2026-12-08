@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"srpg/internal/content"
 	"srpg/internal/core"
 	"srpg/internal/session"
 )
@@ -123,7 +124,7 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 		g.label(dst, "물건을 누르면 설명이 여기에 나옵니다.", float64(box.Min.X+16), float64(box.Min.Y+16), 14, muted)
 	} else {
 		bx, by := box.Min.X+16, box.Min.Y+14
-		g.itemIcon(dst, g.itemIconOf(picked.id), float64(bx+3), float64(by+3), .75, false)
+		g.itemIconByID(dst, picked.id, float64(bx+3), float64(by+3), .75, false)
 		g.label(dst, picked.name, float64(bx+40), float64(by+2), 20, gold)
 		g.label(dst, picked.kind, float64(bx+48)+g.width(picked.name, 20), float64(by+8), 13, muted)
 		each := fmt.Sprintf("개당 %d", picked.price)
@@ -143,6 +144,10 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 			if cx == float64(bx) {
 				g.label(dst, "특성 없음", cx, cy+2, 13, muted)
 			}
+		} else if it, ok := g.S.Data.Items[picked.id]; ok && it.Effect == content.ItemLearnTrait && it.Trait != "" {
+			cx, cy := float64(bx), float64(by+44)+float64(strings.Count(wrapped, "\n")+1)*21
+			chip := equipChip{"trait", it.Trait}
+			g.chip(dst, chip, cx, cy, func() { v.info = chip })
 		}
 
 		most := picked.count
@@ -191,9 +196,36 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 	g.overlayActs = append(g.overlayActs, action{verb, true, trade})
 }
 
-// shopGainStrip shows, for equipment on the buy tab, the officers whose stats would rise by wearing it, each
-// ringed in the recommendation yellow with the reason.
+// shopGainStrip shows, for equipment on the buy tab, the officers whose stats would rise by wearing it,
+// or for a learn_trait manual, the officers who can learn its trait.
 func (g *Game) shopGainStrip(dst *ebiten.Image, o core.Observation, item string, r image.Rectangle) {
+	if it, ok := g.S.Data.Items[item]; ok && it.Effect == content.ItemLearnTrait {
+		var eligible []core.Character
+		for _, c := range g.roster(o) {
+			if g.S.Engine.CanLearnTraitOfficer(item, c.ID) {
+				eligible = append(eligible, c)
+			}
+		}
+		if len(eligible) == 0 {
+			g.label(dst, "사용 가능한 동료가 없습니다.", float64(r.Min.X+4), float64(r.Min.Y+gainH/2-10), 13, muted)
+			return
+		}
+		g.label(dst, "사용 가능 동료", float64(r.Min.X+4), float64(r.Min.Y+2), 13, muted)
+		const face, step = 40, 128
+		x, y := r.Min.X+8, r.Min.Y+20
+		for i, c := range eligible {
+			if x+step > r.Max.X {
+				g.label(dst, fmt.Sprintf("외 %d명", len(eligible)-i), float64(x), float64(y+12), 13, muted)
+				return
+			}
+			g.portrait(dst, c.ID, "", float64(x), float64(y), face)
+			recommendationRim(dst, image.Rect(x-3, y-3, x+face+3, y+face+3))
+			g.label(dst, g.name(c.ID), float64(x+face+8), float64(y+4), 14, ink)
+			g.label(dst, g.className(c.Class), float64(x+face+8), float64(y+24), 13, guideYellow[1])
+			x += step
+		}
+		return
+	}
 	if _, ok := g.S.Data.Equipment[item]; !ok || g.S.Settings.NoGearGuide {
 		return
 	}

@@ -249,10 +249,11 @@ func (e *Engine) learnTraitAway(c Command, it content.Item) error {
 	return nil
 }
 
-// CanLearnTraitAway reports whether the officer can consume a learn_trait item outside a battle.
-func (e *Engine) CanLearnTraitAway(item, id string) bool {
+// CanLearnTraitOfficer reports whether officer id is eligible to learn item's trait (ignoring
+// preparation phase and inventory count, so shops can also show who can use a manual).
+func (e *Engine) CanLearnTraitOfficer(item, id string) bool {
 	it, ok := e.data.Items[item]
-	if !ok || it.Effect != content.ItemLearnTrait || !e.preparing() || e.state.Inventory[item] < 1 {
+	if !ok || it.Effect != content.ItemLearnTrait {
 		return false
 	}
 	o := e.char(id)
@@ -263,9 +264,21 @@ func (e *Engine) CanLearnTraitAway(item, id string) bool {
 		return false
 	}
 	if o.TraitsOverride != nil {
-		return !contains(*o.TraitsOverride, it.Trait)
+		if contains(*o.TraitsOverride, it.Trait) {
+			return false
+		}
+	} else if contains(e.data.Characters[o.Def].Traits, it.Trait) {
+		return false
 	}
-	return !contains(e.data.Characters[o.Def].Traits, it.Trait)
+	return !e.TraitIdle(o.ID, "", it.Trait)
+}
+
+// CanLearnTraitAway reports whether the officer can consume a learn_trait item outside a battle.
+func (e *Engine) CanLearnTraitAway(item, id string) bool {
+	if !e.preparing() || e.state.Inventory[item] < 1 {
+		return false
+	}
+	return e.CanLearnTraitOfficer(item, id)
 }
 
 // awayPromotion is the officer promoteAway would promote, into which class at which level, or why it cannot.

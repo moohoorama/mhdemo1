@@ -848,8 +848,8 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 	// 화시: a burning arrow flies like a shot (from the shoot look of a unit that has one) and bursts into flame where it lands
 	sk := g.S.Data.Skills[c.Skill]
 	fireShot := kind == "fire" && c.Kind == "skill" && sk.Kind == content.KindPhysical && sk.Mode == content.ModeRanged &&
-		target != nil && target != actor && (actor.ranged || actor.shoot != nil)
-	shooting = shooting || fireShot && actor.shoot != nil
+		target != nil && target != actor && (actor.ranged || actor.shoot != nil || actor.shootClass != "")
+	shooting = shooting || fireShot && (actor.shoot != nil || actor.shootClass != "")
 	look := actor.art
 	tint := buffTint[g.S.Data.Skills[c.Skill].Effect]
 	aimed := target != nil && target != actor
@@ -883,7 +883,7 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 		if target != nil && target != actor {
 			actor.face(target.u, target.v)
 		}
-		if shooting {
+		if shooting && actor.shoot != nil {
 			actor.art = actor.shoot
 		}
 		actor.play("attack")
@@ -994,7 +994,7 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 // melee weapon does not reach the target, judged where both stand when the action ends (where the target
 // stood before a knockback among the events).
 func (g *Game) shootsFromRange(actor, target *unitVis, c core.Command, events []core.Event) bool {
-	if actor == nil || target == nil || actor == target || actor.shoot == nil || c.Kind != "attack" {
+	if actor == nil || target == nil || actor == target || (actor.shoot == nil && actor.shootClass == "") || c.Kind != "attack" {
 		return false
 	}
 	cell := func(v *unitVis) (int, int) {

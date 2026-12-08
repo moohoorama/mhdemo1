@@ -263,6 +263,9 @@ func (g *Game) pieceIcon(dst *ebiten.Image, id string, x, y, s, a float64) {
 	}
 	if _, ok := g.assets.UI["item_"+g.itemIconOf(id)]; ok {
 		g.drawUI(dst, "item_"+g.itemIconOf(id), 0, x+6, y+6, (s-12)/32, fade(white, a))
+		if it, ok := g.S.Data.Items[id]; ok && it.Effect == content.ItemLearnTrait && it.Trait != "" {
+			g.drawManualTraitBadge(dst, it.Trait, x+6, y+6, s-12, false, a)
+		}
 	}
 }
 

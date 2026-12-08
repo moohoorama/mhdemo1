@@ -75,7 +75,7 @@ func (g *Game) goodsColumns(more ...column[goodsRow]) []column[goodsRow] {
 		{key: "name", label: "이름", text: true, left: true, pad: 34, size: 1,
 			get: func(r *goodsRow) (string, float64) { return r.name, 0 },
 			after: func(dst *ebiten.Image, r *goodsRow, cell image.Rectangle) {
-				g.itemIcon(dst, g.itemIconOf(r.id), float64(cell.Min.X+8), float64(cell.Min.Y+cell.Dy()/2-12), .75, !r.ok)
+				g.itemIconByID(dst, r.id, float64(cell.Min.X+8), float64(cell.Min.Y+cell.Dy()/2-12), .75, !r.ok)
 			}},
 		{key: "kind", label: "종류", w: 90, text: true, get: func(r *goodsRow) (string, float64) { return r.kind, 0 }},
 	}, more...)
