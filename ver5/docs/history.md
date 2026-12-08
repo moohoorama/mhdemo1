@@ -1,3 +1,9 @@
+## 2026-12-08 랜덤 특성(`ForRandom`) 중복 적용 버그 수정
+
+- `ver5/internal/content/content.go`, `ver5/internal/content/randomize.go`: `Data`에 적용된 랜덤 옵션을 보관하는 `random RandomOptions` 필드와 `RandomOptions.normalized()`를 추가하고, `ForRandom`이 이미 동일한 옵션으로 랜덤화된 `Data`에 대해서는 재추첨 없이 그대로 반환(멱등성 보장)하도록 수정 — `fromState`가 `Engine.Apply`, `EquipmentUpgrades`, `core.Restore` 등에서 `e.data`를 재사용할 때마다 장비·장수 특성이 반복 재랜덤화되어 UI 표시(`장풍`)와 추천 문구(`추살 효과`)·엔진 내부 특성이 어긋나던 문제를 해소.
+- `ver5/internal/content/randomize_test.go`, `ver5/internal/core/equipment_advice_test.go`: `ForRandom` 반복 호출 및 `ForDifficulty` 연계 멱등성 테스트와 랜덤 모드에서 `Apply`/`EquipmentUpgrades` 후에도 `serpent_spear` 특성이 유지·일치함을 검증하는 회귀 테스트 추가.
+- 결과물: `result/20261208/fix-forrandom-double-apply/` (`summary.md`).
+
 ## 2026-12-08 병법서(특성 습득 소모품) 6대 주도 상점 도입 · 자동 메타 · 아이콘 합성 · 랜덤 연동
 
 - `ver5/internal/content/content.go`, `ver5/internal/content/stock.go`: `ItemLearnTrait` 아이템의 `Icon`(기본 `primer`)·`Name`(`병법서·<특성명>`)·`Desc`를 `Trait` ID에서 자동 생성하는 `fillLearnTraitItem`을 `Data.link()`에 추가하고, 지역 특산 병법서가 전역 신상품 알림(`NewStock`)에 섞이지 않도록 제외 — `Trait` ID와 가격만 적으면 병법서가 자동 구성되도록 단순화.

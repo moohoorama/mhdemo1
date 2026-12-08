@@ -111,3 +111,36 @@ func TestEquipmentUpgradesFor(t *testing.T) {
 		}
 	})
 }
+
+func TestEquipmentUpgradesRandomModeDoesNotRerollTraits(t *testing.T) {
+	base, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	opt := content.RandomOptions{Seed: "팽성 오합지졸 태사자", Enemies: true}
+	e, err := NewAtWith(base, 1, "c01-battle", "normal", Start{Random: opt})
+	require.NoError(t, err)
+
+	expected := slices.Clone(e.Data().Equipment["serpent_spear"].Traits)
+	require.NotEmpty(t, expected)
+
+	// Applying a command clones through fromState and replaces e; traits must stay stable.
+	e.state.Warehouse["serpent_spear"] = 1
+	delete(e.char("zhangfei").Equipment, "weapon")
+	ups := e.EquipmentUpgrades()
+	i := slices.IndexFunc(ups, func(up EquipmentUpgrade) bool {
+		return up.Actor == "zhangfei" && up.Item == "serpent_spear"
+	})
+	require.GreaterOrEqual(t, i, 0, "zhangfei should be advised to equip serpent_spear")
+	assert.Equal(t, expected, ups[i].Traits)
+
+	apply(t, e, Command{Kind: "equip", Actor: "zhangfei", Item: "serpent_spear"})
+	assert.Equal(t, expected, e.Data().Equipment["serpent_spear"].Traits)
+	apply(t, e, Command{Kind: "unequip", Actor: "zhangfei", Item: "serpent_spear"})
+	assert.Equal(t, expected, e.Data().Equipment["serpent_spear"].Traits)
+
+	upsAfter := e.EquipmentUpgrades()
+	j := slices.IndexFunc(upsAfter, func(up EquipmentUpgrade) bool {
+		return up.Actor == "zhangfei" && up.Item == "serpent_spear"
+	})
+	require.GreaterOrEqual(t, j, 0)
+	assert.Equal(t, expected, upsAfter[j].Traits)
+}

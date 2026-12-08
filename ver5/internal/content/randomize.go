@@ -18,6 +18,10 @@ type RandomOptions struct {
 // Active reports whether trait randomization is enabled.
 func (o RandomOptions) Active() bool { return strings.TrimSpace(o.Seed) != "" }
 
+func (o RandomOptions) normalized() RandomOptions {
+	return RandomOptions{Seed: strings.TrimSpace(o.Seed), Enemies: o.Enemies}
+}
+
 var seedPlaces = []string{
 	// 초광역·시대 (16)
 	"고금", "천하", "중원", "화북", "강남", "강동", "회남", "관중",
@@ -108,15 +112,17 @@ func costBand(c int) (lo, hi int) {
 }
 
 // ForRandom returns a shallow copy of d whose equipment and officer traits are deterministically
-// randomized according to opt. When opt is inactive, d is returned unchanged.
+// randomized according to opt. When opt is inactive or already applied to d, d is returned unchanged.
 func (d *Data) ForRandom(opt RandomOptions) *Data {
-	if !opt.Active() {
+	opt = opt.normalized()
+	if !opt.Active() || d.random == opt {
 		return d
 	}
 	h := HashSeed(opt.Seed)
 	rng := rand.New(rand.NewPCG(h, h^0x9e3779b97f4a7c15))
 
 	out := *d
+	out.random = opt
 	out.Equipment = maps.Clone(d.Equipment)
 	out.Characters = maps.Clone(d.Characters)
 	out.Items = maps.Clone(d.Items)

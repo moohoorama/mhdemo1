@@ -783,6 +783,7 @@ type Data struct {
 	Nodes          []Node
 	nodeAt         map[string]int // node id -> its index in Nodes when loaded; Node checks it still holds there
 	difficulty     string         // the difficulty whose Rules this copy took (ForDifficulty)
+	random         RandomOptions  // the randomizer options this copy took (ForRandom)
 }
 
 // Load reads the bundle with the first scenario of the scenario folder; see LoadScenario.

@@ -36,6 +36,15 @@ func TestForRandomRules(t *testing.T) {
 		assert.Greater(t, diff, 10, "different seed should produce different equipment traits")
 	})
 
+	t.Run("idempotent on repeated ForRandom calls", func(t *testing.T) {
+		again := r1.ForRandom(opt)
+		assert.Same(t, r1, again)
+		assert.Same(t, r1, r1.ForRandom(content.RandomOptions{Seed: "  " + opt.Seed + "  ", Enemies: opt.Enemies}))
+		afterDiff := r1.ForDifficulty("hard").ForRandom(opt)
+		assert.Equal(t, r1.Equipment["serpent_spear"].Traits, afterDiff.Equipment["serpent_spear"].Traits)
+		assert.Equal(t, r1.Characters["guanyu"].Learn, afterDiff.Characters["guanyu"].Learn)
+	})
+
 	t.Run("equipment has no duplicates, no prerequisites, and matches tags", func(t *testing.T) {
 		seen := map[string]string{}
 		for id, eq := range r1.Equipment {
