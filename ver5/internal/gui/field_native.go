@@ -152,9 +152,12 @@ func (f *Field) nativeMountains(items *[]drawItem) {
 	seed := scenemap.NewSeed(f.Map.ID)
 	used := map[image.Point]bool{}
 	put := func(name string, u, v float64) {
-		s := f.A.Props[name].Sprite
+		pr := f.A.Props[name]
+		s := pr.Sprite
 		px, py := f.Center(u, v)
-		*items = append(*items, drawItem{y: py, rect: f.mapRect(s, px/K, py/K), draw: func() { f.blit(f.Canvas, s, px, py, nil) }})
+		*items = append(*items, drawItem{y: py, rect: f.mapRect(s, px/K, py/K),
+			shadow: func() { f.castNativeShadow(pr.Shadow, px, py) },
+			draw:   func() { f.blit(f.Canvas, s, px, py, nil) }})
 	}
 	cell := func(x, y int) byte { return f.small(2*x, 2*y) }
 	lay := func(t byte, huge, big, low, small string, gaps bool) {
@@ -218,24 +221,43 @@ func (f *Field) nativeMountains(items *[]drawItem) {
 	lay('h', "", "mtn_cb%d", "", "mtn_cs%d", false)
 }
 
+func (f *Field) castNativeShadow(sh Sprite, x, y float64) {
+	if sh.Image != nil {
+		f.blit(f.shadows, sh, x, y, &ebiten.DrawImageOptions{Blend: maxBlend})
+	}
+}
+
 func (f *Field) nativeObjects(items *[]drawItem) {
 	f.eachSmall(func(u, v int, t byte, x, y float64) {
 		if t != 'c' && t != 'm' && t != 'g' {
 			return
 		}
-		s := f.A.Structures[f.smallBlock(u, v)]
+		blockName := f.smallBlock(u, v)
+		s := f.A.Structures[blockName]
+		wallSh := f.A.Props["wall_clean_"+blockName[len("wall_"):]].Shadow
 		if t == 'c' {
-			*items = append(*items, drawItem{y: y * K, rect: f.mapRect(s, x, y), hides: true, draw: func() { f.blitMap(f.Canvas, s, x, y, nil) }})
+			*items = append(*items, drawItem{y: y * K, rect: f.mapRect(s, x, y), hides: true,
+				shadow: func() { f.castNativeShadow(wallSh, x*K, y*K) },
+				draw:   func() { f.blitMap(f.Canvas, s, x, y, nil) }})
 			return
 		}
-		closed, open := f.gateSprite(u, v, s, "closed"), f.gateSprite(u, v, s, "open")
-		*items = append(*items, drawItem{y: y * K, rect: f.mapRect(closed, x, y).Union(f.mapRect(open, x, y)), hides: true, draw: func() {
-			if f.shown(u, v) == 'm' {
-				f.blitMap(f.Canvas, closed, x, y, nil)
-			} else {
-				f.blitMap(f.Canvas, open, x, y, nil)
-			}
-		}})
+		closed, closedSh := f.gateSprite(u, v, s, wallSh, "closed")
+		open, openSh := f.gateSprite(u, v, s, wallSh, "open")
+		*items = append(*items, drawItem{y: y * K, rect: f.mapRect(closed, x, y).Union(f.mapRect(open, x, y)), hides: true,
+			shadow: func() {
+				if f.shown(u, v) == 'm' {
+					f.castNativeShadow(closedSh, x*K, y*K)
+				} else {
+					f.castNativeShadow(openSh, x*K, y*K)
+				}
+			},
+			draw: func() {
+				if f.shown(u, v) == 'm' {
+					f.blitMap(f.Canvas, closed, x, y, nil)
+				} else {
+					f.blitMap(f.Canvas, open, x, y, nil)
+				}
+			}})
 	})
 	f.nativeSites(items)
 	f.nativeMountains(items)
@@ -259,16 +281,25 @@ func (f *Field) nativeObjects(items *[]drawItem) {
 				continue
 			}
 			n := ((x*7+y*3)%4 + 4) % 4
-			s := f.A.Props[fmt.Sprintf("forest_%d", n)].Sprite
+			pr := f.A.Props[fmt.Sprintf("forest_%d", n)]
+			s := pr.Sprite
 			px, py := f.Center(float64(x), float64(y))
 			at := image.Pt(x, y)
-			*items = append(*items, drawItem{y: py + .1, rect: f.mapRect(s, px/K, py/K), draw: func() {
-				if burnt, ok := f.A.Props[fmt.Sprintf("burnt_forest_%d", n)]; ok && f.look(at.X, at.Y) == "soot" {
-					f.blit(f.Canvas, burnt.Sprite, px, py, nil)
-					return
-				}
-				f.blit(f.Canvas, s, px, py, nil)
-			}})
+			*items = append(*items, drawItem{y: py + .1, rect: f.mapRect(s, px/K, py/K),
+				shadow: func() {
+					if burnt, ok := f.A.Props[fmt.Sprintf("burnt_forest_%d", n)]; ok && f.look(at.X, at.Y) == "soot" {
+						f.castNativeShadow(burnt.Shadow, px, py)
+						return
+					}
+					f.castNativeShadow(pr.Shadow, px, py)
+				},
+				draw: func() {
+					if burnt, ok := f.A.Props[fmt.Sprintf("burnt_forest_%d", n)]; ok && f.look(at.X, at.Y) == "soot" {
+						f.blit(f.Canvas, burnt.Sprite, px, py, nil)
+						return
+					}
+					f.blit(f.Canvas, s, px, py, nil)
+				}})
 		}
 	}
 }
@@ -464,7 +495,7 @@ func (f *Field) bridgeSprite(name string, at image.Point, whole Sprite) Sprite {
 
 // gateSprite is small tile (u, v)'s piece of the gatehouse over its game cell in a picture set ("closed", "open"), turned to
 // the wall line the cell sits in. A piece is named by its place in the cell, du + 2dv.
-func (f *Field) gateSprite(u, v int, wall Sprite, set string) Sprite {
+func (f *Field) gateSprite(u, v int, wall, wallSh Sprite, set string) (Sprite, Sprite) {
 	isWall := func(t byte) bool { return t == 'c' || t == 'm' || t == 'g' }
 	x, y := 2*floorDiv(u, 2), 2*floorDiv(v, 2)
 	axis := "v"
@@ -473,9 +504,9 @@ func (f *Field) gateSprite(u, v int, wall Sprite, set string) Sprite {
 	}
 	name := fmt.Sprintf("gatehouse_%s_%s_%d", set, axis, u-x+2*(v-y))
 	if p, ok := f.A.Props[name]; ok {
-		return p.Sprite
+		return p.Sprite, p.Shadow
 	}
-	return wall
+	return wall, wallSh
 }
 
 // nativeFences puts a fence on each fenced game cell, joined to the fences next to it.
@@ -498,8 +529,10 @@ func (f *Field) nativeFences(items *[]drawItem) {
 				continue
 			}
 			px, py := f.Center(float64(x), float64(y))
-			sprite := s.Sprite
-			*items = append(*items, drawItem{y: py, rect: f.mapRect(sprite, px/K, py/K), draw: func() { f.blit(f.Canvas, sprite, px, py, nil) }})
+			sprite, sh := s.Sprite, s.Shadow
+			*items = append(*items, drawItem{y: py, rect: f.mapRect(sprite, px/K, py/K),
+				shadow: func() { f.castNativeShadow(sh, px, py) },
+				draw:   func() { f.blit(f.Canvas, sprite, px, py, nil) }})
 		}
 	}
 }

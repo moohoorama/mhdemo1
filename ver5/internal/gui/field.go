@@ -318,7 +318,8 @@ type Highlight struct {
 type drawItem struct {
 	y     float64
 	kind  int // 0 scenery, 1 unit
-	draw  func()
+	draw   func()
+	shadow func()            // ground shadow cast onto f.shadows before items are drawn
 	rect  image.Rectangle   // canvas area the sprite's image covers
 	ghost func(float32)     // units: redraw at this opacity when scenery drawn later covers it
 	hides bool              // scenery a unit behind it shows through faintly (castle walls and gates)
@@ -472,6 +473,9 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 	if f.Map.Native {
 		for _, it := range append(append([]drawItem{}, f.nativeItems...), f.stateItems(clockMS)...) {
 			if f.DrawBounds.Empty() || it.rect.Empty() || it.rect.Overlaps(f.DrawBounds) {
+				if it.shadow != nil {
+					it.shadow()
+				}
 				items = append(items, it)
 			}
 		}
@@ -533,6 +537,7 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 		if !f.DrawBounds.Empty() && !rect.Overlaps(f.DrawBounds) {
 			return
 		}
+		f.castNativeShadow(f.A.Props[name].Shadow, x, y)
 		items = append(items, drawItem{y: y, draw: func() {
 			f.blit(c, s, x, y, nil)
 			for _, d := range anims {

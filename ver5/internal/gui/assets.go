@@ -393,6 +393,7 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 			a.Structures[fmt.Sprintf("wall_%02d", i)] = clean.Sprite
 		}
 	}
+	applyIsoShadows(a, shade)
 	a.Anims = map[string]FrameStrip{}
 	type animSheet struct {
 		pix *image.RGBA
