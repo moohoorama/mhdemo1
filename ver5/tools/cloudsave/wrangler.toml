@@ -1,0 +1,14 @@
+name = "srpg-cloudsave"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "SAVES_DB"
+database_name = "srpg-cloud-saves"
+database_id = "45f2ffa3-e121-4647-972d-e39cb328f82c"
+
+[vars]
+# Comma-separated Google OAuth 2.0 Client IDs (Android / Desktop / Web) allowed to access this Worker.
+GOOGLE_CLIENT_IDS = "532530172533-pjt9obeddresag0b1rf08l8fmg9rht2l.apps.googleusercontent.com,532530172533-r19hgr779u97l5btu1bh9am6bums2bes.apps.googleusercontent.com"
+# Set to "false" in production once Google OAuth is configured.
+ALLOW_DEV_AUTH = "false"

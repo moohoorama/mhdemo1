@@ -176,6 +176,9 @@ func (g *Game) mapClick(x, y int) {
 	var here *core.UnitView
 	for i := range o.UnitViews {
 		if u := &o.UnitViews[i]; u.HP > 0 && u.X == x && u.Y == y && u.ID != g.ord.actor {
+			if g.fogHiddenUnit(o, *u) {
+				continue
+			}
 			here = u
 		}
 	}
@@ -707,10 +710,12 @@ func (g *Game) ranges(id string) core.Ranges {
 func (g *Game) threatUnion(o core.Observation) []content.Point {
 	set := map[content.Point]bool{}
 	for _, u := range o.UnitViews {
-		if u.Faction != "ally" && u.HP > 0 {
+		if u.Faction != "ally" && u.HP > 0 && !g.fogHiddenUnit(o, u) {
 			r := g.ranges(u.ID)
 			for _, p := range append(r.Attack, r.Spell...) {
-				set[p] = true
+				if !g.fogHiddenCell(o, p.X, p.Y) {
+					set[p] = true
+				}
 			}
 		}
 	}

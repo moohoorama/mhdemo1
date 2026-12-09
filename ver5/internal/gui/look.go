@@ -29,6 +29,21 @@ func (g *Game) portraitArt(c content.Character, class string) *ebiten.Image {
 	return g.assets.portrait(g.S.Data.Classes[class].Portrait)
 }
 
+// cutInArt is the widescreen duel cut-in image for c, or nil when none is saved (the cut-in falls back to Portrait).
+func (g *Game) cutInArt(c content.Character, class string) *ebiten.Image {
+	c.Look = g.laterLook(c.Look)
+	if c.Look.NoPortrait {
+		return nil
+	}
+	if src := g.assets.cutInPortrait(c.Look.Portrait); src != nil {
+		return src
+	}
+	if class == "" {
+		class = c.Class
+	}
+	return g.assets.cutInPortrait(g.S.Data.Classes[class].Portrait)
+}
+
 // character finds a character definition by id, troop id (<template>#<n>) or display name.
 func (g *Game) character(ref string) (string, content.Character, bool) {
 	d := g.S.Data

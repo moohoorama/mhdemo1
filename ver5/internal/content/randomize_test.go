@@ -78,7 +78,8 @@ func TestForRandomRules(t *testing.T) {
 			got := r1.Characters[id]
 			if orig.Playable {
 				assert.Equal(t, len(orig.Learn), len(got.Learn), "playable %s learn count", id)
-				// Every prerequisite must either be in officer's class line or earlier in got.Learn.
+				// Every prerequisite must either be in officer's class line or earlier in got.Learn,
+				// and randomized unique traits must not duplicate the officer's class pool/plan.
 				pool := map[string]bool{}
 				var walkPool func(string)
 				walkPool = func(cid string) {
@@ -86,22 +87,19 @@ func TestForRandomRules(t *testing.T) {
 					if !ok {
 						return
 					}
-					for _, p := range cl.Pool {
+					for _, p := range cl.AllPool() {
 						pool[p] = true
+					}
+					for _, pl := range cl.Plan {
+						pool[pl.Trait] = true
 					}
 					for _, next := range base.Promotes(id, cid) {
 						walkPool(next)
 					}
 				}
 				walkPool(orig.Class)
-				for _, cl := range base.Classes {
-					if slices.Contains(cl.Promotes, orig.Class) {
-						for _, p := range cl.Pool {
-							pool[p] = true
-						}
-					}
-				}
 				for i, tid := range got.Learn {
+					assert.False(t, pool[tid], "officer %s got class-pool/plan trait %s as unique trait", id, tid)
 					for _, req := range base.Traits[tid].Requires {
 						inEarlier := slices.Contains(got.Learn[:i], req)
 						assert.True(t, inEarlier || pool[req], "officer %s trait %s missing prereq %s", id, tid, req)
@@ -119,8 +117,79 @@ func TestForRandomRules(t *testing.T) {
 		}
 	})
 
-	t.Run("GenerateRandomSeed builds 3-word Korean phrase", func(t *testing.T) {
-		phrase := content.GenerateRandomSeed(rand.New(rand.NewPCG(42, 99)))
+	t.Run("GenerateRandomSeed builds 3-word Korean phrase and catalog is complete", func(t *testing.T) {
+		rs := base.RandomSeeds
+		require.NotEmpty(t, rs.Places)
+		require.Len(t, rs.Adjectives, 64)
+		require.Len(t, rs.Officers, 128)
+		require.NotEmpty(t, rs.PlaceLayers)
+		require.NotEmpty(t, rs.PlaceRegions)
+		require.NotEmpty(t, rs.AdjectiveCategories)
+		require.NotEmpty(t, rs.OfficerFactions)
+		require.NotEmpty(t, rs.OfficerRoles)
+
+		layerSet := map[string]bool{}
+		for _, g := range rs.PlaceLayers {
+			layerSet[g.ID] = true
+		}
+		regionSet := map[string]bool{}
+		for _, g := range rs.PlaceRegions {
+			regionSet[g.ID] = true
+		}
+		placeNames := map[string]bool{}
+		byLayerRegion := map[[2]string]int{}
+		byLayer := map[string][]content.RandomSeedPlace{}
+		for _, p := range rs.Places {
+			assert.True(t, layerSet[p.Layer], "unknown layer %q for %s", p.Layer, p.Name)
+			assert.True(t, regionSet[p.Region], "unknown region %q for %s", p.Region, p.Name)
+			assert.False(t, placeNames[p.Name], "duplicate place %s", p.Name)
+			placeNames[p.Name] = true
+			byLayerRegion[[2]string{p.Layer, p.Region}]++
+			byLayer[p.Layer] = append(byLayer[p.Layer], p)
+		}
+		// Every layer must have at least one place in every sub-region (no empty regions like Jingzhou).
+		for _, l := range rs.PlaceLayers {
+			for _, rg := range rs.PlaceRegions[1:] {
+				assert.Positive(t, byLayerRegion[[2]string{l.ID, rg.ID}], "layer %s missing places in region %s", l.ID, rg.ID)
+			}
+		}
+		// Places within the same layer should not sit right on top of each other.
+		for layer, list := range byLayer {
+			for i := 0; i < len(list); i++ {
+				for j := i + 1; j < len(list); j++ {
+					dx := list[i].At[0] - list[j].At[0]
+					dy := list[i].At[1] - list[j].At[1]
+					assert.GreaterOrEqual(t, dx*dx+dy*dy, 0.11*0.11, "layer %s places %s and %s are too close", layer, list[i].Name, list[j].Name)
+				}
+			}
+		}
+		catSet := map[string]bool{}
+		for _, g := range rs.AdjectiveCategories {
+			catSet[g.ID] = true
+		}
+		adjNames := map[string]bool{}
+		for _, a := range rs.Adjectives {
+			assert.True(t, catSet[a.Category], "unknown category %q for %s", a.Category, a.Name)
+			assert.False(t, adjNames[a.Name], "duplicate adj %s", a.Name)
+			adjNames[a.Name] = true
+		}
+		facSet := map[string]bool{}
+		for _, g := range rs.OfficerFactions {
+			facSet[g.ID] = true
+		}
+		roleSet := map[string]bool{}
+		for _, g := range rs.OfficerRoles {
+			roleSet[g.ID] = true
+		}
+		offNames := map[string]bool{}
+		for _, o := range rs.Officers {
+			assert.True(t, facSet[o.Faction], "unknown faction %q for %s", o.Faction, o.Name)
+			assert.True(t, roleSet[o.Role], "unknown role %q for %s", o.Role, o.Name)
+			assert.False(t, offNames[o.Name], "duplicate officer %s", o.Name)
+			offNames[o.Name] = true
+		}
+
+		phrase := base.GenerateRandomSeed(rand.New(rand.NewPCG(42, 99)))
 		assert.NotEmpty(t, phrase)
 		t.Logf("sample generated seed: %s", phrase)
 		for _, eid := range []string{"qinglong_blade", "feather_fan", "fire_manual", "red_hare", "yitian_sword"} {

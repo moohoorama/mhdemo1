@@ -1706,14 +1706,14 @@
    "Level": 3,
    "Playable": true,
    "Traits": [
-    "physical_ward",
-    "discipline",
-    "bodyguard"
+    "bodyguard",
+    "counter_boost",
+    "do_or_die"
    ],
    "Learn": [
-    "physical_ward",
-    "discipline",
-    "bodyguard"
+    "bodyguard",
+    "counter_boost",
+    "do_or_die"
    ],
    "Equipment": [
     "copper_sword",

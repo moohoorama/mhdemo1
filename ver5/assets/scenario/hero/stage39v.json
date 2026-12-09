@@ -1,0 +1,1258 @@
+{
+ "ID": "B39V",
+ "Name": "말릉 공방전",
+ "Faction": "wu",
+ "Boats": true,
+ "Weather": "fog",
+ "Map": "map39v.json",
+ "Width": 0,
+ "Height": 0,
+ "Max": 8,
+ "TurnLimit": 28,
+ "Required": [
+  "liubei",
+  "zhugeliang",
+  "zhaoyun"
+ ],
+ "Excluded": [
+  "gaoshun",
+  "huangzhong",
+  "pangtong",
+  "weiyan",
+  "guanyu",
+  "xushu",
+  "guanping",
+  "mifang",
+  "zhoucang",
+  "zhangfei",
+  "fazheng",
+  "zhangren",
+  "liyan",
+  "mengda",
+  "wuyi"
+ ],
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "han",
+   "Name": "단양병",
+   "Ally": true
+  },
+  {
+   "Faction": "wu",
+   "Name": "손권군"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 1,
+   "Rect": {
+    "X": 17,
+    "Y": 13,
+    "W": 6,
+    "H": 6
+   },
+   "Name": "유비 본영",
+   "Description": "말릉 근교 유비 본대 중앙 진영"
+  }
+ ],
+ "Groups": [
+  {
+   "Name": "유비 본영",
+   "Area": 1,
+   "Required": [
+    "liubei",
+    "zhugeliang",
+    "zhaoyun"
+   ]
+  }
+ ],
+ "Allies": [
+  {
+   "X": 19,
+   "Y": 15
+  },
+  {
+   "X": 20,
+   "Y": 15
+  },
+  {
+   "X": 19,
+   "Y": 16
+  },
+  {
+   "X": 20,
+   "Y": 16
+  },
+  {
+   "X": 18,
+   "Y": 15
+  },
+  {
+   "X": 21,
+   "Y": 15
+  },
+  {
+   "X": 18,
+   "Y": 16
+  },
+  {
+   "X": 21,
+   "Y": 16
+  }
+ ],
+ "Party": [
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 15,
+   "Facing": "NW",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-west",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 16,
+   "Facing": "NW",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-west",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 13,
+   "Y": 15,
+   "Facing": "NW",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-west",
+   "Policy": "hold",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 19,
+   "Y": 9,
+   "Facing": "NE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-north",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 20,
+   "Y": 9,
+   "Facing": "NE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-north",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 10,
+   "Facing": "NE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-north",
+   "Policy": "hold",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 27,
+   "Y": 15,
+   "Facing": "SE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-east",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 27,
+   "Y": 16,
+   "Facing": "SE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-east",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 26,
+   "Y": 15,
+   "Facing": "SE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-east",
+   "Policy": "hold",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 19,
+   "Y": 22,
+   "Facing": "SW",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-south",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 20,
+   "Y": 22,
+   "Facing": "SW",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-south",
+   "Policy": "hold",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 20,
+   "Y": 17,
+   "Facing": "SE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-guard",
+   "Policy": "react",
+   "Rank": "recruit"
+  }
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:wu-west",
+    "alldefeated:wu-north",
+    "alldefeated:wu-east"
+   ],
+   "Text": "적 전멸"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "luxun",
+   "X": 3,
+   "Y": 15,
+   "Rank": "commander",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.09
+  },
+  {
+   "Character": "xusheng",
+   "X": 4,
+   "Y": 14,
+   "Rank": "officer",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.13
+  },
+  {
+   "Character": "lufan",
+   "X": 3,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.19
+  },
+  {
+   "Character": "yufan",
+   "X": 2,
+   "Y": 15,
+   "Rank": "officer",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.19
+  },
+  {
+   "Character": "troop_marine",
+   "X": 5,
+   "Y": 14,
+   "Rank": "recruit",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_marine",
+   "X": 5,
+   "Y": 15,
+   "Rank": "recruit",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_marine",
+   "X": 5,
+   "Y": 16,
+   "Rank": "recruit",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_marine",
+   "X": 4,
+   "Y": 13,
+   "Rank": "rabble",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_marine",
+   "X": 4,
+   "Y": 17,
+   "Rank": "rabble",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_archer",
+   "X": 3,
+   "Y": 13,
+   "Rank": "rabble",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_archer",
+   "X": 3,
+   "Y": 17,
+   "Rank": "rabble",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_brawler",
+   "X": 4,
+   "Y": 15,
+   "Rank": "rabble",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_brawler",
+   "X": 4,
+   "Y": 16,
+   "Rank": "rabble",
+   "Group": "wu-west",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SE",
+   "Shift": -0.27
+  },
+  {
+   "Character": "sunquan",
+   "X": 19,
+   "Y": 1,
+   "Rank": "commander",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.09
+  },
+  {
+   "Character": "zhoutai",
+   "X": 19,
+   "Y": 2,
+   "Rank": "officer",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "zhuran",
+   "X": 20,
+   "Y": 2,
+   "Rank": "officer",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "zhugejin",
+   "X": 18,
+   "Y": 1,
+   "Rank": "officer",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.19
+  },
+  {
+   "Character": "zhangzhao",
+   "X": 20,
+   "Y": 1,
+   "Rank": "officer",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.19
+  },
+  {
+   "Character": "guyong",
+   "X": 21,
+   "Y": 1,
+   "Rank": "officer",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.19
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 2,
+   "Rank": "recruit",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_footman",
+   "X": 21,
+   "Y": 2,
+   "Rank": "recruit",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 2,
+   "Rank": "rabble",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_footman",
+   "X": 22,
+   "Y": 2,
+   "Rank": "rabble",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 1,
+   "Rank": "rabble",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_archer",
+   "X": 22,
+   "Y": 1,
+   "Rank": "rabble",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_scholar",
+   "X": 16,
+   "Y": 1,
+   "Rank": "rabble",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_scholar",
+   "X": 23,
+   "Y": 1,
+   "Rank": "rabble",
+   "Group": "wu-north",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "ganning",
+   "X": 36,
+   "Y": 15,
+   "Rank": "commander",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.09
+  },
+  {
+   "Character": "panzhang",
+   "X": 35,
+   "Y": 14,
+   "Rank": "officer",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "handang",
+   "X": 36,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "lingtong",
+   "X": 35,
+   "Y": 15,
+   "Rank": "officer",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "zhuhuan",
+   "X": 35,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "quanzong",
+   "X": 36,
+   "Y": 14,
+   "Rank": "officer",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.13
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 34,
+   "Y": 15,
+   "Rank": "recruit",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 34,
+   "Y": 16,
+   "Rank": "recruit",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.21
+  },
+  {
+   "Character": "troop_footman",
+   "X": 35,
+   "Y": 13,
+   "Rank": "rabble",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_archer",
+   "X": 37,
+   "Y": 15,
+   "Rank": "rabble",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_brawler",
+   "X": 35,
+   "Y": 17,
+   "Rank": "rabble",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_bandit",
+   "X": 36,
+   "Y": 13,
+   "Rank": "rabble",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.27
+  },
+  {
+   "Character": "troop_bandit",
+   "X": 36,
+   "Y": 17,
+   "Rank": "rabble",
+   "Group": "wu-east",
+   "Policy": "march",
+   "GoalArea": 1,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Shift": -0.27
+  }
+ ],
+ "Events": [
+  {
+   "ID": "opening-beacon-alarm",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhugeliang",
+       "Text": "주공, 안개가 짙습니다. 한성과 사원은 말릉 성문을 두드리는 척하다 돌아올 것이고, 문장은 감녕을 쫓아낸 뒤 바로 합류할 것입니다.",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "조금만 버티면 모두 돌아올 것이네. 자룡, 각 진채 앞을 단단히 살펴 주게.",
+       "Listener": "zhaoyun"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 33,
+         "Y": 8
+        },
+        "Seconds": 1.2
+       }
+      ],
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 19,
+         "Y": 15
+        },
+        "Seconds": 0.6
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "troop_footman",
+       "Text": "주공! 멀리서 봉화가 올랐습니다! 안개 너머로 땅이 울리고, 사방에서 병장기 부딪히는 소리가 다가옵니다!",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "turn2-danyang-ambush",
+   "If": [
+    "round>=2",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "gaoshun",
+       "Faction": "shu",
+       "X": 19,
+       "Y": 28,
+       "Facing": "NE"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "guanqiuyi",
+       "X": 20,
+       "Y": 28,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "officer"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 18,
+       "Y": 29,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 19,
+       "Y": 29,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 20,
+       "Y": 29,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 18,
+       "Y": 30,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 19,
+       "Y": 30,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 20,
+       "Y": 30,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "han",
+       "Group": "danyang",
+       "Side": "ally",
+       "Rank": "troop"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanqiuyi",
+       "Text": "유공! 오랜만이요!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "gaoshun",
+       "Text": "주공, 단양병들과 함께 돌아왔습니다.",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "sunquan",
+       "Text": "남쪽에서 단양병들이 튀어나오다니……! 동오의 전 병력을 끌어모은 결전이다, 밀어붙여라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "turn5-counter-encirclement",
+   "If": [
+    "round>=5",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "huangzhong",
+       "Faction": "shu",
+       "X": 3,
+       "Y": 26,
+       "Facing": "NE"
+      },
+      {
+       "Character": "pangtong",
+       "Faction": "shu",
+       "X": 2,
+       "Y": 27,
+       "Facing": "NE"
+      },
+      {
+       "Character": "weiyan",
+       "Faction": "shu",
+       "X": 35,
+       "Y": 3,
+       "Facing": "SW"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_marine",
+       "X": 2,
+       "Y": 26,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-west",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_marine",
+       "X": 3,
+       "Y": 27,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-west",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_marine",
+       "X": 4,
+       "Y": 27,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-west",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_marine",
+       "X": 3,
+       "Y": 28,
+       "Facing": "NE",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-west",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 34,
+       "Y": 3,
+       "Facing": "SW",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-east",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 35,
+       "Y": 2,
+       "Facing": "SW",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-east",
+       "Side": "ally",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 36,
+       "Y": 3,
+       "Facing": "SW",
+       "AI": true,
+       "Policy": "assault",
+       "Faction": "shu",
+       "Group": "return-east",
+       "Side": "ally",
+       "Rank": "troop"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "pangtong",
+       "Text": "하하, 육손이 그물을 다 쳤다 싶을 때가 가장 틈이 큰 법이지요! 해군을 몰아 서쪽 수군의 배후를 치겠소!",
+       "Listener": "huangzhong"
+      },
+      {
+       "Actor": "weiyan",
+       "Text": "감녕 놈, 꼬리를 잡았더니 결국 본영 앞으로 기어들어 왔구나! 기병대, 그대로 짓밟아라!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "모두 제때 돌아왔네! 전군, 안개를 뚫고 손권군을 완전히 무너뜨리세!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b39v-duel-zhaoyun-ganning",
+   "If": [
+    "adjacent:zhaoyun:ganning",
+    "alive:zhaoyun",
+    "alive:ganning"
+   ],
+   "Do": [
+    {
+     "Kind": "duel",
+     "Duel": "moling-zhaoyun-ganning"
+    }
+   ]
+  },
+  {
+   "ID": "b39v-duel-gaoshun-panzhang",
+   "If": [
+    "adjacent:gaoshun:panzhang",
+    "alive:gaoshun",
+    "alive:panzhang"
+   ],
+   "Do": [
+    {
+     "Kind": "duel",
+     "Duel": "moling-gaoshun-panzhang"
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "moling-zhaoyun-ganning",
+   "Ally": "zhaoyun",
+   "Enemy": "ganning",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "조운과 감녕이 스무 합을 겨루었으나 승부를 가리지 못했다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "감녕이 쌍검을 들어 조운을 가리키다",
+     "Speech": "하구에서 못 다한 승부다! 이번엔 내 칼이 네 창을 꺾어 주마!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "조운이 장창을 고쳐 잡다",
+     "Speech": "본영 앞은 한 걸음도 내줄 수 없소. 오시오!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 안개 속에서 정면으로 맞부딪히다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 창끝을 찔러 감녕의 칼을 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "감녕이 몸을 숙이며 쌍검으로 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조운이 재빠르게 비켜나며 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "hit",
+     "Title": "창끝이 감녕의 어깨 스치듯 지나가다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "감녕이 거칠게 칼을 휘둘러 거리를 벌리다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "talk",
+     "Title": "감녕이 혀를 차며 웃다",
+     "Speech": "과연 상산 조자룡, 틈이 없군!",
+     "Side": 1,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "talk",
+     "Title": "조운이 창을 세우며 응수하다",
+     "Speech": "장군 또한 예사 솜씨가 아니오. 허나 여기서 멈출 순 없소!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "draw",
+     "Title": "조운과 감녕이 스무 합 끝에 물러서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 2.0
+    }
+   ]
+  },
+  {
+   "ID": "moling-gaoshun-panzhang",
+   "Ally": "gaoshun",
+   "Enemy": "panzhang",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "고순과 반장이 열다섯 합을 겨루었으나 승부를 가리지 못했다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "반장이 고순의 앞을 가로막다",
+     "Speech": "단양 산골 놈들이 어디서 감히 기어들어 오느냐!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "고순이 말없이 창을 들다",
+     "Speech": "……비키시오.",
+     "Side": 0,
+     "Duration": 2.0
+    },
+    {
+     "Kind": "approach",
+     "Title": "고순과 반장이 격돌하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "고순이 방패를 앞세워 반장의 대도를 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "반장이 힘을 실어 내리치나 고순이 꿈쩍하지 않다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "hit",
+     "Title": "고순의 창이 반장의 투구를 스치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "draw",
+     "Title": "병사들이 뒤엉키며 두 장수가 물러서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 2.0
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "money": 8000
+ },
+ "Sub": []
+}

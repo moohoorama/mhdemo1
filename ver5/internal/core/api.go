@@ -1237,3 +1237,48 @@ func (e *Engine) Ranges(id string) Ranges {
 	here := map[content.Point]bool{{X: u.X, Y: u.Y}: true}
 	return Ranges{Move: sortedCells(move), Attack: from(attack, moved), Spell: from(spell, moved), Strike: from(attack, here)}
 }
+
+// FogVisionCells returns every cell that any living ally can reach or affect
+// (current position, move, basic attack, and all non-self skills/stratagems) from a fresh turn.
+func (e *Engine) FogVisionCells() []content.Point {
+	if e.state.Phase != "battle" && e.state.Phase != "deployment" {
+		return nil
+	}
+	set := map[content.Point]bool{}
+	for _, h := range e.unitIDs {
+		v := e.units.Get(h)
+		if v == nil || v.HP <= 0 || v.Faction != "ally" {
+			continue
+		}
+		u := copyOf(*v)
+		u.Moved, u.Done = false, false
+		cost, _ := e.reach(&u)
+		if len(cost) == 0 {
+			cost = map[content.Point]int{{X: u.X, Y: u.Y}: 0}
+		}
+		set[content.Point{X: u.X, Y: u.Y}] = true
+		for p := range cost {
+			set[p] = true
+		}
+		offsets := map[content.Point]bool{}
+		for _, d := range e.offsets(&u, e.basic()) {
+			offsets[d] = true
+		}
+		for _, name := range e.unitSkills(&u) {
+			s := e.data.Skills[name]
+			if s.Mode == content.ModeSelf {
+				continue
+			}
+			for _, d := range e.offsets(&u, s) {
+				offsets[d] = true
+			}
+		}
+		if len(offsets) > 0 {
+			ds := sortedCells(offsets)
+			for p := range cost {
+				e.cellsFrom(ds, p, set)
+			}
+		}
+	}
+	return sortedCells(set)
+}

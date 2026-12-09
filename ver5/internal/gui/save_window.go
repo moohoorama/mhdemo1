@@ -166,6 +166,7 @@ func (g *Game) saveColumns() []column[saveRow] {
 
 // saveWindow draws the save or load window (op) in the frame at (x, y).
 func (g *Game) saveWindow(dst *ebiten.Image, op string, x, y, w, h int) {
+	g.pollCloudSync()
 	v := &g.saves
 	left, top := x+32, y+60
 	if op == "load" {
@@ -225,6 +226,13 @@ func (g *Game) saveWindow(dst *ebiten.Image, op string, x, y, w, h int) {
 	label := "불러오기"
 	if op == "save" {
 		label = "저장"
+	}
+	if op == "load" && g.cloudSyncConfigured() {
+		syncLabel := "클라우드 동기화"
+		if cloudSyncing.Load() {
+			syncLabel = "동기화 중..."
+		}
+		g.overlayActs = append(g.overlayActs, action{syncLabel, false, func() { g.syncCloudSaves() }})
 	}
 	g.overlayActs = append(g.overlayActs, action{label, true, ok})
 }

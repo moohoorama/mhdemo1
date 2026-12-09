@@ -1731,7 +1731,8 @@
   "maps/S_fushui_camp.json",
   "maps/S_fancheng_camp.json",
   "maps/S_luocheng_hall.json",
-  "maps/S_jiangling_camp.json"
+  "maps/S_jiangling_camp.json",
+  "maps/S_moling_camp.json"
  ],
  "extra": {
   "version": 1,

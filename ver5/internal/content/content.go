@@ -755,7 +755,8 @@ type EditorCatalog struct {
 }
 
 type Data struct {
-	MapEditor      EditorCatalog `json:",omitempty"`
+	MapEditor      EditorCatalog     `json:",omitempty"`
+	RandomSeeds    RandomSeedCatalog `json:",omitempty"`
 	Title, Version string
 	Hash           string `json:"-"`
 	Rules          Rules

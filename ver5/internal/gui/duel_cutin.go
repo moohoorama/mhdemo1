@@ -188,7 +188,11 @@ func (g *Game) drawCutPanes(dst *ebiten.Image, v *duelview.View, t, top, bandH, 
 			frac = cutPaneR
 		}
 		pw := W * frac
-		img := g.cutPane(side, v.Fighters[side].Portrait, pw, bandH, drift)
+		art := v.Fighters[side].CutIn
+		if art == nil {
+			art = v.Fighters[side].Portrait
+		}
+		img := g.cutPane(side, art, pw, bandH, drift)
 		x := 0.0
 		if side == 1 {
 			x = W - pw
@@ -231,18 +235,29 @@ func (g *Game) cutPane(side int, portrait *ebiten.Image, pw, ph, drift float64) 
 	im := g.cutPanes[side]
 	im.Clear()
 	if portrait != nil {
-		iw := pw * 1.07 // just wider than the pane so the drift never bares an edge
-		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		op.GeoM.Scale(iw*drawPx/float64(portrait.Bounds().Dx()), iw*drawPx/float64(portrait.Bounds().Dy()))
+		srcW, srcH := float64(portrait.Bounds().Dx()), float64(portrait.Bounds().Dy())
 		d := drift * pw
 		if side == 1 {
 			d = -d
 		}
-		x := -.035 * pw
-		if side == 1 {
-			x = pw - iw + .035*pw
+		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+		if srcW > srcH {
+			// Widescreen cut-in (.jpg): cover the pane (with drift margin) and keep the face centred.
+			sc := max(pw*1.07/srcW, ph/srcH)
+			iw, ih := srcW*sc, srcH*sc
+			x := (pw - iw) / 2
+			y := (ph - ih) / 2
+			op.GeoM.Scale(sc*drawPx, sc*drawPx)
+			op.GeoM.Translate((x+d)*drawPx, y*drawPx)
+		} else {
+			iw := pw * 1.07 // just wider than the pane so the drift never bares an edge
+			op.GeoM.Scale(iw*drawPx/srcW, iw*drawPx/srcH)
+			x := -.035 * pw
+			if side == 1 {
+				x = pw - iw + .035*pw
+			}
+			op.GeoM.Translate((x+d)*drawPx, (ph/2-.38*iw)*drawPx)
 		}
-		op.GeoM.Translate((x+d)*drawPx, (ph/2-.38*iw)*drawPx)
 		im.DrawImage(portrait, op)
 	} else {
 		im.Fill(color.NRGBA{R: 40, G: 26, B: 20, A: 255})

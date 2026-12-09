@@ -265,6 +265,7 @@ func (g *Game) unitFilterRow(dst *ebiten.Image, l *unitList, r image.Rectangle) 
 // unitTable draws the list's table in r.
 func (g *Game) unitTable(dst *ebiten.Image, o core.Observation, l *unitList, t unitTable, r image.Rectangle) {
 	rows := unitListRows(o, l)
+	rows = slices.DeleteFunc(rows, func(u core.UnitView) bool { return g.fogHiddenUnit(o, u) })
 	if g.busy() {
 		rows = slices.DeleteFunc(rows, func(u core.UnitView) bool { return g.unitAt(u.ID) == nil })
 	}

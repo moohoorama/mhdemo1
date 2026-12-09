@@ -1,0 +1,364 @@
+{
+ "Hero": "guanyu",
+ "Start": {
+  "Area": "town",
+  "At": [
+   19,
+   12
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
+   "PopulationNote": "양양 대공방 직전 수비 핵심 장수들과 상인만 배치",
+   "Music": "quiet-water",
+   "At": [
+    3,
+    22
+   ],
+   "Exits": [
+    {
+     "Name": "주점",
+     "At": [
+      12,
+      16
+     ],
+     "Object": [
+      10,
+      17
+     ],
+     "To": "tavern",
+     "Face": "NW"
+    },
+    {
+     "Name": "도구점",
+     "At": [
+      33,
+      25
+     ],
+     "Object": [
+      31,
+      25
+     ],
+     "To": "tools",
+     "Face": "NW"
+    }
+   ],
+   "People": {
+    "성문 병사#1": {
+     "At": [
+      1,
+      21
+     ],
+     "Face": "SE",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Post": [
+      -1,
+      22
+     ],
+     "Talk": [
+      [
+       "",
+       "강 건너 북쪽과 동쪽마다 위군 깃발이 빽빽합니다! 서쪽 여울에도 기병이 집결하고 있답니다."
+      ]
+     ]
+    },
+    "서서": {
+     "At": [
+      13,
+      19
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "네 갈래 위군을 막으러 양양 수비전으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "xushu",
+       "서쪽은 이엄, 남쪽은 미방, 중앙 양양성은 관 장군과 제가 맡습니다. 두 강변 진채가 무너지면 위군 증원이 몰려오니, 만산과 현산 기슭의 강변길을 통해 서로 호응해야 합니다."
+      ]
+     ]
+    },
+    "이엄": {
+     "At": [
+      12,
+      21
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "liyan",
+       "서쪽 여울만 물이 얕아 조순의 호표기가 단숨에 건너올 겁니다. 제가 강변 진채를 굳게 지키며 기병의 예봉을 꺾겠습니다."
+      ]
+     ]
+    },
+    "미방": {
+     "At": [
+      22,
+      23
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "mifang",
+       "남쪽 강변 진채는 강물에 바짝 붙어 있어 적이 배에서 내릴 때 치기 좋습니다. 하후상 무리는 제게 맡겨 주십시오."
+      ]
+     ]
+    },
+    "관평": {
+     "At": [
+      27,
+      21
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "guanping",
+       "아버지, 호표기 대장 조순이 서쪽 여울로 온다고 합니다. 기회가 닿으면 제가 맞붙어 보겠습니다."
+      ]
+     ]
+    },
+    "오의": {
+     "At": [
+      24,
+      23
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "wuyi",
+       "상용에서 벽력거까지 끌고 급히 왔습니다. 성문 앞이나 강가에서 몰려오는 위군 보병 무리를 깨뜨리는 데 보탬이 되겠습니다."
+      ]
+     ]
+    },
+    "대장장이": {
+     "At": [
+      12,
+      29
+     ],
+     "Face": "SW",
+     "Sprite": "blacksmith_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "양양 백성": {
+     "At": [
+      20,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "위군이 네 방향에서 쳐들어온다는데, 관 장군님과 상용 원군이 계시니 성안 사람들은 다들 버틸 각오를 다지고 있소."
+      ]
+     ]
+    },
+    "나루 뱃사공": {
+     "At": [
+      30,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "서쪽 여울 빼고는 한수가 깊어 다들 배를 띄워 건너야 하오. 배에서 내리기 전에 두들기면 위군도 맥을 못 출 게요."
+      ]
+     ]
+    },
+    "장터 상인#1": {
+     "At": [
+      17,
+      21
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "강 건너 위군 횃불이 밤새도록 이어지더군|상용에서 원군이 와서 정말 다행이야",
+     "Talk": [
+      [
+       "",
+       "강 건너 번성 쪽에 위군 군막이 끝없이 늘어섰더구려. 부디 무사히 막아 주시구려."
+      ]
+     ]
+    }
+   },
+   "Zoom": 1.4,
+   "Lord": "guanyu"
+  },
+  "tavern": {
+   "Map": "S_tavern",
+   "Name": "주점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SE"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "SE",
+     "Sprite": "innkeeper_noncombat",
+     "Faction": "merchant",
+     "Talk": [
+      [
+       "",
+       "큰 싸움 앞이라 성안이 바짝 긴장했구려. 나가시기 전에 목이라도 축이고 가시오."
+      ]
+     ]
+    }
+   }
+  },
+  "tools": {
+   "Map": "S_tool_shop",
+   "Name": "도구점",
+   "Music": "painted-pavilion",
+   "At": [
+    7,
+    7
+   ],
+   "Exits": [
+    {
+     "Name": "거리로",
+     "At": [
+      13,
+      5
+     ],
+     "To": "town",
+     "Face": "SW"
+    }
+   ],
+   "People": {
+    "주인": {
+     "At": [
+      5,
+      3
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "xiangyang"
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "말릉 바깥에 진영을 세우고 손권을 압박하고 있다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비를 보좌하며 말릉 공세를 지휘하고 있다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "말릉 근교 본영에서 강동 공략을 돕고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비 본대와 함께 말릉을 압박하고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비 본대와 함께 말릉을 압박하고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비 본대와 함께 말릉을 압박하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비 본대 진영 수비를 맡고 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "법정·장임과 함께 한중에 남아 장안의 조조군을 견제하고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "장비와 함께 한중 방어를 총괄하고 있다"
+  },
+  "zhangren": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "장비·법정과 함께 한중 요충지를 지키고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정)",
+   "Reason": "성도 관청과 익주 후방 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청 (행정)",
+   "Reason": "성도 후방 정무를 돕고 있다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 (성벽 수비)",
+   "Reason": "양양 북문 성벽 위에서 북쪽 한수의 위군을 감시하고 있다"
+  },
+  "mengda": {
+   "Where": "elsewhere",
+   "Place": "서쪽 강변 진채 (원군 배치)",
+   "Reason": "이엄과 함께 상용에서 내려와 서쪽 여울 방비를 점검하고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 군량고 (보급)",
+   "Reason": "성안 군량과 화살 보급을 챙기고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "양양 관청 (연락)",
+   "Reason": "강릉과 상용 간 연락망을 관리하고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "양양 동문 (성벽 수비)",
+   "Reason": "동쪽 한수 방면의 조인군 동태를 살피고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "현산 기슭 강변길 (척후)",
+   "Reason": "남쪽 강변 진채와 양양 사이 강변길 연락로를 점검하고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "양양 군량고 (보급)",
+   "Reason": "성안 수성 물자와 병참을 총괄하고 있다"
+  }
+ }
+}

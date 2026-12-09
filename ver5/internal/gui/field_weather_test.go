@@ -4,6 +4,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"srpg/internal/content"
+	"srpg/internal/core"
+	"srpg/internal/sprite"
 )
 
 func TestWeatherTimeUsesUnscaledClock(t *testing.T) {
@@ -56,4 +59,74 @@ func TestWeatherFadeRampAndSnap(t *testing.T) {
 	f.SnapWeatherFade()
 	assert.Equal(t, "", f.weather.kind, "snap clears kind after fade-out")
 	assert.InDelta(t, 0.0, f.weatherIntensity(16.5), 1e-9)
+}
+
+func TestFogVisionBlocksHiddenEnemyInteraction(t *testing.T) {
+	d, err := NewDemo("../..", DemoOptions{Name: "title"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := d.battle(d.g.S.Data.Stages[0].ID); err != nil {
+		t.Fatal(err)
+	}
+	g := d.g
+	snap := g.S.Engine.Snapshot()
+	snap.Weather = "fog"
+	e, err := core.Restore(g.S.Engine.Data(), snap)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.S.Engine = e
+	o := e.Observe()
+	g.ensureField(o)
+	g.sync(o)
+	g.updateFogVision(o)
+
+	// Find an enemy outside ally reach vision
+	var hiddenEnemy *struct{ id string; x, y int }
+	for _, u := range o.UnitViews {
+		if u.Faction != "ally" && u.HP > 0 && g.fogHiddenUnit(o, u) {
+			hiddenEnemy = &struct{ id string; x, y int }{u.ID, u.X, u.Y}
+			break
+		}
+	}
+	if hiddenEnemy == nil {
+		t.Skip("no enemy outside ally reach in stage 0")
+	}
+
+	g.hover = hoverCell{x: hiddenEnemy.x, y: hiddenEnemy.y, ok: true}
+	assert.Nil(t, g.hoveredUnit(o), "hidden enemy must not show in hoveredUnit / brief")
+
+	g.mapClick(hiddenEnemy.x, hiddenEnemy.y)
+	assert.Empty(t, g.selected, "hidden enemy must not be selectable by mapClick")
+
+	for _, p := range g.threatUnion(o) {
+		assert.False(t, g.fogHiddenCell(o, p.X, p.Y), "threatUnion must exclude fog-hidden enemies")
+	}
+}
+
+func TestFogShroudAndEnemyFadeTransitions(t *testing.T) {
+	u := &unitVis{fogHidden: true, art: &sprite.Art{}}
+	u.update(1.0 / 60)
+	assert.Equal(t, 1.0, u.fogFade, "initial hidden unit snaps to faded out")
+	assert.False(t, u.visible())
+
+	// Enemy steps into visible range: fades in smoothly over 0.30s
+	u.fogHidden = false
+	u.update(0.15)
+	assert.InDelta(t, 0.5, u.fogFade, 1e-6)
+	assert.True(t, u.visible())
+	u.update(0.15)
+	assert.InDelta(t, 0.0, u.fogFade, 1e-6)
+
+	// Field fog mask transition retains prev cells for 0.45s
+	var f Field
+	c1 := []content.Point{{X: 1, Y: 1}, {X: 2, Y: 1}}
+	c2 := []content.Point{{X: 2, Y: 1}, {X: 3, Y: 1}}
+	f.SetFogVisionCells(c1, 10.0)
+	assert.Nil(t, f.weather.fogPrevCells)
+	f.SetFogVisionCells(c2, 12.0)
+	assert.Equal(t, c1, f.weather.fogPrevCells)
+	assert.Equal(t, c2, f.weather.fogCells)
+	assert.InDelta(t, 0.45, f.weather.fogTransDur, 1e-9)
 }

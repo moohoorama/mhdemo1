@@ -18,6 +18,9 @@ import (
 
 type Store struct{ Dir string }
 
+// OnSave, if set, is called after a slot is written to disk.
+var OnSave func(dir, slot string)
+
 // SlotCount is the number of slots in each save group.
 const SlotCount = 10
 
@@ -239,7 +242,13 @@ func (s Store) save(slot string, state core.State, h *core.History, overwrite bo
 	if err := w.Close(); err != nil {
 		return err
 	}
-	return atomic(p, z.Bytes())
+	if err := atomic(p, z.Bytes()); err != nil {
+		return err
+	}
+	if OnSave != nil {
+		OnSave(s.Dir, slot)
+	}
+	return nil
 }
 
 // Load is the state saved in the slot.

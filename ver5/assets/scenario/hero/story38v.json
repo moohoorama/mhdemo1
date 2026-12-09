@@ -1,0 +1,175 @@
+{
+ "Nodes": [
+  {
+   "ID": "c38v-moling",
+   "Kind": "scene",
+   "Place": "말릉 근교 · 유비군 진영"
+  },
+  {
+   "ID": "c38v-a01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 말릉성 바깥에 진영을 세우고 압박을 시작했습니다. 손권이 성문을 굳게 닫고 버티며 북쪽 허창으로 급사를 보냈다는 첩보가 들어왔습니다."
+  },
+  {
+   "ID": "c38v-a02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·zhugeliang",
+   "Text": "손권이 조조에게 구원을 청했군. 조조가 이 틈을 놓칠 리 없으니, 머지않아 양양으로 대군을 내려보낼 것이오."
+  },
+  {
+   "ID": "c38v-a03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·pangtong·zhaoyun",
+   "Text": "강릉을 떠나기 전 공명이 짚어 둔 대로구려. 한중에는 익덕과 효직·장임이 버티고 있고, 상용의 이엄·맹달·오의가 양양을 도우러 갔으니 운장과 원직이 반드시 막아 낼 것이네."
+  },
+  {
+   "ID": "c38v-a04",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "저희는 여기서 말릉을 바짝 조여 손권이 한 발짝도 움직이지 못하게 묶어 두겠습니다."
+  },
+  {
+   "ID": "c38v-weicamp",
+   "Kind": "scene",
+   "Place": "번성 근교 · 조조군 본영"
+  },
+  {
+   "ID": "c38v-b01",
+   "Kind": "say",
+   "Speaker": "caoren",
+   "Listener": "xuhuang·manchong·caochun·xiahoushang",
+   "Text": "유비 주력이 말릉에 묶여 있다. 승상께서는 서황 장군과 내게 대군을 맡겨 이번 기회에 양양을 단번에 짓밟으라 하셨다."
+  },
+  {
+   "ID": "c38v-b02",
+   "Kind": "say",
+   "Speaker": "xuhuang",
+   "Listener": "caoren·manchong",
+   "Text": "유비군이 지리를 이용해 버틸 테니, 잔꾀 따위는 필요 없소. 네 갈래로 한꺼번에 한수를 건너 성 안팎을 동시에 압박하면 아무리 관우라도 당해 내지 못할 것이오."
+  },
+  {
+   "ID": "c38v-b03",
+   "Kind": "say",
+   "Speaker": "manchong",
+   "Listener": "xuhuang·caoren",
+   "Text": "북쪽 강가에서 저와 서 장군이 정면을, 동쪽 한수에서는 조인 장군이 동문을 치고, 서쪽 여울은 조순의 호표기가, 남쪽 강변은 하후상이 건너 양쪽 진채를 먼저 부수면 양양성은 고립됩니다."
+  },
+  {
+   "ID": "c38v-b04",
+   "Kind": "say",
+   "Speaker": "caochun",
+   "Listener": "xuhuang·caoren",
+   "Text": "서쪽 여울은 물이 얕아 기병이 단숨에 건널 수 있습니다. 호표기가 앞장서 서쪽 진채를 밟고 만산 기슭 강변길을 따라 양양 서문으로 밀고 들어가겠습니다."
+  },
+  {
+   "ID": "c38v-b05",
+   "Kind": "say",
+   "Speaker": "xiahoushang",
+   "Listener": "caoren",
+   "Text": "남쪽 강변 진채는 제가 배를 띄워 곧바로 짓밟겠습니다. 전군, 출진합시다!"
+  },
+  {
+   "ID": "c38v-council",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c38v-c01",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "guanyu·liyan·mifang",
+   "Text": "관 장군, 척후 보고가 들어왔습니다. 조조군이 서황·조인·만총·조순·하후상을 앞세워 북쪽·동쪽·서쪽·남쪽 네 갈래로 동시에 몰려오고 있습니다."
+  },
+  {
+   "ID": "c38v-c02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "xushu·liyan·mifang",
+   "Text": "네 방향에서 대군으로 밀고 온다면 자잘한 계책은 통하지 않겠군. 상용에서 원군이 제때 와 주었으니, 만산과 현산 바깥의 두 강변 진채를 굳혀 도하부터 막아야 하오."
+  },
+  {
+   "ID": "c38v-c03",
+   "Kind": "say",
+   "Speaker": "liyan",
+   "Listener": "guanyu",
+   "Text": "상용에서 맹달·오의와 함께 군사를 이끌고 달려왔습니다. 서쪽 여울 앞 강변 진채는 제가 지키며 조순의 호표기가 강을 넘지 못하게 막겠습니다."
+  },
+  {
+   "ID": "c38v-c04",
+   "Kind": "say",
+   "Speaker": "mifang",
+   "Listener": "guanyu",
+   "Text": "강릉을 지켰던 그때처럼 남쪽 강변 진채는 제게 맡겨 주십시오. 하후상이 배를 대는 족족 강물로 도로 밀어 넣겠습니다."
+  },
+  {
+   "ID": "c38v-c05",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "guanyu·liyan·mifang",
+   "Text": "서쪽이나 남쪽 진채가 하나라도 무너지면 위군이 그 틈으로 증원군을 쏟아 부을 것입니다. 관 장군과 저는 양양성 중앙을 지키며 북쪽과 동쪽 공세를 막고, 강변길로 두 진채와 호응하겠습니다."
+  },
+  {
+   "ID": "c38v-c06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "좋소! 서쪽은 이엄, 남쪽은 미방, 중앙 양양성은 나와 원직이 맡는다. 오의·맹달·관평·주창을 비롯한 장수들은 각 전선에 나누어 배치해, 한수의 대군을 꺾어 놓자!"
+  },
+  {
+   "ID": "c38v-join-wuyi",
+   "Kind": "join",
+   "Character": "wuyi",
+   "Event": "join-wuyi-38v"
+  },
+  {
+   "ID": "c38v-walk",
+   "Kind": "explore",
+   "Explore": "explore38v_xiangyang"
+  },
+  {
+   "ID": "c38v-battle",
+   "Kind": "battle",
+   "Stage": "B38V",
+   "Text": "형주공방전 — 출전 준비"
+  },
+  {
+   "ID": "c38v-after",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c38v-d01",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "guanyu·liyan·mifang",
+   "Text": "해냈습니다, 관 장군! 네 갈래로 몰아친 조조군 대군이 끝내 양양을 뚫지 못하고 번성 너머로 물러났습니다."
+  },
+  {
+   "ID": "c38v-d02",
+   "Kind": "say",
+   "Speaker": "liyan",
+   "Listener": "guanyu",
+   "Text": "상용에서 달려온 보람이 있었습니다. 서쪽과 남쪽 강변이 버텨 준 덕분에 양양성 본진도 끝까지 흔들리지 않았습니다."
+  },
+  {
+   "ID": "c38v-d03",
+   "Kind": "say",
+   "Speaker": "mifang",
+   "Listener": "guanyu",
+   "Text": "저 역시 형주를 지키는 소임을 다할 수 있어 다행입니다. 이제 강릉과 양양 모두 든든합니다."
+  },
+  {
+   "ID": "c38v-d04",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "모두 고생 많았소. 조조의 대군을 물리쳤으니, 말릉에 계신 형님께서도 뒤 걱정 없이 손권을 밀어붙이실 수 있을 것이오. 속히 말릉으로 승전보를 보내라!"
+  }
+ ],
+ "Events": []
+}

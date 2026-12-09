@@ -23,6 +23,15 @@ func TestTextEntryShowsTheSyllableBeingComposed(t *testing.T) {
 	one := newTextEntry("", false)
 	one.insert("한\n줄")
 	assert.Equal(t, "한 줄", one.text, "a one-line entry takes no line break")
+
+	one.all = true
+	one.comp, one.compCaret = "관", len("관")
+	s, _, _, _ = one.shown()
+	assert.Equal(t, "관", s, "composing over select-all hides the old text")
+	one.comp = ""
+	one.insert("관우")
+	assert.Equal(t, "관우", one.text, "inserting over select-all replaces the old text")
+	assert.False(t, one.all)
 }
 
 func TestBreakRunesKeepsEveryByte(t *testing.T) {

@@ -235,7 +235,7 @@
        "Rank": "recruit"
       },
       {
-       "Character": "troop_archer",
+       "Character": "guanqiuyi",
        "X": 0,
        "Y": 5,
        "Facing": "SE",
@@ -244,7 +244,7 @@
        "Faction": "han",
        "Group": "tao",
        "Side": "ally",
-       "Rank": "recruit"
+       "Rank": "officer"
       }
      ]
     },
@@ -255,6 +255,11 @@
        "Actor": "taoqian",
        "Text": "내 고향 마을을 도적 손에 둘 수는 없다! 단양의 아들들아, 나를 따르라!",
        "Listener": "all"
+      },
+      {
+       "Actor": "guanqiuyi",
+       "Text": "산골이 험해도 활시위 당기는 데는 거칠 게 없소! 앞장서시오!",
+       "Listener": "taoqian"
       }
      ]
     }

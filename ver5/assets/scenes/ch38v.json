@@ -1,0 +1,302 @@
+{
+ "Scenes": {
+  "c38v-moling": {
+   "Map": "S_army_camp",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c38v-moling",
+    "c38v-a01",
+    "c38v-a02",
+    "c38v-a03",
+    "c38v-a04"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      3,
+      5
+     ]
+    }
+   ],
+   "Cast": {
+    "유비": {
+     "At": [
+      3,
+      4
+     ],
+     "Face": "SW"
+    },
+    "제갈량": {
+     "At": [
+      2,
+      5
+     ],
+     "Face": "NE"
+    },
+    "방통": {
+     "At": [
+      4,
+      5
+     ],
+     "Face": "NW"
+    },
+    "조운": {
+     "At": [
+      3,
+      6
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c38v-a01": [
+     [
+      [
+       {
+        "Actor": "제갈량",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c38v-a04": [
+     [
+      [
+       {
+        "Actor": "조운",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c38v-weicamp": {
+   "Map": "S_fancheng_camp",
+   "Music": "suno-story",
+   "Nodes": [
+    "c38v-weicamp",
+    "c38v-b01",
+    "c38v-b02",
+    "c38v-b03",
+    "c38v-b04",
+    "c38v-b05"
+   ],
+   "Cast": {
+    "조인": {
+     "At": [
+      10.75,
+      8.25
+     ],
+     "Face": "SW"
+    },
+    "서황": {
+     "At": [
+      9.25,
+      9.75
+     ],
+     "Face": "NE"
+    },
+    "만총": {
+     "At": [
+      12.25,
+      9.75
+     ],
+     "Face": "NW"
+    },
+    "조순": {
+     "At": [
+      9.75,
+      11.25
+     ],
+     "Face": "NE"
+    },
+    "하후상": {
+     "At": [
+      11.75,
+      11.25
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c38v-b02": [
+     [
+      [
+       {
+        "Actor": "서황",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c38v-b05": [
+     [
+      [
+       {
+        "Actor": "하후상",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c38v-council": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c38v-council",
+    "c38v-c01",
+    "c38v-c02",
+    "c38v-c03",
+    "c38v-c04",
+    "c38v-c05",
+    "c38v-c06",
+    "c38v-join-wuyi"
+   ],
+   "Cast": {
+    "관우": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "서서": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SE"
+    },
+    "이엄": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    },
+    "미방": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "SE"
+    },
+    "오의": {
+     "At": [
+      6,
+      4
+     ],
+     "Face": "NW"
+    },
+    "관평": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c38v-c02": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Pose": "idle"
+       },
+       {
+        "Actor": "관우",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ],
+    "c38v-c03": [
+     [
+      [
+       {
+        "Actor": "이엄",
+        "Play": "action"
+       }
+      ]
+     ]
+    ],
+    "c38v-c06": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c38v-after": {
+   "Map": "S_xuzhou_hall",
+   "Music": "mystical-china",
+   "Nodes": [
+    "c38v-after",
+    "c38v-d01",
+    "c38v-d02",
+    "c38v-d03",
+    "c38v-d04"
+   ],
+   "Cast": {
+    "관우": {
+     "At": [
+      4,
+      1
+     ],
+     "Face": "SW",
+     "Pose": "sit"
+    },
+    "서서": {
+     "At": [
+      2,
+      3
+     ],
+     "Face": "SE"
+    },
+    "이엄": {
+     "At": [
+      6,
+      3
+     ],
+     "Face": "NW"
+    },
+    "미방": {
+     "At": [
+      2,
+      4
+     ],
+     "Face": "SE"
+    },
+    "관평": {
+     "At": [
+      4,
+      4
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c38v-d04": [
+     [
+      [
+       {
+        "Actor": "관우",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

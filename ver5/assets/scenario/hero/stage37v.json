@@ -23,10 +23,17 @@
  ],
  "Excluded": [
   "guanyu",
+  "xushu",
   "guanping",
-  "zhoucang",
   "mifang",
+  "zhoucang",
   "zhangfei",
+  "fazheng",
+  "wuyi",
+  "liyan",
+  "mengda",
+  "zhangren",
+  "weiyan",
   "pangtong"
  ],
  "Groups": [
@@ -446,7 +453,7 @@
      "Kind": "join",
      "Spawns": [
       {
-       "Character": "zhangfei",
+       "Character": "weiyan",
        "X": 17,
        "Y": 22,
        "Facing": "SE"
@@ -463,14 +470,14 @@
      "Kind": "say",
      "Lines": [
       {
-       "Actor": "zhangfei",
-       "Text": "어라?! 형~ 나랑 방통 선생이 형남 샛길로 돌아 남쪽 성 서문 앞에 왔는데, 오나라 놈들이 육손 구하러 죄다 북쪽으로 뛰어가서 성이 텅 비었슈!",
+       "Actor": "weiyan",
+       "Text": "흥, 형남 샛길로 돌아 남쪽 보루 서문 앞에 왔더니, 오나라 놈들이 육손 구하러 죄다 북쪽으로 뛰어가서 성이 텅 비었군.",
        "Listener": "liubei"
       },
       {
        "Actor": "pangtong",
        "Text": "하하, 빈 보루부터 당장 점령해 버립시다! 보루가 떨어지면 오군 전군의 사기가 꺾여 공방이 크게 무너질 것이오!",
-       "Listener": "zhangfei"
+       "Listener": "weiyan"
       }
      ]
     }
@@ -547,6 +554,7 @@
        "X": 4,
        "Y": 1,
        "Rank": "recruit",
+       "Shift": -0.03,
        "Group": "wu-luxun",
        "Policy": "assault",
        "Side": "enemy",
@@ -558,6 +566,7 @@
        "X": 4,
        "Y": 2,
        "Rank": "recruit",
+       "Shift": -0.03,
        "Group": "wu-luxun",
        "Policy": "assault",
        "Side": "enemy",
@@ -569,6 +578,7 @@
        "X": 4,
        "Y": 3,
        "Rank": "recruit",
+       "Shift": -0.03,
        "Group": "wu-luxun",
        "Policy": "assault",
        "Side": "enemy",
@@ -580,6 +590,7 @@
        "X": 5,
        "Y": 2,
        "Rank": "recruit",
+       "Shift": -0.03,
        "Group": "wu-luxun",
        "Policy": "assault",
        "Side": "enemy",
@@ -591,6 +602,7 @@
        "X": 3,
        "Y": 1,
        "Rank": "recruit",
+       "Shift": -0.03,
        "Group": "wu-luxun",
        "Policy": "assault",
        "Side": "enemy",
@@ -602,6 +614,7 @@
        "X": 3,
        "Y": 3,
        "Rank": "recruit",
+       "Shift": -0.03,
        "Group": "wu-luxun",
        "Policy": "assault",
        "Side": "enemy",

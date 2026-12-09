@@ -189,5 +189,5 @@ func (g *Game) groundTint() color.NRGBA {
 func (g *Game) duelFighter(id, classID, weapon, mount, faction string) duelview.Fighter {
 	c := g.S.Data.Characters[id]
 	class := g.S.Data.Classes[classID]
-	return duelview.Fighter{Name: c.Name, Art: g.battleClassArt(id, classID, weapon, mount, faction), Troops: g.art(class.Sprite, faction, content.Look{}), Portrait: g.portraitArt(c, classID)}
+	return duelview.Fighter{Name: c.Name, Art: g.battleClassArt(id, classID, weapon, mount, faction), Troops: g.art(class.Sprite, faction, content.Look{}), Portrait: g.portraitArt(c, classID), CutIn: g.cutInArt(c, classID)}
 }

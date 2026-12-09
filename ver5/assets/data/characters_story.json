@@ -1107,7 +1107,13 @@
    "Look": {
     "Faction": "han",
     "Scene": "gaoshun_noncombat",
-    "Portrait": "gaoshun"
+    "Portrait": "gaoshun",
+    "Palette": {
+     "horseSkin": "#d6d4ce",
+     "saddle": "#9e2a2b",
+     "iron": "#e0b868",
+     "themeA": "#264653"
+    }
    },
    "Playable": true
   },
@@ -1822,7 +1828,12 @@
    "Look": {
     "Faction": "wu",
     "Scene": "sunquan_noncombat",
-    "Portrait": "sunquan"
+    "Portrait": "sunquan",
+    "Palette": {
+     "themeA": "#f2d670",
+     "themeB": "#22344c",
+     "iron": "#f5e298"
+    }
    }
   },
   "taishici": {
@@ -6386,6 +6397,428 @@
       "#ad8242",
       "#5e431c"
      ]
+    }
+   }
+  },
+  "guanqiuyi": {
+   "Name": "관구의",
+   "Biography": "단양 산골 출신의 호탕한 궁수. 젊은 시절부터 유비를 유공이라 부르며 허물없이 대한다.",
+   "Class": "archer",
+   "Stats": [
+    70,
+    74,
+    52,
+    76,
+    54,
+    68
+   ],
+   "Level": 5,
+   "Traits": [
+    "sure_footing",
+    "terrain_footing"
+   ],
+   "Learn": [
+    "sure_footing",
+    "terrain_footing"
+   ],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "han",
+    "Portrait": "guanqiuyi",
+    "Palette": {
+     "themeA": "#d8b878",
+     "themeB": "#6c8c54",
+     "themeC": "#9a7048",
+     "iron": "#d8c088"
+    },
+    "Later": [
+     {
+      "If": [
+       "flag:chapter3"
+      ],
+      "Portrait": "guanqiuyi_late"
+     }
+    ]
+   }
+  },
+  "zhoutai": {
+   "Name": "주태",
+   "Biography": "자는 유평. 손권의 곁을 온몸의 상처로 지켜 낸 강동의 호위 맹장.",
+   "Class": "guards",
+   "Stats": [
+    84,
+    92,
+    54,
+    80,
+    74,
+    68
+   ],
+   "Level": 34,
+   "Traits": [
+    "bodyguard",
+    "grit",
+    "do_or_die"
+   ],
+   "Learn": [
+    "bodyguard",
+    "grit",
+    "do_or_die"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "zhoutai",
+    "Palette": {
+     "themeA": "#1f242b",
+     "themeB": "#3e6262",
+     "iron": "#d8c494"
+    }
+   }
+  },
+  "lingtong": {
+   "Name": "능통",
+   "Biography": "자는 공적. 날랜 창술과 기개로 이름을 떨친 강동의 젊은 맹장.",
+   "Class": "royal_guard",
+   "Stats": [
+    82,
+    89,
+    64,
+    88,
+    76,
+    72
+   ],
+   "Level": 34,
+   "Traits": [
+    "relentless",
+    "vanguard",
+    "gale"
+   ],
+   "Learn": [
+    "relentless",
+    "vanguard",
+    "gale"
+   ],
+   "Equipment": [
+    "copper_spear",
+    "leather_armor",
+    "war_horse"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "lingtong",
+    "Palette": {
+     "horseSkin": "#e6e0d4",
+     "saddle": "#24485c",
+     "iron": "#e8cf86",
+     "themeA": "#263848"
+    }
+   }
+  },
+  "zhuran": {
+   "Name": "주연",
+   "Biography": "자는 의봉. 침착한 지휘와 견고한 수비로 이름 높은 손권의 벗이자 명장.",
+   "Class": "repeating_crossbow",
+   "Stats": [
+    88,
+    82,
+    78,
+    84,
+    74,
+    76
+   ],
+   "Level": 34,
+   "Traits": [
+    "sure_shot",
+    "hold_ground",
+    "discipline"
+   ],
+   "Learn": [
+    "sure_shot",
+    "hold_ground",
+    "discipline"
+   ],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "zhuran",
+    "Palette": {
+     "themeA": "#244038",
+     "themeB": "#d8c078",
+     "iron": "#e0d0a0"
+    }
+   }
+  },
+  "zhuhuan": {
+   "Name": "주환",
+   "Biography": "자는 휴목. 강동 명문 주씨 출신으로 당당한 기개와 무용을 갖춘 장수.",
+   "Class": "royal_guard",
+   "Stats": [
+    87,
+    86,
+    74,
+    82,
+    80,
+    76
+   ],
+   "Level": 34,
+   "Traits": [
+    "breakthrough",
+    "intimidate",
+    "lone_warrior"
+   ],
+   "Learn": [
+    "breakthrough",
+    "intimidate",
+    "lone_warrior"
+   ],
+   "Equipment": [
+    "copper_spear",
+    "leather_armor",
+    "war_horse"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "zhuhuan",
+    "Palette": {
+     "horseSkin": "#262220",
+     "saddle": "#d4a848",
+     "iron": "#f0d478",
+     "themeA": "#4c2c1c"
+    }
+   }
+  },
+  "quanzong": {
+   "Name": "전종",
+   "Biography": "자는 자황. 강동 유력 호족 전씨 출신으로 후덕하고 용맹한 장수.",
+   "Class": "guards",
+   "Stats": [
+    83,
+    81,
+    74,
+    78,
+    76,
+    82
+   ],
+   "Level": 34,
+   "Traits": [
+    "assist",
+    "discipline",
+    "retaliate"
+   ],
+   "Learn": [
+    "assist",
+    "discipline",
+    "retaliate"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "quanzong",
+    "Palette": {
+     "themeA": "#2c3a54",
+     "themeB": "#e0c470",
+     "iron": "#e8d8a0"
+    }
+   }
+  },
+  "zhugejin": {
+   "Name": "제갈근",
+   "Biography": "자는 자유. 제갈량의 친형으로 온후하고 신의가 두터운 동오의 중신.",
+   "Class": "diplomat",
+   "Stats": [
+    74,
+    46,
+    88,
+    70,
+    82,
+    92
+   ],
+   "Level": 34,
+   "Traits": [
+    "insight",
+    "discipline",
+    "patience",
+    "half_cost"
+   ],
+   "Learn": [
+    "insight",
+    "discipline",
+    "patience",
+    "half_cost"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "zhugejin",
+    "Palette": {
+     "themeA": "#e8e0cc",
+     "themeB": "#2f4f4f",
+     "themeC": "#c89e48"
+    }
+   }
+  },
+  "zhangzhao": {
+   "Name": "장소",
+   "Biography": "자는 자포. 손책의 유탁을 받아 손권을 보좌한 강동 문관의 수장.",
+   "Class": "diplomat",
+   "Stats": [
+    68,
+    36,
+    92,
+    62,
+    80,
+    88
+   ],
+   "Level": 34,
+   "Traits": [
+    "composure",
+    "discipline",
+    "strict_order",
+    "adaptable"
+   ],
+   "Learn": [
+    "composure",
+    "discipline",
+    "strict_order",
+    "adaptable"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "zhangzhao",
+    "Palette": {
+     "themeA": "#e4e0d4",
+     "themeB": "#1e2a40",
+     "themeC": "#d8b24c"
+    }
+   }
+  },
+  "lufan": {
+   "Name": "여범",
+   "Biography": "자는 자형. 손책 시절부터 강동을 떠받쳐 온 기품 있는 원로 중신.",
+   "Class": "dudu",
+   "Stats": [
+    84,
+    68,
+    84,
+    72,
+    76,
+    86
+   ],
+   "Level": 34,
+   "Traits": [
+    "civil_martial",
+    "fortune",
+    "adaptable"
+   ],
+   "Learn": [
+    "civil_martial",
+    "fortune",
+    "adaptable"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "lufan",
+    "Palette": {
+     "themeA": "#e0d4b8",
+     "themeB": "#483050",
+     "iron": "#f0d070"
+    }
+   }
+  },
+  "guyong": {
+   "Name": "고옹",
+   "Biography": "자는 원탄. 강동 명문 고씨의 수장으로 말수가 적고 법도가 엄정한 중신.",
+   "Class": "diplomat",
+   "Stats": [
+    66,
+    38,
+    88,
+    64,
+    78,
+    86
+   ],
+   "Level": 34,
+   "Traits": [
+    "composure",
+    "patience",
+    "self_ward"
+   ],
+   "Learn": [
+    "composure",
+    "patience",
+    "self_ward"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "guyong",
+    "Palette": {
+     "themeA": "#384654",
+     "themeB": "#c8c2b4",
+     "themeC": "#242c34"
+    }
+   }
+  },
+  "yufan": {
+   "Name": "우번",
+   "Biography": "자는 중상. 직언을 서슴지 않는 날카로운 강동의 모사.",
+   "Class": "strategist",
+   "Stats": [
+    64,
+    44,
+    90,
+    72,
+    66,
+    64
+   ],
+   "Level": 34,
+   "Traits": [
+    "cunning",
+    "deep_scheme",
+    "spell_reflect"
+   ],
+   "Learn": [
+    "cunning",
+    "deep_scheme",
+    "spell_reflect"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "yufan",
+    "Palette": {
+     "themeA": "#323828",
+     "themeB": "#d4a860",
+     "themeC": "#1e221a"
     }
    }
   }

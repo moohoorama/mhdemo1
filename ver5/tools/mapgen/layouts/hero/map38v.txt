@@ -1,0 +1,32 @@
+# 36x28 양양 대공방 (B38V) - 자연 곡선 한수·산맥·강변 평지길 개정판
+# ㄱ자 한수가 자연스럽게 굽이쳐 흐르고(서쪽 여울 u=3..6, v=3..5만 도보 도하), 만산·현산 산맥이 강과 맞닿는 자리에 2칸 안팎 평지 강변길이 이어짐
+# 도로: 양양-서쪽 진채-상용(서쪽), 양양-남쪽 강변 진채-남쪽(강릉) 두 갈래만 표시 (도하 경로에는 도로 없음)
+
+gt- gt- gt- g-- g-- g-- g-- g-- gt- g-- gt- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt- g-- g-- gt- g-- gt- g-- g-- g-- g-- g-- g--
+gt- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt- g-- g-- gt- g-- gt- g-- gt- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt- g-- g--
+w-- w-- w-- s-- s-- s-- s-- w-- w-- g-- g-- g-- w-- w-- w-- w-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- g-- w-- g-- g-- g-- g-- g-- g-- gt- g--
+w-- w-- w-- s-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- g-- g-- g-- g-- g-- g-- gt-
+w-- w-- w-- s-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- g-- g-- g-- g-- g-- g--
+gt- gt- g-- gz- gz- l-- gz- gz- g-- w-- w-- w-- g-- g-- g-- w-- w-- w-- w-- w-- w-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- g-- g-- g-- g-- g--
+g-- g-- g-- gz- d-- l-- d-- gz- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- w-- w-- w-- w-- g-- g-- gt- g--
+g-- l-- l-- l-- l-- gk- l-- l-- l-- l-- l-- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- g-- w-- w-- w-- w-- g-- g-- g-- gt-
+l-- l-- g-- gz- d-- d-- d-- gz- g-- g-- l-- l-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- w-- w-- w-- g-- gt- g-- g--
+g-- g-- g-- gz- gz- gz- gz- gz- g-- g-- g-- g-- g-- l-- l-- g-- c-- c-- m-O c-- c-- g-- g-- g-- g-- gt- g-- g-- g-- w-- w-- w-- w-- g-- g-- g--
+gt- g-- g-- g-- g-- g-- g-- g-- u-- n-- n-- n-- u-- g-- l-- g-- c-- i-- l-- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- w-- w-- w-- w-- g-- g-- g--
+g-- gt- g-- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- g-- l-- l-- m-O l-- io- l-- m-O l-- l-- l-- g-- g-- g-- g-- g-- w-- w-- w-- w-- g-- g-- g--
+g-- g-- gt- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- g-- g-- g-- c-- i-- l-- i-- c-- g-- g-- l-- l-- g-- g-- g-- g-- w-- w-- w-- w-- g-- g-- g--
+g-- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- g-- g-- g-- g-- c-- c-- m-O c-- c-- g-- g-- g-- l-- l-- g-- g-- w-- w-- w-- w-- g-- g-- g-- g--
+g-- gt- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- u-- g-- gt- g-- g-- g-- g-- g-- g-- gt- g-- g-- l-- l-- g-- w-- w-- w-- w-- g-- g-- g-- gt-
+g-- g-- gt- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- u-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- l-- g-- w-- w-- w-- w-- g-- g-- gt- g--
+g-- g-- g-- gt- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- g-- g-- g-- g-- g-- l-- g-- w-- w-- w-- w-- g-- g-- g-- gt-
+g-- g-- g-- g-- gt- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- g-- g-- l-- g-- w-- w-- w-- w-- g-- gt- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- l-- g-- g-- w-- w-- w-- g-- g-- gt- g--
+g-- g-- gt- g-- g-- gt- g-- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- l-- g-- g-- w-- w-- w-- w-- g-- g-- gt-
+g-- g-- g-- gt- g-- g-- gt- g-- g-- g-- g-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- gz- gz- l-- gz- gz- w-- w-- w-- w-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- n-- n-- n-- n-- n-- u-- g-- g-- g-- gz- d-- l-- d-- gz- w-- w-- w-- w-- g-- g-- g--
+g-- g-- g-- g-- gt- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- u-- n-- n-- u-- u-- g-- g-- g-- g-- gz- d-- gk- l-- l-- w-- w-- w-- w-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- g-- g-- gt- g-- g-- g-- u-- u-- g-- g-- g-- g-- g-- g-- gz- d-- l-- d-- gz- w-- w-- w-- w-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- g-- g-- g-- g-- g-- gt- g-- gt- g-- g-- gz- gz- l-- gz- gz- w-- w-- w-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- l-- l-- g-- w-- w-- w-- w-- g-- g-- g-- gt-
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- w-- w-- w-- w-- g-- g-- gt- gt-

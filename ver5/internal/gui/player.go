@@ -70,6 +70,9 @@ type unitVis struct {
 	dying        float64    // < 0: alive
 	leave        *walkState // walking off the battle area, fading out; t runs to leaveTime
 	noFocus      bool       // the camera does not follow this unit's walk (a cutscene step's NoFocus)
+	fogHidden    bool       // hidden outside ally reach vision during fog weather
+	fogFade      float64    // 0 = visible, 1 = fully faded out in fog
+	fogFadeInit  bool       // snaps initial fogFade on first observation
 	arriving     float64    // a scene actor walking on: seconds left of fading in, from arrivingDur (or leaveTime)
 	arrivingDur  float64    // total fade-in seconds for arriving (0 means leaveTime)
 	gone, greyed bool
@@ -155,6 +158,9 @@ func (u *unitVis) face(tu, tv float64) {
 	}
 }
 func (u *unitVis) visible() bool {
+	if u.fogFade >= 0.99 {
+		return false
+	}
 	if u.dying >= 0 {
 		return int(u.dying*12)%2 == 0
 	}
@@ -168,6 +174,17 @@ func (u *unitVis) shakeOffset() float64 {
 	return u.shakeSign * shakePx * max(1, u.shakeAmp) * math.Sin(2*math.Pi*shakeHz*t) * min(1, u.shakeT/shakeTime)
 }
 func (u *unitVis) update(dt float64) {
+	const fogFadeDur = 0.30
+	if !u.fogFadeInit {
+		u.fogFadeInit = true
+		if u.fogHidden {
+			u.fogFade = 1
+		}
+	} else if u.fogHidden {
+		u.fogFade = math.Min(1, u.fogFade+dt/fogFadeDur)
+	} else {
+		u.fogFade = math.Max(0, u.fogFade-dt/fogFadeDur)
+	}
 	if u.killed {
 		u.grey = math.Min(1, u.grey+dt/greyTime)
 	}

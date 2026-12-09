@@ -332,7 +332,6 @@ var lowDistinctionOfficerBaseline = map[string]bool{
 	"chensun|jing|repeating_crossbow":   true,
 	"fangong|gongsun|fist_saint":        true,
 	"fangyue|yuan|royal_guard":          true,
-	"gaoshun|han|chariot":               true,
 	"kongrong|han|diplomat":             true,
 	"kuaiqi|wei|strategist":             true,
 	"leiting|barbarian|horse_archer":    true,

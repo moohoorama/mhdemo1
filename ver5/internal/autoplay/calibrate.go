@@ -549,6 +549,14 @@ func TraceStageAtLevel(d *content.Data, stageID string, level int, difficulty st
 	if checked, ok := p.(interface{ AutoplayError() error }); ok && checked.AutoplayError() != nil {
 		return false, 0, "", checked.AutoplayError()
 	}
+	for range 200 {
+		if len(e.Observe().Learning) == 0 {
+			break
+		}
+		if _, err := e.Apply(p.Learn(e)); err != nil {
+			return false, 0, "", fmt.Errorf("%s post-prepare learn: %w", node, err)
+		}
+	}
 	if err := BattleTraced(e, p, 20000, stageID, w); err != nil {
 		return false, 0, "", fmt.Errorf("%s trace: %w", node, err)
 	}

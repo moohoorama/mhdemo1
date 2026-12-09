@@ -1,0 +1,302 @@
+{
+ "Nodes": [
+  {
+   "ID": "c39v-start",
+   "Kind": "scene",
+   "Place": "말릉 근교 · 유비군 진영"
+  },
+  {
+   "ID": "c39v-a01",
+   "Kind": "say",
+   "Speaker": "official",
+   "Listener": "liubei",
+   "Text": "바쁘신 중에도 긴 이야기를 끝까지 들어 주셔서 고맙습니다. 주군께도 잘 전하겠습니다."
+  },
+  {
+   "ID": "c39v-a02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "official",
+   "Text": "멀리서 오시느라 고생하셨소. 걱정하지 마시라 전해 주시오."
+  },
+  {
+   "ID": "c39v-a03",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·zhugeliang",
+   "Text": "양양 승전보가 전해진 뒤로 주변 호족들이 부쩍 발길을 잦아하는군요. 손권이 성 안에서 꽤나 조바심이 나겠소."
+  },
+  {
+   "ID": "c39v-a04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei·pangtong",
+   "Text": "다만 성을 지키는 육손이 만만치 않습니다. 여강은 오랫동안 육씨 집안의 근거지라, 그쪽 군량을 등에 업고 장강에서 우리 보급선을 괴롭히고 있습니다."
+  },
+  {
+   "ID": "c39v-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "그러고 보니 공명, 예전에 숙부님과 남쪽으로 내려갔을 때 여강에서 육씨 어른께 신세를 졌다 하지 않았던가?"
+  },
+  {
+   "ID": "c39v-a06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "예, 제갈현 숙부님을 따라 원술 쪽으로 내려갔을 때 여강을 다스리던 육강 공의 도움을 받았습니다. 지금의 육손이 바로 그 집안 사람입니다."
+  },
+  {
+   "ID": "c39v-a07",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·zhugeliang",
+   "Text": "게다가 감녕이 육군을 맡아 친유비 호족은 물론 중립 마을 식량까지 닥치는 대로 태우고 있으니, 우리도 육로 보급이 빠듯해지는 건 사실이오."
+  },
+  {
+   "ID": "c39v-a08",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공, 말릉 근처 호족 사신이 또 왔습니다. 감녕의 약탈을 막아 달라 청하며, 성문을 열어 드리겠다 합니다!"
+  },
+  {
+   "ID": "c39v-a09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "우선 안에서 쉬시게 하라. 신하들과 상의해 보겠노라."
+  },
+  {
+   "ID": "c39v-a10",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei·pangtong",
+   "Text": "이상합니다, 주공. 명백한 거짓 항복입니다."
+  },
+  {
+   "ID": "c39v-a11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "어찌 그리 단정하는가?"
+  },
+  {
+   "ID": "c39v-a12",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei·pangtong",
+   "Text": "전쟁이 빨리 끝나는 것은 좋으나 우리는 여유가 있고, 호족은 그저 관망하다 이긴 쪽에 붙으면 그만입니다. 위험을 무릅쓸 까닭이 없으니, 손권 쪽이 보낸 수작이 분명합니다."
+  },
+  {
+   "ID": "c39v-a13",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei·pangtong",
+   "Text": "문제는 왜 이런 얕은 수를 두었느냐입니다. 우리가 받아도 그만, 물리더라도 손해 볼 게 없는데도 말입니다."
+  },
+  {
+   "ID": "c39v-a14",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·zhugeliang",
+   "Text": "보급로와 호족을 지키느라 우리 병력이 분산되기를 기다리다, 본영을 급습하려는 것이오. 그러니 어차피 한 번은 부딪혀야 합니다. 차라리 그 도전을 받아들여 역으로 칩시다!"
+  },
+  {
+   "ID": "c39v-a15",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei·pangtong",
+   "Text": "안 됩니다, 주공께서 직접 위험에 서실 수는 없습니다. 우리는 유리한 형세이니 제안을 물리고, 차라리 강화를 맺어 병력을 보전하십시오."
+  },
+  {
+   "ID": "c39v-a16",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·pangtong",
+   "Text": "……내 나이도 이제 적지 않네. 여기서 물러나면 세력은 지킬 수 있겠지만, 이대로는 천하가 나뉜 채 시간만 흐르고 백성의 피는 더 흐를 뿐일세."
+  },
+  {
+   "ID": "c39v-a17",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·pangtong",
+   "Text": "육손의 도전을 받아들이겠네. 각자 채비를 갖추게!"
+  },
+  {
+   "ID": "c39v-battle",
+   "Kind": "battle",
+   "Stage": "B39V",
+   "Text": "말릉 공방전 — 출전 준비"
+  },
+  {
+   "ID": "c39v-after1",
+   "Kind": "scene",
+   "Place": "말릉 근교 · 유비군 진영"
+  },
+  {
+   "ID": "c39v-b01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanqiuyi",
+   "Text": "관구의 님! 세월이 이렇게 지났는데도 여전하시구려. 그동안 어찌 지내셨습니까?"
+  },
+  {
+   "ID": "c39v-b02",
+   "Kind": "say",
+   "Speaker": "guanqiuyi",
+   "Listener": "liubei",
+   "Text": "허허, 유공과 헤어진 뒤 팽성에서 살다가 조조가 서주를 칠 때 다시 고향 단양으로 피난 와 줄곧 살고 있었소."
+  },
+  {
+   "ID": "c39v-b03",
+   "Kind": "say",
+   "Speaker": "guanqiuyi",
+   "Listener": "liubei",
+   "Text": "요새 손권의 군사들이 자꾸 마을 사람들을 붙잡아 가길래 무장하고 지키고 있었지. 그러다 정말 오랜만에 고순 소식을 듣고, 유공이 위험하다길래 이리 달려왔소!"
+  },
+  {
+   "ID": "c39v-b04",
+   "Kind": "say",
+   "Speaker": "guanqiuyi",
+   "Listener": "liubei",
+   "Text": "이크, 아니지 아니지. 이제는 한중왕 유비 님이라 불러야겠군!"
+  },
+  {
+   "ID": "c39v-b05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanqiuyi",
+   "Text": "별말씀을요. 예전처럼 편히 부르시오."
+  },
+  {
+   "ID": "c39v-b06",
+   "Kind": "say",
+   "Speaker": "guanqiuyi",
+   "Listener": "liubei",
+   "Text": "고맙소, 유공. 허나 미안하지만 더 이상 따라나서기는 어렵소. 마을 사람들을 지켜야 하니 나는 이만 돌아가겠소."
+  },
+  {
+   "ID": "c39v-b07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanqiuyi",
+   "Text": "당연한 말씀이오. 오랜만에 뵈었는데 곧 헤어지려니 아쉽구려. 곁에 익덕과 운장이 없어 더 아쉽소. 부디 평안히 지내시다 다시 봅시다."
+  },
+  {
+   "ID": "c39v-b08",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 큰 싸움이었으니 병사들을 쉬게 하고 있습니다. 손권군은 이제 더 나올 여력이 없고, 강변 보급도 안정을 되찾았습니다."
+  },
+  {
+   "ID": "c39v-b09",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공, 손권군에서 사자가 와 뵙기를 청합니다."
+  },
+  {
+   "ID": "c39v-b10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "들라 하라."
+  },
+  {
+   "ID": "c39v-b11",
+   "Kind": "say",
+   "Speaker": "luxun",
+   "Listener": "liubei",
+   "Text": "동오의 육손, 한중왕을 뵙습니다. 이번 형주 공격은 제가 주동한 것입니다. 제 목숨은 물론, 다른 조건도 얼마든지 받아들이겠습니다."
+  },
+  {
+   "ID": "c39v-b12",
+   "Kind": "say",
+   "Speaker": "luxun",
+   "Listener": "liubei",
+   "Text": "강하와 하구, 시상 일대는 모두 돌려드리겠습니다. 주군 손권의 장자를 인질로 보내고, 조위와 단교한 뒤 이후 북벌 공세에도 힘을 보태겠습니다."
+  },
+  {
+   "ID": "c39v-b13",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "luxun",
+   "Text": "알았소. 신하들과 의논해 보겠소."
+  },
+  {
+   "ID": "c39v-b14",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun",
+   "Text": "자룡, 육손 장군을 모셔 예를 다해 시위하시게. 한 걸음도 떨어지지 마십시오."
+  },
+  {
+   "ID": "c39v-b15",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
+   "Text": "명심하겠습니다."
+  },
+  {
+   "ID": "c39v-b16",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "luxun",
+   "Text": "그나저나 백언, 그대의 재능이 실로 아깝구려. 나와 함께 천하를 안정시키는 길에 뜻을 보태지 않겠소?"
+  },
+  {
+   "ID": "c39v-b17",
+   "Kind": "say",
+   "Speaker": "luxun",
+   "Listener": "liubei",
+   "Text": "과분한 말씀입니다. 허나 신은 이름 그대로 육가와 손가의 다리입니다. 육가와 손가는 나뉘어질 수 있지만, 나뉘어진 다리는 존재할 수 없습니다."
+  },
+  {
+   "ID": "c39v-b18",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "luxun",
+   "Text": "……그 뜻, 잘 알았소. 강동으로 돌아가 약조를 이행하시오."
+  },
+  {
+   "ID": "c39v-yangyang",
+   "Kind": "scene",
+   "Place": "양양 · 관청"
+  },
+  {
+   "ID": "c39v-c01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu·zhugeliang",
+   "Text": "강동과 강화를 맺고 강하와 하구, 시상까지 되찾았네. 강하에는 문빙을 주둔시켜 오나라의 움직임을 살피게 하고, 우리는 강릉으로 돌아가세."
+  },
+  {
+   "ID": "c39v-walk",
+   "Kind": "explore",
+   "Explore": "explore39v_jiangling"
+  },
+  {
+   "ID": "c39v-end",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c39v-d01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 이제 강동 후방이 잠잠해졌습니다. 남은 일은 북쪽의 조조뿐입니다."
+  },
+  {
+   "ID": "c39v-d02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·guanyu",
+   "Text": "그래, 이제야 비로소 한실 중흥을 향해 북으로 오를 때가 되었구려."
+  }
+ ],
+ "Events": []
+}

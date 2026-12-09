@@ -139,28 +139,61 @@ func (x *evaluator) positionBonus(p content.Point) float64 {
 		}
 		bonus += screen
 	}
-	if !isVital && len(x.defendCells) > 0 {
+	if len(x.defendCells) > 0 {
 		screen := 0.0
+		holdBonus := 0.0
+		abandonPenalty := 0.0
 		for dc := range x.defendCells {
-			dDef := distance(p.X, p.Y, dc.X, dc.Y)
-			if dDef > 4 {
+			minEnemyDef := 999
+			for _, v := range x.opponents(me) {
+				if d := distance(v.X, v.Y, dc.X, dc.Y); d < minEnemyDef {
+					minEnemyDef = d
+				}
+			}
+			if minEnemyDef > 10 {
 				continue
 			}
-			for _, v := range x.opponents(me) {
-				dEnemyDef := distance(v.X, v.Y, dc.X, dc.Y)
-				if dEnemyDef > 8 {
-					continue
+			otherOnDC := false
+			for _, a := range x.tac.allies {
+				if a.ID != me.ID && a.X == dc.X && a.Y == dc.Y {
+					otherOnDC = true
+					break
 				}
-				dEnemyMe := distance(v.X, v.Y, p.X, p.Y)
-				if dEnemyMe < dEnemyDef {
-					screen = max(screen, 0.06*w)
-					if dEnemyMe == 1 {
-						screen = max(screen, 0.10*w)
+			}
+			dDef := distance(p.X, p.Y, dc.X, dc.Y)
+			dMeStart := distance(me.X, me.Y, dc.X, dc.Y)
+			// Hold the defend cell itself when enemies are approaching and nobody else is holding it.
+			if !otherOnDC && dDef == 0 && (!isVital || dMeStart <= 3) {
+				b := 0.55 * w
+				if minEnemyDef <= 6 {
+					b = max(4.5, 5.0*w)
+				}
+				holdBonus = max(holdBonus, b)
+			}
+			// Never step off an actively threatened defend cell unless another ally is already holding it.
+			if !otherOnDC && dMeStart == 0 && dDef > 0 && minEnemyDef <= 6 {
+				abandonPenalty = min(abandonPenalty, -max(4.5, 5.0*w))
+			} else if !otherOnDC && dMeStart <= 3 && dDef > 4 && minEnemyDef <= 8 {
+				abandonPenalty = min(abandonPenalty, -0.35*w)
+			}
+			// Screen between approaching enemies and the defend cell.
+			if !isVital && dDef <= 4 {
+				for _, v := range x.opponents(me) {
+					dEnemyDef := distance(v.X, v.Y, dc.X, dc.Y)
+					if dEnemyDef > 8 {
+						continue
+					}
+					dEnemyMe := distance(v.X, v.Y, p.X, p.Y)
+					if dEnemyMe < dEnemyDef {
+						screen = max(screen, 0.08*w)
+						if dEnemyMe == 1 {
+							screen = max(screen, 0.14*w)
+						}
 					}
 				}
 			}
 		}
-		bonus += screen
+		bonus += holdBonus + screen + abandonPenalty
 	}
 
 	// 4. Ranged spacing: archers/crossbows avoid ending turn adjacent (d==1) to melee enemies.

@@ -1,0 +1,114 @@
+{
+ "Scenes": {
+  "c39v-start": {
+   "Map": "S_moling_camp",
+   "Music": "quiet-water",
+   "Nodes": ["c39v-start", "c39v-a01", "c39v-a02", "c39v-a03", "c39v-a04", "c39v-a05", "c39v-a06", "c39v-a07", "c39v-a08", "c39v-a09", "c39v-a10", "c39v-a11", "c39v-a12", "c39v-a13", "c39v-a14", "c39v-a15", "c39v-a16", "c39v-a17"],
+   "Cast": {
+    "유비": {"At": [11, 8], "Face": "SW"},
+    "제갈량": {"At": [10, 8], "Face": "SE"},
+    "방통": {"At": [12, 8], "Face": "SW"},
+    "관리": {"At": [11, 9.5], "Face": "NE", "Faction": "merchant", "Sprite": "official_noncombat"},
+    "호족사신": {"At": [11, 14.5], "Face": "NE", "Faction": "merchant", "Sprite": "official_noncombat", "Off": true},
+    "전령": {"At": [11, 14.5], "Face": "NE", "Sprite": "light_infantry", "Off": true}
+   },
+   "Beats": {
+    "c39v-a02": [
+     [
+      [{"Actor": "관리", "Play": "bow"}],
+      [{"Actor": "관리", "Move": [11, 15], "Exit": true}]
+     ]
+    ],
+    "c39v-a03": [
+     [
+      [{"Actor": "방통", "Look": "유비"}, {"Actor": "제갈량", "Look": "유비"}]
+     ]
+    ],
+    "c39v-a08": [
+     [
+      [{"Actor": "전령", "Move": [11, 10], "Enter": [11, 14.5], "Speed": 2}],
+      [{"Actor": "전령", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c39v-a09": [
+     [
+      [{"Actor": "전령", "Move": [11, 15], "Exit": true}]
+     ]
+    ],
+    "c39v-a16": [
+     [
+      [{"Actor": "유비", "Look": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c39v-after1": {
+   "Map": "S_moling_camp",
+   "Music": "quiet-water",
+   "Nodes": ["c39v-after1", "c39v-b01", "c39v-b02", "c39v-b03", "c39v-b04", "c39v-b05", "c39v-b06", "c39v-b07", "c39v-b08", "c39v-b09", "c39v-b10", "c39v-b11", "c39v-b12", "c39v-b13", "c39v-b14", "c39v-b15", "c39v-b16", "c39v-b17", "c39v-b18"],
+   "Cast": {
+    "유비": {"At": [11, 8], "Face": "SW"},
+    "제갈량": {"At": [10, 8], "Face": "SE"},
+    "방통": {"At": [12, 8], "Face": "SW"},
+    "조운": {"At": [9.5, 9], "Face": "SE"},
+    "관구의": {"At": [11, 9.5], "Face": "NE"},
+    "육손": {"At": [11, 14.5], "Face": "NE", "Off": true},
+    "전령": {"At": [11, 14.5], "Face": "NE", "Sprite": "light_infantry", "Off": true}
+   },
+   "Beats": {
+    "c39v-b07": [
+     [
+      [{"Actor": "관구의", "Move": [11, 15], "Exit": true}]
+     ]
+    ],
+    "c39v-b09": [
+     [
+      [{"Actor": "전령", "Move": [11, 10], "Enter": [11, 14.5], "Speed": 2}],
+      [{"Actor": "전령", "Face": "NE"}]
+     ]
+    ],
+    "c39v-b10": [
+     [
+      [{"Actor": "전령", "Move": [11, 15], "Exit": true}],
+      [{"Actor": "육손", "Move": [11, 9.5], "Enter": [11, 14.5]}],
+      [{"Actor": "육손", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c39v-b14": [
+     [
+      [{"Actor": "조운", "Move": [10, 9.5]}],
+      [{"Actor": "조운", "Face": "SE"}]
+     ]
+    ],
+    "c39v-b18": [
+     [
+      [{"Actor": "육손", "Play": "bow"}],
+      [{"Actor": "육손", "Move": [11, 15], "Exit": true}]
+     ]
+    ]
+   }
+  },
+  "c39v-yangyang": {
+   "Map": "S_xiangyang",
+   "Music": "quiet-water",
+   "Nodes": ["c39v-yangyang", "c39v-c01"],
+   "Cast": {
+    "유비": {"At": [11, 10], "Face": "SE"},
+    "관우": {"At": [12, 10], "Face": "NW"},
+    "제갈량": {"At": [10, 10], "Face": "SE"}
+   },
+   "Beats": {}
+  },
+  "c39v-end": {
+   "Map": "S_jiangling",
+   "Music": "quiet-water",
+   "Nodes": ["c39v-end", "c39v-d01", "c39v-d02"],
+   "Cast": {
+    "유비": {"At": [10, 16], "Face": "SW"},
+    "제갈량": {"At": [9, 16], "Face": "NE"},
+    "관우": {"At": [11, 16], "Face": "NW"}
+   },
+   "Beats": {}
+  }
+ }
+}

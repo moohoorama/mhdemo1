@@ -1037,21 +1037,55 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 		}
 	}
 	if o.Map != nil {
+		addDefendArea := func(areaID int) {
+			for _, a := range o.Map.Areas {
+				if a.ID == areaID {
+					if x.defendCells == nil {
+						x.defendCells = map[content.Point]bool{}
+					}
+					for yy := a.Rect.Y; yy < a.Rect.Y+a.Rect.H; yy++ {
+						for xx := a.Rect.X; xx < a.Rect.X+a.Rect.W; xx++ {
+							x.defendCells[content.Point{X: xx, Y: yy}] = true
+						}
+					}
+				}
+			}
+		}
 		for _, g := range o.Map.Defeat {
 			for _, cond := range g.If {
 				if rest, ok := strings.CutPrefix(cond, "at:enemy:"); ok {
 					if areaID, err := strconv.Atoi(rest); err == nil {
-						for _, a := range o.Map.Areas {
-							if a.ID == areaID {
-								if x.defendCells == nil {
-									x.defendCells = map[content.Point]bool{}
-								}
-								for yy := a.Rect.Y; yy < a.Rect.Y+a.Rect.H; yy++ {
-									for xx := a.Rect.X; xx < a.Rect.X+a.Rect.W; xx++ {
-										x.defendCells[content.Point{X: xx, Y: yy}] = true
-									}
-								}
+						addDefendArea(areaID)
+					}
+				}
+			}
+		}
+		if me.Faction == "ally" {
+			for _, ev := range o.Map.Events {
+				if o.Executed[ev.ID] || len(o.Fired[ev.ID]) > 0 {
+					continue
+				}
+				harmful := false
+				for _, act := range ev.Do {
+					if act.Kind == "spawn" {
+						for _, sp := range act.Spawns {
+							if sp.Side == "" || sp.Side == "enemy" {
+								harmful = true
+								break
 							}
+						}
+					}
+					if harmful {
+						break
+					}
+				}
+				if !harmful {
+					continue
+				}
+				for _, cond := range ev.If {
+					if rest, ok := strings.CutPrefix(cond, "at:enemy:"); ok {
+						if areaID, err := strconv.Atoi(rest); err == nil {
+							addDefendArea(areaID)
 						}
 					}
 				}

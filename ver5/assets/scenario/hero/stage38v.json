@@ -1,0 +1,1283 @@
+{
+ "ID": "B38V",
+ "Name": "형주공방전",
+ "Faction": "wei",
+ "Boats": true,
+ "Weather": "clear",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "관우군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 9,
+ "Required": [
+  "liyan",
+  "guanyu",
+  "xushu",
+  "mifang"
+ ],
+ "Excluded": [
+  "liubei",
+  "zhugeliang",
+  "pangtong",
+  "zhaoyun",
+  "huangzhong",
+  "weiyan",
+  "huojun",
+  "chendao",
+  "gaoshun",
+  "fangong",
+  "wangping",
+  "wulan",
+  "leitong",
+  "fanya",
+  "zhangfei",
+  "fazheng",
+  "zhangren",
+  "sunqian",
+  "jianyong",
+  "feiyi",
+  "chenzhen"
+ ],
+ "Groups": [
+  {
+   "Name": "서쪽 강변 진채",
+   "Area": 1,
+   "Required": [
+    "liyan"
+   ]
+  },
+  {
+   "Name": "양양성 중앙",
+   "Area": 2,
+   "Required": [
+    "guanyu",
+    "xushu"
+   ]
+  },
+  {
+   "Name": "남쪽 강변 진채",
+   "Area": 3,
+   "Required": [
+    "mifang"
+   ]
+  }
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:enemy"
+   ],
+   "Text": "적 전멸"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:guanyu"
+   ],
+   "Text": "관우 퇴각"
+  },
+  {
+   "If": [
+    "defeated:xushu"
+   ],
+   "Text": "서서 퇴각"
+  },
+  {
+   "If": [
+    "at:enemy:10"
+   ],
+   "Text": "양양성 본진(중앙) 함락"
+  }
+ ],
+ "TurnLimit": 25,
+ "Map": "map38v.json",
+ "Areas": [
+  {
+   "ID": 1,
+   "Name": "서쪽 강변 진채",
+   "Rect": {
+    "X": 3,
+    "Y": 6,
+    "W": 5,
+    "H": 5
+   }
+  },
+  {
+   "ID": 2,
+   "Name": "양양성 중앙",
+   "Rect": {
+    "X": 16,
+    "Y": 10,
+    "W": 5,
+    "H": 5
+   }
+  },
+  {
+   "ID": 3,
+   "Name": "남쪽 강변 진채",
+   "Rect": {
+    "X": 24,
+    "Y": 21,
+    "W": 5,
+    "H": 5
+   }
+  },
+  {
+   "ID": 10,
+   "Name": "양양성 본진",
+   "Rect": {
+    "X": 18,
+    "Y": 12,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 31,
+   "Name": "서쪽 진채 중심",
+   "Rect": {
+    "X": 5,
+    "Y": 8,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 33,
+   "Name": "남쪽 진채 중심",
+   "Rect": {
+    "X": 26,
+    "Y": 23,
+    "W": 1,
+    "H": 1
+   }
+  }
+ ],
+ "Allies": [
+  {
+   "X": 5,
+   "Y": 8
+  },
+  {
+   "X": 4,
+   "Y": 8
+  },
+  {
+   "X": 18,
+   "Y": 12
+  },
+  {
+   "X": 18,
+   "Y": 11
+  },
+  {
+   "X": 17,
+   "Y": 12
+  },
+  {
+   "X": 19,
+   "Y": 12
+  },
+  {
+   "X": 18,
+   "Y": 13
+  },
+  {
+   "X": 26,
+   "Y": 23
+  },
+  {
+   "X": 25,
+   "Y": 23
+  }
+ ],
+ "Recommend": {
+  "liyan": {
+   "X": 5,
+   "Y": 8
+  },
+  "guanyu": {
+   "X": 18,
+   "Y": 12
+  },
+  "xushu": {
+   "X": 18,
+   "Y": 11
+  },
+  "mifang": {
+   "X": 26,
+   "Y": 23
+  }
+ },
+ "Enemies": [
+  {
+   "Character": "caochun",
+   "X": 5,
+   "Y": 1,
+   "Rank": "officer",
+   "Shift": -0.27,
+   "Group": "wei-west",
+   "Policy": "march",
+   "GoalArea": 31,
+   "Side": "enemy",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_hubao",
+   "X": 4,
+   "Y": 1,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-west",
+   "Policy": "march",
+   "GoalArea": 31,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "royal_guard"
+  },
+  {
+   "Character": "troop_hubao",
+   "X": 6,
+   "Y": 1,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-west",
+   "Policy": "march",
+   "GoalArea": 31,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "royal_guard"
+  },
+  {
+   "Character": "troop_hubao",
+   "X": 4,
+   "Y": 2,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-west",
+   "Policy": "march",
+   "GoalArea": 31,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "royal_guard"
+  },
+  {
+   "Character": "troop_hubao",
+   "X": 5,
+   "Y": 2,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-west",
+   "Policy": "march",
+   "GoalArea": 31,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "royal_guard"
+  },
+  {
+   "Character": "troop_hubao",
+   "X": 6,
+   "Y": 2,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-west",
+   "Policy": "march",
+   "GoalArea": 31,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "royal_guard"
+  },
+  {
+   "Character": "xuhuang",
+   "X": 18,
+   "Y": 1,
+   "Rank": "commander",
+   "Shift": -0.27,
+   "Group": "wei-north",
+   "Policy": "march",
+   "Side": "enemy",
+   "Facing": "SW",
+   "GoalArea": 10
+  },
+  {
+   "Character": "manchong",
+   "X": 18,
+   "Y": 0,
+   "Rank": "officer",
+   "Shift": -0.27,
+   "Group": "wei-north",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 2,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-north",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 2,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-north",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 19,
+   "Y": 2,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-north",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 1,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-north",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 20,
+   "Y": 1,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-north",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "SW",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "caoren",
+   "X": 34,
+   "Y": 12,
+   "Rank": "commander",
+   "Shift": -0.27,
+   "Group": "wei-east",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 33,
+   "Y": 11,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-east",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 33,
+   "Y": 12,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-east",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 33,
+   "Y": 13,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-east",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 34,
+   "Y": 11,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-east",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 34,
+   "Y": 13,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-east",
+   "Policy": "march",
+   "GoalArea": 10,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "xiahoushang",
+   "X": 34,
+   "Y": 23,
+   "Rank": "officer",
+   "Shift": -0.27,
+   "Group": "wei-south",
+   "Policy": "march",
+   "GoalArea": 33,
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 33,
+   "Y": 22,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-south",
+   "Policy": "march",
+   "GoalArea": 33,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 33,
+   "Y": 23,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-south",
+   "Policy": "march",
+   "GoalArea": 33,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 33,
+   "Y": 24,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-south",
+   "Policy": "march",
+   "GoalArea": 33,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 34,
+   "Y": 22,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-south",
+   "Policy": "march",
+   "GoalArea": 33,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 34,
+   "Y": 24,
+   "Rank": "rabble",
+   "Shift": -0.33,
+   "Group": "wei-south",
+   "Policy": "march",
+   "GoalArea": 33,
+   "Side": "enemy",
+   "Facing": "NW",
+   "Class": "repeating_crossbow"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b38v-opening",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xuhuang",
+       "Text": "전군 도하 개시! 북·동·서·남 네 방향에서 한꺼번에 양양을 짓밟는다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "caochun",
+       "Text": "호표기, 서쪽 여울로 돌격하라! 단숨에 서쪽 진채를 밟고 강변길을 따라 양양 서문으로 밀고 들어간다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "guanyu",
+       "Text": "각 전선은 동요하지 말고 자리를 지켜라! 서쪽 이엄, 남쪽 미방은 강변 진채를 굳히고, 나와 원직은 양양성을 사수한다!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "wei-west"
+     ],
+     "Stat": "speed",
+     "Value": 1,
+     "Turns": 2
+    }
+   ]
+  },
+  {
+   "ID": "b38v-west-fell",
+   "If": [
+    "at:enemy:31"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b38v-west-fell": 1
+     }
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_hubao",
+       "X": 4,
+       "Y": 0,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-west-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "SW",
+       "Class": "royal_guard"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 5,
+       "Y": 0,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-west-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "SW",
+       "Class": "royal_guard"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 6,
+       "Y": 0,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-west-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "SW",
+       "Class": "royal_guard"
+      },
+      {
+       "Character": "troop_hubao",
+       "X": 3,
+       "Y": 1,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-west-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "SW",
+       "Class": "royal_guard"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caochun",
+       "Text": "서쪽 진채를 뚫었다! 후속 호표기까지 여울을 건너 만산 기슭 강변길로 밀고 들어가라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "xushu",
+       "Text": "서쪽 강변 진채가 무너졌습니다! 만산 기슭 강변길과 양양 서문을 단단히 막아야 합니다!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wei-west"
+     ],
+     "Policy": "march",
+     "GoalArea": 10
+    }
+   ]
+  },
+  {
+   "ID": "b38v-south-fell",
+   "If": [
+    "at:enemy:33"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b38v-south-fell": 1
+     }
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_footman",
+       "X": 35,
+       "Y": 21,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-south-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "NW",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 35,
+       "Y": 22,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-south-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "NW",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 35,
+       "Y": 24,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-south-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "NW",
+       "Class": "repeating_crossbow"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 35,
+       "Y": 25,
+       "Rank": "rabble",
+       "Shift": -0.33,
+       "Group": "wei-south-reinf",
+       "Policy": "march",
+       "GoalArea": 10,
+       "Side": "enemy",
+       "Facing": "NW",
+       "Class": "repeating_crossbow"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahoushang",
+       "Text": "남쪽 강변 진채를 점령했다! 후속 부대도 배를 대고 현산 기슭 강변길을 따라 양양성으로 진격하라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "guanyu",
+       "Text": "남쪽 진채가 밀렸다! 현산 기슭 강변길로 올라오는 적을 양양성 앞에서 막아라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wei-south"
+     ],
+     "Policy": "march",
+     "GoalArea": 10
+    }
+   ]
+  },
+  {
+   "ID": "b38v-duel-guanyu-xuhuang",
+   "If": [
+    "adjacent:guanyu:xuhuang",
+    "alive:guanyu",
+    "alive:xuhuang"
+   ],
+   "Do": [
+    {
+     "Kind": "duel",
+     "Duel": "xiangyang-guanyu-xuhuang"
+    }
+   ]
+  },
+  {
+   "ID": "b38v-duel-guanping-caochun",
+   "If": [
+    "adjacent:guanping:caochun",
+    "alive:guanping",
+    "alive:caochun"
+   ],
+   "Do": [
+    {
+     "Kind": "duel",
+     "Duel": "xiangyang-guanping-caochun"
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "xiangyang-guanyu-xuhuang",
+   "Ally": "guanyu",
+   "Enemy": "xuhuang",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "관우와 서황이 이십이 합을 겨루었으나 승부를 가리지 못했다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "서황이 도끼를 세워 관우를 부르다",
+     "Speech": "오랜만이오, 운장! 허나 오늘 일은 나랏일이니 옛 정을 봐줄 수 없소!",
+     "Side": 1,
+     "Duration": 3.4
+    },
+    {
+     "Kind": "talk",
+     "Title": "관우가 청룡언월도를 들다",
+     "Speech": "서 장군의 뜻, 잘 알았소. 그렇다면 칼날로 답하겠소!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 한수 앞에서 격돌하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "관우가 청룡언월도로 크게 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "서황이 도끼 자루로 칼날을 밀어 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "관우가 말머리를 틀며 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "서황이 거칠게 되받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "관우가 청룡언월도로 크게 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "서황이 도끼 자루로 칼날을 밀어 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "hit",
+     "Title": "관우가 말머리를 틀며 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "서황이 거칠게 되받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "관우가 청룡언월도로 크게 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "서황이 도끼 자루로 칼날을 밀어 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관우가 말머리를 틀며 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "talk",
+     "Title": "서황이 숨을 고르며 외치다",
+     "Speech": "과연 관운장, 칼날의 무게가 여전하구려!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "관우가 응수하다",
+     "Speech": "서 장군의 도끼질 또한 예전보다 더 매섭소!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "block",
+     "Title": "서황이 거칠게 되받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관우가 청룡언월도로 크게 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "서황이 도끼 자루로 칼날을 밀어 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관우가 말머리를 틀며 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "서황이 거칠게 되받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관우가 청룡언월도로 크게 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "hit",
+     "Title": "서황이 도끼 자루로 칼날을 밀어 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관우가 말머리를 틀며 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "서황이 거칠게 되받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "관우가 청룡언월도로 크게 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "서황이 도끼 자루로 칼날을 밀어 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "talk",
+     "Title": "양군 함성이 치솟으며 두 장수가 거리를 벌리다",
+     "Speech": "여기서 끝장낼 틈이 없군. 전장 전체로 승부를 가리겠소!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "관우가 언월도를 고쳐 잡다",
+     "Speech": "좋소, 양양성 앞은 한 치도 내주지 않겠소!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "draw",
+     "Title": "관우와 서황이 이십이 합 끝에 승부를 내지 못하고 물러서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  },
+  {
+   "ID": "xiangyang-guanping-caochun",
+   "Ally": "guanping",
+   "Enemy": "caochun",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "관평과 조순이 이십오 합을 겨루었으나 승부를 가리지 못했다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "조순이 호표기 선두에서 창을 겨누다",
+     "Speech": "애송이가 감히 호표기 앞을 막아서느냐!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "관평이 대도를 고쳐 잡다",
+     "Speech": "서쪽 여울은 한 걸음도 내줄 수 없다! 받아라!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "approach",
+     "Title": "관평과 조순이 정면으로 부딪히다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조순이 말을 몰아 측면을 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 틈을 노려 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조순이 창 자루로 칼날을 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 말을 몰아 측면을 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "hit",
+     "Title": "관평이 틈을 노려 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 창 자루로 칼날을 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조순이 말을 몰아 측면을 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 틈을 노려 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조순이 창 자루로 칼날을 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "talk",
+     "Title": "조순이 혀를 차며 외치다",
+     "Speech": "어린 녀석이라 얕봤더니 칼솜씨가 만만치 않구나!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "관평이 기세를 높이다",
+     "Speech": "호표기라 해도 이 앞은 못 지나간다!",
+     "Side": 0,
+     "Duration": 2.5
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조순이 말을 몰아 측면을 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관평이 틈을 노려 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 창 자루로 칼날을 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "hit",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 말을 몰아 측면을 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "관평이 틈을 노려 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조순이 창 자루로 칼날을 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조순이 말을 몰아 측면을 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 틈을 노려 반격하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조순이 창 자루로 칼날을 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관평이 대도를 크게 휘둘러 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.9
+    },
+    {
+     "Kind": "talk",
+     "Title": "양쪽 병사들이 뒤엉키며 두 장수가 물러서다",
+     "Speech": "흥, 호표기 전체로 짓밟아 주마!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "관평이 진채 앞을 지키며 응수하다",
+     "Speech": "언제든 덤벼라, 끝까지 막아 내겠다!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "draw",
+     "Title": "관평과 조순이 이십오 합 끝에 승부를 내지 못하고 물러서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "manual_tenacity": 1,
+  "money": 6000
+ },
+ "Sub": [
+  {
+   "ID": "both-forts-held",
+   "Text": "서쪽·남쪽 두 강변 진채 모두 사수",
+   "If": [
+    "!flag:flag-b38v-west-fell",
+    "!flag:flag-b38v-south-fell"
+   ],
+   "Flag": "flag-b38v-sub-perfect",
+   "Reward": {
+    "manual_diamond": 1,
+    "money": 4000
+   }
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import (
 	"image"
 	"image/color"
 	"image/draw"
+	_ "image/jpeg"
 	_ "image/png"
 	"log"
 	"maps"
@@ -62,6 +63,7 @@ type Assets struct {
 	CliffRise       int // how far a cliff block's top stands above its ground cell
 	Maps            map[string]*MapArt
 	portraits       map[string]*ebiten.Image // Look.Portrait -> ink-wash portrait, read through portrait on first use
+	cutInPortraits  map[string]*ebiten.Image // Look.Portrait -> widescreen duel cut-in (.jpg), read through cutInPortrait on first use
 	chronicle    map[string]*ebiten.Image // the chronicle graph's pictures, read through chronicleArt on first use
 	inkMapImg    *ebiten.Image            // shared ink-wash base map (graphics/inkmap/map.png), read through inkBaseMap
 	inkMapBounds *inkMapBounds            // its mercator bounds (graphics/inkmap/map.json)
@@ -278,7 +280,7 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	ruyiGrey := patternGrey(ruyi)
 	a := &Assets{Bubble: bubble, Dragon: ebiten.NewImageFromImage(dragon), Ruyi: ebiten.NewImageFromImage(ruyiGrey), RuyiMean: meanGrey(ruyiGrey), Shou: ebiten.NewImageFromImage(patternGrey(shou)), Duels: scripts, Tiles: map[int]Sprite{}, TileShadow: map[int]Sprite{},
 		Animations: map[string]TileAnimation{}, Structures: map[string]Sprite{}, Sites: map[string]Sprite{}, Maps: map[string]*MapArt{},
-		Rise: index.Structures.Rise, CliffRise: index.Structures.CliffRise, portraits: map[string]*ebiten.Image{}, Props: map[string]Prop{}}
+		Rise: index.Structures.Rise, CliffRise: index.Structures.CliffRise, portraits: map[string]*ebiten.Image{}, cutInPortraits: map[string]*ebiten.Image{}, Props: map[string]Prop{}}
 	statusPixels, err := loadRGBA(filepath.Join(dir, "status", "icons.png"))
 	if err != nil {
 		return nil, err
@@ -488,6 +490,21 @@ func (a *Assets) portrait(name string) *ebiten.Image {
 		log.Printf("portrait %s: %v", name, err)
 	}
 	a.portraits[name] = im
+	return im
+}
+
+// cutInPortrait is the widescreen duel cut-in image (graphics/portraits/cutin/<name>.jpg), read on first use.
+func (a *Assets) cutInPortrait(name string) *ebiten.Image {
+	if im, ok := a.cutInPortraits[name]; ok || name == "" {
+		return im
+	}
+	var im *ebiten.Image
+	if pix, err := loadRGBA(filepath.Join(a.dir, "portraits", "cutin", name+".jpg")); err == nil {
+		im = ebiten.NewImageFromImage(pix)
+	} else if !os.IsNotExist(err) {
+		log.Printf("cutin portrait %s: %v", name, err)
+	}
+	a.cutInPortraits[name] = im
 	return im
 }
 

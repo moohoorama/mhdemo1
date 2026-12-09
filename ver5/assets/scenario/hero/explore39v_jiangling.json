@@ -1,0 +1,227 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   10,
+   16
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_jiangling",
+   "Name": "강릉성",
+   "PopulationNote": "말릉 원정 후 강릉 귀환 시점. 백성들의 육손 소문과 핵심 막료만 배치",
+   "Music": "quiet-water",
+   "At": [
+    10,
+    16
+   ],
+   "People": {
+    "제갈량": {
+     "At": [
+      6,
+      16
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "형주 정비를 마치고 다음 행보를 의논하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhugeliang",
+       "강하에 문빙을 두어 강동 수로를 살피게 했으니, 이제 북쪽 위군만 대비하면 됩니다."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      8,
+      16
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "pangtong",
+       "육손이란 젊은이가 끝까지 자기 목을 걸고 손권을 지켜 내려 했구려. 아까운 인재였소."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      12,
+      16
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhaoyun",
+       "말릉 진영에서 육손을 지켜보았는데, 사신으로 왔을 때도 눈빛 하나 흔들리지 않더군요."
+      ]
+     ]
+    },
+    "강릉 노인": {
+     "At": [
+      10,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_elder",
+     "Faction": "merchant",
+     "Chatter": "강동에서 이상한 소문이 들려온대요|육손 도독이 세상을 떴다는군",
+     "Talk": [
+      [
+       "강릉 노인",
+       "강동에서 배 타고 온 장사꾼 말로는, 말릉을 지키던 육손이 얼마 전 병으로 숨졌다고 합디다."
+      ]
+     ]
+    },
+    "강릉 아낙": {
+     "At": [
+      14,
+      19
+     ],
+     "Face": "NW",
+     "Sprite": "commoner_woman",
+     "Faction": "merchant",
+     "Chatter": "손권이 그렇게 의심이 많았다면서?|에구, 공 세운 신하가 무슨 꼴이람",
+     "Talk": [
+      [
+       "강릉 아낙",
+       "그냥 병사가 아니라더군요. 손권이 육손더러 유비 군의 첩자가 된 건 아닌지 밤낮없이 추궁해서, 그 분을 못 이겨 죽었다는 소문이 파다해요."
+      ]
+     ]
+    },
+    "강릉 사내": {
+     "At": [
+      6,
+      20
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "강하에는 문빙 장군이 내려갔다더군|이제 강동 배들은 한동안 조용하겠지",
+     "Talk": [
+      [
+       "강릉 사내",
+       "문빙 장군이 강하를 맡고 하구까지 다시 우리 손에 들어왔으니, 강릉 장사길도 이제 한숨 돌리겠습니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양에 남아 북쪽 번성과 위군의 동태를 살피고 있다"
+  },
+  "xushu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "관우를 보좌해 양양 방어를 총괄하고 있다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 북문 수비를 맡고 있다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 성벽 순찰을 맡고 있다"
+  },
+  "mifang": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "강릉 창고와 성내 군량을 점검하고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "강릉 군영",
+   "Reason": "말릉 원정에서 돌아온 병사들을 추스르고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "강릉 군영",
+   "Reason": "기병대를 정비하며 북벌을 대비하고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "강릉 군영",
+   "Reason": "단양병 출신 병사들을 이끌고 군영에서 휴식 중이다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "강릉 성문",
+   "Reason": "강릉 성문 경비를 맡고 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "법정·장임과 함께 한중을 지키고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "장비와 함께 한중 방어를 총괄하고 있다"
+  },
+  "zhangren": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "장비·법정과 함께 한중 요충지를 지키고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "양양 구원을 마치고 상용으로 돌아가 방비를 맡고 있다"
+  },
+  "mengda": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "이엄과 함께 상용을 지키고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "상용 북쪽 경계를 순찰하고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "성도 관청과 익주 후방 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "성도 후방 정무를 돕고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 군량고",
+   "Reason": "양양 보급 물자를 정리하고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "강하의 문빙과 연락망을 잇고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 정무를 살피고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 남쪽 연락로를 점검하고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "형주 병참과 군량 출납을 맡고 있다"
+  }
+ }
+}

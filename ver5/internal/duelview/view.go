@@ -36,6 +36,7 @@ type Fighter struct {
 	Art, Troops *sprite.Art
 	Alt         *sprite.Art // the look he takes in a feigned flight or a shot (his bow), when he duels in another first
 	Portrait    *ebiten.Image
+	CutIn       *ebiten.Image // widescreen close-up for the duel cut-in (graphics/portraits/cutin/<key>.jpg)
 }
 
 type View struct {

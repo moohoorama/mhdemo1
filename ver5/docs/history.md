@@ -1,3 +1,40 @@
+## 2026-12-10 진도(`chendao`) 특성 개편 (`호위`·`반격강화`·`결사`)
+
+- `ver5/assets/data/characters.json`: `chendao`의 `Traits`·`Learn`을 기존 `physical_ward`·`discipline`·`bodyguard`에서 `bodyguard`·`counter_boost`·`do_or_die`로 변경 — 같은 `guards` 병종인 미방(`mifang`)과 수동 탱킹 특성이 겹치는 문제를 해소하고, 아군 호위·반격 및 위기 시 결사 반격 특화 정예 호위무장으로 개성 부여.
+- 결과물: `result/20261210/chendao-traits-update/summary.md`.
+
+## 2026-12-10 Cloudflare Workers + D1 클라우드 세이브 백엔드 및 자동 동기화 구현
+
+- `ver5/tools/cloudsave/{wrangler.toml,package.json,tsconfig.json,src/index.ts,README.md}`: Cloudflare D1(`srpg-cloud-saves`, `45f2ffa3-e121-4647-972d-e39cb328f82c`) 기반 세이브 저장·조회·삭제 Worker(`srpg-cloudsave`) 구현 및 배포(Google OAuth ID 토큰 검증 및 개발용 `DEV_AUTH_TOKEN` 지원).
+- `ver5/internal/cloudsave/{cloudsave.go,cloudsave_test.go}`, `ver5/internal/storage/storage.go`: 수동 슬롯(`1..10`)과 시나리오 자동저장(`auto-scenario1..10`)만 동기화하고 매 턴 전투 자동저장(`auto-battle*`)은 제외하는 클라우드 동기화 클라이언트·단위 테스트(`httptest`) 및 `storage.OnSave` 비동기 업로드 훅 추가.
+- `ver5/internal/gui/{cloud_sync.go,save_window.go,game.go,windows.go}`, `ver5/android/AndroidManifest.xml`: 타이틀 화면 `이어하기` 위 별도 디자인 `클라우드 저장` 버튼, 인증 동의 확인창(`예`/`아니오`), 자체 ID/PW(`^[a-zA-Z0-9_-]{3,32}$`) 로그인·회원가입 모달(`cloud_login`), 불러오기 창 `클라우드 동기화` 버튼 및 Android `INTERNET` 권한 추가; Worker(`srpg-cloudsave`) D1 `accounts` 테이블 및 `/v1/auth/{register,login,link-google}` 엔드포인트 배포.
+- `ver5/docs/cloud-save.md`: Cloudflare Workers + D1 인프라, Google OAuth 클라이언트 ID·SHA-1 설정, 동기화 정책 및 추후 앱 로그인 연동 TODO 정리 문서 작성.
+- 결과물: `result/20261210/android-release-build-install/` (`summary.md`).
+
+## 2026-12-10 39v 말릉 공방전 구현 및 난이도 캘리브레이션
+
+- `ver5/tools/mapgen/layouts/hero/map39v.txt`, `ver5/assets/scenario/hero/maps/map39v.json`: `26×22` 말릉 근교 안개전 전술 맵(서쪽 장강 수로, 중앙 유비 본영, `(22,5)` 봉화대, 남쪽 단양 산기슭) 작성.
+- `ver5/assets/graphics/maps/S_moling_camp.json`, `ver5/assets/graphics/index.json`: 말릉 근교 유비군 진영 전용 장면 맵 신설 및 등록.
+- `ver5/assets/scenario/hero/stage39v.json`: `B39V` 말릉 공방전 구현 — 안개전, 오프닝 `(22,5)` 봉화 스크롤·동맹 보병 경보, 2턴 3방향(육손 수군·반장 중군·감녕 육군) 일제 노출 및 남쪽 `고순`·`관구의`(`guanqiuyi_late`)·단양병 8기 복병, 5턴 `황충`·`방통`(+해군 3)·`위연`(+기병 3) 외곽 복귀, 비강제 일기토 2종(`조운 vs 감녕`, `고순 vs 반장`). `rule` AI(`hard`) 캘리브레이션 오프셋 `+3`(`Lv61`, 4/5 승, 평균 18.0턴, 목표 중 `+2 ~ +5` 달성).
+- `ver5/assets/scenario/hero/story39v.json`, `ver5/assets/scenes/ch39v.json`, `ver5/assets/scenario/hero/explore39v_jiangling.json`, `ver5/assets/scenario/hero/scenario.json`: 전투 전 호족 접대·여강 육씨 인연·거짓 항복·유비 결단, 전후 관구의 재회·작별, 육손 강화 협상·`"육가와 손가의 다리"` 거절, 양양·강하 `문빙` 주둔, 강릉 귀환 탐험(육손 분사 소문) 및 `39v` 챕터 연결.
+- `ver5/assets/data/characters_story.json`, `ver5/internal/content/officer_palette_test.go`: `gaoshun` 전투 시인성 팔레트(`Look.Palette`) 추가 및 `lowDistinctionOfficerBaseline`에서 `gaoshun|han|chariot` 제거.
+- 결과물: `result/20261210/39v-moling-impl/` (`report.md`, `battlemap.png`, `explore.png`, `scene_*.png`, `B39V_clear.mp4`).
+
+## 2026-12-09 3장 단양전투·시나리오·팽성전투 관구의 등장 반영
+
+- `ver5/assets/data/characters_story.json`: 신규 인물 `guanqiuyi`(관구의, `archer`, `sure_footing`·`terrain_footing`, 청년·노년기 초상 `guanqiuyi`/`guanqiuyi_late` 및 `Look.Palette`) 추가.
+- `ver5/assets/scenario/hero/stage03.json`: 단양 전투(`B03`) 3턴 도겸 증원(`taoqian-arrives`)의 `troop_archer`(`(0,5)`, `SE`)를 `guanqiuyi`로 교체하고 대사 추가.
+- `ver5/assets/scenario/hero/story04.json`, `ver5/assets/scenes/ch04.json`: `c04-start`(단양 · 고순의 마을)에서 관구의가 도겸 일행과 함께 등장하도록 `Cast`/`Beats`/`Nodes` 순서를 맞추고, `c04-peng`(팽성 성문 앞)에서 장세평을 빼고 간옹·수레(`grain_cart_v`)·전령이 남서쪽 화면 밖(`[6,13]`·`[7,13]`·수레 `[6,14]`)에서 자연스럽게 걸어 올라오도록 수정하며, 전령의 깃발·말투 보고(`c04-b2`, 한자 `張` 제거)로 도겸이 장순의 무리임을 알아채도록 대사 보완(`c04-b3`) 및 간옹 `c04-b5` 대사 맥락 정비.
+- `ver5/assets/scenario/hero/stage04.json`: 팽성 전투(`B04`) `Party`의 성문 수비 궁병(`(16,12)`, `NE`)을 `guanqiuyi`로 교체하고 개전 대사 추가.
+- `ver5/assets/scenario/hero/story05.json`, `ver5/assets/scenes/ch05.json`: `c05-reunion`(팽성 · 싸움이 끝난 들판)에 관구의의 팽성 정착 인사(`c05-gq1`·`c05-gq2`, 유비 호칭 `"관구의 님"`) 추가.
+- 결과물: `result/20261209/guanqiuyi-danyang-pengcheng/` (`README.md`).
+
+## 2026-12-09 39v 말릉 공방전 스토리·전투 설계 문서 및 관구의 초상 일러스트 추가
+
+- `ver5/docs/story/_design_39v_moling.md`, `ver5/docs/story/README.md`: 가상모드 39v 말릉 공방전(호족 접대·거짓 항복·5턴 안개 역포위·고순/관구의 복병·육손 강화 협상·문빙 강하 주둔·강릉 육손 분사 소문) 및 신규 인물 관구의(`guanqiuyi`) 설정 문서화.
+- `tools/illustrations/portraits/fullbody/guanqiuyi{,_late}.png`, `tools/illustrations/portraits/guanqiuyi{,_late}.png`, `ver5/assets/graphics/portraits/guanqiuyi{,_late}.png`: 단양 출신 궁수 관구의의 청년·장년기(`guanqiuyi`) 및 노년기(`guanqiuyi_late`) 전신 수묵 담채 일러스트 생성 후 상체 크롭·`256×256` 게임용 초상 저장.
+- 결과물: `result/20261209/39v-moling-design-and-guanqiuyi/` (`README.md`, `guanqiuyi_comparison.png`, `guanqiuyi_fullbody.png`, `guanqiuyi_late_fullbody.png`, `guanqiuyi_256.png`, `guanqiuyi_late_256.png`).
+
 ## 2026-12-09 병법서 신상품 제외 해제, 하비·서주 상점 분리 및 호객꾼 대사/제목 자동 생성
 
 - `ver5/internal/content/stock.go`: `NewStock`에서 `ItemLearnTrait` 제외를 해제하고, `missingStockNames`·`CrierChatter`·`CrierTalk`을 추가해 `Notice: "shop:<id>"` 호객꾼이 아직 언급하지 않은 `NewStock` 상품 제목을 말풍선(`<상품명> 팝니다!`)과 대화 마지막 줄(`새로 들어온 물건은 ... 이오.`)로 자동 생성하도록 개선 — 랜덤 특성 모드에서 병법서 구성이 바뀌어도 이름 안내가 항상 실제 판매 목록과 일치하도록 함.
@@ -11,6 +48,14 @@
 
 - `ver5/assets/scenario/hero/explore08.json`: 평원현 거리에서 훈련 대사를 외치는 `장비@town`(`[1, 6]` → `[1, 7]`, `Face: "SE"`)과 달리 현청 앞(`[33, 15]`·`[31, 15]`)에 떨어져 있던 훈련 대상 `현병`·`현병#1`(`Play: "attack"`, `Face: "NW"`)을 장비 앞 돌바닥 마당(`[5, 6]`·`[5, 8]`)으로 이동해 장비와 마주 보고 훈련하도록 수정하고, 현청 앞 경비 `현병#2`는 현청 입구(`[33, 15]`, `Face: "SW"`)에 배치.
 - 결과물: `result/20261208/ch05-pingyuan-zhangfei-soldiers/` (`README.md`, `before/frame-0350.png`, `before/frame-0440.png`, `after/frame-0350.png`, `after/frame-0440.png`).
+
+## 2026-12-09 안개 날씨 시 턴 시작 아군 영향 범위 시야 제한 및 안개 밖 상호작용 차단
+
+- `ver5/internal/core/api.go`: 턴 시작/배치 시 살아있는 아군 전원의 이동·기본 공격·모든 비자신 대상 스킬/책략 도달 범위를 합산하는 `Engine.FogVisionCells()` 추가(전투 규칙·AI 판정은 변경 없음).
+- `ver5/internal/gui/field_weather.go`: `Field.SetFogVisionCells` 및 `drawFogShroud`를 추가해 시야 밖 타일을 짙은 안개 장막으로 가리고 시야 범위 타일만 `softDisc` `BlendDestinationOut`으로 부드럽게 걷어내며, 시야 변경 시 직전 안개맵(`fogPrevCells`)과 비교해 새로 걷히는 곳·다시 생기는 곳을 0.45초 smoothstep으로 보간하도록 구현.
+- `ver5/internal/gui/{game,player,field,hud,hud_units,command}.go`: `updateFogVision`으로 매 턴 시작(라운드 전환)마다 시야를 1회 계산·캐싱하고, 시야 밖 적 유닛은 클릭·호버·브리프·상세창·미니맵·일람 목록·전체 위협범위(`threatUnion`)에서 즉시 차단하되 전장 출현·소멸 시 `fogFade`(0.30초 알파 블렌딩)로 부드럽게 나타나고 사라지도록 개선.
+- `ver5/internal/gui/{field_weather_test,uidemo_weather}.go`: `TestFogVisionBlocksHiddenEnemyInteraction`, `TestFogShroudAndEnemyFadeTransitions` 및 `fog_vision` 데모 추가.
+- 결과물: `result/20261209/fog-ally-reach-vision/` (`README.md`, `fog_reach_vision.mp4`, `fog_transitions.mp4`, `frames/`, `frames_transition/`).
 
 ## 2026-12-08 랜덤 시드 위치 데이터(`random_seeds.json`) 및 천하도 피커 겹침 개선
 
@@ -6113,3 +6158,14 @@
 - `ver5/internal/autoplay/calibrate.go`: `TraceStage`에 `post-prepare learn` 루프 추가 — 신규 합류 장수 승급 시 `LearningPending` 오류 방지
 - `ver5/tools/mapgen/layouts/hero/map38v.txt`, `ver5/assets/scenario/hero/maps/map38v.json`, `ver5/assets/scenario/hero/story38v.json`, `ver5/assets/scenario/hero/explore38v_xiangyang.json`: 한수·만산/현산 지형을 자연 곡선으로 개정하고 산기슭 강변 2칸 평지길(양양-서쪽진채-상용, 양양-남쪽진채-남쪽)만 남기며 대사 지형명 일치 — 직선 강·산 및 도하 도로 어색함 해소
 - `ver5/assets/scenario/hero/stage38v.json`: 위군 4방향 AI를 `Policy: march` + `GoalArea`(진채 점령 후 증원·양양 본진 전환)로 변경, 양양 4성문+본진 수비병 배치, 일기토 2종을 무승부(`draw`) 및 무력 차 합수(22합/25합)로 보강, 난이도 **상 (`+7`, Lv64, 4/5승, 13.6턴)** 재캘리브레이션 — 진채 점령 압박 강화 및 일기토 공식 테스트 충족
+- `ver5/assets/scenario/hero/stage38v.json`: 아군 출전을 필수 4인(`관우·서서·미방·이엄`) 포함 9인(`Max: 9`)으로 조정하고 위군 대군을 초기 25부대(최대 33부대)로 복원, 난이도 **상 (`+7`, Lv64, 4/5승, 13.4턴)** 재캘리브레이션 및 클리어 MP4 44.8 MiB(`894 kbps`, 30fps) 압축 — 압도적 대군 수성 구도 확보 및 영상 용량 경량화
+- `ver5/internal/ai/eval.go`, `ver5/internal/ai/tactics.go`: `rule` AI `defendCells`에 미발동 적 증원 이벤트(`at:enemy:<Area>`) 구역을 포함하고 6칸 이내 적 접근 시 거점 사수 가중치 강화 — 진채 포기 후 증원 유발로 인한 난이도 과장 해소
+- `ver5/assets/scenario/hero/stage38v.json`: 양양성 동맹 AI 수비병 전면 제거(순수 아군 9인 vs 위군 25~33부대), 개선된 AI 기준 난이도 **상 (`+8`, Lv65, 4/5승, 평균 7.0턴)** 재캘리브레이션 및 7턴 승리 영상(~45 MiB, 30fps) 갱신 — 순수 9인 수성 구도 확립
+- `ver5/assets/scenario/hero/stage38v.json`, `ver5/assets/scenario/hero/story38v.json`: 전투명을 `형주공방전`으로, 승리 조건을 `적 전멸`(`alldefeated:enemy`, `TurnLimit: 25`), 보조목표를 `서쪽·남쪽 두 강변 진채 모두 사수`로 변경하고 난이도 **상 (`+8`, Lv65, 5/5승, 평균 12.0턴)** 재캘리브레이션 — 사용자 확정안 반영
+- `ver5/assets/scenario/hero/stage38v.json`: 서황을 `Policy: march, GoalArea: 10`으로 복원(`Shift: -0.33/-0.27`, 캘리브레이션 `+11`, Lv68, 4/5승, 평균 9.8턴) — 서황 전차 밀치기로 양양 본진을 위협하는 전술 기믹 유지
+
+## 2026-12-10
+- `ver5/internal/content/randomize.go`, `ver5/internal/content/randomize_test.go`: `computeOfficerCaps`가 직전 상위 병종(`cl.Promotes`)의 `Pool`만 1단계 확인해 2단계 승급 병종(`royal_guard` 조운 등)에서 0단계 병종(`light_cavalry`) 풀의 `초원지형보조`(`grass_footing`) 등이 랜덤 고유특성 후보로 등장하던 버그를 `cl.AllPool()` 및 `cl.Plan` 전체를 제외하도록 수정하고 회귀 테스트 추가 — 랜덤 특성 시 병종 특성 중복 출현 방지 (`result/20261210/zhaoyun-random-trait-plain-assist/`)
+- `ver5/assets/data/characters_story.json`, `ver5/assets/graphics/portraits/{guanqiuyi,guanqiuyi_late,zhoutai,lingtong,zhuran,zhuhuan,quanzong,zhugejin,zhangzhao,lufan,guyong,yufan}.png`, `tools/illustrations/portraits/`: 관구의(청년/노년) 및 39v 말릉 공방전용 오나라 신규 장수 10명(주태·능통·주연·주환·전종·제갈근·장소·여범·고옹·우번) 수묵화 초상화·능력치·고유특성(제갈근/장소 4개, 나머지 3개) 및 손권·고순 팔레트 추가 — 단양~팽성~말릉 서사 연결 및 오나라 총동원 장수 풀 확충 (`result/20261210/39v-moling-impl/`)
+- `ver5/assets/scenario/hero/{stage03,story04,stage04,story05}.json`, `ver5/assets/scenes/{ch04,ch05}.json`: 3장 단양전투~팽성전투·후일담에 관구의(`관구의 님`)를 합류시키고 팽성 간옹·수레(`grain_cart_v`)·급보 화면 밖 등장 및 한자 제거 정비 — 말릉 공방전 재회 복선 구축 (`result/20261209/guanqiuyi-danyang-pengcheng/`)
+- `ver5/docs/story/{_design_39v_moling.md,README.md}`, `ver5/tools/mapgen/layouts/hero/map39v.txt`, `ver5/assets/scenario/hero/maps/map39v.json`, `ver5/assets/graphics/maps/S_moling_camp.json`, `ver5/assets/graphics/index.json`, `ver5/assets/scenario/hero/{stage39v,story39v,explore39v_jiangling,scenario}.json`, `ver5/assets/scenes/ch39v.json`, `ver5/internal/content/officer_palette_test.go`, `ver5/internal/autoplay/b39v_fog_test.go`: 가상 39v 말릉 공방전(`B39V`)을 `40×32` 다층 유비 본영(20기) + 2턴 고순·관구의·단양병(8기) + 5턴 황충·방통·위연 복귀군(10기) vs 손권군 3면 총동원(40기, 장수 16명) 규모로 구현하고, 1턴 시작 안개 은폐(적 0기)→1턴 적 이동 삼면 동시 노출 회귀 테스트(`TestB39VFogConcealsEnemiesAtTurn1`) 및 난이도 **중 (`+3`, Lv61, 4/5승, 평균 19.0턴)** 캘리브레이션·클리어 영상 검수 완료 (`result/20261210/39v-moling-impl/`)

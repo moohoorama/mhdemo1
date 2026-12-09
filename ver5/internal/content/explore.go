@@ -38,6 +38,7 @@ type ExploreArea struct {
 	Music     string        `json:",omitempty"` // the theme played here; the map's (music.json Maps) or the Explore default when empty
 	Time      string        `json:",omitempty"` // the scene time of day (night, dusk); day when empty
 	Times     []ExploreTime `json:",omitempty"` // the first whose If holds stands in for Time (night falls)
+	Weather   string        `json:",omitempty"` // initial weather: "", "rain", "wind", "fog", "snow" (optional ":1"..":3")
 	Zoom      float64       `json:",omitempty"` // the camera's zoom on arrival, whole numbers; 2 when 0
 	Grass     *GrassTint    `json:",omitempty"` // the grass here when the map stands for another land; nil keeps the map's
 	Snow      float64       `json:",omitempty"` // 0..1: snow lies here, so its trees and bushes are the snow pictures (map/props_snow.json) and the grass white unless Grass says otherwise

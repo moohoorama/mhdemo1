@@ -526,14 +526,14 @@
    "Music": "golden-bamboo",
    "At": [
     61,
-    20
+    30
    ],
    "Exits": [
     {
      "Name": "탁군으로",
      "At": [
       63,
-      19
+      29
      ],
      "To": "zhuo"
     },
@@ -541,11 +541,11 @@
      "Name": "노식의 막사",
      "At": [
       31,
-      16
+      26
      ],
      "Object": [
       31,
-      14
+      24
      ],
      "To": "luzhi_tent"
     }
@@ -554,7 +554,7 @@
     "노식": {
      "At": [
       52,
-      18
+      28
      ],
      "Face": "NE",
      "Event": [
@@ -575,7 +575,7 @@
     "병사#1": {
      "At": [
       10,
-      13
+      23
      ],
      "Face": "NE",
      "Sprite": "light_infantry",
@@ -585,7 +585,7 @@
     "병사#2": {
      "At": [
       38,
-      21
+      31
      ],
      "Face": "SW",
      "Sprite": "light_infantry",
@@ -595,7 +595,7 @@
     "병사": {
      "At": [
       24,
-      21
+      31
      ],
      "Face": "SE",
      "Sprite": "light_infantry",
@@ -610,7 +610,7 @@
     "관우@luzhi": {
      "At": [
       58,
-      22
+      32
      ],
      "Face": "NW",
      "If": [
@@ -632,7 +632,7 @@
     "장비@luzhi": {
      "At": [
       56,
-      22
+      32
      ],
      "Face": "NE",
      "If": [
@@ -648,7 +648,7 @@
     "사신": {
      "At": [
       52,
-      16
+      26
      ],
      "Face": "NE",
      "If": [
@@ -665,7 +665,7 @@
     "병사#3": {
      "At": [
       22,
-      19
+      29
      ],
      "Face": "SE",
      "Sprite": "light_infantry",
@@ -686,7 +686,7 @@
     "병사#4": {
      "At": [
       29,
-      16
+      26
      ],
      "Face": "SE",
      "Sprite": "light_infantry",
@@ -695,7 +695,7 @@
     "병사#5": {
      "At": [
       33,
-      16
+      26
      ],
      "Face": "SE",
      "Sprite": "light_infantry",
@@ -704,7 +704,7 @@
     "병사#6": {
      "At": [
       6,
-      13
+      23
      ],
      "Face": "NE",
      "Sprite": "light_infantry",
@@ -713,7 +713,7 @@
     "병사#7": {
      "At": [
       47,
-      20
+      30
      ],
      "Face": "SW",
      "Sprite": "light_infantry",

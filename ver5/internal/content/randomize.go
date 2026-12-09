@@ -22,70 +22,65 @@ func (o RandomOptions) normalized() RandomOptions {
 	return RandomOptions{Seed: strings.TrimSpace(o.Seed), Enemies: o.Enemies}
 }
 
-var seedPlaces = []string{
-	// 초광역·시대 (16)
-	"고금", "천하", "중원", "화북", "강남", "강동", "회남", "관중",
-	"서촉", "하북", "하남", "산동", "농서", "요동", "남만", "서역",
-	// 주 (16)
-	"유주", "기주", "병주", "연주", "청주", "서주", "예주", "사주",
-	"옹주", "양주", "형주", "익주", "교주", "사예", "형남", "형북",
-	// 도성·군현·성 (64)
-	"낙양", "허창", "장안", "업성", "성도", "건업", "양양", "강릉",
-	"장사", "무릉", "영릉", "계양", "남양", "완성", "여남", "진류",
-	"영천", "복양", "소패", "팽성", "하비", "광릉", "수춘", "합비",
-	"시상", "오군", "회계", "북평", "계성", "평원", "북해", "동래",
-	"거록", "남피", "진양", "홍농", "안정", "천수", "무위", "한중",
-	"남정", "재동", "면죽", "강주", "영안", "백제성", "건녕", "신야",
-	"강하", "번성", "상용", "신성", "양평", "하내", "임치", "태산",
-	"낭야", "초현", "진군", "노국", "하구", "오림", "유수구", "건안",
-	// 관문·전장 (32)
-	"호로관", "사수관", "함곡관", "동관", "가맹관", "양평관", "검각", "면죽관",
-	"산관", "관도", "적벽", "장판파", "이릉", "가정", "오장원", "기산",
-	"계교", "백마", "연진", "오소", "박망파", "화용도", "정군산", "한수",
-	"낙봉파", "효정", "석정", "유수", "당양", "진창", "사곡", "야곡",
+// RandomSeedGroup describes a selectable filter/layer/category tab for random seeds.
+type RandomSeedGroup struct {
+	ID     string
+	Name   string
+	Bounds *[4]float64 `json:",omitempty"` // optional [lon0, lon1, lat0, lat1] for region map framing
 }
 
-var seedAdjectives = []string{
-	"최강", "무쌍", "신출귀몰", "일기당천", "오합지졸", "백전백승", "파죽지세", "사면초가",
-	"와신상담", "고군분투", "천의무봉", "호시탐탐", "풍림화산", "용호상박", "금상첨화", "유비무환",
-	"배수진", "단기필마", "난공불락", "기사회생", "청출어람", "일망타진", "질풍노도", "천군만마",
-	"임기응변", "다다익선", "권토중래", "막상막하", "화룡점정", "절체절명", "독야청청", "천방지축",
-	"천하무적", "만부부당", "칠종칠금", "삼고초려", "도원결의", "수어지교", "읍참마속", "계륵",
-	"괄목상대", "금의환향", "고육지책", "반간계", "연환계", "공성계", "미인계", "화공",
-	"수공", "불세출", "천재일우", "기상천외", "호걸", "난세", "영웅", "효웅",
-	"명장", "지장", "맹장", "용장", "천재", "풍운", "불패", "광풍",
+// RandomSeedPlace is one selectable location seed on the China ink-wash map.
+type RandomSeedPlace struct {
+	Name   string
+	Layer  string     // "macro", "province", "city", "landmark"
+	Region string     // macro region id matching PlaceRegions
+	At     [2]float64 // [lon, lat] on the shared inkmap
 }
 
-var seedOfficers = []string{
-	// 촉 (32)
-	"유비", "관우", "장비", "조운", "제갈량", "방통", "황충", "마초",
-	"위연", "강유", "서서", "법정", "관평", "주창", "간옹", "손건",
-	"미축", "미방", "요화", "장익", "장억", "왕평", "마대", "마속",
-	"장완", "비의", "동윤", "엄안", "오의", "관흥", "장포", "유선",
-	// 위 (36)
-	"조조", "하후돈", "하후연", "조인", "조홍", "조진", "조휴", "장료",
-	"서황", "장합", "악진", "우금", "이전", "허저", "전위", "방덕",
-	"곽가", "순욱", "순유", "정욱", "가후", "사마의", "등애", "종회",
-	"만총", "문빙", "곽회", "학소", "조비", "조식", "조창", "양수",
-	"유엽", "진군", "화흠", "사마사",
-	// 오 (28)
-	"손견", "손책", "손권", "주유", "노숙", "여몽", "육손", "황개",
-	"정보", "한당", "태사자", "감녕", "주태", "능통", "서성", "정봉",
-	"장소", "장굉", "제갈근", "보즐", "육항", "반장", "여범", "진무",
-	"동습", "제갈각", "손상향", "대교",
-	// 군웅·한실·기타 (32)
-	"여포", "초선", "진궁", "고순", "장패", "동탁", "이유", "화웅",
-	"원소", "안량", "문추", "전풍", "저수", "심배", "봉기", "원술",
-	"기령", "공손찬", "도겸", "유표", "채모", "황조", "유장", "장로",
-	"마등", "한수", "장각", "장보", "장량", "황보숭", "노식", "좌자",
+// RandomSeedAdjective is one selectable adjective phrase seed.
+type RandomSeedAdjective struct {
+	Name     string
+	Category string // category id matching AdjectiveCategories
 }
 
-// GenerateRandomSeed builds a memorable Three Kingdoms seed phrase ("지역 형용사 장수").
-func GenerateRandomSeed(r *rand.Rand) string {
-	p := seedPlaces[r.IntN(len(seedPlaces))]
-	a := seedAdjectives[r.IntN(len(seedAdjectives))]
-	o := seedOfficers[r.IntN(len(seedOfficers))]
-	return p + " " + a + " " + o
+// RandomSeedOfficer is one selectable officer seed.
+type RandomSeedOfficer struct {
+	Name    string
+	Faction string // faction group id matching OfficerFactions
+	Role    string // role id matching OfficerRoles ("martial", "civil")
+}
+
+// RandomSeedCatalog holds the categorized seed vocabulary loaded from assets/data/.
+type RandomSeedCatalog struct {
+	PlaceLayers         []RandomSeedGroup
+	PlaceRegions        []RandomSeedGroup
+	Places              []RandomSeedPlace
+	AdjectiveCategories []RandomSeedGroup
+	Adjectives          []RandomSeedAdjective
+	OfficerFactions     []RandomSeedGroup
+	OfficerRoles        []RandomSeedGroup
+	Officers            []RandomSeedOfficer
+}
+
+// GenerateRandomSeedParts picks random place, adjective, and officer phrases from the loaded catalog.
+func (d *Data) GenerateRandomSeedParts(r *rand.Rand) (place, adj, officer string) {
+	c := d.RandomSeeds
+	if len(c.Places) > 0 {
+		place = c.Places[r.IntN(len(c.Places))].Name
+	}
+	if len(c.Adjectives) > 0 {
+		adj = c.Adjectives[r.IntN(len(c.Adjectives))].Name
+	}
+	if len(c.Officers) > 0 {
+		officer = c.Officers[r.IntN(len(c.Officers))].Name
+	}
+	return place, adj, officer
+}
+
+// GenerateRandomSeed builds a 3-word seed phrase ("<place> <adj> <officer>") from the loaded catalog.
+func (d *Data) GenerateRandomSeed(r *rand.Rand) string {
+	p, a, o := d.GenerateRandomSeedParts(r)
+	return strings.TrimSpace(strings.Join([]string{p, a, o}, " "))
 }
 
 // HashSeed hashes any seed phrase deterministically into a uint64.
@@ -471,22 +466,17 @@ func computeOfficerCaps(d *Data, chid string, ch Character) officerCaps {
 			return
 		}
 		visited[cid] = true
-		for _, tid := range cl.Pool {
+		for _, tid := range cl.AllPool() {
 			caps.pool[tid] = true
+		}
+		for _, p := range cl.Plan {
+			caps.pool[p.Trait] = true
 		}
 		for _, next := range d.Promotes(chid, cid) {
 			walk(next)
 		}
 	}
 	walk(ch.Class)
-	// Also include ancestor pools (e.g. a Tier 1/2 officer inherits lower-tier pools via AllPool).
-	for _, cl := range d.Classes {
-		if slices.Contains(cl.Promotes, ch.Class) {
-			for _, tid := range cl.Pool {
-				caps.pool[tid] = true
-			}
-		}
-	}
 	return caps
 }
 

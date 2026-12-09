@@ -4,11 +4,12 @@
    "Map": "S_pengcheng_field",
    "Time": "dusk",
    "Music": "mountains-rivers",
-   "Nodes": ["c05-reunion", "c05-a1", "c05-a2", "c05-a3", "c05-a4", "c05-a5", "c05-a6", "c05-a7", "c05-carts-s", "c05-cd1", "c05-cd2", "c05-cd3", "c05-cd4", "c05-cd5", "c05-cd6", "c05-cd7", "c05-cd8", "c05-cd9", "c05-cd10", "c05-cd11"],
+   "Nodes": ["c05-reunion", "c05-a1", "c05-a2", "c05-a3", "c05-a4", "c05-a5", "c05-a6", "c05-a7", "c05-carts-s", "c05-cd1", "c05-cd2", "c05-cd3", "c05-cd4", "c05-cd5", "c05-cd6", "c05-cd7", "c05-cd8", "c05-cd9", "c05-cd10", "c05-cd11", "c05-gq1", "c05-gq2"],
    "Ambient": [{"Prop": ["grain_cart", 7, 5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v", 8.5, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart#2", 7.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_cart_v#2", 6, 5.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack", 8.5, 7], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#2", 9, 6.5], "If": ["flag:flag-pengcheng-carts"]}, {"Prop": ["grain_sack#3", 6.5, 6.5], "If": ["flag:flag-pengcheng-carts"]}],
    "Cast": {
     "도겸": {"At": [4, 3], "Face": "SE"},
     "고순": {"At": [4, 4], "Face": "SE"},
+    "관구의": {"At": [3, 3], "Face": "SE"},
     "유비": {"At": [6, 3], "Face": "NW"},
     "관우": {"At": [7, 3], "Face": "NW"},
     "장비": {"At": [7, 4], "Face": "NW"},
@@ -74,6 +75,11 @@
     "c05-cd11": [
      [
       [{"Actor": "관우", "Face": "SW"}, {"Actor": "장비", "Face": "NW"}]
+     ]
+    ],
+    "c05-gq1": [
+     [
+      [{"Actor": "관구의", "Face": "SE"}, {"Actor": "유비", "Look": "NW"}]
      ]
     ]
    }

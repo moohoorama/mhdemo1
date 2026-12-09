@@ -155,6 +155,14 @@ Square 1:1 image, plain dark navy background, no text, no watermark, no border.
 
 원본·버린 판·프롬프트는 `portraits/ages/`(`prompts.tsv`, `jobs*.sh`)에 있다. 새 판은 지금 초상을 참조로 넘겨 얼굴을 잇고, 고칠 때는 채택한 판을 참조로 넘겨 편집한다.
 
+## 일기토 컷신 초상 (`cutin/<키>.jpg`, 2026-12-08)
+
+일기토 시작 시 화면 중앙 가로 띠(`duel_cutin.go`)에 띄우는 전용 클로즈업이다. 상체 초상(`256×256`)을 기계적으로 자르면 얼굴이 잘리므로, **일기토에 등장하는 무장만** 얼굴·눈매 중심의 가로형 JPEG(`560×214`, 품질 86)를 `ver5/assets/graphics/portraits/cutin/<키>.jpg`에 둔다.
+
+- **생성 조건**: 일기토를 새로 추가하거나 수정할 때 `cutin/<키>.jpg`가 **없는 장수만** 생성한다(이미 있는 장수는 재생성하지 않는다).
+- **자동 검증**: `make test-design`의 `TestDuelCutInPortraitsExist`가 모든 스테이지 `Duels`(`Ally`/`Enemy`, `Look.Later`, 병종 폴백 초상 포함)에 대해 `cutin/<키>.jpg` 존재 여부를 검사하며, 빠지면 실패한다.
+- **제작 방식 (B안)**: 원본 상체 초상(`tools/illustrations/portraits/<키>.png`)에서 얼굴 중심으로 크롭한 참조 이미지를 이미지 모델로 16:9 고화질 확대 추출한 뒤 `560×214` JPG로 저장한다. 원본의 얼굴·복장·붓터치를 그대로 유지한다.
+
 ## 남은 일
 
 - 유비는 `style-samples/4-ink-wash.png`에서 옷깃의 금색 자수만 아이보리 옷깃으로 바꾼 `portraits/liubei.png`를 쓴다(2026-10-31, 첫 장은 화풍 기준으로 그대로 둔다).

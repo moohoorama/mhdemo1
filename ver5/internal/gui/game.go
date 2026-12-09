@@ -135,13 +135,18 @@ type Game struct {
 	overlayActs               []action // the actions an older window's content puts beside 닫기
 	randMode                  bool
 	randEnemies               bool
-	randSeed                  *textEntry
-	randEditing               bool
+	randPlace                 string
+	randAdj                   string
+	randOfficer               string
+	seedPick                  seedPickerState
 	ord                       order
 	menuAnim, subAnim         panelAnim
 	hover                     hoverCell
 	threatAll                 bool
 	threats                   map[string]core.Ranges
+	fogVisionKey              string
+	fogVisionCells            map[content.Point]bool
+	fogVisionList             []content.Point
 	itemEffects               map[itemEffectKey]itemEffect
 	gearAdvice                equipmentAdviceCache
 	shopGain                  shopAdviceCache
@@ -220,6 +225,7 @@ type Game struct {
 	meritHeard                float64 // seconds into the victory window's show whose sounds have played
 	subsMet                   subWatch
 	saves                     saveList
+	cloudAuth                 cloudAuthState
 	selected                  string
 	overlays                  []string // the open windows, the top one last
 	notice, entry             string
@@ -848,13 +854,7 @@ func (g *Game) Update() error {
 	logInput := g.updateTableDrag() || g.updateWheelLists() || g.updateBattleLog() || g.updateUnitList() || g.updateWaypoints() || g.updateChronicle() || g.updateShopList()
 	g.updateDeploymentPanel()
 	g.updateHover()
-	if g.overlay() == "difficulty" && g.randMode && g.randEditing && g.randSeed != nil {
-		if done, cancel := g.randSeed.update(); done || cancel {
-			g.randEditing = false
-		}
-	} else {
-		g.keys()
-	}
+	g.keys()
 	g.edgeOn = false
 	if !logInput {
 		g.camera()
@@ -961,6 +961,10 @@ func (g *Game) keys() {
 		default:
 			g.openOverlay("menu")
 		}
+		return
+	}
+	if g.overlay() == "cloud_login" {
+		g.cloudLoginInput()
 		return
 	}
 	if g.overlay() != "" || g.S.Screen != "playing" || g.S.Engine == nil {
@@ -1228,8 +1232,10 @@ func (g *Game) titleMenu(dst *ebiten.Image) {
 	}
 	items = append(items, menuItem{"설정", func() { g.openOverlay("settings") }}, menuItem{"종료", func() { g.request(session.Request{Op: "quit"}) }})
 	const left, right, rowH = Width - 400, Width - 96, 52
-	top := max(250, Height-90-len(items)*rowH)
-	g.label(dst, g.S.Data.Title, left, float64(top-150), 60, gold)
+	top := max(290, Height-90-len(items)*rowH)
+	cloudY := top - rowH - 18
+	g.label(dst, g.S.Data.Title, left, float64(cloudY-120), 60, gold)
+	g.drawTitleCloudButton(dst, image.Rect(left, cloudY, right, cloudY+42))
 	for i, it := range items {
 		g.btn(dst, image.Rect(left, top+i*rowH, right, top+i*rowH+42), it.label, it.click)
 	}
@@ -1336,9 +1342,11 @@ func (g *Game) battle(dst *ebiten.Image, o core.Observation) {
 // the camera shake applied while drawing.
 func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 	g.ensureField(o)
+	g.updateFogVision(o)
 	units := make([]*unitVis, 0, len(g.vis))
 	for _, u := range o.UnitViews {
 		if v, ok := g.vis[u.ID]; ok {
+			v.fogHidden = !v.ally && g.fogHiddenCell(o, int(math.Round(v.u)), int(math.Round(v.v)))
 			units = append(units, v)
 		}
 	}
@@ -1377,6 +1385,7 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 	g.field.SetWeather(weather)
 	g.field.SetWindDir(windDir)
 	g.field.SetWeatherClock(g.uiSeconds)
+	g.field.SetFogVisionCells(g.fogVisionList, g.uiSeconds)
 	if o.FogVision > 0 {
 		g.field.weather.fogVision = o.FogVision
 	} else if o.Map.FogVision > 0 {
@@ -1432,6 +1441,52 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 	}
 	g.drawHitFlash(dst)
 	return func() { g.camX, g.camY = g.camX+sx/g.zoom, g.camY+sy/g.zoom }
+}
+
+func (g *Game) isFogActive(o core.Observation) bool {
+	w := o.Weather
+	if w == "" && o.Map != nil {
+		w = o.Map.Weather
+	}
+	return w == "fog" && (o.Phase == "battle" || o.Phase == "deployment")
+}
+
+// updateFogVision computes the turn-start ally influence vision once per turn (or per placement in deployment).
+func (g *Game) updateFogVision(o core.Observation) {
+	if !g.isFogActive(o) || g.S == nil || g.S.Engine == nil {
+		g.fogVisionKey = ""
+		g.fogVisionCells = nil
+		g.fogVisionList = nil
+		return
+	}
+	var key string
+	if o.Phase == "deployment" {
+		key = fmt.Sprintf("dep:%d:%d", o.Stage, o.Revision)
+	} else {
+		key = fmt.Sprintf("bat:%d:%d", o.Stage, o.Round)
+	}
+	if g.fogVisionKey == key && g.fogVisionCells != nil {
+		return
+	}
+	cells := g.S.Engine.FogVisionCells()
+	set := make(map[content.Point]bool, len(cells))
+	for _, p := range cells {
+		set[p] = true
+	}
+	g.fogVisionKey = key
+	g.fogVisionCells = set
+	g.fogVisionList = cells
+}
+
+func (g *Game) fogHiddenCell(o core.Observation, x, y int) bool {
+	if !g.isFogActive(o) || g.fogVisionCells == nil {
+		return false
+	}
+	return !g.fogVisionCells[content.Point{X: x, Y: y}]
+}
+
+func (g *Game) fogHiddenUnit(o core.Observation, u core.UnitView) bool {
+	return u.Faction != "ally" && g.fogHiddenCell(o, u.X, u.Y)
 }
 
 func (g *Game) battleHUD(dst *ebiten.Image, o core.Observation) {

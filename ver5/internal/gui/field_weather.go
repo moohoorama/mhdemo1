@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"srpg/internal/content"
 )
 
 // weatherLayers holds the active battlefield weather state.
@@ -16,7 +17,14 @@ import (
 type weatherLayers struct {
 	kind         string
 	windDir      string // "E"(우하→좌상), "S"(좌하→우상), "W"(좌상→우하), "N"(우상→좌하)
-	fogVision    int    // cells visible around each ally in fog (default 3)
+	fogVision       int    // cells visible around each ally in fog (default 3)
+	fogMaskOn       bool
+	fogCells        []content.Point
+	fogPrevCells    []content.Point
+	fogTransStart   float64
+	fogTransDur     float64
+	fogShroud       *ebiten.Image
+	fogLight        *ebiten.Image
 	style        int    // 1..3 visual preset (0 defaults to 2)
 	clockSec     float64
 	hasClock     bool
@@ -39,6 +47,45 @@ func (f *Field) SetWeather(kind string) {
 
 func (f *Field) SetWindDir(dir string) {
 	f.weather.windDir = dir
+}
+
+// SetFogVisionCells sets the visible tile coordinates for fog-of-war masking and smoothly
+// transitions between the previous and new visibility sets over 0.45 seconds.
+// Passing nil disables the fog mask (showing the full map under ambient fog).
+func (f *Field) SetFogVisionCells(cells []content.Point, nowSec float64) {
+	w := &f.weather
+	if cells == nil {
+		w.fogMaskOn = false
+		w.fogCells = nil
+		w.fogPrevCells = nil
+		w.fogTransDur = 0
+		return
+	}
+	if w.fogMaskOn && equalPointSlices(w.fogCells, cells) {
+		return
+	}
+	if w.fogMaskOn && len(w.fogCells) > 0 {
+		w.fogPrevCells = w.fogCells
+		w.fogTransStart = nowSec
+		w.fogTransDur = 0.45
+	} else {
+		w.fogPrevCells = nil
+		w.fogTransDur = 0
+	}
+	w.fogMaskOn = true
+	w.fogCells = cells
+}
+
+func equalPointSlices(a, b []content.Point) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
 }
 
 // SetWeatherClock sets the unscaled real-time clock (in seconds) for weather overlays
@@ -234,6 +281,14 @@ func (w *weatherLayers) dispose() {
 	if w.wash != nil {
 		w.wash.Deallocate()
 		w.wash = nil
+	}
+	if w.fogShroud != nil {
+		w.fogShroud.Deallocate()
+		w.fogShroud = nil
+	}
+	if w.fogLight != nil {
+		w.fogLight.Deallocate()
+		w.fogLight = nil
 	}
 }
 
@@ -744,6 +799,7 @@ func (f *Field) drawFog(c *ebiten.Image, cam weatherCam, t float64, style int, i
 	pr := fogPresets[style-1]
 	sh := f.A.Weather
 
+	f.drawFogShroud(c, cam, t, intensity)
 	f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
 	aMul := float32(intensity)
 
@@ -773,6 +829,88 @@ func (f *Field) drawFog(c *ebiten.Image, cam weatherCam, t float64, style int, i
 			drawWeatherShot(c, spr, i%len(spr.Frames), sx, sy, sc, sc, ly.alpha*pulse*aMul)
 		}
 	}
+}
+
+// drawFogShroud overlays a dense fog shroud over cells outside the turn-start ally reach vision,
+// smoothly blending newly revealed and newly obscured cells against the previous fog map.
+func (f *Field) drawFogShroud(c *ebiten.Image, cam weatherCam, nowSec, intensity float64) {
+	w := &f.weather
+	if !w.fogMaskOn || f.renderZoom <= 0 {
+		return
+	}
+	b := c.Bounds()
+	if w.fogShroud == nil || w.fogShroud.Bounds() != b {
+		if w.fogShroud != nil {
+			w.fogShroud.Deallocate()
+		}
+		w.fogShroud = newLayer(b.Dx(), b.Dy())
+	}
+	if w.fogLight == nil {
+		w.fogLight = softDisc()
+	}
+	w.fogShroud.Fill(color.NRGBA{R: 122, G: 138, B: 144, A: uint8(math.Round(218 * intensity))})
+
+	discW := float64(w.fogLight.Bounds().Dx())
+	rad := 52.0 * f.renderZoom
+	sx := rad * 2 / discW
+	sy := sx * 0.72
+	punch := func(p content.Point, alpha float64) {
+		if alpha <= 0.005 {
+			return
+		}
+		wx, wy := f.Center(float64(p.X), float64(p.Y))
+		wy -= f.Lift(p.X, p.Y)
+		cx, cy := f.renderPoint(wx, wy)
+		if cx < -rad || cx > cam.bw+rad || cy < -rad || cy > cam.bh+rad {
+			return
+		}
+		op := &ebiten.DrawImageOptions{Blend: ebiten.BlendDestinationOut}
+		op.GeoM.Scale(sx, sy)
+		op.GeoM.Translate(cx-rad, cy-rad*0.72)
+		if alpha < 1 {
+			op.ColorScale.ScaleAlpha(float32(alpha))
+		}
+		w.fogShroud.DrawImage(w.fogLight, op)
+	}
+
+	if w.fogTransDur > 0 && len(w.fogPrevCells) > 0 {
+		u := (nowSec - w.fogTransStart) / w.fogTransDur
+		if u < 1 {
+			if u < 0 {
+				u = 0
+			}
+			s := u * u * (3 - 2*u)
+			curSet := make(map[content.Point]bool, len(w.fogCells))
+			for _, p := range w.fogCells {
+				curSet[p] = true
+			}
+			prevSet := make(map[content.Point]bool, len(w.fogPrevCells))
+			for _, p := range w.fogPrevCells {
+				prevSet[p] = true
+			}
+			for p := range curSet {
+				if prevSet[p] {
+					punch(p, 1) // stayed visible
+				} else {
+					punch(p, s) // newly revealed: fog clearing smoothly
+				}
+			}
+			for p := range prevSet {
+				if !curSet[p] {
+					punch(p, 1-s) // newly hidden: fog rolling back in smoothly
+				}
+			}
+			c.DrawImage(w.fogShroud, nil)
+			return
+		}
+		w.fogPrevCells = nil
+		w.fogTransDur = 0
+	}
+
+	for _, p := range w.fogCells {
+		punch(p, 1)
+	}
+	c.DrawImage(w.fogShroud, nil)
 }
 
 // --- 4. SNOW (눈: 3D 낙하 + 고도별 도트 눈송이 크기·시차) ---

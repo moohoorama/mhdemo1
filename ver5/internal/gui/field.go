@@ -746,6 +746,9 @@ func (f *Field) drawUnit(u *unitVis, x, y float64, ghost float32) {
 	if u.fade > 0 {
 		op.ColorScale.ScaleAlpha(float32(1 - u.fade))
 	}
+	if u.fogFade > 0 {
+		op.ColorScale.ScaleAlpha(float32(1 - u.fogFade))
+	}
 	anim, frame := f.pose(u)
 	s := Sprite{u.art.Frame(u.dir, anim, frame), u.art.Pivot[0], u.art.Pivot[1]}
 	if ghost == 0 {

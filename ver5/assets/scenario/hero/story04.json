@@ -67,6 +67,20 @@
    "Text": "탁군 탁현 사람 유비, 자는 현덕입니다. 대장군부의 명으로 왔습니다."
   },
   {
+   "ID": "c04-a7",
+   "Kind": "say",
+   "Speaker": "guanqiuyi",
+   "Listener": "liubei",
+   "Text": "허허, 도 공을 따라 달려왔다가 유공 덕분에 한숨 돌렸소! 단양의 관구의라 하오."
+  },
+  {
+   "ID": "c04-a7b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanqiuyi",
+   "Text": "아, 아까 도 공을 따라 달려와 활을 쏘시던 분이시군요. 별말씀을요."
+  },
+  {
    "ID": "c04-a11",
    "Kind": "say",
    "Speaker": "taoqian",
@@ -128,14 +142,7 @@
    "Kind": "say",
    "Speaker": "jianyong",
    "Listener": "liubei",
-   "Text": "발바닥만 닳았겠나, 입도 닳았네. 장세평 공한테 군량 한 수레 더 얻어 냈지."
-  },
-  {
-   "ID": "c04-c4",
-   "Kind": "say",
-   "Speaker": "zhangshiping",
-   "Listener": "liubei",
-   "Text": "북쪽 말을 서주에 팔러 가는 길에, 헌화 선생이 현덕 공을 찾는다기에 함께 왔습니다. 군량도 조금 실어 왔지요."
+   "Text": "발바닥만 닳았겠나, 입도 닳았네. 장세평 공한테 군량 한 수레 더 얻어 왔지."
   },
   {
    "ID": "c04-c5",
@@ -155,14 +162,14 @@
    "Kind": "say",
    "Speaker": "messenger",
    "Listener": "taoqian",
-   "Text": "급보입니다! 북쪽에서 오랑캐 기병을 앞세운 도적 떼가 팽성으로 내려오고 있습니다!"
+   "Text": "급보입니다! 북쪽에서 오환 기병을 앞세운 도적 떼가 몰려옵니다! 선두에 '장' 자 깃발을 세우고 유주 말투를 쓴다 합니다!"
   },
   {
    "ID": "c04-b3",
    "Kind": "say",
    "Speaker": "taoqian",
    "Listener": "liubei",
-   "Text": "장순의 무리로구나……. 현덕, 갈 길이 바쁜 줄 아네만……."
+   "Text": "오환 기병에 '장' 자 깃발이라면…… 조정에서 쫓기던 어양의 장순 무리로구나! 현덕, 갈 길이 바쁜 줄 아네만……."
   },
   {
    "ID": "c04-b4",
@@ -176,7 +183,7 @@
    "Kind": "say",
    "Speaker": "jianyong",
    "Listener": "liubei",
-   "Text": "말 장사 행렬이 털리게 생겼으니 나도 거들어야겠군."
+   "Text": "모처럼 장 공한테 얻어 온 군량 수레가 털리게 생겼으니 나도 거들어야겠군."
   },
   {
    "ID": "c04-battle",

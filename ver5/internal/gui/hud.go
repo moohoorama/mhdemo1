@@ -248,6 +248,9 @@ func (g *Game) hoveredUnit(o core.Observation) *core.UnitView {
 	}
 	for i := range o.UnitViews {
 		if u := &o.UnitViews[i]; u.HP > 0 && u.X == g.hover.x && u.Y == g.hover.y {
+			if g.fogHiddenUnit(o, *u) {
+				return nil
+			}
 			return u
 		}
 	}
@@ -274,6 +277,9 @@ const briefTraitRows = 8
 // any, then the terrain. While a target is being picked the forecast takes its place.
 func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
 	if !g.hover.ok || g.ord.stage == "target" || g.ord.stage == "menu" || g.ord.stage == "sub" {
+		return
+	}
+	if g.fogHiddenCell(o, g.hover.x, g.hover.y) {
 		return
 	}
 	u := g.hoveredUnit(o)
@@ -382,6 +388,9 @@ func (g *Game) detailUnit(o core.Observation) *core.UnitView {
 		o = g.view()
 	}
 	if u := g.unitView(o, g.selected); u != nil && u.HP > 0 {
+		if g.fogHiddenUnit(o, *u) {
+			return nil
+		}
 		return u
 	}
 	return nil
@@ -796,7 +805,7 @@ func (g *Game) drawMinimap(dst *ebiten.Image, o core.Observation, x0, y0 float64
 	// the dots follow the units on the field, so a replay shows no army before it arrives
 	for _, u := range o.UnitViews {
 		v := g.vis[u.ID]
-		if u.HP <= 0 || v == nil || v.gone {
+		if u.HP <= 0 || v == nil || v.gone || v.fogHidden || g.fogHiddenUnit(o, u) {
 			continue
 		}
 		c := color.NRGBA{R: 120, G: 190, B: 255, A: 255}

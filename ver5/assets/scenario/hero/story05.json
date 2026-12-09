@@ -158,6 +158,20 @@
    "Character": "chendao"
   },
   {
+   "ID": "c05-gq1",
+   "Kind": "say",
+   "Speaker": "guanqiuyi",
+   "Listener": "liubei",
+   "Text": "유공, 나는 고향 사람들 곁을 돌보며 여기 팽성에 자리 잡을까 하오. 나중에 서주 지나갈 일 있으면 또 봅시다!"
+  },
+  {
+   "ID": "c05-gq2",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanqiuyi",
+   "Text": "부디 평안히 지내시오, 관구의 님. 훗날 다시 뵙겠습니다."
+  },
+  {
    "ID": "c05-walk-town",
    "Kind": "explore",
    "Explore": "explore05_town",

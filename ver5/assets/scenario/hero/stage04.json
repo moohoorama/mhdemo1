@@ -31,6 +31,16 @@
      "Kind": "say",
      "Lines": [
       {
+       "Actor": "guanqiuyi",
+       "Text": "유공, 성 위쪽은 내가 지킬 테니 걱정 말고 나가시오!",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
        "Actor": "liubei",
        "Text": "운장, 익덕. 저 수레는 백성들 겨울 양식일세. 장순에게 닿기 전에 막아야 하네!",
        "Listener": "guanyu·zhangfei"
@@ -343,7 +353,7 @@
    "Policy": "hold",
    "Facing": "NE",
    "Group": "xu",
-   "Character": "troop_archer",
+   "Character": "guanqiuyi",
    "X": 16,
    "Y": 12,
    "Shift": -0.07,

@@ -147,7 +147,7 @@ func (g *Game) layOutExplore(o core.Observation) {
 // stands, the people whom the flags put there, the area's fires and murmurs. w takes the cast keys of the people.
 func (g *Game) exploreDef(e *core.Engine, o core.Observation, w *exploreWalk) *scenes.Scene {
 	a := e.ExploreFile().Areas[o.Spot.Area]
-	def := &scenes.Scene{ID: "explore:" + o.Spot.Area, Map: a.Map, Time: e.AreaTime(), Grass: a.Grass, Snow: a.Snow, Cast: map[string]scenes.Actor{}}
+	def := &scenes.Scene{ID: "explore:" + o.Spot.Area, Map: a.Map, Time: e.AreaTime(), Weather: a.Weather, Grass: a.Grass, Snow: a.Snow, Cast: map[string]scenes.Actor{}}
 	at := func(t [2]int) []float64 { u, v := smallTile(t).cell(); return []float64{u, v} }
 	def.Cast[w.hero] = scenes.Actor{At: at(o.Spot.At), Face: o.Spot.Face}
 	for _, v := range e.Visitors() {
@@ -269,9 +269,7 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 	if def.Time != "" {
 		g.setSceneTime(def.Time)
 	}
-	if def.Weather != "" {
-		g.setSceneWeather(def.Weather, 0)
-	}
+	g.setSceneWeather(def.Weather, 0)
 	for _, st := range def.Ambient {
 		g.startStep(st)
 	}
