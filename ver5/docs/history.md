@@ -1,3 +1,15 @@
+## 2026-12-10 적벽대전(`S_chibi_wreck`, `map_redcliff`) 난파선·표류목 소품 추가
+
+- `ver5/tools/scene_maps/chibi_wreck.py`, `ver5/assets/graphics/maps/S_chibi_wreck.json`: 적벽 부서진 선단 씬 맵의 배 5척을 반파된 배(`wreck_boat_half`)로 교체하고, 부서진 갑판 사이 수로에 표류 판자(`drift_planks`) 8개 추가.
+- `ver5/assets/data/game.json`, `ver5/internal/content/map_graphics.go`: `Structures.x`(장애물)의 `Grounds`에 `w`(물)를 추가(`gdislw`)하고, `SmallTiles` 생성 시 `wx-` 셀은 지면 글리프 `'~'`(물)를 유지하도록 보정해 물 위 장애물 아래에 불필요한 흙섬 둑이 생기지 않게 처리.
+- `ver5/assets/scenario/hero/maps/map_redcliff.json`, `ver5/internal/gui/uidemo_beacon.go`: `B27R` 적벽 전투 맵 안쪽 수역 12곳(서쪽·남쪽·동쪽 강물, 유닛·퇴로 비간섭 위치)을 이동 불가 장애물(`wx-`)로 지정하고 `wreck_boat_half`·`drift_planks` 배치(외곽 수역 8개 포함 총 20개 `Props`) 및 `redcliff-props` 확인 데모 카메라 조정.
+- 결과물: `result/20261210/redcliff-wreck-props/` (`summary.md`, `chibi_wreck.mp4`, `redcliff_inner.mp4`).
+
+## 2026-12-10 공격 책략 대상 지력 감쇄 감소폭 조정 (`40 / 110`)
+
+- `ver5/assets/data/game.json`: `Rules.MagicWardSpan`을 `150`에서 `110`으로 변경(`MagicWardFrom: 40` 유지) — 지력 30~40대 일반 병사 및 저지력 장수의 책략 취약성은 유지하면서, 부관 등으로 지력 60~80대 및 90대로 올라갈수록 책략 피해 감소 체감(지력 10당 6.7% → 9.1%, 지력 95 기준 50% 감소)을 강화.
+- 결과물: `result/20261210/magic-ward-span-110/summary.md`.
+
 ## 2026-12-10 가상모드 봉화대 불 위치 수정 및 3안 확정 반영
 
 - `ver5/internal/core/api.go`: `FogVisionCells()`에서 점화된 봉화대(`B` + `F`/`L`) 주변 맨해튼 거리 3타일 이내의 안개를 걷히도록 시야 보정 추가.
@@ -6204,3 +6216,4 @@
 - `ver5/assets/scenes/ch39v.json`, `ver5/assets/scenario/hero/explore39v_camp.json`: 장강 기습 현장(`c39v-pre1`)의 황충을 무장 기마노병(`huangzhong_horse_crossbow`) + 촉군 수군·궁병·보병 7기 대동으로, 호족 대저택 약탈 현장(`c39v-pre4`)의 위연을 무장 근위기병(`royal_guard`) + 촉군 기병대 5기 대동으로 교체하고 출진 전 진영 탐험(`explore39v_camp`)의 황충·위연도 무장 조형으로 통일 — 기습 토벌 출동 장면에 맞는 무장·병력 스케일 반영 (`result/20261210/39v-moling-impl/{scene_river_raid,scene_manor_weiyan}.jpg`)
 - `result/20261210/39v-moling-impl/{B39V_clear_720p.mp4,report.md}`: 최종 39v 빌드(`hold`/`assault` AI · 강남 풀색 · 이중 사각형 군영 · Lv62 `+4` 시드 1, 14턴 승리) 기준 네이티브 720p 30fps(`1280×720`, 10분 2초, 2.40Mbps, 172MB) 클리어 영상 재녹화·가독성 검수 및 구글 드라이브 업로드(`14QiofSqGHKDositEiciBHmH43ryYrA4q`) 완료
 - `ver5/assets/scenario/hero/stage39v.json`: `B39V` 말릉 공방전 2턴 단양 원군으로 등장하는 노년 관구의(`guanqiuyi`)의 병종을 `"Class": "repeating_crossbow"`(연노병)으로 지정 — 후반전 위상에 맞춘 상급 궁병 전직 반영
+- `ver5/assets/scenario/hero/stage39v.json`: `B39V` 말릉 공방전 적 일반병 레벨을 전원 3차 전직권(`recruit -0.15` Lv53 · `rabble -0.18` Lv47 · 문관병 `-0.20` Lv45)으로 상향하고 적 지휘관/장수(`-0.11 / -0.15 / -0.22`)를 조정해 `hard · virtual · rule` 캘리브레이션 **`+10` (Lv68, 4/5승, 평균 16.2턴; `0:1/5, +8:2/5, +9:3/5, +10:4/5, +12:4/5, +16:5/5`)** 달성 — 사용자 요청(`10~13급`) 반영 (`result/20261210/39v-moling-impl/`)

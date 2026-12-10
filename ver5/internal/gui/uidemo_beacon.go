@@ -8,6 +8,14 @@ func init() {
 	demos["beacon-opt1"] = func(d *Demo) error { return demoBeacon(d, "B39V", 33, 8, "", 1) }
 	demos["beacon-opt2"] = func(d *Demo) error { return demoBeacon(d, "B39V", 33, 8, "", 2) }
 	demos["beacon-opt3"] = func(d *Demo) error { return demoBeacon(d, "B39V", 33, 8, "", 3) }
+	demos["redcliff-props"] = func(d *Demo) error {
+		if err := d.battle("B27R"); err != nil {
+			return err
+		}
+		d.g.setZoomImmediate(2)
+		d.g.camX, d.g.camY = d.g.field.Center(21, 21.5)
+		return nil
+	}
 }
 
 func demoBeacon(d *Demo, stage string, bx, by int, state string, style int) error {

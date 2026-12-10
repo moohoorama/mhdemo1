@@ -34,10 +34,10 @@ PIECES = [
     ((18, 20, 7, 9), [(20, 9)]),                  # the stern
     ((8, 10, 13, 13), []),                        # a loose strip of planks
 ]
-BOATS = [('boat_l_u', -1, 12), ('boat_u', 4, 27), ('boat_l_u', 29, 28), ('boat_l_u', 36, 15), ('boat_l_u', 44, 17),
-         ('boat_l_u', 0, 2), ('boat_l_u', 7, 1), ('boat_l_v', 14, 4), ('boat_l_u', 20, 0), ('boat_l_u', 28, 3),
+BOATS = [('wreck_boat_half', -1, 12), ('wreck_boat_half', 4, 27), ('boat_l_u', 29, 28), ('wreck_boat_half', 36, 15), ('boat_l_u', 44, 17),
+         ('boat_l_u', 0, 2), ('boat_l_u', 7, 1), ('wreck_boat_half', 14, 4), ('boat_l_u', 20, 0), ('boat_l_u', 28, 3),
          ('boat_l_u', 36, 3), ('boat_l_u', 5, -4), ('boat_l_u', 17, -4), ('boat_l_u', 27, -3), ('boat_l_u', 38, -3),
-         ('boat_v', 24, 9), ('boat_u', 33, 8)]      # S_chibi_fleet's boats, small tiles
+         ('wreck_boat_half', 24, 9), ('boat_u', 33, 8)]      # S_chibi_fleet's boats + wrecks, small tiles
 
 
 def deck_cells():
@@ -87,6 +87,9 @@ def build():
         ('banner', 37, 16), ('broken_spear', 39, 17),
         # flotsam between them
         ('broken_spear', 12, 22), ('fallen_flag', 24, 24), ('broken_spear', 33, 22),
+        ('drift_planks', 12, 19), ('drift_planks', 23, 22), ('drift_planks', 34, 19),
+        ('drift_planks', 15, 25), ('drift_planks', 31, 25), ('drift_planks', 8, 12),
+        ('drift_planks', 27, 13), ('drift_planks', 40, 23),
         *BOATS,
         ('stree_pine_0', 5, -20), ('stree_pine_1', 15, -22), ('rock_pile_0', 27, -20), ('stree_pine_0', 41, -20),
         ('stree_broad_0', -5, -17), ('stree_pine_1', 52, -21), ('stree_pine_0', -30, -24), ('stree_pine_1', -18, -30),

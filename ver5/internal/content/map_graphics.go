@@ -43,7 +43,12 @@ func (d *MapDocument) Graphics(data *Data) MapArt {
 	for y := 0; y < v.H*2; y++ {
 		row := ""
 		for x := 0; x < v.W*2; x++ {
-			row += string(data.Glyph(d.Cell(FloorHalf(v.X*2+x), FloorHalf(v.Y*2+y))))
+			c := d.Cell(FloorHalf(v.X*2+x), FloorHalf(v.Y*2+y))
+			g := data.Glyph(c)
+			if c.Ground == 'w' && c.Structure == 'x' {
+				g = '~'
+			}
+			row += string(g)
 		}
 		a.SmallTiles = append(a.SmallTiles, row)
 	}

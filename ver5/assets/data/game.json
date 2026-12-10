@@ -179,7 +179,7 @@
   "HealMindShare": 0.5,
   "MagicPower": 1.5,
   "MagicWardFrom": 40,
-  "MagicWardSpan": 150,
+  "MagicWardSpan": 110,
   "ManaMaxFactor": 8,
   "ManaRecoveryFactor": 1.5
  },
@@ -465,7 +465,7 @@
   "x": {
    "Name": "장애물",
    "Glyph": "x",
-   "Grounds": "gdisl"
+   "Grounds": "gdislw"
   },
   "B": {
    "Name": "봉화대",
