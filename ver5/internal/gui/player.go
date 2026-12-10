@@ -875,7 +875,7 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 	if crit {
 		release += chargeTime
 	}
-	transportShot := kind == "transport" && aimed
+	transportShot := kind == "heal_orb" && aimed
 	var flight float64
 	switch {
 	case kind == "stone" && aimed:
@@ -883,7 +883,7 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 	case (kind == "arrow" || fireShot) && aimed:
 		flight = math.Max(.12, math.Hypot(target.u-actor.u, target.v-actor.v)*arrowSecPerCell)
 	case transportShot:
-		flight = math.Max(.28, math.Min(.75, math.Hypot(target.u-actor.u, target.v-actor.v)*.075))
+		flight = math.Max(.55, math.Min(1.35, math.Hypot(target.u-actor.u, target.v-actor.v)*.11))
 	case isSpell(kind) && target != nil:
 		flight = g.assets.effect(kind).Hit
 	}
@@ -934,6 +934,9 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 		if c.Kind == "skill" {
 			g.say(actor, g.skillName(c.Skill))
 		}
+		if transportShot {
+			g.spawn("transport_cast", actor, actor, release+0.18, white)
+		}
 		for _, e := range events {
 			if e.Kind == "cost" {
 				actor.shownMP = max(0, actor.shownMP-e.Amount)
@@ -966,7 +969,22 @@ func (g *Game) swing(add func(float64, func()), actor, target *unitVis, c core.C
 		add(flight, func() { g.spawn("burning_shot", actor, target, flight, fireArrowC) })
 	}
 	if transportShot {
-		add(flight, func() { g.spawn("transport_flight", actor, target, flight, white) })
+		add(flight, func() {
+			g.spawn("transport_flight", actor, target, flight, white)
+			if g.field != nil {
+				d := math.Hypot(target.u-actor.u, target.v-actor.v)
+				cells := []content.Point{
+					{X: int(math.Round(actor.u)), Y: int(math.Round(actor.v))},
+					{X: int(math.Round(target.u)), Y: int(math.Round(target.v))},
+				}
+				if d >= 4 || !g.onScreen(cells) {
+					ax, ay := g.field.Center(actor.u, actor.v)
+					tx, ty := g.field.Center(target.u, target.v)
+					zoomMin := g.zoom * math.Max(0.56, 1.0-d*0.032)
+					g.panZoomTrack(ax, ay-actor.lift, tx, ty-target.lift, flight, zoomMin)
+				}
+			}
+		})
 	}
 	if isSpell(kind) && target != nil {
 		// the look starts as the cast is released; the blow lands (and the damage shows) at its Hit

@@ -64,125 +64,462 @@
  "TurnLimit": 25,
  "Map": "map32r.json",
  "Allies": [
-  {"X": 29, "Y": 22},
-  {"X": 30, "Y": 22},
-  {"X": 31, "Y": 22},
-  {"X": 32, "Y": 22},
-  {"X": 29, "Y": 23},
-  {"X": 30, "Y": 23},
-  {"X": 31, "Y": 23},
-  {"X": 32, "Y": 23}
+  {
+   "X": 29,
+   "Y": 22
+  },
+  {
+   "X": 30,
+   "Y": 22
+  },
+  {
+   "X": 31,
+   "Y": 22
+  },
+  {
+   "X": 32,
+   "Y": 22
+  },
+  {
+   "X": 29,
+   "Y": 23
+  },
+  {
+   "X": 30,
+   "Y": 23
+  },
+  {
+   "X": 31,
+   "Y": 23
+  },
+  {
+   "X": 32,
+   "Y": 23
+  }
  ],
  "Recommend": {
-  "liubei": {"X": 29, "Y": 22},
-  "zhangfei": {"X": 30, "Y": 22}
+  "liubei": {
+   "X": 29,
+   "Y": 22
+  },
+  "zhangfei": {
+   "X": 30,
+   "Y": 22
+  }
  },
  "Areas": [
-  {"ID": 10, "Name": "낙성 관아", "Rect": {"X": 15, "Y": 6, "W": 1, "H": 1}},
-  {"ID": 50, "Name": "금안교·서안 일대", "Rect": {"X": 0, "Y": 2, "W": 8, "H": 10}},
-  {"ID": 70, "Name": "아군 출진지", "Rect": {"X": 29, "Y": 22, "W": 4, "H": 2}}
+  {
+   "ID": 10,
+   "Name": "낙성 관아",
+   "Rect": {
+    "X": 15,
+    "Y": 6,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 50,
+   "Name": "금안교·서안 일대",
+   "Rect": {
+    "X": 0,
+    "Y": 2,
+    "W": 8,
+    "H": 10
+   }
+  },
+  {
+   "ID": 70,
+   "Name": "아군 출진지",
+   "Rect": {
+    "X": 29,
+    "Y": 22,
+    "W": 4,
+    "H": 2
+   }
+  }
  ],
  "Enemies": [
-  {"Character": "zhangren", "X": 23, "Y": 6, "Rank": "boss", "Group": "vanguard", "Policy": "react", "Facing": "SE", "Faction": "wei"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 24, "Y": 5, "Rank": "troop", "Shift": -0.18, "Group": "vanguard", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 24, "Y": 7, "Rank": "troop", "Shift": -0.18, "Group": "vanguard", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_footman", "X": 22, "Y": 6, "Rank": "troop", "Shift": -0.18, "Group": "vanguard", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_archer", "X": 22, "Y": 5, "Rank": "troop", "Shift": -0.18, "Group": "vanguard", "Policy": "react", "Facing": "SE"},
-
-  {"Character": "wulan", "X": 28, "Y": 13, "Rank": "officer", "Group": "road", "Policy": "assault", "Facing": "SW", "Faction": "wei"},
-  {"Character": "troop_footman", "X": 27, "Y": 13, "Rank": "troop", "Shift": -0.18, "Group": "road", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 29, "Y": 13, "Rank": "troop", "Shift": -0.18, "Group": "road", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_archer", "X": 28, "Y": 12, "Rank": "troop", "Shift": -0.18, "Group": "road", "Policy": "assault", "Facing": "SW"},
-
-  {"Character": "leitong", "X": 15, "Y": 12, "Rank": "officer", "Group": "south", "Policy": "react", "Facing": "SE", "Faction": "wei"},
-  {"Character": "troop_footman", "X": 14, "Y": 12, "Rank": "troop", "Shift": -0.18, "Group": "south", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_archer", "X": 16, "Y": 12, "Rank": "troop", "Shift": -0.18, "Group": "south", "Policy": "react", "Facing": "SE"},
-
-  {"Character": "liuxun", "X": 15, "Y": 6, "Rank": "commander", "Group": "castle", "Policy": "hold", "Facing": "SE", "Faction": "wei"},
-  {"Character": "wuyi", "X": 17, "Y": 7, "Rank": "officer", "Group": "castle", "Policy": "react", "Facing": "SE", "Faction": "wei"},
-  {"Character": "troop_archer", "X": 19, "Y": 5, "Rank": "troop", "Shift": -0.10, "Group": "castle", "Policy": "hold", "Facing": "SE"},
-  {"Character": "troop_archer", "X": 19, "Y": 7, "Rank": "troop", "Shift": -0.10, "Group": "castle", "Policy": "hold", "Facing": "SE"},
-  {"Character": "troop_archer", "X": 14, "Y": 9, "Rank": "troop", "Shift": -0.10, "Group": "castle", "Policy": "hold", "Facing": "SW"},
-  {"Character": "troop_archer", "X": 16, "Y": 9, "Rank": "troop", "Shift": -0.10, "Group": "castle", "Policy": "hold", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 18, "Y": 6, "Rank": "troop", "Shift": -0.18, "Group": "castle", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_footman", "X": 16, "Y": 6, "Rank": "troop", "Shift": -0.18, "Group": "castle", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_footman", "X": 15, "Y": 8, "Rank": "troop", "Shift": -0.18, "Group": "castle", "Policy": "react", "Facing": "SW"}
+  {
+   "Character": "zhangren",
+   "X": 23,
+   "Y": 6,
+   "Rank": "boss",
+   "Group": "vanguard",
+   "Policy": "react",
+   "Facing": "SE",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 24,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "vanguard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 24,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "vanguard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 22,
+   "Y": 6,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "vanguard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 22,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "vanguard",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "wulan",
+   "X": 28,
+   "Y": 13,
+   "Rank": "officer",
+   "Group": "road",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 27,
+   "Y": 13,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "road",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 29,
+   "Y": 13,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "road",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 28,
+   "Y": 12,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "road",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "leitong",
+   "X": 15,
+   "Y": 12,
+   "Rank": "officer",
+   "Group": "south",
+   "Policy": "react",
+   "Facing": "SE",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 14,
+   "Y": 12,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "south",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 12,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "south",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "liuxun",
+   "X": 15,
+   "Y": 6,
+   "Rank": "commander",
+   "Group": "castle",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Faction": "wei"
+  },
+  {
+   "Character": "wuyi",
+   "X": 17,
+   "Y": 7,
+   "Rank": "officer",
+   "Group": "castle",
+   "Policy": "react",
+   "Facing": "SE",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "castle",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "castle",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 14,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "castle",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "castle",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 18,
+   "Y": 6,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "castle",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 6,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "castle",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.18,
+   "Group": "castle",
+   "Policy": "react",
+   "Facing": "SW"
+  }
  ],
  "Events": [
   {
    "ID": "b32r-opening",
-   "If": ["round>=1"],
+   "If": [
+    "round>=1"
+   ],
    "Do": [
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "liubei", "Text": "사원의 넋이 아직 이 골짜기에 있소. 오늘은 반드시 낙성을 연다!", "Listener": "all"},
-      {"Actor": "zhangfei", "Text": "장임 이놈, 내 형님과 방 군사께 감히 화살을 쏴?! 이 장익덕이 네 목을 치러 왔다!", "Listener": "zhangren"},
-      {"Actor": "zhangren", "Text": "장비까지 올라왔구나! 허나 낙성 성벽과 동쪽 길목은 쉽게 내주지 않는다. 전군, 놈들을 막아라!", "Listener": "all"}
+      {
+       "Actor": "liubei",
+       "Text": "사원의 넋이 아직 이 골짜기에 있소. 오늘은 반드시 낙성을 연다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhangfei",
+       "Text": "장임 이놈, 내 형님과 방 군사께 감히 화살을 쏴?! 이 장익덕이 네 목을 치러 왔다!",
+       "Listener": "zhangren"
+      },
+      {
+       "Actor": "zhangren",
+       "Text": "장비까지 올라왔구나! 허나 낙성 성벽과 동쪽 길목은 쉽게 내주지 않는다. 전군, 놈들을 막아라!",
+       "Listener": "all"
+      }
      ]
     }
    ]
   },
   {
    "ID": "b32r-zhangren-retreat-duel",
-   "If": ["duel:b32r-zhangfei-zhangren", "alive:zhangren"],
+   "If": [
+    "duel:b32r-zhangfei-zhangren",
+    "alive:zhangren"
+   ],
    "Do": [
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhangren", "Text": "장비의 기세가 예사롭지 않다…… 성 안을 지나 서쪽 금안교로 물러나 전열을 가다듬겠다!", "Listener": "zhangfei"}
+      {
+       "Actor": "zhangren",
+       "Text": "장비의 기세가 예사롭지 않다…… 성 안을 지나 서쪽 금안교로 물러나 전열을 가다듬겠다!",
+       "Listener": "zhangfei"
+      }
      ]
     },
-    {"Kind": "ai", "Targets": ["zhangren"], "Policy": "march", "GoalArea": 50}
+    {
+     "Kind": "ai",
+     "Targets": [
+      "zhangren"
+     ],
+     "Policy": "march",
+     "GoalArea": 50
+    }
    ]
   },
   {
    "ID": "b32r-zhangren-retreat-late",
-   "If": ["round>=7", "alive:zhangren", "!duel:b32r-zhangfei-zhangren"],
+   "If": [
+    "round>=7",
+    "alive:zhangren",
+    "!duel:b32r-zhangfei-zhangren"
+   ],
    "Do": [
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhangren", "Text": "동쪽 전선이 밀리고 있다! 서쪽 금안교 너머로 물러나 다시 태세를 갖추겠다!", "Listener": "all"}
+      {
+       "Actor": "zhangren",
+       "Text": "동쪽 전선이 밀리고 있다! 서쪽 금안교 너머로 물러나 다시 태세를 갖추겠다!",
+       "Listener": "all"
+      }
      ]
     },
-    {"Kind": "ai", "Targets": ["zhangren"], "Policy": "march", "GoalArea": 50}
+    {
+     "Kind": "ai",
+     "Targets": [
+      "zhangren"
+     ],
+     "Policy": "march",
+     "GoalArea": 50
+    }
    ]
   },
   {
    "ID": "b32r-west-ambush-arrive",
-   "If": ["round>=8"],
+   "If": [
+    "round>=8"
+   ],
    "Do": [
     {
      "Kind": "join",
      "Spawns": [
-      {"Character": "zhugeliang", "X": 2, "Y": 5, "Facing": "SE"},
-      {"Character": "zhaoyun", "X": 3, "Y": 6, "Facing": "SE"}
+      {
+       "Character": "zhugeliang",
+       "X": 2,
+       "Y": 5,
+       "Facing": "SE"
+      },
+      {
+       "Character": "zhaoyun",
+       "X": 3,
+       "Y": 6,
+       "Facing": "SE"
+      }
      ]
     },
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhugeliang", "Text": "주공, 금안교 서쪽에 복병을 세웠습니다. 장임을 이쪽으로 몰아 주십시오.", "Listener": "liubei"},
-      {"Actor": "zhaoyun", "Text": "금안교는 제가 막겠습니다! 장임을 잡는 대로 서문으로 곧장 합류하겠습니다!", "Listener": "all"}
+      {
+       "Actor": "zhugeliang",
+       "Text": "주공, 금안교 서쪽에 복병을 세웠습니다. 장임을 이쪽으로 몰아 주십시오.",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "금안교는 제가 막겠습니다! 장임을 잡는 대로 서문으로 곧장 합류하겠습니다!",
+       "Listener": "all"
+      }
      ]
     }
    ]
   },
   {
    "ID": "b32r-jinan-lured",
-   "If": ["at:zhangren:50", "alive:zhangren"],
+   "If": [
+    "at:zhangren:50",
+    "alive:zhangren"
+   ],
    "Do": [
-    {"Kind": "flag", "Flags": {"flag-b32r-jinan-lured": 1}},
-    {"Kind": "buff", "Targets": ["zhangren"], "Stat": "defense", "Value": -20},
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b32r-jinan-lured": 1
+     }
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhangren"
+     ],
+     "Stat": "defense",
+     "Value": -20
+    },
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhugeliang", "Text": "장임 장군, 금안교까지 잘 오셨소. 앞에는 조운이, 뒤에는 익덕이 있으니 이제 도망칠 곳은 없소!", "Listener": "zhangren"},
-      {"Actor": "zhangren", "Text": "뭣이…… 금안교 건너편까지 복병을 묻어 두었단 말이냐!", "Listener": "zhugeliang"}
+      {
+       "Actor": "zhugeliang",
+       "Text": "장임 장군, 금안교까지 잘 오셨소. 앞에는 조운이, 뒤에는 익덕이 있으니 이제 도망칠 곳은 없소!",
+       "Listener": "zhangren"
+      },
+      {
+       "Actor": "zhangren",
+       "Text": "뭣이…… 금안교 건너편까지 복병을 묻어 두었단 말이냐!",
+       "Listener": "zhugeliang"
+      }
      ]
     },
-    {"Kind": "ai", "Targets": ["zhangren"], "Policy": "assault"}
+    {
+     "Kind": "ai",
+     "Targets": [
+      "zhangren"
+     ],
+     "Policy": "assault"
+    }
    ]
   }
  ],
@@ -197,49 +534,161 @@
    "Melee": {
     "zhangren": "heavy_cavalry"
    },
-   "Text": "장비가 장임과 다섯 합을 겨루어 기세로 몰아붙이자 장임이 서쪽으로 물러섰다.",
+   "Text": "장비가 장임과 치열한 접전 끝에 기세로 몰아붙이자 장임이 서쪽으로 물러섰다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "장비가 장팔사모를 휘두르며 외치다",
      "Speech": "장임! 낙봉파에서 숨어 화살이나 쏘던 놈이 이제야 정면으로 나오는구나! 내 창을 받아라!",
      "Side": 0,
-     "Duration": 2.8
+     "Duration": 3.8
     },
     {
      "Kind": "talk",
      "Title": "장임이 말을 돌려 맞서다",
      "Speech": "익주의 땅을 넘보는 침략자들! 장비라 한들 물러서지 않는다!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.2
     },
     {
      "Kind": "approach",
-     "Title": "장비와 장임이 말을 몰아 맞부딪치다",
+     "Title": "장비가 성난 기세로 장임에게 달려들다",
      "Speech": "",
      "Side": 0,
      "Duration": 1.2
     },
     {
      "Kind": "block",
-     "Title": "장임의 창을 장비가 힘으로 쳐 내다",
-     "Speech": "겨우 이 정도냐!",
+     "Title": "장비의 사모를 장임이 창으로 침착하게 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장임이 곧바로 창끝을 돌려 찌르다",
+     "Speech": "",
      "Side": 1,
-     "Duration": 1.2
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 사모로 가볍게 쳐 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비가 분노를 담아 거세게 몰아치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
     },
     {
      "Kind": "yielding-block",
-     "Title": "장비의 연격을 장임이 간신히 받아 내다",
+     "Title": "장임이 무게를 견디지 못하고 몇 걸음 밀리다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.2
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "장임이 이를 악물다",
+     "Speech": "과연 만인지적…… 정면 힘싸움으로는 당해 낼 수 없다!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 거친 일격을 장임이 교묘하게 흘려 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "장임이 빈틈을 노려 반격하나 장비가 사모로 막다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "press",
+     "Title": "장비가 호통을 치며 다시 거리를 좁히다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비의 연격이 장임의 창을 쉴 새 없이 두드리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장임의 손목이 흔들리며 방어가 삐걱이다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "장임이 가까스로 숨을 고르며 버텨 서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "talk",
+     "Title": "장비가 쩌렁쩌렁 외치다",
+     "Speech": "도망칠 생각 마라! 오늘 여기서 결판을 내자!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "장비의 혼신의 일격을 장임이 온몸으로 받아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.5
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장임의 말이 크게 휘청이며 뒤로 물러서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 추격을 장임이 말머리를 틀어 간신히 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "장임이 마지막으로 창을 휘둘러 길을 열다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "두 창이 크게 부딪히며 장임이 거리를 벌리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "draw",
-     "Title": "다섯 합 끝에 장임이 고삐를 당겨 물러서다",
+     "Title": "격전 끝에 장임이 고삐를 당겨 물러서다",
      "Speech": "크윽, 힘이 장사로구나…… 정면 승부는 불리하다, 금안교 쪽으로 물러난다!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 1.6
     }
    ]
   }

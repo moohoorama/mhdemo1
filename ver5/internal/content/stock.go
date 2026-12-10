@@ -25,9 +25,14 @@ func (d *Data) walkRefs() []walkRef {
 	return out
 }
 
-// isTelling reports whether an act is one of the two tellings that close the second act; a chapter of one telling
-// never comes before a chapter of the other, since the player plays only one of them.
-func isTelling(act string) bool { return act == "2막-연의" || act == "2막-가상" }
+// telling returns the route suffix ("연의" or "가상") when an act belongs to one of the two split tellings;
+// a chapter of one telling never comes before a chapter of the other, since the player plays only one of them.
+func telling(act string) string {
+	if _, tail, ok := strings.Cut(act, "-"); ok && (tail == "연의" || tail == "가상") {
+		return tail
+	}
+	return ""
+}
 
 // before reports whether the player can have walked a before walking b: an earlier chapter, or an earlier node of
 // the same chapter, of the same telling.
@@ -39,7 +44,8 @@ func (d *Data) before(a, b walkRef) bool {
 		return false
 	}
 	ca, cb := d.Chapters[a.chapter], d.Chapters[b.chapter]
-	return !(isTelling(ca.Act) && isTelling(cb.Act) && ca.Act != cb.Act)
+	ta, tb := telling(ca.Act), telling(cb.Act)
+	return !(ta != "" && tb != "" && ta != tb)
 }
 
 // soldIn is the equipment and item ids the shops of a walk sell, in any of its areas.

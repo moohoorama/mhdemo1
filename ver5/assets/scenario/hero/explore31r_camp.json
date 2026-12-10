@@ -12,7 +12,6 @@
   "camp": {
    "Map": "S_wudu_camp",
    "Name": "부수관 남쪽 진영",
-   "PopulationNote": "낙성 출진 직전 별동대와 본군 핵심 인원, 보급관만 배치",
    "Music": "golden-bamboo",
    "At": [
     24,
@@ -116,13 +115,45 @@
   }
  },
  "Whereabouts": {
-  "huojun": {"Where": "elsewhere", "Place": "부수관 · 성벽", "Reason": "부수관 후방 수비대 점검 중"},
-  "maliang": {"Where": "elsewhere", "Place": "부수관 · 군량고", "Reason": "진격 군량 분배 중"},
-  "masu": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "낙성 주변 지형도 정리 중"},
-  "jiangwan": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "항복한 익주 병사 편제 정리 중"},
-  "jianyong": {"Where": "elsewhere", "Place": "부수관 · 막사", "Reason": "성도 동향 첩보 확인 중"},
-  "sunqian": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "후방 보급 문서 정리 중"},
-  "mizhu": {"Where": "elsewhere", "Place": "부수관 · 창고", "Reason": "원정 군자금 관리 중"},
-  "yiji": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "형주 연락선 유지 중"}
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 성벽",
+   "Reason": "부수관 후방 수비대 점검 중"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 군량고",
+   "Reason": "진격 군량 분배 중"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 관청",
+   "Reason": "낙성 주변 지형도 정리 중"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 관청",
+   "Reason": "항복한 익주 병사 편제 정리 중"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 막사",
+   "Reason": "성도 동향 첩보 확인 중"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 관청",
+   "Reason": "후방 보급 문서 정리 중"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 창고",
+   "Reason": "원정 군자금 관리 중"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 관청",
+   "Reason": "형주 연락선 유지 중"
+  }
  }
 }

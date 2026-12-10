@@ -4,7 +4,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 )
@@ -60,14 +59,6 @@ func snowPrintGround(t byte) bool {
 	return false
 }
 
-func isMountedLook(look string) bool {
-	return strings.Contains(look, "cavalry") ||
-		strings.Contains(look, "horse") ||
-		strings.Contains(look, "chariot") ||
-		strings.Contains(look, "rider") ||
-		strings.Contains(look, "tiger")
-}
-
 // updateAndDrawSnowPrints records fresh tracks under moving units on snowy maps and draws all
 // accumulated prints on the ground layer (below units and standing props).
 func (f *Field) updateAndDrawSnowPrints(dst *ebiten.Image, clockMS float64, units []*unitVis) {
@@ -110,7 +101,7 @@ func (f *Field) updateAndDrawSnowPrints(dst *ebiten.Image, clockMS float64, unit
 		}
 		// Screen-space isometric direction: dx = (du - dv) * 16, dy = (du + dv) * 8.
 		angle := math.Atan2((du+dv)*8, (du-dv)*16)
-		mounted := isMountedLook(u.look)
+		mounted := u.mounted
 		cx, cy := int(math.Round(u.u)), int(math.Round(u.v))
 		t := f.small(2*cx, 2*cy)
 		if snowPrintGround(t) {

@@ -67,7 +67,7 @@ func TestWhatStandsOnWhat(t *testing.T) {
 		"gk-": true, "ik-": true, "go-": true, "io-": true, "do-": false,
 		"ip-": true, "gp-": false, "cp-": false,
 		"wb-": true, "gb-": false,
-		"g-e": true, "g-F": true, "g-s": true, "g-x": false, "x--": false, "gx-": false,
+		"g-e": true, "g-F": true, "g-s": true, "g-x": false, "x--": false, "gx-": true, "g?-": false,
 		"m--": true, "mt-": false, "mz-": false, "gz-": true, "dz-": true, "iz-": true, "wz-": false, "cz-": false,
 		"wbd": true, "wbx": true, "gbd": false, "g-d": false, "gvx": false, "gtd": false,
 	} {

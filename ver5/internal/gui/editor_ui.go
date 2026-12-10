@@ -278,7 +278,13 @@ func (g *Game) editorPopup(dst *ebiten.Image) {
 		if e.officerClass == "" {
 			label = "✓ " + label
 		}
-		g.btn(dst, image.Rect(182, 262, 290, 310), label, func() { e.officerClass = ""; e.choices = tableList{} })
+		const classCols = 8
+		classRect := func(idx int) image.Rectangle {
+			col, row := idx%classCols, idx/classCols
+			x, y := 182+col*115, 262+row*54
+			return image.Rect(x, y, x+108, y+48)
+		}
+		g.btn(dst, classRect(0), label, func() { e.officerClass = ""; e.choices = tableList{} })
 		for i, c := range family.Classes {
 			count := len(editorOfficers(data, family.ID, c.ID, army, e.query))
 			label := fmt.Sprintf("%s %d", c.Name, count)
@@ -290,9 +296,11 @@ func (g *Game) editorPopup(dst *ebiten.Image) {
 				label = c.Name + "(미구현)"
 				fn = nil
 			}
-			g.btn(dst, image.Rect(297+i*115, 262, 405+i*115, 310), label, fn)
+			g.btn(dst, classRect(i+1), label, fn)
 		}
-		g.btn(dst, image.Rect(182, 318, 690, 366), "이름 검색: "+e.query, func() { e.entry = e.query; e.editing = "search" })
+		rows := (1 + len(family.Classes) + classCols - 1) / classCols
+		searchY := 262 + rows*54 + 2
+		g.btn(dst, image.Rect(182, searchY, 690, searchY+48), "이름 검색: "+e.query, func() { e.entry = e.query; e.editing = "search" })
 		ids := editorOfficers(data, family.ID, e.officerClass, army, e.query)
 		for _, id := range ids {
 			used := false
@@ -320,7 +328,7 @@ func (g *Game) editorPopup(dst *ebiten.Image) {
 			}
 			choices = append(choices, editorChoice{label: label, detail: data.Classes[data.Characters[id].Class].Name, portrait: id, pick: fn})
 		}
-		r.Min.Y = 378
+		r.Min.Y = searchY + 60
 		g.editorChoices(dst, r, choices)
 		return
 	}

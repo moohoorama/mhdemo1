@@ -32,6 +32,12 @@ func walkAt(t *testing.T, d *content.Data, file string) *Engine {
 		for _, id := range e.Observe().Learning {
 			applyOK(t, e, Command{Kind: "learn_close", Actor: id})
 		}
+		if e.Walking() {
+			for _, c := range e.ExploreNext() {
+				applyOK(t, e, c)
+			}
+			continue
+		}
 		if e.Observe().Phase != "scenario" {
 			break
 		}

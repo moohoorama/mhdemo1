@@ -1,9 +1,21 @@
+## 2026-12-10 `_autoplay` 딥러닝 플레이어(`-player deep`) 연결 및 `B39V` 말릉 공방전 80% 승률 캘리브레이션·영상 업로드
+
+- `ver5/cmd/_autoplay/main.go`: `-player deep` 옵션과 `-weight-net`(기본 `docs/tools-ai-deep-weights.json`) 플래그를 추가해 `autoplay.RulePlayer.WeightNet`(`ContextWeightNet`)으로 `calibrate`·`trace`를 직접 실행할 수 있도록 연결 — 새로 학습된 신경망 가중치 기반 플레이어로 스테이지 적정 레벨 측정 및 리플레이 녹화를 지원하기 위함.
+- `result/20261210/39v-moling-impl/{report.md,B39V_deep_lv61_720p.mp4}`: `B39V`(가상 `hard`) `deep` 캘리브레이션 결과 **기준 Lv58 → `+3` (Lv61, 5/5 승, 평균 19.8턴; 기존 `rule` `+10` Lv68 대비 −7레벨)** 확보 및 Lv61 15턴 클리어 720p 30fps 영상 생성·Google Drive 업로드.
+
 ## 2026-12-10 적벽대전(`S_chibi_wreck`, `map_redcliff`) 난파선·표류목 소품 추가
 
 - `ver5/tools/scene_maps/chibi_wreck.py`, `ver5/assets/graphics/maps/S_chibi_wreck.json`: 적벽 부서진 선단 씬 맵의 배 5척을 반파된 배(`wreck_boat_half`)로 교체하고, 부서진 갑판 사이 수로에 표류 판자(`drift_planks`) 8개 추가.
 - `ver5/assets/data/game.json`, `ver5/internal/content/map_graphics.go`: `Structures.x`(장애물)의 `Grounds`에 `w`(물)를 추가(`gdislw`)하고, `SmallTiles` 생성 시 `wx-` 셀은 지면 글리프 `'~'`(물)를 유지하도록 보정해 물 위 장애물 아래에 불필요한 흙섬 둑이 생기지 않게 처리.
 - `ver5/assets/scenario/hero/maps/map_redcliff.json`, `ver5/internal/gui/uidemo_beacon.go`: `B27R` 적벽 전투 맵 안쪽 수역 12곳(서쪽·남쪽·동쪽 강물, 유닛·퇴로 비간섭 위치)을 이동 불가 장애물(`wx-`)로 지정하고 `wreck_boat_half`·`drift_planks` 배치(외곽 수역 8개 포함 총 20개 `Props`) 및 `redcliff-props` 확인 데모 카메라 조정.
 - 결과물: `result/20261210/redcliff-wreck-props/` (`summary.md`, `chibi_wreck.mp4`, `redcliff_inner.mp4`).
+
+## 2026-12-10 수송(Transport) 1안 도트 기반 비취 청룡 기류 및 줌아웃→추적→줌인 카메라 구현
+
+- `ver5/internal/gui/effects.go`: 수송(`heal_orb`) 이펙트를 도트 스프라이트 파츠(`spell_transport_orb`, `heal_mote`, `spell_transport`)와 수학적 기하 조합으로 개편 — 역회전 이중 팔괘 시전진(`transport_cast`), S자 사인 리본 + 3D 금빛 이중 나선 + 지면 빛 그림자(`transport_flight`), 착탄 8엽 장미곡선 연꽃 파문 + 황금각 상승 입자 추가.
+- `ver5/internal/gui/{camera_pan.go,player.go,ai_view.go}`: `panZoomTrack` 줌아웃→궤적 추적→줌인 카메라 워크 추가 및 원거리 `heal_orb` 시전 시 시전자 포커싱 후 비행 추적 적용.
+- `ver5/cmd/_uidemo`: `f3970a99`에서 삭제된 `_uidemo-vm` guest 패키지 복원.
+- 결과물: `result/20261210/transport-jade-ribbon-impl/` (`summary.md`, `transport_ingame.mp4`, `transport_ingame_sheet.png`).
 
 ## 2026-12-10 전체 테스트 실패 핵심 버그 일괄 수정
 

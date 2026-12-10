@@ -280,7 +280,8 @@
     }
    },
    "Zoom": 1.4,
-   "Lord": "liubei"
+   "Lord": "liubei",
+   "PopulationNote": "익주 평정 직후 성도 시가지로 핵심 인물 중심으로 배치함."
   },
   "tavern": {
    "Map": "S_tavern",

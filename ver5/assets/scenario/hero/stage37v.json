@@ -377,42 +377,245 @@
      "Title": "조운이 강변에 상륙한 감녕을 가로막다",
      "Speech": "금범적 감녕! 물 위를 버리고 육지로 올라왔으니, 이제 내 창을 피할 수 없소!",
      "Side": 0,
-     "Duration": 2.5
+     "Duration": 3.6
     },
     {
      "Kind": "talk",
      "Title": "감녕이 방울 소리를 울리며 칼을 겨누다",
      "Speech": "흥, 상산 조자룡인가! 육손 공을 구하러 가는 길이다, 비켜라!",
      "Side": 1,
-     "Duration": 2.4
+     "Duration": 3.2
     },
     {
      "Kind": "approach",
-     "Title": "창과 칼이 안개 속에서 번쩍이며 맞부딪치다",
-     "Speech": "받아 보시오!",
+     "Title": "안개 낀 강변에서 조운의 창과 감녕의 칼이 맞붙다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 1.6
+     "Duration": 1.2
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "감녕이 방울 소리와 함께 번개처럼 파고들다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 흐트러짐 없이 창으로 받아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조운의 은창이 곧바로 감녕의 목을 노리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "감녕이 날렵하게 몸을 젖혀 창끝을 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "감녕이 칼을 돌려 되받아 베다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 창대로 정확히 막아 세우다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "창과 칼이 격렬히 부딪히며 안개가 흩어지다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "talk",
+     "Title": "감녕이 씩 웃으며 말하다",
+     "Speech": "과연 장판파를 뚫었다는 조자룡이군! 창끝이 뱀처럼 빠르네!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "조운이 차분히 답하다",
+     "Speech": "오나라 제일의 맹장이라 들었소. 허나 육구 돌파는 허락할 수 없소!",
+     "Side": 0,
+     "Duration": 3.2
+    },
+    {
+     "Kind": "press",
+     "Title": "조운이 먼저 간격을 좁히며 연환 창술을 펼치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "조운의 창이 빗발치듯 감녕을 몰아붙이다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "감녕이 거친 칼솜씨로 모두 쳐 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
     },
     {
      "Kind": "yielding-block",
-     "Title": "감녕이 조운의 연격에 한 걸음 물러서다",
-     "Speech": "칫…… 육지라 발판이 미끄럽군!",
+     "Title": "조운의 정교한 압박에 감녕이 한 발 물러나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "감녕이 호통을 치며 거칠게 반격하다",
+     "Speech": "",
      "Side": 1,
-     "Duration": 1.7
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 냉정하게 칼길을 읽고 받아 넘기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "감녕의 변칙 베기를 조운이 가볍게 흘려 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 틈을 찔러 감녕의 어깨를 스치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "감녕이 이를 악물고 칼로 튕겨 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "감녕의 맹공과 조운의 창이 정면으로 충돌하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.5
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 반격으로 감녕의 중심을 흔들다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "talk",
+     "Title": "감녕이 숨을 고르며 외치다",
+     "Speech": "젠장, 안개 속에서도 빈틈을 안 보이는군! 뚫고 지나간다!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "block",
+     "Title": "감녕이 강행 돌파를 노리고 칼을 휘두르다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 한 치도 길을 내주지 않고 막아 서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "조운이 반격의 기세를 올려 연속으로 찔러 넣다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "감녕의 방어가 조금씩 뒤로 밀려나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "dodge",
+     "Title": "감녕의 마지막 반격을 조운이 완벽히 읽어 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 창끝으로 감녕의 칼을 감아 돌리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "감녕의 손목이 꺾이며 자세가 무너지다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "조운이 틈을 놓치지 않고 몰아치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "조운의 창이 감녕의 칼을 크게 튕겨 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "hit",
-     "Title": "조운의 창끝이 감녕의 어깨갑옷을 스치다",
-     "Speech": "여기까지요!",
+     "Title": "조운의 창등이 감녕의 가슴을 쳐 뒤로 물러나게 하다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 1.6
+     "Duration": 1.25
     },
     {
      "Kind": "win",
      "Title": "감녕이 물러나며 이를 갈다",
      "Speech": "크윽…… 오늘은 여기까지다! 다시 보자, 조자룡!",
      "Side": 0,
-     "Duration": 2.2
+     "Duration": 1.6
     }
    ]
   }

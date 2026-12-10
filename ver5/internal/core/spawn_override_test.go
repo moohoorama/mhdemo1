@@ -45,7 +45,7 @@ func TestEditedBattleSaveRestore(t *testing.T) {
 	hp, mp := 17, 0
 	traits := []string{}
 	eq := []string{}
-	d.Stages[0].Enemies = append(d.Stages[0].Enemies, content.Spawn{Character: "troop_footman", Class: "brawler", Level: 1, X: 12, Y: 2, Facing: "NE", HP: &hp, MP: &mp, Traits: &traits, Equipment: &eq})
+	d.Stages[0].Enemies = append(d.Stages[0].Enemies, content.Spawn{Character: "troop_footman", Class: "light_infantry", Level: 1, X: 12, Y: 2, Facing: "NE", HP: &hp, MP: &mp, Traits: &traits, Equipment: &eq})
 	e := New(d, 1)
 	for n := 0; e.Observe().Phase != "battle"; n++ {
 		if n > 100 {
@@ -83,7 +83,7 @@ func TestEditedBattleSaveRestore(t *testing.T) {
 		t.Fatal(err)
 	}
 	u := restored.unit("troop_footman#1")
-	if u == nil || u.HP != 17 || u.MP != 0 || u.Facing != "NE" || restored.char(u.Character).Class != "brawler" {
+	if u == nil || u.HP != 17 || u.MP != 0 || u.Facing != "NE" || restored.char(u.Character).Class != "light_infantry" {
 		t.Fatalf("restored %+v", u)
 	}
 }

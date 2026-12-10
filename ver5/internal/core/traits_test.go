@@ -363,7 +363,7 @@ func TestWeakPointCritsAStatWeakenedFoe(t *testing.T) {
 	with(e, "hero", "exploit")
 	assert.False(t, e.critForced(hero, boss, e.basic()), "a healthy foe")
 	boss.Status["confusion"] = Status{Turns: 2}
-	assert.False(t, e.critForced(hero, boss, e.basic()), "confusion alone does not lower a stat")
+	assert.True(t, e.critForced(hero, boss, e.basic()), "confusion is a harmful ailment")
 	boss.Status = map[string]Status{"attack": {Turns: 2, Value: -20}}
 	assert.True(t, e.critForced(hero, boss, e.basic()), "an attack")
 	assert.True(t, e.critForced(hero, boss, flame), "a spell")
@@ -513,7 +513,7 @@ func TestOfficerSpellSpecialties(t *testing.T) {
 			id, class string
 			traits    []string
 		}{
-			{"guojia", "diplomat", []string{}},
+			{"guojia", "diplomat", []string{"tenacity", "cunning"}},
 			{"pangtong", "strategist", []string{"chain", "firecraft", "spell_slowness"}},
 		} {
 			officer := data.Characters[tc.id]
@@ -644,7 +644,7 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 		delete(v.Status, "physical_guard")
 		v.Status["magic_guard"] = Status{Value: 1, Turns: 3}
 		assert.InDelta(t, blow, e.damage(u, v, physical), 0.01)
-		assert.InDelta(t, spell*.8, e.damage(u, v, magic), 0.01)
+		assert.InDelta(t, spell*.5, e.damage(u, v, magic), 0.01)
 	})
 
 	t.Run("spread is learned in Jingzhou and Pang Tong can join", func(t *testing.T) {

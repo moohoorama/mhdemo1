@@ -74,37 +74,113 @@
  "TurnLimit": 20,
  "Map": "map34r.json",
  "Allies": [
-  {"X": 15, "Y": 14},
-  {"X": 16, "Y": 14},
-  {"X": 14, "Y": 14},
-  {"X": 15, "Y": 15},
-  {"X": 21, "Y": 5},
-  {"X": 21, "Y": 4},
-  {"X": 22, "Y": 5},
-  {"X": 15, "Y": 24},
-  {"X": 15, "Y": 25},
-  {"X": 18, "Y": 24}
+  {
+   "X": 15,
+   "Y": 14
+  },
+  {
+   "X": 16,
+   "Y": 14
+  },
+  {
+   "X": 14,
+   "Y": 14
+  },
+  {
+   "X": 15,
+   "Y": 15
+  },
+  {
+   "X": 21,
+   "Y": 5
+  },
+  {
+   "X": 21,
+   "Y": 4
+  },
+  {
+   "X": 22,
+   "Y": 5
+  },
+  {
+   "X": 15,
+   "Y": 24
+  },
+  {
+   "X": 15,
+   "Y": 25
+  },
+  {
+   "X": 18,
+   "Y": 24
+  }
  ],
  "Recommend": {
-  "zhangfei": {"X": 15, "Y": 14},
-  "weiyan": {"X": 21, "Y": 5}
+  "zhangfei": {
+   "X": 15,
+   "Y": 14
+  },
+  "weiyan": {
+   "X": 21,
+   "Y": 5
+  }
  },
  "Areas": [
-  {"ID": 1, "Name": "협곡 중앙 양단 (장비)", "Rect": {"X": 14, "Y": 14, "W": 3, "H": 2}},
-  {"ID": 2, "Name": "장합 영채 옆 샛길 출구 (위연)", "Rect": {"X": 20, "Y": 4, "W": 3, "H": 3}},
-  {"ID": 3, "Name": "남쪽 본진 (뇌동 곁)", "Rect": {"X": 15, "Y": 24, "W": 4, "H": 3}},
-  {"ID": 20, "Name": "장합 본진 영채", "Rect": {"X": 16, "Y": 4, "W": 3, "H": 3}}
+  {
+   "ID": 1,
+   "Name": "협곡 중앙 양단 (장비)",
+   "Rect": {
+    "X": 14,
+    "Y": 14,
+    "W": 3,
+    "H": 2
+   }
+  },
+  {
+   "ID": 2,
+   "Name": "장합 영채 옆 샛길 출구 (위연)",
+   "Rect": {
+    "X": 20,
+    "Y": 4,
+    "W": 3,
+    "H": 3
+   }
+  },
+  {
+   "ID": 3,
+   "Name": "남쪽 본진 (뇌동 곁)",
+   "Rect": {
+    "X": 15,
+    "Y": 24,
+    "W": 4,
+    "H": 3
+   }
+  },
+  {
+   "ID": 20,
+   "Name": "장합 본진 영채",
+   "Rect": {
+    "X": 16,
+    "Y": 4,
+    "W": 3,
+    "H": 3
+   }
+  }
  ],
  "Groups": [
   {
    "Name": "장비 무리",
    "Area": 1,
-   "Required": ["zhangfei"]
+   "Required": [
+    "zhangfei"
+   ]
   },
   {
    "Name": "위연 무리",
    "Area": 2,
-   "Required": ["weiyan"]
+   "Required": [
+    "weiyan"
+   ]
   },
   {
    "Name": "남쪽 본진",
@@ -113,68 +189,322 @@
   }
  ],
  "Party": [
-  {"Character": "leitong", "X": 17, "Y": 24, "Rank": "officer", "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"},
-  {"Character": "troop_archer", "X": 16, "Y": 24, "Rank": "troop", "Shift": -0.07, "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"},
-  {"Character": "troop_archer", "X": 18, "Y": 25, "Rank": "troop", "Shift": -0.07, "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"},
-  {"Character": "troop_archer", "X": 17, "Y": 26, "Rank": "troop", "Shift": -0.07, "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"}
+  {
+   "Character": "leitong",
+   "X": 17,
+   "Y": 24,
+   "Rank": "officer",
+   "Group": "ally_camp",
+   "AI": true,
+   "Policy": "hold",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 24,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "ally_camp",
+   "AI": true,
+   "Policy": "hold",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 18,
+   "Y": 25,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "ally_camp",
+   "AI": true,
+   "Policy": "hold",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 26,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "ally_camp",
+   "AI": true,
+   "Policy": "hold",
+   "Facing": "NE",
+   "Faction": "han"
+  }
  ],
  "Enemies": [
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 16, "Y": 19, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 17, "Y": 19, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 16, "Y": 20, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 17, "Y": 20, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_archer", "X": 17, "Y": 18, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
-
-  {"Character": "zhanghe", "X": 16, "Y": 11, "Rank": "commander", "Group": "main", "Policy": "assault", "Facing": "SW", "Faction": "wei"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 15, "Y": 12, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 16, "Y": 12, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 15, "Y": 11, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 15, "Y": 13, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_archer", "X": 16, "Y": 10, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
-
-  {"Character": "troop_footman", "X": 16, "Y": 8, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_footman", "X": 17, "Y": 8, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_archer", "X": 16, "Y": 5, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "hold", "Facing": "SE"},
-  {"Character": "troop_archer", "X": 18, "Y": 5, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "hold", "Facing": "SE"},
-  {"Character": "troop_footman", "X": 17, "Y": 4, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "react", "Facing": "SE"},
-  {"Character": "troop_footman", "X": 17, "Y": 6, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "react", "Facing": "SW"}
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 16,
+   "Y": 19,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "vanguard",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 17,
+   "Y": 19,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "vanguard",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 20,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "vanguard",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 20,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "vanguard",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 18,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "vanguard",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "zhanghe",
+   "X": 16,
+   "Y": 11,
+   "Rank": "commander",
+   "Group": "main",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 15,
+   "Y": 12,
+   "Rank": "troop",
+   "Shift": -0.05,
+   "Group": "main",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 16,
+   "Y": 12,
+   "Rank": "troop",
+   "Shift": -0.05,
+   "Group": "main",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 11,
+   "Rank": "troop",
+   "Shift": -0.05,
+   "Group": "main",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 13,
+   "Rank": "troop",
+   "Shift": -0.05,
+   "Group": "main",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 10,
+   "Rank": "troop",
+   "Shift": -0.05,
+   "Group": "main",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "camp",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "camp",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "camp",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 18,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "camp",
+   "Policy": "hold",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "camp",
+   "Policy": "react",
+   "Facing": "SE"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 6,
+   "Rank": "troop",
+   "Shift": -0.1,
+   "Group": "camp",
+   "Policy": "react",
+   "Facing": "SW"
+  }
  ],
  "Events": [
   {
    "ID": "b34r-opening",
-   "If": ["round>=1"],
+   "If": [
+    "round>=1"
+   ],
    "Do": [
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhanghe", "Text": "짙은 안개 속에 술 냄새만 진동하는구나. 장비의 진영은 느슨해졌다, 밀고 들어가라!", "Listener": "all"},
-      {"Actor": "zhangfei", "Text": "장합 이놈, 내 술맛이 그리 궁금했냐! 아쉽게도 술은 다 떨어졌고, 남은 건 이 장팔사모뿐이유!", "Listener": "zhanghe"}
+      {
+       "Actor": "zhanghe",
+       "Text": "짙은 안개 속에 술 냄새만 진동하는구나. 장비의 진영은 느슨해졌다, 밀고 들어가라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhangfei",
+       "Text": "장합 이놈, 내 술맛이 그리 궁금했냐! 아쉽게도 술은 다 떨어졌고, 남은 건 이 장팔사모뿐이유!",
+       "Listener": "zhanghe"
+      }
      ]
     },
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhanghe", "Text": "크윽, 좁은 골짜기 틈에서 나와 대열 한가운데를 끊었단 말이냐! 병사들의 발이 묶이고 사기가 흔들린다!", "Listener": "all"},
-      {"Actor": "weiyan", "Text": "본진 영채는 내가 불태우지.", "Listener": "zhangfei"}
+      {
+       "Actor": "zhanghe",
+       "Text": "크윽, 좁은 골짜기 틈에서 나와 대열 한가운데를 끊었단 말이냐! 병사들의 발이 묶이고 사기가 흔들린다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "weiyan",
+       "Text": "본진 영채는 내가 불태우지.",
+       "Listener": "zhangfei"
+      }
      ]
     },
-    {"Kind": "buff", "Targets": ["enemy"], "Stat": "agility", "Value": -20, "Turns": 3},
-    {"Kind": "buff", "Targets": ["enemy"], "Stat": "morale", "Value": -20, "Turns": 3}
+    {
+     "Kind": "buff",
+     "Targets": [
+      "enemy"
+     ],
+     "Stat": "agility",
+     "Value": -20,
+     "Turns": 3
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "enemy"
+     ],
+     "Stat": "morale",
+     "Value": -20,
+     "Turns": 3
+    }
    ]
   },
   {
    "ID": "b34r-camp-burn",
-   "If": ["at:ally:20"],
+   "If": [
+    "at:ally:20"
+   ],
    "Do": [
-    {"Kind": "flag", "Flags": {"flag-b34r-camp-burned": 1}},
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b34r-camp-burned": 1
+     }
+    },
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "weiyan", "Text": "장합의 본진 영채에 불을 질렀소! 이제 저놈들이 돌아갈 곳은 없소!", "Listener": "all"},
-      {"Actor": "zhanghe", "Text": "뭣이…… 뒤쪽 영채까지 뚫렸단 말이냐!", "Listener": "all"}
+      {
+       "Actor": "weiyan",
+       "Text": "장합의 본진 영채에 불을 질렀소! 이제 저놈들이 돌아갈 곳은 없소!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhanghe",
+       "Text": "뭣이…… 뒤쪽 영채까지 뚫렸단 말이냐!",
+       "Listener": "all"
+      }
      ]
     },
-    {"Kind": "buff", "Targets": ["zhanghe"], "Stat": "attack", "Value": -20}
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zhanghe"
+     ],
+     "Stat": "attack",
+     "Value": -20
+    }
    ]
   }
  ],
@@ -189,49 +519,210 @@
    "Melee": {
     "zhanghe": "heavy_cavalry"
    },
-   "Text": "장비가 장합과 다섯 합을 겨루어 기세로 몰아붙이자 장합이 주춤하며 물러섰다.",
+   "Text": "장비와 장합이 파서 산길에서 치열하게 맞붙은 끝에 장합이 힘에 밀려 물러섰다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "장합이 창을 들어 외치다",
      "Speech": "가맹관에서도, 이곳에서도 네놈의 거친 수에 당할 순 없다!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.2
     },
     {
      "Kind": "talk",
      "Title": "장비가 장팔사모를 겨누며 받다",
      "Speech": "거칠든 말든, 우리 형님 땅 넘보는 놈은 다 이렇게 부러뜨려 주지!",
      "Side": 0,
-     "Duration": 2.6
+     "Duration": 3.2
     },
     {
      "Kind": "approach",
-     "Title": "장비와 장합이 안개 속에서 맞부딪치다",
+     "Title": "장비와 장합이 파서 산길에서 맞붙다",
      "Speech": "",
      "Side": 0,
      "Duration": 1.2
     },
     {
      "Kind": "block",
-     "Title": "장합의 창을 장비가 힘으로 쳐 내다",
-     "Speech": "어림없다!",
+     "Title": "장비가 사모로 찍어 내리자 장합이 창으로 받아 넘기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장합이 유연한 창술로 곧바로 찔러 들어오다",
+     "Speech": "",
      "Side": 1,
-     "Duration": 1.2
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 힘으로 튕겨 내며 압박하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 호쾌한 일격을 장합이 날렵하게 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장합이 빈틈을 파고들어 연격을 가하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 사모를 휘둘러 가볍게 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "talk",
+     "Title": "장합이 침착하게 말하다",
+     "Speech": "힘만 믿고 달려드는군. 그 틈을 놓칠 내가 아니다!",
+     "Side": 1,
+     "Duration": 2.9
+    },
+    {
+     "Kind": "talk",
+     "Title": "장비가 코웃음 치다",
+     "Speech": "어쭈, 말은 번지르르하구먼! 어디 버텨 보랑께!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "press",
+     "Title": "장비가 우레 같은 고함과 함께 몰아붙이다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비의 사모가 산길을 울리며 쏟아지다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
     },
     {
      "Kind": "yielding-block",
-     "Title": "장비의 연격에 장합이 밀려나다",
+     "Title": "장합이 충격을 흘리며 몇 걸음 물러나다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.2
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "장합이 창을 낮춰 반격을 시도하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 정면으로 눌러 버리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "사모와 창이 크게 부딪히며 불꽃이 튀다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장합의 날카로운 찌르기를 장비가 고개를 돌려 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비가 거칠게 파고들며 장합을 밀어붙이다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장합의 방어가 조금씩 뒤로 밀리기 시작하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "장합이 눈살을 찌푸리다",
+     "Speech": "이 좁은 산길에서 정면으로 힘겨루기를 하면 불리하다……!",
+     "Side": 1,
+     "Duration": 2.9
+    },
+    {
+     "Kind": "block",
+     "Title": "장합이 창을 돌려 거리를 벌리려 하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 놓치지 않고 사모로 뒤쫓다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "장비의 맹공을 장합이 온 힘으로 받아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.5
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장합이 말 위에서 크게 흔들리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 마무리 일격을 장합이 아슬아슬하게 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "장합이 반격으로 장비의 발을 묶다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "마지막 합이 부딪히며 장합이 뒤로 빠져나가다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "draw",
-     "Title": "다섯 합 끝에 장합이 말을 돌려 물러서다",
+     "Title": "격전 끝에 장합이 말을 돌려 물러서다",
      "Speech": "크윽, 힘에 밀리는구나…… 대오를 다시 세워야겠다!",
      "Side": 1,
-     "Duration": 2.4
+     "Duration": 1.6
     }
    ]
   }

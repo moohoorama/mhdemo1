@@ -65,7 +65,7 @@ func TestLongzhongSettlesTheMode(t *testing.T) {
 	t.Run("short of a condition, the romance: no choice, ends at chapter 27", func(t *testing.T) {
 		e := start(t, false)
 		seen := walkStory(t, e, "")
-		assert.Contains(t, seen, "c24-n09")
+		assert.Contains(t, seen, "c24-n08")
 		assert.NotContains(t, seen, "c24-path")
 		assert.Contains(t, seen, "c27-card")
 		assert.NotContains(t, seen, "c25v-s3")

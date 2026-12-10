@@ -63,56 +63,214 @@
  "TurnLimit": 20,
  "Map": "map30v.json",
  "Allies": [
-  {"X": 11, "Y": 12},
-  {"X": 11, "Y": 14},
-  {"X": 10, "Y": 12},
-  {"X": 12, "Y": 12},
-  {"X": 10, "Y": 14},
-  {"X": 12, "Y": 14}
+  {
+   "X": 11,
+   "Y": 12
+  },
+  {
+   "X": 11,
+   "Y": 14
+  },
+  {
+   "X": 10,
+   "Y": 12
+  },
+  {
+   "X": 12,
+   "Y": 12
+  },
+  {
+   "X": 10,
+   "Y": 14
+  },
+  {
+   "X": 12,
+   "Y": 14
+  }
  ],
  "Recommend": {
-  "zhangfei": {"X": 11, "Y": 12},
-  "liubei": {"X": 11, "Y": 14}
+  "zhangfei": {
+   "X": 11,
+   "Y": 12
+  },
+  "liubei": {
+   "X": 11,
+   "Y": 14
+  }
  },
  "Areas": [
-  {"ID": 10, "Name": "가맹관 안뜰", "Rect": {"X": 7, "Y": 14, "W": 10, "H": 3}}
+  {
+   "ID": 10,
+   "Name": "가맹관 안뜰",
+   "Rect": {
+    "X": 7,
+    "Y": 14,
+    "W": 10,
+    "H": 3
+   }
+  }
  ],
  "Enemies": [
-  {"Character": "machao", "X": 11, "Y": 4, "Rank": "boss", "Shift": -0.24, "Group": "main", "Policy": "react", "Facing": "SW", "Faction": "wei"},
-  {"Character": "madai", "X": 11, "Y": 7, "Rank": "officer", "Shift": -0.22, "Group": "van", "Policy": "assault", "Facing": "SW", "Faction": "wei"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 10, "Y": 7, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 12, "Y": 7, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 9, "Y": 8, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 13, "Y": 8, "Rank": "troop", "Shift": -0.30, "Group": "van", "Policy": "assault", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 10, "Y": 4, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 12, "Y": 4, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 9, "Y": 5, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"},
-  {"Character": "troop_cavalry", "Class": "horse_archer", "X": 13, "Y": 5, "Rank": "troop", "Shift": -0.30, "Group": "main", "Policy": "react", "Facing": "SW"}
+  {
+   "Character": "machao",
+   "X": 11,
+   "Y": 4,
+   "Rank": "boss",
+   "Shift": -0.24,
+   "Group": "main",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "madai",
+   "X": 11,
+   "Y": 7,
+   "Rank": "officer",
+   "Shift": -0.22,
+   "Group": "van",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 10,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "van",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 12,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "van",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 9,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "van",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 13,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "van",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 10,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "main",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 12,
+   "Y": 4,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "main",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 9,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "main",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 13,
+   "Y": 5,
+   "Rank": "troop",
+   "Shift": -0.3,
+   "Group": "main",
+   "Policy": "react",
+   "Facing": "SW"
+  }
  ],
  "Events": [
   {
    "ID": "b33r-opening",
-   "If": ["round>=1"],
+   "If": [
+    "round>=1"
+   ],
    "Do": [
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "zhangfei", "Text": "서량 금마초가 왔다더구나! 횃불을 높이 밝혀라, 이 장익덕이 밤새도록 상대해 주마!", "Listener": "machao"},
-      {"Actor": "machao", "Text": "네가 연인 장비로구나! 가맹관 북문은 오늘 밤 내 창끝으로 연다. 서량 기병, 돌격하라!", "Listener": "zhangfei"},
-      {"Actor": "liubei", "Text": "기세가 대단하구려…… 관문 안뜰만은 내주지 않도록 다들 발을 맞추세!", "Listener": "all"}
+      {
+       "Actor": "zhangfei",
+       "Text": "서량 금마초가 왔다더구나! 횃불을 높이 밝혀라, 이 장익덕이 밤새도록 상대해 주마!",
+       "Listener": "machao"
+      },
+      {
+       "Actor": "machao",
+       "Text": "네가 연인 장비로구나! 가맹관 북문은 오늘 밤 내 창끝으로 연다. 서량 기병, 돌격하라!",
+       "Listener": "zhangfei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "기세가 대단하구려…… 관문 안뜰만은 내주지 않도록 다들 발을 맞추세!",
+       "Listener": "all"
+      }
      ]
     }
    ]
   },
   {
    "ID": "b33r-courtyard-breach",
-   "If": ["at:enemy:10"],
+   "If": [
+    "at:enemy:10"
+   ],
    "Do": [
-    {"Kind": "flag", "Flags": {"flag-b33r-breached": 1}},
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b33r-breached": 1
+     }
+    },
     {
      "Kind": "say",
      "Lines": [
-      {"Actor": "liubei", "Text": "서량 기병이 관문 안뜰로 밀려들었소! 밀리지 말고 막아 내세!", "Listener": "all"}
+      {
+       "Actor": "liubei",
+       "Text": "서량 기병이 관문 안뜰로 밀려들었소! 밀리지 말고 막아 내세!",
+       "Listener": "all"
+      }
      ]
     }
    ]
@@ -126,147 +284,266 @@
    "Outcome": "draw",
    "AllyResult": "stay",
    "EnemyResult": "stay",
-   "Text": "횃불 아래 장비와 마초가 백여 합 넘게 맞부딪쳤으나 끝내 승부를 가리지 못했다.",
+   "Text": "횃불 아래 장비와 마초가 치열한 백중의 명승부를 벌였으나 끝내 승부를 가리지 못했다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "장비가 횃불 아래 장팔사모를 세우다",
      "Speech": "마초! 서량 제일의 창술이라더니 어디 내 사모 좀 받아 보거라!",
      "Side": 0,
-     "Duration": 2.8
+     "Duration": 3.2
     },
     {
      "Kind": "talk",
      "Title": "마초가 은창을 겨누어 응수하다",
      "Speech": "연인 장비, 허명이 아닌지 이 자리에서 가려 보자!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.0
     },
     {
      "Kind": "approach",
-     "Title": "두 맹장이 횃불 아래 맞부딪치다",
+     "Title": "횃불 아래 두 용장이 말을 몰아 격돌하다",
      "Speech": "",
      "Side": 0,
      "Duration": 1.2
     },
     {
      "Kind": "rush-block",
-     "Title": "장비가 먼저 맹렬히 치고 들어가다",
-     "Speech": "받아라!",
+     "Title": "장비가 선제 돌격으로 사모를 내지르다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 1.1
+     "Duration": 1.4
     },
     {
      "Kind": "block",
-     "Title": "마초가 번개처럼 창을 받아 치다",
-     "Speech": "겨우 이 정도냐!",
+     "Title": "마초가 은창으로 정면에서 튕겨 내다",
+     "Speech": "",
      "Side": 1,
      "Duration": 1.05
     },
     {
      "Kind": "block",
-     "Title": "장비가 사모를 돌려 되치다",
-     "Speech": "오호, 손목이 매운걸!",
+     "Title": "마초의 은창이 번개처럼 뻗어 나오다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 사모로 호쾌하게 받아 치다",
+     "Speech": "",
      "Side": 0,
      "Duration": 1.05
     },
     {
      "Kind": "critical-block",
-     "Title": "장비가 괴력을 실어 내려치다",
-     "Speech": "으라앗!",
+     "Title": "사모와 은창이 맞물리며 횃불 위로 불꽃이 튀다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 1.2
+     "Duration": 1.35
     },
     {
      "Kind": "rush-critical-block",
-     "Title": "마초가 은창을 휘두르며 반격하다",
-     "Speech": "이것도 막아 보아라!",
+     "Title": "마초가 기세를 올려 연속 찌르기를 퍼붓다",
+     "Speech": "",
      "Side": 1,
-     "Duration": 1.2
+     "Duration": 1.5
     },
     {
      "Kind": "block",
-     "Title": "장비가 불꽃을 튀기며 받아 내다",
+     "Title": "장비가 흔들림 없이 막아 세우다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.0
+     "Duration": 1.05
     },
     {
-     "Kind": "block",
-     "Title": "마초가 연이어 급소를 찌르다",
+     "Kind": "dodge",
+     "Title": "장비의 묵직한 횡베기를 마초가 가볍게 비껴내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "마초의 되받아치기에 장비도 잠시 고삐를 당기다",
      "Speech": "",
      "Side": 1,
-     "Duration": 1.0
+     "Duration": 1.3
     },
     {
      "Kind": "talk",
      "Title": "장비가 투구를 벗어 던지며 호탕하게 웃다",
      "Speech": "하하하! 여포 이후로 이런 상대는 처음이구나! 더 덤벼라!",
      "Side": 0,
-     "Duration": 2.6
+     "Duration": 3.2
     },
     {
      "Kind": "talk",
      "Title": "마초도 미소를 지으며 창을 고쳐 쥐다",
      "Speech": "과연 만인지적이라 불릴 만하군. 밤이 새도록 겨뤄 보자!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.0
+    },
+    {
+     "Kind": "press",
+     "Title": "두 장수가 다시 한 치의 양보 없이 맞붙다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.25
     },
     {
      "Kind": "rush-block",
-     "Title": "마초가 백마를 몰아 다시 돌진하다",
+     "Title": "장비가 사모를 휘두르며 맹렬히 파고들다",
      "Speech": "",
-     "Side": 1,
-     "Duration": 1.1
+     "Side": 0,
+     "Duration": 1.4
     },
     {
-     "Kind": "critical-block",
-     "Title": "장비가 정면에서 사모로 쳐 올리다",
-     "Speech": "좋다!",
+     "Kind": "block",
+     "Title": "마초가 번뜩이는 창끝으로 모두 받아 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "마초가 말을 돌려 역습을 감행하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 정면으로 버티며 기세를 꺾지 않다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 1.15
+     "Duration": 1.05
     },
     {
      "Kind": "dodge",
-     "Title": "마초가 몸을 젖혀 일격을 흘려 보내다",
+     "Title": "마초의 급소 찌르기를 장비가 몸을 틀어 피하다",
      "Speech": "",
      "Side": 1,
-     "Duration": 1.0
+     "Duration": 1.15
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "장비의 반격과 마초의 창이 굉음을 내며 충돌하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "yielding-block",
-     "Title": "두 창끝이 횃불 속에서 맹렬히 맞물리다",
+     "Title": "양쪽 말이 모두 거친 숨을 토하며 뒷걸음질 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 다시 사모를 치켜들고 밀어붙이다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "마초가 빈틈없이 응수하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비와 마초의 창이 한 치의 오차도 없이 맞부딪히다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "talk",
+     "Title": "마초가 감탄하며 외치다",
+     "Speech": "이토록 끝없는 기력이라니…… 실로 호걸이로구나!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "장비가 크게 웃으며 답하다",
+     "Speech": "네놈 창술도 끝내준다! 자, 한 번 더 붙자!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비가 마지막 기세를 담아 쇄도하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "마초가 은창을 세워 정면으로 맞서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "두 창끝이 서로의 어깨를 아슬아슬하게 스치다",
      "Speech": "",
      "Side": 0,
      "Duration": 1.15
     },
     {
-     "Kind": "block",
-     "Title": "장비가 힘으로 밀어붙이다",
+     "Kind": "rush-critical-block",
+     "Title": "마초의 회심의 찌르기를 장비가 힘으로 쳐 내다",
      "Speech": "",
-     "Side": 0,
-     "Duration": 1.0
+     "Side": 1,
+     "Duration": 1.5
     },
     {
      "Kind": "block",
-     "Title": "마초가 빈틈없이 받아 내다",
+     "Title": "장비가 곧바로 되받아 치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "마초도 끝까지 흐트러지지 않고 막아 내다",
      "Speech": "",
      "Side": 1,
-     "Duration": 1.0
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장비의 사모에 마초의 팔이 살짝 밀려나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "마초가 반격으로 거리를 다시 맞추다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
     },
     {
      "Kind": "critical-block",
-     "Title": "백여 합 끝에 두 장수가 전력을 다해 부딪치다",
-     "Speech": "크아악!",
+     "Title": "두 장수의 마지막 일격이 횃불 아래 팽팽히 갈라서다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 1.25
+     "Duration": 1.35
     },
     {
      "Kind": "draw",
      "Title": "횃불 아래 호각의 명승부 끝에 말을 물리다",
      "Speech": "대단한 호걸이구나…… 허나 전장의 승부는 아직 끝나지 않았다!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 1.6
     }
    ]
   }

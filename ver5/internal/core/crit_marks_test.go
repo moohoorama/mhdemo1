@@ -57,10 +57,17 @@ func TestMarksChangeTheGroundTheyLieOn(t *testing.T) {
 			bare := d.Move(family, content.Cell{Ground: ground, Structure: content.NoLayer, State: content.NoLayer}, false)
 			wet := d.Move(family, content.Cell{Ground: ground, Structure: content.NoLayer, State: 'w'}, false)
 			rubble := d.Move(family, content.Cell{Ground: ground, Structure: content.NoLayer, State: 'r'}, false)
-			if family == "cavalry" { // horses bog down in the mud; men on foot wade through
+			switch family {
+			case "cavalry": // horses bog down in the mud
 				assert.InDelta(t, bare.Factor-.1, wet.Factor, 1e-9, family+": wet ground takes ten points off whatever the ground gives")
 				assert.Equal(t, 3, wet.Cost, family+": wet ground costs three steps")
-			} else {
+			case "navy":
+				assert.InDelta(t, bare.Factor+.1, wet.Factor, 1e-9, family+": navy gains ten points on wet ground")
+				assert.Equal(t, bare.Cost, wet.Cost, family)
+			case "brawler":
+				assert.InDelta(t, bare.Factor+.05, wet.Factor, 1e-9, family+": brawler gains five points on wet ground")
+				assert.Equal(t, bare.Cost, wet.Cost, family)
+			default:
 				assert.Equal(t, bare.Factor, wet.Factor, family)
 				assert.Equal(t, bare.Cost, wet.Cost, family)
 			}

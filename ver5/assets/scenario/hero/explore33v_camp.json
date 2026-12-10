@@ -219,8 +219,7 @@
      ]
     }
    },
-   "Zoom": 1.4,
-   "Lord": "guanyu"
+   "Zoom": 1.4
   },
   "tavern": {
    "Map": "S_tavern",
@@ -337,6 +336,11 @@
    "Where": "elsewhere",
    "Place": "성도 관청 (유장 예우)",
    "Reason": "성도 정리를 돕고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도",
+   "Reason": "성도에 남아 형주·한중 전선의 군수 보급을 맡고 있다"
   }
  }
 }

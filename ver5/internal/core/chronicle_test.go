@@ -28,7 +28,7 @@ func chroniclePlay(t *testing.T, d *content.Data, e *Engine, bonus bool, prefer 
 		applyOK(t, e, c)
 		told(from)
 	}
-	for step := 0; step < 2000; step++ {
+	for step := 0; step < 5000; step++ {
 		for len(e.state.Learning) > 0 {
 			apply(Command{Kind: "learn_close", Actor: e.state.Learning[0]})
 		}

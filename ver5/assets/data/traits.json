@@ -689,7 +689,7 @@
     },
     "adaptable": {
       "Name": "책략방어",
-      "Desc": "매 자기 차례 책략 피해 −20% 강화가 걸린다.",
+      "Desc": "매 자기 차례 책략 피해 −50% 강화가 걸린다.",
       "Kind": "talent",
       "Tone": "guard",
       "Cost": 1000,
@@ -1159,7 +1159,6 @@
       "Kind": "talent",
       "Tone": "attack",
       "Cost": 1200,
-      "Owner": "guanping",
       "Effects": {
         "flank": 0.4
       }
@@ -1694,13 +1693,13 @@
       }
     },
     "magic_ward": {
-      "Name": "책략피해감소",
-      "Desc": "적의 공격 책략으로 받는 피해 −30%.",
+      "Name": "책략회피",
+      "Desc": "적의 책략 명중률 −30%p.",
       "Kind": "talent",
       "Tone": "guard",
       "Cost": 1000,
       "Effects": {
-        "magic_ward": 0.3
+        "spell_ward": 30
       }
     },
     "block_up": {

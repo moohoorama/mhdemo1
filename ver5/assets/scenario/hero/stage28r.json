@@ -907,63 +907,154 @@
    "Outcome": "draw",
    "AllyResult": "stay",
    "EnemyResult": "stay",
-   "Text": "장비가 조홍과 사모와 도를 맞대고 세 합을 겨뤘다.",
+   "Text": "장비와 조홍이 강릉성 앞에서 격전을 벌였으나 끝내 승부를 가리지 못했다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "장비가 조홍을 도발하다",
      "Speech": "거기 조씨네 장수! 강릉성 비워 두고 어디서 놀다 왔슈? 연인 장익덕이랑 한 판 붙어 보랑께!",
      "Side": 0,
-     "Duration": 3.0
+     "Duration": 3.8
     },
     {
      "Kind": "talk",
      "Title": "조홍이 응수하다",
      "Speech": "장비……! 네놈들이 뒤통수를 칠 줄 알았다! 당장 성에서 꺼져라!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.2
     },
     {
-     "Kind": "block",
-     "Title": "사모와 도가 정면으로 부딪치다",
+     "Kind": "approach",
+     "Title": "두 장수가 성문 앞에서 격돌하다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.1
-    },
-    {
-     "Kind": "talk",
-     "Title": "조홍이 사모의 무게에 놀라다",
-     "Speech": "(사모 무게가…… 정면으로 받으면 팔이 부러지겠다!)",
-     "Side": 1,
-     "Duration": 2.5
+     "Duration": 1.2
     },
     {
      "Kind": "block",
-     "Title": "두 장수가 말을 스치며 병기를 맞대다",
+     "Title": "장비가 사모를 휘두르자 조홍이 대도로 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조홍이 대도를 되돌려 베어 내리다",
      "Speech": "",
      "Side": 1,
      "Duration": 1.05
     },
     {
-     "Kind": "hit",
-     "Title": "장비가 호탕하게 웃으며 몰아붙이다",
-     "Speech": "하하하! 주유랑 싸우다 힘 다 뺐구먼! 그게 다여?",
+     "Kind": "rush-block",
+     "Title": "장비가 고함을 지르며 사모를 몰아치다",
+     "Speech": "",
      "Side": 0,
-     "Duration": 2.6
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "조홍이 간신히 칼을 세워 충격을 흘리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "조홍이 사모의 무게에 놀라다",
+     "Speech": "사모 무게가…… 정면으로 받으면 팔이 부러지겠다!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "press",
+     "Title": "장비가 말머리를 바짝 붙여 압박하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "block",
+     "Title": "조홍이 방어를 굳히며 틈을 노리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조홍이 낮게 찔러 보지만 장비가 비웃듯 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "장비가 사모로 어깨를 노려 찍어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "조홍의 말발굽이 뒤로 밀려나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "hit",
+     "Title": "장비의 사모 끝이 조홍의 갑옷을 스쳐 불꽃이 튀다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "장비가 호탕하게 웃다",
+     "Speech": "어이쿠, 꽤 버티네! 조씨 집안에도 쓸 만한 놈이 있구먼!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "block",
+     "Title": "조홍이 이를 악물고 대도로 받아치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "장비가 가볍게 사모로 튕겨 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "장비의 회심의 일격을 조홍이 온 힘으로 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.5
     },
     {
      "Kind": "critical-block",
-     "Title": "조홍이 겨우 받아내며 말을 돌리다",
-     "Speech": "……이놈, 여기서 물러서면 강릉을 잃는다!",
+     "Title": "두 무기가 맞부딪히며 팽팽히 갈라서다",
+     "Speech": "",
      "Side": 1,
-     "Duration": 2.5
+     "Duration": 1.35
+    },
+    {
+     "Kind": "talk",
+     "Title": "조홍이 숨을 고르며 외치다",
+     "Speech": "장비, 여기서 시간을 끌 수는 없다! 승부는 다음으로 미루마!",
+     "Side": 1,
+     "Duration": 3.0
     },
     {
      "Kind": "draw",
      "Title": "장비와 조홍이 승부를 내지 못하고 갈라서다",
      "Speech": "",
      "Side": 0,
-     "Duration": 2.2
+     "Duration": 1.6
     }
    ]
   }

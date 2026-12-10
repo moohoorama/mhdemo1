@@ -23,12 +23,14 @@ func TestWaypointActs(t *testing.T) {
 			return "1막"
 		case n <= 24:
 			return "2막"
+		case n >= 28:
+			return "3막-연의"
 		}
 		return "2막-연의"
 	}
 
 	t.Run("the acts come in story order", func(t *testing.T) {
-		assert.Equal(t, []string{"1막", "2막", "2막-연의", "2막-가상", "3막-가상"}, d.WaypointActs())
+		assert.Equal(t, []string{"1막", "2막", "2막-연의", "3막-연의", "2막-가상", "3막-가상"}, d.WaypointActs())
 	})
 	t.Run("every chapter, battle and recap waypoint is in the act of its chapter", func(t *testing.T) {
 		ways := d.Waypoints()

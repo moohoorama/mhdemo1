@@ -750,11 +750,15 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 			spawns  []content.Spawn
 		}{{"ally", stage.Party}, {"enemy", stage.Enemies}} {
 			for _, sp := range side.spawns {
-				u := expected.spawn(sp.Character, sp.Character, side.faction, sp.X, sp.Y, sp)
+				faction := side.faction
+				if sp.Side == "third" {
+					faction = "third"
+				}
+				u := expected.spawn(sp.Character, sp.Character, faction, sp.X, sp.Y, sp)
 				if deploy[u.ID] {
 					return bad("stage unit %s also deployed", u.ID)
 				}
-				fixed[u.ID] = side.faction
+				fixed[u.ID] = faction
 				fixedUnits[u.ID] = copyOf(*u)
 			}
 		}
@@ -771,6 +775,8 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 							side := "ally"
 							if sp.Side == "enemy" {
 								side = "enemy"
+							} else if sp.Side == "third" {
+								side = "third"
 							}
 							u := expected.spawn(sp.Character, sp.Character, side, sp.X, sp.Y, sp)
 							fixed[u.ID] = side
@@ -803,7 +809,7 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 			return bad("unit %s: character %q", u.ID, u.Character)
 		case u.Status == nil || u.Items == nil:
 			return bad("unit %s: nil status or items", u.ID)
-		case !contains([]string{"ally", "enemy"}, u.Faction):
+		case !contains([]string{"ally", "enemy", "third"}, u.Faction):
 			return bad("unit %s: faction %q", u.ID, u.Faction)
 		case u.X < 0 || u.Y < 0 || u.X >= stage.Width || u.Y >= stage.Height:
 			return bad("unit %s at (%d,%d) off the %d×%d map", u.ID, u.X, u.Y, stage.Width, stage.Height)
@@ -859,7 +865,7 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 		}
 	}
 	if s.Phase == "deployment" || s.Phase == "battle" || s.Phase == "result" {
-		if s.Round < 1 || !contains([]string{"ally", "support", "enemy"}, s.Turn) {
+		if s.Round < 1 || !contains([]string{"ally", "support", "enemy", "third"}, s.Turn) {
 			return bad("round %d, turn %q", s.Round, s.Turn)
 		}
 		if s.Phase == "result" && !contains([]string{"victory", "defeat"}, s.Result) {

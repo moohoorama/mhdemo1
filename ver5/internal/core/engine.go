@@ -1297,8 +1297,9 @@ func (e *Engine) spawn(id, def, side string, x, y int, sp content.Spawn) *Unit {
 	}
 	if c.Temp {
 		c.Class = e.promotedAt(def, c.Class, c.Level)
-		held := e.data.PlannedTraits(def, c.Class, c.Level, sp.Traits)
-		c.TraitsOverride = &held
+		if held := e.data.PlannedTraits(def, c.Class, c.Level, sp.Traits); held != nil {
+			c.TraitsOverride = &held
+		}
 		if sp.Deputy != "" && e.char(sp.Deputy) == nil {
 			e.spawnDeputy(c, sp.Deputy)
 		}
@@ -1359,8 +1360,9 @@ func (e *Engine) spawnDeputy(c *Character, def string) {
 	q := e.addCharacter(def, def)
 	q.Temp, q.Placement, q.Level = true, true, c.Level
 	q.Class = e.promotedAt(def, e.data.Characters[def].Class, q.Level)
-	held := e.data.PlannedTraits(def, q.Class, q.Level, nil)
-	q.TraitsOverride = &held
+	if held := e.data.PlannedTraits(def, q.Class, q.Level, nil); held != nil {
+		q.TraitsOverride = &held
+	}
 	q.Equipment = map[string]string{}
 	c.Deputy = q.ID
 }

@@ -117,6 +117,7 @@ func TestNewStockInTheRealStory(t *testing.T) {
 		"explore22_xiangyang/xiangyang":      {"manual_blood_pay", "manual_diamond", "manual_taoism", "manual_mind_aura"},
 		"explore28r_jiangxia/jiangxia":       {"insu_high"},
 		"explore29r_jiangling/weapons_steel": {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
+		"explore29v_xiangyang/weapons_steel": {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
 		"explore31v_chengdu/chengdu":         {"manual_inspire_prep", "manual_stance_prep", "manual_spell_reflect", "manual_rapid_growth"},
 	}
 	assert.Equal(t, want, got, "every first sale of the story; keys: %v", keys)

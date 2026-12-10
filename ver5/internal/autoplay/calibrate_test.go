@@ -23,7 +23,7 @@ func TestRouteBattleNodesRomance(t *testing.T) {
 		assert.False(t, strings.HasSuffix(w.Act, "가상"), "romance route should exclude %s (%s)", w.Stage, w.Act)
 	}
 	assert.Equal(t, "c01-battle", wps[0].Node)
-	assert.Equal(t, "c27-redcliff-battle", wps[len(wps)-1].Node)
+	assert.Equal(t, "c34r-battle", wps[len(wps)-1].Node)
 }
 
 func TestNewAtWithExactLevelAndStoryGear(t *testing.T) {

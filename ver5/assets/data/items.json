@@ -76,7 +76,8 @@
    "Desc": "방통이 남긴 병법서. 소모하면 장수 1명이 연환 특성을 영구 습득한다.",
    "Icon": "sanlue",
    "Effect": "learn_trait",
-   "Trait": "chain"
+   "Trait": "chain",
+   "Owner": "pangtong"
   },
   "manual_foresight": {
    "Effect": "learn_trait",

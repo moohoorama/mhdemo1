@@ -188,7 +188,7 @@ func init() {
 var StatusEffects = map[string]map[string]float64{
 	"stance_pierce":  {FxPierce: .5},
 	"physical_guard": {FxPhysicalWard: .2},
-	"magic_guard":    {FxMagicWard: .2},
+	"magic_guard":    {FxMagicWard: .5},
 	"stance_cross":   {FxSplashCross: .5},
 	"stance_square":  {FxSplashSquare: .5},
 }

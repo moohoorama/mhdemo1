@@ -142,13 +142,11 @@
    "Level": 9,
    "Traits": [
     "half_cost",
-    "fire",
     "firecraft",
     "exhort"
    ],
    "Learn": [
     "half_cost",
-    "fire",
     "firecraft",
     "exhort"
    ],
@@ -680,13 +678,11 @@
    "Level": 3,
    "Traits": [
     "footwork",
-    "fire",
     "firecraft"
    ],
    "Learn": [
     "footwork",
-    "firecraft",
-    "fire"
+    "firecraft"
    ],
    "Equipment": [
     "cloth_gloves",
@@ -2619,7 +2615,8 @@
    ],
    "Look": {
     "Faction": "merchant",
-    "Scene": "commoner_elder"
+    "Scene": "commoner_elder",
+    "NoPortrait": true
    }
   },
   "houcheng": {
@@ -2756,12 +2753,10 @@
    ],
    "Level": 20,
    "Traits": [
-    "fire",
     "firecraft",
     "foresight"
    ],
    "Learn": [
-    "fire",
     "firecraft",
     "foresight"
    ],
@@ -3119,7 +3114,6 @@
    ],
    "Level": 12,
    "Traits": [
-    "confusion_debate",
     "tenacity",
     "cunning"
    ],
@@ -3487,12 +3481,10 @@
    "Level": 20,
    "Playable": true,
    "Traits": [
-    "earth",
     "earth_boost"
    ],
    "Learn": [
-    "earth_boost",
-    "earth"
+    "earth_boost"
    ],
    "Equipment": [
     "copper_sword",
@@ -4327,11 +4319,15 @@
    "Level": 30,
    "Traits": [
     "charge_aim",
-    "diamond"
+    "diamond",
+    "terrain_footing",
+    "side_strike"
    ],
    "Learn": [
     "charge_aim",
     "diamond",
+    "terrain_footing",
+    "side_strike",
     "brocade_raider"
    ],
    "Equipment": [
@@ -4601,7 +4597,6 @@
    ],
    "Level": 30,
    "Traits": [
-    "square_strike",
     "spread",
     "cunning"
    ],
@@ -4617,6 +4612,9 @@
    "Look": {
     "Faction": "wei",
     "NoPortrait": true
+   },
+   "TraitAt": {
+    "square_strike": 50
    }
   },
   "hanhao": {
@@ -4688,8 +4686,7 @@
    ],
    "Level": 30,
    "Traits": [
-    "sure_shot",
-    "suppression_mastery"
+    "sure_shot"
    ],
    "Learn": [
     "sure_shot",
@@ -4701,6 +4698,9 @@
    ],
    "Look": {
     "Faction": "wei"
+   },
+   "TraitAt": {
+    "suppression_mastery": 20
    }
   },
   "wenpin_foot": {
@@ -5093,7 +5093,8 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "NoPortrait": true
    }
   },
   "gaopei": {
@@ -5121,7 +5122,8 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "NoPortrait": true
    }
   },
   "wangbao": {
@@ -5506,7 +5508,6 @@
    ],
    "Level": 30,
    "Traits": [
-    "square_strike",
     "range_power",
     "suppressing_shot"
    ],
@@ -5523,7 +5524,10 @@
     "Faction": "shu",
     "Portrait": "wuyi"
    },
-   "Playable": true
+   "Playable": true,
+   "TraitAt": {
+    "square_strike": 50
+   }
   },
   "wulan": {
    "Name": "오란",
@@ -6306,7 +6310,7 @@
   "xusheng": {
    "Name": "서성",
    "Biography": "자는 문향. 동오의 명장으로 침착하고 굳세며 수비와 포위전에 능하다.",
-   "Class": "marine",
+   "Class": "pikeman",
    "Stats": [
     82,
     85,
@@ -6327,7 +6331,7 @@
     "patience"
    ],
    "Equipment": [
-    "steel_sword",
+    "steel_spear",
     "iron_armor"
    ],
    "Look": {
@@ -6368,12 +6372,16 @@
    "Traits": [
     "pursuit",
     "roar",
-    "charge_aim"
+    "charge_aim",
+    "armor_pierce",
+    "vanguard"
    ],
    "Learn": [
     "pursuit",
     "roar",
-    "charge_aim"
+    "charge_aim",
+    "armor_pierce",
+    "vanguard"
    ],
    "Equipment": [
     "steel_sword",
@@ -6526,7 +6534,7 @@
   "zhuran": {
    "Name": "주연",
    "Biography": "자는 의봉. 침착한 지휘와 견고한 수비로 이름 높은 손권의 벗이자 명장.",
-   "Class": "repeating_crossbow",
+   "Class": "dudu",
    "Stats": [
     88,
     82,
@@ -6547,7 +6555,7 @@
     "discipline"
    ],
    "Equipment": [
-    "short_bow",
+    "copper_sword",
     "leather_armor"
    ],
    "Look": {
@@ -6604,7 +6612,7 @@
   "quanzong": {
    "Name": "전종",
    "Biography": "자는 자황. 강동 유력 호족 전씨 출신으로 후덕하고 용맹한 장수.",
-   "Class": "guards",
+   "Class": "pikeman",
    "Stats": [
     83,
     81,
@@ -6615,17 +6623,17 @@
    ],
    "Level": 34,
    "Traits": [
-    "assist",
+    "physical_ward",
     "discipline",
     "retaliate"
    ],
    "Learn": [
-    "assist",
+    "physical_ward",
     "discipline",
     "retaliate"
    ],
    "Equipment": [
-    "copper_sword",
+    "copper_spear",
     "leather_armor"
    ],
    "Look": {
@@ -6681,7 +6689,7 @@
   "zhangzhao": {
    "Name": "장소",
    "Biography": "자는 자포. 손책의 유탁을 받아 손권을 보좌한 강동 문관의 수장.",
-   "Class": "diplomat",
+   "Class": "minister",
    "Stats": [
     68,
     36,
@@ -6721,7 +6729,7 @@
   "lufan": {
    "Name": "여범",
    "Biography": "자는 자형. 손책 시절부터 강동을 떠받쳐 온 기품 있는 원로 중신.",
-   "Class": "dudu",
+   "Class": "repeating_crossbow",
    "Stats": [
     84,
     68,
@@ -6742,7 +6750,7 @@
     "adaptable"
    ],
    "Equipment": [
-    "copper_sword",
+    "short_bow",
     "leather_armor"
    ],
    "Look": {
@@ -6758,7 +6766,7 @@
   "guyong": {
    "Name": "고옹",
    "Biography": "자는 원탄. 강동 명문 고씨의 수장으로 말수가 적고 법도가 엄정한 중신.",
-   "Class": "diplomat",
+   "Class": "minister",
    "Stats": [
     66,
     38,

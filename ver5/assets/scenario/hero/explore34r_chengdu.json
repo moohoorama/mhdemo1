@@ -2,7 +2,10 @@
  "Hero": "liubei",
  "Start": {
   "Area": "town",
-  "At": [22, 24],
+  "At": [
+   22,
+   24
+  ],
   "Face": "SW"
  },
  "Areas": {
@@ -10,49 +13,85 @@
    "Map": "S_chengdu",
    "Name": "성도성",
    "Music": "golden-bamboo",
-   "At": [22, 24],
+   "At": [
+    22,
+    24
+   ],
    "Exits": [],
    "People": {
     "장비": {
-     "At": [30, 34],
+     "At": [
+      30,
+      34
+     ],
      "Face": "NW",
      "Sortie": {
       "Ask": "파서 진영으로 출발하시겠습니까?"
      },
      "Talk": [
-      ["zhangfei", "파서로 출발할 채비는 다 됐수? 준비됐으면 나갑시다!"]
+      [
+       "zhangfei",
+       "파서로 출발할 채비는 다 됐수? 준비됐으면 나갑시다!"
+      ]
      ]
     },
     "제갈량": {
-     "At": [20, 22],
+     "At": [
+      20,
+      22
+     ],
      "Face": "SE",
      "Talk": [
-      ["zhugeliang", "주공, 장합은 험한 산길과 진영을 잘 쓰는 자입니다. 익덕이 무리하지 않도록 일러 두십시오."]
+      [
+       "zhugeliang",
+       "주공, 장합은 험한 산길과 진영을 잘 쓰는 자입니다. 익덕이 무리하지 않도록 일러 두십시오."
+      ]
      ]
     },
     "유파": {
-     "At": [26, 22],
+     "At": [
+      26,
+      22
+     ],
      "Face": "SW",
      "Talk": [
-      ["liuba", "익주 창고 장부가 텅 비어 있더군요. 오래 버틸 수 있는 형편이 아닙니다."]
+      [
+       "liuba",
+       "익주 창고 장부가 텅 비어 있더군요. 오래 버틸 수 있는 형편이 아닙니다."
+      ]
      ]
     },
     "마초": {
-     "At": [14, 32],
+     "At": [
+      14,
+      32
+     ],
      "Face": "NE",
      "Talk": [
-      ["machao", "서량에서도 조조 군사와 숱하게 붙었소. 장합은 특히 산길 진영을 단단히 세우는 자니, 익덕 장군이 섣불리 부딪치지 않았으면 좋겠구려."]
+      [
+       "machao",
+       "서량에서도 조조 군사와 숱하게 붙었소. 장합은 특히 산길 진영을 단단히 세우는 자니, 익덕 장군이 섣불리 부딪치지 않았으면 좋겠구려."
+      ]
      ]
     },
     "이엄": {
-     "At": [42, 26],
+     "At": [
+      42,
+      26
+     ],
      "Face": "SW",
      "Talk": [
-      ["liyan", "익주 창고 장부를 훑어보니 겉만 번지르르하지 속은 텅 비었더군요. ……전쟁이 또 길어지면 성 안 백성들이 버티기 어려울 텐데."]
+      [
+       "liyan",
+       "익주 창고 장부를 훑어보니 겉만 번지르르하지 속은 텅 비었더군요. ……전쟁이 또 길어지면 성 안 백성들이 버티기 어려울 텐데."
+      ]
      ]
     },
     "성도 상인": {
-     "At": [54, 32],
+     "At": [
+      54,
+      32
+     ],
      "Face": "NW",
      "Sprite": "merchant_noncombat",
      "Faction": "merchant",
@@ -63,26 +102,80 @@
   }
  },
  "Whereabouts": {
-  "guanyu": {"Where": "elsewhere", "Place": "형주 · 강릉", "Reason": "홀로 형주 수비 중"},
-  "guanping": {"Where": "elsewhere", "Place": "형주 · 강릉", "Reason": "관우 보좌 중"},
-  "mifang": {"Where": "elsewhere", "Place": "형주 · 남군", "Reason": "남군 수비 담당"},
-  "zhoucang": {"Where": "elsewhere", "Place": "형주 · 강릉", "Reason": "관우 휘하 주둔 중"},
-  "zhaoyun": {"Where": "elsewhere", "Place": "성도 · 군영", "Reason": "익주 군사 정비 중"},
-  "huangzhong": {"Where": "elsewhere", "Place": "성도 · 서문", "Reason": "성곽 순찰 중"},
-  "weiyan": {"Where": "elsewhere", "Place": "파서 · 골짜기 앞", "Reason": "장합군 정찰 중"},
-  "leitong": {"Where": "elsewhere", "Place": "파서 · 산간 진영", "Reason": "본진 방어 준비 중"},
-  "fazheng": {"Where": "elsewhere", "Place": "성도 · 관아", "Reason": "한중 첩보 정리 중"},
-  "yanyan": {"Where": "elsewhere", "Place": "파군 · 동쪽 길목", "Reason": "파서 병참 지원 중"},
-  "wuyi": {"Where": "elsewhere", "Place": "성도 · 북문", "Reason": "성내 치안 유지 중"},
-  "wulan": {"Where": "elsewhere", "Place": "파서 · 남쪽", "Reason": "원군 대기 중"},
-  "madai": {"Where": "elsewhere", "Place": "성도 · 군영", "Reason": "기병 조련 중"},
-  "huojun": {"Where": "elsewhere", "Place": "가맹관 · 성벽", "Reason": "북방 관문 수비 중"},
-  "maliang": {"Where": "elsewhere", "Place": "성도 · 관아", "Reason": "행정 문서 정리 중"},
-  "masu": {"Where": "elsewhere", "Place": "성도 · 관아", "Reason": "군략 서고 정리 중"},
-  "jiangwan": {"Where": "elsewhere", "Place": "성도 · 관아", "Reason": "익주 세수 정리 중"},
-  "jianyong": {"Where": "elsewhere", "Place": "성도 · 거리", "Reason": "백성 민심 살피는 중"},
-  "sunqian": {"Where": "elsewhere", "Place": "성도 · 창고", "Reason": "파서 보급 수송 중"},
-  "mizhu": {"Where": "elsewhere", "Place": "성도 · 창고", "Reason": "군자금 출납 관리 중"},
-  "yiji": {"Where": "elsewhere", "Place": "성도 · 관아", "Reason": "형주 연락 유지 중"}
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "성도 · 군영",
+   "Reason": "익주 군사 정비 중"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 서문",
+   "Reason": "성곽 순찰 중"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "파서 · 골짜기 앞",
+   "Reason": "장합군 정찰 중"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중 첩보 정리 중"
+  },
+  "yanyan": {
+   "Where": "elsewhere",
+   "Place": "파군 · 동쪽 길목",
+   "Reason": "파서 병참 지원 중"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "성도 · 북문",
+   "Reason": "성내 치안 유지 중"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "성도 · 군영",
+   "Reason": "기병 조련 중"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "가맹관 · 성벽",
+   "Reason": "북방 관문 수비 중"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "행정 문서 정리 중"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "군략 서고 정리 중"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 세수 정리 중"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 거리",
+   "Reason": "백성 민심 살피는 중"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 · 창고",
+   "Reason": "파서 보급 수송 중"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 창고",
+   "Reason": "군자금 출납 관리 중"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "형주 연락 유지 중"
+  }
  }
 }

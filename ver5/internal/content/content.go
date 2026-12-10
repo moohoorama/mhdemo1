@@ -242,6 +242,7 @@ type Item struct {
 	Amount     int
 	Tier       int    // promotion item: the tier of the class it makes (1 중급, 2 상급); the class is picked on use
 	Trait      string `json:",omitempty"` // learn_trait item: trait id taught permanently when consumed
+	Owner      string `json:",omitempty"` // character id whose randomized trait pool this manual binds to
 	Price      int    `json:",omitempty"` // what a shop asks in money; it buys it back for half
 }
 type Trait struct {
@@ -260,6 +261,7 @@ type Skill struct {
 	Kind, Mode    string
 	Shape, Effect string
 	Element       string
+	VFX           string `json:",omitempty"` // optional visual effect style override (e.g. "heal_orb")
 	Sound         string // the GUI's sound when it lands (assets/sounds); empty picks one by element or kind
 	Lead          string // the GUI's quieter sound as its effect starts, filling a long effect until Sound strikes
 	Requires      []string

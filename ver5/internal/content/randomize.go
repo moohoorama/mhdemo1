@@ -179,10 +179,15 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 
 	// 3. Learn-trait consumable randomization (no Requires allowed, no duplicates across manuals).
 	usedManual := map[string]bool{}
-	// First bind Pang Tong's manual to randomized Pang Tong's highest-cost non-Requires trait.
-	if pm, ok := out.Items["pangtong_manual"]; ok && pm.Effect == ItemLearnTrait {
+	ownerBound := map[string]bool{}
+	// First bind owner-specific manuals to their owner's highest-cost non-Requires randomized trait.
+	for _, iid := range slices.Sorted(maps.Keys(out.Items)) {
+		pm := out.Items[iid]
+		if pm.Effect != ItemLearnTrait || pm.Owner == "" {
+			continue
+		}
 		pick := ""
-		if pt, ok := out.Characters["pangtong"]; ok {
+		if pt, ok := out.Characters[pm.Owner]; ok {
 			bestCost := -1
 			for _, tid := range pt.Learn {
 				tr := d.Traits[tid]
@@ -202,17 +207,19 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 		if pick != "" {
 			pm.Trait = pick
 			tr := d.Traits[pick]
+			ownerName := d.Characters[pm.Owner].Name
 			if tr.Desc != "" {
-				pm.Desc = fmt.Sprintf("방통이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다. %s", tr.Name, tr.Desc)
+				pm.Desc = fmt.Sprintf("%s이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다. %s", ownerName, tr.Name, tr.Desc)
 			} else {
-				pm.Desc = fmt.Sprintf("방통이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다.", tr.Name)
+				pm.Desc = fmt.Sprintf("%s이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다.", ownerName, tr.Name)
 			}
 			usedManual[pick] = true
-			out.Items["pangtong_manual"] = pm
+			ownerBound[iid] = true
+			out.Items[iid] = pm
 		}
 	}
 	for _, iid := range slices.Sorted(maps.Keys(out.Items)) {
-		if iid == "pangtong_manual" {
+		if ownerBound[iid] {
 			continue
 		}
 		it := out.Items[iid]

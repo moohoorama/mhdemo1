@@ -203,5 +203,5 @@ func TestTerrainCardIncludesWeatherModifiers(t *testing.T) {
 	assert.Contains(t, snowLines, "눈 · 전 병종 이동력 -1")
 
 	fogLines := terrainInfoLinesWithWeather(d, plain, nil, "", "fog", "")
-	assert.Contains(t, fogLines, "안개 · 시야 3칸 · 조우 시 혼란")
+	assert.Contains(t, fogLines, "안개 · 짙은 안개 (시각 효과)")
 }

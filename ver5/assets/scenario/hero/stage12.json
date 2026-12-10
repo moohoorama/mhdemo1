@@ -4,7 +4,7 @@
   {
    "ID": "opening",
    "If": [
-    "round\u003e=1"
+    "round>=1"
    ],
    "Do": [
     {
@@ -42,7 +42,7 @@
   {
    "ID": "yujin-advance",
    "If": [
-    "round\u003e=2"
+    "round>=2"
    ],
    "Do": [
     {
@@ -68,7 +68,7 @@
   {
    "ID": "caoren",
    "If": [
-    "round\u003e=3"
+    "round>=3"
    ],
    "Do": [
     {
@@ -175,7 +175,7 @@
   {
    "ID": "yuejin",
    "If": [
-    "round\u003e=5"
+    "round>=5"
    ],
    "Do": [
     {
@@ -282,7 +282,7 @@
   {
    "ID": "scholar",
    "If": [
-    "round\u003e=2"
+    "round>=2"
    ],
    "Do": [
     {
@@ -605,25 +605,11 @@
      "Duration": 1.1
     },
     {
-     "Kind": "block",
-     "Title": "장비가 사모로 맞받다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
      "Kind": "yielding-block",
      "Title": "우금이 한 걸음 밀리다",
      "Speech": "",
      "Side": 0,
      "Duration": 1.2
-    },
-    {
-     "Kind": "block",
-     "Title": "우금이 칼을 고쳐 쥐고 베다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
     },
     {
      "Kind": "critical-block",

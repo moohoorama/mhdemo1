@@ -403,42 +403,252 @@
     "huangzhong": "heavy_cavalry",
     "xiahouyuan": "heavy_cavalry"
    },
-   "Text": "황충이 벼락같은 일격으로 하후연을 베어 넘어뜨렸다.",
+   "Text": "정군산 격전 끝에 황충이 벼락같은 일격으로 하후연을 베어 넘어뜨렸다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "황충이 말을 몰아 하후연을 불러 세우다",
      "Speech": "하후연! 늙은이 칼날이 아직 시퍼렇다! 승상의 명까지 어기고 온 대가를 치르거라!",
      "Side": 0,
-     "Duration": 2.8
+     "Duration": 3.8
     },
     {
      "Kind": "talk",
      "Title": "하후연이 창을 겨누어 맞서다",
      "Speech": "늙은 황충 따위가 감히! 한중의 길은 내가 끊는다!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.0
     },
     {
      "Kind": "approach",
-     "Title": "두 장수가 전속력으로 맞부딪치다",
+     "Title": "정군산 비탈에서 황충과 하후연이 정면으로 격돌하다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.1
+     "Duration": 1.2
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "황충이 내리막 기세를 타고 첫 칼을 내리치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 대도로 정면에서 받아 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 질풍 같은 속도로 반격하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 노련하게 칼날을 비껴 받다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "하후연의 매서운 횡베기를 황충이 몸을 낮춰 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "황충이 빈틈을 파고들어 연달아 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "하후연이 예상 밖의 괴력에 잠시 밀려나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "하후연이 이를 갈다",
+     "Speech": "백발 노장이 이토록 빠르고 무겁다니……!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 호통치다",
+     "Speech": "늙었다고 얕본 것이 네놈 패착이다! 내 칼을 받아라!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "press",
+     "Title": "하후연이 자존심을 걸고 거세게 몰아붙이다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "하후연의 연격이 빗발처럼 황충을 덮치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 흔들림 없이 모두 받아 쳐 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 대도를 크게 돌려 역습을 걸다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 칼을 세워 불꽃을 튀기며 막다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "두 대도가 정면으로 맞물려 산골짜기가 울리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "dodge",
+     "Title": "황충의 급소 베기를 하후연이 간신히 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 곧바로 반격해 황충의 어깨를 노리다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "황충도 매서운 기세에 잠깐 숨을 고르다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "하후연이 소리치다",
+     "Speech": "여기서 쓰러질 순 없다! 한중은 내가 지킨다!",
+     "Side": 1,
+     "Duration": 2.9
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "하후연이 마지막 기력을 짜내어 쇄도하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 침착하게 칼날을 받아 흘리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 말머리를 틀며 반격의 각을 잡다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "황충의 맹공에 하후연의 방어가 크게 흔들리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.5
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "하후연의 두 팔이 떨리며 틈이 벌어지다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "dodge",
+     "Title": "하후연의 다급한 반격을 황충이 가볍게 흘려 보내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 칼을 꺾어 하후연의 무기를 위로 쳐 올리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "하후연의 상체가 무방비하게 열리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 천둥처럼 외치다",
+     "Speech": "지금이다! 정군산의 혼이여, 이 일격을 보아라!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "하후연이 필사적으로 칼을 들어 올려 보지만",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "황충의 대도가 하후연의 칼을 두 동강 내듯 쳐 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "hit",
-     "Title": "황충의 칼날이 하후연의 빈틈을 꿰뚫다",
-     "Speech": "크윽…… 이 늙은이의 칼이 이리 빠를 줄이야……!",
-     "Side": 1,
-     "Duration": 1.8
+     "Title": "황충의 벼락같은 일격이 하후연을 단칼에 베어 넘기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
     },
     {
      "Kind": "win",
      "Title": "하후연이 말에서 떨어지다",
      "Speech": "한중은 이제 주공의 것이다!",
      "Side": 0,
-     "Duration": 2.2
+     "Duration": 1.8
     }
    ]
   }

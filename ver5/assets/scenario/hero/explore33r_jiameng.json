@@ -12,7 +12,6 @@
   "camp": {
    "Map": "S_jiameng_pass",
    "Name": "가맹관 · 남쪽 진영",
-   "PopulationNote": "가맹관 출진 직전 핵심 장수(장비·제갈량·조운·엄안·황충)와 군량 보급관·병사 배치",
    "Music": "golden-bamboo",
    "At": [
     14,
@@ -116,16 +115,60 @@
   }
  },
  "Whereabouts": {
-  "weiyan": {"Where": "elsewhere", "Place": "성도 남문 밖", "Reason": "성도 포위 진영 유지 중"},
-  "fazheng": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "성도 성내 내응 세력과 연락 중"},
-  "wuyi": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "익주 귀순 병력 정리 중"},
-  "huojun": {"Where": "elsewhere", "Place": "부수관 · 성벽", "Reason": "부수관 후방 수비 담당"},
-  "maliang": {"Where": "elsewhere", "Place": "낙성 · 군량고", "Reason": "성도 포위군 군량 보급 중"},
-  "masu": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "한중 장로 동향 첩보 정리 중"},
-  "jiangwan": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "익주 행정 문서 정리 중"},
-  "jianyong": {"Where": "elsewhere", "Place": "성도 밖 진영", "Reason": "유장 항복 설득 준비 중"},
-  "sunqian": {"Where": "elsewhere", "Place": "낙성 · 관아", "Reason": "후방 보급 정리 중"},
-  "mizhu": {"Where": "elsewhere", "Place": "낙성 · 창고", "Reason": "군자금 관리 중"},
-  "yiji": {"Where": "elsewhere", "Place": "부수관 · 관청", "Reason": "형주 관우 군과 연락 유지 중"}
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "성도 남문 밖",
+   "Reason": "성도 포위 진영 유지 중"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 관아",
+   "Reason": "성도 성내 내응 세력과 연락 중"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 관아",
+   "Reason": "익주 귀순 병력 정리 중"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 성벽",
+   "Reason": "부수관 후방 수비 담당"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 군량고",
+   "Reason": "성도 포위군 군량 보급 중"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 관아",
+   "Reason": "한중 장로 동향 첩보 정리 중"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 관아",
+   "Reason": "익주 행정 문서 정리 중"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 밖 진영",
+   "Reason": "유장 항복 설득 준비 중"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 관아",
+   "Reason": "후방 보급 정리 중"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "낙성 · 창고",
+   "Reason": "군자금 관리 중"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "부수관 · 관청",
+   "Reason": "형주 관우 군과 연락 유지 중"
+  }
  }
 }

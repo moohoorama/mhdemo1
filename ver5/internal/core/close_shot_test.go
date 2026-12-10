@@ -28,7 +28,7 @@ func TestCloseShotDataAndPools(t *testing.T) {
 	assert.Equal(t, 700, tr.Cost)
 	assert.Equal(t, 1.0, tr.Effects[content.FxCloseShot])
 	assert.Contains(t, real.Classes["horse_archer"].Pool, "close_shot")
-	assert.Contains(t, real.Classes["horse_crossbow"].Pool, "close_shot")
+	assert.NotContains(t, real.Classes["horse_crossbow"].Pool, "close_shot")
 	for _, id := range []string{"archer", "crossbow", "repeating_crossbow", "catapult", "light_infantry", "pikeman"} {
 		assert.NotContains(t, real.Classes[id].Pool, "close_shot", id)
 	}

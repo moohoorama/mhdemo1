@@ -17,6 +17,7 @@ import (
 	"sync"
 	"time"
 
+	"srpg/internal/ai"
 	"srpg/internal/autoplay"
 	"srpg/internal/content"
 	"srpg/internal/core"
@@ -28,7 +29,8 @@ var (
 	seedsFlag   = flag.String("seeds", "1", "campaign seeds, comma-separated")
 	// 기본 플레이어: rule(일반 규칙) | growth(성장 중심) | sub(부목표 중심)
 	// 특수용 플레이어: base(구 기준선) | evo(진화 유전자) | search(탐색 롤아웃) | value(가치망) | policy(정책망) | neural(공동 학습 신경망)
-	playerFlag  = flag.String("player", "rule", "기본: rule | growth | sub / 특수용: base | evo | search | value | policy | neural")
+	playerFlag  = flag.String("player", "rule", "기본: rule | deep | growth | sub / 특수용: base | evo | search | value | policy | neural")
+	weightNet   = flag.String("weight-net", "docs/tools-ai-deep-weights.json", "deep: ContextWeightNet JSON weights")
 	battleModel = flag.String("battle-model", "assets/autoplay/battle.json", "neural: battle policy and value networks")
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
@@ -376,6 +378,14 @@ func player(d *content.Data, name string) autoplay.Player {
 			label = *strategy
 		}
 		return &autoplay.RulePlayer{Label: label, D: d, G: g}
+	case "deep":
+		g, err := autoplay.Strategy(autoplay.DefaultGenome(), *strategy)
+		check(err)
+		raw, err := os.ReadFile(*weightNet)
+		check(err)
+		var net ai.ContextWeightNet
+		check(json.Unmarshal(raw, &net))
+		return &autoplay.RulePlayer{Label: "deep", D: d, G: g, WeightNet: &net}
 	case "growth":
 		return autoplay.NewGrowthPlayer(d)
 	case "sub":

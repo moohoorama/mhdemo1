@@ -14,8 +14,9 @@ import (
 // waiting action nearest it. The player's camera is locked meanwhile (cameraLocked).
 
 // actionCells are the cells an action plays out on: the actor's cell before it, where it moves
-// and whom it strikes or helps.
-func actionCells(a *replay.Action) []content.Point {
+// and whom it strikes or helps. Long-range heal_orb skills focus on the caster first so the
+// flight's zoom-out/track/zoom-in camera glides from caster to target instead of framing empty ground.
+func (g *Game) actionCells(a *replay.Action) []content.Point {
 	out := []content.Point{}
 	if p, ok := a.Before[a.Actor]; ok {
 		out = append(out, p)
@@ -24,6 +25,9 @@ func actionCells(a *replay.Action) []content.Point {
 		c := s.Command
 		if c.Kind == "move" {
 			out = append(out, content.Point{X: c.X, Y: c.Y})
+		}
+		if c.Kind == "skill" && g != nil && g.S != nil && g.S.Data.Skills[c.Skill].VFX == "heal_orb" {
+			continue
 		}
 		if p, ok := a.Before[c.Target]; ok && c.Target != a.Actor {
 			out = append(out, p)
@@ -83,7 +87,7 @@ func (p *Player) nextShown(ready []int) int {
 		ready = slices.DeleteFunc(slices.Clone(ready), func(k int) bool { return p.spell(p.waiting[k]) })
 	}
 	for _, k := range ready {
-		if cells := actionCells(p.actions[p.waiting[k]]); len(cells) == 0 || g.onScreen(cells) || p.waiting[k] == p.aimed {
+		if cells := g.actionCells(p.actions[p.waiting[k]]); len(cells) == 0 || g.onScreen(cells) || p.waiting[k] == p.aimed {
 			return k
 		}
 	}
@@ -92,13 +96,13 @@ func (p *Player) nextShown(ready []int) int {
 	}
 	best, bestD := ready[0], math.Inf(1)
 	for _, k := range ready {
-		x, y := g.actionCenter(actionCells(p.actions[p.waiting[k]]))
+		x, y := g.actionCenter(g.actionCells(p.actions[p.waiting[k]]))
 		if d := math.Hypot(x-g.camX, y-g.camY); d < bestD {
 			best, bestD = k, d
 		}
 	}
 	p.aimed = p.waiting[best]
-	g.panTo(g.actionCenter(actionCells(p.actions[p.aimed])))
+	g.panTo(g.actionCenter(g.actionCells(p.actions[p.aimed])))
 	return -1
 }
 

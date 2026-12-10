@@ -274,49 +274,231 @@
      "Title": "관평이 호표기 앞을 막아서다",
      "Speech": "아버지의 등 뒤는 내가 지킨다! 호표기라 한들 이 칼을 넘지는 못한다!",
      "Side": 0,
-     "Duration": 2.8
+     "Duration": 3.4
     },
     {
      "Kind": "talk",
      "Title": "조순이 창을 겨누며 응수하다",
      "Speech": "관우의 아들이로구나! 네 솜씨가 얼마나 되는지 시험해 보마!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 3.0
     },
     {
      "Kind": "approach",
-     "Title": "두 장수가 맞부딪치다",
+     "Title": "관평과 호표기 대장 조순이 전장에서 격돌하다",
      "Speech": "",
      "Side": 0,
      "Duration": 1.2
     },
     {
      "Kind": "block",
-     "Title": "조순의 찌르기를 관평이 단단히 막아 내다",
-     "Speech": "어린 장수 치고 손목이 단단하군!",
+     "Title": "조순이 호표기의 기세로 찌르자 관평이 대도로 막아 내다",
+     "Speech": "",
      "Side": 1,
-     "Duration": 1.2
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 곧바로 되받아 베다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 창대로 가볍게 받아 넘기다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "조순이 빠른 연격으로 관평을 몰아붙이다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
     },
     {
      "Kind": "yielding-block",
-     "Title": "관평의 반격을 조순이 힘껏 받아 내다",
+     "Title": "관평이 한 발 물러서며 충격을 견디다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 대도를 고쳐 쥐고 정면으로 맞서다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.2
+     "Duration": 1.05
+    },
+    {
+     "Kind": "talk",
+     "Title": "조순이 눈을 가늘게 뜨다",
+     "Speech": "호표기의 첫 돌격을 받아 낼 줄이야. 허명만 믿고 나선 건 아니군.",
+     "Side": 1,
+     "Duration": 3.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "관평이 단호하게 답하다",
+     "Speech": "아버지 곁에서 갈고닦은 칼이다! 쉽게 뚫릴 것 같으냐!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "press",
+     "Title": "관평이 오히려 기세를 올려 파고들다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "관평의 대도가 거세게 조순을 압박하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 노련하게 창끝으로 칼날을 흘리다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
     },
     {
      "Kind": "dodge",
-     "Title": "조순의 연격을 관평이 비켜 내다",
+     "Title": "조순의 날카로운 반격을 관평이 몸을 틀어 피하다",
      "Speech": "",
      "Side": 1,
-     "Duration": 1.0
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 틈을 노려 어깨를 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "대도와 창이 맞물리며 팽팽한 힘이 충돌하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관평의 묵직한 칼에 조순의 손목이 흔들리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 곧바로 균형을 되찾고 맞받아치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 흔들림 없이 받아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "talk",
+     "Title": "관평이 숨을 고르며 외치다",
+     "Speech": "호표기라 해도 이 관문을 넘을 수는 없다!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "조순이 돌파구를 열기 위해 맹공을 퍼붓다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 이를 악물고 모두 막아 세우다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "관평의 반격을 조순이 말 위에서 비껴내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "두 장수가 전력으로 부딪히며 불꽃이 튀다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.5
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "관평의 말이 뒷걸음질 치면서도 끝내 물러서지 않다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 대도를 크게 휘둘러 조순의 진입을 막다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조순이 창을 세워 방어하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조순의 마지막 찌르기를 관평이 아슬아슬하게 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "관평이 곧바로 되받아치며 거리를 벌리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "조순도 창을 거두며 호각으로 멈춰 서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "마지막 합이 맞부딪히며 두 장수가 갈라서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "draw",
      "Title": "두 장수가 승부를 가리지 못하고 말을 물리다",
      "Speech": "호표기의 발을 묶을 줄이야…… 결코 만만히 볼 상대가 아니군!",
      "Side": 1,
-     "Duration": 2.4
+     "Duration": 1.6
     }
    ]
   }

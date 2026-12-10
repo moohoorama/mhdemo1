@@ -12,7 +12,6 @@
   "town": {
    "Map": "S_jiangling",
    "Name": "강릉성",
-   "PopulationNote": "장강 하행 출진 직전 핵심 장수와 상인만 배치",
    "Music": "quiet-water",
    "At": [
     10,
@@ -124,8 +123,7 @@
      "Shop": "tools"
     }
    },
-   "Zoom": 1.4,
-   "Lord": "liubei"
+   "Zoom": 1.4
   }
  },
  "Whereabouts": {

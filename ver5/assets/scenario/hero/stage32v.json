@@ -349,49 +349,63 @@
      "Title": "장비가 조휴 앞을 가로막다",
      "Speech": "늦게 달려온 위나라 젊은 장수구먼! 진창 구경은 여기서 끝내야겄어!",
      "Side": 0,
-     "Duration": 2.8
+     "Duration": 3.4
     },
     {
      "Kind": "talk",
      "Title": "조휴가 창을 고쳐 쥐다",
      "Speech": "조휴 문열이다! 진창은 한 치도 내줄 수 없다!",
      "Side": 1,
-     "Duration": 2.6
+     "Duration": 2.8
     },
     {
      "Kind": "approach",
-     "Title": "두 장수가 맞부딪치다",
+     "Title": "조휴가 말을 몰아 장비에게 맞서다",
      "Speech": "",
-     "Side": 0,
-     "Duration": 1.2
-    },
-    {
-     "Kind": "yielding-block",
-     "Title": "장비의 사모에 조휴가 밀려나다",
-     "Speech": "크윽…… 이 힘은!",
-     "Side": 0,
-     "Duration": 1.2
-    },
-    {
-     "Kind": "block",
-     "Title": "조휴가 반격하나 장비가 받아 내다",
-     "Speech": "기세는 좋구먼, 근디 팔심이 모자라유!",
      "Side": 1,
      "Duration": 1.2
     },
     {
-     "Kind": "dodge",
-     "Title": "조휴가 장비의 찌르기를 피하다",
+     "Kind": "rush-block",
+     "Title": "장비가 사모로 기선을 제압하자 조휴가 두 손으로 막아 내다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.0
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "사모의 무게에 조휴의 말이 몇 걸음 뒤로 밀리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "조휴가 기지를 발휘해 창끝으로 거리를 재며 반격하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 거친 횡베기를 조휴가 몸을 숙여 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "장비의 일격을 간신히 흘려 내며 조휴가 빠져나가다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
     },
     {
      "Kind": "draw",
      "Title": "조휴가 말을 돌려 대열을 정비하다",
      "Speech": "정면으로 밀어붙일 상대가 아니다! 대열을 모아 성을 지켜라!",
      "Side": 1,
-     "Duration": 2.4
+     "Duration": 1.6
     }
    ]
   }

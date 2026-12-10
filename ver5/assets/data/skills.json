@@ -460,6 +460,7 @@
    "Kind": "heal",
    "Mode": "any",
    "Shape": "single",
+   "VFX": "heal_orb",
    "Cost": 56,
    "Hit": 95,
    "Effect": "heal",
@@ -1050,7 +1051,7 @@
   },
   "commission_magic": {
    "Name": "교변",
-   "Desc": "3턴 동안 받는 책략 피해 −20%.",
+   "Desc": "3턴 동안 받는 책략 피해 −50%.",
    "Kind": "buff",
    "Mode": "any",
    "Shape": "single",
@@ -1066,7 +1067,7 @@
   },
   "commission_magic_cross": {
    "Name": "교변 확산",
-   "Desc": "3턴 동안 받는 책략 피해 −20%.",
+   "Desc": "3턴 동안 받는 책략 피해 −50%.",
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",

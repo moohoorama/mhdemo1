@@ -43,6 +43,9 @@ var (
 	// fireArrowC tints 화시's arrow; fireArrowGlow its trail of embers
 	fireArrowC    = color.NRGBA{R: 255, G: 96, B: 48, A: 255}
 	fireArrowGlow = color.NRGBA{R: 255, G: 170, B: 70, A: 255}
+	jadeRibbonC   = color.NRGBA{R: 92, G: 242, B: 196, A: 255}
+	jadeBrightC   = color.NRGBA{R: 204, G: 255, B: 236, A: 255}
+	jadeGoldC     = color.NRGBA{R: 255, G: 226, B: 132, A: 255}
 )
 
 // buffTint is the color of a support or stat-debuff effect.
@@ -90,8 +93,8 @@ func (g *Game) effectKind(actor *unitVis, c core.Command) string {
 		}
 		return "slash"
 	}
-	if c.Kind == "skill" && c.Skill == "transport" {
-		return "transport"
+	if c.Kind == "skill" && g.S.Data.Skills[c.Skill].VFX == "heal_orb" {
+		return "heal_orb"
 	}
 	if _, ok := g.assets.lookupEffect(spellPrefix + c.Skill); ok {
 		return spellPrefix + c.Skill
@@ -249,7 +252,7 @@ func (g *Game) impact(kind string, actor, target *unitVis, events []core.Event, 
 				continue
 			}
 			dur := map[string]float64{"slash": .55, "fire": 1.0, "water": .9, "heal": 1.1, "mp_heal": 1.1, "cure": 1.1,
-				"transport": .9, "buff": 1.2, "debuff": 1.1, "ward_physical": .86, "ward_magic": .86}[kind]
+				"heal_orb": .9, "buff": 1.2, "debuff": 1.1, "ward_physical": .86, "ward_magic": .86}[kind]
 			g.spawn(kind, actor, t, dur, tint)
 			if e.Kind == "damage" && t != nil && e.Amount*5 >= t.maxHP {
 				g.shakeT = .22
@@ -341,31 +344,133 @@ func (g *Game) drawEffects(dst *ebiten.Image) {
 		case "fire", "water":
 			sh := g.assets.effect(e.kind)
 			sh.draw(dst, sh.frameOver(k), x, y-e.lift, g.toScreen, z)
-		case "transport_flight": // large radiant golden-emerald light orb & ribbon arcing from caster to target
+		case "transport_cast": // counter-rotating isometric double-bagua dot sigil under the caster
+			mote := g.assets.effect("heal_mote")
+			orb, ok := g.assets.lookupEffect(spellPrefix + "transport_orb")
+			if !ok || len(orb.Frames) == 0 {
+				orb = mote
+			}
+			baseY := y - e.lift
+			env := math.Sin(k * math.Pi)
+			r1 := (14 + 22*k) * (0.75 + 0.25*env)
+			r2 := (8 + 14*k) * (0.75 + 0.25*env)
+			rot1 := k * math.Pi * 1.15
+			rot2 := -k * math.Pi * 1.55
+			for i := 0; i < 8; i++ {
+				a1 := rot1 + float64(i)*math.Pi/4
+				px1 := x + math.Cos(a1)*r1
+				py1 := baseY + math.Sin(a1)*r1*0.5
+				orb.drawTint(dst, 0, px1, py1, g.toScreen, z*0.36, jadeRibbonC, env*0.82)
+
+				a2 := rot2 + float64(i)*math.Pi/4
+				px2 := x + math.Cos(a2)*r2
+				py2 := baseY + math.Sin(a2)*r2*0.5 - 4*k
+				mote.drawTint(dst, i%len(mote.Frames), px2, py2, g.toScreen, z*0.9, jadeGoldC, env*0.95)
+			}
+		case "transport_flight": // S-curving jade spirit ribbon + 3D golden double-helix + ground light shadow
 			fx, fy := g.field.Center(e.fu, e.fv)
 			ax, ay := fx, fy-e.flift-e.fh*.55
 			bx, by := x, chest
-			arc := math.Min(96, math.Hypot(bx-ax, by-ay)*.28)
+			dx, dy := bx-ax, by-ay
+			distPx := math.Hypot(dx, dy)
+			nx, ny := 0.0, -1.0
+			if distPx > 1e-3 {
+				nx, ny = -dy/distPx, dx/distPx
+			}
+			arc := math.Min(116, math.Max(42, distPx*.25))
+			sway := math.Min(42, math.Max(14, distPx*.11))
 			orb, ok := g.assets.lookupEffect(spellPrefix + "transport_orb")
 			if !ok || len(orb.Frames) < 2 {
 				orb = g.assets.effect("heal_mote")
 			}
-			for j := 22; j >= 0; j-- {
-				t := k - float64(j)*.013
+			mote := g.assets.effect("heal_mote")
+			posAt := func(t float64) (float64, float64) {
+				env := math.Sin(t * math.Pi)
+				lat := sway * math.Sin(2*math.Pi*t) * env
+				px := ax + dx*t + nx*lat
+				py := ay + dy*t + ny*lat - arc*env
+				return px, py
+			}
+			// Ground light shadow directly below the leading orb for altitude readability
+			gx := ax + dx*k
+			gy := fy - e.flift + (y-e.lift-(fy-e.flift))*k
+			orb.drawTint(dst, 0, gx, gy, g.toScreen, z*0.62, jadeRibbonC, 0.34*math.Sin(k*math.Pi))
+			// Layered jade ribbon body (27 dot-orb nodes with power falloff & S-wave)
+			const nodes = 27
+			for j := nodes - 1; j >= 0; j-- {
+				t := k - float64(j)*0.0115
 				if t < 0 || t > 1 {
 					continue
 				}
-				px := ax + (bx-ax)*t
-				py := ay + (by-ay)*t - arc*math.Sin(t*math.Pi)
-				fade := math.Pow(1-float64(j)/23, 1.35)
+				px, py := posAt(t)
+				frac := 1 - float64(j)/float64(nodes)
+				fade := math.Pow(frac, 1.35)
 				if j == 0 && len(orb.Frames) >= 2 {
-					orb.drawTint(dst, 1, px, py, g.toScreen, z, white, 1)
+					orb.drawTint(dst, 1, px, py, g.toScreen, z*1.05, white, 1)
 				} else {
-					orb.drawTint(dst, 0, px, py, g.toScreen, z, white, fade*.78)
+					sc := z * (0.34 + 0.62*frac)
+					tint := jadeRibbonC
+					if j < 6 {
+						tint = jadeBrightC
+					}
+					orb.drawTint(dst, 0, px, py, g.toScreen, sc, tint, fade*0.86)
 				}
 			}
-		case "heal", "mp_heal", "cure", "transport", "item_hp", "item_mp", "item_cure":
-			sh, ok := g.assets.lookupEffect(spellPrefix + e.kind)
+			// 3D golden double-helix motes spiraling around the ribbon spine
+			for h := 0; h < 14; h++ {
+				t := k - float64(h)*0.022
+				if t < 0 || t > 1 {
+					continue
+				}
+				px, py := posAt(t)
+				env := math.Sin(t * math.Pi)
+				ang := 6*math.Pi*t + float64(h)*math.Pi
+				rad := 14.0 * env
+				hx := px + nx*math.Cos(ang)*rad
+				hy := py + ny*math.Cos(ang)*rad + math.Sin(ang)*rad*0.55
+				fade := (1 - float64(h)/14) * env
+				mote.drawTint(dst, h%len(mote.Frames), hx, hy, g.toScreen, z*(0.7+0.4*fade), jadeGoldC, fade*0.95)
+			}
+		case "heal", "mp_heal", "cure", "heal_orb", "item_hp", "item_mp", "item_cure":
+			key := spellPrefix + e.kind
+			if e.kind == "heal_orb" {
+				key = "spell_transport"
+				// 8-petal rose-curve jade lotus ripple + golden-angle rising dot motes
+				mote := g.assets.effect("heal_mote")
+				orb, ok := g.assets.lookupEffect(spellPrefix + "transport_orb")
+				if !ok || len(orb.Frames) == 0 {
+					orb = mote
+				}
+				baseY := y - e.lift
+				fade := math.Pow(1-k, 0.85)
+				petalR := 10 + 44*(1-math.Pow(1-k, 2.5))
+				rot := k * math.Pi * 0.5
+				for i := 0; i < 32; i++ {
+					th := float64(i) * 2 * math.Pi / 32
+					rose := 0.35 + 0.65*math.Abs(math.Cos(4*th))
+					rr := petalR * rose
+					px := x + math.Cos(th+rot)*rr
+					py := baseY + math.Sin(th+rot)*rr*0.5
+					col := jadeRibbonC
+					if i%4 == 0 {
+						col = jadeGoldC
+					}
+					orb.drawTint(dst, 0, px, py, g.toScreen, z*(0.24+0.12*rose), col, fade*0.78)
+				}
+				const goldenAngle = 2.3999632297
+				for i := 0; i < 12; i++ {
+					ang := float64(i)*goldenAngle + k*2.2
+					rad := 6 + 22*k
+					px := x + math.Cos(ang)*rad
+					py := baseY - (8+56*k+float64(i%3)*7) + math.Sin(ang)*rad*0.35
+					col := jadeBrightC
+					if i%2 == 0 {
+						col = jadeGoldC
+					}
+					mote.drawTint(dst, i%len(mote.Frames), px, py, g.toScreen, z*(0.65+0.45*(1-k)), col, fade*0.95)
+				}
+			}
+			sh, ok := g.assets.lookupEffect(key)
 			if !ok {
 				sh = g.assets.effect("heal")
 			}

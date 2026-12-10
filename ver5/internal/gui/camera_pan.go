@@ -11,6 +11,9 @@ import (
 // the enemy phase camera use it.
 type camPan struct {
 	fx, fy, tx, ty, t float64
+	dur               float64 // 0 uses panTime
+	fz, mz            float64 // starting zoom and mid-flight zoom-out peak when zoomArc is set
+	zoomArc           bool
 }
 
 const panTime = .56
@@ -22,6 +25,21 @@ func (g *Game) panTo(x, y float64) {
 		return
 	}
 	g.pan = &camPan{fx: g.camX, fy: g.camY, tx: x, ty: y}
+}
+
+// panZoomTrack glides the camera from (fx, fy) to (tx, ty) over dur seconds while zooming out
+// smoothly to zoomMin mid-flight and zooming back to the original zoom on arrival.
+func (g *Game) panZoomTrack(fx, fy, tx, ty, dur, zoomMin float64) {
+	if g.field == nil || dur <= 0 {
+		return
+	}
+	fz := g.zoom
+	if fz <= 0 {
+		fz = 1
+	}
+	mz := math.Min(fz, math.Max(0.55, zoomMin))
+	g.zoomFrom, g.zoomTo, g.zoomT = fz, fz, .5
+	g.pan = &camPan{fx: fx, fy: fy, tx: tx, ty: ty, dur: dur, fz: fz, mz: mz, zoomArc: true}
 }
 
 // panToCell glides the camera to a cell's centre.
@@ -36,10 +54,27 @@ func (g *Game) advancePan(dt float64) {
 	if p == nil {
 		return
 	}
+	dur := p.dur
+	if dur <= 0 {
+		dur = panTime
+	}
 	p.t += dt
-	k := bezier(.45, 0, .15, 1, min(1, p.t/panTime))
+	u := min(1, p.t/dur)
+	if p.zoomArc {
+		k := u * u * (3 - 2*u)
+		g.zoom = p.fz - (p.fz-p.mz)*math.Sin(u*math.Pi)
+		g.camX, g.camY = g.clampCam(p.fx+(p.tx-p.fx)*k, p.fy+(p.ty-p.fy)*k)
+		if p.t >= dur {
+			g.zoom = p.fz
+			g.zoomFrom, g.zoomTo, g.zoomT = p.fz, p.fz, .5
+			g.camX, g.camY = g.clampCam(p.tx, p.ty)
+			g.pan = nil
+		}
+		return
+	}
+	k := bezier(.45, 0, .15, 1, u)
 	g.camX, g.camY = p.fx+(p.tx-p.fx)*k, p.fy+(p.ty-p.fy)*k
-	if p.t >= panTime {
+	if p.t >= dur {
 		g.pan = nil
 	}
 }

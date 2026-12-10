@@ -1510,7 +1510,7 @@
     "shield_art",
     "footwork",
     "vital_strike",
-    "breakthrough",
+    "water",
     "counter_boost",
     "composure"
    ],
@@ -1529,7 +1529,7 @@
     },
     {
      "Level": 30,
-     "Trait": "breakthrough"
+     "Trait": "water"
     },
     {
      "Level": 40,
