@@ -31,6 +31,8 @@ type cloudSyncOutcome struct {
 	ok      bool
 	refresh bool
 	close   bool
+	setID   *string
+	setPW   *string
 }
 
 type cloudAuthState struct {
@@ -38,6 +40,19 @@ type cloudAuthState struct {
 	password string
 	focus    int // 0: id, 1: password
 	errMsg   string
+}
+
+func filterAccountID(s string) string {
+	var b strings.Builder
+	for _, ch := range s {
+		if b.Len() >= 32 {
+			break
+		}
+		if (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '-' || ch == '_' {
+			b.WriteRune(ch)
+		}
+	}
+	return b.String()
 }
 
 func (g *Game) cloudSyncConfig() (cloudsave.Config, bool) {
@@ -58,6 +73,12 @@ func (g *Game) pollCloudSync() {
 	cloudMu.Unlock()
 	if res == nil {
 		return
+	}
+	if res.setID != nil {
+		g.cloudAuth.id = filterAccountID(*res.setID)
+	}
+	if res.setPW != nil {
+		g.cloudAuth.password = *res.setPW
 	}
 	if res.refresh {
 		g.saves.rows = g.readSlots()
@@ -182,20 +203,45 @@ func (g *Game) cloudLoginInput() {
 		return
 	}
 	if g.cloudAuth.focus == 0 {
-		for _, ch := range chars {
-			if len(g.cloudAuth.id) >= 32 {
-				break
-			}
-			if (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '-' || ch == '_' {
-				g.cloudAuth.id += string(ch)
-			}
-		}
+		g.cloudAuth.id = filterAccountID(g.cloudAuth.id + string(chars))
 	} else {
 		for _, ch := range chars {
 			if ch >= 32 && ch != 127 && len([]rune(g.cloudAuth.password)) < 64 {
 				g.cloudAuth.password += string(ch)
 			}
 		}
+	}
+}
+
+func (g *Game) finishCloudLogin(cfg cloudsave.Config, store storage.Store, linked bool) {
+	if err := cloudsave.SaveConfig(store.Dir, cfg); err != nil {
+		cloudMu.Lock()
+		cloudPending = &cloudSyncOutcome{errMsg: err.Error(), ok: false}
+		cloudMu.Unlock()
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	rep, syncErr := cloudsave.NewClient(cfg).SyncAll(ctx, store)
+	cloudMu.Lock()
+	defer cloudMu.Unlock()
+	prefix := "클라우드 연결 완료"
+	if linked {
+		prefix = "Google 계정 연동 완료"
+	}
+	if syncErr != nil {
+		cloudPending = &cloudSyncOutcome{
+			ok:    true,
+			close: true,
+			note:  fmt.Sprintf("%s (%s) · 초기 동기화 보류: %v", prefix, cfg.AccountID, syncErr),
+		}
+		return
+	}
+	cloudPending = &cloudSyncOutcome{
+		refresh: true,
+		ok:      true,
+		close:   true,
+		note:    fmt.Sprintf("%s (%s · 받음 %d, 올림 %d)", prefix, cfg.AccountID, len(rep.Downloaded), len(rep.Uploaded)),
 	}
 }
 
@@ -226,29 +272,68 @@ func (g *Game) submitCloudAuth(register bool) {
 			cloudMu.Unlock()
 			return
 		}
-		if err := cloudsave.SaveConfig(store.Dir, cfg); err != nil {
+		g.finishCloudLogin(cfg, store, false)
+	}()
+}
+
+func (g *Game) startGoogleLogin(link bool) {
+	if !cloudSyncing.CompareAndSwap(false, true) {
+		return
+	}
+	g.cloudAuth.errMsg = ""
+	store := g.S.Store
+	var existingToken string
+	if link {
+		if cur, ok := g.cloudSyncConfig(); ok {
+			existingToken = cur.Token
+		}
+	}
+
+	if AndroidOpenURL != nil {
+		verifier, challenge, err := cloudsave.NewPKCE()
+		if err != nil {
+			cloudSyncing.Store(false)
+			g.cloudAuth.errMsg = err.Error()
+			return
+		}
+		SetAndroidOAuthCallback(func(code, errMsg string) {
+			go func() {
+				defer cloudSyncing.Store(false)
+				if errMsg != "" {
+					cloudMu.Lock()
+					cloudPending = &cloudSyncOutcome{errMsg: errMsg, note: errMsg, ok: false}
+					cloudMu.Unlock()
+					return
+				}
+				ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+				defer cancel()
+				cfg, err := cloudsave.ExchangeGoogleCode(ctx, cloudsave.DefaultEndpoint, code, verifier, cloudsave.AndroidRedirectURI, "android", existingToken, link)
+				if err != nil {
+					cloudMu.Lock()
+					cloudPending = &cloudSyncOutcome{errMsg: err.Error(), note: err.Error(), ok: false}
+					cloudMu.Unlock()
+					return
+				}
+				g.finishCloudLogin(cfg, store, link)
+			}()
+		})
+		authURL := cloudsave.GoogleAuthURL(cloudsave.AndroidClientID, cloudsave.AndroidRedirectURI, challenge, verifier[:16])
+		AndroidOpenURL(authURL)
+		return
+	}
+
+	go func() {
+		defer cloudSyncing.Store(false)
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		defer cancel()
+		cfg, err := cloudsave.StartDesktopGoogleLogin(ctx, cloudsave.DefaultEndpoint, existingToken, link)
+		if err != nil {
 			cloudMu.Lock()
-			cloudPending = &cloudSyncOutcome{errMsg: err.Error(), ok: false}
+			cloudPending = &cloudSyncOutcome{errMsg: err.Error(), note: err.Error(), ok: false}
 			cloudMu.Unlock()
 			return
 		}
-		rep, syncErr := cloudsave.NewClient(cfg).SyncAll(ctx, store)
-		cloudMu.Lock()
-		defer cloudMu.Unlock()
-		if syncErr != nil {
-			cloudPending = &cloudSyncOutcome{
-				ok:    true,
-				close: true,
-				note:  fmt.Sprintf("로그인 완료 (%s) · 초기 동기화 보류: %v", cfg.AccountID, syncErr),
-			}
-			return
-		}
-		cloudPending = &cloudSyncOutcome{
-			refresh: true,
-			ok:      true,
-			close:   true,
-			note:    fmt.Sprintf("클라우드 연결 완료 (%s · 받음 %d, 올림 %d)", cfg.AccountID, len(rep.Downloaded), len(rep.Uploaded)),
-		}
+		g.finishCloudLogin(cfg, store, link)
 	}()
 }
 
@@ -257,6 +342,7 @@ func (g *Game) cloudLoginWindow(dst *ebiten.Image, x, y, w, h int) {
 	left := x + 32
 	right := x + w - 32
 	top := y + 64
+	busy := cloudSyncing.Load()
 
 	if cfg, loggedIn := g.cloudSyncConfig(); loggedIn {
 		acct := cfg.AccountID
@@ -268,9 +354,10 @@ func (g *Game) cloudLoginWindow(dst *ebiten.Image, x, y, w, h int) {
 
 		syncLabel := "지금 동기화"
 		var syncClick func() = g.syncCloudSaves
-		if cloudSyncing.Load() {
+		var linkClick func() = func() { g.startGoogleLogin(true) }
+		if busy {
 			syncLabel = "동기화 중..."
-			syncClick = nil
+			syncClick, linkClick = nil, nil
 		}
 		g.centeredBtn(dst, image.Rect(left, top+120, left+220, top+164), syncLabel, syncClick)
 		g.centeredBtn(dst, image.Rect(right-220, top+120, right, top+164), "로그아웃", func() {
@@ -278,20 +365,37 @@ func (g *Game) cloudLoginWindow(dst *ebiten.Image, x, y, w, h int) {
 			g.toast("클라우드 로그아웃 완료", gold)
 			g.closeOverlay()
 		})
+		g.centeredBtn(dst, image.Rect(left, top+182, right, top+226), "Google 계정 연동", linkClick)
 		return
 	}
 
 	g.label(dst, "아이디와 비밀번호로 로그인하거나 새 계정을 만듭니다.", float64(left), float64(top), 16, ink)
 	g.label(dst, "아이디는 영문, 숫자, -, _ 만 사용할 수 있습니다 (3~32자).", float64(left), float64(top+26), 14, muted)
 
-	drawField := func(fy int, label, val string, focused bool) {
+	drawField := func(fy int, label, val string, focused bool, isID bool) {
 		g.label(dst, label, float64(left), float64(fy), 15, ink)
 		box := image.Rect(left, fy+24, right, fy+64)
 		g.addButton(box, label, func() {
-			if label == "아이디" {
+			if isID {
 				g.cloudAuth.focus = 0
+				RequestAndroidTextInput("아이디 (영문, 숫자, -, _)", g.cloudAuth.id, false, func(ok bool, text string) {
+					if ok {
+						cloudMu.Lock()
+						v := text
+						cloudPending = &cloudSyncOutcome{setID: &v}
+						cloudMu.Unlock()
+					}
+				})
 			} else {
 				g.cloudAuth.focus = 1
+				RequestAndroidTextInput("비밀번호 (4자 이상)", g.cloudAuth.password, true, func(ok bool, text string) {
+					if ok {
+						cloudMu.Lock()
+						v := text
+						cloudPending = &cloudSyncOutcome{setPW: &v}
+						cloudMu.Unlock()
+					}
+				})
 			}
 		})
 		fill := color.NRGBA{R: 26, G: 24, B: 22, A: 245}
@@ -309,23 +413,25 @@ func (g *Game) cloudLoginWindow(dst *ebiten.Image, x, y, w, h int) {
 		g.label(dst, shown, float64(box.Min.X+12), btnTextY(box, 18), 18, ink)
 	}
 
-	drawField(top+60, "아이디", g.cloudAuth.id, g.cloudAuth.focus == 0)
+	drawField(top+60, "아이디", g.cloudAuth.id, g.cloudAuth.focus == 0, true)
 	masked := strings.Repeat("*", len([]rune(g.cloudAuth.password)))
-	drawField(top+140, "비밀번호", masked, g.cloudAuth.focus == 1)
+	drawField(top+140, "비밀번호", masked, g.cloudAuth.focus == 1, false)
 
 	if g.cloudAuth.errMsg != "" {
 		g.label(dst, g.cloudAuth.errMsg, float64(left), float64(top+218), 14, bad)
 	}
 
-	busy := cloudSyncing.Load()
-	loginLabel, regLabel := "로그인", "새 계정 만들기"
-	var loginClick, regClick func()
+	loginLabel, regLabel, googleLabel := "로그인", "새 계정 만들기", "Google 로그인"
+	var loginClick, regClick, googleClick func()
 	if busy {
 		loginLabel = "처리 중..."
+		googleLabel = "인증 대기 중..."
 	} else {
 		loginClick = func() { g.submitCloudAuth(false) }
 		regClick = func() { g.submitCloudAuth(true) }
+		googleClick = func() { g.startGoogleLogin(false) }
 	}
-	g.centeredBtn(dst, image.Rect(left, top+254, left+220, top+298), loginLabel, loginClick)
-	g.centeredBtn(dst, image.Rect(right-220, top+254, right, top+298), regLabel, regClick)
+	g.centeredBtn(dst, image.Rect(left, top+250, left+220, top+294), loginLabel, loginClick)
+	g.centeredBtn(dst, image.Rect(right-220, top+250, right, top+294), regLabel, regClick)
+	g.centeredBtn(dst, image.Rect(left, top+310, right, top+354), googleLabel, googleClick)
 }

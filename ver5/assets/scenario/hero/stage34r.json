@@ -1,0 +1,239 @@
+{
+ "ID": "B34R",
+ "Name": "파서 전투 · 술 취한 장비",
+ "Faction": "wei",
+ "Weather": "fog",
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "han",
+   "Name": "파서 수비대",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 8,
+ "Required": [
+  "zhangfei",
+  "weiyan"
+ ],
+ "Excluded": [
+  "liubei",
+  "zhugeliang",
+  "guanyu",
+  "guanping",
+  "mifang",
+  "zhoucang",
+  "leitong"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "defeated:zhanghe"
+   ],
+   "Text": "장합을 격파한다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:zhangfei"
+   ],
+   "Text": "장비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "b34r-camp-burn-sub",
+   "Text": "북쪽 장합 본진 영채를 불태우고 뇌동이 생존한다",
+   "If": [
+    "flag:flag-b34r-camp-burned",
+    "alive:leitong"
+   ],
+   "Flag": "flag-b34r-sub",
+   "Reward": {
+    "liquor": 5,
+    "money": 2000
+   }
+  }
+ ],
+ "Reward": {
+  "insu_high": 1,
+  "money": 2500
+ },
+ "TurnLimit": 20,
+ "Map": "map34r.json",
+ "Allies": [
+  {"X": 15, "Y": 14},
+  {"X": 16, "Y": 14},
+  {"X": 14, "Y": 14},
+  {"X": 15, "Y": 15},
+  {"X": 21, "Y": 5},
+  {"X": 21, "Y": 4},
+  {"X": 22, "Y": 5},
+  {"X": 15, "Y": 24},
+  {"X": 15, "Y": 25},
+  {"X": 18, "Y": 24}
+ ],
+ "Recommend": {
+  "zhangfei": {"X": 15, "Y": 14},
+  "weiyan": {"X": 21, "Y": 5}
+ },
+ "Areas": [
+  {"ID": 1, "Name": "협곡 중앙 양단 (장비)", "Rect": {"X": 14, "Y": 14, "W": 3, "H": 2}},
+  {"ID": 2, "Name": "장합 영채 옆 샛길 출구 (위연)", "Rect": {"X": 20, "Y": 4, "W": 3, "H": 3}},
+  {"ID": 3, "Name": "남쪽 본진 (뇌동 곁)", "Rect": {"X": 15, "Y": 24, "W": 4, "H": 3}},
+  {"ID": 20, "Name": "장합 본진 영채", "Rect": {"X": 16, "Y": 4, "W": 3, "H": 3}}
+ ],
+ "Groups": [
+  {
+   "Name": "장비 무리",
+   "Area": 1,
+   "Required": ["zhangfei"]
+  },
+  {
+   "Name": "위연 무리",
+   "Area": 2,
+   "Required": ["weiyan"]
+  },
+  {
+   "Name": "남쪽 본진",
+   "Area": 3,
+   "Required": []
+  }
+ ],
+ "Party": [
+  {"Character": "leitong", "X": 17, "Y": 24, "Rank": "officer", "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"},
+  {"Character": "troop_archer", "X": 16, "Y": 24, "Rank": "troop", "Shift": -0.07, "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"},
+  {"Character": "troop_archer", "X": 18, "Y": 25, "Rank": "troop", "Shift": -0.07, "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"},
+  {"Character": "troop_archer", "X": 17, "Y": 26, "Rank": "troop", "Shift": -0.07, "Group": "ally_camp", "AI": true, "Policy": "hold", "Facing": "NE", "Faction": "han"}
+ ],
+ "Enemies": [
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 16, "Y": 19, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 17, "Y": 19, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_footman", "X": 16, "Y": 20, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_footman", "X": 17, "Y": 20, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_archer", "X": 17, "Y": 18, "Rank": "troop", "Shift": -0.07, "Group": "vanguard", "Policy": "assault", "Facing": "SW"},
+
+  {"Character": "zhanghe", "X": 16, "Y": 11, "Rank": "commander", "Group": "main", "Policy": "assault", "Facing": "SW", "Faction": "wei"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 15, "Y": 12, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_cavalry", "Class": "heavy_cavalry", "X": 16, "Y": 12, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_footman", "X": 15, "Y": 11, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_footman", "X": 15, "Y": 13, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_archer", "X": 16, "Y": 10, "Rank": "troop", "Shift": -0.05, "Group": "main", "Policy": "assault", "Facing": "SW"},
+
+  {"Character": "troop_footman", "X": 16, "Y": 8, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_footman", "X": 17, "Y": 8, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "assault", "Facing": "SW"},
+  {"Character": "troop_archer", "X": 16, "Y": 5, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "hold", "Facing": "SE"},
+  {"Character": "troop_archer", "X": 18, "Y": 5, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "hold", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 17, "Y": 4, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "react", "Facing": "SE"},
+  {"Character": "troop_footman", "X": 17, "Y": 6, "Rank": "troop", "Shift": -0.10, "Group": "camp", "Policy": "react", "Facing": "SW"}
+ ],
+ "Events": [
+  {
+   "ID": "b34r-opening",
+   "If": ["round>=1"],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "zhanghe", "Text": "짙은 안개 속에 술 냄새만 진동하는구나. 장비의 진영은 느슨해졌다, 밀고 들어가라!", "Listener": "all"},
+      {"Actor": "zhangfei", "Text": "장합 이놈, 내 술맛이 그리 궁금했냐! 아쉽게도 술은 다 떨어졌고, 남은 건 이 장팔사모뿐이유!", "Listener": "zhanghe"}
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "zhanghe", "Text": "크윽, 좁은 골짜기 틈에서 나와 대열 한가운데를 끊었단 말이냐! 병사들의 발이 묶이고 사기가 흔들린다!", "Listener": "all"},
+      {"Actor": "weiyan", "Text": "본진 영채는 내가 불태우지.", "Listener": "zhangfei"}
+     ]
+    },
+    {"Kind": "buff", "Targets": ["enemy"], "Stat": "agility", "Value": -20, "Turns": 3},
+    {"Kind": "buff", "Targets": ["enemy"], "Stat": "morale", "Value": -20, "Turns": 3}
+   ]
+  },
+  {
+   "ID": "b34r-camp-burn",
+   "If": ["at:ally:20"],
+   "Do": [
+    {"Kind": "flag", "Flags": {"flag-b34r-camp-burned": 1}},
+    {
+     "Kind": "say",
+     "Lines": [
+      {"Actor": "weiyan", "Text": "장합의 본진 영채에 불을 질렀소! 이제 저놈들이 돌아갈 곳은 없소!", "Listener": "all"},
+      {"Actor": "zhanghe", "Text": "뭣이…… 뒤쪽 영채까지 뚫렸단 말이냐!", "Listener": "all"}
+     ]
+    },
+    {"Kind": "buff", "Targets": ["zhanghe"], "Stat": "attack", "Value": -20}
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b34r-zhangfei-zhanghe",
+   "Ally": "zhangfei",
+   "Enemy": "zhanghe",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "zhanghe": "heavy_cavalry"
+   },
+   "Text": "장비가 장합과 다섯 합을 겨루어 기세로 몰아붙이자 장합이 주춤하며 물러섰다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "장합이 창을 들어 외치다",
+     "Speech": "가맹관에서도, 이곳에서도 네놈의 거친 수에 당할 순 없다!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "장비가 장팔사모를 겨누며 받다",
+     "Speech": "거칠든 말든, 우리 형님 땅 넘보는 놈은 다 이렇게 부러뜨려 주지!",
+     "Side": 0,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "approach",
+     "Title": "장비와 장합이 안개 속에서 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "장합의 창을 장비가 힘으로 쳐 내다",
+     "Speech": "어림없다!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장비의 연격에 장합이 밀려나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "draw",
+     "Title": "다섯 합 끝에 장합이 말을 돌려 물러서다",
+     "Speech": "크윽, 힘에 밀리는구나…… 대오를 다시 세워야겠다!",
+     "Side": 1,
+     "Duration": 2.4
+    }
+   ]
+  }
+ ]
+}

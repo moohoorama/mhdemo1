@@ -12,6 +12,7 @@
   "town": {
    "Map": "S_jiangling",
    "Name": "강릉성",
+   "Grass": {"hue": 14, "sat": 1.3, "val": 0.86},
    "PopulationNote": "말릉 원정 후 강릉 귀환 시점. 백성들의 육손 소문과 핵심 막료만 배치",
    "Music": "quiet-water",
    "At": [

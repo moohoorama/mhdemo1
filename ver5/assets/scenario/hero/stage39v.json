@@ -51,13 +51,13 @@
   {
    "ID": 1,
    "Rect": {
-    "X": 17,
-    "Y": 13,
-    "W": 6,
-    "H": 6
+    "X": 18,
+    "Y": 14,
+    "W": 5,
+    "H": 5
    },
    "Name": "유비 본영",
-   "Description": "말릉 근교 유비 본대 중앙 진영"
+   "Description": "말릉 근교 유비 본대 이중 군영 내곽"
   }
  ],
  "Groups": [
@@ -73,23 +73,27 @@
  ],
  "Allies": [
   {
-   "X": 19,
-   "Y": 15
-  },
-  {
    "X": 20,
-   "Y": 15
+   "Y": 16
   },
   {
    "X": 19,
    "Y": 16
   },
   {
-   "X": 20,
+   "X": 21,
    "Y": 16
   },
   {
-   "X": 18,
+   "X": 20,
+   "Y": 15
+  },
+  {
+   "X": 20,
+   "Y": 17
+  },
+  {
+   "X": 19,
    "Y": 15
   },
   {
@@ -97,40 +101,25 @@
    "Y": 15
   },
   {
-   "X": 18,
-   "Y": 16
-  },
-  {
-   "X": 21,
-   "Y": 16
+   "X": 19,
+   "Y": 17
   }
  ],
  "Party": [
   {
    "Character": "troop_footman",
-   "X": 12,
-   "Y": 15,
-   "Facing": "NW",
-   "AI": true,
-   "Faction": "shu",
-   "Group": "camp-west",
-   "Policy": "react",
-   "Rank": "recruit"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 12,
+   "X": 13,
    "Y": 16,
    "Facing": "NW",
    "AI": true,
    "Faction": "shu",
    "Group": "camp-west",
-   "Policy": "react",
-   "Rank": "recruit"
+   "Policy": "hold",
+   "Rank": "troop"
   },
   {
    "Character": "troop_archer",
-   "X": 13,
+   "X": 14,
    "Y": 15,
    "Facing": "NW",
    "AI": true,
@@ -140,14 +129,14 @@
    "Rank": "recruit"
   },
   {
-   "Character": "troop_footman",
-   "X": 19,
-   "Y": 9,
-   "Facing": "NE",
+   "Character": "troop_archer",
+   "X": 14,
+   "Y": 17,
+   "Facing": "NW",
    "AI": true,
    "Faction": "shu",
-   "Group": "camp-north",
-   "Policy": "react",
+   "Group": "camp-west",
+   "Policy": "hold",
    "Rank": "recruit"
   },
   {
@@ -158,8 +147,8 @@
    "AI": true,
    "Faction": "shu",
    "Group": "camp-north",
-   "Policy": "react",
-   "Rank": "recruit"
+   "Policy": "hold",
+   "Rank": "troop"
   },
   {
    "Character": "troop_archer",
@@ -173,14 +162,14 @@
    "Rank": "recruit"
   },
   {
-   "Character": "troop_footman",
-   "X": 27,
-   "Y": 15,
-   "Facing": "SE",
+   "Character": "troop_archer",
+   "X": 21,
+   "Y": 10,
+   "Facing": "NE",
    "AI": true,
    "Faction": "shu",
-   "Group": "camp-east",
-   "Policy": "react",
+   "Group": "camp-north",
+   "Policy": "hold",
    "Rank": "recruit"
   },
   {
@@ -191,8 +180,8 @@
    "AI": true,
    "Faction": "shu",
    "Group": "camp-east",
-   "Policy": "react",
-   "Rank": "recruit"
+   "Policy": "hold",
+   "Rank": "troop"
   },
   {
    "Character": "troop_archer",
@@ -206,19 +195,30 @@
    "Rank": "recruit"
   },
   {
+   "Character": "troop_archer",
+   "X": 26,
+   "Y": 17,
+   "Facing": "SE",
+   "AI": true,
+   "Faction": "shu",
+   "Group": "camp-east",
+   "Policy": "hold",
+   "Rank": "recruit"
+  },
+  {
    "Character": "troop_footman",
-   "X": 19,
-   "Y": 22,
+   "X": 20,
+   "Y": 23,
    "Facing": "SW",
    "AI": true,
    "Faction": "shu",
    "Group": "camp-south",
-   "Policy": "react",
-   "Rank": "recruit"
+   "Policy": "hold",
+   "Rank": "troop"
   },
   {
    "Character": "troop_archer",
-   "X": 20,
+   "X": 19,
    "Y": 22,
    "Facing": "SW",
    "AI": true,
@@ -228,14 +228,14 @@
    "Rank": "recruit"
   },
   {
-   "Character": "troop_cavalry",
-   "X": 20,
-   "Y": 17,
-   "Facing": "SE",
+   "Character": "troop_archer",
+   "X": 21,
+   "Y": 22,
+   "Facing": "SW",
    "AI": true,
    "Faction": "shu",
-   "Group": "camp-guard",
-   "Policy": "react",
+   "Group": "camp-south",
+   "Policy": "hold",
    "Rank": "recruit"
   }
  ],
@@ -264,11 +264,10 @@
    "Y": 15,
    "Rank": "commander",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.09
+   "Shift": -0.12
   },
   {
    "Character": "xusheng",
@@ -276,11 +275,10 @@
    "Y": 14,
    "Rank": "officer",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "lufan",
@@ -288,11 +286,10 @@
    "Y": 16,
    "Rank": "officer",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.19
+   "Shift": -0.24
   },
   {
    "Character": "yufan",
@@ -300,11 +297,10 @@
    "Y": 15,
    "Rank": "officer",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.19
+   "Shift": -0.24
   },
   {
    "Character": "troop_marine",
@@ -312,11 +308,10 @@
    "Y": 14,
    "Rank": "recruit",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_marine",
@@ -324,11 +319,10 @@
    "Y": 15,
    "Rank": "recruit",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_marine",
@@ -336,11 +330,10 @@
    "Y": 16,
    "Rank": "recruit",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_marine",
@@ -348,11 +341,10 @@
    "Y": 13,
    "Rank": "rabble",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_marine",
@@ -360,11 +352,10 @@
    "Y": 17,
    "Rank": "rabble",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_archer",
@@ -372,11 +363,10 @@
    "Y": 13,
    "Rank": "rabble",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_archer",
@@ -384,11 +374,10 @@
    "Y": 17,
    "Rank": "rabble",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_brawler",
@@ -396,11 +385,10 @@
    "Y": 15,
    "Rank": "rabble",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_brawler",
@@ -408,11 +396,10 @@
    "Y": 16,
    "Rank": "rabble",
    "Group": "wu-west",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SE",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "sunquan",
@@ -420,11 +407,10 @@
    "Y": 1,
    "Rank": "commander",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.09
+   "Shift": -0.12
   },
   {
    "Character": "zhoutai",
@@ -432,11 +418,10 @@
    "Y": 2,
    "Rank": "officer",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "zhuran",
@@ -444,11 +429,10 @@
    "Y": 2,
    "Rank": "officer",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "zhugejin",
@@ -456,11 +440,10 @@
    "Y": 1,
    "Rank": "officer",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.19
+   "Shift": -0.24
   },
   {
    "Character": "zhangzhao",
@@ -468,11 +451,10 @@
    "Y": 1,
    "Rank": "officer",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.19
+   "Shift": -0.24
   },
   {
    "Character": "guyong",
@@ -480,11 +462,10 @@
    "Y": 1,
    "Rank": "officer",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.19
+   "Shift": -0.24
   },
   {
    "Character": "troop_footman",
@@ -492,11 +473,10 @@
    "Y": 2,
    "Rank": "recruit",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_footman",
@@ -504,11 +484,10 @@
    "Y": 2,
    "Rank": "recruit",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_footman",
@@ -516,11 +495,10 @@
    "Y": 2,
    "Rank": "rabble",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_footman",
@@ -528,11 +506,10 @@
    "Y": 2,
    "Rank": "rabble",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_archer",
@@ -540,11 +517,10 @@
    "Y": 1,
    "Rank": "rabble",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_archer",
@@ -552,11 +528,10 @@
    "Y": 1,
    "Rank": "rabble",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_scholar",
@@ -564,11 +539,10 @@
    "Y": 1,
    "Rank": "rabble",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.27
+   "Shift": -0.32
   },
   {
    "Character": "troop_scholar",
@@ -576,11 +550,10 @@
    "Y": 1,
    "Rank": "rabble",
    "Group": "wu-north",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "SW",
-   "Shift": -0.27
+   "Shift": -0.32
   },
   {
    "Character": "ganning",
@@ -588,11 +561,10 @@
    "Y": 15,
    "Rank": "commander",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.09
+   "Shift": -0.12
   },
   {
    "Character": "panzhang",
@@ -600,11 +572,10 @@
    "Y": 14,
    "Rank": "officer",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "handang",
@@ -612,11 +583,10 @@
    "Y": 16,
    "Rank": "officer",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "lingtong",
@@ -624,11 +594,10 @@
    "Y": 15,
    "Rank": "officer",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "zhuhuan",
@@ -636,11 +605,10 @@
    "Y": 16,
    "Rank": "officer",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "quanzong",
@@ -648,11 +616,10 @@
    "Y": 14,
    "Rank": "officer",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.13
+   "Shift": -0.16
   },
   {
    "Character": "troop_cavalry",
@@ -660,11 +627,10 @@
    "Y": 15,
    "Rank": "recruit",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_cavalry",
@@ -672,11 +638,10 @@
    "Y": 16,
    "Rank": "recruit",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.21
+   "Shift": -0.24
   },
   {
    "Character": "troop_footman",
@@ -684,11 +649,10 @@
    "Y": 13,
    "Rank": "rabble",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_archer",
@@ -696,11 +660,10 @@
    "Y": 15,
    "Rank": "rabble",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_brawler",
@@ -708,11 +671,10 @@
    "Y": 17,
    "Rank": "rabble",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_bandit",
@@ -720,11 +682,10 @@
    "Y": 13,
    "Rank": "rabble",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.27
+   "Shift": -0.3
   },
   {
    "Character": "troop_bandit",
@@ -732,11 +693,10 @@
    "Y": 17,
    "Rank": "rabble",
    "Group": "wu-east",
-   "Policy": "march",
-   "GoalArea": 1,
+   "Policy": "assault",
    "Side": "enemy",
    "Facing": "NW",
-   "Shift": -0.27
+   "Shift": -0.3
   }
  ],
  "Events": [
@@ -822,6 +782,7 @@
      "Spawns": [
       {
        "Character": "guanqiuyi",
+       "Class": "repeating_crossbow",
        "X": 20,
        "Y": 28,
        "Facing": "NE",
@@ -1109,84 +1070,238 @@
    "Outcome": "draw",
    "AllyResult": "stay",
    "EnemyResult": "stay",
-   "Text": "조운과 감녕이 스무 합을 겨루었으나 승부를 가리지 못했다.",
+   "Text": "조운과 감녕이 스물일곱 합을 겨루었으나 승부를 가리지 못했다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "감녕이 쌍검을 들어 조운을 가리키다",
      "Speech": "하구에서 못 다한 승부다! 이번엔 내 칼이 네 창을 꺾어 주마!",
      "Side": 1,
-     "Duration": 3.0
+     "Duration": 2.8
     },
     {
      "Kind": "talk",
      "Title": "조운이 장창을 고쳐 잡다",
      "Speech": "본영 앞은 한 걸음도 내줄 수 없소. 오시오!",
      "Side": 0,
-     "Duration": 2.6
+     "Duration": 2.4
     },
     {
      "Kind": "approach",
      "Title": "두 장수가 안개 속에서 정면으로 맞부딪히다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.2
+     "Duration": 1.1
     },
     {
      "Kind": "block",
      "Title": "조운이 창끝을 찔러 감녕의 칼을 막아 내다",
      "Speech": "",
      "Side": 0,
-     "Duration": 0.9
+     "Duration": 0.55
     },
     {
      "Kind": "critical-block",
-     "Title": "감녕이 몸을 숙이며 쌍검으로 받아 치다",
+     "Title": "감녕이 쌍검을 엇걸어 조운의 연환창을 받아 치다",
      "Speech": "",
      "Side": 1,
-     "Duration": 0.9
+     "Duration": 0.55
     },
     {
      "Kind": "dodge",
-     "Title": "조운이 재빠르게 비켜나며 반격하다",
+     "Title": "조운이 재빠르게 몸을 틀어 감녕의 횡베기를 피하다",
      "Speech": "",
      "Side": 0,
-     "Duration": 0.9
+     "Duration": 0.55
     },
     {
      "Kind": "hit",
-     "Title": "창끝이 감녕의 어깨 스치듯 지나가다",
+     "Title": "창끝이 감녕의 어깨갑을 스치며 불꽃을 튀기다",
      "Speech": "",
      "Side": 0,
-     "Duration": 0.9
+     "Duration": 0.55
     },
     {
      "Kind": "yielding-block",
-     "Title": "감녕이 거칠게 칼을 휘둘러 거리를 벌리다",
+     "Title": "감녕이 거칠게 칼을 휘둘러 기세를 되돌리다",
      "Speech": "",
      "Side": 1,
-     "Duration": 0.9
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "감녕이 맹렬히 파고들며 쌍검을 내리치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-dodge",
+     "Title": "조운이 날렵하게 뒤로 물러서며 틈을 노리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "조운이 질풍같이 찌르자 감녕이 가까스로 쳐내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "hit",
+     "Title": "감녕의 왼손 검이 조운의 팔 보호구를 긁고 지나가다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 창끝을 찔러 감녕의 칼을 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "감녕이 쌍검을 엇걸어 조운의 연환창을 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조운이 재빠르게 몸을 틀어 감녕의 횡베기를 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "hit",
+     "Title": "창끝이 감녕의 어깨갑을 스치며 불꽃을 튀기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "감녕이 거칠게 칼을 휘둘러 기세를 되돌리다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
     },
     {
      "Kind": "talk",
      "Title": "감녕이 혀를 차며 웃다",
-     "Speech": "과연 상산 조자룡, 틈이 없군!",
+     "Speech": "과연 상산 조자룡, 열 합 넘게 몰아붙여도 틈이 없군!",
      "Side": 1,
      "Duration": 2.4
     },
     {
      "Kind": "talk",
      "Title": "조운이 창을 세우며 응수하다",
-     "Speech": "장군 또한 예사 솜씨가 아니오. 허나 여기서 멈출 순 없소!",
+     "Speech": "감 장군 또한 예사 솜씨가 아니오. 허나 여기서 멈출 순 없소!",
      "Side": 0,
-     "Duration": 2.6
+     "Duration": 2.4
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 창끝을 찔러 감녕의 칼을 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "감녕이 쌍검을 엇걸어 조운의 연환창을 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조운이 재빠르게 몸을 틀어 감녕의 횡베기를 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "hit",
+     "Title": "창끝이 감녕의 어깨갑을 스치며 불꽃을 튀기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "감녕이 거칠게 칼을 휘둘러 기세를 되돌리다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "감녕이 맹렬히 파고들며 쌍검을 내리치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-dodge",
+     "Title": "조운이 날렵하게 뒤로 물러서며 틈을 노리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "조운이 질풍같이 찌르자 감녕이 가까스로 쳐내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "hit",
+     "Title": "감녕의 왼손 검이 조운의 팔 보호구를 긁고 지나가다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "block",
+     "Title": "조운이 창끝을 찔러 감녕의 칼을 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "감녕이 쌍검을 엇걸어 조운의 연환창을 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "조운이 재빠르게 몸을 틀어 감녕의 횡베기를 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "hit",
+     "Title": "창끝이 감녕의 어깨갑을 스치며 불꽃을 튀기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
     },
     {
      "Kind": "draw",
-     "Title": "조운과 감녕이 스무 합 끝에 물러서다",
+     "Title": "조운과 감녕이 스물일곱 합 끝에 물러서다",
      "Speech": "",
      "Side": 0,
-     "Duration": 2.0
+     "Duration": 1.8
     }
    ]
   },
@@ -1197,56 +1312,245 @@
    "Outcome": "draw",
    "AllyResult": "stay",
    "EnemyResult": "stay",
-   "Text": "고순과 반장이 열다섯 합을 겨루었으나 승부를 가리지 못했다.",
+   "Text": "고순과 반장이 스물여덟 합을 겨루었으나 승부를 가리지 못했다.",
    "Beats": [
     {
      "Kind": "talk",
      "Title": "반장이 고순의 앞을 가로막다",
      "Speech": "단양 산골 놈들이 어디서 감히 기어들어 오느냐!",
      "Side": 1,
-     "Duration": 2.8
+     "Duration": 2.6
     },
     {
      "Kind": "talk",
      "Title": "고순이 말없이 창을 들다",
      "Speech": "……비키시오.",
      "Side": 0,
-     "Duration": 2.0
+     "Duration": 1.8
     },
     {
      "Kind": "approach",
      "Title": "고순과 반장이 격돌하다",
      "Speech": "",
      "Side": 0,
-     "Duration": 1.2
+     "Duration": 1.1
     },
     {
      "Kind": "block",
-     "Title": "고순이 방패를 앞세워 반장의 대도를 막아 내다",
+     "Title": "고순이 묵묵히 창을 세워 반장의 대도를 막아 내다",
      "Speech": "",
      "Side": 0,
-     "Duration": 0.9
+     "Duration": 0.55
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "반장이 힘껏 내려쳤으나 창대에 밀려 물러서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "고순이 빈틈없는 보법으로 밀고 들어가 찌르다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
     },
     {
      "Kind": "critical-block",
-     "Title": "반장이 힘을 실어 내리치나 고순이 꿈쩍하지 않다",
+     "Title": "반장이 이를 악물고 대도로 정면에서 받아 치다",
      "Speech": "",
      "Side": 1,
-     "Duration": 0.9
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "고순이 반장의 거친 일격을 간발의 차로 흘려 보내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
     },
     {
      "Kind": "hit",
-     "Title": "고순의 창이 반장의 투구를 스치다",
+     "Title": "고순의 창끝이 반장의 갑주 자락을 꿰뚫다",
      "Speech": "",
      "Side": 0,
-     "Duration": 0.9
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-yielding-block",
+     "Title": "반장이 악을 쓰며 반격했으나 고순의 방어를 뚫지 못하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-dodge",
+     "Title": "반장이 급히 몸을 숙여 치명적인 찌르기를 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "block",
+     "Title": "두 장수의 병기가 묵직한 쇳소리를 내며 부딪히다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "block",
+     "Title": "고순이 묵묵히 창을 세워 반장의 대도를 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "반장이 힘껏 내려쳤으나 창대에 밀려 물러서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "고순이 빈틈없는 보법으로 밀고 들어가 찌르다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "반장이 이를 악물고 대도로 정면에서 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "고순이 반장의 거친 일격을 간발의 차로 흘려 보내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "talk",
+     "Title": "반장이 땀을 훔치며 노려보다",
+     "Speech": "칫, 말도 없는 놈이 창은 쇠몽둥이처럼 묵직하군!",
+     "Side": 1,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "talk",
+     "Title": "고순이 창끝을 겨누다",
+     "Speech": "더 지체할 틈은 없소.",
+     "Side": 0,
+     "Duration": 2.0
+    },
+    {
+     "Kind": "block",
+     "Title": "고순이 묵묵히 창을 세워 반장의 대도를 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "반장이 힘껏 내려쳤으나 창대에 밀려 물러서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "고순이 빈틈없는 보법으로 밀고 들어가 찌르다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "반장이 이를 악물고 대도로 정면에서 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "고순이 반장의 거친 일격을 간발의 차로 흘려 보내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "hit",
+     "Title": "고순의 창끝이 반장의 갑주 자락을 꿰뚫다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-yielding-block",
+     "Title": "반장이 악을 쓰며 반격했으나 고순의 방어를 뚫지 못하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-dodge",
+     "Title": "반장이 급히 몸을 숙여 치명적인 찌르기를 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "block",
+     "Title": "두 장수의 병기가 묵직한 쇳소리를 내며 부딪히다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "block",
+     "Title": "고순이 묵묵히 창을 세워 반장의 대도를 막아 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "반장이 힘껏 내려쳤으나 창대에 밀려 물러서다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "고순이 빈틈없는 보법으로 밀고 들어가 찌르다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "반장이 이를 악물고 대도로 정면에서 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 0.55
+    },
+    {
+     "Kind": "dodge",
+     "Title": "고순이 반장의 거친 일격을 간발의 차로 흘려 보내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 0.55
     },
     {
      "Kind": "draw",
-     "Title": "병사들이 뒤엉키며 두 장수가 물러서다",
+     "Title": "고순과 반장이 스물여덟 합 끝에 물러서다",
      "Speech": "",
      "Side": 0,
-     "Duration": 2.0
+     "Duration": 1.8
     }
    ]
   }

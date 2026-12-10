@@ -1,0 +1,302 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   22,
+   19
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_moling_camp",
+   "Name": "말릉 근교 · 유비군 진영",
+   "PopulationNote": "말릉 결전 출진 직전 유비군 이중 목책 진영. 출발 직전의 핵심 장수들과 종군 도구상, 진영 수비병만 배치",
+   "Music": "quiet-water",
+   "At": [
+    22,
+    19
+   ],
+   "People": {
+    "제갈량": {
+     "At": [
+      20,
+      17
+     ],
+     "Face": "SE",
+     "Sortie": {
+      "Ask": "각 부대를 출진시키고 말릉 결전을 시작하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhugeliang",
+       "황충·방통의 말릉 유인군과 위연의 감녕 추격대, 그리고 고순의 별동대까지 모두 채비를 마쳤습니다. 주공께서 명을 내리시면 바로 움직입니다."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      24,
+      17
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "pangtong",
+       "한승 노장과 함께 말릉성 앞을 한바탕 흔들어 놓겠소. 손권이 속아 넘어와 본영을 치러 나오면, 그때가 바로 판을 뒤집을 때요."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      21,
+      23
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "zhaoyun",
+       "본영 호위는 제게 맡겨 주십시오. 감녕이든 육손이든 주공 앞까지 한 걸음도 들이지 않겠습니다."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      9,
+      17
+     ],
+     "Face": "NW",
+     "Sprite": "huangzhong_crossbow",
+     "Talk": [
+      [
+       "huangzhong",
+       "이번엔 놈들 쾌선대가 달아나지 못하게 단단히 붙들어 매겠소. 사원 선생과 말릉 쪽을 두드리다 신호가 오면 곧장 돌아오겠소."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      37,
+      17
+     ],
+     "Face": "SE",
+     "Sprite": "royal_guard",
+     "Talk": [
+      [
+       "weiyan",
+       "감녕 그 녀석, 이번엔 꼭 꼬리를 잡아 끌어내리겠습니다! 추격을 마치면 지체 없이 본영으로 돌아오겠습니다."
+      ]
+     ]
+    },
+    "고순": {
+     "At": [
+      22,
+      31
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "gaoshun",
+       "출발 준비 되었습니다. 명을 완수하겠습니다."
+      ]
+     ]
+    },
+    "종군 도구상": {
+     "At": [
+      16,
+      27
+     ],
+     "Face": "SE",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Shop": "moling_camp",
+     "Chatter": "출진 전에 군량과 약재 챙겨 가십시오!|장강 건너온 신선한 약재가 넉넉합니다",
+     "Talk": [
+      [
+       "종군 도구상",
+       "큰 싸움이 코앞이라 하니 약재며 말이며 미리 든든히 챙겨 두십시오."
+      ]
+     ]
+    },
+    "촉군 문지기": {
+     "At": [
+      21,
+      35
+     ],
+     "Face": "SW",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Chatter": "네 방향 입구는 한 치도 물러서지 말고 지켜라!|이중 목책 안으로 적을 들여보낼 수 없다",
+     "Talk": [
+      [
+       "촉군 문지기",
+       "동서남북 네 입구마다 수비병을 단단히 세워 두었습니다. 안심하십시오, 주공!"
+      ]
+     ]
+    },
+    "촉군 궁병": {
+     "At": [
+      28,
+      31
+     ],
+     "Face": "SW",
+     "Sprite": "archer",
+     "Faction": "shu",
+     "Chatter": "목책 너머로 강 안개가 점점 짙어지는군|화살통을 가득 채워 두자",
+     "Talk": [
+      [
+       "촉군 궁병",
+       "외곽 목책 뒤에서 시위를 당길 채비를 마쳤습니다. 오나라 놈들이 코앞까지 다가오면 비처럼 퍼부어 주겠습니다."
+      ]
+     ]
+    },
+    "촉군 수병": {
+     "At": [
+      7,
+      19
+     ],
+     "Face": "SE",
+     "Sprite": "marine",
+     "Faction": "shu",
+     "Chatter": "장강 물안개가 벌써 몰려오고 있군|황충 장군님 출항 채비 끝났습니다",
+     "Talk": [
+      [
+       "촉군 수병",
+       "서쪽 강변에 배를 모두 대기시켜 두었습니다. 육손의 쾌선대가 다시 기습하더라도 이번엔 당하지 않겠습니다."
+      ]
+     ]
+    },
+    "촉군 보초": {
+     "At": [
+      22,
+      4
+     ],
+     "Face": "NE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Chatter": "북쪽 구릉 너머에 깃발이 어른거리는 것 같기도 하고……|봉화가 오르면 즉시 알려라",
+     "Talk": [
+      [
+       "촉군 보초",
+       "북쪽 말릉 방면에 척후들이 오가는 기척이 잦아졌습니다. 눈을 떼지 않고 살피겠습니다."
+      ]
+     ]
+    },
+    "촉군 군수병": {
+     "At": [
+      12,
+      23
+     ],
+     "Face": "SE",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Chatter": "남서쪽 마당에 종군 도구상이 짐을 풀었네|출진 전에 약부터 챙겨 두게",
+     "Talk": [
+      [
+       "촉군 군수병",
+       "남서쪽 목책 안쪽에 종군 도구상이 자리를 잡았습니다. 출진 전에 필요한 물자가 있으시면 들러 보십시오."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양에 남아 북쪽 번성과 위군의 동태를 살피고 있다"
+  },
+  "xushu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "관우를 보좌해 양양 방어를 총괄하고 있다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 북문 수비를 맡고 있다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 성벽 순찰을 맡고 있다"
+  },
+  "mifang": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "강릉 창고와 후방 보급로를 지키고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "강릉 성문",
+   "Reason": "강릉 성문 경비를 맡고 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "법정·장임과 함께 한중을 지키고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "장비와 함께 한중 방어를 총괄하고 있다"
+  },
+  "zhangren": {
+   "Where": "elsewhere",
+   "Place": "한중 (남정·장안 방면)",
+   "Reason": "장비·법정과 함께 한중 요충지를 지키고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "양양 구원을 마치고 상용으로 돌아가 방비를 맡고 있다"
+  },
+  "mengda": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "이엄과 함께 상용을 지키고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "상용 북쪽 경계를 순찰하고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "성도 관청과 익주 후방 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "성도 후방 정무를 돕고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 군량고",
+   "Reason": "양양 보급 물자를 정리하고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "형주 후방 연락망과 군량 수송을 맡고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 정무를 살피고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 남쪽 연락로를 점검하고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "형주 병참과 군량 출납을 맡고 있다"
+  }
+ }
+}

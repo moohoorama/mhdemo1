@@ -212,7 +212,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case "seed_officer":
 		w, h = seedOfficerW, seedOfficerH
 	case "cloud_login":
-		w, h = 560, 410
+		w, h = 560, 476
 	}
 	// the window in a frame with room for its title plate and shadow; a sheet has no plate
 	pad, strip := 40, closeStrip

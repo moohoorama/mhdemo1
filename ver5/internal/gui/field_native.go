@@ -367,7 +367,7 @@ func (f *Field) nativeSites(items *[]drawItem) {
 				}
 			}
 			*items = append(*items, drawItem{y: py - .1, rect: f.mapRect(s, px/K, py/K), draw: func() {
-				if f.look(at.X, at.Y) == "lit" {
+				if f.look(at.X, at.Y) == "lit" || (site == 'B' && f.look(at.X, at.Y) == "flame" && f.beaconStyle != 1) {
 					if lit, ok := f.A.Props[name+"_lit"]; ok {
 						f.blit(f.Canvas, lit.Sprite, px, py, nil)
 						f.tintSite(lit.Sprite, px, py, at, 1)

@@ -298,8 +298,9 @@
     "Portrait": "handang",
     "Faction": "wu",
     "Palette": {
-     "themeA": "#202020",
-     "themeC": "#a02020"
+     "iron": "#464c56",
+     "themeA": "#282428",
+     "themeB": "#c43028"
     }
    }
   },
@@ -1830,9 +1831,9 @@
     "Scene": "sunquan_noncombat",
     "Portrait": "sunquan",
     "Palette": {
-     "themeA": "#f2d670",
-     "themeB": "#22344c",
-     "iron": "#f5e298"
+     "iron": "#f5d460",
+     "themeA": "#782440",
+     "themeC": "#ffe680"
     }
    }
   },
@@ -6357,7 +6358,7 @@
    "Class": "marine",
    "Stats": [
     84,
-    74,
+    88,
     58,
     78,
     70,
@@ -6475,9 +6476,9 @@
     "Faction": "wu",
     "Portrait": "zhoutai",
     "Palette": {
-     "themeA": "#1f242b",
-     "themeB": "#3e6262",
-     "iron": "#d8c494"
+     "iron": "#363c46",
+     "themeA": "#1e6058",
+     "themeC": "#cfd8e3"
     }
    }
   },
@@ -6513,10 +6514,12 @@
     "Faction": "wu",
     "Portrait": "lingtong",
     "Palette": {
-     "horseSkin": "#e6e0d4",
-     "saddle": "#24485c",
-     "iron": "#e8cf86",
-     "themeA": "#263848"
+     "horseSkin": "#f0ece2",
+     "horseMane": "#f5f2eb",
+     "saddle": "#243e66",
+     "iron": "#d6e4f2",
+     "themeA": "#b82828",
+     "themeC": "#f2d050"
     }
    }
   },
@@ -6551,9 +6554,9 @@
     "Faction": "wu",
     "Portrait": "zhuran",
     "Palette": {
-     "themeA": "#244038",
-     "themeB": "#d8c078",
-     "iron": "#e0d0a0"
+     "iron": "#e07e42",
+     "themeA": "#1d644c",
+     "themeB": "#f2d060"
     }
    }
   },
@@ -6589,10 +6592,12 @@
     "Faction": "wu",
     "Portrait": "zhuhuan",
     "Palette": {
-     "horseSkin": "#262220",
-     "saddle": "#d4a848",
-     "iron": "#f0d478",
-     "themeA": "#4c2c1c"
+     "horseSkin": "#2c282a",
+     "horseMane": "#7c3820",
+     "saddle": "#a82828",
+     "iron": "#d89642",
+     "themeA": "#1e5238",
+     "themeC": "#f2e8cc"
     }
    }
   },
@@ -6627,9 +6632,9 @@
     "Faction": "wu",
     "Portrait": "quanzong",
     "Palette": {
-     "themeA": "#2c3a54",
-     "themeB": "#e0c470",
-     "iron": "#e8d8a0"
+     "iron": "#e6eef8",
+     "themeA": "#264890",
+     "themeC": "#d04438"
     }
    }
   },
@@ -6666,9 +6671,10 @@
     "Faction": "wu",
     "Portrait": "zhugejin",
     "Palette": {
-     "themeA": "#e8e0cc",
-     "themeB": "#2f4f4f",
-     "themeC": "#c89e48"
+     "themeA": "#efe6cf",
+     "horseSkin": "#2d7a72",
+     "themeC": "#e8c458",
+     "saddle": "#1f4d4a"
     }
    }
   },
@@ -6705,9 +6711,10 @@
     "Faction": "wu",
     "Portrait": "zhangzhao",
     "Palette": {
-     "themeA": "#e4e0d4",
-     "themeB": "#1e2a40",
-     "themeC": "#d8b24c"
+     "themeA": "#68305a",
+     "horseSkin": "#dcd8e0",
+     "themeC": "#f2cf58",
+     "saddle": "#3a1a34"
     }
    }
   },
@@ -6742,9 +6749,9 @@
     "Faction": "wu",
     "Portrait": "lufan",
     "Palette": {
-     "themeA": "#e0d4b8",
-     "themeB": "#483050",
-     "iron": "#f0d070"
+     "themeA": "#8e2c44",
+     "themeB": "#ecc856",
+     "iron": "#e8eef6"
     }
    }
   },
@@ -6779,9 +6786,10 @@
     "Faction": "wu",
     "Portrait": "guyong",
     "Palette": {
-     "themeA": "#384654",
-     "themeB": "#c8c2b4",
-     "themeC": "#242c34"
+     "themeA": "#283c68",
+     "horseSkin": "#6e829c",
+     "themeC": "#d6b672",
+     "saddle": "#242a34"
     }
    }
   },
@@ -6816,9 +6824,9 @@
     "Faction": "wu",
     "Portrait": "yufan",
     "Palette": {
-     "themeA": "#323828",
-     "themeB": "#d4a860",
-     "themeC": "#1e221a"
+     "themeA": "#2e5c3e",
+     "themeB": "#e2b866",
+     "iron": "#786048"
     }
    }
   }

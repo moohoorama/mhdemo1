@@ -2,15 +2,20 @@ package com.orca.srpg.ver5;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.media.AudioManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputType;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.EditText;
 import android.widget.TextView;
 import com.orca.srpg.mobile.Mobile;
+import com.orca.srpg.mobile.PlatformBridge;
 import com.orca.srpg.mobile.EbitenView;
 import com.orca.srpg.ebitenmobileview.Ebitenmobileview;
 import java.io.File;
@@ -40,6 +45,15 @@ public final class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 unpackAssets();
+                Mobile.setBridge(new PlatformBridge() {
+                    @Override public void openTextInput(long reqID, String title, String initial, boolean masked) {
+                        runOnUiThread(() -> showTextInputDialog(reqID, title, initial, masked));
+                    }
+
+                    @Override public void openURL(String url) {
+                        runOnUiThread(() -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))));
+                    }
+                });
                 Mobile.start(getFilesDir().getAbsolutePath(), java.util.TimeZone.getDefault().getID());
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
@@ -121,6 +135,52 @@ public final class MainActivity extends Activity {
             } else if (!name.equals(".revision-v2") && !bundledFiles.contains(name) && !child.delete()) {
                 throw new IOException("Cannot remove old runtime asset: " + child);
             }
+        }
+    }
+
+    private void showTextInputDialog(long reqID, String title, String initial, boolean masked) {
+        if (isFinishing() || isDestroyed()) {
+            Mobile.submitTextInput(reqID, false, "");
+            return;
+        }
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        if (masked) {
+            input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        } else {
+            input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        }
+        if (initial != null) {
+            input.setText(initial);
+            input.setSelection(initial.length());
+        }
+        new AlertDialog.Builder(this)
+            .setTitle(title)
+            .setView(input)
+            .setPositiveButton("확인", (d, w) -> Mobile.submitTextInput(reqID, true, input.getText().toString()))
+            .setNegativeButton("취소", (d, w) -> Mobile.submitTextInput(reqID, false, ""))
+            .setOnCancelListener(d -> Mobile.submitTextInput(reqID, false, ""))
+            .show();
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleOAuthIntent(intent);
+    }
+
+    private void handleOAuthIntent(Intent intent) {
+        if (intent == null) return;
+        Uri data = intent.getData();
+        if (data == null || !"com.orca.srpg.ver5".equals(data.getScheme())) return;
+        String err = data.getQueryParameter("error");
+        if (err != null && !err.isEmpty()) {
+            Mobile.submitOAuthCode("", "Google 로그인 취소: " + err);
+            return;
+        }
+        String code = data.getQueryParameter("code");
+        if (code != null && !code.isEmpty()) {
+            Mobile.submitOAuthCode(code, "");
         }
     }
 

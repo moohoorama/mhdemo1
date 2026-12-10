@@ -98,7 +98,7 @@ func TestMarchReachesItsGoalWithoutFightingAFarAwayHero(t *testing.T) {
 }
 
 func TestMarchFightsWhatItMeetsOnTheWay(t *testing.T) {
-	goal := content.Point{X: 0, Y: 6}
+	goal := content.Point{X: 0, Y: 2}
 	e := battle(t, func(s *content.Stage) { s.Enemies[0].Policy, s.Enemies[0].Goal = "march", &goal })
 	hurt := false
 	for i := 0; i < 6 && !hurt; i++ {

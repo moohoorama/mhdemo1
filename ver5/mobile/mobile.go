@@ -52,3 +52,30 @@ func setZone(zone string) {
 
 // Back queues Escape on the game thread instead of mutating GUI state from Java.
 func Back() { gui.RequestBack() }
+
+// PlatformBridge lets MainActivity provide native text input and browser launch on Android.
+type PlatformBridge interface {
+	OpenTextInput(reqID int, title, initial string, masked bool)
+	OpenURL(url string)
+}
+
+// SetBridge wires Android Activity helpers into the GUI.
+func SetBridge(b PlatformBridge) {
+	if b == nil {
+		gui.AndroidTextInput = nil
+		gui.AndroidOpenURL = nil
+		return
+	}
+	gui.AndroidTextInput = b.OpenTextInput
+	gui.AndroidOpenURL = b.OpenURL
+}
+
+// SubmitTextInput delivers the result of a native Android EditText dialog back to Go.
+func SubmitTextInput(reqID int, ok bool, text string) {
+	gui.SubmitAndroidTextInput(reqID, ok, text)
+}
+
+// SubmitOAuthCode delivers the Google OAuth authorization code from an Android deep link.
+func SubmitOAuthCode(code, errMsg string) {
+	gui.SubmitAndroidOAuthCode(code, errMsg)
+}

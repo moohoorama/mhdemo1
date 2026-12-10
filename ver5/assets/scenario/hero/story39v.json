@@ -1,6 +1,51 @@
 {
  "Nodes": [
   {
+   "ID": "c39v-pre1",
+   "Kind": "scene",
+   "Place": "장강 남안 · 보급 수로"
+  },
+  {
+   "ID": "c39v-pre2",
+   "Kind": "say",
+   "Speaker": "soldier",
+   "Listener": "huangzhong",
+   "Text": "장군! 육손의 쾌선대가 이미 안개 속으로 빠져나갔습니다! 보급선이 반파되고 병사들이 물에 떠내려가고 있습니다!"
+  },
+  {
+   "ID": "c39v-pre3",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "soldier",
+   "Text": "……또 늦었군. 수로에 훤한 놈들이 불만 지르고 번개같이 사라지는구나. 서둘러 살아남은 병사들부터 건져 올려라!"
+  },
+  {
+   "ID": "c39v-pre4",
+   "Kind": "scene",
+   "Place": "말릉 근교 · 호족 대저택 앞"
+  },
+  {
+   "ID": "c39v-pre5",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "official",
+   "Text": "도적 떼는 어디 있습니까?! 감녕의 약탈대가 들이닥쳤다는 급보를 받고 달려왔소!"
+  },
+  {
+   "ID": "c39v-pre6",
+   "Kind": "say",
+   "Speaker": "official",
+   "Listener": "weiyan",
+   "Text": "……이미 떠났소. 감녕이란 자가 곡식 창고에 불을 지르고, 남은 식량까지 싹 쓸어 가 버렸소……."
+  },
+  {
+   "ID": "c39v-pre7",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "official",
+   "Text": "젠장, 이번에도 한 발 늦었군! 본영으로 돌아가 주공께 아뢰어야겠다."
+  },
+  {
    "ID": "c39v-start",
    "Kind": "scene",
    "Place": "말릉 근교 · 유비군 진영"
@@ -123,6 +168,11 @@
    "Speaker": "liubei",
    "Listener": "zhugeliang·pangtong",
    "Text": "육손의 도전을 받아들이겠네. 각자 채비를 갖추게!"
+  },
+  {
+   "ID": "c39v-walk-camp",
+   "Kind": "explore",
+   "Explore": "explore39v_camp"
   },
   {
    "ID": "c39v-battle",

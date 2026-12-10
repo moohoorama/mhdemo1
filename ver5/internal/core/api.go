@@ -1280,5 +1280,29 @@ func (e *Engine) FogVisionCells() []content.Point {
 			}
 		}
 	}
+	// Lit beacons clear fog within 3 Manhattan tiles so the signal fire remains visible.
+	if e.state.Stage >= 0 && e.state.Stage < len(e.data.Stages) {
+		st := e.data.Stages[e.state.Stage]
+		const beaconVision = 3
+		for y := 0; y < st.Height; y++ {
+			for x := 0; x < st.Width; x++ {
+				c := e.Cell(x, y)
+				if c.Structure != 'B' || (c.State != 'F' && c.State != 'L') {
+					continue
+				}
+				for dy := -beaconVision; dy <= beaconVision; dy++ {
+					for dx := -beaconVision; dx <= beaconVision; dx++ {
+						if abs(dx)+abs(dy) > beaconVision {
+							continue
+						}
+						nx, ny := x+dx, y+dy
+						if nx >= 0 && ny >= 0 && nx < st.Width && ny < st.Height {
+							set[content.Point{X: nx, Y: ny}] = true
+						}
+					}
+				}
+			}
+		}
+	}
 	return sortedCells(set)
 }

@@ -1,0 +1,85 @@
+{
+ "Scenes": {
+  "c34r-start": {
+   "Map": "S_chengdu",
+   "Music": "suno-story",
+   "Nodes": ["c34r-start", "c34r-a01", "c34r-a02", "c34r-a03", "c34r-a04", "c34r-a05", "c34r-a06"],
+   "Ambient": [{"CamAt": [22, 12]}],
+   "Cast": {
+    "유비": {"At": [22, 11], "Face": "SW"},
+    "제갈량": {"At": [20.5, 11.5], "Face": "SE"},
+    "법정": {"At": [23.5, 11.5], "Face": "NW"},
+    "장비": {"At": [22, 13], "Face": "NE"}
+   },
+   "Beats": {
+    "c34r-a04": [
+     [
+      [{"Actor": "장비", "Move": [22, 12.5], "Face": "NE"}]
+     ]
+    ]
+   }
+  },
+  "c34r-camp-scene": {
+   "Map": "S_waguan_camp",
+   "Music": "suno-story",
+   "Nodes": ["c34r-camp-scene", "c34r-b01", "c34r-b02", "c34r-b03", "c34r-b04", "c34r-b05", "c34r-b06"],
+   "Ambient": [{"CamAt": [11, 10]}],
+   "Cast": {
+    "장비": {"At": [11, 9], "Face": "SW"},
+    "위연": {"At": [9.5, 10.5], "Face": "NE"},
+    "뇌동": {"At": [12.5, 10.5], "Face": "NW"}
+   },
+   "Beats": {
+    "c34r-b04": [
+     [
+      [{"Actor": "장비", "Move": [11.5, 9.5], "Face": "SE"}]
+     ]
+    ],
+    "c34r-b06": [
+     [
+      [{"Actor": "장비", "Move": [10.5, 9.5], "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c34r-open": {
+   "Map": "S_waguan_camp",
+   "Music": "golden-bamboo",
+   "Nodes": ["c34r-open", "c34r-o01"],
+   "Ambient": [{"CamAt": [11, 10]}],
+   "Cast": {
+    "장비": {"At": [11, 9.5], "Face": "SW"},
+    "위연": {"At": [10, 10.5], "Face": "NE"},
+    "뇌동": {"At": [12, 10.5], "Face": "NW"}
+   }
+  },
+  "c34r-after": {
+   "Map": "S_chengdu",
+   "Music": "suno-story",
+   "Nodes": [
+    "c34r-after", "c34r-z01", "c34r-z02", "c34r-z03", "c34r-z04",
+    "c34r-z05", "c34r-z06", "c34r-z07", "c34r-z08", "c34r-z09",
+    "c34r-z10", "c34r-z11", "c34r-z12", "c34r-z13", "c34r-z14",
+    "c34r-z15", "c34r-z16", "c34r-z17"
+   ],
+   "Ambient": [{"CamAt": [22, 12]}],
+   "Cast": {
+    "유비": {"At": [22, 11], "Face": "SW"},
+    "제갈량": {"At": [20.5, 12], "Face": "SE"},
+    "유파": {"At": [23.5, 12], "Face": "NW"}
+   },
+   "Beats": {
+    "c34r-z10": [
+     [
+      [{"Actor": "제갈량", "Move": [21, 12], "Face": "SE"}]
+     ]
+    ],
+    "c34r-z17": [
+     [
+      [{"Actor": "유파", "Move": [25.5, 14], "Face": "SE"}]
+     ]
+    ]
+   }
+  }
+ }
+}

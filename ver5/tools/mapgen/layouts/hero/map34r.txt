@@ -1,0 +1,39 @@
+# 36x30 파서 전투 · 술 취한 장비 (B34R) — 험준한 산악 협곡 & 구릉·숲 샛길 양단 기습
+# 방위: +x=SE(동), -x=NW(서), +y=SW(남), -y=NE(북)
+# 성벽/관문 없음. 바위산(n--) 사이로 굽이치는 협곡 본길(d--)과 험한 구릉·숲 샛길(u--, gt-, gt-).
+# 서쪽 샛길(x=0..14, y=12..16): 바위산 사이 구릉(u--)·숲(gt-/gt-)으로 난 험로 — 맵 서쪽 끝에서 이어져 나옴.
+#   -> 장비 무리는 이미 샛길 출구를 빠져나와 협곡 중앙(x=15..16, y=14..15)을 가로질러 장합군을 두 동강 냄!
+# 북동 샛길(x=20..35, y=3..6): 바위산 사이 구릉·숲(u--, gt-)으로 난 험로 — 맵 북동쪽 끝에서 장합 영채 옆으로 이어짐.
+#   -> 위연 무리는 샛길을 빠져나와 장합 본진 영채 바로 옆(x=19..21, y=5..6)을 기습!
+# 남쪽 본진(x=14..20, y=23..27): 동맹 뇌동+궁병 자리 고수(17,25 lk-)
+
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- d-- d-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- d-- d-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- d-- d-- g-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- gz- gz- d-- d-- gz- gz- g-- u-- gt- u-- u-- n-- n-- n-- n-- n-- u-- gt- u-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- gz- g-- d-- d-- g-- gz- g-- g-- u-- gt- u-- gt- u-- u-- gt- u-- u-- u-- gt- u-- u-- u--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- gz- g-- d-- lk- g-- gz- g-- g-- g-- u-- u-- u-- gt- u-- u-- gt- u-- u-- n-- n-- u-- u--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- gz- gz- d-- d-- gz- gz- g-- gt- u-- gt- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- g-- d-- d-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+u-- gt- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- gt- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+u-- u-- gt- u-- gt- u-- u-- gt- u-- gt- u-- gt- u-- g-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- u-- u-- gt- u-- gt- u-- u-- gt- u-- gt- u-- gt- g-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- u-- u-- u-- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- d-- d-- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- d-- d-- g-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- gz- gz- d-- d-- gz- gz- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- gz- g-- d-- d-- g-- gz- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- gz- g-- d-- lk- g-- gz- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- gz- gz- d-- d-- gz- gz- g-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- g-- g-- d-- d-- g-- g-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- u-- u-- d-- d-- u-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- d-- d-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--

@@ -96,6 +96,7 @@ go run ./cmd/_autoplay calibrate -player rule -route <romance|virtual> -stage <S
    caffeinate -d -i go run ./cmd/_uidemo-vm -ui autoplay -stage <STAGE_ID> -trace reports/autoplay/<stage_id>_win.jsonl -frames 60000 -mp4 ../result/YYYYMMDD/<ch>-impl/<stage_id>_clear.mp4
    ```
    - MP4 생성 후 `read_file`로 캡처 PNG들을 직접 육안 확인해 UI 잘림, 시선 오류, 외곽 벽 돌출 등이 없는지 검증한다.
+   - **Google Drive 업로드 (`srpgtemp`)**: 드라이브 업로드가 가능한 환경이면 생성한 MP4를 Google Drive의 `srpgtemp` 디렉토리에 업로드해 공유 링크를 리포트·보고에 포함하고, `srpgtemp` 디렉토리 내 **1주일(7일) 이상 지난 파일은 삭제**해 정리한다.
 
 ## 5. 최종 리포트 작성 및 기록
 

@@ -236,6 +236,12 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 	var items []drawItem
 	for _, p := range f.looksInOrder() {
 		look := f.looks[p]
+		if f.Tile(p.X, p.Y) == 'B' && f.beaconStyle >= 0 && (look == "flame" || look == "lit") {
+			cx, cy := f.Center(float64(p.X), float64(p.Y))
+			cy -= f.Lift(p.X, p.Y)
+			items = append(items, f.beaconFireItems(p, cx, cy, clockMS)...)
+			continue
+		}
 		if look != "ember" && look != "flame" {
 			continue
 		}
@@ -285,6 +291,204 @@ func (f *Field) stateItems(clockMS float64) []drawItem {
 		if f.fireStyle >= 0 {
 			items = append(items, f.scorchFireItems(p, look, cx, cy, clockMS, wind, leanSign)...)
 		}
+	}
+	return items
+}
+
+// beaconFireItems draws fire and smoke anchored on top of a beacon tower's brazier (dy = -27 from cell center).
+func (f *Field) beaconFireItems(p image.Point, cx, cy, clockMS float64) []drawItem {
+	const brazierDY = -27.0
+	bx, by := cx, cy+brazierDY
+	wind := f.weather.kind == "wind"
+	leanSign := 1.0
+	if wind {
+		if dx, _ := windScreenVec(f.weather.windDir); dx > 0 {
+			leanSign = -1.0
+		}
+	}
+	var items []drawItem
+
+	addTongues := func(n int, spread, kScale float64) {
+		tongue := f.A.Anims["flame_t"]
+		if len(tongue.Frames) == 0 {
+			return
+		}
+		for i := 0; i < n; i++ {
+			a := float64(i)/float64(max(1, n))*2*math.Pi + hash3(p.X, p.Y, 1)*6.28
+			r := spread * (.45 + float64((i*7)%3)*.25)
+			if n <= 2 {
+				r = spread * (float64(i) - 0.5)
+				a = 0
+			}
+			x, y := bx+math.Cos(a)*r*1.4, by+math.Sin(a)*r*0.7
+			k := kScale * (0.92 + 0.16*hash3(p.X+i*3, p.Y+i*5, 13))
+			frame := tongue.Frames[(int(clockMS/float64(tongue.MS))+i*7+p.X*5+p.Y*11)%len(tongue.Frames)]
+			if wind {
+				lean := leanSign * (0.24 + 0.08*math.Sin(clockMS/180+float64(i)*1.9))
+				items = append(items, drawItem{y: cy + 0.2, draw: func() {
+					op := &ebiten.DrawImageOptions{}
+					f.shadeScenery(f.Canvas, op, x, y)
+					op.GeoM.Translate(-frame.PivotX, -frame.PivotY)
+					op.GeoM.Skew(lean, 0)
+					op.GeoM.Scale(k, k)
+					op.GeoM.Translate(math.Round(x), math.Round(y))
+					f.renderOp(f.Canvas, op)
+					f.Canvas.DrawImage(frame.Image, op)
+				}, rect: image.Rect(int(x)-24, int(y)-40, int(x)+24, int(y)+8)})
+			} else {
+				items = append(items, drawItem{y: cy + 0.2, draw: func() { f.blitK(f.Canvas, frame, x, y, k) },
+					rect: image.Rect(int(x)-24, int(y)-40, int(x)+24, int(y)+8)})
+			}
+		}
+	}
+
+	addScorchLayers := func(layers int, scale, alpha, speed float64) {
+		sh, ok := f.A.lookupEffect("spell_scorch")
+		if !ok || len(sh.Frames) < 80 {
+			return
+		}
+		const fStart, fSpan = 16, 60
+		seed := hash3(p.X, p.Y, 19)
+		for k := 0; k < layers; k++ {
+			ox := 0.0
+			if layers > 1 {
+				ox = (float64(k) - 0.5) * 4.0
+			}
+			baseT := (clockMS/1000.0)*speed + seed + float64(k)*0.37
+			for layer := 0; layer < 2; layer++ {
+				ph := math.Mod(baseT+float64(layer)*0.5, 1.0)
+				if ph < 0 {
+					ph += 1.0
+				}
+				a := alpha * math.Sin(ph*math.Pi)
+				if a < 0.03 {
+					continue
+				}
+				idx := min(len(sh.Frames)-1, fStart+int(ph*float64(fSpan)))
+				img := sh.Frames[idx]
+				an := sh.anchor(idx)
+				px, py := bx+ox, by
+				drawA := float32(a)
+				lean := 0.0
+				if wind {
+					lean = leanSign * (0.22 + 0.08*math.Sin(clockMS/200+float64(layer)))
+				}
+				items = append(items, drawItem{y: cy + 0.3, draw: func() {
+					op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+					f.shadeScenery(f.Canvas, op, px, py)
+					op.GeoM.Translate(-an[0], -an[1])
+					if lean != 0 {
+						op.GeoM.Skew(lean, 0)
+					}
+					op.GeoM.Scale(scale, scale)
+					op.GeoM.Translate(math.Round(px), math.Round(py))
+					op.ColorScale.ScaleAlpha(drawA)
+					f.renderOp(f.Canvas, op)
+					f.Canvas.DrawImage(img, op)
+				}, rect: image.Rect(int(px)-36, int(py)-64, int(px)+36, int(py)+16)})
+			}
+		}
+	}
+
+	addGlow := func(gx, gy, baseAlpha float64) {
+		if f.fireGlowImg == nil {
+			f.fireGlowImg = makeFireGlow()
+		}
+		pulse := 0.88 + 0.12*math.Sin(clockMS/220+hash3(p.X, p.Y, 31)*6.28)
+		alpha := float32(baseAlpha * pulse)
+		items = append(items, drawItem{y: cy + 0.1, draw: func() {
+			op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
+			op.GeoM.Translate(-32, -18)
+			op.GeoM.Scale(gx, gy)
+			op.GeoM.Translate(math.Round(bx), math.Round(by-2))
+			op.ColorScale.ScaleAlpha(alpha)
+			op.Blend = ebiten.BlendLighter
+			f.renderOp(f.Canvas, op)
+			f.Canvas.DrawImage(f.fireGlowImg, op)
+		}, rect: image.Rect(int(bx)-36, int(by)-24, int(bx)+36, int(by)+24)})
+	}
+
+	addSparks := func(count int, maxH, life float64) {
+		if f.fireSparkImg == nil {
+			f.fireSparkImg = makeFireSpark()
+		}
+		for i := 0; i < count; i++ {
+			age := math.Mod(clockMS/1000.0/life+hash3(p.X+i*7, p.Y+i*13, 41), 1.0)
+			spreadX := (hash3(p.X+i*3, p.Y+i*5, 43) - 0.5) * 12.0
+			sway := math.Sin(age*math.Pi*2.5+float64(i)*1.7) * 3.0
+			wx := 0.0
+			if wind {
+				wx = -leanSign * age * 18.0
+			}
+			sx := bx + spreadX + sway + wx
+			sy := by - 2 - age*maxH
+			sa := float32(math.Sin(age*math.Pi) * 0.92)
+			sc := 0.72 + 0.45*hash3(p.X+i, p.Y, 47)
+			col := color.NRGBA{R: 255, G: 205, B: 80, A: 255}
+			if i%2 == 1 {
+				col = color.NRGBA{R: 255, G: 130, B: 45, A: 255}
+			}
+			items = append(items, drawItem{y: cy + 0.4, draw: func() {
+				op := &ebiten.DrawImageOptions{}
+				op.GeoM.Translate(-2, -2)
+				op.GeoM.Scale(sc, sc)
+				op.GeoM.Translate(math.Round(sx), math.Round(sy))
+				op.ColorScale.ScaleWithColor(col)
+				op.ColorScale.ScaleAlpha(sa)
+				op.Blend = ebiten.BlendLighter
+				f.renderOp(f.Canvas, op)
+				f.Canvas.DrawImage(f.fireSparkImg, op)
+			}, rect: image.Rect(int(sx)-8, int(sy)-8, int(sx)+8, int(sy)+8)})
+		}
+	}
+
+	addSmoke := func(puffs int, life, vy, sk float64, alpha float32) {
+		puff := f.A.Anims["smoke_t"]
+		if len(puff.Frames) == 0 {
+			return
+		}
+		vx := 7.0 / life
+		if wind {
+			dx, dy := windScreenVec(f.weather.windDir)
+			vx = dx * 48.0
+			vy = dy*18.0 + vy*0.85
+		}
+		for k := 0; k < puffs; k++ {
+			age := math.Mod(clockMS/1000/life+float64(k)/float64(puffs)+hash3(p.X, p.Y, 9), 1)
+			x := bx + (hash3(p.X, p.Y, k)-.5)*7 + age*life*vx
+			y := by - 10 + age*life*vy
+			frame := puff.Frames[min(len(puff.Frames)-1, int(age*float64(len(puff.Frames))))]
+			items = append(items, drawItem{y: cy + 40, draw: func() {
+				op := &ebiten.DrawImageOptions{}
+				f.shadeScenery(f.Canvas, op, x, y)
+				op.ColorScale.ScaleAlpha(alpha)
+				op.GeoM.Scale(sk, sk)
+				op.GeoM.Translate(math.Round(x-frame.PivotX*sk), math.Round(y-frame.PivotY*sk))
+				f.renderOp(f.Canvas, op)
+				f.Canvas.DrawImage(frame.Image, op)
+			}, rect: image.Rect(int(x)-32, int(y)-32, int(x)+32, int(y)+32)})
+		}
+	}
+
+	style := f.beaconStyle
+	if style == 0 {
+		style = 3 // 3안(봉화 전용 굵은 불꽃 + 높은 연기 기둥) 기본 적용
+	}
+	switch style {
+	case 1: // 1안: 화로 위치 보정 + 집약 화염
+		addTongues(3, 3.5, 0.78)
+		addScorchLayers(2, 0.38, 0.85, 0.36)
+		addSmoke(2, 3.4, -14.0, 1.30, 0.48)
+	case 2: // 2안: beacon_lit 도트 + 상단 글로우·불티·연기 하이브리드
+		addGlow(0.48, 0.36, 0.45)
+		addScorchLayers(1, 0.32, 0.72, 0.38)
+		addSparks(6, 28.0, 1.9)
+		addSmoke(2, 3.4, -15.0, 1.25, 0.44)
+	case 3: // 3안: 봉화 전용 굵은 불꽃 + 높은 연기 기둥
+		addGlow(0.62, 0.48, 0.55)
+		addTongues(2, 2.2, 0.88)
+		addScorchLayers(2, 0.46, 0.90, 0.42)
+		addSmoke(4, 3.8, -24.0, 1.60, 0.60)
 	}
 	return items
 }

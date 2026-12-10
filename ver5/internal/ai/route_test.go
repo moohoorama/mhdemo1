@@ -54,24 +54,83 @@ func TestPlanFollowsTheWholeWalk(t *testing.T) {
 		assert.False(t, ok, "no move reaches the way")
 	})
 
-	t.Run("a march goes around a pass an opponent holds", func(t *testing.T) {
+	t.Run("a march goes around a held pass when an open ford is cheaper", func(t *testing.T) {
 		goal := content.Point{X: 1, Y: 0}
 		e := battle(t, func(s *content.Stage) {
 			s.Tiles = riverTiles(6, 0, 7)
 			s.Enemies[0].X, s.Enemies[0].Y = 9, 1
 			s.Enemies[0].Policy, s.Enemies[0].Goal = "march", &goal
 		})
-		e = moveUnit(t, e, "hero", 6, 0) // the hero stands in the near ford
+		e = moveUnit(t, e, "hero", 6, 0)    // defenders hold the near ford together
+		e = moveUnit(t, e, "archer1", 5, 0) // stacked +6/+4 cost exceeds detouring by the far ford
 		for i := 0; i < 2; i++ {
 			enemyTurn(t, e)
 		}
 		b := unit(e, "boss")
-		assert.Greater(t, b.Y, 3, "it walks the long way by the far ford instead of waiting at the held one")
+		assert.Greater(t, b.Y, 3, "it walks the long way by the far ford instead of forcing a defended pass")
 		for i := 0; i < 4; i++ {
 			enemyTurn(t, e)
 		}
 		b = unit(e, "boss")
 		assert.Less(t, b.X, 6, "and gets across")
+	})
+
+	t.Run("planCost charges +6 on an enemy cell and +4 per enemy in 8 surrounding cells", func(t *testing.T) {
+		e := battle(t, func(s *content.Stage) {
+			s.Tiles = riverTiles(11) // open grassland across x=0..10
+			s.Enemies[0].X, s.Enemies[0].Y = 10, 4
+		})
+		e = moveUnit(t, e, "hero", 5, 4)
+		e = moveUnit(t, e, "archer1", 5, 5)
+		o := e.Observe()
+		boss := unit(e, "boss")
+		cost := planCost(e, o, boss)
+		assert.Equal(t, 0, cost(content.Point{X: 8, Y: 4}), "far from opponents")
+		assert.Equal(t, 4, cost(content.Point{X: 4, Y: 3}), "diagonal to 1 opponent (8-way)")
+		assert.Equal(t, 8, cost(content.Point{X: 4, Y: 4}), "adjacent/diagonal to 2 opponents")
+		assert.Equal(t, 10, cost(content.Point{X: 5, Y: 4}), "occupied (+6) + 1 neighbor (+4)")
+	})
+
+	t.Run("a lone guard on a pass does not force a huge detour, but a dense cluster does", func(t *testing.T) {
+		// 12x12 map: river at x=6, near ford at y=1, far ford at y=11 (20-step detour)
+		makeLongRiver := func() []string {
+			rows := make([]string, 12)
+			for y := range rows {
+				cells := make([]string, 12)
+				for i := range cells {
+					cells[i] = "g--"
+				}
+				if y != 1 && y != 11 {
+					cells[6] = "w--"
+				}
+				rows[y] = strings.Join(cells, "")
+			}
+			return rows
+		}
+		goal := content.Point{X: 1, Y: 1}
+		// Case 1: lone guard on near ford (6,1) -> +14 < 20 detour -> push straight through near ford!
+		e1 := battle(t, func(s *content.Stage) {
+			s.Width, s.Height = 12, 12
+			s.Tiles = makeLongRiver()
+			s.Enemies[0].X, s.Enemies[0].Y = 9, 1
+			s.Enemies[0].Policy, s.Enemies[0].Goal = "march", &goal
+		})
+		e1 = moveUnit(t, e1, "hero", 6, 1)
+		e1 = moveUnit(t, e1, "archer1", 0, 11)
+		_, way1 := plan(e1, e1.Observe(), unit(e1, "boss"), []content.Point{goal})
+		assert.Contains(t, way1, content.Point{X: 6, Y: 1}, "lone guard on bridge: push through instead of 20-cell detour")
+
+		// Case 2: 2 guards clustered at (6,1) and (7,1) -> stacked cost > 20 detour -> detour via far ford (6,11)!
+		e2 := battle(t, func(s *content.Stage) {
+			s.Width, s.Height = 12, 12
+			s.Tiles = makeLongRiver()
+			s.Enemies[0].X, s.Enemies[0].Y = 9, 1
+			s.Enemies[0].Policy, s.Enemies[0].Goal = "march", &goal
+		})
+		e2 = moveUnit(t, e2, "hero", 6, 1)
+		e2 = moveUnit(t, e2, "archer1", 7, 1)
+		_, way2 := plan(e2, e2.Observe(), unit(e2, "boss"), []content.Point{goal})
+		assert.Contains(t, way2, content.Point{X: 6, Y: 11}, "clustered guards: route around via open far ford")
 	})
 }
 

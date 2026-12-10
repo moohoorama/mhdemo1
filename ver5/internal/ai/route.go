@@ -85,7 +85,7 @@ func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []con
 			extra = func(p content.Point) int { return k * danger(p) }
 		}
 		dist := walkingFromWith(costs, o, me, goal, extra)
-		way := downhill(dist, content.Point{X: me.X, Y: me.Y})
+		way := downhill(dist, costs, extra, content.Point{X: me.X, Y: me.Y})
 		if way == nil {
 			return dist, nil
 		}
@@ -107,11 +107,19 @@ func goalRoute(e *core.Engine, o core.Observation, me *core.UnitView, goal []con
 	return best, bestWay
 }
 
-// planCost is what a planned walk pays for entering p besides the ground: an opponent's cell, which the walk
-// cannot pass but has to clear first, four turns of walking; a cell beside one, where a turn's walk ends, one.
+const (
+	// PlanEnemyCost is the extra walk cost for stepping onto an opponent's cell.
+	PlanEnemyCost = 6
+	// PlanEnemyNearCost is the extra walk cost per opponent in the 8 surrounding cells.
+	PlanEnemyNearCost = 4
+)
+
+// planCost is what a planned walk pays for entering p besides the ground: an opponent's cell costs
+// PlanEnemyCost (6), and each opponent in the 8 surrounding cells adds PlanEnemyNearCost (4).
+// A lone opponent blocking a bridge or gate adds only a modest penalty so marchers push through instead
+// of detouring across the map, while a dense group of opponents stacks cost and encourages flanking.
 // Own units are walked through, as the engine lets them be.
 func planCost(e *core.Engine, o core.Observation, me *core.UnitView) func(content.Point) int {
-	step := max(1, e.Data().Classes[me.Class].Move)
 	foes := map[content.Point]bool{}
 	for _, v := range o.UnitViews {
 		if v.Faction != me.Faction && v.HP > 0 {
@@ -119,23 +127,31 @@ func planCost(e *core.Engine, o core.Observation, me *core.UnitView) func(conten
 		}
 	}
 	return func(p content.Point) int {
+		cost := 0
 		if foes[p] {
-			return 4 * step
+			cost += PlanEnemyCost
 		}
-		for _, d := range []content.Point{{X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
-			if foes[content.Point{X: p.X + d.X, Y: p.Y + d.Y}] {
-				return step
+		for dx := -1; dx <= 1; dx++ {
+			for dy := -1; dy <= 1; dy++ {
+				if dx == 0 && dy == 0 {
+					continue
+				}
+				if foes[content.Point{X: p.X + dx, Y: p.Y + dy}] {
+					cost += PlanEnemyNearCost
+				}
 			}
 		}
-		return 0
+		return cost
 	}
 }
 
 // plan is how far each cell is from the goal cells along the walk me would plan there (the ground's costs,
 // around opponents and their reach as planCost prices them), and that whole walk from me's cell.
 func plan(e *core.Engine, o core.Observation, me *core.UnitView, goal []content.Point) (*walkGrid, []content.Point) {
-	dist := walkingFromWith(newSteps(e, o, me), o, me, goal, planCost(e, o, me))
-	return dist, downhill(dist, content.Point{X: me.X, Y: me.Y})
+	costs := newSteps(e, o, me)
+	extra := planCost(e, o, me)
+	dist := walkingFromWith(costs, o, me, goal, extra)
+	return dist, downhill(dist, costs, extra, content.Point{X: me.X, Y: me.Y})
 }
 
 // farthest is the cell of way farthest along it that one of the move commands ends on: where me gets this
@@ -156,24 +172,39 @@ func farthest(way []content.Point, options []core.Command) (content.Point, bool)
 }
 
 // downhill is the way down the field from p to a cell at 0, without p; nil when p is off the field.
-func downhill(dist *walkGrid, p content.Point) []content.Point {
+// Each step picks the neighbor q minimizing enterCost(q) + dist(q), matching walkingFromWith's relaxation.
+func downhill(dist *walkGrid, costs *steps, extra func(content.Point) int, p content.Point) []content.Point {
 	cur, ok := dist.get(p.X, p.Y)
 	if !ok {
 		return nil
 	}
 	var way []content.Point
 	for cur > 0 && len(way) < 999 {
-		next, best := p, cur
+		next, bestTotal, bestV := p, cur+1, cur
 		for _, d := range [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
 			qx, qy := p.X+d[0], p.Y+d[1]
-			if v, ok := dist.get(qx, qy); ok && v < best {
-				next, best = content.Point{X: qx, Y: qy}, v
+			v, ok := dist.get(qx, qy)
+			if !ok {
+				continue
+			}
+			c := costs.at(qx, qy)
+			if v == 0 {
+				c = 1
+			}
+			if c == 0 {
+				continue
+			}
+			if extra != nil {
+				c += extra(content.Point{X: qx, Y: qy})
+			}
+			if total := v + c; total < bestTotal || (total == bestTotal && v < bestV) {
+				next, bestTotal, bestV = content.Point{X: qx, Y: qy}, total, v
 			}
 		}
 		if next == p {
 			break
 		}
-		p, cur = next, best
+		p, cur = next, bestV
 		way = append(way, p)
 	}
 	return way

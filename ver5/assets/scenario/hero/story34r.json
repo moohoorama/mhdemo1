@@ -1,0 +1,260 @@
+{
+ "Nodes": [
+  {
+   "ID": "c34r-start",
+   "Kind": "scene",
+   "Place": "성도 · 관아"
+  },
+  {
+   "ID": "c34r-a01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 한중을 얻은 조조가 장합을 파서로 내려보냈습니다. 고을마다 백성과 곡식을 훑어 한중으로 끌고 간다 합니다."
+  },
+  {
+   "ID": "c34r-a02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "파서가 뚫리면 부성과 성도 뒤편이 바로 드러납니다. 다만 장합은 관도 때부터 숱한 싸움을 넘긴 노련한 장수라, 정면으로 부딪치면 안 됩니다."
+  },
+  {
+   "ID": "c34r-a03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕…… 성도에 들어온 지 얼마나 됐다고 또 너를 내보내야 하니, 형으로서 면목이 없구나."
+  },
+  {
+   "ID": "c34r-a04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "아이고, 형님도 참. 방통도 가고 둘째 형도 저 멀리 형주에서 혼자 버티고 있는데, 내가 여기서 편히 누워 있으면 잠이 오겠수?"
+  },
+  {
+   "ID": "c34r-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "나와 공명은 성도에 남아 뒤를 수습하겠네. 부디 몸을 아끼며 싸워 주게."
+  },
+  {
+   "ID": "c34r-a06",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "걱정 마슈, 형. 장합 그놈 코를 납작하게 눌러 놓고 금방 돌아올게유!"
+  },
+  {
+   "ID": "c34r-explore-chengdu",
+   "Kind": "explore",
+   "Explore": "explore34r_chengdu"
+  },
+  {
+   "ID": "c34r-camp-scene",
+   "Kind": "scene",
+   "Place": "파서 · 산간 진영"
+  },
+  {
+   "ID": "c34r-b01",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "안개가 골짜기 바닥까지 자욱하게 내려앉았구먼. 장합 그놈도 오십 일을 버티다 슬슬 좀이 쑤실 때가 됐지."
+  },
+  {
+   "ID": "c34r-b02",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "zhangfei",
+   "Text": "정찰병 말로는 장합 본대가 좁은 골짜기를 따라 길게 내려섰다 하오. 안개가 짙으니 앞뒤가 서로 보이지 않을 거요."
+  },
+  {
+   "ID": "c34r-b03",
+   "Kind": "say",
+   "Speaker": "leitong",
+   "Listener": "zhangfei",
+   "Text": "그런데 장군…… 병사들 사이에선 장군께서 낮부터 술만 드신다고 걱정이 큽니다. 정말 이 본진을 저와 궁병들만 남기고 비우시는 겁니까?"
+  },
+  {
+   "ID": "c34r-b04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "leitong",
+   "Text": "겉으론 술에 곯아떨어진 척했지만 내 속도 타들어가긴 마찬가지였슈. 본진은 자네가 버텨 주게. 놈들이 내려오는 순간 내가 서쪽 샛길로 허리를 끊는다!"
+  },
+  {
+   "ID": "c34r-b05",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "zhangfei",
+   "Text": "흥, 못 믿을 장수는 아니군. 그럼 내 몫은 장합의 뒤쪽 영채겠지."
+  },
+  {
+   "ID": "c34r-b06",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "weiyan",
+   "Text": "맞수. 내가 놈들 허리를 두 동강 내는 동안, 위연 장군이 북쪽 장합 본진 영채를 쳐서 불을 놓아주슈. 본진은 뇌동이 지킬 거니 뒤는 걱정 마슈!"
+  },
+  {
+   "ID": "c34r-explore-camp",
+   "Kind": "explore",
+   "Explore": "explore34r_camp",
+   "Opening": "c34r-open"
+  },
+  {
+   "ID": "c34r-battle",
+   "Kind": "battle",
+   "Stage": "B34R"
+  },
+  {
+   "ID": "c34r-after",
+   "Kind": "scene",
+   "Place": "성도 · 관아"
+  },
+  {
+   "ID": "c34r-z01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "익덕이 파서에서 장합을 쫓아냈다니 참으로 다행이오. 이제 성 안 백성들도 한숨 돌리겠구려."
+  },
+  {
+   "ID": "c34r-z02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "그렇습니다, 주공. 몇 해를 이어진 싸움에 곡식도 인심도 바닥났습니다. 이제 요충지만 굳게 지키며 백성을 쉬게 합시다."
+  },
+  {
+   "ID": "c34r-z03",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "공명 선생의 말씀이 지당하오나, 한중의 조조가 다음 해에도 가만히 앉아 기다려 줄 성싶습니까. 장합을 꺾은 지금 바로 한중으로 치고 올라가야 합니다."
+  },
+  {
+   "ID": "c34r-z04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuba",
+   "Text": "나라고 한중을 잊었겠소. 하지만 군사를 움직이려 해도 당장 쓸 돈이 부족하오."
+  },
+  {
+   "ID": "c34r-z05",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "돈을 주고 물자를 사면 됩니다."
+  },
+  {
+   "ID": "c34r-z06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuba",
+   "Text": "그러니까 그 돈이 부족하다 하지 않소."
+  },
+  {
+   "ID": "c34r-z07",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "돈이 없으면 만들면 됩니다."
+  },
+  {
+   "ID": "c34r-z08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuba",
+   "Text": "창고에 구리마저 바닥났는데 어찌 만든단 말이오."
+  },
+  {
+   "ID": "c34r-z09",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "새로운 돈을 만들면 됩니다. 새 돈은 값어치를 높게 치기에 적은 구리로도 물자를 살 수 있고, 그렇게 거둬들인 물자로 다시 돈을 만들면 됩니다."
+  },
+  {
+   "ID": "c34r-z10",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liuba",
+   "Text": "유파 공! 값어치만 높여 찍어 낸 돈이 시장에 풀리면 물가가 치솟고 백성의 살림은 그날로 무너집니다! 조조와 싸우기도 전에 익주 안부터 곯아터질 것이오!"
+  },
+  {
+   "ID": "c34r-z11",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "zhugeliang",
+   "Text": "그렇다고 한중을 내버려 둔 채 조조가 대군을 몰고 내려오길 기다리시렵니까? 지금 조조의 압박을 끊어 내지 못하면 익주 전체가 숨통이 막힙니다. 재물이 모자라는 것은 한중을 차지해 그곳의 물자로 채우면 될 일입니다!"
+  },
+  {
+   "ID": "c34r-z12",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liuba",
+   "Text": "유파 공, 그것은—"
+  },
+  {
+   "ID": "c34r-z13",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "그만하시오, 공명. ……유파 공의 말이 틀리지 않았소. 방통도 가고, 운장은 홀로 형주를 지키고 있소. 내 나이가 이제 몇인데 여기서 주저앉겠소."
+  },
+  {
+   "ID": "c34r-z14",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공……"
+  },
+  {
+   "ID": "c34r-z15",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuba",
+   "Text": "유파 공, 새 돈을 만드는 일을 맡아 주시오. 한중으로 가겠소."
+  },
+  {
+   "ID": "c34r-z16",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "주공의 높으신 결단, 참으로 백성과 사직을 위한 길입니다. 곧장 준비하겠습니다."
+  },
+  {
+   "ID": "c34r-z17",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "all",
+   "Text": "……역시."
+  },
+  {
+   "ID": "c34r-end",
+   "Kind": "end"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c34r-open",
+   "Kind": "scene",
+   "Place": "파서 · 산간 진영"
+  },
+  {
+   "ID": "c34r-o01",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "채비 다 됐수? 해 떨어지고 안개 짙어지면 바로 움직입시다!"
+  },
+  {
+   "ID": "c34r-open-back",
+   "Kind": "back"
+  }
+ ]
+}

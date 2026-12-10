@@ -57,6 +57,7 @@ type Field struct {
 	weather                      weatherLayers
 	snowPrints                   snowPrints
 	fireStyle                    int           // preview fire tile style: 0=default, 1..4=scorch variants
+	beaconStyle                  int           // preview beacon fire style: 0=default, 1..3=proposals
 	fireGlowImg                  *ebiten.Image // lazily baked warm radial glow for fire tiles
 	fireSparkImg                 *ebiten.Image // lazily baked ember spark dot for fire tiles
 	looks                        map[image.Point]string // the look of the state on a cell, by cell
