@@ -102,10 +102,10 @@ type Merit struct {
 // CutStep is one step of a played cutscene as the replay shows it: a move comes with the cells
 // walked, and a group of units has been told apart into one step per unit.
 type CutStep struct {
-	Kind, Unit, Motion, Facing, Text string
-	Path                             []content.Point `json:",omitempty"`
-	Seconds                          float64         `json:",omitempty"`
-	NoFocus                          bool            `json:",omitempty"`
+	Kind, Unit, Target, Motion, Facing, Text string
+	Path                                     []content.Point `json:",omitempty"`
+	Seconds                                  float64         `json:",omitempty"`
+	NoFocus                                  bool            `json:",omitempty"`
 }
 
 // TileState is the state an event put on a cell (fire on grass) until it runs out. A cell without one

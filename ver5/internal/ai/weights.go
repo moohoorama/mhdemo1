@@ -23,6 +23,12 @@ type Weights struct {
 	SubGoalAreaCap     float64 `json:"sub_goal_area_cap"`    // default 1.10
 	SubGoalVitalCap    float64 `json:"sub_goal_vital_cap"`   // default 1.05
 	HealerVitalPull    float64 `json:"healer_vital_pull"`    // default 0.12
+	SubDuelPull        float64 `json:"sub_duel_pull"`        // default 0.85
+	SubKillPull        float64 `json:"sub_kill_pull"`        // default 0.35
+	SubProtectPull     float64 `json:"sub_protect_pull"`     // default 0.30
+	SubKillWorth       float64 `json:"sub_kill_worth"`       // default 3.50
+	SubDefendNear      float64 `json:"sub_defend_near"`      // default 2.50
+	SubAvoidPen        float64 `json:"sub_avoid_pen"`        // default 20.0
 }
 
 var defaultWeights = Weights{
@@ -46,6 +52,12 @@ var defaultWeights = Weights{
 	SubGoalAreaCap:     1.10,
 	SubGoalVitalCap:    1.05,
 	HealerVitalPull:    0.12,
+	SubDuelPull:        0.85,
+	SubKillPull:        0.35,
+	SubProtectPull:     0.30,
+	SubKillWorth:       3.50,
+	SubDefendNear:      2.50,
+	SubAvoidPen:        20.0,
 }
 
 // DefaultWeights returns a copy of the baseline AI weights.
@@ -83,6 +95,12 @@ func (w Weights) ToSlice() []float64 {
 		w.SubGoalAreaCap,
 		w.SubGoalVitalCap,
 		w.HealerVitalPull,
+		w.SubDuelPull,
+		w.SubKillPull,
+		w.SubProtectPull,
+		w.SubKillWorth,
+		w.SubDefendNear,
+		w.SubAvoidPen,
 	}
 }
 
@@ -121,5 +139,13 @@ func WeightsFromSlice(s []float64) Weights {
 	w.SubGoalAreaCap = clamp(s[17], 0.3, 3.0)
 	w.SubGoalVitalCap = clamp(s[18], 0.3, 3.0)
 	w.HealerVitalPull = clamp(s[19], 0.02, 0.5)
+	if len(s) >= 26 {
+		w.SubDuelPull = clamp(s[20], 0.2, 2.5)
+		w.SubKillPull = clamp(s[21], 0.1, 1.5)
+		w.SubProtectPull = clamp(s[22], 0.1, 1.5)
+		w.SubKillWorth = clamp(s[23], 1.5, 10.0)
+		w.SubDefendNear = clamp(s[24], 1.0, 6.0)
+		w.SubAvoidPen = clamp(s[25], 5.0, 50.0)
+	}
 	return w
 }

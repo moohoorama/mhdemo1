@@ -148,6 +148,12 @@ func SafeWeightsFromResiduals(z [ContextOutputDim]float64) (n, m, w, xp float64,
 		SubGoalAreaCap:     resScale(d.SubGoalAreaCap, z[21], 0.45, 0.60, 2.00),
 		SubGoalVitalCap:    resScale(d.SubGoalVitalCap, z[22], 0.35, 0.60, 1.25),
 		HealerVitalPull:    resScale(d.HealerVitalPull, z[23], 0.50, 0.05, 0.25),
+		SubDuelPull:        d.SubDuelPull,
+		SubKillPull:        d.SubKillPull,
+		SubProtectPull:     d.SubProtectPull,
+		SubKillWorth:       d.SubKillWorth,
+		SubDefendNear:      d.SubDefendNear,
+		SubAvoidPen:        d.SubAvoidPen,
 	}
 
 	// Enforce structural invariants across weights.

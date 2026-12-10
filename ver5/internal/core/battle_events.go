@@ -648,6 +648,11 @@ func (e *Engine) playCutscene(groups [][]content.Step) {
 				case "fall":
 					u.HP = 0
 					steps = append(steps, CutStep{Kind: "fall", Unit: u.ID})
+				case "strike":
+					if tgt := e.standing(st.By); tgt != nil && tgt != u {
+						u.Facing = content.Toward(content.Point{X: u.X, Y: u.Y}, content.Point{X: tgt.X, Y: tgt.Y})
+						steps = append(steps, CutStep{Kind: "strike", Unit: u.ID, Target: tgt.ID, Seconds: st.Seconds})
+					}
 				}
 			}
 			for i := from; i < len(steps); i++ {

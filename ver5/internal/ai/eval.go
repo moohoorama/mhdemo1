@@ -139,7 +139,7 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 			w *= 2
 		}
 		if x.sub.nearDefendArea(u.X, u.Y, 4) {
-			w *= 2.5
+			w *= x.weights().SubDefendNear
 		}
 	} else if slices.Contains(x.victory, u.ID) {
 		if x.FarmKills && x.canFarm() && !x.menaces(u) {
@@ -804,17 +804,20 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 	}
 	if x.sub != nil {
 		w := x.worth(me, me.HP)
+		wt := x.weights()
 		fStep := float64(step)
+		if x.sub.avoidCells[content.Point{X: c.X, Y: c.Y}] {
+			best -= wt.SubAvoidPen * w
+		}
 		if x.sub.duelWalk != nil {
 			delta := float64(far(x.sub.duelWalk, me.X, me.Y) - far(x.sub.duelWalk, c.X, c.Y))
-			best += min(.85*w, max(-.85*w, (.85*w/fStep)*delta))
+			best += min(wt.SubDuelPull*w, max(-wt.SubDuelPull*w, (wt.SubDuelPull*w/fStep)*delta))
 		}
 		if x.sub.goalArea != nil {
 			delta := float64(far(x.sub.goalArea, me.X, me.Y) - far(x.sub.goalArea, c.X, c.Y))
-			wt := x.weights()
 			capVal := wt.SubGoalAreaCap * w
 			if x.sub.rushLimit > 0 && !keepBack {
-				capVal = 1.25 * w
+				capVal = max(1.25, wt.SubGoalAreaCap*1.15) * w
 			} else if keepBack {
 				capVal = wt.SubGoalVitalCap * w
 			}
@@ -850,16 +853,18 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 		if x.sub.killWalk != nil && !keepBack {
 			delta := float64(far(x.sub.killWalk, me.X, me.Y) - far(x.sub.killWalk, c.X, c.Y))
 			if x.sub.killUrgent {
-				best += 1.8 * w * delta
+				best += (wt.SubKillPull / 0.35) * 1.8 * w * delta
 			} else if x.escort == nil || far(x.sub.killWalk, me.X, me.Y) <= 9 {
-				best += min(.80*w, max(-.80*w, .35*w*delta))
+				capK := (wt.SubKillPull / 0.35) * 0.80 * w
+				best += min(capK, max(-capK, wt.SubKillPull*w*delta))
 			}
 		}
 		if x.sub.protectWalk != nil && !keepBack {
 			delta := float64(far(x.sub.protectWalk, me.X, me.Y) - far(x.sub.protectWalk, c.X, c.Y))
-			capVal, slope := .65*w, .30*w
+			scale := wt.SubProtectPull / 0.30
+			capVal, slope := .65*scale*w, wt.SubProtectPull*w
 			if x.sub.protectUrgent {
-				capVal, slope = .85*w, .45*w
+				capVal, slope = .85*scale*w, .45*scale*w
 			}
 			best += min(capVal, max(-capVal, slope*delta))
 		}

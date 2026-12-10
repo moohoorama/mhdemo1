@@ -7,6 +7,7 @@ import (
 
 	"srpg/internal/content"
 	"srpg/internal/core"
+	"srpg/internal/sprite"
 )
 
 // timedFn is something to do at a moment (seconds from the start of a stretch of beats).
@@ -101,7 +102,7 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 				if n := len(st.Path); n > 0 {
 					at[st.Unit] = st.Path[n-1]
 				}
-			case "play", "face", "say":
+			case "play", "face", "say", "strike":
 				if st.NoFocus {
 					continue
 				}
@@ -109,6 +110,13 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 					cells = append(cells, p)
 				} else if v := g.unitAt(st.Unit); v != nil {
 					cells = append(cells, content.Point{X: int(math.Round(v.u)), Y: int(math.Round(v.v))})
+				}
+				if st.Target != "" {
+					if p, ok := at[st.Target]; ok {
+						cells = append(cells, p)
+					} else if v := g.unitAt(st.Target); v != nil {
+						cells = append(cells, content.Point{X: int(math.Round(v.u)), Y: int(math.Round(v.v))})
+					}
 				}
 			}
 		}
@@ -177,6 +185,107 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 					g.strike(nil, []core.Event{{Kind: "retreat", Actor: st.Unit}})
 				}})
 				length = blinkTime
+			case "strike":
+				if st.Unit != "" && st.Target != "" && st.Unit != st.Target {
+					var au, av, tu, tv float64
+					ranged := false
+					hasPos := false
+					if o := g.S.View(); len(o.UnitViews) > 0 {
+						var hasA, hasT bool
+						for _, uv := range o.UnitViews {
+							if uv.ID == st.Unit {
+								au, av, hasA = float64(uv.X), float64(uv.Y), true
+								if g.S.Data.Classes[uv.Class].Attack == content.AttackRanged || uv.Shoot != "" {
+									ranged = true
+								}
+							} else if uv.ID == st.Target {
+								tu, tv, hasT = float64(uv.X), float64(uv.Y), true
+							}
+						}
+						hasPos = hasA && hasT
+					}
+					if p, ok := at[st.Unit]; ok {
+						au, av = float64(p.X), float64(p.Y)
+					}
+					if p, ok := at[st.Target]; ok {
+						tu, tv = float64(p.X), float64(p.Y)
+					}
+					ms := []int{150, 150, 150, 150}
+					if a := g.unitAt(st.Unit); a != nil && a.art != nil {
+						if anim := a.art.Animations["attack"]; len(anim.MS) >= 4 {
+							ms = anim.MS
+						}
+					}
+					gather := float64(ms[0]+ms[1]) / 1000
+					follow := float64(ms[2]+ms[3]) / 1000
+					dist := 1.0
+					if hasPos {
+						dist = math.Hypot(tu-au, tv-av)
+					}
+					if dist <= 1.5 {
+						if a := g.unitAt(st.Unit); a != nil && !a.ranged {
+							ranged = false
+						}
+					}
+					flight := 0.0
+					if ranged {
+						flight = math.Max(.12, dist*arrowSecPerCell)
+					}
+					delay := st.Seconds
+					var savedArt *sprite.Art
+					entries = append(entries, timedFn{total + delay, func() {
+						actor, target := g.unitAt(st.Unit), g.unitAt(st.Target)
+						if actor == nil || target == nil {
+							return
+						}
+						actor.face(target.u, target.v)
+						savedArt = actor.art
+						if ranged && actor.shoot != nil {
+							actor.art = actor.shoot
+						}
+						actor.play("attack")
+						if ranged {
+							g.player.sfxAt("shoot", gather)
+						} else {
+							g.player.sfxAt("swing", gather/2)
+						}
+					}})
+					if ranged {
+						entries = append(entries, timedFn{total + delay + gather, func() {
+							actor, target := g.unitAt(st.Unit), g.unitAt(st.Target)
+							if actor != nil && target != nil {
+								g.spawn("arrow", actor, target, flight, spark)
+							}
+						}})
+					}
+					entries = append(entries, timedFn{total + delay + gather + follow, func() {
+						if actor := g.unitAt(st.Unit); actor != nil {
+							if savedArt != nil {
+								actor.art = savedArt
+							}
+							actor.play(actor.rest())
+						}
+					}})
+					hitAt := total + delay + gather + flight
+					entries = append(entries,
+						timedFn{hitAt, func() {
+							actor, target := g.unitAt(st.Unit), g.unitAt(st.Target)
+							if target == nil {
+								return
+							}
+							g.sfx("hit")
+							g.spawn("slash", actor, target, .35, spark)
+							target.play("hit")
+							target.shakeSign, target.shakeT = 1, shakeTime
+							target.flash = 1
+						}},
+						timedFn{hitAt + shakeTime, func() {
+							if target := g.unitAt(st.Target); target != nil && target.dying < 0 && !target.gone {
+								target.play(target.rest())
+							}
+						}})
+					length = delay + gather + math.Max(follow, flight+shakeTime)
+				}
 			case "wait":
 				length = st.Seconds
 			}

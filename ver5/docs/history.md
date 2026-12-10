@@ -1,3 +1,17 @@
+## 2026-12-10 `B28V`·`B25V` 보조목표 밸런스 조정 및 `B31R` 낙봉파 방통 전사 오프닝 컷신 추가
+
+- `ver5/assets/scenario/hero/stage28v.json`: 서·북·동 창고 3곳의 1턴 대기(`since>=1`, `turnstart:ally`) 조건을 제거해 즉시 점령으로 변경하고, 호표기 등장(`spawn-hubao`)을 `round>=8` → `round>=13`(12턴 제한), `wave-hubao`를 `round>=15`, `msg-turn11`을 `round>=11`, `TurnLimit`을 `16` → `20`으로 조정 — 7턴 내 32칸 이동+대기 점령의 물리적 극악 조건을 해소하기 위함.
+- `ver5/assets/scenario/hero/stage25v.json`: `TurnLimit`을 `20` → `30`으로 확대 — 조조 격파 보조목표 달성 여유 확보(`B26V`는 `TurnLimit=0` 15턴 방어전, `B29R`은 12턴 유지).
+- `ver5/internal/content/battle_events.go`, `ver5/internal/core/{types.go,battle_events.go}`, `ver5/internal/gui/cutscene.go`, `ver5/assets/scenario/hero/{stage31r.json,stage02.json}`: 컷신 전용 `strike` 단계(`Kind: "strike"`, `Unit` → `By`)를 추가해 실제 전투 공격과 동일하게(숫자·경험치 제외) 대상 조준(`face`)·활/검 효과음(`shoot`/`swing`)·화살 투사체(`arrow`) 비행·정확한 착탄 시점 타격 이펙트(`slash`)·피격음(`hit`)·흔들림(`shakeT`)·백색 플래시(`flash`)·`hit` 모션이 재생되도록 구현하고 `B31R`(낙봉파 연노 일제 사격)과 `B02`(영천 전투)에 적용 — 컷신 공격에 화살·피격 이펙트·효과음·타이밍이 빠져 어색하던 문제 해결.
+- `ver5/internal/gui/game.go`: `replayOpening()`이 `g.sync(final)` 직후 오프닝 이벤트 중 `damage`·`retreat`·`cutscene` `fall`/`leave` 대상 유닛을 `v.gone = false`, `v.dying = -1`, `v.shownHP = v.maxHP`로 되감도록 수정 — 오프닝 컷신에서 전사·이탈하는 유닛(방통 등)이 컷신 시작 전부터 화면에서 사라지던 버그 수정.
+- `ver5/assets/scenario/hero/stage31r.json`: 별동대(`Area 2`)를 낙봉파 샛길 동쪽 입구 `(21..22, 18..20)`에 배치하고 `luofengpo-ambush` 시작 이벤트에 방통·위연 소로 진입(`move`) → 장임 `(10,19)→(14,19)` 돌출 및 연노병(`repeating_crossbow`, `ambush-xbow`) 4기·복병 출현 → 연노 일제 사격(`play: attack`×2) → 방통 피격(`play: hit`, `damage 99`)·유언(`face SE`)·쓰러짐(`fall`)·전사 이탈(`remove`) 컷신 추가 및 `_facecheck`·게임 화면 캡처 검증(`result/20261210/b28v-b25v-b31r-tuning/`).
+
+## 2026-12-10 `completedeep` 보조목표 올클 AI 구현·학습 및 7유형 범용 파서 보강
+
+- `ver5/internal/ai/{subgoals.go,eval.go,weights.go}`: 전체 37개 보조목표를 7개 범용 유형(`kill`, `protect`, `duel`, `reach`, `avoid`, `defend`, `rush`/`hold`)으로 자동 분류하도록 `!flag:at:ally`(진입 금지 `avoidAreas`), `!defeated:ally`(전원 보호), `flag:at:ally`(구역 도달), `flag:at:enemy`(도착 전 `noKill` + 후퇴 트리거 일기토), `!flag:at:<specific_enemy>`(`killUrgent`), 3+ 구역 병렬 속공을 보강하고 보조목표 전용 가중치 6종을 `ai.Weights`에 추가 — 스테이지 데이터 무변경으로 보조목표 전량 달성 기반을 구축하기 위함.
+- `ver5/internal/ai/{complete_weights.go,complete_weights_test.go,context_weights.go}`, `ver5/internal/autoplay/prep.go`: 32차원 입력(판세 24 + 보조목표 8유형)과 30차원 출력(기본 24 + 보조목표 가중치 6)을 예측하는 `CompleteWeightNet`을 구현하고 `SubPlayer.CompleteNet`에 연결 — 기존 `basicdeep`(`ContextWeightNet`)과 분리된 보조목표 특화 모델을 지원하기 위함.
+- `ver5/cmd/_autoplay/main.go`, `ver5/cmd/_aideep/{main.go,complete.go}`, `ver5/docs/tools-ai-complete-deep-weights.json`: `-player completedeep` 및 `_aideep -mode complete` Disjoint CEM 학습·OOD 10시드 검증 파이프라인 추가 — 정사 34스테이지 OOD 10시드 기준 완클 `10/10`, 보조목표 `195/260 (75.0%)`(기존 `basicdeep` `56.9%` 대비 `+18.1%p`), Trim8 재도전 `14.12` 달성 및 B23 이후 병목(`B29R`, `B31R`, `B25V`, `B28V`) 리플레이 진단 완료(`result/20261210/completedeep-subgoals-ai/report.md`).
+
 ## 2026-12-10 Autoplay / Core / AI CPU·Heap 최적화 및 Go PGO(`default.pgo`) 적용
 
 - `ver5/internal/core/{read_cache.go,engine.go,equipment_advice.go}`: AI 결정 구간용 참조 카운팅 읽기 캐시 `BeginReadCache()`(`fxOf`·`traits`·`skills`·`Threat`·`Observe` 캐싱, 포인터 일치 검증), 무할당 `codeError` 기반 `fail(code)`, `[32]string` 스택 버퍼 기반 `traits`·`skills` 구현.

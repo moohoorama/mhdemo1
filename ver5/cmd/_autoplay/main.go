@@ -31,6 +31,7 @@ var (
 	// 특수용 플레이어: base(구 기준선) | evo(진화 유전자) | search(탐색 롤아웃) | value(가치망) | policy(정책망) | neural(공동 학습 신경망)
 	playerFlag  = flag.String("player", "rule", "기본: rule | deep | growth | sub / 특수용: base | evo | search | value | policy | neural")
 	weightNet   = flag.String("weight-net", "docs/tools-ai-deep-weights.json", "deep: ContextWeightNet JSON weights")
+	completeNet = flag.String("complete-net", "docs/tools-ai-complete-deep-weights.json", "completedeep: CompleteWeightNet JSON weights")
 	battleModel = flag.String("battle-model", "assets/autoplay/battle.json", "neural: battle policy and value networks")
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
@@ -390,6 +391,15 @@ func player(d *content.Data, name string) autoplay.Player {
 		return autoplay.NewGrowthPlayer(d)
 	case "sub":
 		return autoplay.NewSubPlayer(d)
+	case "completedeep":
+		raw, err := os.ReadFile(*completeNet)
+		check(err)
+		var net ai.CompleteWeightNet
+		check(json.Unmarshal(raw, &net))
+		sp := autoplay.NewSubPlayer(d)
+		sp.Label = "completedeep"
+		sp.CompleteNet = &net
+		return sp
 	case "evo":
 		return &autoplay.RulePlayer{Label: "evo", D: d, G: genome()}
 	case "search":

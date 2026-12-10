@@ -357,6 +357,8 @@ func validateCutscene(s Stage, event string, groups [][]Step, refs *battleRefs) 
 					validListener(st.Listener, st.Unit, func(id string) bool { return refs.targets[id] })
 			case "leave", "fall":
 				ok = refs.targets[st.Unit]
+			case "strike":
+				ok = refs.targets[st.Unit] && refs.targets[st.By]
 			case "look", "dust":
 				ok = st.To != nil && st.To.X >= 0 && st.To.Y >= 0 && st.To.X < s.Width && st.To.Y < s.Height && st.Seconds >= 0 && st.Seconds <= 30
 			case "wait":

@@ -91,7 +91,7 @@
    "Later": "전투 뒤 조운이 하후은의 검을 거둔다"
   }
  ],
- "TurnLimit": 20,
+ "TurnLimit": 30,
  "Map": "map_changban.json",
  "Allies": [
   {

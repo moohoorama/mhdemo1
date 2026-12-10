@@ -63,7 +63,7 @@
    }
   }
  ],
- "TurnLimit": 16,
+ "TurnLimit": 20,
  "Map": "map28v.json",
  "Allies": [
   {
@@ -407,7 +407,7 @@
      "Lines": [
       {
        "Actor": "zhaoyun",
-       "Text": "창고는 서쪽·북쪽·동쪽 셋입니다. 한 차례 지켜 물자를 거두는 대로 불을 놓고 나루로 빠집니다.",
+       "Text": "창고는 서쪽·북쪽·동쪽 셋입니다. 물자를 거두는 대로 불을 놓고 나루로 빠집니다.",
        "Listener": "huangzhong"
       },
       {
@@ -437,30 +437,9 @@
    ]
   },
   {
-   "ID": "supply-w-step",
-   "If": [
-    "at:ally:10",
-    "!flag:flag-b28v-supply-w"
-   ],
-   "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhaoyun",
-       "Text": "서쪽 곡식 창고에 붙었다! 한 차례만 지켜 물자를 챙겨라!",
-       "Listener": "all"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ID": "supply-w-done",
    "If": [
-    "turnstart:ally",
     "at:ally:10",
-    "since:supply-w-step>=1",
     "!flag:flag-b28v-supply-w"
    ],
    "Do": [
@@ -489,30 +468,9 @@
    ]
   },
   {
-   "ID": "supply-n-step",
-   "If": [
-    "at:ally:11",
-    "!flag:flag-b28v-supply-n"
-   ],
-   "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "huangzhong",
-       "Text": "북쪽 병장기 창고다! 한 차례만 지키면 남양 장비가 우리 손에 들어온다!",
-       "Listener": "all"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ID": "supply-n-done",
    "If": [
-    "turnstart:ally",
     "at:ally:11",
-    "since:supply-n-step>=1",
     "!flag:flag-b28v-supply-n"
    ],
    "Do": [
@@ -541,30 +499,9 @@
    ]
   },
   {
-   "ID": "supply-e-step",
-   "If": [
-    "at:ally:12",
-    "!flag:flag-b28v-supply-e"
-   ],
-   "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhaoyun",
-       "Text": "동쪽 마구간이다! 한 차례만 버텨 말과 안장을 거둔다!",
-       "Listener": "all"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ID": "supply-e-done",
    "If": [
-    "turnstart:ally",
     "at:ally:12",
-    "since:supply-e-step>=1",
     "!flag:flag-b28v-supply-e"
    ],
    "Do": [
@@ -704,9 +641,9 @@
    ]
   },
   {
-   "ID": "msg-turn7",
+   "ID": "msg-turn11",
    "If": [
-    "round>=7",
+    "round>=11",
     "turnstart:ally"
    ],
    "Do": [
@@ -725,7 +662,7 @@
   {
    "ID": "spawn-hubao",
    "If": [
-    "round>=8",
+    "round>=13",
     "turnstart:enemy"
    ],
    "Do": [
@@ -909,7 +846,7 @@
    "ID": "wave-hubao",
    "Every": 2,
    "If": [
-    "round>=10",
+    "round>=15",
     "turnstart:enemy"
    ],
    "Do": [

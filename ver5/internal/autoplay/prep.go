@@ -490,6 +490,7 @@ func (p *GrowthPlayer) Act(e *core.Engine, actor string) core.Command {
 // SubPlayer extends GrowthPlayer with active secondary (bonus) objective pursuit (SubGoals).
 type SubPlayer struct {
 	GrowthPlayer
+	CompleteNet *ai.CompleteWeightNet
 }
 
 // NewSubPlayer builds a SubPlayer that actively pursues all stage secondary objectives.
@@ -504,6 +505,26 @@ func (p *SubPlayer) Act(e *core.Engine, actor string) core.Command {
 	ev.ConserveItems = true
 	ev.FarmKills = true
 	ev.SubGoals = true
+	if p.CompleteNet != nil {
+		o := e.Observe()
+		if o.Stage != p.lastStage || o.Round != p.lastRound {
+			feat := ai.CompleteFeatures(e, o)
+			n, m, w, xp, wt := ai.SafeCompleteWeightsFromResiduals(p.CompleteNet.Forward(feat))
+			if p.hasPrev && o.Stage == p.lastStage {
+				wt = ai.BlendWeightsEMA(p.prevW, wt, 0.35)
+			}
+			p.prevW = wt
+			p.hasPrev = true
+			p.lastStage = o.Stage
+			p.lastRound = o.Round
+			p.curN, p.curM, p.curW, p.curXP = n, m, w, xp
+		}
+		wCopy := p.prevW
+		ev.N, ev.M, ev.W, ev.XP = p.curN, p.curM, p.curW, p.curXP
+		ev.Weights = &wCopy
+	} else if p.Weights != nil {
+		ev.Weights = p.Weights
+	}
 	if r := ai.Rank(e, actor, ev, true); len(r) > 0 {
 		return r[0].Command
 	}

@@ -27,6 +27,8 @@ type subPlan struct {
 	protectUrgent bool                  // true when a protected ally is actively wounded (<80% HP)
 	defendAreas []int                 // area IDs enemies must not enter (!flag:F events with at:enemy:A)
 	defendCells map[content.Point]bool
+	avoidAreas  []int                 // area IDs allies must not enter (!flag:F events with at:ally:A)
+	avoidCells  map[content.Point]bool
 	delayWin    bool // hold off on finishing victory early while achievable sub goals remain
 	clearGoal   bool // clear x.goal completely while prerequisite victory flag areas are uncaptured
 	noFarm      bool // disable FarmKills stalling when protecting allies, defending areas, or under a turn limit
@@ -104,15 +106,30 @@ func buildSubPlan(x *evaluator) *subPlan {
 					sp.delayWin = true
 				}
 
+			case strings.HasPrefix(cond, "!defeated:"):
+				if !isDone {
+					continue // already failed
+				}
+				target := strings.TrimPrefix(cond, "!defeated:")
+				if target == "ally" {
+					for _, u := range x.allyUnits {
+						sp.protect[u.ID] = true
+					}
+				} else {
+					for _, u := range matchUnits("ally", target) {
+						sp.protect[u.ID] = true
+					}
+				}
+
 			case strings.HasPrefix(cond, "defeated:"), strings.HasPrefix(cond, "alldefeated:"):
 				if isDone {
 					continue
 				}
 				target := strings.TrimPrefix(strings.TrimPrefix(cond, "alldefeated:"), "defeated:")
 				if enemies := matchUnits("enemy", target); len(enemies) > 0 {
-					mult := 3.5
+					mult := x.weights().SubKillWorth
 					if hasNoFlee {
-						mult = 8.0
+						mult = max(8.0, mult*2.2)
 						sp.killUrgent = true
 					}
 					for _, u := range enemies {
@@ -242,9 +259,24 @@ func buildSubPlan(x *evaluator) *subPlan {
 						if strings.HasPrefix(ec, "at:") {
 							parts := strings.Split(ec, ":")
 							if len(parts) == 3 {
+								unitKey := parts[1]
 								if areaID, err := strconv.Atoi(parts[2]); err == nil {
-									if !slices.Contains(sp.defendAreas, areaID) {
-										sp.defendAreas = append(sp.defendAreas, areaID)
+									if unitKey == "ally" || len(matchUnits("ally", unitKey)) > 0 {
+										if !slices.Contains(sp.avoidAreas, areaID) {
+											sp.avoidAreas = append(sp.avoidAreas, areaID)
+										}
+									} else {
+										if !slices.Contains(sp.defendAreas, areaID) {
+											sp.defendAreas = append(sp.defendAreas, areaID)
+										}
+										if unitKey != "enemy" {
+											for _, u := range matchUnits("enemy", unitKey) {
+												if 8.0 > sp.kill[u.ID] {
+													sp.kill[u.ID] = 8.0
+												}
+												sp.killUrgent = true
+											}
+										}
 									}
 								}
 							}
@@ -263,6 +295,9 @@ func buildSubPlan(x *evaluator) *subPlan {
 					continue
 				}
 				flagName := strings.TrimPrefix(cond, "flag:")
+				if x.o.Flags[flagName] != 0 || x.o.PendingFlags[flagName] != 0 {
+					continue
+				}
 				for _, ev := range x.o.Map.Events {
 					if !eventSetsFlag(ev, flagName) {
 						continue
@@ -275,6 +310,56 @@ func buildSubPlan(x *evaluator) *subPlan {
 								prereqAlive = true
 								if 5.0 > sp.kill[u.ID] {
 									sp.kill[u.ID] = 5.0
+								}
+							}
+						} else if strings.HasPrefix(ec, "at:") {
+							parts := strings.Split(ec, ":")
+							if len(parts) == 3 {
+								unitKey := parts[1]
+								if areaID, err := strconv.Atoi(parts[2]); err == nil {
+									if unitKey == "ally" {
+										sp.delayWin = true
+										if !x.me.AI && !lord(x.e, *x.me) {
+											areaSeeds = append(areaSeeds, stageAreaCells(x.o.Map, areaID)...)
+										}
+									} else if allies := matchUnits("ally", unitKey); len(allies) > 0 {
+										sp.delayWin = true
+										if x.me.ID == unitKey || x.me.Group == unitKey {
+											areaSeeds = append(areaSeeds, stageAreaCells(x.o.Map, areaID)...)
+										}
+									} else if enemies := matchUnits("enemy", unitKey); len(enemies) > 0 {
+										// Wait for the enemy to reach areaID before defeating them (e.g., retreat-to-trap).
+										sp.delayWin = true
+										for _, u := range enemies {
+											sp.noKill[u.ID] = true
+										}
+										// If a stage event triggers march toward areaID via a duel, pursue that duel.
+										for _, rev := range x.o.Map.Events {
+											marchesTarget := false
+											for _, act := range rev.Do {
+												if act.Kind == "ai" && act.GoalArea == areaID && slices.Contains(act.Targets, unitKey) {
+													marchesTarget = true
+													break
+												}
+											}
+											if !marchesTarget {
+												continue
+											}
+											for _, rc := range rev.If {
+												if strings.HasPrefix(rc, "duel:") {
+													duelID := strings.TrimPrefix(rc, "duel:")
+													for _, d := range x.o.Map.Duels {
+														if d.ID == duelID && x.e.DuelPending(d.Ally, d.Enemy) {
+															if x.me.ID == d.Ally {
+																sp.duelTarget = d.Enemy
+															}
+															hasPendingDuel = true
+														}
+													}
+												}
+											}
+										}
+									}
 								}
 							}
 						}
@@ -296,6 +381,10 @@ func buildSubPlan(x *evaluator) *subPlan {
 				}
 			}
 		}
+	}
+	// Never prioritize killing a unit that must stay alive for a pending duel or trap flag.
+	for id := range sp.noKill {
+		delete(sp.kill, id)
 	}
 
 	// Never delay victory if we are about to run out of turns, under a rush limit, or almost out of allies.
@@ -553,13 +642,20 @@ func buildSubPlan(x *evaluator) *subPlan {
 									break
 								}
 							}
-							// Send ranks 0..1 (or all if only 1 open area) to the farthest area open[len-1],
-							// and the remaining non-flee allies to the next farthest area open[len-2].
-							farIdx := len(open) - 1
-							if myRank >= 2 && len(open) >= 2 {
-								farIdx = len(open) - 2
+							// When rushing 3+ open areas simultaneously (e.g. 4-city timed capture), distribute
+							// non-flee fighters across all open areas (2 per area) so they capture in parallel.
+							if sp.rushLimit > 0 && len(open) >= 3 && myRank >= 0 {
+								idx := (len(open) - 1) - ((myRank / 2) % len(open))
+								chosen = stageAreaCells(x.o.Map, open[idx])
+							} else {
+								// Send ranks 0..1 (or all if only 1 open area) to the farthest area open[len-1],
+								// and the remaining non-flee allies to the next farthest area open[len-2].
+								farIdx := len(open) - 1
+								if myRank >= 2 && len(open) >= 2 {
+									farIdx = len(open) - 2
+								}
+								chosen = stageAreaCells(x.o.Map, open[farIdx])
 							}
-							chosen = stageAreaCells(x.o.Map, open[farIdx])
 						}
 					}
 				}
@@ -584,7 +680,15 @@ func buildSubPlan(x *evaluator) *subPlan {
 			}
 		}
 	}
-	if !sp.delayWin && (len(sp.protect) > 0 || len(sp.defendAreas) > 0 || sp.rushLimit > 0) {
+	if len(sp.avoidAreas) > 0 {
+		sp.avoidCells = map[content.Point]bool{}
+		for _, a := range sp.avoidAreas {
+			for _, p := range stageAreaCells(x.o.Map, a) {
+				sp.avoidCells[p] = true
+			}
+		}
+	}
+	if !sp.delayWin && (len(sp.protect) > 0 || len(sp.defendAreas) > 0 || len(sp.avoidAreas) > 0 || sp.rushLimit > 0) {
 		sp.noFarm = true
 	}
 	return sp

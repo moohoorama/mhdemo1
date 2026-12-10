@@ -447,17 +447,31 @@ func (g *Game) replayOpening(c core.Command, events []core.Event) {
 			v.lift = g.field.Lift(path[0].X, path[0].Y)
 		}
 	}
+	revive := func(id string) {
+		if v := g.vis[id]; v != nil {
+			v.gone = false
+			v.dying = -1
+			v.shownHP = v.maxHP
+		}
+	}
 	for _, e := range events {
 		switch e.Kind {
 		case "unit-arrival":
 			delete(g.vis, e.Actor) // comes in at its arrival beat, not before the opening plays
 		case "move":
 			rewind(e.Actor, e.Path)
+		case "damage":
+			revive(e.Target)
+		case "retreat":
+			revive(e.Actor)
 		case "cutscene":
 			for _, group := range e.Cutscene {
 				for _, st := range group {
-					if st.Kind == "move" {
+					switch st.Kind {
+					case "move":
 						rewind(st.Unit, st.Path)
+					case "fall", "leave":
+						revive(st.Unit)
 					}
 				}
 			}

@@ -424,6 +424,7 @@ func evalFullCampaign(d *content.Data, cfg Config, net *ai.ContextWeightNet, rou
 }
 
 func main() {
+	mode := flag.String("mode", "basic", "training mode: basic | complete")
 	dataDir := flag.String("data", "assets/data", "data dir")
 	cfgPath := flag.String("cfg", "", "path to best.json")
 	outPath := flag.String("out", "", "path to save best ContextWeightNet JSON")
@@ -435,16 +436,21 @@ func main() {
 	diff := flag.String("diff", "hard", "difficulty")
 	flag.Parse()
 
+	d, err := content.Load(*dataDir)
+	if err != nil {
+		panic(err)
+	}
+	if *mode == "complete" {
+		runCompleteMode(d, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route, *diff)
+		return
+	}
+
 	raw, err := os.ReadFile(*cfgPath)
 	if err != nil {
 		panic(err)
 	}
 	var cfg Config
 	if err := json.Unmarshal(raw, &cfg); err != nil {
-		panic(err)
-	}
-	d, err := content.Load(*dataDir)
-	if err != nil {
 		panic(err)
 	}
 	targetSet := map[string]bool{}

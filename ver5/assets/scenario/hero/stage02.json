@@ -659,28 +659,16 @@
       ],
       [
        {
-        "Kind": "play",
+        "Kind": "strike",
         "Unit": "zhangfei",
-        "NoFocus": true,
-        "Motion": "attack"
+        "By": "so1",
+        "NoFocus": true
        },
        {
-        "Kind": "play",
+        "Kind": "strike",
         "Unit": "guanyu",
-        "NoFocus": true,
-        "Motion": "attack"
-       }
-      ],
-      [
-       {
-        "Kind": "play",
-        "Unit": "so1",
-        "Motion": "hit"
-       },
-       {
-        "Kind": "play",
-        "Unit": "so2",
-        "Motion": "hit"
+        "By": "so2",
+        "NoFocus": true
        }
       ],
       [
