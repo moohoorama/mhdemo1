@@ -403,15 +403,57 @@ func sortedKeys[V any](m map[string]V) []string {
 
 // RulePlayer plays by a genome alone: its preparation rules and its evaluator in battle.
 type RulePlayer struct {
-	Label string
-	D     *content.Data
-	G     Genome
+	Label     string
+	D         *content.Data
+	G         Genome
+	Weights   *ai.Weights
+	WeightNet *ai.ContextWeightNet
+
+	lastStage int
+	lastRound int
+	hasPrev   bool
+	prevW     ai.Weights
+	curN      float64
+	curM      float64
+	curW      float64
+	curXP     float64
 }
 
-func (r *RulePlayer) Name() string                                  { return r.Label }
-func (r *RulePlayer) Prepare(e *core.Engine, try int)               { r.G.Prepare(r.D, e) }
-func (r *RulePlayer) Learn(e *core.Engine) core.Command             { return r.G.Learn(r.D, e) }
-func (r *RulePlayer) Act(e *core.Engine, actor string) core.Command { return r.G.Act(r.D, e, actor) }
+func (r *RulePlayer) Name() string { return r.Label }
+func (r *RulePlayer) Prepare(e *core.Engine, try int) {
+	r.G.Prepare(r.D, e)
+	r.lastStage = -1
+	r.lastRound = -1
+	r.hasPrev = false
+}
+func (r *RulePlayer) Learn(e *core.Engine) core.Command { return r.G.Learn(r.D, e) }
+func (r *RulePlayer) Act(e *core.Engine, actor string) core.Command {
+	ev := r.G.Eval(r.D, e)
+	if r.WeightNet != nil {
+		o := e.Observe()
+		if o.Stage != r.lastStage || o.Round != r.lastRound {
+			feat := ai.ContextFeatures(e, o)
+			n, m, w, xp, wt := ai.SafeWeightsFromResiduals(r.WeightNet.Forward(feat))
+			if r.hasPrev && o.Stage == r.lastStage {
+				wt = ai.BlendWeightsEMA(r.prevW, wt, 0.35)
+			}
+			r.prevW = wt
+			r.hasPrev = true
+			r.lastStage = o.Stage
+			r.lastRound = o.Round
+			r.curN, r.curM, r.curW, r.curXP = n, m, w, xp
+		}
+		wCopy := r.prevW
+		ev.N, ev.M, ev.W, ev.XP = r.curN, r.curM, r.curW, r.curXP
+		ev.Weights = &wCopy
+	} else {
+		ev.Weights = r.Weights
+	}
+	if res := ai.Rank(e, actor, ev, true); len(res) > 0 {
+		return res[0].Command
+	}
+	return core.Command{Kind: "wait", Actor: actor}
+}
 
 // Act is the evaluator's best command for the unit.
 func (g *Genome) Act(d *content.Data, e *core.Engine, actor string) core.Command {

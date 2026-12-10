@@ -39,6 +39,8 @@ type Eval struct {
 	// steering duelists to duel partners without allies stealing the kill, hunting sub-kill targets,
 	// reaching sub-goal areas, defending threatened areas, and respecting turn-limit sub goals.
 	SubGoals bool
+	// Weights optionally overrides the default rule-AI evaluation weights.
+	Weights *Weights
 }
 
 // Player scores the choices of the player's own units (auto battle, the balance tools; not the AI
@@ -108,7 +110,7 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 	r := min(1, float64(hp)/float64(max(1, u.Stats.MaxHP)))
 	alive := x.M // the share a unit is worth just for standing, lost all at once when it falls
 	if u.Faction == x.me.Faction && (lord(x.e, *u) || slices.Contains(x.vital, u.ID)) {
-		alive *= lordWeight // its fall loses the battle; its wounds weigh like anyone's
+		alive *= x.weights().LordWeight // its fall loses the battle; its wounds weigh like anyone's
 	}
 	basePower := float64(max(u.Stats.Attack, u.Stats.Mind))
 	if u.Faction != x.me.Faction && x.sub != nil && x.sub.kill[u.ID] > 0 {
@@ -337,11 +339,12 @@ func (x *evaluator) risk(u *core.UnitView, p content.Point, hp int) float64 {
 	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil || (x.sub != nil && x.sub.goalArea != nil)) {
 		return now // frontline fighters judge 1-turn threat; units on a goal walk don't stall for the wave
 	}
-	ww := waveWeight
+	w := x.weights()
+	ww := w.WaveWeight
 	if now == 0 && hp*10 >= u.Stats.MaxHP*7 {
 		for _, a := range x.allyUnits {
 			if a.ID != u.ID && distance(p.X, p.Y, a.X, a.Y) <= 3 {
-				ww = .15 // behind an ally screen with no immediate threat: hold formation instead of fleeing to map edges
+				ww = w.ScreenRisk // behind an ally screen with no immediate threat: hold formation instead of fleeing to map edges
 				break
 			}
 		}
@@ -364,20 +367,21 @@ func (x *evaluator) riskWith(u *core.UnitView, p content.Point, hp, later int) f
 		left -= int(.35 * float64(x.swing(u, p)))
 	}
 	if strings.HasSuffix(x.Threat, "-lethal") {
+		wt := x.weights()
 		if !vital {
 			if left <= 0 {
 				return x.W * x.worth(u, hp)
 			}
 			// Survivable damage: gently prefer safer tiles/better trades without fleeing to map corners.
-			return .10 * x.W * (x.worth(u, hp) - x.worth(u, left))
+			return wt.SurvivableRisk * x.W * (x.worth(u, hp) - x.worth(u, left))
 		}
 		// the battle is lost with it: more than any walk toward the goal gains, and a cell that leaves it
 		// standing on its last few hit points is nearly as bad as one where it falls
-		edge := vitalMargin * float64(u.Stats.MaxHP)
+		edge := wt.VitalMargin * float64(u.Stats.MaxHP)
 		share := min(1, max(0, 1-float64(left)/edge))
-		weight := float64(lordWeight)
+		weight := wt.LordWeight
 		if u.ID == x.me.ID && x.goal != nil && !x.pending {
-			weight = 2.5 // advance toward the goal while still respecting lethal traps
+			weight = wt.VitalGoalRisk // advance toward the goal while still respecting lethal traps
 		}
 		return share * weight * x.W * x.worth(u, max(hp, u.HP)) // what is at stake is the unit, however low hp is
 	}
@@ -752,7 +756,8 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 			// near by line but behind a wall or a river does not pull the unit back and forth along it
 			turns = (max(d, far(walk, c.X, c.Y)) - hi + step - 1) / step
 		}
-		val := .9 * x.focusOf(v.ID) * (x.worth(&v, v.HP) - x.worth(&v, v.HP-hit)) * math.Pow(.5, float64(turns))
+		wt := x.weights()
+		val := wt.MoveAttackDiscount * x.focusOf(v.ID) * (x.worth(&v, v.HP) - x.worth(&v, v.HP-hit)) * math.Pow(wt.MoveTurnDecay, float64(turns))
 		if d > hi && keepBack {
 			val *= .35 // stay near the front safely instead of fleeing to map corners when no target is in range
 		}
@@ -762,7 +767,7 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 				vLo, vHi := x.e.AttackRange(v.ID)
 				if d >= vLo && d <= vHi {
 					back := int(x.strike(v.ID, me.ID) * 0.5)
-					val -= .35 * (x.worth(me, me.HP) - x.worth(me, me.HP-back))
+					val -= wt.CounterWeight * (x.worth(me, me.HP) - x.worth(me, me.HP-back))
 				}
 			} else if val > best {
 				killID = v.ID
@@ -790,11 +795,12 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 		}
 		if x.sub.goalArea != nil {
 			delta := float64(far(x.sub.goalArea, me.X, me.Y) - far(x.sub.goalArea, c.X, c.Y))
-			capVal := 1.10 * w
+			wt := x.weights()
+			capVal := wt.SubGoalAreaCap * w
 			if x.sub.rushLimit > 0 && !keepBack {
 				capVal = 1.25 * w
 			} else if keepBack {
-				capVal = 1.05 * w
+				capVal = wt.SubGoalVitalCap * w
 			}
 			best += min(capVal, max(-capVal, (capVal/fStep)*delta))
 			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) && (!keepBack || me.HP*10 >= me.Stats.MaxHP*7) {
@@ -843,6 +849,7 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 		}
 	}
 	if x.goal != nil && !x.pending {
+		wt := x.weights()
 		left := 8.0 // without a turn limit, as if eight rounds were left
 		if limit := x.o.Map.TurnLimit; limit > 0 {
 			left = float64(max(1, limit-x.o.Round+1))
@@ -851,7 +858,7 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 			left = min(left, float64(max(1, x.sub.rushLimit-x.o.Round+1)))
 		}
 		need := float64(far(x.goal, me.X, me.Y)) / float64(step)
-		pull := .3 * min(1, max(.2, 2*need/left))
+		pull := wt.GoalPullMax * min(1, max(wt.GoalPullMinRatio, 2*need/left))
 		if x.sub != nil && x.sub.noFarm && !x.sub.delayWin {
 			// Finish promptly while protected allies / defended areas are still intact.
 			pull = max(pull, .45)
@@ -863,21 +870,21 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 			// Keep walking safely toward the exit, but hold just outside the exit tile until sub goals are done.
 			// Keep the hold penalty (-2.5*w) below lord lethal risk (-5*w) so the lord exits rather than dying.
 			if far(x.goal, c.X, c.Y) == 0 {
-				best -= 2.5 * w
+				best -= wt.GoalDelaySubPen * w
 			} else if far(x.goal, me.X, me.Y) > 2 {
 				best += pull * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
 			}
 		} else if farmDelay {
 			// Delay stepping onto the exit while the party is safely farming remaining enemies.
 			if far(x.goal, c.X, c.Y) == 0 {
-				best -= 2 * w
+				best -= wt.GoalDelayFarmPen * w
 			} else {
-				best += .05 * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
+				best += wt.GoalFarmPull * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
 			}
 		} else {
 			best += pull * w * float64(far(x.goal, me.X, me.Y)-far(x.goal, c.X, c.Y))
 			if far(x.goal, c.X, c.Y) == 0 {
-				best += 10 * w
+				best += wt.GoalExitBonus * w
 			}
 			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) {
 				best += pull * w // as far along the whole planned walk as this turn goes
@@ -885,10 +892,10 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 		}
 	}
 	if x.escort != nil && (x.sub == nil || (x.sub.duelTarget == "" && x.sub.goalArea == nil && !x.sub.protectUrgent)) {
-		best += escortPull * x.worth(me, me.HP) * float64(far(x.escort, me.X, me.Y)-far(x.escort, c.X, c.Y))
+		best += x.weights().EscortPull * x.worth(me, me.HP) * float64(far(x.escort, me.X, me.Y)-far(x.escort, c.X, c.Y))
 	}
 	if x.kept[content.Point{X: c.X, Y: c.Y}] {
-		best -= keptCell * x.worth(me, me.HP)
+		best -= x.weights().KeptCell * x.worth(me, me.HP)
 	}
 	if x.goal != nil && !x.pending && far(x.goal, c.X, c.Y) == 0 {
 		// Stepping onto the exit ends the battle before enemy phase, so no enemy risk applies on that tile.
@@ -1214,7 +1221,7 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 			ok = false
 		}
 		if ok && c.Kind != "move" && !me.Moved && x.kept[content.Point{X: me.X, Y: me.Y}] {
-			s -= keptCell * x.worth(me, me.HP) // staying on the cell another unit has to reach
+			s -= x.weights().KeptCell * x.worth(me, me.HP) // staying on the cell another unit has to reach
 		}
 		if ok {
 			out = append(out, Scored{c, s})

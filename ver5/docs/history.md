@@ -5,6 +5,29 @@
 - `ver5/assets/scenario/hero/maps/map_redcliff.json`, `ver5/internal/gui/uidemo_beacon.go`: `B27R` 적벽 전투 맵 안쪽 수역 12곳(서쪽·남쪽·동쪽 강물, 유닛·퇴로 비간섭 위치)을 이동 불가 장애물(`wx-`)로 지정하고 `wreck_boat_half`·`drift_planks` 배치(외곽 수역 8개 포함 총 20개 `Props`) 및 `redcliff-props` 확인 데모 카메라 조정.
 - 결과물: `result/20261210/redcliff-wreck-props/` (`summary.md`, `chibi_wreck.mp4`, `redcliff_inner.mp4`).
 
+## 2026-12-10 전체 테스트 실패 핵심 버그 일괄 수정
+
+- `ver5/internal/core/engine.go`: `spawn`/`spawnDeputy`에서 `PlannedTraits`가 `nil`일 때 non-nil 포인터(`&held`)를 할당해 세이브 JSON 라운드트립이 깨지던 버그 수정(`held != nil`일 때만 대입).
+- `ver5/internal/core/api.go`: 세이브 검증 4곳(`stage.Enemies`·이벤트 스폰·`u.Faction`·`s.Turn`)에 제3세력(`"third"`) 지원 추가(`B28R` `CorruptSave` 해결).
+- `ver5/internal/content/stock.go`: `telling(act)`로 `2막/3막` 연의·가상 루트를 일반화하여 루트 간 상점 신상품(`explore29v_xiangyang/weapons_steel`) 충돌 버그 수정.
+- `ver5/internal/gui/editor_ui.go`: 에디터 장수 선택 팝업의 병종 필터 버튼을 한 줄 8개 자동 줄바꿈으로 변경해 서생 계열 9개 병종 오버플로 버그 수정.
+- `ver5/assets/scenario/hero/story33r.json`: `c33r-end`를 제거하고 `c33r-z08`을 `c34r-start`로 연결(`B34R` `InvalidDeployment` 및 `c34r` 단절 해결).
+- `ver5/assets/data/characters_story.json`: `guojia`·`liuye`·`wuyi`·`zhuling` 선행특성 위반 수정(`TraitAt` 이동), `liupi`·`xusi`·`fangong`·`huangfusong` 병종 중복 특성 제거, `fan_elder`·`yanghuai`·`gaopei` `Look.NoPortrait: true` 추가.
+- `ver5/assets/graphics/maps/`: `S_jiameng_pass.json`·`S_yangping_pass.json` 고지대 겹침 산 프롭 제거 및 19개 v2 씬 맵 정규 포맷 재인코딩.
+- `ver5/assets/scenario/hero/explore*.json`: `explore33v_camp` `mizhu` `Whereabouts` 추가, `explore34r` 미합류 `Whereabouts` 정리, `PopulationNote` 9건 정비, 전시 시가지 5개 불필요 `Lord` 제거.
+- `ver5/internal/{core,content,autoplay,gui}/*_test.go`, `ver5/internal/sprite/testdata/units/*.png`: 테스트 코드 버그 및 3막/개편 반영 노후 기대값 갱신, `golden.py`로 스프라이트 기준 PNG 재생성.
+- `ver5/assets/graphics/portraits/cutin/xuhuang.jpg`: 고해상도 원본(`tools/illustrations/portraits/candidates/xuhuang-axefix-new.png`, 1254×1254)에서 얼굴 중심으로 `560×214` 일기토 컷인 생성(`TestDuelCutInPortraitsExist` 통과).
+- `ver5/assets/scenario/hero/stage{12,21,28r,29r,32r,32v,33r,33v,34r,34v,35v,36v,37v}.json`: 일기토 16건(기존 2건 합수 조정 + 3막 신규 14건 공방 리듬·중간 대사·결착 연출 전면 보강)을 `max(5, 30 - 무력 차)` 규칙에 맞춰 보강(`internal/duel` 전체 통과).
+- `ver5/internal/content/{content.go,randomize.go,purity_test.go}`, `ver5/internal/gui/{effects.go,player.go,field_snowprints.go}`, `ver5/assets/data/{items.json,skills.json}`: `Item.Owner`·`Skill.VFX`·`unitVis.mounted` 기반 데이터 주도로 하드코딩 ID(`pangtong`, `pangtong_manual`, `transport`, `cavalry`, `chariot`) 제거 및 `uidemo_*.go` 데모 하네스 예외 정리(`TestEngineSourceNamesNoGameContent` 통과).
+- 결과물: `result/20261210/fix-full-test-failures/report.md`, `editor_after/frame-0030.png`.
+
+## 2026-12-10 책략방어(-50%) 상향 및 책략피해감소 → 책략회피(-30%p) 개편
+
+- `ver5/internal/content/vocab.go`: `StatusEffects["magic_guard"]`의 `FxMagicWard` 값을 `0.2`에서 `0.5`로 상향 — 지력 감쇄 강화(`40/110`) 이후 책략 방어 버프의 체감 가치를 확보.
+- `ver5/assets/data/traits.json`, `ver5/assets/data/skills.json`, `ver5/assets/data/equipment.json`: `adaptable`(책략방어), `commission_magic`(교변), `commission_magic_cross`(교변 확산), `silver_armor`(백은갑옷)의 설명을 `책략 피해 −50%`로 갱신; `magic_ward` 특성의 이름을 `책략회피`로, 효과를 `spell_ward: 30`(적의 책략 명중률 −30%p)으로 개편.
+- `ver5/internal/core/traits_test.go`: `named_guard_reduces_only_its_damage_kind`의 `magic_guard` 기대 배율을 `0.8`에서 `0.5`로 갱신.
+- 결과물: `result/20261210/magic-guard-and-evade/summary.md`.
+
 ## 2026-12-10 공격 책략 대상 지력 감쇄 감소폭 조정 (`40 / 110`)
 
 - `ver5/assets/data/game.json`: `Rules.MagicWardSpan`을 `150`에서 `110`으로 변경(`MagicWardFrom: 40` 유지) — 지력 30~40대 일반 병사 및 저지력 장수의 책략 취약성은 유지하면서, 부관 등으로 지력 60~80대 및 90대로 올라갈수록 책략 피해 감소 체감(지력 10당 6.7% → 9.1%, 지력 95 기준 50% 감소)을 강화.
@@ -6217,3 +6240,12 @@
 - `result/20261210/39v-moling-impl/{B39V_clear_720p.mp4,report.md}`: 최종 39v 빌드(`hold`/`assault` AI · 강남 풀색 · 이중 사각형 군영 · Lv62 `+4` 시드 1, 14턴 승리) 기준 네이티브 720p 30fps(`1280×720`, 10분 2초, 2.40Mbps, 172MB) 클리어 영상 재녹화·가독성 검수 및 구글 드라이브 업로드(`14QiofSqGHKDositEiciBHmH43ryYrA4q`) 완료
 - `ver5/assets/scenario/hero/stage39v.json`: `B39V` 말릉 공방전 2턴 단양 원군으로 등장하는 노년 관구의(`guanqiuyi`)의 병종을 `"Class": "repeating_crossbow"`(연노병)으로 지정 — 후반전 위상에 맞춘 상급 궁병 전직 반영
 - `ver5/assets/scenario/hero/stage39v.json`: `B39V` 말릉 공방전 적 일반병 레벨을 전원 3차 전직권(`recruit -0.15` Lv53 · `rabble -0.18` Lv47 · 문관병 `-0.20` Lv45)으로 상향하고 적 지휘관/장수(`-0.11 / -0.15 / -0.22`)를 조정해 `hard · virtual · rule` 캘리브레이션 **`+10` (Lv68, 4/5승, 평균 16.2턴; `0:1/5, +8:2/5, +9:3/5, +10:4/5, +12:4/5, +16:5/5`)** 달성 — 사용자 요청(`10~13급`) 반영 (`result/20261210/39v-moling-impl/`)
+- `ver5/cmd/_metaopt/main.go`: `-detail-seed` 플래그 및 `learnLog` 추가 — 지정 시드의 스테이지별 시도 횟수·퇴각·부가목표·평균 레벨 및 학습 이력을 출력해 특정 특성 조합의 병목 원인 분석 지원
+- `ver5/internal/ai/{weights,eval,tactics}.go`, `ver5/internal/autoplay/prep.go`, `ver5/cmd/_aievo/main.go`: 전투 AI 휴리스틱 상수 20개를 `ai.Weights` 구조체로 변수화(기본값 `DefaultWeights()` 100% 하위 호환)하고, `best.json` 특성 고정 상태에서 10개 병목 스테이지 스냅샷 대상 CEM 진화 CLI(`_aievo`) 구축·검증 (`result/20261210/ai-weights-evo/`)
+- `ver5/internal/ai/context_weights{,_test}.go`, `ver5/internal/autoplay/prep.go`, `ver5/cmd/_aideep/main.go`: 라운드당 1회 24차원 상황 피처로 `ai.Weights`+`Genome` 잔차를 예측하는 `ContextWeightNet`(가드레일 클램핑·EMA 평활화·OOD 폴백) 구현 및 Disjoint CEM 학습·34스테이지 OOD 회귀 검증(`201..210`, 완클 `8/10→10/10`, `Trim8Score +225.78`) 완료 (`result/20261210/ai-deep-weights/`)
+- `ver5/assets/scenario/hero/stage39v.json`: 변경된 책략 계산법 기준으로 `B39V` 말릉 공방전을 재캘리브레이션해 적 `Shift`를 총지휘관 `-0.12`(Lv70)·전열 무장 `-0.16`(Lv63)·문관 `-0.23`(Lv58)·정예 일반병 `-0.14`(Lv54)·오합지졸 `-0.17`(Lv48)·문관병 `-0.20`(Lv45)로 확정 — `hard · virtual · rule` **`+10` (Lv68, 4/5승, 평균 20.8턴; `0:0/5, +8:3/5, +9:2/5, +10:4/5, +12:4/5, +16:5/5`)** 달성 (`result/20261210/39v-moling-impl/report.md`)
+- `result/20261210/39v-moling-impl/{B39V_lv68_magic110_720p.mp4,report.md}`: 변경된 책략 계산법(`MagicWardSpan: 110`) · 관구의 연노병 · `+10` (Lv68 시드 1, 19턴 승리) 빌드 기준 720p 30fps(`1280×720`, 11분 42초, 2.42Mbps, 202MB) 클리어 영상 녹화 및 구글 드라이브 업로드(`10LxQJd88GubLOX4hHr-U0ZuOcdIGTTHL`) 완료
+- `ver5/assets/data/characters_story.json`: 오나라 장수 6명의 병종 편중을 해소 — 여범(`repeating_crossbow` 연노병), 서성(`pikeman` 장창병), 주연(`dudu` 도독), 장소·고옹(`minister` 상서), 전종(`pikeman` 장창병, `pikeman` 풀 중복 `assist`→`physical_ward` 교체) 및 병종별 장비 정합 (`internal/content` 설계 감사 통과)
+- `ver5/assets/data/characters_story.json`: 감녕(`ganning`) 고유특성에 `terrain_footing`(전지형보조)·`side_strike`(횡격)을 추가해 5특성(`기습·금강·전지형보조·횡격` + Lv20 `금범적`) 완성 (`internal/content` 특성 감사 통과)
+- `ver5/assets/data/traits.json`: 감녕이 `side_strike`(횡격)을 함께 보유할 수 있도록 `side_strike`의 `Owner: "guanping"` 전용 제한 해제
+- `ver5/assets/data/classes.json`, `ver5/assets/data/characters_story.json`: 수군(`marine`) Lv30 기본 특성(`Plan`) 및 학습 풀(`Pool`)의 `breakthrough`(돌파)를 `water`(수계)로 교체하고, 반장(`panzhang`) 고유특성에 `armor_pierce`(관통)·`vanguard`(선봉)을 추가해 5특성(`추살·호통·기습·관통·선봉`) 구성 (`internal/content` 병종·특성 감사 통과)

@@ -222,7 +222,7 @@ func (x *evaluator) positionBonus(p content.Point) float64 {
 			if dNext < dNow {
 				weight := 0.05
 				if lord(x.e, a) || slices.Contains(x.vital, a.ID) {
-					weight = 0.12
+					weight = x.weights().HealerVitalPull
 				}
 				bestPull = max(bestPull, weight*w*missing*float64(dNow-dNext)/float64(max(1, dNow)))
 			}

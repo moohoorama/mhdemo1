@@ -158,6 +158,7 @@ type metaPlayer struct {
 	curRetreats int
 	promoLog    []string
 	depLog      []string
+	learnLog    []string
 	loggedPromo map[string]bool
 	loggedDep   map[string]bool
 }
@@ -417,6 +418,10 @@ func (p *metaPlayer) Learn(e *core.Engine) core.Command {
 	for _, c := range obs.Characters {
 		if c.ID == id {
 			if t := p.nextTraitFor(e, c); t != "" {
+				st := e.Observe().Stage + 1
+				name := p.d.Characters[id].Name
+				tname := p.d.Traits[t].Name
+				p.learnLog = append(p.learnLog, fmt.Sprintf("B%02d:%s:%s(%s)", st, name, tname, t))
 				return core.Command{Kind: "learn", Actor: id, Trait: t}
 			}
 		}
@@ -463,6 +468,7 @@ type seedTrace struct {
 	stages   []stageRes
 	promoLog []string
 	depLog   []string
+	learnLog []string
 }
 
 type seedMetric struct {
@@ -645,6 +651,9 @@ func main() {
 	batchPath := flag.String("batch", "", "path to Proposal[] JSON (optional; if omitted only evaluates base)")
 	outPath := flag.String("out", "", "path to write updated best Config JSON")
 	combine := flag.Bool("combine", true, "auto-test combining top 2 improved proposals")
+	detailSeed := flag.Int("detail-seed", 0, "print per-stage report and learn log for 1-based seed index")
+	traceOut := flag.String("trace-out", "", "write JSONL battle trace for seed 1 (base) to this path")
+	traceStage := flag.String("trace-stage", "", "stage ID filter for -trace-out")
 	flag.Parse()
 
 	if *basePath == "" {
@@ -727,6 +736,15 @@ func main() {
 		if startSnap != nil {
 			opt.Start = startSnap
 		}
+		if *traceOut != "" && seed == 1 && startSnap == nil {
+			tf, err := os.Create(*traceOut)
+			if err != nil {
+				panic(err)
+			}
+			defer tf.Close()
+			opt.Trace = tf
+			opt.TraceStage = *traceStage
+		}
 		rep, err := autoplay.Run(d, mp, opt)
 		if err != nil {
 			panic(err)
@@ -742,6 +760,7 @@ func main() {
 		}
 		tr.promoLog = mp.promoLog
 		tr.depLog = mp.depLog
+		tr.learnLog = mp.learnLog
 		return tr
 	}
 
@@ -787,10 +806,12 @@ func main() {
 		nFirst = *screen
 	}
 	propStages := make([][][]stageRes, len(proposals))
+	propLearns := make([][][]string, len(proposals))
 	propCands := make([]Config, len(proposals))
 	for pi, p := range proposals {
 		propCands[pi] = applyProposal(baseCfg, p)
 		propStages[pi] = make([][]stageRes, *seeds)
+		propLearns[pi] = make([][]string, *seeds)
 	}
 
 	for pi, p := range proposals {
@@ -804,6 +825,7 @@ func main() {
 				merged = append(merged, baseTraces[si].stages[:k]...)
 				merged = append(merged, tr.stages...)
 				propStages[pi][si] = merged
+				propLearns[pi][si] = tr.learnLog
 			}(pi, si, p)
 		}
 	}
@@ -829,6 +851,7 @@ func main() {
 					merged = append(merged, baseTraces[si].stages[:k]...)
 					merged = append(merged, tr.stages...)
 					propStages[pi][si] = merged
+					propLearns[pi][si] = tr.learnLog
 				}(pi, si, proposals[pi])
 			}
 		}
@@ -914,4 +937,33 @@ func main() {
 		fmt.Printf("- 저장됨: `%s`\n", *outPath)
 	}
 	fmt.Printf("- 소요 시간: **%.1f초**\n", time.Since(t0).Seconds())
+	if *detailSeed >= 1 && *detailSeed <= *seeds {
+		si := *detailSeed - 1
+		printDetail := func(label string, sts []stageRes, learn []string) {
+			fmt.Printf("\n### 상세 로그 (`%s`, seed=%d)\n", label, *detailSeed)
+			fmt.Printf("| Stage | Tries | Won | Retreats | Subs | AvgLv |\n|---|---:|---:|---:|---:|---:|\n")
+			for _, st := range sts {
+				sum, cnt := 0, 0
+				for _, lv := range st.sr.Levels {
+					sum += lv
+					cnt++
+				}
+				avg := 0.0
+				if cnt > 0 {
+					avg = float64(sum) / float64(cnt)
+				}
+				fmt.Printf("| %s | %d | %v | %d | %d | %.1f |\n",
+					st.sr.Stage, st.sr.Tries, st.sr.Won, st.retreats, st.sr.Subs, avg)
+			}
+			if len(learn) > 0 {
+				fmt.Printf("- 학습 로그: %s\n", strings.Join(learn, ", "))
+			}
+		}
+		printDetail("BASE", baseTraces[si].stages, baseTraces[si].learnLog)
+		for pi, p := range proposals {
+			if survived[pi] {
+				printDetail(p.ID, propStages[pi][si], propLearns[pi][si])
+			}
+		}
+	}
 }
