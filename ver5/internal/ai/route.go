@@ -248,6 +248,7 @@ func beside(o core.Observation, stretch []content.Point, kept map[content.Point]
 // done, on a goal cell or on the stretch ahead of another living unit of its side that has to reach one, so it
 // clears the way before that unit walks.
 func MovesFirst(e *core.Engine, o core.Observation) string {
+	defer e.BeginReadCache()()
 	if o.Phase != "battle" {
 		return ""
 	}

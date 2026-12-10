@@ -89,7 +89,7 @@ type equipmentProfile struct {
 func (e *Engine) equipmentProfile(c *Character, u *Unit) equipmentProfile {
 	weapon := e.weaponType(u)
 	melee, ranged := e.canMelee(u), e.canRange(u)
-	skills := slices.DeleteFunc(e.skills(c), func(id string) bool {
+	skills := slices.DeleteFunc(slices.Clone(e.skills(c)), func(id string) bool {
 		s := e.data.Skills[id]
 		return s.Weapon != "" && s.Weapon != weapon || s.Mode == content.ModeMelee && !melee || s.Mode == content.ModeRanged && !ranged
 	})

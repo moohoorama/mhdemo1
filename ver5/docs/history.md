@@ -1,3 +1,11 @@
+## 2026-12-10 Autoplay / Core / AI CPU·Heap 최적화 및 Go PGO(`default.pgo`) 적용
+
+- `ver5/internal/core/{read_cache.go,engine.go,equipment_advice.go}`: AI 결정 구간용 참조 카운팅 읽기 캐시 `BeginReadCache()`(`fxOf`·`traits`·`skills`·`Threat`·`Observe` 캐싱, 포인터 일치 검증), 무할당 `codeError` 기반 `fail(code)`, `[32]string` 스택 버퍼 기반 `traits`·`skills` 구현.
+- `ver5/internal/core/{rules.go,api.go}`: `Ranges`·`Threat`·`FogVisionCells`의 `copyOf(*v)`(JSON 직렬화)를 값 복사 `u := *v`로 교체하고, 평탄 그리드 `reachStopIndices` 및 `[]bool`/`[]uint8` 스캔 기반 `Threat`·`Ranges`로 개편.
+- `ver5/internal/ai/{ai.go,eval.go,tactics.go,route.go}`, `ver5/internal/autoplay/run.go`: `walkingFromWith` BFS 큐 `sync.Pool` 재사용, `evaluator.reaches` 평탄 `cellSet` 전환 및 `BeginReadCache()` 연결.
+- `ver5/cmd/_autoplay/default.pgo`: `B09`+`B39V` 병합 CPU 프로파일(37 KB) 배치로 PGO 자동 적용 — `B39V` 순수 전투 **10.3s → 3.4s (3.0×)**, `B09` 캘리브레이션 `-par 4` **5s → 2s (2.5×)**, 힙 객체 **−59%**, 트레이스 SHA-256 100% 동일.
+- 결과물: `result/20261210/autoplay-cpu-heap-pgo-opt/summary.md`.
+
 ## 2026-12-10 `_autoplay` 딥러닝 플레이어(`-player deep`) 연결 및 `B39V` 말릉 공방전 80% 승률 캘리브레이션·영상 업로드
 
 - `ver5/cmd/_autoplay/main.go`: `-player deep` 옵션과 `-weight-net`(기본 `docs/tools-ai-deep-weights.json`) 플래그를 추가해 `autoplay.RulePlayer.WeightNet`(`ContextWeightNet`)으로 `calibrate`·`trace`를 직접 실행할 수 있도록 연결 — 새로 학습된 신경망 가중치 기반 플레이어로 스테이지 적정 레벨 측정 및 리플레이 녹화를 지원하기 위함.

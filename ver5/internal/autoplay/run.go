@@ -312,11 +312,14 @@ func BattleTraced(e *core.Engine, p Player, limit int, stage string, w io.Writer
 
 func battle(e *core.Engine, p Player, limit int, trace *json.Encoder) error {
 	for range limit {
+		done := e.BeginReadCache()
 		o := e.Observe()
 		if o.Phase == "result" {
+			done()
 			return nil
 		}
 		c, err := next(e, o, p)
+		done()
 		if err != nil {
 			return err
 		}
@@ -343,6 +346,7 @@ func battle(e *core.Engine, p Player, limit int, trace *json.Encoder) error {
 // next is the command the battle waits for: a learning answer, the deployment, the first ready unit's choice or
 // the end of the faction's turn.
 func next(e *core.Engine, o core.Observation, p Player) (core.Command, error) {
+	defer e.BeginReadCache()()
 	if len(o.Learning) > 0 {
 		return p.Learn(e), nil
 	}

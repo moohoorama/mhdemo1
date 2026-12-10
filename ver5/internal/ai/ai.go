@@ -16,6 +16,7 @@ func Choose(e *core.Engine, actor string) (core.Command, error) {
 	return ChooseWithDuels(e, actor, true)
 }
 func ChooseWithDuels(e *core.Engine, actor string, duels bool) (core.Command, error) {
+	defer e.BeginReadCache()()
 	o := e.Observe()
 	if len(o.Learning) > 0 {
 		return chooseLearning(e, o), nil
@@ -537,11 +538,25 @@ func (g *walkGrid) get(x, y int) (int, bool) {
 	return v - 1, true
 }
 
+var walkQueuePool = sync.Pool{
+	New: func() any {
+		q := make([]int, 0, 2048)
+		return &q
+	},
+}
+
 // walkingFromWith is walkingFrom with extra paid for entering a cell, when extra is set.
 func walkingFromWith(s *steps, o core.Observation, me *core.UnitView, seeds []content.Point, extra func(content.Point) int) *walkGrid {
 	w, h := o.Map.Width, o.Map.Height
 	grid := make([]int, w*h) // 0 = unvisited, else dist+1
-	queue := make([]int, 0, len(seeds)*4)
+	qp := walkQueuePool.Get().(*[]int)
+	queue := (*qp)[:0]
+	defer func() {
+		if cap(queue) <= 16384 {
+			*qp = queue[:0]
+			walkQueuePool.Put(qp)
+		}
+	}()
 	for _, p := range seeds {
 		if p.X < 0 || p.Y < 0 || p.X >= w || p.Y >= h {
 			continue
@@ -552,9 +567,8 @@ func walkingFromWith(s *steps, o core.Observation, me *core.UnitView, seeds []co
 	}
 	dirs := [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
 	// costs are small integers, so a relaxing FIFO search settles quickly
-	for len(queue) > 0 {
-		pi := queue[0]
-		queue = queue[1:]
+	for head := 0; head < len(queue); head++ {
+		pi := queue[head]
 		px, py := pi%w, pi/w
 		pd := grid[pi] - 1
 		// the cost of stepping p → q is paid entering q when walking toward the enemy,

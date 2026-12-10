@@ -64,7 +64,7 @@ type evaluator struct {
 	e       *core.Engine
 	o       core.Observation
 	me      *core.UnitView
-	reaches    map[string]map[content.Point]bool // opponent → the cells it can strike next turn, as asked
+	reaches    map[string]cellSet                // opponent → the cells it can strike next turn, as asked
 	strikes    map[[2]string]float64             // damage for a unit pair during this evaluation only
 	worsts     map[[2]string]float64             // worst-roll damage for a unit pair during this evaluation only
 	allyUnits  []core.UnitView                   // living ally units (cached once per rankEval)
@@ -174,12 +174,12 @@ func (x *evaluator) nearDefendArea(px, py, radius int) bool {
 func (x *evaluator) menaces(v *core.UnitView) bool {
 	reach := x.reachOf(v.ID)
 	for _, u := range x.o.UnitViews {
-		if u.Faction == x.me.Faction && u.HP > 0 && (lord(x.e, u) || slices.Contains(x.vital, u.ID)) && reach[content.Point{X: u.X, Y: u.Y}] {
+		if u.Faction == x.me.Faction && u.HP > 0 && (lord(x.e, u) || slices.Contains(x.vital, u.ID)) && reach.has(content.Point{X: u.X, Y: u.Y}) {
 			return true
 		}
 	}
 	for c := range x.defendCells {
-		if reach[c] || distance(v.X, v.Y, c.X, c.Y) <= 4 {
+		if reach.has(c) || distance(v.X, v.Y, c.X, c.Y) <= 4 {
 			return true
 		}
 	}
@@ -189,17 +189,33 @@ func (x *evaluator) menaces(v *core.UnitView) bool {
 	return false
 }
 
+type cellSet struct {
+	w, h int
+	bits []bool
+}
+
+func (s cellSet) has(p content.Point) bool {
+	if p.X < 0 || p.Y < 0 || p.X >= s.w || p.Y >= s.h {
+		return false
+	}
+	return s.bits[p.Y*s.w+p.X]
+}
+
 // reachOf is the cells opponent id can strike next turn.
-func (x *evaluator) reachOf(id string) map[content.Point]bool {
+func (x *evaluator) reachOf(id string) cellSet {
 	if x.reaches == nil {
-		x.reaches = map[string]map[content.Point]bool{}
+		x.reaches = make(map[string]cellSet, len(x.o.UnitViews))
 	}
 	set, ok := x.reaches[id]
 	if !ok {
-		set = map[content.Point]bool{}
+		w, h := x.o.Map.Width, x.o.Map.Height
+		bits := make([]bool, w*h)
 		for _, c := range x.e.Threat(id) {
-			set[c] = true
+			if c.X >= 0 && c.Y >= 0 && c.X < w && c.Y < h {
+				bits[c.Y*w+c.X] = true
+			}
 		}
+		set = cellSet{w: w, h: h, bits: bits}
 		x.reaches[id] = set
 	}
 	return set
@@ -210,7 +226,7 @@ func (x *evaluator) incoming(u *core.UnitView, p content.Point) int {
 	vital := lord(x.e, *u) || slices.Contains(x.vital, u.ID)
 	var blows, close []float64
 	for _, v := range x.opponents(x.me) {
-		if x.reachOf(v.ID)[p] {
+		if x.reachOf(v.ID).has(p) {
 			dmg := x.strike(v.ID, u.ID)
 			if !vital {
 				// An opponent already engaged with a closer ally is less likely to divert all fire onto u.
@@ -302,7 +318,7 @@ func (x *evaluator) strikeWorst(actor, target string) float64 {
 func (x *evaluator) swing(u *core.UnitView, p content.Point) int {
 	most := 0.0
 	for _, v := range x.opponents(x.me) {
-		if x.reachOf(v.ID)[p] {
+		if x.reachOf(v.ID).has(p) {
 			most = max(most, x.strikeWorst(v.ID, u.ID)-x.strike(v.ID, u.ID))
 		}
 	}
@@ -314,7 +330,7 @@ func (x *evaluator) swing(u *core.UnitView, p content.Point) int {
 func (x *evaluator) coming(u *core.UnitView, p content.Point) int {
 	var blows []float64
 	for _, v := range x.opponents(x.me) {
-		if x.reachOf(v.ID)[p] {
+		if x.reachOf(v.ID).has(p) {
 			continue
 		}
 		_, hi := x.reach(&v)
@@ -703,7 +719,7 @@ func (x *evaluator) status(q *core.UnitView, eff string, scale float64) float64 
 			hit := x.strike(q.ID, v.ID)
 			out = max(out, x.worth(&v, v.HP)-x.worth(&v, v.HP-int(hit)))
 		}
-		if inShare > 0 && x.reachOf(v.ID)[qPos] {
+		if inShare > 0 && x.reachOf(v.ID).has(qPos) {
 			back := x.strike(v.ID, q.ID)
 			in = max(in, x.worth(q, q.HP)-x.worth(q, q.HP-int(back)))
 		}
@@ -903,7 +919,7 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 	}
 	p := content.Point{X: c.X, Y: c.Y}
 	hp := me.HP
-	if killID != "" && x.reachOf(killID)[p] {
+	if killID != "" && x.reachOf(killID).has(p) {
 		// If we can kill killID from p, its blow won't land next turn.
 		hp = min(me.Stats.MaxHP, hp+int(x.strike(killID, me.ID)))
 	}
@@ -978,12 +994,9 @@ func (x *evaluator) relief(q *core.UnitView) float64 {
 // engaged reports whether u meets an opponent by the next turn: one can strike u where it stands, or u can
 // strike one. A buff on a unit with nobody in reach either way (across a river, behind a wall) is wasted.
 func (x *evaluator) engaged(u *core.UnitView) bool {
-	mine := map[content.Point]bool{}
-	for _, p := range x.e.Threat(u.ID) {
-		mine[p] = true
-	}
+	mine := x.reachOf(u.ID)
 	for _, v := range x.opponents(u) {
-		if x.reachOf(v.ID)[content.Point{X: u.X, Y: u.Y}] || mine[content.Point{X: v.X, Y: v.Y}] {
+		if x.reachOf(v.ID).has(content.Point{X: u.X, Y: u.Y}) || mine.has(content.Point{X: v.X, Y: v.Y}) {
 			return true
 		}
 	}
@@ -1022,6 +1035,7 @@ type Scored struct {
 // Rank scores the legal commands of the actor's unit by the weights x, best first (ties keep the engine's
 // order). Commands the evaluator rules out are left out; nil when the unit cannot act.
 func Rank(e *core.Engine, actor string, x *Eval, duels bool) []Scored {
+	defer e.BeginReadCache()()
 	o := e.Observe()
 	for i := range o.UnitViews {
 		if o.UnitViews[i].ID == actor {

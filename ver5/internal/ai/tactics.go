@@ -42,7 +42,7 @@ func buildTacticalMaps(x *evaluator) *tacticalMaps {
 		reach := x.reachOf(v.ID)
 		near := false
 		for _, lp := range tm.lordPos {
-			if reach[lp] || distance(v.X, v.Y, lp.X, lp.Y) <= 4 {
+			if reach.has(lp) || distance(v.X, v.Y, lp.X, lp.Y) <= 4 {
 				near = true
 				break
 			}

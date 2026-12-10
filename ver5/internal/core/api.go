@@ -1175,12 +1175,74 @@ func (e *Engine) Terrain(id string, x, y int) (content.Terrain, bool) {
 // Threat is every cell the unit could attack next time it acts: its movement reach from
 // a fresh turn, widened by its basic attack and damaging skills.
 func (e *Engine) Threat(id string) []content.Point {
-	r := e.Ranges(id)
-	set := map[content.Point]bool{}
-	for _, p := range append(r.Attack, r.Spell...) {
-		set[p] = true
+	if e.readCache != nil {
+		if cached, ok := e.readCache.threat[id]; ok {
+			return cached
+		}
 	}
-	return sortedCells(set)
+	v := e.unit(id)
+	if v == nil || v.HP <= 0 || e.state.Phase != "battle" {
+		return nil
+	}
+	u := *v
+	u.Moved, u.Done = false, false
+	stops, w, h := e.reachStopIndices(&u)
+	if len(stops) == 0 {
+		if u.X >= 0 && u.Y >= 0 && u.X < w && u.Y < h {
+			stops = []int{u.Y*w + u.X}
+		} else {
+			return nil
+		}
+	}
+	var offBuf [32]content.Point
+	offs := offBuf[:0]
+	addOff := func(ds []content.Point) {
+		for _, d := range ds {
+			if !slices.Contains(offs, d) {
+				offs = append(offs, d)
+			}
+		}
+	}
+	addOff(e.offsets(&u, e.basic()))
+	for _, name := range e.unitSkills(&u) {
+		s := e.data.Skills[name]
+		switch {
+		case s.Mode == content.ModeSelf:
+		case s.Kind == content.KindPhysical || s.Kind == content.KindMagic || s.Kind == content.KindStatus:
+			addOff(e.offsets(&u, s))
+		}
+	}
+	if len(offs) == 0 {
+		return nil
+	}
+	mark := make([]bool, w*h)
+	count := 0
+	for _, si := range stops {
+		px, py := si%w, si/w
+		for _, d := range offs {
+			x, y := px+d.X, py+d.Y
+			if x >= 0 && y >= 0 && x < w && y < h {
+				idx := y*w + x
+				if !mark[idx] {
+					mark[idx] = true
+					count++
+				}
+			}
+		}
+	}
+	out := make([]content.Point, 0, count)
+	for y := 0; y < h; y++ {
+		row := y * w
+		for x := 0; x < w; x++ {
+			if mark[row+x] {
+				out = append(out, content.Point{X: x, Y: y})
+			}
+		}
+	}
+	if e.readCache != nil {
+		e.readCache.threat[id] = out
+	}
+	return out
 }
 
 // Ranges are what a unit can do next time it acts, from a fresh turn: the cells it can end its move on, those
@@ -1195,53 +1257,120 @@ func (e *Engine) Ranges(id string) Ranges {
 	if v == nil || v.HP <= 0 || e.state.Phase != "battle" {
 		return Ranges{}
 	}
-	u := copyOf(*v)
+	u := *v
 	u.Moved, u.Done = false, false
-	cost, _ := e.reach(&u)
-	if len(cost) == 0 {
-		cost = map[content.Point]int{{X: u.X, Y: u.Y}: 0}
+	stops, w, h := e.reachStopIndices(&u)
+	if len(stops) == 0 {
+		if u.X >= 0 && u.Y >= 0 && u.X < w && u.Y < h {
+			stops = []int{u.Y*w + u.X}
+		} else {
+			return Ranges{}
+		}
 	}
-	attack, spell := map[content.Point]bool{}, map[content.Point]bool{}
-	for _, d := range e.offsets(&u, e.basic()) {
-		attack[d] = true
+	var atkBuf, splBuf [32]content.Point
+	atkOff, splOff := atkBuf[:0], splBuf[:0]
+	addUnique := func(dst []content.Point, ds []content.Point) []content.Point {
+		for _, d := range ds {
+			if !slices.Contains(dst, d) {
+				dst = append(dst, d)
+			}
+		}
+		return dst
 	}
+	atkOff = addUnique(atkOff, e.offsets(&u, e.basic()))
 	for _, name := range e.unitSkills(&u) {
 		s := e.data.Skills[name]
 		switch {
 		case s.Mode == content.ModeSelf:
 		case s.Kind == content.KindPhysical:
-			for _, d := range e.offsets(&u, s) {
-				attack[d] = true
-			}
+			atkOff = addUnique(atkOff, e.offsets(&u, s))
 		case s.Kind == content.KindMagic || s.Kind == content.KindStatus:
-			for _, d := range e.offsets(&u, s) {
-				spell[d] = true
+			splOff = addUnique(splOff, e.offsets(&u, s))
+		}
+	}
+	const (
+		bitMove   uint8 = 1 << iota
+		bitAttack
+		bitSpell
+		bitStrike
+	)
+	flags := make([]uint8, w*h)
+	nMove, nAttack, nSpell, nStrike := 0, 0, 0, 0
+	for _, si := range stops {
+		px, py := si%w, si/w
+		if o := e.occupied(px, py); o == nil || o.ID == u.ID {
+			if flags[si]&bitMove == 0 {
+				flags[si] |= bitMove
+				nMove++
+			}
+		}
+		for _, d := range atkOff {
+			x, y := px+d.X, py+d.Y
+			if x >= 0 && y >= 0 && x < w && y < h {
+				idx := y*w + x
+				if flags[idx]&bitAttack == 0 {
+					flags[idx] |= bitAttack
+					nAttack++
+				}
+			}
+		}
+		for _, d := range splOff {
+			x, y := px+d.X, py+d.Y
+			if x >= 0 && y >= 0 && x < w && y < h {
+				idx := y*w + x
+				if flags[idx]&bitSpell == 0 {
+					flags[idx] |= bitSpell
+					nSpell++
+				}
 			}
 		}
 	}
-	move := map[content.Point]bool{}
-	for p := range cost {
-		if o := e.occupied(p.X, p.Y); o == nil || o.ID == u.ID {
-			move[p] = true
+	for _, d := range atkOff {
+		x, y := u.X+d.X, u.Y+d.Y
+		if x >= 0 && y >= 0 && x < w && y < h {
+			idx := y*w + x
+			if flags[idx]&bitStrike == 0 {
+				flags[idx] |= bitStrike
+				nStrike++
+			}
 		}
 	}
-	from := func(offsets, starts map[content.Point]bool) []content.Point {
-		if len(offsets) == 0 {
-			return nil
-		}
-		ds := sortedCells(offsets)
-		set := map[content.Point]bool{}
-		for p := range starts {
-			e.cellsFrom(ds, p, set)
-		}
-		return sortedCells(set)
+	var res Ranges
+	if nMove > 0 {
+		res.Move = make([]content.Point, 0, nMove)
 	}
-	moved := map[content.Point]bool{}
-	for p := range cost {
-		moved[p] = true
+	if nAttack > 0 {
+		res.Attack = make([]content.Point, 0, nAttack)
 	}
-	here := map[content.Point]bool{{X: u.X, Y: u.Y}: true}
-	return Ranges{Move: sortedCells(move), Attack: from(attack, moved), Spell: from(spell, moved), Strike: from(attack, here)}
+	if nSpell > 0 {
+		res.Spell = make([]content.Point, 0, nSpell)
+	}
+	if nStrike > 0 {
+		res.Strike = make([]content.Point, 0, nStrike)
+	}
+	for y := 0; y < h; y++ {
+		row := y * w
+		for x := 0; x < w; x++ {
+			f := flags[row+x]
+			if f == 0 {
+				continue
+			}
+			p := content.Point{X: x, Y: y}
+			if f&bitMove != 0 {
+				res.Move = append(res.Move, p)
+			}
+			if f&bitAttack != 0 {
+				res.Attack = append(res.Attack, p)
+			}
+			if f&bitSpell != 0 {
+				res.Spell = append(res.Spell, p)
+			}
+			if f&bitStrike != 0 {
+				res.Strike = append(res.Strike, p)
+			}
+		}
+	}
+	return res
 }
 
 // FogVisionCells returns every cell that any living ally can reach or affect
@@ -1256,7 +1385,7 @@ func (e *Engine) FogVisionCells() []content.Point {
 		if v == nil || v.HP <= 0 || v.Faction != "ally" {
 			continue
 		}
-		u := copyOf(*v)
+		u := *v
 		u.Moved, u.Done = false, false
 		cost, _ := e.reach(&u)
 		if len(cost) == 0 {

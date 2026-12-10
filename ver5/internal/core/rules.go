@@ -298,12 +298,14 @@ func (e *Engine) reach(u *Unit) (map[content.Point]int, map[content.Point]conten
 	prevIdx := make([]int, w*h)
 	startIdx := start.Y*w + start.X
 	grid[startIdx] = 1
-	visited := []int{startIdx}
-	todo := []int{startIdx}
+	capHint := min(w*h, (budget*2+1)*(budget*2+1))
+	visited := make([]int, 1, capHint)
+	visited[0] = startIdx
+	todo := make([]int, 1, capHint)
+	todo[0] = startIdx
 	dirs := [4][2]int{{0, -1}, {-1, 0}, {1, 0}, {0, 1}}
-	for len(todo) > 0 {
-		pi := todo[0]
-		todo = todo[1:]
+	for head := 0; head < len(todo); head++ {
+		pi := todo[head]
 		px, py := pi%w, pi/w
 		if pi != startIdx && !ignoreZOC && hasZOC(px, py) {
 			continue
@@ -350,6 +352,109 @@ func (e *Engine) reach(u *Unit) (map[content.Point]int, map[content.Point]conten
 		cost[p] = grid[idx] - 1
 	}
 	return cost, prev
+}
+
+// reachStopIndices returns the flat (y*w+x) indices of every cell u can stop on, plus map (w, h).
+// Matches the keys of e.reach(u) without allocating point or prev maps.
+func (e *Engine) reachStopIndices(u *Unit) ([]int, int, int) {
+	st := e.data.Stages[e.state.Stage]
+	w, h := st.Width, st.Height
+	if u.MoveLocked || u.Policy == "hold" || u.Moved || u.Done || confused(u) || u.Status["root"].Turns > 0 {
+		return nil, w, h
+	}
+	if u.X < 0 || u.Y < 0 || u.X >= w || u.Y >= h {
+		return nil, w, h
+	}
+	budget := e.movement(u)
+	ignoreZOC := e.has(u, content.FxIgnoreZOC)
+	ignoreCost := e.has(u, content.FxIgnoreMoveCost)
+	playerFog := e.weather() == "fog" && u.Faction == "ally" && !u.AI
+
+	occ := make([]*Unit, w*h)
+	for _, id := range e.unitIDs {
+		v := e.units.Get(id)
+		if v.HP > 0 && v.X >= 0 && v.Y >= 0 && v.X < w && v.Y < h {
+			if playerFog && v.Faction != u.Faction && e.unitHidden(v) {
+				continue
+			}
+			occ[v.Y*w+v.X] = v
+		}
+	}
+	hasZOC := func(x, y int) bool {
+		if y > 0 {
+			if v := occ[(y-1)*w+x]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		if x > 0 {
+			if v := occ[y*w+x-1]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		if x+1 < w {
+			if v := occ[y*w+x+1]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		if y+1 < h {
+			if v := occ[(y+1)*w+x]; v != nil && v.Faction != u.Faction {
+				return true
+			}
+		}
+		return false
+	}
+
+	grid := make([]int, w*h)
+	startIdx := u.Y*w + u.X
+	grid[startIdx] = 1
+	capHint := min(w*h, (budget*2+1)*(budget*2+1))
+	visited := make([]int, 1, capHint)
+	visited[0] = startIdx
+	todo := make([]int, 1, capHint)
+	todo[0] = startIdx
+	dirs := [4][2]int{{0, -1}, {-1, 0}, {1, 0}, {0, 1}}
+	for head := 0; head < len(todo); head++ {
+		pi := todo[head]
+		px, py := pi%w, pi/w
+		if pi != startIdx && !ignoreZOC && hasZOC(px, py) {
+			continue
+		}
+		pc := grid[pi] - 1
+		for _, d := range dirs {
+			qx, qy := px+d[0], py+d[1]
+			if qx < 0 || qy < 0 || qx >= w || qy >= h {
+				continue
+			}
+			mc := e.moveCost(u, qx, qy, ignoreCost)
+			if mc == 0 {
+				continue
+			}
+			qi := qy*w + qx
+			if o := occ[qi]; o != nil && o.Faction != u.Faction {
+				continue
+			}
+			n := pc + mc
+			if n > budget {
+				continue
+			}
+			if old := grid[qi]; old != 0 && old-1 <= n {
+				continue
+			}
+			if grid[qi] == 0 {
+				visited = append(visited, qi)
+			}
+			grid[qi] = n + 1
+			todo = append(todo, qi)
+		}
+	}
+	stops := visited[:0]
+	for _, idx := range visited {
+		if idx != startIdx && occ[idx] != nil {
+			continue
+		}
+		stops = append(stops, idx)
+	}
+	return stops, w, h
 }
 
 // route is the cheapest walk to a reachable cell, both ends included.

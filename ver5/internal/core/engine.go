@@ -37,9 +37,10 @@ type Engine struct {
 	onApply          func(Command) // told every operation done on the engine (OnApply), for tapes
 	history          *History      // where every operation done on the engine is kept (Record)
 	// the experience a command earns, gathered by officer and given at its end in one sum each (Apply)
-	pooling bool
-	pool    map[string]int
-	pooled  []string
+	pooling   bool
+	pool      map[string]int
+	pooled    []string
+	readCache *engineReadCache
 }
 
 func copyOf[T any](v T) T { b, _ := json.Marshal(v); var c T; _ = json.Unmarshal(b, &c); return c }
@@ -329,6 +330,9 @@ func (e *Engine) addCharacterAt(id, def string, level int) *Character {
 // Observe is what a screen shows of the state. It shares the state's and the content's maps and
 // slices instead of copying them: callers only read it.
 func (e *Engine) Observe() Observation {
+	if e.readCache != nil && e.readCache.hasObs {
+		return e.readCache.obs
+	}
 	s := e.current()
 	o := Observation{State: s, Dialogue: e.data.Node(s.Node)}
 	if s.Phase == "deployment" || s.Phase == "battle" || s.Phase == "result" {
@@ -354,6 +358,10 @@ func (e *Engine) Observe() Observation {
 		c := e.char(id)
 		o.Learners = append(o.Learners, Learner{ID: id, Name: e.name(c), Points: c.Points, Options: e.learnable(c)})
 	}
+	if e.readCache != nil {
+		e.readCache.obs = o
+		e.readCache.hasObs = true
+	}
 	return o
 }
 
@@ -374,9 +382,13 @@ func (c *ObservationCache) Of(e *Engine) Observation {
 	return c.o
 }
 
+type codeError string
+
+func (e codeError) Error() string { return string(e) }
+
 // Data is the content bundle the engine runs.
 func (e *Engine) Data() *content.Data { return e.data }
-func fail(code string) error          { return fmt.Errorf("%s", code) }
+func fail(code string) error          { return codeError(code) }
 func (e *Engine) Apply(c Command) (r Result, err error) {
 	// A private ECS world is the transaction. Only a fully successful command is published.
 	defer func() {
@@ -515,10 +527,18 @@ func innate(c *Character) []string {
 
 // traits is every trait the character has: innate (or set by its stage), learned, given by equipment, and the deputy's own.
 func (e *Engine) traits(c *Character) []string {
-	set := map[string]bool{}
+	if e.readCache != nil && c != nil && e.char(c.ID) == c {
+		if cached, ok := e.readCache.traits[c.ID]; ok {
+			return cached
+		}
+	}
+	var buf [32]string
+	out := buf[:0]
 	add := func(s []string) {
 		for _, id := range s {
-			set[id] = true
+			if !slices.Contains(out, id) {
+				out = append(out, id)
+			}
 		}
 	}
 	add(innate(c))
@@ -530,7 +550,13 @@ func (e *Engine) traits(c *Character) []string {
 		add(innate(d))
 		add(d.Learned)
 	}
-	return keys(set)
+	slices.Sort(out)
+	res := make([]string, len(out))
+	copy(res, out)
+	if e.readCache != nil && c != nil && e.char(c.ID) == c {
+		e.readCache.traits[c.ID] = res
+	}
+	return res
 }
 
 // fx totals one trait effect over the unit's traits and the stances its statuses put on it.
@@ -544,6 +570,9 @@ func (e *Engine) fx(u *Unit, key string) float64 {
 	return n
 }
 func (e *Engine) fxOf(c *Character, key string) float64 {
+	if e.readCache != nil && c != nil && e.char(c.ID) == c {
+		return e.cachedCharFX(c)[key]
+	}
 	var seenBuf [32]string
 	seen := seenBuf[:0]
 	n := 0.0
@@ -656,34 +685,65 @@ func attributes(a [6]float64) (out [6]int) {
 
 // skills is every skill the character may use: given by class and equipment, or opened by its traits.
 func (e *Engine) skills(c *Character) []string {
-	set := map[string]bool{}
+	if e.readCache != nil && c != nil && e.char(c.ID) == c {
+		if cached, ok := e.readCache.skills[c.ID]; ok {
+			return cached
+		}
+	}
+	var buf [32]string
+	out := buf[:0]
+	add := func(id string) {
+		if e.data.Skills[id].Deprecated || slices.Contains(out, id) {
+			return
+		}
+		out = append(out, id)
+	}
 	for _, s := range e.class(c).Skills {
-		set[s] = true
+		add(s)
 	}
 	for _, eq := range c.Equipment {
 		for _, s := range e.data.Equipment[eq].Skills {
-			set[s] = true
+			add(s)
 		}
 	}
 	owned := e.traits(c)
-	for id, s := range e.data.Skills {
-		if s.Deprecated || len(s.Requires) == 0 {
-			continue
+	if e.readCache != nil {
+		for _, sr := range e.readCache.traitSkills {
+			ok := true
+			for _, t := range sr.req {
+				if !slices.Contains(owned, t) {
+					ok = false
+					break
+				}
+			}
+			if ok && !slices.Contains(out, sr.id) {
+				out = append(out, sr.id)
+			}
 		}
-		ok := true
-		for _, t := range s.Requires {
-			ok = ok && contains(owned, t)
-		}
-		if ok {
-			set[id] = true
+	} else {
+		for id, s := range e.data.Skills {
+			if s.Deprecated || len(s.Requires) == 0 {
+				continue
+			}
+			ok := true
+			for _, t := range s.Requires {
+				if !slices.Contains(owned, t) {
+					ok = false
+					break
+				}
+			}
+			if ok && !slices.Contains(out, id) {
+				out = append(out, id)
+			}
 		}
 	}
-	for id := range set {
-		if e.data.Skills[id].Deprecated {
-			delete(set, id)
-		}
+	slices.Sort(out)
+	res := make([]string, len(out))
+	copy(res, out)
+	if e.readCache != nil && c != nil && e.char(c.ID) == c {
+		e.readCache.skills[c.ID] = res
 	}
-	return keys(set)
+	return res
 }
 
 // unitSkills is every skill unit u may use right now: its character's own skills plus,
