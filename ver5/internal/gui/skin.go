@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"math"
 	"strings"
+	"sync"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
@@ -46,6 +47,37 @@ var uiPx, worldPx, drawPx = 1.0, 1.0, 1.0
 
 // uiW×uiH is the UI canvas, in UI px; worldW×worldH is the battlefield's screen, in world px.
 var uiW, uiH, worldW, worldH = Width, Height, Width, Height
+
+// portrait is true while the UI canvas is taller than wide; the screens lay themselves out by it.
+var portrait bool
+
+// safe is where text and buttons go, in UI px: the canvas less the display cutout and the gesture
+// edge. Backgrounds still reach the canvas edges. A desktop window has none to leave out.
+var safe = image.Rect(0, 0, Width, Height)
+
+var (
+	safeMu    sync.Mutex
+	safeInset [4]int // left, top, right, bottom in device px, from the platform
+)
+
+// SetSafeArea stores the display cutout and gesture insets in device pixels; any thread may call it.
+func SetSafeArea(l, t, r, b int) {
+	safeMu.Lock()
+	safeInset = [4]int{max(0, l), max(0, t), max(0, r), max(0, b)}
+	safeMu.Unlock()
+}
+
+func safeInsetPx() [4]int {
+	safeMu.Lock()
+	defer safeMu.Unlock()
+	return safeInset
+}
+
+// setSafe sets safe from the device-pixel insets at uiPx per UI px, rounding up so text stays clear.
+func setSafe(in [4]int) {
+	c := func(v int) int { return int(math.Ceil(float64(v) / uiPx)) }
+	safe = image.Rect(c(in[0]), c(in[1]), uiW-c(in[2]), uiH-c(in[3]))
+}
 
 // setUnits lays out a w×h device-pixel frame at base device pixels per world px, with the
 // UI enlarged by ui (the UI size setting) on top.
@@ -113,13 +145,14 @@ func (g *Game) renderFrame(dst *ebiten.Image, w, h int, box image.Rectangle, mar
 		at.X = max(0, min(dw-fw, int((float64(dw)-float64(w)*uiPx)/2+float64(box.Min.X)*uiPx)))
 		at.Y = max(0, min(dh-fh, int((float64(dh)-float64(h)*uiPx)/2+float64(box.Min.Y)*uiPx)))
 	}
-	oldPx, oldW, oldH := uiPx, uiW, uiH
+	oldPx, oldW, oldH, oldPortrait, oldSafe := uiPx, uiW, uiH, portrait, safe
 	framePx, frameAt, frameMin = uiPx, at, box.Min
 	uiPx *= s
 	drawPx, uiW, uiH = uiPx, w, h
+	portrait, safe = h > w, image.Rect(0, 0, w, h)
 	drawOX, drawOY = -float64(box.Min.X)*uiPx, -float64(box.Min.Y)*uiPx
 	draw(img)
-	uiPx, drawPx, uiW, uiH = oldPx, oldPx, oldW, oldH
+	uiPx, drawPx, uiW, uiH, portrait, safe = oldPx, oldPx, oldW, oldH, oldPortrait, oldSafe
 	drawOX, drawOY = 0, 0
 	framePx, frameAt, frameMin = 0, image.Point{}, image.Point{}
 	return img, at
@@ -162,14 +195,36 @@ func (g *Game) fit(w, h float64) {
 		g.fitSceneEdit(w, h)
 		return
 	}
-	base := min(w/Width, h/Height)
+	long, short := max(w, h), min(w, h)
+	base := min(long/Width, short/Height)
 	fixedAt = image.Point{}
 	if g.fixedLayout() {
+		base = min(w/Width, h/Height)
 		fixedAt = image.Pt(int((w-Width*base)/2), int((h-Height*base)/2))
 		setUnits(Width*base, Height*base, base, 1)
+		setPortrait(g, false)
+		safe = image.Rect(0, 0, uiW, uiH)
 		return
 	}
 	setUnits(w, h, base, g.uiScale())
+	setPortrait(g, h > w)
+	setSafe(safeInsetPx())
+}
+
+// setPortrait records the orientation, and ends what a finger was doing when it flips: its
+// coordinates were laid out the other way.
+func setPortrait(g *Game, p bool) {
+	if portrait == p {
+		return
+	}
+	portrait = p
+	g.reoriented()
+}
+
+// reoriented drops the drags in progress after a turn between portrait and landscape.
+func (g *Game) reoriented() {
+	g.dragging, g.dragMoved = false, false
+	g.logDragging, g.logThumbDragging, g.logBodyDragging = false, false, false
 }
 
 // fixedLayout reports whether the screen is one laid out on a fixed Width×Height canvas.
@@ -211,7 +266,9 @@ func (g *Game) uiScale() float64 {
 var DefaultUIScale = 100
 
 // uiBounds is the UI canvas less margin m, below the top bar.
-func uiBounds(m int) image.Rectangle { return image.Rect(m, 48, uiW-m, uiH-m) }
+func uiBounds(m int) image.Rectangle {
+	return image.Rect(safe.Min.X+m, safe.Min.Y+48, safe.Max.X-m, safe.Max.Y-m)
+}
 
 func rect(dst *ebiten.Image, x, y, w, h float32, c color.Color) {
 	s, ox, oy := float32(drawPx), float32(drawOX), float32(drawOY)

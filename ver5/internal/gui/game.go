@@ -104,7 +104,8 @@ type Game struct {
 	zoomT                     float64
 	speed                     int
 	dragging, dragMoved       bool
-	pinched                   bool // two fingers are zooming the battle; it settles on a step of zooms when they lift
+	orientSent                *string // the last screen direction handed to Android
+	pinched                   bool    // two fingers are zooming the battle; it settles on a step of zooms when they lift
 	dragX, dragY              int
 	dragButton                ebiten.MouseButton
 	shownNode                 string
@@ -778,6 +779,7 @@ func (g *Game) rightClick() {
 func (g *Game) Update() error {
 	g.updatePointer()
 	g.ticks++
+	g.syncOrientation()
 	if g.fb.open { // the comment window holds the game still while the player writes
 		g.updateFeedback()
 		return nil

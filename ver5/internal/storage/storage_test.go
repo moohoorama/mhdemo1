@@ -123,3 +123,14 @@ func TestDamagePctSetting(t *testing.T) {
 	x.XPPct = 50
 	assert.Error(t, x.Validate())
 }
+
+func TestSettingsOrientation(t *testing.T) {
+	for _, o := range []string{"", "portrait", "auto"} {
+		s := DefaultSettings()
+		s.Orientation = o
+		assert.NoError(t, s.Validate(), o)
+	}
+	s := DefaultSettings()
+	s.Orientation = "landscape"
+	assert.Error(t, s.Validate())
+}

@@ -3,6 +3,12 @@ package com.orca.srpg.ver5;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.graphics.Insets;
+import android.os.Build;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -36,6 +42,12 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+        applyOrientation(getSharedPreferences("srpg", MODE_PRIVATE).getString("orientation", ""));
         immersive();
         TextView loading = new TextView(this);
         loading.setText("도원결의를 불러오는 중…");
@@ -52,6 +64,11 @@ public final class MainActivity extends Activity {
 
                     @Override public void openURL(String url) {
                         runOnUiThread(() -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))));
+                    }
+
+                    @Override public void setOrientation(String mode) {
+                        getSharedPreferences("srpg", MODE_PRIVATE).edit().putString("orientation", mode).apply();
+                        runOnUiThread(() -> applyOrientation(mode));
                     }
                 });
                 Mobile.start(getFilesDir().getAbsolutePath(), java.util.TimeZone.getDefault().getID());
@@ -72,7 +89,12 @@ public final class MainActivity extends Activity {
                             return true;
                         }
                     };
+                    gameView.setOnApplyWindowInsetsListener((v, insets) -> {
+                        reportSafeArea(insets);
+                        return insets;
+                    });
                     setContentView(gameView);
+                    gameView.requestApplyInsets();
                     if (resumed) gameView.resumeGame();
                     else gameView.suspendGame();
                 });
@@ -189,6 +211,36 @@ public final class MainActivity extends Activity {
         if (isFinishing() || isDestroyed()) return;
         new AlertDialog.Builder(this).setTitle("실행 오류").setMessage(error.toString())
             .setPositiveButton("닫기", (dialog, which) -> finish()).show();
+    }
+
+    // "" landscape, "portrait", "auto" (all four ways, unless the user locked rotation).
+    private void applyOrientation(String mode) {
+        int o = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
+        if ("portrait".equals(mode)) o = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT;
+        else if ("auto".equals(mode)) o = ActivityInfo.SCREEN_ORIENTATION_FULL_USER;
+        setRequestedOrientation(o);
+    }
+
+    // The display cutout or the home-gesture edge, whichever reaches further in, in device pixels.
+    private void reportSafeArea(WindowInsets insets) {
+        int l = 0, t = 0, r = 0, b = 0;
+        if (Build.VERSION.SDK_INT >= 28) {
+            DisplayCutout c = insets.getDisplayCutout();
+            if (c != null) {
+                l = c.getSafeInsetLeft();
+                t = c.getSafeInsetTop();
+                r = c.getSafeInsetRight();
+                b = c.getSafeInsetBottom();
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            Insets g = insets.getMandatorySystemGestureInsets();
+            l = Math.max(l, g.left);
+            t = Math.max(t, g.top);
+            r = Math.max(r, g.right);
+            b = Math.max(b, g.bottom);
+        }
+        Mobile.setSafeArea(l, t, r, b);
     }
 
     private void immersive() {

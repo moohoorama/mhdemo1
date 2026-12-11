@@ -108,7 +108,7 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	if money != "" {
 		head += 16 + g.width(money, 15)
 	}
-	w := min(max(need, int(head)), uiW-12-12-8-infoW)
+	w := min(max(need, int(head)), safe.Dx()-12-12-8-infoW)
 	cols := max(1, min(len(slots), (w-2*cornerPad+cornerGap)/(cornerSlotW+cornerGap)))
 	rows := max(1, (len(slots)+cols-1)/cols)
 	k := g.foldK(&g.leftFold, g.leftFolded)
@@ -116,7 +116,7 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	if len(slots) > 0 {
 		h += int(float64(cornerRowH+(rows-1)*(cornerBtnH+cornerGap))*k + .5)
 	}
-	r := image.Rect(12, hudTop(), 12+w, hudTop()+h)
+	r := image.Rect(safe.Min.X+12, hudTop(), safe.Min.X+12+w, hudTop()+h)
 	g.window(dst, r)
 	g.block(r)
 	g.foldButton(dst, r.Min.X+8, r.Min.Y, &g.leftFolded)
@@ -167,7 +167,7 @@ func (g *Game) cornerButtons(dst *ebiten.Image, x, y int, party func()) {
 // party on its head and the fold switch at its end, the party and the menu below. It gives its bottom.
 func (g *Game) rightPanel(dst *ebiten.Image, summary string, party func()) int {
 	k := g.foldK(&g.hudFold, g.hudFolded)
-	r := image.Rect(uiW-12-infoW, hudTop(), uiW-12, hudTop()+cornerHeadH+int(cornerRowH*k+.5))
+	r := image.Rect(safe.Max.X-12-infoW, hudTop(), safe.Max.X-12, hudTop()+cornerHeadH+int(cornerRowH*k+.5))
 	g.window(dst, r)
 	g.block(r)
 	g.label(dst, summary, float64(r.Min.X+12), float64(r.Min.Y+10), 13, muted)

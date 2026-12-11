@@ -36,7 +36,11 @@ func dialogueBox() dialogueLayout {
 func dialogueBoxFor(width, height int) dialogueLayout {
 	h := max(150, min(190, math.Round(float64(height)*.24)))
 	p := min(portraitW, h+10)
-	return dialogueLayout{top: float64(height) - 30 - h, h: h, left: 36 + p + 16, right: float64(width) - 30, portrait: p,
+	var l, r, bt float64 // the canvas's unsafe edges, which text and the portrait keep clear of
+	if width == uiW && height == uiH {
+		l, r, bt = float64(safe.Min.X), float64(uiW-safe.Max.X), float64(uiH-safe.Max.Y)
+	}
+	return dialogueLayout{top: float64(height) - 30 - h - bt, h: h, left: l + 36 + p + 16, right: float64(width) - 30 - r, portrait: p,
 		font: boxFont * max(.85, h/190)}
 }
 
@@ -53,7 +57,7 @@ func (g *Game) dialogueFit(s string, width, height int) (dialogueLayout, string,
 	if need > float64(height)*.8 {
 		return b, wrapped, false
 	}
-	b.h, b.top = need, float64(height)-30-need
+	b.top, b.h = b.top+b.h-need, need
 	return b, wrapped, true
 }
 
@@ -210,7 +214,7 @@ func (g *Game) drawDialogue(dst *ebiten.Image, l line, text string, done bool, k
 	in := bezier(.2, .8, .2, 1, phase(g.uiSeconds-a.shownAt, 0, .3))
 	if len(l.speakers) > 0 {
 		size := b.portrait
-		px, py := 36.0, b.top+b.h-size+8*(1-in)
+		px, py := float64(safe.Min.X)+36, b.top+b.h-size+8*(1-in)
 		src := g.assets.portrait(l.portrait)
 		if _, c, ok := g.character(l.speakers[0]); ok && l.portrait == "" {
 			src = g.storyPortrait(c)

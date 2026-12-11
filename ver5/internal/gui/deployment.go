@@ -252,8 +252,8 @@ func (g *Game) deploymentKeys() {
 // deploymentListRect is the sortie's list at the bottom right, as tall as its rows up to the top-right bar.
 func (g *Game) deploymentListRect(o core.Observation) image.Rectangle {
 	top := hudTop() + 64 + 12
-	h := min(uiH-12-top, 48+len(g.placeable(o))*touchH+8)
-	return image.Rect(uiW-12-300, uiH-12-h, uiW-12, uiH-12)
+	h := min(safe.Max.Y-12-top, 48+len(g.placeable(o))*touchH+8)
+	return image.Rect(safe.Max.X-12-300, safe.Max.Y-12-h, safe.Max.X-12, safe.Max.Y-12)
 }
 
 // drawDeployment lays the deployment out like the battle: the help (speed, zoom, the goal) at the top left, the
@@ -262,7 +262,7 @@ func (g *Game) deploymentListRect(o core.Observation) image.Rectangle {
 func (g *Game) drawDeployment(dst *ebiten.Image, o core.Observation) {
 	limit := g.S.Data.Stages[o.Stage].Max
 	g.battleLeftPanel(dst, o, fmt.Sprintf("출전 %d / %d", g.sortieCount(o, o.Deployment), limit), nil)
-	bar := image.Rect(uiW-12-infoW, hudTop(), uiW-12, hudTop()+64)
+	bar := image.Rect(safe.Max.X-12-infoW, hudTop(), safe.Max.X-12, hudTop()+64)
 	g.window(dst, bar)
 	g.block(bar)
 	ids := g.placeable(o)

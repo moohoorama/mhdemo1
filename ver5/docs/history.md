@@ -1,3 +1,13 @@
+## 2026-12-11 세로 화면 0단계 기반: 방향 무관 base, 안전 영역, 화면 방향 설정·Android 브리지
+
+- `ver5/internal/gui/skin.go`: `fit`의 `base`를 `min(긴변/Width, 짧은변/Height)`로 바꿔 가로·세로가 같은 값을 갖게 하고(가로는 이전과 동일), 전역 `portrait`·`safe`(UI px)와 `SetSafeArea`(기기 px, 잠금 저장)·`setSafe`·`setPortrait`·`g.reoriented()`(방향이 바뀌면 드래그 상태 종료)를 추가, `renderFrame`이 `portrait`/`safe`도 저장·복원, `uiBounds`는 안전 영역을 반영 — 세로 배치와 펀치홀 회피의 기반.
+- `ver5/internal/gui/{scene_edit_ui.go,hud_panel.go,hud_corner.go,deployment.go,battle_log.go,dialogue_box.go}`: 장면 편집기 안팎 전환 시 `portrait`/`safe` 저장·복원, `hudTop()`·패널 좌우 12 여백·아래 여백·대화 상자(글자·초상·아래 여백)가 `safe`를 따르게 함 — 글자·버튼은 컷아웃을 피하고 바탕은 끝까지(가로 데스크톱은 안전 영역 0이라 출력 동일).
+- `ver5/internal/storage/storage.go`, `ver5/internal/gui/windows.go`: `Settings.Orientation`(`""`·`portrait`·`auto`)과 검증, 휴대폰(touchUI)에서만 설정 창에 `화면 방향 [가로][세로][자동]` 줄과 높이 +64 — 세로 지원의 설정 진입점.
+- `ver5/internal/gui/{android_bridge.go,game.go}`, `ver5/mobile/mobile.go`: `AndroidSetOrientation`, `PlatformBridge.SetOrientation`, `mobile.SetSafeArea`, `Update`가 마지막으로 보낸 값과 다르면 방향 요청 — 시작·불러오기·설정 변경을 한 곳에서 Android로 전달.
+- `ver5/android/AndroidManifest.xml`, `ver5/android/src/com/orca/srpg/ver5/MainActivity.java`: `configChanges`에 `screenLayout|smallestScreenSize`, `SHORT_EDGES` 컷아웃 모드, 인셋 리스너(컷아웃·제스처 중 큰 값)→`Mobile.setSafeArea`, `setOrientation`(SENSOR_LANDSCAPE/SENSOR_PORTRAIT/FULL_USER)과 `SharedPreferences` 저장, `onCreate`에서 `setContentView` 전에 적용 — 펀치홀까지 그리고 설정대로 회전.
+- `ver5/internal/gui/uidemo.go`, `ver5/cmd/_uidemo/main.go`, `ver5/cmd/_uidemo-vm/main.go`: `-safe l,t,r,b`(기기 px) 플래그와 컷아웃 모양 검은 원 — 데스크톱에서 겹침을 눈으로 확인.
+- `ver5/internal/gui/orientation_test.go`, `ver5/internal/storage/storage_test.go`: `fit`의 방향·base·안전 영역 변환, `Orientation` 검증 단위 테스트.
+
 ## 2026-12-11 가상모드 40v 남양 돌파전 구현, 후음(이통) 초상·남양성 관청 맵 신설 및 난이도 캘리브레이션
 
 - `tools/illustrations/portraits/fullbody/houyin.png`, `tools/illustrations/portraits/houyin.png`, `ver5/assets/graphics/portraits/houyin.png`, `ver5/assets/data/characters_story.json`: 남양 의병장 후음(실은 42v 관도에서 정체를 드러내는 위장 장수 이통)의 수묵 담채 전신·상체·`256×256` 게임용 초상화 및 캐릭터 데이터(`heavy_infantry`, `discipline`·`composure`·`bodyguard`) 추가.

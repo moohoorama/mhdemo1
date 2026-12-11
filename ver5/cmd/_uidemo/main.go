@@ -29,6 +29,7 @@ func main() {
 	trace := flag.String("trace", "", "autoplay: battle trace JSONL to replay")
 	size := flag.String("size", "1280x850", "window size in device pixels, e.g. 2400x1080 for a phone")
 	uiScale := flag.Int("uiscale", 0, "UI size setting in percent (80-160); 0 keeps the default")
+	safeFlag := flag.String("safe", "", "safe-area insets l,t,r,b in device px (a phone cutout or gesture edge); a black circle marks each")
 	debug := flag.Bool("debug", false, "show what srpg-gui -debug shows")
 	root := flag.String("root", ".", "game asset root")
 	cpuProfile := flag.String("cpuprofile", "", "write a CPU profile of the whole run (loading included) to this file")
@@ -45,14 +46,20 @@ func main() {
 		}
 		defer pprof.StopCPUProfile()
 	}
-	if err := run(*root, *name, *out, *stage, *duel, *node, *trace, *size, *frames, *every, *uiScale, *debug); err != nil {
+	if err := run(*root, *name, *out, *stage, *duel, *node, *trace, *size, *frames, *every, *uiScale, *debug, *safeFlag); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		pprof.StopCPUProfile()
 		os.Exit(1)
 	}
 }
 
-func run(root, name, out, stage, duel, node, trace, size string, frames, every, uiScale int, debug bool) error {
+func run(root, name, out, stage, duel, node, trace, size string, frames, every, uiScale int, debug bool, safeFlag string) error {
+	var safe [4]int
+	if safeFlag != "" {
+		if _, err := fmt.Sscanf(safeFlag, "%d,%d,%d,%d", &safe[0], &safe[1], &safe[2], &safe[3]); err != nil {
+			return fmt.Errorf("bad -safe: %w", err)
+		}
+	}
 	var w, h int
 	if _, err := fmt.Sscanf(size, "%dx%d", &w, &h); err != nil {
 		return fmt.Errorf("bad -size: %w", err)
@@ -62,7 +69,7 @@ func run(root, name, out, stage, duel, node, trace, size string, frames, every, 
 	}
 	start := time.Now()
 	d, err := gui.NewDemo(root, gui.DemoOptions{Name: name, Out: out, Stage: stage, Duel: duel, Node: node, Trace: trace,
-		Frames: frames, Every: every, UIScale: uiScale, Debug: debug})
+		Frames: frames, Every: every, UIScale: uiScale, Debug: debug, Safe: safe})
 	if err != nil {
 		return err
 	}

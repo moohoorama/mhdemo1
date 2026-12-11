@@ -32,6 +32,8 @@ func (g *Game) fitSceneEdit(w, h float64) {
 	iw, ih := w-float64(editL+editR)*p, h-float64(editT+editB)*p
 	fixedAt = image.Pt(int(editL*p), int(editT*p))
 	setUnits(iw, ih, min(iw/Width, ih/Height), g.uiScale())
+	setPortrait(g, false)
+	safe = image.Rect(0, 0, uiW, uiH)
 }
 
 // drawSceneEditFrame draws the story screen on its own canvas in the middle and the editor's panels round it.
@@ -51,11 +53,12 @@ func (g *Game) drawSceneEditFrame(dst *ebiten.Image) {
 	op := &ebiten.DrawImageOptions{}
 	op.GeoM.Translate(float64(fixedAt.X), float64(fixedAt.Y))
 	dst.DrawImage(g.fixedCanvas, op)
-	oldPx, oldDraw, oldW, oldH := uiPx, drawPx, uiW, uiH
+	oldPx, oldDraw, oldW, oldH, oldPortrait, oldSafe := uiPx, drawPx, uiW, uiH, portrait, safe
 	uiPx, drawPx, uiW, uiH = e.panelPx, e.panelPx, e.winW, e.winH
+	portrait, safe = false, image.Rect(0, 0, uiW, uiH)
 	e.hits = e.hits[:0]
 	g.drawEditPanels(dst)
-	uiPx, drawPx, uiW, uiH = oldPx, oldDraw, oldW, oldH
+	uiPx, drawPx, uiW, uiH, portrait, safe = oldPx, oldDraw, oldW, oldH, oldPortrait, oldSafe
 }
 
 // drawSceneEditInner is the story screen as the game draws it, with the editor's marks over the people.

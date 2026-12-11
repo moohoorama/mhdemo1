@@ -15,6 +15,7 @@ import (
 	"srpg/internal/session"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/vector"
 )
 
 // Demo runs one piece of UI inside a real Game for cmd/_uidemo: a setup puts the game in
@@ -26,6 +27,7 @@ type Demo struct {
 	frames, every int
 	out           string
 	frame         int
+	safe          [4]int
 	saved         bool
 	step          func(frame int) // optional per-frame hook, run before the game advances
 	stepped       int
@@ -50,7 +52,8 @@ type DemoOptions struct {
 	Frames      int
 	Every       int
 	UIScale     int
-	Debug       bool // srpg-gui -debug: the checking tools in the menus
+	Debug       bool   // srpg-gui -debug: the checking tools in the menus
+	Safe        [4]int // left, top, right, bottom safe-area insets in device px; a black cutout circle is drawn in each nonzero one
 }
 
 // demos are the UI pieces cmd/_uidemo can show, by name.
@@ -107,7 +110,7 @@ func NewDemo(root string, o DemoOptions) (*Demo, error) {
 		}
 	}
 	g.Debug = o.Debug
-	demo := &Demo{g: g, frames: frames, every: every, out: out, stepped: -1, stage: stage, duel: duel, node: o.Node, trace: o.Trace}
+	demo := &Demo{g: g, frames: frames, every: every, out: out, stepped: -1, stage: stage, duel: duel, node: o.Node, trace: o.Trace, safe: o.Safe}
 	if err = setup(demo); err != nil {
 		return nil, err
 	}
@@ -171,6 +174,9 @@ func (d *Demo) look(id string) {
 
 // Layout takes the screen as given, so a host can play the demo at a phone's size.
 func (d *Demo) Layout(w, h int) (int, int) {
+	if d.safe != [4]int{} {
+		SetSafeArea(d.safe[0], d.safe[1], d.safe[2], d.safe[3])
+	}
 	d.g.fit(float64(w), float64(h))
 	return w, h
 }
@@ -211,6 +217,7 @@ func (d *Demo) Draw(dst *ebiten.Image) {
 	if d.overlay != nil {
 		d.overlay(dst)
 	}
+	d.drawCutouts(dst)
 	if d.every > 0 && d.frame%d.every == 0 {
 		img := image.NewRGBA(dst.Bounds())
 		dst.ReadPixels(img.Pix)
@@ -319,4 +326,24 @@ func (d *Demo) edit(f func(s *core.State)) {
 	}
 	g.S.Engine = e
 	g.sync(e.Observe())
+}
+
+// drawCutouts paints a black display cutout in the middle of each inset of -safe, so a capture shows what
+// the safe area keeps text away from.
+func (d *Demo) drawCutouts(dst *ebiten.Image) {
+	w, h := float32(dst.Bounds().Dx()), float32(dst.Bounds().Dy())
+	black := color.NRGBA{A: 255}
+	l, t, r, b := float32(d.safe[0]), float32(d.safe[1]), float32(d.safe[2]), float32(d.safe[3])
+	if l > 0 {
+		vector.FillCircle(dst, l/2, h/2, l*.35, black, true)
+	}
+	if t > 0 {
+		vector.FillCircle(dst, w/2, t/2, t*.35, black, true)
+	}
+	if r > 0 {
+		vector.FillCircle(dst, w-r/2, h/2, r*.35, black, true)
+	}
+	if b > 0 {
+		vector.FillCircle(dst, w/2, h-b/2, b*.35, black, true)
+	}
 }

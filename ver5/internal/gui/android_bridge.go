@@ -6,6 +6,9 @@ import "sync"
 var (
 	AndroidTextInput func(reqID int, title, initial string, masked bool)
 	AndroidOpenURL   func(url string)
+
+	// AndroidSetOrientation asks the Activity for "" landscape, "portrait" or "auto".
+	AndroidSetOrientation func(mode string)
 )
 
 var (
@@ -56,5 +59,16 @@ func SubmitAndroidOAuthCode(code, errMsg string) {
 	androidBridgeMu.Unlock()
 	if cb != nil {
 		cb(code, errMsg)
+	}
+}
+
+// syncOrientation hands Settings.Orientation to Android when it differs from what was sent last.
+func (g *Game) syncOrientation() {
+	if AndroidSetOrientation == nil {
+		return
+	}
+	if m := g.S.Settings.Orientation; g.orientSent == nil || *g.orientSent != m {
+		g.orientSent = &m
+		AndroidSetOrientation(m)
 	}
 }

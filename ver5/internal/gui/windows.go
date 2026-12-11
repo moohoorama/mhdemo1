@@ -185,6 +185,9 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 		w, h = deputyW, deputyH
 	case "settings":
 		w, h = 640, 668+64
+		if touchUI {
+			h += 64
+		}
 		if g.Debug {
 			h += 192
 			if g.S.Engine != nil {
@@ -378,8 +381,15 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 				{"끄기", s.Sound == "off", set(func(v *storage.Settings) { v.Sound = "off" })},
 			}},
 			row{"재생 속도", speeds},
-			row{"UI 크기", scales},
 		)
+		if touchUI {
+			rows = append(rows, row{"화면 방향", []choice{
+				{"가로", s.Orientation == "", set(func(v *storage.Settings) { v.Orientation = "" })},
+				{"세로", s.Orientation == "portrait", set(func(v *storage.Settings) { v.Orientation = "portrait" })},
+				{"자동", s.Orientation == "auto", set(func(v *storage.Settings) { v.Orientation = "auto" })},
+			}})
+		}
+		rows = append(rows, row{"UI 크기", scales})
 		if g.Debug {
 			rows = append(rows, row{"데미지 배율", damages}, row{"경험치 배율", xps}, row{"장면 카메라 가로", camW}, row{"장면 카메라 세로", camH},
 				row{"전투 글자", []choice{

@@ -67,6 +67,7 @@ type Settings struct {
 	InstantText bool   `json:"instant_text,omitempty"` // the GUI shows lines whole instead of letter by letter
 	AutoText    bool   `json:"auto_text,omitempty"`    // the GUI turns to the next line on its own a while after one is out
 	UIScale     int    `json:"ui_scale,omitempty"`     // percent; 0 is the platform default
+	Orientation string `json:"orientation,omitempty"`  // phone screen direction: "" landscape, "portrait", "auto" follows the sensor
 	DamagePct   int    `json:"damage_pct,omitempty"`   // damage dealt in percent; 0 is DefaultScalePct
 	XPPct       int    `json:"xp_pct,omitempty"`       // experience gained in percent; 0 is DefaultScalePct
 	CamZoneW    int    `json:"cam_zone_w,omitempty"`   // debug: width of the story scene camera's still zone in percent of the screen; 0 is DefaultCamZonePct
@@ -156,7 +157,7 @@ func DefaultSettings() Settings {
 	return Settings{Replay: "spells", Detail: true, Speed: 1, ExploreZoom: 2, BattleZoom: 2}
 }
 func (s Settings) Validate() error {
-	if !slices.Contains([]string{"together", "spells", "one"}, s.Replay) || s.TextDelayMS < 0 || s.TextDelayMS > 1000 || s.UIScale != 0 && (s.UIScale < 80 || s.UIScale > 160) || s.DamagePct != 0 && !slices.Contains(ScalePcts, s.DamagePct) || s.XPPct != 0 && !slices.Contains(ScalePcts, s.XPPct) || !slices.Contains([]string{"", "sfx", "music", "off"}, s.Sound) || s.CamZoneW != 0 && !slices.Contains(CamZonePcts, s.CamZoneW) || s.CamZoneH != 0 && !slices.Contains(CamZonePcts, s.CamZoneH) || s.ExploreZoom < 0 || s.ExploreZoom > 4 || s.BattleZoom < 0 || s.BattleZoom > 4 {
+	if !slices.Contains([]string{"together", "spells", "one"}, s.Replay) || s.TextDelayMS < 0 || s.TextDelayMS > 1000 || s.UIScale != 0 && (s.UIScale < 80 || s.UIScale > 160) || s.DamagePct != 0 && !slices.Contains(ScalePcts, s.DamagePct) || s.XPPct != 0 && !slices.Contains(ScalePcts, s.XPPct) || !slices.Contains([]string{"", "sfx", "music", "off"}, s.Sound) || !slices.Contains([]string{"", "portrait", "auto"}, s.Orientation) || s.CamZoneW != 0 && !slices.Contains(CamZonePcts, s.CamZoneW) || s.CamZoneH != 0 && !slices.Contains(CamZonePcts, s.CamZoneH) || s.ExploreZoom < 0 || s.ExploreZoom > 4 || s.BattleZoom < 0 || s.BattleZoom > 4 {
 		return fmt.Errorf("InvalidSettings")
 	}
 	return nil

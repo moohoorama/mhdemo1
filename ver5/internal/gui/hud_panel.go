@@ -19,7 +19,7 @@ const (
 )
 
 // hudTop is the top edge of the panel and of the corner panels beside it.
-func hudTop() int { return 10 }
+func hudTop() int { return safe.Min.Y + 10 }
 
 type hudTab struct{ id, title string }
 
@@ -105,7 +105,7 @@ const hudGripH = 12
 func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	g.hudFollowTurn(o)
 	tab := g.hudCurrent(o)
-	x, y := uiW-12-infoW, hudTop()
+	x, y := safe.Max.X-12-infoW, hudTop()
 	topH := hudHeaderH + int(cornerRowH*g.foldK(&g.hudFold, g.hudFolded)+.5)
 	top := image.Rect(x, y, x+infoW, y+topH)
 	g.window(dst, top)
@@ -122,7 +122,7 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	if g.infoFolded {
 		grip = 0 // folded, the panel is its tab row alone, which stays where it is whatever tab is shown
 	}
-	room := uiH - 12 - (top.Max.Y + 6) - grip - hudTabsH
+	room := safe.Max.Y - 12 - (top.Max.Y + 6) - grip - hudTabsH
 	h := grip + hudTabsH
 	if !g.infoFolded {
 		h += min(room, g.hudBodyHeight(tab, o, room))
@@ -138,8 +138,8 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 		g.hudH = float64(h)
 	}
 	g.hudH = min(g.hudH, float64(grip+hudTabsH+room)) // easing down from a taller tab never climbs over the top panel
-	info := image.Rect(x, uiH-12-h, x+infoW, uiH-12)
-	shown := image.Rect(x, uiH-12-int(g.hudH+.5), x+infoW, uiH-12)
+	info := image.Rect(x, safe.Max.Y-12-h, x+infoW, safe.Max.Y-12)
+	shown := image.Rect(x, safe.Max.Y-12-int(g.hudH+.5), x+infoW, safe.Max.Y-12)
 	g.hudRect = image.Rect(x, y, x+infoW, info.Max.Y)
 	g.hudInfo, g.hudShown, g.hudBody = info, tab, image.Rect(x, shown.Min.Y+grip, x+infoW, info.Max.Y-hudTabsH) // the content follows the eased top
 	if g.infoFolded {

@@ -57,6 +57,7 @@ func Back() { gui.RequestBack() }
 type PlatformBridge interface {
 	OpenTextInput(reqID int, title, initial string, masked bool)
 	OpenURL(url string)
+	SetOrientation(mode string) // "", "portrait", "auto"
 }
 
 // SetBridge wires Android Activity helpers into the GUI.
@@ -64,11 +65,16 @@ func SetBridge(b PlatformBridge) {
 	if b == nil {
 		gui.AndroidTextInput = nil
 		gui.AndroidOpenURL = nil
+		gui.AndroidSetOrientation = nil
 		return
 	}
 	gui.AndroidTextInput = b.OpenTextInput
 	gui.AndroidOpenURL = b.OpenURL
+	gui.AndroidSetOrientation = b.SetOrientation
 }
+
+// SetSafeArea reports the display cutout and gesture insets in device pixels; Java's UI thread calls it.
+func SetSafeArea(l, t, r, b int) { gui.SetSafeArea(l, t, r, b) }
 
 // SubmitTextInput delivers the result of a native Android EditText dialog back to Go.
 func SubmitTextInput(reqID int, ok bool, text string) {

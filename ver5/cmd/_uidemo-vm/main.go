@@ -9,6 +9,7 @@
 //	go run ./cmd/_uidemo-vm -ui duel -frames 420 -every 30 -mp4 reports/uidemo/duel.mp4
 //	go run ./cmd/_uidemo-vm -ui uiscale -frames 760 -size 2400x1080 -uiscale 160 -at 380,720
 //	go run ./cmd/_uidemo-vm -ui uiscale -frames 760 -sheet -at 260,380,720
+//	go run ./cmd/_uidemo-vm -ui dialogue -frames 300 -at 96 -size 1080x2400 -uiscale 130 -safe 0,84,0,0   (insets in device px; black circles mark the cutouts)
 //	go run ./cmd/_uidemo-vm -ui zz-tmp -frames 30000 -still 3 -mp4 reports/uidemo/battle.mp4
 //
 // -sheet plays the demo once per reference screen (phone landscape at 130% and 160%, a 4:3
@@ -57,6 +58,7 @@ var (
 	half   = flag.Bool("half", false, "write the MP4 at half size")
 	size   = flag.String("size", "1280x850", "screen size in device pixels, e.g. 2400x1080 for a phone")
 	uiPct  = flag.Int("uiscale", 0, "UI size setting in percent (80-160); 0 keeps the default")
+	safe   = flag.String("safe", "", "safe-area insets l,t,r,b in device px, e.g. 0,84,0,0 for a top punch hole; a black circle marks each")
 	sheet  = flag.Bool("sheet", false, "capture the -at frames on every reference screen into one sheet each")
 	prof   = flag.String("cpuprofile", "", "write CPU profiles to <this>.guest.pprof (the game) and <this>.host.pprof (the capture)")
 	timing = flag.Bool("timing", false, "print how long each step of the run took")
@@ -235,7 +237,7 @@ func run() error {
 	step("guest built")
 	// one more frame than captured: the guest stops itself after its last frame
 	guestCmd := exec.Command(guestBin, "-ui", *ui, "-frames", strconv.Itoa(*frames+1), "-every", "0", "-stage", *stage, "-duel", *duel, "-node", *node, "-trace", *trace,
-		"-size", *size, "-uiscale", strconv.Itoa(*uiPct))
+		"-size", *size, "-uiscale", strconv.Itoa(*uiPct), "-safe", *safe)
 	guestCmd.Args = append(guestCmd.Args, "-root", *root)
 	if *prof != "" {
 		guestCmd.Args = append(guestCmd.Args, "-cpuprofile", *prof+".guest.pprof")
