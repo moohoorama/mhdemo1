@@ -1228,12 +1228,16 @@ func (g *Game) title(dst *ebiten.Image) {
 			rect(dst, float32(uiW)-t, 0, t, float32(uiH), shade)
 		}
 	}
-	g.inFrame(dst, Width, Height, image.Rect(0, 0, Width, Height), 0, g.titleMenu)
+	if portrait { // the menu under the title on the phone's own canvas, clear of its safe area
+		g.titleMenuPortrait(dst)
+	} else {
+		g.inFrame(dst, Width, Height, image.Rect(0, 0, Width, Height), 0, g.titleMenu)
+	}
 	g.drawBuildStamp(dst)
 }
 
-// titleMenu is the title screen's content, laid out on the Width×Height design: the title and the menu on the right.
-func (g *Game) titleMenu(dst *ebiten.Image) {
+// titleItems are the title menu's entries.
+func (g *Game) titleItems() []menuItem {
 	cont := menuItem{label: "이어하기"}
 	if slot, ok := g.S.Store.Latest(); ok {
 		cont.click = func() { g.request(session.Request{Op: "load", Slot: slot}) }
@@ -1253,6 +1257,12 @@ func (g *Game) titleMenu(dst *ebiten.Image) {
 			menuItem{"장면 편집", g.openSceneEditFromTitle})
 	}
 	items = append(items, menuItem{"설정", func() { g.openOverlay("settings") }}, menuItem{"종료", func() { g.request(session.Request{Op: "quit"}) }})
+	return items
+}
+
+// titleMenu is the title screen's content, laid out on the Width×Height design: the title and the menu on the right.
+func (g *Game) titleMenu(dst *ebiten.Image) {
+	items := g.titleItems()
 	const left, right, rowH = Width - 400, Width - 96, 52
 	top := max(290, Height-90-len(items)*rowH)
 	cloudY := top - rowH - 18
@@ -1297,7 +1307,8 @@ func (g *Game) play(dst *ebiten.Image) {
 
 func (g *Game) complete(dst *ebiten.Image, o core.Observation) {
 	g.backdrop(dst, o)
-	g.inDesign(dst, image.Rect(Width/2-320, 180, Width/2+320, 620), func(dst *ebiten.Image) { g.completeWindow(dst, o) })
+	dw, dh := designSize()
+	g.inFrame(dst, dw, dh, completeBox().Inset(-24), 0, func(dst *ebiten.Image) { g.completeWindow(dst, o) })
 }
 
 // lastWon names the last battle of the campaign the player has won; a story started past every battle
@@ -1312,22 +1323,37 @@ func (g *Game) lastWon() string {
 	return "이야기"
 }
 
+// completeBox is the campaign's closing window on the design.
+func completeBox() image.Rectangle {
+	if portrait {
+		return designBox(640, 466, 180)
+	}
+	return designBox(640, 440, 180)
+}
+
 // completeWindow is the campaign's closing window, laid out on the Width×Height design.
 func (g *Game) completeWindow(dst *ebiten.Image, o core.Observation) {
-	r := image.Rect(uiW/2-320, 180, uiW/2+320, 620)
+	r := completeBox()
+	oy := r.Min.Y - 180 // the layout below is the landscape window's, which starts at 180
 	if end := g.S.Engine.Ending(); end != "" { // the hero fell: the story ends here, a save takes it back
 		g.titled(dst, r, "끝")
-		g.centered(dst, end, float64(uiW/2), 220, 34, gold)
-		g.centered(dst, "유비의 이야기가 여기서 끝났습니다. 저장한 곳에서 다시 할 수 있습니다.", float64(uiW/2), 276, 19, ink)
+		g.centered(dst, end, float64(uiW/2), float64(220+oy), 34, gold)
+		if portrait { // too long for one line on a narrow window
+			g.centered(dst, "유비의 이야기가 여기서 끝났습니다.", float64(uiW/2), float64(270+oy), 19, ink)
+			g.centered(dst, "저장한 곳에서 다시 할 수 있습니다.", float64(uiW/2), float64(296+oy), 19, ink)
+			oy += 26
+		} else {
+			g.centered(dst, "유비의 이야기가 여기서 끝났습니다. 저장한 곳에서 다시 할 수 있습니다.", float64(uiW/2), float64(276+oy), 19, ink)
+		}
 	} else {
 		g.titled(dst, r, "완료")
-		g.centered(dst, g.lastWon()+" 완료", float64(uiW/2), 220, 34, gold)
-		g.centered(dst, fmt.Sprintf("%d번의 싸움을 마쳤습니다.", len(g.S.Data.Stages)), float64(uiW/2), 276, 19, ink)
+		g.centered(dst, g.lastWon()+" 완료", float64(uiW/2), float64(220+oy), 34, gold)
+		g.centered(dst, fmt.Sprintf("%d번의 싸움을 마쳤습니다.", len(g.S.Data.Stages)), float64(uiW/2), float64(276+oy), 19, ink)
 	}
 	if n := g.S.Engine.Snapshot().Resorties; n > 0 {
-		g.centered(dst, fmt.Sprintf("재출진 %d회", n), float64(uiW/2), 304, 15, muted)
+		g.centered(dst, fmt.Sprintf("재출진 %d회", n), float64(uiW/2), float64(304+oy), 15, muted)
 	}
-	y := 336
+	y := 336 + oy
 	for _, c := range g.roster(o)[:min(4, len(g.roster(o)))] {
 		g.portrait(dst, c.ID, c.Class, float64(r.Min.X+80), float64(y), 48)
 		g.label(dst, fmt.Sprintf("%s   Lv%d   %s", g.name(c.ID), c.Level, g.className(c.Class)), float64(r.Min.X+148), float64(y+12), 19, ink)

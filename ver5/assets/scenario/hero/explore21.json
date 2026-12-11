@@ -289,7 +289,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "beihai"
+     "Shop": "runan_tools"
     }
    }
   },
@@ -321,7 +321,7 @@
      "Face": "SW",
      "Sprite": "commoner_woman",
      "Faction": "merchant",
-     "Shop": "beihai_tavern"
+     "Shop": "runan_tavern"
     },
     "주점 주인": {
      "At": [

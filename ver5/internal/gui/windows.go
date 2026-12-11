@@ -391,12 +391,13 @@ func (g *Game) drawModal(dst *ebiten.Image) {
 	if m.kind != "levelup" || !g.levelUpChoice(m) {
 		g.addButton(image.Rect(0, 0, uiW, uiH), "", g.closeModal)
 	}
+	dw, dh := designSize()
 	box := map[string]image.Rectangle{
-		"levelup":   levelUpBox,
-		"promotion": g.promotionBox(m.promo, Width, 0),
-		"trait":     image.Rect(Width/2-300, 220, Width/2+300, 560),
+		"levelup":   levelUpBox(),
+		"promotion": g.promotionBox(m.promo, dw, 0),
+		"trait":     traitBox(),
 	}[m.kind]
-	g.popup(dst, fmt.Sprintf("modal:%p", m), 110, Width, Height, box.Inset(-24), func(dst *ebiten.Image) { g.modalWindow(dst, m) })
+	g.popup(dst, fmt.Sprintf("modal:%p", m), 110, dw, dh, box.Inset(-24), func(dst *ebiten.Image) { g.modalWindow(dst, m) })
 }
 
 // modalWindow draws a modal laid out on the Width×Height design.
@@ -451,18 +452,31 @@ func (g *Game) modalWindow(dst *ebiten.Image, m *modal) {
 	case "promotion":
 		g.promotionWindow(dst, m.promo, m.t)
 	case "trait":
-		r := image.Rect(uiW/2-300, 220, uiW/2+300, 560)
+		r := traitBox()
+		oy := r.Min.Y - 220 // the layout below is the landscape window's, which starts at 220
 		g.titled(dst, r, "특성")
 		name := g.traitName(m.trait)
 		nx := float64(uiW/2) - (g.width(name, 34)+52)/2
-		g.traitIconOf(dst, m.trait, nx, 256, 40)
-		g.label(dst, name, nx+52, 252, 34, gold)
+		g.traitIconOf(dst, m.trait, nx, float64(256+oy), 40)
+		g.label(dst, name, nx+52, float64(252+oy), 34, gold)
 		if t, ok := g.S.Data.Traits[m.trait]; ok {
-			g.centered(dst, fmt.Sprintf("%s · 습득 특성치 %d", g.traitKindName(m.trait), t.Cost), float64(uiW/2), 304, 14, muted)
+			g.centered(dst, fmt.Sprintf("%s · 습득 특성치 %d", g.traitKindName(m.trait), t.Cost), float64(uiW/2), float64(304+oy), 14, muted)
 		}
-		g.label(dst, wrap(g.traitDesc(m.trait), 34), float64(r.Min.X+48), 342, 18, ink)
+		desc := wrap(g.traitDesc(m.trait), 34)
+		if portrait { // narrower than 34 characters of the face
+			desc = wrapWidth(g.traitDesc(m.trait), g.face(18), float64(r.Dx()-96))
+		}
+		g.label(dst, desc, float64(r.Min.X+48), float64(342+oy), 18, ink)
 		g.closeRow(dst, r.Max.X-16, r.Max.Y-touchH-12, g.closeModal)
 	}
+}
+
+// traitBox is the trait window on the design.
+func traitBox() image.Rectangle {
+	if portrait {
+		return designBox(600, 420, 220)
+	}
+	return designBox(600, 340, 220)
 }
 
 // objectiveButtons are the briefing's bottom row: the objective guide's switch, pressed in and gold
@@ -528,29 +542,35 @@ func (g *Game) result(dst *ebiten.Image, o core.Observation) {
 			g.sfx("defeat")
 		}
 	}
-	box := image.Rect(Width/2-330, 130, Width/2+330, 760)
-	if o.Result != "victory" {
-		box = image.Rect(Width/2-280, 250, Width/2+280, 560)
+	dw, dh := designSize()
+	g.popup(dst, "result:"+o.Result, 120, dw, dh, resultBox(o.Result).Inset(-24), func(dst *ebiten.Image) { g.resultWindow(dst, o) })
+}
+
+// resultBox is the result window on the design: the victory window is taller in portrait, where its podium stacks.
+func resultBox(result string) image.Rectangle {
+	switch {
+	case result == "victory" && portrait:
+		return designBox(660, 760, 130)
+	case result == "victory":
+		return designBox(660, 630, 130)
+	case portrait:
+		return designBox(560, 468, 250)
 	}
-	g.popup(dst, "result:"+o.Result, 120, Width, Height, box.Inset(-24), func(dst *ebiten.Image) { g.resultWindow(dst, o) })
+	return designBox(560, 310, 250)
 }
 
 // resultWindow draws the result window, laid out on the Width×Height design.
 func (g *Game) resultWindow(dst *ebiten.Image, o core.Observation) {
 	st := g.S.Data.Stages[o.Stage]
-	r := image.Rect(uiW/2-330, 130, uiW/2+330, 760)
+	r := resultBox(o.Result)
 	if o.Result != "victory" {
-		r = image.Rect(uiW/2-280, 250, uiW/2+280, 560)
 		g.titled(dst, r, "패배")
+		if portrait {
+			g.defeatPortrait(dst, o, r)
+			return
+		}
 		g.centered(dst, st.Name, float64(uiW/2), 290, 28, bad)
-		reason := "전투 목표를 달성하지 못함"
-		if losses := g.lordDefeat(st); len(losses) > 0 {
-			reason = losses[0] + " 또는 아군 전멸"
-		}
-		if st.TurnLimit > 0 && o.Round > st.TurnLimit {
-			reason = fmt.Sprintf("%d턴 제한 초과", st.TurnLimit)
-		}
-		g.centered(dst, reason, float64(uiW/2), 346, 19, ink)
+		g.centered(dst, g.defeatReason(o), float64(uiW/2), 346, 19, ink)
 		g.btn(dst, image.Rect(r.Min.X+40, 404, r.Min.X+260, 440), "재배치", func() { g.request(session.Request{Op: "retry"}) })
 		g.btn(dst, image.Rect(r.Max.X-260, 404, r.Max.X-40, 440), "재출진", func() { g.request(session.Request{Op: "resortie"}) })
 		g.centered(dst, "재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", float64(uiW/2), 448, 13, muted)
@@ -559,6 +579,44 @@ func (g *Game) resultWindow(dst *ebiten.Image, o core.Observation) {
 		return
 	}
 	g.victoryWindow(dst, o, r)
+}
+
+// defeatReason is why the battle was lost, in a line.
+func (g *Game) defeatReason(o core.Observation) string {
+	st := g.S.Data.Stages[o.Stage]
+	reason := "전투 목표를 달성하지 못함"
+	if losses := g.lordDefeat(st); len(losses) > 0 {
+		reason = losses[0] + " 또는 아군 전멸"
+	}
+	if st.TurnLimit > 0 && o.Round > st.TurnLimit {
+		reason = fmt.Sprintf("%d턴 제한 초과", st.TurnLimit)
+	}
+	return reason
+}
+
+// defeatPortrait is the defeat window on a narrow screen: the four buttons one to a row under the reason, the
+// note on 재출진 between the pairs it explains.
+func (g *Game) defeatPortrait(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
+	st := g.S.Data.Stages[o.Stage]
+	y := r.Min.Y + 40
+	g.centered(dst, st.Name, float64(uiW/2), float64(y), 28, bad)
+	g.label(dst, wrapWidth(g.defeatReason(o), g.face(19), float64(r.Dx()-64)), float64(r.Min.X+32), float64(y+56), 19, ink)
+	x0, x1 := r.Min.X+32, r.Max.X-32
+	row := func(i int, label string, click func()) {
+		by := y + 116 + i*(touchH+8)
+		g.btn(dst, image.Rect(x0, by, x1, by+touchH), label, click)
+	}
+	row(0, "재배치", func() { g.request(session.Request{Op: "retry"}) })
+	row(1, "재출진", func() { g.request(session.Request{Op: "resortie"}) })
+	note := wrapWidth("재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", g.face(13), float64(r.Dx()-64))
+	g.label(dst, note, float64(x0), float64(y+116+2*(touchH+8)+2), 13, muted)
+	by := 3*(touchH+8) + 36
+	row2 := func(i int, label string, click func()) {
+		top := y + 116 + by + i*(touchH+8)
+		g.btn(dst, image.Rect(x0, top, x1, top+touchH), label, click)
+	}
+	row2(0, "불러오기", func() { g.openOverlay("load") })
+	row2(1, "시작 메뉴", func() { g.request(session.Request{Op: "title"}) })
 }
 
 func resultUnits(o core.Observation) []core.UnitView {
@@ -881,7 +939,7 @@ const promotionW = 560
 // promotionChipRows are the traits the new class teaches, in the rows of chips they take inside the window.
 func (g *Game) promotionChipRows(p promotionUp) [][]string {
 	var rows [][]string
-	room := float64(promotionW - 80)
+	room := float64(fitWidth(promotionW) - 80)
 	x := room
 	for _, id := range g.S.Data.Classes[p.to].Pool {
 		w := traitIconSize + 6 + g.width(g.traitName(id), 14)
@@ -906,7 +964,12 @@ func (g *Game) promotionBox(p promotionUp, screenW, head int) image.Rectangle {
 	}
 	h += touchH + 12
 	top := 150 - head/2
-	return image.Rect(screenW/2-promotionW/2, top, screenW/2+promotionW/2, top+h)
+	w := fitWidth(promotionW)
+	if portrait {
+		_, dh := designSize()
+		top = max(portraitMargin, (dh-h)/2)
+	}
+	return image.Rect(screenW/2-w/2, top, screenW/2+w/2, top+h)
 }
 
 // promotionWindow is the window of a promotion made: its body and 닫기.
@@ -948,11 +1011,18 @@ func (g *Game) promotionBody(dst *ebiten.Image, p promotionUp, t float64, r imag
 	for i, s := range statRows {
 		a, b := s.get(p.before), s.get(p.after)
 		col, row := i%2, i/2
-		px, py := x+40+float64(col*250), top+216+float64(row*28)
+		colW, gainAt := 250, 180.0
+		if portrait { // two columns share the narrow window
+			colW = (r.Dx() - 80) / 2
+		}
+		px, py := x+40+float64(col*colW), top+216+float64(row*28)
 		g.label(dst, s.name, px, py, 15, muted)
 		g.label(dst, fmt.Sprintf("%d → %d", a, b), px+70, py, 15, ink)
 		if b != a {
-			g.label(dst, fmt.Sprintf("%+d", b-a), px+180, py, 15, gainColor(b-a))
+			if portrait {
+				gainAt = 70 + g.width(fmt.Sprintf("%d → %d", a, b), 15) + 8
+			}
+			g.label(dst, fmt.Sprintf("%+d", b-a), px+gainAt, py, 15, gainColor(b-a))
 		}
 	}
 	if rows := g.promotionChipRows(p); len(rows) > 0 {

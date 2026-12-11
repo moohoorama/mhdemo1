@@ -216,7 +216,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tavern"
+     "Shop": "jiangling_tavern"
     },
     "손님#1": {
      "At": [
@@ -258,7 +258,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tools"
+     "Shop": "jiangling_tools"
     }
    },
    "Zoom": 3

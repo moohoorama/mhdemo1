@@ -270,7 +270,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tools_cure"
+     "Shop": "beiping_tools"
     },
     "늙은 점원": {
      "At": [
@@ -317,7 +317,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tavern"
+     "Shop": "beiping_tavern"
     },
     "술꾼": {
      "At": [

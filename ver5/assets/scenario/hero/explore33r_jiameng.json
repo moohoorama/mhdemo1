@@ -94,7 +94,7 @@
      "Face": "NE",
      "Sprite": "merchant_noncombat",
      "Faction": "merchant",
-     "Shop": "jiangxia"
+     "Shop": "jiameng_depot"
     },
     "관문 수비병": {
      "At": [

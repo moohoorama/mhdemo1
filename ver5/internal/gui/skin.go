@@ -104,6 +104,19 @@ var (
 	framePx        float64
 )
 
+// shrunkFrame, when set, is told of every frame a portrait screen has to shrink: a design too wide for the phone. The
+// portrait layouts keep every frame at full size, so a demo or a test sets it to find the ones that do not.
+var shrunkFrame func(w, h int, box image.Rectangle, s float64)
+
+// designSize is the size of the design a frame is laid out on: the screen's own in portrait, where the layouts
+// follow it, and Width×Height where a window is one fixed picture.
+func designSize() (int, int) {
+	if portrait {
+		return uiW, uiH
+	}
+	return Width, Height
+}
+
 // inFrame draws box, a part of a w×h design, on dst where it would fall in the design
 // centred on the screen, kept on screen, and shrunk to stay margin UI px from the edges.
 func (g *Game) inFrame(dst *ebiten.Image, w, h int, box image.Rectangle, margin int, draw func(dst *ebiten.Image)) {
@@ -151,6 +164,9 @@ func (g *Game) renderFrame(dst *ebiten.Image, w, h int, box image.Rectangle, mar
 		at.X, at.Y = max(x0, min(x1-fw, at.X)), max(y0, min(y1-fh, at.Y))
 	}
 	oldPx, oldW, oldH, oldPortrait, oldSafe := uiPx, uiW, uiH, portrait, safe
+	if portrait && s < 1 && shrunkFrame != nil {
+		shrunkFrame(w, h, box, s)
+	}
 	framePx, frameAt, frameMin = uiPx, at, box.Min
 	uiPx *= s
 	drawPx, uiW, uiH = uiPx, w, h

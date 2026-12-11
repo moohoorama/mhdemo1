@@ -73,6 +73,9 @@ func smallScreen() float64 { return min(1, float64(uiH)/Height) }
 func (g *Game) drawDuelCards(dst *ebiten.Image, v *duelview.View) {
 	s := smallScreen()
 	cw, ch, gap, pad := int(cardW*s), int(cardH*s), int(cardGap*s), int(cardPad*s)
+	if portrait { // two cards across a narrow screen
+		cw = min(cw, (uiW-2*portraitMargin-2*pad-gap)/2)
+	}
 	w, h := 2*cw+gap+2*pad, ch+2*pad
 	x, y := uiW/2-w/2, uiH-h-int(48*s)
 	box := image.Rect(x-24, y-24, x+w+24, y+h+24)
@@ -96,5 +99,9 @@ func (g *Game) duelCard(dst *ebiten.Image, f duelview.Fighter, side, x, y, cw, c
 		strokeRect(dst, float32(x+7), float32(y+7), float32(ch-14), float32(ch-14), 1, goldDim)
 	}
 	tx := float64(x + ch + 4)
-	write(dst, f.Name, g.serif(32*s, 800), tx, float64(y)+float64(ch)/2+11*s, ink)
+	size := 32 * s
+	if portrait {
+		size = min(size, float64(cw-ch-8)/float64(max(3, len([]rune(f.Name)))))
+	}
+	write(dst, f.Name, g.serif(size, 800), tx, float64(y)+float64(ch)/2+11*s, ink)
 }

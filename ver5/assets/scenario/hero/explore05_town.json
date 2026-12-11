@@ -242,7 +242,7 @@
       3
      ],
      "Face": "SW",
-     "Shop": "tavern",
+     "Shop": "roadtown_tavern",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant"
     },

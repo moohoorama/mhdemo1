@@ -686,7 +686,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "xuzhou_tavern"
+     "Shop": "xiapi_tavern"
     },
     "손님": {
      "At": [

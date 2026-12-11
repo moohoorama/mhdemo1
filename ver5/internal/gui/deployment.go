@@ -249,8 +249,26 @@ func (g *Game) deploymentKeys() {
 	}
 }
 
+// deploymentBar is the count with 메뉴 and 전투 시작: the top right, or on a portrait screen a row under the strip of the
+// left panel, across the safe width.
+func (g *Game) deploymentBar() image.Rectangle {
+	if portrait {
+		strip := g.leftBottom
+		if strip == 0 {
+			strip = storyStripBottom()
+		}
+		return image.Rect(safe.Min.X+12, strip+8, safe.Max.X-12, strip+8+64)
+	}
+	return image.Rect(safe.Max.X-12-infoW, hudTop(), safe.Max.X-12, hudTop()+64)
+}
+
 // deploymentListRect is the sortie's list at the bottom right, as tall as its rows up to the top-right bar.
 func (g *Game) deploymentListRect(o core.Observation) image.Rectangle {
+	if portrait { // the bar under the strip, the list across the bottom
+		top := g.deploymentBar().Max.Y + 12
+		h := min(safe.Max.Y-12-top, int(float64(uiH)*.42), 48+len(g.placeable(o))*touchH+8)
+		return image.Rect(safe.Min.X+12, safe.Max.Y-12-h, safe.Max.X-12, safe.Max.Y-12)
+	}
 	top := hudTop() + 64 + 12
 	h := min(safe.Max.Y-12-top, 48+len(g.placeable(o))*touchH+8)
 	return image.Rect(safe.Max.X-12-300, safe.Max.Y-12-h, safe.Max.X-12, safe.Max.Y-12)
@@ -262,7 +280,7 @@ func (g *Game) deploymentListRect(o core.Observation) image.Rectangle {
 func (g *Game) drawDeployment(dst *ebiten.Image, o core.Observation) {
 	limit := g.S.Data.Stages[o.Stage].Max
 	g.battleLeftPanel(dst, o, fmt.Sprintf("출전 %d / %d", g.sortieCount(o, o.Deployment), limit), nil)
-	bar := image.Rect(safe.Max.X-12-infoW, hudTop(), safe.Max.X-12, hudTop()+64)
+	bar := g.deploymentBar()
 	g.window(dst, bar)
 	g.block(bar)
 	ids := g.placeable(o)
@@ -319,7 +337,15 @@ func (g *Game) drawDeployment(dst *ebiten.Image, o core.Observation) {
 	if g.hover.ok {
 		hint += "   지형: " + g.S.Data.CellName(g.engine().Cell(g.hover.x, g.hover.y))
 	}
-	g.outlined(dst, hint, 16, float64(uiH-30), 13)
+	hy := float64(uiH - 30)
+	if portrait { // above the list, short enough for the width
+		hint = "아군을 누르고 밝은 칸을 누르면 옮깁니다"
+		if g.hover.ok {
+			hint += " · " + g.S.Data.CellName(g.engine().Cell(g.hover.x, g.hover.y))
+		}
+		hy = float64(g.deploymentListRect(o).Min.Y - 24)
+	}
+	g.outlined(dst, hint, 16, hy, 13)
 	if g.editorReturn != nil {
 		g.btn(dst, image.Rect(12, uiH-90, 192, uiH-42), "에디터로 돌아가기", g.endEditorTrial)
 	}

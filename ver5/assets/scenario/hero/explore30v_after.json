@@ -188,7 +188,7 @@
      "Face": "SW",
      "Sprite": "merchant_noncombat",
      "Faction": "merchant",
-     "Shop": "tools"
+     "Shop": "jiameng_camp"
     }
    },
    "Zoom": 1.4

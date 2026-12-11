@@ -36,30 +36,6 @@
     "tiger_skin"
    ]
   },
-  "tools": {
-   "Name": "도구점",
-   "Items": [
-    "war_horse",
-    "ration_bag",
-    "route_map"
-   ]
-  },
-  "tools_cure": {
-   "Name": "도구점",
-   "Items": [
-    "war_horse",
-    "ration_bag",
-    "route_map",
-    "cure_all"
-   ]
-  },
-  "tavern": {
-   "Name": "주점",
-   "Items": [
-    "bean",
-    "liquor"
-   ]
-  },
   "luoyang": {
    "Name": "도구점",
    "Items": [
@@ -73,15 +49,6 @@
   },
   "luoyang_tavern": {
    "Name": "주점",
-   "Items": [
-    "bean",
-    "barley",
-    "liquor",
-    "fine_liquor"
-   ]
-  },
-  "camp": {
-   "Name": "종군 상인",
    "Items": [
     "bean",
     "barley",
@@ -194,7 +161,8 @@
    "Items": [
     "bean",
     "barley",
-    "liquor"
+    "liquor",
+    "insu_mid"
    ],
    "Rate": 75
   },
@@ -253,6 +221,378 @@
     "ration_bag",
     "route_map",
     "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "zhuo_tools": {
+   "Name": "도구점",
+   "Items": [
+    "war_horse",
+    "ration_bag",
+    "route_map"
+   ]
+  },
+  "pingyuan_tools": {
+   "Name": "도구점",
+   "Items": [
+    "war_horse",
+    "ration_bag",
+    "route_map",
+    "cure_all"
+   ]
+  },
+  "xindu_tools": {
+   "Name": "도구점",
+   "Items": [
+    "war_horse",
+    "ration_bag",
+    "route_map",
+    "cure_all"
+   ]
+  },
+  "beiping_tools": {
+   "Name": "도구점",
+   "Items": [
+    "war_horse",
+    "ration_bag",
+    "route_map",
+    "cure_all"
+   ]
+  },
+  "pingyuan_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "liquor"
+   ]
+  },
+  "xindu_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "liquor"
+   ]
+  },
+  "beiping_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "liquor"
+   ]
+  },
+  "roadtown_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "liquor"
+   ]
+  },
+  "camp_coalition": {
+   "Name": "종군 상인",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor"
+   ]
+  },
+  "camp_gongsun": {
+   "Name": "종군 상인",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor"
+   ]
+  },
+  "camp_caocao": {
+   "Name": "종군 상인",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "xiapi_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
+   ]
+  },
+  "mangdang": {
+   "Name": "산골 주막",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "runan_tools": {
+   "Name": "도구점",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "runan_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
+   ]
+  },
+  "xiangyang_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
+   ]
+  },
+  "xinye_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
+   ]
+  },
+  "jiangling_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
+   ]
+  },
+  "chengdu_tavern": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
+   ]
+  },
+  "xinye_tools": {
+   "Name": "도구점",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "jiangling_tools": {
+   "Name": "도구점",
+   "Items": [
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "jiangxia_camp": {
+   "Name": "강하 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "jiangling_depot": {
+   "Name": "강릉 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
+  },
+  "wudu_depot": {
+   "Name": "부수관 남쪽 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
+  },
+  "fushui_depot": {
+   "Name": "부수관 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
+  },
+  "jiameng_depot": {
+   "Name": "가맹관 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
+  },
+  "waguan_depot": {
+   "Name": "파서 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
+  },
+  "chengdu_depot": {
+   "Name": "성도 보급소",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "insu_high",
+    "cure_all"
+   ]
+  },
+  "jiameng_camp": {
+   "Name": "종군 도구상",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "yangping_south_camp": {
+   "Name": "종군 도구상",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "wudu_camp": {
+   "Name": "종군 도구상",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
+    "cure_all"
+   ]
+  },
+  "yangping_camp": {
+   "Name": "종군 도구상",
+   "Items": [
+    "bean",
+    "barley",
+    "liquor",
+    "fine_liquor",
+    "baijiu",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "insu_mid",
     "cure_all"
    ]
   }

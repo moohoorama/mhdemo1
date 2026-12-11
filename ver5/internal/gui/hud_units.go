@@ -108,6 +108,20 @@ var unitPanelTable = unitTable{
 	rowH:   26, headH: 26, size: 13,
 }
 
+// panelTable is the list the HUD tab shows: unitPanelTable, or on a portrait screen, where the sheet has the whole
+// width, the roster's basic view with rows a finger can pick.
+func panelTable() unitTable {
+	if !portrait {
+		return unitPanelTable
+	}
+	return unitTable{
+		cells:  []unitCell{classCell, countCell("level", "레벨", func(u *core.UnitView) int { return u.Level }), hpCell, mpCell, orderCell},
+		nameW:  110,
+		widths: []int{0, 0, 0, 0, 56},
+		rowH:   36, headH: 30, size: 14,
+	}
+}
+
 // unitViewKinds are the roster window's views, each with the cells after the name.
 var unitViewKinds = []struct {
 	title string
@@ -211,7 +225,7 @@ func (t unitTable) table(g *Game, o core.Observation) table[core.UnitView] {
 
 // unitListHeight is the tab's content height: the tools, the header and the rows that fit.
 func (g *Game) unitListHeight(o core.Observation, room int) int {
-	t := unitPanelTable
+	t := panelTable()
 	return min(room, unitToolsH+t.headH+max(3, len(unitListRows(o, &g.unitsList)))*t.rowH+tablePadBelow)
 }
 
@@ -241,7 +255,7 @@ func (g *Game) updateUnitList() bool {
 
 // hudUnits draws the tab.
 func (g *Game) hudUnits(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
-	t := unitPanelTable
+	t := panelTable()
 	t.pick = g.focusOfficer
 	x := r.Min.X + 10
 	g.unitFilterRow(dst, &g.unitsList, image.Rect(x, r.Min.Y+6, r.Max.X-10, r.Min.Y+32))

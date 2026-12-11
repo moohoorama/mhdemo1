@@ -388,7 +388,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tools_cure"
+     "Shop": "pingyuan_tools"
     },
     "늙은 점원": {
      "At": [
@@ -435,7 +435,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tavern"
+     "Shop": "pingyuan_tavern"
     },
     "손님": {
      "At": [

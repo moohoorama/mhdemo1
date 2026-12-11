@@ -6338,3 +6338,11 @@
 - `ver5/assets/data/traits.json`: 감녕이 `side_strike`(횡격)을 함께 보유할 수 있도록 `side_strike`의 `Owner: "guanping"` 전용 제한 해제
 - `ver5/assets/data/classes.json`, `ver5/assets/data/characters_story.json`: 수군(`marine`) Lv30 기본 특성(`Plan`) 및 학습 풀(`Pool`)의 `breakthrough`(돌파)를 `water`(수계)로 교체하고, 반장(`panzhang`) 고유특성에 `armor_pierce`(관통)·`vanguard`(선봉)을 추가해 5특성(`추살·호통·기습·관통·선봉`) 구성 (`internal/content` 병종·특성 감사 통과)
 - `ver5/internal/gui/scene.go`, `ver5/internal/gui/sound.go`, `ver5/internal/gui/scene_footfall_test.go`: 스토리 장면 진입(`enterScene`) 시 이전 탐험의 `g.explore` 상태를 초기화하고 `sceneFootfall`·`bubble`의 탐험 판정을 `g.exploring()`으로 제한 — 13장 소패 조운 작별(`c13-farewell`/`c13-f01b`) 등 탐험(`explore13_farewell`) 직후 이어지는 스토리 장면에서 직전 탐험 NPC 목록(`g.explore.people["조운"]`)이 남아 말발굽·발걸음 효과음이 무음 처리되던 버그 수정 (`result/20261211/ch13-xiaopei-zhaoyun-hoofbeat/`)
+- `ver5/internal/gui/portrait_design.go`, `skin.go`: 세로 설계 화면 공통 — `designSize`/`designBox`/`fitWidth`(세로에서 틀을 화면 폭에 맞춘 설계 크기)와 `shrunkFrame` 훅(세로에서 줄여 그려지는 틀을 알림), 세로 타이틀 `titleMenuPortrait` — 세로에서 1280×850 틀이 51%로 줄던 것을 없애려고
+- `ver5/internal/gui/game.go`, `title_reel.go`: 타이틀 메뉴 항목을 `titleItems`로 빼고 세로에서는 틀 없이 하단 단추 열로 그림, 타이틀 릴 원은 세로 폭에 맞추고 베일은 아래로 짙어지게, 완료 창 `completeBox` 세로 폭 맞춤 — 세로 타이틀·완료 화면
+- `ver5/internal/gui/windows.go`, `result_merit.go`, `levelup.go`: 결과(승리 시상대 세로 쌓기·패배 단추 한 줄씩 `defeatPortrait`)·레벨업·승급·특성 모달을 `designBox` 기준으로 세로 폭에 맞춤 — 줄여 그려지지 않게
+- `ver5/internal/gui/acquire.go`: 획득·합류 카드를 세로에서 여러 줄(`acqLayout`)로 놓고 장수 창은 전투력·열전을 위아래로 쌓음(`officerStacked`) — 폭 531~654에서 풀 크기
+- `ver5/internal/gui/duel_decor.go`: 일기토 카드 폭·이름 글자를 세로 폭에 맞춤 — 카드 틀이 줄던 것
+- `ver5/internal/gui/deployment.go`, `portrait_view.go`: 배치 화면의 오른쪽 막대를 세로에서 상단 띠 아래 한 줄(`deploymentBar`), 출전 부대 목록은 하단 전체 폭, `mapView` 반영 — 막대가 위쪽 띠와 겹치던 것
+- `ver5/internal/gui/battle_log.go`, `hud_units.go`: 세로 하단 시트의 기록 탭 줄바꿈을 폭 기준(`logWrapChars`), 일람 탭을 전체 폭 표(`panelTable`)로 — 좁은 열 배치 해소
+- `ver5/internal/gui/uidemo_portraitdesign.go`, `uidemo.go`, `portrait_design_test.go`: 세로 확인 데모(`portrait-modals`·`portrait-result`·`portrait-duel`·`portrait-events`)와 데모의 SHRUNK 출력, 상자 사각형·줄어듦 없음 테스트 — 눈으로·테스트로 확인

@@ -183,7 +183,7 @@
      "Face": "NW",
      "Sprite": "commoner_man",
      "Faction": "merchant",
-     "Shop": "camp",
+     "Shop": "camp_coalition",
      "Talk": [
       [
        "종군 상인",

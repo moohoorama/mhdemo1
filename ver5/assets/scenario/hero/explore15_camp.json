@@ -216,7 +216,7 @@
      "Face": "SW",
      "Sprite": "light_infantry",
      "Faction": "wei",
-     "Shop": "camp",
+     "Shop": "camp_caocao",
      "Chatter": "필요한 건 말씀하시오",
      "Talk": [
       [

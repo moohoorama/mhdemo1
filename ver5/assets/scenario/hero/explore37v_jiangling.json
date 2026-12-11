@@ -120,7 +120,7 @@
      "Face": "SW",
      "Sprite": "merchant_noncombat",
      "Faction": "merchant",
-     "Shop": "tools"
+     "Shop": "jiangling_tools"
     }
    },
    "Zoom": 1.4

@@ -107,7 +107,7 @@
      "Face": "NE",
      "Sprite": "merchant_noncombat",
      "Faction": "merchant",
-     "Shop": "jiangxia"
+     "Shop": "fushui_depot"
     },
     "원정 병사": {
      "At": [

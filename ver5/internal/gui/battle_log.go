@@ -20,6 +20,14 @@ const logGrip = 18
 // logWrap is how many characters of a record fit a line of the panel.
 const logWrap = 19
 
+// logWrapChars is logWrap, or on a portrait screen as many characters as the sheet's full width takes.
+func logWrapChars() int {
+	if !portrait {
+		return logWrap
+	}
+	return max(logWrap, int(float64(safe.Dx()-24-12-22)/14.5))
+}
+
 // battleLogRect is the HUD panel's content while it shows the log.
 func (g *Game) battleLogRect() image.Rectangle { return g.hudBody }
 
@@ -250,7 +258,7 @@ func (g *Game) publishBattleLog() {
 	g.logPending[0] = ""
 	g.logPending = g.logPending[1:]
 	if g.logScroll > 0 {
-		g.logScroll += len(strings.Split(wrap(entry, logWrap), "\n"))
+		g.logScroll += len(strings.Split(wrap(entry, logWrapChars()), "\n"))
 	}
 	g.history = append(g.history, entry)
 	if len(g.history) > 300 {
@@ -261,7 +269,7 @@ func (g *Game) publishBattleLog() {
 func (g *Game) battleLogLines() []string {
 	lines := []string{}
 	for _, entry := range g.history {
-		lines = append(lines, strings.Split(wrap(entry, logWrap), "\n")...)
+		lines = append(lines, strings.Split(wrap(entry, logWrapChars()), "\n")...)
 	}
 	return lines
 }

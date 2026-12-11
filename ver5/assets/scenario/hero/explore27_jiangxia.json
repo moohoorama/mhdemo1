@@ -253,7 +253,7 @@
      "Face": "SW",
      "Sprite": "commoner_man",
      "Faction": "merchant",
-     "Shop": "camp"
+     "Shop": "jiangxia_camp"
     }
    },
    "Exits": [

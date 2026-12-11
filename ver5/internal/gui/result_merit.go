@@ -74,8 +74,9 @@ func (g *Game) meritClock() float64 {
 // victoryWindow draws the victory side of the result window in r.
 func (g *Game) victoryWindow(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
 	st := g.S.Data.Stages[o.Stage]
+	oy := r.Min.Y - 130 // the layout below is the landscape window's, which starts at 130
 	g.titled(dst, r, "승리")
-	g.centered(dst, st.Name+" 승리", float64(uiW/2), 160, 30, gold)
+	g.centered(dst, st.Name+" 승리", float64(uiW/2), float64(160+oy), 30, gold)
 	t := g.meritClock()
 	places, restAt, spoilsAt := meritTimes()
 	rows := meritRows(o)
@@ -85,25 +86,36 @@ func (g *Game) victoryWindow(dst *ebiten.Image, o core.Observation, r image.Rect
 		medal color.NRGBA
 		size  float64
 	}{
-		{image.Rect(uiW/2-95, 226, uiW/2+95, 396), medalGold, 72},
-		{image.Rect(r.Min.X+36, 318, r.Min.X+216, 478), medalSilver, 60},
-		{image.Rect(r.Max.X-216, 318, r.Max.X-36, 478), medalBronze, 60},
+		{image.Rect(uiW/2-95, 226+oy, uiW/2+95, 396+oy), medalGold, 72},
+		{image.Rect(r.Min.X+36, 318+oy, r.Min.X+216, 478+oy), medalSilver, 60},
+		{image.Rect(r.Max.X-216, 318+oy, r.Max.X-36, 478+oy), medalBronze, 60},
+	}
+	perCol, colW, y := 4, 296, 494+oy
+	if portrait { // a narrow window: the silver and bronze cards under the gold one, the rest in one column
+		const drop = 94
+		pair := (r.Dx() - 360) / 3
+		cards[1].box = image.Rect(r.Min.X+pair, 318+oy+drop, r.Min.X+pair+180, 478+oy+drop)
+		cards[2].box = image.Rect(r.Max.X-pair-180, 318+oy+drop, r.Max.X-pair, 478+oy+drop)
+		perCol, colW, y = 6, 0, 494+oy+drop
 	}
 	for i := 2; i >= 0; i-- {
 		if i < len(rows) {
 			g.podiumCard(dst, rows[i], i, cards[i].box, cards[i].medal, cards[i].size, t-places[i])
 		}
 	}
-	y := 494
 	if rest := rows[min(3, len(rows)):]; len(rest) > 0 && t >= restAt {
 		a := phase(t, restAt, .3)
-		const perCol, rowH = 4, 22
+		const rowH = 22
+		cols := 2
+		if colW == 0 {
+			cols = 1
+		}
 		for i, row := range rest {
-			if i == 2*perCol-1 && len(rest) > 2*perCol {
-				g.label(dst, fmt.Sprintf("외 %d명", len(rest)-i), float64(r.Min.X+40+(i/perCol)*296), float64(y+(i%perCol)*rowH), 13, fade(muted, a))
+			if i == cols*perCol-1 && len(rest) > cols*perCol {
+				g.label(dst, fmt.Sprintf("외 %d명", len(rest)-i), float64(r.Min.X+40+(i/perCol)*colW), float64(y+(i%perCol)*rowH), 13, fade(muted, a))
 				break
 			}
-			x, ry := float64(r.Min.X+40+(i/perCol)*296), float64(y+(i%perCol)*rowH)
+			x, ry := float64(r.Min.X+40+(i/perCol)*colW), float64(y+(i%perCol)*rowH)
 			g.label(dst, fmt.Sprintf("%d. %s", i+4, row.unit.Name), x, ry, 13, fade(ink, a))
 			g.label(dst, meritLevel(row), x+120, ry, 13, fade(gold, a))
 			g.label(dst, "+"+xpText(row.xp), x+210, ry, 13, fade(muted, a))

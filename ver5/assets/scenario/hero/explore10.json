@@ -202,7 +202,7 @@
      "Face": "SE",
      "Sprite": "commoner_man",
      "Faction": "merchant",
-     "Shop": "camp",
+     "Shop": "camp_gongsun",
      "Chatter": "콩 있소, 술 있소"
     },
     "백마병#4": {

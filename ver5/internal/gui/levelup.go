@@ -9,8 +9,13 @@ import (
 	"srpg/internal/core"
 )
 
-// levelUpBox is the level-up window on the Width×Height design.
-var levelUpBox = image.Rect(Width/2-320, 250, Width/2+320, 600)
+// levelUpBox is the level-up window on the design; a portrait one is taller, its trait chips taking more rows.
+func levelUpBox() image.Rectangle {
+	if portrait {
+		return designBox(640, 446, 250)
+	}
+	return designBox(640, 350, 250)
+}
 
 // levelUpChoice tells whether the level-up of m leaves the officer something to learn now: the window then asks
 // 나중에 or 특성 배우기 instead of closing on any click.
@@ -24,7 +29,7 @@ func (g *Game) levelUpChoice(m *modal) bool {
 // preparation.
 func (g *Game) levelUpWindow(dst *ebiten.Image, m *modal) {
 	l := m.level
-	r := levelUpBox
+	r := levelUpBox()
 	g.window(dst, r)
 	x, y := float64(r.Min.X+20), float64(r.Min.Y+18)
 	g.portrait(dst, l.id, "", x, y, 64)

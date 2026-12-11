@@ -110,6 +110,9 @@ func NewDemo(root string, o DemoOptions) (*Demo, error) {
 		}
 	}
 	g.Debug = o.Debug
+	shrunkFrame = func(w, h int, box image.Rectangle, s float64) {
+		fmt.Fprintf(os.Stderr, "SHRUNK frame %d: design %dx%d box %v scale %.2f\n", g.ticks, w, h, box, s)
+	}
 	demo := &Demo{g: g, frames: frames, every: every, out: out, stepped: -1, stage: stage, duel: duel, node: o.Node, trace: o.Trace, safe: o.Safe}
 	if err = setup(demo); err != nil {
 		return nil, err

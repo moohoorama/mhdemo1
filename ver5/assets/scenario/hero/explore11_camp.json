@@ -104,7 +104,7 @@
      "Face": "SE",
      "Sprite": "commoner_man",
      "Faction": "merchant",
-     "Shop": "camp",
+     "Shop": "camp_gongsun",
      "Chatter": "콩 있소, 술 있소"
     },
     "백마병#4": {
@@ -568,7 +568,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tavern"
+     "Shop": "pingyuan_tavern"
     },
     "손님": {
      "At": [
@@ -616,7 +616,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "tools_cure"
+     "Shop": "pingyuan_tools"
     },
     "군리": {
      "At": [

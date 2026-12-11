@@ -186,6 +186,19 @@ func (r *titleReel) place(shot *scenes.Shot, w, h int) {
 	r.r = k * float64(h)
 	m := reelMargin * float64(h)
 	rnd := rand.New(rand.NewPCG(uint64(r.round), 7))
+	if h > w { // a phone held upright: the circle spans the width, above the menu that fills the lower half
+		r.r = min(r.r, (.5-reelMargin)*float64(w))
+		m = reelMargin * float64(w)
+		pick := func(lo, hi float64) float64 {
+			if hi <= lo {
+				return lo
+			}
+			return lo + rnd.Float64()*(hi-lo)
+		}
+		r.cx = pick(r.r+m, float64(w)-r.r-m)
+		r.cy = pick(r.r+m, max(r.r+m, titleMenuShare*float64(h)-r.r*.4))
+		return
+	}
 	pick := func(size, most float64) float64 {
 		lo, hi := r.r+m, min(most-r.r, size-r.r-m)
 		if hi <= lo {
@@ -237,8 +250,13 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 	const strips = 64
 	for i := range strips {
 		x0, x1 := uiW*i/strips, uiW*(i+1)/strips
+		y0, y1 := uiH*i/strips, uiH*(i+1)/strips
 		k := float32(i) / (strips - 1)
 		a := .55 * max(0, (k-.45)/.55)
+		if portrait { // the menu is below, not to the right
+			rect(dst, 0, float32(y0), float32(uiW), float32(y1-y0), color.NRGBA{A: uint8(255 * a)})
+			continue
+		}
 		rect(dst, float32(x0), 0, float32(x1-x0), float32(uiH), color.NRGBA{A: uint8(255 * a)})
 	}
 }
@@ -269,8 +287,11 @@ func (g *Game) reelPicker(dst *ebiten.Image) {
 	}
 	n := len(r.reel.Shots)
 	jump := func(d int) func() { return func() { g.openShot((r.i + d + n) % n) } }
-	const x, y, h = 96, Height - 70, 40
+	x, y, h := 96, Height-70, 40
+	if portrait {
+		x, y = safe.Min.X+16, safe.Min.Y+16
+	}
 	g.btn(dst, image.Rect(x, y, x+48, y+h), "◀", jump(-1))
-	g.label(dst, fmt.Sprintf("%d/%d %s", r.i+1, n, r.reel.Shots[r.i].ID), x+62, y+8, 18, gold)
+	g.label(dst, fmt.Sprintf("%d/%d %s", r.i+1, n, r.reel.Shots[r.i].ID), float64(x+62), float64(y+8), 18, gold)
 	g.btn(dst, image.Rect(x+250, y, x+298, y+h), "▶", jump(1))
 }
