@@ -1,3 +1,11 @@
+## 2026-12-11 특성 탭을 공격·방어·공간·책략·견제·지원 여섯 열로
+
+- `assets/data/traits.json`: 특성 224개에 `Group`(공격·방어·공간·책략·견제·지원)과 `Sub`(열 안 묶음) 추가 — 특성이 많아져 어디에 무엇이 있는지 안 보인다는 지적에, 서브에이전트 셋이 설명만 보고 나눈 분류(`result/20261211/trait-classify-blind/`) 중 A안을 사용자가 열 이름만 고쳐(기동·범위→공간) 정함
+- `internal/content/content.go`: `Trait.Group`, `Trait.Sub` — 위 분류를 담으려고
+- `internal/gui/trait_board.go`(신규), `internal/gui/officer_cards.go`: 장수 창 특성 탭의 선반(`shelfCards`)을 출처 가로 띠(고유·병종·장비, 부관 고유·부관 병종) × 여섯 열 보드(`traitBoard`)로 바꾸고, 칩은 이름만 두어 열 폭에 맞춤. 부관 선반은 부관이 가진 특성만 파란 띠로 보임 — 분류가 한눈에 보이고 부관 몫도 같이 보이게
+- `internal/gui/ui_kit.go`: `shelf.deputy` — 부관 띠 표시용
+- `internal/gui/trait_board_test.go`(신규): 모든 특성이 보드 자리(열·묶음)를 갖는지 검사 — 새 특성에 분류를 빠뜨리지 않게
+
 ## 2026-12-11 세로 화면 결정 정리와 문서 분류
 
 - `ver5/docs/todo/portrait-mode.md`: 구현 중 확정한 결정을 반영해 남은 일만 남기도록 줄임 — 결정: (1) `Settings.Orientation` 기본값 `""`(가로)을 유지하고 `자동`으로 바꿀지는 폰 확인 뒤 정한다, (2) 장면 대사 위에 직전 대사 두 줄은 넣지 않는다, (3) 탐험의 대상 카드·`말 걸기` 단추는 만들지 않고 탭 동작을 그대로 둔다, (4) 장면 카메라 확대는 그대로 두고 잘리는 장면은 목록(`result/20261211/portrait-mode/stage1/cutoff-scenes.md`)만 낸다, (5) 세로 대화 상자 높이는 화면의 30%가 아니라 26%(`tallDialogueBox`), (6) `fit`의 `base`는 방향과 무관(`min(긴변/Width, 짧은변/Height)`), (7) 3단계에서 목록→상세 두 단계는 관리 창(party)만, 장비·부관·소지품·인수는 위아래로 쌓음, (8) 4단계 설계 화면은 틀의 설계 폭을 폰 폭으로 둠(`designSize`/`fitWidth`) — 끝난 결정은 todo가 아니라 분류 문서로 옮기기 위해

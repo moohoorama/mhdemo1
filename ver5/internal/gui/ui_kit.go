@@ -566,6 +566,7 @@ type shelf struct {
 	head, sub string
 	traits    []traitEntry
 	empty     string
+	deputy    bool // the leader's deputy's own traits, shown under the leader's
 }
 
 // traitShelves draws the shelves in r, the heads in a column on the left and the chips wrapping to the right,
