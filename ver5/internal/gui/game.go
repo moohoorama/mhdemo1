@@ -35,6 +35,7 @@ const Width, Height = 1280, 850
 
 type Game struct {
 	layer           int
+	rowSpan         int          // a narrow sheet's bottom rows run this wide (endRow); 0 for the usual row at the right
 	sound           *soundBank   // nil: silent (EnableSound)
 	tracedTheme     string       // the theme last written to sfxTrace
 	show            *suigongShow // the flood a battle's cutscene is playing over its field

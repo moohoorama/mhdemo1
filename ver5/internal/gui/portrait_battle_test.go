@@ -12,10 +12,11 @@ import (
 func portraitBattleGame(t *testing.T) *Game {
 	g := &Game{S: &session.Session{}}
 	g.S.Settings.UIScale = 130
+	oldPx, oldWorldPx, oldDrawPx, oldW, oldH, oldWorldW, oldWorldH, oldPortrait, oldSafe, oldAt := uiPx, worldPx, drawPx, uiW, uiH, worldW, worldH, portrait, safe, fixedAt
 	t.Cleanup(func() {
-		SetSafeArea(0, 0, 0, 0)
-		g.fit(Width, Height)
+		uiPx, worldPx, drawPx, uiW, uiH, worldW, worldH, portrait, safe, fixedAt = oldPx, oldWorldPx, oldDrawPx, oldW, oldH, oldWorldW, oldWorldH, oldPortrait, oldSafe, oldAt
 	})
+	t.Cleanup(func() { SetSafeArea(0, 0, 0, 0) })
 	SetSafeArea(0, 84, 0, 60)
 	g.fit(1080, 2400)
 	require.True(t, portrait)
@@ -94,11 +95,12 @@ func TestBattleLayersOverTheMap(t *testing.T) {
 	require.NoError(t, err)
 	g := d.g
 	g.S.Settings.UIScale = 130
-	SetSafeArea(0, 84, 0, 60)
+	oldPx, oldWorldPx, oldDrawPx, oldW, oldH, oldWorldW, oldWorldH, oldPortrait, oldSafe, oldAt := uiPx, worldPx, drawPx, uiW, uiH, worldW, worldH, portrait, safe, fixedAt
 	t.Cleanup(func() {
-		SetSafeArea(0, 0, 0, 0)
-		g.fit(Width, Height)
+		uiPx, worldPx, drawPx, uiW, uiH, worldW, worldH, portrait, safe, fixedAt = oldPx, oldWorldPx, oldDrawPx, oldW, oldH, oldWorldW, oldWorldH, oldPortrait, oldSafe, oldAt
 	})
+	SetSafeArea(0, 84, 0, 60)
+	t.Cleanup(func() { SetSafeArea(0, 0, 0, 0) })
 	g.fit(1080, 2400)
 	g.leftBottom = hudTop() + cornerHeadH + cornerRowH
 	g.zoom = 2

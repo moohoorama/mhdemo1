@@ -44,7 +44,12 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 	case p.table:
 		view = 1
 	}
-	viewsEnd := g.tabRow(dst, x+8, y+4, []string{"목록", "표", "소지품"}, view, func(i int) { p.table, p.items, p.insu = i == 1, i == 2, insuState{} })
+	narrow := sheetNarrow(w)
+	detail := narrow && view == 0 && (p.detail || p.learning && len(roster) == 1) // a narrow sheet shows the list or one officer
+	viewsEnd := x + 8
+	if !detail {
+		viewsEnd = g.tabRow(dst, x+8, y+4, []string{"목록", "표", "소지품"}, view, func(i int) { p.table, p.items, p.insu = i == 1, i == 2, insuState{} })
+	}
 	if view == 2 && g.overlay() == "party" && slices.ContainsFunc(roster, func(c core.Character) bool {
 		return len(g.equipmentAdvice(o, c.ID)) > 0
 	}) {
@@ -52,7 +57,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 	}
 	seal, promote := g.promoteGuide()
 	promote = promote && g.overlay() == "party"
-	if promote && view != 2 {
+	if promote && view != 2 && !detail {
 		g.promoteRim(dst, g.tabRect(x+8, y+4, []string{"목록", "표", "소지품"}, 2))
 	}
 	switch {
@@ -95,22 +100,37 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 	if w >= 1100 {
 		listW = 340
 	}
-	rect(dst, float32(x+listW), float32(y+8), 1, float32(h-16), goldDim)
-	rect(dst, float32(x+8), float32(y+52), float32(listW-16), 1, goldDim)
-	g.label(dst, fmt.Sprintf("%d명", len(roster)), float64(viewsEnd+10), float64(y+19), 13, muted)
-	g.listRows(dst, &p.officers, image.Rect(x+6, y+54, x+listW-4, y+h-6), len(roster), listRowH, func(i int, rr image.Rectangle) {
-		c := roster[i]
-		note, noteC := fmt.Sprintf("특성치 %d", c.Points), muted
-		if g.hasAffordable(c) {
-			noteC = good
+	if narrow {
+		listW = w
+	}
+	if !detail {
+		if !narrow {
+			rect(dst, float32(x+listW), float32(y+8), 1, float32(h-16), goldDim)
 		}
-		g.officerRow(dst, o, rr, c, c.ID == g.selected, note, noteC)
-		if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
-			left := rr.Min.X + 62
-			right := left + int(g.width(g.name(c.ID), 16)) + 4
-			recommendationRim(dst, image.Rect(left-4, rr.Min.Y+4, right, rr.Min.Y+29))
+		rect(dst, float32(x+8), float32(y+52), float32(listW-16), 1, goldDim)
+		g.label(dst, fmt.Sprintf("%d명", len(roster)), float64(viewsEnd+10), float64(y+19), 13, muted)
+		listBottom := y + h - 6
+		if narrow {
+			listBottom = y + h - 68
 		}
-	}, func(i int) { g.selected, p.trait = roster[i].ID, "" })
+		g.listRows(dst, &p.officers, image.Rect(x+6, y+54, x+listW-4, listBottom), len(roster), listRowH, func(i int, rr image.Rectangle) {
+			c := roster[i]
+			note, noteC := fmt.Sprintf("특성치 %d", c.Points), muted
+			if g.hasAffordable(c) {
+				noteC = good
+			}
+			g.officerRow(dst, o, rr, c, c.ID == g.selected, note, noteC)
+			if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
+				left := rr.Min.X + 62
+				right := left + int(g.width(g.name(c.ID), 16)) + 4
+				recommendationRim(dst, image.Rect(left-4, rr.Min.Y+4, right, rr.Min.Y+29))
+			}
+		}, func(i int) { g.selected, p.trait, p.detail = roster[i].ID, "", true })
+		if narrow {
+			g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay)
+			return
+		}
+	}
 
 	var of *core.Character
 	for i := range o.Characters {
@@ -122,7 +142,14 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		return
 	}
 	rx := x + listW + 16
+	if narrow {
+		rx = x + 16
+	}
 	nx := float64(rx)
+	if narrow {
+		g.mBtn(dst, image.Rect(x+8, y+4, x+8+96, y+4+touchH), "‹ 목록", false, func() { p.detail = false })
+		nx = float64(x + 8 + 96 + 14)
+	}
 	if p.learning {
 		g.tag(dst, "레벨 업", nx, float64(y+14))
 		nx += g.width("레벨 업", 13) + 30
@@ -292,6 +319,6 @@ func (g *Game) officerTable(dst *ebiten.Image, o core.Observation, roster []core
 	drawTable(g, dst, &p.officerList, table[row]{
 		cols: cols, rowH: touchH, headH: 32, size: 15, center: true,
 		selected: func(r *row) bool { return r.c.ID == g.selected },
-		pick:     func(r *row) { g.selected, p.table = r.c.ID, false },
+		pick:     func(r *row) { g.selected, p.table, p.detail = r.c.ID, false, true },
 	}, rows, image.Rect(r.Min.X+12, r.Min.Y+60, r.Max.X-12, r.Max.Y-72))
 }

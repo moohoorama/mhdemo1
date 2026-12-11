@@ -100,8 +100,14 @@ func (g *Game) unitHead(dst *ebiten.Image, o core.Observation, of *core.Characte
 	g.portrait(dst, of.ID, of.Class, x, y, 40)
 	g.label(dst, g.name(of.ID), x+48, y+8, 16, ink)
 	g.label(dst, "주장", x+56+g.width(g.name(of.ID), 16), y+12, 12, muted)
+	narrow := sheetNarrow(r.Dx() + 32) // the words under the faces, not beside them
 	if of.Deputy == "" {
-		g.label(dst, "부관이 없습니다. 부관을 두면 부관이 앞선 열전 능력을 가중치만큼 섞습니다.", x+160, y+10, 14, muted)
+		const none = "부관이 없습니다. 부관을 두면 부관이 앞선 열전 능력을 가중치만큼 섞습니다."
+		if narrow {
+			g.label(dst, wrapWidth(none, g.face(14), float64(r.Dx())), x, y+50, 14, muted)
+			return y + 50 + 2*14*1.45 + 14
+		}
+		g.label(dst, none, x+160, y+10, 14, muted)
 		return y + 56
 	}
 	dx := x + 120 + g.width(g.name(of.ID), 16)
@@ -111,11 +117,14 @@ func (g *Game) unitHead(dst *ebiten.Image, o core.Observation, of *core.Characte
 	g.label(dst, g.name(of.Deputy), dx+48, y+8, 16, ink)
 	g.label(dst, "부관", dx+56+g.width(g.name(of.Deputy), 16), y+12, 12, muted)
 	wr, charm, depCharm := g.S.Engine.DeputyBlend(of.ID, of.Deputy)
-	wx := dx + 120 + g.width(g.name(of.Deputy), 16)
+	wx, wy := dx+120+g.width(g.name(of.Deputy), 16), y
+	if narrow {
+		wx, wy = x, y+52
+	}
 	ws := fmt.Sprintf("부관 가중치 %.0f%%", wr*100)
-	g.label(dst, ws, wx, y+8, 16, ink)
-	g.label(dst, fmt.Sprintf("= (%.0f × %d + %.0f) ÷ %d", charm, g.S.Data.Rules.DeputyWeight, depCharm, g.S.Data.Rules.DeputyDivisor), wx+g.width(ws, 16)+8, y+11, 13, muted)
-	return y + 56
+	g.label(dst, ws, wx, wy+8, 16, ink)
+	g.label(dst, fmt.Sprintf("= (%.0f × %d + %.0f) ÷ %d", charm, g.S.Data.Rules.DeputyWeight, depCharm, g.S.Data.Rules.DeputyDivisor), wx+g.width(ws, 16)+8, wy+11, 13, muted)
+	return wy + 56
 }
 
 // statTable draws a table of rows under heads in w from (x, y), 26 a row: the first column left, the others right

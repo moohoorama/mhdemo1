@@ -105,8 +105,17 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 	g.label(dst, fmt.Sprintf("%s · %s · %s 고르기", g.name(of.ID), g.className(of.Class), slotNames[slot]), float64(x+28)+g.width("장비", 18), float64(y+17), 13, muted)
 	rect(dst, float32(x+8), float32(y+56), float32(w-16), 1, goldDim)
 	const slotW = 230
+	narrow := sheetNarrow(w)
+	cardW := slotW // the width a slot's card has for its words
+	slotRect := func(i int) image.Rectangle { return image.Rect(x+6, y+58+i*72, x+slotW, y+58+(i+1)*72) }
+	if narrow { // the three slots across the top, the pieces under them and the one picked at the bottom
+		cardW = (w - 16 - 12) / 3
+		slotRect = func(i int) image.Rectangle {
+			return image.Rect(x+8+i*(cardW+6), y+58, x+8+i*(cardW+6)+cardW, y+58+72)
+		}
+	}
 	for i, sl := range equipSlots {
-		rr := image.Rect(x+6, y+58+i*72, x+slotW, y+58+(i+1)*72)
+		rr := slotRect(i)
 		g.pickedBack(dst, rr, sl == slot)
 		if len(advice[sl]) > 0 {
 			recommendationRim(dst, rr.Inset(4))
@@ -120,22 +129,31 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 		if id, ok := of.Equipment[sl]; ok {
 			eq := g.S.Data.Equipment[id]
 			g.itemIcon(dst, eq.Icon, px+3, py+3, 1.25, false)
-			g.label(dst, ellipsis(g, eq.Name, 16, slotW-90), px+56, py+12, 16, ink)
-			g.label(dst, ellipsis(g, bonusText(eq.Bonus, nil), 12, slotW-90), px+56, py+34, 12, muted)
+			g.label(dst, ellipsis(g, eq.Name, 16, cardW-90), px+56, py+12, 16, ink)
+			g.label(dst, ellipsis(g, bonusText(eq.Bonus, nil), 12, cardW-90), px+56, py+34, 12, muted)
 		} else {
 			g.itemIcon(dst, slotIcons[sl], px+3, py+3, 1.25, true)
 			g.label(dst, "비어 있음", px+56, py+12, 16, muted)
 		}
 	}
-	rect(dst, float32(x+slotW+2), float32(y+58), 1, float32(h-66), cardRim)
 	rows := g.pickable(o, of, slot)
 	picked := func(r *equipRow) bool { return r.id == g.equip.pick || g.equip.pick == equipCurrent && r.worn }
 	listX := x + slotW + 4
 	listW := (w - slotW - 32) / 2
-	if len(rows) == 0 {
-		g.label(dst, "창고에 이 칸에 맞는 장비가 없습니다.", float64(listX+14), float64(y+76), 14, muted)
+	listR := image.Rect(listX, y+58, listX+listW, y+h-6)
+	if narrow {
+		const detailH = 330
+		listX, listW = x+6, w-12
+		listR = image.Rect(listX, y+138, listX+listW, y+h-detailH-76)
+		rect(dst, float32(x+8), float32(listR.Min.Y-4), float32(w-16), 1, cardRim)
+		rect(dst, float32(x+8), float32(listR.Max.Y+4), float32(w-16), 1, cardRim)
+	} else {
+		rect(dst, float32(x+slotW+2), float32(y+58), 1, float32(h-66), cardRim)
 	}
-	g.listRows(dst, &g.equip.list, image.Rect(listX, y+58, listX+listW, y+h-6), len(rows), listRowH, func(i int, rr image.Rectangle) {
+	if len(rows) == 0 {
+		g.label(dst, "창고에 이 칸에 맞는 장비가 없습니다.", float64(listX+14), float64(listR.Min.Y+18), 14, muted)
+	}
+	g.listRows(dst, &g.equip.list, listR, len(rows), listRowH, func(i int, rr image.Rectangle) {
 		r := rows[i]
 		g.pickedBack(dst, rr, picked(&r))
 		px, py := float64(rr.Min.X+12), float64(rr.Min.Y)
@@ -167,15 +185,18 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 			g.label(dst, ellipsis(g, sub, 12, subWidth), sx, py+31, 12, muted)
 		}
 	}, func(i int) { g.equip.pick = rows[i].id })
-	rect(dst, float32(listX+listW+2), float32(y+58), 1, float32(h-66), cardRim)
-
-	rx, right := listX+listW+16, x+w-16
+	rx, right, top := listX+listW+16, x+w-16, y+66
+	if narrow {
+		rx, top = x+16, listR.Max.Y+16
+	} else {
+		rect(dst, float32(listX+listW+2), float32(y+58), 1, float32(h-66), cardRim)
+	}
 	for i := range rows {
 		r := &rows[i]
 		if !picked(r) {
 			continue
 		}
-		dx, dy := float64(rx), float64(y+66)
+		dx, dy := float64(rx), float64(top)
 		if r.id == pickNothing {
 			g.itemIcon(dst, slotIcons[slot], dx+3, dy+3, 1.5, true)
 			g.label(dst, "장비 벗기", dx+64, dy+4, 20, gold)

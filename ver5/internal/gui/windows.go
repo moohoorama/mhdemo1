@@ -48,6 +48,9 @@ func (g *Game) openOverlay(name string) bool {
 	if name == "deputy" {
 		g.deputyFresh()
 	}
+	if name == "party" {
+		g.party.detail = false
+	}
 	g.autoplay = false
 	if name == "save" || name == "load" {
 		g.openSaves(name)
@@ -226,6 +229,22 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case name == "confirm", name == "learn_confirm":
 		strip = 0
 	}
+	if uiW < sheetNarrowW+16 && !sheetWindows[name] { // a phone held upright: the window as wide as the screen
+		w = min(w, uiW-pad)
+		if name == "waypoints" || name == "chronicle" {
+			h = safeHeight() - pad - strip - 8
+		}
+		if name == "roster" {
+			w = uiW - pad
+		}
+	}
+	if name == "settings" {
+		for _, r := range g.settingsRows(g.settingsSetter()) {
+			if r.opts != nil {
+				h += (g.choiceLines(w-64, r.opts) - 1) * choiceLineH
+			}
+		}
+	}
 	g.popup(dst, "overlay:"+name, 150, w+pad, h+strip+pad, image.Rect(0, 0, w+pad, h+strip+pad), func(dst *ebiten.Image) { g.overlayWindow(dst, name, w, h, strip) })
 	if name == "equipment" && g.equip.info.id != "" {
 		g.drawEquipInfo(dst)
@@ -251,7 +270,11 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 	x, y := uiW/2-w/2, uiH/2-(h+strip)/2
 	r := image.Rect(x, y, x+w, y+h+strip)
 	g.overlayActs = nil
+	if sheetWindows[name] && sheetNarrow(w) {
+		g.rowSpan = w - 32
+	}
 	defer func() {
+		g.rowSpan = 0
 		if strip > 0 {
 			g.closeRow(dst, x+w-20, y+h+strip-touchH-14, g.closeOverlay, g.overlayActs...)
 		}
@@ -307,110 +330,27 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 	case "cloud_login":
 		g.cloudLoginWindow(dst, x, y, w, h)
 	case "settings":
-		s := g.S.Settings
-		set := func(change func(v *storage.Settings)) func() {
-			return func() {
-				v := g.S.Settings
-				change(&v)
-				g.request(session.Request{Op: "settings", Settings: &v})
-			}
-		}
-		speeds, scales, damages, xps := []choice{}, []choice{}, []choice{}, []choice{}
-		for _, n := range []int{1, 2, 4, 8} {
-			n := n
-			speeds = append(speeds, choice{fmt.Sprintf("×%d", n), g.speed == n, func() { g.setSpeed(n) }})
-		}
-		for _, n := range uiScales {
-			n := n
-			scales = append(scales, choice{fmt.Sprintf("%d%%", n), int(math.Round(g.uiScale()*100)) == n, set(func(v *storage.Settings) { v.UIScale = n })})
-		}
-		for _, n := range storage.ScalePcts {
-			n := n
-			damages = append(damages, choice{fmt.Sprintf("%d%%", n), s.DamageScale() == n, set(func(v *storage.Settings) { v.DamagePct = n })})
-			xps = append(xps, choice{fmt.Sprintf("%d%%", n), s.XPScale() == n, set(func(v *storage.Settings) { v.XPPct = n })})
-		}
-		var camW, camH []choice
-		zw, zh := s.CamZone()
-		for _, n := range storage.CamZonePcts {
-			n := n
-			camW = append(camW, choice{fmt.Sprintf("%d%%", n), zw == n, set(func(v *storage.Settings) { v.CamZoneW = n })})
-			camH = append(camH, choice{fmt.Sprintf("%d%%", n), zh == n, set(func(v *storage.Settings) { v.CamZoneH = n })})
-		}
-		type row struct {
-			title string
-			opts  []choice
-		}
-		rows := []row{}
-		if g.S.Engine != nil {
-			obs := g.S.View()
-			canChange := g.S.Engine.CanChangeDifficulty()
-			title := "난이도"
-			if !canChange {
-				title = "난이도 (탐험 중에만 변경 가능)"
-			}
-			var diffOpts []choice
-			for _, d := range g.difficulties() {
-				id := d.ID
-				var click func()
-				if canChange {
-					click = func() { g.request(session.Request{Op: "difficulty", Difficulty: id}) }
-				}
-				diffOpts = append(diffOpts, choice{d.Name, obs.Difficulty == id, click})
-			}
-			rows = append(rows, row{title, diffOpts})
-		}
-		rows = append(rows,
-			row{"AI 동시 진행", []choice{
-				{"항상", s.Replay == "together", set(func(v *storage.Settings) { v.Replay = "together" })},
-				{"보통", s.Replay == "spells", set(func(v *storage.Settings) { v.Replay = "spells" })},
-				{"안 함", s.Replay == "one", set(func(v *storage.Settings) { v.Replay = "one" })},
-			}},
-			row{"전투 기록", []choice{
-				{"상세", s.Detail, set(func(v *storage.Settings) { v.Detail = true })},
-				{"주요 사건만", !s.Detail, set(func(v *storage.Settings) { v.Detail = false })},
-			}},
-			row{"길 안내", nil},
-			row{"대사 속도", []choice{
-				{"한 글자씩", !s.InstantText, set(func(v *storage.Settings) { v.InstantText = false })},
-				{"즉시", s.InstantText, set(func(v *storage.Settings) { v.InstantText = true })},
-			}},
-			row{"소리", []choice{
-				{"모두", s.Sound == "", set(func(v *storage.Settings) { v.Sound = "" })},
-				{"효과음만", s.Sound == "sfx", set(func(v *storage.Settings) { v.Sound = "sfx" })},
-				{"음악만", s.Sound == "music", set(func(v *storage.Settings) { v.Sound = "music" })},
-				{"끄기", s.Sound == "off", set(func(v *storage.Settings) { v.Sound = "off" })},
-			}},
-			row{"재생 속도", speeds},
-		)
-		if touchUI {
-			rows = append(rows, row{"화면 방향", []choice{
-				{"가로", s.Orientation == "", set(func(v *storage.Settings) { v.Orientation = "" })},
-				{"세로", s.Orientation == "portrait", set(func(v *storage.Settings) { v.Orientation = "portrait" })},
-				{"자동", s.Orientation == "auto", set(func(v *storage.Settings) { v.Orientation = "auto" })},
-			}})
-		}
-		rows = append(rows, row{"UI 크기", scales})
-		if g.Debug {
-			rows = append(rows, row{"데미지 배율", damages}, row{"경험치 배율", xps}, row{"장면 카메라 가로", camW}, row{"장면 카메라 세로", camH},
-				row{"전투 글자", []choice{
-					{"붓글씨 그림", !s.FontText, set(func(v *storage.Settings) { v.FontText = false })},
-					{"글꼴", s.FontText, set(func(v *storage.Settings) { v.FontText = true })},
-				}})
-		}
-		for i, it := range rows {
+		set := g.settingsSetter()
+		rows := g.settingsRows(set)
+		ry := y + 64
+		for _, it := range rows {
 			if it.opts == nil {
-				g.guideRow(dst, left, y+64+i*64, x+w-32-left, it.title, set)
+				g.guideRow(dst, left, ry, x+w-32-left, it.title, set)
+				ry += 64
 				continue
 			}
-			g.choiceRow(dst, left, y+64+i*64, x+w-32-left, it.title, it.opts)
+			ry += g.choiceRow(dst, left, ry, x+w-32-left, it.title, it.opts)
 		}
 		spaceHint := ""
 		if g.Debug {
 			spaceHint = "Space 추천 한 명령 · "
 		}
-		g.label(dst, "조작: 클릭 선택 · 우클릭/Esc 취소 · 드래그/가장자리 화살표 클릭/방향키 화면 이동 · 휠 확대\n"+
-			spaceHint+"F 재생 속도 · Enter 재생 건너뛰기 · F5/F9 저장/불러오기",
-			float64(left), float64(y+64+len(rows)*64+4), 13, muted)
+		help := "조작: 클릭 선택 · 우클릭/Esc 취소 · 드래그/가장자리 화살표 클릭/방향키 화면 이동 · 휠 확대\n" +
+			spaceHint + "F 재생 속도 · Enter 재생 건너뛰기 · F5/F9 저장/불러오기"
+		if w < 700 {
+			help = wrapWidth(help, g.face(13), float64(w-64))
+		}
+		g.label(dst, help, float64(left), float64(ry+4), 13, muted)
 	case "equipment":
 		g.equipmentWindow(dst, x, y, w, h)
 	case "deputy":
@@ -641,15 +581,138 @@ type choice struct {
 	click func()
 }
 
-// choiceRow draws a setting's name with its choices as a row of buttons below it that share
-// the width w.
-func (g *Game) choiceRow(dst *ebiten.Image, x, y, w int, title string, opts []choice) {
-	g.label(dst, title, float64(x), float64(y), 14, muted)
-	bw := (w - (len(opts)-1)*6) / len(opts)
-	for i, o := range opts {
-		bx := x + i*(bw+6)
-		g.choiceBtn(dst, image.Rect(bx, y+24, bx+bw, y+56), o.label, o.on, o.click)
+// settingRow is a row of the settings window: its title over its choices, nil for the guides' row.
+type settingRow struct {
+	title string
+	opts  []choice
+}
+
+// settingsSetter is how a settings choice changes the settings: a copy with the change, sent to the session.
+func (g *Game) settingsSetter() func(change func(v *storage.Settings)) func() {
+	return func(change func(v *storage.Settings)) func() {
+		return func() {
+			v := g.S.Settings
+			change(&v)
+			g.request(session.Request{Op: "settings", Settings: &v})
+		}
 	}
+}
+
+// settingsRows are the rows of the settings window.
+func (g *Game) settingsRows(set func(change func(v *storage.Settings)) func()) []settingRow {
+	s := g.S.Settings
+	speeds, scales, damages, xps := []choice{}, []choice{}, []choice{}, []choice{}
+	for _, n := range []int{1, 2, 4, 8} {
+		n := n
+		speeds = append(speeds, choice{fmt.Sprintf("×%d", n), g.speed == n, func() { g.setSpeed(n) }})
+	}
+	for _, n := range uiScales {
+		n := n
+		scales = append(scales, choice{fmt.Sprintf("%d%%", n), int(math.Round(g.uiScale()*100)) == n, set(func(v *storage.Settings) { v.UIScale = n })})
+	}
+	for _, n := range storage.ScalePcts {
+		n := n
+		damages = append(damages, choice{fmt.Sprintf("%d%%", n), s.DamageScale() == n, set(func(v *storage.Settings) { v.DamagePct = n })})
+		xps = append(xps, choice{fmt.Sprintf("%d%%", n), s.XPScale() == n, set(func(v *storage.Settings) { v.XPPct = n })})
+	}
+	var camW, camH []choice
+	zw, zh := s.CamZone()
+	for _, n := range storage.CamZonePcts {
+		n := n
+		camW = append(camW, choice{fmt.Sprintf("%d%%", n), zw == n, set(func(v *storage.Settings) { v.CamZoneW = n })})
+		camH = append(camH, choice{fmt.Sprintf("%d%%", n), zh == n, set(func(v *storage.Settings) { v.CamZoneH = n })})
+	}
+	rows := []settingRow{}
+	if g.S.Engine != nil {
+		obs := g.S.View()
+		canChange := g.S.Engine.CanChangeDifficulty()
+		title := "난이도"
+		if !canChange {
+			title = "난이도 (탐험 중에만 변경 가능)"
+		}
+		var diffOpts []choice
+		for _, d := range g.difficulties() {
+			id := d.ID
+			var click func()
+			if canChange {
+				click = func() { g.request(session.Request{Op: "difficulty", Difficulty: id}) }
+			}
+			diffOpts = append(diffOpts, choice{d.Name, obs.Difficulty == id, click})
+		}
+		rows = append(rows, settingRow{title, diffOpts})
+	}
+	rows = append(rows,
+		settingRow{"AI 동시 진행", []choice{
+			{"항상", s.Replay == "together", set(func(v *storage.Settings) { v.Replay = "together" })},
+			{"보통", s.Replay == "spells", set(func(v *storage.Settings) { v.Replay = "spells" })},
+			{"안 함", s.Replay == "one", set(func(v *storage.Settings) { v.Replay = "one" })},
+		}},
+		settingRow{"전투 기록", []choice{
+			{"상세", s.Detail, set(func(v *storage.Settings) { v.Detail = true })},
+			{"주요 사건만", !s.Detail, set(func(v *storage.Settings) { v.Detail = false })},
+		}},
+		settingRow{"길 안내", nil},
+		settingRow{"대사 속도", []choice{
+			{"한 글자씩", !s.InstantText, set(func(v *storage.Settings) { v.InstantText = false })},
+			{"즉시", s.InstantText, set(func(v *storage.Settings) { v.InstantText = true })},
+		}},
+		settingRow{"소리", []choice{
+			{"모두", s.Sound == "", set(func(v *storage.Settings) { v.Sound = "" })},
+			{"효과음만", s.Sound == "sfx", set(func(v *storage.Settings) { v.Sound = "sfx" })},
+			{"음악만", s.Sound == "music", set(func(v *storage.Settings) { v.Sound = "music" })},
+			{"끄기", s.Sound == "off", set(func(v *storage.Settings) { v.Sound = "off" })},
+		}},
+		settingRow{"재생 속도", speeds},
+	)
+	if touchUI {
+		rows = append(rows, settingRow{"화면 방향", []choice{
+			{"가로", s.Orientation == "", set(func(v *storage.Settings) { v.Orientation = "" })},
+			{"세로", s.Orientation == "portrait", set(func(v *storage.Settings) { v.Orientation = "portrait" })},
+			{"자동", s.Orientation == "auto", set(func(v *storage.Settings) { v.Orientation = "auto" })},
+		}})
+	}
+	rows = append(rows, settingRow{"UI 크기", scales})
+	if g.Debug {
+		rows = append(rows, settingRow{"데미지 배율", damages}, settingRow{"경험치 배율", xps}, settingRow{"장면 카메라 가로", camW}, settingRow{"장면 카메라 세로", camH},
+			settingRow{"전투 글자", []choice{
+				{"붓글씨 그림", !s.FontText, set(func(v *storage.Settings) { v.FontText = false })},
+				{"글꼴", s.FontText, set(func(v *storage.Settings) { v.FontText = true })},
+			}})
+	}
+	return rows
+}
+
+// choiceLines is how many lines of buttons a choice row of width w needs for every label to fit its button: one,
+// unless the options are too many for a narrow window.
+func (g *Game) choiceLines(w int, opts []choice) int {
+	widest := 0.0
+	for _, o := range opts {
+		widest = max(widest, g.width(o.label, 15))
+	}
+	for lines := 1; lines < len(opts); lines++ {
+		per := (len(opts) + lines - 1) / lines
+		if float64((w-(per-1)*6)/per) >= widest+24 {
+			return lines
+		}
+	}
+	return max(1, len(opts))
+}
+
+// choiceLineH is how far apart the lines of a choice row's buttons are.
+const choiceLineH = 38
+
+// choiceRow draws a setting's name with its choices as buttons below it that share the width w, on more lines
+// when they would not fit; it gives the height the row took.
+func (g *Game) choiceRow(dst *ebiten.Image, x, y, w int, title string, opts []choice) int {
+	g.label(dst, title, float64(x), float64(y), 14, muted)
+	lines := g.choiceLines(w, opts)
+	per := (len(opts) + lines - 1) / lines
+	bw := (w - (per-1)*6) / per
+	for i, o := range opts {
+		bx, by := x+i%per*(bw+6), y+24+i/per*choiceLineH
+		g.choiceBtn(dst, image.Rect(bx, by, bx+bw, by+32), o.label, o.on, o.click)
+	}
+	return 64 + (lines-1)*choiceLineH
 }
 
 // guideToggles are the guides the settings turn on and off one by one: each one's colour, name and switch.

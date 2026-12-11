@@ -101,6 +101,10 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 	if !v.sell {
 		gain = gainH
 	}
+	narrow, over := w < 700, 0 // the total under the count's buttons, not beside them: a line more for the thing picked
+	if narrow {
+		over = 28
+	}
 	drawTable(g, dst, &v.list, table[goodsRow]{
 		cols: cols, rowH: 36, headH: 32, size: 15, center: true, empty: empty,
 		dim:      func(r *goodsRow) bool { return !r.ok },
@@ -110,14 +114,14 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 				v.pick, v.n = r.id, 1
 			}
 		},
-	}, rows, image.Rect(left, y+118, right, y+h-272-gain))
+	}, rows, image.Rect(left, y+118, right, y+h-272-gain-over))
 
 	if !v.sell && picked != nil {
-		g.shopGainStrip(dst, o, picked.id, image.Rect(left, y+h-268-gain, right, y+h-272))
+		g.shopGainStrip(dst, o, picked.id, image.Rect(left, y+h-268-gain-over, right, y+h-272-over))
 	}
 
 	// the thing picked, in full, with how many to trade
-	box := image.Rect(left, y+h-264, right, y+h-72)
+	box := image.Rect(left, y+h-264-over, right, y+h-72)
 	rect(dst, float32(box.Min.X), float32(box.Min.Y), float32(box.Dx()), float32(box.Dy()), color.NRGBA{R: 255, G: 240, B: 210, A: 12})
 	var trade func()
 	if picked == nil {
@@ -184,7 +188,11 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 				})
 			}
 		}
-		g.label(dst, msg, float64(box.Max.X-16)-g.width(msg, 14), float64(box.Max.Y-41), 14, c)
+		if narrow {
+			g.label(dst, msg, float64(bx), float64(box.Max.Y-78), 14, c)
+		} else {
+			g.label(dst, msg, float64(box.Max.X-16)-g.width(msg, 14), float64(box.Max.Y-41), 14, c)
+		}
 	}
 	verb := "사기"
 	if v.sell {

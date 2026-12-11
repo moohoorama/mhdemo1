@@ -413,6 +413,15 @@ func (g *Game) chronicleWhere(w content.Waypoint) string {
 func (g *Game) chronicleWindow(dst *ebiten.Image, x, y, w, h int) {
 	v := &g.chron
 	view := image.Rect(x+24, y+72, x+24+chronicleGraphW, y+72+chronicleGraphH)
+	narrow := w < 760 // the graph over the detail, centred
+	if narrow {
+		left := x + (w-chronicleGraphW)/2
+		view = image.Rect(left, y+72, left+chronicleGraphW, y+72+(h-96)*42/100)
+	}
+	side := image.Rect(view.Max.X+32, y+72, x+w-32, y+h-8) // what the picked point shows
+	if narrow {
+		side = image.Rect(x+32, view.Max.Y+20, x+w-32, y+h-8)
+	}
 	rect(dst, float32(view.Min.X), float32(view.Min.Y), float32(view.Dx()), float32(view.Dy()), chronPanel)
 	g.chronicleGraph(dst, view)
 	strokeRect(dst, float32(view.Min.X)+.5, float32(view.Min.Y)+.5, float32(view.Dx())-1, float32(view.Dy())-1, 1, goldDim)
@@ -427,17 +436,17 @@ func (g *Game) chronicleWindow(dst *ebiten.Image, x, y, w, h int) {
 	}
 	if v.free && v.sel >= 0 { // the waypoint window's setup, for whichever disc is chosen, reached or not
 		n := v.nodes[v.sel]
-		r := image.Rect(view.Max.X+32, y+72, x+w-32, y+h-8)
+		r := side
 		g.label(dst, g.chronicleTitle(n.w), float64(r.Min.X), float64(r.Min.Y+4), 26, gold)
 		g.label(dst, g.chronicleWhere(n.w), float64(r.Min.X), float64(r.Min.Y+44), 15, muted)
 		g.waypointSetup(dst, image.Rect(r.Min.X, r.Min.Y+80, r.Max.X, r.Max.Y))
 		g.overlayActs = append(g.overlayActs, action{"여기서 시작", true, func() { g.pickWaypoint(n.w.Node) }})
 		return
 	}
-	if v.sel >= 0 {
+	if v.sel >= 0 && !narrow {
 		g.chronicleMap(dst, image.Rect(view.Max.X+12, view.Min.Y, x+w-16, view.Max.Y), v.nodes[v.sel].w.At)
 	}
-	g.chronicleDetail(dst, image.Rect(view.Max.X+32, y+72, x+w-32, y+h-8))
+	g.chronicleDetail(dst, side)
 	if v.sel >= 0 && v.nodes[v.sel].w.Recap && g.chronicleSeen(v.sel) {
 		node := v.nodes[v.sel].w.Node
 		g.overlayActs = append(g.overlayActs, action{"다시 보기", !v.nodes[v.sel].reached(), func() { g.playRecap(node) }})

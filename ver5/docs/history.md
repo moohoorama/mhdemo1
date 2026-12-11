@@ -1,3 +1,18 @@
+## 2026-12-11 세로 화면 3단계 시트 창: 목록→상세 두 단계, 보통 창 폭 맞춤
+
+- `ver5/internal/gui/skin.go`: `renderFrame`이 `safe`가 화면 전체가 아닐 때만 창 틀 위치를 `safe` 안으로 밀어 넣음, `ui_kit.go`에 `safeHeight()` 추가(시트 높이·좁은 목록 창 높이가 펀치홀 밑에서 시작) — 창이 컷아웃을 가리지 않게. 화면 전체가 `safe`면(데스크톱·기준 캡처) 그대로.
+- `ver5/internal/gui/ui_kit.go`: `sheetNarrowW`(760)·`sheetNarrow(w)` 신설, `sheetSize()`가 좁은 시트(폭 760 미만)는 높이 제한 720을 풀어 `uiH-16`까지, `endRow`/`closeRow`가 `g.rowSpan`이 있으면 `spanRects`로 단추들을 라벨 폭 비례로 줄 전체 폭에 깔고 `actionLabels` 추가 — 세로에서 아래 단추 줄(닫기·행동)이 왼쪽 빈틈 없이 전체 폭을 쓰도록. 폭 760 이상은 같은 식이라 가로 그대로.
+- `ver5/internal/gui/game.go`, `ver5/internal/gui/windows.go`, `ver5/internal/gui/gear_guide.go`: `Game.rowSpan` 필드, `overlayWindow`가 좁은 시트 창에서 `rowSpan=w-32`를 잡았다 풀고, `actionRect`(안내 테두리)도 같은 배치를 따름 — 안내 테두리가 늘어난 단추에 맞게.
+- `ver5/internal/gui/officer_window.go`, `ver5/internal/gui/party.go`: 관리 창(`partyWindow`)이 좁으면 목록 → 상세 두 단계(`partyView.detail`, 창을 열 때 목록으로), 상세는 `‹ 목록` 단추 + 이름 + 탭 줄이 한 줄, 한 명만 학습 중이면 바로 상세; 표 보기에서 장수를 누르면 상세로; 소지품은 표 아래에 물건 설명 카드(`belongingsTab`) — 폭 ~638에서 두 칸을 나눌 수 없어서.
+- `ver5/internal/gui/equipment_window.go`: 장비 창이 좁으면 슬롯 셋을 위에 가로로, 고른 칸의 장비 목록을 가운데, 고른 장비 설명을 아래에(`slotRect`/`listR`/`top`) — 세 칸을 못 나눠서 세로로 쌓음(높이가 넉넉).
+- `ver5/internal/gui/deputy_window.go`: 부관 창이 좁으면 후보 표 아래에 고른 후보 설명(`tableR`/`top`) — 위와 같은 까닭.
+- `ver5/internal/gui/unit_window.go`: `unitHead`가 좁으면 부관 가중치 줄·부관 안내 문장을 얼굴 아래 줄로 내림 — 폭 ~606에서 글자가 잘리던 것.
+- `ver5/internal/gui/insu.go`: 인수 고르기(`insuPicker`)가 좁으면 장수 표 아래에 카드.
+- `ver5/internal/gui/windows.go`: 폭 776 미만(세로 폰)에서 시트가 아닌 창의 폭을 `uiW-40`(바탕 틀이 화면에 딱 맞게)으로 줄이고, 장면 이동·지난 이야기·병력일람은 높이/폭을 키움; 설정 줄을 `settingsRows`/`settingsSetter`로 나누고 `choiceRow`가 선택지가 안 들어가면 여러 줄(`choiceLines`, `choiceLineH`)로 접으며 높이를 돌려줘 창 높이가 따라 늘어남, 조작 안내 문구 줄바꿈 — 가로에서는 한 줄이라 그대로.
+- `ver5/internal/gui/save_window.go`, `ver5/internal/gui/waypoints.go`, `ver5/internal/gui/chronicle.go`, `ver5/internal/gui/shop.go`: 좁으면 저장·불러오기 표 열 폭 줄임, 장면 이동은 설정을 목록 아래로·안내문 줄바꿈, 지난 이야기는 그래프 위·상세 아래(지도 생략), 상점은 합계를 개수 단추 위 한 줄로 — 글자·단추가 겹치거나 잘리던 것.
+- `ver5/internal/gui/uidemo_portraitsheets.go`(신설), `ver5/internal/gui/portrait_sheets_test.go`(신설): `portrait-sheets`(관리 목록→상세 탭들→표→소지품→인수 고르기→장비 창→부관 창)·`portrait-unit`(부대 상세 네 탭·부관·장비)·`portrait-windows`(설정·메뉴·저장·불러오기·난이도·지난 이야기·장면 이동·병력일람·확인·클라우드·시드·전투 목표·특성 모달)·`portrait-shop` 데모와 시트 크기·두 단계 상태·줄 전체 폭·창 안 단추 테스트.
+- 결과물: `result/20261211/portrait-mode/stage3/`(세로 캡처, 가로·세로 나란히, 회귀 요약), `ver5/reports/portrait-after/stage3/`(가로 회귀 캡처).
+
 ## 2026-12-11 세로 화면 2단계 전투: 위쪽 띠·하단 시트·명령 바·예측 카드·미니맵 겹침
 
 - `ver5/internal/gui/portrait_battle.go`(신설): 세로 전투의 층 — `battleLayers`(맵 보이는 범위·시트 손잡이·끌어 정한 높이·미니맵 확대), `hudTabsHeight`(세로 탭 줄은 `touchH`), `battleLayered`/`battleBias`(카메라가 보이는 맵 영역의 가운데를 잡게), `sheetRoom`/`sheetBodyHeight`/`sheetWindow`(시트 높이 화면의 45%까지·가장자리까지 깔리는 바탕), `drawCommandBar`/`commandBarRects`(취소·공격·병법 ›·도구 ›·대기, 단추 `touchH`), `forecastCard`(전체 폭 예측 카드, 대상·내 부대가 가리면 위쪽 띠 밑), `miniOverlay`/`drawMiniOverlay`(맵 오른쪽 위 겹침 미니맵), `updateSheetDrag`(시트 위 가장자리 끌기, 내리면 접힘), `keepActorInView`(선택·명령 중인 장수가 시트·바에 가리면 카메라를 한 번 올림), `battleHeadRight` — 세로 전투를 위(`battleLeftPanel` 띠)·가운데(맵)·아래(시트 또는 명령 바) 세 층으로.

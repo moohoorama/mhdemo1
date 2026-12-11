@@ -121,6 +121,15 @@ func (g *Game) tabRect(x, y int, labels []string, i int) image.Rectangle {
 
 // actionRect is the rect of the action labelled label in a closeRow ending at right, y with acts.
 func (g *Game) actionRect(right, y int, label string, acts ...action) image.Rectangle {
+	if g.rowSpan > 0 {
+		rects := g.spanRects(right-g.rowSpan, right, y, actionLabels("", acts))
+		for i, a := range acts {
+			if a.label == label {
+				return rects[i]
+			}
+		}
+		return image.Rectangle{}
+	}
 	return g.rowActionRect(right-96-closeGap, y, label, acts...)
 }
 

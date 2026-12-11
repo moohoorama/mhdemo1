@@ -15,6 +15,7 @@ import (
 // picked and the one looked at.
 type partyView struct {
 	items            bool
+	detail           bool // a narrow sheet shows the picked officer, not the list
 	table            bool // the officers as a table rather than the list beside the one picked
 	tab, view        int  // the picked officer's tab (officerTabs) and the table's kind (officerViews)
 	learning         bool // opened by a level-up for the officers still learning; closing it ends their learning
@@ -137,6 +138,13 @@ func (g *Game) belongingsTab(dst *ebiten.Image, o core.Observation, x, y, w, h i
 	}
 	detailW := min(320, w/3)
 	tableW := w - 32 - detailW - 16
+	tableR := image.Rect(x+16, y+56, x+16+tableW, y+h)
+	detailR := image.Rect(x+16+tableW+16, y, x+w-16, y+h)
+	if sheetNarrow(w) { // the thing described under the table
+		const detailH = 340
+		tableR = image.Rect(x+16, y+56, x+w-16, y+h-detailH-12)
+		detailR = image.Rect(x+16, y+h-detailH, x+w-16, y+h)
+	}
 	drawTable(g, dst, &p.list, table[goodsRow]{
 		cols: g.goodsColumns(goodsNumber("count", "수량", func(r *goodsRow) int { return r.count }),
 			column[goodsRow]{key: "wear", label: "장착", w: 150, text: true, get: func(r *goodsRow) (string, float64) { return r.wear, 0 }}),
@@ -145,8 +153,8 @@ func (g *Game) belongingsTab(dst *ebiten.Image, o core.Observation, x, y, w, h i
 		selected: func(r *goodsRow) bool { return r.id == cur.id },
 		pick:     func(r *goodsRow) { p.item = r.id },
 		guide:    func(r *goodsRow) bool { return guide && r.id == seal && cur.id != seal },
-	}, rows, image.Rect(x+16, y+56, x+16+tableW, y+h))
-	g.belongingDetail(dst, cur, image.Rect(x+16+tableW+16, y, x+w-16, y+h))
+	}, rows, tableR)
+	g.belongingDetail(dst, cur, detailR)
 	return cur.id
 }
 

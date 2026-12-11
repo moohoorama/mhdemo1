@@ -270,15 +270,25 @@ func (g *Game) deputyWindow(dst *ebiten.Image, x, y, w, h int) {
 	}
 	rows := g.deputyRows(o)
 	listW := min(560, w*3/5)
-	rect(dst, float32(x+listW), float32(y+8), 1, float32(h-76), goldDim)
+	tableR := image.Rect(x+10, y+62, x+listW-8, y+h-66)
+	rx, top := x+listW+16, y // the picked candidate beside the table, or under it on a narrow sheet
+	if sheetNarrow(w) {
+		const detailH = 400
+		listW = w
+		tableR = image.Rect(x+10, y+62, x+w-10, y+h-66-detailH-12)
+		rx, top = x+16, tableR.Max.Y+12
+		rect(dst, float32(x+8), float32(tableR.Max.Y+6), float32(w-16), 1, goldDim)
+	} else {
+		rect(dst, float32(x+listW), float32(y+8), 1, float32(h-76), goldDim)
+	}
 	g.label(dst, "부관 임명", float64(x+16), float64(y+12), 18, gold)
 	sub := fmt.Sprintf("%s대 · %s 매력 %d", g.name(of.ID), g.name(of.ID), aloneAttrs[5])
 	g.label(dst, sub, float64(x+28)+g.width("부관 임명", 18), float64(y+17), 13, muted)
 	rect(dst, float32(x+8), float32(y+56), float32(listW-16), 1, goldDim)
-	pick := g.deputyTable(dst, &g.party.deputies, of, rows, image.Rect(x+10, y+62, x+listW-8, y+h-66))
+	pick := g.deputyTable(dst, &g.party.deputies, of, rows, tableR)
 	at := slices.IndexFunc(rows, func(r deputyRow) bool { return r.id == pick })
 
-	rx, right := x+listW+16, x+w-16
+	right := x + w - 16
 	var picked *deputyRow
 	if at >= 0 {
 		picked = &rows[at]
@@ -286,9 +296,9 @@ func (g *Game) deputyWindow(dst *ebiten.Image, x, y, w, h int) {
 	if picked != nil {
 		c := g.officer(o, picked.id)
 		if c != nil {
-			g.portrait(dst, c.ID, c.Class, float64(rx), float64(y+8), 44)
+			g.portrait(dst, c.ID, c.Class, float64(rx), float64(top+8), 44)
 		}
-		g.label(dst, picked.name, float64(rx+54), float64(y+6), 18, gold)
+		g.label(dst, picked.name, float64(rx+54), float64(top+6), 18, gold)
 		info := ""
 		if picked.reason == "" {
 			info = fmt.Sprintf("가중치 %.0f%%", picked.weight*100)
@@ -299,8 +309,8 @@ func (g *Game) deputyWindow(dst *ebiten.Image, x, y, w, h int) {
 		if picked.reason != "" {
 			info = picked.reason
 		}
-		g.label(dst, ellipsis(g, info, 12, right-rx-60), float64(rx+54), float64(y+32), 12, muted)
-		ty := float64(y + 64)
+		g.label(dst, ellipsis(g, info, 12, right-rx-60), float64(rx+54), float64(top+32), 12, muted)
+		ty := float64(top + 64)
 		if !g.party.depAll {
 			cols := []float64{float64(rx), float64(rx) + float64(right-rx)*0.42, float64(rx) + float64(right-rx)*0.68, float64(right)}
 			for i, hd := range []string{"전투", "혼자", "보정", "부대"} {
@@ -343,7 +353,7 @@ func (g *Game) deputyWindow(dst *ebiten.Image, x, y, w, h int) {
 			g.label(dst, "없음", float64(rx), ty, 13, faintInk)
 		}
 		chips := image.Rect(rx, int(ty), right, y+h-68)
-		folded := y + 64 + 26 + len(statRows)*24 + 6 + 22 // where the chips start under the stats
+		folded := top + 64 + 26 + len(statRows)*24 + 6 + 22 // where the chips start under the stats
 		lines := max(1, (y+h-68-folded+smallChipPitch-smallChipH)/smallChipPitch)
 		lead, dep := of.ID, picked.id
 		g.smallChips(dst, picked.traits, chips, lines, g.party.depAll,

@@ -130,7 +130,7 @@ func lordLevel(defs map[string]content.Character, s core.State) int {
 	return 0
 }
 
-func (g *Game) saveColumns() []column[saveRow] {
+func (g *Game) saveColumns(narrow bool) []column[saveRow] {
 	num := func(key, label string, w int, v func(r *saveRow) int) column[saveRow] {
 		return column[saveRow]{key: key, label: label, w: w, get: func(r *saveRow) (string, float64) {
 			if !r.ok || r.bad || v(r) == 0 {
@@ -139,28 +139,32 @@ func (g *Game) saveColumns() []column[saveRow] {
 			return fmt.Sprint(v(r)), float64(v(r))
 		}}
 	}
+	slotW, kindW, chapterW, atW, lvW := 80, 90, 70, 170, 100
+	if narrow {
+		slotW, kindW, chapterW, atW, lvW = 56, 80, 44, 110, 76
+	}
 	return []column[saveRow]{
-		{key: "slot", label: "칸", w: 80, get: func(r *saveRow) (string, float64) {
+		{key: "slot", label: "칸", w: slotW, get: func(r *saveRow) (string, float64) {
 			if r.legacy {
 				return fmt.Sprintf("이전 %d", r.num), float64(r.num)
 			}
 			return fmt.Sprint(r.num), float64(r.num)
 		}},
-		{key: "kind", label: "구분", w: 90, text: true, get: func(r *saveRow) (string, float64) { return r.kind, 0 }},
-		num("chapter", "장", 70, func(r *saveRow) int { return r.chapter }),
+		{key: "kind", label: "구분", w: kindW, text: true, get: func(r *saveRow) (string, float64) { return r.kind, 0 }},
+		num("chapter", "장", chapterW, func(r *saveRow) int { return r.chapter }),
 		{key: "place", label: "장소", text: true, left: true, get: func(r *saveRow) (string, float64) {
 			if !r.ok {
 				return "비어 있음", 0
 			}
 			return r.place, 0
 		}},
-		{key: "at", label: "저장 시간", w: 170, get: func(r *saveRow) (string, float64) {
+		{key: "at", label: "저장 시간", w: atW, get: func(r *saveRow) (string, float64) {
 			if !r.ok {
 				return "", 0
 			}
 			return r.at.Format("01/02 15:04"), float64(r.at.Unix())
 		}},
-		num("lv", "유비 Lv", 100, func(r *saveRow) int { return r.lv }),
+		num("lv", "유비 Lv", lvW, func(r *saveRow) int { return r.lv }),
 	}
 }
 
@@ -205,7 +209,7 @@ func (g *Game) saveWindow(dst *ebiten.Image, op string, x, y, w, h int) {
 	}
 	usable := func(r *saveRow) bool { return op == "save" || r.ok && !r.bad }
 	drawTable(g, dst, &v.list, table[saveRow]{
-		cols: g.saveColumns(), rowH: saveRowH, headH: 32, size: 15, center: true,
+		cols: g.saveColumns(w < 720), rowH: saveRowH, headH: 32, size: 15, center: true,
 		rank:     func(r *saveRow) int { return b2i(!r.ok) },
 		open:     usable,
 		dim:      func(r *saveRow) bool { return !r.ok || r.bad },

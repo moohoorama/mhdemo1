@@ -40,7 +40,30 @@ var (
 // top: they close from their own action row.
 var sheetWindows = map[string]bool{"party": true, "unit": true, "deputy": true, "equipment": true}
 
-func sheetSize() (int, int) { return min(uiW-16, sheetMax), min(uiH-16, sheetMaxH) }
+// sheetNarrowW is the width under which a sheet gives up its left list and right detail for one view at a time or
+// one above the other: a phone held upright.
+const sheetNarrowW = 760
+
+// sheetNarrow tells whether a sheet window w wide is narrow.
+func sheetNarrow(w int) bool { return w < sheetNarrowW }
+
+// sheetSize is the sheet windows' size: up to sheetMax×sheetMaxH, and a narrow one as tall as the screen allows.
+func sheetSize() (int, int) {
+	room := safeHeight() - 16
+	w, h := min(uiW-16, sheetMax), min(room, sheetMaxH)
+	if sheetNarrow(w) {
+		h = room
+	}
+	return w, h
+}
+
+// safeHeight is the height of the safe area, the screen's when none is set.
+func safeHeight() int {
+	if safe.Empty() {
+		return uiH
+	}
+	return safe.Dy()
+}
 
 // mBtn is a button of the phone layout: its label 15 and centred, gold when it is the main thing to do.
 func (g *Game) mBtn(dst *ebiten.Image, r image.Rectangle, label string, main bool, click func()) {
@@ -83,11 +106,52 @@ func (g *Game) closeRow(dst *ebiten.Image, right, y int, close func(), acts ...a
 
 // endRow is closeRow with another word than 닫기 at the far right, 취소 where 닫기 could be read as going ahead.
 func (g *Game) endRow(dst *ebiten.Image, right, y int, end string, close func(), acts ...action) int {
+	if g.rowSpan > 0 {
+		labels := actionLabels(end, acts)
+		rects := g.spanRects(right-g.rowSpan, right, y, labels)
+		for i, a := range acts {
+			g.mBtn(dst, rects[i], ellipsis(g, a.label, 15, rects[i].Dx()-12), a.main, a.click)
+		}
+		last := rects[len(rects)-1]
+		g.mBtn(dst, last, end, false, close)
+		return rects[0].Min.X
+	}
 	g.mBtn(dst, image.Rect(right-96, y, right, y+touchH), end, false, close)
 	if len(acts) == 0 {
 		return right - 96
 	}
 	return g.actionRow(dst, right-96-closeGap, y, acts...)
+}
+
+// actionLabels are the labels of a bottom row: the actions, then the end button.
+func actionLabels(end string, acts []action) []string {
+	labels := make([]string, 0, len(acts)+1)
+	for _, a := range acts {
+		labels = append(labels, a.label)
+	}
+	return append(labels, end)
+}
+
+// spanRects lays a bottom row's buttons across left to right, each as wide as its label asks for and the spare room
+// shared by those widths, so a narrow sheet's row has no gap on its left.
+func (g *Game) spanRects(left, right, y int, labels []string) []image.Rectangle {
+	const gap = 8
+	nat := make([]float64, len(labels))
+	sum := 0.0
+	for i, l := range labels {
+		nat[i] = max(64, g.width(l, 15)+28)
+		sum += nat[i]
+	}
+	k := (float64(right-left-gap*(len(labels)-1)) / sum)
+	out := make([]image.Rectangle, len(labels))
+	x := float64(left)
+	for i := range labels {
+		w := nat[i] * k
+		out[i] = image.Rect(int(math.Round(x)), y, int(math.Round(x+w)), y+touchH)
+		x += w + gap
+	}
+	out[len(out)-1].Max.X = right
+	return out
 }
 
 // tabRow draws tabs touchH high from x, y; the one on is gold and underlined. It gives the right edge.

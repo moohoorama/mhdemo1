@@ -182,16 +182,28 @@ func (g *Game) pickWaypointAct(from, to string) {
 }
 
 func (g *Game) waypointWindow(dst *ebiten.Image, x, y, w, h int) {
-	g.label(dst, "오른쪽에서 레벨과 앞선 전투 결과를 정한 뒤, 왼쪽에서 시작할 곳을 고릅니다. 아이템은 모두 가진 채입니다.", float64(x+32), float64(y+56), 14, muted)
+	help, shift := "오른쪽에서 레벨과 앞선 전투 결과를 정한 뒤, 왼쪽에서 시작할 곳을 고릅니다. 아이템은 모두 가진 채입니다.", 0
+	if w < 760 { // wrapped, and the list under it a line lower
+		help, shift = wrapWidth(help, g.face(14), float64(w-64)), 20
+		help = strings.ReplaceAll(help, "오른쪽에서", "아래에서")
+		help = strings.ReplaceAll(help, "왼쪽에서", "위에서")
+	}
+	g.label(dst, help, float64(x+32), float64(y+56), 14, muted)
 	acts := g.S.Data.WaypointActs()
 	act := g.waypointActFor(acts)
-	top := y + 86
+	top := y + 86 + shift
 	if len(acts) > 1 { // a scenario with no acts is one list
-		g.tabRow(dst, x+24, y+80, acts, slices.Index(acts, act), func(i int) { g.pickWaypointAct(act, acts[i]) })
-		top = y + 80 + touchH + 8
+		g.tabRow(dst, x+24, y+80+shift, acts, slices.Index(acts, act), func(i int) { g.pickWaypointAct(act, acts[i]) })
+		top = y + 80 + shift + touchH + 8
 	}
 	view := image.Rect(x+24, top, x+24+waypointListW, y+h-24)
-	g.waypointSetup(dst, image.Rect(view.Max.X+24, y+86, x+w-24, view.Max.Y))
+	setup := image.Rect(view.Max.X+24, y+86+shift, x+w-24, view.Max.Y)
+	if w < 760 { // the setup under the list
+		view.Max.X = x + w - 24
+		view.Max.Y = top + (y+h-24-top)*45/100
+		setup = image.Rect(x+24, view.Max.Y+16, x+w-24, y+h-24)
+	}
+	g.waypointSetup(dst, setup)
 	ways := slices.DeleteFunc(g.S.Data.Waypoints(), func(wp content.Waypoint) bool { return wp.Act != act })
 	total := len(ways)*(waypointRowH+waypointGap) - waypointGap
 	l := &g.waypoints.list

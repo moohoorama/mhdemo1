@@ -145,6 +145,11 @@ func (g *Game) renderFrame(dst *ebiten.Image, w, h int, box image.Rectangle, mar
 		at.X = max(0, min(dw-fw, int((float64(dw)-float64(w)*uiPx)/2+float64(box.Min.X)*uiPx)))
 		at.Y = max(0, min(dh-fh, int((float64(dh)-float64(h)*uiPx)/2+float64(box.Min.Y)*uiPx)))
 	}
+	if safe != image.Rect(0, 0, uiW, uiH) { // a punch hole or a gesture bar: the window stays inside the safe area
+		x0, y0 := int(math.Ceil(float64(safe.Min.X)*uiPx)), int(math.Ceil(float64(safe.Min.Y)*uiPx))
+		x1, y1 := int(float64(safe.Max.X)*uiPx), int(float64(safe.Max.Y)*uiPx)
+		at.X, at.Y = max(x0, min(x1-fw, at.X)), max(y0, min(y1-fh, at.Y))
+	}
 	oldPx, oldW, oldH, oldPortrait, oldSafe := uiPx, uiW, uiH, portrait, safe
 	framePx, frameAt, frameMin = uiPx, at, box.Min
 	uiPx *= s

@@ -104,6 +104,13 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 	g.label(dst, sub, float64(x+56), float64(y+24), 12, muted)
 	detailW := min(320, w/3)
 	tableW := w - 32 - detailW - 16
+	tableR := image.Rect(x+16, y+56, x+16+tableW, y+h)
+	card := image.Rect(x+16+tableW+16, y, x+w-16, y+h)
+	if sheetNarrow(w) { // the officer's card under the table
+		const cardH = 250
+		tableR = image.Rect(x+16, y+56, x+w-16, y+h-cardH-12)
+		card = image.Rect(x+16, y+h-cardH, x+w-16, y+h)
+	}
 	num := func(key, label string, f func(*row) int) column[row] {
 		return column[row]{key: key, label: label, w: 90, get: func(r *row) (string, float64) { v := f(r); return fmt.Sprint(v), float64(v) }}
 	}
@@ -123,9 +130,8 @@ func (g *Game) insuPicker(dst *ebiten.Image, o core.Observation, x, y, w, h int)
 			seal, ok := g.promoteGuide()
 			return ok && seal == s.item && picked == nil && open(r)
 		},
-	}, rows, image.Rect(x+16, y+56, x+16+tableW, y+h))
+	}, rows, tableR)
 
-	card := image.Rect(x+16+tableW+16, y, x+w-16, y+h)
 	g.card(dst, card)
 	cx, cy := float64(card.Min.X+14), float64(card.Min.Y+14)
 	g.itemIconByID(dst, s.item, cx+3, cy+3, 1.5, false)
