@@ -51,10 +51,10 @@ type Rules struct {
 	ExpRatioPower         float64 // above 0, action XP is scaled by ((target level + StatLevelBase) / (actor level + StatLevelBase))^this, a strength ratio meaning the same at any level, instead of the level-difference curve
 	ExpMinFactor          float64
 	ExpMaxFactor          float64
-	DuelXPPct             int  // a won duel's experience in percent of a level bar
+	DuelXPPct             int     // a won duel's experience in percent of a level bar
 	JoinShift             bool    // a joining officer takes the difficulty's EnemyShift as the enemy's troops do; otherwise it comes in at the stage level
 	JoinShiftFixed        float64 `json:",omitempty"` // when non-zero, every difficulty uses this fixed shift for joining officers so mid-game difficulty changes do not alter join levels
-	RejoinFloor           bool // an officer coming back is raised at least to a newcomer's level; otherwise only by the levels of the battles missed
+	RejoinFloor           bool    // an officer coming back is raised at least to a newcomer's level; otherwise only by the levels of the battles missed
 	ExpSupportPercent     int
 	PointsPerLevel        int
 	MaxLevel              int
@@ -65,7 +65,7 @@ type Rules struct {
 	PromoteLevels         []int // minimum level to promote from tier i
 	StageLevelBase        int   // the n-th battle of the story is fought at StageLevelBase + StageLevelStep×(n−1), rounded; 0 leaves spawns at their characters' levels
 	StageLevelStep        float64
-	TraitCostPct          int   `json:",omitempty"` // percent applied to positive trait costs in ForDifficulty, floored to 100 (min 100); 0 means 100%
+	TraitCostPct          int                `json:",omitempty"` // percent applied to positive trait costs in ForDifficulty, floored to 100 (min 100); 0 means 100%
 	GearTiers             []GearTier         // the gear tier of ordinary soldiers from each chapter on, by chapter number, ascending
 	SideShareMax          float64            // the most damage share a blow deals to anyone it strikes besides its target (splash, sweep, pierce)
 	RankLead              map[string]float64 // a rank's lead over the stage level, as a share of (stage level + StatLevelBase) so it means the same strength at any level
@@ -250,7 +250,6 @@ type Trait struct {
 	Kind       string // strategy (책략), tactic (전법) or talent (특기): the icon's shape
 	Tone       string // attack, heal, buff, debuff, guard, move or craft: the icon's colour
 	Owner      string // officer who may keep this trait in their personal list
-	LearnAfter string // battle after which the player may learn the trait
 	Cost       int    // learning cost; 0 = given only
 	Requires   []string
 	Effects    map[string]float64

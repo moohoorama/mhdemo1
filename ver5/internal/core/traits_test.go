@@ -647,11 +647,9 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 		assert.InDelta(t, spell*.5, e.damage(u, v, magic), 0.01)
 	})
 
-	t.Run("spread is learned in Jingzhou and Pang Tong can join", func(t *testing.T) {
+	t.Run("spread is learnable at any point and Pang Tong can join", func(t *testing.T) {
 		e := New(data, 1)
 		yiji := e.addCharacter("yiji", "yiji")
-		assert.NotContains(t, e.learnable(yiji), "spread")
-		e.state.Node = "c22-join-yiji"
 		assert.Contains(t, e.learnable(yiji), "spread")
 		e.once(data.Node("c28v-join-pangtong"))
 		require.NotNil(t, e.char("pangtong"))

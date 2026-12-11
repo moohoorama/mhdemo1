@@ -53,7 +53,7 @@ func (d *Data) Validate() error {
 		}
 	}
 	for id, t := range d.Traits {
-		if t.Name == "" || t.Cost < 0 || t.Owner != "" && !d.Has(t.Owner) || t.LearnAfter != "" && d.StageIndex(t.LearnAfter) < 0 {
+		if t.Name == "" || t.Cost < 0 || t.Owner != "" && !d.Has(t.Owner) {
 			return fmt.Errorf("trait %s", id)
 		}
 		if !in(t.Kind, "strategy", "tactic", "talent") || !in(t.Tone, "attack", "heal", "buff", "debuff", "guard", "move", "craft") {

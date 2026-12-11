@@ -660,9 +660,6 @@ func (e *Engine) learnable(c *Character) []string {
 	}
 	out := []string{}
 	for _, t := range keys(pool) {
-		if gate := e.data.Traits[t].LearnAfter; gate != "" && e.data.LastBattleOrder(e.state.Node) < e.data.StageOrder(gate) {
-			continue
-		}
 		if self[t] {
 			continue
 		}

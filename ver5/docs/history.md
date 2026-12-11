@@ -6352,3 +6352,4 @@
 - `ver5/internal/gui/deployment.go`, `portrait_view.go`: 배치 화면의 오른쪽 막대를 세로에서 상단 띠 아래 한 줄(`deploymentBar`), 출전 부대 목록은 하단 전체 폭, `mapView` 반영 — 막대가 위쪽 띠와 겹치던 것
 - `ver5/internal/gui/battle_log.go`, `hud_units.go`: 세로 하단 시트의 기록 탭 줄바꿈을 폭 기준(`logWrapChars`), 일람 탭을 전체 폭 표(`panelTable`)로 — 좁은 열 배치 해소
 - `ver5/internal/gui/uidemo_portraitdesign.go`, `uidemo.go`, `portrait_design_test.go`: 세로 확인 데모(`portrait-modals`·`portrait-result`·`portrait-duel`·`portrait-events`)와 데모의 SHRUNK 출력, 상자 사각형·줄어듦 없음 테스트 — 눈으로·테스트로 확인
+- `ver5/assets/data/traits.json`, `internal/content/content.go`, `internal/content/validate.go`, `internal/core/engine.go`: 확산의 `LearnAfter: B21`과 `Trait.LearnAfter` 필드·검증·`learnable`의 전투 순서 게이트 삭제 — "형주 즈음 확산"은 배치 기획일 뿐 배움 규칙이 아니었고, 랜덤 특성 모드에서 확산을 못 배우던 문제

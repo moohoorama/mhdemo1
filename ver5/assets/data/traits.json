@@ -1351,8 +1351,7 @@
       "Desc": "화계·수계·지계 책략의 범위 갈래를 연다. 강화와 함께 있으면 최상위 책략이 열린다.",
       "Kind": "strategy",
       "Tone": "attack",
-      "Cost": 1000,
-      "LearnAfter": "B21"
+      "Cost": 1000
     },
     "water_boost": {
       "Name": "수계강화",
