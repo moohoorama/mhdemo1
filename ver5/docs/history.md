@@ -1,3 +1,8 @@
+## 2026-12-11 특성 탭 여섯 열 보드 되돌림
+
+- `internal/gui/trait_board.go`, `trait_board_test.go`(삭제), `officer_cards.go`, `ui_kit.go`: 장수 창 특성 탭을 옛 선반(고유·병종·장비 카드)으로 되돌리고 부관 띠·`shelf.deputy`를 뺌 — 사용자: 열 폭이 100px대로 좁아 칩이 열마다 한 줄씩 놓여 별로다
+- `assets/data/traits.json`·`internal/content/content.go`의 `Group`·`Sub` 분류 칸은 화면에 쓰이지 않지만 그대로 둠 — 다음 보기 방식에서 다시 쓸 수 있고 해가 없어서
+
 ## 2026-12-11 특성 탭을 공격·방어·공간·책략·견제·지원 여섯 열로
 
 - `assets/data/traits.json`: 특성 224개에 `Group`(공격·방어·공간·책략·견제·지원)과 `Sub`(열 안 묶음) 추가 — 특성이 많아져 어디에 무엇이 있는지 안 보인다는 지적에, 서브에이전트 셋이 설명만 보고 나눈 분류(`result/20261211/trait-classify-blind/`) 중 A안을 사용자가 열 이름만 고쳐(기동·범위→공간) 정함

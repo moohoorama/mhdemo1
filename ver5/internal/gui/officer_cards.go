@@ -159,7 +159,7 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	p := &g.party
 	g.label(dst, fmt.Sprintf("남은 특성치 %d", of.Points), float64(r.Min.X+8), float64(r.Min.Y+4), 15, gold)
 	r.Min.Y += 30
-	shelves := append(g.shelvesOf(of), g.deputyShelves(of)...)
+	shelves := g.shelvesOf(of)
 	all := []traitEntry{}
 	for _, s := range shelves {
 		all = append(all, s.traits...)
@@ -206,7 +206,7 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	if picked != nil {
 		pick = picked.id
 	}
-	g.traitBoard(dst, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH), shelves, pick, &p.shelves, func(id string) { p.trait = id })
+	g.shelfCards(dst, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH), shelves, pick, &p.shelves, func(id string) { p.trait = id })
 	if picked == nil {
 		return nil
 	}
