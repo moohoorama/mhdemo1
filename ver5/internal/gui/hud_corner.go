@@ -31,6 +31,7 @@ type cornerSlot struct {
 	click  func()
 	toggle bool
 	on     bool
+	rim    func(dst *ebiten.Image, r image.Rectangle) // drawn over the button, for a guide's highlight
 }
 
 func (g *Game) cornerButton(dst *ebiten.Image, r image.Rectangle, s *cornerSlot) {
@@ -39,6 +40,9 @@ func (g *Game) cornerButton(dst *ebiten.Image, r image.Rectangle, s *cornerSlot)
 		g.toggleBtn(dst, r, s.label, s.on, s.click)
 	default:
 		g.centeredBtn(dst, r, s.label, s.click)
+	}
+	if s.rim != nil {
+		s.rim(dst, r)
 	}
 }
 
@@ -122,6 +126,7 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	r := image.Rect(safe.Min.X+12, hudTop(), safe.Min.X+12+w, hudTop()+h)
 	g.window(dst, r)
 	g.block(r)
+	g.leftBottom = r.Max.Y
 	g.foldButton(dst, r.Min.X+8, r.Min.Y, &g.leftFolded)
 	x := float64(r.Min.X + 42)
 	if place != "" {
@@ -135,6 +140,13 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 			nx -= 16 + g.width(money, 15)
 		}
 		g.label(dst, g.leftNote, nx, headTextY(r.Min.Y, 15)+2, 13, muted)
+	}
+	if portrait && g.leftHead != nil {
+		right := float64(r.Max.X - 12)
+		if money != "" {
+			right -= 16 + g.width(money, 15)
+		}
+		g.leftHead(dst, right, headTextY(r.Min.Y, 15))
 	}
 	if money != "" {
 		if strings.HasPrefix(money, "돈 ") {
@@ -168,14 +180,22 @@ func (g *Game) cornerButtons(dst *ebiten.Image, x, y int, party func()) {
 // manageMenu draws the buttons 관리 (the party, nil while it cannot open) and 메뉴 in the rectangles given.
 func (g *Game) manageMenu(dst *ebiten.Image, manage, menu image.Rectangle, party func()) {
 	g.centeredBtn(dst, manage, "관리", party)
-	if party != nil && g.overlay() == "" {
-		if _, _, _, ok := g.gearStep(); ok {
-			g.guideRim(dst, manage)
-		} else if _, ok := g.promoteGuide(); ok {
-			g.promoteRim(dst, manage)
-		}
+	if party != nil {
+		g.manageRim(dst, manage)
 	}
 	g.centeredBtn(dst, menu, "메뉴", func() { g.openOverlay("menu") })
+}
+
+// manageRim lights the 관리 button while a guide sends the player into the party window.
+func (g *Game) manageRim(dst *ebiten.Image, manage image.Rectangle) {
+	if g.overlay() != "" {
+		return
+	}
+	if _, _, _, ok := g.gearStep(); ok {
+		g.guideRim(dst, manage)
+	} else if _, ok := g.promoteGuide(); ok {
+		g.promoteRim(dst, manage)
+	}
 }
 
 // exploreBarH is the portrait walk's bottom bar: the 관리 and 메뉴 buttons, big enough for a thumb.
@@ -333,7 +353,15 @@ func (g *Game) battleLeftPanel(dst *ebiten.Image, o core.Observation, sub string
 	if name := core.WeatherDisplayName(w, wd); name != "" {
 		weather = "기상 · " + name
 	}
-	g.leftPanel(dst, g.S.Data.Stages[o.Stage].Name, sub, weather, g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end)
+	slots := []*cornerSlot{g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end}
+	if portrait && end != nil { // the right panel's 관리 and 메뉴 join the strip
+		slots = append(slots,
+			&cornerSlot{label: "관리", click: func() { g.openOverlay("roster") }, rim: g.manageRim},
+			&cornerSlot{label: "메뉴", click: func() { g.openOverlay("menu") }})
+		g.leftHead = func(dst *ebiten.Image, right, y float64) { g.battleHeadRight(dst, g.player.shownTurn(o), right, y) }
+		defer func() { g.leftHead = nil }()
+	}
+	g.leftPanel(dst, g.S.Data.Stages[o.Stage].Name, sub, weather, slots...)
 }
 
 // endSlot is 진영 종료, pressable on the player's turn once the playback is done.

@@ -333,7 +333,11 @@ func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
 	if x+w > uiW-8 {
 		x -= w + 44
 	}
-	y = max(8, min(uiH-h-8, y-h/2))
+	most := uiH - h - 8
+	if portrait && g.battleLayered() { // clear of the sheet or the bar
+		most = g.layers.bottom - h - 6
+	}
+	y = max(8, min(most, y-h/2))
 	g.window(dst, image.Rect(x, y, x+w, y+h))
 	if u != nil {
 		g.label(dst, u.Name, float64(x+14), float64(y+9), 15, teamColor(u))
@@ -459,18 +463,23 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 	} else {
 		g.label(dst, "+수치: 다음 자기 턴 회복 · 현재 위치", float64(x+82), float64(y+62), 10, muted)
 	}
+	tabStep, tabW, tabH := 75, 72, 30
+	if portrait { // the sheet's width, in touch-sized buttons
+		tabStep, tabH = (w-24)/4, touchH-10
+		tabW = tabStep - 3
+	}
 	for i, title := range []string{"능력", "특성", "장비", "열전"} {
-		bx := x + 12 + i*75
+		bx := x + 12 + i*tabStep
 		var click func()
 		if g.detailTab != i {
 			click = func() { g.detailTab, g.detailPage = i, 0 }
 		}
-		g.btn(dst, image.Rect(bx, y+138, bx+72, y+168), title, click)
+		g.btn(dst, image.Rect(bx, y+138, bx+tabW, y+138+tabH), title, click)
 		if g.detailTab == i {
-			rect(dst, float32(bx), float32(y+166), 72, 2, gold)
+			rect(dst, float32(bx), float32(y+136+tabH), float32(tabW), 2, gold)
 		}
 	}
-	body := image.Rect(x+16, y+180, x+w-16, y+h-12)
+	body := image.Rect(x+16, y+180+tabH-30, x+w-16, y+h-12)
 	switch g.detailTab {
 	case 0:
 		// the statuses stand two (three when many) to a row under the hexagon, which shrinks to leave them room
@@ -738,6 +747,12 @@ const miniScale = 4.0
 
 func (g *Game) miniPx() float64 {
 	m := g.field.Map
+	if portrait { // an overlay on the map: small, or enlarged by a tap
+		if g.layers.miniBig {
+			return min(2*miniScale, float64(safe.Dx()-60)/float64(m.W+m.H))
+		}
+		return min(miniScale, 150/float64(m.W+m.H))
+	}
 	return min(miniScale, float64(infoW-28)/float64(m.W+m.H))
 }
 
@@ -832,12 +847,17 @@ func (g *Game) drawMinimap(dst *ebiten.Image, o core.Observation, x0, y0 float64
 		strokeRect(dst, ax, ay, bx-ax, by-ay, 1, ink)
 	}
 	g.addButton(r, "", func() {
+		if portrait && !g.layers.miniBig { // the first tap enlarges the overlay, the next moves the camera
+			g.layers.miniBig = true
+			return
+		}
+		g.layers.miniBig = false
 		if g.cameraLocked() {
 			return
 		}
 		mx, my := cursorPos()
 		g.camX = ((float64(mx)-ox)/s*16 + g.field.OriginX) * K
-		g.camY = ((float64(my)-y0)/s*16 + g.field.OriginY) * K
+		g.camY = ((float64(my)-y0)/s*16+g.field.OriginY)*K + g.battleBias()
 	})
 	g.block(r)
 }
@@ -847,6 +867,9 @@ func (g *Game) messages(dst *ebiten.Image) {
 	y := 50.0
 	if g.ord.stage == "target" {
 		y = 256
+	}
+	if portrait && g.battleLayered() {
+		y = float64(g.layers.top) + 8
 	}
 	for _, t := range g.toasts {
 		a := min(1, (toastTime-t.t)*2)

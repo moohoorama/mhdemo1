@@ -18,6 +18,8 @@ func (g *Game) mapView() image.Rectangle {
 		return image.Rect(0, storyStripBottom(), uiW, exploreBarTop())
 	case g.scene != nil && len(g.scene.def.Nodes) > 0:
 		return image.Rect(0, storyStripBottom(), uiW, int(dialogueBox().top))
+	case g.battleLayered():
+		return image.Rect(0, g.layers.top, uiW, g.layers.bottom)
 	}
 	return full
 }

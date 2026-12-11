@@ -167,6 +167,9 @@ type Game struct {
 	hudFolded, hudAnimated    bool            // the panel (or the right corner panel) shows its head only; it has been drawn before
 	leftFolded                bool            // the left corner panel shows its head only
 	leftNote                  string          // a portrait screen's party summary, on the left panel's head
+	leftHead                  func(dst *ebiten.Image, right, y float64) // a portrait battle's side and turn, drawn right-aligned on the left panel's head
+	leftBottom                int             // the bottom of the left corner panel as last drawn
+	layers                    battleLayers    // a portrait battle's layers over the map (portrait_battle.go)
 	leftFold, hudFold         foldAnim        // how far open the two upper corner panels are
 	infoFolded                bool            // the battle's info panel at the bottom right shows its tab row only
 	hudIdle, hudModeSet       bool            // the folds are those of the idle (not commanding) battle, and have been set for a mode
@@ -868,9 +871,10 @@ func (g *Game) Update() error {
 		}
 	}
 	g.updateFlings()
-	logInput := g.updateTableDrag() || g.updateWheelLists() || g.updateBattleLog() || g.updateUnitList() || g.updateWaypoints() || g.updateChronicle() || g.updateShopList()
+	logInput := g.updateTableDrag() || g.updateWheelLists() || g.updateSheetDrag() || g.updateBattleLog() || g.updateUnitList() || g.updateWaypoints() || g.updateChronicle() || g.updateShopList()
 	g.updateDeploymentPanel()
 	g.updateHover()
+	g.keepActorInView()
 	g.keys()
 	g.edgeOn = false
 	if !logInput {

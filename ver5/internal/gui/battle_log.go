@@ -56,7 +56,7 @@ func (g *Game) updateBattleLog() bool {
 	r := g.battleLogRect()
 	inside := image.Pt(x, y).In(r)
 	info := g.hudInfo
-	if image.Pt(x, y).In(info) && y < info.Min.Y+logGrip && mouseJustPressed(ebiten.MouseButtonLeft) && !g.dragging {
+	if !portrait && image.Pt(x, y).In(info) && y < info.Min.Y+logGrip && mouseJustPressed(ebiten.MouseButtonLeft) && !g.dragging {
 		g.logDragging = true
 		g.logDragOffset = y - info.Min.Y
 	}

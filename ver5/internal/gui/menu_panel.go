@@ -16,7 +16,7 @@ const (
 	rowSlide   = .22 // each row slides in
 	rowStagger = .04
 	rowSweep   = .18 // the hover bar fills
-	rowHeight  = 30
+	rowHeight  = 30  // a portrait screen's rows are touchH high (panelRowH)
 	panelPad   = 5
 )
 
@@ -55,8 +55,16 @@ type panelSpec struct {
 	held       int     // row kept lit while its sub-list is open, -1 for none
 }
 
+// panelRowH is the height of a panel's row.
+func panelRowH() int {
+	if portrait {
+		return touchH
+	}
+	return rowHeight
+}
+
 func (g *Game) panelHeight(p panelSpec) int {
-	h := panelPad*2 + max(len(p.items), p.minRows)*rowHeight
+	h := panelPad*2 + max(len(p.items), p.minRows)*panelRowH()
 	if p.header != "" {
 		h += 24
 	}
@@ -69,6 +77,9 @@ func (g *Game) panelHeight(p panelSpec) int {
 // panelBounds is where command panels must stay: on screen below the top bar, and left of
 // the HUD panel.
 func (g *Game) panelBounds() image.Rectangle {
+	if portrait && g.battleLayered() { // over the map's view, above the command bar
+		return image.Rect(safe.Min.X+8, g.layers.top+8, safe.Max.X-8, g.layers.bottom-6)
+	}
 	b := uiBounds(8)
 	if !g.hudRect.Empty() {
 		b.Max.X = g.hudRect.Min.X - 8
@@ -104,6 +115,7 @@ func (g *Game) drawPanel(dst *ebiten.Image, p panelSpec) image.Rectangle {
 		return -10 * (1 - k), uint8(255 * k)
 	}
 	top := y + panelPad
+	rh := panelRowH()
 	n := 0
 	if p.header != "" {
 		dx, a := slide(n)
@@ -130,7 +142,7 @@ func (g *Game) drawPanel(dst *ebiten.Image, p panelSpec) image.Rectangle {
 		*p.hoverOut = -1
 	}
 	for i, it := range p.items {
-		b := image.Rect(x+panelPad, top+i*rowHeight, x+p.w-panelPad, top+i*rowHeight+rowHeight-2)
+		b := image.Rect(x+panelPad, top+i*rh, x+p.w-panelPad, top+i*rh+rh-2)
 		hot := it.click != nil && hovered(b)
 		if i == p.held && !hot {
 			hot = true
@@ -162,7 +174,7 @@ func (g *Game) drawPanel(dst *ebiten.Image, p panelSpec) image.Rectangle {
 		g.drawRow(cd, b, it, dx, a, hot, now-p.anim.hotAt)
 	}
 	if p.descLines > 0 {
-		dy := top + len(p.items)*rowHeight + 2
+		dy := top + len(p.items)*rh + 2
 		dx, a := slide(n)
 		rect(cd, float32(x+6), float32(dy), fw-12, 1, color.NRGBA{R: 61, G: 44, B: 31, A: a})
 		if help == "" && len(p.items) > 0 {
@@ -170,7 +182,7 @@ func (g *Game) drawPanel(dst *ebiten.Image, p panelSpec) image.Rectangle {
 		}
 		c := muted
 		c.A = a
-		g.label(cd, clampLines(wrap(help, 17), p.descLines), float64(x+11)+dx, float64(dy+6), 12, c)
+		g.label(cd, clampLines(wrap(help, (p.w-22)/12), p.descLines), float64(x+11)+dx, float64(dy+6), 12, c)
 	} else if p.hoveredOut != nil && help != "" {
 		*p.hoveredOut = help
 	}

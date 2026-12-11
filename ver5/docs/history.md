@@ -1,3 +1,13 @@
+## 2026-12-11 세로 화면 2단계 전투: 위쪽 띠·하단 시트·명령 바·예측 카드·미니맵 겹침
+
+- `ver5/internal/gui/portrait_battle.go`(신설): 세로 전투의 층 — `battleLayers`(맵 보이는 범위·시트 손잡이·끌어 정한 높이·미니맵 확대), `hudTabsHeight`(세로 탭 줄은 `touchH`), `battleLayered`/`battleBias`(카메라가 보이는 맵 영역의 가운데를 잡게), `sheetRoom`/`sheetBodyHeight`/`sheetWindow`(시트 높이 화면의 45%까지·가장자리까지 깔리는 바탕), `drawCommandBar`/`commandBarRects`(취소·공격·병법 ›·도구 ›·대기, 단추 `touchH`), `forecastCard`(전체 폭 예측 카드, 대상·내 부대가 가리면 위쪽 띠 밑), `miniOverlay`/`drawMiniOverlay`(맵 오른쪽 위 겹침 미니맵), `updateSheetDrag`(시트 위 가장자리 끌기, 내리면 접힘), `keepActorInView`(선택·명령 중인 장수가 시트·바에 가리면 카메라를 한 번 올림), `battleHeadRight` — 세로 전투를 위(`battleLeftPanel` 띠)·가운데(맵)·아래(시트 또는 명령 바) 세 층으로.
+- `ver5/internal/gui/hud_panel.go`: `battleHUDPanel`이 세로에서는 오른쪽 위 패널 대신 시트만 그림(폭 안전 영역 전체, 바탕은 화면 아래 끝까지, 손잡이 막대, 명령 중엔 `drawCommandBar`가 시트를 덮음), `hudTabRow`가 폭을 받아 세로 탭·접기 단추를 넓게 — 가로는 같은 수식이라 그대로.
+- `ver5/internal/gui/hud_corner.go`: `cornerSlot.rim`(안내 테두리), `manageRim`(관리 단추 안내 테두리를 `manageMenu`에서 나눔), 세로 `battleLeftPanel`이 관리·메뉴를 띠의 슬롯으로 합치고 머리줄 오른쪽에 차례·턴(`leftHead`)을 얹음, `leftPanel`이 `leftBottom`을 기록.
+- `ver5/internal/gui/command.go`, `ver5/internal/gui/menu_panel.go`: `drawMenuAt`의 병법·도구 목록 그리기를 `drawSubMenu`로 나눠 세로에서는 명령 바 위 전체 폭으로 펼침(`panelBounds`가 맵 보이는 범위, `panelRowH`로 행 `touchH`, 설명 줄 폭은 패널 폭에 맞춤), `drawMenu`는 세로에서 명령 바에 맡김, `forecast`는 세로에서 전체 폭 카드 — 엄지가 닿고 유닛을 가리지 않게.
+- `ver5/internal/gui/{portrait_view.go,camera_pan.go,hud.go,battle_log.go,game.go}`: `mapView`에 전투 층 추가, `panTo`가 `battleBias`로 보정, 미니맵은 세로에서 첫 탭이 확대·다음 탭이 카메라 이동(`miniPx`가 작게/크게), 쪽지·토스트·`brief` 카드가 층을 피함, 상세 탭 단추 세로 폭, 로그 손잡이는 세로에서 시트 끌기가 맡음 — 가로 그리기는 한 픽셀도 바꾸지 않음(회귀 캡처로 확인).
+- `ver5/internal/gui/uidemo_portraitbattle.go`(신설), `ver5/internal/gui/portrait_battle_test.go`(신설): `-ui portrait-battle` 데모(선택→이동→명령 바→병법·도구 목록→예측→타격→시트 탭·접기·미니맵 확대→진영 종료 질문→적 차례)와 명령 바·시트·예측 카드·미니맵·맵 보이는 범위·카메라 보정 사각형 테스트.
+- 결과물: `result/20261211/portrait-mode/stage2/`(세로 캡처, 가로·세로 나란히 비교, 회귀 요약).
+
 ## 2026-12-11 세로 화면 1단계 장면·탐험: 세로 대화 상자, 위쪽 띠·아래쪽 바, `mapView`
 
 - `ver5/internal/gui/dialogue_box.go`: `dialogueLayout`에 `textTop`·`tall`을 더하고 `tallDialogueBox`(세로: 좌우 30을 뺀 폭, 높이 화면의 26%, 글자 `boxFont` 그대로, 초상 150이 상자 왼쪽 위에 걸치고 이름표는 그 오른쪽, 상자는 늘 전체 폭)를 추가, `dialogueFit`·`drawDialogue`가 `textTop`을 쓰고 세로면 초상·이름표를 새 자리에 그림, 맨 나레이션 글자는 `safe.Max.Y` 위 — 세로에서 글자 수가 늘고 초상이 글자를 가리지 않게. 상자 무늬·진영색·테두리는 `drawBoxBody` 그대로(가로 출력 동일).

@@ -101,20 +101,33 @@ const hudGripH = 12
 
 // battleHUDPanel draws the HUD in two: at the top right the side to move with the 관리 and 메뉴
 // buttons, and at the bottom right the info panel with its tabs, whose height eases to the tab's. Folding leaves
-// the head; the info panel fades while the pointer is elsewhere.
+// the head; the info panel fades while the pointer is elsewhere. A portrait screen has the sheet alone, across the
+// bottom (portrait_battle.go).
 func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	g.hudFollowTurn(o)
 	tab := g.hudCurrent(o)
-	x, y := safe.Max.X-12-infoW, hudTop()
-	topH := hudHeaderH + int(cornerRowH*g.foldK(&g.hudFold, g.hudFolded)+.5)
-	top := image.Rect(x, y, x+infoW, y+topH)
-	g.window(dst, top)
-	g.block(top)
-	g.hudHead(dst, o, top)
-	if topH > hudHeaderH {
-		g.cornerButtons(clipTo(dst, top), x, y+hudHeaderH, func() { g.openOverlay("roster") })
+	x, y, iw := safe.Max.X-12-infoW, hudTop(), infoW
+	foot := safe.Max.Y - 12
+	var top image.Rectangle
+	g.hudRect, g.hudShown, g.hudBody = image.Rectangle{}, "", image.Rectangle{}
+	if portrait {
+		x, iw = safe.Min.X, safe.Dx()
+		if g.commandBarUp() {
+			g.drawCommandBar(dst)
+			return
+		}
+	} else {
+		topH := hudHeaderH + int(cornerRowH*g.foldK(&g.hudFold, g.hudFolded)+.5)
+		top = image.Rect(x, y, x+infoW, y+topH)
+		g.window(dst, top)
+		g.block(top)
+		g.hudHead(dst, o, top)
+		if topH > hudHeaderH {
+			g.cornerButtons(clipTo(dst, top), x, y+hudHeaderH, func() { g.openOverlay("roster") })
+		}
+		g.hudRect = top
 	}
-	g.hudRect, g.hudShown, g.hudBody = top, "", image.Rectangle{}
+	tabsH := hudTabsHeight()
 	grip := 4
 	if tab == "log" {
 		grip = hudGripH
@@ -122,10 +135,14 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	if g.infoFolded {
 		grip = 0 // folded, the panel is its tab row alone, which stays where it is whatever tab is shown
 	}
-	room := safe.Max.Y - 12 - (top.Max.Y + 6) - grip - hudTabsH
-	h := grip + hudTabsH
+	room := foot - (top.Max.Y + 6) - grip - tabsH
+	if portrait {
+		grip = hudGripH
+		room = g.sheetRoom() - grip - tabsH
+	}
+	h := grip + tabsH
 	if !g.infoFolded {
-		h += min(room, g.hudBodyHeight(tab, o, room))
+		h += min(room, g.sheetBodyHeight(tab, o, room))
 	}
 
 	now := g.uiSeconds
@@ -137,16 +154,24 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	if !g.hudAnimated || abs(int(g.hudH*2)-h*2) < 1 {
 		g.hudH = float64(h)
 	}
-	g.hudH = min(g.hudH, float64(grip+hudTabsH+room)) // easing down from a taller tab never climbs over the top panel
-	info := image.Rect(x, safe.Max.Y-12-h, x+infoW, safe.Max.Y-12)
-	shown := image.Rect(x, safe.Max.Y-12-int(g.hudH+.5), x+infoW, safe.Max.Y-12)
-	g.hudRect = image.Rect(x, y, x+infoW, info.Max.Y)
-	g.hudInfo, g.hudShown, g.hudBody = info, tab, image.Rect(x, shown.Min.Y+grip, x+infoW, info.Max.Y-hudTabsH) // the content follows the eased top
+	g.hudH = min(g.hudH, float64(grip+tabsH+room)) // easing down from a taller tab never climbs over the top panel
+	info := image.Rect(x, foot-h, x+iw, foot)
+	shown := image.Rect(x, foot-int(g.hudH+.5), x+iw, foot)
+	win := shown
+	if portrait {
+		win = sheetWindow(shown)
+		g.hudRect = image.Rect(0, win.Min.Y, uiW, uiH)
+		g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, shown.Min.Y, info.Min.Y
+		g.layers.grip = image.Rect(0, win.Min.Y, uiW, win.Min.Y+hudGripH+16)
+	} else {
+		g.hudRect = image.Rect(x, y, x+infoW, info.Max.Y)
+	}
+	g.hudInfo, g.hudShown, g.hudBody = info, tab, image.Rect(x, shown.Min.Y+grip, x+iw, info.Max.Y-tabsH) // the content follows the eased top
 	if g.infoFolded {
 		g.hudShown = ""
 	}
 	target := 1.0
-	if cx, cy := cursorPos(); !pointer.used && !image.Pt(cx, cy).In(info) && !g.logDragging && !g.logThumbDragging { // a touch screen has no pointer to come back
+	if cx, cy := cursorPos(); !pointer.used && !image.Pt(cx, cy).In(info) && !g.logDragging && !g.logThumbDragging && !g.layers.dragging { // a touch screen has no pointer to come back
 		target = hudFadeAlpha
 	}
 	if !g.hudAnimated {
@@ -155,7 +180,7 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	g.hudAlpha += (target - g.hudAlpha) * k
 	g.hudAnimated, g.hudAnimAt = true, now
 
-	clip := image.Rect(int(float64(x-2)*drawPx+drawOX), int(float64(shown.Min.Y-2)*drawPx+drawOY), int(float64(x+infoW+8)*drawPx+drawOX), int(float64(shown.Max.Y+8)*drawPx+drawOY))
+	clip := image.Rect(int(float64(win.Min.X-2)*drawPx+drawOX), int(float64(win.Min.Y-2)*drawPx+drawOY), int(float64(win.Max.X+8)*drawPx+drawOX), int(float64(win.Max.Y+8)*drawPx+drawOY))
 	canvas := dst
 	faded := g.hudAlpha < .995
 	if faded {
@@ -169,13 +194,17 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 		canvas = g.hudLayer
 	}
 	cd := canvas.SubImage(clip.Intersect(canvas.Bounds())).(*ebiten.Image)
-	g.window(cd, shown)
-	g.block(info)
-	if tab == "log" && !g.infoFolded {
-		grip := image.Rect(x+infoW/2-18, shown.Min.Y+5, x+infoW/2+18, shown.Min.Y+8)
+	g.window(cd, win)
+	if portrait {
+		g.block(image.Rect(0, min(info.Min.Y, shown.Min.Y), uiW, uiH))
+	} else {
+		g.block(info)
+	}
+	if tab == "log" && !g.infoFolded || portrait {
+		grip := image.Rect(x+iw/2-18, shown.Min.Y+5, x+iw/2+18, shown.Min.Y+8)
 		rect(cd, float32(grip.Min.X), float32(grip.Min.Y), float32(grip.Dx()), 3, goldDim)
 	}
-	g.hudTabRow(cd, o, tab, x, shown.Max.Y-hudTabsH)
+	g.hudTabRow(cd, o, tab, x, shown.Max.Y-tabsH, iw)
 	switch g.hudShown {
 	case "log":
 		g.drawBattleLog(cd)
@@ -187,6 +216,9 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 		}
 		g.detail(cd, o)
 	case "minimap":
+		if portrait {
+			break
+		}
 		w, mh := g.miniSize()
 		g.drawMinimap(cd, o, float64(g.hudBody.Min.X)+(infoW-w)/2, float64(g.hudBody.Min.Y)+(float64(g.hudBody.Dy())-mh)/2)
 	}
@@ -195,6 +227,9 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 		op.GeoM.Translate(float64(cd.Bounds().Min.X), float64(cd.Bounds().Min.Y))
 		op.ColorScale.ScaleAlpha(float32(g.hudAlpha))
 		dst.DrawImage(cd, op)
+	}
+	if portrait && tab == "minimap" && !g.infoFolded {
+		g.drawMiniOverlay(dst, o)
 	}
 }
 
@@ -214,9 +249,13 @@ func (g *Game) hudHead(dst *ebiten.Image, o core.Observation, r image.Rectangle)
 // hudTabRow draws the tabs along the bottom of the info panel, so that they stay in place when it folds: the unit tab is
 // always there and shows itself with a selection, and a click on another tab while one is selected only peeks at it.
 // A click on any tab of a folded panel opens it; the fold switch ends the row.
-func (g *Game) hudTabRow(dst *ebiten.Image, o core.Observation, shown string, x, y int) {
+func (g *Game) hudTabRow(dst *ebiten.Image, o core.Observation, shown string, x, y, iw int) {
 	selected := g.detailUnit(o) != nil
-	w := (infoW - 20 - 28) / len(hudTabs)
+	tabsH, foldW := hudTabsHeight(), 24
+	if portrait {
+		foldW = 36
+	}
+	w := (iw - 20 - foldW - 4) / len(hudTabs)
 	for i, t := range hudTabs {
 		id := t.id
 		bx := x + 10 + i*w
@@ -230,12 +269,12 @@ func (g *Game) hudTabRow(dst *ebiten.Image, o core.Observation, shown string, x,
 		default:
 			click = func() { g.hudBase, g.infoFolded = id, false }
 		}
-		g.btn(dst, image.Rect(bx, y+4, bx+w-2, y+hudTabsH-4), t.title, click) // as tall as the fold switch beside them
+		g.btn(dst, image.Rect(bx, y+4, bx+w-2, y+tabsH-4), t.title, click) // as tall as the fold switch beside them
 		if id == shown && !g.infoFolded {
-			rect(dst, float32(bx), float32(y+hudTabsH-6), float32(w-2), 2, gold)
+			rect(dst, float32(bx), float32(y+tabsH-6), float32(w-2), 2, gold)
 		}
 	}
-	r := image.Rect(x+infoW-10-24, y+4, x+infoW-10, y+hudTabsH-4)
+	r := image.Rect(x+iw-10-foldW, y+4, x+iw-10, y+tabsH-4)
 	g.btn(dst, r, "", func() { g.infoFolded = !g.infoFolded })
 	g.sortMark(dst, float32(r.Min.X+r.Dx()/2), float32(r.Min.Y+r.Dy()/2), g.infoFolded, gold) // open: points down, away from the content it hides
 }

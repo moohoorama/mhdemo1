@@ -20,7 +20,7 @@ const panTime = .56
 
 // panTo starts gliding the camera to world point (x, y).
 func (g *Game) panTo(x, y float64) {
-	x, y = g.clampCam(x, y)
+	x, y = g.clampCam(x, y+g.battleBias())
 	if math.Hypot(x-g.camX, y-g.camY) < 1 {
 		return
 	}

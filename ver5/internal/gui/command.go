@@ -383,7 +383,7 @@ func skillCategory(s content.Skill) string {
 
 // drawMenu draws the action menu (and an open sub-list) beside the acting unit.
 func (g *Game) drawMenu(dst *ebiten.Image) {
-	if g.ord.stage != "menu" && g.ord.stage != "sub" || g.busy() {
+	if g.ord.stage != "menu" && g.ord.stage != "sub" || g.busy() || portrait { // a portrait screen has the command bar
 		return
 	}
 	v := g.vis[g.ord.actor]
@@ -397,7 +397,6 @@ func (g *Game) drawMenu(dst *ebiten.Image) {
 
 func (g *Game) drawMenuAt(dst *ebiten.Image, sx, sy float64) {
 	x := int(sx + 16*g.zoom)
-	key := g.ord.actor + "/" + g.ord.stage
 	g.menuAnim.touch(fmt.Sprintf("%s/%p", g.ord.actor, g.ord.move), g.uiSeconds)
 	help := ""
 	held := map[string]int{"skill": 1, "item": 2}[g.ord.sub]
@@ -406,6 +405,23 @@ func (g *Game) drawMenuAt(dst *ebiten.Image, sx, sy float64) {
 	}
 	r := g.drawPanel(dst, panelSpec{items: g.menuItems(), x: x, y: int(sy) - 110, w: 112, gauge: -1, anim: &g.menuAnim, hoveredOut: &help, held: held})
 	if g.ord.stage == "sub" {
+		g.drawSubMenu(dst, r)
+	} else {
+		g.subAnim = panelAnim{}
+	}
+	if g.ord.stage != "sub" { // the skill and item panels open below the menu, over where it would stand
+		g.label(dst, "우클릭/Esc: 취소", float64(r.Min.X), float64(r.Max.Y+4), 12, muted)
+	}
+	if help != "" && g.ord.stage == "menu" {
+		g.tooltip(dst, help, r.Max.X+6, r.Min.Y)
+	}
+}
+
+// drawSubMenu draws the skill or item list the menu opened, beside the menu panel r; a portrait screen lays it across
+// the width above the command bar, where r is empty.
+func (g *Game) drawSubMenu(dst *ebiten.Image, r image.Rectangle) {
+	key := g.ord.actor + "/" + g.ord.stage
+	{
 		g.subAnim.touch(key+"/"+g.ord.sub, g.uiSeconds)
 		tabWidth := 0
 		var tabs []entry
@@ -436,6 +452,10 @@ func (g *Game) drawMenuAt(dst *ebiten.Image, sx, sy float64) {
 		spec := panelSpec{items: g.subItems(), x: r.Max.X + 4 + tabWidth, y: r.Min.Y + 32, w: 230, gauge: -1, descLines: 3, anim: &g.subAnim, held: -1}
 		if tabWidth > 0 {
 			spec.minRows = len(tabs)
+		}
+		if portrait {
+			b := g.panelBounds()
+			spec.x, spec.y, spec.w = b.Min.X+tabWidth, b.Max.Y, b.Dx()-tabWidth
 		}
 		if spec.x+spec.w > g.panelBounds().Max.X {
 			spec.x = r.Min.X - 4 - spec.w // no room on the right: open to the left
@@ -468,17 +488,9 @@ func (g *Game) drawMenuAt(dst *ebiten.Image, sx, sy float64) {
 		if g.ord.sub == "skill" && hover >= 0 {
 			g.ord.preview = spec.items[hover].skill
 		}
-		if tip != "" {
+		if tip != "" && !portrait {
 			g.tooltip(dst, tip, sr.Max.X+6, sr.Min.Y)
 		}
-	} else {
-		g.subAnim = panelAnim{}
-	}
-	if g.ord.stage != "sub" { // the skill and item panels open below the menu, over where it would stand
-		g.label(dst, "우클릭/Esc: 취소", float64(r.Min.X), float64(r.Max.Y+4), 12, muted)
-	}
-	if help != "" && g.ord.stage == "menu" {
-		g.tooltip(dst, help, r.Max.X+6, r.Min.Y)
 	}
 }
 
@@ -772,6 +784,9 @@ func (g *Game) forecast(dst *ebiten.Image) {
 	self := t.ID == a.ID
 	hostile := t.Faction != a.Faction
 	w, h := 336, 58+len(lines)*18
+	if portrait {
+		w = safe.Dx() - 24
+	}
 	h += sideHeight(a)
 	if !self {
 		h += sideHeight(t) + 34
@@ -779,7 +794,12 @@ func (g *Game) forecast(dst *ebiten.Image) {
 			h += 70
 		}
 	}
-	r := g.besideTarget(o, t, w, h)
+	var r image.Rectangle
+	if portrait {
+		r = g.forecastCard([]string{t.ID, a.ID}, w, h)
+	} else {
+		r = g.besideTarget(o, t, w, h)
+	}
 	title := map[string]string{"attack": "공격", "skill": g.skillName(c.Skill), "item": g.itemName(c.Item)}[c.Kind]
 	g.titled(dst, r, title)
 	x, y := r.Min.X+16, r.Min.Y+18
