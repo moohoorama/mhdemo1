@@ -290,6 +290,37 @@ AI 진영(적·동맹)의 차례는 규칙이 한 번에 다 정하고(`ResolveP
 - 장수를 고르면 맵의 배치 가능 칸이 1초 주기로 맥동한다. 칸을 누르면 옮기고, 다른 아군을 누르면 그 장수를 고른다. 커서가 배치 가능 칸에 있으면 그 병종 그림이 미리 보인다.
 - 왼쪽 아래 도움말: 조작과 커서 칸의 지형. `Tab`은 다음 장수, 우클릭·`Esc`는 선택 취소, 디버그 모드의 `Space`는 추천 한 명령이다. 출전 여부·장비·부관은 출전 준비에서만 바꾼다.
 
+## 세로 화면
+
+같은 화면을 `uiW < uiH`일 때만 다시 배치한다. 화면을 따로 만들지 않고, 가로는 한 픽셀도 바뀌지 않는다
+(기존 캡처 156장과 허용 오차 안에서 같음, `reports/portrait-baseline/`). 결과 기록: `result/20261211/portrait-mode/`.
+
+- **방향 판정과 배율:** Ebiten은 방향 API 없이 크기만 준다. `fit`(skin.go)이 매 프레임 `h > w`로 전역 `portrait`를 정한다.
+  `base = min(긴변/Width, 짧은변/Height)`라 같은 폰에서 가로·세로의 `base`가 같고 가로 값은 예전과 같다(2400×1080 폰은 둘 다 1.27).
+  방향이 바뀐 프레임에 `g.reoriented()`가 드래그·카메라 팬·시트 드래그를 끝낸다. `renderFrame`과 장면 편집기는 `uiW`/`uiH`를 바꿀 때 `portrait`/`safe`도 저장·복원한다.
+- **설정 `화면 방향`:** `Settings.Orientation` `""`(가로, 기본) · `"portrait"`(세로) · `"auto"`(회전 따라). 휴대폰(`touchUI`)의 설정 창에만 `화면 방향 [가로][세로][자동]` 줄이 있다(데스크톱에는 없고, 창이 세로로 길면 데스크톱도 세로 배치가 된다).
+  `Update`가 마지막으로 보낸 값과 다르면 `AndroidSetOrientation`으로 Android에 알린다(시작·불러오기·설정 변경 모두 이 한 곳).
+- **안전 영역 `safe`:** UI px 사각형(글자·버튼을 둘 곳, 컷아웃·아래 제스처 영역 제외). 데스크톱은 화면 전체. `SetSafeArea`(기기 px)로 들어온 값을 `fit`이 `uiPx`로 나눈다.
+  바탕(맵·장면·띠·시트·명령 바의 배경)은 `safe`와 무관하게 화면 끝까지 그리고, 글자·버튼·접기 단추·말풍선·피해 숫자는 `safe` 안에 둔다. `hudTop()`·`uiBounds`·패널 좌우 12 여백이 `safe`를 따른다.
+- **층:** 세로 화면은 위쪽 띠 / 가운데 맵·장면 / 아래쪽(대화 상자·시트·명령 바) 세 층이다. 가운데에서 실제로 보이는 맵 사각형이 `g.mapView()`(portrait_view.go)이고,
+  카메라가 대상을 가운데 둘 때(`focus`, 장면 카메라, `panTo`)는 화면 전체가 아니라 `mapView`의 가운데(`mapBias`)를 쓴다. 층은 `g.block`으로 등록해 맵 클릭이 새지 않게 한다.
+- **위쪽 띠:** 왼쪽 패널(`leftPanel`)이 안전 영역 폭 - 24의 전체 폭 띠가 되어 머리줄(장소·장·돈, 전투는 차례·턴)과 한 줄의 단추를 둔다. 관리·메뉴는 띠의 슬롯으로 합친다.
+- **장면 대사 상자:** `tallDialogueBox`(dialogue_box.go). 좌우 30을 뺀 폭, 높이는 화면의 26%, 초상(150)은 상자 왼쪽 위에 걸치고 이름표는 그 오른쪽이다. 상자 그림(여의 무늬·진영색·테두리)은 가로와 같다.
+  장면 카메라 확대는 가로와 같고(세로로 잘리는 장면은 `result/20261211/portrait-mode/stage1/cutoff-scenes.md`에 목록만 있다), 직전 대사 줄은 보이지 않는다.
+- **탐험 바:** 관리·메뉴 단추가 화면 맨 아래 한 줄(`touchH` 이상)이다. 말풍선은 이 바 위로 밀고 폭을 `uiW*.7`로 제한한다. 탭 동작은 가로와 같다(대상 카드 없음).
+- **전투 층**(portrait_battle.go): `battleHUDPanel` 몸통(장수·일람·기록·미니맵 탭)은 **하단 시트**로 전체 폭, 화면 아래 끝에 붙는다.
+  최대 높이 `sheetRoom`(`uiH*.45`와 남는 공간 중 작은 값), 접으면 탭 줄만 남고 손잡이를 끌어 높이를 정한다(`updateSheetDrag`). 미니맵 탭은 맵 위 오른쪽 위에 겹치는 작은 미니맵이고 누르면 커진다.
+  명령 단계(`menu`·`sub`)에는 시트를 덮는 화면 맨 아래 **명령 바**(`drawCommandBar`: 취소·공격·병법›·도구›·대기)가 나오고 하위 목록은 바 위로 펼친다. 예측은 명령 바 바로 위 전체 폭 **카드**(`forecastCard`).
+  `keepActorInView`와 `battleBias`가 시트에 가리지 않게 카메라를 올린다. 접기 상태 `HudFolded`는 가로·세로가 같은 값을 쓴다(세로 [0]=위쪽 띠, [2]=시트).
+- **창 좁은 규칙**(ui_kit.go `sheetNarrowW`=760, windows.go): UI 폭 760 미만(1080×2400/130%에서 654)에서만 달라진다.
+  시트 창은 높이 제한(720)을 풀어 `safe` 높이 - 16까지 쓰고 아래 단추 줄은 전체 폭이다. 관리 창(party)만 **목록 → 상세** 두 단계(`‹ 목록`)이고, 장비·부관 임명·소지품·인수 고르기는 목록 위·설명 아래로 쌓는다.
+  시트가 아닌 창은 폭 776 미만이면 `uiW-40`으로 줄고 높이는 내용에 맞추며, 설정의 `choiceRow`는 안 들어가면 여러 줄로 접힌다(`choiceLines`).
+- **세로의 설계 화면 틀**(portrait_design.go): 1280×850 설계 틀을 51%로 줄여 그리지 않고, 세로에서는 틀의 설계 크기(`designSize`)를 화면 폭에 맞춰(`designBox`·`fitWidth`) 같은 그리기 함수를 폰 폭으로 다시 배치한다.
+  세로 전용 배치: 타이틀(`titleMenuPortrait`, 하단 단추 열), 결과(승리 시상대 세로 쌓기·`defeatPortrait`), 획득·합류 카드(`acqLayout`)·장수 창(`officerStacked`), 배치 화면의 `deploymentBar`.
+  `shrunkFrame` 훅이 줄여 그려지는 틀을 알리고, 데모가 `SHRUNK`을 찍고 `TestNoDesignScreenShrinksInPortrait`가 없음을 확인한다.
+- **세로 캡처:** `-size 1080x2400 -uiscale 130`(UI 폭 654)과 160(531). 펀치홀은 `-safe 0,84,0,0`(기기 px `l,t,r,b`, 그 자리에 검은 원)으로 겹침을 본다. 데모: `portrait-battle`(전투 전체 흐름, `-stage B03`),
+  `portrait-sheets`·`portrait-unit`·`portrait-windows`·`portrait-shop`(시트 창·보통 창), `portrait-modals`·`portrait-result`·`portrait-duel`·`portrait-events`(설계 화면). 가로 비교는 같은 데모를 `-size 2400x1080 -uiscale 130`으로 찍는다.
+
 ## 화면 캡처
 
 화면은 코드만 읽고 짐작하지 말고 캡처로 확인한다. `cmd/_uidemo-vm`은 `internal/gui/uidemo_*.go`의 이름 붙은 데모를 창 없이 재생해
@@ -309,6 +340,6 @@ caffeinate -d -i go run ./cmd/_uidemo-vm -ui uiscale -frames 760 -sheet -at 260,
 - 데모: `uiscale`(이야기와 전투 HUD, 폰 배율 확인), `popups`(타이틀·창·모달·출전 준비), `title`(타이틀 화면에 머묾), `equip`(장비 창·고르기·특성 설명, `-frames 335 -at 100,160,200,240,280,330`), `hudpanel`(패널 탭), `menu`(명령 메뉴),
   `damage`, `turn`, `dialogue`, `intro`, `deploy`, `sortie-deputy`(출전 준비 부관 탭·부관 표시, `-node c20-battle`), `duel`, `duel-list`·`map-list`(감상·맵 목록, 20프레임은 처음·60프레임은 끝), `editor`, `editor-choices`(장수·장비·특성·일기토 편집 선택, `-frames 220 -at 20,60,100,140,200`), `aiturn`·`aiturn-one`(아군 진영 종료 뒤 동맹·적 차례를 동시에/하나씩 보기로 재생, `-stage B02`), `outside`(맵 밖 지형), `fonts`,
   `fire`(불씨·화염 칸), `marks`(책략 치명타 흔적 불씨·물웅덩이·돌무더기를 초원·황무지에 십자로 깔고 가까이 본다. `-frames 210 -at 25,55,85,115,145,175,205`), `mapfx`(1장 맵에 성문·울타리·불타는 숲·마을·성벽, 그을음, 다리 온전·손상·파괴를 그려 넣고 카메라가 60프레임씩 돌며 보인다. `-frames 360 -at 30,90,150,210,270,330`),
-  `scenemap`(장면 맵 하나를 장면 카메라 배율로 보인다. `-stage S_castle_out`처럼 맵 ID를 준다).
+  `scenemap`(장면 맵 하나를 장면 카메라 배율로 보인다. `-stage S_castle_out`처럼 맵 ID를 준다), 세로 확인용 `portrait-*`(위 `세로 화면` 절).
 - 맞는 데모가 없으면 `internal/gui/uidemo_<이름>.go`를 추가해 `init()`에서 `demos["이름"]`에 등록한다. `cmd/_uidemo`는 같은 데모를 창으로 띄운다.
 - 실제 게임 창에서는 `F12`가 현재 프레임을 `reports/gui/screen-NNNNNN.png`로 저장한다(`-audit <dir>`로 위치 변경, `-shots 600,1200`은 자동 진행 중 그 틱에 저장).

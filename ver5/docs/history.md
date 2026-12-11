@@ -1,3 +1,9 @@
+## 2026-12-11 세로 화면 결정 정리와 문서 분류
+
+- `ver5/docs/todo/portrait-mode.md`: 구현 중 확정한 결정을 반영해 남은 일만 남기도록 줄임 — 결정: (1) `Settings.Orientation` 기본값 `""`(가로)을 유지하고 `자동`으로 바꿀지는 폰 확인 뒤 정한다, (2) 장면 대사 위에 직전 대사 두 줄은 넣지 않는다, (3) 탐험의 대상 카드·`말 걸기` 단추는 만들지 않고 탭 동작을 그대로 둔다, (4) 장면 카메라 확대는 그대로 두고 잘리는 장면은 목록(`result/20261211/portrait-mode/stage1/cutoff-scenes.md`)만 낸다, (5) 세로 대화 상자 높이는 화면의 30%가 아니라 26%(`tallDialogueBox`), (6) `fit`의 `base`는 방향과 무관(`min(긴변/Width, 짧은변/Height)`), (7) 3단계에서 목록→상세 두 단계는 관리 창(party)만, 장비·부관·소지품·인수는 위아래로 쌓음, (8) 4단계 설계 화면은 틀의 설계 폭을 폰 폭으로 둠(`designSize`/`fitWidth`) — 끝난 결정은 todo가 아니라 분류 문서로 옮기기 위해
+- `ver5/docs/presentation-ui.md`, `ver5/docs/tools-build.md`: 세로 화면 현재 동작(방향 설정·`portrait`/`safe`·층 구성·창 규칙·캡처 방법)과 Android 방향·컷아웃 설정을 분류 문서에 기록 — todo에서 현재 동작을 분리하기 위해
+- `result/20261211/portrait-mode/report.md`: 세로 화면 0~4단계 최종 보고(단계별 커밋, 가로 회귀 결과, 컷오프 장면, Android 확인 목록, 남은 문제) — 결과 기록
+
 ## 2026-12-11 세로 화면 3단계 시트 창: 목록→상세 두 단계, 보통 창 폭 맞춤
 
 - `ver5/internal/gui/skin.go`: `renderFrame`이 `safe`가 화면 전체가 아닐 때만 창 틀 위치를 `safe` 안으로 밀어 넣음, `ui_kit.go`에 `safeHeight()` 추가(시트 높이·좁은 목록 창 높이가 펀치홀 밑에서 시작) — 창이 컷아웃을 가리지 않게. 화면 전체가 `safe`면(데스크톱·기준 캡처) 그대로.

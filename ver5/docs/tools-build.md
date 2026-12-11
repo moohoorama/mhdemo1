@@ -80,7 +80,7 @@ make android ANDROID_SDK=/path/to/Android/sdk
 
 - 스크립트를 직접 실행하려면 `python3 tools/build_android.py`. macOS에서는 `JAVA_HOME`이 없으면 설치된 JDK 17을 자동 선택한다. 직접 지정은 `JAVA_HOME=$(/usr/libexec/java_home -v 17) make android`.
 - 빌드 스크립트는 Go 바인딩 생성부터 APK 서명까지 같은 JDK를 쓴다. JDK 25로 만든 클래스는 Build-Tools 34의 D8에서 내부 오류가 날 수 있다.
-- Make 빌드 결과는 `bin/android/srpg-ver5-release.apk`(Python 직접 기본 실행은 `srpg-ver5-debug.apk`). ARM64 휴대폰과 x86_64 에뮬레이터를 지원한다. 최소 Android 6.0(API 23), OpenGL ES 3.0, 가로 화면.
+- Make 빌드 결과는 `bin/android/srpg-ver5-release.apk`(Python 직접 기본 실행은 `srpg-ver5-debug.apk`). ARM64 휴대폰과 x86_64 에뮬레이터를 지원한다. 최소 Android 6.0(API 23), OpenGL ES 3.0. 화면 방향은 설정 `화면 방향`(가로 기본·세로·자동)을 따른다.
 - 테스트 서명 APK이며 Play Store 배포용 서명·AAB는 없다. 서명 키는 `bin/android/debug.keystore`에 있으므로 같은 기기에 업데이트하려면 이 파일을 유지한다.
 - 조작: 한 손가락은 버튼·유닛 클릭과 전장 드래그 이동, 두 손가락은 지도 이동·핀치 확대/축소. 에디터에서는 한 손가락 드래그로 칠하고 두 손가락으로 이동한다. 뒤로 가기는 Escape와 같다.
 - 앱 아이콘은 `android/res/mipmap-*/ic_launcher.png`(48~192px)다. 데스크톱 창 아이콘은 `assets/graphics/ui/app_icon.png`(256px)이고 Windows·Linux에서만 보인다(macOS 창에는 아이콘이 없다). 두 곳 모두 같은 그림을 줄인 것이다.
@@ -103,7 +103,14 @@ Escape와 같다. 데스크톱 마우스와 키보드 입력은 기존 동작을
 만들고, Android SDK의 aapt2·javac·d8·zipalign·apksigner로 테스트 APK를
 패키징한다. Gradle/Android Studio 프로젝트 없이 실행할 수 있다.
 기본 ABI는 arm64-v8a와 x86_64, 최소 Android 버전은 API 23이다.
-앱은 가로 방향으로 실행하며, 인터넷/외부 저장소 권한을 요구하지 않는다.
+앱은 첫 실행에 가로(`sensorLandscape`)로 시작하며, 인터넷/외부 저장소 권한을 요구하지 않는다.
+
+방향과 컷아웃: Go가 `PlatformBridge.SetOrientation(mode)`(`""`·`portrait`·`auto`)로 요청하면 `MainActivity`가
+`SENSOR_LANDSCAPE`·`SENSOR_PORTRAIT`·`FULL_USER`로 `setRequestedOrientation`하고 `SharedPreferences`에 적는다.
+`onCreate`가 `setContentView` 전에 마지막 값을 먼저 적용해 로딩 화면이 엉뚱한 방향으로 뜨지 않게 한다.
+`AndroidManifest.xml`의 `configChanges`에 `orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden`가 있어 회전해도 Activity를 다시 만들지 않는다(`Mobile.Start`는 한 번만 시작).
+API 28 이상은 `layoutInDisplayCutoutMode=SHORT_EDGES`로 펀치홀까지 그리고, 인셋 리스너가 컷아웃과 아래 제스처 영역 중 큰 값을 `Mobile.setSafeArea(l,t,r,b)`(기기 px)로 보낸다(API 23~27은 0).
+화면 배치는 `docs/presentation-ui.md`의 `세로 화면`.
 빌드 산출물과 테스트 서명 키는 `bin/android/`에 두고 Git에서 제외한다.
 
 검증: 터치 상태 전환 단위 테스트, 관련 Go 패키지 테스트, APK 서명 검사,
