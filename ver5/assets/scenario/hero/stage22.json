@@ -33,54 +33,54 @@
  "Boats": true,
  "Allies": [
   {
-   "X": 3,
-   "Y": 7
-  },
-  {
-   "X": 2,
-   "Y": 7
-  },
-  {
-   "X": 4,
-   "Y": 7
-  },
-  {
-   "X": 2,
-   "Y": 8
-  },
-  {
-   "X": 3,
-   "Y": 8
-  },
-  {
    "X": 4,
    "Y": 8
   },
   {
-   "X": 3,
-   "Y": 15
+   "X": 6,
+   "Y": 8
   },
   {
-   "X": 2,
-   "Y": 15
+   "X": 6,
+   "Y": 7
   },
   {
-   "X": 4,
-   "Y": 15
+   "X": 6,
+   "Y": 9
   },
   {
    "X": 5,
-   "Y": 15
+   "Y": 7
+  },
+  {
+   "X": 5,
+   "Y": 9
+  },
+  {
+   "X": 3,
+   "Y": 19
+  },
+  {
+   "X": 4,
+   "Y": 19
+  },
+  {
+   "X": 4,
+   "Y": 18
+  },
+  {
+   "X": 4,
+   "Y": 20
   }
  ],
  "Recommend": {
   "liubei": {
-   "X": 3,
+   "X": 4,
    "Y": 8
   },
   "guanyu": {
    "X": 3,
-   "Y": 15
+   "Y": 19
   }
  },
  "Groups": [
@@ -109,7 +109,7 @@
    "Group": "north",
    "Policy": "hold",
    "Faction": "jing",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
    "Character": "troop_bandit",
@@ -118,7 +118,7 @@
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -129,7 +129,7 @@
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -140,7 +140,7 @@
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -151,18 +151,18 @@
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
   {
    "Character": "troop_bandit",
    "X": 12,
-   "Y": 6,
+   "Y": 7,
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -173,7 +173,7 @@
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -184,14 +184,14 @@
    "Group": "north",
    "Policy": "assault",
    "Faction": "jing",
-   "Facing": "SW",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
   {
-   "Character": "caizhong",
-   "X": 21,
-   "Y": 3,
+   "Character": "caizhong_masked",
+   "X": 2,
+   "Y": 2,
    "Rank": "officer",
    "Shift": -0.07,
    "Group": "masked",
@@ -200,9 +200,9 @@
    "Facing": "SW"
   },
   {
-   "Character": "caihe",
-   "X": 19,
-   "Y": 4,
+   "Character": "caihe_masked",
+   "X": 1,
+   "Y": 3,
    "Shift": -0.07,
    "Group": "masked",
    "Policy": "hold",
@@ -211,7 +211,17 @@
   },
   {
    "Character": "troop_footman",
-   "X": 18,
+   "X": 3,
+   "Y": 1,
+   "Group": "masked",
+   "Policy": "hold",
+   "Faction": "masked",
+   "Facing": "SW",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_footman",
+   "X": 0,
    "Y": 3,
    "Group": "masked",
    "Policy": "hold",
@@ -221,18 +231,8 @@
   },
   {
    "Character": "troop_footman",
-   "X": 18,
-   "Y": 5,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "Character": "troop_footman",
-   "X": 19,
-   "Y": 6,
+   "X": 3,
+   "Y": 0,
    "Group": "masked",
    "Policy": "hold",
    "Faction": "masked",
@@ -241,7 +241,7 @@
   },
   {
    "Character": "troop_archer",
-   "X": 20,
+   "X": 0,
    "Y": 2,
    "Group": "masked",
    "Policy": "hold",
@@ -251,8 +251,8 @@
   },
   {
    "Character": "troop_archer",
-   "X": 21,
-   "Y": 4,
+   "X": 1,
+   "Y": 1,
    "Group": "masked",
    "Policy": "hold",
    "Faction": "masked",
@@ -261,8 +261,8 @@
   },
   {
    "Character": "troop_archer",
-   "X": 22,
-   "Y": 4,
+   "X": 2,
+   "Y": 0,
    "Group": "masked",
    "Policy": "hold",
    "Faction": "masked",
@@ -277,7 +277,7 @@
    "Group": "south",
    "Policy": "react",
    "Faction": "jing",
-   "Facing": "NE"
+   "Facing": "NW"
   },
   {
    "Character": "troop_bandit",
@@ -286,7 +286,7 @@
    "Group": "south",
    "Policy": "react",
    "Faction": "jing",
-   "Facing": "NE",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -297,7 +297,7 @@
    "Group": "south",
    "Policy": "react",
    "Faction": "jing",
-   "Facing": "NE",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   },
@@ -308,7 +308,7 @@
    "Group": "south",
    "Policy": "react",
    "Faction": "jing",
-   "Facing": "NE",
+   "Facing": "NW",
    "Shift": -0.12,
    "Rank": "troop"
   }
@@ -322,35 +322,35 @@
   {
    "ID": 1,
    "Rect": {
-    "X": 2,
+    "X": 4,
     "Y": 7,
     "W": 3,
-    "H": 2
+    "H": 3
    },
    "Name": "본군 자리",
-   "Description": "강 북쪽 들판. 유비와 다섯이 장무의 진채를 친다"
+   "Description": "강 북쪽 유비의 진지. 유비와 다섯이 동쪽 문으로 나가 장무의 진채를 친다"
   },
   {
    "ID": 2,
    "Rect": {
-    "X": 2,
-    "Y": 15,
-    "W": 4,
-    "H": 1
+    "X": 3,
+    "Y": 18,
+    "W": 2,
+    "H": 3
    },
    "Name": "별동대 자리",
-   "Description": "강 남쪽 물 위의 배. 관우와 셋이 건너가 진손의 진채를 친다"
+   "Description": "강 남쪽 관우의 진지. 미리 배로 건너온 관우와 셋이 동쪽 문으로 나가 진손의 진채를 치고, 나루의 배로 다시 강을 건너 본군에 닿는다"
   },
   {
    "ID": 3,
    "Rect": {
-    "X": 10,
-    "Y": 2,
-    "W": 9,
-    "H": 9
+    "X": 0,
+    "Y": 0,
+    "W": 5,
+    "H": 5
    },
-   "Name": "북동쪽 진채 둘레",
-   "Description": "아군이 들어서면 복면 무리가 움직이기 시작한 것"
+   "Name": "북서쪽 숲",
+   "Description": "본군 진지 뒤의 숲. 복면 무리가 숨어 있다가 장무가 밀리면 뛰쳐나와 본군의 등을 친다"
   },
   {
    "ID": 4,
@@ -397,7 +397,7 @@
      "Lines": [
       {
        "Actor": "chensun",
-       "Text": "장 형, 강 이쪽은 염려 마시오. 배 한 척도 못 대게 하겠소.",
+       "Text": "장 형, 강 이쪽은 염려 마시오. 저 수염 긴 놈은 다시는 배에 오르지 못할 것이오.",
        "Listener": "zhangwu"
       }
      ]
@@ -407,7 +407,7 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "형님, 강 건너는 이 운장이 맡겠습니다. 같은 때에 치십시오.",
+       "Text": "형님, 진손은 이 운장이 맡겠습니다. 같은 때에 치십시오.",
        "Listener": "liubei"
       }
      ]
@@ -442,12 +442,15 @@
      "Policy": "assault"
     },
     {
-     "Kind": "say",
-     "Lines": [
+     "Kind": "move",
+     "Moves": [
       {
-       "Actor": "caihe",
-       "Text": "형님, 관우는 아직 강 건너에 있소. 지금이오!",
-       "Listener": "zhangwu"
+       "Unit": "caihe_masked",
+       "To": {
+        "X": 3,
+        "Y": 5
+       },
+       "Facing": "NE"
       }
      ]
     },
@@ -455,8 +458,30 @@
      "Kind": "say",
      "Lines": [
       {
+       "Actor": "caihe_masked",
+       "Text": "형님, 관우는 아직 강 건너에 있소. 지금이오!",
+       "Listener": "caizhong_masked"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "liubei",
+        "By": "caihe_masked"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
        "Actor": "liubei",
-       "Text": "복면 무리가……! 도적이 이런 데까지!",
+       "Text": "복면 무리가……! 진지 뒤 숲에 숨어 있었구나!",
        "Listener": "self"
       }
      ]
@@ -468,16 +493,16 @@
    "If": [
     "since:masked-wake>=0",
     "at:guanyu:5",
-    "alive:caihe"
+    "alive:caihe_masked"
    ],
    "Do": [
     {
      "Kind": "say",
      "Lines": [
       {
-       "Actor": "caihe",
-       "Text": "형님, 관우의 배가 돌아옵니다!",
-       "Listener": "zhangwu"
+       "Actor": "caihe_masked",
+       "Text": "형님, 관우가 배로 건너왔소!",
+       "Listener": "caizhong_masked"
       }
      ]
     }
@@ -486,7 +511,7 @@
   {
    "ID": "bow-flag",
    "If": [
-    "defeated:caizhong"
+    "defeated:caizhong_masked"
    ],
    "Do": [
     {
@@ -511,15 +536,15 @@
    "Beats": [
     {
      "Kind": "talk",
-     "Title": "장무가 흰 말을 비웃다",
-     "Speech": "그 흰 말은 어디서 훔쳤느냐! 네 목과 함께 내가 가져가마!",
+     "Title": "장무가 흰 말에 눈을 빛내다",
+     "Speech": "유표의 개가 타기엔 아까운 말이로구나! 그 흰 말, 어디서 났느냐!",
      "Side": 1,
      "Duration": 3.5
     },
     {
      "Kind": "talk",
-     "Title": "조운이 답하다",
-     "Speech": "상산의 조자룡이다. 말이 탐나거든 이 창부터 넘어라.",
+     "Title": "조운이 장무의 말을 알아보다",
+     "Speech": "상산의 조자룡이다. 이마에 흰 점이 박힌 네 말도 범상치 않구나.",
      "Side": 0,
      "Duration": 3.3
     },
@@ -546,8 +571,8 @@
     },
     {
      "Kind": "talk",
-     "Title": "장무가 흰 말을 노려보다",
-     "Speech": "저 말 다리를 봐라! 천 리를 달릴 놈이다. 내 말이 되어야 해!",
+     "Title": "장무가 제 말을 자랑하다",
+     "Speech": "형주를 다 뒤져 찾은 놈이다! 내 마구간 서른 필 중에 으뜸이지!",
      "Side": 1,
      "Duration": 3.6
     },
@@ -561,7 +586,7 @@
     {
      "Kind": "dodge",
      "Title": "장무가 크게 휘둘렀으나 조운이 몸을 틀어 피하다",
-     "Speech": "말만 보고 창은 안 보는구나.",
+     "Speech": "과연 좋은 말이다. 발이 가볍구나.",
      "Side": 1,
      "Duration": 1.05
     },
@@ -574,8 +599,8 @@
     },
     {
      "Kind": "talk",
-     "Title": "장무가 거칠게 웃다",
-     "Speech": "유표의 개가 강하에서 큰소리를 쳐? 개도 말도 내가 가져가마!",
+     "Title": "장무가 흰 말을 다시 보다",
+     "Speech": "네 흰 말도 숨 한 번 안 흐트러지는구나! 이런 말 탄 놈은 오랜만이다!",
      "Side": 1,
      "Duration": 3.5
     },
@@ -602,8 +627,8 @@
     },
     {
      "Kind": "talk",
-     "Title": "조운이 고삐를 당기다",
-     "Speech": "도적질한 말은 제 주인을 닮는 법이다.",
+     "Title": "조운이 고삐를 당겨 말을 세우다",
+     "Speech": "말 보는 눈은 있구나. 그 눈으로 어찌 도적 떼 앞에 섰느냐.",
      "Side": 0,
      "Duration": 2.9
     },
@@ -616,15 +641,15 @@
     },
     {
      "Kind": "dodge",
-     "Title": "조운이 크게 휘둘렀으나 장무가 몸을 틀어 피하다",
-     "Speech": "",
+     "Title": "조운이 크게 휘둘렀으나 장무의 말이 옆으로 비켜 피하다",
+     "Speech": "봤느냐, 이놈 발을!",
      "Side": 0,
      "Duration": 1.05
     },
     {
      "Kind": "talk",
      "Title": "장무가 허둥대다",
-     "Speech": "이, 이놈이……! 말이 먼저 눈치를 채는구나!",
+     "Speech": "이, 이놈……! 말만 좋은 게 아니었구나!",
      "Side": 1,
      "Duration": 3.1
     },
@@ -659,14 +684,14 @@
     {
      "Kind": "talk",
      "Title": "장무가 말에서 떨어지다",
-     "Speech": "이, 이 말은…… 내 것……",
+     "Speech": "내 말들…… 아직 다 타 보지도…… 못했는데……",
      "Side": 1,
      "Duration": 2.7
     },
     {
      "Kind": "win",
-     "Title": "조운이 말 고삐를 잡다",
-     "Speech": "좋은 말이다. 주인을 잘못 만났구나.",
+     "Title": "조운이 창을 거두고 주인 잃은 말을 바라보다",
+     "Speech": "좋은 말이다. 쓰러진 주인 곁을 떠나지 않는구나.",
      "Side": 0,
      "Duration": 1.6
     }

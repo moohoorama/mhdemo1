@@ -323,10 +323,10 @@ func TestOfficerPaletteDistinction(t *testing.T) {
 // This list may only shrink; newly added officers must pass without being added here.
 var lowDistinctionOfficerBaseline = map[string]bool{
 	"caihe|jing|guards":                 true,
-	"caihe|masked|guards":               true,
+	"caihe_masked|masked|guards":        true,
 	"caimao|jing|guards":                true,
 	"caizhong|jing|repeating_crossbow":  true,
-	"caizhong|masked|repeating_crossbow": true,
+	"caizhong_masked|masked|repeating_crossbow": true,
 	"chendao|han|guards":                true,
 	"chengpu|wu|royal_guard":            true,
 	"chensun|jing|repeating_crossbow":   true,

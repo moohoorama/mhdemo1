@@ -9,6 +9,7 @@ Pil...Bed.........Brz
 Gua 관우  (off stage, enters later (cell 4 3))
 Mif 미방
 
-# c22-m01: Gua -> 3 3
+# c22-m01: Gua -> 4 3
+# c22-m03b: Gua -> 3 3
 # c22-m11: Gua -> 3 3
-# c22-m12: Gua -> 24 14 and leaves
+# c22-m12: Gua -> 5 3 and leaves

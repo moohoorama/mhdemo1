@@ -1,32 +1,39 @@
-# map22 강하 전투 (24x28, day). North = row 0. A wide river (rows 12-15, boats only) runs east-west across the
-# middle. Everything away from the river banks is wasteland; the rebels' north camp (14,6) sits in a belt of wasteland (U) rolling
-# hills and mountains in the north-east (the Cai brothers' force behind it), the south camp (11,22) behind hills and
-# the south-east mountains. The banks (rows 10-11 and 16-18) stay grass.
-d-- dt- d-- d-- dt- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- n-- n-- n-- n-- n-- n-- U-- U-- d--
-d-- dt- d-- dt- d-- dt- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- n-- n-- n-- n-- U-- U-- U-- d--
-d-- d-- d-- d-- d-- dt- d-- d-- dt- d-- d-- d-- U-- U-- U-- U-- n-- n-- U-- U-- U-- U-- d-- d--
-d-- dt- dt- dt- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d--
-dt- d-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d--
-d-- d-- d-- d-- d-- d-- d-- d-- dt- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- n--
-d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- dk- U-- U-- U-- U-- U-- U-- U-- U-- n--
-d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- n--
-d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d-- n--
-d-- d-- d-- d-- d-- d-- d-- dt- d-- d-- d-- d-- U-- U-- U-- U-- U-- d-- d-- d-- d-- d-- d-- d--
-g-- g-- g-- g-- g-- dt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- dt- g-- g-- g-- g-- g-- g-- g--
-g-- g-- g-- s-- g-- s-- g-- g-- g-- s-- g-- g-- s-- s-- s-- s-- g-- s-- s-- s-- g-- g-- s-- s--
+# map22 강하 전투 (24x28, day). North = row 0 side (screen upper right), west = column 0 side (screen upper left).
+# A wide river (rows 12-15, crossed only in boats: stage Boats) runs west to east across the middle. The whole map is
+# wasteland (no grass, user 12-12): wasteland hills (U) and mountains (N), wasteland trees (dt-).
+# - 유비 본군 진지 (north bank, west): palisade ring x 2-7, y 6-10, camp (4,8), east gate (7,8) toward 장무, river gate
+#   (4,10) to the landing, back gate (4,6) toward the wood (without it the ambush pins the main force inside the ring:
+#   _balance ai +8 levels 6/10 → 10/10, HEAD 9/10). 관우 별동대 진지 (south bank, west): ring x 1-5, y 17-21,
+#   camp (3,19), river gate (3,17), east gate (5,19) toward 진손. Moored boats at both landings are Props added to map22.json after mapgen
+#   (re-add them if the map is rebuilt: boat_u 2.6,12.2 · boat_l_u 5.4,12.3 · boat_u 1.6,14.8 · boat_l_u 4.4,14.7).
+# - The wood at the top corner (north-west, x 0-6, y 0-5) hides the masked band (채중 at (2,2)) behind the main camp.
+# - 장무's north camp (14,6) sits in a belt of wasteland hills with mountains to the north-east; 진손's south camp
+#   (11,22) behind the south bank's reeds (shallows, trees) in a ring of hills, mountains to the south-east.
+dt- dt- dt- dt- dt- dt- dt- d-- d-- d-- d-- d-- d-- U-- U-- N-- N-- N-- N-- N-- N-- U-- U-- d--
+dt- dt- dt- dt- dt- dt- dt- d-- d-- d-- d-- d-- d-- U-- U-- U-- N-- N-- N-- N-- U-- U-- U-- d--
+dt- dt- dt- dt- dt- dt- d-- d-- dt- d-- d-- d-- U-- U-- U-- U-- N-- N-- U-- U-- U-- U-- d-- d--
+dt- dt- dt- dt- dt- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d--
+dt- dt- dt- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d--
+dt- d-- d-- d-- d-- d-- d-- d-- dt- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- N--
+d-- d-- dz- dz- d-- dz- dz- dz- d-- d-- d-- U-- U-- U-- dk- U-- U-- U-- U-- U-- U-- U-- U-- N--
+d-- d-- dz- d-- d-- d-- d-- dz- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- N--
+d-- d-- dz- d-- dk- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d-- N--
+d-- d-- dz- d-- d-- d-- d-- dz- d-- d-- d-- d-- U-- U-- U-- U-- U-- d-- d-- d-- d-- d-- d-- d--
+d-- d-- dz- dz- d-- dz- dz- dz- d-- d-- d-- d-- d-- d-- d-- d-- dt- d-- d-- d-- d-- d-- d-- d--
+d-- d-- d-- s-- d-- s-- d-- d-- d-- s-- d-- d-- s-- s-- s-- s-- d-- s-- s-- s-- d-- d-- s-- s--
 w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
 w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
 w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
 w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
-s-- s-- s-- s-- s-- s-- s-- s-- g-- s-- s-- s-- g-- g-- s-- s-- s-- g-- s-- s-- s-- s-- s-- s--
-g-- g-- g-- g-- g-- g-- gt- g-- g-- s-- gt- g-- g-- s-- gt- g-- g-- g-- g-- gt- g-- g-- g-- g--
-g-- g-- g-- g-- g-- g-- s-- g-- s-- g-- g-- g-- gt- g-- gt- g-- gt- s-- g-- g-- g-- g-- g-- g--
-d-- d-- d-- dt- d-- d-- U-- U-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- dt- d-- d-- d-- d--
-d-- d-- d-- d-- d-- d-- U-- U-- l-- l-- l-- l-- l-- l-- l-- l-- U-- U-- d-- d-- d-- d-- d-- d--
-d-- d-- d-- d-- d-- d-- U-- U-- l-- l-- l-- l-- l-- l-- l-- l-- U-- U-- d-- d-- d-- d-- d-- d--
-d-- d-- d-- d-- d-- d-- U-- U-- l-- l-- l-- dk- l-- l-- l-- l-- U-- U-- d-- d-- d-- d-- d-- n--
-d-- d-- d-- d-- dt- d-- U-- U-- l-- l-- l-- l-- l-- l-- l-- l-- U-- U-- d-- d-- d-- d-- n-- n--
-d-- d-- d-- d-- d-- d-- d-- U-- U-- l-- l-- l-- l-- l-- l-- l-- l-- U-- U-- d-- d-- d-- n-- n--
-d-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d-- d-- d-- n-- n-- n--
-d-- d-- dt- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- dt- d-- d-- d-- n-- n-- d-- d--
-d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- n--
+s-- s-- s-- s-- s-- s-- s-- s-- d-- s-- s-- s-- d-- d-- s-- s-- s-- d-- s-- s-- s-- s-- s-- s--
+d-- dz- dz- d-- dz- dz- dt- d-- d-- s-- dt- d-- d-- s-- dt- d-- d-- d-- d-- dt- d-- d-- d-- d--
+d-- dz- d-- d-- d-- dz- s-- d-- s-- d-- d-- d-- dt- d-- dt- d-- dt- s-- d-- d-- d-- d-- d-- d--
+d-- dz- d-- dk- d-- d-- U-- U-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- dt- d-- d-- d-- d--
+d-- dz- d-- d-- d-- dz- U-- U-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- d-- d-- d-- d-- d--
+d-- dz- dz- dz- dz- dz- U-- U-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- d-- d-- d-- d-- d--
+d-- d-- d-- d-- d-- d-- U-- U-- d-- d-- d-- dk- d-- d-- d-- d-- U-- U-- d-- d-- d-- d-- d-- N--
+d-- d-- d-- d-- dt- d-- U-- U-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- d-- d-- d-- N-- N--
+d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- d-- d-- d-- N-- N--
+d-- d-- d-- d-- d-- d-- d-- d-- d-- U-- U-- U-- U-- U-- U-- U-- U-- d-- d-- d-- d-- N-- N-- N--
+d-- d-- dt- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- dt- d-- d-- d-- N-- N-- d-- d--
+d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- d-- N--

@@ -1,3 +1,12 @@
+## 2026-12-12 22장 강하: 전투맵·복병·일기토, 이적 막사 대화, 쌀 도착, 미방 사과
+
+- `tools/mapgen/layouts/hero/map22.txt`, `assets/scenario/hero/maps/map22.json`: 초원·진손 진채 바닥을 모두 황무지로, 유비 진지(강 북쪽, 문 셋)·관우 진지(강 남쪽, 문 둘)와 나루 배 넷을 두고, 화면 맨 위 꼭짓점 둘레(x0~6·y0~5)를 숲으로 채움 — 사용자 요청: 강하 진지 탐험맵처럼 두 진지가 강 양쪽에 있고 관우·고순은 배가 아니라 진지에서 시작, 복면 무리는 좌상단 숲에서 나옴. 유비 진지 뒷문은 복병이 울타리 너머로 쏘는 동안 본군이 묶여 `_balance ai` +8 승률이 6/10으로 떨어져 낸 것(10/10, 80% 승률 레벨은 HEAD와 같은 +7~8)
+- `assets/scenario/hero/stage22.json`, `tools/mapgen/layouts/hero/stage22.txt`: 출진 칸을 진지 안으로, 복면 무리를 북서쪽 숲에 놓고(구역 3 이름도 맞춤) `masked-wake`에서 채화가 숲에서 걸어 나오게, 채중·채화를 전투용 `caizhong_masked`·`caihe_masked`("???")로 바꾸고, 조운 대 장무 일기토를 장무가 말을 모으는 사람이라 서로 상대 말에 감탄하는 결로(조운이 말을 빼앗는 beat를 뺌) 고침 — 사용자 요청
+- `assets/data/characters_story.json`, `internal/content/officer_palette_test.go`: 전투 중 이름이 "???"인 `_masked` 인물 둘을 더하고(능력은 원본과 같고 초상은 일반 병사), 장무·진손의 `NoPortrait`를 걷고 기존 병종 초상(`royal_guard`·`horse_crossbow`)을 지정 — 엔진에 가명 기능이 없고 채중·채화는 27v에서 정체를 드러낸 채 다시 나오므로 전투용 사본으로 해결
+- `assets/scenes/ch22.json`, `assets/scenes/ascii/c22-*.txt`, `assets/scenario/hero/explore22_camp.json`: 군량 사신이 나루 판자에서 배 쪽으로 돌아서서 사라지게(물 위를 걷던 퇴장 좌표를 고침), c22-rice의 유비·미방이 마주 서게(미방 배역 자리가 탐험 자리와 어긋나 4칸 떨어졌음), 고순의 유비 대사를 짧은 합쇼체로 — 사용자 요청
+- `assets/scenario/hero/story22.json`, `assets/scenes/ch22.json`, `assets/scenario/hero/explore22b.json`: 양양 성 밖 막사에서 이적이 채 장군의 군량 지원이 쉽지 않고 채씨·괴씨가 유종을 후계로 민다고 말하는 줄(t07a~f)을 넣고, 싸움 뒤 장비·이적·유비 대화를 '눈빛이 수상했다'·'유표와 같은 고향 문하'로 고치고, 출진 직전 쌀이 남쪽 진지에 닿는 장면(c22-arrive, 고순 있음/없음 두 갈래)과 미방 사과 장면(감독관 때문에 말씀드리지 못해 송구, 관우 하오체)을 새로 넣음. B22가 적 전멸로만 끝나 채중이 반드시 쓰러지므로 `c22-bow-br`와 활 없음 갈래 `c22-x01~x10`을 지우고 한 줄기로 합침 — 사용자가 고른 대본과 '활은 무조건'
+- `assets/scenario/hero/story36v.json`, `docs/story/fullstory.md`, `docs/data-speech-style.md`: 36v 관우의 미방 대사를 하오체로 맞추고, fullstory 22장(S#4·6·7·9)과 고순의 "황숙을 따른 사람이니"→"주공을"을 고치고, 고순 항목(말수 적은 합쇼체, 말머리 '……', 유비를 합류 전 '현덕 공'·합류 뒤 '주공')을 더함 — 대본을 고친 대로 기록하려고
+
 ## 2026-12-12 부관 연결선을 그림으로, 특성 탭 토글 유지·부관 카드 분리·정렬 기준
 
 - `assets/graphics/ui/ui.png`, `ui.json`: 시트 맨 아래에 `pair_hook`(둥근 모서리에 끝점이 있는 ㄴ자 연결선, 48·56 높이 두 프레임)을 더함 — 벡터 선이 투박해 보인다는 지적. 흰색으로 그려 `depRim`으로 물들여 씀

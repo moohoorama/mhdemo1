@@ -3974,6 +3974,68 @@
     "Portrait": "caihe"
    }
   },
+  "caizhong_masked": {
+   "Name": "???",
+   "Biography": "강하에서 유비 본군의 등을 친 복면의 궁수. 정체는 채중(채모의 아우)으로, 싸움이 끝난 뒤 양유기의 활로 드러난다.",
+   "Class": "repeating_crossbow",
+   "Stats": [
+    64,
+    74,
+    44,
+    70,
+    48,
+    40
+   ],
+   "Level": 30,
+   "Traits": [
+    "sure_shot",
+    "swim",
+    "charge_aim"
+   ],
+   "Learn": [
+    "sure_shot",
+    "swim",
+    "charge_aim"
+   ],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "jing",
+    "Portrait": "guards"
+   }
+  },
+  "caihe_masked": {
+   "Name": "???",
+   "Biography": "강하에서 복면 무리의 앞을 막은 보병 장수. 정체는 채화(채모의 아우).",
+   "Class": "guards",
+   "Stats": [
+    62,
+    72,
+    38,
+    60,
+    46,
+    38
+   ],
+   "Level": 30,
+   "Traits": [
+    "ironwall",
+    "bodyguard"
+   ],
+   "Learn": [
+    "ironwall",
+    "bodyguard"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "jing",
+    "Portrait": "guards"
+   }
+  },
   "kuaiyue": {
    "Name": "괴월",
    "Biography": "자는 이도. 유표가 형주에 들 때 연회로 호족 우두머리들을 없애는 꾀를 낸 모사.",
@@ -4099,8 +4161,8 @@
     "leather_armor"
    ],
    "Look": {
-    "NoPortrait": true,
-    "Faction": "jing"
+    "Faction": "jing",
+    "Portrait": "royal_guard"
    }
   },
   "chensun": {
@@ -4129,8 +4191,8 @@
     "leather_armor"
    ],
    "Look": {
-    "NoPortrait": true,
-    "Faction": "jing"
+    "Faction": "jing",
+    "Portrait": "horse_crossbow"
    }
   },
   "songzhong": {
