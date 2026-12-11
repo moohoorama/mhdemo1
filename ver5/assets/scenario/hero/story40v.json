@@ -1,0 +1,131 @@
+{
+ "Nodes": [
+  {
+   "ID": "c40v-start",
+   "Kind": "scene",
+   "Place": "강릉 · 관청"
+  },
+  {
+   "ID": "c40v-a01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공, 북쪽에서 급보가 날아들었습니다! 조조가 오랜 두통 끝에 세상을 떴고, 세자 조비가 헌제를 산양공으로 내치고 스스로 황제에 올랐다 합니다!"
+  },
+  {
+   "ID": "c40v-a02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·guanyu",
+   "Text": "……조조가 끝내 세상을 떠났단 말인가. 게다가 조비가 천자를 폐하고 황제를 칭하다니, 사백 년 한실이 여기서 끊기게 둘 수는 없네."
+  },
+  {
+   "ID": "c40v-a03",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님. 허도에서 의대조에 이름을 올리던 밤의 맹세가 아직 남아 있습니다. 지금이 바로 북으로 오를 때입니다."
+  },
+  {
+   "ID": "c40v-a04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 마침 예주와 서주 등 위나라 각지에서 조비의 찬탈에 반발한 봉기 소식이 잇따르고 있습니다. 이것은 다시없을 기회입니다."
+  },
+  {
+   "ID": "c40v-a05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "중원이 흔들리는 틈을 타, 한중의 익덕과 효직에게는 장안 쪽 조진을 압박하게 하고 우리는 형주 주력으로 북상해야 합니다."
+  },
+  {
+   "ID": "c40v-a06",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공, 또 급보입니다! 남양성에서 후음이란 인물이 대규모 봉기를 일으켜 성을 잡았으나, 위군에 에워싸여 한중왕께 급히 구원을 청해 왔습니다!"
+  },
+  {
+   "ID": "c40v-a07",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·zhugeliang",
+   "Text": "남양이라면 낙양과 허창으로 통하는 대문 아니오! 후음의 봉기군이 버티는 동안 남양까지 단숨에 뚫고 올라가면 중원 공략의 발판이 저절로 열립니다."
+  },
+  {
+   "ID": "c40v-a08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "한실을 위해 일어선 의병들과 남양 백성을 버려둘 수 없네. 한중의 익덕과 효직에게 전령을 보내 장안을 견제하라 일러두고, 우리는 즉시 양양으로 올라가 남양을 구원하세!"
+  },
+  {
+   "ID": "c40v-walk",
+   "Kind": "explore",
+   "Explore": "explore40v_xiangyang"
+  },
+  {
+   "ID": "c40v-battle",
+   "Kind": "battle",
+   "Stage": "B40V",
+   "Text": "남양 돌파전 — 출전 준비"
+  },
+  {
+   "ID": "c40v-after",
+   "Kind": "scene",
+   "Place": "남양성 · 관청"
+  },
+  {
+   "ID": "c40v-b01",
+   "Kind": "say",
+   "Speaker": "houyin",
+   "Listener": "liubei",
+   "Text": "한중왕께서 친히 번성과 신야를 뚫고 달려와 주셨으니, 이제야 살았습니다! 소인 후음, 남양의 의병과 백성을 대신해 깊이 절을 올립니다."
+  },
+  {
+   "ID": "c40v-b02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "houyin",
+   "Text": "어서 일어나시오, 후음 공. 겹겹이 에워싼 위군 속에서 끝까지 성을 지켜 주신 덕분이오. 남양 백성들은 무사하오?"
+  },
+  {
+   "ID": "c40v-b03",
+   "Kind": "say",
+   "Speaker": "houyin",
+   "Listener": "liubei",
+   "Text": "예, 성벽이 무너지기 전에 왕께서 당도하셔서 백성들도 모두 안도했습니다. 저희 의병들도 왕의 뒤를 따라 군량 운반과 후방 길 안내에 힘을 보태겠습니다."
+  },
+  {
+   "ID": "c40v-b04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei·houyin",
+   "Text": "남양 지리에 밝은 후음 공의 의병들이 후방 보급을 거들어 주시면 큰 힘이 되겠습니다."
+  },
+  {
+   "ID": "c40v-b05",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공, 북쪽 척후 보고입니다! 서황과 조인이 패주해 올라간 뒤, 조비가 친히 대군을 이끌고 낙양 근교로 내려오고 있다 합니다!"
+  },
+  {
+   "ID": "c40v-b06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님, 남양을 잃었으니 조비도 더는 물러설 곳이 없는 모양입니다. 낙양 앞에서 단번에 결판을 냅시다."
+  },
+  {
+   "ID": "c40v-b07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "그래, 이제 중원의 심장이 코앞일세. 군사를 정비하고 낙양으로 북상하세!"
+  }
+ ],
+ "Events": []
+}

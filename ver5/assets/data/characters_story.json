@@ -6837,6 +6837,43 @@
      "iron": "#786048"
     }
    }
+  },
+  "houyin": {
+   "Name": "후음",
+   "Biography": "남양 완성에서 봉기를 일으켜 유비군에 구원을 청한 의병장.",
+   "Class": "heavy_infantry",
+   "Stats": [
+    81,
+    80,
+    76,
+    74,
+    72,
+    75
+   ],
+   "Level": 34,
+   "Traits": [
+    "discipline",
+    "composure",
+    "bodyguard"
+   ],
+   "Learn": [
+    "discipline",
+    "composure",
+    "bodyguard"
+   ],
+   "Equipment": [
+    "steel_sword",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "han",
+    "Portrait": "houyin",
+    "Palette": {
+     "themeA": "#4c5c6e",
+     "themeB": "#b8b0a0",
+     "iron": "#5a5e66"
+    }
+   }
   }
  }
 }

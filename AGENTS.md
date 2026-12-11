@@ -98,10 +98,21 @@ strength, not a fixed number of levels. Joining officers are raised to the stage
 play it through `go run ./cmd/srpg-cli -slot 9` (numbered menus, letter maps; the slot carries the game
 between runs) to check the placement and the order of the story, and only then capture the GUI.
 When the user asks "전투 난이도 측정해줘" (measure battle difficulty), run
-`go run ./cmd/_autoplay calibrate -player rule -route <romance|virtual> -stage <ID> -trials 5 -target 4 -par 4`
-(which measures under `hard` / "매우 어려움" with the `rule` player and binary-searches the **level offset
+`go run ./cmd/_autoplay calibrate -player <rule|deep|completedeep> -route <romance|virtual> -stage <ID> -trials 5 -target 4 -par 4`
+(which measures under `hard` / "매우 어려움" and binary-searches the **level offset
 relative to the stage base level at which the player achieves ≥80% win rate**, e.g. 4/5 wins): `-4` (4 levels
 below base) means an easy battle, `+4` means somewhat hard, and `+8` means a very tough battle.
+That offset is the stage's **balance level** (밸런스 레벨): a harder stage needs a higher level to reach 80%.
+
+The three autoplay players (`-player`) measure the balance level for different purposes; pick by situation:
+- `rule`: rule-based AI, fastest to run. Use it for quick looks and iterating while tuning.
+- `deep`: `rule` plus the learned `ContextWeightNet` (`docs/tools-ai-deep-weights.json`), which sets the evaluation
+  weights per situation. It just clears the battle (main objective only) and is stronger than `rule`, so its balance
+  level is lower (B39V: `rule` +10, `deep` +3). Use it for the plain "can it be beaten" level.
+- `completedeep`: `SubPlayer` plus the learned `CompleteWeightNet` (`docs/tools-ai-complete-deep-weights.json`), aiming at
+  the secondary objectives (보조목표) too. Use it when the stage's secondary objectives matter for its difficulty.
+`cmd/_aideep` trains the weight nets (`-mode complete` for `completedeep`) with CEM. State which player a balance
+level was measured with when you report it.
 
 Never force a duel because an officer's HP dropped (a battle event that opens a duel at "HP under half", or a
 victory goal turned into a duel so that only that officer can finish the fight). The user rejected it outright
@@ -141,3 +152,8 @@ only after every required test passes it moves to `result/YYYYMMDD/<name>/<name>
 exists first), never the `request/` path.
 When asked how a request was carried out, find the corresponding records under
 `~/orca/mhdemo1/result/YYYYMMDD/` and explain the recorded work, noting any gaps.
+
+## 프로젝트 성격
+
+개인 재미용 프로젝트다. 전역 CLAUDE.md의 "Minimize Diff with Main"과 "Minimal change principle"은 이 프로젝트에 적용하지 않는다.
+구조가 더 나아진다면 리네이밍, 파일 분리, 데이터 포맷 변경 같은 큰 diff를 감수한다. PR 리뷰 가독성보다 설계의 질을 우선한다.

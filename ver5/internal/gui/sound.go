@@ -532,7 +532,7 @@ func (g *Game) artClass(id string) (content.Class, bool) {
 // or patrol of their own accord walk quietly.
 func (g *Game) sceneFootfall(key string, v *unitVis, to [2]float64) {
 	s := g.scene
-	if s.patrol[key] != nil || g.explore != nil && g.explore.people[key] != "" {
+	if s.patrol[key] != nil || g.exploring() && g.explore != nil && g.explore.people[key] != "" {
 		return
 	}
 	stride, ok := s.stride[key]

@@ -1,0 +1,239 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "town",
+  "At": [
+   19,
+   12
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "town": {
+   "Map": "S_xiangyang",
+   "Name": "양양성",
+   "Music": "quiet-water",
+   "PopulationNote": "40v 남양 돌파전 출진 직전 양양성 전진기지. 핵심 지휘관과 남양 밀사, 양양 백성만 배치",
+   "At": [
+    19,
+    12
+   ],
+   "People": {
+    "제갈량": {
+     "At": [
+      15,
+      15
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "번성과 신야를 뚫고 남양성 구원에 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhugeliang",
+       "조인이 번성, 만총과 조홍이 신야를 지키며 성 좌우에 목책과 진영을 길게 둘러쳤습니다. 서황과 조순이 남양성을 꺾기 전에 정면으로 빠르게 돌파해야 합니다."
+      ]
+     ]
+    },
+    "관우": {
+     "At": [
+      13,
+      17
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "guanyu",
+       "번성에서 신야, 남양까지 긴 싸움이 될 것이오. 선봉은 제가 서겠습니다."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      17,
+      17
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "pangtong",
+       "조조가 죽자마자 예주와 서주, 남양까지 들썩이는 걸 보면 조비의 기반이 아직 얕소. 이 기세를 놓치면 안 됩니다."
+      ]
+     ]
+    },
+    "서서": {
+     "At": [
+      11,
+      19
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "xushu",
+       "신야는 예전에 우리가 오래 머물던 고을입니다. 성 좌우에 울타리와 진영을 세워 우회를 막아 두었으니 보병과 창병 진영부터 꺾어야 합니다."
+      ]
+     ]
+    },
+    "남양 밀사": {
+     "At": [
+      19,
+      16
+     ],
+     "Face": "NW",
+     "Sprite": "messenger",
+     "Faction": "han",
+     "Chatter": "후음 공께서 버티고 계십니다|부디 남양을 구해 주십시오",
+     "Talk": [
+      [
+       "남양 밀사",
+       "후음 공과 남양 의병들이 성문을 걸어 잠그고 필사적으로 버티고 있습니다. 왕의 군사가 하루빨리 당도하기만을 기다리고 있습니다!"
+      ]
+     ]
+    },
+    "양양 노인": {
+     "At": [
+      15,
+      21
+     ],
+     "Face": "NE",
+     "Sprite": "commoner_elder",
+     "Faction": "merchant",
+     "Chatter": "조조가 세상을 떴다는군|예주와 서주에서도 난리가 났다더라",
+     "Talk": [
+      [
+       "양양 노인",
+       "북쪽 장사꾼 말로는 조조가 죽고 조비가 황제 자리를 빼앗자 예주와 서주 곳곳에서 의병이 일어났다 합디다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "한중 · 진창 방면",
+   "Reason": "법정·장임·왕평과 함께 장안 쪽 조진을 압박하고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "한중 · 진창 방면",
+   "Reason": "장비와 함께 장안 우회 돌파 작전을 지휘하고 있다"
+  },
+  "zhangren": {
+   "Where": "elsewhere",
+   "Place": "한중 · 진창 방면",
+   "Reason": "장비·법정과 함께 서부 전선에서 조진군을 견제 중이다"
+  },
+  "wangping": {
+   "Where": "elsewhere",
+   "Place": "한중 · 진창 방면",
+   "Reason": "장비군 선봉 보병을 이끌고 관중 방면을 압박 중이다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "한수 도하 선봉 기병대를 점검하고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "궁기병 대열을 정비하며 출진을 기다리고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "돌파 선봉대의 무구를 점검하고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "양양 남문 군영",
+   "Reason": "함진영 중보병을 이끌고 도하 채비를 마쳤다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "양양 성벽",
+   "Reason": "양양 본성 경비와 보급선을 살피고 있다"
+  },
+  "chendao": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "유비 친위 병력을 정비하고 있다"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "출진 부대 편제를 돕고 있다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "관우 선봉대 대열을 점검하고 있다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "양양 북문 군영",
+   "Reason": "도하용 배와 뗏목을 준비하고 있다"
+  },
+  "mifang": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "강릉 후방 군량 수송을 총괄하고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양 군량고",
+   "Reason": "북벌 군량과 마초를 챙기고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "강하의 문빙과 연락하며 강동 동태를 살피고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "양양 관청",
+   "Reason": "북벌 후방 행정과 연락을 맡고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "양양 관청",
+   "Reason": "남양·낙양 방면 첩보를 정리하고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "형주 후방 병참을 관리하고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "상용에서 남양 서쪽 측면을 엄호하고 있다"
+  },
+  "mengda": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "이엄과 함께 상용 방비를 맡고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "상용",
+   "Reason": "상용에서 북벌 지원 병력을 대기시키고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "익주 후방 정무와 군량 조달을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 관청",
+   "Reason": "성도 관청에서 후방 일을 돕고 있다"
+  },
+  "chenzhen": {
+   "Where": "elsewhere",
+   "Place": "강릉성 관청",
+   "Reason": "강동 사신 연락과 후방 정세를 살피고 있다"
+  }
+ }
+}

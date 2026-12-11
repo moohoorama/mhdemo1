@@ -305,6 +305,11 @@
    "ID": "39v",
    "Act": "3막-가상",
    "File": "story39v.json"
+  },
+  {
+   "ID": "40v",
+   "Act": "3막-가상",
+   "File": "story40v.json"
   }
  ],
  "Forks": [

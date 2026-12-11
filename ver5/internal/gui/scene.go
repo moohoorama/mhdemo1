@@ -170,6 +170,7 @@ func (g *Game) enterScene(o core.Observation) bool {
 			g.settleNode(n)
 		}
 	}
+	g.explore = nil
 	s := g.scene
 	s.node, s.held, s.focus = o.Node, map[string]bool{}, ""
 	g.startLine(0)
@@ -1485,7 +1486,7 @@ func (g *Game) bubble(dst *ebiten.Image, v *unitVis, mark string, talking bool) 
 	// or on the walk, where no box is open, from the screen's bottom
 	const margin = 12.0
 	floor := dialogueBox().top
-	if w := g.explore; w != nil && w.talk == nil {
+	if w := g.explore; g.exploring() && w != nil && w.talk == nil {
 		floor = float64(uiH)
 	}
 	bx := max(margin, min(float64(uiW)-margin-w, sx-28*k))

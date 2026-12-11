@@ -1,3 +1,11 @@
+## 2026-12-11 가상모드 40v 남양 돌파전 구현, 후음(이통) 초상·남양성 관청 맵 신설 및 난이도 캘리브레이션
+
+- `tools/illustrations/portraits/fullbody/houyin.png`, `tools/illustrations/portraits/houyin.png`, `ver5/assets/graphics/portraits/houyin.png`, `ver5/assets/data/characters_story.json`: 남양 의병장 후음(실은 42v 관도에서 정체를 드러내는 위장 장수 이통)의 수묵 담채 전신·상체·`256×256` 게임용 초상화 및 캐릭터 데이터(`heavy_infantry`, `discipline`·`composure`·`bodyguard`) 추가.
+- `ver5/tools/mapgen/layouts/hero/map40v.txt`, `ver5/assets/scenario/hero/maps/map40v.json`: `24×40` 남양 분지 자연 지형 종단 돌파 맵 신설 — 남쪽 한수 도하점, 백하·당하 지류와 여울·다리, 불규칙한 복우산맥·구릉·황무지·숲·촌락 사이에 번성(서남)·신야성(중동)·남양성(북서)을 S자로 배치하고, 번성·신야성 좌우에 직교 울타리(목책)와 방어 진영을 둘러 정면/진영 돌파를 유도.
+- `ver5/assets/graphics/maps/S_nanyang_hall.json`, `ver5/assets/graphics/index.json`: 전후 후음 대면용 남양성 관청 전용 장면 맵 신설 및 등록.
+- `ver5/assets/scenario/hero/{story40v.json,explore40v_xiangyang.json,stage40v.json,scenario.json}`, `ver5/assets/scenes/ch40v.json`: 조조 사망·조비 황제 등극과 예주·서주·남양 봉기 급보 도입부(`S_jiangling`), 양양성 출진 탐험(`S_xiangyang`), `B40V 남양 돌파전`(유비·관우·제갈량 필수, 장비·법정·장임·왕평 장안 압박 제외, 번성 조인→신야 만총·조홍→남양 포위 서황·조순 호표기, 남양성 후음 동맹 수비, 비강제 `관우 vs 서황` 일기토, 14턴 속공 보조목표), 전후 남양성 관청 후음 대면(`S_nanyang_hall`) 및 `41v 낙양 근교 대회전` 연결 구현. `rule` AI(`hard`) 캘리브레이션 오프셋 `+5`(`Lv65`, 4/5 승, 평균 24.6턴, 목표 중 `+2 ~ +5` 달성).
+- 결과물: `result/20261211/40v-nanyang-plan/` (`plan.md`, `map_overview.svg`), `result/20261211/40v-nanyang-impl/` (`report.md`, `battlemap.png`, `explore.png`, `scene_intro_1.png`, `scene_after_1.png`, `b40v_clear.mp4`).
+
 ## 2026-12-10 `B28V`·`B25V` 보조목표 밸런스 조정 및 `B31R` 낙봉파 방통 전사 오프닝 컷신 추가
 
 - `ver5/assets/scenario/hero/stage28v.json`: 서·북·동 창고 3곳의 1턴 대기(`since>=1`, `turnstart:ally`) 조건을 제거해 즉시 점령으로 변경하고, 호표기 등장(`spawn-hubao`)을 `round>=8` → `round>=13`(12턴 제한), `wave-hubao`를 `round>=15`, `msg-turn11`을 `round>=11`, `TurnLimit`을 `16` → `20`으로 조정 — 7턴 내 32칸 이동+대기 점령의 물리적 극악 조건을 해소하기 위함.
@@ -6284,3 +6292,4 @@
 - `ver5/assets/data/characters_story.json`: 감녕(`ganning`) 고유특성에 `terrain_footing`(전지형보조)·`side_strike`(횡격)을 추가해 5특성(`기습·금강·전지형보조·횡격` + Lv20 `금범적`) 완성 (`internal/content` 특성 감사 통과)
 - `ver5/assets/data/traits.json`: 감녕이 `side_strike`(횡격)을 함께 보유할 수 있도록 `side_strike`의 `Owner: "guanping"` 전용 제한 해제
 - `ver5/assets/data/classes.json`, `ver5/assets/data/characters_story.json`: 수군(`marine`) Lv30 기본 특성(`Plan`) 및 학습 풀(`Pool`)의 `breakthrough`(돌파)를 `water`(수계)로 교체하고, 반장(`panzhang`) 고유특성에 `armor_pierce`(관통)·`vanguard`(선봉)을 추가해 5특성(`추살·호통·기습·관통·선봉`) 구성 (`internal/content` 병종·특성 감사 통과)
+- `ver5/internal/gui/scene.go`, `ver5/internal/gui/sound.go`, `ver5/internal/gui/scene_footfall_test.go`: 스토리 장면 진입(`enterScene`) 시 이전 탐험의 `g.explore` 상태를 초기화하고 `sceneFootfall`·`bubble`의 탐험 판정을 `g.exploring()`으로 제한 — 13장 소패 조운 작별(`c13-farewell`/`c13-f01b`) 등 탐험(`explore13_farewell`) 직후 이어지는 스토리 장면에서 직전 탐험 NPC 목록(`g.explore.people["조운"]`)이 남아 말발굽·발걸음 효과음이 무음 처리되던 버그 수정 (`result/20261211/ch13-xiaopei-zhaoyun-hoofbeat/`)
