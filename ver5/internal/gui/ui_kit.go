@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"maps"
 	"math"
 	"slices"
 	"strings"
@@ -566,6 +567,10 @@ type shelf struct {
 	head, sub string
 	traits    []traitEntry
 	empty     string
+	dep       []traitEntry // what the officer's deputy holds of the same source (고유 or 병종), shown beside the shelf
+	depName   string
+	held      int // how many of the traits are held and how many there are, before the toggles leave some out
+	total     int
 }
 
 // traitShelves draws the shelves in r, the heads in a column on the left and the chips wrapping to the right,
@@ -708,8 +713,10 @@ func (g *Game) shelvesOf(of *core.Character) []shelf {
 	}
 	rows := g.traitCatalog(of.Def, of.Class, equip, have)
 	depHas := map[string]bool{}
+	var depChar *core.Character
 	if of.Deputy != "" {
 		if dep := g.officer(g.S.View(), of.Deputy); dep != nil && !dep.Dead {
+			depChar = dep
 			if dep.TraitsOverride != nil {
 				for _, id := range *dep.TraitsOverride {
 					depHas[id] = true
@@ -752,6 +759,18 @@ func (g *Game) shelvesOf(of *core.Character) []shelf {
 		}
 	}
 	out[2].sub = joinNames(names)
+	if depChar != nil {
+		out[0].depName, out[1].depName = g.name(depChar.ID), g.name(depChar.ID)
+		for _, e := range g.traitCatalog(depChar.Def, depChar.Class, nil, slices.Collect(maps.Keys(depHas))) {
+			switch {
+			case !e.have:
+			case e.group == "고유":
+				out[0].dep = append(out[0].dep, e)
+			case e.group == "병종":
+				out[1].dep = append(out[1].dep, e)
+			}
+		}
+	}
 	return out
 }
 

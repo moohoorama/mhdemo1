@@ -157,12 +157,39 @@ const shelfStep = 24
 // at the bottom while the shelves scroll above it. It gives the action that learns the picked trait.
 func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rectangle) []action {
 	p := &g.party
-	g.label(dst, fmt.Sprintf("남은 특성치 %d", of.Points), float64(r.Min.X+8), float64(r.Min.Y+4), 15, gold)
-	r.Min.Y += 30
 	shelves := g.shelvesOf(of)
+	hasDeputy := len(shelves[0].dep)+len(shelves[1].dep) > 0 || shelves[0].depName != ""
+	if !hasDeputy {
+		p.showDeputy = false
+	}
+	g.label(dst, fmt.Sprintf("남은 특성치 %d", of.Points), float64(r.Min.X+8), float64(r.Min.Y+10), 15, gold)
+	right := r.Max.X - 4
+	toggle := func(label string, on bool, click func()) {
+		w := int(g.width(label, 15)) + 28
+		g.toggleBtn(dst, image.Rect(right-w, r.Min.Y+2, right, r.Min.Y+2+touchH-8), label, on, click)
+		right -= w + 6
+	}
+	toggle("미획득 보기", !p.hideUnlearned, func() { p.hideUnlearned = !p.hideUnlearned })
+	if hasDeputy {
+		toggle("부관 보기", p.showDeputy, func() { p.showDeputy = !p.showDeputy })
+	}
+	r.Min.Y += touchH
+	for i := range shelves {
+		shelves[i].total = len(shelves[i].traits)
+		for _, e := range shelves[i].traits {
+			if e.have {
+				shelves[i].held++
+			}
+		}
+		shelves[i].traits = g.shelfShown(shelves[i].traits, p.hideUnlearned)
+		shelves[i].dep = g.shelfShown(shelves[i].dep, p.hideUnlearned)
+	}
 	all := []traitEntry{}
 	for _, s := range shelves {
 		all = append(all, s.traits...)
+		if p.showDeputy {
+			all = append(all, s.dep...)
+		}
 	}
 	var picked *traitEntry
 	if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.id == p.trait }); i >= 0 {
@@ -206,7 +233,7 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	if picked != nil {
 		pick = picked.id
 	}
-	g.shelfCards(dst, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH), shelves, pick, &p.shelves, func(id string) { p.trait = id })
+	g.shelfCards(dst, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH), shelves, p.showDeputy, pick, &p.shelves, func(id string) { p.trait = id })
 	if picked == nil {
 		return nil
 	}
@@ -226,73 +253,122 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	return []action{{fmt.Sprintf("%s 배우기 · %d", g.traitName(picked.id), picked.cost), true, learn}}
 }
 
-// shelfCards draws the shelves in r, a card each 10 apart: the head, where the traits come from and how many are
-// learned on the left, the chips wrapping to the right, pick ringed. When the cards are taller than r they scroll
-// by the wheel, by dragging or by the scrollbar on the right (l.top in shelfSteps), clipped to r.
-func (g *Game) shelfCards(dst *ebiten.Image, r image.Rectangle, shelves []shelf, pick string, l *tableList, choose func(id string)) {
-	const headW, pad, gap = 92, 10, 10
+// shelfShown is the entries sorted for the shelves, the ones not held left out when hide is set.
+func (g *Game) shelfShown(es []traitEntry, hide bool) []traitEntry {
+	out := slices.Clone(es)
+	if hide {
+		out = slices.DeleteFunc(out, func(e traitEntry) bool { return !e.have })
+	}
+	g.sortTraits(out)
+	return out
+}
+
+// shelfCards draws the shelves in r, a card each 10 apart: the head on top (where the traits come from, whose, how
+// many are learned) and the chips under it over the card's whole width, pick ringed. With dep set the 고유 and 병종
+// cards are cut in half, the right half (blue) holding what the deputy has. When the cards are taller than r they
+// scroll by the wheel, by dragging or by the scrollbar on the right (l.top in shelfSteps), clipped to r.
+func (g *Game) shelfCards(dst *ebiten.Image, r image.Rectangle, shelves []shelf, dep bool, pick string, l *tableList, choose func(id string)) {
+	const pad, gap, headH = 10, 10, 26
 	right := r.Max.X - tableBarW - 4 // room for the scrollbar
-	chipsX := r.Min.X + pad + headW
-	lines := func(s shelf) int {
-		n, x := 1, chipsX
-		for _, e := range s.traits {
-			if w := g.traitChipW(e); x+w > right-pad && x > chipsX {
-				n, x = n+1, chipsX
+	type layout struct {
+		split           bool
+		left, rightHalf []chipSpot
+		height          int
+		mid             int
+	}
+	build := func(right int) ([]layout, int) {
+		ls := make([]layout, len(shelves))
+		total := 0
+		for i, s := range shelves {
+			ly := layout{split: dep && i < 2}
+			lines := 1
+			if ly.split {
+				ly.mid = r.Min.X + (right-r.Min.X)/2
+				var n int
+				ly.left, n = g.chipFlow(s.traits, r.Min.X+pad, ly.mid-pad)
+				lines = max(lines, n)
+				ly.rightHalf, n = g.chipFlow(s.dep, ly.mid+pad, right-pad)
+				lines = max(lines, n)
+			} else {
+				var n int
+				ly.left, n = g.chipFlow(s.traits, r.Min.X+pad, right-pad)
+				lines = max(lines, n)
 			}
-			x += g.traitChipW(e) + 6
+			ly.height = pad + headH + lines*touchH + pad
+			ls[i] = ly
+			total += ly.height + gap
 		}
-		return n
+		return ls, total - gap
 	}
-	heights := make([]int, len(shelves))
-	total := 0
-	for i, s := range shelves {
-		heights[i] = max(68, lines(s)*touchH+2*pad)
-		total += heights[i] + gap
-	}
-	total -= gap
+	layouts, total := build(right)
 	steps := max(0, int(math.Ceil(float64(total-r.Dy())/shelfStep)))
+	if steps == 0 {
+		right = r.Max.X
+		layouts, total = build(right)
+	}
 	l.top = max(0, min(l.top, steps))
 	l.end = steps
 	area := -1
 	if steps > 0 {
 		area = g.beginScroll(r, l, shelfStep)
-	} else {
-		right = r.Max.X
 	}
 	clip := clipped(dst, r)
 	g.buttonClip = r
+	chips := func(es []traitEntry, spots []chipSpot, top int) {
+		for i, e := range es {
+			sp := spots[i]
+			cy := top + sp.line*touchH
+			if sp.gap.line != 0 {
+				gx := float32(sp.x - sp.gap.w/2)
+				if sp.gap.line == 1 {
+					rect(clip, gx, float32(cy+9), 1, 30, goldDim)
+				} else {
+					for y := cy + 9; y < cy+39; y += 6 {
+						rect(clip, gx, float32(y), 1, 3, goldDim)
+					}
+				}
+			}
+			id := e.id
+			g.traitChip(clip, sp.x, cy, e, e.id == pick, func() { choose(id) })
+		}
+	}
 	y := r.Min.Y - l.top*shelfStep
 	for i, s := range shelves {
-		c := image.Rect(r.Min.X, y, right, y+heights[i])
+		ly := layouts[i]
+		c := image.Rect(r.Min.X, y, right, y+ly.height)
 		if c.Max.Y > r.Min.Y && c.Min.Y < r.Max.Y {
 			g.card(clip, c)
-			hx, hy := float64(c.Min.X+pad+4), float64(c.Min.Y+pad+2)
+			headRight := c.Max.X - pad
+			if ly.split {
+				headRight = ly.mid - pad
+			}
+			hx, hy := float64(c.Min.X+pad+4), float64(c.Min.Y+pad)
 			g.label(clip, s.head, hx, hy, 14, ink)
+			sx := hx + g.width(s.head, 14) + 8
 			if s.sub != "" {
-				g.label(clip, ellipsis(g, s.sub, 12, headW-10), hx, hy+20, 12, muted)
+				g.label(clip, ellipsis(g, s.sub, 12, max(0, headRight-int(sx)-80)), sx, hy+2, 12, muted)
 			}
-			learned := 0
-			for _, e := range s.traits {
-				if e.have {
-					learned++
+			count := fmt.Sprintf("%d / %d 배움", s.held, s.total)
+			g.label(clip, count, float64(headRight)-g.width(count, 11), hy+3, 11, faintInk)
+			if len(s.traits) == 0 && s.empty != "" {
+				g.label(clip, s.empty, float64(c.Min.X+pad+4), float64(c.Min.Y+pad+headH+14), 12, faintInk)
+			}
+			chips(s.traits, ly.left, c.Min.Y+pad+headH)
+			if ly.split {
+				half := image.Rect(ly.mid, c.Min.Y+3, c.Max.X-3, c.Max.Y-3)
+				rect(clip, float32(half.Min.X), float32(half.Min.Y), float32(half.Dx()), float32(half.Dy()), color.NRGBA{R: 30, G: 54, B: 76, A: 150})
+				rect(clip, float32(half.Min.X), float32(half.Min.Y), 1, float32(half.Dy()), depRim)
+				dx := float64(ly.mid + pad + 4)
+				g.label(clip, "부관", dx, hy, 14, depInk)
+				if s.depName != "" {
+					g.label(clip, s.depName, dx+g.width("부관", 14)+8, hy+2, 12, depInk)
 				}
-			}
-			if len(s.traits) > 0 {
-				g.label(clip, fmt.Sprintf("%d / %d 배움", learned, len(s.traits)), hx, hy+38, 11, faintInk)
-			}
-			x, cy := chipsX, c.Min.Y+pad
-			if len(s.traits) == 0 {
-				g.label(clip, s.empty, float64(x), float64(cy+14), 12, faintInk)
-			}
-			for _, e := range s.traits {
-				if w := g.traitChipW(e); x+w > c.Max.X-pad && x > chipsX {
-					x, cy = chipsX, cy+touchH
-				}
-				id := e.id
-				x += g.traitChip(clip, x, cy, e, e.id == pick, func() { choose(id) }) + 6
+				n := fmt.Sprintf("%d개", len(s.dep))
+				g.label(clip, n, float64(c.Max.X-pad)-g.width(n, 11), hy+3, 11, depInk)
+				chips(s.dep, ly.rightHalf, c.Min.Y+pad+headH)
 			}
 		}
-		y += heights[i] + gap
+		y += ly.height + gap
 	}
 	g.buttonClip = image.Rectangle{}
 	if steps > 0 {

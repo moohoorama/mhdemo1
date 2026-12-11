@@ -249,7 +249,6 @@ type Trait struct {
 	Name, Desc string
 	Kind       string // strategy (책략), tactic (전법) or talent (특기): the icon's shape
 	Tone       string // attack, heal, buff, debuff, guard, move or craft: the icon's colour
-	Group, Sub string // the column (공격·방어·공간·책략·견제·지원) and the cluster inside it where the trait list files it
 	Owner      string // officer who may keep this trait in their personal list
 	Cost       int    // learning cost; 0 = given only
 	Requires   []string
