@@ -25,6 +25,7 @@ type scenePiece struct {
 	shadow Sprite          // its ground shadow, nil Image for none
 	image  *ebiten.Image   // a piece of several pictures drawn once at its Rect, so a frame draws it in one go
 	anims  []scenemap.Draw // the looping strips it carries (a campfire's flames), played over it
+	lines  []scenemap.Draw // the foam round it where it stands in a flood (scenemap.DrawWaterline), lapping each frame
 }
 
 // sceneLevel is a raised ground of the plan: its tops baked once like the ground, and the shadows cast on them this
@@ -55,6 +56,9 @@ func (f *Field) makeScenePlan() error {
 			continue
 		}
 		fl := sceneFlat{sheet: sheetFor(img), src: img.Bounds(), rect: f.planRect(d, ox, oy), color: noTint, water: isWater}
+		if d.Kind == scenemap.DrawFlood {
+			fl.sheet, fl.flood = f.A.floodAtlas(), d.Tile+1
+		}
 		if d.Tint != "" { // a picture in greys takes its colour (scenemap.Tint)
 			var cs ebiten.ColorScale
 			cs.ScaleWithColor(hexColor(d.Tint))
@@ -65,6 +69,7 @@ func (f *Field) makeScenePlan() error {
 		}
 		f.sceneFlat = append(f.sceneFlat, fl)
 	}
+	f.layFloaters(ox, oy)
 	lit := len(f.night.props)
 	defer func() { f.pieceLights = [2]int{lit, len(f.night.props)} }()
 	f.addScenePieces(plan.Solid, 0)
@@ -254,6 +259,7 @@ type sceneFlat struct {
 	color  [4]float32
 	clip   []image.Point
 	water  bool              // a water tile: the water frame of the moment instead of src
+	flood  int               // a flood tile + 1 (scenemap.DrawFlood): its frame of the moment on floodAtlas; 0 for none
 	frames []image.Rectangle // ground put together with water (makeSceneGround): its src at each water frame
 }
 
@@ -279,6 +285,8 @@ func (f *Field) drawSceneFlat(dst *ebiten.Image, frame int) {
 		sheet, src := fl.sheet, fl.src
 		if fl.water {
 			sheet, src = wSheet, wSrc
+		} else if fl.flood > 0 {
+			src = floodFrame(fl.flood-1, int(f.clockMS/floodFrameMS)%floodFrames)
 		} else if fl.frames != nil {
 			src = fl.frames[frame%len(fl.frames)]
 		}
@@ -310,17 +318,22 @@ func (f *Field) addScenePieces(pieces []scenemap.Piece, level int) {
 		p.Anchor = [2]float64{p.Anchor[0] + ox, p.Anchor[1] + oy}
 		sp := scenePiece{Piece: p, level: level}
 		for _, d := range p.Draws {
-			if d.Kind == scenemap.DrawAnim {
+			switch d.Kind {
+			case scenemap.DrawAnim:
 				sp.anims = append(sp.anims, d)
+			case scenemap.DrawWaterline:
+				sp.lines = append(sp.lines, d)
 			}
 		}
 		for _, l := range p.Lights {
 			f.night.props = append(f.night.props, scenemap.Light{X: l.X + ox, Y: l.Y + oy, Radius: l.Radius, Glow: l.Glow})
 		}
-		if len(p.Draws)-len(sp.anims) > 1 {
+		if len(p.Draws)-len(sp.anims)-len(sp.lines) > 1 {
 			sp.image = ebiten.NewImage(p.Rect.Dx(), p.Rect.Dy())
 			for _, d := range p.Draws {
-				f.drawPlan(sp.image, d, ox-float64(p.Rect.Min.X), oy-float64(p.Rect.Min.Y), nil)
+				if d.Kind != scenemap.DrawWaterline {
+					f.drawPlan(sp.image, d, ox-float64(p.Rect.Min.X), oy-float64(p.Rect.Min.Y), nil)
+				}
 			}
 		}
 		sunk := slices.ContainsFunc(p.Draws, func(d scenemap.Draw) bool { return d.Kind == scenemap.DrawWaterline })
@@ -353,7 +366,7 @@ func (f *Field) planImage(d scenemap.Draw) (*ebiten.Image, image.Point) {
 	case scenemap.DrawFlood:
 		return f.A.floodTile(d.Tile), image.Pt(-16, 0)
 	case scenemap.DrawWaterline:
-		return f.A.waterline(d.Line)
+		return f.A.waterline(d.Line, 0)
 	}
 	return nil, image.Point{}
 }
@@ -464,6 +477,9 @@ func (f *Field) sceneItems() []drawItem {
 				f.Canvas.DrawImage(p.image, op)
 			} else {
 				for _, d := range p.Draws {
+					if d.Kind == scenemap.DrawWaterline {
+						continue // drawn below, at the flood's frame
+					}
 					op := &ebiten.DrawImageOptions{}
 					f.shadeScenery(f.Canvas, op, p.Anchor[0], p.Anchor[1])
 					if f.drawAnim(d, p.Anchor, ox, oy, op) {
@@ -471,6 +487,9 @@ func (f *Field) sceneItems() []drawItem {
 					}
 					f.drawPlan(f.Canvas, d, ox, oy, op)
 				}
+			}
+			for _, d := range p.lines {
+				f.drawWaterline(d, ox, oy)
 			}
 			for _, d := range p.anims {
 				f.drawStrip(d, ox, oy)
@@ -556,6 +575,20 @@ func (f *Field) drawAnim(d scenemap.Draw, anchor [2]float64, ox, oy float64, op 
 	f.renderOp(f.Canvas, op)
 	f.Canvas.DrawImage(s.Image, op)
 	return true
+}
+
+// drawWaterline draws the foam round something standing in a flood (scenemap.DrawWaterline) at the flood's frame of
+// the moment, at canvas offset (ox, oy).
+func (f *Field) drawWaterline(d scenemap.Draw, ox, oy float64) {
+	img, at := f.A.waterline(d.Line, int(f.clockMS/floodFrameMS)%floodFrames)
+	if img == nil {
+		return
+	}
+	op := &ebiten.DrawImageOptions{}
+	f.shadeScenery(f.Canvas, op, ox+float64(at.X), oy+float64(at.Y))
+	op.GeoM.Translate(ox+float64(at.X), oy+float64(at.Y))
+	f.renderOp(f.Canvas, op)
+	f.Canvas.DrawImage(img, op)
 }
 
 // drawStrip draws a looping strip an object carries (scenemap.DrawAnim, top left at canvas offset (ox, oy)) at its

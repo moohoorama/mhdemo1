@@ -109,6 +109,9 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 		head += 16 + g.width(money, 15)
 	}
 	w := min(max(need, int(head)), safe.Dx()-12-12-8-infoW)
+	if portrait { // a strip across the screen: the slots wrap into rows and the party's summary sits on the head
+		w = safe.Dx() - 24
+	}
 	cols := max(1, min(len(slots), (w-2*cornerPad+cornerGap)/(cornerSlotW+cornerGap)))
 	rows := max(1, (len(slots)+cols-1)/cols)
 	k := g.foldK(&g.leftFold, g.leftFolded)
@@ -126,6 +129,13 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 		x += g.width(place, 15) + 8
 	}
 	g.label(dst, sub, x, headTextY(r.Min.Y, 15)+2, 13, muted)
+	if portrait && g.leftNote != "" {
+		nx := float64(r.Max.X-12) - g.width(g.leftNote, 13)
+		if money != "" {
+			nx -= 16 + g.width(money, 15)
+		}
+		g.label(dst, g.leftNote, nx, headTextY(r.Min.Y, 15)+2, 13, muted)
+	}
 	if money != "" {
 		if strings.HasPrefix(money, "돈 ") {
 			g.moneyLabel(dst, float64(r.Max.X-12), float64(r.Min.Y+8), 15)
@@ -151,8 +161,13 @@ func (g *Game) cornerButtons(dst *ebiten.Image, x, y int, party func()) {
 	rect(dst, float32(x+8), float32(y), float32(infoW-16), 1, goldDim)
 	sw := (infoW - 2*cornerPad - cornerGap) / 2
 	by := y + 1 + cornerPad
-	g.centeredBtn(dst, image.Rect(x+cornerPad, by, x+cornerPad+sw, by+cornerBtnH), "관리", party)
-	manage := image.Rect(x+cornerPad, by, x+cornerPad+sw, by+cornerBtnH)
+	g.manageMenu(dst, image.Rect(x+cornerPad, by, x+cornerPad+sw, by+cornerBtnH),
+		image.Rect(x+cornerPad+sw+cornerGap, by, x+cornerPad+2*sw+cornerGap, by+cornerBtnH), party)
+}
+
+// manageMenu draws the buttons 관리 (the party, nil while it cannot open) and 메뉴 in the rectangles given.
+func (g *Game) manageMenu(dst *ebiten.Image, manage, menu image.Rectangle, party func()) {
+	g.centeredBtn(dst, manage, "관리", party)
 	if party != nil && g.overlay() == "" {
 		if _, _, _, ok := g.gearStep(); ok {
 			g.guideRim(dst, manage)
@@ -160,7 +175,24 @@ func (g *Game) cornerButtons(dst *ebiten.Image, x, y int, party func()) {
 			g.promoteRim(dst, manage)
 		}
 	}
-	g.centeredBtn(dst, image.Rect(x+cornerPad+sw+cornerGap, by, x+cornerPad+2*sw+cornerGap, by+cornerBtnH), "메뉴", func() { g.openOverlay("menu") })
+	g.centeredBtn(dst, menu, "메뉴", func() { g.openOverlay("menu") })
+}
+
+// exploreBarH is the portrait walk's bottom bar: the 관리 and 메뉴 buttons, big enough for a thumb.
+const exploreBarH = cornerPad + touchH + 8 + cornerPad
+
+// exploreBarTop is where the bar's top edge is; it stands inside the safe area, clear of the gesture edge.
+func exploreBarTop() int { return safe.Max.Y - 12 - exploreBarH }
+
+// exploreBar is the bottom bar of the walk on a portrait screen.
+func (g *Game) exploreBar(dst *ebiten.Image, party func()) {
+	r := image.Rect(safe.Min.X+12, exploreBarTop(), safe.Max.X-12, safe.Max.Y-12)
+	g.window(dst, r)
+	g.block(r)
+	sw := (r.Dx() - 2*cornerPad - cornerGap) / 2
+	y0, y1 := r.Min.Y+cornerPad, r.Max.Y-cornerPad
+	g.manageMenu(dst, image.Rect(r.Min.X+cornerPad, y0, r.Min.X+cornerPad+sw, y1),
+		image.Rect(r.Min.X+cornerPad+sw+cornerGap, y0, r.Max.X-cornerPad, y1), party)
 }
 
 // rightPanel is the panel in the upper right of the screens without the battle's HUD panel: a summary of the
@@ -269,12 +301,22 @@ func (g *Game) storyPanels(dst *ebiten.Image, o core.Observation) {
 		}
 		skip = g.skipSlot()
 	}
+	walking := o.Dialogue.Kind == "explore" && g.explore != nil
+	if portrait && walking {
+		g.leftNote = g.partySummary(o)
+	}
 	g.leftPanel(dst, place, g.chapterName(o.Node), money, g.speedSlot(), zoom, g.autoSlot(), skip)
+	g.leftNote = ""
 	var party func()
-	if o.Dialogue.Kind == "explore" && g.explore != nil && g.explore.talk == nil {
+	if walking && g.explore.talk == nil {
 		party = func() { g.openOverlay("party") }
 	}
-	g.rightPanel(dst, g.partySummary(o), party)
+	switch {
+	case !portrait:
+		g.rightPanel(dst, g.partySummary(o), party)
+	case walking && g.explore.talk == nil:
+		g.exploreBar(dst, party)
+	}
 }
 
 // battleLeftPanel is the left panel of a battle and of its deployment, where the head counts who is placed. A

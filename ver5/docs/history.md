@@ -1,3 +1,13 @@
+## 2026-12-11 세로 화면 1단계 장면·탐험: 세로 대화 상자, 위쪽 띠·아래쪽 바, `mapView`
+
+- `ver5/internal/gui/dialogue_box.go`: `dialogueLayout`에 `textTop`·`tall`을 더하고 `tallDialogueBox`(세로: 좌우 30을 뺀 폭, 높이 화면의 26%, 글자 `boxFont` 그대로, 초상 150이 상자 왼쪽 위에 걸치고 이름표는 그 오른쪽, 상자는 늘 전체 폭)를 추가, `dialogueFit`·`drawDialogue`가 `textTop`을 쓰고 세로면 초상·이름표를 새 자리에 그림, 맨 나레이션 글자는 `safe.Max.Y` 위 — 세로에서 글자 수가 늘고 초상이 글자를 가리지 않게. 상자 무늬·진영색·테두리는 `drawBoxBody` 그대로(가로 출력 동일).
+- `ver5/internal/gui/portrait_view.go`(신설): `g.mapView()`(위 띠와 아래 층 사이의 보이는 맵 사각형, 가로는 화면 전체)와 `g.mapBias()`(그 가운데를 화면 가운데로 맞추려는 카메라 보정, 가로 0) — 카메라가 대상을 맵이 보이는 영역의 가운데에 두게.
+- `ver5/internal/gui/{scene.go,windows.go}`: `sceneCam`·`keepInView`(정지 구역 판정)·`focus`가 `mapBias`를 쓰고, `bubble`·`bubbleRect`는 `bubbleSize`(세로에서 말풍선 폭을 화면의 70%로 제한)를 쓰며 탐험 중 세로 말풍선 바닥은 아래쪽 바 위 — 인물이 위 띠·대화 상자 밑에 가려지지 않게.
+- `ver5/internal/gui/{hud_corner.go,game.go}`: 세로 `leftPanel`을 안전 영역 폭-24의 띠로 하고 머리줄에 파티 요약(`leftNote`)을 얹으며, 세로 탐험에서는 오른쪽 패널 대신 화면 아래 안쪽에 `관리`·`메뉴` 큰 단추 바(`exploreBar`, `touchH` 이상)를 둠(장면에서는 오른쪽 패널을 숨김). `cornerButtons`의 단추 그리기를 `manageMenu`로 나눠 두 곳이 같이 씀 — 세로 3층 배치.
+- `ver5/internal/gui/scenario.go`: `클릭: 넘기기` 글자가 안전 영역을 따름.
+- `ver5/internal/gui/orientation_test.go`: 세로 대화 상자가 안전 영역 안에 있는지, `mapView`·`mapBias`·아래 바 자리 테스트.
+- `ver5/internal/gui/uidemo_zz_tmpcutoff.go`(임시): `-ui zz-cutoff -stage all|노드,…`로 모든 장면 노드의 줄마다 이름 있는 인물이 보이는 맵 밖에 나가는지 출력 — 세로에서 잘리는 장면 목록(`result/20261211/portrait-mode/stage1/cutoff-scenes.md`)용.
+
 ## 2026-12-11 세로 화면 0단계 기반: 방향 무관 base, 안전 영역, 화면 방향 설정·Android 브리지
 
 - `ver5/internal/gui/skin.go`: `fit`의 `base`를 `min(긴변/Width, 짧은변/Height)`로 바꿔 가로·세로가 같은 값을 갖게 하고(가로는 이전과 동일), 전역 `portrait`·`safe`(UI px)와 `SetSafeArea`(기기 px, 잠금 저장)·`setSafe`·`setPortrait`·`g.reoriented()`(방향이 바뀌면 드래그 상태 종료)를 추가, `renderFrame`이 `portrait`/`safe`도 저장·복원, `uiBounds`는 안전 영역을 반영 — 세로 배치와 펀치홀 회피의 기반.

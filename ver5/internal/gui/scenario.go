@@ -351,7 +351,7 @@ func (g *Game) scenario(dst *ebiten.Image, o core.Observation) {
 		g.blackOut(dst, g.scene.fade)
 		if g.sceneBusy() { // the line waits for its beats
 			g.lineTyping = startTyping(g.textSeconds)
-			g.label(dst, "클릭: 넘기기", float64(uiW-150), float64(uiH-40), 13, muted)
+			g.label(dst, "클릭: 넘기기", float64(safe.Max.X-150), float64(safe.Max.Y-40), 13, muted)
 			return
 		}
 	}

@@ -27,21 +27,38 @@ var dragonTeal = [3]float32{.31, .40, .40}
 // dialogueLayout is where the dialogue goes on the UI canvas: the box's top and height, its
 // left edge (right of the portrait), its right limit, the portrait's size and the text size.
 // A low screen gets a lower box, a smaller portrait and smaller text.
-type dialogueLayout struct{ top, h, left, right, portrait, font float64 }
+// tall is the portrait screen's layout: a wide low box with the portrait overlapping its upper left, the first line
+// of text textTop below the box's top.
+type dialogueLayout struct {
+	top, h, left, right, portrait, font, textTop float64
+	tall                                         bool
+}
 
 func dialogueBox() dialogueLayout {
 	return dialogueBoxFor(uiW, uiH)
 }
 
 func dialogueBoxFor(width, height int) dialogueLayout {
-	h := max(150, min(190, math.Round(float64(height)*.24)))
-	p := min(portraitW, h+10)
 	var l, r, bt float64 // the canvas's unsafe edges, which text and the portrait keep clear of
 	if width == uiW && height == uiH {
 		l, r, bt = float64(safe.Min.X), float64(uiW-safe.Max.X), float64(uiH-safe.Max.Y)
+		if portrait {
+			return tallDialogueBox(width, height, l, r, bt)
+		}
 	}
+	h := max(150, min(190, math.Round(float64(height)*.24)))
+	p := min(portraitW, h+10)
 	return dialogueLayout{top: float64(height) - 30 - h - bt, h: h, left: l + 36 + p + 16, right: float64(width) - 30 - r, portrait: p,
-		font: boxFont * max(.85, h/190)}
+		font: boxFont * max(.85, h/190), textTop: 34}
+}
+
+// tallDialogueBox is the box on a portrait screen: the screen's width less 30 a side, a third of its height, the
+// speaker's portrait standing over its upper left corner and the name tag beside it.
+func tallDialogueBox(width, height int, l, r, bt float64) dialogueLayout {
+	h := math.Round(float64(height) * .26)
+	const p = 150.0
+	return dialogueLayout{top: float64(height) - 30 - h - bt, h: h, left: l + 30, right: float64(width) - 30 - r, portrait: p,
+		font: boxFont, textTop: p*.4 + 18, tall: true}
 }
 
 func (g *Game) dialogueFit(s string, width, height int) (dialogueLayout, string, bool) {
@@ -53,7 +70,7 @@ func (g *Game) dialogueFit(s string, width, height int) (dialogueLayout, string,
 	}
 	wrapped := wrapWidth(s, f, maxText)
 	lines := strings.Count(wrapped, "\n") + 1
-	need := math.Max(b.h, 34+float64(lines)*b.font*1.45+18)
+	need := math.Max(b.h, b.textTop+float64(lines)*b.font*1.45+18)
 	if need > float64(height)*.8 {
 		return b, wrapped, false
 	}
@@ -200,6 +217,9 @@ func (g *Game) drawDialogue(dst *ebiten.Image, l line, text string, done bool, k
 			widest = max(widest, measure(s, f))
 		}
 		target := max(120, min(math.Ceil(widest+2*boxPad), b.right-b.left))
+		if b.tall { // the portrait and the name tag need the box's whole width
+			target = b.right - b.left
+		}
 		a.speakerChanged = a.key == "" || strings.Join(l.speakers, "·") != strings.SplitN(a.key, "|", 2)[0]
 		a.key = key
 		a.retarget(target, g.factionTint(l.speakers))
@@ -215,6 +235,9 @@ func (g *Game) drawDialogue(dst *ebiten.Image, l line, text string, done bool, k
 	if len(l.speakers) > 0 {
 		size := b.portrait
 		px, py := float64(safe.Min.X)+36, b.top+b.h-size+8*(1-in)
+		if b.tall {
+			px, py = b.left+16, b.top-size*.6+8*(1-in)
+		}
 		src := g.assets.portrait(l.portrait)
 		if _, c, ok := g.character(l.speakers[0]); ok && l.portrait == "" {
 			src = g.storyPortrait(c)
@@ -234,7 +257,7 @@ func (g *Game) drawDialogue(dst *ebiten.Image, l line, text string, done bool, k
 	if !done {
 		shown = prefixLines(wrapped, len([]rune(text)))
 	}
-	tx, ty := b.left+boxPad, b.top+34
+	tx, ty := b.left+boxPad, b.top+b.textTop
 	write(sub, shown, f, tx, ty+2, color.NRGBA{A: 178})
 	write(sub, shown, f, tx, ty, color.NRGBA{R: 236, G: 230, B: 214, A: 255})
 
@@ -254,6 +277,9 @@ func (g *Game) drawDialogue(dst *ebiten.Image, l line, text string, done bool, k
 			pw += measure(sub, sf) + 7
 		}
 		x, y := b.left+8, b.top-38+6*(1-pk)
+		if b.tall {
+			x, y = b.left+16+b.portrait+12, b.top+8+6*(1-pk)
+		}
 		al := uint8(255 * pk)
 		rect(dst, float32(x+2), float32(y+3), float32(pw), 28, color.NRGBA{A: uint8(float64(al) * .5)})
 		for i := float32(0); i < 4; i++ {
@@ -306,7 +332,7 @@ func (g *Game) drawBareNarration(dst *ebiten.Image, l line, key string) {
 func (g *Game) drawBareText(dst *ebiten.Image, text string, shown int, alpha float64) {
 	f := g.serif(25, 700)
 	w := min(980, float64(uiW)*.84)
-	x, y := (float64(uiW)-w)/2, float64(uiH)-136
+	x, y := (float64(uiW)-w)/2, float64(safe.Max.Y)-136
 	left := shown
 	for i, row := range strings.Split(wrapWidth(text, f, w), "\n") {
 		r := []rune(row)

@@ -268,7 +268,7 @@ func (g *Game) sceneCam() (float64, float64) {
 		dx, dy := g.reelOffset()
 		x, y = x+dx, y+dy
 	}
-	return x, y - 20
+	return x, y - 20 + g.mapBias()
 }
 
 // setSceneTime darkens or tints the scene: night is the battle maps' night, dusk and dawn a lighter wash,
@@ -586,6 +586,8 @@ func (g *Game) keepInView(tx, ty float64) (float64, float64) {
 	mid := feet - v.top/2
 	vp := g.battleViewport()
 	hw, hh := float64(vp.Dx())/2/g.zoom, float64(vp.Dy())/2/g.zoom
+	bias := g.mapBias() // the zone is judged round the middle of the map's view
+	ty -= bias
 	zw, zh := storage.DefaultSettings().CamZone()
 	if g.S != nil {
 		zw, zh = g.S.Settings.CamZone()
@@ -596,6 +598,7 @@ func (g *Game) keepInView(tx, ty float64) (float64, float64) {
 	if math.Abs(mid-ty) > hh*float64(zh)/100 {
 		ty = mid
 	}
+	ty += bias
 	box := dialogueBox().top * uiPx / worldPx
 	floor := (box-float64(vp.Min.Y+vp.Dy()/2))/g.zoom - math.Max(8, hh*.2) // a little above the scroll's top edge
 	// with no room for both, the feet stay above the scroll
@@ -1456,10 +1459,19 @@ func (g *Game) drawGlow(dst *ebiten.Image) {
 func (g *Game) bubbleRect(v *unitVis, text string) image.Rectangle {
 	x, y := g.field.Center(v.u, v.v)
 	sx, sy := worldToUI(g.toScreen(x, y-v.lift-g.field.groundLift(v.u, v.v)-v.top))
-	k := g.bubbleScale()
-	w, h := g.assets.Bubble.Size("", text)
-	w, h = w*k, h*k
+	w, h, k := g.bubbleSize(text)
 	return image.Rect(int(sx-28*k), int(sy-h), int(sx-28*k+w), int(sy))
+}
+
+// bubbleSize is the size of the balloon over text on the UI and the scale it is drawn at: on a narrow portrait
+// screen a wide one is shrunk to 70% of the screen's width.
+func (g *Game) bubbleSize(text string) (w, h, k float64) {
+	k = g.bubbleScale()
+	w, h = g.assets.Bubble.Size("", text)
+	if portrait && w*k > float64(uiW)*.7 {
+		k = float64(uiW) * .7 / w
+	}
+	return w * k, h * k, k
 }
 
 // bubbleScale is the size of the balloons over people: drawn for a story scene's zoom 2, half that for the title's
@@ -1479,15 +1491,16 @@ func (g *Game) bubble(dst *ebiten.Image, v *unitVis, mark string, talking bool) 
 	}
 	x, y := g.field.Center(v.u, v.v)
 	sx, sy := worldToUI(g.toScreen(x, y-v.lift-g.field.groundLift(v.u, v.v)-v.top))
-	k := g.bubbleScale()
-	w, h := g.assets.Bubble.Size("", mark)
-	w, h = w*k, h*k
+	w, h, k := g.bubbleSize(mark)
 	// a speaker off the screen talks from its edge, the tail turned toward where they stand; above the dialogue box,
 	// or on the walk, where no box is open, from the screen's bottom
 	const margin = 12.0
 	floor := dialogueBox().top
 	if w := g.explore; g.exploring() && w != nil && w.talk == nil {
 		floor = float64(uiH)
+		if portrait {
+			floor = float64(exploreBarTop())
+		}
 	}
 	bx := max(margin, min(float64(uiW)-margin-w, sx-28*k))
 	by := max(margin, min(floor-margin-h, sy-h))

@@ -430,6 +430,7 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 func (g *Game) focus(u, v int) {
 	if g.field != nil {
 		g.camX, g.camY = g.field.Center(float64(u), float64(v))
+		g.camY += g.mapBias()
 	}
 }
 

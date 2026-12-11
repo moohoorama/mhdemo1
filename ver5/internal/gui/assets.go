@@ -70,8 +70,9 @@ type Assets struct {
 	Props           map[string]Prop
 	Scenery         *Scenery                 // ground decoration and pines; nil when graphics/map/scenery.json is absent
 	diamonds        map[string]*ebiten.Image // game cell diamonds by colour (field_scene.go)
-	floods          map[int]*ebiten.Image    // flood water over a small tile by its scenemap.DrawFlood tile (field_flood.go)
-	waterlines      map[[4]int]*ebiten.Image // foam lines round what stands in a flood, by shape (field_flood.go)
+	floodSheet      *ebiten.Image            // flood water of every scenemap.DrawFlood tile at every frame (field_flood.go)
+	floats          map[int][]*ebiten.Image  // flotsam on a flood by its art, one picture a flood frame (field_flood_debris.go)
+	waterlines      map[[6]int]*ebiten.Image // foam lines round what stands in a flood, by shape, lag and frame (field_flood.go)
 	SceneRules      *scenemap.Catalog        // the scene map rules (internal/scenemap) and the decoration's scatter
 	Projectiles     Shots                    // thrown stones, their shadows and their landing dust
 	Weather         Shots                    // battlefield weather pixel-art particles (rain, wind, fog, snow)

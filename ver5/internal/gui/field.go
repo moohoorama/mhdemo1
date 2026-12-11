@@ -73,6 +73,7 @@ type Field struct {
 	afloat                       *ebiten.Image            // viewport scratch where a boat and its crew are put together
 	ripples                      map[[3]int]*ebiten.Image // the half rings round wading legs by size, side and zoom (rippleRing)
 	scenePieces                  []scenePiece             // a format 2 scene map's standing layer, see makeScenePlan
+	floaters                     []floater                // flotsam riding a scene map's flood (field_flood_debris.go)
 	pieceLights                  [2]int                   // where the standing layer's lights lie in night.props (swingGates swaps them)
 	swung                        *scenemap.Map            // the scene map with its gates as swingGates last swung them; nil: as drawn
 	sceneFlat                    []sceneFlat              // a format 2 scene map's flat layer, see drawSceneFlat
@@ -470,6 +471,7 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 	}
 	if f.Map.SceneMap != nil {
 		items = append(items, f.sceneItems()...)
+		items = append(items, f.floaterItems()...)
 	}
 	if f.Map.Native {
 		for _, it := range append(append([]drawItem{}, f.nativeItems...), f.stateItems(clockMS)...) {
