@@ -33,6 +33,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			roster = waiting
 		}
 	}
+	roster = pairRoster(roster)
 	if !containsID(roster, g.selected) && len(roster) > 0 {
 		g.selected = roster[0].ID
 	}
@@ -119,7 +120,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			if g.hasAffordable(c) {
 				noteC = good
 			}
-			g.officerRow(dst, o, rr, c, c.ID == g.selected, note, noteC)
+			g.officerPairRow(dst, o, rr, c, pairRowKind(roster, c), c.ID == g.selected, note, noteC)
 			if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
 				left := rr.Min.X + 62
 				right := left + int(g.width(g.name(c.ID), 16)) + 4
@@ -266,11 +267,18 @@ func (g *Game) officerTable(dst *ebiten.Image, o core.Observation, roster []core
 		c     core.Character
 		s     core.Stats
 		attrs [6]int
+		boss  string
+	}
+	bossOf := map[string]string{}
+	for _, c := range roster {
+		if c.Deputy != "" {
+			bossOf[c.Deputy] = c.ID
+		}
 	}
 	rows := make([]row, 0, len(roster))
 	for _, c := range roster {
 		s, a, _ := g.S.Engine.DeputyStats(c.ID, "")
-		rows = append(rows, row{c, s, a})
+		rows = append(rows, row{c, s, a, bossOf[c.ID]})
 	}
 	num := func(key, label string, f func(*row) int) column[row] {
 		return column[row]{key: key, label: label, get: func(r *row) (string, float64) { v := f(r); return fmt.Sprint(v), float64(v) }}
@@ -278,7 +286,11 @@ func (g *Game) officerTable(dst *ebiten.Image, o core.Observation, roster []core
 	cols := []column[row]{{key: "name", label: "장수", w: 180, text: true, left: true, pad: 44,
 		get: func(r *row) (string, float64) { return g.name(r.c.ID), 0 },
 		after: func(dst *ebiten.Image, r *row, cell image.Rectangle) {
-			g.portrait(dst, r.c.ID, r.c.Class, float64(cell.Min.X+4), float64(cell.Min.Y+(cell.Dy()-32)/2), 32)
+			face := 32
+			if r.boss != "" {
+				face = 26
+			}
+			g.portrait(dst, r.c.ID, r.c.Class, float64(cell.Min.X+4), float64(cell.Min.Y+(cell.Dy()-face)/2), float64(face))
 			if g.overlay() == "party" && len(g.equipmentAdvice(o, r.c.ID)) > 0 {
 				cell.Min.X += 42
 				recommendationRim(dst, cell.Inset(4))
@@ -318,6 +330,7 @@ func (g *Game) officerTable(dst *ebiten.Image, o core.Observation, roster []core
 	}
 	drawTable(g, dst, &p.officerList, table[row]{
 		cols: cols, rowH: touchH, headH: 32, size: 15, center: true,
+		pair:     func(r *row) (string, string) { return r.c.ID, r.boss },
 		selected: func(r *row) bool { return r.c.ID == g.selected },
 		pick:     func(r *row) { g.selected, p.table, p.detail = r.c.ID, false, true },
 	}, rows, image.Rect(r.Min.X+12, r.Min.Y+60, r.Max.X-12, r.Max.Y-72))

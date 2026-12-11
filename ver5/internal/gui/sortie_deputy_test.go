@@ -104,7 +104,6 @@ func TestSortieDeputy(t *testing.T) {
 		require.True(t, g.party.officerList.revealSelected)
 		draw(image.Pt(2400, 1080), 207)
 		assert.False(t, g.party.officerList.revealSelected)
-		assert.Positive(t, g.party.officerList.top)
 		g.selected = lead
 	})
 

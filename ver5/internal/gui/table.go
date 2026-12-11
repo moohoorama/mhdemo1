@@ -85,6 +85,56 @@ type table[R any] struct {
 	pick        func(r *R)
 	guide       func(r *R) bool                                   // rows the promotion guide rims in orange
 	back        func(dst *ebiten.Image, r *R, rr image.Rectangle) // paints a row's ground under its cells
+	pair        func(r *R) (id, boss string)                      // a deputy's row names its leader as boss: drawn under the leader's, indented
+}
+
+// pairKind is how a row sits in a leader and deputy pair: none, the leader's, the deputy's.
+type pairKind int
+
+const (
+	pairNone pairKind = iota
+	pairLead
+	pairDeputy
+)
+
+// groupPairs moves each deputy's row right under its leader's, when both are listed, and gives every row's kind.
+func groupPairs[R any](rows []R, pair func(r *R) (id, boss string)) []pairKind {
+	kinds := make([]pairKind, len(rows))
+	if pair == nil {
+		return kinds
+	}
+	listed := map[string]bool{}
+	for i := range rows {
+		id, _ := pair(&rows[i])
+		listed[id] = true
+	}
+	under := map[string][]R{}
+	lead := make([]R, 0, len(rows))
+	for _, r := range rows {
+		if _, boss := pair(&r); boss != "" && listed[boss] {
+			under[boss] = append(under[boss], r)
+		} else {
+			lead = append(lead, r)
+		}
+	}
+	out := make([]R, 0, len(rows))
+	var ks []pairKind
+	for _, r := range lead {
+		id, _ := pair(&r)
+		out = append(out, r)
+		if d := under[id]; len(d) > 0 {
+			ks = append(ks, pairLead)
+			out = append(out, d...)
+			for range d {
+				ks = append(ks, pairDeputy)
+			}
+		} else {
+			ks = append(ks, pairNone)
+		}
+	}
+	copy(rows, out)
+	copy(kinds, ks)
+	return kinds
 }
 
 // widths are the columns' widths over w, the free columns sharing what the others leave.
@@ -152,6 +202,7 @@ func drawTable[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], rows
 	area := g.beginScroll(r, l, t.rowH)
 	keepSort(l, t.cols)
 	sortRows(rows, t.cols, l.order, t.rank)
+	kinds := groupPairs(rows, t.pair)
 	pinned := 0
 	if t.pinFirst && len(rows) > 0 {
 		pinned = 1
@@ -185,13 +236,13 @@ func drawTable[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], rows
 
 	ry := hy + t.headH
 	if pinned > 0 {
-		tableRow(g, dst, l, t, ws, &rows[0], image.Rect(r.Min.X, ry, r.Min.X+tw, ry+t.rowH))
+		tableRow(g, dst, l, t, ws, &rows[0], kinds[0], image.Rect(r.Min.X, ry, r.Min.X+tw, ry+t.rowH))
 		ry += t.rowH
 	}
 	start := pinned + l.top
 	for i := start; i < len(rows) && i < start+fit; i++ {
 		rr := image.Rect(r.Min.X, ry+(i-start)*t.rowH, r.Min.X+tw, ry+(i-start+1)*t.rowH)
-		tableRow(g, dst, l, t, ws, &rows[i], rr)
+		tableRow(g, dst, l, t, ws, &rows[i], kinds[i], rr)
 		if t.guide != nil && t.guide(&rows[i]) {
 			g.promoteRim(dst, rr.Inset(3))
 		}
@@ -206,6 +257,9 @@ func drawTable[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], rows
 }
 
 const tableBarW = 10
+
+// pairIndent is how far a deputy's row is set in under its leader's.
+const pairIndent = 22
 
 // addGrab registers a button whose click runs at once, even inside a scroll area: the scrollbar's own.
 func (g *Game) addGrab(r image.Rectangle, click func()) {
@@ -322,7 +376,7 @@ func (g *Game) updateFlings() bool {
 }
 
 // tableRow draws one row over rr and registers its click.
-func tableRow[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], ws []int, row *R, rr image.Rectangle) {
+func tableRow[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], ws []int, row *R, kind pairKind, rr image.Rectangle) {
 	open := t.open == nil || t.open(row)
 	var pick func()
 	if open && t.pick != nil {
@@ -335,6 +389,14 @@ func tableRow[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], ws []
 	})
 	if t.back != nil {
 		t.back(dst, row, rr)
+	}
+	if kind != pairNone {
+		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()-2), float32(rr.Dy()), color.NRGBA{R: 40, G: 70, B: 100, A: 46})
+		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()), depRim)
+	}
+	if kind == pairDeputy {
+		rect(dst, float32(rr.Min.X+pairIndent-8), float32(rr.Min.Y), 1, float32(rr.Dy()/2), depRim)
+		rect(dst, float32(rr.Min.X+pairIndent-8), float32(rr.Min.Y+rr.Dy()/2), 8, 1, depRim)
 	}
 	switch {
 	case t.selected != nil && t.selected(row):
@@ -351,13 +413,20 @@ func tableRow[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], ws []
 	x := rr.Min.X
 	for i, c := range t.cols {
 		w, size := ws[i], t.size+c.size
+		indent := 0
+		if kind == pairDeputy {
+			size--
+			if i == 0 {
+				indent = pairIndent
+			}
+		}
 		s, _ := c.get(row)
 		tc := ink2
 		if c.show != nil {
-			s, tc = c.show(row, ink2, float64(w-6-c.pad))
+			s, tc = c.show(row, ink2, float64(w-6-c.pad-indent))
 		}
-		s = g.clip(s, size, float64(w-6-c.pad))
-		tx := float64(x + 4 + c.pad)
+		s = g.clip(s, size, float64(w-6-c.pad-indent))
+		tx := float64(x + 4 + c.pad + indent)
 		if t.center && !c.left {
 			tx = float64(x) + (float64(w)-g.width(s, size))/2
 		}
@@ -368,7 +437,7 @@ func tableRow[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], ws []
 			g.label(dst, s, tx, ty, size, tc)
 		}
 		if c.after != nil {
-			c.after(dst, row, image.Rect(x, rr.Min.Y, x+w, rr.Max.Y))
+			c.after(dst, row, image.Rect(x+indent, rr.Min.Y, x+w, rr.Max.Y))
 		}
 		x += w
 	}

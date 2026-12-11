@@ -375,6 +375,7 @@ func (g *Game) sortieTable(dst *ebiten.Image, o core.Observation, ids []string, 
 		s, base          core.Stats
 		attrs, baseAttrs [6]int
 		deputy           bool
+		boss             string
 	}
 	rows := make([]row, 0, len(ids))
 	for _, id := range ids {
@@ -384,7 +385,8 @@ func (g *Game) sortieTable(dst *ebiten.Image, o core.Observation, ids []string, 
 			if c.Deputy != "" {
 				base, baseAttrs, _ = g.S.Engine.DeputyStats(id, "")
 			}
-			rows = append(rows, row{*c, s, base, a, baseAttrs, g.servedBy(o, id) != ""})
+			boss := g.servedBy(o, id)
+			rows = append(rows, row{*c, s, base, a, baseAttrs, boss != "", boss})
 		}
 	}
 	num := func(key, label string, f func(*row) int) column[row] {
@@ -463,7 +465,7 @@ func (g *Game) sortieTable(dst *ebiten.Image, o core.Observation, ids []string, 
 		}
 	}
 	tableRect := r
-	drawTable(g, dst, &p.officerList, table[row]{cols: cols, rowH: touchH, headH: 32, size: 13, center: true, dim: func(r *row) bool { return r.deputy }, selected: func(r *row) bool { return r.c.ID == g.selected }, back: func(dst *ebiten.Image, r *row, rr image.Rectangle) {
+	drawTable(g, dst, &p.officerList, table[row]{cols: cols, rowH: touchH, headH: 32, size: 13, center: true, pair: func(r *row) (string, string) { return r.c.ID, r.boss }, dim: func(r *row) bool { return r.deputy }, selected: func(r *row) bool { return r.c.ID == g.selected }, back: func(dst *ebiten.Image, r *row, rr image.Rectangle) {
 		if slices.Contains(o.Deployment, r.c.ID) || g.sortieReserve(o, r.c.ID) {
 			rect(dst, float32(rr.Min.X+1), float32(rr.Min.Y+1), float32(rr.Dx()-3), float32(rr.Dy()-2), color.NRGBA{R: 78, G: 144, B: 98, A: 46})
 		}

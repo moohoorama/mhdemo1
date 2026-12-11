@@ -1,3 +1,11 @@
+## 2026-12-11 장수 목록에서 주장 밑에 부관을 붙여 보임
+
+- `internal/gui/table.go`: 표에 `pair`(행의 장수와 그 장수가 모시는 주장)를 두고 `groupPairs`가 정렬 뒤 부관 행을 주장 행 바로 아래로 옮김. 짝은 연한 파란 바탕과 왼쪽 파란 띠로 묶고, 부관 행은 22px 들여 쓰고 ㄴ선을 그리며 글자를 1 줄임(줄 높이 48은 그대로) — 누가 누구의 부관인지 헷갈린다는 지적. 정렬은 주장 값 기준이라 부관이 따로 흩어지지 않음
+- `internal/gui/officer_window.go`(장수 창 표·카드 목록), `internal/gui/sortie_unified.go`(출전 준비 표): 행에 `boss`를 넣고 `pair`를 연결. 장수 창 목록은 `pairRoster`로 부관을 주장 밑에 놓고 부관 행의 얼굴을 26으로 줄임
+- `internal/gui/officer_pair.go`(신규): `pairRoster`, `pairRowKind`, `officerPairRow` — 카드 목록의 짝 묶음 그리기
+- `internal/gui/table_pair_test.go`(신규): 부관이 주장 밑으로 가고, 주장이 목록에 없으면 제자리인지 검사
+- `internal/gui/sortie_deputy_test.go`: 부관 행을 고르면 표가 스크롤되어야 한다는 검사를 뺌 — 부관이 이미 주장 바로 밑에 있어 스크롤할 필요가 없어서
+
 ## 2026-12-11 특성 탭 여섯 열 보드 되돌림
 
 - `internal/gui/trait_board.go`, `trait_board_test.go`(삭제), `officer_cards.go`, `ui_kit.go`: 장수 창 특성 탭을 옛 선반(고유·병종·장비 카드)으로 되돌리고 부관 띠·`shelf.deputy`를 뺌 — 사용자: 열 폭이 100px대로 좁아 칩이 열마다 한 줄씩 놓여 별로다
