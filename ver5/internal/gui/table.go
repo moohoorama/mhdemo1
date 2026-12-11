@@ -259,7 +259,7 @@ func drawTable[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], rows
 const tableBarW = 10
 
 // pairIndent is how far a deputy's row is set in under its leader's.
-const pairIndent = 22
+const pairIndent = 36
 
 // addGrab registers a button whose click runs at once, even inside a scroll area: the scrollbar's own.
 func (g *Game) addGrab(r image.Rectangle, click func()) {
@@ -392,11 +392,9 @@ func tableRow[R any](g *Game, dst *ebiten.Image, l *tableList, t table[R], ws []
 	}
 	if kind != pairNone {
 		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()-2), float32(rr.Dy()), color.NRGBA{R: 40, G: 70, B: 100, A: 46})
-		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()), depRim)
 	}
 	if kind == pairDeputy {
-		rect(dst, float32(rr.Min.X+pairIndent-8), float32(rr.Min.Y), 1, float32(rr.Dy()/2), depRim)
-		rect(dst, float32(rr.Min.X+pairIndent-8), float32(rr.Min.Y+rr.Dy()/2), 8, 1, depRim)
+		g.pairHook(dst, rr, 0, rr.Min.X+20)
 	}
 	switch {
 	case t.selected != nil && t.selected(row):

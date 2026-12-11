@@ -158,10 +158,8 @@ const shelfStep = 24
 func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rectangle) []action {
 	p := &g.party
 	shelves := g.shelvesOf(of)
-	hasDeputy := len(shelves[0].dep)+len(shelves[1].dep) > 0 || shelves[0].depName != ""
-	if !hasDeputy {
-		p.showDeputy = false
-	}
+	hasDeputy := shelves[0].depName != ""
+	split := p.showDeputy && hasDeputy
 	g.label(dst, fmt.Sprintf("남은 특성치 %d", of.Points), float64(r.Min.X+8), float64(r.Min.Y+10), 15, gold)
 	right := r.Max.X - 4
 	toggle := func(label string, on bool, click func()) {
@@ -187,7 +185,7 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	all := []traitEntry{}
 	for _, s := range shelves {
 		all = append(all, s.traits...)
-		if p.showDeputy {
+		if split {
 			all = append(all, s.dep...)
 		}
 	}
@@ -233,7 +231,7 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	if picked != nil {
 		pick = picked.id
 	}
-	g.shelfCards(dst, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH), shelves, p.showDeputy, pick, &p.shelves, func(id string) { p.trait = id })
+	g.shelfCards(dst, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH), shelves, split, pick, &p.shelves, func(id string) { p.trait = id })
 	if picked == nil {
 		return nil
 	}
@@ -285,9 +283,9 @@ func (g *Game) shelfCards(dst *ebiten.Image, r image.Rectangle, shelves []shelf,
 			if ly.split {
 				ly.mid = r.Min.X + (right-r.Min.X)/2
 				var n int
-				ly.left, n = g.chipFlow(s.traits, r.Min.X+pad, ly.mid-pad)
+				ly.left, n = g.chipFlow(s.traits, r.Min.X+pad, ly.mid-gap/2-pad)
 				lines = max(lines, n)
-				ly.rightHalf, n = g.chipFlow(s.dep, ly.mid+pad, right-pad)
+				ly.rightHalf, n = g.chipFlow(s.dep, ly.mid+gap/2+pad, right-pad)
 				lines = max(lines, n)
 			} else {
 				var n int
@@ -336,36 +334,32 @@ func (g *Game) shelfCards(dst *ebiten.Image, r image.Rectangle, shelves []shelf,
 	for i, s := range shelves {
 		ly := layouts[i]
 		c := image.Rect(r.Min.X, y, right, y+ly.height)
+		if ly.split {
+			c.Max.X = ly.mid - gap/2
+		}
 		if c.Max.Y > r.Min.Y && c.Min.Y < r.Max.Y {
-			g.card(clip, c)
-			headRight := c.Max.X - pad
-			if ly.split {
-				headRight = ly.mid - pad
+			head := func(c image.Rectangle, title, sub, count string) {
+				g.card(clip, c)
+				hx, hy := float64(c.Min.X+pad+4), float64(c.Min.Y+pad)
+				g.label(clip, title, hx, hy, 14, ink)
+				sx := hx + g.width(title, 14) + 8
+				if sub != "" {
+					g.label(clip, ellipsis(g, sub, 12, max(0, c.Max.X-pad-int(sx)-70)), sx, hy+2, 12, muted)
+				}
+				g.label(clip, count, float64(c.Max.X-pad)-g.width(count, 11), hy+3, 11, faintInk)
 			}
-			hx, hy := float64(c.Min.X+pad+4), float64(c.Min.Y+pad)
-			g.label(clip, s.head, hx, hy, 14, ink)
-			sx := hx + g.width(s.head, 14) + 8
-			if s.sub != "" {
-				g.label(clip, ellipsis(g, s.sub, 12, max(0, headRight-int(sx)-80)), sx, hy+2, 12, muted)
-			}
-			count := fmt.Sprintf("%d / %d 배움", s.held, s.total)
-			g.label(clip, count, float64(headRight)-g.width(count, 11), hy+3, 11, faintInk)
+			head(c, s.head, s.sub, fmt.Sprintf("%d / %d 배움", s.held, s.total))
 			if len(s.traits) == 0 && s.empty != "" {
 				g.label(clip, s.empty, float64(c.Min.X+pad+4), float64(c.Min.Y+pad+headH+14), 12, faintInk)
 			}
 			chips(s.traits, ly.left, c.Min.Y+pad+headH)
 			if ly.split {
-				half := image.Rect(ly.mid, c.Min.Y+3, c.Max.X-3, c.Max.Y-3)
-				rect(clip, float32(half.Min.X), float32(half.Min.Y), float32(half.Dx()), float32(half.Dy()), color.NRGBA{R: 30, G: 54, B: 76, A: 150})
-				rect(clip, float32(half.Min.X), float32(half.Min.Y), 1, float32(half.Dy()), depRim)
-				dx := float64(ly.mid + pad + 4)
-				g.label(clip, "부관", dx, hy, 14, depInk)
-				if s.depName != "" {
-					g.label(clip, s.depName, dx+g.width("부관", 14)+8, hy+2, 12, depInk)
+				d := image.Rect(ly.mid+gap/2, y, right, y+ly.height)
+				head(d, "부관 "+s.head, s.depName, fmt.Sprintf("%d개", len(s.dep)))
+				if len(s.dep) == 0 {
+					g.label(clip, s.empty, float64(d.Min.X+pad+4), float64(d.Min.Y+pad+headH+14), 12, faintInk)
 				}
-				n := fmt.Sprintf("%d개", len(s.dep))
-				g.label(clip, n, float64(c.Max.X-pad)-g.width(n, 11), hy+3, 11, depInk)
-				chips(s.dep, ly.rightHalf, c.Min.Y+pad+headH)
+				chips(s.dep, ly.rightHalf, d.Min.Y+pad+headH)
 			}
 		}
 		y += ly.height + gap

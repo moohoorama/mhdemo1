@@ -13,12 +13,13 @@ var (
 	toneOrder = []string{"attack", "guard", "move", "buff", "debuff", "craft", "heal"}
 )
 
-// traitRank is 0 for a held trait, 1 for one that may be learned, 2 for the rest.
+// traitRank is 0 for a held trait, 1 for one that can be learned now (prerequisites met and points enough: the green
+// dashed chips), 2 for the rest.
 func traitRank(e traitEntry) int {
 	switch {
 	case e.have:
 		return 0
-	case e.learnable:
+	case e.affordable:
 		return 1
 	}
 	return 2

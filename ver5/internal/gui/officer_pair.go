@@ -57,20 +57,16 @@ func pairRowKind(roster []core.Character, c core.Character) pairKind {
 	return pairNone
 }
 
-// officerPairRow is officerRow in a pair: the leader's row gets the pair's strip; the deputy's is set in under it with
-// a hook line, the face and the text smaller, the row as tall as the others.
+// officerPairRow is officerRow in a pair: the deputy's row is set in under the leader's, joined to the leader's face
+// by a hook, the face and the text smaller, the row as tall as the others.
 func (g *Game) officerPairRow(dst *ebiten.Image, o core.Observation, rr image.Rectangle, c core.Character, kind pairKind, picked bool, note string, noteC color.Color) {
 	if kind != pairDeputy {
 		g.officerRow(dst, o, rr, c, picked, note, noteC)
-		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()), depRim)
 		return
 	}
 	g.officerGround(dst, o, rr, c.ID, picked)
-	rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()), depRim)
-	hook := float32(rr.Min.X + 22)
-	rect(dst, hook, float32(rr.Min.Y), 1, float32(rr.Dy()/2), depRim)
-	rect(dst, hook, float32(rr.Min.Y+rr.Dy()/2), 10, 1, depRim)
-	x, y := float64(rr.Min.X+38), float64(rr.Min.Y)
+	g.pairHook(dst, rr, 1, rr.Min.X+32)
+	x, y := float64(rr.Min.X+50), float64(rr.Min.Y)
 	right := float64(rr.Max.X - 12)
 	g.portrait(dst, c.ID, c.Class, x, y+13, 30)
 	g.label(dst, g.name(c.ID), x+38, y+9, 14, ink)
@@ -80,4 +76,10 @@ func (g *Game) officerPairRow(dst *ebiten.Image, o core.Observation, rr image.Re
 	if note != "" {
 		g.label(dst, note, right-g.width(note, 11), y+31, 11, noteC)
 	}
+}
+
+// pairHook draws the hook that joins a deputy's row rr to the leader's face above it: frame 0 for a row 48 high, 1 for
+// one 56 high, its line at x and starting 8 above the row, where the leader's face ends.
+func (g *Game) pairHook(dst *ebiten.Image, rr image.Rectangle, frame, x int) {
+	g.drawUI(dst, "pair_hook", frame, float64(x), float64(rr.Min.Y-8), 1, depRim)
 }
