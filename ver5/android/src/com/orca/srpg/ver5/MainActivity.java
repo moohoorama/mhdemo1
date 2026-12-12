@@ -221,7 +221,8 @@ public final class MainActivity extends Activity {
         setRequestedOrientation(o);
     }
 
-    // The display cutout or the home-gesture edge, whichever reaches further in, in device pixels.
+    // The bottom's cutout or home-gesture edge, in device pixels. The other edges report none: the panels stand
+    // 12 px from the screen there whatever the camera hole or the back-gesture strip, so they never float off the wall.
     private void reportSafeArea(WindowInsets insets) {
         int l = 0, t = 0, r = 0, b = 0;
         if (Build.VERSION.SDK_INT >= 28) {
@@ -240,7 +241,7 @@ public final class MainActivity extends Activity {
             r = Math.max(r, g.right);
             b = Math.max(b, g.bottom);
         }
-        Mobile.setSafeArea(l, t, r, b);
+        Mobile.setSafeArea(0, 0, 0, b);
     }
 
     private void immersive() {

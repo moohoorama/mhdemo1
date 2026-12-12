@@ -198,7 +198,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 			}
 		}
 	case "roster":
-		w, h = uiW-100, uiH-90
+		w, h = uiW-100, safeHeight()-90
 	case "shop":
 		w, h = 880, 720
 	case "party":

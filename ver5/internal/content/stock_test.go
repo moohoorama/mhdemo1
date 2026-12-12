@@ -1,6 +1,7 @@
 package content
 
 import (
+	"slices"
 	"sort"
 	"testing"
 
@@ -107,7 +108,7 @@ func TestNewStockInTheRealStory(t *testing.T) {
 	want := map[string][]string{
 		"explore03/luoyang":                  {"manual_foresight", "manual_deputy_appoint", "manual_plunder", "manual_focus"},
 		"explore03/luoyang_tavern":           {"bean", "barley", "liquor", "fine_liquor"},
-		"explore08/tools_cure":               {"cure_all"},
+		"explore08/pingyuan_tools":           {"cure_all"},
 		"explore14/xuzhou":                   {"insu_mid"},
 		"explore14/xuzhou_tavern":            {"baijiu"},
 		"explore17/xudu":                     {"manual_feint", "manual_spell_leech", "manual_cross_shot_art", "manual_liaolai"},
@@ -121,4 +122,44 @@ func TestNewStockInTheRealStory(t *testing.T) {
 		"explore31v_chengdu/chengdu":         {"manual_inspire_prep", "manual_stance_prep", "manual_spell_reflect", "manual_rapid_growth"},
 	}
 	assert.Equal(t, want, got, "every first sale of the story; keys: %v", keys)
+}
+
+// TestShopsKeepWhatWasSoldBefore: once a good is on sale, every later walk of the same telling that has shops keeps
+// selling it (everything from Xuzhou on: the mid insu, the high insu from Jiangxia on), and a tool shop keeps the tools and
+// medicine earlier tool shops sold. Walks of a travelling trader's discount (Rate) are the one exception.
+func TestShopsKeepWhatWasSoldBefore(t *testing.T) {
+	d, err := LoadScenario("../../assets/data", "hero")
+	require.NoError(t, err)
+	kept := []string{"ration_bag", "route_map", "war_horse", "cure_all", "insu_mid", "insu_high"}
+	sells := func(file string, only func(Shop) bool) map[string]bool {
+		out := map[string]bool{}
+		for _, a := range d.Explores[file].Areas {
+			for _, p := range a.People {
+				if s := d.Shops[p.Shop]; p.Shop != "" && only(s) {
+					for _, id := range s.Items {
+						out[id] = true
+					}
+				}
+			}
+		}
+		return out
+	}
+	any := func(Shop) bool { return true }
+	notRate := func(s Shop) bool { return s.Rate == 0 }
+	walks := d.walkRefs()
+	from := slices.IndexFunc(walks, func(w walkRef) bool { return w.file == "explore14" })
+	for _, w := range walks[from:] {
+		have := sells(w.file, any)
+		if len(have) == 0 || len(sells(w.file, notRate)) == 0 {
+			continue
+		}
+		for _, id := range kept {
+			for _, e := range walks[from:] {
+				if e.file != w.file && d.before(e, w) && sells(e.file, notRate)[id] && !sells(w.file, notRate)[id] {
+					t.Errorf("%s sells no %s, but %s did before it", w.file, id, e.file)
+					break
+				}
+			}
+		}
+	}
 }

@@ -25,6 +25,14 @@
 - `internal/gui/ui_kit.go`(`shelf.dep`·`depName`·`held`·`total`, `shelvesOf`가 부관 특성을 채움), `internal/gui/party.go`(`hideUnlearned`·`showDeputy`): 위 토글과 부관 몫을 담으려고
 - `assets/data/traits.json`·`internal/content/content.go`: 6열 분류용 `Group`·`Sub`를 지움 — 6열 보드를 되돌려 쓰이지 않게 됐고, 정렬은 기존 `Kind`·`Tone`을 씀
 
+## 2026-12-12 저장 칸을 그룹마다 20개로
+
+- `internal/storage/storage.go`: `SlotCount` 10 → 20. 수동·자동 시나리오·자동 전투(와 옛 자동) 모두 20칸 — 사용자 결정: 칸이 모자라 번호가 겹치고 자동 저장이 빨리 밀려남. 저장 파일은 `state`만 3~8 KB라 용량 부담이 없고, 있던 저장은 그대로 읽힘
+- 저장·불러오기 창(`internal/gui/save_window.go`)은 표(`drawTable`)의 스크롤(휠·스크롤바·밀기)이 이미 있어 코드를 바꾸지 않음. 데스크톱과 폰 크기 캡처로 11~20칸까지 넘어가는 것을 확인
+- `internal/gui/uidemo_saves.go`: 수동 칸 3~20을 채우고 180프레임에 목록을 끝까지 내리는 장면 추가 — 스크롤 확인용
+- `internal/storage/storage_test.go`, `autosave_test.go`, `internal/session/autosave_test.go`: 10칸 순환을 값으로 박아 둔 기대를 `SlotCount` 기준으로 바꿈
+- `cmd/srpg-cli/main.go`, `internal/cloudsave/cloudsave.go`, `docs/cloud-save.md`: "1~10" 표기를 "1~20"으로 고침
+
 ## 2026-12-11 장수 목록에서 주장 밑에 부관을 붙여 보임
 
 - `internal/gui/table.go`: 표에 `pair`(행의 장수와 그 장수가 모시는 주장)를 두고 `groupPairs`가 정렬 뒤 부관 행을 주장 행 바로 아래로 옮김. 짝은 연한 파란 바탕과 왼쪽 파란 띠로 묶고, 부관 행은 22px 들여 쓰고 ㄴ선을 그리며 글자를 1 줄임(줄 높이 48은 그대로) — 누가 누구의 부관인지 헷갈린다는 지적. 정렬은 주장 값 기준이라 부관이 따로 흩어지지 않음
@@ -45,6 +53,12 @@
 - `internal/gui/trait_board.go`(신규), `internal/gui/officer_cards.go`: 장수 창 특성 탭의 선반(`shelfCards`)을 출처 가로 띠(고유·병종·장비, 부관 고유·부관 병종) × 여섯 열 보드(`traitBoard`)로 바꾸고, 칩은 이름만 두어 열 폭에 맞춤. 부관 선반은 부관이 가진 특성만 파란 띠로 보임 — 분류가 한눈에 보이고 부관 몫도 같이 보이게
 - `internal/gui/ui_kit.go`: `shelf.deputy` — 부관 띠 표시용
 - `internal/gui/trait_board_test.go`(신규): 모든 특성이 보드 자리(열·묶음)를 갖는지 검사 — 새 특성에 분류를 빠뜨리지 않게
+
+## 2026-12-11 마을별 상점 분리와 인수 연속 판매
+
+- `assets/data/shops.json`: 여러 마을이 같이 쓰던 `tools`·`tools_cure`·`tavern`·`camp`·`jiangxia`를 마을·진영별 상점(`zhuo_tools`, `pingyuan_tools/_tavern`, `xindu_*`, `beiping_*`, `roadtown_tavern`, `camp_coalition/gongsun/caocao`, `xiapi_tavern`, `runan_tools/_tavern`, `xinye_tools/_tavern`, `xiangyang_tavern`, `jiangling_tools/_tavern`, `chengdu_tavern`, `jiangxia_camp`, `*_depot`, `*_camp`)로 나누고 새로 `mangdang`(망탕산 주막)을 둠. 서주에서 팔기 시작한 중급 인수·만능약·군량 주머니·지도·말과 빼갈은 그 뒤 모든 마을·진영 상점이 계속 팔고(미축 상단 포함), 상급 인수는 강하 이후 연의 쪽 보급소 전부가 판다 — 사용자: 한번 팔기 시작하면 끝까지 팔아야 하고 상점은 마을 전용이어야 한다. 여남은 북해 상점을 쓰고 인수가 없었고, 망탕산 주모는 조운이 경기병인 채 돌아올 때 인수를 살 곳이 없었음
+- `assets/scenario/hero/explore{01,02,05~11,11_camp,15_camp,18,20~25_*,27_jiangxia,27v_*,28v~38v_*,29r~34r_*}.json`: 위 상점 ID로 교체, `explore08`의 `Notice`(`shop:pingyuan_tools`)도 맞춤, `explore20` 주모·미축 대사를 이것저것 판다는 말로 고침 — 상점 ID와 파는 물건에 대사를 맞추려고
+- `internal/content/stock_test.go`(`TestShopsKeepWhatWasSoldBefore` 추가, 첫 판매 표 키 `pingyuan_tools`), `internal/core/shop_advert_test.go`, `internal/gui/explore_shop_plate_test.go`: 새 상점 ID에 맞추고 "서주 이후 판 물건은 같은 갈래 뒤 판에서도 판다"를 검사 — 되돌림 방지. 대장간(`weapons*`)은 장 단계별 등급이라 그대로 둠
 
 ## 2026-12-11 세로 화면 결정 정리와 문서 분류
 
@@ -6401,3 +6415,11 @@
 - `ver5/internal/gui/battle_log.go`, `hud_units.go`: 세로 하단 시트의 기록 탭 줄바꿈을 폭 기준(`logWrapChars`), 일람 탭을 전체 폭 표(`panelTable`)로 — 좁은 열 배치 해소
 - `ver5/internal/gui/uidemo_portraitdesign.go`, `uidemo.go`, `portrait_design_test.go`: 세로 확인 데모(`portrait-modals`·`portrait-result`·`portrait-duel`·`portrait-events`)와 데모의 SHRUNK 출력, 상자 사각형·줄어듦 없음 테스트 — 눈으로·테스트로 확인
 - `ver5/assets/data/traits.json`, `internal/content/content.go`, `internal/content/validate.go`, `internal/core/engine.go`: 확산의 `LearnAfter: B21`과 `Trait.LearnAfter` 필드·검증·`learnable`의 전투 순서 게이트 삭제 — "형주 즈음 확산"은 배치 기획일 뿐 배움 규칙이 아니었고, 랜덤 특성 모드에서 확산을 못 배우던 문제
+- internal/gui/portrait_battle.go, hud_panel.go, game.go, docs/presentation-ui.md: 세로 하단 시트 끌기(updateSheetDrag·layers.body·grip) 제거 — 시트가 줄어 6각형이 탭 줄과 겹치던 문제, 높이를 탭별 고정으로
+- internal/gui/skin.go, windows.go: renderFrame 축소 기준을 안전 영역 크기로, 병력일람 높이를 safeHeight 기준으로 — 폴드 상단 인셋에서 창 아래(닫기·사기 버튼)가 잘리던 문제
+- android/src/com/orca/srpg/ver5/MainActivity.java: 안전 영역 보고를 아래쪽(컷아웃·홈 제스처)만 남기고 좌·위·우는 0으로 — 컷아웃 모드로 배경이 구멍까지 그려진 뒤에도 UI가 구멍·뒤로가기 제스처 폭만큼 안쪽에 떠 있던 것을 화면 끝 12px로
+- internal/gui/hud_panel.go, hud_corner.go, deployment.go, portrait_battle.go: 외곽 패널 여백 12를 상수 edgeGap으로 모음 — 한 곳에서 조절
+
+- result/20261212/deploy-clarity-ideas/ideas.md: 출전 준비 화면의 상태 표시와 편성 조작 개선안 기록 — 출전 여부와 부대·장수 연결을 쉽게 파악하도록 제안
+- result/20261212/deploy-more-ideas/ideas.md: 출전 준비 화면의 추가 편성 방식 여섯 가지와 장단점 기록 — 서로 다른 화면 구성과 조작 흐름 비교
+- result/20261212/deploy-selection-settings/ideas.md: 출전 선택과 장비·특성·부관 설정을 함께 할 수 있는 화면안 기록 — 편성 중에도 선택 장수의 설정을 유지하도록 구체화

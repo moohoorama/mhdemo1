@@ -1,12 +1,14 @@
 package session
 
 import (
+	"fmt"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"os"
 	"path/filepath"
 	"srpg/internal/content"
 	"srpg/internal/core"
+	"srpg/internal/storage"
 	"testing"
 )
 
@@ -38,7 +40,7 @@ func TestAutosaveAtAlliedRoundStarts(t *testing.T) {
 			request(t, s, Request{Op: "observe"})
 			assert.Len(t, s.Store.Slots(), 1)
 			request(t, s, Request{Op: "save", Slot: "1"})
-			for round := 2; round <= 12; round++ {
+			for round := 2; round <= storage.SlotCount+2; round++ {
 				request(t, s, Request{Op: "command", Command: core.Command{Kind: "end"}})
 				require.Equal(t, "enemy", s.Engine.Observe().Turn)
 				switch mode {
@@ -58,7 +60,7 @@ func TestAutosaveAtAlliedRoundStarts(t *testing.T) {
 				require.Equal(t, "ally", s.Engine.Observe().Turn)
 				assert.Equal(t, round, s.Engine.Observe().Round)
 			}
-			for slot, round := range map[string]int{"auto-battle1": 11, "auto-battle2": 12, "auto-battle3": 3, "auto-battle10": 10} {
+			for slot, round := range map[string]int{"auto-battle1": storage.SlotCount + 1, "auto-battle2": storage.SlotCount + 2, "auto-battle3": 3, fmt.Sprint("auto-battle", storage.SlotCount): storage.SlotCount} {
 				state, err := s.Store.Load(slot)
 				require.NoError(t, err)
 				assert.Equal(t, round, state.Round)
@@ -75,7 +77,7 @@ func TestAutosaveAtAlliedRoundStarts(t *testing.T) {
 			require.NoError(t, err)
 			assert.Equal(t, 1, manual.Round)
 			request(t, s, Request{Op: "load", Slot: "auto-battle3", Discard: true})
-			assert.Len(t, s.Store.Slots(), 11)
+			assert.Len(t, s.Store.Slots(), storage.SlotCount+1)
 			request(t, s, Request{Op: "command", Command: core.Command{Kind: "end"}})
 			_, err = s.ResolvePhase()
 			require.NoError(t, err)

@@ -112,9 +112,9 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	if money != "" {
 		head += 16 + g.width(money, 15)
 	}
-	w := min(max(need, int(head)), safe.Dx()-12-12-8-infoW)
+	w := min(max(need, int(head)), safe.Dx()-2*edgeGap-8-infoW)
 	if portrait { // a strip across the screen: the slots wrap into rows and the party's summary sits on the head
-		w = safe.Dx() - 24
+		w = safe.Dx() - 2*edgeGap
 	}
 	cols := max(1, min(len(slots), (w-2*cornerPad+cornerGap)/(cornerSlotW+cornerGap)))
 	rows := max(1, (len(slots)+cols-1)/cols)
@@ -123,7 +123,7 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	if len(slots) > 0 {
 		h += int(float64(cornerRowH+(rows-1)*(cornerBtnH+cornerGap))*k + .5)
 	}
-	r := image.Rect(safe.Min.X+12, hudTop(), safe.Min.X+12+w, hudTop()+h)
+	r := image.Rect(safe.Min.X+edgeGap, hudTop(), safe.Min.X+edgeGap+w, hudTop()+h)
 	g.window(dst, r)
 	g.block(r)
 	g.leftBottom = r.Max.Y
@@ -202,11 +202,11 @@ func (g *Game) manageRim(dst *ebiten.Image, manage image.Rectangle) {
 const exploreBarH = cornerPad + touchH + 8 + cornerPad
 
 // exploreBarTop is where the bar's top edge is; it stands inside the safe area, clear of the gesture edge.
-func exploreBarTop() int { return safe.Max.Y - 12 - exploreBarH }
+func exploreBarTop() int { return safe.Max.Y - edgeGap - exploreBarH }
 
 // exploreBar is the bottom bar of the walk on a portrait screen.
 func (g *Game) exploreBar(dst *ebiten.Image, party func()) {
-	r := image.Rect(safe.Min.X+12, exploreBarTop(), safe.Max.X-12, safe.Max.Y-12)
+	r := image.Rect(safe.Min.X+edgeGap, exploreBarTop(), safe.Max.X-edgeGap, safe.Max.Y-edgeGap)
 	g.window(dst, r)
 	g.block(r)
 	sw := (r.Dx() - 2*cornerPad - cornerGap) / 2
@@ -219,7 +219,7 @@ func (g *Game) exploreBar(dst *ebiten.Image, party func()) {
 // party on its head and the fold switch at its end, the party and the menu below. It gives its bottom.
 func (g *Game) rightPanel(dst *ebiten.Image, summary string, party func()) int {
 	k := g.foldK(&g.hudFold, g.hudFolded)
-	r := image.Rect(safe.Max.X-12-infoW, hudTop(), safe.Max.X-12, hudTop()+cornerHeadH+int(cornerRowH*k+.5))
+	r := image.Rect(safe.Max.X-edgeGap-infoW, hudTop(), safe.Max.X-edgeGap, hudTop()+cornerHeadH+int(cornerRowH*k+.5))
 	g.window(dst, r)
 	g.block(r)
 	g.label(dst, summary, float64(r.Min.X+12), float64(r.Min.Y+10), 13, muted)

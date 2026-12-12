@@ -36,21 +36,21 @@ func TestSlotsChecksumAndAtomicFailure(t *testing.T) {
 	if b.Revision != 2 {
 		t.Fatal("overwrite")
 	}
-	if err = s.Save("11", a, nil, true); err == nil {
-		t.Fatal("11th slot")
+	if err = s.Save(fmt.Sprint(SlotCount+1), a, nil, true); err == nil {
+		t.Fatal("slot past the last")
 	}
-	for i := 2; i <= 10; i++ {
+	for i := 2; i <= SlotCount; i++ {
 		if err = s.Save(fmt.Sprint(i), a, nil, true); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err = s.Save("10", a, nil, true); err != nil {
+	if err = s.Save(fmt.Sprint(SlotCount), a, nil, true); err != nil {
 		t.Fatal(err)
 	}
 	if err = s.Save("auto", a, nil, true); err == nil {
 		t.Fatal("legacy auto slot")
 	}
-	if len(s.Slots()) != 10 {
+	if len(s.Slots()) != SlotCount {
 		t.Fatal("slot count")
 	}
 	p := filepath.Join(s.Dir, "save-1.json.gz")

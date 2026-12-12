@@ -131,7 +131,7 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 	want := map[string][]string{
 		"explore03/luoyang":                  {"병법서·선견", "병법서·부관임명", "병법서·탈취", "병법서·집중"},
 		"explore03/luoyang_tavern":           {"콩", "보리", "술", "특급주"},
-		"explore08/tools_cure":               {"만능약"},
+		"explore08/pingyuan_tools":           {"만능약"},
 		"explore14/xuzhou":                   {"중급 인수"},
 		"explore14/xuzhou_tavern":            {"빼갈"},
 		"explore17/xudu":                     {"병법서·허실", "병법서·유계", "병법서·십자사격", "병법서·료래"},
@@ -212,14 +212,14 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 	assert.Equal(t, wantKeys, seen, "every first sale has its crier, and nothing else has")
 }
 
-// TestAShopSeenAgainIsNotCriedAgain: Xiapi in chapter 18 reuses Xuzhou's tavern (not cried again),
+// TestAShopSeenAgainIsNotCriedAgain: Xiapi in chapter 18 has its own tavern (selling what Xuzhou tavern sold, so nothing is cried again),
 // while its separated tool shop (xiapi) debuts four new manuals and cries only those.
 func TestAShopSeenAgainIsNotCriedAgain(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 	assert.NotEmpty(t, d.NewStock("explore14", "xuzhou"))
 	assert.NotEmpty(t, d.NewStock("explore18", "xiapi"))
-	assert.Empty(t, d.NewStock("explore18", "xuzhou_tavern"))
+	assert.Empty(t, d.NewStock("explore18", "xiapi_tavern"))
 	for _, a := range d.Explores["explore18"].Areas {
 		for k, p := range a.People {
 			if strings.HasPrefix(p.Notice, "shop:") {

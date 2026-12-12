@@ -15,12 +15,8 @@ import (
 
 // battleLayers is what the portrait battle layers last drew.
 type battleLayers struct {
-	top, bottom int             // the map's view: under the strip, over the sheet or the bar as drawn
-	target      int             // where the bottom layer's top edge settles
-	grip        image.Rectangle // the strip along the sheet's top edge that drags its height
-	dragging    bool
-	dragOff     int
-	body        int  // the content height the player dragged the sheet to; 0 follows the tab
+	top, bottom int  // the map's view: under the strip, over the sheet or the bar as drawn
+	target      int  // where the bottom layer's top edge settles
 	miniBig     bool // the minimap overlay is enlarged
 	seen        string
 }
@@ -55,8 +51,8 @@ func (g *Game) sheetRoom() int {
 	return min(int(float64(uiH)*.45), safe.Max.Y-12-g.leftBottom-160)
 }
 
-// sheetBodyHeight is the sheet's content height for a tab: the tab's own, the player's drag, or none for the minimap,
-// which is an overlay on the map. A landscape panel always takes the tab's.
+// sheetBodyHeight is the sheet's content height for a tab: the tab's own, fixed, or none for the minimap, which is an
+// overlay on the map.
 func (g *Game) sheetBodyHeight(tab string, o core.Observation, room int) int {
 	if !portrait {
 		return g.hudBodyHeight(tab, o, room)
@@ -64,8 +60,6 @@ func (g *Game) sheetBodyHeight(tab string, o core.Observation, room int) int {
 	switch {
 	case tab == "minimap":
 		return 0
-	case g.layers.body > 0:
-		return g.layers.body
 	}
 	return g.hudBodyHeight(tab, o, room)
 }
@@ -160,7 +154,7 @@ func (g *Game) forecastCard(ids []string, w, h int) image.Rectangle {
 // miniOverlay is where the minimap shows on the map in portrait: its upper right; a tap enlarges it.
 func (g *Game) miniOverlay() image.Rectangle {
 	w, h := g.miniSize()
-	right, top := safe.Max.X-12, g.leftBottom+10
+	right, top := safe.Max.X-edgeGap, g.leftBottom+10
 	return image.Rect(right-int(w)-20, top, right, top+int(h)+20)
 }
 
@@ -168,35 +162,6 @@ func (g *Game) drawMiniOverlay(dst *ebiten.Image, o core.Observation) {
 	r := g.miniOverlay()
 	g.window(dst, r)
 	g.drawMinimap(dst, o, float64(r.Min.X+10), float64(r.Min.Y+10))
-}
-
-// updateSheetDrag drags the sheet's top edge: up opens it taller, down far enough folds it.
-func (g *Game) updateSheetDrag() bool {
-	if !portrait || !g.battleLayered() || g.commandBarUp() || g.overlay() != "" || len(g.modals) > 0 || g.input {
-		g.layers.dragging = false
-		return false
-	}
-	x, y := cursorPos()
-	if mouseJustPressed(ebiten.MouseButtonLeft) && image.Pt(x, y).In(g.layers.grip) && !g.dragging {
-		g.layers.dragging, g.layers.dragOff = true, y-g.layers.grip.Min.Y
-	}
-	if !g.layers.dragging {
-		return false
-	}
-	if !mousePressed(ebiten.MouseButtonLeft) {
-		g.layers.dragging = false
-		return true
-	}
-	tabs := hudTabsHeight()
-	body := safe.Max.Y - 12 - (y - g.layers.dragOff) - hudGripH - tabs
-	switch {
-	case body < 40:
-		g.infoFolded = true
-	default:
-		g.infoFolded = false
-		g.layers.body = min(body, g.sheetRoom()-hudGripH-tabs)
-	}
-	return true
 }
 
 // keepActorInView moves the camera once when the ordered officer (or the selected one) would stand behind a layer: the

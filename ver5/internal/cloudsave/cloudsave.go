@@ -132,7 +132,7 @@ var (
 	httpClient = &http.Client{Timeout: syncTimeout}
 )
 
-// ShouldSyncSlot returns true for manual slots (1..10) and scenario autosaves (auto-scenario1..10).
+// ShouldSyncSlot returns true for manual slots (1..20) and scenario autosaves (auto-scenario1..20).
 // Per-turn battle autosaves (auto-battle*) and legacy auto slots are excluded.
 func ShouldSyncSlot(slot string) bool {
 	return storage.IsManualSlot(slot) || slices.Contains(storage.AutoScenario.Slots(), slot)

@@ -22,7 +22,7 @@ type Store struct{ Dir string }
 var OnSave func(dir, slot string)
 
 // SlotCount is the number of slots in each save group.
-const SlotCount = 10
+const SlotCount = 20
 
 type SlotGroup string
 

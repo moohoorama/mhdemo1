@@ -33,7 +33,7 @@ func TestShopPlateIsNeverGrey(t *testing.T) {
 		g.explore = &exploreWalk{}
 		for area, a := range g.S.Engine.ExploreFile().Areas {
 			for key, p := range a.People {
-				if p.Shop == "tavern" {
+				if p.Shop == "mangdang" {
 					g.explore.area, keeper = area, key
 				}
 			}

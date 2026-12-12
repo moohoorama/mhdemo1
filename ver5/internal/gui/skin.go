@@ -132,7 +132,11 @@ func (g *Game) inFrame(dst *ebiten.Image, w, h int, box image.Rectangle, margin 
 // renderFrame draws the frame inFrame describes on an image of its own — *keep, made or
 // remade to size, or else one shared by size — and returns it with where it goes on dst.
 func (g *Game) renderFrame(dst *ebiten.Image, w, h int, box image.Rectangle, margin int, keep **ebiten.Image, draw func(dst *ebiten.Image)) (*ebiten.Image, image.Point) {
-	s := min(1, float64(uiW-2*margin)/float64(box.Dx()), float64(uiH-2*margin)/float64(box.Dy()))
+	roomH := uiH
+	if !safe.Empty() { // the window stays inside the safe area, so it is shrunk to fit its height
+		roomH = safe.Dy()
+	}
+	s := min(1, float64(uiW-2*margin)/float64(box.Dx()), float64(roomH-2*margin)/float64(box.Dy()))
 	fw, fh := int(math.Ceil(float64(box.Dx())*uiPx*s)), int(math.Ceil(float64(box.Dy())*uiPx*s))
 	var img *ebiten.Image
 	if keep != nil {

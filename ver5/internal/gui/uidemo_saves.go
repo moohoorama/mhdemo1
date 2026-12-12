@@ -71,6 +71,13 @@ func demoSaves(d *Demo) error {
 		return err
 	}
 	stamp("1", 3*time.Hour)
+	for i := 3; i <= storage.SlotCount; i++ {
+		slot := fmt.Sprint(i)
+		if err := st.Save(slot, battle, nil, true); err != nil {
+			return err
+		}
+		stamp(slot, time.Duration(i)*time.Hour)
+	}
 	d.step = func(f int) {
 		switch f {
 		case 10:
@@ -81,6 +88,8 @@ func demoSaves(d *Demo) error {
 		case 150:
 			g.showSaveTab(storage.Manual)
 			g.saves.list.order = tableSort{"chapter", 1}
+		case 180:
+			g.saves.list.scroll(-100)
 		case 210:
 			g.closeOverlays()
 			g.openOverlay("save")

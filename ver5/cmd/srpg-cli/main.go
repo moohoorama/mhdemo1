@@ -17,7 +17,7 @@ func main() {
 	data := flag.String("data", "", "save directory")
 	seed := flag.Uint64("seed", 1, "new campaign seed")
 	jsonMode := flag.Bool("json", false, "JSON Lines protocol")
-	slot := flag.String("slot", "", "manual save slot (1~10): loaded at start when it exists, saved when the input ends; lets a script play a few moves per run")
+	slot := flag.String("slot", "", "manual save slot (1~20): loaded at start when it exists, saved when the input ends; lets a script play a few moves per run")
 	replay := flag.String("replay", "", "what to play back: a tape archive (.tapes.zip) of autoplay runs (lists its tapes, or replays -tape), a save (save-<slot>.json.gz) or a feedback report's history.json")
 	tape := flag.String("tape", "", "replay: the tape's name, or a unique start of it")
 	stage := flag.String("stage", "", "replay: the stage shown command by command (B09); empty shows a line per battle try")

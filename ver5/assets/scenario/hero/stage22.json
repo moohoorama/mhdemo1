@@ -189,87 +189,6 @@
    "Rank": "troop"
   },
   {
-   "Character": "caizhong_masked",
-   "X": 2,
-   "Y": 2,
-   "Rank": "officer",
-   "Shift": -0.07,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW"
-  },
-  {
-   "Character": "caihe_masked",
-   "X": 1,
-   "Y": 3,
-   "Shift": -0.07,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 3,
-   "Y": 1,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "Character": "troop_footman",
-   "X": 0,
-   "Y": 3,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "Character": "troop_footman",
-   "X": 3,
-   "Y": 0,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "Character": "troop_archer",
-   "X": 0,
-   "Y": 2,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "Character": "troop_archer",
-   "X": 1,
-   "Y": 1,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
-   "Character": "troop_archer",
-   "X": 2,
-   "Y": 0,
-   "Group": "masked",
-   "Policy": "hold",
-   "Faction": "masked",
-   "Facing": "SW",
-   "Shift": -0.12
-  },
-  {
    "Character": "chensun",
    "X": 11,
    "Y": 22,
@@ -379,7 +298,7 @@
   {
    "ID": "opening",
    "If": [
-    "round>=1"
+    "round\u003e=1"
    ],
    "Do": [
     {
@@ -431,26 +350,108 @@
   {
    "ID": "masked-wake",
    "If": [
-    "any:[hp:north<70, defeated:zhangwu]"
+    "round\u003e=2"
    ],
    "Do": [
     {
-     "Kind": "ai",
-     "Targets": [
-      "masked"
-     ],
-     "Policy": "assault"
-    },
-    {
-     "Kind": "move",
-     "Moves": [
+     "Kind": "spawn",
+     "Spawns": [
       {
-       "Unit": "caihe_masked",
-       "To": {
-        "X": 3,
-        "Y": 5
-       },
-       "Facing": "NE"
+       "Character": "caizhong_masked",
+       "X": 2,
+       "Y": 2,
+       "Rank": "officer",
+       "Shift": -0.07,
+       "Group": "masked",
+       "Policy": "assault",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "caihe_masked",
+       "X": 1,
+       "Y": 3,
+       "Shift": -0.07,
+       "Group": "masked",
+       "Policy": "assault",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 3,
+       "Y": 1,
+       "Group": "masked",
+       "Policy": "react",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Shift": -0.12,
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 0,
+       "Y": 3,
+       "Group": "masked",
+       "Policy": "react",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Shift": -0.12,
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 3,
+       "Y": 0,
+       "Group": "masked",
+       "Policy": "react",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Shift": -0.12,
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 0,
+       "Y": 2,
+       "Group": "masked",
+       "Policy": "react",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Shift": -0.12,
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 1,
+       "Y": 1,
+       "Group": "masked",
+       "Policy": "react",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Shift": -0.12,
+       "Side": "enemy",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 2,
+       "Y": 0,
+       "Group": "masked",
+       "Policy": "react",
+       "Faction": "masked",
+       "Facing": "SW",
+       "Shift": -0.12,
+       "Side": "enemy",
+       "AI": true
       }
      ]
     },
@@ -491,7 +492,7 @@
   {
    "ID": "guanyu-back",
    "If": [
-    "since:masked-wake>=0",
+    "since:masked-wake\u003e=0",
     "at:guanyu:5",
     "alive:caihe_masked"
    ],

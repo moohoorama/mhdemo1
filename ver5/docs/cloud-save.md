@@ -61,8 +61,8 @@
 ## 3. 게임 클라이언트 동기화 구조 (`ver5/internal/cloudsave/`)
 
 - **동기화 정책 (`ShouldSyncSlot`)**:
-  - **동기화함**: 수동 슬롯(`1..10`), 시나리오 자동저장(`auto-scenario1..10`)
-  - **제외함**: 매 턴 전투 자동저장(`auto-battle1..10`), 레거시(`auto*`) — 잦은 네트워크 요청 방지
+  - **동기화함**: 수동 슬롯(`1..20`), 시나리오 자동저장(`auto-scenario1..20`)
+  - **제외함**: 매 턴 전투 자동저장(`auto-battle1..20`), 레거시(`auto*`) — 잦은 네트워크 요청 방지
 - **자동 업로드**:
   - `ver5/internal/storage/storage.go`의 `OnSave` 훅에 `cloudsave.SyncSlotAsync`를 연결(`ver5/internal/gui/cloud_sync.go`).
   - 로컬 저장 성공 직후 `ShouldSyncSlot(slot)`가 참이고 `cloud.json`이 활성화되어 있으면 백그라운드에서 `PUT /v1/saves/save-<slot>.json.gz` 실행.

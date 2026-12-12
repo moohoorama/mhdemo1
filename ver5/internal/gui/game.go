@@ -872,7 +872,7 @@ func (g *Game) Update() error {
 		}
 	}
 	g.updateFlings()
-	logInput := g.updateTableDrag() || g.updateWheelLists() || g.updateSheetDrag() || g.updateBattleLog() || g.updateUnitList() || g.updateWaypoints() || g.updateChronicle() || g.updateShopList()
+	logInput := g.updateTableDrag() || g.updateWheelLists() || g.updateBattleLog() || g.updateUnitList() || g.updateWaypoints() || g.updateChronicle() || g.updateShopList()
 	g.updateDeploymentPanel()
 	g.updateHover()
 	g.keepActorInView()

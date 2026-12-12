@@ -18,6 +18,9 @@ const (
 	hudTabsH   = 32
 )
 
+// edgeGap is the gap the battle and walk panels leave to the screen's sides: 12 px from the screen itself.
+const edgeGap = 12
+
 // hudTop is the top edge of the panel and of the corner panels beside it.
 func hudTop() int { return safe.Min.Y + 10 }
 
@@ -106,8 +109,11 @@ const hudGripH = 12
 func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	g.hudFollowTurn(o)
 	tab := g.hudCurrent(o)
-	x, y, iw := safe.Max.X-12-infoW, hudTop(), infoW
-	foot := safe.Max.Y - 12
+	x, y, iw := safe.Max.X-edgeGap-infoW, hudTop(), infoW
+	foot := safe.Max.Y - edgeGap
+	if portrait { // the sheet's content stays clear of the gesture edge; its window runs to the screen's end
+		foot = safe.Max.Y - 12
+	}
 	var top image.Rectangle
 	g.hudRect, g.hudShown, g.hudBody = image.Rectangle{}, "", image.Rectangle{}
 	if portrait {
@@ -162,7 +168,6 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 		win = sheetWindow(shown)
 		g.hudRect = image.Rect(0, win.Min.Y, uiW, uiH)
 		g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, shown.Min.Y, info.Min.Y
-		g.layers.grip = image.Rect(0, win.Min.Y, uiW, win.Min.Y+hudGripH+16)
 	} else {
 		g.hudRect = image.Rect(x, y, x+infoW, info.Max.Y)
 	}
@@ -171,7 +176,7 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 		g.hudShown = ""
 	}
 	target := 1.0
-	if cx, cy := cursorPos(); !pointer.used && !image.Pt(cx, cy).In(info) && !g.logDragging && !g.logThumbDragging && !g.layers.dragging { // a touch screen has no pointer to come back
+	if cx, cy := cursorPos(); !pointer.used && !image.Pt(cx, cy).In(info) && !g.logDragging && !g.logThumbDragging { // a touch screen has no pointer to come back
 		target = hudFadeAlpha
 	}
 	if !g.hudAnimated {
@@ -200,7 +205,7 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	} else {
 		g.block(info)
 	}
-	if tab == "log" && !g.infoFolded || portrait {
+	if tab == "log" && !g.infoFolded && !portrait {
 		grip := image.Rect(x+iw/2-18, shown.Min.Y+5, x+iw/2+18, shown.Min.Y+8)
 		rect(cd, float32(grip.Min.X), float32(grip.Min.Y), float32(grip.Dx()), 3, goldDim)
 	}
