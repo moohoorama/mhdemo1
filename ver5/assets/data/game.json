@@ -71,7 +71,8 @@
    "earth": {
     "d": 15,
     "u": 30,
-    "U": 30
+    "U": 30,
+    "r": 30
    }
   },
   "BuffPercent": 20,
@@ -154,6 +155,23 @@
     "Desc": "이 게임에 익숙한 분들을 위한 난이도입니다.",
     "EnemyShift": 0.15,
     "XPPct": 80
+   },
+   {
+    "ID": "extreme1",
+    "Name": "극한 1",
+    "Desc": "어려움 기준에서 적의 전술이 정교해집니다.",
+    "EnemyShift": 0,
+    "XPPct": 80,
+    "LuckBias": true,
+    "SmartAI": true
+   },
+   {
+    "ID": "extreme2",
+    "Name": "극한 2",
+    "Desc": "매우 어려움 기준에서 적의 전술까지 정교해집니다.",
+    "EnemyShift": 0.15,
+    "XPPct": 80,
+    "SmartAI": true
    }
   ],
   "RankLead": {
@@ -402,6 +420,12 @@
    "Surface": 4,
    "Highland": true
   },
+  "r": {
+   "Name": "산길",
+   "Glyph": "r",
+   "Surface": 2,
+   "Highland": true
+  },
   "n": {
    "Name": "산",
    "Glyph": "n",
@@ -470,7 +494,7 @@
   "B": {
    "Name": "봉화대",
    "Glyph": "B",
-   "Grounds": "gduUl"
+   "Grounds": "gduUlr"
   }
  },
  "States": {
@@ -480,18 +504,18 @@
    "Blaze": 0.8,
    "RestHP": -10,
    "Then": "s",
-   "Grounds": "gdiluU"
+   "Grounds": "gdiluUr"
   },
   "w": {
    "Name": "물웅덩이",
    "Look": "wet",
    "Wet": true,
-   "Grounds": "gdiluU"
+   "Grounds": "gdiluUr"
   },
   "r": {
    "Name": "돌무더기",
    "Look": "rubble",
-   "Grounds": "gdiluU"
+   "Grounds": "gdiluUr"
   },
   "F": {
    "Name": "화염",

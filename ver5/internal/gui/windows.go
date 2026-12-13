@@ -216,7 +216,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 		if g.Debug && g.S.Data.HasReform() {
 			extra += 50
 		}
-		w, h = 640, 84+len(g.difficulties())*difficultyRowH+extra
+		w, h = 680, 84+len(g.difficulties())*difficultyRowH+extra
 	case "seed_place":
 		w, h = seedPlaceW, seedPlaceH
 	case "seed_adj":
@@ -1193,7 +1193,7 @@ func gainColor(d int) color.NRGBA {
 	return good
 }
 
-const difficultyRowH = 96
+const difficultyRowH = 78
 
 // difficulties are the difficulties a new game offers: the debug ones only in the debug mode.
 func (g *Game) difficulties() []content.Difficulty {
@@ -1244,7 +1244,7 @@ func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 	for i, v := range diffs {
 		id := v.ID
 		top := y + 64 + i*difficultyRowH
-		g.btn(dst, image.Rect(x+32, top, x+w-32, top+difficultyRowH-14), "", func() {
+		g.btn(dst, image.Rect(x+32, top, x+w-32, top+difficultyRowH-12), "", func() {
 			randOpt := g.currentRandomOptions()
 			ruleSet := g.currentRuleSet()
 			g.closeOverlays()
@@ -1254,8 +1254,8 @@ func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 			}
 			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id, RuleSet: ruleSet, Random: randOpt})
 		})
-		g.label(dst, v.Name, float64(x+52), float64(top+10), 22, ink)
-		g.label(dst, wrapWidth(v.Desc, g.face(16), float64(w-104)), float64(x+52), float64(top+42), 16, muted)
+		g.label(dst, v.Name, float64(x+52), float64(top+8), 21, ink)
+		g.label(dst, wrapWidth(v.Desc, g.face(15), float64(w-104)), float64(x+52), float64(top+36), 15, muted)
 	}
 
 	// Randomizer mode section (fixed height so toggling never shifts buttons or resizes the window).

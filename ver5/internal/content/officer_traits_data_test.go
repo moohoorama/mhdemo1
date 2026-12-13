@@ -90,19 +90,21 @@ func TestOfficerTraitDecisions(t *testing.T) {
 		assert.NotContains(t, d.Traits, "provoke_prep")
 	})
 
-	t.Run("four difficulties share hard growth rate with combat and hidden biases", func(t *testing.T) {
-		require.Len(t, d.Rules.Difficulties, 4)
+	t.Run("six difficulties share hard growth rate with combat and hidden biases", func(t *testing.T) {
+		require.Len(t, d.Rules.Difficulties, 6)
 		assert.Equal(t, 0.15, d.Rules.JoinShiftFixed)
 		want := []struct {
-			id, name                   string
-			shift                      float64
-			xp, dealt, taken, hitBias  int
-			luckBias                   bool
+			id, name                  string
+			shift                     float64
+			xp, dealt, taken, hitBias int
+			luckBias, smartAI         bool
 		}{
-			{"casual", "쉬움", -0.3, 80, 120, 80, 15, true},
-			{"easy", "일반", -0.15, 80, 110, 90, 10, true},
-			{"normal", "어려움", 0, 80, 0, 0, 0, true},
-			{"hard", "매우 어려움", 0.15, 80, 0, 0, 0, false},
+			{"casual", "쉬움", -0.3, 80, 120, 80, 15, true, false},
+			{"easy", "일반", -0.15, 80, 110, 90, 10, true, false},
+			{"normal", "어려움", 0, 80, 0, 0, 0, true, false},
+			{"hard", "매우 어려움", 0.15, 80, 0, 0, 0, false, false},
+			{"extreme1", "극한 1", 0, 80, 0, 0, 0, true, true},
+			{"extreme2", "극한 2", 0.15, 80, 0, 0, 0, false, true},
 		}
 		for i, w := range want {
 			v := d.Rules.Difficulties[i]
@@ -114,6 +116,7 @@ func TestOfficerTraitDecisions(t *testing.T) {
 			assert.Equal(t, w.taken, v.TakenPct, w.id)
 			assert.Equal(t, w.hitBias, v.HitBias, w.id)
 			assert.Equal(t, w.luckBias, v.LuckBias, w.id)
+			assert.Equal(t, w.smartAI, v.SmartAI, w.id)
 		}
 	})
 

@@ -997,6 +997,7 @@ type Difficulty struct {
 	TakenPct       int             `json:",omitempty"` // and takes this percent of the damage dealt to it (0: 100); duels keep their own
 	HitBias        int             `json:",omitempty"` // hidden hit-chance adjustment in percentage points in the player's favor when 0 < chance < 100
 	LuckBias       bool            `json:",omitempty"` // hidden lethal crit/double adjustment: prevents enemy lethal crit/double (<100%) and guarantees ally lethal crit/double (>0%)
+	SmartAI        bool            `json:",omitempty"` // uses tactical EnemyEval + EnemyWeightNet for enemy units while preserving stage policies
 	Debug          bool            `json:",omitempty"`
 	Rules          json.RawMessage `json:",omitempty"`
 	rules          *Rules

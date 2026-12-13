@@ -391,6 +391,9 @@ func (e *Engine) SetXPPct(pct int) {
 	}
 }
 
+// Difficulty returns the campaign's current difficulty definition.
+func (e *Engine) Difficulty() content.Difficulty { return e.difficulty() }
+
 // CanChangeDifficulty tells whether the campaign's difficulty may be changed right now (during exploration).
 func (e *Engine) CanChangeDifficulty() bool {
 	return e.state.Phase == "scenario" && e.state.Explore != ""

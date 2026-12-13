@@ -424,9 +424,10 @@ func evalFullCampaign(d *content.Data, cfg Config, net *ai.ContextWeightNet, rou
 }
 
 func main() {
-	mode := flag.String("mode", "basic", "training mode: basic | complete")
+	mode := flag.String("mode", "basic", "training mode: basic | complete | enemy")
 	dataDir := flag.String("data", "assets/data", "data dir")
 	cfgPath := flag.String("cfg", "", "path to best.json")
+	allyNetPath := flag.String("ally-net", "docs/tools-ai-deep-weights.json", "enemy mode: ally ContextWeightNet JSON")
 	outPath := flag.String("out", "", "path to save best ContextWeightNet JSON")
 	targetsFlag := flag.String("targets", "B06,B09,B10,B12,B15,B16,B19,B21,B22,B31R", "target stages")
 	popSize := flag.Int("pop", 12, "CEM population")
@@ -442,6 +443,10 @@ func main() {
 	}
 	if *mode == "complete" {
 		runCompleteMode(d, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route, *diff)
+		return
+	}
+	if *mode == "enemy" {
+		runEnemyMode(d, *allyNetPath, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route)
 		return
 	}
 

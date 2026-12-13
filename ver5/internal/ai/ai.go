@@ -13,9 +13,12 @@ import (
 const Version = core.AIPolicyVersion
 
 func Choose(e *core.Engine, actor string) (core.Command, error) {
-	return ChooseWithDuels(e, actor, true)
+	return ChooseWithEnemyNet(e, actor, true, nil)
 }
 func ChooseWithDuels(e *core.Engine, actor string, duels bool) (core.Command, error) {
+	return ChooseWithEnemyNet(e, actor, duels, nil)
+}
+func ChooseWithEnemyNet(e *core.Engine, actor string, duels bool, enemyNet *EnemyWeightNet) (core.Command, error) {
 	defer e.BeginReadCache()()
 	o := e.Observe()
 	if len(o.Learning) > 0 {
@@ -36,6 +39,14 @@ func ChooseWithDuels(e *core.Engine, actor string, duels bool) (core.Command, er
 	}
 	if Player != nil && me.Faction == "ally" && !me.AI {
 		return chooseEval(e, o, me, options, duels), nil
+	}
+	if me.Faction == "enemy" && (enemyNet != nil || e.Difficulty().SmartAI) {
+		net := enemyNet
+		if net == nil {
+			net = DefaultEnemyWeightNet()
+		}
+		wt := net.WeightsFor(e, o)
+		return chooseEnemyEval(e, o, me, options, duels, wt), nil
 	}
 	if me.Policy == "react" && !inReach(e, o, me) {
 		return core.Command{Kind: "wait", Actor: actor}, nil
