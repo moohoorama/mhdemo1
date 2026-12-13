@@ -8,58 +8,149 @@
   {
    "ID": "c40v-a01",
    "Kind": "say",
-   "Speaker": "messenger",
+   "Speaker": "xushu",
    "Listener": "liubei",
-   "Text": "주공, 북쪽에서 급보가 날아들었습니다! 조조가 오랜 두통 끝에 세상을 떴고, 세자 조비가 헌제를 산양공으로 내치고 스스로 황제에 올랐다 합니다!"
+   "Text": "주공, 업에서 넘어온 소식입니다. 조조가 봄부터 정청에 나오지 못한다 합니다."
   },
   {
    "ID": "c40v-a02",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "zhugeliang·guanyu",
-   "Text": "……조조가 끝내 세상을 떠났단 말인가. 게다가 조비가 천자를 폐하고 황제를 칭하다니, 사백 년 한실이 여기서 끊기게 둘 수는 없네."
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "두통이 깊어 안장에도 오래 못 앉는다는군요. 그 틈에 남양에서 요역에 시달리던 백성들이 일어났다는 말이 돕니다."
   },
   {
    "ID": "c40v-a03",
    "Kind": "say",
-   "Speaker": "guanyu",
+   "Speaker": "messenger",
    "Listener": "liubei",
-   "Text": "형님. 허도에서 의대조에 이름을 올리던 밤의 맹세가 아직 남아 있습니다. 지금이 바로 북으로 오를 때입니다."
+   "Text": "남양 완성에서 사자가 왔습니다! 수비장 후음이 성을 잡고 백성들과 봉기했으나, 위군에 둘러싸여 구원을 청한다 합니다!"
   },
   {
    "ID": "c40v-a04",
    "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Listener": "liubei",
-   "Text": "주공, 마침 예주와 서주 등 위나라 각지에서 조비의 찬탈에 반발한 봉기 소식이 잇따르고 있습니다. 이것은 다시없을 기회입니다."
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·pangtong",
+   "Text": "……완성의 수비장이 스스로 성문을 닫고 일어섰단 말인가."
   },
   {
    "ID": "c40v-a05",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "중원이 흔들리는 틈을 타, 한중의 익덕과 효직에게는 장안 쪽 조진을 압박하게 하고 우리는 형주 주력으로 북상해야 합니다."
+   "Text": "주공, 출병은 불가합니다. 말릉 싸움이 끝난 지 얼마 되지 않아 군사들이 지쳤고, 곳간도 바닥이 보입니다. 지금 북으로 군을 빼면 보급을 대지 못합니다."
   },
   {
    "ID": "c40v-a06",
    "Kind": "say",
-   "Speaker": "messenger",
+   "Speaker": "pangtong",
    "Listener": "liubei",
-   "Text": "주공, 또 급보입니다! 남양성에서 후음이란 인물이 대규모 봉기를 일으켜 성을 잡았으나, 위군에 에워싸여 한중왕께 급히 구원을 청해 왔습니다!"
+   "Text": "남양의 원성이 깊은 건 사실이고, 조조가 앓아누운 것도 거짓은 아닐 겝니다. 다만…… 조조는 제 병조차 미끼로 쓸 위인입니다. 완이 저리 급히 구원을 청하는 게 영 걸립니다."
   },
   {
    "ID": "c40v-a07",
    "Kind": "say",
-   "Speaker": "pangtong",
-   "Listener": "liubei·zhugeliang",
-   "Text": "남양이라면 낙양과 허창으로 통하는 대문 아니오! 후음의 봉기군이 버티는 동안 남양까지 단숨에 뚫고 올라가면 중원 공략의 발판이 저절로 열립니다."
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·pangtong",
+   "Text": "……공명과 사원의 말이 맞네. 지금 무리해서 군을 움직이면 형주 전체가 흔들릴 수 있네."
   },
   {
    "ID": "c40v-a08",
    "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님. 소장이 형주에 오래 주둔하며 형북의 형세를 누구보다 잘 압니다."
+  },
+  {
+   "ID": "c40v-a09",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "조조가 이쪽을 칠 때마다 노역과 징병에 피가 마른 곳이 바로 남양입니다. 이 관모, 늘 저들을 구원하고자 하는 마음이 있었습니다."
+  },
+  {
+   "ID": "c40v-a10",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "또한 조조군 후방의 군량이 모여드는 요충이 완성입니다. 그 완성만 지켜 낸다면, 조조의 목에 비수를 겨눌 수 있습니다."
+  },
+  {
+   "ID": "c40v-a11",
+   "Kind": "say",
    "Speaker": "liubei",
-   "Listener": "all",
-   "Text": "한실을 위해 일어선 의병들과 남양 백성을 버려둘 수 없네. 한중의 익덕과 효직에게 전령을 보내 장안을 견제하라 일러두고, 우리는 즉시 양양으로 올라가 남양을 구원하세!"
+   "Listener": "guanyu",
+   "Text": "운장, 자네 마음은 아네. 하지만 말릉 뒤로 군사들 숨도 채 못 돌렸네. 지금은 때가 아닐세."
+  },
+  {
+   "ID": "c40v-a12",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님. 저들은 형님을 믿고 위나라 한복판에서 일어난 이들입니다. 그들을 외면하시겠습니까."
+  },
+  {
+   "ID": "c40v-a13",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "우리를 바라보는 이들입니다, 형님. 만약 여기서 그들을 외면하면, 앞으로 중원에 우리를 바라보는 이들이 다시는 없을지 모릅니다."
+  },
+  {
+   "ID": "c40v-a14",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhugeliang·pangtong·xushu",
+   "Text": "모두의 우려를 잘 아오. 함정일 가능성이 높다는 말도 새겨들었소."
+  },
+  {
+   "ID": "c40v-a15",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhugeliang·pangtong·xushu",
+   "Text": "허나 그들을 외면할 수도 없소. 설사 이것이 거짓이라 하더라도, 여기에 목숨을 거는 것이 이 관모의 길이라 생각하외다."
+  },
+  {
+   "ID": "c40v-a16",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu",
+   "Text": "……운장. 자네가 그 길을 가겠다는데, 형 된 내가 어찌 혼자 보내겠는가."
+  },
+  {
+   "ID": "c40v-a17",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "주공, 저는 더 말리지 않겠습니다. 계산으로 걸음을 멈추실 분이었으면, 그 옛날 제 어미도 못 구하셨을 겁니다."
+  },
+  {
+   "ID": "c40v-a18",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "……주공께서 결단하셨다면, 피해를 줄일 방도를 세워야 합니다."
+  },
+  {
+   "ID": "c40v-a19",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "guanyu",
+   "Text": "관 장군께서는 기병 정예만 이끌고 먼저 포위를 뚫으십시오. 자룡 장군과 본군은 뒤에서 군량을 추스른 뒤, 번성을 먼저 밟고 북상하겠습니다."
+  },
+  {
+   "ID": "c40v-a20",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "guanyu",
+   "Text": "하나만 더 약조하시지요, 관 장군. 닷새마다 전령을 띄워 주시오. 소식이 하루라도 늦으면, 그때는 우리도 다르게 움직여야 합니다."
+  },
+  {
+   "ID": "c40v-a21",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhugeliang·pangtong",
+   "Text": "그리하겠소."
   },
   {
    "ID": "c40v-walk",
@@ -67,64 +158,135 @@
    "Explore": "explore40v_xiangyang"
   },
   {
+   "ID": "c40v-out",
+   "Kind": "scene",
+   "Place": "양양 · 성 밖"
+  },
+  {
+   "ID": "c40v-o01",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "guanyu",
+   "Text": "관 장군, 성을 잡더라도 너무 깊이 쫓지는 마십시오. 본군이 번성을 밟고 곧장 뒤따르겠습니다."
+  },
+  {
+   "ID": "c40v-o02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhaoyun",
+   "Text": "형님을 잘 모셔 주시오, 자룡. 공명과 사원 말대로 전령은 거르지 않겠소."
+  },
+  {
+   "ID": "c40v-o03",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "guanyu",
+   "Text": "허, 젊은 놈들만 보낼 순 없지. 이 늙은이 창끝이 아직 녹슬지 않은 걸 남양 놈들에게 보여 줘야겠네."
+  },
+  {
+   "ID": "c40v-o04",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "guanyu",
+   "Text": "포위망쯤이야 단숨에 찢어 놓지요. 가시지요, 관 장군!"
+  },
+  {
+   "ID": "c40v-river",
+   "Kind": "scene",
+   "Place": "한수 · 남안 본진"
+  },
+  {
+   "ID": "c40v-r00",
+   "Kind": "narrate",
+   "Text": "열흘 뒤. 한수 남안에 본군이 당도했을 때, 북쪽에서 말발굽 소리가 울렸다."
+  },
+  {
+   "ID": "c40v-r01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "아룁니다! 관 장군께서 완성에 입성하셨습니다!"
+  },
+  {
+   "ID": "c40v-r02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·zhaoyun",
+   "Text": "……역시 운장일세. 한시름 놓았네."
+  },
+  {
+   "ID": "c40v-r03",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "관 장군이 완에 자리를 잡았으니, 번성의 조인은 등 뒤를 내준 꼴입니다. 지금 한수를 건너야 합니다."
+  },
+  {
+   "ID": "c40v-r04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋네. 전군, 강을 건너 번성으로 진격하라!"
+  },
+  {
    "ID": "c40v-battle",
    "Kind": "battle",
    "Stage": "B40V",
-   "Text": "남양 돌파전 — 출전 준비"
+   "Text": "번성 · 열린 문 — 출전 준비"
   },
   {
    "ID": "c40v-after",
    "Kind": "scene",
-   "Place": "남양성 · 관청"
+   "Place": "번성 · 관청"
   },
   {
    "ID": "c40v-b01",
    "Kind": "say",
-   "Speaker": "houyin",
+   "Speaker": "zhaoyun",
    "Listener": "liubei",
-   "Text": "한중왕께서 친히 번성과 신야를 뚫고 달려와 주셨으니, 이제야 살았습니다! 소인 후음, 남양의 의병과 백성을 대신해 깊이 절을 올립니다."
+   "Text": "주공, 성 안을 훑었으나 숨어 있던 적병 하나 없습니다. 민가도 반 이상이 이미 비어 있습니다."
   },
   {
    "ID": "c40v-b02",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "houyin",
-   "Text": "어서 일어나시오, 후음 공. 겹겹이 에워싼 위군 속에서 끝까지 성을 지켜 주신 덕분이오. 남양 백성들은 무사하오?"
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 번성의 곳간을 보고 왔습니다. 불을 지르고 도망친 흔적이 없습니다. 아예 며칠 전부터 수레로 깨끗이 실어 낸 자리입니다."
   },
   {
    "ID": "c40v-b03",
    "Kind": "say",
-   "Speaker": "houyin",
+   "Speaker": "pangtong",
    "Listener": "liubei",
-   "Text": "예, 성벽이 무너지기 전에 왕께서 당도하셔서 백성들도 모두 안도했습니다. 저희 의병들도 왕의 뒤를 따라 군량 운반과 후방 길 안내에 힘을 보태겠습니다."
+   "Text": "수비 장부도, 여벌 화살도 한 톨 안 남겼더군요. 완성이 떨어져서 급히 뺀 게 아닙니다. 우리가 한수를 건너기도 전에 이미 번성을 비울 작정이었던 겁니다."
   },
   {
    "ID": "c40v-b04",
    "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Listener": "liubei·houyin",
-   "Text": "남양 지리에 밝은 후음 공의 의병들이 후방 보급을 거들어 주시면 큰 힘이 되겠습니다."
+   "Speaker": "liubei",
+   "Listener": "zhugeliang·pangtong",
+   "Text": "……그럼 조인은 왜 싸우는 시늉만 하고 북쪽으로 빠진 게지?"
   },
   {
    "ID": "c40v-b05",
    "Kind": "say",
-   "Speaker": "messenger",
+   "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "주공, 북쪽 척후 보고입니다! 서황과 조인이 패주해 올라간 뒤, 조비가 친히 대군을 이끌고 낙양 근교로 내려오고 있다 합니다!"
+   "Text": "……공교롭게도, 관 장군 쪽 닷새 전령이 이틀째 오지 않았습니다."
   },
   {
    "ID": "c40v-b06",
    "Kind": "say",
-   "Speaker": "guanyu",
-   "Listener": "liubei",
-   "Text": "형님, 남양을 잃었으니 조비도 더는 물러설 곳이 없는 모양입니다. 낙양 앞에서 단번에 결판을 냅시다."
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "뭐라……!"
   },
   {
    "ID": "c40v-b07",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "all",
-   "Text": "그래, 이제 중원의 심장이 코앞일세. 군사를 정비하고 낙양으로 북상하세!"
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "지금 당장 쾌마를 북으로 띄워야 합니다. 본군도 번성에 머물 수 없습니다. 신야로 올라가 소식을 기다립시다."
   }
  ],
  "Events": []
