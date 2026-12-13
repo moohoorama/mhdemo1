@@ -120,16 +120,6 @@
    "Place": "한중 · 진창 방면",
    "Reason": "장비와 함께 장안 우회 돌파 작전을 지휘하고 있다"
   },
-  "zhangren": {
-   "Where": "elsewhere",
-   "Place": "한중 · 진창 방면",
-   "Reason": "장비·법정과 함께 서부 전선에서 조진군을 견제 중이다"
-  },
-  "wangping": {
-   "Where": "elsewhere",
-   "Place": "한중 · 진창 방면",
-   "Reason": "장비군 선봉 보병을 이끌고 관중 방면을 압박 중이다"
-  },
   "zhaoyun": {
    "Where": "elsewhere",
    "Place": "양양 북문 군영",
@@ -207,18 +197,18 @@
   },
   "liyan": {
    "Where": "elsewhere",
-   "Place": "상용",
-   "Reason": "상용에서 남양 서쪽 측면을 엄호하고 있다"
+   "Place": "양양 군영",
+   "Reason": "형주군과 합류해 남양 돌파 선봉 출진을 준비하고 있다"
   },
   "mengda": {
    "Where": "elsewhere",
-   "Place": "상용",
-   "Reason": "이엄과 함께 상용 방비를 맡고 있다"
+   "Place": "양양 군영",
+   "Reason": "이엄·관평 등과 함께 도하 부대 편제를 점검하고 있다"
   },
   "wuyi": {
    "Where": "elsewhere",
-   "Place": "상용",
-   "Reason": "상용에서 북벌 지원 병력을 대기시키고 있다"
+   "Place": "양양 군영",
+   "Reason": "형주군과 함께 북벌 출진 채비를 마치고 대기 중이다"
   },
   "sunqian": {
    "Where": "elsewhere",

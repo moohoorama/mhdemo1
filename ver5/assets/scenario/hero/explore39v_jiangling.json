@@ -156,8 +156,8 @@
   },
   "huojun": {
    "Where": "elsewhere",
-   "Place": "강릉 성문",
-   "Reason": "강릉 성문 경비를 맡고 있다"
+   "Place": "강릉 군영",
+   "Reason": "말릉 원정에서 돌아온 본대 수비 병력을 정비하고 있다"
   },
   "zhangfei": {
    "Where": "elsewhere",
@@ -169,25 +169,20 @@
    "Place": "한중 (남정·장안 방면)",
    "Reason": "장비와 함께 한중 방어를 총괄하고 있다"
   },
-  "zhangren": {
-   "Where": "elsewhere",
-   "Place": "한중 (남정·장안 방면)",
-   "Reason": "장비·법정과 함께 한중 요충지를 지키고 있다"
-  },
   "liyan": {
    "Where": "elsewhere",
-   "Place": "상용",
-   "Reason": "양양 구원을 마치고 상용으로 돌아가 방비를 맡고 있다"
+   "Place": "양양성",
+   "Reason": "양양 구원 후 형주군에 남아 북쪽 방비를 맡고 있다"
   },
   "mengda": {
    "Where": "elsewhere",
-   "Place": "상용",
-   "Reason": "이엄과 함께 상용을 지키고 있다"
+   "Place": "양양성",
+   "Reason": "이엄과 함께 양양 성벽 수비를 맡고 있다"
   },
   "wuyi": {
    "Where": "elsewhere",
-   "Place": "상용",
-   "Reason": "상용 북쪽 경계를 순찰하고 있다"
+   "Place": "양양성",
+   "Reason": "형주군과 함께 양양 북쪽 경계를 순찰하고 있다"
   },
   "sunqian": {
    "Where": "elsewhere",
@@ -201,8 +196,8 @@
   },
   "mizhu": {
    "Where": "elsewhere",
-   "Place": "양양 군량고",
-   "Reason": "양양 보급 물자를 정리하고 있다"
+   "Place": "강릉 군영",
+   "Reason": "말릉 원정에서 돌아온 본군의 보급 물자를 정리하고 있다"
   },
   "yiji": {
    "Where": "elsewhere",
@@ -216,8 +211,8 @@
   },
   "masu": {
    "Where": "elsewhere",
-   "Place": "양양성",
-   "Reason": "양양 남쪽 연락로를 점검하고 있다"
+   "Place": "강릉 군영",
+   "Reason": "북벌을 앞두고 남양 방면 지형과 첩보를 정리하고 있다"
   },
   "jiangwan": {
    "Where": "elsewhere",

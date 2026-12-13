@@ -121,12 +121,6 @@
    "Text": "좋소! 서쪽은 이엄, 남쪽은 미방, 중앙 양양성은 나와 원직이 맡는다. 오의·맹달·관평·주창을 비롯한 장수들은 각 전선에 나누어 배치해, 한수의 대군을 꺾어 놓자!"
   },
   {
-   "ID": "c38v-join-wuyi",
-   "Kind": "join",
-   "Character": "wuyi",
-   "Event": "join-wuyi-38v"
-  },
-  {
    "ID": "c38v-walk",
    "Kind": "explore",
    "Explore": "explore38v_xiangyang"

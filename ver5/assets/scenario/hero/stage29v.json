@@ -3,8 +3,15 @@
  "Name": "상용 전투",
  "Faction": "wei",
  "Armies": [
-  {"Faction": "shu", "Name": "유비군", "Ally": true},
-  {"Faction": "wei", "Name": "상용 수비군"}
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "상용 수비군"
+  }
  ],
  "Width": 0,
  "Height": 0,
@@ -19,10 +26,16 @@
   "zhangfei",
   "huangzhong",
   "pangtong",
+  "fazheng",
   "zhugeliang",
   "guanyu",
   "mifang",
-  "fazheng"
+  "guanping",
+  "zhoucang",
+  "xushu",
+  "maliang",
+  "jiangwan",
+  "fangong"
  ],
  "Victory": [
   {
@@ -65,19 +78,52 @@
  "TurnLimit": 22,
  "Map": "map29v.json",
  "Allies": [
-  {"X": 25, "Y": 18},
-  {"X": 4, "Y": 7},
-  {"X": 3, "Y": 6},
-  {"X": 24, "Y": 19},
-  {"X": 26, "Y": 19},
-  {"X": 5, "Y": 7},
-  {"X": 25, "Y": 20},
-  {"X": 27, "Y": 19}
+  {
+   "X": 25,
+   "Y": 18
+  },
+  {
+   "X": 4,
+   "Y": 7
+  },
+  {
+   "X": 3,
+   "Y": 6
+  },
+  {
+   "X": 24,
+   "Y": 19
+  },
+  {
+   "X": 26,
+   "Y": 19
+  },
+  {
+   "X": 5,
+   "Y": 7
+  },
+  {
+   "X": 25,
+   "Y": 20
+  },
+  {
+   "X": 27,
+   "Y": 19
+  }
  ],
  "Recommend": {
-  "zhaoyun": {"X": 25, "Y": 18},
-  "weiyan": {"X": 4, "Y": 7},
-  "mengda": {"X": 3, "Y": 6}
+  "zhaoyun": {
+   "X": 25,
+   "Y": 18
+  },
+  "weiyan": {
+   "X": 4,
+   "Y": 7
+  },
+  "mengda": {
+   "X": 3,
+   "Y": 6
+  }
  },
  "Enemies": [
   {
@@ -299,8 +345,16 @@
      "Kind": "cutscene",
      "Steps": [
       [
-       {"Kind": "face", "Unit": "zhaoyun", "By": "kuaiqi"},
-       {"Kind": "face", "Unit": "kuaiqi", "By": "zhaoyun"}
+       {
+        "Kind": "face",
+        "Unit": "zhaoyun",
+        "By": "kuaiqi"
+       },
+       {
+        "Kind": "face",
+        "Unit": "kuaiqi",
+        "By": "zhaoyun"
+       }
       ]
      ]
     },
@@ -323,7 +377,10 @@
      "Kind": "cutscene",
      "Steps": [
       [
-       {"Kind": "leave", "Unit": "kuaiqi"}
+       {
+        "Kind": "leave",
+        "Unit": "kuaiqi"
+       }
       ]
      ]
     }

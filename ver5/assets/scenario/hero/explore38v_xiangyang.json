@@ -308,11 +308,6 @@
    "Place": "한중 (남정·장안 방면)",
    "Reason": "장비와 함께 한중 방어를 총괄하고 있다"
   },
-  "zhangren": {
-   "Where": "elsewhere",
-   "Place": "한중 (남정·장안 방면)",
-   "Reason": "장비·법정과 함께 한중 요충지를 지키고 있다"
-  },
   "sunqian": {
    "Where": "elsewhere",
    "Place": "성도 관청 (행정)",
@@ -335,13 +330,13 @@
   },
   "mizhu": {
    "Where": "elsewhere",
-   "Place": "양양 군량고 (보급)",
-   "Reason": "성안 군량과 화살 보급을 챙기고 있다"
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비 본대의 군량과 보급선을 총괄하고 있다"
   },
   "yiji": {
    "Where": "elsewhere",
-   "Place": "양양 관청 (연락)",
-   "Reason": "강릉과 상용 간 연락망을 관리하고 있다"
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "유비 본대와 형주 간 연락망을 관리하고 있다"
   },
   "maliang": {
    "Where": "elsewhere",
@@ -350,8 +345,8 @@
   },
   "masu": {
    "Where": "elsewhere",
-   "Place": "현산 기슭 강변길 (척후)",
-   "Reason": "남쪽 강변 진채와 양양 사이 강변길 연락로를 점검하고 있다"
+   "Place": "말릉 근교 (강동 압박 본대)",
+   "Reason": "말릉 주변 지형과 강동군 동태를 살피고 있다"
   },
   "jiangwan": {
    "Where": "elsewhere",

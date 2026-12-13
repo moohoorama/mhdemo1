@@ -1,3 +1,8 @@
+## 2026-12-13 가상모드 종막(40v~42v + 엔딩) 대사집 및 전투 구도 확정
+
+- `docs/story/README.md`: 이야기 문서 목록에 `endgame-plan.md` 추가 — 종막 기획서 접근성 확보
+- `docs/story/endgame-plan.md`: 40v~42v 및 엔딩 확정 대사집(괄호 지문 제거)과 수정된 42v 구도(서쪽 여울 2곳·장비 서쪽 돌입·장합/조진/조인 합류·조비/사마의 잔류·유비 본군 5턴 강행군 디버프·마을/화계서 제거·8장 벼랑/17장 논영회 회수 조조 최후·삼 형제 아침·헌제 선양) 반영 — 사용자 협의 결과 확정
+
 ## 2026-12-13 회복 소모품 3막 단계 정비 및 복합 회복 군량 '건량'·'호병' 추가
 
 - `internal/content/vocab.go`, `content.go`, `validate.go`, `internal/core/types.go`, `combat.go`, `api.go`, `recovery_events_test.go`, `internal/gui/battle_log.go`, `player.go`, `internal/ai/tactics.go`, `internal/autoplay/explore.go`, `battle_features.go`, `preparation_model.go`: 병력과 병법치를 함께 회복하는 소모품 효과 `hp_mp`(`MPAmount`)를 엔진·미리보기·전투 로그·연출·AI/자동실행에 추가 — 복합 회복 군량 아이템을 데이터로 다루기 위함
@@ -6888,3 +6893,13 @@
 
 - 2026-12-13 `idea/full_traits_classes_officers_reform.md`: 출현·중복 규칙, 강화 병종 조건 초안, 범위사격(사방격) 통합, 신규·변경 책략 병법치 및 판정 공식 확정 반영.
 - 2026-12-13 `result/20261213/traits-reform-review/index.html`: 개요·특성 변화(강화로 묶임/변화됨/그대로)·병종 변화와 우측 고정 메모칸을 포함한 검토용 HTML 대시보드 생성.
+- 2026-12-13 `idea/full_traits_classes_officers_reform.md`·`result/20261213/traits-reform-review/index.html`: 개전 특성치 1,000/1,000 조정 및 56개 특성 단계의 병종 요구등급 반영, 병종 계통/장수 편집기·요구등급 실시간 연동 추가.
+- 2026-12-13 `idea/full_traits_classes_officers_reform.md`·`result/20261213/traits-reform-review/index.html`: 구휼/화·수·지계 강화 삭제 및 구휼지원(종사)·책략지원(책사) 신설, 밀집대형 요구등급 조정 및 13개 병종 풀 변경 반영.
+- 2026-12-13 `idea/full_traits_classes_officers_reform.md`·`result/20261213/traits-reform-review/index.html`: 신속→속공 개명, 대비(18)·찔러공격(24)·난사(60)·기민/고양(20)·강진/분발(30)·화/수/지룡·폭염/해일/거암(48)·혼란/대혼란(32/48) 병법치 및 사거리 확장(+2) 반영.
+
+- 2026-12-13 `assets/scenario/hero/story30v.json`·`story31v.json`·`story38v.json`·`assets/scenes/ch31v.json`·`ch38v.json`: 최종전 불참 장수인 장임(`30V`)·왕평(`31V`)의 플레이어블 `join` 제거(NPC 우군 유지) 및 오의 `join`을 `38V`에서 `31V` 성도 입성 직후로 이동 — 가상 루트 후반부 4군단 분할과 합류 시점 핍진성 정비.
+- 2026-12-13 `assets/scenario/hero/stage28v.json`~`stage40v.json`: 4군단(본군 16명 / 형주군 8명 / 상용군 3명 / 익주군 2명) 기준으로 `Excluded` 전면 통일, `B30V~B34V` 맹달 누락 보정, `B35V` 미방 강릉 잔류 예외 유지, 가상 루트 미합류 잔재 ID(`오란·뇌동·비위`) 제거.
+- 2026-12-13 `assets/scenario/hero/explore37v_jiangling.json`·`explore38v_xiangyang.json`·`explore39v_camp.json`·`explore39v_jiangling.json`·`explore40v_xiangyang.json`: 비플레이어블 전환된 장임·왕평의 `Whereabouts` 제거, `explore37v` 오의 추가, 이엄·맹달·오의(양양 구원 후 형주군 합류→`B40V` 북상), 곽준·미축·이적·마속(본군) 문구 통일.
+- 2026-12-13 `result/20261213/virtual-army-split-plan/summary.md`: 4군단 분할 적용 내역과 `make test-design`·`rule` 캘리브레이션 검증 결과 기록.
+- 2026-12-13 `result/20261213/traits-reform-review/index.html`: 박학·윤건, 일기당천·일신시담, 진형·약화·지형보조 등 묶여있던 칩 개별 분리 및 친위대·8명 장수(관우·간옹·여포·손건·심배·원술·조조·장료) 개편 기본값 반영.
+- 2026-12-13 `result/20261213/traits-reform-review/index.html`: 7. 병법치순 탭 추가 및 주준·서영·조인 외 34명 장수 고유특성 개편 기본값 반영.

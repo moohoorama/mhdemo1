@@ -3,8 +3,15 @@
  "Name": "양평관 확보",
  "Faction": "wei",
  "Armies": [
-  {"Faction": "shu", "Name": "유비군", "Ally": true},
-  {"Faction": "wei", "Name": "조조군"}
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
  ],
  "Width": 0,
  "Height": 0,
@@ -18,8 +25,15 @@
   "zhugeliang",
   "zhaoyun",
   "weiyan",
+  "mengda",
   "guanyu",
-  "mifang"
+  "mifang",
+  "guanping",
+  "zhoucang",
+  "xushu",
+  "maliang",
+  "jiangwan",
+  "fangong"
  ],
  "Victory": [
   {
@@ -47,21 +61,60 @@
  "TurnLimit": 24,
  "Map": "map31v.json",
  "Allies": [
-  {"X": 7, "Y": 19},
-  {"X": 6, "Y": 19},
-  {"X": 8, "Y": 19},
-  {"X": 5, "Y": 20},
-  {"X": 7, "Y": 20},
-  {"X": 9, "Y": 20},
-  {"X": 6, "Y": 21},
-  {"X": 8, "Y": 21},
-  {"X": 4, "Y": 20},
-  {"X": 10, "Y": 20}
+  {
+   "X": 7,
+   "Y": 19
+  },
+  {
+   "X": 6,
+   "Y": 19
+  },
+  {
+   "X": 8,
+   "Y": 19
+  },
+  {
+   "X": 5,
+   "Y": 20
+  },
+  {
+   "X": 7,
+   "Y": 20
+  },
+  {
+   "X": 9,
+   "Y": 20
+  },
+  {
+   "X": 6,
+   "Y": 21
+  },
+  {
+   "X": 8,
+   "Y": 21
+  },
+  {
+   "X": 4,
+   "Y": 20
+  },
+  {
+   "X": 10,
+   "Y": 20
+  }
  ],
  "Recommend": {
-  "liubei": {"X": 7, "Y": 19},
-  "fazheng": {"X": 6, "Y": 19},
-  "huangzhong": {"X": 8, "Y": 19}
+  "liubei": {
+   "X": 7,
+   "Y": 19
+  },
+  "fazheng": {
+   "X": 6,
+   "Y": 19
+  },
+  "huangzhong": {
+   "X": 8,
+   "Y": 19
+  }
  },
  "Enemies": [
   {
@@ -212,20 +265,104 @@
    },
    "Text": "장비가 하후상과 열 합을 겨루어 기세를 꺾고 관문 쪽으로 몰아붙였다.",
    "Beats": [
-    {"Kind": "talk", "Title": "장비가 하후상을 불러 세우다", "Speech": "거기 반듯한 젊은 장수! 하후연은 어딜 가고 네가 문지기냐?", "Side": 0, "Duration": 3.0},
-    {"Kind": "talk", "Title": "하후상이 칼을 뽑아 맞서다", "Speech": "하후상 백인이다! 양평관 문턱은 한 걸음도 넘기지 않겠다!", "Side": 1, "Duration": 3.0},
-    {"Kind": "approach", "Title": "두 장수가 맞부딪치다", "Speech": "", "Side": 0, "Duration": 1.2},
-    {"Kind": "yielding-block", "Title": "장비의 사모를 하후상이 힘겹게 막아 내다", "Speech": "크윽…… 이 무게는 소문 이상이군!", "Side": 0, "Duration": 1.3},
-    {"Kind": "block", "Title": "하후상이 반격하나 장비가 가볍게 받아 내다", "Speech": "제법 곧은 칼솜씨구먼! 근디 힘이 약혀!", "Side": 1, "Duration": 1.2},
-    {"Kind": "dodge", "Title": "장비의 찌르기를 하후상이 간신히 비켜 내다", "Speech": "", "Side": 0, "Duration": 1.0},
-    {"Kind": "block", "Title": "하후상이 틈을 노리나 장비가 끄떡없다", "Speech": "", "Side": 1, "Duration": 1.0},
-    {"Kind": "yielding-block", "Title": "장비의 연타에 하후상이 뒤로 밀리다", "Speech": "(정면으로 버틸 상대가 아니다……)", "Side": 0, "Duration": 1.3},
-    {"Kind": "block", "Title": "하후상이 자세를 가다듬고 맞받다", "Speech": "", "Side": 1, "Duration": 1.0},
-    {"Kind": "dodge", "Title": "장비의 호통과 일격을 하후상이 흘려보내다", "Speech": "", "Side": 0, "Duration": 1.0},
-    {"Kind": "block", "Title": "하후상이 견제하며 거리를 재다", "Speech": "", "Side": 1, "Duration": 1.0},
-    {"Kind": "yielding-block", "Title": "장비가 힘을 실어 내리치다", "Speech": "끄응……!", "Side": 0, "Duration": 1.2},
-    {"Kind": "block", "Title": "하후상이 마지막 합을 막고 물러설 틈을 열다", "Speech": "", "Side": 1, "Duration": 1.0},
-    {"Kind": "draw", "Title": "하후상이 관문 쪽으로 물러나 대열을 정비하다", "Speech": "관문을 지키는 것이 내 임무다! 대열을 모아 막아라!", "Side": 1, "Duration": 2.6}
+    {
+     "Kind": "talk",
+     "Title": "장비가 하후상을 불러 세우다",
+     "Speech": "거기 반듯한 젊은 장수! 하후연은 어딜 가고 네가 문지기냐?",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "하후상이 칼을 뽑아 맞서다",
+     "Speech": "하후상 백인이다! 양평관 문턱은 한 걸음도 넘기지 않겠다!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "approach",
+     "Title": "두 장수가 맞부딪치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장비의 사모를 하후상이 힘겹게 막아 내다",
+     "Speech": "크윽…… 이 무게는 소문 이상이군!",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "하후상이 반격하나 장비가 가볍게 받아 내다",
+     "Speech": "제법 곧은 칼솜씨구먼! 근디 힘이 약혀!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 찌르기를 하후상이 간신히 비켜 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "block",
+     "Title": "하후상이 틈을 노리나 장비가 끄떡없다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장비의 연타에 하후상이 뒤로 밀리다",
+     "Speech": "(정면으로 버틸 상대가 아니다……)",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "block",
+     "Title": "하후상이 자세를 가다듬고 맞받다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "dodge",
+     "Title": "장비의 호통과 일격을 하후상이 흘려보내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "block",
+     "Title": "하후상이 견제하며 거리를 재다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "장비가 힘을 실어 내리치다",
+     "Speech": "끄응……!",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "block",
+     "Title": "하후상이 마지막 합을 막고 물러설 틈을 열다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.0
+    },
+    {
+     "Kind": "draw",
+     "Title": "하후상이 관문 쪽으로 물러나 대열을 정비하다",
+     "Speech": "관문을 지키는 것이 내 임무다! 대열을 모아 막아라!",
+     "Side": 1,
+     "Duration": 2.6
+    }
    ]
   }
  ],
@@ -250,8 +387,16 @@
      "Kind": "cutscene",
      "Steps": [
       [
-       {"Kind": "face", "Unit": "fazheng", "Facing": "SE"},
-       {"Kind": "face", "Unit": "liubei", "Facing": "NW"}
+       {
+        "Kind": "face",
+        "Unit": "fazheng",
+        "Facing": "SE"
+       },
+       {
+        "Kind": "face",
+        "Unit": "liubei",
+        "Facing": "NW"
+       }
       ]
      ]
     },
@@ -269,8 +414,16 @@
      "Kind": "cutscene",
      "Steps": [
       [
-       {"Kind": "face", "Unit": "fazheng", "Facing": "NE"},
-       {"Kind": "face", "Unit": "liubei", "Facing": "NE"}
+       {
+        "Kind": "face",
+        "Unit": "fazheng",
+        "Facing": "NE"
+       },
+       {
+        "Kind": "face",
+        "Unit": "liubei",
+        "Facing": "NE"
+       }
       ]
      ]
     }

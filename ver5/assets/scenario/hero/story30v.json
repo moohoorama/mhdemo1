@@ -237,12 +237,6 @@
    "Text": "사군께서 몸소 물러나시며 백성을 부탁하셨소. 충신은 두 주인을 섬기지 않는다 하나, 백성을 지키는 뜻은 하나요. 저 장임도 황숙의 창이 되겠소."
   },
   {
-   "ID": "c30v-join-zhangren",
-   "Kind": "join",
-   "Character": "zhangren",
-   "Event": "join-zhangren-30v"
-  },
-  {
    "ID": "c30v-join-liyan",
    "Kind": "join",
    "Character": "liyan",

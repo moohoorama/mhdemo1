@@ -15,21 +15,23 @@
   "zhaoyun"
  ],
  "Excluded": [
+  "guanyu",
+  "mifang",
+  "guanping",
+  "zhoucang",
+  "xushu",
+  "maliang",
+  "jiangwan",
+  "fangong",
+  "liyan",
+  "mengda",
+  "wuyi",
+  "zhangfei",
+  "fazheng",
   "gaoshun",
   "huangzhong",
   "pangtong",
-  "weiyan",
-  "guanyu",
-  "xushu",
-  "guanping",
-  "mifang",
-  "zhoucang",
-  "zhangfei",
-  "fazheng",
-  "zhangren",
-  "liyan",
-  "mengda",
-  "wuyi"
+  "weiyan"
  ],
  "Armies": [
   {

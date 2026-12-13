@@ -34,6 +34,12 @@
    "Text": "좋네. 성도 성 안을 둘러보고, 곧장 가맹관 막사로 올라가 출진 회의를 하세."
   },
   {
+   "ID": "c31v-join-wuyi",
+   "Kind": "join",
+   "Character": "wuyi",
+   "Event": "join-wuyi-31v"
+  },
+  {
    "ID": "c31v-chengdu-walk",
    "Kind": "explore",
    "Explore": "explore31v_chengdu"
@@ -119,12 +125,6 @@
    "Speaker": "liubei",
    "Listener": "wangping",
    "Text": "왕 장군, 어서 일어서시오. 한중 산길에 밝은 분을 얻었으니 천군만마를 얻은 셈이오."
-  },
-  {
-   "ID": "c31v-join-wangping",
-   "Kind": "join",
-   "Character": "wangping",
-   "Event": "join-wangping-31v"
   },
   {
    "ID": "c31v-c03",

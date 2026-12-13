@@ -3,9 +3,20 @@
  "Name": "남양 보급고 급습",
  "Faction": "wei",
  "Armies": [
-  {"Faction": "shu", "Name": "유비군", "Ally": true},
-  {"Faction": "jing", "Name": "황충", "Ally": true},
-  {"Faction": "wei", "Name": "조조군"}
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "jing",
+   "Name": "황충",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
  ],
  "Width": 0,
  "Height": 0,
@@ -15,11 +26,17 @@
  ],
  "Excluded": [
   "liubei",
-  "xushu",
   "pangtong",
-  "guanyu",
   "zhangfei",
-  "weiyan"
+  "weiyan",
+  "guanyu",
+  "mifang",
+  "guanping",
+  "zhoucang",
+  "xushu",
+  "maliang",
+  "jiangwan",
+  "fangong"
  ],
  "Victory": [
   {
