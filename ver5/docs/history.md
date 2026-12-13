@@ -1,3 +1,9 @@
+## 2026-12-13 회복 소모품 3막 단계 정비 및 복합 회복 군량 '건량'·'호병' 추가
+
+- `internal/content/vocab.go`, `content.go`, `validate.go`, `internal/core/types.go`, `combat.go`, `api.go`, `recovery_events_test.go`, `internal/gui/battle_log.go`, `player.go`, `internal/ai/tactics.go`, `internal/autoplay/explore.go`, `battle_features.go`, `preparation_model.go`: 병력과 병법치를 함께 회복하는 소모품 효과 `hp_mp`(`MPAmount`)를 엔진·미리보기·전투 로그·연출·AI/자동실행에 추가 — 복합 회복 군량 아이템을 데이터로 다루기 위함
+- `assets/data/items.json`: `보리(barley)` 회복량을 1400→2000(가격 500), `쌀(rice)` 회복량을 4400→4000(가격 1000)으로 맞추고, 복합 회복 군량 `건량(dry_ration)`(HP +2000, 병법치 +30, 가격 800)과 `호병(hubing)`(HP +4000, 병법치 +60, 가격 1600)을 추가 — 사용자 요청
+- `assets/data/shops.json`, `assets/scenario/hero/explore03.json`, `explore14.json`, `explore17.json`, `explore28v_xiangyang.json`, `explore29v_xiangyang.json`, `internal/content/stock_test.go`, `internal/core/shop_advert_test.go`: 1막(콩·술) → 2막 시작 17장 허도(보리·건량·특급주 해금) → 3막 시작 28r 강하/28v 양양(쌀·호병·빼갈 해금, 3막 양양 주점을 `xiangyang_tavern_act3`로 분리) 순으로 상점 재고와 입구 점원 안내를 정비 — 사용자 요청
+
 ## 2026-12-12 22장 이적의 호칭을 '장군'으로 통일하고 고향 말을 바로잡음
 
 - `assets/scenario/hero/story22.json`, `assets/scenario/hero/explore22b.json`, `docs/story/fullstory.md`: 이적이 유비를 부르는 말을 '황숙'에서 '장군'으로 되돌리고(23장과 같게), 'xx 장군 … 장군'이 겹쳐 읽히는 "채 장군은 장군을 크게 견제하고"를 "채 장군의 견제가 큽니다"로, 이적이 유표와 '문하'에 있었다는 말을 "같은 고향, 산양 사람입니다"로 고침 — 사용자: 동문이 아니라 고향이 같다는 뜻이었고 이적 호칭은 장군으로 통일
@@ -121,6 +127,7 @@
 
 ## 2026-12-13 `Excluded` 강제 미출전 장수 +1레벨 보정 및 `mustFlee` 단독 돌진 가드
 
+- `ver5/internal/autoplay/prep.go`: `sortie()`에서 `st.Excluded` 장수에 묶인 부관을 자동 해제(`undeputy`)하고, `st.Excluded` 장수를 출진 후보 및 군주 강제 포함에서 제외하도록 수정 — `Excluded` 장수가 `deploy` 명단에 섞여 `deploy`가 거부되면서 `B35V` 등에서 `Required` 3명만 출전하던 버그 수정. 수정 후 가상 루트 40스테이지(`B01~B40V`, `hard`) `completedeep` 최초 완클(`seed 202·203` 40/40 완주, 보조목표 `23/30`, `B28V`·`B35V`·`B37V`·`B38V` 보조목표 100% 달성) 확인(`result/20261213/b35v-diagnosis/report.md`).
 - `ver5/internal/core/{engine.go,excluded_level_test.go}`: 전투 승리 시 스테이지 `Excluded` 목록으로 출전이 강제 차단된 아군 장수에게 스테이지당 `+1`레벨(+특성 포인트)을 자동 보정(`raiseTo`)하도록 추가 및 단위 테스트 작성 — 후반부 다전선 교차 진행 시 장기 미출전 장수의 레벨 낙후를 방지하되, 이탈 복귀(1.5레벨/판)보다 낮춰 다수 제외 장수의 과성장을 억제하기 위함.
 - `ver5/internal/ai/{subgoals.go,eval.go}`: 다중 구역 점령(`len(mustFlee) > 0 && len(open) >= 2`) 시 비핵심 아군을 `open[0]`에도 분산 배치해 `mustFlee` 핵심 장수의 단독 돌진을 방지하고, 비탈출 구역 점령 중(`!sub.goalLeaves`) 핵심 장수의 2턴 웨이브 위험 평가와 적 사거리 진입 가산 억제를 유지하도록 수정.
 - 검증(`result/20261213/excluded-lv-and-b28v-guard/report.md`): 가상 루트 `completedeep` OOD 4시드(`hard`, `-resortie`) 기준 `B28V` `1/4 → 4/4`, `B33V` `0/1(20패) → 4/4(3시드 1트)`, `B34V` `4/4(전원 1트)` 돌파 확인.
@@ -6878,3 +6885,6 @@
 
 - 2026-12-13 `idea/full_traits_classes_officers_reform.md`: 특성·강화·책략과 병종·장수 전후 비교를 하나의 전체 개편안으로 통합 — 한 파일에서 전체 기획 검토.
 - 2026-12-13 `result/20261213/full-reform-plan/summary.md`: 전체 개편안 통합 작업 요약.
+
+- 2026-12-13 `idea/full_traits_classes_officers_reform.md`: 출현·중복 규칙, 강화 병종 조건 초안, 범위사격(사방격) 통합, 신규·변경 책략 병법치 및 판정 공식 확정 반영.
+- 2026-12-13 `result/20261213/traits-reform-review/index.html`: 개요·특성 변화(강화로 묶임/변화됨/그대로)·병종 변화와 우측 고정 메모칸을 포함한 검토용 HTML 대시보드 생성.

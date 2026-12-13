@@ -196,9 +196,18 @@ func (g *Genome) prepareBase(d *content.Data, e *core.Engine, apply func(core.Co
 func (g *Genome) sortie(d *content.Data, e *core.Engine, apply func(core.Command) bool) {
 	o := e.Observe()
 	st := d.Stages[o.Stage]
+	// Release deputies attached to officers excluded from this stage so they can deploy.
+	for _, ch := range o.Characters {
+		if ch.Deputy != "" && slices.Contains(st.Excluded, ch.ID) {
+			apply(core.Command{Kind: "undeputy", Actor: ch.ID})
+		}
+	}
 	var ids []string
 	party := Officers(d, e)
 	for _, c := range party {
+		if slices.Contains(st.Excluded, c.ID) {
+			continue
+		}
 		if slices.Contains(st.Required, c.ID) || d.Characters[c.Def].Lord {
 			ids = append(ids, c.ID)
 		}
@@ -222,7 +231,7 @@ func (g *Genome) sortie(d *content.Data, e *core.Engine, apply func(core.Command
 	for len(ids) < st.Max {
 		best, score := "", math.Inf(-1)
 		for _, c := range party {
-			if slices.Contains(ids, c.ID) || slices.Contains(st.Reserve, c.ID) { // the reserve goes on top of the count
+			if slices.Contains(ids, c.ID) || slices.Contains(st.Reserve, c.ID) || slices.Contains(st.Excluded, c.ID) { // the reserve goes on top of the count
 				continue
 			}
 			bonus := g.sortieBonus(d, c, families)
@@ -236,9 +245,9 @@ func (g *Genome) sortie(d *content.Data, e *core.Engine, apply func(core.Command
 		if best == "" {
 			break
 		}
-		for _, o := range party {
-			if charOf(e, o.ID).Deputy == best {
-				apply(core.Command{Kind: "undeputy", Actor: o.ID})
+		for _, ch := range e.Observe().Characters {
+			if ch.Deputy == best {
+				apply(core.Command{Kind: "undeputy", Actor: ch.ID})
 			}
 		}
 		ids = append(ids, best)
