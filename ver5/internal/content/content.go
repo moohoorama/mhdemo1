@@ -240,6 +240,7 @@ type Item struct {
 	Icon       string // the UI sheet's item_<Icon> picture
 	Effect     string
 	Amount     int
+	MPAmount   int    `json:",omitempty"` // hp_mp item: MP restored alongside Amount HP
 	Tier       int    // promotion item: the tier of the class it makes (1 중급, 2 상급); the class is picked on use
 	Trait      string `json:",omitempty"` // learn_trait item: trait id taught permanently when consumed
 	Owner      string `json:",omitempty"` // character id whose randomized trait pool this manual binds to

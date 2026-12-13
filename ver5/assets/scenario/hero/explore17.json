@@ -537,6 +537,23 @@
      ],
      "Notice": "shop:xudu"
     },
+    "주점 점원": {
+     "At": [
+      24,
+      33
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "보리·건량·특급주 들어왔소!|새로운 상품이오!",
+     "Talk": [
+      [
+       "주점 점원",
+       "허도 장터에 햇보리와 건량, 특급주가 새로 풀렸소. 건량은 행군 길에 병력과 병법치를 한꺼번에 채워 주니 들러 보시오."
+      ]
+     ],
+     "Notice": "shop:xudu_tavern"
+    },
     "교관#1": {
      "At": [
       7,

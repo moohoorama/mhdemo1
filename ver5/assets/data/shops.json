@@ -51,9 +51,7 @@
    "Name": "주점",
    "Items": [
     "bean",
-    "barley",
-    "liquor",
-    "fine_liquor"
+    "liquor"
    ]
   },
   "xuzhou": {
@@ -84,10 +82,7 @@
    "Name": "주점",
    "Items": [
     "bean",
-    "barley",
-    "liquor",
-    "fine_liquor",
-    "baijiu"
+    "liquor"
    ]
   },
   "beihai": {
@@ -103,9 +98,7 @@
    "Name": "주점",
    "Items": [
     "bean",
-    "barley",
-    "liquor",
-    "fine_liquor"
+    "liquor"
    ]
   },
   "xudu": {
@@ -127,9 +120,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "ye": {
@@ -151,9 +144,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "mizhu": {
@@ -171,6 +164,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -215,6 +211,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -292,28 +291,21 @@
    "Name": "종군 상인",
    "Items": [
     "bean",
-    "barley",
-    "liquor",
-    "fine_liquor"
+    "liquor"
    ]
   },
   "camp_gongsun": {
    "Name": "종군 상인",
    "Items": [
     "bean",
-    "barley",
-    "liquor",
-    "fine_liquor"
+    "liquor"
    ]
   },
   "camp_caocao": {
    "Name": "종군 상인",
    "Items": [
     "bean",
-    "barley",
     "liquor",
-    "fine_liquor",
-    "baijiu",
     "ration_bag",
     "route_map",
     "war_horse",
@@ -326,9 +318,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "mangdang": {
@@ -336,9 +328,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
     "fine_liquor",
-    "baijiu",
     "ration_bag",
     "route_map",
     "war_horse",
@@ -361,9 +353,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "xiangyang_tavern": {
@@ -371,9 +363,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "xinye_tavern": {
@@ -381,9 +373,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "jiangling_tavern": {
@@ -391,9 +383,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
-    "fine_liquor",
-    "baijiu"
+    "fine_liquor"
    ]
   },
   "chengdu_tavern": {
@@ -401,6 +393,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu"
@@ -431,9 +426,9 @@
    "Items": [
     "bean",
     "barley",
+    "dry_ration",
     "liquor",
     "fine_liquor",
-    "baijiu",
     "ration_bag",
     "route_map",
     "war_horse",
@@ -446,6 +441,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -462,6 +460,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -478,6 +479,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -494,6 +498,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -510,6 +517,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -526,6 +536,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -542,6 +555,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -557,6 +573,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -572,6 +591,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -587,6 +609,9 @@
    "Items": [
     "bean",
     "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
     "liquor",
     "fine_liquor",
     "baijiu",
@@ -595,6 +620,19 @@
     "war_horse",
     "insu_mid",
     "cure_all"
+   ]
+  },
+  "xiangyang_tavern_act3": {
+   "Name": "주점",
+   "Items": [
+    "bean",
+    "barley",
+    "rice",
+    "dry_ration",
+    "hubing",
+    "liquor",
+    "fine_liquor",
+    "baijiu"
    ]
   }
  }

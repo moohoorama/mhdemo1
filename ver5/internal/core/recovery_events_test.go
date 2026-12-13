@@ -3,6 +3,8 @@ package core
 import (
 	"fmt"
 	"testing"
+
+	"srpg/internal/content"
 )
 
 func TestRefillEventReportsActualRecovery(t *testing.T) {
@@ -75,5 +77,38 @@ func TestDrinkOverfillsMPAndTheTurnKeepsIt(t *testing.T) {
 	}
 	if _, err := Restore(e.data, e.Snapshot()); err != nil {
 		t.Fatalf("a save with MP over the max is refused: %v", err)
+	}
+}
+
+func TestHPMPItemRestoresBoth(t *testing.T) {
+	e, hero, _ := arena(t)
+	e.data.Items["dry_ration"] = content.Item{Name: "건량", Effect: content.ItemHPMP, Amount: 2000, MPAmount: 30}
+	e.state.Inventory["dry_ration"] = 1
+	maxHP := e.stats(hero).MaxHP
+	maxMP := e.stats(hero).MaxMP
+	hero.HP = max(1, maxHP-15)
+	hero.MP = maxMP - 5
+	cmd := Command{Kind: "item", Actor: "hero", Target: "hero", Item: "dry_ration"}
+	prev, err := e.Preview(cmd)
+	if err != nil {
+		t.Fatalf("preview failed: %v", err)
+	}
+	wantHP := maxHP - hero.HP
+	if prev.Healing != wantHP || prev.MPRecovery != 30 {
+		t.Fatalf("preview = (%d, %d), want (%d, 30)", prev.Healing, prev.MPRecovery, wantHP)
+	}
+	r := apply(t, e, cmd)
+	hero = e.unit("hero")
+	if hero.HP != maxHP || hero.MP != maxMP+25 {
+		t.Fatalf("after jerky HP=%d MP=%d, want HP=%d MP=%d", hero.HP, hero.MP, maxHP, maxMP+25)
+	}
+	var gotHP, gotMP int
+	for _, ev := range r.Events {
+		if ev.Kind == "item" {
+			gotHP, gotMP = ev.Amount, ev.MPAmount
+		}
+	}
+	if gotHP != wantHP || gotMP != 30 {
+		t.Fatalf("event = (%d, %d), want (%d, 30)", gotHP, gotMP, wantHP)
 	}
 }

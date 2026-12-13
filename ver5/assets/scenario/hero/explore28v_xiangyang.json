@@ -159,6 +159,23 @@
       ]
      ]
     },
+    "주점 점원": {
+     "At": [
+      13,
+      18
+     ],
+     "Face": "SW",
+     "Sprite": "commoner_man",
+     "Faction": "merchant",
+     "Chatter": "쌀·호병·빼갈이 새로 들어왔소!|새로운 상품이오!",
+     "Talk": [
+      [
+       "주점 점원",
+       "큰 싸움을 앞두고 쌀과 호병, 빼갈이 새로 들어왔소. 호병은 병력과 병법치를 크게 함께 채워 주니 넉넉히 챙겨 가시오."
+      ]
+     ],
+     "Notice": "shop:xiangyang_tavern_act3"
+    },
     "서서": {
      "At": [
       7,
@@ -302,7 +319,7 @@
      "Face": "SW",
      "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
-     "Shop": "xiangyang_tavern"
+     "Shop": "xiangyang_tavern_act3"
     },
     "손님#1": {
      "At": [

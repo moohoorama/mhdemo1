@@ -1442,13 +1442,20 @@ func (e *Engine) useItem(u *Unit, c Command) error {
 			users = append(users, w)
 		}
 	}
-	n := int(float64(it.Amount) * (1 + e.fx(u, content.FxItemPower)))
+	itemPower := 1 + e.fx(u, content.FxItemPower)
+	n := int(float64(it.Amount) * itemPower)
+	nMP := int(float64(it.MPAmount) * itemPower)
 	for _, w := range users {
-		actual, useful := 0, false
+		actual, actualMP, useful := 0, 0, false
 		switch it.Effect {
 		case content.ItemMP: // a drink pours past the brim: what it holds is all added
 			actual = n
 			w.MP += actual
+		case content.ItemHPMP:
+			actual = min(e.stats(w).MaxHP-w.HP, n)
+			w.HP += actual
+			actualMP = nMP
+			w.MP += actualMP
 		case content.ItemCure:
 			useful = ailing(w)
 			cure(w)
@@ -1456,8 +1463,8 @@ func (e *Engine) useItem(u *Unit, c Command) error {
 			actual = min(e.stats(w).MaxHP-w.HP, n)
 			w.HP += actual
 		}
-		e.emit("item", u.ID, w.ID, actual)
-		if (actual > 0 || useful) && u.Faction == "ally" {
+		e.events = append(e.events, Event{Kind: "item", Actor: u.ID, Target: w.ID, Amount: actual, MPAmount: actualMP})
+		if (actual > 0 || actualMP > 0 || useful) && u.Faction == "ally" {
 			e.xp(u.Character, e.supportXP(u, w)) // like a support spell; a full bar teaches nothing
 		}
 	}

@@ -583,6 +583,12 @@ func (g *Game) perform(a *replay.Action) []beat {
 						g.spawn("item_mp", nil, t, .7, white)
 						t.shownMP += e.Amount // a drink pours past the max
 						g.say(t, fmt.Sprintf("MP +%d", e.Amount))
+					case content.ItemHPMP:
+						g.spawn("item_hp", nil, t, .7, white)
+						g.spawn("item_mp", nil, t, .7, white)
+						t.shownHP = min(t.maxHP, t.shownHP+e.Amount)
+						t.shownMP += e.MPAmount
+						g.say(t, fmt.Sprintf("HP +%d / MP +%d", e.Amount, e.MPAmount))
 					case content.ItemCure:
 						g.spawn("item_cure", nil, t, .7, white)
 						g.say(t, "상태 회복")

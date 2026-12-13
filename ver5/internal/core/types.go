@@ -161,6 +161,7 @@ type Event struct {
 	Fighter                   string           `json:",omitempty"` // duel: allied opener when different from the Actor's officer
 	Kind, Actor, Target, Text string
 	Amount                    int
+	MPAmount                  int             `json:",omitempty"` // item (hp_mp): MP restored alongside Amount HP
 	Path                      []content.Point `json:",omitempty"` // move: cells walked, both ends included
 	Facing                    string          `json:",omitempty"` // move: the way the unit faces when it gets there
 }

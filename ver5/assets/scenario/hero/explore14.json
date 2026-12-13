@@ -361,23 +361,6 @@
      ],
      "Notice": "shop:xuzhou"
     },
-    "주점 점원": {
-     "At": [
-      47,
-      15
-     ],
-     "Face": "SW",
-     "Sprite": "commoner_man",
-     "Faction": "merchant",
-     "Chatter": "빼갈 팝니다!|새로운 상품이오!|어디서도 없던 빼갈 팝니다!",
-     "Talk": [
-      [
-       "주점 점원",
-       "빼갈은 독한 술이오. 병법치를 크게 채우니 큰 책략을 앞둔 장수에게 딱이지."
-      ]
-     ],
-     "Notice": "shop:xuzhou_tavern"
-    },
     "대장장이": {
      "At": [
       15,

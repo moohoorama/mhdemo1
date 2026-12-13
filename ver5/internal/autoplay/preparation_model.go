@@ -48,11 +48,14 @@ func preparationState(d *content.Data, e *core.Engine, id string) []float64 {
 	}
 	x[3], x[4], x[5] = float64(len(o.Characters))/30, float64(o.Money)/20000, float64(len(o.Deployment))/20
 	for item, n := range o.Inventory {
-		if d.Items[item].Effect == content.ItemHP {
-			x[6] += float64(n*d.Items[item].Amount) / 10000
+		it := d.Items[item]
+		if it.Effect == content.ItemHP || it.Effect == content.ItemHPMP {
+			x[6] += float64(n*it.Amount) / 10000
 		}
-		if d.Items[item].Effect == content.ItemMP {
-			x[7] += float64(n*d.Items[item].Amount) / 1000
+		if it.Effect == content.ItemMP {
+			x[7] += float64(n*it.Amount) / 1000
+		} else if it.Effect == content.ItemHPMP {
+			x[7] += float64(n*it.MPAmount) / 1000
 		}
 	}
 	c := charOf(e, id)

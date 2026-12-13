@@ -129,18 +129,19 @@ func TestNewStockIsToldOutdoorsAndSoldInside(t *testing.T) {
 	require.NoError(t, err)
 
 	want := map[string][]string{
-		"explore03/luoyang":                  {"병법서·선견", "병법서·부관임명", "병법서·탈취", "병법서·집중"},
-		"explore03/luoyang_tavern":           {"콩", "보리", "술", "특급주"},
-		"explore08/pingyuan_tools":           {"만능약"},
-		"explore14/xuzhou":                   {"중급 인수"},
-		"explore14/xuzhou_tavern":            {"빼갈"},
-		"explore17/xudu":                     {"병법서·허실", "병법서·유계", "병법서·십자사격", "병법서·료래"},
-		"explore18/xiapi":                    {"병법서·선봉", "병법서·추살", "병법서·기사", "병법서·간접공격면역"},
-		"explore19_ye/weapons_iron":          {"철검", "철창", "대궁", "가죽장갑", "구리갑옷", "가죽옷"},
-		"explore19_ye/ye":                    {"병법서·사세삼공", "병법서·집요", "병법서·응징", "병법서·명가"},
-		"explore22_xiangyang/xiangyang":      {"병법서·고육", "병법서·금강", "병법서·도술", "병법서·고무"},
-		"explore29v_xiangyang/weapons_steel": {"강검", "강창", "강궁", "철장갑", "철갑옷", "호피복"},
-		"explore31v_chengdu/chengdu":         {"병법서·휘기", "병법서·타격범위 변경", "병법서·반계", "병법서·괄목상대"},
+		"explore03/luoyang":                        {"병법서·선견", "병법서·부관임명", "병법서·탈취", "병법서·집중"},
+		"explore03/luoyang_tavern":                 {"콩", "술"},
+		"explore08/pingyuan_tools":                 {"만능약"},
+		"explore14/xuzhou":                         {"중급 인수"},
+		"explore17/xudu":                           {"병법서·허실", "병법서·유계", "병법서·십자사격", "병법서·료래"},
+		"explore17/xudu_tavern":                    {"보리", "건량", "특급주"},
+		"explore18/xiapi":                          {"병법서·선봉", "병법서·추살", "병법서·기사", "병법서·간접공격면역"},
+		"explore19_ye/weapons_iron":                {"철검", "철창", "대궁", "가죽장갑", "구리갑옷", "가죽옷"},
+		"explore19_ye/ye":                          {"병법서·사세삼공", "병법서·집요", "병법서·응징", "병법서·명가"},
+		"explore22_xiangyang/xiangyang":            {"병법서·고육", "병법서·금강", "병법서·도술", "병법서·고무"},
+		"explore28v_xiangyang/xiangyang_tavern_act3": {"쌀", "호병", "빼갈"},
+		"explore29v_xiangyang/weapons_steel":       {"강검", "강창", "강궁", "철장갑", "철갑옷", "호피복"},
+		"explore31v_chengdu/chengdu":               {"병법서·휘기", "병법서·타격범위 변경", "병법서·반계", "병법서·괄목상대"},
 	}
 	var seen []string
 	for _, c := range cryingShops(d) {

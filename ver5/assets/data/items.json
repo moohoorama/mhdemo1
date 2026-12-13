@@ -10,19 +10,37 @@
   },
   "barley": {
    "Name": "보리",
-   "Desc": "병력을 1400 회복한다.",
+   "Desc": "병력을 2000 회복한다.",
    "Icon": "barley",
    "Effect": "hp",
-   "Amount": 1400,
-   "Price": 400
+   "Amount": 2000,
+   "Price": 500
   },
   "rice": {
    "Name": "쌀",
-   "Desc": "병력을 4400 회복한다.",
+   "Desc": "병력을 4000 회복한다.",
    "Icon": "rice",
    "Effect": "hp",
-   "Amount": 4400,
+   "Amount": 4000,
    "Price": 1000
+  },
+  "dry_ration": {
+   "Name": "건량",
+   "Desc": "말린 밥과 떡을 묶은 군용 비상식량. 병력을 2000, 병법치를 30 회복한다. 병법치는 최대치를 넘어서도 오른다.",
+   "Icon": "ration",
+   "Effect": "hp_mp",
+   "Amount": 2000,
+   "MPAmount": 30,
+   "Price": 800
+  },
+  "hubing": {
+   "Name": "호병",
+   "Desc": "깨를 뿌려 구운 둥근 떡. 오래 두고 먹기 좋아 행군 길에 귀하게 쓴다. 병력을 4000, 병법치를 60 회복한다. 병법치는 최대치를 넘어서도 오른다.",
+   "Icon": "ration",
+   "Effect": "hp_mp",
+   "Amount": 4000,
+   "MPAmount": 60,
+   "Price": 1600
   },
   "liquor": {
    "Name": "술",

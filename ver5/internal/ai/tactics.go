@@ -242,7 +242,7 @@ func (x *evaluator) canHealAlly(u *core.UnitView) bool {
 		}
 	}
 	for id, n := range x.o.Inventory {
-		if n > 0 && x.e.Data().Items[id].Effect == "hp" {
+		if eff := x.e.Data().Items[id].Effect; n > 0 && (eff == content.ItemHP || eff == content.ItemHPMP) {
 			return true
 		}
 	}

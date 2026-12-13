@@ -77,10 +77,13 @@ func (g *Genome) purchase(d *content.Data, e *core.Engine, shop string) (core.Co
 	stockHP, stockMP := 0, 0
 	for id, n := range o.Inventory {
 		it := d.Items[id]
-		if it.Effect == "hp" {
+		if it.Effect == content.ItemHP {
 			stockHP += n * it.Amount
-		} else if it.Effect == "mp" {
+		} else if it.Effect == content.ItemMP {
 			stockMP += n * it.Amount
+		} else if it.Effect == content.ItemHPMP {
+			stockHP += n * it.Amount
+			stockMP += n * it.MPAmount
 		}
 	}
 	all := Officers(d, e)

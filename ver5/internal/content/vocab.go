@@ -218,11 +218,12 @@ const (
 	AttackMelee  = "melee"
 	AttackRanged = "ranged"
 
-	ItemHP      = "hp"
-	ItemMP      = "mp"
+	ItemHP         = "hp"
+	ItemMP         = "mp"
+	ItemHPMP       = "hp_mp" // restores both HP (Amount) and MP (MPAmount)
 	ItemPromote    = "promote"
 	ItemLearnTrait = "learn_trait"
-	ItemCure    = "cure" // lifts every harmful status
+	ItemCure       = "cure" // lifts every harmful status
 )
 
 // What a trait may need of its holder's unit (Trait.Needs).

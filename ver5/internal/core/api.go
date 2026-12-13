@@ -219,7 +219,9 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 				users = append(users, w)
 			}
 		}
-		n := int(float64(it.Amount) * (1 + e.fx(u, content.FxItemPower)))
+		itemPower := 1 + e.fx(u, content.FxItemPower)
+		n := int(float64(it.Amount) * itemPower)
+		nMP := int(float64(it.MPAmount) * itemPower)
 		p := Preview{Hit: 100, Targets: []string{v.ID}}
 		o := e.char(u.Character)
 		var rem int
@@ -231,12 +233,19 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 			}
 		}
 		for i, w := range users {
-			actual, useful := 0, false
+			actual, actualMP, useful := 0, 0, false
 			switch it.Effect {
 			case content.ItemMP:
 				actual = n
 				if i == 0 {
 					p.MPRecovery = actual
+				}
+			case content.ItemHPMP:
+				actual = min(e.stats(w).MaxHP-w.HP, n)
+				actualMP = nMP
+				if i == 0 {
+					p.Healing = actual
+					p.MPRecovery = actualMP
 				}
 			case content.ItemCure:
 				useful = ailing(w)
@@ -246,7 +255,7 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 					p.Healing = actual
 				}
 			}
-			if (actual > 0 || useful) && u.Faction == "ally" && o != nil && !o.Dead && !u.AI {
+			if (actual > 0 || actualMP > 0 || useful) && u.Faction == "ally" && o != nil && !o.Dead && !u.AI {
 				gained := e.supportXP(u, w)
 				if gained > 0 {
 					if hasDep {

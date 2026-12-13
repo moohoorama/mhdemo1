@@ -178,6 +178,8 @@ func (g *Game) logCommand(c core.Command, events []core.Event) {
 			switch g.S.Data.Items[c.Item].Effect {
 			case content.ItemMP:
 				line = fmt.Sprintf("%s → %s: 병법치 +%d", g.name(e.Actor), g.name(e.Target), e.Amount)
+			case content.ItemHPMP:
+				line = fmt.Sprintf("%s → %s: 병력 +%d, 병법치 +%d", g.name(e.Actor), g.name(e.Target), e.Amount, e.MPAmount)
 			case content.ItemCure:
 				line = fmt.Sprintf("%s → %s: 해로운 상태 해제", g.name(e.Actor), g.name(e.Target))
 			default:

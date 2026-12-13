@@ -200,6 +200,10 @@ func (d *Data) Validate() error {
 			if it.Amount < 1 {
 				return fmt.Errorf("item %s", id)
 			}
+		case ItemHPMP:
+			if it.Amount < 1 || it.MPAmount < 1 {
+				return fmt.Errorf("item %s: hp_mp needs Amount and MPAmount", id)
+			}
 		case ItemCure:
 		case ItemPromote:
 			if it.Tier < 1 || it.Tier > len(r.PromoteLevels) {

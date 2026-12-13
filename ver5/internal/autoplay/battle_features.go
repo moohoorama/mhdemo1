@@ -59,6 +59,9 @@ func battleState(d *content.Data, e *core.Engine, grow map[string]float64) []flo
 			x[14] += float64(n*it.Amount) / max(1, hp)
 		} else if it.Effect == content.ItemMP {
 			x[15] += float64(n*it.Amount) / max(1, mp)
+		} else if it.Effect == content.ItemHPMP {
+			x[14] += float64(n*it.Amount) / max(1, hp)
+			x[15] += float64(n*it.MPAmount) / max(1, mp)
 		}
 	}
 	return x
@@ -161,7 +164,7 @@ func battleInputs(d *content.Data, e *core.Engine, rich bool) BattleChoices {
 				n, cost := count(q)
 				a[28], a[29] = float64(n)/10, float64(cost)/100
 				a[50] = b2f(n > 0)
-				if c.Kind == "item" && d.Items[c.Item].Effect == content.ItemMP {
+				if c.Kind == "item" && (d.Items[c.Item].Effect == content.ItemMP || d.Items[c.Item].Effect == content.ItemHPMP) {
 					a[57] = b2f(n == 0)
 				}
 			}
