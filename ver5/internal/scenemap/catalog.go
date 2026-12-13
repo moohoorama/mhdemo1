@@ -65,6 +65,42 @@ type Board struct {
 	Variants int               `json:"variants"`
 }
 
+// HeightRule is how a non-zero height step in scene.json "heights" is drawn.
+type HeightRule struct {
+	Lift  int    `json:"lift"`
+	Faces string `json:"faces"`
+	Foot  string `json:"foot"`
+	// Back is the family of the brink drawn on a top's edges that drop away from the camera (toward -v, -u),
+	// whose faces the view does not show: <back>_ne_<k>, <back>_nw_<k>, one small tile of edge each.
+	Back string `json:"back"`
+	// Rim is the family of what stands on a top's edges over lower ground, among the people on the top (a wall
+	// walk's parapets): <rim>_<side>_<k>, side sw (+v), se (+u), ne (-v) or nw (-u), one small tile of edge each.
+	Rim string `json:"rim"`
+	// Cut is the family of the cut where such a top runs into a front edge: <cut>_pu_<place>, <cut>_pv_<place>,
+	// place a, m or b (the first, a middle or the last tile of the run along the edge) or ab (a run of one).
+	Cut string `json:"cut"`
+	// OpensUpper marks a bridge-step height (like the pavilion's pstep) whose face spans up to the next higher
+	// tier, so an adjacent higher tier omits its own face and rim toward this tile.
+	OpensUpper bool `json:"opens_upper,omitempty"`
+}
+
+// StepKey is the single-character map key of height step s ("0".."9" for 0..9, "a".."z" for 10..35).
+func StepKey(step int) string {
+	if step >= 10 && step <= 35 {
+		return string(rune('a' + step - 10))
+	}
+	return strconv.Itoa(step)
+}
+
+// Height returns the rule for height step s, matching either StepKey ("a".."z") or decimal ("10".."35").
+func (r *Rules) Height(step int) (HeightRule, bool) {
+	if h, ok := r.Heights[StepKey(step)]; ok {
+		return h, true
+	}
+	h, ok := r.Heights[strconv.Itoa(step)]
+	return h, ok
+}
+
 // Rules is scene.json.
 type Rules struct {
 	Surfaces map[string]int `json:"surfaces"`
@@ -77,20 +113,7 @@ type Rules struct {
 		Tile   bool   `json:"tile"`
 		Edge   string `json:"edge"`
 	} `json:"floors"`
-	Heights map[string]struct {
-		Lift  int    `json:"lift"`
-		Faces string `json:"faces"`
-		Foot  string `json:"foot"`
-		// Back is the family of the brink drawn on a top's edges that drop away from the camera (toward -v, -u),
-		// whose faces the view does not show: <back>_ne_<k>, <back>_nw_<k>, one small tile of edge each.
-		Back string `json:"back"`
-		// Rim is the family of what stands on a top's edges over lower ground, among the people on the top (a wall
-		// walk's parapets): <rim>_<side>_<k>, side sw (+v), se (+u), ne (-v) or nw (-u), one small tile of edge each.
-		Rim string `json:"rim"`
-		// Cut is the family of the cut where such a top runs into a front edge: <cut>_pu_<place>, <cut>_pv_<place>,
-		// place a, m or b (the first, a middle or the last tile of the run along the edge) or ab (a run of one).
-		Cut string `json:"cut"`
-	} `json:"heights"`
+	Heights     map[string]HeightRule `json:"heights"`
 	Walls       map[string]WallFamily `json:"walls"`
 	Gates       map[string]string     `json:"gates"`        // a gate object -> its slices (<slices>_<axis>_<k>)
 	GatePassage [2]int                `json:"gate_passage"` // the small tiles of a gate's passage, from its point
@@ -215,6 +238,16 @@ func NewCatalog(index, rules, scenery []byte) (*Catalog, error) {
 	}
 	if err := json.Unmarshal(rules, &c.Rules); err != nil {
 		return nil, fmt.Errorf("scene.json: %w", err)
+	}
+	// Alias single-letter height keys ("a".."z") under their numeric step ("10".."35") so callers
+	// that index Rules.Heights[strconv.Itoa(step)] (e.g. gui groundLift/exitGround) find them seamlessly.
+	for k, h := range c.Rules.Heights {
+		if len(k) == 1 && k[0] >= 'a' && k[0] <= 'z' {
+			num := strconv.Itoa(10 + int(k[0]-'a'))
+			if _, exists := c.Rules.Heights[num]; !exists {
+				c.Rules.Heights[num] = h
+			}
+		}
 	}
 	for id, r := range ix.Tileset.Sprites {
 		n, err := strconv.Atoi(id)

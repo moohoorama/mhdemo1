@@ -1,3 +1,24 @@
+## 2026-12-13 3막 진입 시 `chapter3` 플래그 설정 누락 수정 (유비·관우·장비·조조·관구이 3막 초상화 활성화)
+
+- `assets/scenario/hero/story27.json`, `story27v.json`, `story25v.json`, `internal/core/act3_portraits_test.go`: `characters.json`의 3막 초상화(`liubei_late`, `liubei_late_ideal`, `guanyu_late`, `zhangfei_late`, `caocao_late`, `guanqiuyi_late`)가 `flag:chapter3`에 묶여 있었으나 정작 캠페인에서 `chapter3` 플래그가 설정되지 않아 3막에서도 2막 초상화(`*_mid`)가 나오던 누락을 수정(`story27`/`story27v` 말미에 `chapter3: 1` 추가, `story25v` 분기 초입에 `chapter3: 0` 명시)하고 사실(연의)·가상 양 루트 3막 초상화 회귀 테스트 추가 — 사용자 제보 반영
+
+## 2026-12-13 한중왕 유비 대례복 보행 모션 개선 및 씬 맵 계단 높이 보간·가림 수정
+
+- `internal/scenemap/plan.go`: `topStamps()`가 카펫(`C`)·목재 바닥 등 비타일(`!f.Tile`) 바닥 글리프 위에 야외 자갈/균열 스탬프를 뿌리지 않도록 필터링하고, `blocks()`의 면 립(lip) 클립 복사를 실제로 상단 위로 튀어나오는 절벽(`d.Y < c`)에만 적용하도록 보완 — 붉은 카펫 위 흰 삼각 얼룩·자갈 완전 제거
+- `tools/scene_maps/hanzhong_altar.py`, `assets/graphics/maps/S_hanzhong_altar.json`: 1단 중앙 계단(`c`)을 짝수 행(`V=28`)에서 2·3·4단과 동일한 홀수 행(`V=27`)으로 정렬 — `floor_carpet` 2×2 바닥이 계단 위로 돌출해 1단 돌계단을 가리던 현상 해소
+- `internal/scenes/scenes.go`, `internal/gui/scene.go`, `tools/scene_maps/hanzhong_altar_scene.py`, `assets/scenes/ch34v.json`: 씬 오프닝 페이드인 시간(`FadeIn`) 지원 추가 및 `c34v-altar` 첫 노드부터 유비가 기존 6초 지점(`(16, 32)`)에서 이미 걸어가는 상태로 `FadeIn: 2.0` 동안 서서히 밝아지도록 연출 변경 — 사용자 피드백 반영
+- `assets_candidate/tools/gen_pixel_altar.py`, `assets_candidate/tiles/altar/altar_step_*.png`, `assets_candidate/tiles/tiles.json`, `assets/graphics/map/extra.png`, `assets/graphics/index.json`: `step_face`에서 돌출 계단의 앞쪽 인접 컨텍스트(`b=+1` / `a=+1`)를 제거해 `altar_step_04_*`·`08_*` 계단 끝단 측면(end-cap)이 깎여 속이 비어 보이던 결함을 메우고 실게임 아틀라스(`extra.png`) 재빌드 — 사용자 검수 피드백 반영
+- `internal/gui/field_scene.go`, `field.go`, `field_scene_stair_test.go`: `groundLift`를 보행 가능 단차(`<= stepLift`)에 대해 인접 소타일 중심 4점 이중선형 보간(절벽은 현 타일 클램프)으로 바꿔 계단 등단 시 z축이 한 프레임에 8px 턱 오르는 현상을 제거하고, 계단 남측(앞쪽)에 선 유닛의 머리가 뒤쪽 상단 바닥(`l.top`)에 가려 반투명 유령 처리되던 문제를 `unitSceneLevel` 레벨 승격으로 수정(절벽 뒤는 기존대로 가림 유지) — 계단 등단 연출이 자연스럽게 이어지도록 사용자 피드백 반영
+- `tools/doteditor/units/liubei_king_noncombat.yaml`, `assets/sprites/liubei_king_noncombat.spr`, `internal/sprite/testdata/units/liubei_king_noncombat.png`: 3D 보행 포즈를 실제 좌우 보폭(`U.pose(1,0/2)`)으로 교체하고 1px 수직 보폭 바운스·대수포 소매 교차 스윙·적석 보행·고정 축 비단 물결을 아스키 Pass 2 수동 리터치로 다듬고, 무게감 있는 왕의 걸음 템포(`walk.ms: [185, 185]`) 유지 — 사용자 피드백 반영
+
+## 2026-12-13 한중왕 즉위 대단장(S_hanzhong_altar) 롱테이크 장면, 4단 석조 제단·의장 소품·대례복 유비·은갑옷 무관 시트 및 3D→아스키 스프라이트 스킬 구축
+
+- `.claude/skills/class-sprite-3d/SKILL.md`, `.agents/skills/class-sprite-3d`, `.claude/skills/unit-sprite/SKILL.md`: 3D 모델링→4× 슈퍼샘플 축소→아스키 그리드(`NN|...`)→6× 도트 검수→수동 아스키 리터치(Pass 2~N)→비교 재검수→`units/*.yaml`·`.spr` 빌드 파이프라인으로 스킬 갱신 및 `.agents/skills/` 심볼릭 링크 추가 — 대례복·병종·장수 스프라이트 제작 절차를 재사용 가능한 공식 스킬로 정립
+- `internal/scenemap/format.go`, `catalog.go`, `plan.go`, `altar_test.go`: 높이맵 문자를 `0-9`·`a-z`(최대 35단)로 확장하고 다단 `footLift` 배치, 계단·난간·고단 그림자 정렬 및 `S_pond_deck` 회귀 테스트 추가 — 4단 동심 방단 제단(`0→8→16→24→32px`)을 씬 맵에서 자연스럽게 렌더링·보행하기 위함
+- `assets_candidate/tools/gen_pixel_altar.py`, `tools/unit3d/altar_props3d.py`, `assets_candidate/tiles/altar/*`, `assets_candidate/tiles/altar_props/*`, `assets_candidate/tiles/tiles.json`, `assets_candidate/anims/anims.json`, `assets/graphics/map/extra.png`, `assets/graphics/effects/ceremonial_ding.png`, `assets/graphics/scene.json`, `assets/graphics/index.json`: 4단 석조 제단 타일 61종과 야외 의장 소품 4종(황개 일산 `han_king_canopy`, 제단 공안 `altar_offering_table`, 연기 나는 청동 정 `ceremonial_ding`, 붉은 금자 `漢` 대장기 `shu_great_banner`) 제작 및 `extra.png`/씬 규칙 통합 — 면양 한중왕 즉위 야외 대단장 구성을 위함
+- `tools/doteditor/units/liubei_king_noncombat.yaml`, `military_officer*_noncombat.yaml`, `assets/sprites/liubei_king_noncombat.spr`, `military_officer*_noncombat.spr`, `internal/sprite/testdata/units/*`: 바닥에 치렁치렁 끌리는 12류 면류관·곤룡포 대례복 유비 1종과 무기·방패 없이 은빛 갑옷 통일+전포 색(홍·자·청·녹·백·암·금)으로 구별되는 비무장 무관 8종을 3D→아스키 도트 공정으로 제작 및 `.spr` 베이크 — 사용자 요청에 따른 왕복 유비와 은갑옷 무관 도열 구현
+- `tools/scene_maps/hanzhong_altar.py`, `tools/scene_maps/hanzhong_altar_scene.py`, `assets/graphics/maps/S_hanzhong_altar.json`, `assets/scenario/hero/story34v.json`, `assets/scenes/ch34v.json`: `33×56` 야외 4단 대단장 맵과 564인(대형 방진 병사·문관·은갑옷 무관·제갈량/방통/법정·장비/조운/황충·3단 중신·대례복 유비) 도열 롱테이크 즉위 씬(`c34v-altar`~`c34v-c04`) 구현 — 면양 설단장·진병열중·어왕관 한중왕 등극 연출
+
 ## 2026-12-13 가상모드 종막(40v~42v + 엔딩) 대사집 및 전투 구도 확정
 
 - `docs/story/README.md`: 이야기 문서 목록에 `endgame-plan.md` 추가 — 종막 기획서 접근성 확보

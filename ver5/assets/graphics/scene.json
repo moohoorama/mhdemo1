@@ -95,6 +95,49 @@
    "lift": 96,
    "faces": "iwall",
    "foot": "cfoot"
+  },
+  "1": {
+   "lift": 8,
+   "faces": "altar_t1",
+   "foot": "cfoot"
+  },
+  "9": {
+   "lift": 16,
+   "faces": "altar_t2",
+   "foot": "cfoot",
+   "rim": "altar_rail"
+  },
+  "a": {
+   "lift": 24,
+   "faces": "altar_t3",
+   "foot": "cfoot",
+   "rim": "altar_rail"
+  },
+  "b": {
+   "lift": 32,
+   "faces": "altar_t4",
+   "foot": "cfoot",
+   "rim": "altar_rail"
+  },
+  "c": {
+   "lift": 8,
+   "faces": "altar_step",
+   "foot": "cfoot"
+  },
+  "d": {
+   "lift": 16,
+   "faces": "altar_step",
+   "foot": "cfoot"
+  },
+  "e": {
+   "lift": 24,
+   "faces": "altar_step",
+   "foot": "cfoot"
+  },
+  "f": {
+   "lift": 32,
+   "faces": "altar_step",
+   "foot": "cfoot"
   }
  },
  "walls": {
@@ -2339,6 +2382,24 @@
    -2.0,
    2,
    4
+  ],
+  "han_king_canopy": [
+   -2.05,
+   -0.55,
+   4.1,
+   1.1
+  ],
+  "altar_offering_table": [
+   -0.85,
+   -0.5,
+   1.7,
+   1.0
+  ],
+  "ceremonial_ding": [
+   -0.6,
+   -0.6,
+   1.2,
+   1.2
   ]
  },
  "attachments": {

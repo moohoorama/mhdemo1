@@ -242,11 +242,16 @@ func (m *Map) Glyph(u, v int) byte {
 }
 
 // Step is the height step of small tile (u, v); 0 off the grid, so the picture's edges show their faces.
+// Digits '0'..'9' encode 0..9; lowercase letters 'a'..'z' encode 10..35.
 func (m *Map) Step(u, v int) int {
 	if len(m.Height) == 0 || !m.Inside(u, v) {
 		return 0
 	}
-	return int(m.Height[v-m.Origin[1]][u-m.Origin[0]] - '0')
+	c := m.Height[v-m.Origin[1]][u-m.Origin[0]]
+	if c >= 'a' && c <= 'z' {
+		return 10 + int(c-'a')
+	}
+	return int(c - '0')
 }
 
 // Bounds is the canvas area round the grid in map pixels (half the canvas), as the old maps stored it.

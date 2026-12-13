@@ -691,6 +691,13 @@
    "Kind": "narrate",
    "Text": "적벽의 연기가 채 가시기도 전에, 주인이 빈 형주의 심장 강릉을 향한 다툼이 시작되었다.",
    "Bare": true
+  },
+  {
+   "ID": "c27-act3-looks",
+   "Kind": "set",
+   "Flags": {
+    "chapter3": 1
+   }
   }
  ],
  "Events": [

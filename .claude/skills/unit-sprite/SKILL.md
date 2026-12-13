@@ -5,6 +5,8 @@ description: Creates or changes unit sprites (병종 스프라이트) in this re
 
 # Unit sprite workflow
 
+> **최신 정식 파이프라인 안내**: ver5 게임용 병종·장수·예복·무관 도트 스프라이트는 **`class-sprite-3d` 스킬**의 **3D 모델링 → 고해상도 3D 검수 → 4x 슈퍼샘플 축소 → 아스키 아트(`.txt`) 변환 → 6x 도트 검수 → 아스키 수동 도트 수정(Pass 2~N 반복) → `units/*.yaml` & `.spr` 빌드** 절차를 따른다. 이 문서 아래 내용은 `tools/unit3d/` 기반 3D 키트·모션 구조 레퍼런스다.
+
 The standards live in the repo; this skill is only the procedure. Read before changing anything:
 
 1. `tools/spritetool/assets/SPRITE_ART_GUIDE.md` — common sprite rules

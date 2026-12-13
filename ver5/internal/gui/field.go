@@ -558,6 +558,10 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 		x, y := f.Center(u.u, u.v)
 		x += u.shakeOffset()
 		ground := f.groundLift(u.u, u.v)
+		shadowGround := ground
+		if f.Map.SceneMap != nil {
+			shadowGround = f.tileLift(int(math.Floor(2*u.u+1)), int(math.Floor(2*u.v+1)))
+		}
 		lift := u.lift + ground
 		f.updateWade(u)
 		u.flood = f.surgeDepth(u.u, u.v)
@@ -573,12 +577,12 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 				fop.ColorScale.ScaleAlpha(float32((1 - u.leaving()) * (1 - .7*u.wade) * (1 - u.fade)))
 				items = append(items, drawItem{y: y + u.front, kind: 1, draw: func() { f.blit(c, sh, fx, fy, fop) }})
 			} else {
-				f.castShadow(ground, sh, x, y-lift, sop)
+				f.castShadow(shadowGround, sh, x, y-lift, sop)
 			}
 			if bt := f.boat(u); bt.k > 0 {
 				bop := &ebiten.DrawImageOptions{Blend: maxBlend}
 				bop.ColorScale.ScaleAlpha(float32(bt.k * (1 - u.leaving())))
-				f.castShadow(ground, f.A.Props[bt.name].Shadow, x+bt.dx, y-lift+bt.dy, bop)
+				f.castShadow(shadowGround, f.A.Props[bt.name].Shadow, x+bt.dx, y-lift+bt.dy, bop)
 			}
 		}
 		unit := u
@@ -588,7 +592,7 @@ func (f *Field) Draw(clockMS float64, units []*unitVis, marks []Highlight) {
 			rect: image.Rect(rx, ry, rx+b.Dx(), ry+b.Dy()), ghost: func(a float32) { f.drawUnit(unit, x, y-lift, a) }}
 		if f.Map.SceneMap != nil {
 			k := f.sceneKey(x, y, ground, scenemap.RankPerson, it.rect)
-			it.key, it.level = &k, f.levelOf(ground)
+			it.key, it.level = &k, f.unitSceneLevel(u.u, u.v, ground, it.rect)
 		}
 		items = append(items, it)
 	}

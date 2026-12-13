@@ -484,7 +484,11 @@ func (g *Game) updateScene(dt float64) {
 	} else if s.fadeOut {
 		s.fade = math.Min(1, s.fade+dt/1.2)
 	} else {
-		s.fade = math.Max(0, s.fade-dt/fadeTime)
+		d := fadeTime
+		if s.def != nil && s.def.FadeIn > 0 {
+			d = s.def.FadeIn
+		}
+		s.fade = math.Max(0, s.fade-dt/d)
 	}
 	for key, c := range s.chatter {
 		if c.t -= dt; c.t <= 0 && s.emotes[key] == nil && !s.actors[key].gone {

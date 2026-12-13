@@ -5,7 +5,6 @@ import (
 	"image"
 	"math"
 	"sort"
-	"strconv"
 	"strings"
 )
 
@@ -229,13 +228,43 @@ func (w *view) inside(u, v int) bool { return w.m.Inside(w.orig(u, v)) }
 // board's section shows its cut (docs/presentation-scene.md, 판 단면), so it takes no face, rim or foot toward off the
 // grid; other heights drop to the ground there and show their faces at the board's edge.
 func (w *view) beside(u, v, s int) int {
-	if !w.inside(u, v) && w.c.Rules.Heights[strconv.Itoa(s)].Rim != "" {
+	if h, ok := w.c.Rules.Height(s); !w.inside(u, v) && ok && h.Rim != "" {
 		return s
 	}
 	return w.step(u, v)
 }
 func (w *view) glyph(u, v int) byte { return w.m.Glyph(w.orig(u, v)) }
 func (w *view) step(u, v int) int   { return w.m.Step(w.orig(u, v)) }
+
+// liftOf is the pixel elevation of height step s (0 for ground or unknown).
+func (w *view) liftOf(s int) int {
+	if s == 0 {
+		return 0
+	}
+	h, _ := w.c.Rules.Height(s)
+	return h.Lift
+}
+
+// isLower reports whether neighbour height step n lies below height step s for face, rim and brink placement.
+// Two steps with the same lift (e.g. a terrace and its flush stair tile) do not drop toward each other, so a
+// stair tile opens the terrace's railing cleanly. A bridge-step tile (OpensUpper, or the legacy pavilion step
+// "6"/"pstep" beside "5") also suppresses the upper tile's face and rim toward it.
+func (w *view) isLower(n, s int) bool {
+	if n == s {
+		return false
+	}
+	if n == 0 {
+		return s > 0
+	}
+	nl, sl := w.liftOf(n), w.liftOf(s)
+	if nl >= sl {
+		return false
+	}
+	if nh, ok := w.c.Rules.Height(n); ok && (nh.OpensUpper || (s == 5 && n == 6 && nh.Faces == "pstep")) {
+		return false
+	}
+	return true
+}
 
 // center is the canvas point of a small tile's centre.
 func center(u, v int) (int, int) { return 16 * (u - v), 8 * (u + v + 1) }
@@ -255,9 +284,9 @@ func (w *view) height(step int) (lift int, faces, foot string, err error) {
 	if step == 0 {
 		return 0, "", "", nil
 	}
-	h, ok := w.c.Rules.Heights[strconv.Itoa(step)]
+	h, ok := w.c.Rules.Height(step)
 	if !ok {
-		return 0, "", "", fmt.Errorf("%s: no rule for height step %d", w.m.ID, step)
+		return 0, "", "", fmt.Errorf("%s: no rule for height step %q (%d)", w.m.ID, StepKey(step), step)
 	}
 	return h.Lift, h.Faces, h.Foot, nil
 }
@@ -266,11 +295,11 @@ func (w *view) height(step int) (lift int, faces, foot string, err error) {
 // the shape of the ground round each of its corners (build.py's mask and ground_layers). A corner counts the small
 // tiles round it that stand at least as high as (u, v): what lies lower is out of sight below a cliff's edge.
 func (w *view) layers(u, v, i, j int) []int {
-	h := w.step(u, v)
+	h := w.liftOf(w.step(u, v))
 	vertex := func(sx, sy, kind int) bool {
 		for y := floorHalf(sy - 1); y <= floorHalf(sy); y++ {
 			for x := floorHalf(sx - 1); x <= floorHalf(sx); x++ {
-				if w.inside(x, y) && w.step(x, y) >= h && w.c.surface(w.glyph(x, y)) >= kind {
+				if w.inside(x, y) && w.liftOf(w.step(x, y)) >= h && w.c.surface(w.glyph(x, y)) >= kind {
 					return true
 				}
 			}
@@ -477,6 +506,7 @@ func (w *view) blocks() (blocks []Piece, levels []Level, feet []Draw, err error)
 		draws    []Draw
 	}
 	byLift := map[int][]top{}
+	levelFeet := map[int][]Draw{}
 	for v := w.v0; v < w.v1; v++ {
 		for u := w.u0; u < w.u1; u++ {
 			s := w.step(u, v)
@@ -489,7 +519,7 @@ func (w *view) blocks() (blocks []Piece, levels []Level, feet []Draw, err error)
 			}
 			open, footLift := 0, lift // the faces looking at lower ground: 4 toward +u, 8 toward +v
 			for bit, d := range map[int][2]int{4: {1, 0}, 8: {0, 1}} {
-				if n := w.beside(u+d[0], v+d[1], s); n < s {
+				if n := w.beside(u+d[0], v+d[1], s); w.isLower(n, s) {
 					open |= bit
 					l, _, _, err := w.height(n)
 					if err != nil {
@@ -508,14 +538,15 @@ func (w *view) blocks() (blocks []Piece, levels []Level, feet []Draw, err error)
 				if !ok {
 					return nil, nil, nil, fmt.Errorf("%s: no picture %s", w.m.ID, name)
 				}
-				d := Draw{Kind: DrawSprite, Name: name, X: x - sp.Pivot[0], Y: y - sp.Pivot[1]}
+				d := Draw{Kind: DrawSprite, Name: name, X: x - sp.Pivot[0], Y: y - footLift - sp.Pivot[1]}
 				blocks = append(blocks, Piece{Key: Key{Box: [4]float64{float64(u), float64(v), float64(u + 1), float64(v + 1)},
 					Lift: footLift, Rank: RankFace, X: float64(x)}, Name: name, At: [2]int{ou, ov},
 					Anchor: [2]float64{float64(x), float64(y - lift)}, Draws: []Draw{d}})
 				// the faces' lip lies on the top's front edges: it goes with the top, over its ground
-				c := y - lift
-				d.Clip = [][2]int{{x - 16, d.Y}, {x + 16, d.Y}, {x + 16, c}, {x, c + 8}, {x - 16, c}}
-				t.draws = append(t.draws, d)
+				if c := y - lift; d.Y < c {
+					d.Clip = [][2]int{{x - 16, d.Y}, {x + 16, d.Y}, {x + 16, c}, {x, c + 8}, {x - 16, c}}
+					t.draws = append(t.draws, d)
+				}
 			}
 			t.draws = append(t.draws, w.brinks(u, v, s, lift)...)
 			blocks = append(append(blocks, w.rims(u, v, s, lift)...), w.topCuts(u, v, s)...)
@@ -527,7 +558,13 @@ func (w *view) blocks() (blocks []Piece, levels []Level, feet []Draw, err error)
 				if open&f.bit != 0 && w.inside(u+f.du, v+f.dv) && foot != "" {
 					name := foot + "_" + f.side
 					sp := w.c.Sprites[name]
-					feet = append(feet, Draw{Kind: DrawSprite, Name: name, X: x - sp.Pivot[0], Y: y - sp.Pivot[1]})
+					nl := w.liftOf(w.beside(u+f.du, v+f.dv, s))
+					fd := Draw{Kind: DrawSprite, Name: name, X: x - sp.Pivot[0], Y: y - nl - sp.Pivot[1]}
+					if nl == 0 {
+						feet = append(feet, fd)
+					} else {
+						levelFeet[nl] = append(levelFeet[nl], fd)
+					}
 				}
 			}
 		}
@@ -542,6 +579,10 @@ func (w *view) blocks() (blocks []Piece, levels []Level, feet []Draw, err error)
 			l.Flat = append(l.Flat, t.draws...)
 			y := 8*(t.front+1) - lift
 			l.Tops = append(l.Tops, image.Rect(t.x-16, y-8, t.x+16, y+8))
+		}
+		if lf := levelFeet[lift]; len(lf) > 0 {
+			sort.SliceStable(lf, func(a, b int) bool { return lf[a].Y < lf[b].Y })
+			l.Flat = append(l.Flat, lf...)
 		}
 		levels = append(levels, l)
 	}
@@ -576,7 +617,8 @@ func (w *view) topFloor(u, v, lift int) []Draw {
 // brinks are the lips on the edges of raised small tile (u, v), step s, that drop away from the camera: toward -v
 // (its upper right edge) and -u (its upper left), where the view shows no face; a variant picked by the map's tile.
 func (w *view) brinks(u, v, s, lift int) []Draw {
-	back := w.c.Rules.Heights[strconv.Itoa(s)].Back
+	h, _ := w.c.Rules.Height(s)
+	back := h.Back
 	if back == "" {
 		return nil
 	}
@@ -587,7 +629,7 @@ func (w *view) brinks(u, v, s, lift int) []Draw {
 		du, dv int
 		side   string
 	}{{0, -1, "ne"}, {-1, 0, "nw"}} {
-		if !w.inside(u+b.du, v+b.dv) || w.step(u+b.du, v+b.dv) >= s {
+		if !w.inside(u+b.du, v+b.dv) || !w.isLower(w.step(u+b.du, v+b.dv), s) {
 			continue
 		}
 		name := fmt.Sprintf("%s_%s_%d", back, b.side, hashTile(ou, ov)%4)
@@ -607,7 +649,8 @@ const rimDepth = .25
 // rims stand on the edges of raised small tile (u, v), step s, over lower ground: one piece per edge, standing on the
 // top among what else stands there, so the top's ground never covers them; a variant picked by the map's tile.
 func (w *view) rims(u, v, s, lift int) []Piece {
-	rim := w.c.Rules.Heights[strconv.Itoa(s)].Rim
+	h, _ := w.c.Rules.Height(s)
+	rim := h.Rim
 	if rim == "" {
 		return nil
 	}
@@ -625,7 +668,7 @@ func (w *view) rims(u, v, s, lift int) []Piece {
 		{0, -1, "ne", [4]float64{fu, fv, fu + 1, fv + rimDepth}},
 		{-1, 0, "nw", [4]float64{fu, fv, fu + rimDepth, fv + 1}},
 	} {
-		if w.beside(u+e.du, v+e.dv, s) >= s {
+		if !w.isLower(w.beside(u+e.du, v+e.dv, s), s) {
 			continue
 		}
 		name := fmt.Sprintf("%s_%s_%d", rim, e.side, hashTile(ou, ov)%4)
@@ -974,7 +1017,8 @@ func (w *view) indoor() bool {
 // topCuts are the cuts of a raised tile of step s on a front edge whose height has a Cut (a city wall top running
 // on past the board): one piece standing on the ground at the edge, by the tile's place in its run along the edge.
 func (w *view) topCuts(u, v, s int) []Piece {
-	cut := w.c.Rules.Heights[strconv.Itoa(s)].Cut
+	h, _ := w.c.Rules.Height(s)
+	cut := h.Cut
 	if cut == "" {
 		return nil
 	}
@@ -1081,18 +1125,19 @@ func (w *view) cornerShadows(pieces []Piece) error {
 		case RankFace:
 			open := 0
 			s := w.step(u, v)
-			if w.beside(u+1, v, s) < s {
+			if w.isLower(w.beside(u+1, v, s), s) {
 				open |= 4
 			}
-			if w.beside(u, v+1, s) < s {
+			if w.isLower(w.beside(u, v+1, s), s) {
 				open |= 8
 			}
 			lift, _, _, _ := w.height(s)
+			hgt := max(0, lift-p.Lift)
 			if open&4 != 0 {
-				se[[2]int{u, v}] = face{i, lift}
+				se[[2]int{u, v}] = face{i, hgt}
 			}
 			if open&8 != 0 {
-				sw[[2]int{u, v}] = face{i, lift}
+				sw[[2]int{u, v}] = face{i, hgt}
 			}
 		case RankWall:
 			sp := w.c.Sprites[p.Name]
@@ -1117,12 +1162,12 @@ func (w *view) cornerShadows(pieces []Piece) error {
 				break
 			}
 			lit, ok := sw[[2]int{at[0] + 1 + j, at[1] - 1}]
-			if !ok {
+			if !ok || pieces[lit.piece].Lift != pieces[f.piece].Lift {
 				break
 			}
 			x, y := center(at[0]+1+j, at[1]-1)
 			p := &pieces[lit.piece]
-			p.Draws = append(p.Draws, Draw{Kind: DrawSprite, Name: name, X: x + cs.Offset[0] - sp.Pivot[0], Y: y + cs.Offset[1] - sp.Pivot[1]})
+			p.Draws = append(p.Draws, Draw{Kind: DrawSprite, Name: name, X: x + cs.Offset[0] - sp.Pivot[0], Y: y - p.Lift + cs.Offset[1] - sp.Pivot[1]})
 		}
 	}
 	return nil
@@ -1170,7 +1215,11 @@ func (w *view) topStamps() map[[2]int][]Stamp {
 		if !w.m.Inside(u, v) || w.m.Step(u, v) == 0 {
 			return 'h'
 		}
-		return w.m.Glyph(u, v)
+		g := w.m.Glyph(u, v)
+		if f, ok := w.c.Rules.Floors[string(g)]; ok && !f.Tile {
+			return 'h'
+		}
+		return g
 	}
 	stamps, _ := sc.Decorate(w.m.ID+"/top", glyph, w.m.Origin[0], w.m.Origin[1], w.m.Origin[0]+w.m.W(), w.m.Origin[1]+w.m.H(),
 		func(u, v int) (float64, float64) {

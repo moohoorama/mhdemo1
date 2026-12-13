@@ -10,7 +10,8 @@
    "Kind": "set",
    "Flags": {
     "flag-mode-virtual": 1,
-    "flag-mode-yanyi": 0
+    "flag-mode-yanyi": 0,
+    "chapter3": 0
    },
    "Next": "c25v-a01"
   },

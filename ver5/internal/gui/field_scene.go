@@ -6,7 +6,6 @@ import (
 	"image/color"
 	"math"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -34,6 +33,8 @@ type sceneLevel struct {
 	lift    float64
 	top     *ebiten.Image     // world size, like the ground
 	tops    []image.Rectangle // each top's diamond, canvas pixels
+	topAt   [][2]int          // each top's small-tile (U, V), parallel to tops
+	bounds  image.Rectangle   // union of tops, for O(1) rejection
 	shadows *ebiten.Image     // render size, like the ground's shadows
 }
 
@@ -80,7 +81,12 @@ func (f *Field) makeScenePlan() error {
 			f.drawPlan(lv.top, d, ox, oy, nil)
 		}
 		for _, r := range l.Tops {
-			lv.tops = append(lv.tops, r.Add(image.Pt(int(ox), int(oy))))
+			sr := r.Add(image.Pt(int(ox), int(oy)))
+			lv.tops = append(lv.tops, sr)
+			lv.bounds = lv.bounds.Union(sr)
+			a := (r.Min.X + r.Max.X) / 2 / 16
+			b := ((r.Min.Y+r.Max.Y)/2+l.Lift)/8 - 1
+			lv.topAt = append(lv.topAt, [2]int{(a + b) / 2, (b - a) / 2})
 		}
 		f.levels = append(f.levels, lv)
 		f.addScenePieces(l.Solid, i+1)
@@ -518,6 +524,46 @@ func (f *Field) levelOf(lift float64) int {
 	return 0
 }
 
+// levelAt is the lowest raised level whose lift is at least ground (0 for ground <= 0), so a unit
+// climbing smoothly between levels draws above the stair's top rather than beneath it.
+func (f *Field) levelAt(ground float64) int {
+	if ground <= 0 {
+		return 0
+	}
+	for i, l := range f.levels {
+		if l.lift >= ground {
+			return i + 1
+		}
+	}
+	return len(f.levels)
+}
+
+// unitSceneLevel is the drawing level of a unit at game cell (u, v) and interpolated height ground.
+// Beyond levelAt(ground), if the unit stands in front of a higher terrace whose raised top overlaps
+// its sprite rectangle (e.g. walking up to a low staircase from the south), it is promoted to that
+// level so the terrace behind it never paints over the unit's head or ghosts it.
+func (f *Field) unitSceneLevel(u, v, ground float64, rect image.Rectangle) int {
+	lv := f.levelAt(ground)
+	cu, cv := 2*u+1, 2*v+1
+	for i := lv; i < len(f.levels); i++ {
+		l := &f.levels[i]
+		if !l.bounds.Empty() && !l.bounds.Overlaps(rect) {
+			continue
+		}
+		for k, r := range l.tops {
+			if !r.Overlaps(rect) {
+				continue
+			}
+			tu, tv := float64(l.topAt[k][0]), float64(l.topAt[k][1])
+			if (tu+1 <= cu && cv >= tv) || (tv+1 <= cv && cu >= tu) {
+				lv = i + 1
+				break
+			}
+		}
+	}
+	return lv
+}
+
 func (f *Field) levelShadows(img *ebiten.Image) bool {
 	for _, l := range f.levels {
 		if l.shadows == img {
@@ -619,17 +665,48 @@ func (f *Field) animFrame(name string, anchor [2]float64) (int, bool) {
 	return (int((f.clockMS+lag)/float64(strip.MS)) + int(hash3(ax, ay, 8)*float64(n))) % n, true
 }
 
+// tileLift is the discrete height in canvas pixels of small tile (tu, tv) on a format 2 map.
+func (f *Field) tileLift(tu, tv int) float64 {
+	m := f.Map.SceneMap
+	if m == nil {
+		return 0
+	}
+	step := m.Step(tu, tv)
+	if step == 0 {
+		return 0
+	}
+	hr, _ := f.A.SceneRules.Rules.Height(step)
+	return float64(hr.Lift)
+}
+
 // groundLift is how high the ground under a point of game cell coordinates stands on a format 2 map.
+// Across walkable steps (height change <= stepLift), it interpolates bilinearly between the four
+// surrounding small-tile centers so climbing stairs rises smoothly instead of snapping; steep cliffs
+// (change > stepLift) clamp to the current small tile's lift.
 func (f *Field) groundLift(u, v float64) float64 {
 	m := f.Map.SceneMap
 	if m == nil {
 		return 0
 	}
-	step := m.Step(int(math.Floor(2*u+1)), int(math.Floor(2*v+1)))
-	if step == 0 {
-		return 0
+	cu, cv := 2*u+1, 2*v+1
+	cur := f.tileLift(int(math.Floor(cu)), int(math.Floor(cv)))
+	gu, gv := cu-0.5, cv-0.5
+	u0, v0 := int(math.Floor(gu)), int(math.Floor(gv))
+	tx, ty := gu-float64(u0), gv-float64(v0)
+	sample := func(tu, tv int) float64 {
+		h := f.tileLift(tu, tv)
+		if math.Abs(h-cur) > stepLift {
+			return cur
+		}
+		return h
 	}
-	return float64(f.A.SceneRules.Rules.Heights[strconv.Itoa(step)].Lift)
+	h00 := sample(u0, v0)
+	h10 := sample(u0+1, v0)
+	h01 := sample(u0, v0+1)
+	h11 := sample(u0+1, v0+1)
+	top := h00 + (h10-h00)*tx
+	bot := h01 + (h11-h01)*tx
+	return top + (bot-top)*ty
 }
 
 // sceneKey is the standing-layer key of an item drawn without one (a unit, a flame): the small tile round the

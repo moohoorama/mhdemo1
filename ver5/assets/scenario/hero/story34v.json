@@ -97,6 +97,37 @@
    "Speaker": "liubei",
    "Listener": "all",
    "Text": "……좋네. 조조에게 빼앗긴 한실의 위엄을 되찾기 위해서라면, 내가 한중왕의 이름을 짊어지겠네."
+  },
+  {
+   "ID": "c34v-altar",
+   "Kind": "scene",
+   "Place": "면양 · 한중왕 단장"
+  },
+  {
+   "ID": "c34v-c01",
+   "Kind": "narrate",
+   "Text": "건안 이십사년 가을, 면양 들판에 사단 제단을 쌓고 삼군과 문무백관이 도열한 가운데 유비가 한중왕의 자리에 오른다."
+  },
+  {
+   "ID": "c34v-c02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "all",
+   "Text": "삼군과 백관은 들으라! 조조가 스스로 위왕이라 칭하며 천하를 누르고 있으나, 오늘 우리 주공께서 한중을 평정하고 하늘과 천하 앞에 한중왕에 오르시노라!"
+  },
+  {
+   "ID": "c34v-c03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "내 오늘 한중왕의 무거운 이름을 받노니, 반드시 역적을 물리쳐 한실의 위엄을 되찾고 백성의 뜻을 저버리지 않겠노라!"
+  },
+  {
+   "ID": "c34v-c04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "한중왕 만세! 우리 형님 만세!"
   }
  ],
  "Events": []

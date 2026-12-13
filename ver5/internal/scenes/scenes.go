@@ -130,6 +130,7 @@ type Scene struct {
 	Time           string
 	Weather        string             `json:",omitempty"` // initial weather: "", "rain", "wind", "fog", "snow" (optional ":1"..":3")
 	Cut            bool               `json:",omitempty"` // fade into a fresh scene even when the map stays the same
+	FadeIn         float64            `json:",omitempty"` // seconds to fade in from black when the scene opens (0 uses default)
 	Glow           string             // a far light washing over the screen from one corner: "fire_nw" (a city burning beyond the north-west)
 	Music          string             // the theme while it plays (assets/music/themes, no extension): a light-hearted scene's own; empty goes by the map
 	Grass          *content.GrassTint `json:",omitempty"` // the grass here when the map stands for another land; nil keeps the map's

@@ -24406,6 +24406,997 @@
      21
     ]
    }
+  },
+  "altar_t1_04_0": {
+   "file": "tiles/altar/altar_t1_04_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_04_1": {
+   "file": "tiles/altar/altar_t1_04_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_04_2": {
+   "file": "tiles/altar/altar_t1_04_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_08_0": {
+   "file": "tiles/altar/altar_t1_08_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_08_1": {
+   "file": "tiles/altar/altar_t1_08_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_08_2": {
+   "file": "tiles/altar/altar_t1_08_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_12_0": {
+   "file": "tiles/altar/altar_t1_12_0.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_12_1": {
+   "file": "tiles/altar/altar_t1_12_1.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t1_12_2": {
+   "file": "tiles/altar/altar_t1_12_2.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_04_0": {
+   "file": "tiles/altar/altar_t2_04_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_04_1": {
+   "file": "tiles/altar/altar_t2_04_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_04_2": {
+   "file": "tiles/altar/altar_t2_04_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_08_0": {
+   "file": "tiles/altar/altar_t2_08_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_08_1": {
+   "file": "tiles/altar/altar_t2_08_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_08_2": {
+   "file": "tiles/altar/altar_t2_08_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_12_0": {
+   "file": "tiles/altar/altar_t2_12_0.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_12_1": {
+   "file": "tiles/altar/altar_t2_12_1.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t2_12_2": {
+   "file": "tiles/altar/altar_t2_12_2.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_04_0": {
+   "file": "tiles/altar/altar_t3_04_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_04_1": {
+   "file": "tiles/altar/altar_t3_04_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_04_2": {
+   "file": "tiles/altar/altar_t3_04_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_08_0": {
+   "file": "tiles/altar/altar_t3_08_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_08_1": {
+   "file": "tiles/altar/altar_t3_08_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_08_2": {
+   "file": "tiles/altar/altar_t3_08_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_12_0": {
+   "file": "tiles/altar/altar_t3_12_0.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_12_1": {
+   "file": "tiles/altar/altar_t3_12_1.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t3_12_2": {
+   "file": "tiles/altar/altar_t3_12_2.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_04_0": {
+   "file": "tiles/altar/altar_t4_04_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_04_1": {
+   "file": "tiles/altar/altar_t4_04_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_04_2": {
+   "file": "tiles/altar/altar_t4_04_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_08_0": {
+   "file": "tiles/altar/altar_t4_08_0.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_08_1": {
+   "file": "tiles/altar/altar_t4_08_1.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_08_2": {
+   "file": "tiles/altar/altar_t4_08_2.png",
+   "size": [
+    16,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_12_0": {
+   "file": "tiles/altar/altar_t4_12_0.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_12_1": {
+   "file": "tiles/altar/altar_t4_12_1.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_t4_12_2": {
+   "file": "tiles/altar/altar_t4_12_2.png",
+   "size": [
+    32,
+    17
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_04_0": {
+   "file": "tiles/altar/altar_step_04_0.png",
+   "size": [
+    20,
+    19
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_04_1": {
+   "file": "tiles/altar/altar_step_04_1.png",
+   "size": [
+    20,
+    19
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_04_2": {
+   "file": "tiles/altar/altar_step_04_2.png",
+   "size": [
+    20,
+    19
+   ],
+   "pivot": [
+    0,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_08_0": {
+   "file": "tiles/altar/altar_step_08_0.png",
+   "size": [
+    20,
+    19
+   ],
+   "pivot": [
+    20,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_08_1": {
+   "file": "tiles/altar/altar_step_08_1.png",
+   "size": [
+    20,
+    19
+   ],
+   "pivot": [
+    20,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_08_2": {
+   "file": "tiles/altar/altar_step_08_2.png",
+   "size": [
+    20,
+    19
+   ],
+   "pivot": [
+    20,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_12_0": {
+   "file": "tiles/altar/altar_step_12_0.png",
+   "size": [
+    40,
+    21
+   ],
+   "pivot": [
+    20,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_12_1": {
+   "file": "tiles/altar/altar_step_12_1.png",
+   "size": [
+    40,
+    21
+   ],
+   "pivot": [
+    20,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_step_12_2": {
+   "file": "tiles/altar/altar_step_12_2.png",
+   "size": [
+    40,
+    21
+   ],
+   "pivot": [
+    20,
+    8
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_sw_0": {
+   "file": "tiles/altar/altar_rail_sw_0.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    15,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_sw_1": {
+   "file": "tiles/altar/altar_rail_sw_1.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    15,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_sw_2": {
+   "file": "tiles/altar/altar_rail_sw_2.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    15,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_sw_3": {
+   "file": "tiles/altar/altar_rail_sw_3.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    15,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_se_0": {
+   "file": "tiles/altar/altar_rail_se_0.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    3,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_se_1": {
+   "file": "tiles/altar/altar_rail_se_1.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    3,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_se_2": {
+   "file": "tiles/altar/altar_rail_se_2.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    3,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_se_3": {
+   "file": "tiles/altar/altar_rail_se_3.png",
+   "size": [
+    18,
+    21
+   ],
+   "pivot": [
+    3,
+    14
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_ne_0": {
+   "file": "tiles/altar/altar_rail_ne_0.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    3,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_ne_1": {
+   "file": "tiles/altar/altar_rail_ne_1.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    3,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_ne_2": {
+   "file": "tiles/altar/altar_rail_ne_2.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    3,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_ne_3": {
+   "file": "tiles/altar/altar_rail_ne_3.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    3,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_nw_0": {
+   "file": "tiles/altar/altar_rail_nw_0.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    14,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_nw_1": {
+   "file": "tiles/altar/altar_rail_nw_1.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    14,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_nw_2": {
+   "file": "tiles/altar/altar_rail_nw_2.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    14,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "altar_rail_nw_3": {
+   "file": "tiles/altar/altar_rail_nw_3.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    14,
+    20
+   ],
+   "layer": "standing",
+   "scale": "scene",
+   "made": "Han imperial outdoor stone altar kit, pixel art on the small-tile grid (gen_pixel_altar.py)",
+   "shadow": false
+  },
+  "han_king_canopy": {
+   "file": "tiles/altar_props/han_king_canopy.png",
+   "size": [
+    83,
+    89
+   ],
+   "pivot": [
+    44,
+    70
+   ],
+   "layer": "object",
+   "shadow_mask": {
+    "file": "tiles/altar_props/han_king_canopy_shadow.png",
+    "pivot": [
+     38,
+     16
+    ]
+   }
+  },
+  "altar_offering_table": {
+   "file": "tiles/altar_props/altar_offering_table.png",
+   "size": [
+    45,
+    38
+   ],
+   "pivot": [
+    23,
+    28
+   ],
+   "layer": "object",
+   "shadow_mask": {
+    "file": "tiles/altar_props/altar_offering_table_shadow.png",
+    "pivot": [
+     20,
+     9
+    ]
+   }
+  },
+  "ceremonial_ding": {
+   "file": "tiles/altar_props/ceremonial_ding.png",
+   "size": [
+    35,
+    41
+   ],
+   "pivot": [
+    18,
+    33
+   ],
+   "layer": "object",
+   "shadow_mask": {
+    "file": "tiles/altar_props/ceremonial_ding_shadow.png",
+    "pivot": [
+     14,
+     2
+    ]
+   }
+  },
+  "shu_great_banner": {
+   "file": "tiles/altar_props/shu_great_banner.png",
+   "size": [
+    30,
+    69
+   ],
+   "pivot": [
+    6,
+    66
+   ],
+   "layer": "object",
+   "shadow_mask": {
+    "file": "tiles/altar_props/shu_great_banner_shadow.png",
+    "pivot": [
+     6,
+     3
+    ]
+   }
   }
  }
 }
