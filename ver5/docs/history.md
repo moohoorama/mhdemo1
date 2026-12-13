@@ -6903,3 +6903,4 @@
 - 2026-12-13 `result/20261213/virtual-army-split-plan/summary.md`: 4군단 분할 적용 내역과 `make test-design`·`rule` 캘리브레이션 검증 결과 기록.
 - 2026-12-13 `result/20261213/traits-reform-review/index.html`: 박학·윤건, 일기당천·일신시담, 진형·약화·지형보조 등 묶여있던 칩 개별 분리 및 친위대·8명 장수(관우·간옹·여포·손건·심배·원술·조조·장료) 개편 기본값 반영.
 - 2026-12-13 `result/20261213/traits-reform-review/index.html`: 7. 병법치순 탭 추가 및 주준·서영·조인 외 34명 장수 고유특성 개편 기본값 반영.
+- 2026-12-13 `idea/traits_classes_officers_reform_final.md`·`result/20261213/traits-reform-review/final_reform_spec.md`: 특성·병법·병종·장수(189명) 개편 최종 확정안을 단일 마크다운 문서로 통합 정리.
