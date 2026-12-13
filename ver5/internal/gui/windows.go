@@ -1219,12 +1219,16 @@ func (g *Game) ensureRandomSeed() {
 	}
 }
 
-// currentRuleSet returns "reform" only in debug mode when the tiered trait ruleset toggle is active, else "" (legacy).
+// currentRuleSet returns "reform" by default whenever data_reform is available,
+// falling back to "" (legacy) only in debug mode when the legacy toggle is active.
 func (g *Game) currentRuleSet() string {
-	if g.Debug && g.reformMode && g.S.Data.HasReform() {
-		return content.RuleSetReform
+	if !g.S.Data.HasReform() {
+		return ""
 	}
-	return ""
+	if g.Debug && g.legacyMode {
+		return ""
+	}
+	return content.RuleSetReform
 }
 
 // currentRandomOptions returns the active RandomOptions for a new game.
@@ -1264,8 +1268,8 @@ func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 	strokeLine(dst, float32(x+32), float32(ry-8), float32(x+w-32), float32(ry-8), 1, color.NRGBA{R: 130, G: 112, B: 88, A: 120})
 	if g.Debug && g.S.Data.HasReform() {
 		rsW := (w - 64 - 12) / 2
-		g.toggleBtn(dst, image.Rect(x+32, ry, x+32+rsW, ry+40), "특성 체계: 현행", !g.reformMode, func() { g.reformMode = false })
-		g.toggleBtn(dst, image.Rect(x+32+rsW+12, ry, x+w-32, ry+40), "특성 체계: 강화안", g.reformMode, func() { g.reformMode = true })
+		g.toggleBtn(dst, image.Rect(x+32, ry, x+32+rsW, ry+40), "특성 체계: 강화안", !g.legacyMode, func() { g.legacyMode = false })
+		g.toggleBtn(dst, image.Rect(x+32+rsW+12, ry, x+w-32, ry+40), "특성 체계: 현행", g.legacyMode, func() { g.legacyMode = true })
 		ry += 50
 	}
 

@@ -27,7 +27,7 @@ func demoReform(d *Demo) error {
 	}
 	g.S.Data = rd
 	g.Debug = true
-	g.reformMode = true
+	g.legacyMode = false
 	if err := d.battle(d.stage); err != nil {
 		return err
 	}

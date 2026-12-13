@@ -137,7 +137,7 @@ type Game struct {
 	overlayActs               []action // the actions an older window's content puts beside 닫기
 	randMode                  bool
 	randEnemies               bool
-	reformMode                bool // new game option: use data_reform tiered trait ruleset
+	legacyMode                bool // debug new-game option: use legacy (현행) trait ruleset instead of default reform (강화안)
 	randPlace                 string
 	randAdj                   string
 	randOfficer               string
@@ -1245,7 +1245,7 @@ func (g *Game) titleItems() []menuItem {
 	}
 	items := []menuItem{cont, {"시작하기", func() {
 		if len(g.S.Data.Rules.Difficulties) == 0 {
-			g.request(session.Request{Op: "new", Seed: g.seed})
+			g.request(session.Request{Op: "new", Seed: g.seed, RuleSet: g.currentRuleSet()})
 			return
 		}
 		g.jumpNode = ""

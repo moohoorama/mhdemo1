@@ -12,34 +12,35 @@ import (
 )
 
 func TestDifficultyWindowRuleSetToggle(t *testing.T) {
-	// Non-debug mode: ruleset toggle must not appear and always resolves to legacy ("").
+	// Non-debug mode: ruleset toggle must not appear and always resolves to reform (default).
 	gNormal, _ := difficultyScreen(t, image.Point{1280, 850}, false)
 	for _, b := range gNormal.buttons {
 		assert.NotEqual(t, "특성 체계: 현행", b.label)
 		assert.NotEqual(t, "특성 체계: 강화안", b.label)
 	}
-	gNormal.reformMode = true
-	assert.Equal(t, "", gNormal.currentRuleSet(), "non-debug mode must never activate reform ruleset")
+	assert.Equal(t, content.RuleSetReform, gNormal.currentRuleSet(), "non-debug mode must default to reform ruleset")
+	gNormal.legacyMode = true
+	assert.Equal(t, content.RuleSetReform, gNormal.currentRuleSet(), "non-debug mode must never activate legacy ruleset")
 
-	// Debug mode: ruleset toggle appears in the new-game difficulty screen with fixed layout.
+	// Debug mode: ruleset toggle appears in the new-game difficulty screen with reform as default and fixed layout.
 	g, draw := difficultyScreen(t, image.Point{1280, 850}, true)
-	require.False(t, g.reformMode)
-	require.Equal(t, "", g.currentRuleSet())
+	require.False(t, g.legacyMode)
+	require.Equal(t, content.RuleSetReform, g.currentRuleSet())
 
-	legacyRect := buttonRect(t, g, "특성 체계: 현행")
 	reformRect := buttonRect(t, g, "특성 체계: 강화안")
+	legacyRect := buttonRect(t, g, "특성 체계: 현행")
 	closeRect := buttonRect(t, g, "닫기")
-
-	pressButtonAt(g, reformRect)
-	draw()
-	assert.True(t, g.reformMode)
-	assert.Equal(t, content.RuleSetReform, g.currentRuleSet())
-	assert.Equal(t, closeRect, buttonRect(t, g, "닫기"), "toggling ruleset must keep fixed layout")
 
 	pressButtonAt(g, legacyRect)
 	draw()
-	assert.False(t, g.reformMode)
+	assert.True(t, g.legacyMode)
 	assert.Equal(t, "", g.currentRuleSet())
+	assert.Equal(t, closeRect, buttonRect(t, g, "닫기"), "toggling ruleset must keep fixed layout")
+
+	pressButtonAt(g, reformRect)
+	draw()
+	assert.False(t, g.legacyMode)
+	assert.Equal(t, content.RuleSetReform, g.currentRuleSet())
 }
 
 func TestReformUIDemoRendersAndOpensTraitModal(t *testing.T) {
