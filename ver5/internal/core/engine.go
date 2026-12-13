@@ -57,7 +57,18 @@ func NewGame(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
 
 // NewGameWithRandom is a new game at the given difficulty and optional trait randomization.
 func NewGameWithRandom(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) (*Engine, error) {
-	e, err := beginAtWith(d, seed, difficulty, randOpt)
+	return NewGameWithOptions(d, seed, difficulty, randOpt, "")
+}
+
+// NewGameWithOptions is a new game at the given difficulty, optional trait randomization, and ruleSet ("", "legacy", or "reform").
+func NewGameWithOptions(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions, ruleSet string) (*Engine, error) {
+	if rs := content.NormalizeRuleSet(ruleSet); rs != "" {
+		var err error
+		if d, err = d.ForRuleSet(rs); err != nil {
+			return nil, err
+		}
+	}
+	e, err := beginAtWithRuleSet(d, seed, difficulty, randOpt, ruleSet)
 	if err != nil {
 		return nil, err
 	}
@@ -67,17 +78,21 @@ func NewGameWithRandom(d *content.Data, seed uint64, difficulty string, randOpt 
 
 // beginAt is begin at the given difficulty ("" is normal).
 func beginAt(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
-	return beginAtWith(d, seed, difficulty, content.RandomOptions{})
+	return beginAtWithRuleSet(d, seed, difficulty, content.RandomOptions{}, "")
 }
 
 func beginAtWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) (*Engine, error) {
+	return beginAtWithRuleSet(d, seed, difficulty, randOpt, "")
+}
+
+func beginAtWithRuleSet(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions, ruleSet string) (*Engine, error) {
 	if difficulty == "" {
 		difficulty = "normal"
 	}
 	if _, ok := d.Rules.DifficultyOf(difficulty); !ok && difficulty != "normal" {
 		return nil, fail("UnknownDifficulty")
 	}
-	return beginWith(d, seed, difficulty, randOpt), nil
+	return beginWithRuleSet(d, seed, difficulty, randOpt, ruleSet), nil
 }
 
 // difficulty is what the campaign's difficulty changes; a game whose rules name none plays as normal.
@@ -103,8 +118,16 @@ func begin(d *content.Data, seed uint64, difficulty string) *Engine {
 }
 
 func beginWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) *Engine {
+	return beginWithRuleSet(d, seed, difficulty, randOpt, "")
+}
+
+func beginWithRuleSet(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions, ruleSet string) *Engine {
 	c := d.Campaign
-	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
+	rs := content.NormalizeRuleSet(ruleSet)
+	if rs == "" {
+		rs = content.NormalizeRuleSet(d.RuleSet)
+	}
+	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, RuleSet: rs, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
 		Seed: seed, RNG: seed, Phase: "scenario", Node: c.Start, Inventory: copyOf(c.Inventory), Warehouse: copyOf(c.Warehouse),
 		Deployment: append([]string{}, c.Deployment...), Executed: map[string]bool{}, Flags: map[string]int{}, Choices: map[string]string{}, Money: c.Money}
 	if s.Inventory == nil {
@@ -550,6 +573,7 @@ func (e *Engine) traits(c *Character) []string {
 		add(innate(d))
 		add(d.Learned)
 	}
+	out = e.data.TraitHighest(out)
 	slices.Sort(out)
 	res := make([]string, len(out))
 	copy(res, out)
@@ -573,28 +597,11 @@ func (e *Engine) fxOf(c *Character, key string) float64 {
 	if e.readCache != nil && c != nil && e.char(c.ID) == c {
 		return e.cachedCharFX(c)[key]
 	}
-	var seenBuf [32]string
-	seen := seenBuf[:0]
 	n := 0.0
-	add := func(s []string) {
-		for _, id := range s {
-			if slices.Contains(seen, id) {
-				continue
-			}
-			seen = append(seen, id)
-			if v := e.data.Traits[id].Effects[key]; v != 0 {
-				n += v
-			}
+	for _, id := range e.traits(c) {
+		if v := e.data.Traits[id].Effects[key]; v != 0 {
+			n += v
 		}
-	}
-	add(innate(c))
-	add(c.Learned)
-	for _, eq := range c.Equipment {
-		add(e.data.Equipment[eq].Traits)
-	}
-	if d := e.char(c.Deputy); d != nil && !d.Dead {
-		add(innate(d))
-		add(d.Learned)
 	}
 	if strings.HasPrefix(key, content.FxStatIncrease) {
 		if d := e.char(c.Deputy); d != nil && !d.Dead {
@@ -631,7 +638,26 @@ func (e *Engine) ownFx(c *Character, key string) float64 {
 }
 func (e *Engine) hasTrait(c *Character, t string) bool { return contains(e.traits(c), t) }
 
-// learnable lists the traits the character may learn now: in the learn pool, prerequisites met, not yet held itself.
+// TraitCost returns the points officer id pays to learn trait tid, after own 괄목상대 discount (min 100).
+func (e *Engine) TraitCost(id, tid string) int {
+	t, ok := e.data.Traits[tid]
+	if !ok {
+		return 0
+	}
+	cost := t.Cost
+	if cost <= 0 {
+		return 0
+	}
+	if o := e.char(id); o != nil {
+		if disc := int(e.ownFx(o, content.FxTraitDiscount)); disc > 0 {
+			cost = max(100, cost-disc)
+		}
+	}
+	return cost
+}
+
+// learnable lists the traits the character may learn now: in the learn pool (including tiered upgrades of pool/learned traits),
+// class tier & class-only requirements met, prerequisites met, not yet held itself.
 func (e *Engine) learnable(c *Character) []string {
 	self := map[string]bool{}
 	for _, id := range innate(c) {
@@ -647,27 +673,50 @@ func (e *Engine) learnable(c *Character) []string {
 	}
 	owned := e.traits(c)
 	pool := map[string]bool{}
-	for _, t := range e.def(c).Learn {
+	addWithFamily := func(t string) {
 		pool[t] = true
+		for _, fam := range e.data.TraitFamily(t) {
+			pool[fam] = true
+		}
+	}
+	for _, t := range e.def(c).Learn {
+		addWithFamily(t)
 	}
 	for _, t := range e.class(c).AllPool() {
-		pool[t] = true
+		addWithFamily(t)
+	}
+	for _, t := range c.Learned {
+		addWithFamily(t)
 	}
 	for _, eq := range c.Equipment {
 		for _, t := range e.data.Equipment[eq].Learn {
-			pool[t] = true
+			addWithFamily(t)
 		}
 	}
+	clTier := e.class(c).Tier
 	out := []string{}
 	for _, t := range keys(pool) {
 		if self[t] {
 			continue
 		}
-		ok := true
-		for _, q := range e.data.Traits[t].Requires {
-			ok = ok && contains(owned, q)
+		tr, ok := e.data.Traits[t]
+		if !ok || tr.Cost <= 0 {
+			continue
 		}
-		if ok {
+		if tr.MinClassTier > clTier {
+			continue
+		}
+		if len(tr.ClassOnly) > 0 && !slices.Contains(tr.ClassOnly, c.Class) {
+			continue
+		}
+		okReq := true
+		for _, q := range tr.Requires {
+			if !e.data.HasTraitOrHigher(owned, q) {
+				okReq = false
+				break
+			}
+		}
+		if okReq {
 			out = append(out, t)
 		}
 	}
@@ -708,7 +757,7 @@ func (e *Engine) skills(c *Character) []string {
 		for _, sr := range e.readCache.traitSkills {
 			ok := true
 			for _, t := range sr.req {
-				if !slices.Contains(owned, t) {
+				if !e.data.HasTraitOrHigher(owned, t) {
 					ok = false
 					break
 				}
@@ -724,7 +773,7 @@ func (e *Engine) skills(c *Character) []string {
 			}
 			ok := true
 			for _, t := range s.Requires {
-				if !slices.Contains(owned, t) {
+				if !e.data.HasTraitOrHigher(owned, t) {
 					ok = false
 					break
 				}
@@ -1023,9 +1072,20 @@ func (e *Engine) checkWear(o *Character, item string, eq content.Equipment) erro
 	return nil
 }
 
+// HasExtraSubSlot reports whether officer id may wear a second accessory ("accessory2").
+func (e *Engine) HasExtraSubSlot(id string) bool {
+	if o := e.char(id); o != nil {
+		return e.fxOf(o, content.FxExtraSubSlot) > 0
+	}
+	return false
+}
+
 // wear puts a piece from the warehouse on o; the piece it replaces goes back to the warehouse.
 func (e *Engine) wear(o *Character, id string) {
-	slot := e.data.Equipment[id].Slot
+	e.wearInSlot(o, id, e.data.Equipment[id].Slot)
+}
+
+func (e *Engine) wearInSlot(o *Character, id, slot string) {
 	e.state.Warehouse[id]--
 	if old := o.Equipment[slot]; old != "" {
 		e.state.Warehouse[old]++
@@ -1096,7 +1156,7 @@ func (e *Engine) execute(c Command) error {
 		e.state.Deployment = active
 		e.enter()
 		return nil
-	case "equip", "unequip", "deploy", "start", "deputy", "undeputy":
+	case "equip", "unequip", "upgrade_equip", "deploy", "start", "deputy", "undeputy":
 		if e.Deploying() {
 			return e.redeploy(c)
 		}
@@ -1134,6 +1194,9 @@ func (e *Engine) execute(c Command) error {
 	}
 	switch c.Kind {
 	case "wait":
+		for _, pk := range []string{"prep_pierce", "prep_cross_shot", "prep_sure_crit", "prep_sure_double"} {
+			delete(u.Status, pk)
+		}
 		delete(u.Status, "reprisal")
 		u.Moved = true
 		u.MovedFrom = nil
@@ -1185,6 +1248,13 @@ func (e *Engine) execute(c Command) error {
 			err = e.useSkill(u, c)
 		}
 		if err == nil {
+			if c.Kind == "skill" && e.data.Skills[c.Skill].Prep {
+				u.Prepped = true
+				return nil
+			}
+			for _, pk := range []string{"prep_pierce", "prep_cross_shot", "prep_sure_crit", "prep_sure_double"} {
+				delete(u.Status, pk)
+			}
 			delete(u.Status, "reprisal")
 			u.Moved, u.Acted, u.Done = true, true, true
 			u.MovedFrom = nil
@@ -1223,6 +1293,56 @@ func (e *Engine) prepare(c Command) error {
 		e.addReserve(s)
 		return nil
 	}
+	if c.Kind == "upgrade_equip" {
+		if c.Target != "" {
+			if !e.Walking() || e.area() == nil {
+				return fail("WrongPhase")
+			}
+			p := e.area().People[c.Target]
+			if p == nil || !e.data.Shops[p.Shop].Smith {
+				return fail("InvalidTarget")
+			}
+		}
+		eq, ok := e.data.Equipment[c.Item]
+		if !ok || eq.UpgradeTo == "" || eq.UpgradeCost <= 0 {
+			return fail("InvalidEquipment")
+		}
+		if e.state.Money < eq.UpgradeCost {
+			return fail("InsufficientMoney")
+		}
+		if c.Actor != "" {
+			o := e.char(c.Actor)
+			if o == nil || !e.def(o).Playable || o.Dead {
+				return fail("InvalidActor")
+			}
+			slot := c.Slot
+			if slot == "" {
+				if o.Equipment[eq.Slot] == c.Item {
+					slot = eq.Slot
+				} else if eq.Slot == "accessory" && o.Equipment["accessory2"] == c.Item {
+					slot = "accessory2"
+				}
+			}
+			if slot == "" || o.Equipment[slot] != c.Item {
+				return fail("InvalidEquipment")
+			}
+			e.state.Money -= eq.UpgradeCost
+			o.Equipment[slot] = eq.UpgradeTo
+			e.emit("upgrade", o.ID, eq.UpgradeTo, eq.UpgradeCost)
+			return nil
+		}
+		if e.state.Warehouse[c.Item] < 1 {
+			return fail("MissingEquipment")
+		}
+		e.state.Money -= eq.UpgradeCost
+		e.state.Warehouse[c.Item]--
+		if e.state.Warehouse[c.Item] == 0 {
+			delete(e.state.Warehouse, c.Item)
+		}
+		e.state.Warehouse[eq.UpgradeTo]++
+		e.emit("upgrade", "", eq.UpgradeTo, eq.UpgradeCost)
+		return nil
+	}
 	if c.Kind == "equip" || c.Kind == "unequip" {
 		o := e.char(c.Actor)
 		if o == nil || !e.def(o).Playable || o.Dead || e.isDeputy(o.ID) {
@@ -1232,12 +1352,19 @@ func (e *Engine) prepare(c Command) error {
 		if !ok {
 			return fail("InvalidEquipment")
 		}
-		old := o.Equipment[eq.Slot]
+		slot := eq.Slot
+		if eq.Slot == "accessory" && c.Slot == "accessory2" {
+			slot = "accessory2"
+		}
 		if c.Kind == "unequip" {
+			if o.Equipment[slot] != c.Item && eq.Slot == "accessory" && c.Slot == "" && o.Equipment["accessory2"] == c.Item {
+				slot = "accessory2"
+			}
+			old := o.Equipment[slot]
 			if old != c.Item {
 				return fail("InvalidEquipment")
 			}
-			delete(o.Equipment, eq.Slot)
+			delete(o.Equipment, slot)
 			e.state.Warehouse[old]++
 			ungift(o, old)
 			return nil
@@ -1245,7 +1372,20 @@ func (e *Engine) prepare(c Command) error {
 		if err := e.checkWear(o, c.Item, eq); err != nil {
 			return err
 		}
-		e.wear(o, c.Item)
+		if eq.Slot == "accessory" {
+			// Disallow wearing two identical accessories across accessory / accessory2.
+			if slot == "accessory" && o.Equipment["accessory2"] == c.Item || slot == "accessory2" && o.Equipment["accessory"] == c.Item {
+				return fail("DuplicateAccessory")
+			}
+			if slot == "accessory2" {
+				if e.fxOf(o, content.FxExtraSubSlot) <= 0 {
+					return fail("InvalidSlot")
+				}
+			} else if c.Slot == "" && o.Equipment["accessory"] != "" && o.Equipment["accessory"] != c.Item && o.Equipment["accessory2"] == "" && e.fxOf(o, content.FxExtraSubSlot) > 0 {
+				slot = "accessory2"
+			}
+		}
+		e.wearInSlot(o, c.Item, slot)
 		return nil
 	}
 	if c.Kind != "start" {
@@ -1272,6 +1412,7 @@ func (e *Engine) prepare(c Command) error {
 	cp := e.Snapshot()
 	e.state.Checkpoint = &cp
 	e.state.Merit = &Merit{XP: map[string]int{}, From: map[string]int{}, Spoils: map[string]int{}}
+	e.state.BattlePlunder = 0
 	for _, id := range keys(e.charIDs) {
 		e.state.Merit.From[id] = e.char(id).Level
 	}
@@ -1535,6 +1676,11 @@ func (e *Engine) settle() {
 		return
 	}
 	e.state.Result = "victory"
+	if e.state.BattlePlunder > 0 {
+		e.state.Money += e.state.BattlePlunder
+		e.spoil("plunder", e.state.BattlePlunder)
+		e.state.BattlePlunder = 0
+	}
 	e.state.Executed["won-"+stage.ID] = true
 	key := "reward-" + stage.ID
 	if !e.state.Executed[key] {

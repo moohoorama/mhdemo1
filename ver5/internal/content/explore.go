@@ -153,7 +153,8 @@ type ExploreSign struct {
 type Shop struct {
 	Name  string
 	Items []string
-	Rate  int `json:",omitempty"`
+	Rate  int  `json:",omitempty"`
+	Smith bool `json:",omitempty"` // blacksmith: supports equipment trait upgrades
 }
 
 // PersonName is the shown name of a person key: the part before @ and #.

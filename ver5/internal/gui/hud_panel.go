@@ -97,7 +97,7 @@ func (g *Game) hudBodyHeight(tab string, o core.Observation, room int) int {
 }
 
 // hudFadeAlpha is how opaque the panel stays while the pointer is away from it.
-const hudFadeAlpha = .55
+const hudFadeAlpha = .84
 
 // hudGripH is the strip along the top of the info panel that drags the log's height.
 const hudGripH = 12

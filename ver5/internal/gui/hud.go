@@ -312,16 +312,22 @@ func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
 		traits = u.Traits
 	}
 	var traitCols []float64
+	rowStep := 14
 	for i, id := range traits {
 		if i%briefTraitRows == 0 {
 			traitCols = append(traitCols, 0)
 		}
-		traitCols[i/briefTraitRows] = max(traitCols[i/briefTraitRows], g.width(g.S.Data.Traits[id].Name, 11)+12)
+		extra := 12.0
+		if fam := g.S.Data.TraitFamily(id); len(fam) > 1 && g.S.Data.TraitStage(id) >= 2 {
+			extra = 14.0 + stagePipsWidth(len(fam))
+			rowStep = 16
+		}
+		traitCols[i/briefTraitRows] = max(traitCols[i/briefTraitRows], g.width(g.S.Data.Traits[id].Name, 11)+extra)
 	}
 	base := uh + 36 + len(lines)*16
 	h := base + 4
 	if len(traits) > 0 {
-		h = base + 16 + min(len(traits), briefTraitRows)*14
+		h = base + 16 + min(len(traits), briefTraitRows)*rowStep
 		sum := 0.0
 		for _, cw := range traitCols {
 			sum += cw
@@ -373,7 +379,15 @@ func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
 			tx += traitCols[i/briefTraitRows-1]
 		}
 		t := g.S.Data.Traits[id]
-		g.label(dst, t.Name, tx, float64(y+base+6+i%briefTraitRows*14), 11, toneInk[t.Tone])
+		ty := float64(y + base + 6 + i%briefTraitRows*rowStep)
+		st := g.S.Data.TraitStage(id)
+		fam := g.S.Data.TraitFamily(id)
+		if st >= 2 && len(fam) > 1 {
+			g.label(dst, t.Name, tx, ty, 11, toneInk[t.Tone])
+			drawStagePips(dst, tx+g.width(t.Name, 11)+5, ty+7.5, st, len(fam))
+		} else {
+			g.label(dst, t.Name, tx, ty, 11, toneInk[t.Tone])
+		}
 	}
 }
 
@@ -530,8 +544,14 @@ func (g *Game) unitTraitRows(o core.Observation, u *core.UnitView) []traitEntry 
 	if !g.S.Data.Characters[u.Def].Playable {
 		rows := make([]traitEntry, len(u.Traits))
 		for i, id := range u.Traits {
-			rows[i] = traitEntry{id: id, have: true}
+			fam := g.S.Data.TraitFamily(id)
+			maxSt := 0
+			if len(fam) > 1 {
+				maxSt = len(fam)
+			}
+			rows[i] = traitEntry{id: id, have: true, stage: g.S.Data.TraitStage(id), maxStage: maxSt}
 		}
+		g.sortTraits(rows)
 		return rows
 	}
 	var equip []string
@@ -542,13 +562,16 @@ func (g *Game) unitTraitRows(o core.Observation, u *core.UnitView) []traitEntry 
 			}
 		}
 	}
-	return g.traitCatalog(u.Def, u.Class, equip, u.Traits)
+	rows := g.traitCatalog(u.Def, u.Class, equip, u.Traits)
+	g.sortTraits(rows)
+	return rows
 }
 
 func (g *Game) detailTraits(dst *ebiten.Image, r image.Rectangle, traits []traitEntry) {
-	const rowH, arrowH = 28, 18
+	const rowH, arrowH, cols, colGap = 28, 18, 2, 6
+	totalRows := (len(traits) + cols - 1) / cols
 	rows := max(1, (r.Dy()-28-2*arrowH-4)/rowH)
-	g.traitTop = max(0, min(max(0, len(traits)-rows), g.traitTop))
+	g.traitTop = max(0, min(max(0, totalRows-rows), g.traitTop))
 	held := 0
 	for _, t := range traits {
 		held += b2i(t.have)
@@ -558,31 +581,51 @@ func (g *Game) detailTraits(dst *ebiten.Image, r image.Rectangle, traits []trait
 	if g.traitTop > 0 {
 		up = func() { g.traitTop-- }
 	}
-	if g.traitTop+rows < len(traits) {
+	if g.traitTop+rows < totalRows {
 		down = func() { g.traitTop++ }
 	}
 	y := r.Min.Y + 26
 	g.arrow(dst, image.Rect(r.Min.X, y, r.Max.X, y+arrowH), true, up)
 	y += arrowH + 2
-	for i := 0; i < min(rows, len(traits)); i++ {
-		t := traits[g.traitTop+i]
-		id := t.id
-		row := image.Rect(r.Min.X, y+i*rowH, r.Max.X, y+(i+1)*rowH-2)
-		g.btn(dst, row, "", func() {
-			if !g.popupPending() {
-				g.modals = append(g.modals, &modal{kind: "trait", trait: id})
+	colW := (r.Dx() - (cols-1)*colGap) / cols
+	for ri := 0; ri < rows; ri++ {
+		for ci := 0; ci < cols; ci++ {
+			idx := (g.traitTop+ri)*cols + ci
+			if idx >= len(traits) {
+				break
 			}
-		})
-		var fg color.Color = ink
-		if !t.have {
-			fg = dimInk
+			t := traits[idx]
+			id := t.id
+			cx := r.Min.X + ci*(colW+colGap)
+			cell := image.Rect(cx, y+ri*rowH, cx+colW, y+(ri+1)*rowH-3)
+			g.addButton(cell, "", func() {
+				if !g.popupPending() {
+					g.modals = append(g.modals, &modal{kind: "trait", trait: id})
+				}
+			})
+			pipsW := 0
+			if t.maxStage > 1 {
+				pipsW = int(stagePipsWidth(t.maxStage)) + 6
+			}
+			labelText := ellipsis(g, g.traitName(id), 12, cell.Dx()-28-pipsW)
+			if t.have {
+				drawTierChipFrame(dst, cell, t.stage, hovered(cell))
+				g.traitIconOf(dst, id, float64(cell.Min.X+4), float64(cell.Min.Y+4), 16)
+				g.label(dst, labelText, float64(cell.Min.X+23), float64(cell.Min.Y+4), 12, tierTextColor(t.stage))
+			} else {
+				bg := color.NRGBA{R: 26, G: 20, B: 16, A: 190}
+				if hovered(cell) {
+					bg = color.NRGBA{R: 38, G: 28, B: 22, A: 215}
+				}
+				rect(dst, float32(cell.Min.X), float32(cell.Min.Y), float32(cell.Dx()), float32(cell.Dy()), bg)
+				strokeRect(dst, float32(cell.Min.X)+.5, float32(cell.Min.Y)+.5, float32(cell.Dx()-1), float32(cell.Dy()-1), 1, color.NRGBA{R: 62, G: 48, B: 38, A: 160})
+				g.drawDimmedTraitIcon(dst, id, float64(cell.Min.X+4), float64(cell.Min.Y+4), 16)
+				g.label(dst, labelText, float64(cell.Min.X+23), float64(cell.Min.Y+4), 12, dimInk)
+			}
+			if t.maxStage > 1 {
+				drawStagePips(dst, float64(cell.Max.X-pipsW+2), float64(cell.Min.Y+cell.Dy()/2), t.stage, t.maxStage)
+			}
 		}
-		if t.have {
-			g.traitIconOf(dst, id, float64(row.Min.X+4), float64(row.Min.Y+3), 20)
-		} else {
-			g.drawDimmedTraitIcon(dst, id, float64(row.Min.X+4), float64(row.Min.Y+3), 20)
-		}
-		g.label(dst, g.traitName(id), float64(row.Min.X+30), float64(row.Min.Y+3), 13, fg)
 	}
 	if len(traits) == 0 {
 		g.label(dst, "(없음)", float64(r.Min.X+8), float64(y+4), 13, muted)

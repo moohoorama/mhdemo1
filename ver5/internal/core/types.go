@@ -33,6 +33,8 @@ type Unit struct {
 	Facing                               string `json:",omitempty"`
 	X, Y, HP, MP                         int
 	Moved, Acted, Attacked, Done, Spared bool
+	Prepped                              bool `json:",omitempty"` // used a Prep skill this turn: no more skills, move & basic attack still open
+	InvulnTurns                          int  `json:",omitempty"` // damage immunity until next own turn (reform 호운)
 	MoveLocked                           bool   `json:",omitempty"`
 	WalkedLastTurn                       bool   `json:",omitempty"`
 	Steps                                int            `json:",omitempty"` // cells walked this turn (돌진, 충격)
@@ -59,6 +61,7 @@ type State struct {
 	Format                            int
 	Core, Rules, Content, ContentHash string
 	AI, Difficulty                    string
+	RuleSet                           string                `json:",omitempty"` // "" / "legacy" or "reform"
 	Random                            content.RandomOptions `json:",omitempty"`
 	Revision                          uint64
 	Seed, RNG                         uint64
@@ -87,6 +90,7 @@ type State struct {
 	DamagePct, XPPct                  int               `json:",omitempty"` // damage dealt and experience gained in percent; 0 is 100
 	Learning                          []string          // characters whose learning window is open, in order
 	Merit                             *Merit            `json:",omitempty"` // what the battle fought last has brought, from its start
+	BattlePlunder                     int               `json:",omitempty"` // plunder money accumulated during battle, granted on victory (preserved across save/load)
 	Checkpoint                        *State            `json:",omitempty"`
 	Ending                            string            `json:",omitempty"` // the end node the story stopped at, when it has a Text (the hero fell)
 	Guided                            map[string]bool   `json:",omitempty"` // the screen's guides (gear, promote, story) whose first showing the player has seen
@@ -146,6 +150,7 @@ type Observation struct {
 }
 type Command struct {
 	Kind, Actor, Target, Skill, Item, Trait string
+	Slot                                    string `json:",omitempty"` // equip/unequip/upgrade_equip: optional explicit slot ("accessory", "accessory2")
 	Option                                  string // choose: the option; item (promotion): the class picked
 	X, Y                                    int
 	Count                                   int `json:",omitempty"` // buy, sell: how many

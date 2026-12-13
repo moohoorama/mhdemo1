@@ -14,6 +14,7 @@ import (
 
 func main() {
 	path := flag.String("content", "assets/data", "content directory")
+	ruleset := flag.String("ruleset", "", "trait ruleset: '' (legacy) or 'reform'")
 	data := flag.String("data", "", "save directory")
 	seed := flag.Uint64("seed", 1, "new campaign seed")
 	jsonMode := flag.Bool("json", false, "JSON Lines protocol")
@@ -29,6 +30,12 @@ func main() {
 	d, err := content.Load(*path)
 	if err != nil {
 		fatal(err)
+	}
+	if *ruleset != "" {
+		d, err = d.ForRuleSet(*ruleset)
+		if err != nil {
+			fatal(err)
+		}
 	}
 	if *replay != "" {
 		if *tape == "" && strings.HasSuffix(*replay, ".zip") {

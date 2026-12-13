@@ -1,0 +1,1347 @@
+{
+  "ReplaceEquipment": true,
+  "Equipment": {
+    "copper_sword": {
+      "Name": "구리검",
+      "Desc": "구리로 벼린 검.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "copper_sword",
+      "Price": 1200,
+      "Line": "sword",
+      "Tier": 1,
+      "Bonus": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "iron_sword": {
+      "Name": "철검",
+      "Desc": "평범한 쇠 검.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "iron_sword",
+      "Price": 2400,
+      "Line": "sword",
+      "Tier": 2,
+      "Bonus": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "steel_sword": {
+      "Name": "강검",
+      "Desc": "담금질한 강철 검.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "steel_sword",
+      "Price": 4800,
+      "Line": "sword",
+      "Tier": 3,
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "copper_spear": {
+      "Name": "구리창",
+      "Desc": "구리 날을 단 창.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "copper_spear",
+      "Price": 1200,
+      "Line": "spear",
+      "Tier": 1,
+      "Bonus": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "iron_spear": {
+      "Name": "철창",
+      "Desc": "평범한 쇠 창.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "iron_spear",
+      "Price": 2400,
+      "Line": "spear",
+      "Tier": 2,
+      "Bonus": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "steel_spear": {
+      "Name": "강창",
+      "Desc": "강철 날을 단 창.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "steel_spear",
+      "Price": 4800,
+      "Line": "spear",
+      "Tier": 3,
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "short_bow": {
+      "Name": "단궁",
+      "Desc": "짧은 활.",
+      "Slot": "weapon",
+      "Type": "bow",
+      "Icon": "short_bow",
+      "Price": 1200,
+      "Line": "bow",
+      "Tier": 1,
+      "Bonus": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "long_bow": {
+      "Name": "대궁",
+      "Desc": "시위가 굵은 큰 활.",
+      "Slot": "weapon",
+      "Type": "bow",
+      "Icon": "long_bow",
+      "Price": 2400,
+      "Line": "bow",
+      "Tier": 2,
+      "Bonus": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "steel_bow": {
+      "Name": "강궁",
+      "Desc": "강철 심을 댄 센 활.",
+      "Slot": "weapon",
+      "Type": "bow",
+      "Icon": "steel_bow",
+      "Price": 4800,
+      "Line": "bow",
+      "Tier": 3,
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bamboo_fan": {
+      "Name": "죽선",
+      "Desc": "대나무 부채.",
+      "Slot": "weapon",
+      "Type": "fan",
+      "Icon": "fan",
+      "Price": 1200,
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "bamboo_slips": {
+      "Name": "죽간",
+      "Desc": "대나무 쪽을 엮은 책. 펼쳐 들고 책략을 쓴다.",
+      "Slot": "weapon",
+      "Type": "fan",
+      "Icon": "scroll",
+      "Price": 1200,
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "cloth_gloves": {
+      "Name": "천장갑",
+      "Desc": "주먹에 감는 천 덧댐.",
+      "Slot": "weapon",
+      "Type": "fist",
+      "Icon": "cloth_gloves",
+      "Price": 1200,
+      "Line": "fist",
+      "Tier": 1,
+      "Bonus": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "leather_gloves": {
+      "Name": "가죽장갑",
+      "Desc": "주먹에 끼는 가죽 장갑.",
+      "Slot": "weapon",
+      "Type": "fist",
+      "Icon": "leather_gloves",
+      "Price": 2400,
+      "Line": "fist",
+      "Tier": 2,
+      "Bonus": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "iron_gloves": {
+      "Name": "철장갑",
+      "Desc": "주먹에 끼는 쇠 장갑.",
+      "Slot": "weapon",
+      "Type": "fist",
+      "Icon": "iron_gloves",
+      "Price": 4800,
+      "Line": "fist",
+      "Tier": 3,
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "leather_armor": {
+      "Name": "가죽갑옷",
+      "Desc": "질긴 가죽을 덧댄 갑옷.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "leather_armor",
+      "Price": 1000,
+      "Line": "armor",
+      "Tier": 1,
+      "Bonus": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "bronze_armor": {
+      "Name": "구리갑옷",
+      "Desc": "구리판을 이은 갑옷.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "bronze_armor",
+      "Price": 2000,
+      "Line": "armor",
+      "Tier": 2,
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "iron_armor": {
+      "Name": "철갑옷",
+      "Desc": "쇠 미늘을 이은 갑옷.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "iron_armor",
+      "Price": 4000,
+      "Line": "armor",
+      "Tier": 3,
+      "Bonus": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    "cotton_clothes": {
+      "Name": "무명옷",
+      "Desc": "무명으로 지은 가벼운 옷.",
+      "Slot": "armor",
+      "Type": "robe",
+      "Icon": "cotton_clothes",
+      "Price": 600,
+      "Line": "robe",
+      "Tier": 1,
+      "Bonus": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "leather_clothes": {
+      "Name": "가죽옷",
+      "Desc": "짐승 가죽으로 지은 옷.",
+      "Slot": "armor",
+      "Type": "robe",
+      "Icon": "leather_clothes",
+      "Price": 1200,
+      "Line": "robe",
+      "Tier": 2,
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "tiger_skin": {
+      "Name": "호피복",
+      "Desc": "범 가죽으로 지은 옷.",
+      "Slot": "armor",
+      "Type": "robe",
+      "Icon": "tiger_skin",
+      "Price": 2400,
+      "Line": "robe",
+      "Tier": 3,
+      "Bonus": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "gujeong_blade": {
+      "Owner": "liubei",
+      "Name": "고정도",
+      "Desc": "싸움터에서 수습한 명검. 날이 예리하다.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "dao",
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "accuracy_up_2"
+      ]
+    },
+    "twin_swords": {
+      "Owner": "liubei",
+      "Name": "자웅일대검",
+      "Desc": "탁현 대장장이가 청룡언월도·장팔사모와 같은 강철로 한 쌍을 맞춰 벼린 두 자루 칼. 반드시 연속 공격한다.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "twin",
+      "Bonus": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "relentless_2"
+      ]
+    },
+    "qinggang_sword": {
+      "Name": "청홍검",
+      "Desc": "조조가 아끼던 보검. 철을 진흙처럼 벤다. 청공: 앞을 치면 그 대상의 양옆 두 칸의 적도 50% 피해를 받는다.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "qinggang",
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "qinggang_edge"
+      ]
+    },
+    "yitian_sword": {
+      "Name": "의천검",
+      "Desc": "조조의 보검. 의천: 적의 물리 공격 명중률이 15%p 낮아진다. 보법과 함께면 30%p.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "yitian",
+      "Bonus": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "evade_up_3"
+      ]
+    },
+    "treasure_sword": {
+      "Name": "보검",
+      "Desc": "금으로 꾸민 보검. 문무를 겸한 장수가 차고 책략을 쓴다.",
+      "Slot": "weapon",
+      "Type": "sword",
+      "Icon": "treasure_sword",
+      "Bonus": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "war_horse": {
+      "Name": "군마",
+      "Desc": "잘 길들인 말.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "horse",
+      "Price": 1600,
+      "Bonus": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "jueying": {
+      "Owner": "guanyu",
+      "Name": "절영",
+      "Desc": "조조가 아끼던 검은 명마. 그림자조차 따라오지 못한다 해서 절영이다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "jueying",
+      "Price": 0,
+      "Bonus": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "Palette": {
+        "horseSkin": [
+          "#2a2a30",
+          "#18181c",
+          "#0c0c10"
+        ],
+        "horseMane": [
+          "#1c1c22",
+          "#101014",
+          "#060608"
+        ]
+      },
+      "Traits": [
+        "dash_2"
+      ]
+    },
+    "ration_bag": {
+      "Name": "군량낭",
+      "Desc": "군량을 담은 주머니.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "ration",
+      "Price": 1200,
+      "Bonus": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "Traits": [
+        "supply"
+      ]
+    },
+    "route_map": {
+      "Name": "지도",
+      "Desc": "지형을 적은 지도.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "map",
+      "Price": 1200,
+      "Bonus": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "Traits": [
+        "rough_terrain"
+      ],
+      "UpgradeTo": "route_map_2",
+      "UpgradeCost": 3500
+    },
+    "medicine_pouch": {
+      "Name": "약주머니",
+      "Desc": "약을 담은 주머니. 구휼 책략을 쓰게 한다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "medicine",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "relief"
+      ]
+    },
+    "tactics_primer": {
+      "Name": "병법입문",
+      "Desc": "병법 입문서. 독려 책략을 쓰게 한다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "primer",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "exhort"
+      ],
+      "UpgradeTo": "tactics_primer_2",
+      "UpgradeCost": 2500
+    },
+    "imperial_seal": {
+      "Name": "옥쇄",
+      "Desc": "전국새. 반드시 치명타를 낸다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "seal",
+      "Bonus": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "heaven_mandate"
+      ]
+    },
+    "strategist_talisman": {
+      "Name": "정신부",
+      "Desc": "강릉의 진교가 지니고 있던 부적 달린 부채. 책략이 적중한 적에게 부동을 건다.",
+      "Slot": "weapon",
+      "Type": "fan",
+      "Icon": "talisman",
+      "Bonus": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "spell_root"
+      ],
+      "UpgradeTo": "strategist_talisman_2",
+      "UpgradeCost": 3500
+    },
+    "fangtian_halberd": {
+      "Name": "방천화극",
+      "Desc": "요극: 적을 퇴각시키면 일반 공격 사거리 내의 적 1기를 피해 50%로 공격하고, 그 적도 퇴각하면 이어서 공격한다.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "halberd",
+      "Bonus": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "halberd_sweep"
+      ]
+    },
+    "red_hare": {
+      "Owner": "guanyu",
+      "Name": "적토마",
+      "Desc": "이동력 +2. 마중적토: 적의 견제(ZOC)에 막히지 않는다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "redhare",
+      "Bonus": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "Traits": [
+        "charge_2"
+      ],
+      "Palette": {
+        "horseSkin": [
+          "#c0482a",
+          "#8e2e1a",
+          "#5a1a10"
+        ],
+        "horseMane": [
+          "#5a1a10",
+          "#3a100a",
+          "#200806"
+        ]
+      }
+    },
+    "tangni_armor": {
+      "Name": "당예개갑",
+      "Desc": "매 자기 차례 방어력 20% 강화.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "diamond",
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Traits": [
+        "brace_prep_2"
+      ],
+      "UpgradeTo": "tangni_armor_2",
+      "UpgradeCost": 7500
+    },
+    "mirror_armor": {
+      "Name": "거울갑옷",
+      "Desc": "거울처럼 매끈하게 닦아 빛을 되쏘는 조조군의 은빛 갑옷. 원거리 물리 공격으로 받는 피해 50% 감소(원거리피해감소 특성).",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "mirror",
+      "Bonus": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Traits": [
+        "ranged_ward_2"
+      ]
+    },
+    "fire_manual": {
+      "Owner": "liubei",
+      "Name": "화계서",
+      "Desc": "황보숭이 건넨 병서. 화계 책략을 쓰게 한다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "firebook",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "fire"
+      ]
+    },
+    "sanlue": {
+      "Name": "삼략",
+      "Desc": "장량이 하비에서 노인에게 얻었다는 병법서. 명상으로 병법치를 회복한다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "sanlue",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "meditate_art"
+      ]
+    },
+    "qinglong_blade": {
+      "Owner": "guanyu",
+      "Name": "청룡언월도",
+      "Desc": "여든두 근의 언월도. 칼날에 용이 서렸다.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "yanyuedao",
+      "Bonus": [
+        3,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "Traits": [
+        "armor_pierce"
+      ],
+      "UpgradeTo": "qinglong_blade_2",
+      "UpgradeCost": 5000
+    },
+    "serpent_spear": {
+      "Owner": "zhangfei",
+      "Name": "장팔사모",
+      "Desc": "한 장 여덟 자, 뱀처럼 휜 날의 창.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "spear",
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "Traits": [
+        "pierce_2"
+      ]
+    },
+    "baima": {
+      "Owner": "zhaoyun",
+      "Name": "백마",
+      "Desc": "공손찬 백마의종의 말 가운데 가장 빠른 흰 말. 연합 진영에서 한 약속으로 받았다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "baima",
+      "Price": 0,
+      "Bonus": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "Palette": {
+        "horseSkin": [
+          "#ffffff",
+          "#e8e8ec",
+          "#b0b0b8"
+        ],
+        "horseMane": [
+          "#e8e8ec",
+          "#c8c8d0",
+          "#9a9aa4"
+        ]
+      },
+      "Traits": [
+        "dash_2"
+      ]
+    },
+    "bean_pouch": {
+      "Owner": "zhangfei",
+      "Name": "콩주머니",
+      "Desc": "공융이 군사들 배 곯지 않게 늘 지니던 주머니. 공격을 받고 버티면 콩을 하나 꺼내 먹는다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "bean_pouch",
+      "Bonus": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "bean_pouch"
+      ],
+      "UpgradeTo": "bean_pouch_2",
+      "UpgradeCost": 5000
+    },
+    "sanjian_blade": {
+      "Name": "삼첨도",
+      "Desc": "기령이 쓰던 세 갈래 날의 큰 칼. 예리: 물리 공격 명중률 +15%p.",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "yanyuedao",
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "accuracy_up_2"
+      ]
+    },
+    "dilu": {
+      "Owner": "liubei",
+      "Name": "적로",
+      "Desc": "이마에 흰 점이 박힌 명마. 눈 밑의 눈물 자국이 주인을 해친다는 말이 돈다. 답파: 험한 땅에서도 지형 보정이 100 아래로 떨어지지 않는다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "horse",
+      "Bonus": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "Traits": [
+        "rough_terrain_2"
+      ]
+    },
+    "yang_youji_bow": {
+      "Name": "양유기의 활",
+      "Desc": "초나라 명궁 양유기가 썼다는 채씨 집안의 보물. 백보천양: 사거리 +2.",
+      "Slot": "weapon",
+      "Type": "bow",
+      "Icon": "bow",
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "hundred_paces"
+      ]
+    },
+    "formation_manual": {
+      "Name": "진법서",
+      "Desc": "팔문금쇄진을 적은 진법서. 금쇄: 매 자기 차례 둘레 여덟 칸 아군의 방어력 강화.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "scroll",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "iron_lock"
+      ]
+    },
+    "silk_robe": {
+      "Name": "비단 도포",
+      "Desc": "화려한 비단옷. 풍채: 매력 +10.",
+      "Slot": "armor",
+      "Type": "robe",
+      "Icon": "robe",
+      "Bonus": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "silk_grace"
+      ]
+    },
+    "golden_breastplate": {
+      "Name": "금흉갑",
+      "Desc": "가슴에 금판을 댄 갑옷. 금흉: 적의 치명타와 연속 공격의 둘째 타를 반드시 막는다.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "diamond",
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Traits": [
+        "diamond_2"
+      ]
+    },
+    "mengde_book": {
+      "Name": "맹덕신서",
+      "Desc": "조조가 손수 주석을 단 병법서. 신서: 매 차례 병법치 회복 +10.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "sanlue",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "mengde_notes"
+      ]
+    },
+    "meteor_hammer": {
+      "Name": "유성추",
+      "Desc": "쇠사슬 끝에 쇠망치를 단 무기. 유성: 맞힌 적을 반드시 봉격한다.",
+      "Slot": "weapon",
+      "Type": "fist",
+      "Icon": "knuckles",
+      "Bonus": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "meteor_strike"
+      ]
+    },
+    "white_feather_fan": {
+      "Name": "백우선",
+      "Desc": "흰 깃털 부채. 백출: 병법치 소모가 절반.",
+      "Slot": "weapon",
+      "Type": "fan",
+      "Icon": "fan",
+      "Bonus": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "half_cost"
+      ],
+      "UpgradeTo": "white_feather_fan_2",
+      "UpgradeCost": 5000
+    },
+    "crane_robe": {
+      "Name": "학창의",
+      "Desc": "학의 깃털처럼 흰 도사의 옷. 학창: 매 자기 차례 정신력 강화.",
+      "Slot": "armor",
+      "Type": "robe",
+      "Icon": "robe",
+      "Bonus": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "focus_2"
+      ],
+      "UpgradeTo": "crane_robe_2",
+      "UpgradeCost": 7500
+    },
+    "zhuge_kerchief": {
+      "Name": "제갈건",
+      "Desc": "제갈량이 쓰는 비단 두건. 윤건: 최대 병법치 +30.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "primer",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "silk_kerchief"
+      ]
+    },
+    "golden_chain_armor": {
+      "Name": "금쇄갑",
+      "Desc": "황금 고리를 촘촘히 엮은 갑옷. 군율: 해로운 상태이상과 약화에 걸리지 않는다.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "iron_armor",
+      "Bonus": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "composure"
+      ]
+    },
+    "iron_core_bow": {
+      "Name": "철태궁",
+      "Desc": "쇠심을 박아 만든 강궁. 백발백중: 원거리 공격이 반드시 명중한다.",
+      "Slot": "weapon",
+      "Type": "bow",
+      "Icon": "steel_bow",
+      "Bonus": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "sure_shot"
+      ]
+    },
+    "liguang_bow": {
+      "Name": "이광의 활",
+      "Desc": "전한 비장군 이광이 썼다는 명궁. 봉책사격: 물리 공격이 명중하면 대상을 반드시 봉책(2턴, 책략 사용 불가)한다.",
+      "Slot": "weapon",
+      "Type": "bow",
+      "Icon": "steel_bow",
+      "Bonus": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "hit_seal"
+      ]
+    },
+    "silver_armor": {
+      "Name": "백은갑옷",
+      "Desc": "은빛 미늘을 정교하게 엮어 기운을 흩는 명갑. 책략방어: 매 자기 차례 책략 피해 −50% 강화가 걸린다.",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "mirror",
+      "Bonus": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Traits": [
+        "adaptable"
+      ]
+    },
+    "yujin_tally": {
+      "Name": "우금의 절월",
+      "Desc": "조조가 칠군 총대장 우금에게 내린 가절월. 인내: 매 자기 차례 물리 피해 −20% 강화가 걸린다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "seal",
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "physical_ward"
+      ],
+      "UpgradeTo": "yujin_tally_2",
+      "UpgradeCost": 7500
+    },
+    "brocade_bell": {
+      "Name": "금범령",
+      "Desc": "감녕의 비단 돛과 방울에서 유래한 전리품. 금범적: 직접 물리 첫 타격이 명중하면 적 최대 병법치의 50%를 한도로 병법치를 깎고 감소량의 절반을 흡수한다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "talisman",
+      "Bonus": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "Traits": [
+        "crush_2"
+      ]
+    },
+    "water_manual": {
+      "Name": "수계서",
+      "Desc": "장강 수전의 이치를 담은 병서. 수공: 수계 책략이 반드시 치명타가 된다.",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "primer",
+      "Bonus": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "flood"
+      ]
+    },
+    "bean_pouch_2": {
+      "Owner": "zhangfei",
+      "Name": "콩주머니·강",
+      "Desc": "공융이 군사들 배 곯지 않게 늘 지니던 주머니. 공격을 받고 버티면 콩을 하나 꺼내 먹는다. [강화] 콩주머니 2단계(콩주머니 회복량 +50%(물심양면과 합산).)",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "bean_pouch",
+      "Bonus": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "bean_pouch_2"
+      ]
+    },
+    "crane_robe_2": {
+      "Name": "학창의·강",
+      "Desc": "학의 깃털처럼 흰 도사의 옷. 학창: 매 자기 차례 정신력 강화. [강화] 집중 3단계(매 자기 차례 자신과 사방 4칸 아군 정신력·사기 자동 강화(3턴).)",
+      "Slot": "armor",
+      "Type": "robe",
+      "Icon": "robe",
+      "Bonus": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "focus_3"
+      ]
+    },
+    "qinglong_blade_2": {
+      "Owner": "guanyu",
+      "Name": "청룡언월도·강",
+      "Desc": "여든두 근의 언월도. 칼날에 용이 서렸다. [강화] 관통 2단계(물리 공격(반격 포함) 시 대상 방어력 20% 무시.)",
+      "Slot": "weapon",
+      "Type": "spear",
+      "Icon": "yanyuedao",
+      "Bonus": [
+        3,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "Traits": [
+        "armor_pierce_2"
+      ]
+    },
+    "route_map_2": {
+      "Name": "지도·강",
+      "Desc": "지형을 적은 지도. [강화] 험지이동 2단계(이동력 저하 없음 + 지형 보정 최소 100%.)",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "map",
+      "Price": 1200,
+      "Bonus": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "Traits": [
+        "rough_terrain_2"
+      ]
+    },
+    "strategist_talisman_2": {
+      "Name": "정신부·강",
+      "Desc": "강릉의 진교가 지니고 있던 부적 달린 부채. 책략이 적중한 적에게 부동을 건다. [강화] 부동 2단계(십자 범위 부동 해금(MP +8).)",
+      "Slot": "weapon",
+      "Type": "fan",
+      "Icon": "talisman",
+      "Bonus": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "spell_root_2"
+      ]
+    },
+    "tactics_primer_2": {
+      "Name": "병법입문·강",
+      "Desc": "병법 입문서. 독려 책략을 쓰게 한다. [강화] 독려 2단계(기민(사방 순·20), 고양(사방 사·20), 강행(단일 이속+2) 해금.)",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "primer",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "exhort_2"
+      ],
+      "UpgradeTo": "tactics_primer_3",
+      "UpgradeCost": 2500
+    },
+    "tactics_primer_3": {
+      "Name": "병법입문·극",
+      "Desc": "병법 입문서. 독려 책략을 쓰게 한다. [강화] 독려 3단계(분발(사방 공·30), 강진(사방 방·30) 해금.)",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "primer",
+      "Bonus": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "exhort_3"
+      ]
+    },
+    "tangni_armor_2": {
+      "Name": "당예개갑·강",
+      "Desc": "매 자기 차례 방어력 20% 강화. [강화] 대비 3단계(매 자기 차례 자신과 사방 4칸 아군 방어력·정신력 자동 강화(3턴).)",
+      "Slot": "armor",
+      "Type": "armor",
+      "Icon": "diamond",
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "Traits": [
+        "brace_prep_3"
+      ]
+    },
+    "white_feather_fan_2": {
+      "Name": "백우선·강",
+      "Desc": "흰 깃털 부채. 백출: 병법치 소모가 절반. [강화] 백출 2단계(병법치 소모 -50%.)",
+      "Slot": "weapon",
+      "Type": "fan",
+      "Icon": "fan",
+      "Bonus": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "half_cost_2"
+      ]
+    },
+    "yujin_tally_2": {
+      "Name": "우금의 절월·강",
+      "Desc": "조조가 칠군 총대장 우금에게 내린 가절월. 인내: 매 자기 차례 물리 피해 −20% 강화가 걸린다. [강화] 물리피해감소 2단계(물리 피해 -20%.)",
+      "Slot": "accessory",
+      "Type": "any",
+      "Icon": "seal",
+      "Bonus": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Traits": [
+        "physical_ward_2"
+      ]
+    }
+  }
+}

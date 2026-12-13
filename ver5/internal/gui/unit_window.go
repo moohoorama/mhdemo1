@@ -222,10 +222,18 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 	var picked *traitEntry
 	if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.id == u.trait }); i >= 0 {
 		picked = &all[i]
-	} else if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.affordable }); i >= 0 {
-		picked = &all[i]
-	} else if len(all) > 0 {
-		picked = &all[0]
+	} else if u.trait != "" {
+		wantGrp := g.S.Data.TraitGroup(u.trait)
+		if i := slices.IndexFunc(all, func(e traitEntry) bool { return g.S.Data.TraitGroup(e.id) == wantGrp }); i >= 0 {
+			picked = &all[i]
+		}
+	}
+	if picked == nil {
+		if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.affordable }); i >= 0 {
+			picked = &all[i]
+		} else if len(all) > 0 {
+			picked = &all[0]
+		}
 	}
 	pick := ""
 	if picked != nil {
@@ -236,18 +244,24 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 	if picked == nil {
 		return nil
 	}
+	upgrading := picked.have && picked.nextID != ""
 	badge, note := "", ""
 	var noteC color.Color = muted
 	switch {
 	case picked.have && picked.idle:
 		note = g.idleNote(picked.id)
+	case upgrading && !picked.learnable:
+		note = g.traitLockReason(owner, *picked)
+	case upgrading && !picked.affordable:
+		note = fmt.Sprintf("%d단계 강화에 특성치가 %d 모자랍니다 (%d 필요, %d 있음)", picked.stage+1, picked.cost-owner.Points, picked.cost, owner.Points)
+	case upgrading:
+		noteC = good
+		note = fmt.Sprintf("%s %d단계 강화 · 특성치 %d → %d", g.name(owner.ID), picked.stage+1, owner.Points, owner.Points-picked.cost)
 	case picked.have && u.side == 1:
 		note = fmt.Sprintf("%s이 부관인 동안 %s대에 더해집니다", g.name(owner.ID), g.name(of.ID))
 	case picked.have:
-	case !picked.learnable && picked.requires != "":
-		note = "선행 특성 " + picked.requires + "을 먼저 배워야 합니다"
 	case !picked.learnable:
-		note = "아직 배울 수 없습니다"
+		note = g.traitLockReason(owner, *picked)
 	case !picked.affordable:
 		note = fmt.Sprintf("특성치가 %d 모자랍니다 (%d 필요, %d 있음)", picked.cost-owner.Points, picked.cost, owner.Points)
 	default:
@@ -264,20 +278,29 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 		}
 	}
 	g.traitCardBelow(dst, area, used, picked.id, picked.group, badge, note, noteC)
-	if u.readOnly || picked.have || !picked.learnable {
+	if u.readOnly || (picked.have && !upgrading) || !picked.learnable {
 		return nil
+	}
+	targetID := picked.id
+	if upgrading {
+		targetID = picked.nextID
 	}
 	var learn func()
 	if picked.affordable && g.canLearnNow(owner.ID) {
-		id, dep, trait, cost, pts := owner.ID, owner.Deputy, picked.id, picked.cost, owner.Points
-		if picked.deputy && !picked.deputyStack && dep != "" {
+		id, dep, trait, cost, pts := owner.ID, owner.Deputy, targetID, picked.cost, owner.Points
+		if picked.deputy && !picked.have && !picked.deputyStack && dep != "" {
 			learn = func() { g.askLearnConfirm(id, dep, trait, cost, pts) }
 		} else {
 			learn = func() { g.command(core.Command{Kind: "learn", Actor: id, Trait: trait}) }
 		}
 	}
 	label := fmt.Sprintf("%s 배우기 · %d", g.traitName(picked.id), picked.cost)
-	if u.side == 1 {
+	if upgrading {
+		label = fmt.Sprintf("%s %d단계 강화 · %d", g.traitName(picked.id), picked.stage+1, picked.cost)
+		if u.side == 1 {
+			label = fmt.Sprintf("%s %d단계 강화 · %d", g.name(owner.ID), picked.stage+1, picked.cost)
+		}
+	} else if u.side == 1 {
 		label = fmt.Sprintf("%s이 배우기 · %d", g.name(owner.ID), picked.cost)
 	}
 	return []action{{label, true, learn}}

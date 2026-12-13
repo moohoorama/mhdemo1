@@ -91,6 +91,7 @@ func HashSeed(phrase string) uint64 {
 }
 
 // costBand returns the allowed cost range (±1 tier) for a trait of cost c.
+// High-cost traits (1500, 2000, 3000) share the top tier band so they can randomize together.
 func costBand(c int) (lo, hi int) {
 	switch {
 	case c <= 600:
@@ -100,9 +101,9 @@ func costBand(c int) (lo, hi int) {
 	case c <= 1000:
 		return 700, 1200
 	case c <= 1200:
-		return 1000, 1500
+		return 1000, 3000
 	default:
-		return 1200, 1500
+		return 1200, 3000
 	}
 }
 
@@ -122,7 +123,14 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 	out.Characters = maps.Clone(d.Characters)
 	out.Items = maps.Clone(d.Items)
 
-	allTraitIDs := slices.Sorted(maps.Keys(d.Traits))
+	allTraitIDs := make([]string, 0, len(d.Traits))
+	for _, id := range slices.Sorted(maps.Keys(d.Traits)) {
+		tr := d.Traits[id]
+		if tr.Stage >= 2 || tr.Effects[FxExtraSubSlot] > 0 {
+			continue
+		}
+		allTraitIDs = append(allTraitIDs, id)
+	}
 
 	// 1. Equipment randomization: no prerequisites allowed, no duplicates across items, tag + cost-band matched.
 	usedEquip := map[string]bool{}
@@ -173,6 +181,7 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 			}
 		} else if opt.Enemies && len(ch.Traits) > 0 {
 			ch.Traits = randomizeOfficerList(d, rng, allTraitIDs, chid, ch, ch.Traits)
+			ch.Learn = slices.Clone(ch.Traits)
 			out.Characters[chid] = ch
 		}
 	}

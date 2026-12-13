@@ -220,8 +220,9 @@ func measureLines(g *Game, s string, size float64) (float64, float64) {
 // unitEquipment is the unit detail's 장비 tab: a card for each slot with the piece, what it adds and the traits it
 // gives; pressing a card opens that slot's picker.
 func (g *Game) unitEquipment(dst *ebiten.Image, of *core.Character, r image.Rectangle) {
-	cw := (r.Dx() - 16) / 3
-	for i, slot := range equipSlots {
+	slots := g.equipSlotsFor(of)
+	cw := (r.Dx() - (len(slots)-1)*8) / len(slots)
+	for i, slot := range slots {
 		c := image.Rect(r.Min.X+i*(cw+8), r.Min.Y, r.Min.X+i*(cw+8)+cw, r.Min.Y+190)
 		g.card(dst, c)
 		slot := slot
@@ -243,6 +244,9 @@ func (g *Game) unitEquipment(dst *ebiten.Image, of *core.Character, r image.Rect
 		eq := g.S.Data.Equipment[id]
 		g.itemIcon(dst, eq.Icon, x+3, y+3, 1.25, false)
 		g.label(dst, eq.Name, x, y+56, 16, ink)
+		if done, total := g.equipUpgradeProgress(id); total > 0 {
+			drawEquipPips(dst, x+g.width(eq.Name, 16)+6, y+67, done, total)
+		}
 		g.label(dst, ellipsis(g, slotNames[slot]+" · "+bonusText(eq.Bonus, nil), 12, cw-28), x, y+80, 12, muted)
 		cx := int(x)
 		for _, t := range eq.Traits {

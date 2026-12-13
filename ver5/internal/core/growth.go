@@ -148,7 +148,7 @@ func (e *Engine) gainXP(id string, n int) {
 // canLearn reports whether the character can afford any trait it may learn.
 func (e *Engine) canLearn(c *Character) bool {
 	for _, t := range e.learnable(c) {
-		if c.Points >= e.data.Traits[t].Cost {
+		if c.Points >= e.TraitCost(c.ID, t) {
 			return true
 		}
 	}
@@ -204,14 +204,14 @@ func (e *Engine) learn(c Command) error {
 	}
 	o := e.char(c.Actor)
 	if c.Kind == "learn" {
-		t, ok := e.data.Traits[c.Trait]
-		if !ok || !contains(e.learnable(o), c.Trait) {
+		if _, ok := e.data.Traits[c.Trait]; !ok || !contains(e.learnable(o), c.Trait) {
 			return fail("InvalidTrait")
 		}
-		if o.Points < t.Cost {
+		cost := e.TraitCost(o.ID, c.Trait)
+		if o.Points < cost {
 			return fail("InsufficientPoints")
 		}
-		o.Points -= t.Cost
+		o.Points -= cost
 		o.Learned = append(o.Learned, c.Trait)
 		e.emit("learn", o.ID, c.Trait, 0)
 	}

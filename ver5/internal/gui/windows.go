@@ -6,6 +6,7 @@ import (
 	"image/color"
 	"math"
 	mathrand "math/rand/v2"
+	"slices"
 	"strings"
 	"time"
 
@@ -128,16 +129,17 @@ func (g *Game) askLearnConfirm(actor, deputy, trait string, cost, points int) {
 
 // modal is a window shown after a replay, closed with a click.
 type modal struct {
-	kind   string // objective, levelup, promotion, trait, acquire
-	manual bool   // an objective opened from the panel rather than at the battle's start
-	level  levelUp
-	promo  promotionUp
-	trait  string
-	gains  []gain    // acquire: the cards
-	piece  string    // acquire: the card whose window is open
-	chip   equipChip // acquire: the trait open over that window
-	heard  bool      // acquire: its sound has played, with the first card
-	t      float64
+	kind         string // objective, levelup, promotion, trait, acquire
+	manual       bool   // an objective opened from the panel rather than at the battle's start
+	level        levelUp
+	promo        promotionUp
+	trait        string
+	traitPreview string    // optional clicked stage preview on touch screens
+	gains        []gain    // acquire: the cards
+	piece        string    // acquire: the card whose window is open
+	chip         equipChip // acquire: the trait open over that window
+	heard        bool      // acquire: its sound has played, with the first card
+	t            float64
 }
 
 type levelUp struct {
@@ -210,7 +212,11 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case "menu":
 		h += 54
 	case "difficulty":
-		w, h = 640, 84+len(g.difficulties())*difficultyRowH+136
+		extra := 136
+		if g.Debug && g.S.Data.HasReform() {
+			extra += 50
+		}
+		w, h = 640, 84+len(g.difficulties())*difficultyRowH+extra
 	case "seed_place":
 		w, h = seedPlaceW, seedPlaceH
 	case "seed_adj":
@@ -452,31 +458,152 @@ func (g *Game) modalWindow(dst *ebiten.Image, m *modal) {
 	case "promotion":
 		g.promotionWindow(dst, m.promo, m.t)
 	case "trait":
-		r := traitBox()
-		oy := r.Min.Y - 220 // the layout below is the landscape window's, which starts at 220
-		g.titled(dst, r, "특성")
-		name := g.traitName(m.trait)
-		nx := float64(uiW/2) - (g.width(name, 34)+52)/2
-		g.traitIconOf(dst, m.trait, nx, float64(256+oy), 40)
-		g.label(dst, name, nx+52, float64(252+oy), 34, gold)
-		if t, ok := g.S.Data.Traits[m.trait]; ok {
-			g.centered(dst, fmt.Sprintf("%s · 습득 특성치 %d", g.traitKindName(m.trait), t.Cost), float64(uiW/2), float64(304+oy), 14, muted)
-		}
-		desc := wrap(g.traitDesc(m.trait), 34)
-		if portrait { // narrower than 34 characters of the face
-			desc = wrapWidth(g.traitDesc(m.trait), g.face(18), float64(r.Dx()-96))
-		}
-		g.label(dst, desc, float64(r.Min.X+48), float64(342+oy), 18, ink)
-		g.closeRow(dst, r.Max.X-16, r.Max.Y-touchH-12, g.closeModal)
+		g.drawTraitModal(dst, m)
 	}
+}
+
+// drawTraitModal shows one trait's current stage cleanly with native GUI metadata pills and a hoverable
+// stage selector bar to preview other enhancement stages without cluttering the description.
+func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
+	r := traitBox()
+	g.titled(dst, r, "특성")
+	fam := g.S.Data.TraitFamily(m.trait)
+	multi := len(fam) > 1
+
+	// Determine which stage is shown: mouse hover over a stage tab wins immediately; else pinned tap preview; else current stage.
+	shownID := m.trait
+	if m.traitPreview != "" && slices.Contains(fam, m.traitPreview) {
+		shownID = m.traitPreview
+	}
+
+	// Precompute stage tab rects so hover updates shownID BEFORE drawing the header and description card.
+	tabY := r.Min.Y + 114
+	const tabH, tabGap = 32, 8
+	stageRects := make([]image.Rectangle, len(fam))
+	if multi {
+		tx := r.Min.X + 36
+		for i, fid := range fam {
+			lbl := fmt.Sprintf("%d단계", i+1)
+			tw := max(78, int(g.width(lbl, 13))+28)
+			sr := image.Rect(tx, tabY, tx+tw, tabY+tabH)
+			stageRects[i] = sr
+			if hovered(sr) {
+				shownID = fid
+			}
+			tx += tw + tabGap
+		}
+	}
+
+	shownT := g.S.Data.Traits[shownID]
+	shownStage := g.S.Data.TraitStage(shownID)
+
+	// Header: icon inside dark framed socket + stage-styled title + GUI metadata pills
+	ix, iy := float64(r.Min.X+36), float64(r.Min.Y+30)
+	rect(dst, float32(ix-6), float32(iy-6), 56, 56, trough)
+	strokeRect(dst, float32(ix-6)+.5, float32(iy-6)+.5, 55, 55, 1, goldDim)
+	g.traitIconOf(dst, shownID, ix, iy, 44)
+
+	hx := ix + 64
+	name := g.traitName(shownID)
+	g.label(dst, name, hx, float64(r.Min.Y+24), 26, tierTextColor(shownStage))
+	if multi {
+		drawStagePips(dst, hx+g.width(name, 26)+12, float64(r.Min.Y+42), shownStage, len(fam))
+	}
+
+	// Native GUI pills under title (kind/tone, cost, class tier, current/preview state)
+	px, py := hx, float64(r.Min.Y+64)
+	px += g.uiPill(dst, px, py, g.traitKindName(shownID), 12, color.NRGBA{R: 38, G: 28, B: 22, A: 255}, goldDim, ink) + 6
+	px += g.uiPill(dst, px, py, fmt.Sprintf("특성치 %d", shownT.Cost), 12, color.NRGBA{R: 38, G: 28, B: 22, A: 255}, goldDim, gold) + 6
+	if shownT.MinClassTier == 1 {
+		px += g.uiPill(dst, px, py, "중급 병종", 12, color.NRGBA{R: 48, G: 38, B: 24, A: 255}, goldDim, ink) + 6
+	} else if shownT.MinClassTier >= 2 {
+		px += g.uiPill(dst, px, py, "고급 병종", 12, color.NRGBA{R: 62, G: 34, B: 24, A: 255}, gold, color.NRGBA{R: 255, G: 238, B: 170, A: 255}) + 6
+	}
+	if multi {
+		if shownID == m.trait {
+			g.uiPill(dst, px, py, "현재 단계", 12, color.NRGBA{R: 96, G: 70, B: 26, A: 255}, gold, color.NRGBA{R: 255, G: 240, B: 176, A: 255})
+		} else {
+			g.uiPill(dst, px, py, "다른 단계 미리보기", 12, color.NRGBA{R: 34, G: 46, B: 58, A: 255}, depRim, depInk)
+		}
+	}
+
+	rect(dst, float32(r.Min.X+28), float32(r.Min.Y+100), float32(r.Dx()-56), 1, goldDim)
+
+	// Stage hover selector bar (only for multi-stage traits)
+	cardTop := r.Min.Y + 114
+	if multi {
+		for i, fid := range fam {
+			sr := stageRects[i]
+			fid := fid
+			g.addButton(sr, fmt.Sprintf("%d단계", i+1), func() {
+				if fid == m.trait || m.traitPreview == fid {
+					m.traitPreview = ""
+				} else {
+					m.traitPreview = fid
+				}
+			})
+			isShown := fid == shownID
+			isCurrent := fid == m.trait
+			if isShown {
+				drawTierChipFrame(dst, sr, i+1, false)
+			} else if isCurrent {
+				rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), color.NRGBA{R: 46, G: 33, B: 22, A: 255})
+				strokeRect(dst, float32(sr.Min.X)+.5, float32(sr.Min.Y)+.5, float32(sr.Dx()-1), float32(sr.Dy()-1), 1, goldDim)
+			} else {
+				rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), color.NRGBA{R: 28, G: 20, B: 16, A: 255})
+				strokeRect(dst, float32(sr.Min.X)+.5, float32(sr.Min.Y)+.5, float32(sr.Dx()-1), float32(sr.Dy()-1), 1, cardRim)
+			}
+			if isCurrent {
+				rect(dst, float32(sr.Min.X+1), float32(sr.Max.Y-3), float32(sr.Dx()-2), 3, gold)
+			}
+			lbl := fmt.Sprintf("%d단계", i+1)
+			lx := float64(sr.Min.X) + (float64(sr.Dx())-g.width(lbl, 13))/2
+			ly := float64(sr.Min.Y) + (float64(sr.Dy())-13*1.45)/2
+			fg := color.Color(muted)
+			if isShown {
+				fg = tierTextColor(i + 1)
+			} else if isCurrent {
+				fg = ink
+			}
+			g.label(dst, lbl, lx, ly, 13, fg)
+		}
+		hint := "단계를 가리키면 설명을 볼 수 있습니다"
+		g.label(dst, hint, float64(r.Max.X-36)-g.width(hint, 11), float64(tabY+8), 11, muted)
+		cardTop = tabY + tabH + 12
+	}
+
+	// Single recessed description card showing ONLY the active/hovered stage
+	card := image.Rect(r.Min.X+36, cardTop, r.Max.X-36, r.Max.Y-touchH-26)
+	rect(dst, float32(card.Min.X), float32(card.Min.Y), float32(card.Dx()), float32(card.Dy()), color.NRGBA{R: 22, G: 15, B: 12, A: 220})
+	strokeRect(dst, float32(card.Min.X)+.5, float32(card.Min.Y)+.5, float32(card.Dx()-1), float32(card.Dy()-1), 1, cardRim)
+	desc := wrapWidth(g.traitDesc(shownID), g.face(17), float64(card.Dx()-36))
+	g.label(dst, desc, float64(card.Min.X+18), float64(card.Min.Y+16), 17, ink)
+
+	// Optional condition footer (Needs / ClassOnly) inside the card
+	conds := []string{}
+	if len(shownT.ClassOnly) > 0 {
+		names := make([]string, 0, len(shownT.ClassOnly))
+		for _, cid := range shownT.ClassOnly {
+			names = append(names, g.className(cid))
+		}
+		conds = append(conds, strings.Join(names, " · ")+" 전용")
+	}
+	if n := g.traitNeeds(shownID); n != "" {
+		conds = append(conds, n)
+	}
+	if len(conds) > 0 {
+		g.label(dst, "적용 조건: "+strings.Join(conds, " · "), float64(card.Min.X+18), float64(card.Max.Y-26), 12, muted)
+	}
+
+	g.closeRow(dst, r.Max.X-24, r.Max.Y-touchH-14, g.closeModal)
 }
 
 // traitBox is the trait window on the design.
 func traitBox() image.Rectangle {
 	if portrait {
-		return designBox(600, 420, 220)
+		return designBox(600, 440, 210)
 	}
-	return designBox(600, 340, 220)
+	return designBox(620, 368, 206)
 }
 
 // objectiveButtons are the briefing's bottom row: the objective guide's switch, pressed in and gold
@@ -1092,6 +1219,14 @@ func (g *Game) ensureRandomSeed() {
 	}
 }
 
+// currentRuleSet returns "reform" only in debug mode when the tiered trait ruleset toggle is active, else "" (legacy).
+func (g *Game) currentRuleSet() string {
+	if g.Debug && g.reformMode && g.S.Data.HasReform() {
+		return content.RuleSetReform
+	}
+	return ""
+}
+
 // currentRandomOptions returns the active RandomOptions for a new game.
 func (g *Game) currentRandomOptions() content.RandomOptions {
 	if !g.randMode {
@@ -1103,7 +1238,7 @@ func (g *Game) currentRandomOptions() content.RandomOptions {
 }
 
 // difficultyWindow picks the difficulty of a new game, or of one started at the picked waypoint: each one a
-// button with its name over its description, plus the fixed-size trait randomizer panel below.
+// button with its name over its description, plus the fixed-size trait ruleset & randomizer panel below.
 func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 	diffs := g.difficulties()
 	for i, v := range diffs {
@@ -1111,20 +1246,28 @@ func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 		top := y + 64 + i*difficultyRowH
 		g.btn(dst, image.Rect(x+32, top, x+w-32, top+difficultyRowH-14), "", func() {
 			randOpt := g.currentRandomOptions()
+			ruleSet := g.currentRuleSet()
 			g.closeOverlays()
 			if g.jumpNode != "" {
 				g.jump(g.jumpNode, id)
 				return
 			}
-			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id, Random: randOpt})
+			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id, RuleSet: ruleSet, Random: randOpt})
 		})
 		g.label(dst, v.Name, float64(x+52), float64(top+10), 22, ink)
 		g.label(dst, wrapWidth(v.Desc, g.face(16), float64(w-104)), float64(x+52), float64(top+42), 16, muted)
 	}
 
-	// Randomizer mode section (fixed height so toggling never shifts buttons or resizes the window)
+	// Randomizer mode section (fixed height so toggling never shifts buttons or resizes the window).
+	// In debug mode, also show the trait ruleset selector (현행 / 강화안) right above it.
 	ry := y + 64 + len(diffs)*difficultyRowH + 8
 	strokeLine(dst, float32(x+32), float32(ry-8), float32(x+w-32), float32(ry-8), 1, color.NRGBA{R: 130, G: 112, B: 88, A: 120})
+	if g.Debug && g.S.Data.HasReform() {
+		rsW := (w - 64 - 12) / 2
+		g.toggleBtn(dst, image.Rect(x+32, ry, x+32+rsW, ry+40), "특성 체계: 현행", !g.reformMode, func() { g.reformMode = false })
+		g.toggleBtn(dst, image.Rect(x+32+rsW+12, ry, x+w-32, ry+40), "특성 체계: 강화안", g.reformMode, func() { g.reformMode = true })
+		ry += 50
+	}
 
 	toggleMode := func() {
 		g.randMode = !g.randMode

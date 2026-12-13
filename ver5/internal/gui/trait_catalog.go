@@ -9,14 +9,15 @@ import (
 	"srpg/internal/core"
 )
 
-// traitEntry is one trait an officer holds or could learn: where it comes from (고유, 병종 or 장비) and whether they
-// have it.
+// traitEntry is one trait (or collapsed tiered enhancement group) an officer holds or could learn.
 type traitEntry struct {
 	id, group, requires string
+	nextID              string // next enhancement stage id to buy when stage < maxStage (empty if single-tier or maxed)
+	stage, maxStage     int    // current held stage (0..maxStage) and total stages in Group (0 for single-tier)
 	cost                int
 	have                bool
-	learnable           bool // not held and its prerequisites met
-	affordable          bool // learnable with the points the officer has
+	learnable           bool // not maxed and next stage prerequisites & class tier met
+	affordable          bool // learnable with the points the officer has (after 괄목상대 discount)
 	idle                bool // held but doing nothing: the unit lacks what the trait needs
 	deputy              bool // not held itself, but held by the officer's living deputy
 	deputyStack         bool // deputy-held stat-increase trait that stacks with the leader's own
@@ -35,13 +36,17 @@ func traitStacksWithDeputy(t content.Trait) bool {
 var traitGroups = []string{"고유", "병종", "장비"}
 
 // traitCatalog is every trait the officer def in class holds or may learn: their own, their class's and what their
-// equipment teaches, the ones in have first.
+// equipment teaches, the ones in have first. Tiered traits sharing a Group are collapsed into one entry showing the
+// highest held stage (or stage 1 when unlearned) and the next upgrade stage.
 func (g *Game) traitCatalog(def, class string, equip, have []string) []traitEntry {
 	group := map[string]string{}
 	add := func(ids []string, name string) {
 		for _, id := range ids {
-			if _, ok := g.S.Data.Traits[id]; ok && group[id] == "" {
-				group[id] = name
+			if _, ok := g.S.Data.Traits[id]; ok {
+				key := g.S.Data.TraitGroup(id)
+				if group[key] == "" {
+					group[key] = name
+				}
 			}
 		}
 	}
@@ -53,13 +58,55 @@ func (g *Game) traitCatalog(def, class string, equip, have []string) []traitEntr
 	}
 	add(have, "고유")
 	out := make([]traitEntry, 0, len(group))
-	for id, name := range group {
-		t := g.S.Data.Traits[id]
-		req := make([]string, len(t.Requires))
-		for i, q := range t.Requires {
+	for key, name := range group {
+		fam := g.S.Data.TraitFamily(key)
+		if len(fam) == 0 {
+			continue
+		}
+		if len(fam) == 1 {
+			id := fam[0]
+			t := g.S.Data.Traits[id]
+			req := make([]string, len(t.Requires))
+			for i, q := range t.Requires {
+				req[i] = g.traitName(q)
+			}
+			out = append(out, traitEntry{id: id, group: name, requires: strings.Join(req, " · "), cost: t.Cost, have: slices.Contains(have, id)})
+			continue
+		}
+		// Tiered family: find highest held stage and next buyable stage
+		bestStage := 0
+		bestID := fam[0]
+		for _, fid := range fam {
+			if slices.Contains(have, fid) {
+				if st := g.S.Data.TraitStage(fid); st > bestStage {
+					bestStage = st
+					bestID = fid
+				}
+			}
+		}
+		nextID := ""
+		if bestStage < len(fam) {
+			nextID = fam[bestStage]
+		}
+		costTarget := bestID
+		if nextID != "" {
+			costTarget = nextID
+		}
+		ct := g.S.Data.Traits[costTarget]
+		req := make([]string, len(ct.Requires))
+		for i, q := range ct.Requires {
 			req[i] = g.traitName(q)
 		}
-		out = append(out, traitEntry{id: id, group: name, requires: strings.Join(req, " · "), cost: t.Cost, have: slices.Contains(have, id)})
+		out = append(out, traitEntry{
+			id:       bestID,
+			nextID:   nextID,
+			stage:    bestStage,
+			maxStage: len(fam),
+			group:    name,
+			requires: strings.Join(req, " · "),
+			cost:     ct.Cost,
+			have:     bestStage > 0,
+		})
 	}
 	sort.Slice(out, func(i, j int) bool {
 		a, b := out[i], out[j]

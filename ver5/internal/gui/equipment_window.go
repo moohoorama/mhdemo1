@@ -17,10 +17,47 @@ import (
 
 var equipSlots = []string{"weapon", "armor", "accessory"}
 
-var slotNames = map[string]string{"weapon": "무기", "armor": "방어구", "accessory": "장신구"}
+var slotNames = map[string]string{"weapon": "무기", "armor": "방어구", "accessory": "장신구", "accessory2": "장신구2"}
 
 // slotIcons stand in, dimmed, for an empty slot.
-var slotIcons = map[string]string{"weapon": "sword", "armor": "robe", "accessory": "ration"}
+var slotIcons = map[string]string{"weapon": "sword", "armor": "robe", "accessory": "ration", "accessory2": "ration"}
+
+// equipUpgradeProgress returns (done, total) upgrade steps for equipment id along its UpgradeTo chain.
+// Non-upgradeable items return (0, 0).
+func (g *Game) equipUpgradeProgress(id string) (done, total int) {
+	if id == "" || g.S == nil || g.S.Data == nil {
+		return 0, 0
+	}
+	// Walk backwards to find chain root
+	prevOf := map[string]string{}
+	for eid, eq := range g.S.Data.Equipment {
+		if eq.UpgradeTo != "" {
+			prevOf[eq.UpgradeTo] = eid
+		}
+	}
+	cur := id
+	for prevOf[cur] != "" && done < 10 {
+		cur = prevOf[cur]
+		done++
+	}
+	// Walk forwards from id to count remaining upgrades
+	rem := 0
+	cur = id
+	for g.S.Data.Equipment[cur].UpgradeTo != "" && rem < 10 {
+		cur = g.S.Data.Equipment[cur].UpgradeTo
+		rem++
+	}
+	total = done + rem
+	return done, total
+}
+
+// equipSlotsFor returns the slots available to officer of (4 slots when extra_sub_slot is active or occupied).
+func (g *Game) equipSlotsFor(of *core.Character) []string {
+	if of != nil && ((g.S.Engine != nil && g.S.Engine.HasExtraSubSlot(of.ID)) || of.Equipment["accessory2"] != "") {
+		return []string{"weapon", "armor", "accessory", "accessory2"}
+	}
+	return equipSlots
+}
 
 const (
 	equipCardH   = 132
@@ -104,17 +141,18 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 	g.label(dst, "장비", float64(x+16), float64(y+12), 18, gold)
 	g.label(dst, fmt.Sprintf("%s · %s · %s 고르기", g.name(of.ID), g.className(of.Class), slotNames[slot]), float64(x+28)+g.width("장비", 18), float64(y+17), 13, muted)
 	rect(dst, float32(x+8), float32(y+56), float32(w-16), 1, goldDim)
+	slots := g.equipSlotsFor(of)
 	const slotW = 230
 	narrow := sheetNarrow(w)
 	cardW := slotW // the width a slot's card has for its words
 	slotRect := func(i int) image.Rectangle { return image.Rect(x+6, y+58+i*72, x+slotW, y+58+(i+1)*72) }
-	if narrow { // the three slots across the top, the pieces under them and the one picked at the bottom
-		cardW = (w - 16 - 12) / 3
+	if narrow { // the slots across the top, the pieces under them and the one picked at the bottom
+		cardW = (w - 16 - (len(slots)-1)*6) / len(slots)
 		slotRect = func(i int) image.Rectangle {
 			return image.Rect(x+8+i*(cardW+6), y+58, x+8+i*(cardW+6)+cardW, y+58+72)
 		}
 	}
-	for i, sl := range equipSlots {
+	for i, sl := range slots {
 		rr := slotRect(i)
 		g.pickedBack(dst, rr, sl == slot)
 		if len(advice[sl]) > 0 {
@@ -129,7 +167,16 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 		if id, ok := of.Equipment[sl]; ok {
 			eq := g.S.Data.Equipment[id]
 			g.itemIcon(dst, eq.Icon, px+3, py+3, 1.25, false)
-			g.label(dst, ellipsis(g, eq.Name, 16, cardW-90), px+56, py+12, 16, ink)
+			done, total := g.equipUpgradeProgress(id)
+			pipsW := 0
+			if total > 0 {
+				pipsW = int(equipPipsWidth(total)) + 8
+			}
+			shownName := ellipsis(g, eq.Name, 16, cardW-90-pipsW)
+			g.label(dst, shownName, px+56, py+12, 16, ink)
+			if total > 0 {
+				drawEquipPips(dst, px+56+g.width(shownName, 16)+6, py+23, done, total)
+			}
 			g.label(dst, ellipsis(g, bonusText(eq.Bonus, nil), 12, cardW-90), px+56, py+34, 12, muted)
 		} else {
 			g.itemIcon(dst, slotIcons[sl], px+3, py+3, 1.25, true)
@@ -168,7 +215,16 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 		if r.worn {
 			name, c = name+" (착용)", gold
 		}
-		g.label(dst, ellipsis(g, name, 16, listW-70), px+46, py+7, 16, c)
+		done, total := g.equipUpgradeProgress(r.id)
+		pipsW := 0
+		if total > 0 {
+			pipsW = int(equipPipsWidth(total)) + 8
+		}
+		shownName := ellipsis(g, name, 16, listW-70-pipsW)
+		g.label(dst, shownName, px+46, py+7, 16, c)
+		if total > 0 {
+			drawEquipPips(dst, px+46+g.width(shownName, 16)+6, py+18, done, total)
+		}
 		sub := bonusText(eq.Bonus, nil)
 		for _, ch := range r.chips {
 			sub += " · " + g.chipName(ch)
@@ -206,6 +262,9 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 		eq := g.S.Data.Equipment[r.id]
 		g.itemIcon(dst, eq.Icon, dx+3, dy+3, 1.5, false)
 		g.label(dst, eq.Name, dx+64, dy-2, 20, gold)
+		if done, total := g.equipUpgradeProgress(r.id); total > 0 {
+			drawEquipPips(dst, dx+64+g.width(eq.Name, 20)+8, dy+12, done, total)
+		}
 		note := slotNames[slot]
 		if r.worn {
 			note += " · 착용 중"
@@ -234,7 +293,12 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 		cx := int(dx)
 		for _, ch := range r.chips {
 			ch := ch
-			e := traitEntry{id: ch.id, have: ch.from == "trait", affordable: ch.from != "trait"}
+			stage := g.S.Data.TraitStage(ch.id)
+			maxSt := 0
+			if fam := g.S.Data.TraitFamily(ch.id); len(fam) > 1 {
+				maxSt = len(fam)
+			}
+			e := traitEntry{id: ch.id, stage: stage, maxStage: maxSt, have: ch.from == "trait", affordable: ch.from != "trait"}
 			if ch.from == "skill" {
 				g.chip(dst, ch, float64(cx), dy+14, func() { g.equip.info = ch })
 				cx += int(g.width(g.chipName(ch), 14)) + 50
@@ -302,7 +366,11 @@ func (g *Game) chip(dst *ebiten.Image, c equipChip, x, y float64, click func()) 
 	}
 	kind, tone := g.chipLook(c)
 	g.traitIcon(dst, kind, tone, x, y, traitIconSize)
-	g.label(dst, name, x+traitIconSize+6, y+1, 14, fg)
+	if c.from == "trait" && !hovered(r) {
+		g.traitLabel(dst, name, tone, g.S.Data.TraitStage(c.id), x+traitIconSize+6, y+1, 14)
+	} else {
+		g.label(dst, name, x+traitIconSize+6, y+1, 14, fg)
+	}
 	if tag != "" {
 		g.label(dst, tag, x+traitIconSize+6+g.width(name, 14), y+3, 12, muted)
 	}
@@ -404,8 +472,12 @@ func (g *Game) pickable(o core.Observation, of *core.Character, slot string) []e
 		r.worn = true
 		out = append(out, r)
 	}
+	baseSlot := slot
+	if slot == "accessory2" {
+		baseSlot = "accessory"
+	}
 	for _, id := range sorted(o.Warehouse) {
-		if o.Warehouse[id] > 0 && g.S.Data.Equipment[id].Slot == slot && id != worn && g.itemEffect(of.ID, slot, id).err == "" {
+		if o.Warehouse[id] > 0 && g.S.Data.Equipment[id].Slot == baseSlot && id != worn && g.itemEffect(of.ID, slot, id).err == "" {
 			out = append(out, row(id))
 		}
 	}
@@ -419,9 +491,9 @@ func (g *Game) pickCommand(of *core.Character, slot string) (core.Command, bool)
 	case equipCurrent, worn:
 		return core.Command{}, false
 	case pickNothing:
-		return core.Command{Kind: "unequip", Actor: of.ID, Item: worn}, true
+		return core.Command{Kind: "unequip", Actor: of.ID, Item: worn, Slot: slot}, true
 	}
-	return core.Command{Kind: "equip", Actor: of.ID, Item: g.equip.pick}, g.itemEffect(of.ID, slot, g.equip.pick).err == ""
+	return core.Command{Kind: "equip", Actor: of.ID, Item: g.equip.pick, Slot: slot}, g.itemEffect(of.ID, slot, g.equip.pick).err == ""
 }
 
 // drawEquipInfo draws the description of the badge last pressed; any click closes it.
@@ -483,13 +555,13 @@ func (g *Game) playItem(actor, slot, item string) itemEffect {
 	of := g.officer(sb.Observe(), actor)
 	with := now
 	if of.Equipment[slot] != item {
-		if _, err := sb.Apply(core.Command{Kind: "equip", Actor: actor, Item: item}); err != nil {
+		if _, err := sb.Apply(core.Command{Kind: "equip", Actor: actor, Item: item, Slot: slot}); err != nil {
 			return itemEffect{err: koreanError(err.Error())}
 		}
 		with, _ = sb.CharacterStats(actor)
 	}
 	result := itemEffect{change: statDeltas(now, with)}
-	if _, err := sb.Apply(core.Command{Kind: "unequip", Actor: actor, Item: item}); err == nil {
+	if _, err := sb.Apply(core.Command{Kind: "unequip", Actor: actor, Item: item, Slot: slot}); err == nil {
 		bare, _ := sb.CharacterStats(actor)
 		result.gain = statDeltas(bare, with)
 	}
@@ -514,8 +586,13 @@ func (g *Game) detailEquipment(dst *ebiten.Image, o core.Observation, id string,
 		return
 	}
 	x := float64(r.Min.X)
-	for i, slot := range equipSlots {
-		y := float64(r.Min.Y + i*72)
+	slots := g.equipSlotsFor(of)
+	step := 72
+	if len(slots) > 3 {
+		step = min(64, r.Dy()/len(slots))
+	}
+	for i, slot := range slots {
+		y := float64(r.Min.Y + i*step)
 		item, ok := of.Equipment[slot]
 		if !ok {
 			g.itemIcon(dst, slotIcons[slot], x+3, y+3, 1, true)
@@ -526,6 +603,9 @@ func (g *Game) detailEquipment(dst *ebiten.Image, o core.Observation, id string,
 		g.itemIcon(dst, eq.Icon, x+3, y+3, 1, false)
 		g.label(dst, slotNames[slot], x+46, y, 11, muted)
 		g.label(dst, eq.Name, x+46, y+14, 14, ink)
+		if done, total := g.equipUpgradeProgress(item); total > 0 {
+			drawEquipPips(dst, x+46+g.width(eq.Name, 14)+6, y+24, done, total)
+		}
 		cx := x + 46
 		for _, c := range itemChips(eq.Traits, eq.Learn, nil) {
 			t := c.id

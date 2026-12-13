@@ -137,6 +137,7 @@ type Game struct {
 	overlayActs               []action // the actions an older window's content puts beside 닫기
 	randMode                  bool
 	randEnemies               bool
+	reformMode                bool // new game option: use data_reform tiered trait ruleset
 	randPlace                 string
 	randAdj                   string
 	randOfficer               string

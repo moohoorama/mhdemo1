@@ -80,6 +80,10 @@ type Rules struct {
 	CritMarkPower         int                       // percent more a spell deals to a target standing on its own element's mark (a water spell on a puddle)
 	ElementTerrain        map[string]map[string]int // percent more a spell of the element deals to a target on the structure or, without one listed, the ground letter
 	AuraHeal              int
+	MagicHitByMorale      bool `json:",omitempty"` // when true, spell hit uses current battle morale instead of base luck (support spells stay 100%)
+	PoisonNonLethal       bool `json:",omitempty"` // when true, poison damage stops at 1 HP and never defeats a unit
+	PlunderOnVictory      bool `json:",omitempty"` // when true, plunder money is accumulated during battle and granted on victory
+	MaxRangeExtend        int  `json:",omitempty"` // range buff amount for range-extension buff skills (0 defaults to +1)
 }
 
 // LevelTrait is a trait held from a level on.
@@ -234,6 +238,8 @@ type Equipment struct {
 	Traits, Learn, Skills  []string
 	Palette                map[string]Colors `json:",omitempty"` // a horse of its own colour: tag group -> colours laid over the wearer's look while a mounted class rides it
 	Owner                  string            `json:",omitempty"` // the officer it suits; the AI and the waypoint games put it on them
+	UpgradeTo              string            `json:",omitempty"` // blacksmith upgrade target equipment id
+	UpgradeCost            int               `json:",omitempty"` // gold cost to upgrade at the blacksmith
 }
 type Item struct {
 	Name, Desc string
@@ -252,9 +258,13 @@ type Trait struct {
 	Tone       string // attack, heal, buff, debuff, guard, move or craft: the icon's colour
 	Owner      string // officer who may keep this trait in their personal list
 	Cost       int    // learning cost; 0 = given only
-	Requires   []string
-	Effects    map[string]float64
-	Needs      []string `json:",omitempty"` // what the holder's unit must have for it to do anything: every entry, each by one of its "|"-joined Need tokens
+	Requires     []string
+	Effects      map[string]float64
+	Needs        []string `json:",omitempty"` // what the holder's unit must have for it to do anything: every entry, each by one of its "|"-joined Need tokens
+	Group        string   `json:",omitempty"` // base trait id for tiered enhancement groups; only the highest stage in a group applies
+	Stage        int      `json:",omitempty"` // enhancement stage (1, 2, 3); 0 for single-tier traits
+	MinClassTier int      `json:",omitempty"` // minimum class tier required to learn (0=초급, 1=중급, 2=고급)
+	ClassOnly    []string `json:",omitempty"` // optional class ids allowed to learn this stage (e.g. siege_engine for ranged splash upgrades)
 }
 type Skill struct {
 	Name, Desc    string
@@ -284,6 +294,8 @@ type Skill struct {
 	HPCost        float64 // share of its own max HP the user pays besides the spell points
 	Mark          bool    // every cell it lands on takes its element's critical mark (화시's embers), critical or not
 	Tab           string  // the command menu tab the skill sits in when it is not chosen by Kind (TabMartial); empty follows Kind
+	Prep          bool    `json:",omitempty"` // prep skill: blocks further skills this turn, leaves move and basic attack available
+	PrepConsume   bool    `json:",omitempty"` // status applied by this prep skill is consumed upon performing an attack/action
 	Deprecated    bool
 }
 
@@ -787,6 +799,10 @@ type Data struct {
 	nodeAt         map[string]int // node id -> its index in Nodes when loaded; Node checks it still holds there
 	difficulty     string         // the difficulty whose Rules this copy took (ForDifficulty)
 	random         RandomOptions  // the randomizer options this copy took (ForRandom)
+	RuleSet        string         `json:"-"` // "" / "legacy" or "reform"
+	baseDir        string         // directory passed to LoadScenario
+	reformDir      string         // optional sibling data_reform directory
+	reformCache    *Data          // cached reform Data overlay
 }
 
 // Load reads the bundle with the first scenario of the scenario folder; see LoadScenario.
@@ -828,6 +844,12 @@ func LoadScenario(dir, id string) (*Data, error) {
 		return nil, err
 	}
 	d.Hash = fmt.Sprintf("%x", h.Sum(nil))
+	d.baseDir = dir
+	if rd := filepath.Join(filepath.Dir(dir), "data_reform"); rd != dir {
+		if st, err := os.Stat(rd); err == nil && st.IsDir() {
+			d.reformDir = rd
+		}
+	}
 	d.nodeAt = make(map[string]int, len(d.Nodes))
 	for i, n := range d.Nodes {
 		d.nodeAt[n.ID] = i

@@ -155,8 +155,9 @@ func factionName(f string) string {
 }
 
 // statusLabels are the engine's status ids as the screen names them.
-var statusLabels = map[string]string{"speed": "신속", "range": "사거리", "counter": "반격", "sure_crit": "필치",
-	"stance_pierce": "찔러", "stance_cross": "사방", "stance_square": "팔방",
+var statusLabels = map[string]string{"speed": "신속", "range": "사거리", "counter": "반격", "sure_crit": "필치", "sure_double": "연전",
+	"stance_pierce": "찔러", "stance_cross": "사방", "stance_cross_30": "사방", "stance_square": "팔방",
+	"prep_pierce": "찔러공격", "prep_cross_shot": "사방격", "prep_sure_crit": "필살", "prep_sure_double": "연전", "invuln": "무적",
 	"mind": "정신", "morale": "사기", "attack": "공격", "defense": "방어", "agility": "순발", "poison": "중독", "burn": "화상",
 	"confusion": "혼란", "seal": "봉책", "root": "속박", "disarm": "봉격", "weak": "약화",
 	"guard": "경계", "hold_ground": "고수", "physical_guard": "물리 피해 감소", "magic_guard": "책략 피해 감소",
@@ -207,6 +208,9 @@ var errorNames = map[string]string{
 	"InvalidActor": "장비를 바꿀 수 없는 장수입니다", "ChangedContent": "게임 데이터가 바뀌기 전의 저장입니다",
 	"DeputyUnavailable": "부관을 둘 수 없는 장수입니다", "InvalidDeputy": "부관이 될 수 없는 장수입니다",
 	"LordDeputy": "군주는 부관이 될 수 없습니다", "RequiredDeputy": "이번 전투에 반드시 출전해야 하는 장수입니다",
+	"DuplicateAccessory": "같은 장신구를 중복 장착할 수 없습니다", "ClassTierRequired": "병종 등급이 부족합니다",
+	"PrepUsed": "이번 턴에는 이미 병법을 사용했습니다", "NotUpgradeable": "강화할 수 없는 장비입니다",
+	"InsufficientGold": "금이 부족합니다",
 }
 
 func errorText(err error) string {

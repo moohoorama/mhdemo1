@@ -64,8 +64,8 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		if e.has(v, content.FxTerrainFloor) {
 			tf = math.Max(tf, 1)
 		}
-		if e.has(u, content.FxTerrainCap) {
-			tf = math.Min(tf, 1)
+		if capV := e.fx(u, content.FxTerrainCap); capV > 0 {
+			tf = math.Min(tf, capV)
 		}
 		defense := float64(b.Defense)
 		if k := e.fx(v, content.FxRangedDefense); k > 0 && e.rangedAttack(u, v, s) {
@@ -103,7 +103,7 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		if k := e.fx(u, content.FxFinisher); k > 0 {
 			plus += k * (1 - float64(v.HP)/float64(max(1, b.MaxHP)))
 		}
-		minus += e.fx(v, content.FxMagicWard) + min(e.fx(v, content.FxWard+s.Element), 1) // 수영: water spells
+		minus += e.fx(v, content.FxMagicWard) + e.fx(v, content.FxMagicWardPassive) + min(e.fx(v, content.FxWard+s.Element), 1) // 수영: water spells
 	} else if s.Kind == content.KindPhysical {
 		ranged := e.rangedAttack(u, v, s)
 		minus += min(e.fx(v, content.FxPhysicalWard), 1)
@@ -111,8 +111,26 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 			minus += min(e.fx(v, content.FxRangedWard), 1)
 			plus += e.fx(u, content.FxRangePower)*float64(min(rangePowerCells, max(0, dist(u.X, u.Y, v.X, v.Y)-2))) +
 				e.fx(u, content.FxDenseFire)*float64(e.around(u, true))
+			if step := e.fx(u, content.FxRangePowerStep); step > 0 {
+				plus += min(0.20, step*float64(dist(u.X, u.Y, v.X, v.Y)))
+			}
+			if hp := e.fx(u, content.FxHighlandPower); hp > 0 && e.CellProps(u.X, u.Y).Highland {
+				plus += hp
+			}
 		} else {
 			minus += e.fx(v, content.FxMeleeWard)
+		}
+		if k := e.fx(u, content.FxDmgAmbush); k > 0 && e.CellProps(u.X, u.Y).Ambush {
+			plus += k
+		}
+		if k := e.fx(u, content.FxDmgScholar); k > 0 && contains(e.unitClass(v).Tags, content.TagCivil) {
+			plus += k
+		}
+		if k := e.fx(u, content.FxDmgMounted); k > 0 && e.mounted(v) {
+			plus += k
+		}
+		if k := e.fx(u, content.FxDmgWounded); k > 0 && e.wounded(v) {
+			plus += k
 		}
 		if e.walked(u) > 0 {
 			plus += e.fx(u, content.FxMobileAttack)
@@ -120,12 +138,20 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		if e.walked(v) > 0 {
 			minus += e.fx(v, content.FxMobileGuard)
 		}
-		if e.def(e.char(u.Character)).Stats[1]+10 <= e.def(e.char(v.Character)).Stats[1] {
-			minus += e.fx(v, content.FxScorn) // 안하무인: a foe ten 무력 below it
+		if gap := int(e.fx(v, content.FxScornGap)); gap > 0 {
+			if e.def(e.char(u.Character)).Stats[1]+gap < e.def(e.char(v.Character)).Stats[1] {
+				minus += e.fx(v, content.FxScorn) // reform 안하무인: strictly more than gap below
+			}
+		} else if e.def(e.char(u.Character)).Stats[1]+10 <= e.def(e.char(v.Character)).Stats[1] {
+			minus += e.fx(v, content.FxScorn) // legacy 안하무인: a foe ten 무력 below it
 		}
 	}
 	if k := e.fx(u, content.FxOpening); k > 0 {
-		plus += k * math.Max(0, float64(v.HP)/float64(max(1, b.MaxHP))-.5)
+		thr := e.fx(u, content.FxOpeningThreshold)
+		if thr <= 0 {
+			thr = 0.5
+		}
+		plus += k * math.Max(0, float64(v.HP)/float64(max(1, b.MaxHP))-thr)
 	}
 	if k := e.fx(u, content.FxDesperate); k > 0 && e.wounded(u) {
 		plus += k
@@ -228,13 +254,21 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 		if confused(v) && s.Kind == content.KindMagic || s.Sure || sureAttack || sureConfusion || e.fx(u, content.FxSure+s.Element) > 0 {
 			return 100
 		}
-		h += float64(e.unitDef(u).Stats[4]-e.unitDef(v).Stats[4]) * .5
+		if R.MagicHitByMorale {
+			um, vm := float64(e.stats(u).Morale), float64(max(1, e.stats(v).Morale))
+			h += clamp((um-vm)/vm*50, -30, 30)
+		} else {
+			h += float64(e.unitDef(u).Stats[4]-e.unitDef(v).Stats[4]) * .5
+		}
 		if v.Faction != u.Faction {
 			h -= e.fx(v, content.FxSpellWard)
 		}
 		return clamp(h, R.SpellFloor, R.SpellCeil)
 	}
 	if s.Mode != content.ModeSelf && s.Hit < 100 {
+		if R.MagicHitByMorale {
+			return 100 // reform: support spells always land
+		}
 		h += float64(e.stats(u).Mind)/100 + float64(e.unitDef(u).Stats[4])*.05 + 1
 	}
 	return clamp(h, R.SpellFloor, R.SpellCeil)
@@ -295,9 +329,9 @@ func (e *Engine) extendHarmful(u *Unit, base int) int {
 	return base + int(e.fx(u, content.FxDebuffTurns))
 }
 
-// debuffTurns is how long a stat debuff u puts on a foe lasts, lengthened by u's FxDebuffTurns.
+// debuffTurns is how long a stat debuff u puts on a foe lasts, lengthened by u's FxDebuffTurns or FxDebuffTurnsOnly.
 func (e *Engine) debuffTurns(u *Unit) int {
-	return e.extendHarmful(u, e.data.Rules.BuffTurns)
+	return e.extendHarmful(u, e.data.Rules.BuffTurns) + int(e.fx(u, content.FxDebuffTurnsOnly))
 }
 
 // statusImmune tells whether harmful statuses fail on the unit: its own 군율, or an adjacent ally's 엄명.
@@ -336,10 +370,16 @@ func (e *Engine) applyStatus(v *Unit, id string, turns, value int) bool {
 	return old.Turns <= 0 || value != old.Value || turns > old.Turns
 }
 func (e *Engine) hurt(v *Unit, n int, u *Unit) int {
+	if v.InvulnTurns > 0 {
+		return 0
+	}
 	n = min(v.HP, max(0, n))
-	if n >= v.HP && n > 0 && !v.Spared && e.has(v, content.FxLastStand) {
+	if n >= v.HP && n > 0 && !v.Spared && (e.has(v, content.FxLastStand) || e.has(v, content.FxLastStandInvuln)) {
 		n = v.HP - 1
 		v.Spared = true
+		if e.has(v, content.FxLastStandInvuln) {
+			v.InvulnTurns = 1
+		}
 	}
 	if e.undying(v) {
 		n = min(n, v.HP-1)
@@ -496,7 +536,17 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 	}
 	if hit && n > 0 && phys {
 		if k := e.fx(u, content.FxPlunder); k > 0 && !u.NPC() {
-			e.state.Money += int(k)
+			if R.PlunderOnVictory {
+				e.state.BattlePlunder += int(k)
+			} else {
+				e.state.Money += int(k)
+			}
+		}
+		if steal := int(e.fx(u, content.FxHitManaSteal)); steal > 0 && v.MP > 0 {
+			taken := min(steal, v.MP)
+			v.MP -= taken
+			u.MP = min(e.stats(u).MaxMP, u.MP+taken)
+			e.emit("effect", u.ID, v.ID, taken)
 		}
 		for id := range content.StatStatuses {
 			if e.has(u, content.FxHitDebuff+id) {
@@ -616,7 +666,7 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 					u.MP += min(max(0, e.stats(u).MaxMP-u.MP), lost/2)
 				}
 				if k := int(e.fx(u, content.FxRangedSlow)); k > 0 && v.HP > 0 {
-					e.applyStatus(v, "speed", e.extendHarmful(u, 1), -k)
+					e.applyStatus(v, "speed", e.extendHarmful(u, 1)+int(e.fx(u, content.FxDebuffTurnsOnly)), -k)
 				}
 			}
 			if hit && s.Mark && !slices.Contains(marked, v) {
@@ -951,9 +1001,19 @@ func (e *Engine) useSkill(u *Unit, c Command) error {
 	return nil
 }
 
-// absorbMana is what 격파 does when u defeats v: u takes the spell points v had left.
+// absorbMana is what 격파 does when u defeats v: u takes the spell points v had left (legacy) or gains flat FxKillMana (reform).
 func (e *Engine) absorbMana(u, v *Unit) {
-	if u == nil || v == nil || u.HP <= 0 || !e.has(u, content.FxAbsorbMana) {
+	if u == nil || v == nil || u.HP <= 0 {
+		return
+	}
+	if flat := int(e.fx(u, content.FxKillMana)); flat > 0 {
+		n := min(e.stats(u).MaxMP-u.MP, flat)
+		if n > 0 {
+			u.MP += n
+			e.emit("effect", u.ID, u.ID, n)
+		}
+	}
+	if !e.has(u, content.FxAbsorbMana) {
 		return
 	}
 	n := min(e.stats(u).MaxMP-u.MP, v.MP)
@@ -1162,7 +1222,7 @@ func (e *Engine) pouchHeal(v *Unit) {
 		return
 	}
 	st[item]--
-	n = int(float64(n) * (1 + e.fx(v, content.FxItemPower)))
+	n = int(float64(n) * (1 + e.fx(v, content.FxItemPower) + e.fx(v, content.FxPouchBonus)))
 	actual := min(e.stats(v).MaxHP-v.HP, n)
 	v.HP += actual
 	e.emit("pouch-heal", v.ID, "", actual)
@@ -1242,11 +1302,17 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		useful := false
 		recovered := 0
 		turns := s.Duration
-		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) && turns >= 2 {
-			turns += int(e.fx(u, content.FxBuffExtend))
+		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) {
+			if turns >= 2 {
+				turns += int(e.fx(u, content.FxBuffExtend))
+			}
+			turns += int(e.fx(u, content.FxBuffExtendAll))
 		}
 		if s.Kind == content.KindStatus || s.Kind == content.KindMixed && !ally {
 			turns += int(e.fx(u, content.FxDebuffTurns))
+			if parts := strings.Split(s.Effect, "+"); content.StatStatuses[parts[0]] || s.Effect == "speed" || s.Effect == "range" {
+				turns += int(e.fx(u, content.FxDebuffTurnsOnly))
+			}
 		}
 		effect := s.Effect
 		if effect == "attack" && s.AcademyBuff && e.unitClass(q).Weapon == "fan" {
@@ -1273,7 +1339,11 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		case "invert":
 			useful = invertBuffs(q)
 		case "speed", "range", "physical_guard", "magic_guard":
-			useful = e.applyStatus(q, effect, turns, int(s.Coeff))
+			val := int(s.Coeff)
+			if effect == "range" && R.MaxRangeExtend > 0 && val > 0 {
+				val = R.MaxRangeExtend
+			}
+			useful = e.applyStatus(q, effect, turns, val)
 		default:
 			if parts := strings.Split(effect, "+"); content.StatStatuses[parts[0]] {
 				p := R.BuffPercent
@@ -1349,6 +1419,19 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		u.HP += n
 		e.emit("heal", u.ID, u.ID, n)
 	}
+	if k := e.fx(u, content.FxSpellLeechDamage); k > 0 && s.Kind == content.KindMagic && u.HP > 0 {
+		totalDmg := 0
+		for _, dmg := range dealt {
+			totalDmg += dmg
+		}
+		if totalDmg > 0 {
+			n := min(e.stats(u).MaxHP-u.HP, int(float64(totalDmg)*k))
+			if n > 0 {
+				u.HP += n
+				e.emit("heal", u.ID, u.ID, n)
+			}
+		}
+	}
 	if u.HP < hp {
 		e.pouchHeal(u) // hurt by a reflected spell
 	}
@@ -1372,7 +1455,7 @@ func (e *Engine) weakestAround(v *Unit, faction string) *Unit {
 
 // buffStatuses are the statuses that help their holder besides stat raises: 파진 strips them with those.
 var buffStatuses = map[string]bool{"speed": true, "range": true, "counter": true, "guard": true, "sure_crit": true, holdGround: true,
-	"stance_pierce": true, "stance_cross": true, "stance_square": true, "physical_guard": true, "magic_guard": true,
+	"stance_pierce": true, "stance_cross": true, "stance_cross_30": true, "stance_square": true, "physical_guard": true, "magic_guard": true,
 	"ward_physical": true, "ward_magic": true}
 
 // stripBuffs removes every buff the unit holds.
@@ -1637,8 +1720,44 @@ func (e *Engine) endFaction() {
 		u.Moved = false
 		u.MovedFrom = nil
 		u.Acted = false
+		u.Prepped = false
 		u.Attacked = false
 		u.Done = false
+		u.InvulnTurns = 0
+		// Reform self-buff stage 3 (4-orthogonal cross aura + self, 3 turns) & 8-way formations (1 turn + FxBuffExtendAll)
+		extAll := int(e.fx(u, content.FxBuffExtendAll))
+		if k := int(e.fx(u, content.FxCrossAuraHaste)); k > 0 {
+			for _, p := range []content.Point{{}, {X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
+				if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && q.Faction == u.Faction {
+					e.applyStatus(q, "speed", 3+extAll, k)
+				}
+			}
+		}
+		for sid := range content.StatStatuses {
+			if k := int(e.fx(u, content.FxCrossAuraBuff+sid)); k > 0 {
+				for _, p := range []content.Point{{}, {X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
+					if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && q.Faction == u.Faction {
+						e.applyStatus(q, sid, 3+extAll, k)
+					}
+				}
+			}
+		}
+		if k := int(e.fx(u, content.FxAuraHasteSelf)); k > 0 {
+			for _, p := range append([]content.Point{{}}, ring[:]...) {
+				if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && q.Faction == u.Faction {
+					e.applyStatus(q, "speed", 1+extAll, k)
+				}
+			}
+		}
+		for sid := range content.StatStatuses {
+			if k := int(e.fx(u, content.FxAuraBuffSelf+sid)); k > 0 {
+				for _, p := range append([]content.Point{{}}, ring[:]...) {
+					if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && q.Faction == u.Faction {
+						e.applyStatus(q, sid, 1+extAll, k)
+					}
+				}
+			}
+		}
 	}
 	// Auras are deduplicated per recipient, independent of component iteration order: each kind
 	// comes once, from the first neighbour that has it.
@@ -1666,6 +1785,9 @@ func (e *Engine) endFaction() {
 			st := e.stats(v)
 			if k := once(content.FxAura); k > 0 {
 				v.HP = min(st.MaxHP, v.HP+int(float64(st.MaxHP)*k))
+			}
+			if k := once(content.FxAuraWoundHeal); k > 0 {
+				v.HP = min(st.MaxHP, v.HP+int(float64(st.MaxHP-v.HP)*k))
 			}
 			if k := once(content.FxAuraMana); k > 0 {
 				v.MP = max(v.MP, min(st.MaxMP, v.MP+int(float64(st.MaxMP)*k)))
@@ -1727,18 +1849,24 @@ func (e *Engine) passAilments(u *Unit) {
 	}
 }
 func (e *Engine) dot(v *Unit, id string, n int) {
-	if v.HP <= 0 {
+	if v.HP <= 0 || v.InvulnTurns > 0 {
 		return
 	}
 	if source := e.unit(v.Status[id].Source); source != nil {
 		if id == "poison" {
 			n = int(float64(n) * (1 + e.fx(source, content.FxPoisonBoost)))
+			if e.data.Rules.PoisonNonLethal {
+				n = min(n, max(0, v.HP-1))
+			}
 		}
 		actual := e.hurt(v, n, source)
 		if actual > 0 && v.HP == 0 {
 			e.actionXP(source, v, false, true)
 		}
 		return
+	}
+	if id == "poison" && e.data.Rules.PoisonNonLethal {
+		n = min(n, max(0, v.HP-1))
 	}
 	n = min(v.HP, n)
 	if e.undying(v) {

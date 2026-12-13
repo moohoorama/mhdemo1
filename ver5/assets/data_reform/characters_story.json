@@ -1,0 +1,6943 @@
+{
+  "Characters": {
+    "bocai": {
+      "Name": "파재",
+      "Biography": "황건적 장수. 영천에서 관군을 포위해 한때 황보숭·주준을 곤경에 몰았으나 화공에 무너진다.",
+      "Class": "guards",
+      "Stats": [
+        72,
+        76,
+        48,
+        58,
+        50,
+        52
+      ],
+      "Level": 5,
+      "Traits": [
+        "do_or_die"
+      ],
+      "Learn": [
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "bocai",
+        "Faction": "turban",
+        "Palette": {
+          "themeA": "#6a2a2a",
+          "iron": "#c8a040"
+        }
+      }
+    },
+    "zhangliang": {
+      "Name": "장량",
+      "Biography": "황건적 장수. 장각의 아우로 영천에서 방화를 명한다.",
+      "Class": "mystic",
+      "Stats": [
+        66,
+        40,
+        78,
+        60,
+        52,
+        55
+      ],
+      "Level": 4,
+      "Traits": [
+        "tenacity"
+      ],
+      "Learn": [
+        "tenacity"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Scene": "zhangliang_noncombat",
+        "Portrait": "zhangliang",
+        "Faction": "turban",
+        "Palette": {
+          "themeC": "#7a2a1a",
+          "iron": "#e8d8a0"
+        }
+      }
+    },
+    "zhangbao": {
+      "Name": "장보",
+      "Biography": "황건적 장수. 장각의 아우로 장량과 함께 본진 뒤를 지킨다.",
+      "Class": "mystic",
+      "Stats": [
+        64,
+        60,
+        50,
+        56,
+        50,
+        54
+      ],
+      "Level": 4,
+      "Traits": [
+        "stratagem"
+      ],
+      "Learn": [
+        "stratagem"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Scene": "zhangbao_noncombat",
+        "Portrait": "zhangbao",
+        "Faction": "turban",
+        "Palette": {
+          "themeC": "#8a2a20",
+          "hair": "#2a2a2a",
+          "themeA": "#d0a030"
+        }
+      }
+    },
+    "luzhi": {
+      "Name": "노식",
+      "Biography": "한의 중랑장. 유비의 스승으로 황건 토벌을 이끌다 모함을 받아 압송된다.",
+      "Class": "guards",
+      "Stats": [
+        84,
+        70,
+        80,
+        62,
+        60,
+        86
+      ],
+      "Level": 9,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Palette": {
+          "themeA": "#2b2b33",
+          "iron": "#e0c060"
+        },
+        "Portrait": "luzhi"
+      }
+    },
+    "huangfusong": {
+      "Name": "황보숭",
+      "Biography": "한의 중랑장. 영천에서 화공으로 황건을 무찌르고 유비에게 병서를 건넨다.",
+      "Class": "guards",
+      "Stats": [
+        90,
+        66,
+        88,
+        72,
+        74,
+        80
+      ],
+      "Level": 9,
+      "Traits": [
+        "half_cost",
+        "firecraft",
+        "exhort",
+        "melee_ward"
+      ],
+      "Learn": [
+        "half_cost",
+        "firecraft",
+        "exhort",
+        "melee_ward"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Palette": {
+          "themeA": "#7a1f1f",
+          "themeB": "#d0a030",
+          "iron": "#e8e8f0"
+        },
+        "Portrait": "huangfusong"
+      }
+    },
+    "zhujun": {
+      "Name": "주준",
+      "Biography": "한의 중랑장. 황보숭과 함께 영천에서 황건을 친다.",
+      "Class": "guards",
+      "Stats": [
+        86,
+        68,
+        76,
+        66,
+        70,
+        72
+      ],
+      "Level": 8,
+      "Traits": [
+        "physical_ward",
+        "do_or_die",
+        "diamond",
+        "melee_ward"
+      ],
+      "Learn": [
+        "physical_ward",
+        "do_or_die",
+        "diamond",
+        "melee_ward"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "zhujun",
+        "Faction": "han",
+        "Palette": {
+          "themeA": "#3a5a3a",
+          "themeB": "#d0a030"
+        }
+      }
+    },
+    "chengpu": {
+      "Name": "정보",
+      "Biography": "손견의 오른팔. 사수관에서 화웅에게 쫓기는 손견을 지킨다.",
+      "Class": "royal_guard",
+      "Stats": [
+        78,
+        82,
+        60,
+        70,
+        62,
+        68
+      ],
+      "Level": 7,
+      "Traits": [
+        "exhort",
+        "even_hand"
+      ],
+      "Learn": [
+        "exhort",
+        "even_hand"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Portrait": "chengpu",
+        "Faction": "wu",
+        "Palette": {
+          "horseSkin": "#a8402a",
+          "saddle": "#e8d060"
+        }
+      }
+    },
+    "huanggai": {
+      "Name": "황개",
+      "Biography": "손견을 따르는 노장. 몸을 아끼지 않는 충직한 사람.",
+      "Class": "guards",
+      "Stats": [
+        76,
+        80,
+        56,
+        62,
+        60,
+        64
+      ],
+      "Level": 7,
+      "Traits": [
+        "blood_pay",
+        "do_or_die"
+      ],
+      "Learn": [
+        "blood_pay",
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Palette": {
+          "themeA": "#2a1c14",
+          "iron": "#8a8a94"
+        },
+        "Portrait": "huanggai"
+      }
+    },
+    "handang": {
+      "Name": "한당",
+      "Biography": "손견을 따르는 장수. 활을 잘 쏜다.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        68,
+        74,
+        50,
+        68,
+        58,
+        56
+      ],
+      "Level": 6,
+      "Traits": [
+        "range_shot",
+        "castle_mind"
+      ],
+      "Learn": [
+        "range_shot",
+        "castle_mind"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "handang",
+        "Faction": "wu",
+        "Palette": {
+          "iron": "#464c56",
+          "themeA": "#282428",
+          "themeB": "#c43028"
+        }
+      }
+    },
+    "caocen": {
+      "Name": "조잠",
+      "Biography": "동탁군 장수. 서량 병사를 이끌고 사수관 앞에서 손견군을 몰아붙인다.",
+      "Class": "royal_guard",
+      "Stats": [
+        62,
+        72,
+        36,
+        56,
+        46,
+        40
+      ],
+      "Level": 5,
+      "Traits": [
+        "spirit_prep"
+      ],
+      "Learn": [
+        "spirit_prep"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Portrait": "caocen",
+        "Faction": "dong",
+        "Palette": {
+          "horseSkin": "#2a2a30",
+          "saddle": "#8a3030"
+        }
+      }
+    },
+    "lisu": {
+      "Name": "이숙",
+      "Biography": "동탁의 부하. 말솜씨로 여포를 동탁에게 데려온 책사이자 장수.",
+      "Class": "royal_guard",
+      "Stats": [
+        64,
+        58,
+        72,
+        62,
+        52,
+        54
+      ],
+      "Level": 5,
+      "Traits": [
+        "charge"
+      ],
+      "Learn": [
+        "charge"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "lisu",
+        "Faction": "dong",
+        "Palette": {
+          "horseSkin": "#9a9aa0",
+          "saddle": "#5a3a70"
+        }
+      }
+    },
+    "xurong": {
+      "Name": "서영",
+      "Biography": "동탁군 장수. 변수에서 복병으로 조조를 쫓는다.",
+      "Class": "guards",
+      "Stats": [
+        78,
+        86,
+        46,
+        72,
+        56,
+        52
+      ],
+      "Level": 8,
+      "Traits": [
+        "ambush_crit",
+        "pursuit",
+        "intimidate",
+        "crescent_formation"
+      ],
+      "Learn": [
+        "ambush_crit",
+        "pursuit",
+        "intimidate",
+        "crescent_formation"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "xurong",
+        "Faction": "dong",
+        "Palette": {
+          "iron": [
+            "#f0f4fa",
+            "#c5d0e0",
+            "#737f91"
+          ],
+          "themeA": [
+            "#f0e8d5",
+            "#ccc0a5",
+            "#7a705b"
+          ]
+        }
+      }
+    },
+    "xiahoudun": {
+      "Name": "하후돈",
+      "Biography": "조조의 족제. 외눈의 맹장으로 조조군의 선봉을 맡는다.",
+      "Class": "royal_guard",
+      "Stats": [
+        86,
+        93,
+        52,
+        80,
+        70,
+        70
+      ],
+      "Level": 9,
+      "Traits": [
+        "do_or_die",
+        "charge_aim"
+      ],
+      "Learn": [
+        "do_or_die",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Palette": {
+          "horseSkin": "#202026",
+          "saddle": "#d03030",
+          "iron": "#e0c060"
+        },
+        "Portrait": "xiahoudun",
+        "Scene": "xiahoudun_noncombat",
+        "Later": [
+          {
+            "If": [
+              "won:B15"
+            ],
+            "Portrait": "xiahoudun_oneeye",
+            "Scene": "xiahoudun_oneeye_noncombat"
+          }
+        ]
+      }
+    },
+    "xiahouyuan": {
+      "Name": "하후연",
+      "Biography": "조조의 족제. 날랜 기마로 이름이 높다.",
+      "Class": "horse_crossbow",
+      "Stats": [
+        82,
+        90,
+        50,
+        88,
+        65,
+        62
+      ],
+      "Level": 8,
+      "Traits": [
+        "charge_aim",
+        "forced_march",
+        "range_shot",
+        "suppressing_shot_xhy"
+      ],
+      "Learn": [
+        "charge_aim",
+        "forced_march",
+        "range_shot",
+        "suppressing_shot_xhy"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Palette": {
+          "horseSkin": "#b0502a",
+          "saddle": "#3a6fd0",
+          "iron": "#e0c060"
+        },
+        "Portrait": "xiahouyuan"
+      }
+    },
+    "caoren": {
+      "Name": "조인",
+      "Biography": "조조의 족제. 굳세고 침착한 장수.",
+      "Class": "guards",
+      "Stats": [
+        85,
+        84,
+        52,
+        66,
+        68,
+        65
+      ],
+      "Level": 8,
+      "Traits": [
+        "iron_lock",
+        "do_or_die",
+        "physical_ward",
+        "castle_mind"
+      ],
+      "Learn": [
+        "iron_lock",
+        "do_or_die",
+        "physical_ward",
+        "castle_mind"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "caoren",
+        "Faction": "wei",
+        "Palette": {
+          "horseSkin": "#b8b8c0",
+          "saddle": "#1a2a50"
+        }
+      }
+    },
+    "caohong": {
+      "Name": "조홍",
+      "Biography": "조조의 족제. 조조를 위해 목숨을 내놓는 충성스러운 장수.",
+      "Class": "guards",
+      "Stats": [
+        80,
+        82,
+        50,
+        70,
+        70,
+        62
+      ],
+      "Level": 8,
+      "Traits": [
+        "supply",
+        "bodyguard",
+        "generosity"
+      ],
+      "Learn": [
+        "supply",
+        "bodyguard",
+        "generosity"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "caohong",
+        "Faction": "wei",
+        "Palette": {
+          "themeA": "#4a2a60",
+          "iron": "#e0c060"
+        }
+      }
+    },
+    "qiaomao": {
+      "Name": "교모",
+      "Biography": "연맹에 가담한 동군 태수. 변수에서 조조를 따르지 않고 물러난다.",
+      "Class": "guards",
+      "Stats": [
+        56,
+        50,
+        50,
+        48,
+        50,
+        52
+      ],
+      "Level": 4,
+      "Traits": [
+        "exhort"
+      ],
+      "Learn": [
+        "exhort"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "qiaomao",
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": "#6a8a3a"
+        }
+      }
+    },
+    "hanfu": {
+      "Name": "한복",
+      "Biography": "기주목. 연합의 군량을 대지만 몸을 사린다.",
+      "Class": "guards",
+      "Stats": [
+        54,
+        46,
+        52,
+        50,
+        48,
+        50
+      ],
+      "Level": 4,
+      "Traits": [
+        "supply"
+      ],
+      "Learn": [
+        "supply"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "hanfu",
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": "#d8d0b0",
+          "themeB": "#c03030"
+        }
+      }
+    },
+    "gongzhou": {
+      "Name": "공주",
+      "Biography": "연맹에 가담한 제후. 변수에서 원술과 함께 물러난다.",
+      "Class": "guards",
+      "Stats": [
+        52,
+        48,
+        48,
+        46,
+        48,
+        46
+      ],
+      "Level": 3,
+      "Traits": [
+        "cheer"
+      ],
+      "Learn": [
+        "cheer"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "gongzhou",
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": "#8a5a9a"
+        }
+      }
+    },
+    "fangong": {
+      "Name": "번궁",
+      "Biography": "신도성주. 원소의 별동대에 맞서 성을 지키고, 구원하러 온 유비를 따른다. 주먹 못지않게 지형을 읽어 불을 놓는 데 밝다.",
+      "Class": "fist_saint",
+      "Stats": [
+        62,
+        72,
+        73,
+        88,
+        42,
+        48
+      ],
+      "Level": 3,
+      "Traits": [
+        "firecraft",
+        "magic_ward"
+      ],
+      "Learn": [
+        "firecraft",
+        "magic_ward"
+      ],
+      "Equipment": [
+        "cloth_gloves",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "fangong"
+      },
+      "Playable": true
+    },
+    "quyi": {
+      "Name": "국의",
+      "Biography": "원소군 장수. 쇠뇌 노병대를 숨겨 두었다가 백마의종을 쏘는 지휘관.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        85,
+        70,
+        52,
+        70,
+        60,
+        55
+      ],
+      "Level": 9,
+      "Traits": [
+        "anti_cavalry",
+        "assist",
+        "relentless"
+      ],
+      "Learn": [
+        "anti_cavalry",
+        "assist",
+        "relentless"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "yuan",
+        "Portrait": "quyi",
+        "Palette": {
+          "iron": "#d0a030",
+          "themeA": "#a02020"
+        }
+      }
+    },
+    "chenzhen": {
+      "Name": "진진",
+      "Biography": "자는 공위. 원소의 사자. 신중하고 눈치 빠른 선비로, 계교 뒤 화친의 글을 들고 공손찬의 진영에 온다.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        68,
+        64,
+        75,
+        62,
+        52,
+        50
+      ],
+      "Level": 7,
+      "Traits": [
+        "anti_cavalry",
+        "swiftness",
+        "guard_prep"
+      ],
+      "Learn": [
+        "anti_cavalry",
+        "swiftness",
+        "guard_prep"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "yuan",
+        "Palette": {
+          "iron": "#40404a",
+          "themeA": "#5a8a3a"
+        },
+        "Portrait": "chenzhen",
+        "Scene": "official_noncombat"
+      },
+      "Playable": true
+    },
+    "tiankai": {
+      "Name": "전해",
+      "Biography": "공손찬의 부장. 백마의종을 이끌고 위기에 몰린 공손찬을 구하러 달려온다.",
+      "Class": "royal_guard",
+      "Stats": [
+        66,
+        70,
+        46,
+        62,
+        52,
+        56
+      ],
+      "Level": 5,
+      "Traits": [
+        "charge"
+      ],
+      "Learn": [
+        "charge"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Faction": "gongsun",
+        "Palette": {
+          "horseSkin": "#d8d8dc",
+          "saddle": "#c04040"
+        }
+      }
+    },
+    "messenger": {
+      "Name": "전령",
+      "Biography": "급한 소식을 전하는 전령.",
+      "Class": "light_infantry",
+      "Stats": [
+        40,
+        36,
+        30,
+        50,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han"
+      },
+      "Template": true
+    },
+    "soldier": {
+      "Name": "병사",
+      "Biography": "이름 없는 병사.",
+      "Class": "light_infantry",
+      "Stats": [
+        44,
+        42,
+        28,
+        40,
+        40,
+        38
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han"
+      },
+      "Template": true
+    },
+    "zumao": {
+      "Name": "조무",
+      "Biography": "손견의 부장. 주공의 붉은 두건을 대신 써서라도 주공을 지키겠다는 충직한 사내.",
+      "Class": "royal_guard",
+      "Stats": [
+        64,
+        74,
+        42,
+        70,
+        60,
+        58
+      ],
+      "Level": 6,
+      "Traits": [
+        "bodyguard"
+      ],
+      "Learn": [
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Portrait": "zumao",
+        "Faction": "wu",
+        "Palette": {
+          "themeA": "#7a2a1a"
+        }
+      }
+    },
+    "zoujing": {
+      "Name": "추정",
+      "Biography": "유주의 교위. 태수 유언의 명으로 탁군을 지키며 의병을 모은다.",
+      "Class": "guards",
+      "Stats": [
+        70,
+        62,
+        58,
+        60,
+        55,
+        64
+      ],
+      "Level": 5,
+      "Traits": [
+        "even_hand"
+      ],
+      "Learn": [
+        "even_hand"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "zoujing_noncombat",
+        "Portrait": "zoujing"
+      }
+    },
+    "zuofeng": {
+      "Name": "사신",
+      "Biography": "조정이 노식의 진중을 살피라고 보낸 환관(정사·연의의 좌풍). 군량 수레를 세며 예물을 바라다 얻지 못하자 노식을 모함한다.",
+      "Class": "light_infantry",
+      "Stats": [
+        30,
+        40,
+        60,
+        30,
+        20,
+        40
+      ],
+      "Level": 3,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "eunuch_noncombat"
+      }
+    },
+    "drunkard": {
+      "Name": "술꾼",
+      "Biography": "탁현 장비의 주점 단골. 유비의 말에 의병에 처음 이름을 올린다.",
+      "Class": "light_infantry",
+      "Stats": [
+        40,
+        40,
+        30,
+        40,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "commoner_man"
+      }
+    },
+    "xufu": {
+      "Name": "서복",
+      "Biography": "영천의 젊은 협객. 장사성 남동쪽 마을에 불이 번지자 어머니를 찾아 의병 대장 유비에게 도움을 청한다. 쫓기는 몸이라 쓰던 가명으로, 본명은 서서.",
+      "Class": "light_infantry",
+      "Stats": [
+        40,
+        50,
+        70,
+        50,
+        50,
+        60
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "infantry_noncombat"
+      }
+    },
+    "scout": {
+      "Name": "정찰병",
+      "Biography": "탁현 의병의 정찰병.",
+      "Class": "light_infantry",
+      "Stats": [
+        40,
+        40,
+        30,
+        50,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "light_infantry"
+      }
+    },
+    "zhangshiping": {
+      "Name": "장세평",
+      "Biography": "중산의 큰 상인. 해마다 북방에서 말을 사 오다 황건에게 쫓겨 탁현으로 피한다. 의병에게 말과 강철을 댄다.",
+      "Class": "commoner",
+      "Stats": [
+        45,
+        50,
+        60,
+        45,
+        40,
+        50
+      ],
+      "Level": 3,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Sprite": "commoner_man",
+        "Scene": "commoner_man",
+        "Portrait": "zhangshiping"
+      }
+    },
+    "sushuang": {
+      "Name": "소쌍",
+      "Biography": "장세평과 함께 다니는 중산의 상인. 의병의 뜻에 감복해 대장간에 강철을 맡긴다.",
+      "Class": "commoner",
+      "Stats": [
+        45,
+        50,
+        60,
+        45,
+        40,
+        50
+      ],
+      "Level": 3,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Sprite": "commoner_man",
+        "Scene": "commoner_man",
+        "Portrait": "sushuang"
+      }
+    },
+    "blacksmith": {
+      "Name": "대장장이",
+      "Biography": "탁현 대장간의 주인.",
+      "Class": "light_infantry",
+      "Stats": [
+        50,
+        50,
+        30,
+        40,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "blacksmith_noncombat"
+      }
+    },
+    "gaoshun": {
+      "Name": "고순",
+      "Biography": "단양 산골 마을의 무인. 말수가 적고 술을 마시지 않는다. 황건 잔당 앞에서 혼자 마을 입구를 막아선다.",
+      "Class": "chariot",
+      "Stats": [
+        82,
+        86,
+        55,
+        82,
+        36,
+        58
+      ],
+      "Level": 20,
+      "Traits": [
+        "spell_lower_defense",
+        "composure",
+        "breakthrough"
+      ],
+      "Learn": [
+        "spell_lower_defense",
+        "composure",
+        "breakthrough"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "gaoshun_noncombat",
+        "Portrait": "gaoshun",
+        "Palette": {
+          "horseSkin": "#d6d4ce",
+          "saddle": "#9e2a2b",
+          "iron": "#e0b868",
+          "themeA": "#264653"
+        }
+      },
+      "Playable": true
+    },
+    "taoqian": {
+      "Name": "도겸",
+      "Biography": "자는 공조. 단양 사람으로 서주의 난을 수습하다 고향이 짓밟힌다는 말에 군사를 이끌고 달려온다.",
+      "Class": "guards",
+      "Stats": [
+        72,
+        55,
+        70,
+        50,
+        60,
+        78
+      ],
+      "Level": 5,
+      "Traits": [
+        "cheer"
+      ],
+      "Learn": [
+        "cheer"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "taoqian_noncombat",
+        "Portrait": "taoqian"
+      }
+    },
+    "zhangchun": {
+      "Name": "장순",
+      "Biography": "오환과 손잡고 청주·서주·유주·기주를 노략질한 반란의 우두머리. 공손찬에게 쫓겨 팽성까지 내려온다.",
+      "Class": "royal_guard",
+      "Stats": [
+        74,
+        72,
+        58,
+        70,
+        50,
+        48
+      ],
+      "Level": 7,
+      "Traits": [
+        "charge_aim"
+      ],
+      "Learn": [
+        "charge_aim"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Sprite": "heavy_cavalry",
+        "Faction": "barbarian",
+        "Portrait": "zhangchun",
+        "Palette": {
+          "horseSkin": "#202026",
+          "saddle": "#c03030",
+          "iron": "#e0c060"
+        }
+      }
+    },
+    "kongrong": {
+      "Name": "공융",
+      "Biography": "자는 문거. 공자의 후손으로 북해를 다스린다. 옛말을 즐겨 꺼낸다.",
+      "Class": "diplomat",
+      "Stats": [
+        60,
+        30,
+        85,
+        50,
+        60,
+        88
+      ],
+      "Level": 9,
+      "Traits": [
+        "lecture"
+      ],
+      "Learn": [
+        "lecture"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "kongrong_noncombat",
+        "Portrait": "kongrong"
+      }
+    },
+    "hejin": {
+      "Name": "하진",
+      "Biography": "황후의 오라비인 대장군. 셈이 빠르고 체면을 안다. 십상시와 서로 눈을 흘긴다.",
+      "Class": "guards",
+      "Stats": [
+        70,
+        60,
+        52,
+        50,
+        60,
+        62
+      ],
+      "Level": 9,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "hejin_noncombat"
+      }
+    },
+    "turban_chief": {
+      "Name": "황건 두목",
+      "Biography": "단양 산골 마을들을 휩쓰는 황건 잔당의 우두머리.",
+      "Class": "outlaw",
+      "Stats": [
+        60,
+        70,
+        30,
+        56,
+        40,
+        30
+      ],
+      "Level": 5,
+      "Traits": [
+        "spell_lower_defense"
+      ],
+      "Learn": [
+        "spell_lower_defense"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "turban",
+        "Palette": {
+          "themeA": "#7a3a1a",
+          "iron": "#c8a040"
+        }
+      }
+    },
+    "servant": {
+      "Name": "하인",
+      "Biography": "조조 집안의 하인.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        10,
+        30,
+        30,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "commoner_man"
+      }
+    },
+    "attendant": {
+      "Name": "종자",
+      "Biography": "조조를 따르는 종자.",
+      "Class": "light_infantry",
+      "Stats": [
+        40,
+        40,
+        30,
+        50,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Scene": "infantry_noncombat"
+      },
+      "Template": true
+    },
+    "official": {
+      "Name": "관리",
+      "Biography": "대장군부의 관리.",
+      "Class": "light_infantry",
+      "Stats": [
+        30,
+        20,
+        60,
+        30,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "official_noncombat"
+      },
+      "Template": true
+    },
+    "aide": {
+      "Name": "부장",
+      "Biography": "대장군부의 부장.",
+      "Class": "light_infantry",
+      "Stats": [
+        50,
+        50,
+        40,
+        40,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "official_blue_noncombat"
+      },
+      "Template": true
+    },
+    "guest_a": {
+      "Name": "술손님",
+      "Biography": "낙양 술집의 손님.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        20,
+        30,
+        30,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "commoner_man"
+      }
+    },
+    "guest_b": {
+      "Name": "옆자리 손님",
+      "Biography": "낙양 술집의 손님.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        20,
+        30,
+        30,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "commoner_elder"
+      }
+    },
+    "loot_cart": {
+      "Name": "약탈 수레",
+      "Biography": "장순의 무리가 팽성 바깥 고을에서 털어 온 곡식을 싣고 북쪽으로 달아나는 수레.",
+      "Class": "light_infantry",
+      "Stats": [
+        30,
+        40,
+        20,
+        40,
+        30,
+        20
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "barbarian",
+        "Sprite": "chariot",
+        "Sprites": {
+          "light_infantry": "chariot"
+        }
+      },
+      "Template": true
+    },
+    "innkeeper": {
+      "Name": "주인",
+      "Biography": "낙양 가는 길, 작은 고을 주막의 주인.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        10,
+        30,
+        30,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "innkeeper_noncombat"
+      }
+    },
+    "town_elder": {
+      "Name": "노인",
+      "Biography": "낙양 가는 길, 작은 고을의 노인. 하진이 죽었다는 소문을 전한다.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        10,
+        30,
+        30,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "commoner_elder"
+      }
+    },
+    "zhugeliang": {
+      "Name": "제갈량",
+      "Biography": "자는 공명, 호는 와룡. 삼고초려로 출사해 천하삼분을 제시하고 촉한의 승상이 된다. 연의 최고의 지략가.",
+      "Class": "strategist",
+      "Stats": [
+        98,
+        38,
+        100,
+        82,
+        96,
+        95
+      ],
+      "Level": 9,
+      "Playable": true,
+      "Traits": [
+        "eight_formation",
+        "deep_scheme",
+        "cunning",
+        "insight",
+        "spell_mimic"
+      ],
+      "Learn": [
+        "eight_formation",
+        "deep_scheme",
+        "cunning",
+        "insight",
+        "spell_mimic"
+      ],
+      "Equipment": [
+        "white_feather_fan",
+        "crane_robe",
+        "zhuge_kerchief"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "zhugeliang_noncombat",
+        "Portrait": "zhugeliang",
+        "Sprite": "zhugeliang",
+        "Sprites": {
+          "scholar": "zhugeliang",
+          "staff_officer": "zhugeliang_staff_officer",
+          "strategist": "zhugeliang_strategist"
+        }
+      }
+    },
+    "simayi": {
+      "Name": "사마의",
+      "Biography": "자는 중달. 조조에게 발탁되어 위의 기둥이 된 지략가. 의심이 많고 신중하다.",
+      "Class": "strategist",
+      "Stats": [
+        98,
+        63,
+        99,
+        82,
+        100,
+        88
+      ],
+      "Level": 9,
+      "Traits": [
+        "forced_march",
+        "iron_lock",
+        "deep_scheme",
+        "cunning",
+        "insight"
+      ],
+      "Learn": [
+        "forced_march",
+        "iron_lock",
+        "deep_scheme",
+        "cunning",
+        "insight"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Scene": "simayi_noncombat",
+        "Portrait": "simayi",
+        "Sprite": "simayi",
+        "Sprites": {
+          "scholar": "simayi",
+          "staff_officer": "simayi_staff_officer",
+          "strategist": "simayi_strategist"
+        }
+      }
+    },
+    "zhouyu": {
+      "Name": "주유",
+      "Biography": "자는 공근. 손책의 의형제로 미주랑이라 불린 오의 대도독. 적벽에서 화공으로 조조의 대군을 불사른다.",
+      "Class": "dudu",
+      "Stats": [
+        98,
+        72,
+        97,
+        87,
+        28,
+        96
+      ],
+      "Level": 9,
+      "Traits": [
+        "fire_god",
+        "half_cost",
+        "ambition",
+        "break_formation",
+        "mind_aura"
+      ],
+      "TraitAt": {
+        "break_formation": 24,
+        "mind_aura": 27
+      },
+      "Learn": [
+        "fire_god",
+        "half_cost",
+        "ambition",
+        "break_formation",
+        "mind_aura"
+      ],
+      "Equipment": [
+        "treasure_sword",
+        "leather_armor",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Scene": "zhouyu_noncombat",
+        "Portrait": "zhouyu",
+        "Sprite": "zhouyu_strategist",
+        "Sprites": {
+          "dudu": "zhouyu_strategist"
+        }
+      }
+    },
+    "luxun": {
+      "Name": "육손",
+      "Biography": "자는 백언. 젊은 서생으로 여겨졌으나 여몽의 뒤를 이어 형주를 안정시키고, 이릉에서 유비의 영채를 불태운다.",
+      "Class": "dudu",
+      "Stats": [
+        96,
+        66,
+        98,
+        90,
+        85,
+        90
+      ],
+      "Level": 9,
+      "Traits": [
+        "still_recovery",
+        "ethical_renewal",
+        "civil_martial",
+        "noble_house",
+        "firecraft"
+      ],
+      "TraitAt": {
+        "brace_prep_2": 25,
+        "noble_house": 25
+      },
+      "Learn": [
+        "still_recovery",
+        "ethical_renewal",
+        "civil_martial",
+        "noble_house",
+        "firecraft"
+      ],
+      "Equipment": [
+        "treasure_sword",
+        "leather_armor",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Scene": "luxun_noncombat",
+        "Portrait": "luxun",
+        "Sprite": "luxun_strategist",
+        "Sprites": {
+          "dudu": "luxun_strategist"
+        }
+      }
+    },
+    "huangzhong": {
+      "Name": "황충",
+      "Biography": "자는 한승. 장사의 노장으로 관우와 일기토를 벌인 뒤 유비에게 귀순한다. 정군산에서 하후연을 베어 오호대장에 오른다.",
+      "Class": "horse_crossbow",
+      "Stats": [
+        89,
+        94,
+        63,
+        91,
+        80,
+        82
+      ],
+      "Level": 9,
+      "Playable": true,
+      "Traits": [
+        "snipe_prep",
+        "volley",
+        "ambush_crit",
+        "rough_terrain",
+        "highland_shot"
+      ],
+      "Learn": [
+        "snipe_prep",
+        "volley",
+        "ambush_crit",
+        "rough_terrain",
+        "highland_shot"
+      ],
+      "Equipment": [
+        "iron_core_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "huangzhong_noncombat",
+        "Portrait": "huangzhong",
+        "Sprite": "huangzhong_horse_archer",
+        "Sprites": {
+          "horse_archer": "huangzhong_horse_archer",
+          "horse_crossbow": "huangzhong_horse_crossbow"
+        }
+      }
+    },
+    "lumeng": {
+      "Name": "여몽",
+      "Biography": "자는 자명. 무식한 무장이었으나 손권의 권유로 학문에 힘써 괄목상대를 남긴다. 백의도강으로 형주를 빼앗는다.",
+      "Class": "dudu",
+      "Stats": [
+        91,
+        82,
+        91,
+        79,
+        77,
+        79
+      ],
+      "Level": 9,
+      "Traits": [
+        "civil_martial",
+        "charge_aim",
+        "drain",
+        "flood",
+        "crush"
+      ],
+      "TraitAt": {
+        "drain": 20
+      },
+      "Learn": [
+        "civil_martial",
+        "charge_aim",
+        "drain",
+        "flood",
+        "crush"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Scene": "lumeng_noncombat",
+        "Portrait": "lumeng",
+        "Sprite": "lumeng_guards",
+        "Sprites": {
+          "dudu": "lumeng_guards"
+        }
+      }
+    },
+    "guanping": {
+      "Name": "관평",
+      "Biography": "관우의 양자. 아버지를 따라 형주를 지키며 방덕과 겨룬다. 맥성에서 관우와 함께 사로잡혀 죽는다. 효성과 충의로 아버지를 끝까지 따른다.",
+      "Class": "horse_crossbow",
+      "Stats": [
+        82,
+        85,
+        63,
+        78,
+        73,
+        81
+      ],
+      "Level": 20,
+      "Playable": true,
+      "Traits": [
+        "spell_lower_agility",
+        "weak_point",
+        "side_strike"
+      ],
+      "Learn": [
+        "spell_lower_agility",
+        "weak_point",
+        "side_strike"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "guanping",
+        "Faction": "shu",
+        "Palette": {
+          "horseSkin": [
+            "#b84836",
+            "#872a1c",
+            "#4a130b"
+          ],
+          "horseMane": [
+            "#36201c",
+            "#21110e",
+            "#100705"
+          ],
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ]
+        }
+      }
+    },
+    "sunquan": {
+      "Name": "손권",
+      "Biography": "자는 중모. 형 손책의 뒤를 이은 강동의 주인. 푸른 눈에 붉은 수염을 가졌다.",
+      "Class": "guards",
+      "Stats": [
+        80,
+        88,
+        85,
+        76,
+        90,
+        95
+      ],
+      "Level": 9,
+      "Traits": [
+        "exhort",
+        "even_hand",
+        "fortune",
+        "ambition"
+      ],
+      "Learn": [
+        "exhort",
+        "even_hand",
+        "fortune",
+        "ambition"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Scene": "sunquan_noncombat",
+        "Portrait": "sunquan",
+        "Palette": {
+          "iron": "#f5d460",
+          "themeA": "#782440",
+          "themeC": "#ffe680"
+        }
+      }
+    },
+    "taishici": {
+      "Name": "태사자",
+      "Biography": "자는 자의. 동래 사람. 어머니가 공융에게 입은 은혜를 갚으려 북해의 포위를 뚫고 구원을 청하러 나온 활의 명수.",
+      "Class": "horse_crossbow",
+      "Stats": [
+        80,
+        88,
+        60,
+        90,
+        70,
+        72
+      ],
+      "Level": 10,
+      "Traits": [
+        "sure_shot",
+        "lone_warrior",
+        "retaliate",
+        "volley"
+      ],
+      "TraitAt": {
+        "volley": 20
+      },
+      "Learn": [
+        "sure_shot",
+        "lone_warrior",
+        "retaliate",
+        "volley"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "taishici",
+        "Faction": "han",
+        "Palette": {
+          "horseSkin": "#7a5030",
+          "saddle": "#2a4a70"
+        }
+      }
+    },
+    "guanhai": {
+      "Name": "관해",
+      "Biography": "북해를 에워싼 황건 잔당의 우두머리. 성 안의 양식이 떨어지기를 기다린다.",
+      "Class": "outlaw",
+      "Stats": [
+        70,
+        84,
+        30,
+        62,
+        45,
+        35
+      ],
+      "Level": 10,
+      "Traits": [
+        "do_or_die"
+      ],
+      "Learn": [
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "turban",
+        "Palette": {
+          "themeA": "#8a6a10",
+          "iron": "#c8a040"
+        }
+      }
+    },
+    "yujin": {
+      "Name": "우금",
+      "Biography": "조조군의 장수. 군령이 엄해 명을 어기는 법이 없다.",
+      "Class": "guards",
+      "Stats": [
+        92,
+        78,
+        60,
+        91,
+        32,
+        48
+      ],
+      "Level": 12,
+      "Traits": [
+        "strict_order",
+        "bodyguard",
+        "cheer",
+        "guard_prep"
+      ],
+      "Learn": [
+        "strict_order",
+        "bodyguard",
+        "cheer",
+        "guard_prep"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "yujin",
+        "Faction": "wei",
+        "Palette": {
+          "iron": [
+            "#464854",
+            "#282a33",
+            "#12131a"
+          ],
+          "themeA": [
+            "#f0ebe1",
+            "#ccc4b4",
+            "#7d7668"
+          ]
+        }
+      }
+    },
+    "yuejin": {
+      "Name": "악진",
+      "Biography": "조조군의 장수. 작은 체구에 담이 커 언제나 앞장서 싸운다.",
+      "Class": "chariot",
+      "Stats": [
+        78,
+        86,
+        46,
+        82,
+        88,
+        72
+      ],
+      "Level": 12,
+      "Traits": [
+        "spirit_prep",
+        "breakthrough",
+        "hundred_foes",
+        "spell_lower_defense"
+      ],
+      "Learn": [
+        "spirit_prep",
+        "breakthrough",
+        "hundred_foes",
+        "spell_lower_defense"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "mirror_armor"
+      ],
+      "Look": {
+        "Portrait": "yuejin",
+        "Faction": "wei"
+      }
+    },
+    "zhugexuan": {
+      "Name": "제갈현",
+      "Biography": "낭야 사람. 피난 중에도 품위를 잃지 않는 선비.",
+      "Class": "minister",
+      "Stats": [
+        30,
+        20,
+        80,
+        40,
+        60,
+        80
+      ],
+      "Level": 5,
+      "Traits": [
+        "mengde_notes"
+      ],
+      "Learn": [
+        "mengde_notes"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "zhugexuan_noncombat",
+        "Portrait": "zhugexuan"
+      }
+    },
+    "xushu": {
+      "Name": "서서",
+      "Biography": "자는 원직. 젊어서 칼을 차고 제멋대로 다니다 쫓기는 몸이 되어 서복이라는 이름을 썼고, 영천에서 유비 덕에 노모를 구했다. 신야에서 본명 서서를 밝히고 유비의 군사가 되어 조인의 팔문금쇄진을 깨고 제갈량을 천거한다.",
+      "Class": "strategist",
+      "Stats": [
+        90,
+        64,
+        93,
+        82,
+        82,
+        87
+      ],
+      "Level": 9,
+      "Playable": true,
+      "Traits": [
+        "civil_martial",
+        "break_formation"
+      ],
+      "Learn": [
+        "civil_martial",
+        "break_formation"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Portrait": "xushu",
+        "Faction": "shu",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": [
+            "#f5f3ec",
+            "#d9d5c7",
+            "#8c8778"
+          ],
+          "themeB": [
+            "#7da8c9",
+            "#4c789c",
+            "#26435c"
+          ],
+          "iron": [
+            "#e6eef5",
+            "#b5c4d4",
+            "#687687"
+          ]
+        }
+      }
+    },
+    "mizhu": {
+      "Name": "미축",
+      "Biography": "자는 자중. 서주의 거부로 도겸 사후 유비를 섬기고, 여포에게 근거지를 잃은 유비에게 가산을 털어 군자금을 댄다.",
+      "Class": "minister",
+      "Stats": [
+        48,
+        30,
+        78,
+        54,
+        82,
+        96
+      ],
+      "Level": 20,
+      "Playable": true,
+      "Traits": [
+        "generosity",
+        "supply",
+        "fire_star"
+      ],
+      "Learn": [
+        "generosity",
+        "supply",
+        "fire_star"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "mizhu_noncombat",
+        "Palette": {
+          "themeA": "#e0c070",
+          "themeC": "#8a5a20"
+        },
+        "Portrait": "mizhu"
+      }
+    },
+    "mifang": {
+      "Name": "미방",
+      "Biography": "자는 자방. 미축의 동생으로 형과 함께 유비를 따른다. 형주 남군을 지키다 관우와 불화한다.",
+      "Class": "guards",
+      "Stats": [
+        54,
+        62,
+        49,
+        61,
+        52,
+        68
+      ],
+      "Level": 20,
+      "Playable": true,
+      "Traits": [
+        "physical_ward",
+        "first_aid",
+        "fortune"
+      ],
+      "Learn": [
+        "physical_ward",
+        "first_aid",
+        "fortune"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "mifang_noncombat",
+        "Palette": {
+          "themeA": "#a05a2a",
+          "iron": "#c8c0a8"
+        },
+        "Portrait": "mifang"
+      }
+    },
+    "fanya": {
+      "Name": "번아",
+      "Biography": "화타의 제자. 의술로 병사를 고치고, 훗날 독화살을 맞은 관우의 팔을 치료한다.",
+      "Class": "minister",
+      "Stats": [
+        52,
+        30,
+        80,
+        60,
+        70,
+        70
+      ],
+      "Level": 20,
+      "Playable": true,
+      "Traits": [
+        "acupuncture",
+        "medicine"
+      ],
+      "Learn": [
+        "acupuncture",
+        "medicine"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "fanya_noncombat",
+        "Palette": {
+          "themeA": "#6a9a7a",
+          "themeC": "#e8e8d8"
+        },
+        "Portrait": "fanya"
+      }
+    },
+    "chengong": {
+      "Name": "진궁",
+      "Biography": "중모현령. 동탁 암살에 실패한 조조를 놓아주고 따랐으나 떠나 여포의 모사가 된다.",
+      "Class": "strategist",
+      "Stats": [
+        84,
+        54,
+        94,
+        73,
+        66,
+        77
+      ],
+      "Level": 20,
+      "Traits": [
+        "stratagem",
+        "tenacity",
+        "exhort"
+      ],
+      "Learn": [
+        "stratagem",
+        "tenacity",
+        "exhort"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "chengong",
+        "Faction": "dong",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": [
+            "#f5f2ea",
+            "#d6d0c3",
+            "#858074"
+          ],
+          "themeB": [
+            "#f0c869",
+            "#c29632",
+            "#6b4f14"
+          ],
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ]
+        }
+      }
+    },
+    "zangba": {
+      "Name": "장패",
+      "Biography": "태산 일대의 도적 두목. 손관·윤례·오돈 등을 거느리고 여포를 돕다 조조에게 귀순한다.",
+      "Class": "outlaw",
+      "Stats": [
+        85,
+        82,
+        67,
+        80,
+        95,
+        82
+      ],
+      "Level": 20,
+      "Traits": [
+        "assist",
+        "intimidate",
+        "palm_wind"
+      ],
+      "Learn": [
+        "assist",
+        "intimidate",
+        "palm_wind"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "taishan",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": [
+            "#f2e6cc",
+            "#cfb991",
+            "#7a6848"
+          ],
+          "themeC": [
+            "#9c3a2e",
+            "#6e2017",
+            "#3d0e09"
+          ],
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ],
+          "hair": [
+            "#262429",
+            "#141317",
+            "#08070a"
+          ]
+        },
+        "Portrait": "zangba"
+      }
+    },
+    "leibo": {
+      "Name": "뇌박",
+      "Biography": "원술의 부장. 원술이 기울자 진란과 함께 숭산으로 들어가 산적이 된다.",
+      "Class": "outlaw",
+      "Stats": [
+        66,
+        72,
+        38,
+        62,
+        56,
+        48
+      ],
+      "Level": 10,
+      "Traits": [
+        "spell_lower_defense"
+      ],
+      "Learn": [
+        "spell_lower_defense"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": [
+            "#526378",
+            "#324154",
+            "#18222e"
+          ],
+          "themeC": [
+            "#f0d478",
+            "#c4a035",
+            "#6e5514"
+          ],
+          "iron": [
+            "#f2f5fa",
+            "#c7d0de",
+            "#768091"
+          ]
+        }
+      }
+    },
+    "chenlan": {
+      "Name": "진란",
+      "Biography": "원술의 부장. 뇌박과 함께 원술을 따르다 떨어져 나가 숭산의 산적이 된다.",
+      "Class": "outlaw",
+      "Stats": [
+        64,
+        68,
+        42,
+        66,
+        54,
+        50
+      ],
+      "Level": 10,
+      "Traits": [
+        "spell_lower_defense"
+      ],
+      "Learn": [
+        "spell_lower_defense"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": [
+            "#f2ead8",
+            "#cfc4ab",
+            "#7d735e"
+          ],
+          "themeC": [
+            "#8f3830",
+            "#631e18",
+            "#380d09"
+          ],
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ]
+        }
+      }
+    },
+    "jiling": {
+      "Name": "기령",
+      "Biography": "원술군 대장. 삼첨양인도를 쓰며 우이에서 관우와 30합을 겨룬다.",
+      "Class": "royal_guard",
+      "Stats": [
+        83,
+        89,
+        48,
+        76,
+        65,
+        62
+      ],
+      "Level": 10,
+      "Traits": [
+        "relentless",
+        "spirit_prep"
+      ],
+      "Learn": [
+        "relentless",
+        "spirit_prep"
+      ],
+      "Equipment": [
+        "sanjian_blade",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "jiling",
+        "Faction": "yuan",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": [
+            "#ffd052",
+            "#e69d23",
+            "#ad6318"
+          ],
+          "iron": "#8a8a94",
+          "horseSkin": "#2a2a30",
+          "saddle": "#c03030"
+        }
+      }
+    },
+    "caobao": {
+      "Name": "조표",
+      "Biography": "도겸의 옛 부하이자 여포의 장인. 취한 장비에게 매를 맞자 원한을 품고 여포를 끌어들인다.",
+      "Class": "guards",
+      "Stats": [
+        60,
+        67,
+        37,
+        61,
+        45,
+        46
+      ],
+      "Level": 20,
+      "Traits": [
+        "shift_blame",
+        "bodyguard"
+      ],
+      "Learn": [
+        "shift_blame",
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "caobao_noncombat",
+        "Palette": {
+          "themeA": "#4a6a4a",
+          "iron": "#8a8a94"
+        },
+        "Portrait": "caobao"
+      }
+    },
+    "chendeng": {
+      "Name": "진등",
+      "Biography": "자는 원룡. 하비 사람으로 도겸 아래에서 둔전을 일으킨다. 말은 공손하나 속으로 셈이 깊다.",
+      "Class": "strategist",
+      "Stats": [
+        72,
+        48,
+        90,
+        62,
+        74,
+        78
+      ],
+      "Level": 10,
+      "Traits": [
+        "insight",
+        "stratagem"
+      ],
+      "Learn": [
+        "insight",
+        "stratagem"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "chendeng_noncombat",
+        "Portrait": "chendeng"
+      }
+    },
+    "xutan": {
+      "Name": "허탐",
+      "Biography": "도겸의 중랑장. 단양병을 거느리며, 굴러온 객장을 반기지 않는다.",
+      "Class": "guards",
+      "Stats": [
+        62,
+        68,
+        42,
+        60,
+        48,
+        46
+      ],
+      "Level": 10,
+      "Traits": [
+        "do_or_die"
+      ],
+      "Learn": [
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Scene": "xutan_noncombat",
+        "Portrait": "xutan"
+      }
+    },
+    "sunguan": {
+      "Name": "손관",
+      "Biography": "자는 중대. 태산의 무리를 이끄는 장패의 동료. 훗날 조조에게 귀순해 청주·서주 바닷가를 맡는다.",
+      "Class": "outlaw",
+      "Stats": [
+        70,
+        78,
+        48,
+        72,
+        62,
+        58
+      ],
+      "Level": 10,
+      "Traits": [
+        "relentless"
+      ],
+      "Learn": [
+        "relentless"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "taishan",
+        "Palette": {
+          "themeA": [
+            "#d9a86c",
+            "#ab773c",
+            "#5e3e1b"
+          ],
+          "themeC": [
+            "#4a5a78",
+            "#2d3a52",
+            "#161e2e"
+          ],
+          "iron": [
+            "#e8eef7",
+            "#b8c4d6",
+            "#667080"
+          ],
+          "hair": [
+            "#3d3530",
+            "#241f1c",
+            "#120f0d"
+          ]
+        },
+        "Portrait": "sunguan"
+      }
+    },
+    "refugee_merchant": {
+      "Name": "피난 상인",
+      "Biography": "서주에서 소패로 피난 온 상인. 태산 길이 막혀 짐을 풀지 못한다.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        10,
+        30,
+        30,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "commoner_man"
+      }
+    },
+    "herb_woman": {
+      "Name": "약방 아낙",
+      "Biography": "소패 약방 앞의 아낙. 팽성 사람들을 돌보던 의원을 안다.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        10,
+        30,
+        30,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "commoner_woman"
+      }
+    },
+    "fan_elder": {
+      "Name": "노인",
+      "Biography": "번성의 노인. 신야 싸움 뒤 길을 막고 엎드려 유비에게 데려가 달라고 빈다.",
+      "Class": "light_infantry",
+      "Stats": [
+        20,
+        10,
+        30,
+        30,
+        30,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "merchant",
+        "Scene": "commoner_elder",
+        "NoPortrait": true
+      }
+    },
+    "houcheng": {
+      "Name": "후성",
+      "Biography": "여포의 기병 장수. 병주 시절부터 여포를 따랐다.",
+      "Class": "royal_guard",
+      "Stats": [
+        66,
+        73,
+        30,
+        46,
+        41,
+        44
+      ],
+      "Level": 20,
+      "Traits": [
+        "charge_aim",
+        "do_or_die"
+      ],
+      "Learn": [
+        "charge_aim",
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "dong",
+        "Palette": {
+          "iron": "#9a7038",
+          "themeA": [
+            "#c0483c",
+            "#8a2e26",
+            "#521a16"
+          ],
+          "horseSkin": "#4a3020",
+          "horseMane": "#1e1410",
+          "saddle": "#8a2420"
+        }
+      }
+    },
+    "songxian": {
+      "Name": "송헌",
+      "Biography": "여포의 기병 장수. 후성·위속과 함께 여포 곁을 지킨다.",
+      "Class": "royal_guard",
+      "Stats": [
+        69,
+        70,
+        35,
+        49,
+        44,
+        42
+      ],
+      "Level": 20,
+      "Traits": [
+        "pursuit",
+        "charge_aim"
+      ],
+      "Learn": [
+        "pursuit",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "dong",
+        "Palette": {
+          "iron": "#c8ccd4",
+          "themeA": [
+            "#4f8f6a",
+            "#346a4c",
+            "#1c3c2a"
+          ],
+          "horseSkin": "#d8d0c0",
+          "horseMane": "#8a8478",
+          "saddle": "#2e6a46"
+        }
+      }
+    },
+    "weixu": {
+      "Name": "위속",
+      "Biography": "여포의 기병 장수. 여포의 처족이다.",
+      "Class": "royal_guard",
+      "Stats": [
+        63,
+        68,
+        33,
+        44,
+        47,
+        48
+      ],
+      "Level": 20,
+      "Traits": [
+        "bodyguard",
+        "do_or_die"
+      ],
+      "Learn": [
+        "bodyguard",
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "dong",
+        "Palette": {
+          "iron": "#6a5a80",
+          "themeA": [
+            "#9a6ab8",
+            "#6a4486",
+            "#3a264c"
+          ],
+          "horseSkin": "#2a2628",
+          "horseMane": "#121012",
+          "saddle": "#5a3a7a"
+        }
+      }
+    },
+    "xusi": {
+      "Name": "허사",
+      "Biography": "여포의 모사. 하비가 에워싸이자 왕해와 함께 원술에게 구원을 청하러 다녀왔다. 맨주먹으로도 싸우고 불을 다룬다.",
+      "Class": "fist_saint",
+      "Stats": [
+        52,
+        61,
+        71,
+        64,
+        48,
+        50
+      ],
+      "Level": 20,
+      "Traits": [
+        "firecraft",
+        "foresight"
+      ],
+      "Learn": [
+        "firecraft",
+        "foresight"
+      ],
+      "Equipment": [
+        "cloth_gloves",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "dong",
+        "Palette": {
+          "themeA": [
+            "#f2d57c",
+            "#c49c35",
+            "#6e5214"
+          ],
+          "horseSkin": [
+            "#f2ebd8",
+            "#cfc4ab",
+            "#7d735e"
+          ],
+          "themeC": [
+            "#a83b3b",
+            "#782020",
+            "#420e0e"
+          ]
+        }
+      }
+    },
+    "caoxing": {
+      "Name": "조성",
+      "Biography": "여포의 궁기병 장수. 말 위에서 활을 잘 쏜다.",
+      "Class": "horse_crossbow",
+      "Stats": [
+        67,
+        74,
+        29,
+        52,
+        45,
+        41
+      ],
+      "Level": 20,
+      "Traits": [
+        "snipe_prep",
+        "sure_shot"
+      ],
+      "Learn": [
+        "snipe_prep",
+        "sure_shot"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "dong",
+        "Palette": {
+          "iron": "#b89a48",
+          "themeA": [
+            "#e0b040",
+            "#a87a26",
+            "#5e4214"
+          ],
+          "horseSkin": "#a06a3a",
+          "horseMane": "#4a2e18",
+          "saddle": "#a07a1a"
+        }
+      }
+    },
+    "court_envoy": {
+      "Name": "조정 사자",
+      "Biography": "허도의 조정에서 조서를 받들고 온 사자.",
+      "Class": "scholar",
+      "Stats": [
+        40,
+        36,
+        50,
+        40,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Scene": "official_purple_noncombat",
+        "Faction": "han"
+      }
+    },
+    "yanghong": {
+      "Name": "양홍",
+      "Biography": "원술의 모사. 기령을 보내기 전에 원술을 말린다.",
+      "Class": "scholar",
+      "Stats": [
+        40,
+        36,
+        50,
+        40,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Scene": "official_green_noncombat",
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": "#3a5a3a"
+        }
+      }
+    },
+    "gatekeeper": {
+      "Name": "수문장",
+      "Biography": "서주성 문을 지키는 장수.",
+      "Class": "light_infantry",
+      "Stats": [
+        45,
+        48,
+        30,
+        45,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Scene": "light_infantry",
+        "Faction": "han"
+      }
+    },
+    "lidian": {
+      "Name": "이전",
+      "Biography": "조조군의 장수. 글을 좋아하고 남과 공을 다투지 않는 선비 같은 무장.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        76,
+        72,
+        74,
+        64,
+        62,
+        70
+      ],
+      "Level": 12,
+      "Traits": [
+        "physical_ward",
+        "composure"
+      ],
+      "Learn": [
+        "physical_ward",
+        "composure"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "lidian",
+        "Faction": "wei",
+        "Palette": {
+          "themeA": "#3a5a8a",
+          "iron": "#9a9aa4"
+        }
+      }
+    },
+    "xuhuang": {
+      "Name": "서황",
+      "Biography": "조조군의 장수. 큰 도끼를 쓰며 진을 무너뜨리는 데 능하다.",
+      "Class": "chariot",
+      "Stats": [
+        84,
+        90,
+        70,
+        72,
+        66,
+        62
+      ],
+      "Level": 12,
+      "Traits": [
+        "iron_armor",
+        "composure",
+        "intimidate",
+        "breakthrough",
+        "crescent_formation"
+      ],
+      "Learn": [
+        "iron_armor",
+        "composure",
+        "intimidate",
+        "breakthrough",
+        "crescent_formation"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Portrait": "xuhuang",
+        "Faction": "wei",
+        "Palette": {
+          "horseSkin": "#6a4a2a",
+          "saddle": "#2a3a70",
+          "iron": "#b0b0b8"
+        }
+      }
+    },
+    "xuchu": {
+      "Name": "허저",
+      "Biography": "조조의 호위 장수. 범 같은 힘으로 호치라 불린다.",
+      "Class": "outlaw",
+      "Stats": [
+        72,
+        96,
+        36,
+        95,
+        95,
+        52
+      ],
+      "Level": 12,
+      "Traits": [
+        "bodyguard",
+        "fortune",
+        "iron_armor",
+        "deadly"
+      ],
+      "Learn": [
+        "bodyguard",
+        "fortune",
+        "iron_armor",
+        "deadly"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "xuchu",
+        "Faction": "wei",
+        "Palette": {
+          "themeA": "#2a3a6a",
+          "themeB": [
+            "#d97a1e",
+            "#9c4c12",
+            "#5a2a10"
+          ],
+          "themeC": [
+            "#c2a878",
+            "#977c52",
+            "#6a5336"
+          ]
+        }
+      }
+    },
+    "xunyu": {
+      "Name": "순욱",
+      "Biography": "조조의 으뜸 모사. 왕을 보좌할 재목이라 불린다.",
+      "Class": "minister",
+      "Stats": [
+        70,
+        40,
+        96,
+        60,
+        70,
+        92
+      ],
+      "Level": 12,
+      "Traits": [
+        "castle_mind",
+        "lecture",
+        "even_hand",
+        "iron_lock",
+        "cheer"
+      ],
+      "Learn": [
+        "castle_mind",
+        "lecture",
+        "even_hand",
+        "iron_lock",
+        "cheer"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "xunyu",
+        "Faction": "wei",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": "#2a3a6a",
+          "themeC": "#a0a0b0"
+        }
+      }
+    },
+    "xunyou": {
+      "Name": "순유",
+      "Biography": "순욱의 조카이자 조조의 군사. 겉으로는 어리숙해 보이나 꾀가 깊다.",
+      "Class": "strategist",
+      "Stats": [
+        72,
+        42,
+        94,
+        62,
+        68,
+        74
+      ],
+      "Level": 12,
+      "Traits": [
+        "half_cost",
+        "cunning",
+        "flood",
+        "erudition"
+      ],
+      "TraitAt": {
+        "erudition": 20
+      },
+      "Learn": [
+        "half_cost",
+        "cunning",
+        "flood",
+        "erudition"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "xunyou",
+        "Faction": "wei",
+        "Palette": {
+          "themeA": "#3a4a7a"
+        }
+      }
+    },
+    "guojia": {
+      "Name": "곽가",
+      "Biography": "조조의 모사. 젊고 거리낌이 없으나 앞일을 귀신같이 내다본다.",
+      "Class": "diplomat",
+      "Stats": [
+        64,
+        38,
+        98,
+        66,
+        60,
+        80
+      ],
+      "Level": 12,
+      "Traits": [
+        "confusion_debate",
+        "tenacity",
+        "cunning"
+      ],
+      "TraitAt": {
+        "confusion_debate": 40
+      },
+      "Learn": [
+        "confusion_debate",
+        "tenacity",
+        "cunning"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "guojia",
+        "Faction": "wei",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": "#4a5a8a",
+          "themeC": "#b0b0c0"
+        }
+      }
+    },
+    "chengyu": {
+      "Name": "정욱",
+      "Biography": "조조의 모사. 성품이 굳세고 꾀가 모질다.",
+      "Class": "diplomat",
+      "Stats": [
+        80,
+        52,
+        92,
+        62,
+        68,
+        60
+      ],
+      "Level": 12,
+      "Traits": [
+        "spell_leech",
+        "venom",
+        "crush"
+      ],
+      "Learn": [
+        "spell_leech",
+        "venom",
+        "crush"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "chengyu",
+        "Faction": "wei",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": "#1a2a5a",
+          "themeC": "#8a8aa0"
+        }
+      }
+    },
+    "gaoshun_lu": {
+      "Name": "고순",
+      "Biography": "여포의 장수. 말수가 적고 술을 마시지 않는다. 그가 이끄는 군사는 치는 곳마다 무너뜨린다.",
+      "Class": "chariot",
+      "Stats": [
+        82,
+        86,
+        55,
+        82,
+        36,
+        58
+      ],
+      "Level": 20,
+      "Traits": [
+        "spell_lower_defense",
+        "composure",
+        "breakthrough"
+      ],
+      "Learn": [
+        "spell_lower_defense",
+        "composure",
+        "breakthrough"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "dong",
+        "Scene": "gaoshun_noncombat",
+        "Portrait": "gaoshun"
+      }
+    },
+    "dongcheng": {
+      "Name": "동승",
+      "Biography": "헌제의 장인인 국구. 허도에서 황제의 밀조를 받들어 조조를 칠 사람들을 모은다.",
+      "Class": "strategist",
+      "Stats": [
+        62,
+        48,
+        64,
+        58,
+        60,
+        58
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "dongcheng",
+        "Scene": "official_crimson_noncombat",
+        "Faction": "han"
+      }
+    },
+    "liudai": {
+      "Name": "유대",
+      "Biography": "연주자사를 지낸 조조의 장수. 왕충과 함께 승상의 깃발을 앞세우고 서주로 온다.",
+      "Class": "guards",
+      "Stats": [
+        58,
+        56,
+        52,
+        55,
+        50,
+        52
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "wangzhong": {
+      "Name": "왕충",
+      "Biography": "조조의 중랑장. 유대와 함께 서주로 온다.",
+      "Class": "royal_guard",
+      "Stats": [
+        54,
+        60,
+        40,
+        56,
+        48,
+        50
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "guotu": {
+      "Name": "곽도",
+      "Biography": "원소의 모사. 남의 공을 시기하고 원소의 귀에 듣기 좋은 말만 넣는다.",
+      "Class": "diplomat",
+      "Stats": [
+        58,
+        40,
+        76,
+        62,
+        52,
+        56
+      ],
+      "Level": 1,
+      "Traits": [
+        "shift_blame"
+      ],
+      "Learn": [
+        "shift_blame"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "guotu",
+        "Scene": "official_green_noncombat",
+        "Faction": "yuan",
+        "Palette": {
+          "themeA": [
+            "#f5f2ea",
+            "#d6d0c3",
+            "#858074"
+          ],
+          "horseSkin": [
+            "#7a3448",
+            "#521c2c",
+            "#2b0c16"
+          ],
+          "themeC": [
+            "#f0c869",
+            "#c29632",
+            "#6b4f14"
+          ]
+        }
+      }
+    },
+    "zongzheng": {
+      "Name": "신하",
+      "Biography": "황실의 족보와 종친의 일을 맡은 관리.",
+      "Class": "scholar",
+      "Stats": [
+        30,
+        20,
+        60,
+        40,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Scene": "official_purple_noncombat",
+        "Faction": "han"
+      }
+    },
+    "chezhou": {
+      "Name": "차주",
+      "Biography": "조조가 여포를 깨뜨린 뒤 서주에 세운 자사. 서주성을 지킨다.",
+      "Class": "guards",
+      "Stats": [
+        60,
+        58,
+        50,
+        56,
+        48,
+        50
+      ],
+      "Level": 1,
+      "Traits": [
+        "bodyguard"
+      ],
+      "Learn": [
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Scene": "official_noncombat",
+        "Faction": "wei"
+      }
+    },
+    "zhoucang": {
+      "Name": "주창",
+      "Biography": "관서 출신의 장사. 황건의 잔당으로 와우산에서 산적 노릇을 하다가, 관우를 만나 손을 씻고 평생 곁을 지킨다. 맥성에서 관우의 죽음을 듣고 스스로 목숨을 끊는다.",
+      "Class": "outlaw",
+      "Stats": [
+        76,
+        78,
+        40,
+        84,
+        50,
+        72
+      ],
+      "Level": 20,
+      "Playable": true,
+      "Traits": [
+        "swim",
+        "swiftness"
+      ],
+      "Learn": [
+        "swim",
+        "swiftness"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "zhoucang",
+        "Faction": "shu",
+        "Scene": "infantry_noncombat",
+        "Palette": {
+          "themeA": [
+            "#45434d",
+            "#28262e",
+            "#121117"
+          ],
+          "themeC": [
+            "#9e3c34",
+            "#70201a",
+            "#3d0e0a"
+          ],
+          "iron": [
+            "#f5d77a",
+            "#c99b34",
+            "#6e5012"
+          ],
+          "hair": [
+            "#2b292e",
+            "#18171c",
+            "#0a090d"
+          ]
+        }
+      }
+    },
+    "caiyang": {
+      "Name": "채양",
+      "Biography": "조조의 장수. 관우가 다섯 관문을 지나며 벤 진기의 외숙으로, 원수를 갚겠다며 관우를 뒤쫓는다.",
+      "Class": "royal_guard",
+      "Stats": [
+        80,
+        84,
+        45,
+        76,
+        60,
+        60
+      ],
+      "Level": 20,
+      "Traits": [
+        "spirit_prep"
+      ],
+      "Learn": [
+        "spirit_prep"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": "#3a4a6a",
+          "iron": "#8a8a94"
+        }
+      }
+    },
+    "liupi": {
+      "Name": "유벽",
+      "Biography": "여남의 옛 황건 두령. 관도 싸움 때 원소 편에 서서 허도 뒤를 쳤고, 예주목 유비를 여남으로 맞아들였다.",
+      "Class": "outlaw",
+      "Stats": [
+        68,
+        70,
+        42,
+        60,
+        56,
+        60
+      ],
+      "Level": 20,
+      "Playable": true,
+      "Traits": [
+        "do_or_die"
+      ],
+      "Learn": [
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Palette": {
+          "themeA": [
+            "#f0ece1",
+            "#ccc5b4",
+            "#7d7667"
+          ],
+          "themeC": [
+            "#465878",
+            "#2a3852",
+            "#151d2e"
+          ],
+          "iron": [
+            "#e6ecf5",
+            "#b8c3d4",
+            "#667080"
+          ]
+        }
+      }
+    },
+    "gongdu": {
+      "Name": "공도",
+      "Biography": "여남의 옛 황건 두령. 유벽과 함께 여남에서 군사를 일으켰다.",
+      "Class": "outlaw",
+      "Stats": [
+        60,
+        68,
+        36,
+        62,
+        50,
+        52
+      ],
+      "Level": 1,
+      "Traits": [
+        "assist"
+      ],
+      "Learn": [
+        "assist"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Palette": {
+          "themeA": [
+            "#f0d466",
+            "#c4a32f",
+            "#6e5912"
+          ],
+          "themeC": [
+            "#6e5638",
+            "#4a3720",
+            "#291c0e"
+          ],
+          "iron": [
+            "#f2d87c",
+            "#c49c35",
+            "#6b5014"
+          ]
+        }
+      }
+    },
+    "villager": {
+      "Name": "마을 사람",
+      "Biography": "산골 마을에 사는 사람.",
+      "Class": "commoner",
+      "Stats": [
+        30,
+        30,
+        30,
+        40,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "Faction": "han",
+        "Sprite": "commoner_man"
+      },
+      "Template": true
+    },
+    "villager_woman": {
+      "Name": "마을 사람(여)",
+      "Biography": "산골 마을에 사는 사람.",
+      "Class": "commoner",
+      "Stats": [
+        30,
+        30,
+        30,
+        40,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "han",
+        "Sprite": "commoner_woman"
+      },
+      "Template": true
+    },
+    "villager_elder": {
+      "Name": "마을 사람(노인)",
+      "Biography": "산골 마을에 사는 사람.",
+      "Class": "commoner",
+      "Stats": [
+        30,
+        30,
+        30,
+        40,
+        30,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "han",
+        "Sprite": "commoner_elder"
+      },
+      "Template": true
+    },
+    "yiji": {
+      "Name": "이적",
+      "Biography": "자는 기백. 산양 사람으로 유표에게 의탁해 있다가 유비를 따른다. 말솜씨가 좋아 사신으로 자주 나선다.",
+      "Class": "guards",
+      "Stats": [
+        58,
+        54,
+        80,
+        70,
+        72,
+        84
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "spread",
+        "spell_lower_defense"
+      ],
+      "Learn": [
+        "spread",
+        "spell_lower_defense"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "yiji",
+        "Scene": "official_blue_noncombat",
+        "Palette": {
+          "iron": [
+            "#e0b478",
+            "#b07e42",
+            "#61411c"
+          ],
+          "themeA": [
+            "#a84646",
+            "#782424",
+            "#421010"
+          ]
+        }
+      }
+    },
+    "huojun": {
+      "Name": "곽준",
+      "Biography": "자는 중막. 남군 지강 사람으로 형의 부곡을 이끌고 유비를 따른다. 훗날 가맹관을 적은 군사로 한 해 넘게 지킨다.",
+      "Class": "guards",
+      "Stats": [
+        82,
+        74,
+        70,
+        70,
+        72,
+        78
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "physical_ward",
+        "iron_lock"
+      ],
+      "Learn": [
+        "physical_ward",
+        "iron_lock"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "huojun",
+        "Palette": {
+          "iron": [
+            "#5c5b66",
+            "#3a3942",
+            "#1c1b21"
+          ],
+          "themeA": [
+            "#d9b46c",
+            "#a8823c",
+            "#5c451b"
+          ]
+        }
+      }
+    },
+    "weiyan": {
+      "Name": "위연",
+      "Biography": "자는 문장. 의양 사람으로 부곡을 이끌던 장수. 용맹하고 자부심이 강하며, 훗날 한중을 맡고 자오곡 계책을 낸다.",
+      "Class": "royal_guard",
+      "Stats": [
+        86,
+        92,
+        66,
+        84,
+        46,
+        52
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "spirit_prep",
+        "charge_aim",
+        "lone_warrior",
+        "relentless"
+      ],
+      "Learn": [
+        "spirit_prep",
+        "charge_aim",
+        "lone_warrior",
+        "relentless"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "weiyan",
+        "Palette": {
+          "iron": [
+            "#54505c",
+            "#34313b",
+            "#18161c"
+          ],
+          "horseSkin": [
+            "#7a342a",
+            "#521e17",
+            "#2b0d09"
+          ],
+          "horseMane": [
+            "#2b2428",
+            "#171316",
+            "#0a080a"
+          ],
+          "saddle": [
+            "#e0604a",
+            "#a83424",
+            "#5c1810"
+          ]
+        }
+      }
+    },
+    "xushu_youth": {
+      "Name": "청년",
+      "Biography": "신야 저잣거리에서 노래하던 선비. 이름을 밝히기 전의 서서.",
+      "Class": "strategist",
+      "Stats": [
+        90,
+        64,
+        93,
+        82,
+        82,
+        87
+      ],
+      "Level": 30,
+      "Traits": [
+        "civil_martial",
+        "break_formation"
+      ],
+      "Learn": [
+        "civil_martial",
+        "break_formation"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Portrait": "xushu",
+        "Faction": "han",
+        "Scene": "official_noncombat"
+      }
+    },
+    "xushu_guest": {
+      "Name": "서서",
+      "Biography": "본명을 밝힌 서서. 신야 전투에서 유비군과 함께하는 손님 장수로, 전투 뒤 정식으로 합류한다.",
+      "Class": "strategist",
+      "Stats": [
+        90,
+        64,
+        93,
+        82,
+        82,
+        87
+      ],
+      "Level": 30,
+      "Traits": [
+        "civil_martial",
+        "break_formation"
+      ],
+      "Learn": [
+        "civil_martial",
+        "break_formation"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes",
+        "tactics_primer"
+      ],
+      "Look": {
+        "Portrait": "xushu",
+        "Faction": "han",
+        "Scene": "official_noncombat",
+        "Palette": {
+          "themeA": [
+            "#f5f3ec",
+            "#d9d5c7",
+            "#8c8778"
+          ],
+          "themeB": [
+            "#7da8c9",
+            "#4c789c",
+            "#26435c"
+          ],
+          "iron": [
+            "#e6eef5",
+            "#b5c4d4",
+            "#687687"
+          ]
+        }
+      }
+    },
+    "liubiao": {
+      "Name": "유표",
+      "Biography": "자는 경승. 한실의 종친으로 형주를 다스린다. 너그럽고 선비를 아끼지만 결단이 더디다.",
+      "Class": "diplomat",
+      "Stats": [
+        62,
+        40,
+        76,
+        52,
+        60,
+        88
+      ],
+      "Level": 30,
+      "Traits": [
+        "lecture",
+        "exhort"
+      ],
+      "Learn": [
+        "lecture",
+        "exhort"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "liubiao",
+        "Scene": "liuyan_noncombat"
+      }
+    },
+    "caimao": {
+      "Name": "채모",
+      "Biography": "자는 덕규. 유표의 처남이자 형주 수군의 대장. 채씨 집안을 이끌며 양양을 쥐고 있다.",
+      "Class": "guards",
+      "Stats": [
+        80,
+        74,
+        70,
+        66,
+        58,
+        52
+      ],
+      "Level": 30,
+      "Traits": [
+        "swim",
+        "supply"
+      ],
+      "Learn": [
+        "swim",
+        "supply"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "caimao",
+        "Scene": "official_crimson_noncombat"
+      }
+    },
+    "caizhong": {
+      "Name": "채중",
+      "Biography": "채모의 아우. 집안의 보물인 양유기의 활을 쓰는 궁수.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        64,
+        74,
+        44,
+        70,
+        48,
+        40
+      ],
+      "Level": 30,
+      "Traits": [
+        "sure_shot",
+        "swim",
+        "charge_aim"
+      ],
+      "Learn": [
+        "sure_shot",
+        "swim",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "caizhong"
+      }
+    },
+    "caihe": {
+      "Name": "채화",
+      "Biography": "채모의 아우. 채중과 함께 다니며 앞을 막는 보병 장수.",
+      "Class": "guards",
+      "Stats": [
+        62,
+        72,
+        38,
+        60,
+        46,
+        38
+      ],
+      "Level": 30,
+      "Traits": [
+        "bodyguard"
+      ],
+      "Learn": [
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "caihe"
+      }
+    },
+    "caizhong_masked": {
+      "Name": "???",
+      "Biography": "강하에서 유비 본군의 등을 친 복면의 궁수. 정체는 채중(채모의 아우)으로, 싸움이 끝난 뒤 양유기의 활로 드러난다.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        64,
+        74,
+        44,
+        70,
+        48,
+        40
+      ],
+      "Level": 30,
+      "Traits": [
+        "sure_shot",
+        "swim",
+        "charge_aim"
+      ],
+      "Learn": [
+        "sure_shot",
+        "swim",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "guards"
+      }
+    },
+    "caihe_masked": {
+      "Name": "???",
+      "Biography": "강하에서 복면 무리의 앞을 막은 보병 장수. 정체는 채화(채모의 아우).",
+      "Class": "guards",
+      "Stats": [
+        62,
+        72,
+        38,
+        60,
+        46,
+        38
+      ],
+      "Level": 30,
+      "Traits": [
+        "bodyguard"
+      ],
+      "Learn": [
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "guards"
+      }
+    },
+    "kuaiyue": {
+      "Name": "괴월",
+      "Biography": "자는 이도. 유표가 형주에 들 때 연회로 호족 우두머리들을 없애는 꾀를 낸 모사.",
+      "Class": "strategist",
+      "Stats": [
+        70,
+        30,
+        90,
+        58,
+        70,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "stratagem",
+        "adaptable"
+      ],
+      "Learn": [
+        "stratagem",
+        "adaptable"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "kuaiyue",
+        "Scene": "official_black_noncombat"
+      }
+    },
+    "xianglang": {
+      "Name": "향랑",
+      "Biography": "자는 거달. 양양 사람으로 유표 밑에서 고을을 다스린다. 책을 아끼고 사람을 가려 사귄다.",
+      "Class": "diplomat",
+      "Stats": [
+        52,
+        30,
+        78,
+        50,
+        66,
+        80
+      ],
+      "Level": 30,
+      "Traits": [
+        "lecture"
+      ],
+      "Learn": [
+        "lecture"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "xianglang",
+        "Scene": "official_green_noncombat"
+      }
+    },
+    "liuqi": {
+      "Name": "유기",
+      "Biography": "유표의 맏아들. 어질지만 몸이 약하다. 계모 채 부인의 눈을 피해 강하로 나간다.",
+      "Class": "guards",
+      "Stats": [
+        62,
+        52,
+        64,
+        58,
+        30,
+        78
+      ],
+      "Level": 30,
+      "Traits": [
+        "exhort",
+        "swim"
+      ],
+      "Learn": [
+        "exhort",
+        "swim"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "liuqi",
+        "Scene": "official_purple_noncombat",
+        "Later": [
+          {
+            "If": [
+              "flag:flag-liuqi-sick"
+            ],
+            "Portrait": "liuqi_sick"
+          }
+        ]
+      }
+    },
+    "zhangwu": {
+      "Name": "장무",
+      "Biography": "강하에서 진손과 함께 들고일어난 장수. 좋은 말을 탐낸다.",
+      "Class": "royal_guard",
+      "Stats": [
+        70,
+        80,
+        40,
+        72,
+        42,
+        38
+      ],
+      "Level": 30,
+      "Traits": [
+        "breakthrough",
+        "spirit_prep"
+      ],
+      "Learn": [
+        "breakthrough",
+        "spirit_prep"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "royal_guard"
+      }
+    },
+    "chensun": {
+      "Name": "진손",
+      "Biography": "강하에서 장무와 함께 들고일어난 장수. 활 쏘는 군사를 이끈다.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        66,
+        72,
+        42,
+        64,
+        44,
+        40
+      ],
+      "Level": 30,
+      "Traits": [
+        "fortune",
+        "charge_aim"
+      ],
+      "Learn": [
+        "fortune",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "horse_crossbow"
+      }
+    },
+    "songzhong": {
+      "Name": "송충",
+      "Biography": "유종의 사자. 형주를 조조에게 바치는 글을 들고 완으로 간다.",
+      "Class": "scholar",
+      "Stats": [
+        30,
+        20,
+        60,
+        40,
+        40,
+        40
+      ],
+      "Level": 30,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "songzhong",
+        "Scene": "official_noncombat"
+      }
+    },
+    "wenpin": {
+      "Name": "문빙",
+      "Biography": "자는 중업. 형주의 장수로 북쪽을 지키다 유종이 항복하자 조조를 따른다.",
+      "Class": "royal_guard",
+      "Stats": [
+        80,
+        82,
+        64,
+        74,
+        62,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "iron_armor",
+        "physical_ward",
+        "bodyguard"
+      ],
+      "Learn": [
+        "iron_armor",
+        "physical_ward",
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "wenpin"
+      }
+    },
+    "zhangyun": {
+      "Name": "장윤",
+      "Biography": "형주 수군의 장수. 채모와 함께 수군을 맡는다.",
+      "Class": "guards",
+      "Stats": [
+        62,
+        64,
+        52,
+        60,
+        46,
+        40
+      ],
+      "Level": 30,
+      "Traits": [
+        "swim"
+      ],
+      "Learn": [
+        "swim"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "zhangyun"
+      }
+    },
+    "caochun": {
+      "Name": "조순",
+      "Biography": "자는 자화. 조인의 아우로 조조의 정예 기병 호표기를 이끈다.",
+      "Class": "royal_guard",
+      "Stats": [
+        82,
+        80,
+        62,
+        82,
+        66,
+        70
+      ],
+      "Level": 30,
+      "Traits": [
+        "charge_aim",
+        "charge"
+      ],
+      "Learn": [
+        "charge_aim",
+        "charge"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Portrait": "caochun"
+      }
+    },
+    "xiahouen": {
+      "Name": "하후은",
+      "Biography": "조조의 총애를 받는 장수. 조조의 보검 청홍검을 메고 다닌다.",
+      "Class": "royal_guard",
+      "Stats": [
+        56,
+        66,
+        40,
+        64,
+        40,
+        40
+      ],
+      "Level": 30,
+      "Traits": [
+        "guard_prep"
+      ],
+      "Learn": [
+        "guard_prep"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "NoPortrait": true
+      }
+    },
+    "xiahoujie": {
+      "Name": "하후걸",
+      "Biography": "조조의 장수. 장판교에서 장비의 호통에 말에서 떨어진다.",
+      "Class": "royal_guard",
+      "Stats": [
+        50,
+        58,
+        36,
+        60,
+        30,
+        36
+      ],
+      "Level": 30,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "wei"
+      }
+    },
+    "ganning": {
+      "Name": "감녕",
+      "Biography": "자는 흥패. 장강의 수적 출신으로 비단 돛을 달고 다녔다. 황조를 떠나 손권을 따른다.",
+      "Class": "marine",
+      "Stats": [
+        86,
+        94,
+        72,
+        90,
+        64,
+        70
+      ],
+      "Level": 30,
+      "Traits": [
+        "charge_aim",
+        "diamond",
+        "terrain_footing",
+        "side_strike",
+        "crush"
+      ],
+      "Learn": [
+        "charge_aim",
+        "diamond",
+        "terrain_footing",
+        "side_strike",
+        "crush"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "ganning",
+        "Palette": {
+          "themeA": [
+            "#f5f2ea",
+            "#d6d0c3",
+            "#858074"
+          ],
+          "themeB": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ],
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ]
+        }
+      },
+      "TraitAt": {
+        "crush_2": 20
+      }
+    },
+    "lusu": {
+      "Name": "노숙",
+      "Biography": "자는 자경. 주유의 벗이자 손권의 모사. 유비와 손잡아 조조를 막자고 한다.",
+      "Class": "diplomat",
+      "Stats": [
+        90,
+        56,
+        92,
+        74,
+        82,
+        92
+      ],
+      "Level": 30,
+      "Traits": [
+        "lecture",
+        "exhort",
+        "cheer"
+      ],
+      "Learn": [
+        "lecture",
+        "exhort",
+        "cheer"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "lusu",
+        "Scene": "official_blue_noncombat"
+      }
+    },
+    "lady_mi": {
+      "Name": "미 부인",
+      "Biography": "미축·미방의 누이로 유비의 부인. 당양에서 아두를 조운에게 맡긴다.",
+      "Class": "commoner",
+      "Stats": [
+        20,
+        10,
+        50,
+        30,
+        40,
+        70
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "shu",
+        "Scene": "lady_mi_noncombat"
+      }
+    },
+    "lady_gan": {
+      "Name": "감 부인",
+      "Biography": "유비의 부인. 아두의 어머니.",
+      "Class": "commoner",
+      "Stats": [
+        20,
+        10,
+        50,
+        30,
+        40,
+        70
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "Faction": "shu",
+        "Scene": "commoner_woman"
+      }
+    },
+    "page_boy": {
+      "Name": "동자",
+      "Biography": "융중 초가의 심부름하는 아이.",
+      "Class": "commoner",
+      "Stats": [
+        10,
+        10,
+        30,
+        30,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "han",
+        "Scene": "child_boy_noncombat"
+      }
+    },
+    "zhugejun": {
+      "Name": "제갈균",
+      "Biography": "제갈량의 아우. 형과 함께 융중에서 농사를 짓는다.",
+      "Class": "scholar",
+      "Stats": [
+        30,
+        20,
+        70,
+        40,
+        50,
+        60
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Portrait": "zhugejun",
+        "Faction": "han",
+        "Scene": "official_green_noncombat"
+      }
+    },
+    "quartermaster": {
+      "Name": "군량관",
+      "Biography": "군량을 나르고 나누는 관리.",
+      "Class": "light_infantry",
+      "Stats": [
+        30,
+        20,
+        50,
+        30,
+        40,
+        30
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "shu",
+        "Scene": "official_noncombat"
+      }
+    },
+    "old_woman": {
+      "Name": "노파",
+      "Biography": "하비 골목의 늙은 아낙.",
+      "Class": "commoner",
+      "Stats": [
+        10,
+        10,
+        30,
+        20,
+        40,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "merchant",
+        "Scene": "commoner_oldwoman"
+      }
+    },
+    "magnate": {
+      "Name": "호족",
+      "Biography": "강릉의 호족.",
+      "Class": "light_infantry",
+      "Stats": [
+        40,
+        30,
+        50,
+        40,
+        50,
+        40
+      ],
+      "Level": 1,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "NoPortrait": true,
+        "Faction": "jing",
+        "Scene": "official_purple_noncombat"
+      }
+    },
+    "jiaxu": {
+      "Name": "가후",
+      "Class": "diplomat",
+      "Stats": [
+        66,
+        53,
+        96,
+        63,
+        73,
+        69
+      ],
+      "Level": 30,
+      "Traits": [
+        "castle_mind",
+        "insight",
+        "tenacity"
+      ],
+      "Learn": [
+        "castle_mind",
+        "insight",
+        "tenacity"
+      ],
+      "Equipment": [
+        "bamboo_slips",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "liuye": {
+      "Name": "유엽",
+      "Class": "catapult",
+      "Stats": [
+        72,
+        55,
+        88,
+        58,
+        67,
+        67
+      ],
+      "Level": 30,
+      "Traits": [
+        "spread",
+        "cunning",
+        "scheme_support"
+      ],
+      "Learn": [
+        "spread",
+        "cunning",
+        "scheme_support"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "NoPortrait": true
+      },
+      "TraitAt": {
+        "range_shot_3": 50
+      }
+    },
+    "hanhao": {
+      "Name": "한호",
+      "Class": "heavy_infantry",
+      "Stats": [
+        71,
+        79,
+        63,
+        60,
+        72,
+        68
+      ],
+      "Level": 30,
+      "Traits": [
+        "bodyguard",
+        "composure"
+      ],
+      "Learn": [
+        "bodyguard",
+        "composure"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "caoxiu": {
+      "Name": "조휴",
+      "Class": "horse_archer",
+      "Stats": [
+        80,
+        68,
+        58,
+        85,
+        72,
+        62
+      ],
+      "Level": 30,
+      "Traits": [
+        "swiftness",
+        "range_shot"
+      ],
+      "Learn": [
+        "swiftness",
+        "range_shot"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "zhuling": {
+      "Name": "주령",
+      "Class": "horse_archer",
+      "Stats": [
+        77,
+        71,
+        60,
+        80,
+        66,
+        65
+      ],
+      "Level": 30,
+      "Traits": [
+        "sure_shot"
+      ],
+      "Learn": [
+        "sure_shot"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      },
+      "TraitAt": {}
+    },
+    "wenpin_foot": {
+      "Name": "문빙",
+      "Biography": "자는 중업. 형주의 장수로 북쪽을 지키다 유종이 항복하자 조조를 따른다.",
+      "Class": "heavy_infantry",
+      "Stats": [
+        80,
+        82,
+        64,
+        74,
+        62,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "physical_ward",
+        "bodyguard"
+      ],
+      "Learn": [
+        "physical_ward",
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "jing",
+        "Portrait": "wenpin"
+      }
+    },
+    "troop_horse_archer": {
+      "Name": "일반 부대",
+      "Class": "horse_archer",
+      "Stats": [
+        50,
+        48,
+        30,
+        42,
+        40,
+        45
+      ],
+      "Level": 4,
+      "Template": true,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {}
+    },
+    "zhangren": {
+      "Name": "장임",
+      "Class": "horse_crossbow",
+      "Stats": [
+        86,
+        84,
+        75,
+        82,
+        68,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "deadly",
+        "fallen_phoenix"
+      ],
+      "Learn": [
+        "deadly",
+        "fallen_phoenix"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "zhangren",
+        "Palette": {
+          "horseSkin": [
+            "#f5f7fc",
+            "#d8deeb",
+            "#969fb3"
+          ],
+          "horseMane": [
+            "#cfd5e0",
+            "#a2aab8",
+            "#656c78"
+          ],
+          "iron": [
+            "#4e515e",
+            "#30323d",
+            "#16171f"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "pangde": {
+      "Name": "방덕",
+      "Class": "horse_archer",
+      "Stats": [
+        88,
+        95,
+        61,
+        77,
+        67,
+        70
+      ],
+      "Level": 30,
+      "Traits": [
+        "range_shot",
+        "do_or_die",
+        "physical_ward"
+      ],
+      "Learn": [
+        "range_shot",
+        "do_or_die",
+        "physical_ward"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Portrait": "pangde"
+      },
+      "Biography": "자는 영명. 서량 출신의 맹장으로 백마를 타고 활을 쏘며 관을 짊어지고 싸우는 백마장군."
+    },
+    "caopi": {
+      "Name": "조비",
+      "Class": "guards",
+      "Stats": [
+        82,
+        68,
+        86,
+        72,
+        80,
+        78
+      ],
+      "Level": 30,
+      "Traits": [
+        "ambition",
+        "exhort",
+        "spell_lower_morale"
+      ],
+      "Learn": [
+        "ambition",
+        "exhort",
+        "spell_lower_morale"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "caozhang": {
+      "Name": "조창",
+      "Class": "royal_guard",
+      "Stats": [
+        85,
+        94,
+        45,
+        88,
+        68,
+        65
+      ],
+      "Level": 30,
+      "Traits": [
+        "spirit_prep",
+        "hundred_foes",
+        "breakthrough"
+      ],
+      "Learn": [
+        "spirit_prep",
+        "hundred_foes",
+        "breakthrough"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "xiahoushang": {
+      "Name": "하후상",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        82,
+        79,
+        72,
+        76,
+        66,
+        74
+      ],
+      "Level": 30,
+      "Traits": [
+        "composure",
+        "bodyguard",
+        "swiftness"
+      ],
+      "Learn": [
+        "composure",
+        "bodyguard",
+        "swiftness"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Portrait": "xiahoushang",
+        "Palette": {
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ],
+          "themeA": [
+            "#f0ebe1",
+            "#ccc4b4",
+            "#7d7668"
+          ]
+        }
+      }
+    },
+    "mateng": {
+      "Name": "마등",
+      "Class": "royal_guard",
+      "Stats": [
+        83,
+        82,
+        65,
+        71,
+        68,
+        80
+      ],
+      "Level": 30,
+      "Traits": [
+        "composure",
+        "exhort"
+      ],
+      "Learn": [
+        "composure",
+        "exhort"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han"
+      }
+    },
+    "liuzhang": {
+      "Name": "유장",
+      "Class": "guards",
+      "Stats": [
+        45,
+        32,
+        60,
+        47,
+        70,
+        78
+      ],
+      "Level": 30,
+      "Traits": [
+        "cheer"
+      ],
+      "Learn": [
+        "cheer"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "liuzhang"
+      }
+    },
+    "liuba": {
+      "Name": "유파",
+      "Class": "scholar",
+      "Stats": [
+        55,
+        24,
+        91,
+        50,
+        62,
+        58
+      ],
+      "Level": 30,
+      "Traits": [],
+      "Learn": [],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "liuba"
+      }
+    },
+    "chenjiao": {
+      "Name": "진교",
+      "Class": "diplomat",
+      "Stats": [
+        68,
+        42,
+        85,
+        60,
+        63,
+        74
+      ],
+      "Level": 30,
+      "Traits": [
+        "exhort"
+      ],
+      "Learn": [
+        "exhort"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "kuaiji": {
+      "Name": "괴기",
+      "Class": "strategist",
+      "Stats": [
+        74,
+        64,
+        79,
+        70,
+        66,
+        69
+      ],
+      "Level": 30,
+      "Traits": [
+        "break_formation"
+      ],
+      "Learn": [
+        "break_formation"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "jing"
+      }
+    },
+    "yanghuai": {
+      "Name": "양회",
+      "Class": "guards",
+      "Stats": [
+        73,
+        79,
+        54,
+        71,
+        56,
+        51
+      ],
+      "Level": 30,
+      "Traits": [
+        "charge_aim",
+        "physical_ward"
+      ],
+      "Learn": [
+        "charge_aim",
+        "physical_ward"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "NoPortrait": true
+      }
+    },
+    "gaopei": {
+      "Name": "고패",
+      "Class": "guards",
+      "Stats": [
+        77,
+        82,
+        48,
+        68,
+        53,
+        49
+      ],
+      "Level": 30,
+      "Traits": [
+        "bodyguard"
+      ],
+      "Learn": [
+        "bodyguard"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "NoPortrait": true
+      }
+    },
+    "wangbao": {
+      "Name": "왕보",
+      "Class": "guards",
+      "Stats": [
+        72,
+        55,
+        81,
+        62,
+        70,
+        76
+      ],
+      "Level": 30,
+      "Traits": [
+        "exhort"
+      ],
+      "Learn": [
+        "exhort"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Palette": {
+          "iron": [
+            "#f2f5fa",
+            "#cad4e0",
+            "#768291"
+          ],
+          "themeA": [
+            "#f2ead8",
+            "#cfc4ab",
+            "#7d735e"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "zhaolei": {
+      "Name": "조루",
+      "Class": "guards",
+      "Stats": [
+        70,
+        76,
+        52,
+        69,
+        55,
+        61
+      ],
+      "Level": 30,
+      "Traits": [
+        "bodyguard",
+        "do_or_die"
+      ],
+      "Learn": [
+        "bodyguard",
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu"
+      }
+    },
+    "machong_wu": {
+      "Name": "마충",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        75,
+        80,
+        56,
+        78,
+        68,
+        54
+      ],
+      "Level": 30,
+      "Traits": [
+        "charge_aim"
+      ],
+      "Learn": [
+        "charge_aim"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu"
+      }
+    },
+    "tianyu": {
+      "Name": "전예",
+      "Class": "royal_guard",
+      "Stats": [
+        87,
+        79,
+        82,
+        77,
+        75,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "composure",
+        "pursuit",
+        "anti_cavalry"
+      ],
+      "Learn": [
+        "composure",
+        "pursuit",
+        "anti_cavalry"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "jushou": {
+      "Name": "저수",
+      "Class": "diplomat",
+      "Stats": [
+        88,
+        35,
+        95,
+        71,
+        74,
+        82
+      ],
+      "Level": 30,
+      "Traits": [
+        "guard_commission",
+        "insight",
+        "exhort"
+      ],
+      "Learn": [
+        "guard_commission",
+        "insight",
+        "exhort"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "yuan"
+      }
+    },
+    "machao": {
+      "Name": "마초",
+      "Class": "royal_guard",
+      "Stats": [
+        92,
+        97,
+        47,
+        93,
+        73,
+        81
+      ],
+      "Level": 30,
+      "Traits": [
+        "forced_march",
+        "spirit_prep",
+        "lone_warrior",
+        "reprisal"
+      ],
+      "Learn": [
+        "forced_march",
+        "spirit_prep",
+        "lone_warrior",
+        "reprisal"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "machao",
+        "Palette": {
+          "iron": [
+            "#f8fbff",
+            "#dde6f2",
+            "#8e9eb5"
+          ],
+          "horseSkin": [
+            "#fafbff",
+            "#e2e6f0",
+            "#a6aec0"
+          ],
+          "horseMane": [
+            "#f2ecd8",
+            "#cfc5a8",
+            "#877d64"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "madai": {
+      "Name": "마대",
+      "Class": "royal_guard",
+      "Stats": [
+        76,
+        78,
+        65,
+        85,
+        69,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "pursuit",
+        "charge_aim"
+      ],
+      "Learn": [
+        "pursuit",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "madai",
+        "Palette": {
+          "iron": [
+            "#e6be7a",
+            "#b88a3e",
+            "#664818"
+          ],
+          "horseSkin": [
+            "#b8b0a4",
+            "#8f8679",
+            "#544e45"
+          ],
+          "horseMane": [
+            "#4a4540",
+            "#2e2b28",
+            "#171514"
+          ],
+          "themeA": [
+            "#66789c",
+            "#405275",
+            "#202b42"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "maliang": {
+      "Name": "마량",
+      "Class": "minister",
+      "Stats": [
+        72,
+        35,
+        88,
+        65,
+        84,
+        89
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "erudition",
+        "cheer"
+      ],
+      "Learn": [
+        "erudition",
+        "cheer"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "maliang",
+        "Palette": {
+          "hair": [
+            "#f7f7fa",
+            "#d8dae0",
+            "#90949e"
+          ],
+          "saddle": [
+            "#f5f1e6",
+            "#d6cebc",
+            "#857d6c"
+          ],
+          "themeC": [
+            "#f0cc6e",
+            "#c49831",
+            "#6b4f12"
+          ],
+          "iron": [
+            "#fae28c",
+            "#cfa23a",
+            "#705114"
+          ]
+        }
+      }
+    },
+    "masu": {
+      "Name": "마속",
+      "Class": "diplomat",
+      "Stats": [
+        74,
+        53,
+        87,
+        70,
+        60,
+        72
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "half_cost",
+        "erudition"
+      ],
+      "Learn": [
+        "half_cost",
+        "erudition"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "masu"
+      }
+    },
+    "liuxun": {
+      "Name": "유순",
+      "Class": "guards",
+      "Stats": [
+        73,
+        67,
+        61,
+        62,
+        68,
+        60
+      ],
+      "Level": 30,
+      "Traits": [
+        "physical_ward"
+      ],
+      "Learn": [
+        "physical_ward"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "NoPortrait": true
+      }
+    },
+    "wuyi": {
+      "Name": "오의",
+      "Class": "catapult",
+      "Stats": [
+        87,
+        79,
+        76,
+        74,
+        80,
+        84
+      ],
+      "Level": 30,
+      "Traits": [
+        "range_power",
+        "spell_slowness",
+        "castle_mind"
+      ],
+      "Learn": [
+        "range_power",
+        "spell_slowness",
+        "castle_mind"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "wuyi"
+      },
+      "Playable": true,
+      "TraitAt": {
+        "range_shot_3": 50
+      }
+    },
+    "wulan": {
+      "Name": "오란",
+      "Class": "chariot",
+      "Stats": [
+        70,
+        78,
+        47,
+        72,
+        61,
+        60
+      ],
+      "Level": 30,
+      "Traits": [
+        "spirit_prep",
+        "do_or_die"
+      ],
+      "Learn": [
+        "spirit_prep",
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "wulan",
+        "Palette": {
+          "horseSkin": [
+            "#f5f6fa",
+            "#d8dce6",
+            "#999fad"
+          ],
+          "themeA": [
+            "#e6c36e",
+            "#b89035",
+            "#664c16"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "leitong": {
+      "Name": "뇌동",
+      "Class": "royal_guard",
+      "Stats": [
+        72,
+        79,
+        45,
+        74,
+        65,
+        62
+      ],
+      "Level": 30,
+      "Traits": [
+        "do_or_die",
+        "lone_warrior"
+      ],
+      "Learn": [
+        "do_or_die",
+        "lone_warrior"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "leitong",
+        "Palette": {
+          "iron": [
+            "#d48c5e",
+            "#a15c34",
+            "#592e16"
+          ],
+          "horseSkin": [
+            "#d9b478",
+            "#ad8548",
+            "#634922"
+          ],
+          "horseMane": [
+            "#6b4a26",
+            "#452e16",
+            "#24170a"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "liyan": {
+      "Name": "이엄",
+      "Class": "guards",
+      "Stats": [
+        84,
+        82,
+        79,
+        75,
+        62,
+        67
+      ],
+      "Level": 30,
+      "Traits": [
+        "crush",
+        "vital_strike",
+        "weak_point"
+      ],
+      "Learn": [
+        "crush",
+        "vital_strike",
+        "weak_point"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "liyan",
+        "Palette": {
+          "iron": [
+            "#fae28c",
+            "#d4a63a",
+            "#785312"
+          ],
+          "themeA": [
+            "#4a5270",
+            "#2c324a",
+            "#161929"
+          ]
+        }
+      },
+      "Playable": true
+    },
+    "fazheng": {
+      "Name": "법정",
+      "Class": "strategist",
+      "Stats": [
+        82,
+        38,
+        97,
+        76,
+        64,
+        72
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "crush",
+        "reprisal",
+        "earthcraft",
+        "mountain_footing"
+      ],
+      "Learn": [
+        "crush",
+        "reprisal",
+        "earthcraft",
+        "mountain_footing"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "fazheng",
+        "Palette": {
+          "themeA": [
+            "#484c66",
+            "#2a2d42",
+            "#141624"
+          ],
+          "themeB": [
+            "#a88cd4",
+            "#765aa6",
+            "#3e2b5e"
+          ],
+          "iron": [
+            "#e0e6f0",
+            "#aeb8c9",
+            "#606878"
+          ]
+        }
+      }
+    },
+    "jiangwan": {
+      "Name": "장완",
+      "Class": "minister",
+      "Stats": [
+        83,
+        35,
+        91,
+        62,
+        78,
+        90
+      ],
+      "Level": 40,
+      "Playable": true,
+      "Traits": [
+        "guard_commission",
+        "composure",
+        "supply"
+      ],
+      "Learn": [
+        "guard_commission",
+        "composure",
+        "supply"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "jiangwan",
+        "Palette": {
+          "saddle": [
+            "#8f4a5c",
+            "#632838",
+            "#38121c"
+          ],
+          "themeC": [
+            "#d9b273",
+            "#a88042",
+            "#5e441d"
+          ],
+          "iron": [
+            "#e0b878",
+            "#ad8242",
+            "#5e431c"
+          ]
+        }
+      }
+    },
+    "feiyi": {
+      "Name": "비위",
+      "Class": "minister",
+      "Stats": [
+        78,
+        32,
+        90,
+        76,
+        82,
+        94
+      ],
+      "Level": 40,
+      "Playable": true,
+      "Traits": [
+        "lecture",
+        "cheer",
+        "even_hand"
+      ],
+      "Learn": [
+        "lecture",
+        "cheer",
+        "even_hand"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "feiyi",
+        "Palette": {
+          "saddle": [
+            "#5e7ea8",
+            "#3a5780",
+            "#1e304a"
+          ],
+          "themeC": [
+            "#e8edf5",
+            "#bcc7d6",
+            "#6c7685"
+          ],
+          "iron": [
+            "#e8eef7",
+            "#b8c4d6",
+            "#667080"
+          ]
+        }
+      }
+    },
+    "kuaiqi": {
+      "Name": "괴기",
+      "Biography": "양양의 명문 괴씨 일족이자 제갈량의 자형. 상용을 지키다 제갈량의 편지를 받고 창을 거둔다.",
+      "Class": "strategist",
+      "Stats": [
+        68,
+        38,
+        76,
+        58,
+        66,
+        72
+      ],
+      "Level": 30,
+      "Traits": [
+        "adaptable"
+      ],
+      "Learn": [
+        "adaptable"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "NoPortrait": true
+      }
+    },
+    "shentan": {
+      "Name": "신탐",
+      "Biography": "상용 산기슭의 호족 신씨 우두머리. 아군이 마을을 건드리지 않으면 뒷문을 열어 준다.",
+      "Class": "guards",
+      "Stats": [
+        66,
+        62,
+        64,
+        60,
+        58,
+        70
+      ],
+      "Level": 30,
+      "Traits": [
+        "guard_prep"
+      ],
+      "Learn": [
+        "guard_prep"
+      ],
+      "Equipment": [
+        "steel_sword",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "NoPortrait": true
+      }
+    },
+    "troop_hubao": {
+      "Name": "호표기",
+      "Class": "royal_guard",
+      "Stats": [
+        66,
+        68,
+        42,
+        56,
+        58,
+        62
+      ],
+      "Level": 4,
+      "Template": true,
+      "Traits": [
+        "dash",
+        "charge_aim_2",
+        "charge_aim_3"
+      ],
+      "Learn": [],
+      "Equipment": [
+        "steel_spear",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Palette": {
+          "themeA": "#1c1c22",
+          "iron": "#545866",
+          "saddle": "#c89828",
+          "horseSkin": "#221c18"
+        }
+      }
+    },
+    "mengda": {
+      "Name": "맹달",
+      "Biography": "자는 자경. 부풍 출신으로 법정과 함께 유장을 섬기다 형주로 건너와 유비에게 귀부한다. 상용 일대 산길에 밝아 길잡이로 나선다.",
+      "Class": "chariot",
+      "Stats": [
+        80,
+        81,
+        74,
+        79,
+        70,
+        68
+      ],
+      "Level": 30,
+      "Playable": true,
+      "Traits": [
+        "spell_lower_defense",
+        "composure"
+      ],
+      "Learn": [
+        "spell_lower_defense",
+        "composure"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "mengda",
+        "Palette": {
+          "horseSkin": [
+            "#4d4a57",
+            "#2e2c36",
+            "#16151c"
+          ],
+          "themeA": [
+            "#9c3f4a",
+            "#6e222b",
+            "#3d0e14"
+          ]
+        }
+      }
+    },
+    "wangping": {
+      "Name": "왕평",
+      "Biography": "자는 자균. 파서 출신으로 조조군에 속해 양평관을 지키다 유비군에 항복한다. 한중 지리에 밝고 신중하며, 훗날 무당비군을 이끌어 한중을 굳게 지킨다.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        86,
+        80,
+        74,
+        82,
+        78,
+        76
+      ],
+      "Level": 32,
+      "Playable": true,
+      "Traits": [
+        "anti_cavalry",
+        "composure",
+        "guard_prep"
+      ],
+      "Learn": [
+        "anti_cavalry",
+        "composure",
+        "guard_prep"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "wangping",
+        "Palette": {
+          "iron": [
+            "#525663",
+            "#323540",
+            "#181a21"
+          ],
+          "themeA": [
+            "#5678a8",
+            "#34527d",
+            "#1a2b47"
+          ]
+        }
+      }
+    },
+    "guohuai": {
+      "Name": "곽회",
+      "Biography": "자는 백제. 위나라의 서북 방면을 지키는 침착한 장수. 진창을 지키며 급습해 온 유비군을 막아 선다.",
+      "Class": "guards",
+      "Stats": [
+        84,
+        81,
+        82,
+        78,
+        80,
+        79
+      ],
+      "Level": 34,
+      "Traits": [
+        "bodyguard",
+        "adaptable"
+      ],
+      "Learn": [
+        "bodyguard",
+        "adaptable"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Portrait": "guohuai"
+      }
+    },
+    "leiting": {
+      "Name": "뇌정",
+      "Biography": "무도 일대의 저족 우두머리. 뇌동의 청으로 유비군을 진령 산맥 소로로 안내해 위수 남안에 이르게 한다.",
+      "Class": "horse_archer",
+      "Stats": [
+        78,
+        76,
+        62,
+        82,
+        74,
+        70
+      ],
+      "Level": 32,
+      "Traits": [
+        "ambush_crit",
+        "charge_aim"
+      ],
+      "Learn": [
+        "ambush_crit",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "barbarian",
+        "NoPortrait": true
+      }
+    },
+    "manchong": {
+      "Name": "만총",
+      "Biography": "자는 백녕. 조조 휘하의 냉철하고 강직한 책사. 조인을 도와 번성과 양양 전선에서 호표기를 이용한 협공을 짠다.",
+      "Class": "strategist",
+      "Stats": [
+        74,
+        66,
+        86,
+        70,
+        84,
+        78
+      ],
+      "Level": 34,
+      "Traits": [
+        "castle_mind",
+        "castle_footing",
+        "ward_magic"
+      ],
+      "Learn": [
+        "castle_mind",
+        "castle_footing",
+        "ward_magic"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wei",
+        "Portrait": "manchong",
+        "Palette": {
+          "themeA": [
+            "#f2f0ea",
+            "#d4d0c5",
+            "#858176"
+          ],
+          "themeB": [
+            "#f0c869",
+            "#c29632",
+            "#6b4f14"
+          ],
+          "iron": [
+            "#fae08a",
+            "#cfa238",
+            "#705014"
+          ]
+        }
+      }
+    },
+    "jinxuan": {
+      "Name": "금선",
+      "Class": "guards",
+      "Stats": [
+        72,
+        68,
+        56,
+        62,
+        60,
+        64
+      ],
+      "Level": 35,
+      "Traits": [
+        "cheer"
+      ],
+      "Learn": [
+        "cheer"
+      ],
+      "Equipment": [
+        "iron_sword",
+        "bronze_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "liudu": {
+      "Name": "유도",
+      "Class": "diplomat",
+      "Stats": [
+        62,
+        48,
+        66,
+        60,
+        58,
+        64
+      ],
+      "Level": 35,
+      "Traits": [
+        "ward_magic"
+      ],
+      "Learn": [
+        "ward_magic"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "xingdaorong": {
+      "Name": "형도영",
+      "Class": "heavy_infantry",
+      "Stats": [
+        76,
+        82,
+        38,
+        68,
+        66,
+        70
+      ],
+      "Level": 36,
+      "Traits": [
+        "spirit_prep",
+        "spell_lower_defense"
+      ],
+      "Learn": [
+        "spirit_prep",
+        "spell_lower_defense"
+      ],
+      "Equipment": [
+        "steel_sword",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "zhaofan": {
+      "Name": "조범",
+      "Class": "diplomat",
+      "Stats": [
+        64,
+        52,
+        70,
+        62,
+        60,
+        66
+      ],
+      "Level": 35,
+      "Traits": [
+        "tenacity"
+      ],
+      "Learn": [
+        "tenacity"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "chenying": {
+      "Name": "진응",
+      "Class": "horse_archer",
+      "Stats": [
+        72,
+        78,
+        46,
+        72,
+        70,
+        68
+      ],
+      "Level": 36,
+      "Traits": [
+        "ambush_crit",
+        "charge_aim"
+      ],
+      "Learn": [
+        "ambush_crit",
+        "charge_aim"
+      ],
+      "Equipment": [
+        "steel_bow",
+        "bronze_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "hanxuan": {
+      "Name": "한현",
+      "Class": "guards",
+      "Stats": [
+        68,
+        64,
+        54,
+        60,
+        58,
+        56
+      ],
+      "Level": 35,
+      "Traits": [
+        "plunder"
+      ],
+      "Learn": [
+        "plunder"
+      ],
+      "Equipment": [
+        "iron_sword",
+        "bronze_armor"
+      ],
+      "Look": {
+        "Faction": "wei"
+      }
+    },
+    "yanyan": {
+      "Name": "엄안",
+      "Biography": "파군 태수. 장비에게 사로잡히고도 목 베는 장군은 있어도 항복하는 장군은 없다고 맞서 장비의 예우를 받고 유비군에 합류한다.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        83,
+        84,
+        72,
+        79,
+        76,
+        80
+      ],
+      "Level": 35,
+      "Playable": true,
+      "Traits": [
+        "ambush_crit",
+        "mountain_footing"
+      ],
+      "Learn": [
+        "ambush_crit",
+        "mountain_footing"
+      ],
+      "Equipment": [
+        "steel_bow",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "shu",
+        "Portrait": "yanyan",
+        "Palette": {
+          "iron": [
+            "#fae28c",
+            "#cfa23a",
+            "#705114"
+          ],
+          "themeA": [
+            "#f5f2eb",
+            "#d6d0c3",
+            "#878175"
+          ],
+          "hair": [
+            "#f2f2f5",
+            "#cfd2d9",
+            "#878b94"
+          ]
+        }
+      }
+    },
+    "xusheng": {
+      "Name": "서성",
+      "Biography": "자는 문향. 동오의 명장으로 침착하고 굳세며 수비와 포위전에 능하다.",
+      "Class": "pikeman",
+      "Stats": [
+        82,
+        85,
+        74,
+        76,
+        72,
+        74
+      ],
+      "Level": 34,
+      "Traits": [
+        "iron_lock",
+        "castle_mind",
+        "physical_ward"
+      ],
+      "Learn": [
+        "iron_lock",
+        "castle_mind",
+        "physical_ward"
+      ],
+      "Equipment": [
+        "steel_spear",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "xusheng",
+        "Palette": {
+          "themeA": [
+            "#e6c98a",
+            "#b8954f",
+            "#664f22"
+          ],
+          "themeB": [
+            "#f2f5fa",
+            "#c7d0de",
+            "#768091"
+          ],
+          "iron": [
+            "#f2f5fa",
+            "#c7d0de",
+            "#768091"
+          ]
+        }
+      }
+    },
+    "panzhang": {
+      "Name": "반장",
+      "Biography": "자는 문규. 동오의 용맹하고 과감한 맹장으로 추격과 강습에 능하다.",
+      "Class": "marine",
+      "Stats": [
+        84,
+        88,
+        58,
+        78,
+        70,
+        68
+      ],
+      "Level": 34,
+      "Traits": [
+        "pursuit",
+        "spell_lower_attack",
+        "charge_aim",
+        "armor_pierce",
+        "spirit_prep"
+      ],
+      "Learn": [
+        "pursuit",
+        "spell_lower_attack",
+        "charge_aim",
+        "armor_pierce",
+        "spirit_prep"
+      ],
+      "Equipment": [
+        "steel_sword",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "panzhang",
+        "Palette": {
+          "themeA": [
+            "#484654",
+            "#2a2833",
+            "#14131a"
+          ],
+          "themeB": [
+            "#eb6854",
+            "#b83b2a",
+            "#661b12"
+          ],
+          "iron": [
+            "#e0b878",
+            "#ad8242",
+            "#5e431c"
+          ]
+        }
+      }
+    },
+    "guanqiuyi": {
+      "Name": "관구의",
+      "Biography": "단양 산골 출신의 호탕한 궁수. 젊은 시절부터 유비를 유공이라 부르며 허물없이 대한다.",
+      "Class": "archer",
+      "Stats": [
+        70,
+        74,
+        52,
+        76,
+        54,
+        68
+      ],
+      "Level": 5,
+      "Traits": [
+        "rough_terrain",
+        "terrain_footing"
+      ],
+      "Learn": [
+        "rough_terrain",
+        "terrain_footing"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Portrait": "guanqiuyi",
+        "Palette": {
+          "themeA": "#d8b878",
+          "themeB": "#6c8c54",
+          "themeC": "#9a7048",
+          "iron": "#d8c088"
+        },
+        "Later": [
+          {
+            "If": [
+              "flag:chapter3"
+            ],
+            "Portrait": "guanqiuyi_late"
+          }
+        ]
+      }
+    },
+    "zhoutai": {
+      "Name": "주태",
+      "Biography": "자는 유평. 손권의 곁을 온몸의 상처로 지켜 낸 강동의 호위 맹장.",
+      "Class": "guards",
+      "Stats": [
+        84,
+        92,
+        54,
+        80,
+        74,
+        68
+      ],
+      "Level": 34,
+      "Traits": [
+        "bodyguard",
+        "do_or_die"
+      ],
+      "Learn": [
+        "bodyguard",
+        "do_or_die"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "zhoutai",
+        "Palette": {
+          "iron": "#363c46",
+          "themeA": "#1e6058",
+          "themeC": "#cfd8e3"
+        }
+      }
+    },
+    "lingtong": {
+      "Name": "능통",
+      "Biography": "자는 공적. 날랜 창술과 기개로 이름을 떨친 강동의 젊은 맹장.",
+      "Class": "royal_guard",
+      "Stats": [
+        82,
+        89,
+        64,
+        88,
+        76,
+        72
+      ],
+      "Level": 34,
+      "Traits": [
+        "relentless",
+        "spirit_prep"
+      ],
+      "Learn": [
+        "relentless",
+        "spirit_prep"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "lingtong",
+        "Palette": {
+          "horseSkin": "#f0ece2",
+          "horseMane": "#f5f2eb",
+          "saddle": "#243e66",
+          "iron": "#d6e4f2",
+          "themeA": "#b82828",
+          "themeC": "#f2d050"
+        }
+      }
+    },
+    "zhuran": {
+      "Name": "주연",
+      "Biography": "자는 의봉. 침착한 지휘와 견고한 수비로 이름 높은 손권의 벗이자 명장.",
+      "Class": "dudu",
+      "Stats": [
+        88,
+        82,
+        78,
+        84,
+        74,
+        76
+      ],
+      "Level": 34,
+      "Traits": [
+        "sure_shot",
+        "hold_ground",
+        "composure"
+      ],
+      "Learn": [
+        "sure_shot",
+        "hold_ground",
+        "composure"
+      ],
+      "Equipment": [
+        "copper_sword",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "zhuran",
+        "Palette": {
+          "iron": "#e07e42",
+          "themeA": "#1d644c",
+          "themeB": "#f2d060"
+        }
+      }
+    },
+    "zhuhuan": {
+      "Name": "주환",
+      "Biography": "자는 휴목. 강동 명문 주씨 출신으로 당당한 기개와 무용을 갖춘 장수.",
+      "Class": "royal_guard",
+      "Stats": [
+        87,
+        86,
+        74,
+        82,
+        80,
+        76
+      ],
+      "Level": 34,
+      "Traits": [
+        "breakthrough",
+        "intimidate",
+        "lone_warrior"
+      ],
+      "Learn": [
+        "breakthrough",
+        "intimidate",
+        "lone_warrior"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor",
+        "war_horse"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "zhuhuan",
+        "Palette": {
+          "horseSkin": "#2c282a",
+          "horseMane": "#7c3820",
+          "saddle": "#a82828",
+          "iron": "#d89642",
+          "themeA": "#1e5238",
+          "themeC": "#f2e8cc"
+        }
+      }
+    },
+    "quanzong": {
+      "Name": "전종",
+      "Biography": "자는 자황. 강동 유력 호족 전씨 출신으로 후덕하고 용맹한 장수.",
+      "Class": "pikeman",
+      "Stats": [
+        83,
+        81,
+        74,
+        78,
+        76,
+        82
+      ],
+      "Level": 34,
+      "Traits": [
+        "physical_ward",
+        "composure",
+        "retaliate"
+      ],
+      "Learn": [
+        "physical_ward",
+        "composure",
+        "retaliate"
+      ],
+      "Equipment": [
+        "copper_spear",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "quanzong",
+        "Palette": {
+          "iron": "#e6eef8",
+          "themeA": "#264890",
+          "themeC": "#d04438"
+        }
+      }
+    },
+    "zhugejin": {
+      "Name": "제갈근",
+      "Biography": "자는 자유. 제갈량의 친형으로 온후하고 신의가 두터운 동오의 중신.",
+      "Class": "diplomat",
+      "Stats": [
+        74,
+        46,
+        88,
+        70,
+        82,
+        92
+      ],
+      "Level": 34,
+      "Traits": [
+        "insight",
+        "composure",
+        "physical_ward",
+        "half_cost"
+      ],
+      "Learn": [
+        "insight",
+        "composure",
+        "physical_ward",
+        "half_cost"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "zhugejin",
+        "Palette": {
+          "themeA": "#efe6cf",
+          "horseSkin": "#2d7a72",
+          "themeC": "#e8c458",
+          "saddle": "#1f4d4a"
+        }
+      }
+    },
+    "zhangzhao": {
+      "Name": "장소",
+      "Biography": "자는 자포. 손책의 유탁을 받아 손권을 보좌한 강동 문관의 수장.",
+      "Class": "minister",
+      "Stats": [
+        68,
+        36,
+        92,
+        62,
+        80,
+        88
+      ],
+      "Level": 34,
+      "Traits": [
+        "composure",
+        "strict_order",
+        "adaptable"
+      ],
+      "Learn": [
+        "composure",
+        "strict_order",
+        "adaptable"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "zhangzhao",
+        "Palette": {
+          "themeA": "#68305a",
+          "horseSkin": "#dcd8e0",
+          "themeC": "#f2cf58",
+          "saddle": "#3a1a34"
+        }
+      }
+    },
+    "lufan": {
+      "Name": "여범",
+      "Biography": "자는 자형. 손책 시절부터 강동을 떠받쳐 온 기품 있는 원로 중신.",
+      "Class": "repeating_crossbow",
+      "Stats": [
+        84,
+        68,
+        84,
+        72,
+        76,
+        86
+      ],
+      "Level": 34,
+      "Traits": [
+        "civil_martial",
+        "fortune",
+        "adaptable"
+      ],
+      "Learn": [
+        "civil_martial",
+        "fortune",
+        "adaptable"
+      ],
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "lufan",
+        "Palette": {
+          "themeA": "#8e2c44",
+          "themeB": "#ecc856",
+          "iron": "#e8eef6"
+        }
+      }
+    },
+    "guyong": {
+      "Name": "고옹",
+      "Biography": "자는 원탄. 강동 명문 고씨의 수장으로 말수가 적고 법도가 엄정한 중신.",
+      "Class": "minister",
+      "Stats": [
+        66,
+        38,
+        88,
+        64,
+        78,
+        86
+      ],
+      "Level": 34,
+      "Traits": [
+        "composure",
+        "physical_ward",
+        "castle_mind"
+      ],
+      "Learn": [
+        "composure",
+        "physical_ward",
+        "castle_mind"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "guyong",
+        "Palette": {
+          "themeA": "#283c68",
+          "horseSkin": "#6e829c",
+          "themeC": "#d6b672",
+          "saddle": "#242a34"
+        }
+      }
+    },
+    "yufan": {
+      "Name": "우번",
+      "Biography": "자는 중상. 직언을 서슴지 않는 날카로운 강동의 모사.",
+      "Class": "strategist",
+      "Stats": [
+        64,
+        44,
+        90,
+        72,
+        66,
+        64
+      ],
+      "Level": 34,
+      "Traits": [
+        "cunning",
+        "deep_scheme"
+      ],
+      "Learn": [
+        "cunning",
+        "deep_scheme"
+      ],
+      "Equipment": [
+        "bamboo_fan",
+        "cotton_clothes"
+      ],
+      "Look": {
+        "Faction": "wu",
+        "Portrait": "yufan",
+        "Palette": {
+          "themeA": "#2e5c3e",
+          "themeB": "#e2b866",
+          "iron": "#786048"
+        }
+      }
+    },
+    "houyin": {
+      "Name": "후음",
+      "Biography": "남양 완성에서 봉기를 일으켜 유비군에 구원을 청한 의병장.",
+      "Class": "heavy_infantry",
+      "Stats": [
+        81,
+        80,
+        76,
+        74,
+        72,
+        75
+      ],
+      "Level": 34,
+      "Traits": [
+        "composure",
+        "bodyguard"
+      ],
+      "Learn": [
+        "composure",
+        "bodyguard"
+      ],
+      "Equipment": [
+        "steel_sword",
+        "iron_armor"
+      ],
+      "Look": {
+        "Faction": "han",
+        "Portrait": "houyin",
+        "Palette": {
+          "themeA": "#4c5c6e",
+          "themeB": "#b8b0a0",
+          "iron": "#5a5e66"
+        }
+      }
+    }
+  }
+}

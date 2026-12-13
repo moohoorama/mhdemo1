@@ -66,6 +66,10 @@ func (e *Engine) baseStats(u *Unit) [6]int {
 		v[1] += max(0, (mind-defense)/2)
 		v[2] = max(v[2], mind+(defense-mind)/2)
 	}
+	if e.has(u, content.FxCastleBalanceAvg) && e.state.Stage >= 0 && e.CellProps(u.X, u.Y).Castle {
+		v[1] += max(0, (v[2]-v[1])/2)
+		v[2] = max(v[2], v[2]+(v[1]-v[2])/2)
+	}
 	if e.has(u, content.FxCastleDefenseMind) && e.state.Stage >= 0 && e.CellProps(u.X, u.Y).Castle {
 		hi := max(v[1], v[2])
 		v[1], v[2] = hi, hi
@@ -93,6 +97,17 @@ func (e *Engine) coefficients(u *Unit, maxHP int) (ka, kd float64) {
 		r := float64(u.HP) / float64(max(1, maxHP))
 		bonus := k * clamp((.5-r)/.49, 0, 1)
 		ka, kd = ka+bonus, kd+bonus
+	}
+	if u.HP > 0 {
+		r := float64(u.HP) / float64(max(1, maxHP))
+		if below := math.Max(0, .5-r); below > 0 {
+			if k := e.fx(u, content.FxLowHPAttack); k > 0 {
+				ka += k * below
+			}
+			if k := e.fx(u, content.FxLowHPDefense); k > 0 {
+				kd += k * below
+			}
+		}
 	}
 	ka += float64(u.Status["attack"].Value) / 100
 	kd += float64(u.Status["defense"].Value) / 100
@@ -483,11 +498,17 @@ func (e *Engine) skillDef(c Command) (content.Skill, error) {
 }
 func (e *Engine) basic() content.Skill { return e.data.Rules.BasicAttack }
 
-// cost is what the skill spends from the unit's spell points, halved by 백출.
+// cost is what the skill spends from the unit's spell points, lowered by 백출.
 func (e *Engine) cost(u *Unit, s content.Skill) int {
 	n := s.Cost
-	if e.has(u, content.FxCostHalf) && n > 0 {
-		n = max(1, (n+1)/2)
+	if n <= 0 {
+		return n
+	}
+	if e.has(u, content.FxCostHalf) {
+		return max(1, (n+1)/2)
+	}
+	if r := e.fx(u, content.FxCostReduce); r > 0 {
+		return max(1, int(math.Round(float64(n)*(1-min(r, 0.9)))))
 	}
 	return n
 }
@@ -540,8 +561,10 @@ func (e *Engine) mount(u *Unit) string {
 	if c == nil || !e.mounted(u) {
 		return ""
 	}
-	if id := c.Equipment["accessory"]; len(e.data.Equipment[id].Palette) > 0 {
-		return id
+	for _, slot := range []string{"accessory", "accessory2"} {
+		if id := c.Equipment[slot]; len(e.data.Equipment[id].Palette) > 0 {
+			return id
+		}
 	}
 	return ""
 }
@@ -564,12 +587,17 @@ func (e *Engine) canMelee(u *Unit) bool { return e.unitClass(u).Attack == conten
 // diagonals too with 대각공격, two cells along the straight lines with 장창·장풍, and the diamond of two with
 // both. A range buff or a skill's reach lengthens the lines (and the diamond).
 func (e *Engine) meleeReach(u *Unit, s content.Skill, dx, dy int) bool {
-	r := e.unitClass(u).Range + u.Status["range"].Value + s.Reach + int(e.fx(u, content.FxLongReach))
+	extra := int(e.fx(u, content.FxLongReach))
+	palm := e.has(u, content.FxPalmMelee)
+	if palm && extra < 1 {
+		extra = 1
+	}
+	r := e.unitClass(u).Range + u.Status["range"].Value + s.Reach + extra
 	d := abs(dx) + abs(dy)
 	if d == 0 || r < 1 {
 		return false
 	}
-	diagonal := e.has(u, content.FxDiagonal)
+	diagonal := e.has(u, content.FxDiagonal) || palm
 	switch {
 	case diagonal && r >= 2:
 		return d <= r
@@ -733,7 +761,7 @@ func (e *Engine) validateSkillUse(u *Unit, c Command, s content.Skill) error {
 		if u.Status["seal"].Turns > 0 && s.Kind != content.KindPhysical {
 			return fail("Sealed")
 		}
-		if u.Acted {
+		if u.Acted || u.Prepped {
 			return fail("ActionSpent")
 		}
 	}

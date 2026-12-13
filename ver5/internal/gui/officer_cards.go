@@ -192,22 +192,39 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	var picked *traitEntry
 	if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.id == p.trait }); i >= 0 {
 		picked = &all[i]
-	} else if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.affordable }); i >= 0 {
-		picked = &all[i]
-	} else if len(all) > 0 {
-		picked = &all[0]
+	} else if p.trait != "" {
+		wantGrp := g.S.Data.TraitGroup(p.trait)
+		if i := slices.IndexFunc(all, func(e traitEntry) bool { return g.S.Data.TraitGroup(e.id) == wantGrp }); i >= 0 {
+			picked = &all[i]
+		}
+	}
+	if picked == nil {
+		if i := slices.IndexFunc(all, func(e traitEntry) bool { return e.affordable }); i >= 0 {
+			picked = &all[i]
+		} else if len(all) > 0 {
+			picked = &all[0]
+		}
 	}
 	badge, note, cardH := "", "", 0
 	var noteC color.Color = muted
+	upgrading := false
 	if picked != nil {
+		upgrading = picked.have && picked.nextID != ""
 		switch {
 		case picked.have && picked.idle:
 			note = g.idleNote(picked.id)
+		case upgrading && !picked.learnable:
+			note = g.traitLockReason(of, *picked)
+		case upgrading && !picked.affordable:
+			note = fmt.Sprintf("%d단계 강화에 특성치가 %d 모자랍니다 (%d 필요, %d 있음)", picked.stage+1, picked.cost-of.Points, picked.cost, of.Points)
+		case upgrading && !g.canLearnNow(of.ID):
+			note = "탐험이나 출전 준비 중에 강화할 수 있습니다"
+		case upgrading:
+			noteC = good
+			note = fmt.Sprintf("%d단계 강화 · 특성치 %d → %d", picked.stage+1, of.Points, of.Points-picked.cost)
 		case picked.have:
-		case !picked.learnable && picked.requires != "":
-			note = "선행 특성 " + picked.requires + "을 먼저 배워야 합니다"
 		case !picked.learnable:
-			note = "아직 배울 수 없습니다"
+			note = g.traitLockReason(of, *picked)
 		case !picked.affordable:
 			note = fmt.Sprintf("특성치가 %d 모자랍니다 (%d 필요, %d 있음)", picked.cost-of.Points, picked.cost, of.Points)
 		case !g.canLearnNow(of.ID):
@@ -236,19 +253,27 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 		return nil
 	}
 	g.traitCardStyled(dst, image.Rect(r.Min.X, r.Max.Y-cardH+10, r.Max.X, r.Max.Y), picked.id, picked.group, badge, note, noteC)
-	if picked.have || !picked.learnable {
+	if (picked.have && !upgrading) || !picked.learnable {
 		return nil
+	}
+	targetID := picked.id
+	if upgrading {
+		targetID = picked.nextID
 	}
 	var learn func()
 	if picked.affordable && g.canLearnNow(of.ID) {
-		id, dep, trait, cost, pts := of.ID, of.Deputy, picked.id, picked.cost, of.Points
-		if picked.deputy && !picked.deputyStack && dep != "" {
+		id, dep, trait, cost, pts := of.ID, of.Deputy, targetID, picked.cost, of.Points
+		if picked.deputy && !picked.have && !picked.deputyStack && dep != "" {
 			learn = func() { g.askLearnConfirm(id, dep, trait, cost, pts) }
 		} else {
 			learn = func() { g.command(core.Command{Kind: "learn", Actor: id, Trait: trait}) }
 		}
 	}
-	return []action{{fmt.Sprintf("%s 배우기 · %d", g.traitName(picked.id), picked.cost), true, learn}}
+	label := fmt.Sprintf("%s 배우기 · %d", g.traitName(picked.id), picked.cost)
+	if upgrading {
+		label = fmt.Sprintf("%s %d단계 강화 · %d", g.traitName(picked.id), picked.stage+1, picked.cost)
+	}
+	return []action{{label, true, learn}}
 }
 
 // shelfShown is the entries sorted for the shelves, the ones not held left out when hide is set.
@@ -424,7 +449,8 @@ func (g *Game) officerEquipment(dst *ebiten.Image, of *core.Character, r image.R
 	var total [6]float64
 	var gearTraits []string
 	var gearFrom []string
-	for _, slot := range equipSlots {
+	slots := g.equipSlotsFor(of)
+	for _, slot := range slots {
 		if id, ok := of.Equipment[slot]; ok {
 			eq := g.S.Data.Equipment[id]
 			for i, v := range eq.Bonus {
@@ -437,7 +463,7 @@ func (g *Game) officerEquipment(dst *ebiten.Image, of *core.Character, r image.R
 	}
 	// a short or narrow screen (a phone) leaves out the sum, which the slots' grades tell too, and gives the slots
 	// the width
-	rowH := min(128, (r.Dy()-2*10)/3)
+	rowH := min(128, (r.Dy()-(len(slots)-1)*10)/len(slots))
 	compact := rowH < 120 || r.Dx()-sumW-gap < 300
 	rows := image.Rect(sum.Max.X+gap, r.Min.Y, r.Max.X, r.Max.Y)
 	if compact {
@@ -471,7 +497,7 @@ func (g *Game) officerEquipment(dst *ebiten.Image, of *core.Character, r image.R
 			y += touchH
 		}
 	}
-	for i, slot := range equipSlots {
+	for i, slot := range slots {
 		c := image.Rect(rows.Min.X, rows.Min.Y+i*(rowH+10), rows.Max.X, rows.Min.Y+i*(rowH+10)+rowH)
 		g.card(dst, c)
 		// the icon a share of the card's width, so that a narrow card keeps room for the name and the chips

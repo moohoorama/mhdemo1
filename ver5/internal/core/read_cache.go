@@ -61,29 +61,15 @@ func (e *Engine) cachedCharFX(c *Character) map[string]float64 {
 		return m
 	}
 	m := make(map[string]float64, 8)
-	var seenBuf [32]string
-	seen := seenBuf[:0]
-	add := func(s []string) {
-		for _, id := range s {
-			if slices.Contains(seen, id) {
-				continue
-			}
-			seen = append(seen, id)
-			for k, v := range e.data.Traits[id].Effects {
-				if v != 0 {
-					m[k] += v
-				}
+	active := e.traits(c)
+	for _, id := range active {
+		for k, v := range e.data.Traits[id].Effects {
+			if v != 0 {
+				m[k] += v
 			}
 		}
 	}
-	add(innate(c))
-	add(c.Learned)
-	for _, eq := range c.Equipment {
-		add(e.data.Equipment[eq].Traits)
-	}
 	if d := e.char(c.Deputy); d != nil && !d.Dead {
-		add(innate(d))
-		add(d.Learned)
 		var dupBuf [16]string
 		dup := dupBuf[:0]
 		cInnate := innate(c)

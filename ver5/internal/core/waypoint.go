@@ -16,6 +16,7 @@ type Start struct {
 	ExactLevel bool     // set every playable officer to exact Level (even below their join level), resetting points, traits and class
 	StoryGear  bool                  // keep only story-granted gear and chapter-tier plain gear instead of filling the warehouse with all gear
 	Random     content.RandomOptions // optional trait randomizer mode
+	RuleSet    string                // "" / "legacy" or "reform"
 }
 
 // NewAt starts a game at a waypoint as NewAtWith does with nothing told: no battle left a flag.
@@ -37,7 +38,13 @@ func NewAtWith(d *content.Data, seed uint64, node, difficulty string, start Star
 	if start.Level < 0 || start.Level > d.Rules.MaxLevel {
 		return nil, fail("BadLevel")
 	}
-	e, err := beginAtWith(d, seed, difficulty, start.Random)
+	if rs := content.NormalizeRuleSet(start.RuleSet); rs != "" {
+		var err error
+		if d, err = d.ForRuleSet(rs); err != nil {
+			return nil, err
+		}
+	}
+	e, err := beginAtWithRuleSet(d, seed, difficulty, start.Random, start.RuleSet)
 	if err != nil {
 		return nil, err
 	}

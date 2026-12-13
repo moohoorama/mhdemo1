@@ -21,12 +21,54 @@ var byPrice = tableSort{"price", 2}
 const gainH = 68
 
 type shopView struct {
-	of   string
-	sell bool
-	list tableList
-	pick string
-	n    int
-	info equipChip // a badge of the thing picked, shown in full
+	of      string
+	sell    bool
+	upgrade bool
+	list    tableList
+	pick    string
+	n       int
+	info    equipChip // a badge of the thing picked, shown in full
+}
+
+type smithRow struct {
+	key, actor, slot, item, to string
+	cost                       int
+	ok                         bool
+}
+
+func (g *Game) smithRows(o core.Observation) []smithRow {
+	rows := []smithRow{}
+	for _, c := range g.roster(o) {
+		if c.Dead {
+			continue
+		}
+		for _, slot := range g.equipSlotsFor(&c) {
+			id := c.Equipment[slot]
+			if id == "" {
+				continue
+			}
+			eq := g.S.Data.Equipment[id]
+			if eq.UpgradeTo != "" && eq.UpgradeCost > 0 {
+				rows = append(rows, smithRow{
+					key: c.ID + "|" + slot + "|" + id, actor: c.ID, slot: slot, item: id, to: eq.UpgradeTo,
+					cost: eq.UpgradeCost, ok: o.Money >= eq.UpgradeCost,
+				})
+			}
+		}
+	}
+	for _, id := range sorted(o.Warehouse) {
+		if o.Warehouse[id] < 1 {
+			continue
+		}
+		eq := g.S.Data.Equipment[id]
+		if eq.UpgradeTo != "" && eq.UpgradeCost > 0 {
+			rows = append(rows, smithRow{
+				key: "||" + id, item: id, to: eq.UpgradeTo,
+				cost: eq.UpgradeCost, ok: o.Money >= eq.UpgradeCost,
+			})
+		}
+	}
+	return rows
 }
 
 // shopRows are what the shop sells with what the party has of each, or what the party owns that it buys
@@ -75,11 +117,27 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 	left, right := x+28, x+w-28
 	g.label(dst, shop.Name, float64(left+4), float64(y+34), 20, gold)
 	g.moneyLabel(dst, float64(x+w-120), float64(y+36), 16) // left of the window's 닫기
-	for i, tab := range []string{"사기", "팔기 (반값)"} {
-		sell := i == 1
-		g.choiceBtn(dst, image.Rect(left+i*146, y+74, left+i*146+140, y+106), tab, v.sell == sell, func() {
-			*v = shopView{of: v.of, sell: sell, list: tableList{order: byPrice}}
+	tabs := []string{"사기", "팔기 (반값)"}
+	if shop.Smith {
+		tabs = append(tabs, "장비 강화")
+	} else if v.upgrade {
+		v.upgrade = false
+	}
+	curTab := 0
+	if v.sell {
+		curTab = 1
+	} else if v.upgrade {
+		curTab = 2
+	}
+	for i, tab := range tabs {
+		i := i
+		g.choiceBtn(dst, image.Rect(left+i*146, y+74, left+i*146+140, y+106), tab, curTab == i, func() {
+			*v = shopView{of: v.of, sell: i == 1, upgrade: i == 2, list: tableList{order: byPrice}}
 		})
+	}
+	if v.upgrade {
+		g.shopUpgradeBody(dst, o, v, left, right, y, h)
+		return
 	}
 
 	rows := g.shopRows(o, person.Shop, v.sell)
@@ -256,6 +314,130 @@ func (g *Game) shopGainStrip(dst *ebiten.Image, o core.Observation, item string,
 		g.label(dst, g.equipmentReason(up), float64(x+face+8), float64(y+24), 13, guideYellow[1])
 		x += step
 	}
+}
+
+// shopUpgradeBody draws the blacksmith's 장비 강화 tab: upgradeable worn/warehouse gear, trait diff preview, and confirm.
+func (g *Game) shopUpgradeBody(dst *ebiten.Image, o core.Observation, v *shopView, left, right, y, h int) {
+	rows := g.smithRows(o)
+	at := slices.IndexFunc(rows, func(r smithRow) bool { return r.key == v.pick })
+	var picked *smithRow
+	if at >= 0 {
+		r := rows[at]
+		picked = &r
+	} else if len(rows) > 0 {
+		v.pick = rows[0].key
+		r := rows[0]
+		picked = &r
+	} else {
+		v.pick = ""
+	}
+	cols := []column[smithRow]{
+		{key: "name", label: "장비", w: 240, text: true, left: true, pad: 34,
+			get: func(r *smithRow) (string, float64) { return g.itemName(r.item), 0 },
+			after: func(dst *ebiten.Image, r *smithRow, cell image.Rectangle) {
+				g.itemIconByID(dst, r.item, float64(cell.Min.X+4), float64(cell.Min.Y+(cell.Dy()-24)/2), .68, false)
+				if done, total := g.equipUpgradeProgress(r.item); total > 0 {
+					nx := float64(cell.Min.X+34) + g.width(g.itemName(r.item), 15) + 6
+					drawEquipPips(dst, nx, float64(cell.Min.Y+cell.Dy()/2), done, total)
+				}
+			}},
+		{key: "holder", label: "소지", w: 130, text: true,
+			get: func(r *smithRow) (string, float64) {
+				if r.actor != "" {
+					return g.name(r.actor) + " 착용", 0
+				}
+				return "창고", 0
+			}},
+		{key: "trait", label: "강화 특성", w: 210, text: true,
+			get: func(r *smithRow) (string, float64) {
+				nextEq := g.S.Data.Equipment[r.to]
+				if len(nextEq.Traits) > 0 {
+					tid := nextEq.Traits[0]
+					st := g.S.Data.TraitStage(tid)
+					if st > 0 {
+						return fmt.Sprintf("%s %d단계", g.traitName(tid), st), 0
+					}
+					return g.traitName(tid), 0
+				}
+				return "—", 0
+			}},
+		{key: "price", label: "비용", w: 120,
+			get: func(r *smithRow) (string, float64) { return fmt.Sprintf("%d원", r.cost), float64(r.cost) }},
+	}
+	drawTable(g, dst, &v.list, table[smithRow]{
+		cols: cols, rowH: 36, headH: 32, size: 15, center: true,
+		empty:    "강화할 수 있는 장비가 없습니다.",
+		dim:      func(r *smithRow) bool { return !r.ok },
+		selected: func(r *smithRow) bool { return r.key == v.pick },
+		pick:     func(r *smithRow) { v.pick = r.key },
+	}, rows, image.Rect(left, y+118, right, y+h-272))
+
+	box := image.Rect(left, y+h-264, right, y+h-72)
+	rect(dst, float32(box.Min.X), float32(box.Min.Y), float32(box.Dx()), float32(box.Dy()), color.NRGBA{R: 255, G: 240, B: 210, A: 12})
+	var doUpgrade func()
+	if picked == nil {
+		g.label(dst, "강화 가능한 특성을 가진 장비를 가져오면 다음 단계로 강화할 수 있습니다.", float64(box.Min.X+16), float64(box.Min.Y+16), 14, muted)
+	} else {
+		bx, by := box.Min.X+16, box.Min.Y+14
+		curEq := g.S.Data.Equipment[picked.item]
+		nextEq := g.S.Data.Equipment[picked.to]
+		g.itemIconByID(dst, picked.item, float64(bx+3), float64(by+3), .75, false)
+		tx := float64(bx + 40)
+		g.label(dst, curEq.Name, tx, float64(by+2), 19, ink)
+		tx += g.width(curEq.Name, 19) + 6
+		if done, total := g.equipUpgradeProgress(picked.item); total > 0 {
+			drawEquipPips(dst, tx, float64(by+15), done, total)
+			tx += equipPipsWidth(total) + 6
+		}
+		tx += 4
+		drawRightArrow(dst, float32(tx), float32(by+15), 14, 10, gold)
+		tx += 24
+		g.label(dst, nextEq.Name, tx, float64(by+2), 19, gold)
+		if done, total := g.equipUpgradeProgress(picked.to); total > 0 {
+			drawEquipPips(dst, tx+g.width(nextEq.Name, 19)+6, float64(by+15), done, total)
+		}
+		costStr := fmt.Sprintf("강화비 %d원", picked.cost)
+		g.label(dst, costStr, float64(box.Max.X-16)-g.width(costStr, 14), float64(by+6), 14, ink)
+
+		desc := nextEq.Desc
+		wrapped := wrapWidth(desc, g.face(14), float64(box.Dx()-32))
+		g.label(dst, wrapped, float64(bx), float64(by+40), 14, ink)
+
+		cx, cy := float64(bx), float64(by+44)+float64(strings.Count(wrapped, "\n")+1)*21
+		for _, c := range itemChips(curEq.Traits, nil, nil) {
+			chip := c
+			cx = g.chip(dst, c, cx, cy, func() { v.info = chip }) + 10
+		}
+		if len(curEq.Traits) > 0 && len(nextEq.Traits) > 0 {
+			drawRightArrow(dst, float32(cx), float32(cy+traitIconSize/2), 12, 9, gold)
+			cx += 22
+		}
+		for _, c := range itemChips(nextEq.Traits, nil, nil) {
+			chip := c
+			cx = g.chip(dst, c, cx, cy, func() { v.info = chip }) + 10
+		}
+
+		after := o.Money - picked.cost
+		msg, col := fmt.Sprintf("강화비 %d원   돈 %d → %d", picked.cost, o.Money, after), color.Color(ink)
+		if !picked.ok {
+			msg, col = fmt.Sprintf("돈이 %d원 모자랍니다", picked.cost-o.Money), bad
+		} else {
+			p := *picked
+			question := fmt.Sprintf("%s을(를) %s(으)로 강화하시겠습니까?\n소지금 %d원 → %d원", curEq.Name, nextEq.Name, o.Money, after)
+			doUpgrade = func() {
+				g.askWith(question, "강화", "그만두기", func() {
+					g.request(session.Request{
+						Op:      "command",
+						Command: core.Command{Kind: "upgrade_equip", Target: g.shopFrom, Actor: p.actor, Item: p.item, Slot: p.slot},
+					})
+					g.sfx("shop-buy")
+					v.pick = ""
+				})
+			}
+		}
+		g.label(dst, msg, float64(box.Max.X-16)-g.width(msg, 14), float64(box.Max.Y-40), 14, col)
+	}
+	g.overlayActs = append(g.overlayActs, action{"강화하기", true, doUpgrade})
 }
 
 // itemDesc is what a thing does, equipment or item.

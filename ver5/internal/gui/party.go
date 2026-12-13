@@ -68,7 +68,7 @@ func (g *Game) belongings(o core.Observation) []belonging {
 		}
 	}
 	for _, c := range g.roster(o) {
-		for _, slot := range equipSlots {
+		for _, slot := range g.equipSlotsFor(&c) {
 			if id, ok := c.Equipment[slot]; ok {
 				b := add(id)
 				b.wearer = append(b.wearer, g.name(c.ID))

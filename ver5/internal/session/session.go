@@ -31,8 +31,9 @@ type Request struct {
 	Revision    *uint64      `json:"revision,omitempty"`
 	Command     core.Command `json:"command"`
 	Actor, Slot string
-	Node        string            `json:"node,omitempty"`       // the waypoint a jump starts at
+	Node        string                `json:"node,omitempty"`       // the waypoint a jump starts at
 	Difficulty  string                `json:"difficulty,omitempty"` // a new game's difficulty; none is normal
+	RuleSet     string                `json:"ruleset,omitempty"`    // trait dataset: "" / "legacy" or "reform"
 	Random      content.RandomOptions `json:"random,omitempty"`     // optional trait randomizer settings for new/jump
 	Flags       []string              `json:"flags,omitempty"`      // a jump: the battle flags the story before left
 	Level       int               `json:"level,omitempty"`      // a jump: the party's level; none is the next battle's
@@ -132,7 +133,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		e, err := core.NewGameWithRandom(s.sourceData(), q.Seed, q.Difficulty, q.Random)
+		e, err := core.NewGameWithOptions(s.sourceData(), q.Seed, q.Difficulty, q.Random, q.RuleSet)
 		if err != nil {
 			return nil, err
 		}
@@ -149,7 +150,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		e, err := core.NewAtWith(s.sourceData(), q.Seed, q.Node, q.Difficulty, core.Start{Flags: q.Flags, Level: q.Level, Random: q.Random})
+		e, err := core.NewAtWith(s.sourceData(), q.Seed, q.Node, q.Difficulty, core.Start{Flags: q.Flags, Level: q.Level, Random: q.Random, RuleSet: q.RuleSet})
 		if err != nil {
 			return nil, err
 		}

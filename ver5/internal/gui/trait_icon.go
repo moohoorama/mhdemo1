@@ -1,9 +1,11 @@
 package gui
 
 import (
+	"image"
 	"image/color"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/vector"
 )
 
 // A trait's icon is its kind's picture (책략 a scroll, 전법 crossed weapons, 특기 a medallion),
@@ -39,6 +41,178 @@ var toneInk = map[string]color.NRGBA{
 
 // debuffHalo rims the near-black debuff icon so it reads on the dark windows.
 var debuffHalo = color.NRGBA{R: 200, G: 184, B: 216, A: 255}
+
+// Harmonized traditional SRPG tier palette matching the game's dark walnut lacquer,
+// celadon-silver (pillDep/depRim), and imperial cinnabar-gold (title seal/gold) look & feel.
+var (
+	tier1Bg    = color.NRGBA{R: 46, G: 32, B: 25, A: 255}
+	tier1Rim   = color.NRGBA{R: 158, G: 132, B: 92, A: 255}
+	tier1Pip   = color.NRGBA{R: 214, G: 194, B: 158, A: 255}
+
+	tier2Bg    = color.NRGBA{R: 32, G: 48, B: 62, A: 255}
+	tier2Rim   = color.NRGBA{R: 134, G: 184, B: 218, A: 255}
+	tier2Inner = color.NRGBA{R: 188, G: 222, B: 242, A: 72}
+	tier2Ink   = color.NRGBA{R: 224, G: 240, B: 250, A: 255}
+	tier2Pip   = color.NRGBA{R: 146, G: 198, B: 232, A: 255}
+
+	tier3Bg    = color.NRGBA{R: 68, G: 29, B: 23, A: 255}
+	tier3Outer = color.NRGBA{R: 182, G: 62, B: 44, A: 255}
+	tier3Rim   = color.NRGBA{R: 232, G: 190, B: 92, A: 255}
+	tier3Inner = color.NRGBA{R: 255, G: 232, B: 152, A: 84}
+	tier3Ink   = color.NRGBA{R: 255, G: 238, B: 170, A: 255}
+	tier3Pip   = color.NRGBA{R: 242, G: 204, B: 98, A: 255}
+)
+
+// drawTierChipFrame draws a crisp square-edged lacquer/celadon-silver/cinnabar-gold chip frame
+// harmonized with the game's existing UI skin.
+func drawTierChipFrame(dst *ebiten.Image, r image.Rectangle, stage int, hover bool) {
+	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
+	lift := func(c color.NRGBA) color.NRGBA {
+		if !hover {
+			return c
+		}
+		return color.NRGBA{R: uint8(min(255, int(c.R)+16)), G: uint8(min(255, int(c.G)+14)), B: uint8(min(255, int(c.B)+12)), A: c.A}
+	}
+	switch {
+	case stage >= 3:
+		rect(dst, x, y, w, h, lift(tier3Bg))
+		// Restrained imperial cinnabar outer frame + antique gold inner frame + subtle top gleam
+		strokeRect(dst, x-1, y-1, w+2, h+2, 1.5, tier3Outer)
+		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1.5, tier3Rim)
+		rect(dst, x+2, y+2, w-4, 1, tier3Inner)
+	case stage == 2:
+		rect(dst, x, y, w, h, lift(tier2Bg))
+		// Restrained celadon-silver bevel frame matching the game's depRim palette
+		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1.5, tier2Rim)
+		rect(dst, x+2, y+2, w-4, 1, tier2Inner)
+	default:
+		rect(dst, x, y, w, h, lift(tier1Bg))
+		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, tier1Rim)
+	}
+}
+
+// stagePipsWidth returns the horizontal pixel span of maxStage crisp pixel pips.
+func stagePipsWidth(maxStage int) float64 {
+	if maxStage <= 1 {
+		return 0
+	}
+	return float64(maxStage*7 - 2)
+}
+
+// drawStagePips draws maxStage crisp 5x5 square pips centred at cy:
+// owned stages are filled in the stage's harmonized ink colour; unowned stages are hollow 1px frames.
+func drawStagePips(dst *ebiten.Image, x, cy float64, stage, maxStage int) {
+	if maxStage <= 1 {
+		return
+	}
+	onC := tier1Pip
+	if stage == 2 {
+		onC = tier2Pip
+	} else if stage >= 3 {
+		onC = tier3Pip
+	}
+	offRim := color.NRGBA{R: 168, G: 152, B: 132, A: 120}
+	for i := 1; i <= maxStage; i++ {
+		px := float32(x) + float32((i-1)*7)
+		py := float32(cy) - 2.5
+		if i <= stage {
+			rect(dst, px, py, 5, 5, onC)
+		} else {
+			strokeRect(dst, px+.5, py+.5, 4, 4, 1, offRim)
+		}
+	}
+}
+
+// drawEquipPips draws total crisp 5x5 square pips for an upgradeable equipment item:
+// completed upgrades (1..done) are filled squares, remaining un-upgraded slots are hollow 1px frames.
+func drawEquipPips(dst *ebiten.Image, x, cy float64, done, total int) {
+	if total <= 0 {
+		return
+	}
+	onC := tier3Pip
+	offRim := color.NRGBA{R: 184, G: 166, B: 140, A: 180}
+	for i := 1; i <= total; i++ {
+		px := float32(x) + float32((i-1)*7)
+		py := float32(cy) - 2.5
+		if i <= done {
+			rect(dst, px, py, 5, 5, onC)
+		} else {
+			strokeRect(dst, px+.5, py+.5, 4, 4, 1, offRim)
+		}
+	}
+}
+
+// equipPipsWidth returns the horizontal pixel span of total equipment upgrade pips.
+func equipPipsWidth(total int) float64 {
+	if total <= 0 {
+		return 0
+	}
+	return float64(total*7 - 2)
+}
+
+// tierTextColor returns the crisp readable ink colour for a held trait at stage.
+func tierTextColor(stage int) color.NRGBA {
+	switch {
+	case stage >= 3:
+		return tier3Ink
+	case stage == 2:
+		return tier2Ink
+	default:
+		return ink
+	}
+}
+
+// traitLabel draws a trait name cleanly using the harmonized tier text ink (no blurry outline).
+func (g *Game) traitLabel(dst *ebiten.Image, name, tone string, stage int, x, y, size float64) {
+	c := tierTextColor(stage)
+	if stage <= 1 {
+		if tc, ok := toneInk[tone]; ok {
+			c = tc
+		}
+	}
+	g.label(dst, name, x, y, size, c)
+}
+
+// drawUpArrow draws a crisp filled upward triangle centred at (cx, cy), replacing unicode arrow glyphs.
+func drawUpArrow(dst *ebiten.Image, cx, cy, w, h float32, c color.NRGBA) {
+	var p vector.Path
+	p.MoveTo(cx, cy-h/2)
+	p.LineTo(cx+w/2, cy+h/2)
+	p.LineTo(cx-w/2, cy+h/2)
+	p.Close()
+	op := &vector.DrawPathOptions{AntiAlias: true}
+	op.ColorScale.ScaleWithColor(c)
+	fillPath(dst, &p, op)
+}
+
+// drawRightArrow draws a crisp filled right-pointing arrow inside [x, x+w] centred at cy.
+func drawRightArrow(dst *ebiten.Image, x, cy, w, h float32, c color.NRGBA) {
+	shaftH := h * .34
+	headW := w * .45
+	var p vector.Path
+	p.MoveTo(x, cy-shaftH/2)
+	p.LineTo(x+w-headW, cy-shaftH/2)
+	p.LineTo(x+w-headW, cy-h/2)
+	p.LineTo(x+w, cy)
+	p.LineTo(x+w-headW, cy+h/2)
+	p.LineTo(x+w-headW, cy+shaftH/2)
+	p.LineTo(x, cy+shaftH/2)
+	p.Close()
+	op := &vector.DrawPathOptions{AntiAlias: true}
+	op.ColorScale.ScaleWithColor(c)
+	fillPath(dst, &p, op)
+}
+
+// uiPill draws a compact native-styled GUI pill badge at (x, y) and returns its width.
+func (g *Game) uiPill(dst *ebiten.Image, x, y float64, label string, size float64, bg, rim, fg color.Color) float64 {
+	padX := 8.0
+	h := size*1.45 + 6
+	w := g.width(label, size) + padX*2
+	rect(dst, float32(x), float32(y), float32(w), float32(h), bg)
+	strokeRect(dst, float32(x)+.5, float32(y)+.5, float32(w)-1, float32(h)-1, 1, rim)
+	g.label(dst, label, x+padX, y+(h-size*1.45)/2, size, fg)
+	return w
+}
 
 // traitLook is a trait's kind and tone.
 func (g *Game) traitLook(id string) (kind, tone string) {

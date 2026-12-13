@@ -416,9 +416,19 @@ func (e *Engine) SetDifficulty(id string) error {
 // with ChangedContent, which RestoreChanged takes anyway.
 func Restore(d *content.Data, s State) (*Engine, error) { return reported(restore(d, cloneState(s), true)) }
 
+func slotMatches(equipSlot, slot string) bool {
+	return equipSlot == slot || (equipSlot == "accessory" && slot == "accessory2")
+}
+
 // RestoreChanged restores a state saved before the data last changed (while the game is still being
 // made, a save should outlive an edited line or map); the engine carries the data's hash from then on.
 func RestoreChanged(d *content.Data, s State) (*Engine, error) {
+	if rs := content.NormalizeRuleSet(s.RuleSet); rs != "" && d.RuleSet != rs {
+		var err error
+		if d, err = d.ForRuleSet(rs); err != nil {
+			return nil, fail("IncompatibleSave")
+		}
+	}
 	s = copyOf(s)
 	s.ContentHash = d.Hash
 	adaptCharacters(d, &s)
@@ -476,7 +486,7 @@ func adaptCharacters(d *content.Data, s *State) {
 		held := append(append([]string{}, innate(o)...), o.Learned...)
 		for _, slot := range slices.Sorted(maps.Keys(o.Equipment)) {
 			eq := o.Equipment[slot]
-			if v, ok := d.Equipment[eq]; ok && v.Slot == slot && (d.Carries(d.Classes[o.Class], held, v) || slices.Contains(o.Gifts, eq)) {
+			if v, ok := d.Equipment[eq]; ok && slotMatches(v.Slot, slot) && (d.Carries(d.Classes[o.Class], held, v) || slices.Contains(o.Gifts, eq)) {
 				continue
 			}
 			delete(o.Equipment, slot)
@@ -513,6 +523,12 @@ func corrupt(code, format string, a ...any) error {
 // one cell) always fails. A state that only breaks a rule (gear the class cannot carry, a status the list lacks)
 // fails too, unless lenientRestore: then the engine runs it and the mismatch comes back as a warning.
 func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, error) {
+	if rs := content.NormalizeRuleSet(s.RuleSet); rs != "" && d.RuleSet != rs {
+		var err error
+		if d, err = d.ForRuleSet(rs); err != nil {
+			return nil, nil, fail("IncompatibleSave")
+		}
+	}
 	R := d.Rules
 	if s.AI != AIPolicyVersion || !knownDifficulty(d, s.Difficulty) || s.Format != 5 || s.Core != CoreVersion || s.Rules != RulesVersion || s.Content != d.Version {
 		return nil, nil, fail("IncompatibleSave")
@@ -633,7 +649,7 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 		for slot, eq := range o.Equipment {
 			v := d.Equipment[eq]
 			var err error
-			if v.Slot != slot {
+			if !slotMatches(v.Slot, slot) {
 				err = soft("CorruptSave", "character %s: %s (a %s) in %s", o.ID, eq, v.Slot, slot)
 			} else if !d.Carries(d.Classes[o.Class], held, v) && !slices.Contains(o.Gifts, eq) {
 				err = soft("CorruptSave", "character %s: class %s cannot carry %s in %s", o.ID, o.Class, eq, slot)

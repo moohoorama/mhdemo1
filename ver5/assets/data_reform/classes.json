@@ -1,0 +1,1839 @@
+{
+  "ReplaceClasses": true,
+  "Classes": {
+    "light_infantry": {
+      "Name": "경보병",
+      "Desc": "기본 보병. 검과 갑옷으로 전선을 지킨다.",
+      "Terrain": "infantry",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        12,
+        10,
+        5,
+        7,
+        8,
+        18
+      ],
+      "HPFactor": 3,
+      "MPBase": 14,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "light_infantry",
+      "Portrait": "light_infantry",
+      "Pool": [
+        "diagonal",
+        "fire",
+        "brace_prep"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "diagonal"
+        }
+      ],
+      "Promotes": [
+        "heavy_infantry",
+        "pikeman"
+      ]
+    },
+    "commoner": {
+      "Name": "민중",
+      "Desc": "싸울 줄 모르는 백성. 공격도 반격도 하지 못한다.",
+      "Terrain": "infantry",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 0,
+      "Bonus": [
+        12,
+        10,
+        5,
+        7,
+        8,
+        18
+      ],
+      "HPFactor": 3,
+      "MPBase": 14,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "light_infantry",
+      "Portrait": "light_infantry",
+      "Pool": [],
+      "Promotes": []
+    },
+    "heavy_infantry": {
+      "Name": "중보병",
+      "Desc": "두꺼운 갑옷의 보병.",
+      "Terrain": "infantry",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        13,
+        12,
+        5,
+        8,
+        9,
+        19
+      ],
+      "HPFactor": 3,
+      "MPBase": 20,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "heavy_infantry",
+      "Portrait": "heavy_infantry",
+      "Pool": [
+        "deputy_appoint",
+        "iron_armor",
+        "formation_guard",
+        "castle_footing"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "deputy_appoint"
+        },
+        {
+          "Level": 20,
+          "Trait": "brace_prep"
+        }
+      ],
+      "Promotes": [
+        "guards"
+      ]
+    },
+    "pikeman": {
+      "Name": "장창병",
+      "Desc": "긴 창을 쓰는 중급 창병. '장창'을 익히면 두 칸 앞의 적까지 찌른다.",
+      "Terrain": "infantry",
+      "Attack": "melee",
+      "Weapon": "spear",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        14,
+        11,
+        5,
+        9,
+        8,
+        19
+      ],
+      "HPFactor": 3,
+      "MPBase": 20,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "pikeman",
+      "Portrait": "pikeman",
+      "Pool": [
+        "deputy_appoint",
+        "long_spear",
+        "assist",
+        "spell_slowness"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "long_spear"
+        }
+      ],
+      "Promotes": [
+        "chariot"
+      ]
+    },
+    "chariot": {
+      "Name": "전차대",
+      "Desc": "말이 끄는 수레 위에서 긴 창으로 찌르는 정예 창병.",
+      "Terrain": "cavalry",
+      "Scene": "infantry_noncombat",
+      "Attack": "melee",
+      "Weapon": "spear",
+      "Armor": "armor",
+      "Move": 6,
+      "Range": 1,
+      "Bonus": [
+        16,
+        12,
+        5,
+        9,
+        9,
+        19
+      ],
+      "HPFactor": 3,
+      "MPBase": 24,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "chariot",
+      "Portrait": "chariot",
+      "Pool": [
+        "extra_sub_slot",
+        "siegecraft",
+        "mobile_tactics",
+        "charge",
+        "trample"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "long_spear"
+        },
+        {
+          "Level": 30,
+          "Trait": "vital_strike"
+        },
+        {
+          "Level": 40,
+          "Trait": "mobile_tactics"
+        },
+        {
+          "Level": 40,
+          "Trait": "mobile_tactics_2"
+        },
+        {
+          "Level": 50,
+          "Trait": "assist"
+        },
+        {
+          "Level": 60,
+          "Trait": "pierce"
+        }
+      ],
+      "Tags": [
+        "mounted"
+      ]
+    },
+    "guards": {
+      "Name": "근위병",
+      "Desc": "주군을 지키는 정예 보병.",
+      "Terrain": "infantry",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        14,
+        14,
+        5,
+        9,
+        10,
+        20
+      ],
+      "HPFactor": 3,
+      "MPBase": 26,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "guards",
+      "Portrait": "guards",
+      "Pool": [
+        "extra_sub_slot",
+        "shield_art",
+        "siegecraft",
+        "composure",
+        "hold_ground"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "deputy_appoint"
+        },
+        {
+          "Level": 20,
+          "Trait": "brace_prep"
+        },
+        {
+          "Level": 30,
+          "Trait": "shield_art"
+        },
+        {
+          "Level": 40,
+          "Trait": "brace_prep_2"
+        },
+        {
+          "Level": 50,
+          "Trait": "iron_armor"
+        },
+        {
+          "Level": 60,
+          "Trait": "composure"
+        }
+      ]
+    },
+    "light_cavalry": {
+      "Name": "경기병",
+      "Desc": "기본 기병. 빠르게 달려 적진을 흔든다.",
+      "Terrain": "cavalry",
+      "Scene": "infantry_noncombat",
+      "Attack": "melee",
+      "Weapon": "spear",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        14,
+        8,
+        4,
+        9,
+        8,
+        14
+      ],
+      "HPFactor": 3,
+      "MPBase": 12,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "light_cavalry",
+      "Shoot": "horse_archer",
+      "Portrait": "light_cavalry",
+      "Pool": [
+        "dash",
+        "accuracy_up",
+        "grass_footing"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "grass_footing"
+        }
+      ],
+      "Tags": [
+        "mounted"
+      ],
+      "Promotes": [
+        "heavy_cavalry",
+        "horse_archer"
+      ]
+    },
+    "heavy_cavalry": {
+      "Name": "중기병",
+      "Desc": "갑옷을 두른 기병.",
+      "Terrain": "cavalry",
+      "Scene": "infantry_noncombat",
+      "Attack": "melee",
+      "Weapon": "spear",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        14,
+        11,
+        4,
+        9,
+        9,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 18,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "heavy_cavalry",
+      "Shoot": "horse_archer",
+      "Portrait": "heavy_cavalry",
+      "Pool": [
+        "deputy_appoint",
+        "counter_ward",
+        "magic_ward",
+        "melee_ward"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "grass_footing"
+        },
+        {
+          "Level": 20,
+          "Trait": "dash"
+        }
+      ],
+      "Tags": [
+        "mounted"
+      ],
+      "Promotes": [
+        "royal_guard"
+      ]
+    },
+    "horse_archer": {
+      "Name": "궁기병",
+      "Desc": "말 위에서 활을 쏘는 중급 기병.",
+      "Terrain": "cavalry",
+      "Scene": "infantry_noncombat",
+      "Attack": "ranged",
+      "Weapon": "bow",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 3,
+      "Bonus": [
+        15,
+        10,
+        5,
+        9,
+        8,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 18,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "horse_archer",
+      "Portrait": "horse_archer",
+      "MinRange": 2,
+      "Pool": [
+        "deputy_appoint",
+        "aim_prep",
+        "spell_slowness",
+        "close_shot"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "grass_footing"
+        },
+        {
+          "Level": 20,
+          "Trait": "spell_slowness"
+        },
+        {
+          "Level": 20,
+          "Trait": "dash"
+        }
+      ],
+      "Tags": [
+        "mounted"
+      ],
+      "Promotes": [
+        "horse_crossbow"
+      ]
+    },
+    "horse_crossbow": {
+      "Name": "노기병",
+      "Desc": "말 위에서 석궁을 쏘는 정예 기병.",
+      "Terrain": "cavalry",
+      "Scene": "infantry_noncombat",
+      "Attack": "ranged",
+      "Weapon": "bow",
+      "Armor": "armor",
+      "Move": 6,
+      "Range": 3,
+      "Bonus": [
+        17,
+        10,
+        5,
+        10,
+        9,
+        16
+      ],
+      "HPFactor": 3,
+      "MPBase": 24,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "horse_crossbow",
+      "Portrait": "horse_crossbow",
+      "MinRange": 2,
+      "Pool": [
+        "extra_sub_slot",
+        "fire_arrow_art",
+        "armor_pierce",
+        "range_power"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "grass_footing"
+        },
+        {
+          "Level": 20,
+          "Trait": "dash"
+        },
+        {
+          "Level": 30,
+          "Trait": "fire_arrow_art"
+        },
+        {
+          "Level": 40,
+          "Trait": "spell_slowness"
+        },
+        {
+          "Level": 40,
+          "Trait": "aim_prep"
+        }
+      ],
+      "Tags": [
+        "mounted"
+      ]
+    },
+    "royal_guard": {
+      "Name": "친위대",
+      "Desc": "군주 직속의 정예 기병.",
+      "Terrain": "cavalry",
+      "Scene": "infantry_noncombat",
+      "Attack": "melee",
+      "Weapon": "spear",
+      "Armor": "armor",
+      "Move": 6,
+      "Range": 1,
+      "Bonus": [
+        17,
+        12,
+        5,
+        9,
+        9,
+        16
+      ],
+      "HPFactor": 3,
+      "MPBase": 24,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "royal_guard",
+      "Shoot": "horse_archer",
+      "Portrait": "royal_guard",
+      "Pool": [
+        "extra_sub_slot",
+        "diagonal",
+        "vital_strike",
+        "armor_pierce",
+        "swiftness"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "grass_footing"
+        },
+        {
+          "Level": 20,
+          "Trait": "dash"
+        },
+        {
+          "Level": 30,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 40,
+          "Trait": "accuracy_up"
+        },
+        {
+          "Level": 50,
+          "Trait": "charge_aim"
+        },
+        {
+          "Level": 50,
+          "Trait": "charge_aim_2"
+        },
+        {
+          "Level": 50,
+          "Trait": "charge_aim_3"
+        },
+        {
+          "Level": 60,
+          "Trait": "vital_strike"
+        }
+      ],
+      "Tags": [
+        "mounted"
+      ]
+    },
+    "archer": {
+      "Name": "궁병",
+      "Desc": "활로 멀리서 적을 쏜다.",
+      "Terrain": "archer",
+      "Attack": "ranged",
+      "Weapon": "bow",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 3,
+      "Bonus": [
+        11,
+        6,
+        5,
+        10,
+        9,
+        14
+      ],
+      "HPFactor": 3,
+      "MPBase": 14,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "archer",
+      "Portrait": "archer",
+      "MinRange": 2,
+      "Pool": [
+        "accuracy_up",
+        "aim_prep",
+        "snipe_prep"
+      ],
+      "Promotes": [
+        "crossbow"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "accuracy_up"
+        }
+      ]
+    },
+    "crossbow": {
+      "Name": "노병",
+      "Desc": "강한 쇠뇌를 쏘는 궁병.",
+      "Terrain": "archer",
+      "Attack": "ranged",
+      "Weapon": "bow",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 3,
+      "Bonus": [
+        13,
+        7,
+        5,
+        11,
+        9,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 20,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "crossbow",
+      "Portrait": "crossbow",
+      "MinRange": 2,
+      "Pool": [
+        "deputy_appoint",
+        "water",
+        "fire_arrow_art",
+        "highland_shot"
+      ],
+      "Promotes": [
+        "repeating_crossbow",
+        "catapult"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "accuracy_up"
+        },
+        {
+          "Level": 20,
+          "Trait": "fire_arrow_art"
+        }
+      ]
+    },
+    "repeating_crossbow": {
+      "Name": "연노병",
+      "Desc": "연발 쇠뇌를 쏘는 정예 궁병.",
+      "Terrain": "archer",
+      "Attack": "ranged",
+      "Weapon": "bow",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 3,
+      "Bonus": [
+        15,
+        7,
+        5,
+        12,
+        10,
+        16
+      ],
+      "HPFactor": 3,
+      "MPBase": 26,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "repeating_crossbow",
+      "Portrait": "repeating_crossbow",
+      "MinRange": 2,
+      "Pool": [
+        "extra_sub_slot",
+        "pierce",
+        "range_power",
+        "dense_fire",
+        "double_power"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "accuracy_up"
+        },
+        {
+          "Level": 20,
+          "Trait": "fire_arrow_art"
+        },
+        {
+          "Level": 30,
+          "Trait": "evade_up"
+        },
+        {
+          "Level": 50,
+          "Trait": "snipe_prep"
+        },
+        {
+          "Level": 60,
+          "Trait": "pierce"
+        }
+      ]
+    },
+    "catapult": {
+      "Name": "발석거",
+      "Desc": "돌을 포물선으로 멀리 던져 떨어진 자리 주변까지 친다. 이동이 느리다.",
+      "Terrain": "machine",
+      "Attack": "ranged",
+      "Weapon": "bow",
+      "Armor": "armor",
+      "Move": 4,
+      "Range": 3,
+      "Bonus": [
+        14,
+        8,
+        5,
+        11,
+        11,
+        16
+      ],
+      "HPFactor": 3,
+      "MPBase": 26,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "catapult",
+      "Portrait": "catapult",
+      "MinRange": 2,
+      "Pool": [
+        "extra_sub_slot",
+        "siegecraft",
+        "range_shot",
+        "stone_mark",
+        "emplaced_reach"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "accuracy_up"
+        },
+        {
+          "Level": 20,
+          "Trait": "fire_arrow_art"
+        },
+        {
+          "Level": 30,
+          "Trait": "evade_up"
+        },
+        {
+          "Level": 50,
+          "Trait": "range_shot"
+        },
+        {
+          "Level": 50,
+          "Trait": "range_shot_2"
+        },
+        {
+          "Level": 60,
+          "Trait": "siegecraft"
+        }
+      ],
+      "Tags": [
+        "siege"
+      ]
+    },
+    "scholar": {
+      "Name": "서생",
+      "Desc": "초열과 구휼을 쓰는 문관.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        6,
+        7,
+        12,
+        8,
+        9,
+        13
+      ],
+      "HPFactor": 3,
+      "MPBase": 28,
+      "RecoveryBase": 8,
+      "Tier": 0,
+      "Sprite": "scholar",
+      "Portrait": "scholar",
+      "Tags": [
+        "civil"
+      ],
+      "Pool": [
+        "fire",
+        "relief",
+        "foresight"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 10,
+          "Trait": "relief"
+        }
+      ],
+      "Promotes": [
+        "staff_officer",
+        "orator",
+        "clerk"
+      ]
+    },
+    "staff_officer": {
+      "Name": "책사",
+      "Desc": "화계·수계·지계로 적을 치는 참모.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        6,
+        7,
+        14,
+        9,
+        10,
+        14
+      ],
+      "HPFactor": 3,
+      "MPBase": 34,
+      "RecoveryBase": 8,
+      "Tier": 1,
+      "Sprite": "strategist",
+      "Portrait": "staff_officer",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "magic",
+      "Pool": [
+        "deputy_appoint",
+        "spread",
+        "water",
+        "earth",
+        "scheme_support"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 10,
+          "Trait": "relief"
+        },
+        {
+          "Level": 15,
+          "Trait": "water"
+        },
+        {
+          "Level": 20,
+          "Trait": "earth"
+        },
+        {
+          "Level": 22,
+          "Trait": "focus"
+        },
+        {
+          "Level": 25,
+          "Trait": "foresight"
+        },
+        {
+          "Level": 30,
+          "Trait": "spread"
+        }
+      ],
+      "Promotes": [
+        "strategist"
+      ]
+    },
+    "strategist": {
+      "Name": "군사",
+      "Desc": "강한 공격 책략을 모두 쓰는 군사.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        6,
+        7,
+        16,
+        10,
+        11,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 40,
+      "RecoveryBase": 8,
+      "Tier": 2,
+      "Sprite": "grand_strategist",
+      "Portrait": "strategist",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "magic",
+      "Pool": [
+        "extra_sub_slot",
+        "terrain_craft",
+        "focus",
+        "spell_reflect"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 10,
+          "Trait": "relief"
+        },
+        {
+          "Level": 15,
+          "Trait": "water"
+        },
+        {
+          "Level": 20,
+          "Trait": "earth"
+        },
+        {
+          "Level": 22,
+          "Trait": "focus"
+        },
+        {
+          "Level": 25,
+          "Trait": "foresight"
+        },
+        {
+          "Level": 30,
+          "Trait": "spread"
+        },
+        {
+          "Level": 40,
+          "Trait": "scheme_support"
+        },
+        {
+          "Level": 40,
+          "Trait": "terrain_craft"
+        }
+      ]
+    },
+    "orator": {
+      "Name": "세객",
+      "Desc": "말로 적을 흔들어 디버프와 상태이상을 거는 세객.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        6,
+        7,
+        13,
+        10,
+        11,
+        14
+      ],
+      "HPFactor": 3,
+      "MPBase": 34,
+      "RecoveryBase": 8,
+      "Tier": 1,
+      "Sprite": "orator",
+      "Portrait": "staff_officer",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "status",
+      "Pool": [
+        "deputy_appoint",
+        "spell_lower_agility",
+        "spell_lower_morale",
+        "spell_lower_attack",
+        "spell_lower_defense",
+        "spell_lower_mind"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 10,
+          "Trait": "relief"
+        },
+        {
+          "Level": 18,
+          "Trait": "spell_lower_agility"
+        },
+        {
+          "Level": 20,
+          "Trait": "spell_lower_morale"
+        },
+        {
+          "Level": 32,
+          "Trait": "spell_lower_attack"
+        },
+        {
+          "Level": 34,
+          "Trait": "spell_lower_defense"
+        },
+        {
+          "Level": 36,
+          "Trait": "spell_lower_mind"
+        }
+      ],
+      "Promotes": [
+        "diplomat"
+      ]
+    },
+    "diplomat": {
+      "Name": "종횡가",
+      "Desc": "천하를 말로 움직이며 넓은 범위에 계략을 펼치는 종횡가.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        6,
+        7,
+        15,
+        11,
+        12,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 40,
+      "RecoveryBase": 8,
+      "Tier": 2,
+      "Sprite": "diplomat",
+      "Portrait": "strategist",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "status",
+      "Pool": [
+        "extra_sub_slot",
+        "stratagem",
+        "status_double",
+        "weak_point",
+        "spread",
+        "break_formation"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 10,
+          "Trait": "relief"
+        },
+        {
+          "Level": 18,
+          "Trait": "spell_lower_agility"
+        },
+        {
+          "Level": 20,
+          "Trait": "spell_lower_morale"
+        },
+        {
+          "Level": 32,
+          "Trait": "spell_lower_attack"
+        },
+        {
+          "Level": 34,
+          "Trait": "spell_lower_defense"
+        },
+        {
+          "Level": 36,
+          "Trait": "spell_lower_mind"
+        },
+        {
+          "Level": 40,
+          "Trait": "stratagem"
+        },
+        {
+          "Level": 45,
+          "Trait": "stratagem_2"
+        },
+        {
+          "Level": 50,
+          "Trait": "status_double"
+        },
+        {
+          "Level": 55,
+          "Trait": "weak_point"
+        }
+      ]
+    },
+    "clerk": {
+      "Name": "종사",
+      "Desc": "구휼과 독려로 아군을 돕는 문관.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        6,
+        8,
+        14,
+        8,
+        10,
+        14
+      ],
+      "HPFactor": 3,
+      "MPBase": 34,
+      "RecoveryBase": 8,
+      "Tier": 1,
+      "Sprite": "clerk",
+      "Portrait": "staff_officer",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "heal",
+      "Pool": [
+        "deputy_appoint",
+        "exhort",
+        "status_cure",
+        "relief_support"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 1,
+          "Trait": "relief"
+        },
+        {
+          "Level": 12,
+          "Trait": "status_cure"
+        },
+        {
+          "Level": 15,
+          "Trait": "exhort"
+        },
+        {
+          "Level": 18,
+          "Trait": "relief_support"
+        },
+        {
+          "Level": 21,
+          "Trait": "relief_support_2"
+        }
+      ],
+      "Promotes": [
+        "minister"
+      ]
+    },
+    "minister": {
+      "Name": "상서",
+      "Desc": "상급 회복과 아군 강화 병법을 쓰는 고위 문관.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        6,
+        9,
+        16,
+        8,
+        11,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 40,
+      "RecoveryBase": 8,
+      "Tier": 2,
+      "Sprite": "minister",
+      "Portrait": "strategist",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "heal",
+      "Pool": [
+        "extra_sub_slot",
+        "lasting_buffs",
+        "terrain_mend",
+        "ward_physical",
+        "ward_magic"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 1,
+          "Trait": "relief"
+        },
+        {
+          "Level": 12,
+          "Trait": "status_cure"
+        },
+        {
+          "Level": 15,
+          "Trait": "exhort"
+        },
+        {
+          "Level": 18,
+          "Trait": "relief_support"
+        },
+        {
+          "Level": 21,
+          "Trait": "relief_support_2"
+        },
+        {
+          "Level": 30,
+          "Trait": "exhort_2"
+        },
+        {
+          "Level": 35,
+          "Trait": "lasting_buffs"
+        }
+      ]
+    },
+    "sorcerer": {
+      "Name": "방술사",
+      "Desc": "약화 책략과 봉책·부동으로 적을 묶는 도술사.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        6,
+        8,
+        14,
+        8,
+        10,
+        14
+      ],
+      "HPFactor": 3,
+      "MPBase": 34,
+      "RecoveryBase": 8,
+      "Tier": 1,
+      "Sprite": "sorcerer",
+      "Portrait": "sorcerer",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "status",
+      "Pool": [
+        "deputy_appoint",
+        "spell_seal",
+        "spell_root",
+        "spell_lower_agility",
+        "spell_lower_morale",
+        "spell_lower_attack"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 1,
+          "Trait": "spell_seal"
+        },
+        {
+          "Level": 10,
+          "Trait": "spell_root"
+        },
+        {
+          "Level": 15,
+          "Trait": "spell_lower_agility"
+        },
+        {
+          "Level": 18,
+          "Trait": "spell_lower_morale"
+        },
+        {
+          "Level": 22,
+          "Trait": "spell_lower_attack"
+        }
+      ],
+      "Promotes": [
+        "mystic"
+      ]
+    },
+    "mystic": {
+      "Name": "선술사",
+      "Desc": "약화 책략과 봉책·부동·봉격을 모두 쓰는 상급 도술사.",
+      "Terrain": "scholar",
+      "Attack": "melee",
+      "Weapon": "fan",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        6,
+        9,
+        16,
+        8,
+        11,
+        15
+      ],
+      "HPFactor": 3,
+      "MPBase": 40,
+      "RecoveryBase": 8,
+      "Tier": 2,
+      "Sprite": "mystic",
+      "Portrait": "mystic",
+      "Tags": [
+        "civil"
+      ],
+      "Prefer": "status",
+      "Pool": [
+        "extra_sub_slot",
+        "spell_disarm",
+        "spell_lower_defense",
+        "spell_lower_mind",
+        "status_double"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 1,
+          "Trait": "spell_seal"
+        },
+        {
+          "Level": 10,
+          "Trait": "spell_root"
+        },
+        {
+          "Level": 15,
+          "Trait": "spell_disarm"
+        },
+        {
+          "Level": 18,
+          "Trait": "spell_lower_agility"
+        },
+        {
+          "Level": 20,
+          "Trait": "spell_lower_morale"
+        },
+        {
+          "Level": 24,
+          "Trait": "spell_lower_attack"
+        },
+        {
+          "Level": 28,
+          "Trait": "spell_lower_defense"
+        },
+        {
+          "Level": 32,
+          "Trait": "spell_lower_mind"
+        },
+        {
+          "Level": 36,
+          "Trait": "status_double"
+        }
+      ]
+    },
+    "dudu": {
+      "Name": "도독",
+      "Desc": "검을 차고 군을 이끌며 책략도 쓰는 오의 대도독. 승급하지 않는다.",
+      "Terrain": "infantry",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        12,
+        10,
+        13,
+        10,
+        11,
+        17
+      ],
+      "HPFactor": 3,
+      "MPBase": 30,
+      "RecoveryBase": 6,
+      "Tier": 2,
+      "Sprite": "grand_strategist",
+      "Portrait": "strategist",
+      "Prefer": "magic",
+      "Pool": [
+        "extra_sub_slot",
+        "deputy_appoint",
+        "fire",
+        "spread",
+        "water",
+        "relief",
+        "exhort",
+        "brace_prep",
+        "swim"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "fire"
+        },
+        {
+          "Level": 1,
+          "Trait": "relief"
+        },
+        {
+          "Level": 1,
+          "Trait": "water"
+        },
+        {
+          "Level": 1,
+          "Trait": "exhort"
+        },
+        {
+          "Level": 10,
+          "Trait": "swim"
+        },
+        {
+          "Level": 15,
+          "Trait": "deputy_appoint"
+        },
+        {
+          "Level": 20,
+          "Trait": "brace_prep"
+        },
+        {
+          "Level": 30,
+          "Trait": "scheme_support"
+        },
+        {
+          "Level": 35,
+          "Trait": "spread"
+        }
+      ]
+    },
+    "marine": {
+      "Name": "수군",
+      "Desc": "청린 경갑과 만도로 무장한 오의 정예 수군. 강과 여울에서 강하며 승급하지 않는다.",
+      "Terrain": "navy",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "armor",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        13,
+        13,
+        6,
+        11,
+        11,
+        20
+      ],
+      "HPFactor": 3,
+      "MPBase": 22,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "marine",
+      "Portrait": "guards",
+      "Pool": [
+        "extra_sub_slot",
+        "swim",
+        "diagonal",
+        "brace_prep",
+        "shield_art",
+        "evade_up",
+        "vital_strike",
+        "water",
+        "counter_art",
+        "composure"
+      ],
+      "Plan": [
+        {
+          "Level": 1,
+          "Trait": "swim"
+        },
+        {
+          "Level": 10,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "evade_up"
+        },
+        {
+          "Level": 20,
+          "Trait": "evade_up_2"
+        },
+        {
+          "Level": 20,
+          "Trait": "evade_up_3"
+        },
+        {
+          "Level": 30,
+          "Trait": "water"
+        },
+        {
+          "Level": 40,
+          "Trait": "shield_art"
+        },
+        {
+          "Level": 50,
+          "Trait": "counter_art"
+        },
+        {
+          "Level": 50,
+          "Trait": "counter_art_2"
+        },
+        {
+          "Level": 60,
+          "Trait": "composure"
+        }
+      ]
+    },
+    "bandit": {
+      "Name": "적병",
+      "Desc": "재물을 노리는 무뢰배.",
+      "Terrain": "bandit",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        11,
+        10,
+        2,
+        7,
+        14,
+        24
+      ],
+      "HPFactor": 3,
+      "MPBase": 14,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "bandit",
+      "Portrait": "bandit",
+      "Pool": [
+        "counter_art",
+        "earth",
+        "plunder"
+      ],
+      "Promotes": [
+        "ruffian"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        }
+      ]
+    },
+    "turban": {
+      "Name": "황건적",
+      "Desc": "누런 두건을 두른 농민 무리. 적병보다 굼뜨고 쉽게 흩어진다.",
+      "Terrain": "bandit",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        10,
+        5,
+        4,
+        6,
+        9,
+        24
+      ],
+      "HPFactor": 3,
+      "MPBase": 14,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "bandit",
+      "Portrait": "bandit",
+      "Pool": [
+        "counter_art",
+        "earth"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        }
+      ]
+    },
+    "ruffian": {
+      "Name": "흉적",
+      "Desc": "거칠고 날랜 도적.",
+      "Terrain": "bandit",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        12,
+        10,
+        2,
+        8,
+        16,
+        25
+      ],
+      "HPFactor": 3,
+      "MPBase": 20,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "ruffian",
+      "Portrait": "ruffian",
+      "Pool": [
+        "deputy_appoint",
+        "ambush_crit",
+        "diagonal",
+        "first_aid",
+        "mountain_footing"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        },
+        {
+          "Level": 20,
+          "Trait": "diagonal"
+        }
+      ],
+      "Promotes": [
+        "outlaw"
+      ]
+    },
+    "outlaw": {
+      "Name": "의적",
+      "Desc": "의기를 아는 도적 두목.",
+      "Terrain": "bandit",
+      "Attack": "melee",
+      "Weapon": "sword",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        13,
+        11,
+        2,
+        8,
+        18,
+        26
+      ],
+      "HPFactor": 3,
+      "MPBase": 26,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "outlaw",
+      "Portrait": "outlaw",
+      "Pool": [
+        "extra_sub_slot",
+        "venom",
+        "crit_boost",
+        "relief",
+        "drain"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        },
+        {
+          "Level": 20,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 30,
+          "Trait": "earth"
+        },
+        {
+          "Level": 40,
+          "Trait": "drain"
+        },
+        {
+          "Level": 40,
+          "Trait": "venom"
+        },
+        {
+          "Level": 50,
+          "Trait": "relief"
+        },
+        {
+          "Level": 60,
+          "Trait": "vital_strike"
+        }
+      ]
+    },
+    "brawler": {
+      "Name": "무도가",
+      "Desc": "맨주먹으로 싸우는 무술가.",
+      "Terrain": "brawler",
+      "Attack": "melee",
+      "Weapon": "fist",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        13,
+        8,
+        4,
+        11,
+        10,
+        20
+      ],
+      "HPFactor": 3,
+      "MPBase": 14,
+      "RecoveryBase": 2,
+      "Tier": 0,
+      "Sprite": "brawler",
+      "Portrait": "brawler",
+      "Pool": [
+        "spirit_prep",
+        "counter_art",
+        "fire"
+      ],
+      "Promotes": [
+        "pugilist"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        }
+      ]
+    },
+    "pugilist": {
+      "Name": "권사",
+      "Desc": "철 장갑을 낀 주먹으로 싸우는 중급 무술가.",
+      "Terrain": "brawler",
+      "Attack": "melee",
+      "Weapon": "fist",
+      "Armor": "robe",
+      "Move": 4,
+      "Range": 1,
+      "Bonus": [
+        14,
+        8,
+        4,
+        13,
+        11,
+        21
+      ],
+      "HPFactor": 3,
+      "MPBase": 20,
+      "RecoveryBase": 2,
+      "Tier": 1,
+      "Sprite": "pugilist",
+      "Portrait": "pugilist",
+      "Pool": [
+        "deputy_appoint",
+        "diagonal",
+        "drain",
+        "water_footing"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        },
+        {
+          "Level": 20,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "drain"
+        }
+      ],
+      "Promotes": [
+        "fist_saint"
+      ]
+    },
+    "fist_saint": {
+      "Name": "권성",
+      "Desc": "사자 갑주를 두른 권법의 달인. '장풍'을 익히면 두 칸 앞의 적까지 친다.",
+      "Terrain": "brawler",
+      "Attack": "melee",
+      "Weapon": "fist",
+      "Armor": "robe",
+      "Move": 5,
+      "Range": 1,
+      "Bonus": [
+        15,
+        9,
+        4,
+        15,
+        11,
+        22
+      ],
+      "HPFactor": 3,
+      "MPBase": 26,
+      "RecoveryBase": 2,
+      "Tier": 2,
+      "Sprite": "fist_saint",
+      "Portrait": "fist_saint",
+      "Pool": [
+        "extra_sub_slot",
+        "palm_wind",
+        "vital_strike",
+        "diamond",
+        "evade_up"
+      ],
+      "Plan": [
+        {
+          "Level": 10,
+          "Trait": "counter_art"
+        },
+        {
+          "Level": 20,
+          "Trait": "diagonal"
+        },
+        {
+          "Level": 20,
+          "Trait": "drain"
+        },
+        {
+          "Level": 30,
+          "Trait": "fire"
+        },
+        {
+          "Level": 50,
+          "Trait": "palm_wind"
+        },
+        {
+          "Level": 60,
+          "Trait": "scheme_support"
+        }
+      ]
+    }
+  }
+}
