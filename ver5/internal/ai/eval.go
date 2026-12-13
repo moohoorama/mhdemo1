@@ -352,8 +352,8 @@ func (x *evaluator) coming(u *core.UnitView, p content.Point) int {
 func (x *evaluator) risk(u *core.UnitView, p content.Point, hp int) float64 {
 	now := x.riskWith(u, p, hp, 0)
 	vital := lord(x.e, *u) || slices.Contains(x.vital, u.ID)
-	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil || (x.sub != nil && x.sub.goalArea != nil)) {
-		return now // frontline fighters judge 1-turn threat; units on a goal walk don't stall for the wave
+	if !vital || !x.wary(u) || u.ID == x.me.ID && (x.goal != nil || x.escort != nil || (x.sub != nil && x.sub.goalArea != nil && x.sub.goalLeaves)) {
+		return now // frontline fighters judge 1-turn threat; units on a goal/escape walk don't stall for the wave
 	}
 	w := x.weights()
 	ww := w.WaveWeight
@@ -822,7 +822,7 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 				capVal = wt.SubGoalVitalCap * w
 			}
 			best += min(capVal, max(-capVal, (capVal/fStep)*delta))
-			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) && (!keepBack || me.HP*10 >= me.Stats.MaxHP*7) {
+			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) && (!keepBack || (me.HP*10 >= me.Stats.MaxHP*7 && (x.sub.goalLeaves || x.incoming(me, content.Point{X: c.X, Y: c.Y}) == 0))) {
 				best += .8 * w // step along the planned route to the objective area
 			}
 			if far(x.sub.goalArea, c.X, c.Y) == 0 {

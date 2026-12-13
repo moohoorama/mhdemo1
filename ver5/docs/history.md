@@ -113,11 +113,17 @@
 
 ## 2026-12-11 가상모드 40v 남양 돌파전 구현, 후음(이통) 초상·남양성 관청 맵 신설 및 난이도 캘리브레이션
 
-- `tools/illustrations/portraits/fullbody/houyin.png`, `tools/illustrations/portraits/houyin.png`, `ver5/assets/graphics/portraits/houyin.png`, `ver5/assets/data/characters_story.json`: 남양 의병장 후음(실은 42v 관도에서 정체를 드러내는 위장 장수 이통)의 수묵 담채 전신·상체·`256×256` 게임용 초상화 및 캐릭터 데이터(`heavy_infantry`, `discipline`·`composure`·`bodyguard`) 추가.
+- `tools/illustrations/portraits/fullbody/houyin.png`, `tools/illustrations/portraits/houyin.png`, `ver5/assets/graphics/portraits/houyin.png`, `ver5/assets/data/characters_story.json`: 남양 의병장 후음(실은 42v 관도에서 정체를 드러내는 위장 장수 이통)의 수묵 담채 전신·상체·`256×256` 게임용 초상화(`codex-image` 스킬로 재제작해 `4-ink-wash.png` 화풍과 정합) 및 캐릭터 데이터(`heavy_infantry`, `discipline`·`composure`·`bodyguard`) 추가.
 - `ver5/tools/mapgen/layouts/hero/map40v.txt`, `ver5/assets/scenario/hero/maps/map40v.json`: `24×40` 남양 분지 자연 지형 종단 돌파 맵 신설 — 남쪽 한수 도하점, 백하·당하 지류와 여울·다리, 불규칙한 복우산맥·구릉·황무지·숲·촌락 사이에 번성(서남)·신야성(중동)·남양성(북서)을 S자로 배치하고, 번성·신야성 좌우에 직교 울타리(목책)와 방어 진영을 둘러 정면/진영 돌파를 유도.
 - `ver5/assets/graphics/maps/S_nanyang_hall.json`, `ver5/assets/graphics/index.json`: 전후 후음 대면용 남양성 관청 전용 장면 맵 신설 및 등록.
 - `ver5/assets/scenario/hero/{story40v.json,explore40v_xiangyang.json,stage40v.json,scenario.json}`, `ver5/assets/scenes/ch40v.json`: 조조 사망·조비 황제 등극과 예주·서주·남양 봉기 급보 도입부(`S_jiangling`), 양양성 출진 탐험(`S_xiangyang`), `B40V 남양 돌파전`(유비·관우·제갈량 필수, 장비·법정·장임·왕평 장안 압박 제외, 번성 조인→신야 만총·조홍→남양 포위 서황·조순 호표기, 남양성 후음 동맹 수비, 비강제 `관우 vs 서황` 일기토, 14턴 속공 보조목표), 전후 남양성 관청 후음 대면(`S_nanyang_hall`) 및 `41v 낙양 근교 대회전` 연결 구현. `rule` AI(`hard`) 캘리브레이션 오프셋 `+5`(`Lv65`, 4/5 승, 평균 24.6턴, 목표 중 `+2 ~ +5` 달성).
 - 결과물: `result/20261211/40v-nanyang-plan/` (`plan.md`, `map_overview.svg`), `result/20261211/40v-nanyang-impl/` (`report.md`, `battlemap.png`, `explore.png`, `scene_intro_1.png`, `scene_after_1.png`, `b40v_clear.mp4`).
+
+## 2026-12-13 `Excluded` 강제 미출전 장수 +1레벨 보정 및 `mustFlee` 단독 돌진 가드
+
+- `ver5/internal/core/{engine.go,excluded_level_test.go}`: 전투 승리 시 스테이지 `Excluded` 목록으로 출전이 강제 차단된 아군 장수에게 스테이지당 `+1`레벨(+특성 포인트)을 자동 보정(`raiseTo`)하도록 추가 및 단위 테스트 작성 — 후반부 다전선 교차 진행 시 장기 미출전 장수의 레벨 낙후를 방지하되, 이탈 복귀(1.5레벨/판)보다 낮춰 다수 제외 장수의 과성장을 억제하기 위함.
+- `ver5/internal/ai/{subgoals.go,eval.go}`: 다중 구역 점령(`len(mustFlee) > 0 && len(open) >= 2`) 시 비핵심 아군을 `open[0]`에도 분산 배치해 `mustFlee` 핵심 장수의 단독 돌진을 방지하고, 비탈출 구역 점령 중(`!sub.goalLeaves`) 핵심 장수의 2턴 웨이브 위험 평가와 적 사거리 진입 가산 억제를 유지하도록 수정.
+- 검증(`result/20261213/excluded-lv-and-b28v-guard/report.md`): 가상 루트 `completedeep` OOD 4시드(`hard`, `-resortie`) 기준 `B28V` `1/4 → 4/4`, `B33V` `0/1(20패) → 4/4(3시드 1트)`, `B34V` `4/4(전원 1트)` 돌파 확인.
 
 ## 2026-12-10 `B28V`·`B25V` 보조목표 밸런스 조정 및 `B31R` 낙봉파 방통 전사 오프닝 컷신 추가
 
@@ -6423,3 +6429,452 @@
 - result/20261212/deploy-clarity-ideas/ideas.md: 출전 준비 화면의 상태 표시와 편성 조작 개선안 기록 — 출전 여부와 부대·장수 연결을 쉽게 파악하도록 제안
 - result/20261212/deploy-more-ideas/ideas.md: 출전 준비 화면의 추가 편성 방식 여섯 가지와 장단점 기록 — 서로 다른 화면 구성과 조작 흐름 비교
 - result/20261212/deploy-selection-settings/ideas.md: 출전 선택과 장비·특성·부관 설정을 함께 할 수 있는 화면안 기록 — 편성 중에도 선택 장수의 설정을 유지하도록 구체화
+- request/20261212_proposal/: 출전 준비 화면 독립 제안용 게임 데이터와 초상화·상태 아이콘 자료 구성 — 제공 자료만으로 화면을 새롭게 구상할 수 있도록 준비
+- result/20261212/20261212_proposal/index.html: 출전 준비 화면의 독립 제안 3종과 조작 시연 저장 — 출전 선택과 부대 설정을 함께 비교
+
+- 2026-12-12 `result/20261212/class-traits-proposal/proposal.md`: 네 병종 갈래의 3·3·3 특성과 유료 강화 후보를 제안 — 부관임명·보조칸 공통화 및 특성치 예산 검토.
+
+- 2026-12-12 `result/20261212/all-class-traits/proposal.md`: 자기강화 3단계·진형·확산 강화와 전체 병종별 특성 후보를 정리 — 병종 육성과 범위 강화의 선택지 검토.
+
+- 2026-12-12 `result/20261212/all-class-traits/proposal.md`: 책략 명중의 사기 사용과 안행진·원진 재검토 반영 — 운 버프의 전투 효과를 분명히 하고 진형 이름과 역할을 맞춤.
+- 2026-12-12 `result/20261212/strategy-hit-formations/summary.md`: 책략 명중과 진형 명칭의 수정 이유 기록 — 후속 설계 및 구현 시 참고.
+
+- 2026-12-12 `result/20261212/all-traits-upgrade-catalog/catalog.md`: 현행 특성 224종의 강화 통합 후보와 장비 단계·진형 개명 원칙 정리 — 사용자가 단계별 채택 여부를 비교할 수 있도록 함.
+- 2026-12-12 `result/20261212/all-traits-upgrade-catalog/build_catalog.py`: 특성 ID별 후보 대응과 누락 검사 작성 — 전체 특성의 검토 누락 방지.
+- 2026-12-12 `result/20261212/all-class-traits/proposal.md`: 언월진·학익진·금쇄진의 능력치와 기존 특성 개명을 사용자 결정에 맞게 수정 — 병종 제안과 진형 명칭의 일관성 유지.
+
+- 2026-12-12 `result/20261212/equipment-upgrade-price/summary.md`: 현행 병법서 가격과 장비 강화의 경제적 차이를 비교 — 대장간 강화 비용의 초기 기준 검토.
+
+- 2026-12-12 `result/20261212/upgrade-price-and-groups/summary.md`: 장비 강화비를 다음 단계 특성치 ×5전으로 결정하고 특성 후보 항목 수를 집계 — 병법서 가격과 구분하고 개편 범위를 명확히 함.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 보조칸과 특성 강화 후보 136개에 대한 순차 논의 기록 시작 — 사용자 결정을 빠짐없이 보존.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 보조칸 추가의 강화 없음 및 특성치 1,000 소모를 확정 — 상급 공통 특성 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 대각공격·장창·장풍 기본 700점과 장풍 강화 700점을 기록 — 사용자 지정 비용 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 장창은 강화 없이 직선 2칸 공격으로 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 장풍 기본은 대각공격, 강화는 대각공격과 장창의 조합으로 수정 — 사용자 지정 공격 범위 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 장풍 변경안을 보류하고 현행 권성 학습 및 소유 병종을 기록 — 사용자 재검토 지원.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 장풍을 강화 없이 1,200점에 대각공격과 장창의 범위를 합친 특성으로 확정 — 두 특성의 개별 학습과 비용·시점 선택지 구분.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 몰아치기·약점공략, 연전, 연속공격강화의 분리와 단계별 효과를 사용자안으로 기록 — 조건부·사용형·피해강화의 역할 구분.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 약점공략·연전·연속공격강화의 이름과 단계별 특성치 확정 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 약점공략이 상태이상과 능력치 약화 양쪽에 발동하도록 확정 — 기존 적용 범위 유지.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 난전·낙봉·대기병전술·추살의 조건부 피해와 필살의 사용형 및 강화 효과·비용을 기록 — 치명타 계열 개편 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 집요를 추살과 별도 특성으로 유지 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 약점공략 강화의 치명타를 첫 타로 제한하고 치명타강화 20%·40% 및 단계별 700점을 기록 — 연속공격 조합 조정.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 치명타강화의 실제 배율 170%·190%와 첫 타·연속공격 적용 근거 확정 — 피해 배율 해석 명확화.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 응징을 반격술에서 분리하고 반격술의 사용형·자동형 버프를 기록 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 반격술 단계별 700점과 응징 1,500점 확정 — 특성 비용 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 응징을 강화 없는 단일 특성으로 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 협동의 기본·강화 피해를 35%·70%, 비용을 각각 1,000점으로 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 사방격(원)과 팔방격(원)을 단계별 1,200점으로 통합 — 원거리 범위 특성 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 찔러공격 강화 효과와 현행 비용 안내 요청 기록 — 후속 특성 논의에 기존 가격 제공.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 찔러공격 기본 1,200점·강화 500점 확정 — 단계별 비용 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 돌파를 1,200점의 강화 없는 밀치기 특성으로 기록 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 돌파의 밀치기 불가 시 피해 +25% 유지 확정 — 기존 효과 보존.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 공성의 기본 지형 보정 상한 100%·강화 90%와 비용 1,500·1,200점 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 독공·짐독을 700점씩 통합하고 독 피해의 병력 최저 1을 결정 — 독만으로 퇴각하지 않도록 개편 방향 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 심공 회복량 10%·20%와 비용 1,000·1,500점 확정 — 특성 강화 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 급소의 빗나간 공격 피해 35%·70%와 비용 1,200·1,000점 확정 — 특성 개편 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 고군분투·일당백을 일당백으로 통합하고 방어·공방 3%와 단계별 1,000점을 확정 — 특성 개편 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 위압·위진화하를 위압 단계형으로 통합하고 비용 700·1,200점 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 일기당천과 일신시담의 통합 및 현행 출처 조사 기록 — 사용자 결정과 소유 범위 확인.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 일기당천과 일신시담을 별도 특성으로 유지하고 각각 1,000점으로 수정 — 사용자 최종 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 일신시담의 일기당천 선행 조건 유지 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 공격명중률증가·예리를 5%p·10%p 단계로 통합하고 백발백중을 독립 특성으로 기록 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 백발백중을 강화 없는 1,000점 독립 특성으로 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 돌진·충격을 기습 3단계로 통합하고 이동 거리별 명중·공격·방어 약화 효과와 비용 기록 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 개전의 발동 병력 기준·최대 피해 증가와 단계별 700점 기록 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 개전의 피해 증가량을 대상 병력 비율의 단계별 기준 초과분으로 확정 — 계산식 명확화.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 결사·근성을 결사의 공격력 및 공방 단계로 통합하고 비용을 각 1,000점으로 기록 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 결사의 병력 감소에 따른 능력치 증가 계산식 확정 — 단계별 효과 명확화.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 함진·호통·사기꺾기·둔격의 독립 특성과 현행 효과·비용 유지 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 호위의 현행 효과와 1,000점 유지 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 이동력상승의 +1·+2와 단계별 500점 기록 — 이동 특성 개편 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 이동력상승을 모든 병종에 적용하도록 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 회피율보조 등 물리 회피 특성을 5·10·15%p, 단계별 700점으로 통합 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 고지 사격의 피해 강화와 단계별 700점 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 지형보조 다섯 종류를 각각 별도 특성으로 유지 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 지형보조의 현행 효과와 비용 유지 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 돌격·마중적토를 ZOC 무시와 이동력 +2의 두 단계로 통합하고 각각 1,000점으로 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 신속의 사용형·자기 자동·사방 자동 3단계와 비용 500·500·1,500점 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 신속 비용을 700·700·1,500점, 이동력상승을 700·700점으로 수정 — 사용자 정정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 추행진의 팔방 이동력 +2, 1턴과 비용 1,500점 기록 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 추행진이 자기 자신을 포함하도록 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 추행진의 강화 없음 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 험지이동과 답파를 이동 저하 제거 및 지형 보정 최소 100%의 두 단계로 통합 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 원시와 백보천양을 사거리 +1·+2, 각 700점으로 통합 — 사용자 결정 기록.
+- 2026-12-12 `result/20261212/traits-discussion/grouped-review.md`: 남은 특성 후보 103개 항목을 유사 효과별 표로 재배열하고 결정한 특성의 참고표 추가 — 관련 특성을 함께 검토하기 위함.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 기사 유지, 거치 강화, 원시를 저격의 상시 사거리 강화로 통합하고 기마사격 배정을 조사 — 관련 사거리 특성 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 근접사격의 현행 유지 정정을 기록 — 사거리 특성 결정 명확화.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 기마사격 삭제와 궁기병 대체 특성 추후 결정을 기록 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 원거리 위력과 밀집사격을 각각 3%·5%, 단계별 1,000점으로 기록 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 원거리 위력의 인접부터 거리 비례 피해 증가와 밀집사격 최대값 확정 — 사용자 확인 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 무쌍술·난사·십자사격 현행 유지와 찌르기 병법 배정 조사 기록 — 사용자 요청 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 찔러공격·사방공격을 각각 사용형과 상시형 단계로 재설계하고 비용을 수정 — 사용자 정정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 찔러·사방공격의 주변 피해 현행 유지와 팔방격 별도·사방공격 선행 확정 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 사방·팔방 공격을 범위사격 3단계로 통합하고 3단계 700점 확정 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 화시 현행 유지와 연발의 병종 배정 조사 기록 — 연전과 비교하기 위한 근거 정리.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 연노병·노기병 연발 삭제, 연전 대체 배정 없이 병종 특성 추후 검토 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 자기강화 특성의 현행 병종·고유 배정과 장전 삭제 영향 조사 기록 — 병종별 강화 체계 검토.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 장전 삭제와 노병·노기병 대체 특성 추후 결정을 기록 — 사용자 선택 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 대비·조준·집중·기합의 3단계 효과와 비용 700·700·1,500점 확정 — 사용자 선택 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 방진·장사진·금쇄진·학익진·언월진을 팔방 1턴, 강화 없는 각 1,500점 특성으로 확정 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 수계·지계 기본 및 화수지 강화, 확산 비용을 기록 — 속성 책략 개편 비용 논의 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 화수지계·확산의 단계별 비용과 확산 강화의 속성 강화 선행 조건 확정 — 효과 없는 강화 선구매 방지.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 확산 강화 비용을 1,000점으로 정정 — 사용자 수정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 구휼의 위력과 확산을 별도 강화 축으로 나누는 구조 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 구휼 3단계 통합 구조와 700·1,000·1,500점 비용 확정 — 사용자 확인 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 구휼 책략을 세 단계에 배치하고 간언의 병법치 소모 24·회복 48로 변경 결정 — 사용자 승인 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 상태이상치료와 감군의 십자 확산을 각 특성의 유료 강화로 전환 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 방호·방책의 단일·십자 강화와 비용 700·1,000점 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 독려 3단계 및 휘기의 치명타부여 개명·단일/사방 강화 후보와 비용, 현행 출처 조사 기록.
+
+- 2026-12-12 `result/20261212/exhort-three-levels/proposal.md`: 현행 독려 책략의 효과·비용과 3단계 배치 후보 정리 — 사용자 검토 지원.
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 치명타부여 개명 및 강화안 승인과 독려 배치 논의 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 독려 단계별 비용을 500점으로 정하고 강진·분발을 분기·견고에 통합하는 사용자안 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 독려 1단계 분기·견고와 3단계 강진·분발의 이름을 유지 — 단일·사방 책략 구분.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 독려 세 단계의 책략 배치와 현행 책략 효과 유지 확정 — 사용자 승인 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 공격 책략의 능력치 약화 다섯 특성을 현행 유지 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 물리·책략 능력치 및 이동 약화 통합과 하후연 전용 사격 저지 제안을 기록 — 기존 약화 체계 재검토.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 상태이상연장의 물리·책략 공통 적용과 하후연 전용 저지의 이동력 감소 합산 의도 기록 — 사용자 정정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 하후연 전용 저지를 선행 조건 없는 독립 학습 특성으로 확정 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 하후연 전용 사격 저지 비용을 500점으로 수정 — 공통 물리·책략 저하 대비 적용 범위 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 물리·책략 통합 약화 여섯 특성의 단계별 비용을 기존 기준으로 확정 — 사용자 승인 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 상태이상연장을 기본 +2턴·강화 총 +4턴으로 기록 — 사용자 결정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 강화연장을 상태이상연장의 강화로 통합하고 단계별 1,000점 기록 — 사용자 설명 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 강화 연장·약화 연장을 분리하고 각각 +2·+4턴, 700·700점으로 수정하며 혼란을 제외 — 사용자 정정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 약화 연장의 대상을 능력치 약화로 한정하고 상태이상을 제외 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 혼란·부동·봉책·봉격을 단일·십자 두 단계, 각 700점으로 통일 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 반계·역계 및 군율·엄명 통합과 비용 확정, 간파 현행 유지 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 철갑·방패술과 물리 피해 감소 특성의 강화 및 비용, 인내 삭제·장수 대체 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 우금의 절월에 물리피해감소 1단계 부여 및 인내 책략의 물리피해감소 버프 적용 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 금강·금흉 통합, 간접공격면역 삭제 및 대체와 책략회피·책략방어 배정 조사 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 간접공격면역 병법서를 없애고 필살 병법서로 교체하는 결정 기록 — 강화 단계 병법서 직판매 회피.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 책략회피를 −15·−30%p 단계로, 책략방어를 −30% 단일 특성으로 확정 — 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 수호·수성의 장수 및 병종 배정 조사 — 중복 특성 통합 검토 지원.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 수호·수성을 지형 한정 수성 두 단계로 합치고 진지고수의 단계별 방어력 보정과 비용 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 침착과 교화를 침착으로 통합하는 사용자 결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 군율·침착·교화 및 엄명의 장수·병종·장비 소유 현황 조사 기록 — 통합 영향 확인.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 군율·침착 통합과 엄명·교화 분리, 비용 및 면역·해제 효과 재결정 기록.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 침착·엄명·교화의 비용과 상태이상·능력치 약화 적용 확정 — 사용자 정정 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 교화의 자기 포함 팔방 범위와 차례 시작 발동 확정 — 사용자 확인 반영.
+
+- 2026-12-12 `result/20261212/traits-discussion/decisions.md`: 백출·고육·선견·괄목상대·명상 현행 유지 결정 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 박학·윤건 특성치를 각각 1,000점으로 기록 — 사용자 결정 반영.
+- 2026-12-13 `result/20261213/traits-mana-costs/summary.md`: 병법치 특성 비용 결정 요약 — 날짜별 작업 결과 보존.
+
+- 2026-12-13 `result/20261213/rapid-growth-trait-discount/summary.md`: 괄목상대의 특성치 할인 구현 위치와 손익·경계 조건 검토 — 특성 개편 설계 지원.
+
+- 2026-12-13 `result/20261213/rapid-growth-breakeven/summary.md`: 괄목상대 할인 특성의 구매 횟수·레벨별 손익 계산 — 사용자 설계 판단 지원.
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 괄목상대 회복 효과 교체 방향과 할인 비용 미확정 상태 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 괄목상대를 1,000점의 다른 특성 학습비 200점 할인 효과로 확정하고 기존 병법치 회복 효과 삭제 기록.
+- 2026-12-13 `result/20261213/rapid-growth-decision/summary.md`: 괄목상대의 비용 및 효과 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 신서·지구전·강론의 현행 효과와 비용 유지 확정 — 사용자 선택 기록.
+- 2026-12-13 `result/20261213/mana-support-traits/summary.md`: 병법치 회복 특성의 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 의협·도술을 잃은 병력 비례 회복으로 변경하고 의술·물심양면 비용 및 나머지 유지 결정 기록.
+- 2026-12-13 `result/20261213/recovery-support-traits/summary.md`: 병력 회복과 지원 특성 논의 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 밀집대형·사세삼공을 아군 1기당 방어·공방 3%의 각 1,000점 단계로 통합 결정 기록.
+- 2026-12-13 `result/20261213/formation-guard-trait/summary.md`: 밀집대형 강화 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 기동방어·기동공격을 방어 선행의 기동전술로 통합하는 결정 기록.
+- 2026-12-13 `result/20261213/mobile-tactics-trait/summary.md`: 기동전술 통합안과 미결정 비용 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 기동전술의 물리 피해 감소·증가 10% 및 단계별 1,000점 확정.
+- 2026-12-13 `result/20261213/mobile-tactics-confirmed/summary.md`: 기동전술 수치와 비용 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 화공·수공·지공·심모·화신 현행 유지 결정 기록.
+- 2026-12-13 `result/20261213/strategy-critical-traits/summary.md`: 책략 치명타 특성 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 파진·반전 통합과 귀모 사거리 강화 단계·비용 기록.
+- 2026-12-13 `result/20261213/strategy-utility-traits/summary.md`: 책략 운용 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 허실·논변·연환 현행 효과와 비용 유지 결정 기록.
+- 2026-12-13 `result/20261213/strategy-utility-maintain/summary.md`: 책략 운용 특성 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 능력치 증가 다섯 특성의 현행 효과 유지 및 병종 특성 제거 결정 기록.
+- 2026-12-13 `result/20261213/stat-traits-class-removal/summary.md`: 능력치 증가 특성 개편 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 안하무인과 보복의 강화 수치·비용 및 일반 병사 원본 무력 조사 기록.
+- 2026-12-13 `result/20261213/arrogance-reprisal/summary.md`: 장비와 일반 병사의 무력 비교 및 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 집요의 기존 효과와 1,000점 유지 결정 기록.
+- 2026-12-13 `result/20261213/tenacity-trait/summary.md`: 집요 특성 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 호운을 2,000점의 첫 퇴각 방지 및 다음 차례까지 피해 방지로 변경 결정 기록.
+- 2026-12-13 `result/20261213/fortune-trait/summary.md`: 호운 개편 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 명가 강화 시 최대 병력 +100%, 강화 비용 1,500점 결정 기록.
+- 2026-12-13 `result/20261213/noble-house-trait/summary.md`: 명가 강화 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 화덕성군의 현행 효과와 비용 유지 결정 기록.
+- 2026-12-13 `result/20261213/fire-star-trait/summary.md`: 화덕성군 현행 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 수영·지형정비·지형 조성·투석의 현행 유지 결정 기록.
+- 2026-12-13 `result/20261213/terrain-traits-maintain/summary.md`: 지형 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 탈취 금액과 저장·로드를 거친 전투 보상 집계, 격파·금범적 통합 및 비용 결정 기록.
+- 2026-12-13 `result/20261213/plunder-crush-traits/summary.md`: 탈취·병법치 흡수 개편과 미결정 사항 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 탈취 강화 500점과 격파·금범적 통합의 단계 순서 확정.
+- 2026-12-13 `result/20261213/plunder-crush-confirmed/summary.md`: 탈취 및 병법치 흡수 단계 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 격파를 퇴각 시 병법치 10 증가, 강화 시 타격마다 5 흡수로 수정 — 사용자 정정 반영.
+- 2026-12-13 `result/20261213/crush-mana-revision/summary.md`: 격파의 최신 결정과 미결정 조건 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 격파 강화가 반격과 연속공격 2타를 포함한 물리 명중마다 발동하도록 확정.
+- 2026-12-13 `result/20261213/crush-hit-confirmed/summary.md`: 격파 강화 타격 범위 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 문무겸비·다재다능·부관임명·용인술 현행 유지, 부관임명 비용 500점 기록.
+- 2026-12-13 `result/20261213/officer-equipment-traits/summary.md`: 장비·부관 운용 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 횡베기·칼날바퀴·횡격·요극 현행 유지 결정 기록.
+- 2026-12-13 `result/20261213/multi-target-traits/summary.md`: 다중 대상 공격 특성 유지 결정 요약.
+
+- 2026-12-13 `result/20261213/stance-implementation-check/summary.md`: 타격범위 변경의 책략·상태·전투 처리와 병법서 습득 경로 조사 — 구현 여부 확인.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 타격범위 변경을 찔러·사방 두 단계로 개편하고 비용·범위 피해 비율 확정.
+- 2026-12-13 `result/20261213/stance-trait-redesign/summary.md`: 타격범위 변경 특성 개편 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 참격 소유처를 청룡언월도로 조사 기록.
+- 2026-12-13 `result/20261213/heavy-blow-ownership/summary.md`: 참격 소유 현황 조사 결과 요약.
+
+- 2026-12-13 `result/20261213/physical-damage-traits/summary.md`: 물리 피해·공격력·타격 배율 관련 현행 특성과 확정 개편안을 분류 — 청룡언월도 특성 검토 지원.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 난전·낙봉·대기병전술·추살 피해율 15%·30%와 청룡언월도 방어관통 부여 기록.
+- 2026-12-13 `result/20261213/conditional-damage-and-qinglong/summary.md`: 조건부 피해 및 청룡언월도 개편 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 참격 삭제 및 청룡언월도 관통 1·2단계 부여 결정 기록.
+- 2026-12-13 `result/20261213/qinglong-armor-pierce/summary.md`: 청룡언월도 참격 교체 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 관통 단계별 1,000점 및 청룡언월도 강화비 5,000전 확정.
+- 2026-12-13 `result/20261213/armor-pierce-cost/summary.md`: 관통 비용 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 회심·책략모방·팔진도 현행 유지 확정.
+- 2026-12-13 `result/20261213/special-traits-maintain/summary.md`: 특수 책략 특성 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 응급처치 2단계와 경계·방호 통일 검토 기록.
+- 2026-12-13 `result/20261213/first-aid-guard/summary.md`: 응급처치 결정 및 경계·방호 현행 차이 조사 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 경계와 방호를 별도 유지하면서 경계에 동일한 1타 방호 버프를 적용하도록 확정.
+- 2026-12-13 `result/20261213/guard-ward-unification/summary.md`: 경계·방호 버프 통일 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 전가·유계의 현행 효과와 비용 유지 확정.
+- 2026-12-13 `result/20261213/shift-blame-spell-leech/summary.md`: 전가·유계 결정 요약.
+
+- 2026-12-13 `result/20261213/drain-spell-leech/summary.md`: 심공과 유계의 물리·책략 적용 범위와 회복 기준 조사.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 유계를 책략의 실제 피해 비례 회복으로 바꾸는 결정 기록.
+- 2026-12-13 `result/20261213/spell-leech-revision/summary.md`: 유계의 심공 대응 개편 방향 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 유계의 실제 책략 피해 비례 회복 10%·20% 및 단계별 비용 확정.
+- 2026-12-13 `result/20261213/spell-leech-confirmed/summary.md`: 유계 강화 단계 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 패기·패도를 사용형·자기 자동의 패기 두 단계로 통합하고 각 1,200점 확정.
+- 2026-12-13 `result/20261213/ambition-trait/summary.md`: 패기 통합 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 옥쇄의 회심을 자기 포함 팔방 패기 3,000점 효과로 변경하는 결정 기록.
+- 2026-12-13 `result/20261213/imperial-seal-ambition/summary.md`: 옥쇄 효과 변경 결정 및 남은 단계·지속시간 선택 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 옥쇄 팔방 패기를 기존 패기와 별도 특성으로 확정.
+- 2026-12-13 `result/20261213/imperial-seal-separate-trait/summary.md`: 옥쇄 별도 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 옥쇄의 팔방 패기 특성 이름을 천명으로 확정.
+- 2026-12-13 `result/20261213/heavens-mandate-trait/summary.md`: 천명 명칭 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 천명의 팔방 자동 부여·1턴 지속 확정.
+- 2026-12-13 `result/20261213/heavens-mandate-duration/summary.md`: 천명 발동 방식 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 반격피해감소 두 단계 수치·비용과 팔진도 병법치 조사 기록.
+- 2026-12-13 `result/20261213/counter-ward-eightfold/summary.md`: 반격피해감소와 팔진도 조사 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 팔진도 병법치 80, 백우선의 백출 1단계 및 반격피해감소의 배율 차감 확정 기록.
+- 2026-12-13 `result/20261213/eightfold-white-fan/summary.md`: 팔진도·백우선·반격피해감소 결정 및 백출 단계 확인 사항 정리.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 백출을 병법치 소모 25%·50% 감소 두 단계로 개편하고 백우선이 1단계를 제공하도록 확정.
+- 2026-12-13 `result/20261213/baichu-stages/summary.md`: 백출 단계 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 백출 기본·강화 각 1,000점 확정.
+- 2026-12-13 `result/20261213/baichu-cost/summary.md`: 백출 비용과 백우선 강화비 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 료래의 현행 효과 및 1,500점 유지 확정.
+- 2026-12-13 `result/20261213/liaolai-maintain/summary.md`: 료래 유지 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 풍채 유지, 콩주머니의 회복량 50% 강화·물심양면 중복 적용 결정 기록.
+- 2026-12-13 `result/20261213/bean-pouch-upgrade/summary.md`: 풍채·콩주머니 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 콩주머니 강화 비용을 1,000점으로 정정.
+- 2026-12-13 `result/20261213/bean-pouch-upgrade-cost/summary.md`: 콩주머니 강화 비용 정정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 콩주머니 강화와 물심양면의 회복 증가율을 합산하기로 확정.
+- 2026-12-13 `result/20261213/bean-recovery-stack/summary.md`: 콩 회복량 합산 계산 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 봉책사격·유성을 봉책 공격·봉격 공격으로 개명하고 나머지 현행 유지 기록.
+- 2026-12-13 `result/20261213/seal-attack-names/summary.md`: 봉책·봉격 공격 특성 명칭 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 대각공격의 강화 없음 확정.
+- 2026-12-13 `result/20261213/diagonal-trait/summary.md`: 대각공격 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 양유기의 활 백보천양 유지 및 사거리 +1로 변경 결정 기록.
+- 2026-12-13 `result/20261213/hundred-paces-bow/summary.md`: 백보천양 특성 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 백보천양과 저격의 사거리 증가 합산 확정.
+- 2026-12-13 `result/20261213/hundred-paces-stacking/summary.md`: 백보천양·저격 합산 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 선봉·중갑·학창을 각각 기합·대비·집중 2단계로 교체하는 결정 기록.
+- 2026-12-13 `result/20261213/auto-buffs-tier-two/summary.md`: 자기 자동 강화 통합과 선봉 병법서의 미결정 사항 기록.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 모든 병법서는 특성 1단계만 판매하고 선봉 병법서를 기합 1단계로 교체하는 원칙 확정.
+- 2026-12-13 `result/20261213/manual-base-only/summary.md`: 병법서 기본 단계 판매 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 괄목상대 할인을 기본 특성과 모든 강화 단계 구매에 적용하도록 확정.
+- 2026-12-13 `result/20261213/rapid-growth-upgrade-discount/summary.md`: 괄목상대 강화 단계 할인 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 괄목상대 할인 후 최소 구매 비용 100점 확정.
+- 2026-12-13 `result/20261213/rapid-growth-minimum/summary.md`: 할인 최소 비용 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 괄목상대 할인은 습득한 장수 자신에게만 적용하도록 확정.
+- 2026-12-13 `result/20261213/rapid-growth-self-only/summary.md`: 괄목상대 할인 적용 범위 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 격파 강화의 병법치 흡수량을 상대 보유량 이내로 제한.
+- 2026-12-13 `result/20261213/crush-absorb-cap/summary.md`: 격파 흡수 한도 결정 요약.
+
+- 2026-12-13 `result/20261212/traits-discussion/decisions.md`: 강화 연장을 진형 버프에도 적용하고 중복 질문을 피하는 논의 원칙 기록.
+- 2026-12-13 `result/20261213/buff-extension-formations/summary.md`: 진형 버프 지속 증가 결정과 논의 방식 수정 요약.
+
+- 2026-12-13 `idea/traits_reform_consolidated.md`: 지금까지의 특성·강화·책략·장비 개편 결정을 최신 정정 기준으로 통합하고 미결 사항과 현행 특성 224개를 정리 — 전체 기획 검토 및 후속 구현 기준 마련.
+- 2026-12-13 `result/20261213/traits-reform-consolidated/summary.md`: 특성 개편 통합 문서 작업 요약.
+
+- 2026-12-13 `result/20261213/traits-before-after/index.html`: 현행 특성과 확정·미결 개편안을 항목별 전후 비교하는 검색·분류 HTML 작성 — 기획 비교와 의사결정 지원.
+- 2026-12-13 `result/20261213/traits-before-after/build.py`: 통합 기획 문서와 현행 데이터를 비교 HTML로 변환 — 전후 비교 근거 추적.
+
+- 2026-12-13 `result/20261213/class-officer-before-after/index.html`: 병종·장수의 현행 풀과 고유 특성, 개편 영향 및 미결정 배정을 비교하는 검색 HTML 추가 — 특성 개편의 배정 영향 검토.
+- 2026-12-13 `result/20261213/class-officer-before-after/build.py`: 현행 병종·장수 데이터와 기획 결정을 비교 페이지로 변환 — 영향 및 이전 검토 추적.
+- 2026-12-13 `result/20261213/class-officer-before-after/summary.md`: 병종·장수 비교 작업 결과 요약.
+- 2026-12-13 `result/20261213/traits-before-after/index.html`·`build.py`: 병종·장수 비교 페이지 연결 추가 — 비교 화면 간 탐색 지원.
+
+- 2026-12-13 `idea/classes_officers_reform_comparison.md`: 병종별 학습·NPC 계획과 장수별 고유 학습·NPC 계획을 개편 영향과 비교하는 Markdown 작성 — 병종·장수 수정안 검토 지원.
+- 2026-12-13 `result/20261213/class-officer-before-after-md/build_md.py`: 현행 데이터와 기획 대응에서 병종·장수 비교 Markdown 생성 — HTML과 동등한 비교 기록 유지.
+- 2026-12-13 `result/20261213/class-officer-before-after-md/summary.md`: 병종·장수 전후 Markdown 작업 요약.
+
+- 2026-12-13 `result/20261213/class-officer-before-after/index.html`: 특성 개편 비교를 개요·특성·병종의 세 탭으로 단순화하고 전후 표·강화 칩·상시 메모판을 제공 — 사용자 검토와 수정 의견 기록 지원.
+- 2026-12-13 `result/20261213/traits-review-redesign/build.py`: 결정 기록과 현행 특성·병종 데이터에서 단순 비교 화면 생성 — 224개 특성 분류 및 미확정 병종 배정 구분.
+- 2026-12-13 `result/20261213/traits-review-redesign/test_ui.js`: 탭·메모 자동 저장·검색 동작을 DOM 모의 환경에서 검증.
+- 2026-12-13 `result/20261213/traits-review-redesign/design.md`·`summary.md`: 화면 구성·메모 저장 방식과 검증 범위 기록.
+
+- 2026-12-13 `result/20261213/phone-traits-review/server.py`: 특성 개편 검토 화면과 연결된 기획 문서만 Wi-Fi에서 제공하는 Python HTTP 서버 작성 — 휴대폰 검토 지원.
+- 2026-12-13 `result/20261213/phone-traits-review/summary.md`: 서버 접속 주소와 검증 결과 기록.
+
+- 2026-12-13 `result/20261213/traits-review-redesign/build.py`·`result/20261213/class-officer-before-after/index.html`: 대각공격을 변화됨에서 그대로로 이동 — 현행과 개편안의 효과·비용이 모두 700점으로 같음.
+- 2026-12-13 `result/20261213/diagonal-category-fix/summary.md`: 대각공격 분류 오류 수정 기록.
+
+- 2026-12-13 `idea/full_traits_classes_officers_reform.md`: 특성·강화·책략과 병종·장수 전후 비교를 하나의 전체 개편안으로 통합 — 한 파일에서 전체 기획 검토.
+- 2026-12-13 `result/20261213/full-reform-plan/summary.md`: 전체 개편안 통합 작업 요약.

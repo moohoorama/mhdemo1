@@ -1564,6 +1564,12 @@ func (e *Engine) settle() {
 		e.state.Flags[k] = v
 	}
 	e.state.PendingFlags = nil
+	// Officers forcibly excluded from a stage (e.g. holding another front) gain +1 level on victory.
+	for _, id := range stage.Excluded {
+		if o := e.char(id); o != nil && !o.Dead && !o.Temp {
+			e.raiseTo(o, o.Level+1)
+		}
+	}
 	e.emit("victory", "", stage.ID, 0)
 }
 

@@ -647,6 +647,11 @@ func buildSubPlan(x *evaluator) *subPlan {
 							if sp.rushLimit > 0 && len(open) >= 3 && myRank >= 0 {
 								idx := (len(open) - 1) - ((myRank / 2) % len(open))
 								chosen = stageAreaCells(x.o.Map, open[idx])
+							} else if len(mustFlee) > 0 && len(open) >= 2 && myRank >= 0 {
+								// When vital must-flee units (e.g. Zhao Yun) are capturing open[0], assign at least one
+								// non-flee ally to open[0] as well so the vital unit never pushes into a guarded depot solo.
+								idx := (len(open) - 1) - (myRank % len(open))
+								chosen = stageAreaCells(x.o.Map, open[idx])
 							} else {
 								// Send ranks 0..1 (or all if only 1 open area) to the farthest area open[len-1],
 								// and the remaining non-flee allies to the next farthest area open[len-2].
