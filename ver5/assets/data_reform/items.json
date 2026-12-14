@@ -122,7 +122,7 @@
     },
     "manual_focus": {
       "Effect": "learn_trait",
-      "Trait": "focus",
+      "Trait": "swiftness",
       "Price": 7000,
       "Name": "",
       "Desc": ""
@@ -157,7 +157,7 @@
     },
     "manual_feint": {
       "Effect": "learn_trait",
-      "Trait": "feint",
+      "Trait": "civil_martial",
       "Price": 10000,
       "Name": "",
       "Desc": ""

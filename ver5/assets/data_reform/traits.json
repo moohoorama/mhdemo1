@@ -1478,7 +1478,7 @@
    "Desc": "원거리 공격 사거리 +1(저격 2단과 합산 +3).",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1000,
+   "Cost": 700,
    "Effects": {
     "ranged_reach": 1
    },
