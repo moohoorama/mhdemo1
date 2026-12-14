@@ -83,18 +83,64 @@ func (g *Game) pollCloudSync() {
 	if res.refresh {
 		g.saves.rows = g.readSlots()
 	}
-	if res.errMsg != "" {
-		g.cloudAuth.errMsg = res.errMsg
-	}
 	if res.close && g.overlay() == "cloud_login" {
 		g.closeOverlay()
+	}
+	if !res.ok {
+		msg := res.errMsg
+		if msg == "" {
+			msg = res.note
+		}
+		if msg != "" {
+			g.cloudAuth.errMsg = ""
+			g.showNotice("클라우드 오류", msg)
+			return
+		}
+	}
+	if res.errMsg != "" {
+		g.cloudAuth.errMsg = res.errMsg
 	}
 	if res.note != "" {
 		if res.ok {
 			g.toast(res.note, gold)
 		} else {
-			g.toast(res.note, bad)
+			g.showNotice("클라우드 오류", res.note)
 		}
+	}
+}
+
+func (g *Game) showNotice(title, body string) {
+	g.noticeTitle, g.noticeBody = title, body
+	g.openOverlay("notice")
+}
+
+func (g *Game) noticeLines(maxW int) []string {
+	var out []string
+	for _, para := range strings.Split(g.noticeBody, "\n") {
+		if strings.TrimSpace(para) == "" {
+			out = append(out, "")
+			continue
+		}
+		out = append(out, g.wrapLines(para, 16, float64(maxW))...)
+	}
+	return out
+}
+
+func formatCloudError(err error) string {
+	if err == nil {
+		return ""
+	}
+	raw := err.Error()
+	low := strings.ToLower(raw)
+	switch {
+	case strings.Contains(low, "read tcp"), strings.Contains(low, "connection reset"), strings.Contains(low, "broken pipe"), strings.Contains(low, "connection abort"), strings.Contains(low, "eof"):
+		return "클라우드 서버와의 연결이 끊겼습니다.\n방화벽·Wi-Fi 설정이나 네트워크 상태를 확인해 주세요.\n\n[상세]\n" + raw
+	case strings.Contains(low, "dial tcp"), strings.Contains(low, "no such host"), strings.Contains(low, "network is unreachable"):
+		return "클라우드 서버에 접속할 수 없습니다.\n인터넷 연결 상태를 확인해 주세요.\n\n[상세]\n" + raw
+	case strings.Contains(low, "deadline exceeded"), strings.Contains(low, "timeout"):
+		return "클라우드 서버 응답 시간이 초과되었습니다.\n잠시 후 다시 시도해 주세요.\n\n[상세]\n" + raw
+	default:
+		return raw
 	}
 }
 
@@ -116,7 +162,7 @@ func (g *Game) syncCloudSaves() {
 		cloudMu.Lock()
 		defer cloudMu.Unlock()
 		if err != nil {
-			cloudPending = &cloudSyncOutcome{note: fmt.Sprintf("클라우드 동기화 실패: %v", err), ok: false}
+			cloudPending = &cloudSyncOutcome{note: "클라우드 동기화 실패\n" + formatCloudError(err), ok: false}
 			return
 		}
 		cloudPending = &cloudSyncOutcome{
@@ -268,7 +314,7 @@ func (g *Game) submitCloudAuth(register bool) {
 		}
 		if err != nil {
 			cloudMu.Lock()
-			cloudPending = &cloudSyncOutcome{errMsg: err.Error(), ok: false}
+			cloudPending = &cloudSyncOutcome{errMsg: formatCloudError(err), ok: false}
 			cloudMu.Unlock()
 			return
 		}
@@ -310,7 +356,8 @@ func (g *Game) startGoogleLogin(link bool) {
 				cfg, err := cloudsave.ExchangeGoogleCode(ctx, cloudsave.DefaultEndpoint, code, verifier, cloudsave.AndroidRedirectURI, "android", existingToken, link)
 				if err != nil {
 					cloudMu.Lock()
-					cloudPending = &cloudSyncOutcome{errMsg: err.Error(), note: err.Error(), ok: false}
+					msg := formatCloudError(err)
+					cloudPending = &cloudSyncOutcome{errMsg: msg, note: msg, ok: false}
 					cloudMu.Unlock()
 					return
 				}
@@ -418,7 +465,7 @@ func (g *Game) cloudLoginWindow(dst *ebiten.Image, x, y, w, h int) {
 	drawField(top+140, "비밀번호", masked, g.cloudAuth.focus == 1, false)
 
 	if g.cloudAuth.errMsg != "" {
-		g.label(dst, g.cloudAuth.errMsg, float64(left), float64(top+218), 14, bad)
+		g.label(dst, wrapWidth(g.cloudAuth.errMsg, g.face(14), float64(right-left)), float64(left), float64(top+214), 14, bad)
 	}
 
 	loginLabel, regLabel, googleLabel := "로그인", "새 계정 만들기", "Google 로그인"

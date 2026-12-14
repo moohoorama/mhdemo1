@@ -126,6 +126,7 @@ func (g *Game) startDuelScene(stage int, duel content.Duel, enemyAttacks bool) e
 	if g.player.Duel == nil {
 		return fmt.Errorf("duel screen did not start")
 	}
+	g.modals = nil
 	if g.player.Duel.Fighters[0].Name != g.name(duel.Ally) {
 		return fmt.Errorf("participants reversed")
 	}

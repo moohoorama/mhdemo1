@@ -123,7 +123,7 @@ func (g *Game) advanceDialogue() {
 		return
 	}
 	if g.sceneBusy() {
-		if !slices.Contains(g.scene.def.NoSkip, g.scene.node) {
+		if g.intro != nil { // a tap still dismisses an officer introduction card
 			g.skipBeats()
 		}
 		return
@@ -135,14 +135,14 @@ func (g *Game) advanceDialogue() {
 		if _, done := g.shownText(g.nodeLines(o.Dialogue)[0]); !done {
 			g.lineTyping.hurry(g.textSeconds)
 		} else {
-			g.narrationLeaving, g.narrationExitAt = true, g.uiSeconds
+			g.narrationLeaving, g.narrationExitAt = true, g.textSeconds
 		}
 		return
 	}
 	if o.Dialogue.Kind == "narrate" {
 		a := &g.dialogueAnim
-		if a.key == lineKey(nil, o.Node, 0) && g.uiSeconds-a.shownAt >= riseTime(o.Dialogue) {
-			g.narrationLeaving, g.narrationExitAt = true, g.uiSeconds
+		if a.key == lineKey(nil, o.Node, 0) && g.textSeconds-a.shownAt >= riseTime(o.Dialogue) {
+			g.narrationLeaving, g.narrationExitAt = true, g.textSeconds
 		}
 		return
 	}
@@ -202,7 +202,7 @@ func (g *Game) backToWalk(node string) bool {
 // auto setting says so.
 func (g *Game) turnPage() {
 	g.skipScene()
-	if g.narrationLeaving && g.uiSeconds-g.narrationExitAt >= g.narrationFade() {
+	if g.narrationLeaving && g.textSeconds-g.narrationExitAt >= g.narrationFade() {
 		g.narrationLeaving = false
 		g.nextNode()
 	}
@@ -229,6 +229,11 @@ const autoWait = 2.0
 // when the player turned it on.
 func (g *Game) autoPage() {
 	key, next := g.pageReady()
+	if g.holdFast && g.holdFastSec >= holdFastAutoDelay && next != nil {
+		g.autoKey = ""
+		next()
+		return
+	}
 	if !g.S.Settings.AutoText && !g.campaignActive() || next == nil {
 		g.autoKey = ""
 		return
@@ -264,7 +269,7 @@ func (g *Game) pageReady() (string, func()) {
 	}
 	if o.Dialogue.Kind == "narrate" {
 		a := &g.dialogueAnim
-		if a.key != lineKey(nil, o.Node, 0) || g.uiSeconds-a.shownAt < riseTime(o.Dialogue) {
+		if a.key != lineKey(nil, o.Node, 0) || g.textSeconds-a.shownAt < riseTime(o.Dialogue) {
 			return "", nil
 		}
 		return a.key, g.advanceDialogue
@@ -351,7 +356,6 @@ func (g *Game) scenario(dst *ebiten.Image, o core.Observation) {
 		g.blackOut(dst, g.scene.fade)
 		if g.sceneBusy() { // the line waits for its beats
 			g.lineTyping = startTyping(g.textSeconds)
-			g.label(dst, "클릭: 넘기기", float64(safe.Max.X-150), float64(safe.Max.Y-40), 13, muted)
 			return
 		}
 	}

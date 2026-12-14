@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"image"
 	"image/color"
 	"math"
 
@@ -69,19 +70,38 @@ func (g *Game) updateRecap() {
 		g.recap = nil
 		return
 	}
-	r.t += 1.0 / 60
+	if keyJustPressed(ebiten.KeyF) {
+		g.setSpeed(nextSpeed[g.speed])
+	}
+	if mouseJustPressed(ebiten.MouseButtonLeft) {
+		x, y := cursorPos()
+		for i := len(g.buttons) - 1; i >= 0; i-- {
+			if image.Pt(x, y).In(g.buttons[i].rect) {
+				g.pressButton(i)
+				return
+			}
+		}
+	}
+	dt := (1.0 / 60) * g.speedRate()
+	r.t += dt
+	if r.ink != nil {
+		r.ink.tick += dt * 60
+	}
 	text, n := g.recapText()
 	out := n == len([]rune(text))
 	if out && r.done < 0 {
 		r.done = r.t
 	}
-	if mouseJustPressed(ebiten.MouseButtonLeft) || keyJustPressed(ebiten.KeyEnter) || keyJustPressed(ebiten.KeySpace) {
+	if keyJustPressed(ebiten.KeyEnter) || keyJustPressed(ebiten.KeySpace) || (mouseJustPressed(ebiten.MouseButtonLeft) && !g.overHUD(cursorPos())) {
 		switch {
 		case !out:
 			r.t = math.Max(r.t, float64(len([]rune(text))*letterMS)/1000)
 		case r.leave < 0:
 			r.leave = r.t
 		}
+	}
+	if g.holdFast && g.holdFastSec >= holdFastAutoDelay && out && r.leave < 0 {
+		r.leave = r.t
 	}
 	if out && r.leave < 0 && r.t-r.done >= bareHold {
 		r.leave = r.t
@@ -107,5 +127,5 @@ func (g *Game) drawRecap(dst *ebiten.Image) {
 		alpha = 1 - phase(r.t-r.leave, 0, bareFade)
 	}
 	g.drawBareText(dst, text, n, alpha)
-	g.label(dst, "클릭: 넘기기 · Esc: 닫기", float64(uiW-200), float64(uiH-30), 12, muted)
+	g.leftPanel(dst, "지난 이야기", "", "", g.speedSlot(), &cornerSlot{label: "넘기기", click: func() { g.recap = nil }})
 }

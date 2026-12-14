@@ -231,8 +231,8 @@ func (g *Game) rightPanel(dst *ebiten.Image, summary string, party func()) int {
 }
 
 func (g *Game) speedSlot() *cornerSlot {
-	if g.scene != nil && !g.walkSpeedIsFree() {
-		return &cornerSlot{label: fmt.Sprintf("배속 ×%d", int(sceneSpeed))}
+	if g.holdFast {
+		return &cornerSlot{label: fmt.Sprintf("배속 ×%d", int(holdFastRate)), toggle: true, on: true, click: func() { g.setSpeed(nextSpeed[g.speed]) }}
 	}
 	return &cornerSlot{label: fmt.Sprintf("배속 ×%d", g.speed), click: func() { g.setSpeed(nextSpeed[g.speed]) }}
 }
@@ -300,9 +300,7 @@ func (g *Game) partySummary(o core.Observation) string {
 // storyPanels are the corner panels of the story: a scene's place (its node's, else its map's) or the walk's, its chapter, and on the walk the
 // money; the zoom only on the walk, where no scene sets the camera, and the skip only in a scene.
 func (g *Game) storyPanels(dst *ebiten.Image, o core.Observation) {
-	if g.scene != nil && g.scene.ink != nil && g.scene.ink.def.Solid { // a recap between acts fills the screen alone
-		return
-	}
+	solidInk := g.scene != nil && g.scene.ink != nil && g.scene.ink.def.Solid
 	place, money := "", ""
 	var zoom, skip *cornerSlot
 	if o.Dialogue.Kind == "explore" && g.explore != nil {
@@ -327,6 +325,9 @@ func (g *Game) storyPanels(dst *ebiten.Image, o core.Observation) {
 	}
 	g.leftPanel(dst, place, g.chapterName(o.Node), money, g.speedSlot(), zoom, g.autoSlot(), skip)
 	g.leftNote = ""
+	if solidInk {
+		return
+	}
 	var party func()
 	if walking && g.explore.talk == nil {
 		party = func() { g.openOverlay("party") }

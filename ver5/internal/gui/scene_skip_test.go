@@ -65,9 +65,9 @@ func TestSkipScene(t *testing.T) {
 		require.True(t, g.sceneBusy(), "the next scene's first beats are playing")
 		g.advanceDialogue()
 		assert.True(t, g.sceneBusy(), "a click right after the skip is held")
+		assert.Nil(t, g.skipSlot().click, "skip button stays guarded until skipGuard passes")
 		g.uiSeconds += skipGuard
-		g.advanceDialogue()
-		assert.False(t, g.sceneBusy(), "clicks work again once the guard is over")
+		assert.NotNil(t, g.skipSlot().click, "skip button works again once the guard is over")
 	})
 	t.Run("stops before the battle", func(t *testing.T) {
 		g := storyAt(t, "c04-start")
@@ -101,18 +101,19 @@ func storyNode(t *testing.T, node string) *Game {
 }
 
 func TestSceneNoSkip(t *testing.T) {
-	t.Run("a click waits for a NoSkip node's beats", func(t *testing.T) {
+	t.Run("a click does not teleport past beats; holding accelerates at 16x", func(t *testing.T) {
 		g := storyNode(t, "c19-yj11")
-		require.Contains(t, g.scene.def.NoSkip, "c19-yj11")
 		require.True(t, g.sceneBusy())
 		g.advanceDialogue()
-		assert.True(t, g.sceneBusy(), "관우's charge on 문추 plays out whole")
+		assert.True(t, g.sceneBusy(), "a tap does not teleport past beats")
+		g.holdFast = true
+		assert.Equal(t, holdFastRate, g.speedRate(), "holding plays beats at 16x speed")
 	})
-	t.Run("a click still hurries other beats", func(t *testing.T) {
+	t.Run("tapping normal beats also keeps playing instead of teleporting", func(t *testing.T) {
 		g := storyNode(t, "c19-yj05")
 		require.True(t, g.sceneBusy())
 		g.advanceDialogue()
-		assert.False(t, g.sceneBusy())
+		assert.True(t, g.sceneBusy(), "beats play through (or 16x on hold) rather than teleporting on click")
 	})
 }
 

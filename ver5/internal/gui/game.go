@@ -120,6 +120,9 @@ type Game struct {
 	autoAt                    float64       // when that line was out
 	skipping                  *scenes.Scene // the scene the skip button is paging through
 	skipUntil                 float64       // clicks wait until then after a skip stops
+	holdFastArmed             bool          // press started on the event canvas (outside HUD)
+	holdFast                  bool          // holding the event canvas: play at 16x speed
+	holdFastSec               float64       // how long the hold has lasted (for auto-advancing text)
 	Verify                    bool
 	Debug                     bool  // the tools for checking the game: duels, the map editor, damage and XP scales
 	Shots                     []int // capture the screen at these ticks while autoplaying, then quit
@@ -161,6 +164,7 @@ type Game struct {
 	jumpFlags                 map[string]bool // the waypoint setup: the battle flags left on
 	question, yes, no         string
 	confirmTitle              string
+	noticeTitle, noticeBody   string
 	answer                    func()
 	learnAsk                  learnConfirm
 	endAsked                  string          // the battle turn whose "all allies ordered" prompt was shown
@@ -246,7 +250,8 @@ type Game struct {
 	seed                      uint64
 	log                       *os.File
 	auditDir                  string
-	gear                      gearGuide // the green guide to wearing the pieces an event of the walk handed over
+	gear                      gearGuide    // the green guide to wearing the pieces an event of the walk handed over
+	boot                      *BootTracker // optional startup timing reporter (boot_metrics.go)
 }
 
 func loadFont(path string) (*text.GoTextFaceSource, error) {
@@ -259,6 +264,16 @@ func loadFont(path string) (*text.GoTextFaceSource, error) {
 }
 
 func New(s *session.Session, fontPath string, seed uint64, auditDir string) (*Game, error) {
+	return NewWithProgress(s, fontPath, seed, auditDir, nil)
+}
+
+func NewWithProgress(s *session.Session, fontPath string, seed uint64, auditDir string, onStep func(name, label string)) (*Game, error) {
+	step := func(name, label string) {
+		if onStep != nil {
+			onStep(name, label)
+		}
+	}
+	step("gui_fonts", "글꼴 불러오는 중…")
 	source, err := loadFont(fontPath)
 	if err != nil {
 		return nil, err
@@ -277,8 +292,10 @@ func New(s *session.Session, fontPath string, seed uint64, auditDir string) (*Ga
 	g.Debug = DebugBuild
 	g.player.g = g
 	g.names = nameIndex(s.Data)
+	step("gui_scenes", "장면 데이터 불러오는 중…")
 	g.scenes, _ = scenes.Load(filepath.Join(filepath.Dir(fontPath), "..", "scenes"))
 	g.loadTitleReel(filepath.Join(filepath.Dir(fontPath), "..", "scenes", "title", "reel.json"))
+	step("gui_assets", "그래픽·스프라이트 불러오는 중…")
 	g.assets, err = LoadAssets(filepath.Join(filepath.Dir(fontPath), "..", "graphics"), source, s.Data)
 	if err != nil {
 		return nil, err
@@ -812,12 +829,14 @@ func (g *Game) Update() error {
 		return g.updateTour()
 	}
 	if g.recap != nil { // a recap played from the chronicle holds the game still
+		g.updateHoldFast(1.0 / 60)
 		g.updateRecap()
 		return nil
 	}
 	if g.world != nil {
 		return g.updateWorld()
 	}
+	g.updateHoldFast(1.0 / 60)
 	g.advance(1.0 / 60)
 	g.tickMoney()
 	g.turnPage()
@@ -1023,7 +1042,7 @@ func (g *Game) keys() {
 		}
 		g.player.Skip()
 	}
-	if pressed(ebiten.KeyF) && (g.scene == nil || g.walkSpeedIsFree()) {
+	if pressed(ebiten.KeyF) {
 		g.setSpeed(nextSpeed[g.speed])
 		g.toast(fmt.Sprintf("재생 속도 ×%d", g.speed), gold)
 	}
@@ -1100,6 +1119,7 @@ func (g *Game) LayoutF(w, h float64) (float64, float64) {
 
 // Draw draws the frame; a fixed-layout screen goes to its own canvas, centred in the window.
 func (g *Game) Draw(dst *ebiten.Image) {
+	defer g.reportFirstFrame()
 	if g.sceneEdit != nil {
 		g.drawSceneEditFrame(dst)
 		return
@@ -1546,7 +1566,9 @@ func (g *Game) battleHUD(dst *ebiten.Image, o core.Observation) {
 		g.messages(dst)
 		return
 	}
-	g.battleLeftPanel(dst, o, g.chapterName(o.Node), g.endSlot(g.player.shownTurn(o)))
+	if g.player.Duel == nil {
+		g.battleLeftPanel(dst, o, g.chapterName(o.Node), g.endSlot(g.player.shownTurn(o)))
+	}
 	g.battleHUDPanel(dst, g.player.shownTurn(o))
 	g.drawMenu(dst)
 	g.forecast(dst)

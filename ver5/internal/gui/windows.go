@@ -19,7 +19,7 @@ import (
 )
 
 var overlayTitles = map[string]string{"menu": "메뉴", "save": "저장", "load": "불러오기", "settings": "설정",
-	"confirm": "확인", "learn_confirm": "특성 배우기 확인", "equipment": "장비", "deputy": "부관 임명", "roster": "병력일람", "shop": "상점", "party": "관리", "unit": "부대", "waypoints": "장면 이동", "chronicle": "지난 이야기", "difficulty": "난이도",
+	"confirm": "확인", "notice": "안내", "learn_confirm": "특성 배우기 확인", "equipment": "장비", "deputy": "부관 임명", "roster": "병력일람", "shop": "상점", "party": "관리", "unit": "부대", "waypoints": "장면 이동", "chronicle": "지난 이야기", "difficulty": "난이도",
 	"seed_place": "시드 위치 선택", "seed_adj": "시드 형용사 선택", "seed_officer": "시드 장수 선택", "cloud_login": "클라우드 저장"}
 
 func (g *Game) popupPending() bool {
@@ -225,6 +225,13 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 		w, h = seedOfficerW, seedOfficerH
 	case "cloud_login":
 		w, h = 560, 476
+	case "notice":
+		w = 560
+		if uiW < sheetNarrowW+16 {
+			w = min(w, uiW-40)
+		}
+		lines := g.noticeLines(w - 64)
+		h = min(safeHeight()-60, max(190, 48+len(lines)*24+74))
 	}
 	// the window in a frame with room for its title plate and shadow; a sheet has no plate
 	pad, strip := 40, closeStrip
@@ -232,7 +239,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case sheetWindows[name]:
 		w, h = sheetSize()
 		pad, strip = 16, 0
-	case name == "confirm", name == "learn_confirm":
+	case name == "confirm", name == "notice", name == "learn_confirm":
 		strip = 0
 	}
 	if uiW < sheetNarrowW+16 && !sheetWindows[name] { // a phone held upright: the window as wide as the screen
@@ -290,6 +297,12 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 		g.window(dst, r)
 	case name == "confirm":
 		g.titledPattern(dst, r, g.confirmTitle)
+	case name == "notice":
+		title := g.noticeTitle
+		if title == "" {
+			title = overlayTitles["notice"]
+		}
+		g.titledPattern(dst, r, title)
 	default:
 		g.titled(dst, r, overlayTitles[name])
 	}
@@ -299,6 +312,22 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 		g.label(dst, wrapWidth(g.question, g.face(18), float64(w-64)), float64(left), float64(y+44), 18, ink)
 		g.btn(dst, image.Rect(left, y+h-62, left+190, y+h-28), g.yes, g.acceptConfirmation)
 		g.btn(dst, image.Rect(x+w-222, y+h-62, x+w-32, y+h-28), g.no, g.closeOverlay)
+	case "notice":
+		lines := g.noticeLines(w - 64)
+		ly := float64(y + 42)
+		maxY := float64(y + h - 78)
+		for _, ln := range lines {
+			if ly > maxY {
+				break
+			}
+			col := ink
+			if strings.HasPrefix(ln, "[상세]") {
+				col = muted
+			}
+			g.label(dst, ln, float64(left), ly, 16, col)
+			ly += 24
+		}
+		g.centeredBtn(dst, image.Rect(x+w/2-95, y+h-62, x+w/2+95, y+h-24), "확인", g.closeOverlay)
 	case "learn_confirm":
 		g.drawLearnConfirm(dst, x, y, w, h)
 	case "menu":

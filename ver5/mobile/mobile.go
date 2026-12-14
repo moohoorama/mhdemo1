@@ -15,29 +15,70 @@ import (
 
 var startOnce sync.Once
 var startErr error
+var bootDevice string
+var bootUnpackMs int64
+var bootColdUnpack bool
+var bootTracker *gui.BootTracker
 
-// Start initializes one game per Android process. Assets and saves are private to the app. zone is the phone's
-// time zone (Java's TimeZone ID): Go reads no TZ on Android and would show save times in UTC.
+// BootProgress receives human-readable loading stage labels on Android while StartWithProgress runs.
+type BootProgress interface {
+	OnStep(label string)
+}
+
+// SetBootInfo records device metadata and Android-side asset unpack timing before StartWithProgress.
+func SetBootInfo(device string, unpackMs int64, coldUnpack bool) {
+	bootDevice = device
+	bootUnpackMs = unpackMs
+	bootColdUnpack = coldUnpack
+}
+
+// MarkViewAttached marks when EbitenView is attached so first-frame render time is measured separately.
+func MarkViewAttached() {
+	if bootTracker != nil {
+		bootTracker.Step("first_frame", "")
+	}
+}
+
+// Start initializes one game per Android process.
 func Start(root, zone string) error {
+	return StartWithProgress(root, zone, nil)
+}
+
+// StartWithProgress initializes one game per Android process, reporting each loading step to cb
+// and sending the full boot timeline to the cloud telemetry endpoint on the first rendered frame.
+func StartWithProgress(root, zone string, cb BootProgress) error {
 	startOnce.Do(func() {
+		var onStep func(string)
+		if cb != nil {
+			onStep = cb.OnStep
+		}
+		bt := gui.NewBootTracker("android", bootDevice, onStep)
+		bt.RecordPreStep("unpack_assets", bootUnpackMs, bootColdUnpack)
+		bootTracker = bt
+
 		setZone(zone)
+		bt.Step("content_load", "게임 데이터 불러오는 중…")
 		data, err := content.Load(filepath.Join(root, "runtime", "assets", "data"))
 		if err != nil {
 			startErr = err
 			return
 		}
+		bt.Step("session_new", "저장 데이터 준비 중…")
 		s, err := session.New(data, filepath.Join(root, "saves"))
 		if err != nil {
 			startErr = err
 			return
 		}
 		gui.DefaultUIScale = 130 // phone screens: larger menus and windows by default
-		g, err := gui.New(s, filepath.Join(root, "runtime", "assets", "fonts", "NotoSansKR.ttf"), 1, "")
+		g, err := gui.NewWithProgress(s, filepath.Join(root, "runtime", "assets", "fonts", "NotoSansKR.ttf"), 1, "", bt.Step)
 		if err != nil {
 			startErr = err
 			return
 		}
+		bt.Step("gui_sound", "사운드 초기화 중…")
 		_ = g.EnableSound() // the game plays on silent without it
+		bt.Step("ebiten_attach", "화면 준비 중…")
+		g.SetBootTracker(bt)
 		ebitenmobile.SetGame(g)
 	})
 	return startErr

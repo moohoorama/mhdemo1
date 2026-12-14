@@ -24,18 +24,60 @@ func (g *Game) briefed() bool {
 	return len(g.modals) > 0 && g.modals[0].kind == "objective" && !g.modals[0].manual && g.player.Busy()
 }
 
-// speedRate is the replay speed as a factor: fixed in a story scene, else the player's setting.
+const (
+	holdFastRate      = 16.0
+	holdFastAutoDelay = 0.25
+)
+
+// eventHoldable reports whether holding the screen accelerates the current event at 16x.
+func (g *Game) eventHoldable() bool {
+	if g.overlay() != "" || len(g.modals) > 0 || len(g.learn) > 0 || g.input {
+		return false
+	}
+	if g.player.Duel != nil || g.recap != nil {
+		return true
+	}
+	if g.S.Screen == "playing" && g.S.Engine != nil {
+		o := g.S.View()
+		if o.Phase == "scenario" && isTalk(o.Dialogue.Kind) {
+			return true
+		}
+	}
+	return false
+}
+
+// updateHoldFast arms 16x playback while the player holds down on an event screen outside the HUD panels.
+func (g *Game) updateHoldFast(dt float64) {
+	if !g.eventHoldable() || !mousePressed(ebiten.MouseButtonLeft) {
+		g.holdFastArmed, g.holdFast, g.holdFastSec = false, false, 0
+		return
+	}
+	if mouseJustPressed(ebiten.MouseButtonLeft) {
+		x, y := cursorPos()
+		if !g.overHUD(x, y) {
+			g.holdFastArmed, g.holdFastSec = true, 0
+		}
+	}
+	if !g.holdFastArmed {
+		g.holdFast = false
+		return
+	}
+	g.holdFast = true
+	g.holdFastSec += dt
+}
+
+// speedRate is the replay speed as a factor: 16x while holding an event screen, else the player's setting.
 func (g *Game) speedRate() float64 {
+	if g.holdFast {
+		return holdFastRate
+	}
 	if g.show != nil {
 		return 1 // the flood is baked at its own pace
 	}
-	if g.scene != nil {
-		if g.walkSpeedIsFree() {
-			return float64(g.speed)
-		}
-		return sceneSpeed
+	if g.speed > 0 {
+		return float64(g.speed)
 	}
-	return float64(g.speed)
+	return 1
 }
 
 // walkSpeedIsFree is true while the hero walks an explore area, where the player picks the speed; a story scene

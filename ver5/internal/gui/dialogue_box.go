@@ -311,18 +311,18 @@ const bareHold, bareFade = 2.6, .8
 func (g *Game) drawBareNarration(dst *ebiten.Image, l line, key string) {
 	a := &g.dialogueAnim
 	if a.key != key {
-		a.key, a.shownAt, a.doneAt = key, g.uiSeconds, math.Inf(1)
+		a.key, a.shownAt, a.doneAt = key, g.textSeconds, math.Inf(1)
 	}
 	shown, done := g.shownText(l)
 	if done && math.IsInf(a.doneAt, 1) {
-		a.doneAt = g.uiSeconds
+		a.doneAt = g.textSeconds
 	}
-	if done && !g.narrationLeaving && g.uiSeconds-a.doneAt >= bareHold {
-		g.narrationLeaving, g.narrationExitAt = true, g.uiSeconds
+	if done && !g.narrationLeaving && g.textSeconds-a.doneAt >= bareHold {
+		g.narrationLeaving, g.narrationExitAt = true, g.textSeconds
 	}
-	alpha := phase(g.uiSeconds-a.shownAt, 0, .3)
+	alpha := phase(g.textSeconds-a.shownAt, 0, .3)
 	if g.narrationLeaving {
-		alpha = 1 - phase(g.uiSeconds-g.narrationExitAt, 0, bareFade)
+		alpha = 1 - phase(g.textSeconds-g.narrationExitAt, 0, bareFade)
 	}
 	g.drawBareText(dst, l.text, len([]rune(shown)), alpha)
 }
@@ -371,12 +371,12 @@ func riseTime(n content.Node) float64 {
 func (g *Game) drawCard(dst *ebiten.Image, l line, key string) {
 	a := &g.dialogueAnim
 	if a.key != key {
-		a.key, a.shownAt = key, g.uiSeconds
+		a.key, a.shownAt = key, g.textSeconds
 	}
 	g.blackOut(dst, 1)
-	alpha := phase(g.uiSeconds-a.shownAt, .7, cardIn)
+	alpha := phase(g.textSeconds-a.shownAt, .7, cardIn)
 	if g.narrationLeaving {
-		alpha = 1 - phase(g.uiSeconds-g.narrationExitAt, 0, .43)
+		alpha = 1 - phase(g.textSeconds-g.narrationExitAt, 0, .43)
 	}
 	lines := strings.Split(l.text, "\n")
 	title, rest := g.serif(46, 700), g.serif(34, 700)
@@ -395,7 +395,7 @@ func (g *Game) drawCard(dst *ebiten.Image, l line, key string) {
 func (g *Game) drawNarration(dst *ebiten.Image, l line, key string, below bool) {
 	a := &g.dialogueAnim
 	if a.key != key {
-		a.key, a.shownAt = key, g.uiSeconds
+		a.key, a.shownAt = key, g.textSeconds
 	}
 	f := g.serif(28, 700)
 	w := min(760, float64(uiW)*.8)
@@ -408,10 +408,10 @@ func (g *Game) drawNarration(dst *ebiten.Image, l line, key string, below bool) 
 	}
 	alpha, dy := 1.0, 0.0
 	if g.narrationLeaving {
-		p := phase(g.uiSeconds-g.narrationExitAt, 0, .43)
+		p := phase(g.textSeconds-g.narrationExitAt, 0, .43)
 		alpha, dy = 1-p, float64(uiH)*.05*p
 	} else {
-		p := bezier(.18, .77, .18, 1, phase(g.uiSeconds-a.shownAt, 0, narrationIn))
+		p := bezier(.18, .77, .18, 1, phase(g.textSeconds-a.shownAt, 0, narrationIn))
 		alpha, dy = p, float64(uiH)*.05*(1-p)
 	}
 	y += dy

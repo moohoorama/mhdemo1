@@ -325,6 +325,9 @@ func (g *Game) updateScene(dt float64) {
 	if s == nil {
 		return
 	}
+	if s.ink != nil {
+		s.ink.tick += dt * 60
+	}
 	for key, v := range s.actors {
 		k := 1.0
 		if v.walk != nil && s.speed[key] > 0 {

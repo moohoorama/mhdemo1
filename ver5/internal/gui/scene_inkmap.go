@@ -100,6 +100,7 @@ func (a *Assets) inkBaseMap() (*ebiten.Image, inkMapBounds) {
 type inkShow struct {
 	name               string
 	def                *inkShowDef
+	tick               float64 // speed-scaled frame clock (60/s at 1x)
 	open, close, marks int
 	wash, stroke       map[string]int
 	fade, on, off      map[string]int // a region's wash fading; a mark (by ID) or a clash put down and taken away
@@ -167,7 +168,7 @@ func (g *Game) inkCueOn(slot **inkShow, cue string) {
 		}
 		*slot = show
 	}
-	k, now := *slot, g.ticks+int(delay*60)
+	k, now := *slot, int((*slot).tick)+int(delay*60)
 	switch {
 	case f[1] == "open":
 		k.open, k.close = now, -1
@@ -269,10 +270,10 @@ func (g *Game) drawInkMap(dst *ebiten.Image) {
 
 // drawInkShow draws a show over dst; false once it has closed.
 func (g *Game) drawInkShow(dst *ebiten.Image, k *inkShow) bool {
-	if k.open < 0 || g.ticks < k.open {
+	now := int(k.tick)
+	if k.open < 0 || now < k.open {
 		return true
 	}
-	now := g.ticks
 	open := ease(float64(now-k.open) / inkOpenTicks)
 	if k.close >= 0 {
 		open = math.Min(open, 1-ease(float64(now-k.close)/inkCloseTicks))
@@ -344,14 +345,14 @@ func (g *Game) drawInkWashes(dst *ebiten.Image, k *inkShow, mh, mx float64, at f
 		if !ok || r == nil {
 			continue
 		}
-		p := float64(g.ticks-start) / inkWashTicks * 1.15
+		p := (k.tick - float64(start)) / inkWashTicks * 1.15
 		c, thick := inkTone(def.Tone)
 		if def.Tone == "gold" {
-			thick += .06 * math.Sin(float64(g.ticks)/40)
+			thick += .06 * math.Sin(k.tick/40)
 		}
 		gone := 1.0
 		if f, ok := k.fade[id]; ok {
-			gone = 1 - ease(float64(g.ticks-f)/inkFadeTicks)
+			gone = 1 - ease((k.tick-float64(f))/inkFadeTicks)
 			if gone <= 0 {
 				continue
 			}
@@ -388,19 +389,19 @@ func (g *Game) drawInkMarks(dst *ebiten.Image, k *inkShow, at func([2]float64) (
 			if k.marks < 0 {
 				continue
 			}
-			t = g.ticks - k.marks - group*inkMarkGap
+			t = int(k.tick) - k.marks - group*inkMarkGap
 			group++
 			if start, ok := k.wash[m.In]; ok && m.In != "" {
-				alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-start-30))/50)
+				alpha *= 1 - math.Min(1, math.Max(0, k.tick-float64(start)-30)/50)
 			}
 		} else {
 			on, ok := k.on[m.ID]
 			if !ok {
 				continue
 			}
-			t = g.ticks - on
+			t = int(k.tick) - on
 			if off, ok := k.off[m.ID]; ok {
-				alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-off))/40)
+				alpha *= 1 - math.Min(1, math.Max(0, k.tick-float64(off))/40)
 			}
 		}
 		if t < 0 {
@@ -449,10 +450,10 @@ func (g *Game) drawInkClashes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 		if !ok || k.swords == nil {
 			continue
 		}
-		t := float64(g.ticks - on)
+		t := k.tick - float64(on)
 		alpha := math.Min(1, t/10)
 		if off, ok := k.off[id]; ok {
-			alpha *= 1 - math.Min(1, math.Max(0, float64(g.ticks-off))/30)
+			alpha *= 1 - math.Min(1, math.Max(0, k.tick-float64(off))/30)
 		}
 		if alpha <= 0 {
 			continue
@@ -480,10 +481,10 @@ func (g *Game) drawInkStrokes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 	for _, id := range slices.Sorted(maps.Keys(k.def.Strokes)) {
 		start, ok := k.stroke[id]
 		st := k.def.Strokes[id]
-		if !ok || len(st.Points) < 2 || g.ticks < start {
+		if !ok || len(st.Points) < 2 || k.tick < float64(start) {
 			continue
 		}
-		p := ease(float64(g.ticks-start) / inkStrokeTicks)
+		p := ease((k.tick - float64(start)) / inkStrokeTicks)
 		pts := make([][2]float64, len(st.Points))
 		total := 0.0
 		for i, q := range st.Points {
@@ -495,7 +496,7 @@ func (g *Game) drawInkStrokes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 		}
 		c, thick := inkTone(st.Tone)
 		if f, ok := k.fade[id]; ok {
-			if thick *= 1 - ease(float64(g.ticks-f)/inkFadeTicks); thick <= 0 {
+			if thick *= 1 - ease((k.tick-float64(f))/inkFadeTicks); thick <= 0 {
 				continue
 			}
 		}
@@ -525,7 +526,7 @@ func (g *Game) drawInkStrokes(dst *ebiten.Image, k *inkShow, at func([2]float64)
 			}
 		}
 		if st.Label != "" && p >= 1 {
-			g.inkLabel(dst, st.Label, last[0], last[1]-46, 36, color.NRGBA{R: 255, G: 200, B: 160, A: 255}, math.Min(1, float64(g.ticks-start-inkStrokeTicks)/30))
+			g.inkLabel(dst, st.Label, last[0], last[1]-46, 36, color.NRGBA{R: 255, G: 200, B: 160, A: 255}, math.Min(1, (k.tick-float64(start)-inkStrokeTicks)/30))
 		}
 	}
 }

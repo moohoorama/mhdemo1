@@ -5,9 +5,13 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
+import android.graphics.Color;
 import android.graphics.Insets;
+import android.graphics.Typeface;
 import android.os.Build;
+import android.os.SystemClock;
 import android.view.DisplayCutout;
+import android.view.Gravity;
 import android.view.WindowInsets;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -19,7 +23,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import com.orca.srpg.mobile.BootProgress;
 import com.orca.srpg.mobile.Mobile;
 import com.orca.srpg.mobile.PlatformBridge;
 import com.orca.srpg.mobile.EbitenView;
@@ -49,14 +55,35 @@ public final class MainActivity extends Activity {
         }
         applyOrientation(getSharedPreferences("srpg", MODE_PRIVATE).getString("orientation", ""));
         immersive();
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.rgb(22, 18, 15));
         TextView loading = new TextView(this);
-        loading.setText("도원결의를 불러오는 중…");
+        loading.setText("불러오는 중…");
         loading.setTextSize(24);
-        loading.setGravity(android.view.Gravity.CENTER);
-        setContentView(loading);
+        loading.setTypeface(null, Typeface.BOLD);
+        loading.setTextColor(Color.rgb(232, 215, 180));
+        loading.setGravity(Gravity.CENTER);
+        TextView stageView = new TextView(this);
+        stageView.setText("에셋 확인 중…");
+        stageView.setTextSize(14);
+        stageView.setTextColor(Color.rgb(184, 168, 140));
+        stageView.setGravity(Gravity.CENTER);
+        stageView.setPadding(0, 20, 0, 0);
+        box.addView(loading);
+        box.addView(stageView);
+        setContentView(box);
+        final BootProgress progress = label -> runOnUiThread(() -> {
+            if (!isFinishing() && !isDestroyed()) stageView.setText(label);
+        });
         new Thread(() -> {
             try {
-                unpackAssets();
+                long unpackStart = SystemClock.elapsedRealtime();
+                boolean coldUnpack = unpackAssets(progress);
+                long unpackMs = SystemClock.elapsedRealtime() - unpackStart;
+                String device = Build.MANUFACTURER + " " + Build.MODEL + " (API " + Build.VERSION.SDK_INT + ")";
+                Mobile.setBootInfo(device, unpackMs, coldUnpack);
                 Mobile.setBridge(new PlatformBridge() {
                     @Override public void openTextInput(long reqID, String title, String initial, boolean masked) {
                         runOnUiThread(() -> showTextInputDialog(reqID, title, initial, masked));
@@ -71,7 +98,7 @@ public final class MainActivity extends Activity {
                         runOnUiThread(() -> applyOrientation(mode));
                     }
                 });
-                Mobile.start(getFilesDir().getAbsolutePath(), java.util.TimeZone.getDefault().getID());
+                Mobile.startWithProgress(getFilesDir().getAbsolutePath(), java.util.TimeZone.getDefault().getID(), progress);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     gameView = new EbitenView(this) {
@@ -94,6 +121,7 @@ public final class MainActivity extends Activity {
                         return insets;
                     });
                     setContentView(gameView);
+                    Mobile.markViewAttached();
                     gameView.requestApplyInsets();
                     if (resumed) gameView.resumeGame();
                     else gameView.suspendGame();
@@ -104,7 +132,7 @@ public final class MainActivity extends Activity {
         }, "srpg-load").start();
     }
 
-    private void unpackAssets() throws IOException {
+    private boolean unpackAssets(BootProgress progress) throws IOException {
         String revision;
         try (java.io.InputStream in = getAssets().open("runtime.sha256")) {
             byte[] bytes = new byte[64];
@@ -117,12 +145,14 @@ public final class MainActivity extends Activity {
         if (marker.isFile()) {
             try (FileInputStream in = new FileInputStream(marker)) {
                 byte[] bytes = new byte[64];
-                if (in.read(bytes) == 64 && revision.equals(new String(bytes, StandardCharsets.US_ASCII))) return;
+                if (in.read(bytes) == 64 && revision.equals(new String(bytes, StandardCharsets.US_ASCII))) return false;
             }
         }
+        progress.onStep("에셋 압축 해제 중…");
         if (!root.isDirectory() && !root.mkdirs()) throw new IOException("Cannot create runtime directory");
         String prefix = root.getCanonicalPath() + File.separator;
         Set<String> bundledFiles = new HashSet<>();
+        int extracted = 0;
         try (ZipInputStream zip = new ZipInputStream(getAssets().open("runtime.zip"))) {
             ZipEntry entry;
             byte[] buffer = new byte[65536];
@@ -137,14 +167,20 @@ public final class MainActivity extends Activity {
                         int count;
                         while ((count = zip.read(buffer)) != -1) out.write(buffer, 0, count);
                     }
+                    extracted++;
+                    if (extracted % 40 == 0) {
+                        progress.onStep("에셋 압축 해제 중… (" + extracted + "개)");
+                    }
                 }
                 zip.closeEntry();
             }
         }
+        progress.onStep("이전 에셋 정리 중…");
         removeStaleFiles(root, "", bundledFiles);
         try (FileOutputStream out = new FileOutputStream(marker)) {
             out.write(revision.getBytes(StandardCharsets.US_ASCII));
         }
+        return true;
     }
 
     private void removeStaleFiles(File dir, String path, Set<String> bundledFiles) throws IOException {

@@ -113,9 +113,9 @@ func (g *Game) updateDuel() {
 	}
 	if mouseJustPressed(ebiten.MouseButtonLeft) {
 		x, y := cursorPos()
-		for _, b := range g.buttons {
-			if image.Pt(x, y).In(b.rect) {
-				b.click()
+		for i := len(g.buttons) - 1; i >= 0; i-- {
+			if image.Pt(x, y).In(g.buttons[i].rect) {
+				g.pressButton(i)
 				break
 			}
 		}
@@ -152,17 +152,24 @@ func (g *Game) drawDuel(dst *ebiten.Image) {
 		g.buttons, g.blocks = nil, nil
 		v.Compose(dst, g.duelMap, g.duelUI)
 		g.drawDuelPreviewInfo(dst)
+		g.duelLeftPanel(dst, v)
 		return
 	}
 	v.Draw(dst)
 	g.drawCutIn(dst)
 	g.drawDuelPreviewInfo(dst)
-	if ui >= 1 {
-		g.btn(dst, image.Rect(uiW-280, uiH-45, uiW-26, uiH-11), "일기토 건너뛰기", g.player.SkipDuel)
-	}
+	g.duelLeftPanel(dst, v)
 	if v.Staged && !v.Quiet && ui >= 1 {
 		g.drawDuelCards(dst, v)
 	}
+}
+
+func (g *Game) duelLeftPanel(dst *ebiten.Image, v *duelview.View) {
+	sub := ""
+	if v.Fighters[0].Name != "" && v.Fighters[1].Name != "" {
+		sub = v.Fighters[0].Name + " vs " + v.Fighters[1].Name
+	}
+	g.leftPanel(dst, "일기토", sub, "", g.speedSlot(), &cornerSlot{label: "건너뛰기", click: g.player.SkipDuel})
 }
 
 // groundTint is the average colour of the battle map's ground pattern; structures, props
