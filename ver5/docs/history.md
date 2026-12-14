@@ -1,3 +1,90 @@
+## 2026-12-14 길게 누르기 4배속(최대 16배) 변경 및 HUD 좌상단 버그 리포팅 클라우드 업로드 구현
+
+- `ver5/internal/gui/view.go`, `hud_corner.go`, `game.go`, `scene_skip_test.go`: 이벤트 화면 길게 누르기 배속을 고정 16배속(`holdFastRate`)에서 **현재 배속 × 4 (최대 16배속)**(`holdFastSpeed`: ×1→×4, ×2→×8, ×4→×16, ×8→×16)으로 변경하고 `TestSceneNoSkip` 회귀 테스트 갱신 — 저배속 재생 중 급격한 속도 점프 완화.
+- `ver5/internal/storage/storage.go`: 로컬 슬롯을 건드리지 않고 현재 `core.State`·`core.History`를 표준 `.json.gz` 세이브 포맷으로 메모리 직렬화하는 `MarshalSaveGzip` 헬퍼 분리.
+- `ver5/internal/cloudsave/bugreport.go`, `bugreport_test.go`: 증상 텍스트·메타데이터·gzip 세이브 스냅샷을 `POST /v1/bug-reports`로 multipart 업로드하는 `SubmitBugReport` 구현 (비로그인 전송 지원, 로그인 시 Bearer 토큰 및 `account_id` 첨부).
+- `ver5/internal/gui/bug_report.go`, `hud_corner.go`, `windows.go`, `game.go`, `boot_metrics.go`, `uidemo_portraitsheets.go`: 좌상단 `leftPanel` 오른쪽에 `버그 제보` 버튼 추가 및 `bug_report` 모달(안내 문구, PC 한글 IME `textEntry` + 안드로이드 네이티브 `RequestAndroidTextInput`, `확인`/`취소`, 비동기 전송 후 토스트/오류 팝업) 구현.
+- Cloudflare Worker(`srpg-cloudsave`) & D1(`srpg-cloud-saves`): `bug_reports` 테이블 생성 및 `POST/GET /v1/bug-reports`, `GET /v1/bug-reports/:id/save` 엔드포인트 배포. 결과: `result/20261214/holdfast-4x-bug-report/summary.md`.
+
+## 2026-12-14 찔러공격 3단계 개편 · 장팔사모 2단→3단 강화 및 2장 대장간 강화 예고 대사 추가
+
+- `ver5/assets/data_reform/{traits,skills,rules}.json`, `ver5/internal/content/vocab.go`: 찔러공격(`pierce`)을 3단계로 개편 — 1단(`pierce`, 준비병법 MP 24, `prep_pierce` 35%), 2단(`pierce_2`, 상시 35%), 3단(`pierce_3`, Cost 1000, 상시 60%) 및 개편안 `SideShareMax: 0.6` 설정으로 3단 60% 피해가 0.5 상한에 잘리지 않도록 조정.
+- `ver5/assets/data_reform/equipment.json`: `serpent_spear`(장팔사모)에 `pierce_2`(2단 상시 35%) + `UpgradeTo: "serpent_spear_2"`, `UpgradeCost: 5000`을 추가하고 `serpent_spear_2`(장팔사모·강, `pierce_3` 3단 상시 60%) 신설 — 관우의 `청룡언월도 → 청룡언월도·강`(5,000전)과 대장간 강화 일관성 확보.
+- `ver5/assets/scenario/hero/story02.json`, `ver5/assets/scenes/ch02.json`: 2장 탁현 대장간(`c02-e-smith`)에 대장장이가 추후 무기 강화를 예고하는 대사(`c02-k7b`) 추가.
+- `ver5/internal/core/reform_test.go`: `serpent_spear` 강화 목록 검증 및 `TestReformPierce3TiersAndSerpentSpear`(1단 35% 준비병법 / 2단 장팔사모 35% 상시 / 3단 장팔사모·강 60% 상시) 회귀 테스트 추가. 결과: `result/20261214/pierce-3tier-serpent-spear/report.md`.
+
+## 2026-12-14 개편안(`data_reform`) 병종 `Plan`·`Pool` 및 장수 특성 불일치 버그 전수 수정
+
+- `ver5/assets/data_reform/classes.json`: 11개 병종의 `Plan`/`Pool` 구버전 잔재 및 단계·중복 버그 수정 — `chariot`(전차대: `Lv30 vital_strike`→`charge`, `Lv60 pierce`→`trample`, `Lv40 mobile_tactics` 1·2단 중복을 `Lv40/55`로 분리), `royal_guard`(친위대: Pool에 없는 `Lv50 charge_aim` 1~3단 중복→`armor_pierce`), `repeating_crossbow`(연노병: `Lv30 evade_up`→`range_power`), `catapult`(발석거: `Lv30 evade_up`→`stone_mark`, `Lv50 range_shot` 1·2단 중복→`Lv40/50`), `dudu`(도독: Pool에 없는 `Lv30 scheme_support` 제거), `fist_saint`(권성: 구버전 잔재 `Lv60 scheme_support`→`diamond`), `outlaw`(의적: `Lv60 vital_strike`→`crit_boost`), `staff_officer`(책사: 3차 전용 `Lv22 focus`→`scheme_support`), `clerk`(종사: `MinClassTier: 2` 위반 `Lv21 relief_support_2` 제거), `sorcerer`(방술사: `Lv1 fire` Plan 및 장량 `tenacity`와 맞도록 `Pool`에 `fire` 추가), `marine`(수군: `Lv20 evade_up` 1~3단 및 `Lv50 counter_art` 1~2단 중복을 `Lv20/35`, `Lv45/50`으로 분리).
+- `ver5/assets/data_reform/characters_story.json`: `zhuran`(주연, 도독 `dudu`)의 근접 병종 불가 특성 `sure_shot`(백발백중, `Needs: ["ranged"]`)을 도독 기본 화계와 어울리는 `firecraft`(화공)으로 교체 — 발동 불가능한 데드 특성 제거.
+- `ver5/internal/content/reform_audit_test.go`: `TestOfficerTraitsDataReformPlanAndNeeds` 추가 — `make test-design`에서 `data_reform` 전 병종 `Plan`의 계통 `Pool` 소속·`MinClassTier`·물리 `Needs`·동일 레벨 그룹 중복 및 전 장수 `Traits`/`Learn`의 물리 `Needs` 위반을 자동 검출. 결과: `result/20261214/reform-class-officer-bugfix/report.md`.
+
+## 2026-12-14 `gob` 0값 포인터(`TerrainRule.Cost = &0`, `Step.Bound = &false`) 손실 버그 수정
+
+- `ver5/tools/android_install.sh`: `adb install -r`에 `--no-incremental` 옵션 추가 — 무선 ADB에서 Incremental Install이 APK 전체를 전송하지 않고 스트리밍 설치하다 연결이 끊기면 앱이 삭제되던 문제 방지.
+- `ver5/internal/content/gob.go`, `ver5/internal/content/gob_test.go`: Go `encoding/gob`이 0을 가리키는 포인터(`*int(0)`, `*float64(0)`)를 인코딩 시 생략해 디코딩 후 `nil`로 복원하던 문제로, 안드로이드 `assets.dat` 빌드에서 울타리(`z`)·화염(`F`)·장애물(`x`)·봉화대(`B`)·파괴된 다리(`wbx`)의 `Cost: 0`이 `nil`이 되어 통과 가능해지던 버그를 `TerrainRule`/`Structure`/`State`의 `GobEncode`/`GobDecode`로 수정하고, `TestGobRoundTripAndSpeed`에 전 이동군 통행불가 타일 검증 및 `reform` 왕복 검증 추가(디코드 9.5ms 유지).
+- `ver5/internal/scenes/gob.go`, `ver5/internal/scenes/gob_test.go`: 동일 원인으로 `Step.Bound = &false`(포박 해제)가 `nil`로 사라지지 않도록 `Book.EncodeGob`/`DecodeGob`에서 `Unties` 인덱스를 보존하고 `TestStepBoundFalseSurvivesGob` 회귀 테스트 추가.
+
+## 2026-12-14 영천전투(`B02`) 남북 황건 진영 보강 및 4턴 유지 회귀 테스트 추가
+
+- `ver5/assets/scenario/hero/stage02.json`: 북쪽(`eastcamp`) 황건적 6기 및 남쪽(`westcamp`) 황건적 8기 추가, 장보·장량 `Rank: "officer"`, 북문 앞 2기·남쪽 전열 6기 `Rank: "recruit"` 조정 — 조조·황보숭·손견·주준 등 동맹군이 2~3턴에 북·남 진영을 조기 정리하고 파재를 가로채는 현상을 방지해 3턴 파재 동쪽 진군 및 유비군 교전 흐름을 복원.
+- `ver5/internal/autoplay/b02_pacing_test.go`: `TestB02NorthSouthCampsHoldUntilRound4` 추가 — 강화안 기준 전 6개 난이도(`casual`~`extreme2`)에서 4턴 시작 시점까지 북·남 황건 진영이 전멸하지 않고, 파재·황보숭이 생존하며 파재가 동쪽으로 진출하는지 회귀 검증.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 적 일반병 축소(총 58기: 명장 18 + 일반병 40)
+
+- `ver5/assets/scenario/hero/stage42v.json`: 위군 명장 18인(조조·가후·유엽 포함) 전원 유지하며 웨이브별 일반병 16기를 균등 축소해 총 적 규모를 74기 → **58기**(`east-fire` 9 · `north-gate` 4 · `litong-grp` 4 · `east-army` 10 · `west-army` 7 · `south-army` 11 · `caocao-hq` 13)로 조정.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 조조 본대에 가후·유엽 합류
+
+- `ver5/assets/scenario/hero/stage42v.json`: `south-caoren-ambush`의 조조 본대(`caocao-hq`) 일반병 2기(`(14,48)`, `(16,48)`)를 219년 생존 위나라 책사진 **가후(`jiaxu`, 종횡가)**와 **유엽(`liuye`, 발석거)**으로 교체 배치(`Rank: "recruit"`, 총 74기 유지).
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 원거리·책사·발석거 일반병 16기를 근접 병종으로 교체
+
+- `ver5/assets/scenario/hero/stage42v.json`: 일반병 연노병(11→5)·궁기병(6→3)·군사(5→2)를 절반으로 줄이고 발석거(4→0)를 전원 제거한 16기 자리를 근위병 8기(50%)·전차대 4기(25%)·의적 2기(12.5%)·권성 2기(12.5%)로 교체(총 74기 유지).
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 2페이즈 승리 조건 `조조 격파` 전환
+
+- `ver5/assets/scenario/hero/stage42v.json`: `south-caoren-ambush`의 `Kind: "goals"` 승리 조건을 `적 전멸`(`!alive:enemy>=1`)에서 **`조조 격파`(`defeated:caocao`)**로 변경 — 조조·유비 상호 저격 대사 및 남쪽 후위 원군 협공 구도와 일치.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 개전 강행군 디버프 제거
+
+- `ver5/assets/scenario/hero/stage42v.json`: `open` 이벤트에서 유비 선봉대(`ally@area:2`) 강행군 공·방 −20% 5턴 디버프 제거 — 초반 46기 압박과 후반 조조 본대 격돌 시 아군 과소모 완화.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 남쪽 조인·조조 합동 출현·전원 즉시 공세·장합 2턴·유비 단독 생존 개편
+
+- `ver5/assets/scenario/hero/stage42v.json`: (1) `Defeat`를 `유비 퇴각`(`defeated:liubei`) 단독으로 변경하고 보조목표 `b42v-brothers-alive` 제거, (2) `turn4-caocao`·`caocao-advance` 제거 및 유비 남하(`at:liubei:14`) 시 남쪽 길목에 조인·서황·만총(전위 `y=43..45`)과 조조·허저·조순·하후상(후위 `y=46..48`)이 함께 등장해 전원 대기 없이 즉시 `assault` 돌격(조조·유비 상호 저격 대사 추가), (3) 국경 원군(`border-reinforcements`)을 남하 `+1턴`으로 앞당김, (4) `zhanghe`·`guohuai`를 **2턴 적 시작(`turn2-zhanghe`)**으로 당겨 유비 쪽으로 먼저 이동한 뒤 3턴 장비·마초·마대·법정이 측후방을 치는 구도로 조정.
+
+## 2026-12-14 `uidemo_autoplay.go` 턴 단위 `PlayAI` 동시 이동 및 카메라 추적 적용
+
+- `ver5/internal/gui/uidemo_autoplay.go`: 기존 1커맨드씩 `g.replayOne()`으로 재생하던 방식을 실제 게임의 `ResolvePhase()`와 동일하게 턴(페이즈) 단위로 액션을 묶어 `replay.Link(actions)` + `g.player.PlayAI(before, actions, final)`로 재생하도록 개선 — `autoplay` 리플레이 영상에서도 동맹군·적군·아군 카메라 자동 스크롤 추적과 비스킬 유닛 동시 이동이 정상 동작하도록 수정.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 동쪽 하후돈→조조 / 남쪽 조인·서황·만총 재배치 및 서쪽 NPC 제거
+
+- `ver5/assets/scenario/hero/stage42v.json`: 지리·스토리 정합성 및 조조 조기 패퇴 방지를 위해 웨이브 전면 재배치 — (1) 2T 동쪽(울타리–남동 숲 사이)에 하후돈·장료·악진·이전(14기, `assault`), (2) 3T 북서쪽 장비·마초·마대·법정 4인(`Reserve`에 `madai` 추가) 합류 시 서량 NPC 4기 제거(서쪽 장합·곽회 10기 대비 긴장감 강화), (3) 4T 동쪽 후방에 조조·허저·조순·하후상(14기, `hold` 대기), (4) 유비 남하(`at:liubei:14`, `y≥30`) 시 남동 숲 화공(99T) + 남쪽 길목 조인·서황·만총(14기, `assault`) 차단 + 승리 `적 전멸` 전환, (5) 남하 +3T 아군 국경 원군(문빙·이엄·맹달·오의·장임·왕평) 도착 직후 적 턴에 동쪽 조조 본대 14기 전원 `assault` 총공격.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 조조 본대 즉시 진격·조조 단독 2턴 후 출진 분리
+
+- `ver5/assets/scenario/hero/stage42v.json`: `south-caocao-ambush`에서 허저·조순·하후상 및 친위병 13기(`caocao-hq`)는 등장 즉시 `assault`로 먼저 진격하고, 조조 본인(`caocao-lord`)만 2턴 `hold` 대기 후 `caocao-advance`에서 `assault`로 합류하도록 분리.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 관우·관평 `Groups` 분할 출진 전환 및 국경 원군 `+4`턴 지연
+
+- `ver5/assets/scenario/hero/stage42v.json`: `guanyu`·`guanping`을 `Reserve`+개전 `join`에서 엔진 표준 분할 출진(`Groups`: `장사성 수비(Area 1: y=14..18)` 2칸 + `유비 선봉대(Area 2: y=19..22)` 10칸, `Max: 12`, `Required: ["liubei", "guanyu", "guanping"]`, `Recommend` 지정)으로 전환해 개전 시 관우·관평 팝인 현상 해소; `border-reinforcements` 출현 시점을 `since:south-caocao-ambush>=1` → `>=4`(조조 친정 `+2`턴 이후 2턴 교전 뒤 후위 급습)로 늦추고 `caocao-advance` 대사를 순서에 맞게 정리.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 화계 턴 99·이통 축소·성내 NPC 제거·남동 숲 축소 및 하후돈 진입로 변경
+
+- `ver5/tools/mapgen/layouts/hero/map42v.txt`, `ver5/assets/scenario/hero/maps/map42v.json`: 남동쪽 숲의 동쪽 폭을 울타리선(`x=23`)에 맞춰 `x=18..23, y=34..42`로 축소하고, 남쪽 울타리(`y=25`)와 남동쪽 숲(`y=34`) 사이의 동쪽 진입로(`x=24..28, y=27..32`) 잡목을 정리.
+- `ver5/assets/scenario/hero/stage42v.json`: 성내 AI 수비 NPC 4기(`Party`) 제거, 이통 복병을 8기→4기(`이통 + 근위병 2 + 궁기병 1`)로 줄여 남쪽 유인 인상을 강화, 울타리·불씨대·남동 숲 화계(`Area 10~13`) `Turns`를 `0`→`99`로 상향(`weatherSpreadFire`에서 `Turns<=0`일 때 확산 불씨가 3턴으로 꺼지던 문제 해소), 4턴 하후돈·장료·악진·이전 원군 출현 위치를 울타리와 남동쪽 숲 사이(`x=25..28, y=27..31`)로 이동.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 옥새 설명 및 임의 조정 5건 원복
+
+- `ver5/assets/data/equipment.json`, `ver5/assets/data_reform/equipment.json`: `imperial_seal`(`옥새`) 설명에서 제거된 `regen` 잔재 문구 삭제(`"매 차례 인접 아군의 공격·방어·사기를 20% 강화한다."`).
+- `ver5/assets/scenario/hero/stage42v.json`: 임의로 변경했던 5건 전부 원복 — (1) 관우·관평·장사성 수비대 개전 방어·사기 버프 제거, (2) 유비 선봉대 강행군 디버프 공·방 −20% 5턴 복구, (3) 조조 등장 시 `Kind: "goals"`의 패배 조건 덮어쓰기 제거(전 구간 `유비 또는 관우 퇴각` 유지), (4) 조비·사마의(`east-fire`) 개전 즉시 `assault` 복구, (5) 적 규모 78기(`east-fire` 12·`north-gate` 6·`litong-grp` 8·`south-army` 14·`west-army` 10·`east-army` 14·`caocao-hq` 14) 복구.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) `hard` 밸런스 레벨 `+15`(Lv78) 캘리브레이션
+
+- `ver5/assets/data/traits.json`, `ver5/assets/data_reform/traits.json`: `옥새` 특성 `천명`(`heaven_mandate`)에서 2배 병력(`제황갑`)+100% 회심 반격(`헌원검`)과 겹쳐 40턴 교착을 유발하던 매 턴 자동 회복(`regen`)을 제거하고 순수 인접 아군 공·방·사기 +20% 오라로 정리.
+- `ver5/assets/scenario/hero/stage42v.json`: 초반 돌파 목표를 유비 기준(`at:liubei:15`)·남하 트리거(`Area 14`)를 `y≥30`으로 정비, 조비·사마의(`east-fire`)가 동쪽 울타리 화공 직후 불길로 뛰어들지 않고 4턴 하후돈 도착 시 합류하도록 변경, 2페이즈 조조 등장 시 `Kind: "goals"`로 승리=`적 전멸`·패배=`유비 퇴각` 동적 전환(관우·장비 생존은 보조목표 유지), `TurnLimit: 50`, 위군 명장 19인 전원 유지하며 적 58기 및 순수 `Rank` 조정(조조·사마의·허저 `officer` Lv80, 5주장 `troop` Lv74, 부장 `recruit` Lv69, 일반병 `rabble` Lv64) — `hard · virtual · deep` 캘리브레이션 **`+15` (Lv78, 4/5승, 평균 36.4턴)** 달성 및 39턴 클리어 MP4·전투맵 캡처 갱신(`result/20261214/42v-impl/report.md`).
+
 ## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 동쪽 6칸 축소(`30×52`), 초반 돌파 승리 조건 동적 전환 및 `round>=7` 제거
 
 - `ver5/tools/mapgen/layouts/hero/map42v.txt`, `ver5/assets/scenario/hero/maps/map42v.json`: 동쪽 여백 6칸을 잘라 `36×52` → `30×52`로 압축하고 동남쪽 숲(`Area 13`)을 `x=20..27`(폭 8칸)으로 조밀하게 정리 — 과도하게 넓어 보이던 동쪽·동남쪽 숲 공간 해소.
@@ -102,6 +189,21 @@
 - `ver5/assets/data/equipment.json`, `ver5/assets/data_reform/equipment.json`: `yujin_tally`의 표시 이름 `우금의 절월` → `가절월`(강화판 `가절월·강`) — 우금 전용 이름을 일반 보조템 이름으로 바꿔 다른 인물의 가절 계열과 겹치지 않게 하려는 사용자 결정(ID·효과는 그대로)
 
 - `result/20261213/35r-dingjun-plan/plan.md`·`map_overview.svg`, `request/35r-dingjun-plan.md`: 연의 35r 「정군산 전투 · 노장의 깃발」 기획(세 갈래 구도, 황충 vs 하후연, 법정의 깃발, 왕평 합류, 목표 난이도 상 +6~+8)과 32×26 전술 맵 개략도 SVG 작성 — 33r·34r 구도를 따라 구현 전에 합의하려는 기획 단계라 게임 데이터는 수정하지 않음
+
+## 2026-12-14 APK 비압축 `assets.dat` 직접 `pread` (최초 압축 해제 0초) 및 `gui_assets` 부팅 단축
+
+- `internal/assetpack/pack.go`, `cmd/_packassets/main.go`, `internal/gui/sound.go`, `mobile/mobile.go`, `android/src/com/orca/srpg/ver5/MainActivity.java`, `tools/build_android.py`: 오디오(`.ogg`)까지 `assets.dat`에 통합하고 APK에 비압축(`aapt2 -0 dat`)으로 직접 수록해 `AssetFileDescriptor` 오프셋 기반 직접 `pread` 스트리밍(`SectionReader`)으로 전환 — 설치 직후 2.59초 압축 해제 및 폰 내부 저장소 187 MiB 중복 복사 완전 제거
+- `internal/gui/game.go`, `assets.go`: 릴리즈 빌드에서 부팅 시 전 챕터 한글 대사 줄바꿈 전수 검증(`validateUIContent`)을 생략하고, 대형 소품 PNG 시트 4종을 병렬 디코딩 — `gui_assets` 부팅 시간 대폭 단축
+
+## 2026-12-14 `assets.dat` 단일 팩(`pread`) + `gob` 빌드 타임 직렬화 + `urgentCh` 백그라운드 프리로더
+
+- `internal/assetpack/pack.go`, `pack_test.go`, `cmd/_packassets/main.go`: 음악·효과음을 제외한 모든 런타임 에셋(PNG·SPR·TTF·JSON)과 사전 검증·인코딩된 `gob/{data,data_reform,scenes,title_reel}.gob`을 단일 `assets.dat`로 패킹하고 POSIX `pread`(`*os.File.ReadAt`)로 락 없이 병렬 읽기 지원(미마운트 시 로컬 폴더 투명 폴백)
+- `internal/content/{gob.go,gob_test.go,content.go,ruleset.go}`, `internal/scenes/{gob.go,scenes.go,reel.go}`: `gob` 직렬화·역직렬화 추가 (`TestGobRoundTripAndSpeed`: JSON 2,118 ms → `gob` 12.6 ms, 168× 단축)
+- `internal/sprite/art.go`, `internal/gui/{preloader.go,assets.go,shots.go,sound.go,game.go,effects.go,scene_strike.go,duel_decor.go,field_weather.go,glyph.go,field_scenery.go,field_snow.go,field_surge.go,scene_inkmap.go,title_reel.go}`, `internal/duelview/bubble.go`, `internal/scenemap/catalog.go`, `mobile/mobile.go`, `tools/build_android.py`: `.spr` 166개·`effects/*.png`(53 MB)·장면맵(`S_*.json`)을 `urgentCh` 우선순위 백그라운드 프리로더 + 지연 GPU 업로드로 전환하고 `EnableSoundAsync()` 비동기 사운드 초기화 및 안드로이드 `assets.dat` 패키징 적용 — 부팅 속도 대폭 단축
+
+## 2026-12-14 클라우드 오류 안내 팝업(`notice` 오버레이) 추가
+
+- `internal/gui/game.go`, `windows.go`, `cloud_sync.go`: 클라우드 로그인·동기화 실패 시 한 줄로 잘려 보이던 에러 문구를 자동 줄바꿈되는 전용 팝업(`notice` 오버레이, `확인` 버튼)으로 표시하고, TCP 끊김·방화벽·타임아웃 오류에 알기 쉬운 한글 안내 + `[상세]` 원문을 함께 출력 — 사용자 요청 반영
 
 ## 2026-12-14 안드로이드 부팅 단계 실시간 표시 및 클라우드 부팅 시간 리포팅
 
@@ -7111,3 +7213,4 @@
 - 2026-12-14 `tools/mapgen/layouts/hero/map36r.txt`·`assets/scenario/hero/maps/map36r.json`·`assets/scenario/hero/stage36r.json`·`.agents/skills/scenario-impl/SKILL.md`·`.claude/skills/battle-map/SKILL.md`: `B36R` 전투맵의 직각 지형을 비정형 산세·자연 곡선 한수·굽은 도로로 전면 자연화하고, 기병 페널티(`d--` Factor 0.9/Cost 2)를 유발하던 진영 바닥 황무지를 초원(`g--`, Factor 1.05/Cost 1)+도로(`l--`)로 교체했으며 유비 대영채 북·서·동 3개 입구 살짝 안쪽에 주둔지(`lk-`, Factor 1.1+회복)를 배치해 `rule` AI `hard` 기준 `+7`(Lv61, 5/5, 11.0턴) 달성. 자연 지형화 및 `terrain.json` 병종별 지형 보정 사전 확인 원칙을 `scenario-impl`·`battle-map` 스킬에 공통 규칙으로 반영(`result/20261214/36r-impl/report.md`).
 - 2026-12-14 `internal/ai/rush.go`·`internal/autoplay/prep.go`·`internal/autoplay/calibrate.go`·`cmd/_autoplay/main.go`: `ai.RushAct`·`autoplay.RushPlayer`를 추가해 `_autoplay`(`run`·`calibrate`)에서 `-player rush`를 지원하고, `CalibrateOptions`에 콤마 구분 `Stage` 목록 및 `Stages` 개수 제한을 추가 — `rush` AI로 4개 난이도(`casual`·`easy`·`normal`·`hard`) B01~B10 80% 승률 밸런스 기준 레벨 측정(`result/20261214/rush-difficulty-balance-b01-b10/README.md`).
 - 2026-12-14 `assets/data/game.json`·`internal/content/officer_traits_data_test.go`: `casual`(쉬움) 난이도의 아군 피해 배율(`DealtPct`)을 `120` → `140`, 아군 피격 배율(`TakenPct`)을 `80` → `60`으로 조정 — `rush` AI 기준 B07·B09 패배를 해소하고 실제 캠페인 B01~B10 5/5 전원 완주(첫 시도 승률 49/50) 달성(`result/20261214/casual-damage-140-60/README.md`).
+- 2026-12-14 `assets/data/game.json`·`internal/content/officer_traits_data_test.go`: `casual`(쉬움)·`easy`(일반)의 아군 피해 강화(`DealtPct`)를 제거(100%)하고 피격 경감(`TakenPct`)만 `casual` 60%·`easy` 80%(나머지 100%)로 통일 — 아군 화력 과다로 인한 초반 성장 저하를 완화하면서도 `casual` 5/5 B10 완주·전 시드 보조목표 6/6 및 `easy` B07·B09 오프셋 개선(`+3 → +2`) 확인(`result/20261214/taken-only-60-80/README.md`).
