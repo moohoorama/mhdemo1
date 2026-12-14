@@ -923,6 +923,9 @@
    "Outcome": "draw",
    "AllyResult": "stay",
    "EnemyResult": "stay",
+   "Melee": {
+    "huangzhong": "light_cavalry"
+   },
    "Text": "관우와 노장 황충이 백중의 대접전 끝에 서로의 무예를 인정하고 물러났다.",
    "Beats": [
     {

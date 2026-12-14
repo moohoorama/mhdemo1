@@ -11,7 +11,7 @@ battle (the 서생's trousers, the tunic under the robe). Colours are set per ta
 conversion (COLORS).
 """
 import grid3d_mounted as M
-from mounted_kits import grand_strategist as GS, horse_archer as HA, horse_crossbow as HX, repeating_crossbow as RC
+from mounted_kits import grand_strategist as GS, heroes as HE, horse_archer as HA, horse_crossbow as HX, repeating_crossbow as RC
 from mounted_kits import scholar as SC, staff_officer as SO
 from story_heads import DARK_TOPKNOT, bearded, cap, helmet
 
@@ -216,6 +216,16 @@ def mounted(hero, wrap):
     return make
 
 
+def mounted_sword(hero):
+    """경기병(칼, 일기토 근접 조형): the hero's riding kit and head wielding a blade (swordsman sweep)."""
+    def make():
+        name = f'{hero}_rider'
+        U.KITS[name] = RIDER_KITS[hero]
+        heads = setup(hero)
+        return HE.swordsman(M.rider_build(name, weapon='glaive')), heads
+    return make
+
+
 def infantry(hero, kit, decorate):
     """경보병 / 중보병 / 근위병: units.foot_unit with grid3d's class decoration (straps and buckler, or cuirass,
     pauldrons, shield and cloak) on the hero's kit; the 중보병 and 근위병 keep their class kit's colours."""
@@ -248,6 +258,7 @@ M.register('huangzhong_crossbow', crossbow('huangzhong', 'crossbow'))
 M.register('huangzhong_repeating_crossbow', crossbow('huangzhong', RC.KIT))
 M.register('huangzhong_horse_archer', mounted('huangzhong', HA.archer_cavalry))
 M.register('huangzhong_horse_crossbow', mounted('huangzhong', HX.crossbow_cavalry))
+M.register('huangzhong_light_cavalry', mounted_sword('huangzhong'))
 M.register('lumeng', infantry('lumeng', 'light', G.decorate_light))
 M.register('lumeng_heavy_infantry', infantry('lumeng', 'heavy', G.decorate_heavy))
 M.register('lumeng_guards', infantry('lumeng', 'guards', G.decorate_guards))

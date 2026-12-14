@@ -1,0 +1,257 @@
+{
+ "Nodes": [
+  {
+   "ID": "c35r-start",
+   "Kind": "scene",
+   "Place": "성도 · 관아"
+  },
+  {
+   "ID": "c35r-a01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "한중으로 출정하기로 했으니, 성도와 앞선의 역할을 나누어야겠소. 공명, 성도는 자네에게 맡기겠소."
+  },
+  {
+   "ID": "c35r-a02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "예, 주공. 군량과 보급은 성도에서 빈틈없이 대겠습니다. 한중 지세에는 법정 공이 밝으니, 이번 북상은 효직이 주공 곁을 모시는 편이 좋겠습니다."
+  },
+  {
+   "ID": "c35r-a03",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "맡겨 주십시오, 주공. 조조가 한중을 비우고 돌아간 지금이 아니면 다시는 이런 틈이 오지 않습니다."
+  },
+  {
+   "ID": "c35r-a04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "all",
+   "Text": "장비·조운·마초·위연 장군은 주공을 따라 북상하십시오. 다만…… 황충 장군은 이번에는 성도에 남아 계시는 것이 좋겠습니다."
+  },
+  {
+   "ID": "c35r-a05",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "zhugeliang",
+   "Text": "군사, 방금 뭐라 하셨소?"
+  },
+  {
+   "ID": "c35r-a06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "huangzhong",
+   "Text": "한중을 지키는 하후연은 걸음이 빠르고 산길 싸움에 능한 장수입니다. 연세 드신 분께는 지나치게 험합니다."
+  },
+  {
+   "ID": "c35r-a07",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "zhugeliang",
+   "Text": "연세라고 하셨구려! 이 황충의 칼이 나이를 먹고 무뎌졌다 보시오? 좋소, 이 자리에서 약조하지. 하후연의 목을 가져오지 못하면 이 늙은이 목을 내놓겠소!"
+  },
+  {
+   "ID": "c35r-a08",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "군사께서 일부러 그러신 줄은 이 자리의 누구나 압니다. 그래도 늙었다는 말에 칼부터 뽑는 분이 앞장서 주셔야 한중의 문이 열립니다."
+  },
+  {
+   "ID": "c35r-a09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong",
+   "Text": "황 장군, 칼을 거두시오. 장군이 앞에 서 주신다면 나는 더 바랄 것이 없소. 다만 몸을 아끼시오. 노장의 목은 무엇으로도 값을 칠 수 없소."
+  },
+  {
+   "ID": "c35r-a10",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "파서에서 장합 놈 코를 눌러 놨으니 이번엔 내가 앞장서서 한중까지 밀어 버리겠수! 형님, 어서 나가시지요!"
+  },
+  {
+   "ID": "c35r-a11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 전군 북상하여 가맹관을 넘어 한중으로 향하시오!"
+  },
+  {
+   "ID": "c35r-camp-scene",
+   "Kind": "scene",
+   "Place": "정군산 · 남쪽 진영"
+  },
+  {
+   "ID": "c35r-b01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fazheng",
+   "Text": "서쪽에 장합이, 동쪽에 하후연이 진을 치고 서로 받치고 있구려. 마침 남풍이 거세게 불어오고 있소."
+  },
+  {
+   "ID": "c35r-b02",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "하늘이 돕습니다, 주공! 먼저 조운 장군이 익주군 연노병을 이끌고 서쪽 장합 진영 코앞까지 들이쳐 남쪽 울타리에 화시를 쏘면, 남풍을 타고 불길이 북쪽 진영 안으로 번질 것입니다. 그러면 하후연은 장합을 버리지 못하고 원군을 떼어 보낼 것입니다."
+  },
+  {
+   "ID": "c35r-b03",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "fazheng",
+   "Text": "하후연의 병력이 갈라지는 그 틈을 노리는 것이구려. 그럼 본군은 어디로 가오?"
+  },
+  {
+   "ID": "c35r-b04",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "huangzhong",
+   "Text": "동쪽 산지대에 맞붙은 저 넓은 정군산 위로 곧장 오릅니다. 익주군 고지발석병을 구릉 안쪽에 자리 잡게 하면, 그 위에서 하후연 본진까지 돌이 그대로 떨어집니다."
+  },
+  {
+   "ID": "c35r-b05",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "하후연은 가만히 맞고 있을 성미가 아닙니다. 반드시 정군산을 되찾으려 제 발로 달려들 것입니다. 그때 산 위에서 내려다보며 받아 치는 것입니다."
+  },
+  {
+   "ID": "c35r-b06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 자룡은 서쪽 장합 진영 울타리에 불을 지르고, 본군은 고지발석병과 함께 정군산으로 오르시오!"
+  },
+  {
+   "ID": "c35r-explore-camp",
+   "Kind": "explore",
+   "Explore": "explore35r_camp",
+   "Opening": "c35r-open"
+  },
+  {
+   "ID": "c35r-battle",
+   "Kind": "battle",
+   "Stage": "B35R"
+  },
+  {
+   "ID": "c35r-after",
+   "Kind": "scene",
+   "Place": "정군산 · 남쪽 진영"
+  },
+  {
+   "ID": "c35r-z01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong",
+   "Text": "황 장군, 다친 곳은 없소? 정군산 비탈에서 앞장서 치고 나가실 때 가슴이 철렁했소."
+  },
+  {
+   "ID": "c35r-z02",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "성도의 군사께 전해 주시오. 이 늙은이 손목이 아직 녹슬지 않았더라고. ……다만 오늘은 법 공의 계책과 고지 발석차가 먼저였소."
+  },
+  {
+   "ID": "c35r-z03",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "huangzhong",
+   "Text": "계책은 제 일이었고, 선봉에서 하후연의 기세를 꺾어 주신 것은 장군이셨습니다. 하후연이 쓰러지고 위군이 북동쪽으로 무너졌으니, 이제 한중의 빗장이 풀렸습니다."
+  },
+  {
+   "ID": "c35r-z04",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 위군에 속해 있던 장수 하나가 스스로 진영을 찾아와 항복을 청했습니다."
+  },
+  {
+   "ID": "c35r-z05",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "파서 사람 왕평이오. 글은 열 자밖에 모르지만, 한중 산길이 어디서 막히고 어디가 트였는지는 눈을 감고도 아오."
+  },
+  {
+   "ID": "c35r-z06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "wangping",
+   "Text": "결박을 풀어 주게. ……왕 장군, 한중에서 오래 싸웠다 들었소. 어찌 이쪽을 택했는지 묻고 싶소."
+  },
+  {
+   "ID": "c35r-z07",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "먹고살려고 군문에 들었소. 그런데 내 고향 파서가 장합 손에 짓밟히는 꼴을 보았고, 정군산에서도 말리는 말조차 듣지 않고 병사들을 사지로 몰아넣더군. 어느 쪽이 내 사람들을 지켜 줄지, 이제는 가려 볼 수 있을 것 같소."
+  },
+  {
+   "ID": "c35r-z08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "wangping",
+   "Text": "부끄러운 말이오. 우리도 그 믿음을 지켜야겠구려. 한중의 길잡이가 되어 주시겠소?"
+  },
+  {
+   "ID": "c35r-z09",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "이 몸의 발로 한중 어디든 모시겠소."
+  },
+  {
+   "ID": "c35r-join-wangping",
+   "Kind": "join",
+   "Character": "wangping",
+   "Event": "join-wangping-35r"
+  },
+  {
+   "ID": "c35r-z10",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "척후가 방금 급보를 들고 돌아왔습니다. 조조가 직접 대군을 이끌고 장안을 떠났다 합니다. 선봉은 벌써 한수 북쪽에 닿았다 하고요."
+  },
+  {
+   "ID": "c35r-z11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fazheng",
+   "Text": "올 것이 왔구려. 하후연이 쓰러졌다고 끝난 싸움이 아니오. 조조가 내려오기 전에 한수 남쪽의 양평관을 굳히고 맞섭시다."
+  },
+  {
+   "ID": "c35r-z12",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "예, 주공. 이번에는 조조 본대와 정면으로 겨루는 싸움이 될 것입니다."
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c35r-open",
+   "Kind": "scene",
+   "Place": "정군산 · 남쪽 진영"
+  },
+  {
+   "ID": "c35r-o01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "채비가 끝났으면 나갑시다. 자룡이 서쪽 장합 진영 울타리에 화시를 쏘아 불을 붙이면 곧장 정군산으로 오르시오!"
+  },
+  {
+   "ID": "c35r-open-back",
+   "Kind": "back"
+  }
+ ]
+}

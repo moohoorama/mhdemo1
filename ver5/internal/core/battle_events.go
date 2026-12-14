@@ -594,10 +594,12 @@ func (e *Engine) playCutscene(groups [][]content.Step) {
 	var out [][]CutStep
 	for _, group := range groups {
 		var moves []content.Move
-		for _, st := range group {
+		preMatched := make(map[int][]*Unit)
+		for si, st := range group {
 			if st.Kind != "move" {
 				continue
 			}
+			preMatched[si] = e.matching(st.Unit)
 			if st.To != nil {
 				moves = append(moves, content.Move{Unit: st.Unit, To: *st.To, Facing: st.Facing})
 			} else if by := e.standing(st.By); by != nil {
@@ -608,9 +610,9 @@ func (e *Engine) playCutscene(groups [][]content.Step) {
 		for _, m := range e.moveTogether(moves) {
 			moved[m.u] = m
 		}
-		for _, st := range group {
+		for si, st := range group {
 			if by := e.standing(st.By); st.Kind == "move" && st.Facing == "" && by != nil {
-				for _, u := range e.matching(st.Unit) {
+				for _, u := range preMatched[si] {
 					if m, ok := moved[u]; ok && u != by {
 						u.Facing = content.Toward(content.Point{X: u.X, Y: u.Y}, content.Point{X: by.X, Y: by.Y})
 						m.facing = u.Facing
@@ -620,9 +622,13 @@ func (e *Engine) playCutscene(groups [][]content.Step) {
 			}
 		}
 		var steps []CutStep
-		for _, st := range group {
+		for si, st := range group {
 			from := len(steps)
-			for _, u := range e.matching(st.Unit) {
+			units := e.matching(st.Unit)
+			if st.Kind == "move" {
+				units = preMatched[si]
+			}
+			for _, u := range units {
 				if u.HP <= 0 && st.Kind != "wait" && st.Kind != "look" {
 					continue
 				}
@@ -649,9 +655,13 @@ func (e *Engine) playCutscene(groups [][]content.Step) {
 					u.HP = 0
 					steps = append(steps, CutStep{Kind: "fall", Unit: u.ID})
 				case "strike":
-					if tgt := e.standing(st.By); tgt != nil && tgt != u {
+					if st.To != nil {
+						pt := *st.To
+						u.Facing = content.Toward(content.Point{X: u.X, Y: u.Y}, pt)
+						steps = append(steps, CutStep{Kind: "strike", Unit: u.ID, To: &pt, Seconds: st.Seconds, NoFocus: st.NoFocus})
+					} else if tgt := e.standing(st.By); tgt != nil && tgt != u {
 						u.Facing = content.Toward(content.Point{X: u.X, Y: u.Y}, content.Point{X: tgt.X, Y: tgt.Y})
-						steps = append(steps, CutStep{Kind: "strike", Unit: u.ID, Target: tgt.ID, Seconds: st.Seconds})
+						steps = append(steps, CutStep{Kind: "strike", Unit: u.ID, Target: tgt.ID, Seconds: st.Seconds, NoFocus: st.NoFocus})
 					}
 				}
 			}

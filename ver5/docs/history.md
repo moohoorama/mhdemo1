@@ -1,8 +1,39 @@
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 동쪽 6칸 축소(`30×52`), 초반 돌파 승리 조건 동적 전환 및 `round>=7` 제거
+
+- `ver5/tools/mapgen/layouts/hero/map42v.txt`, `ver5/assets/scenario/hero/maps/map42v.json`: 동쪽 여백 6칸을 잘라 `36×52` → `30×52`로 압축하고 동남쪽 숲(`Area 13`)을 `x=20..27`(폭 8칸)으로 조밀하게 정리 — 과도하게 넓어 보이던 동쪽·동남쪽 숲 공간 해소.
+- `ver5/assets/scenario/hero/stage42v.json`: 초반 승리 조건을 `유비·관우가 남쪽 끝으로 돌파한다`(`at:liubei:15, at:guanyu:15`, `Area 15: y=48..51`)로 설정해 AI와 플레이어 모두 남하 목표를 명확히 인지하도록 개선, `south-caocao-ambush`의 임시 백업 조건 `round>=7`을 제거하고 순수 위치 조건(`any:[at:liubei:14, at:guanyu:14]`) + `"Kind": "goals"`로 조조 등장 시점에 `적 전멸`(`!alive:enemy>=1`)으로 동적 전환, 4턴 하후돈 증원 좌표를 `x=26..29`로 조정.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 개전 화공·이통 복병 통합 및 북문 수비병 추가
+
+- `ver5/assets/scenario/hero/stage42v.json`: 기존 1턴 적턴 이벤트(`turn1-fire-litong`)의 조비·사마의 동·북 울타리 영구 화공과 남쪽 후방 이통 복병 등장을 개전 이벤트(`open`, 1턴 아군 턴 시작)로 통합해 전투 시작 즉시 화공·복병이 발동하도록 변경하고, 북쪽 울타리 북문 바깥(`(15..17, 6..7)`)에 북문 수비병 6기(`north-gate`: 근위병 2·중기병 2·연노병 2, `Facing: "SW"`, `Policy: "assault"`)를 추가해 북쪽 공백 해소.
+
+## 2026-12-14 유비 경보병 남서 전투 조형
+
+- `tools/doteditor/heroes/liubei/grid/*/SW-*.txt`, `tools/doteditor/units/liubei.yaml`: 경보병 유비의 남서 6동작 24장에 비전투의 작은 금관·상투·눈 간격과 턱수염 윤곽을 맞추고 어깨부터 소매와 손까지 다시 그림 — B를 대기, A를 보행, C를 막기 준비, D를 피격 회복과 탈진에 활용하고 공격에서도 표정과 팔의 연결을 유지.
+- `assets/sprites/liubei.spr`, `internal/sprite/testdata/units/liubei.png`: 남서 조형을 빌드하고 비교용 시트를 갱신 — 나머지 168칸과 공격 궤적, 재생 시간, 대기 발 위치를 보존. 네 가지 대기 교체본과 전장 비교는 `result/20261214/liubei-light-infantry-sw/index.html`에 보관.
+
+## 2026-12-14 마초 친위대 기반 전용 기마 조형(`machao`) 신규 제작 및 경기병·중기병·친위대 전체 적용
+
+- `ver5/tools/doteditor/tools/mounted_kits/heroes.py`, `ver5/tools/doteditor/units/machao.yaml`, `ver5/assets/sprites/machao.spr`, `ver5/internal/sprite/testdata/units/machao.png`: 마초 전신 일러스트(`fullbody/machao.png`)를 반영해 친위대(`royal_guard`) 기반의 은빛 사자갑·사자투구+순백 깃털 술·흩날리는 흑발·진홍 테두리 흰 망토·진홍 허리띠/안장·백마·은창 8방향 조형 `machao`를 제작·빌드하고 골든/팔레트 테스트 통과
+- `ver5/assets/{data,data_reform}/characters_story.json`: 마초 `Look.Sprite = "machao"` 및 `Look.Sprites`의 `light_cavalry`·`heavy_cavalry`·`royal_guard` 전부에 `machao` 적용 — 8방향×6동작 애니메이션 MP4(`result/20261214/machao-sprite/machao_animations.mp4`) 생성 및 Google Drive 업로드 완료
+
+## 2026-12-14 연의 35r 정군산 전개 정합성 정리 (연대기·씬 Cast·전후 대사·스토리 문서)
+
+- `ver5/assets/scenario/hero/chronicle.json`: `c35r-start` 요약의 예전 잔재 `"법정의 깃발 작전"` → `"법정의 화공과 정군산 고지 포격 작전"`으로 수정
+- `ver5/assets/scenes/ch35r.json`: `c35r-camp-scene`·`c35r-open` `Cast`에 조운(`At: [10.5, 12], Face: "NE"`) 추가 — 유비가 자룡에게 화공을 지시하는 대사와 화면 출연 인물 일치
+- `ver5/assets/scenario/hero/story35r.json`: 전후 대사(`c35r-z01`~`z03`)를 일기토 성립 여부에 의존하지 않는 중립 표현으로 정리
+- `ver5/docs/story/{fullstory.md,story-branches-outline.md}`: 연의 정군산 항목의 예전 `"서황 원군"` 기재를 실제 구현된 남풍 화공·정군산 고지발석병·하후연 전사 시 북동 퇴각·장합 추격·왕평 합류 전개로 갱신
+
+## 2026-12-14 황충 일기토용 경기병 조형(`huangzhong_light_cavalry`) 신규 제작 및 연결
+
+- `ver5/tools/doteditor/tools/mounted_kits/story_cast.py`, `ver5/tools/doteditor/units/huangzhong_light_cavalry.yaml`, `ver5/assets/sprites/huangzhong_light_cavalry.spr`, `ver5/internal/sprite/testdata/units/huangzhong_light_cavalry.png`: 기존 황충 기마 조형(`huangzhong_horse_archer`·`huangzhong_horse_crossbow`)의 백발·긴 흰 수염·강철 어깨갑·붉은 띠·갈색 군마에 기마 대도 휘두르기(`HE.swordsman`)를 결합한 8방향 경기병 조형 `huangzhong_light_cavalry`를 추가·빌드하고 골든 테스트(`go test ./internal/sprite/...`) 통과
+- `ver5/assets/{data,data_reform}/characters_story.json`, `ver5/assets/scenario/hero/{stage29r,stage34v,stage35r}.json`: 황충 `Look.Sprites["light_cavalry"] = "huangzhong_light_cavalry"` 등록 및 `B29R`(관우–황충)·`B34V`·`B35R` 일기토 `Melee.huangzhong`을 `light_cavalry`로 통일(`B28V` 포함 황충 일기토 4건 전부 전용 경기병 조형 적용, `result/20261214/huangzhong-light-cavalry/report.md`)
+
 ## 2026-12-14 연의 35r 정군산 전투(`B35R`) 남풍·울타리 타깃 화시·플레이어블 컷신 이동 수정·맵 지형 보강·적 레벨 정상화
 
 - `ver5/internal/core/battle_events.go`, `ver5/internal/core/types.go`, `ver5/internal/content/battle_events.go`, `ver5/internal/gui/cutscene.go`: (1) `playCutscene`에서 `moveTogether`가 유닛 좌표를 먼저 변경한 뒤 `e.matching(st.Unit)`을 호출해 `player@area:N` 플레이어블 무리의 컷신 이동 애니메이션이 누락되던 버그 수정(`preMatched` 스냅샷 선행); (2) 컷신 `strike` 스텝에 좌표 타깃 `To: {X, Y}` 지원 추가 — 연노병이 장합 본인이 아닌 남쪽 울타리 타일에 직접 화시를 쏘도록 하기 위함
 - `.agents/skills/scenario-impl/SKILL.md`, `.claude/skills/battle-map/SKILL.md`: 전투맵 `Armies[].Name`은 반드시 직전 시나리오들의 군 이름 작법(`유비군`, `익주군`, `조조군` 등)을 읽고 따르도록 규칙 추가
-- `ver5/tools/mapgen/layouts/hero/map35r.txt`, `ver5/assets/scenario/hero/maps/map35r.json`, `ver5/assets/scenario/hero/{stage35r,story35r,explore35r_camp,chronicle}.json`: `WindDir: "S"`(남풍, 좌하단→우상단·북쪽 연소) 명시, 동맹군명 `익주군 지원대`→`익주군`, 연노병 `strike` 타깃을 울타리 `(8,18)`·`(12,18)`로 지정하고 남쪽 진입로 `(10,18)`을 제외한 울타리 구역(`Area 31~34`)에만 착화, 곡선 도로·황무지·숲·남쪽 산 침범과 소나무가 어우러진 대형 정군산으로 맵 보강, 과도하던 적 `Shift(+0.12/+0.14)` 제거 및 표준 순수 `Rank` 레벨 정상화(`result/20261214/35r-dingjun-impl/report.md`)
+- `ver5/tools/mapgen/layouts/hero/map35r.txt`, `ver5/assets/scenario/hero/maps/map35r.json`, `ver5/assets/scenario/hero/{stage35r,story35r,explore35r_camp,chronicle}.json`: `WindDir: "S"`(남풍, 좌하단→우상단·북쪽 연소) 명시, 동맹군명 `익주군 지원대`→`익주군`, 연노병 `strike` 타깃을 울타리 `(8,18)`·`(12,18)`로 지정하고 남쪽 진입로 `(10,18)`을 제외한 울타리 구역(`Area 31~34`)에만 착화, 곡선 도로·황무지·숲·남쪽 산 침범과 소나무가 어우러진 대형 정군산으로 맵 보강, 과도하던 적 `Shift(+0.12/+0.14)` 제거 및 표준 순수 `Rank` 레벨 정상화 — `rule` AI `hard · romance` 캘리브레이션 **`+4`(Lv56, 4/5승, 평균 8.8턴)** 달성 및 Lv56 8라운드 클리어 MP4(18,244프레임) Google Drive 업데이트 완료(`result/20261214/35r-dingjun-impl/report.md`)
 
 ## 2026-12-14 최상위 난이도 "극한 1·2"(`extreme1`, `extreme2`) 추가 및 정책 보존형 적 전술 AI(`EXTREME-BASE`) 적용
 
@@ -18,8 +49,9 @@
 
 - `ver5/assets/data/characters_story.json`: 신규 적장 `litong`(이통), `caozhen`(조진) 등록(`royal_guard`, 고유 팔레트) — 42v 완성 복병 및 서안 추격 증원 구성을 위함.
 - `ver5/assets/scenario/hero/{story40v,explore40v_xiangyang,stage40v}.json`, `ver5/assets/scenes/ch40v.json`: 완 구원 기병 선발대를 관우·관평으로 일원화해 황충·위연이 본군에 남도록 정리 — 42v 필수/이벤트 7인 편성과 정합성 일치.
-- `ver5/tools/mapgen/layouts/hero/map42v.txt`, `ver5/assets/scenario/hero/maps/map42v.json`: 2장 장사 전투(`B02`) 특유의 통일된 ㄷ자 포위 울타리를 살린 `46×44` 밤전투 최종전 맵으로 정비(확장 서안·영수 북/남 여울 2곳·장사성·통일 ㄷ자 울타리·북쪽 조조 본진·동쪽 숲·허도 큰길·남서 평야).
-- `ver5/assets/scenario/hero/{story42v,explore42v_camp,stage42v,scenario}.json`, `ver5/assets/scenes/ch42v.json`: `Night: true` + 횃불 광원(`Lights`) 밤전투 적용, 적 80기(초기 40+증원 40) 전원 `Shift` 제거 및 `troop` 복원으로 본래 최종전 스펙 적용, 관우·유비 재회 대사 간결화 및 2턴 이통→3턴 장비→4턴 하후돈/장료→5턴 장합/조진→6턴 조인→7턴 조조 연속 릴레이 이벤트 구성. 결과: `result/20261214/42v-impl/report.md`.
+- `ver5/assets/data/{traits,equipment}.json`, `ver5/assets/data_reform/{traits,equipment}.json`: 최종 보스 조조 전용 3신기 `헌원검`(`xuanyuan_sword`, 타격·책략 100% 회심 `resolve_strike`), `제황갑`(`jehwang_armor`, 3000급 `제황` `imperial_hp` 최대 병력 2배), `옥새`(`imperial_seal`, 3000급 `천명` `heaven_mandate`) 추가.
+- `ver5/tools/mapgen/layouts/hero/map42v.txt`, `ver5/assets/scenario/hero/maps/map42v.json`: 2장 `map02.json` 원본을 `(7,2)`에 보존하고 북·동 축소, 남쪽 20칸 확장(`36×52`), 단일 남여울(`y=30..32`), 동남쪽 숲(`y=34..43`) 구성.
+- `ver5/assets/scenario/hero/stage42v.json`: v3 최종전 구도 구현 — 초반 목표 `유비·관우 남하`(조조 미등장), 1T 조비·사마의 동·북 울타리 영구 화공 & 이통 남쪽 차단 → 2T 조인·만총·서황 → 3T 장합·곽회 & 북서 장비·마초·법정 → 4T 하후돈·장료·악진·이전 & 남쪽 제갈량 본군 → 유비 남하(`y≥34`) 시 동남 숲 화공 + 조조 대군(3신기 장착, 2턴 후 친정) 첫 등장 + 목표 `적 전멸` 전환 & 전 적군 신속 버프 → 조조+1T 최남단 조조 후위 형주군(`문빙·이엄·맹달·오의`) & 서안 장안군(`장임·왕평`) 원군 총집결. 결과: `result/20261214/42v-impl/report.md`.
 
 ## 2026-12-14 가상 41v 장안 공략전(`B41V`) 거대 서문 맵·4세력 분리·마대 궁기병 개편
 
@@ -70,6 +102,25 @@
 - `ver5/assets/data/equipment.json`, `ver5/assets/data_reform/equipment.json`: `yujin_tally`의 표시 이름 `우금의 절월` → `가절월`(강화판 `가절월·강`) — 우금 전용 이름을 일반 보조템 이름으로 바꿔 다른 인물의 가절 계열과 겹치지 않게 하려는 사용자 결정(ID·효과는 그대로)
 
 - `result/20261213/35r-dingjun-plan/plan.md`·`map_overview.svg`, `request/35r-dingjun-plan.md`: 연의 35r 「정군산 전투 · 노장의 깃발」 기획(세 갈래 구도, 황충 vs 하후연, 법정의 깃발, 왕평 합류, 목표 난이도 상 +6~+8)과 32×26 전술 맵 개략도 SVG 작성 — 33r·34r 구도를 따라 구현 전에 합의하려는 기획 단계라 게임 데이터는 수정하지 않음
+
+## 2026-12-14 안드로이드 부팅 단계 실시간 표시 및 클라우드 부팅 시간 리포팅
+
+- `android/src/com/orca/srpg/ver5/MainActivity.java`: 초기 로딩 문구를 `"도원결의를 불러오는 중…"` → `"불러오는 중…"`(어두운 옻칠 배경 + 금빛 글자)으로 교체하고, 하단에 현재 진행 단계(`에셋 확인/압축 해제` → `게임 데이터` → `저장 데이터` → `글꼴` → `장면 데이터` → `그래픽·스프라이트` → `사운드` → `화면 준비`)를 실시간 출력
+- `mobile/mobile.go`, `internal/gui/boot_metrics.go`, `internal/gui/game.go`, `internal/cloudsave/telemetry.go`: 단계별 소요 시간(`unpack_assets`, `content_load`, `session_new`, `gui_fonts`, `gui_scenes`, `gui_assets`, `gui_sound`, `ebiten_attach`, `first_frame`)을 측정해 첫 화면 렌더 직후 비동기로 `POST /v1/telemetry/boot` 전송
+- Cloudflare Worker(`srpg-cloudsave`) & D1(`srpg-cloud-saves`): `boot_metrics` 테이블 생성 및 `POST/GET /v1/telemetry/boot` 엔드포인트 배포 — 사용자 요청 반영
+
+## 2026-12-14 앱 아이콘을 초원 타일 위 비전투 유비(SW) 도트로 교체
+
+- `assets/graphics/ui/app_icon.png`, `android/res/mipmap-*/ic_launcher.png`, `tools/windows/app.ico`, `cmd/srpg-gui/icon_windows_amd64.syso`: 좌우 모서리를 정확한 2:1 아이소메트릭 계단으로 정리한 초원·흙·암반 납작 육각면체 타일 위에 비전투 유비(SW, 촉 진영색)를 배치한 256×256 도트 아이콘으로 데스크톱·안드로이드·윈도우 아이콘 일괄 교체 — 사용자 요청 반영
+
+## 2026-12-14 지도설명·스토리·일기토 좌상단 배속/넘김 UI 통일 및 화면 홀드 16배속
+
+- `internal/gui/hud_corner.go`, `duel.go`, `game.go`, `recap_play.go`: 지도설명(`Solid` 잉크맵 포함)·스토리·일기토·지난 이야기 재생 모두에 좌상단 통일 패널(`배속 ×N` + `장면 넘기기`/`건너뛰기`/`넘기기`)이 끊김 없이 표시되도록 정리하고, 우하단 깜빡이던 `클릭: 넘기기` 및 `일기토 건너뛰기` 제거(일기토 중 전투 좌상단 패널 중복 표시도 차단)
+- `internal/gui/view.go`, `scenario.go`, `dialogue_box.go`, `scene.go`, `scene_inkmap.go`, `scene_skip_test.go`: 스토리·지도설명·일기토에서 `배속` 버튼 활성화 및 화면(HUD 바깥)을 누르고 있는 동안 16배속(`holdFastRate=16`) 재생 지원(0.25초 이상 홀드 시 대사·내레이션 자동 연속 진행), 연출 클릭 즉시 스킵 대신 홀드 16배속으로 전환, 잉크맵(`inkShow.tick`) 및 내레이션 페이드(`textSeconds`)도 배속/홀드에 연동 — 사용자 요청 반영
+
+## 2026-12-14 특성 체계 기본값을 강화안(`reform`)으로 전환, 현행(`legacy`)은 디버그 전용
+
+- `internal/gui/game.go`, `windows.go`, `uidemo_reform.go`, `reform_ui_test.go`: `reformMode`를 `legacyMode`로 전환해 일반(릴리즈) 빌드에서는 항상 `강화안`이 기본 적용되고, 디버그 빌드 새 게임 난이도 창에서만 `특성 체계: 강화안 / 현행` 전환으로 `현행`을 선택할 수 있도록 수정 — 사용자 요청 반영
 
 ## 2026-12-13 특성·장비 강화안 UI 다듬기 (우하단 HUD 투명도·brief 세로선 제거·장비 강화 핍)
 
@@ -7054,3 +7105,9 @@
 - 2026-12-14 `tools/scene_maps/widen_town.py`·`assets/graphics/maps/S_chengdu.json`·`assets/scenario/hero/explore{31v,34r}_chengdu.json`·`assets/scenes/ch{33r,34r,35r}.json`: `widen_town.py`가 성벽 밖 배경 산(`sc_mtn_*`)에 막히지 않도록 보완하고 성도(`S_chengdu`)를 48×40→49×46으로 확장 및 연동 탐험·장면 리매핑(`result/20261214/widen-chengdu/report.md`).
 - 2026-12-14 `tools/scene_maps/tidy_fields.py`·`tools/scene_maps/widen_town.py`·밭 포함 장면맵 14종(`S_dangyang_village`, `S_dangyang_village_buried`, `S_xuzhou_ruin`, `S_moling_manor_raid`, `S_vil_peace`, `S_xuzhou_gate`, `S_xinye_town`, `S_xuzhou_town`, `S_danyang_village`, `S_runan`, `S_xiaopei`, `S_road_town`, `S_beihai`, `S_xindu`): 흩어지거나 겹쳐 있던 밭을 5소타일 정격자(바둑판) + 반듯한 1칸 밭길(`d`)로 정비하고 농지 수를 대폭 확장(건물·성벽·NPC·장면 경로 회피, `make test-design` 통과, `result/20261214/tidy-farm-fields/report.md`).
 - 2026-12-14 `assets/graphics/maps/S_vil_peace.json`: 작은 민가 하나인 맵 성격에 맞춰 숲 속까지 늘렸던 밭(18개)을 되돌리고, 집 앞 원래 자리에만 깔끔한 3×2 바둑판 6필지 + 반듯한 밭길로 정리(`result/20261214/tidy-farm-fields/S_vil_peace_compare.jpg`).
+- 2026-12-14 `.agents/skills/scenario-plan/SKILL.md`: 구현 전 기획 합의 단계에 타일맵 기반 턴별 전술 얼개 애니메이션 MP4 제작(1280×720, 30fps, 이동·기믹·대사 포함), 프레임 검수, `gdrive` 업로드 및 드라이브 링크 공유 절차(4-2항·5항) 추가 — 정적 SVG만으로 파악하기 어려운 턴별 전개·기믹·대사 호흡을 사전 검증하기 위함(`result/20261214/36r-plan/36r_tactical_anim.mp4`).
+- 2026-12-14 `tools/mapgen/layouts/hero/map36r.txt`·`assets/scenario/hero/maps/map36r.json`·`story36r.json`·`story35r.json`·`scenario.json`·`explore36r_yangping.json`·`stage36r.json`·`assets/scenes/ch36r.json`: 연의모드 36r 「양평관 · 한수 방어전 · 계륵」 신규 구현 — 한수(서→동) 3개 여울을 사이에 둔 순수 10턴 대영채 방어전(3파 34기 공세, 마초↔허저 일기토, 영채 무침입 보조목표→진법서, 10턴 사수 시 조조의 안정적 계륵 철수), 성도 빈 창고·한중왕 즉위·37r 번성 예고까지 연결, `rule` AI `hard` 기준 `+7`(Lv61, 4/5, 10.8턴, 목표 등급 상) 캘리브레이션 달성(`result/20261214/36r-impl/report.md`).
+- 2026-12-14 `tools/mapgen/layouts/hero/map36r.txt`·`assets/scenario/hero/maps/map36r.json`·`assets/scenario/hero/stage36r.json`: 연의 36r `B36R`을 북안 3대 조조 진영(서쪽 장합·서황 10기 + 중앙 조조·허저·조홍 14기 + 동쪽 곽회·조휴 10기 = 34기 전원 1턴 초기 배치, 증원 `spawn` 제거 후 4·6턴 대기 출격) 및 남안 삼면 포위 유도 지형(서·동 대로 + 강변 숲·바위 차단 + `march` `GoalArea` 21/22 → `assault` 전환 + 아군 3면 분산 배치)으로 개편하고 `rule` AI `hard` 기준 `+8`(Lv62, 4/5, 10.8턴, 상 등급) 재캘리브레이션 완료(`result/20261214/36r-impl/report.md`).
+- 2026-12-14 `tools/mapgen/layouts/hero/map36r.txt`·`assets/scenario/hero/maps/map36r.json`·`assets/scenario/hero/stage36r.json`·`.agents/skills/scenario-impl/SKILL.md`·`.claude/skills/battle-map/SKILL.md`: `B36R` 전투맵의 직각 지형을 비정형 산세·자연 곡선 한수·굽은 도로로 전면 자연화하고, 기병 페널티(`d--` Factor 0.9/Cost 2)를 유발하던 진영 바닥 황무지를 초원(`g--`, Factor 1.05/Cost 1)+도로(`l--`)로 교체했으며 유비 대영채 북·서·동 3개 입구 살짝 안쪽에 주둔지(`lk-`, Factor 1.1+회복)를 배치해 `rule` AI `hard` 기준 `+7`(Lv61, 5/5, 11.0턴) 달성. 자연 지형화 및 `terrain.json` 병종별 지형 보정 사전 확인 원칙을 `scenario-impl`·`battle-map` 스킬에 공통 규칙으로 반영(`result/20261214/36r-impl/report.md`).
+- 2026-12-14 `internal/ai/rush.go`·`internal/autoplay/prep.go`·`internal/autoplay/calibrate.go`·`cmd/_autoplay/main.go`: `ai.RushAct`·`autoplay.RushPlayer`를 추가해 `_autoplay`(`run`·`calibrate`)에서 `-player rush`를 지원하고, `CalibrateOptions`에 콤마 구분 `Stage` 목록 및 `Stages` 개수 제한을 추가 — `rush` AI로 4개 난이도(`casual`·`easy`·`normal`·`hard`) B01~B10 80% 승률 밸런스 기준 레벨 측정(`result/20261214/rush-difficulty-balance-b01-b10/README.md`).
+- 2026-12-14 `assets/data/game.json`·`internal/content/officer_traits_data_test.go`: `casual`(쉬움) 난이도의 아군 피해 배율(`DealtPct`)을 `120` → `140`, 아군 피격 배율(`TakenPct`)을 `80` → `60`으로 조정 — `rush` AI 기준 B07·B09 패배를 해소하고 실제 캠페인 B01~B10 5/5 전원 완주(첫 시도 승률 49/50) 달성(`result/20261214/casual-damage-140-60/README.md`).

@@ -568,21 +568,22 @@
    ]
   },
   "imperial_seal": {
-   "Name": "옥쇄",
-   "Desc": "전국새. 반드시 치명타를 낸다.",
+   "Name": "옥새",
+   "Desc": "천명을 상징하는 전국옥새. 주변 아군의 공·방·사기를 강화하고 매 차례 병력을 회복한다.",
    "Slot": "accessory",
    "Type": "any",
    "Icon": "seal",
+   "Price": 0,
    "Bonus": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    4,
+    4,
+    4,
+    4,
+    4,
+    10
    ],
    "Traits": [
-    "resolve_strike"
+    "heaven_mandate"
    ]
   },
   "strategist_talisman": {
@@ -1086,7 +1087,7 @@
    ]
   },
   "yujin_tally": {
-   "Name": "우금의 절월",
+   "Name": "가절월",
    "Desc": "조조가 칠군 총대장 우금에게 내린 가절월. 인내: 매 자기 차례 물리 피해 −20% 강화가 걸린다.",
    "Slot": "accessory",
    "Type": "any",
@@ -1101,6 +1102,24 @@
    ],
    "Traits": [
     "patience"
+   ]
+  },
+  "march_banner": {
+   "Name": "행군기",
+   "Desc": "행군의 속도를 알리는 군기. 추행진: 매 자기 차례 자신과 주변 8칸 아군의 이동력 +2.",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "talisman",
+   "Bonus": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "Traits": [
+    "forced_march"
    ]
   },
   "brocade_bell": {
@@ -1137,6 +1156,42 @@
    ],
    "Traits": [
     "flood"
+   ]
+  },
+  "xuanyuan_sword": {
+   "Name": "헌원검",
+   "Desc": "천하를 제패한 패자의 신검. 일반 공격과 공격 책략이 반드시 회심(치명타)으로 적중한다.",
+   "Slot": "weapon",
+   "Type": "sword",
+   "Icon": "iron_sword",
+   "Bonus": [
+    12,
+    0,
+    8,
+    0,
+    8,
+    0
+   ],
+   "Traits": [
+    "resolve_strike"
+   ]
+  },
+  "jehwang_armor": {
+   "Name": "제황갑",
+   "Desc": "황제의 위엄을 상징하는 황금 갑옷. 최대 병력이 2배로 늘어난다.",
+   "Slot": "armor",
+   "Type": "armor",
+   "Icon": "diamond",
+   "Bonus": [
+    0,
+    12,
+    4,
+    0,
+    4,
+    6
+   ],
+   "Traits": [
+    "imperial_hp"
    ]
   }
  }

@@ -101,7 +101,7 @@ func TestOfficerTraits(t *testing.T) {
 		for _, tc := range []struct {
 			ground   byte
 			highland bool
-		}{{'u', true}, {'U', true}, {'d', false}} {
+		}{{'u', true}, {'U', true}, {'r', true}, {'d', false}} {
 			t.Run(string(tc.ground), func(t *testing.T) {
 				e, hero, _ := arena(t)
 				e.data.Grounds[string(tc.ground)] = d.Grounds[string(tc.ground)]

@@ -351,11 +351,8 @@ def mesa(mask, seed=31):
 KNOLL = 7  # px: the rolling hill's crest, the height a unit standing on it is lifted by (the cell marks stay on the ground)
 
 
-def knoll(mask, seed=47, material='grass'):
-    """The rolling hill of one game cell: a low round rise KNOLL px high that runs on into the joined neighbours
-    (mask bit i: (-1,0), (0,-1), (1,0), (0,1)) as one swell and falls to the ground at the open sides, inside the
-    cell. Only the picture is high: the cell is chosen and marked on the flat ground, as over the sunk water. material is the palette whose tone 3 is the
-    ground it rises from: grass for u, earth (the wasteland's sand) for the wasteland hill U."""
+def _knoll_field(mask, seed=47):
+    """Height field of a rolling hill cell (3R x 3R covering u, v in [-1.5, 1.5])."""
     from scipy import ndimage
     R = 48
     joined = [bool(mask & (1 << b)) for b in range(4)]
@@ -373,7 +370,11 @@ def knoll(mask, seed=47, material='grass'):
     ys_, xs_ = np.mgrid[0:3 * R, 0:3 * R] / R - 1.5
     swell = 1 + .45 * (fbm(xs_ + 3.1, ys_ + 1.7, 1.4, seed, 2) - .5)  # the crest rises and falls along a ridge
     field = KNOLL * np.clip(blur / .9, 0, 1) ** .8 * swell
+    return field, R
 
+
+def _march_knoll(field, R):
+    """Ray-march a knoll height field onto the standard 64 x (32 + KNOLL + 6) cell canvas."""
     def h(u, v):
         x, y = np.clip(((u + 1.5) * R).astype(int), 0, 3 * R - 1), np.clip(((v + 1.5) * R).astype(int), 0, 3 * R - 1)
         return field[y, x]
@@ -390,13 +391,22 @@ def knoll(mask, seed=47, material='grass'):
         zz = h(u, v)
         new = (hit < 0) & (zz >= z) & (zz > .2) & (np.abs(u) <= 1.5) & (np.abs(v) <= 1.5)
         hit[new], hu[new], hv[new] = z, u[new], v[new]
-    own = (hit >= 0) & (np.abs(hu) <= .5) & (np.abs(hv) <= .5)
     e = .02
     dzu = (h(hu + e, hv) - h(hu - e, hv)) / (2 * e * S)
     dzv = (h(hu, hv + e) - h(hu, hv - e)) / (2 * e * S)
     n = np.stack([-dzu, -dzv, np.ones_like(hu)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    lam = np.clip(n @ LIGHT, 0, 1)
+    return hit, hu, hv, n, (w, hh, px, py)
+
+
+def knoll(mask, seed=47, material='grass'):
+    """The rolling hill of one game cell: a low round rise KNOLL px high that runs on into the joined neighbours
+    (mask bit i: (-1,0), (0,-1), (1,0), (0,1)) as one swell and falls to the ground at the open sides, inside the
+    cell. Only the picture is high: the cell is chosen and marked on the flat ground, as over the sunk water. material is the palette whose tone 3 is the
+    ground it rises from: grass for u, earth (the wasteland's sand) for the wasteland hill U."""
+    field, R = _knoll_field(mask, seed)
+    hit, hu, hv, n, (w, hh, px, py) = _march_knoll(field, R)
+    own = (hit >= 0) & (np.abs(hu) <= .5) & (np.abs(hv) <= .5)
     grain = fbm(hu, hv, 11, seed, 2)
     tuft = fbm(hu, hv, 23, seed + 9, 1)
     img = np.zeros((hh, w, 4), np.uint8)
@@ -429,6 +439,107 @@ def knoll(mask, seed=47, material='grass'):
     return out, (px, py)
 
 
+def knoll_trail_hub(seed=61):
+    """Central beaten-earth & pebble crest pad laid over bt_knoll_* for a mountain trail (ground r)."""
+    field, R = _knoll_field(15, seed=47)
+    hit, hu, hv, n, (w, hh, px, py) = _march_knoll(field, R)
+    own = (hit >= 0) & (np.abs(hu) <= .5) & (np.abs(hv) <= .5)
+    grain = fbm(hu, hv, 16, seed, 2)
+    pebble = fbm(hu, hv, 28, seed + 7, 1)
+    wob = .022 * (fbm(hu, hv, 7, seed + 3, 2) - .5)
+    dist = np.hypot(hu, hv) + wob
+    radius = .215
+    img = np.zeros((hh, w, 4), np.uint8)
+    earth, rock = PAL['earth'], PAL['rock']
+    for j in range(hh):
+        for i in range(w):
+            if not own[j, i] or dist[j, i] > radius:
+                continue
+            g = grain[j, i]
+            if dist[j, i] > radius - .04:
+                c = earth[0] if g < .45 else earth[1]
+            elif pebble[j, i] > .78 and dist[j, i] < radius - .055:
+                c = rock[4] if g > .5 else rock[3]
+            else:
+                c = earth[4] if g > .66 else earth[3] if g > .32 else earth[2]
+            img[j, i] = (*c, 255)
+    return img, (px, py)
+
+
+def knoll_trail_arm(direction, sloped=False, seed=61):
+    """One directional arm of a mountain trail on a rolling hill (direction 0..3: (-1,0), (0,-1), (1,0), (0,1)).
+    High arms (sloped=False) run along the elevated ridge to an adjacent trail cell at KNOLL height;
+    sloped arms (sloped=True) descend the open hillside with stone steps down to flat ground."""
+    du, dv = ((-1, 0), (0, -1), (1, 0), (0, 1))[direction]
+    mask = 0 if sloped else (1 << direction)
+    field, R = _knoll_field(mask, seed=47)
+    hit, hu, hv, n, (w, hh, px, py) = _march_knoll(field, R)
+    # For sloped arms, extend the ray-march down to z=0 inside the cell so the trail reaches flat ground cleanly.
+    if sloped:
+        ys, xs = np.mgrid[0:hh, 0:w].astype(float)
+        x, y = xs - px + .5, ys - py + .5
+        s0, d0 = y / 16, x / 32
+        u0, v0 = (s0 + d0) / 2, (s0 - d0) / 2
+        miss = (hit < 0) & (np.abs(u0) <= .5) & (np.abs(v0) <= .5)
+        hit[miss], hu[miss], hv[miss] = 0.0, u0[miss], v0[miss]
+    own = (hit >= 0) & (np.abs(hu) <= .5) & (np.abs(hv) <= .5)
+    # Coordinates along the arm (t in [0, 0.5]) and perpendicular to it (p).
+    t = hu * du + hv * dv
+    p = -hu * dv + hv * du
+    rad = np.hypot(hu, hv)
+    # Taper organic wobble to 0 at t=0 and t=0.5 so arms join seamlessly at both hub and cell border.
+    wob = .028 * (fbm(hu + .4, hv - .3, 6.5, seed + direction * 13, 2) - .5) * np.sin(np.clip(t / .5, 0, 1) * math.pi)
+    width = .19 if not sloped else .20 - .02 * np.clip(t / .5, 0, 1)
+    grain = fbm(hu, hv, 16, seed + 5 + direction, 2)
+    pebble = fbm(hu, hv, 26, seed + 19 + direction, 1)
+    lit = n[..., 0] * LIGHT[0] + n[..., 1] * LIGHT[1]
+    img = np.zeros((hh, w, 4), np.uint8)
+    earth, rock = PAL['earth'], PAL['rock']
+    # Stone step positions along a sloped mountain path descending the hillside.
+    step_ts = (.19, .31, .43)
+    for j in range(hh):
+        for i in range(w):
+            if not own[j, i]:
+                continue
+            ti = t[j, i]
+            if ti < 0.0 or ti > .5:
+                continue
+            wi = float(width[j, i]) if isinstance(width, np.ndarray) else width
+            ad = abs(p[j, i] + wob[j, i])
+            if ad > wi:
+                continue
+            is_edge = ad > wi - .04
+            # Never draw dark rim inside the hub interior or inner turn corner so connected arms merge without beads.
+            if is_edge and (rad[j, i] < .18 or ti < .14):
+                continue
+            g = grain[j, i]
+            # Check stone steps on sloped descent
+            step_color = None
+            if sloped and ad < wi - .03:
+                for st in step_ts:
+                    dt = ti - st
+                    if -.028 <= dt < .004:
+                        step_color = rock[4] if g > .45 else rock[3]  # sunlit stone tread
+                        break
+                    if .004 <= dt < .024:
+                        step_color = rock[1] if lit[j, i] < .05 else rock[2]  # darker stone riser
+                        break
+            if step_color is not None:
+                c = step_color
+            elif is_edge:
+                # worn dirt embankment / edge against the green hillside
+                c = earth[0] if (g < .5 or lit[j, i] < -.04) else earth[1]
+            elif not sloped and pebble[j, i] > .79 and ad < wi - .06:
+                # occasional flat stepping stones on the ridge
+                c = rock[4] if g > .5 else rock[3]
+            else:
+                # beaten warm mountain earth shaded by slope
+                shade = .55 + 2.2 * lit[j, i] + .28 * (g - .5)
+                c = earth[4] if shade > .72 else earth[3] if shade > .45 else earth[2]
+            img[j, i] = (*c, 255)
+    return img, (px, py)
+
+
 def pieces():
     out = {}
     for k in range(3):
@@ -445,6 +556,10 @@ def pieces():
         out[f'bt_hill_{m:02d}'] = (*mesa(m), 'ground')
         out[f'bt_knoll_{m:02d}'] = (*knoll(m), 'ground')
         out[f'bt_knoll_d_{m:02d}'] = (*knoll(m, material='earth'), 'ground')
+    out['bt_trail_hub'] = (*knoll_trail_hub(), 'ground')
+    for d in range(4):
+        out[f'bt_trail_hi_{d}'] = (*knoll_trail_arm(d, sloped=False), 'ground')
+        out[f'bt_trail_lo_{d}'] = (*knoll_trail_arm(d, sloped=True), 'ground')
     return out
 
 

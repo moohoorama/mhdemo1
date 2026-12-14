@@ -5,7 +5,7 @@ description: Designs, builds, and visually verifies SRPG battle maps in ver5 (`t
 
 # Battle Map Design & Verification (`battle-map`)
 
-Work from `ver5/`. Before editing a stage alongside its map, also read `docs/stage_lv_balance.md` and `docs/presentation-facing.md`. Reference implementations: `tools/mapgen/layouts/hero/map26v.txt`, `map27v.txt`, `map28v.txt`, `map29v.txt`. Report to the user in Korean.
+Work from `ver5/`. Before editing a stage alongside its map, also read `docs/stage_lv_balance.md` and `docs/presentation-facing.md`. **군 이름(`Armies[].Name`) 등 스테이지 표기 작법은 지난 시나리오(`assets/scenario/hero/stage*.json`)를 읽고 그 작법을 따른다.** Reference implementations: `tools/mapgen/layouts/hero/map26v.txt`, `map27v.txt`, `map28v.txt`, `map29v.txt`. Report to the user in Korean.
 
 ## 1. Real Geography First (구도 차별화 & 나침반)
 
@@ -30,7 +30,8 @@ Every deployed army must visibly show **how it arrived**:
 ## 4. Natural Mountains & Terrain Density
 
 - **Never build hollow `h--` cliff boxes:** `h--` is a vertical cliff wall; wrapping `n--` in a square ring of `h--` looks like a bizarre hollow fence-box. Build mountains as an organic, asymmetrical **solid `n--` massif** tapered outward with **rolling foothills (`u--`)**, **pine groves (`gt-`)**, and **rocky scree (`d-r`)**.
-- **No bare green lawns or ruler-straight rivers:** Break up open grass with curved riverbanks (`w--` + shallow `s--` + marsh `g-w`), forest clusters (`gt-`), gentle hill spurs (`u--`), and rocks (`d-r`), while keeping main tactical roads (`l--`) clean for movement.
+- **No bare green lawns, blocky rectangles, or ruler-straight rivers:** Never carve mountains, rivers, forests, or roads into rigid rectangular blocks. Break up open grass with organically curving riverbanks (`w--` + shallow `s--` + marsh `g-w`), asymmetric mountain spurs (`n--` → `u--`/`U--` → `gt-`), forest clusters (`gt-`), and gently curving roads (`l--`).
+- **Check class terrain modifiers (`assets/data/terrain.json`) before choosing ground tiles:** Cavalry suffers `Factor 0.9 / Cost 2` on wasteland (`d--`) but gets `Factor 1.05 / Cost 1` on grass (`g--`) and `Factor 1.1 / Cost 1` on camp tiles (`lk-`). Never blindly pave military camp interiors with `d--` wasteland (which penalizes friendly cavalry inside their own camp); use grass (`g--`) + road (`l--`) inside camps, and place `lk-` slightly inside defensive camp gates when defenders need a strong hold point.
 
 ## 5. Villages (`gv-`) & Military Camps (`lk-` / `dk-`) Discipline
 

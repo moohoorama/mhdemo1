@@ -345,20 +345,21 @@ func validateCutscene(s Stage, event string, groups [][]Step, refs *battleRefs) 
 			ok := true
 			switch st.Kind {
 			case "move":
-				ok = refs.targets[st.Unit] && (st.By != "") != (st.To != nil) && (st.By == "" || refs.targets[st.By]) &&
+				ok = refs.validTarget(st.Unit) && (st.By != "") != (st.To != nil) && (st.By == "" || refs.targets[st.By]) &&
 					(st.To == nil || st.To.X >= 0 && st.To.Y >= 0 && st.To.X < s.Width && st.To.Y < s.Height) &&
 					(st.Facing == "" || in(st.Facing, "NE", "SE", "SW", "NW"))
 			case "play":
-				ok = refs.targets[st.Unit] && contains([]string{"attack", "hit", "block", "exhausted", "idle"}, st.Motion)
+				ok = refs.validTarget(st.Unit) && contains([]string{"attack", "hit", "block", "exhausted", "idle"}, st.Motion)
 			case "face":
-				ok = refs.targets[st.Unit] && (st.By == "") == in(st.Facing, "NE", "SE", "SW", "NW") && (st.By == "" || refs.targets[st.By])
+				ok = refs.validTarget(st.Unit) && (st.By == "") == in(st.Facing, "NE", "SE", "SW", "NW") && (st.By == "" || refs.targets[st.By])
 			case "say":
 				ok = refs.targets[st.Unit] && st.Text != "" && st.Seconds >= 0 && st.Seconds <= 30 &&
 					validListener(st.Listener, st.Unit, func(id string) bool { return refs.targets[id] })
 			case "leave", "fall":
 				ok = refs.targets[st.Unit]
 			case "strike":
-				ok = refs.targets[st.Unit] && refs.targets[st.By]
+				ok = refs.validTarget(st.Unit) && ((st.By != "" && refs.targets[st.By]) ||
+					(st.To != nil && st.To.X >= 0 && st.To.Y >= 0 && st.To.X < s.Width && st.To.Y < s.Height))
 			case "look", "dust":
 				ok = st.To != nil && st.To.X >= 0 && st.To.Y >= 0 && st.To.X < s.Width && st.To.Y < s.Height && st.Seconds >= 0 && st.Seconds <= 30
 			case "wait":

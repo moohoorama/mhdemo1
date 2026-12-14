@@ -401,7 +401,7 @@
    "AllyResult": "stay",
    "EnemyResult": "death",
    "Melee": {
-    "huangzhong": "heavy_cavalry",
+    "huangzhong": "light_cavalry",
     "xiahouyuan": "heavy_cavalry"
    },
    "Text": "정군산 격전 끝에 황충이 벼락같은 일격으로 하후연을 베어 넘어뜨렸다.",

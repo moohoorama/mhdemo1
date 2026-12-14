@@ -15,7 +15,7 @@ type grassTintKey struct {
 // isTerrainProp reports whether a prop is natural battlefield terrain (hills, mountains, forests, grass banks)
 // whose green foliage and earth should follow the map's grass/snow palette.
 func isTerrainProp(name string) bool {
-	for _, prefix := range []string{"bt_knoll_", "mtn_", "mtd_", "forest_", "wall_grass_"} {
+	for _, prefix := range []string{"bt_knoll_", "bt_trail_", "mtn_", "mtd_", "forest_", "wall_grass_"} {
 		if strings.HasPrefix(name, prefix) {
 			return true
 		}

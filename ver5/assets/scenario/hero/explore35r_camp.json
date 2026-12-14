@@ -1,0 +1,220 @@
+{
+ "Hero": "huangzhong",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   24,
+   22
+  ],
+  "Face": "NE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_dingjun_camp",
+   "Name": "정군산 · 남쪽 진영",
+   "Music": "golden-bamboo",
+   "At": [
+    24,
+    22
+   ],
+   "People": {
+    "유비": {
+     "At": [
+      24,
+      14
+     ],
+     "Face": "SW",
+     "Sortie": {
+      "Ask": "정군산으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "liubei",
+       "자룡과 연노병이 서쪽 장합 진영 울타리에 화시를 쏘아 불을 붙이면, 우리는 고지발석병과 함께 정군산 위로 오르오. 채비가 끝났으면 나갑시다."
+      ]
+     ]
+    },
+    "법정": {
+     "At": [
+      20,
+      18
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "fazheng",
+       "익주군 고지발석병이 정군산 구릉 안쪽에 자리 잡으면 하후연 진영까지 돌이 닿습니다. 하후연이 참지 못하고 달려 나올 것입니다."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      28,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangfei",
+       "하후연이 쓰러지면 장합 놈이 북동쪽으로 줄행랑을 칠 거유! 이번엔 절대 못 도망치게 붙잡아야지!"
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      16,
+      20
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhaoyun",
+       "서쪽 장합 진영 급습은 제게 맡겨 주십시오. 익주군 연노병들과 함께 울타리에 화시를 쏟아부어 하후연의 원군을 끌어내겠습니다."
+      ]
+     ]
+    },
+    "마초": {
+     "At": [
+      32,
+      20
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "machao",
+       "하후연이 정군산으로 쇄도해 오면 서쪽에서 돌아오는 장합과 원군도 경계해야 하오."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      20,
+      24
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "weiyan",
+       "정군산 위에서 내려다보며 치는 싸움이라니, 구미가 당기는군. 선봉에 서겠소."
+      ]
+     ]
+    },
+    "엄안": {
+     "At": [
+      28,
+      24
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "yanyan",
+       "익주에서 끌어온 고지발석병과 연노병 솜씨가 만만치 않소. 산 위에 올려두면 적 진영이 남아나지 않을 거요."
+      ]
+     ]
+    },
+    "보급관": {
+     "At": [
+      16,
+      27
+     ],
+     "Face": "NE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "dingjun_depot"
+    },
+    "진영 병사#1": {
+     "At": [
+      32,
+      27
+     ],
+     "Face": "NW",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "성도에서 새 돈이 풀리고 쌀값이 하루가 다르게 뛴다더군요. 한중을 빨리 끝내고 돌아가야 할 텐데요."
+      ]
+     ]
+    },
+    "진영 병사#2": {
+     "At": [
+      24,
+      28
+     ],
+     "Face": "NE",
+     "Sprite": "archer",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "남풍이 매섭게 불고 있습니다! 연노병들이 남쪽 울타리에 화시를 쏘면 불길이 북쪽 진영 안으로 번질 겁니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 내정과 후방 군량 보급을 맡고 있다"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "정군산 · 대기 진영",
+   "Reason": "서량 기병을 정비하며 출전을 기다리고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 성곽 수비와 후방 치안을 맡고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "정군산 · 대기 진영",
+   "Reason": "공성 병기와 보급 수레를 정비하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "정군산 · 대기 진영",
+   "Reason": "진영 외곽 경계와 출전을 준비하고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 행정과 문서를 정리하고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 제갈량을 보좌하고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "후방 행정을 돕고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 정리를 돕고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 관청 문서를 맡고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "군자금과 군량 조달을 맡고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 외교·행정을 돕고 있다"
+  }
+ }
+}

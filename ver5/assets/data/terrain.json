@@ -46,6 +46,10 @@
           "Factor": 0.8,
           "Cost": 2
         },
+        "r": {
+          "Factor": 0.8,
+          "Cost": 2
+        },
         "n": {
           "Factor": 1,
           "Cost": 0
@@ -159,6 +163,10 @@
           "Factor": 1,
           "Cost": 1
         },
+        "r": {
+          "Factor": 1,
+          "Cost": 1
+        },
         "n": {
           "Factor": 1,
           "Cost": 0
@@ -265,6 +273,10 @@
           "Cost": 1
         },
         "U": {
+          "Factor": 1,
+          "Cost": 1
+        },
+        "r": {
           "Factor": 1,
           "Cost": 1
         },
@@ -377,6 +389,10 @@
           "Factor": 1,
           "Cost": 1
         },
+        "r": {
+          "Factor": 1,
+          "Cost": 1
+        },
         "n": {
           "Factor": 1,
           "Cost": 0
@@ -483,6 +499,10 @@
           "Cost": 1
         },
         "U": {
+          "Factor": 1.2,
+          "Cost": 1
+        },
+        "r": {
           "Factor": 1.2,
           "Cost": 1
         },
@@ -595,6 +615,10 @@
           "Factor": 1,
           "Cost": 1
         },
+        "r": {
+          "Factor": 1,
+          "Cost": 1
+        },
         "n": {
           "Factor": 1,
           "Cost": 0
@@ -701,6 +725,10 @@
           "Cost": 1
         },
         "U": {
+          "Factor": 0.9,
+          "Cost": 1
+        },
+        "r": {
           "Factor": 0.9,
           "Cost": 1
         },
@@ -814,6 +842,10 @@
           "Cost": 1
         },
         "U": {
+          "Factor": 0.95,
+          "Cost": 1
+        },
+        "r": {
           "Factor": 0.95,
           "Cost": 1
         },

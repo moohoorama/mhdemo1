@@ -107,6 +107,7 @@ type Merit struct {
 // walked, and a group of units has been told apart into one step per unit.
 type CutStep struct {
 	Kind, Unit, Target, Motion, Facing, Text string
+	To                                       *content.Point  `json:",omitempty"`
 	Path                                     []content.Point `json:",omitempty"`
 	Seconds                                  float64         `json:",omitempty"`
 	NoFocus                                  bool            `json:",omitempty"`

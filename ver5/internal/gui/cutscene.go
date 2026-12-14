@@ -186,7 +186,7 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 				}})
 				length = blinkTime
 			case "strike":
-				if st.Unit != "" && st.Target != "" && st.Unit != st.Target {
+				if st.Unit != "" && (st.To != nil || (st.Target != "" && st.Unit != st.Target)) {
 					var au, av, tu, tv float64
 					ranged := false
 					hasPos := false
@@ -198,17 +198,22 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 								if g.S.Data.Classes[uv.Class].Attack == content.AttackRanged || uv.Shoot != "" {
 									ranged = true
 								}
-							} else if uv.ID == st.Target {
+							} else if st.To == nil && uv.ID == st.Target {
 								tu, tv, hasT = float64(uv.X), float64(uv.Y), true
 							}
+						}
+						if st.To != nil {
+							tu, tv, hasT = float64(st.To.X), float64(st.To.Y), true
 						}
 						hasPos = hasA && hasT
 					}
 					if p, ok := at[st.Unit]; ok {
 						au, av = float64(p.X), float64(p.Y)
 					}
-					if p, ok := at[st.Target]; ok {
-						tu, tv = float64(p.X), float64(p.Y)
+					if st.To == nil {
+						if p, ok := at[st.Target]; ok {
+							tu, tv = float64(p.X), float64(p.Y)
+						}
 					}
 					ms := []int{150, 150, 150, 150}
 					if a := g.unitAt(st.Unit); a != nil && a.art != nil {
@@ -232,13 +237,22 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 						flight = math.Max(.12, dist*arrowSecPerCell)
 					}
 					delay := st.Seconds
+					targetPt := st.To
 					var savedArt *sprite.Art
 					entries = append(entries, timedFn{total + delay, func() {
-						actor, target := g.unitAt(st.Unit), g.unitAt(st.Target)
-						if actor == nil || target == nil {
+						actor := g.unitAt(st.Unit)
+						if actor == nil {
 							return
 						}
-						actor.face(target.u, target.v)
+						if targetPt != nil {
+							actor.face(float64(targetPt.X), float64(targetPt.Y))
+						} else {
+							target := g.unitAt(st.Target)
+							if target == nil {
+								return
+							}
+							actor.face(target.u, target.v)
+						}
 						savedArt = actor.art
 						if ranged && actor.shoot != nil {
 							actor.art = actor.shoot
@@ -252,8 +266,14 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 					}})
 					if ranged {
 						entries = append(entries, timedFn{total + delay + gather, func() {
-							actor, target := g.unitAt(st.Unit), g.unitAt(st.Target)
-							if actor != nil && target != nil {
+							actor := g.unitAt(st.Unit)
+							if actor == nil {
+								return
+							}
+							if targetPt != nil {
+								dst := &unitVis{u: float64(targetPt.X), v: float64(targetPt.Y)}
+								g.spawn("arrow", actor, dst, flight, spark)
+							} else if target := g.unitAt(st.Target); target != nil {
 								g.spawn("arrow", actor, target, flight, spark)
 							}
 						}})
@@ -269,7 +289,14 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 					hitAt := total + delay + gather + flight
 					entries = append(entries,
 						timedFn{hitAt, func() {
-							actor, target := g.unitAt(st.Unit), g.unitAt(st.Target)
+							actor := g.unitAt(st.Unit)
+							if targetPt != nil {
+								dst := &unitVis{u: float64(targetPt.X), v: float64(targetPt.Y)}
+								g.sfx("hit")
+								g.spawn("slash", actor, dst, .35, spark)
+								return
+							}
+							target := g.unitAt(st.Target)
 							if target == nil {
 								return
 							}
@@ -280,6 +307,9 @@ func (g *Game) cutsceneTimeline(groups [][]core.CutStep) (entries []timedFn, tot
 							target.flash = 1
 						}},
 						timedFn{hitAt + shakeTime, func() {
+							if targetPt != nil {
+								return
+							}
 							if target := g.unitAt(st.Target); target != nil && target.dying < 0 && !target.gone {
 								target.play(target.rest())
 							}

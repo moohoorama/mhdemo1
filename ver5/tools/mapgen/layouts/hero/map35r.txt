@@ -1,0 +1,36 @@
+# 40x32 연의 35r 정군산 전투 (B35R) — 남풍 · 구불구불한 도로 · 황무지/숲/산세 보강 · 입체적 정군산
+# 방위: +x=SE(동), -x=NW(서), +y=SW(남), -y=NE(북)
+# 좌하단 남쪽 길 입구에서 조운 급습대(+익주군 연노병 4기)와 유비 본군(+익주군 고지발석병 2기) 모두 출발.
+# 대형 정군산(x=25..34, y=16..24, 동쪽·남쪽 산이 살짝 침범 + 소나무/흙구릉 배치) — 고지발석병은 북단에서 2칸 안쪽 v=19.
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- d-- g-- g-- g-- g-- l-- l-- g-- u-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- u-- gt- d-- U-- n-- n-- n-- n-- n-- g-- d-- g-- g-- g-- l-- l-- g-- g-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- gt- g-- g-- d-- U-- gt- u-- gt- n-- U-- g-- g-- d-- l-- l-- g-- g-- g-- gt- u-- gt- gt- U-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- d-- g-- g-- g-- g-- d-- g-- g-- g-- gt- g-- d-- d-- d-- l-- l-- g-- g-- g-- g-- g-- g-- g-- gt- n-- n--
+n-- n-- n-- n-- n-- n-- n-- d-- U-- gt- u-- gt- gt- U-- g-- g-- g-- g-- g-- u-- u-- u-- g-- g-- d-- d-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- u-- gt- n-- n--
+n-- n-- n-- n-- n-- n-- n-- gt- d-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- u-- u-- d-- d-- d-- d-- g-- g-- l-- l-- g-- g-- g-- g-- g-- d-- U-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- u-- g-- g-- g-- g-- d-- d-- d-- d-- d-- gt- u-- u-- d-- d-- g-- gz- gz- gz- gz- l-- gz- gz- gz- g-- g-- g-- g-- d-- U-- n-- n-- n--
+n-- n-- n-- U-- gt- d-- U-- gt- g-- g-- g-- g-- d-- d-- d-- d-- gt- gt- d-- d-- d-- g-- g-- gz- g-- g-- g-- l-- g-- g-- gz- g-- g-- g-- g-- g-- d-- n-- n-- n--
+n-- n-- n-- gt- g-- g-- d-- g-- g-- g-- g-- g-- g-- d-- d-- d-- d-- d-- d-- gt- gt- g-- g-- gz- g-- g-- g-- lk- g-- g-- gz- g-- g-- g-- g-- g-- gt- n-- n-- n--
+n-- n-- n-- gt- gt- g-- g-- g-- g-- g-- g-- g-- u-- u-- d-- d-- g-- gt- gt- gt- l-- l-- l-- l-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gt- u-- n-- n-- n--
+n-- n-- n-- u-- g-- g-- g-- g-- g-- g-- u-- u-- d-- d-- d-- g-- g-- gt- gt- d-- l-- g-- g-- gz- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- g-- gt- n-- n-- n--
+n-- n-- n-- gt- g-- g-- g-- g-- g-- g-- g-- d-- d-- u-- u-- g-- d-- d-- d-- l-- l-- d-- g-- gz- gz- gz- gz- l-- gz- gz- gz- g-- g-- g-- g-- u-- n-- n-- n-- n--
+n-- n-- n-- U-- g-- g-- g-- g-- g-- g-- g-- d-- g-- g-- d-- d-- d-- l-- l-- l-- g-- d-- g-- g-- g-- g-- l-- l-- g-- g-- g-- gt- gt- gt- g-- gt- n-- n-- n-- n--
+n-- n-- gt- d-- g-- g-- g-- gz- gz- gz- gz- d-- gz- gz- gz- d-- d-- l-- d-- d-- d-- d-- d-- d-- d-- g-- l-- g-- g-- g-- g-- gt- gt- gt- gt- U-- n-- n-- n-- n--
+n-- n-- u-- g-- g-- g-- g-- gz- g-- g-- g-- g-- g-- g-- gz- g-- l-- l-- d-- d-- d-- d-- d-- d-- d-- d-- l-- l-- g-- g-- g-- gt- gt- g-- g-- gt- n-- n-- n-- n--
+n-- n-- gt- g-- g-- g-- g-- gz- g-- g-- lk- g-- g-- g-- l-- l-- l-- gt- gt- g-- d-- d-- d-- d-- d-- d-- g-- l-- g-- g-- g-- g-- g-- g-- g-- gt- n-- n-- n-- n--
+n-- n-- U-- gt- g-- g-- g-- gz- g-- g-- g-- g-- g-- g-- gz- g-- g-- gt- gt- gt- g-- u-- u-- u-- g-- g-- g-- l-- u-- u-- u-- u-- u-- g-- gt- n-- n-- n-- n-- n--
+n-- n-- d-- g-- g-- g-- g-- gz- g-- g-- g-- g-- g-- g-- gz- g-- gt- gt- gt- gt- gt- u-- u-- u-- u-- g-- gt- u-- u-- u-- U-- gt- U-- u-- u-- n-- n-- n-- n-- n--
+n-- n-- gt- d-- g-- g-- g-- gz- gz- gz- l-- gz- gz- gz- gz- g-- gt- gt- gt- gt- gt- gt- u-- g-- gt- u-- U-- u-- u-- u-- u-- u-- gt- U-- u-- n-- n-- n-- n-- n--
+n-- n-- n-- gt- d-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- u-- u-- u-- u-- u-- u-- u-- u-- u-- gt- n-- n-- n-- n-- n-- n--
+n-- n-- n-- U-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- u-- U-- u-- u-- u-- u-- u-- u-- u-- U-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- gt- g-- g-- gt- gt- g-- g-- l-- l-- g-- g-- gt- gt- gt- gt- gt- d-- d-- d-- d-- g-- u-- gt- u-- u-- u-- u-- u-- u-- gt- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- gt- gt- gt- gt- g-- g-- g-- l-- l-- g-- g-- gt- gt- gt- gt- g-- d-- d-- d-- d-- d-- u-- gt- u-- u-- u-- u-- U-- u-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- gt- gt- gt- gt- g-- g-- g-- l-- l-- d-- d-- gt- gt- gt- g-- d-- d-- d-- d-- g-- g-- g-- g-- U-- u-- gt- gt- u-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- gt- g-- g-- g-- g-- g-- g-- g-- l-- l-- d-- d-- d-- g-- g-- g-- g-- g-- gt- g-- gt- l-- l-- l-- l-- u-- u-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- U-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- d-- d-- g-- g-- g-- g-- gt- gt- gt- l-- l-- l-- g-- g-- u-- U-- gt- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- d-- g-- g-- g-- g-- g-- g-- l-- l-- l-- g-- gt- gt- g-- g-- g-- g-- g-- g-- l-- l-- l-- g-- gt- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- gt- d-- g-- g-- g-- g-- g-- l-- l-- g-- g-- gt- gt- g-- g-- g-- g-- l-- l-- l-- l-- d-- d-- d-- gt- n-- n-- n-- n-- n-- u-- gt- gt- n-- n-- n-- n--
+n-- n-- n-- u-- g-- d-- g-- g-- g-- l-- l-- l-- g-- g-- gt- gt- g-- g-- g-- l-- l-- l-- g-- d-- d-- d-- u-- n-- gt- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- u-- gt- d-- g-- g-- l-- l-- g-- g-- g-- d-- d-- d-- g-- g-- l-- l-- g-- g-- g-- u-- U-- gt- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- d-- g-- l-- l-- g-- g-- g-- d-- d-- d-- g-- l-- l-- l-- g-- g-- g-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- g-- d-- l-- l-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--

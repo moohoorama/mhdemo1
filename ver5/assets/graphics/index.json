@@ -1737,7 +1737,8 @@
   "maps/S_zhuo.json",
   "maps/S_zhuo_office.json",
   "maps/S_waguan_camp.json",
-  "maps/S_hanzhong_altar.json"
+  "maps/S_hanzhong_altar.json",
+  "maps/S_dingjun_camp.json"
  ],
  "extra": {
   "version": 1,

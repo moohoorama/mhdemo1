@@ -1700,7 +1700,8 @@
     "Sprite": "huangzhong_horse_archer",
     "Sprites": {
      "horse_archer": "huangzhong_horse_archer",
-     "horse_crossbow": "huangzhong_horse_crossbow"
+     "horse_crossbow": "huangzhong_horse_crossbow",
+     "light_cavalry": "huangzhong_light_cavalry"
     }
    }
   },
@@ -4818,6 +4819,27 @@
    ],
    "Look": {}
   },
+  "troop_catapult": {
+   "Name": "일반 부대",
+   "Class": "catapult",
+   "Stats": [
+    52,
+    48,
+    35,
+    42,
+    38,
+    45
+   ],
+   "Level": 4,
+   "Template": true,
+   "Traits": [],
+   "Learn": [],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {}
+  },
   "zhangren": {
    "Name": "장임",
    "Class": "horse_crossbow",
@@ -5374,29 +5396,18 @@
    "Look": {
     "Faction": "shu",
     "Portrait": "machao",
-    "Palette": {
-     "iron": [
-      "#f8fbff",
-      "#dde6f2",
-      "#8e9eb5"
-     ],
-     "horseSkin": [
-      "#fafbff",
-      "#e2e6f0",
-      "#a6aec0"
-     ],
-     "horseMane": [
-      "#f2ecd8",
-      "#cfc5a8",
-      "#877d64"
-     ]
+    "Sprite": "machao",
+    "Sprites": {
+     "light_cavalry": "machao",
+     "heavy_cavalry": "machao",
+     "royal_guard": "machao"
     }
    },
    "Playable": true
   },
   "madai": {
    "Name": "마대",
-   "Class": "royal_guard",
+   "Class": "horse_archer",
    "Stats": [
     76,
     78,
@@ -5415,7 +5426,7 @@
     "pursuit"
    ],
    "Equipment": [
-    "copper_spear",
+    "short_bow",
     "leather_armor"
    ],
    "Look": {
@@ -6934,6 +6945,137 @@
      "themeA": "#4c5c6e",
      "themeB": "#b8b0a0",
      "iron": "#5a5e66"
+    }
+   }
+  },
+  "troop_highland_catapult": {
+   "Name": "고지발석병",
+   "Class": "catapult",
+   "Stats": [
+    58,
+    50,
+    38,
+    44,
+    42,
+    48
+   ],
+   "Level": 4,
+   "Template": true,
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "han"
+   },
+   "Traits": [
+    "emplaced_reach",
+    "highland_shot",
+    "far_sight",
+    "hundred_paces",
+    "cross_strike"
+   ],
+   "Learn": []
+  },
+  "litong": {
+   "Name": "이통",
+   "Biography": "조조의 용장. 여남과 남양 일대를 지키며 굳건히 싸웠다.",
+   "Class": "royal_guard",
+   "Stats": [
+    81,
+    84,
+    62,
+    80,
+    78,
+    72
+   ],
+   "Level": 40,
+   "Traits": [
+    "pursuit",
+    "counter_art"
+   ],
+   "Learn": [
+    "pursuit",
+    "counter_art"
+   ],
+   "Equipment": [
+    "iron_spear",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wei",
+    "Palette": {
+     "iron": [
+      "#d8a47f",
+      "#9e6b48",
+      "#593922"
+     ],
+     "horseSkin": [
+      "#7a4b32",
+      "#573320",
+      "#301a0f"
+     ],
+     "horseMane": [
+      "#291c15",
+      "#1a110d",
+      "#0d0806"
+     ],
+     "themeA": [
+      "#783d46",
+      "#52252d",
+      "#2b1116"
+     ]
+    }
+   }
+  },
+  "caozhen": {
+   "Name": "조진",
+   "Biography": "조조의 종족 명장. 호표기를 이끌고 관중 방면을 수비했다.",
+   "Class": "royal_guard",
+   "Stats": [
+    85,
+    82,
+    74,
+    81,
+    83,
+    79
+   ],
+   "Level": 42,
+   "Traits": [
+    "composure",
+    "bodyguard"
+   ],
+   "Learn": [
+    "composure",
+    "bodyguard"
+   ],
+   "Equipment": [
+    "iron_spear",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wei",
+    "Palette": {
+     "iron": [
+      "#e8d49a",
+      "#b89f5c",
+      "#6b5a2c"
+     ],
+     "horseSkin": [
+      "#9c6f4e",
+      "#734e34",
+      "#402919"
+     ],
+     "horseMane": [
+      "#3d2a1c",
+      "#261910",
+      "#120b07"
+     ],
+     "themeA": [
+      "#4f5e78",
+      "#323e52",
+      "#1a212e"
+     ]
     }
    }
   }

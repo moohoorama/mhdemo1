@@ -183,9 +183,7 @@ _ROYAL_ARMOUR = RG.rider_armour
 def royal_armour(crest):
     """royal_guard's armour with the faction crest above the 2D helmet dropped (crest False) or halved ('half')."""
     def armour(p):
-        _ROYAL_ARMOUR(p)
-        m.meshes[:] = [(v, c) for v, c in m.meshes
-                       if not (np.asarray(v)[:, 2].min() > 2.45 and abs(np.asarray(v)[:, 0]).max() < .25)]
+        _ROYAL_ARMOUR(p, crest=False)
         if crest == 'half':
             T = U.transform(p)
             t = U.VIEW['t']
@@ -631,6 +629,65 @@ def make_dongzhuo_mounted():
     return swordsman(M.rider_build(DONGZHUO_KIT, weapon='glaive')), M.Hd.heads(DONGZHUO)
 
 
+WHITE_PLUME = '#f2f5fa'  # pure white cloak & flowing lion-helmet plume -> themeB (A B C -> r q p)
+DARK_HAIR = '#3d2c22'    # flowing dark hair behind the lion helmet -> hair (9 8 7 -> i h g)
+MACHAO = {d: [r.replace('3', '5') if y == 4 and d != 'N' else r for y, r in enumerate(rows)]
+          for d, rows in slim(Hd.IRON).items()}
+
+
+def machao_cloak(p, T):
+    """White flowing cloak with bold crimson (GOLD->themeC) borders and hem (matches fullbody/machao.png)."""
+    path = [([0, .3, 1.55], .46), ([0, .38, 1.35], .5), ([0, .5, .9], .56), ([0, .72, .5], .62), ([0, 1.0, .15], .68),
+            ([0, 1.12, -.2], .7)]
+
+    def hang(q):
+        t = min(1., max(0., (q[2] - .5)/1.0))
+        return T(q)*t + m.V(q)*(1 - t)
+
+    left = [hang([-w, *q[1:]]) for q, w in path]
+    right = [hang([w, *q[1:]]) for q, w in path]
+    U.strip(left, right, WHITE_PLUME)
+    for side in (left, right):
+        for i in range(len(side) - 1):
+            m.rod(side[i], side[i + 1], .045, GOLD)
+    m.rod(left[-1], right[-1], .06, GOLD)
+    hem_l = [hang([-w*.97, y, z + .14]) for (_, y, z), w in path[-1:]]
+    hem_r = [hang([w*.97, y, z + .14]) for (_, y, z), w in path[-1:]]
+    U.strip([left[-2], hem_l[0]], [right[-2], hem_r[0]], GOLD)
+
+
+def machao_armour(p):
+    """친위대 기반 마초: 은갑옷 + 진홍 테두리 흰 망토 + 사자투구 백모 깃털 장식 + 흩날리는 흑발."""
+    _ROYAL_ARMOUR(p, crest=False)
+    T = U.transform(p)
+    # Crimson waist sash hanging down the front/side over the tassets
+    m.rod(T([-.18, -.32, .76]), T([-.26, -.35, .36]), .055, GOLD)
+    m.rod(T([.18, -.32, .76]), T([.24, -.35, .38]), .055, GOLD)
+    # Silver lion-crest ornament on brow + socket on top of helmet
+    m.ell(T([0, -.26, 2.28]), [.14, .11, .1], U.STEEL)
+    m.ell(T([0, .02, 2.50]), [.11, .12, .07], GOLD)
+    # Dramatic sweeping pure-white plume rising and streaming back
+    m.rod(T([0, .04, 2.54]), T([0, .16, 2.94]), .10, WHITE_PLUME)
+    m.ell(T([0, .24, 2.98]), [.13, .22, .13], WHITE_PLUME)
+    m.rod(T([0, .22, 2.94]), T([0, .58, 2.74]), .11, WHITE_PLUME)
+    m.ell(T([0, .66, 2.64]), [.09, .18, .09], WHITE_PLUME)
+    # Long dark hair flowing behind the helmet nape
+    m.rod(T([-.10, .22, 1.98]), T([-.14, .46, 1.72]), .07, DARK_HAIR)
+    m.rod(T([.10, .22, 1.98]), T([.14, .46, 1.72]), .07, DARK_HAIR)
+    m.rod(T([0, .24, 2.02]), T([0, .52, 1.76]), .08, DARK_HAIR)
+
+
+def make_machao():
+    """마초 (친위대 기반): 은빛 사자갑·백마·백모 깃털 투구·진홍 테두리 흰 망토·은창."""
+    M.UNITS['royal_guard']()
+    RG.cloak = machao_cloak
+    RG.rider_armour = machao_armour
+    hair_tags()
+    M.R.add_ramps({WHITE_PLUME: 'ABCC', DARK_HAIR: '9877'})
+    M.KEY2TAG[M.MOUTH] = 'u'  # themeB is white cloak/plume; keep mouth dark crimson (themeC3)
+    return M.rider_build(RG.KIT), M.Hd.heads(MACHAO)
+
+
 M.register('caocao', make_caocao, vertical_spear=True)
 M.register('caocao_sword', make_caocao_sword)
 M.register('dongzhuo_mounted', make_dongzhuo_mounted)
@@ -641,6 +698,7 @@ M.register('lubu_foot_halberd', make_lubu_foot)
 M.register('liubei_mounted', make_liubei_mounted)
 M.register('liubei_mounted_sword', make_liubei_mounted_sword)
 M.register('yuanshao', make_yuanshao, vertical_spear=True)
+M.register('machao', make_machao, vertical_spear=True)
 M.register('zhaoyun', make_zhaoyun, vertical_spear=True)
 M.register('zhaoyun_sword', make_zhaoyun_sword)
 M.register('sunjian', make_sunjian, vertical_spear=True)

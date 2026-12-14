@@ -1,0 +1,1252 @@
+{
+ "ID": "B35R",
+ "Name": "정군산 전투 · 노장의 깃발",
+ "Faction": "wei",
+ "Weather": "wind",
+ "WindDir": "S",
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "han",
+   "Name": "익주군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "liubei",
+  "huangzhong",
+  "fazheng",
+  "zhaoyun"
+ ],
+ "Excluded": [
+  "zhugeliang",
+  "guanyu",
+  "guanping",
+  "mifang",
+  "zhoucang",
+  "liyan",
+  "maliang",
+  "masu",
+  "jiangwan",
+  "jianyong",
+  "sunqian",
+  "mizhu",
+  "yiji"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "alldefeated:enemy"
+   ],
+   "Text": "적 전멸 (하후연 전사 시 적 전군 북동 퇴각)"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "b35r-zhanghe-sub",
+   "Text": "장합을 퇴각 전에 격파한다",
+   "If": [
+    "defeated:zhanghe",
+    "!fled:zhanghe"
+   ],
+   "Flag": "flag-b35r-zhanghe",
+   "Reward": {
+    "silver_armor": 1
+   }
+  },
+  {
+   "ID": "b35r-huangzhong-sub",
+   "Text": "황충이 하후연을 일기토로 벤다",
+   "If": [
+    "duel:b35r-huangzhong-xiahouyuan"
+   ],
+   "Flag": "flag-b35r-huangzhong",
+   "Reward": {
+    "march_banner": 1
+   }
+  }
+ ],
+ "Reward": {
+  "money": 3000
+ },
+ "TurnLimit": 25,
+ "Map": "map35r.json",
+ "Allies": [
+  {
+   "X": 19,
+   "Y": 27
+  },
+  {
+   "X": 18,
+   "Y": 28
+  },
+  {
+   "X": 20,
+   "Y": 28
+  },
+  {
+   "X": 19,
+   "Y": 29
+  },
+  {
+   "X": 17,
+   "Y": 29
+  },
+  {
+   "X": 21,
+   "Y": 29
+  },
+  {
+   "X": 21,
+   "Y": 27
+  },
+  {
+   "X": 10,
+   "Y": 27
+  },
+  {
+   "X": 9,
+   "Y": 28
+  },
+  {
+   "X": 11,
+   "Y": 28
+  }
+ ],
+ "Recommend": {
+  "huangzhong": {
+   "X": 19,
+   "Y": 27
+  },
+  "fazheng": {
+   "X": 20,
+   "Y": 28
+  },
+  "liubei": {
+   "X": 19,
+   "Y": 29
+  },
+  "zhaoyun": {
+   "X": 10,
+   "Y": 27
+  }
+ },
+ "Areas": [
+  {
+   "ID": 1,
+   "Name": "유비 본군 진입로 (남쪽)",
+   "Rect": {
+    "X": 17,
+    "Y": 27,
+    "W": 5,
+    "H": 3
+   }
+  },
+  {
+   "ID": 2,
+   "Name": "조운 급습대 진입로 (좌하단)",
+   "Rect": {
+    "X": 9,
+    "Y": 27,
+    "W": 3,
+    "H": 2
+   }
+  },
+  {
+   "ID": 31,
+   "Name": "장합 진영 남쪽 울타리(서)",
+   "Rect": {
+    "X": 8,
+    "Y": 18,
+    "W": 2,
+    "H": 1
+   }
+  },
+  {
+   "ID": 34,
+   "Name": "장합 진영 남쪽 울타리(동)",
+   "Rect": {
+    "X": 11,
+    "Y": 18,
+    "W": 3,
+    "H": 1
+   }
+  },
+  {
+   "ID": 32,
+   "Name": "장합 진영 남서쪽 울타리",
+   "Rect": {
+    "X": 7,
+    "Y": 16,
+    "W": 1,
+    "H": 3
+   }
+  },
+  {
+   "ID": 33,
+   "Name": "장합 진영 남동쪽 울타리",
+   "Rect": {
+    "X": 14,
+    "Y": 17,
+    "W": 1,
+    "H": 2
+   }
+  },
+  {
+   "ID": 99,
+   "Name": "북동쪽 한중 퇴각로",
+   "Rect": {
+    "X": 25,
+    "Y": 0,
+    "W": 7,
+    "H": 3
+   }
+  }
+ ],
+ "Groups": [
+  {
+   "Name": "유비 본군",
+   "Area": 1,
+   "Required": [
+    "liubei",
+    "huangzhong",
+    "fazheng"
+   ]
+  },
+  {
+   "Name": "조운 급습대",
+   "Area": 2,
+   "Required": [
+    "zhaoyun"
+   ]
+  }
+ ],
+ "Party": [
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 8,
+   "Y": 27,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "zhaoyun-crossbow",
+   "AI": true,
+   "Policy": "assault",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 12,
+   "Y": 27,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "zhaoyun-crossbow",
+   "AI": true,
+   "Policy": "assault",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 8,
+   "Y": 29,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "zhaoyun-crossbow",
+   "AI": true,
+   "Policy": "assault",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 12,
+   "Y": 29,
+   "Rank": "troop",
+   "Shift": -0.07,
+   "Group": "zhaoyun-crossbow",
+   "AI": true,
+   "Policy": "assault",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_highland_catapult",
+   "X": 22,
+   "Y": 28,
+   "Rank": "officer",
+   "Group": "highland-catapult",
+   "AI": true,
+   "Policy": "hold",
+   "Facing": "NE",
+   "Faction": "han"
+  },
+  {
+   "Character": "troop_highland_catapult",
+   "X": 23,
+   "Y": 28,
+   "Rank": "officer",
+   "Group": "highland-catapult",
+   "AI": true,
+   "Policy": "hold",
+   "Facing": "NE",
+   "Faction": "han"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "zhanghe",
+   "X": 10,
+   "Y": 15,
+   "Rank": "commander",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "wangping",
+   "X": 12,
+   "Y": 16,
+   "Rank": "officer",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 9,
+   "Y": 17,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 11,
+   "Y": 17,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 8,
+   "Y": 15,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 9,
+   "Y": 14,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 12,
+   "Y": 14,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 13,
+   "Y": 15,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 13,
+   "Y": 17,
+   "Rank": "troop",
+   "Group": "zh-camp",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 24,
+   "Y": 8,
+   "Rank": "troop",
+   "Group": "xiahou-reinforce",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 24,
+   "Y": 9,
+   "Rank": "troop",
+   "Group": "xiahou-reinforce",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 24,
+   "Y": 10,
+   "Rank": "troop",
+   "Group": "xiahou-reinforce",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 25,
+   "Y": 8,
+   "Rank": "troop",
+   "Group": "xiahou-reinforce",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 25,
+   "Y": 9,
+   "Rank": "troop",
+   "Group": "xiahou-reinforce",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 25,
+   "Y": 10,
+   "Rank": "troop",
+   "Group": "xiahou-reinforce",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "xiahouyuan",
+   "X": 27,
+   "Y": 8,
+   "Rank": "boss",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "guohuai",
+   "X": 26,
+   "Y": 8,
+   "Rank": "commander",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "xiahoushang",
+   "X": 28,
+   "Y": 8,
+   "Rank": "officer",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 26,
+   "Y": 7,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 29,
+   "Y": 7,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 27,
+   "Y": 7,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 26,
+   "Y": 10,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 28,
+   "Y": 10,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 26,
+   "Y": 11,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 28,
+   "Y": 11,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 29,
+   "Y": 9,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 29,
+   "Y": 10,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wei",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 28,
+   "Y": 7,
+   "Rank": "troop",
+   "Group": "xiahou-core",
+   "Policy": "react",
+   "Facing": "SW",
+   "Faction": "wei"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b35r-open",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "player",
+        "Facing": "NE"
+       }
+      ],
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 15,
+         "Y": 27
+        },
+        "Seconds": 0.4
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "fazheng",
+        "Text": "남풍이 거셉니다! 지금입니다, 조운 장군! 장합 진영 앞으로 들이쳐 남쪽 울타리에 화시를 쏘십시오!"
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "zhaoyun",
+        "Text": "알겠소, 효직! 익주군 연노병들은 나를 따라 장합 진영 앞까지 전진하라!"
+       }
+      ],
+      [
+       {
+        "Kind": "move",
+        "Unit": "player@area:2",
+        "To": {
+         "X": 10,
+         "Y": 20
+        },
+        "Facing": "NE"
+       },
+       {
+        "Kind": "move",
+        "Unit": "zhaoyun-crossbow",
+        "To": {
+         "X": 10,
+         "Y": 21
+        },
+        "Facing": "NE"
+       }
+      ],
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 10,
+         "Y": 18
+        },
+        "Seconds": 0.4
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "zhaoyun",
+        "Text": "남쪽 울타리를 향해 화시, 일제히 쏘아라!"
+       }
+      ],
+      [
+       {
+        "Kind": "strike",
+        "Unit": "zhaoyun-crossbow",
+        "To": {
+         "X": 8,
+         "Y": 18
+        },
+        "NoFocus": true,
+        "Seconds": 0.05
+       }
+      ],
+      [
+       {
+        "Kind": "strike",
+        "Unit": "zhaoyun-crossbow",
+        "To": {
+         "X": 12,
+         "Y": 18
+        },
+        "NoFocus": true,
+        "Seconds": 0.1
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 31,
+     "State": "F",
+     "Turns": 4
+    },
+    {
+     "Kind": "terrain",
+     "Area": 34,
+     "State": "F",
+     "Turns": 4
+    },
+    {
+     "Kind": "terrain",
+     "Area": 32,
+     "State": "F",
+     "Turns": 4
+    },
+    {
+     "Kind": "terrain",
+     "Area": 33,
+     "State": "F",
+     "Turns": 4
+    },
+    {
+     "Kind": "damage",
+     "Targets": [
+      "zh-camp"
+     ],
+     "Value": 15
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "zh-camp"
+     ],
+     "Stat": "morale",
+     "Value": -20,
+     "Turns": 3
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "say",
+        "Unit": "zhanghe",
+        "Text": "울타리에 불이 붙었다! 조운의 급습이다! 하후 장군, 급히 원군을 보내 주시오!"
+       }
+      ],
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 27,
+         "Y": 9
+        },
+        "Seconds": 0.5
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "xiahouyuan",
+        "Text": "장합 진영이 불타고 있다! 기병과 보병 여섯 부대는 당장 서쪽 장합 진영을 구원하라!"
+       }
+      ],
+      [
+       {
+        "Kind": "move",
+        "Unit": "xiahou-reinforce",
+        "To": {
+         "X": 17,
+         "Y": 12
+        },
+        "Facing": "NW"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 28,
+         "Y": 20
+        },
+        "Seconds": 0.5
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "fazheng",
+        "Text": "하후연의 원군이 서쪽으로 빠졌습니다! 주공, 지금 고지발석병과 함께 정군산 위로 오르십시오!"
+       }
+      ],
+      [
+       {
+        "Kind": "move",
+        "Unit": "highland-catapult",
+        "To": {
+         "X": 29,
+         "Y": 19
+        },
+        "Facing": "NE"
+       },
+       {
+        "Kind": "move",
+        "Unit": "player@area:1",
+        "To": {
+         "X": 29,
+         "Y": 21
+        },
+        "Facing": "NE"
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "liubei",
+        "Text": "정군산 고지를 잡았다! 발석병은 하후연 본진을 향해 포탄을 쏟아부어라!"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 27,
+         "Y": 9
+        },
+        "Seconds": 0.5
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "xiahouyuan",
+        "Text": "뭣이…… 저놈들이 정군산 위에 발석차까지 올렸다! 당장 정군산을 탈환해야 한다!"
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "guohuai",
+        "Text": "장군, 유비의 함정입니다! 발석차 사거리 아래로 올라가면 큰 피해를 입습니다. 일단 북동쪽으로 후퇴해 대오를 추스르십시오."
+       }
+      ],
+      [
+       {
+        "Kind": "say",
+        "Unit": "xiahouyuan",
+        "Text": "그렇다면 어쩌자는 것이냐! 이 자리에서 돌에 맞고만 있으라는 말이냐! 말도 안 되는 소리, 전군 정군산으로 공격하라!"
+       }
+      ],
+      [
+       {
+        "Kind": "look",
+        "To": {
+         "X": 29,
+         "Y": 20
+        },
+        "Seconds": 0.4
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b35r-xiahouyuan-fallen",
+   "If": [
+    "defeated:xiahouyuan"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guohuai",
+       "Text": "하후 장군이 쓰러졌다! 더 싸울 수 없다, 전군 북동쪽 한중 대로로 퇴각하라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhanghe",
+       "Text": "하후 장군이……! 퇴로가 막히기 전에 북동쪽으로 빠져나가라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "liubei",
+       "Text": "하후연이 쓰러져 적들이 북동쪽으로 달아난다! 장합을 놓치지 말고 끝까지 추격하시오!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "enemy"
+     ],
+     "Policy": "flee",
+     "GoalArea": 99
+    }
+   ]
+  },
+  {
+   "ID": "b35r-liubei-wangping",
+   "If": [
+    "adjacent:liubei:wangping"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "wangping",
+       "Text": "황숙…… 저는 파서 사람 왕평이오. 한중 산길에서 무엇을 위해 싸우는지 오래 물었소.",
+       "Listener": "all"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "왕 장군, 이 싸움이 끝나거든 나를 찾아오시오. 길을 아는 이를 내치지 않겠소.",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b35r-after-duel",
+   "If": [
+    "duel:b35r-huangzhong-xiahouyuan"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahoushang",
+       "Text": "숙부님!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "fazheng",
+       "Text": "하후연이 쓰러졌다! 정군산의 승부가 갈렸다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b35r-huangzhong-xiahouyuan",
+   "Ally": "huangzhong",
+   "Enemy": "xiahouyuan",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "death",
+   "Melee": {
+    "huangzhong": "light_cavalry",
+    "xiahouyuan": "heavy_cavalry"
+   },
+   "Text": "정군산 비탈에서 황충이 달려 올라온 하후연을 단칼에 베어 넘어뜨렸다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "하후연이 창을 겨누며 달려오다",
+     "Speech": "저 늙은이가 감히 내 앞을 막느냐!",
+     "Side": 1,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 칼을 비껴 세우다",
+     "Speech": "늙은이 칼맛이 어떤지 보시오, 하후 장군!",
+     "Side": 0,
+     "Duration": 3.2
+    },
+    {
+     "Kind": "approach",
+     "Title": "정군산 비탈에서 두 장수가 정면으로 맞부딪히다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "황충이 내리막 기세로 첫 칼을 내리치다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 창대로 정면에서 받아 내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 질풍 같은 속도로 반격하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 노련하게 칼날을 비껴 받다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "dodge",
+     "Title": "하후연의 매서운 횡베기를 황충이 몸을 낮춰 피하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "황충이 빈틈으로 파고들어 연달아 베어 내리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "하후연이 뜻밖의 힘에 잠시 밀려나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "하후연이 이를 갈다",
+     "Speech": "백발 노장이 이토록 빠르고 무겁다니……!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 호통치다",
+     "Speech": "늙었다고 얕본 것이 네 패착이다! 이 칼을 받아라!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "press",
+     "Title": "하후연이 자존심을 걸고 거세게 몰아붙이다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "하후연의 연격이 빗발처럼 황충을 덮치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 흔들림 없이 모두 받아 쳐 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 대도를 크게 돌려 역습을 걸다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 창을 세워 불꽃을 튀기며 막다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "두 병기가 정면으로 맞물려 산골짜기가 울리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "dodge",
+     "Title": "황충의 급소 베기를 하후연이 간신히 피하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "하후연이 곧바로 반격해 황충의 어깨를 노리다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "황충도 매서운 기세에 잠깐 숨을 고르다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "하후연이 소리치다",
+     "Speech": "여기서 물러설 순 없다! 정군산은 내가 되찾는다!",
+     "Side": 1,
+     "Duration": 2.9
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "하후연이 마지막 기력을 짜내어 쇄도하다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 침착하게 일격을 받아 흘리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 말머리를 틀며 반격의 각을 잡다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "황충의 맹공에 하후연의 방어가 크게 흔들리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.5
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "하후연의 두 팔이 떨리며 틈이 벌어지다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "dodge",
+     "Title": "하후연의 다급한 반격을 황충이 가볍게 흘려 보내다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "block",
+     "Title": "황충이 칼을 꺾어 하후연의 무기를 위로 쳐 올리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.05
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "하후연의 상체가 무방비하게 열리다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "황충이 천둥처럼 외치다",
+     "Speech": "지금이다! 이 일격을 받아라!",
+     "Side": 0,
+     "Duration": 3.0
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "하후연이 필사적으로 창을 들어 올려 보지만",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.4
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "황충의 대도가 하후연의 창을 정면에서 쳐 내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "hit",
+     "Title": "황충의 벼락같은 일격이 하후연을 단칼에 베어 넘기다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "win",
+     "Title": "하후연이 말에서 떨어지다",
+     "Speech": "정군산은 이제 주공의 땅이오!",
+     "Side": 0,
+     "Duration": 1.8
+    }
+   ]
+  }
+ ]
+}

@@ -1716,7 +1716,8 @@
         "Sprite": "huangzhong_horse_archer",
         "Sprites": {
           "horse_archer": "huangzhong_horse_archer",
-          "horse_crossbow": "huangzhong_horse_crossbow"
+          "horse_crossbow": "huangzhong_horse_crossbow",
+          "light_cavalry": "huangzhong_light_cavalry"
         }
       }
     },
@@ -5389,29 +5390,18 @@
       "Look": {
         "Faction": "shu",
         "Portrait": "machao",
-        "Palette": {
-          "iron": [
-            "#f8fbff",
-            "#dde6f2",
-            "#8e9eb5"
-          ],
-          "horseSkin": [
-            "#fafbff",
-            "#e2e6f0",
-            "#a6aec0"
-          ],
-          "horseMane": [
-            "#f2ecd8",
-            "#cfc5a8",
-            "#877d64"
-          ]
+        "Sprite": "machao",
+        "Sprites": {
+          "light_cavalry": "machao",
+          "heavy_cavalry": "machao",
+          "royal_guard": "machao"
         }
       },
       "Playable": true
     },
     "madai": {
       "Name": "마대",
-      "Class": "royal_guard",
+      "Class": "horse_archer",
       "Stats": [
         76,
         78,
@@ -5430,7 +5420,7 @@
         "charge_aim"
       ],
       "Equipment": [
-        "copper_spear",
+        "short_bow",
         "leather_armor"
       ],
       "Look": {
@@ -6938,6 +6928,35 @@
           "iron": "#5a5e66"
         }
       }
+    },
+    "troop_highland_catapult": {
+      "Name": "고지발석병",
+      "Class": "catapult",
+      "Stats": [
+        58,
+        50,
+        38,
+        44,
+        42,
+        48
+      ],
+      "Level": 4,
+      "Template": true,
+      "Equipment": [
+        "short_bow",
+        "leather_armor"
+      ],
+      "Look": {
+        "Faction": "han"
+      },
+      "Traits": [
+        "emplaced_reach_2",
+        "highland_shot_2",
+        "snipe_prep_2",
+        "hundred_paces",
+        "range_shot_2"
+      ],
+      "Learn": []
     }
   }
 }

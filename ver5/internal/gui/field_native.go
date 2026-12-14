@@ -81,16 +81,93 @@ func (f *Field) makeNativeFloors() {
 	for _, k := range []struct {
 		glyph byte
 		name  string
-	}{{'u', "bt_knoll_%02d"}, {'U', "bt_knoll_d_%02d"}} {
+	}{{'u', "bt_knoll_%02d"}, {'U', "bt_knoll_d_%02d"}, {'r', "bt_knoll_%02d"}} {
 		f.eachGameCell(k.glyph, func(x, y int, px, py float64) {
-			s := f.A.Props[fmt.Sprintf(k.name, f.cellMask(x, y, k.glyph))].Sprite
+			s := f.A.Props[fmt.Sprintf(k.name, f.knollMask(x, y))].Sprite
 			f.nativeGround = append(f.nativeGround, drawItem{rect: f.mapRect(s, px/K, py/K), draw: func() { f.blit(f.Canvas, s, px, py, nil) }})
+			if k.glyph == 'r' {
+				f.addMountainTrail(x, y, px, py)
+			}
 		})
 	}
 }
 
-// isKnoll reports a rolling hill: u on grass, U on wasteland.
-func isKnoll(t byte) bool { return t == 'u' || t == 'U' }
+// isKnoll reports a rolling hill: u on grass, U on wasteland, r for mountain trail on grass hill.
+func isKnoll(t byte) bool { return t == 'u' || t == 'U' || t == 'r' }
+
+// isTrailExit reports a flat passable ground/structure glyph that a mountain trail (r) explicitly descends to.
+func isTrailExit(t byte) bool {
+	switch t {
+	case 'l', 'd', 'i', 'v', 'k', 'o', 'g', 'b':
+		return true
+	}
+	return false
+}
+
+// knollMask has bit i set when the game cell next to (x, y) at side i (-u, -v, +u, +v) is any rolling hill (u, U, r).
+func (f *Field) knollMask(x, y int) int {
+	mask := 0
+	for i, d := range [4][2]int{{-1, 0}, {0, -1}, {1, 0}, {0, 1}} {
+		if isKnoll(f.small(2*(x+d[0]), 2*(y+d[1]))) {
+			mask |= 1 << i
+		}
+	}
+	return mask
+}
+
+// addMountainTrail overlays beaten-earth ridge arms (bt_trail_hi_*) toward adjacent trail cells, stone-stepped
+// sloped arms (bt_trail_lo_*) descending onto adjacent flat exits, and the crest hub (bt_trail_hub).
+func (f *Field) addMountainTrail(x, y int, px, py float64) {
+	dirs := [4][2]int{{-1, 0}, {0, -1}, {1, 0}, {0, 1}}
+	var nbs [4]byte
+	var hiMask, loMask int
+	rCount, onlyR := 0, -1
+	for i, d := range dirs {
+		nb := f.small(2*(x+d[0]), 2*(y+d[1]))
+		nbs[i] = nb
+		if nb == 'r' {
+			hiMask |= 1 << i
+			rCount++
+			onlyR = i
+		} else if isTrailExit(nb) {
+			loMask |= 1 << i
+		}
+	}
+	// If a trail ends at open grassland ('.') with no explicit road/settlement exit, step straight down onto the grass.
+	if rCount == 1 && loMask == 0 {
+		opp := (onlyR + 2) % 4
+		if nbs[opp] == '.' {
+			loMask |= 1 << opp
+		} else {
+			for _, side := range [2]int{(onlyR + 1) % 4, (onlyR + 3) % 4} {
+				if nbs[side] == '.' {
+					loMask |= 1 << side
+					break
+				}
+			}
+		}
+	}
+	put := func(name string) {
+		pr, ok := f.A.Props[name]
+		if !ok || pr.Sprite.Image == nil {
+			return
+		}
+		s := pr.Sprite
+		f.nativeGround = append(f.nativeGround, drawItem{rect: f.mapRect(s, px/K, py/K), draw: func() { f.blit(f.Canvas, s, px, py, nil) }})
+	}
+	// Draw hub first so each arm's interior cleanly opens the hub's dark rim without circular beads.
+	put("bt_trail_hub")
+	for i := 0; i < 4; i++ {
+		if loMask&(1<<i) != 0 {
+			put(fmt.Sprintf("bt_trail_lo_%d", i))
+		}
+	}
+	for i := 0; i < 4; i++ {
+		if hiMask&(1<<i) != 0 {
+			put(fmt.Sprintf("bt_trail_hi_%d", i))
+		}
+	}
+}
 
 // knollLift is how high a unit on a rolling hill (u, U) stands: the crest of its picture (tools/worldmap/gen_terrain.py
 // KNOLL). Only the unit rises; its cell's marks stay on the ground (markLift).
