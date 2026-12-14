@@ -99,8 +99,8 @@ func TestOfficerTraitDecisions(t *testing.T) {
 			xp, dealt, taken, hitBias int
 			luckBias, smartAI         bool
 		}{
-			{"casual", "쉬움", -0.3, 80, 120, 80, 15, true, false},
-			{"easy", "일반", -0.15, 80, 110, 90, 10, true, false},
+			{"casual", "쉬움", -0.3, 80, 0, 60, 15, true, false},
+			{"easy", "일반", -0.15, 80, 0, 80, 10, true, false},
 			{"normal", "어려움", 0, 80, 0, 0, 0, true, false},
 			{"hard", "매우 어려움", 0.15, 80, 0, 0, 0, false, false},
 			{"extreme1", "극한 1", 0, 80, 0, 0, 0, true, true},

@@ -18,7 +18,8 @@ import (
 type CalibrateOptions struct {
 	Difficulty string
 	Route      string // "romance" (default: 1막·2막·2막-연의), "virtual" (1막·2막·2막-가상·3막-가상), or "all"
-	Stage      string // optional single stage ID filter (e.g. "B06")
+	Stage      string // optional single or comma-separated stage ID filter (e.g. "B06" or "B01,B02")
+	Stages     int    // optional limit on number of stages from the start of the route (0 = all)
 	Trials     int    // seeds played per offset (default 10)
 	Target     int    // target wins out of Trials (default 8)
 	FirstSeed  uint64 // first seed (default 1)
@@ -133,9 +134,15 @@ func Calibrate(d *content.Data, newPlayer func() Player, opt CalibrateOptions) (
 		return CalibrationReport{}, err
 	}
 	if opt.Stage != "" {
+		want := map[string]bool{}
+		for _, s := range strings.Split(opt.Stage, ",") {
+			if s = strings.TrimSpace(s); s != "" {
+				want[s] = true
+			}
+		}
 		var filtered []content.Waypoint
 		for _, w := range wps {
-			if w.Stage == opt.Stage {
+			if want[w.Stage] {
 				filtered = append(filtered, w)
 			}
 		}
@@ -143,6 +150,9 @@ func Calibrate(d *content.Data, newPlayer func() Player, opt CalibrateOptions) (
 			return CalibrationReport{}, fmt.Errorf("stage %q not found in route %q", opt.Stage, opt.Route)
 		}
 		wps = filtered
+	}
+	if opt.Stages > 0 && len(wps) > opt.Stages {
+		wps = wps[:opt.Stages]
 	}
 
 	rep := CalibrationReport{

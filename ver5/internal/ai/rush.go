@@ -21,6 +21,18 @@ func RushNext(e *core.Engine) (core.Command, error) {
 	return Next(e)
 }
 
+// RushAct chooses the careless rush command for a single unit: attack the nearest reachable enemy,
+// or move toward the nearest enemy, without using skills or items.
+func RushAct(e *core.Engine, actor string) core.Command {
+	o := e.Observe()
+	for _, u := range o.UnitViews {
+		if u.ID == actor {
+			return rush(e, o, u)
+		}
+	}
+	return core.Command{Kind: "wait", Actor: actor}
+}
+
 func rush(e *core.Engine, o core.Observation, me core.UnitView) core.Command {
 	at := map[string]content.Point{}
 	for _, v := range o.UnitViews {

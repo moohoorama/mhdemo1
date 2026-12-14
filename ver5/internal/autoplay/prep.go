@@ -464,6 +464,21 @@ func (r *RulePlayer) Act(e *core.Engine, actor string) core.Command {
 	return core.Command{Kind: "wait", Actor: actor}
 }
 
+// RushPlayer prepares with the default genome but plays battles via ai.RushAct
+// (attack nearest enemy or advance toward it, no skills or items).
+type RushPlayer struct {
+	Label string
+	D     *content.Data
+	G     Genome
+}
+
+func (r *RushPlayer) Name() string                      { return r.Label }
+func (r *RushPlayer) Prepare(e *core.Engine, try int)   { r.G.Prepare(r.D, e) }
+func (r *RushPlayer) Learn(e *core.Engine) core.Command { return r.G.Learn(r.D, e) }
+func (r *RushPlayer) Act(e *core.Engine, actor string) core.Command {
+	return ai.RushAct(e, actor)
+}
+
 // Act is the evaluator's best command for the unit.
 func (g *Genome) Act(d *content.Data, e *core.Engine, actor string) core.Command {
 	if r := ai.Rank(e, actor, g.Eval(d, e), true); len(r) > 0 {

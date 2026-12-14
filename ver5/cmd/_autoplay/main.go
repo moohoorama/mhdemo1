@@ -234,6 +234,7 @@ func calibrate(d *content.Data) {
 		Difficulty: *difficulty,
 		Route:      *routeFlag,
 		Stage:      *stageFlag,
+		Stages:     *stages,
 		Trials:     *trialsFlag,
 		Target:     *targetFlag,
 		MinOffset:  *minOffFlag,
@@ -371,6 +372,8 @@ func player(d *content.Data, name string) autoplay.Player {
 	switch name {
 	case "base":
 		return autoplay.Baseline(d)
+	case "rush":
+		return &autoplay.RushPlayer{Label: "rush", D: d, G: autoplay.DefaultGenome()}
 	case "rule":
 		g, err := autoplay.Strategy(autoplay.DefaultGenome(), *strategy)
 		check(err)
