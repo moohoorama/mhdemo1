@@ -44,7 +44,8 @@
       "Requires": [
         "counter_art"
       ],
-      "Prep": true
+      "Prep": true,
+      "RequiresExact": true
     },
     "cross_shot": {
       "Name": "사방격",
@@ -61,7 +62,8 @@
       "Tab": "martial",
       "Requires": [
         "range_shot"
-      ]
+      ],
+      "RequiresExact": true
     },
     "eightfold": {
       "Sound": "eightfold",
@@ -733,7 +735,8 @@
       "Requires": [
         "brace_prep"
       ],
-      "Prep": true
+      "Prep": true,
+      "RequiresExact": true
     },
     "penetrate": {
       "Name": "찔러공격",
@@ -750,7 +753,8 @@
       "Tab": "martial",
       "Requires": [
         "pierce"
-      ]
+      ],
+      "RequiresExact": true
     },
     "fire_arrow": {
       "Name": "화시",
@@ -798,7 +802,8 @@
       "Requires": [
         "aim_prep"
       ],
-      "Prep": true
+      "Prep": true,
+      "RequiresExact": true
     },
     "snipe": {
       "Name": "저격",
@@ -813,7 +818,8 @@
       "Reach": 2,
       "Requires": [
         "snipe_prep"
-      ]
+      ],
+      "RequiresExact": true
     },
     "focus": {
       "Kind": "buff",
@@ -828,7 +834,8 @@
       "Requires": [
         "focus"
       ],
-      "Prep": true
+      "Prep": true,
+      "RequiresExact": true
     },
     "spirit": {
       "Kind": "buff",
@@ -843,7 +850,8 @@
       "Requires": [
         "spirit_prep"
       ],
-      "Prep": true
+      "Prep": true,
+      "RequiresExact": true
     },
     "ambition": {
       "Kind": "buff",
@@ -858,7 +866,8 @@
       "Requires": [
         "ambition"
       ],
-      "Prep": true
+      "Prep": true,
+      "RequiresExact": true
     },
     "extend_range": {
       "Kind": "buff",
@@ -1128,7 +1137,8 @@
       "Tab": "martial",
       "Requires": [
         "swiftness"
-      ]
+      ],
+      "RequiresExact": true
     },
     "deadly_prep": {
       "Name": "필살",
@@ -1145,7 +1155,8 @@
       "Tab": "martial",
       "Requires": [
         "deadly"
-      ]
+      ],
+      "RequiresExact": true
     },
     "relentless_prep": {
       "Name": "연전",
@@ -1162,7 +1173,8 @@
       "Tab": "martial",
       "Requires": [
         "relentless"
-      ]
+      ],
+      "RequiresExact": true
     },
     "inspire_cross": {
       "Name": "치명타부여(사방)",

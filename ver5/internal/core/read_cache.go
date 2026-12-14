@@ -8,8 +8,9 @@ import (
 )
 
 type skillReq struct {
-	id  string
-	req []string
+	id    string
+	req   []string
+	exact bool
 }
 
 type engineReadCache struct {
@@ -31,7 +32,7 @@ func (e *Engine) BeginReadCache() func() {
 		ts := make([]skillReq, 0, 24)
 		for id, s := range e.data.Skills {
 			if !s.Deprecated && len(s.Requires) > 0 {
-				ts = append(ts, skillReq{id: id, req: s.Requires})
+				ts = append(ts, skillReq{id: id, req: s.Requires, exact: s.RequiresExact})
 			}
 		}
 		e.readCache = &engineReadCache{

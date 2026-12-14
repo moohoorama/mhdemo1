@@ -277,6 +277,7 @@ type Skill struct {
 	Sound         string // the GUI's sound when it lands (assets/sounds); empty picks one by element or kind
 	Lead          string // the GUI's quieter sound as its effect starts, filling a long effect until Sound strikes
 	Requires      []string
+	RequiresExact bool `json:",omitempty"` // require the exact trait stage in Requires (hide once superseded by a higher stage)
 	Cost, Hit     int
 	Min, Max      int
 	Duration      int

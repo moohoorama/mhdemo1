@@ -299,3 +299,74 @@ func TestReformPierce3TiersAndSerpentSpear(t *testing.T) {
 		t.Fatalf("stage 3 serpent_spear_2 share = %v, want 0.6", share[enemies[1].ID])
 	}
 }
+
+func TestReformSupersededStage1SkillsHidden(t *testing.T) {
+	base, err := content.Load("../../assets/data")
+	if err != nil {
+		t.Fatalf("load base: %v", err)
+	}
+	e, err := NewGameWithOptions(base, 42, "normal", content.RandomOptions{}, content.RuleSetReform)
+	if err != nil {
+		t.Fatalf("NewGameWithOptions(reform): %v", err)
+	}
+
+	cases := []struct {
+		skill  string
+		stage1 string
+		higher []string
+	}{
+		{"penetrate", "pierce", []string{"pierce_2", "pierce_3"}},
+		{"cross_shot", "range_shot", []string{"range_shot_2", "range_shot_3"}},
+		{"deadly_prep", "deadly", []string{"deadly_2"}},
+		{"relentless_prep", "relentless", []string{"relentless_2"}},
+		{"counter", "counter_art", []string{"counter_art_2"}},
+		{"snipe", "snipe_prep", []string{"snipe_prep_2"}},
+		{"brace", "brace_prep", []string{"brace_prep_2", "brace_prep_3"}},
+		{"spirit", "spirit_prep", []string{"spirit_prep_2", "spirit_prep_3"}},
+		{"aim", "aim_prep", []string{"aim_prep_2", "aim_prep_3"}},
+		{"focus", "focus", []string{"focus_2", "focus_3"}},
+		{"ambition", "ambition", []string{"ambition_2"}},
+		{"swiftness_prep", "swiftness", []string{"swiftness_2", "swiftness_3"}},
+	}
+
+	checkSkills := func(ch *Character, skill string, want bool, label string) {
+		t.Helper()
+		if got := slices.Contains(e.skills(ch), skill); got != want {
+			t.Fatalf("%s (uncached): has %q = %v, want %v", label, skill, got, want)
+		}
+		done := e.BeginReadCache()
+		gotCached := slices.Contains(e.skills(ch), skill)
+		done()
+		if gotCached != want {
+			t.Fatalf("%s (cached): has %q = %v, want %v", label, skill, gotCached, want)
+		}
+	}
+
+	ch := e.char("liubei")
+	ch.Equipment = map[string]string{}
+	ch.Deputy = ""
+
+	for _, tc := range cases {
+		ch.Learned = []string{tc.stage1}
+		checkSkills(ch, tc.skill, true, tc.stage1)
+
+		for _, hi := range tc.higher {
+			// Learning higher stage hides stage 1 skill even when stage 1 is also in Learned.
+			ch.Learned = []string{tc.stage1, hi}
+			checkSkills(ch, tc.skill, false, tc.stage1+"+"+hi)
+		}
+	}
+
+	// Equipment providing stage 2 hides learned stage 1 skill; unequipping restores it.
+	ch.Learned = []string{"brace_prep"}
+	ch.Equipment["armor"] = "tangni_armor" // brace_prep_2
+	checkSkills(ch, "brace", false, "brace_prep + tangni_armor")
+	delete(ch.Equipment, "armor")
+	checkSkills(ch, "brace", true, "brace_prep after unequipping tangni_armor")
+
+	// Non-exact stratagem upgrades keep their cheaper stage 1 skills available.
+	ch.Learned = []string{"stratagem_2"}
+	checkSkills(ch, "confuse", true, "stratagem_2 keeps confuse")
+	ch.Learned = []string{"exhort_2"}
+	checkSkills(ch, "rouse", true, "exhort_2 keeps rouse")
+}

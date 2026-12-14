@@ -753,11 +753,17 @@ func (e *Engine) skills(c *Character) []string {
 		}
 	}
 	owned := e.traits(c)
+	hasReq := func(t string, exact bool) bool {
+		if exact {
+			return slices.Contains(owned, t)
+		}
+		return e.data.HasTraitOrHigher(owned, t)
+	}
 	if e.readCache != nil {
 		for _, sr := range e.readCache.traitSkills {
 			ok := true
 			for _, t := range sr.req {
-				if !e.data.HasTraitOrHigher(owned, t) {
+				if !hasReq(t, sr.exact) {
 					ok = false
 					break
 				}
@@ -773,7 +779,7 @@ func (e *Engine) skills(c *Character) []string {
 			}
 			ok := true
 			for _, t := range s.Requires {
-				if !e.data.HasTraitOrHigher(owned, t) {
+				if !hasReq(t, s.RequiresExact) {
 					ok = false
 					break
 				}

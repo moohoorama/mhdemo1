@@ -1,3 +1,9 @@
+## 2026-12-15 개편안(`data_reform`) 2·3단계 상시/자동 전환 시 1단계 중복 병법 숨김 처리
+
+- `ver5/internal/content/content.go`, `ver5/internal/core/engine.go`, `ver5/internal/core/read_cache.go`: `Skill.RequiresExact` 필드를 추가하고 `Engine.skills`(비캐시·`readCache` 경로 모두)에서 `RequiresExact: true`인 스킬은 `HasTraitOrHigher` 대신 활성 특성(`TraitHighest` 적용 결과)에 정확히 일치할 때만 열리도록 수정 — 상위 단계로 상시/자동 전환된 1단계 병법의 중복 표시·MP 낭비·`저격` 사거리 이중 적용 방지.
+- `ver5/assets/data_reform/skills.json`: 상시 패시브 또는 매 차례 자동 버프로 전환되는 12개 1단계 병법(`penetrate`, `cross_shot`, `deadly_prep`, `relentless_prep`, `counter`, `snipe`, `brace`, `spirit`, `aim`, `focus`, `ambition`, `swiftness_prep`)에 `"RequiresExact": true` 적용(상위 광역 책략을 추가 해금하는 `독려`·`혼란`·`각성` 등은 기존 유지).
+- `ver5/internal/core/reform_test.go`: `TestReformSupersededStage1SkillsHidden` 회귀 테스트 추가 — 12개 스킬의 1단계 표시·2/3단계 숨김(학습·장비·장비 해제 포함, 캐시/비캐시 모두) 및 책략 계열 유지 검증. 결과: `result/20261215/hide-superseded-stage1-tactics/summary.md`.
+
 ## 2026-12-15 강화 단계 표시(특성·장비 핍)를 세로 누적 막대형으로 변경
 
 - `ver5/internal/gui/trait_icon.go`: 가로 나열 방식이던 `drawStagePips`·`drawEquipPips`(자체 벡터 사각형 드로잉)를 공통 `drawVerticalPips`로 통합해 글씨 높이에 맞춘 **세로 스택(아래→위 누적)** 형태로 변경(2칸: 6×6 × 2 / 총 14px, 3칸: 6×4 × 3 / 총 16px, 가로 폭 6px). `reform` UI 데모 캡처 및 GUI 테스트 검증. 결과: `result/20261215/vertical-stage-pips/summary.md`.
