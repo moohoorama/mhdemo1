@@ -131,7 +131,8 @@
    "Y": 8,
    "Facing": "NE",
    "Group": "eastcamp",
-   "Policy": "react"
+   "Policy": "react",
+   "Rank": "officer"
   },
   {
    "Character": "troop_turban",
@@ -164,6 +165,60 @@
    "Character": "troop_turban",
    "X": 12,
    "Y": 7,
+   "Facing": "NE",
+   "Group": "eastcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 8,
+   "Y": 7,
+   "Facing": "NE",
+   "Group": "eastcamp",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 10,
+   "Y": 7,
+   "Facing": "NE",
+   "Group": "eastcamp",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 7,
+   "Y": 8,
+   "Facing": "NE",
+   "Group": "eastcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 11,
+   "Y": 8,
+   "Facing": "NE",
+   "Group": "eastcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 9,
+   "Y": 9,
+   "Facing": "NE",
+   "Group": "eastcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 11,
+   "Y": 10,
    "Facing": "NE",
    "Group": "eastcamp",
    "Policy": "react",
@@ -175,7 +230,8 @@
    "Y": 21,
    "Facing": "SW",
    "Group": "westcamp",
-   "Policy": "react"
+   "Policy": "react",
+   "Rank": "officer"
   },
   {
    "Character": "troop_turban",
@@ -184,7 +240,7 @@
    "Facing": "SW",
    "Group": "westcamp",
    "Policy": "react",
-   "Rank": "rabble"
+   "Rank": "recruit"
   },
   {
    "Character": "troop_turban",
@@ -193,7 +249,7 @@
    "Facing": "SW",
    "Group": "westcamp",
    "Policy": "react",
-   "Rank": "rabble"
+   "Rank": "recruit"
   },
   {
    "Character": "troop_turban",
@@ -208,6 +264,78 @@
    "Character": "troop_turban",
    "X": 12,
    "Y": 22,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 8,
+   "Y": 22,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 10,
+   "Y": 22,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 7,
+   "Y": 21,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 11,
+   "Y": 21,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 9,
+   "Y": 20,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 11,
+   "Y": 19,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 9,
+   "Y": 19,
+   "Facing": "SW",
+   "Group": "westcamp",
+   "Policy": "react",
+   "Rank": "rabble"
+  },
+  {
+   "Character": "troop_turban",
+   "X": 10,
+   "Y": 19,
    "Facing": "SW",
    "Group": "westcamp",
    "Policy": "react",
