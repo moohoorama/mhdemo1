@@ -226,7 +226,7 @@ var StatusEffects = map[string]map[string]float64{
 	"stance_cross":     {FxSplashCross: .5},
 	"stance_cross_30":  {FxSplashCross: .3},
 	"stance_square":    {FxSplashSquare: .5},
-	"prep_pierce":      {FxPierce: .5},
+	"prep_pierce":      {FxPierce: .35},
 	"prep_cross_shot":  {FxSplashCrossRanged: .3},
 	"prep_sure_crit":   {FxCritAlways: 1},
 	"prep_sure_double": {FxDoubleAlways: 1},

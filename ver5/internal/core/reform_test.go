@@ -110,9 +110,9 @@ func TestReformRuleSetEngineFeatures(t *testing.T) {
 		t.Fatalf("upgrade failed: equip=%q money=%d", liubei.Equipment["accessory"], e.state.Money)
 	}
 
-	// Verify all 9 reform equipment items with tiered traits have UpgradeTo & Cost = nextTrait.Cost*5
+	// Verify all 10 reform equipment items with tiered traits have UpgradeTo & Cost = nextTrait.Cost*5
 	for _, id := range []string{
-		"qinglong_blade", "white_feather_fan", "yujin_tally", "bean_pouch",
+		"qinglong_blade", "serpent_spear", "white_feather_fan", "yujin_tally", "bean_pouch",
 		"crane_robe", "tangni_armor", "route_map", "strategist_talisman",
 		"tactics_primer", "tactics_primer_2",
 	} {
@@ -223,5 +223,79 @@ func TestReformPrepSkillAndCombatRules(t *testing.T) {
 	// Next blow while InvulnTurns > 0 deals 0 damage
 	if dmg := e.hurt(u, 500, enemy); dmg != 0 || u.HP != 1 {
 		t.Fatalf("expected 0 damage while invulnerable, got dmg=%d hp=%d", dmg, u.HP)
+	}
+}
+
+func TestReformPierce3TiersAndSerpentSpear(t *testing.T) {
+	ref := loadReformData(t)
+	var battleNode string
+	for _, n := range ref.Nodes {
+		if n.Kind == "battle" {
+			battleNode = n.ID
+			break
+		}
+	}
+	e, err := NewAtWith(ref, 101, battleNode, "normal", Start{RuleSet: content.RuleSetReform})
+	if err != nil {
+		t.Fatalf("NewAtWith reform: %v", err)
+	}
+	if _, err := e.Apply(Command{Kind: "start"}); err != nil {
+		t.Fatalf("start battle: %v", err)
+	}
+	if e.state.Phase == "deployment" {
+		plan, err := e.DeploymentPlan()
+		if err != nil {
+			t.Fatalf("DeploymentPlan: %v", err)
+		}
+		for _, cmd := range plan {
+			if _, err := e.Apply(cmd); err != nil {
+				t.Fatalf("deploy: %v", err)
+			}
+		}
+	}
+
+	zf := e.unit("zhangfei")
+	if zf == nil {
+		t.Fatalf("zhangfei unit missing")
+	}
+	var enemies []*Unit
+	for _, id := range keys(e.unitIDs) {
+		if cand := e.unit(id); cand.Faction != zf.Faction && cand.HP > 0 {
+			enemies = append(enemies, cand)
+			if len(enemies) == 2 {
+				break
+			}
+		}
+	}
+	if len(enemies) < 2 {
+		t.Fatalf("need 2 enemy units")
+	}
+	// Align zhangfei -> enemies[0] -> enemies[1] in a straight line.
+	zf.X, zf.Y = 5, 5
+	enemies[0].X, enemies[0].Y = 6, 5
+	enemies[1].X, enemies[1].Y = 7, 5
+
+	ch := e.char("zhangfei")
+	// Stage 1: prep_pierce deals 35% behind target
+	ch.Equipment["weapon"] = "copper_spear"
+	zf.Status["prep_pierce"] = Status{Turns: 1}
+	_, share, _ := e.victims(zf, enemies[0], e.basic())
+	if share[enemies[1].ID] != 0.35 {
+		t.Fatalf("stage 1 prep_pierce share = %v, want 0.35", share[enemies[1].ID])
+	}
+	delete(zf.Status, "prep_pierce")
+
+	// Stage 2: serpent_spear (pierce_2) deals always-on 35% behind target
+	ch.Equipment["weapon"] = "serpent_spear"
+	_, share, _ = e.victims(zf, enemies[0], e.basic())
+	if share[enemies[1].ID] != 0.35 {
+		t.Fatalf("stage 2 serpent_spear share = %v, want 0.35", share[enemies[1].ID])
+	}
+
+	// Stage 3: serpent_spear_2 (pierce_3) deals always-on 60% behind target (not capped at 0.5)
+	ch.Equipment["weapon"] = "serpent_spear_2"
+	_, share, _ = e.victims(zf, enemies[0], e.basic())
+	if share[enemies[1].ID] != 0.6 {
+		t.Fatalf("stage 3 serpent_spear_2 share = %v, want 0.6", share[enemies[1].ID])
 	}
 }

@@ -574,7 +574,7 @@
   },
   "imperial_seal": {
    "Name": "옥새",
-   "Desc": "천명을 상징하는 전국옥새. 주변 아군의 공·방·사기를 강화하고 매 차례 병력을 회복한다.",
+   "Desc": "천명을 상징하는 전국옥새. 매 차례 인접 아군의 공격·방어·사기를 20% 강화한다.",
    "Slot": "accessory",
    "Type": "any",
    "Icon": "seal",
@@ -773,7 +773,9 @@
    ],
    "Traits": [
     "pierce_2"
-   ]
+   ],
+   "UpgradeTo": "serpent_spear_2",
+   "UpgradeCost": 5000
   },
   "baima": {
    "Owner": "zhaoyun",
@@ -1231,6 +1233,25 @@
    ],
    "Traits": [
     "armor_pierce_2"
+   ]
+  },
+  "serpent_spear_2": {
+   "Owner": "zhangfei",
+   "Name": "장팔사모·강",
+   "Desc": "한 장 여덟 자, 뱀처럼 휜 날의 창. [강화] 찔러공격 3단계(상시 찔러공격, 대상 뒤 적에게 60% 피해.)",
+   "Slot": "weapon",
+   "Type": "spear",
+   "Icon": "spear",
+   "Bonus": [
+    3,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Traits": [
+    "pierce_3"
    ]
   },
   "route_map_2": {

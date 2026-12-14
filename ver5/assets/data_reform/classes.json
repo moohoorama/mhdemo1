@@ -198,23 +198,23 @@
         },
         {
           "Level": 30,
-          "Trait": "vital_strike"
+          "Trait": "charge"
         },
         {
           "Level": 40,
           "Trait": "mobile_tactics"
         },
         {
-          "Level": 40,
-          "Trait": "mobile_tactics_2"
-        },
-        {
           "Level": 50,
           "Trait": "assist"
         },
         {
+          "Level": 55,
+          "Trait": "mobile_tactics_2"
+        },
+        {
           "Level": 60,
-          "Trait": "pierce"
+          "Trait": "trample"
         }
       ],
       "Tags": [
@@ -534,15 +534,7 @@
         },
         {
           "Level": 50,
-          "Trait": "charge_aim"
-        },
-        {
-          "Level": 50,
-          "Trait": "charge_aim_2"
-        },
-        {
-          "Level": 50,
-          "Trait": "charge_aim_3"
+          "Trait": "armor_pierce"
         },
         {
           "Level": 60,
@@ -679,7 +671,7 @@
         },
         {
           "Level": 30,
-          "Trait": "evade_up"
+          "Trait": "range_power"
         },
         {
           "Level": 50,
@@ -733,10 +725,10 @@
         },
         {
           "Level": 30,
-          "Trait": "evade_up"
+          "Trait": "stone_mark"
         },
         {
-          "Level": 50,
+          "Level": 40,
           "Trait": "range_shot"
         },
         {
@@ -852,7 +844,7 @@
         },
         {
           "Level": 22,
-          "Trait": "focus"
+          "Trait": "scheme_support"
         },
         {
           "Level": 25,
@@ -1143,10 +1135,6 @@
         {
           "Level": 18,
           "Trait": "relief_support"
-        },
-        {
-          "Level": 21,
-          "Trait": "relief_support_2"
         }
       ],
       "Promotes": [
@@ -1251,6 +1239,7 @@
       "Prefer": "status",
       "Pool": [
         "deputy_appoint",
+        "fire",
         "spell_seal",
         "spell_root",
         "spell_lower_agility",
@@ -1429,10 +1418,6 @@
           "Trait": "brace_prep"
         },
         {
-          "Level": 30,
-          "Trait": "scheme_support"
-        },
-        {
           "Level": 35,
           "Trait": "spread"
         }
@@ -1487,23 +1472,19 @@
           "Trait": "evade_up"
         },
         {
-          "Level": 20,
-          "Trait": "evade_up_2"
-        },
-        {
-          "Level": 20,
-          "Trait": "evade_up_3"
-        },
-        {
           "Level": 30,
           "Trait": "water"
+        },
+        {
+          "Level": 35,
+          "Trait": "evade_up_2"
         },
         {
           "Level": 40,
           "Trait": "shield_art"
         },
         {
-          "Level": 50,
+          "Level": 45,
           "Trait": "counter_art"
         },
         {
@@ -1689,7 +1670,7 @@
         },
         {
           "Level": 60,
-          "Trait": "vital_strike"
+          "Trait": "crit_boost"
         }
       ]
     },
@@ -1831,7 +1812,7 @@
         },
         {
           "Level": 60,
-          "Trait": "scheme_support"
+          "Trait": "diamond"
         }
       ]
     }
