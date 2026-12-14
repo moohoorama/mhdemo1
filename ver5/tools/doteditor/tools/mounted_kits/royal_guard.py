@@ -34,7 +34,7 @@ def cloak(p, T):
     U.strip([left[-2], hem_l[0]], [right[-2], hem_r[0]], LIGHT_BLUE)  # lighter lining band above the hem
 
 
-def rider_armour(p):
+def rider_armour(p, crest=True):
     T = U.transform(p)
     m.ell(T([0, -.04, 1.12]), [.46, .33, .46], STEEL)  # fuller cuirass
     m.ell(T([0, -.02, 1.5]), [.31, .25, .13], STEEL)  # gorget
@@ -56,9 +56,10 @@ def rider_armour(p):
         el, ha = T(p['elbows'][0 if s < 0 else 1]), T(p['hands'][0 if s < 0 else 1])
         m.rod(el*.45 + ha*.55, ha*.9 + el*.1, .16, STEEL)  # vambrace
     cloak(p, T)
-    m.rod(T([0, .02, 2.52]), T([0, .08, 2.95]), .09, BLUE)  # taller faction crest above the 2D helmet's plume
-    m.ell(T([0, .12, 3.02]), [.11, .15, .14], LIGHT_BLUE)
-    m.ell(T([0, .02, 2.5]), [.11, .12, .06], GOLD)  # gold crest socket
+    if crest:
+        m.rod(T([0, .02, 2.52]), T([0, .08, 2.95]), .09, BLUE)  # taller faction crest above the 2D helmet's plume
+        m.ell(T([0, .12, 3.02]), [.11, .15, .14], LIGHT_BLUE)
+        m.ell(T([0, .02, 2.5]), [.11, .12, .06], GOLD)  # gold crest socket
 
 
 def horse_armour(row, f):

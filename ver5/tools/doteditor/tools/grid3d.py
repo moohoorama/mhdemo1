@@ -196,6 +196,7 @@ HERO_CLOTHES = {'liubei': dict(cloth=IVORY, robe=IVORY)}
 HERO_KITS = {
     ('liubei', 'heavy'): (dict(HEAVY_KIT, twin=True), short_armour),   # 쌍검 중보병: no shield
     ('liubei', 'guards'): (dict(HEAVY_KIT, twin=True), guards_twin_armour),  # 쌍검 근위대: no shield, long cloak
+    ('liubei', 'light'): (dict(LIGHT_KIT, twin=True), lambda p: decorate_light(p, buckler=False)),  # 쌍검 경보병: no buckler
 }
 
 # Twin-sword attack (쌍검 교차 베기): both hands wind up and slash across in an X with twin trails.
