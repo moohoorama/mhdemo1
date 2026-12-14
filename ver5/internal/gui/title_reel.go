@@ -7,7 +7,6 @@ import (
 	"image/color"
 	"math"
 	"math/rand/v2"
-	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -51,7 +50,7 @@ const (
 func (g *Game) loadTitleReel(path string) {
 	if r, err := scenes.LoadReel(path); err == nil {
 		g.reel = &titleReel{reel: r}
-		if b, err := os.ReadFile(filepath.Join(filepath.Dir(path), "unlock.json")); err == nil {
+		if b, err := readAssetFile(filepath.Join(filepath.Dir(path), "unlock.json")); err == nil {
 			_ = json.Unmarshal(b, &g.reel.unlock) // its "_" note names no shot
 		}
 	}

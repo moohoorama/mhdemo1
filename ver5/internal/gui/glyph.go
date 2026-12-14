@@ -6,7 +6,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"os"
 	"path/filepath"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -30,7 +29,7 @@ type glyphAtlas struct {
 
 // loadGlyphAtlas reads ui/glyphs.png (white ink on alpha) and ui/glyphs.json from the graphics directory.
 func loadGlyphAtlas(dir string) (*glyphAtlas, error) {
-	b, err := os.ReadFile(filepath.Join(dir, "ui", "glyphs.json"))
+	b, err := readAssetFile(filepath.Join(dir, "ui", "glyphs.json"))
 	if err != nil {
 		return nil, err
 	}

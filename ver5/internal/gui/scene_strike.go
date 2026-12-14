@@ -91,7 +91,7 @@ func (g *Game) updateStrikes(dt float64) {
 		}
 	}
 	s.strikes = kept
-	dust := g.assets.Projectiles["dust"]
+	dust := g.assets.ensureProjectiles()["dust"]
 	life := 0.0
 	for _, ms := range dust.MS {
 		life += float64(ms) / 1000
@@ -210,7 +210,7 @@ func (g *Game) updateStrike(k *sceneStrike, dt float64) {
 
 // drawDust draws the dust puffs kicked up by targets driven back.
 func (g *Game) drawDust(dst *ebiten.Image) {
-	sh := g.assets.Projectiles["dust"]
+	sh := g.assets.ensureProjectiles()["dust"]
 	for _, p := range g.scene.dust {
 		t, i := p.t*1000, 0
 		for i < len(sh.MS)-1 && t >= float64(sh.MS[i]) {

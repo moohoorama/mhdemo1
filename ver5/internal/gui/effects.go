@@ -280,7 +280,7 @@ func (g *Game) updateEffects(dt float64) {
 	lobs := g.lobs[:0]
 	for _, l := range g.lobs {
 		l.Update(dt)
-		if !l.Done(g.assets.Projectiles) {
+		if !l.Done(g.assets.ensureProjectiles()) {
 			lobs = append(lobs, l)
 		}
 	}
@@ -310,7 +310,7 @@ func (g *Game) drawEffects(dst *ebiten.Image) {
 	z := g.zoom
 	defer func() {
 		for _, l := range g.lobs {
-			l.Draw(dst, g.assets.Projectiles, g.toScreen, z)
+			l.Draw(dst, g.assets.ensureProjectiles(), g.toScreen, z)
 		}
 	}()
 	for _, e := range g.effects {

@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Typeface;
@@ -80,7 +81,12 @@ public final class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 long unpackStart = SystemClock.elapsedRealtime();
-                boolean coldUnpack = unpackAssets(progress);
+                boolean coldUnpack = false;
+                try (AssetFileDescriptor afd = getAssets().openFd("assets.dat")) {
+                    Mobile.setAPKPack(getApplicationInfo().sourceDir, afd.getStartOffset(), afd.getLength());
+                } catch (IOException fallback) {
+                    coldUnpack = unpackAssets(progress);
+                }
                 long unpackMs = SystemClock.elapsedRealtime() - unpackStart;
                 String device = Build.MANUFACTURER + " " + Build.MODEL + " (API " + Build.VERSION.SDK_INT + ")";
                 Mobile.setBootInfo(device, unpackMs, coldUnpack);

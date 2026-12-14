@@ -1,16 +1,17 @@
 package duelview
 
 import (
+	"bytes"
 	"fmt"
 	"image/color"
 	"image/png"
 	"math"
-	"os"
 	"path/filepath"
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
+	"srpg/internal/assetpack"
 )
 
 const (
@@ -65,12 +66,11 @@ func LoadBubble(dir string, font *text.GoTextFaceSource) (*Bubble, error) {
 	b := &Bubble{pieces: map[string]*ebiten.Image{}, font: font, cache: map[bubbleKey]*ebiten.Image{}}
 	for _, name := range []string{"top-left", "top-right", "bottom-left", "bottom-right", "top", "bottom", "left", "right", "center", "tail"} {
 		path := filepath.Join(dir, name+".png")
-		f, err := os.Open(path)
+		raw, err := assetpack.ReadFile(path)
 		if err != nil {
 			return nil, err
 		}
-		im, err := png.Decode(f)
-		f.Close()
+		im, err := png.Decode(bytes.NewReader(raw))
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", path, err)
 		}

@@ -2,12 +2,14 @@
 package mobile
 
 import (
+	"os"
 	"path/filepath"
 	"sync"
 	"time"
 	_ "time/tzdata" // Android has no zoneinfo where Go looks for it
 
 	ebitenmobile "github.com/hajimehoshi/ebiten/v2/mobile"
+	"srpg/internal/assetpack"
 	"srpg/internal/content"
 	"srpg/internal/gui"
 	"srpg/internal/session"
@@ -18,6 +20,9 @@ var startErr error
 var bootDevice string
 var bootUnpackMs int64
 var bootColdUnpack bool
+var apkPackPath string
+var apkPackOffset int64
+var apkPackLength int64
 var bootTracker *gui.BootTracker
 
 // BootProgress receives human-readable loading stage labels on Android while StartWithProgress runs.
@@ -30,6 +35,13 @@ func SetBootInfo(device string, unpackMs int64, coldUnpack bool) {
 	bootDevice = device
 	bootUnpackMs = unpackMs
 	bootColdUnpack = coldUnpack
+}
+
+// SetAPKPack configures direct pread access to an uncompressed assets.dat stored inside the APK file.
+func SetAPKPack(apkPath string, offset, length int64) {
+	apkPackPath = apkPath
+	apkPackOffset = offset
+	apkPackLength = length
 }
 
 // MarkViewAttached marks when EbitenView is attached so first-frame render time is measured separately.
@@ -57,8 +69,25 @@ func StartWithProgress(root, zone string, cb BootProgress) error {
 		bootTracker = bt
 
 		setZone(zone)
+		assetsDir := filepath.Join(root, "runtime", "assets")
+		if apkPackPath != "" && apkPackLength > 0 {
+			bt.Step("pack_mount", "에셋 팩 여는 중…")
+			if _, err := assetpack.MountAt(apkPackPath, apkPackOffset, apkPackLength, assetsDir); err != nil {
+				startErr = err
+				return
+			}
+		} else {
+			packPath := filepath.Join(assetsDir, "assets.dat")
+			if _, err := os.Stat(packPath); err == nil {
+				bt.Step("pack_mount", "에셋 팩 여는 중…")
+				if _, err := assetpack.Mount(packPath, assetsDir); err != nil {
+					startErr = err
+					return
+				}
+			}
+		}
 		bt.Step("content_load", "게임 데이터 불러오는 중…")
-		data, err := content.Load(filepath.Join(root, "runtime", "assets", "data"))
+		data, err := content.Load(filepath.Join(assetsDir, "data"))
 		if err != nil {
 			startErr = err
 			return
@@ -70,13 +99,12 @@ func StartWithProgress(root, zone string, cb BootProgress) error {
 			return
 		}
 		gui.DefaultUIScale = 130 // phone screens: larger menus and windows by default
-		g, err := gui.NewWithProgress(s, filepath.Join(root, "runtime", "assets", "fonts", "NotoSansKR.ttf"), 1, "", bt.Step)
+		g, err := gui.NewWithProgress(s, filepath.Join(assetsDir, "fonts", "NotoSansKR.ttf"), 1, "", bt.Step)
 		if err != nil {
 			startErr = err
 			return
 		}
-		bt.Step("gui_sound", "사운드 초기화 중…")
-		_ = g.EnableSound() // the game plays on silent without it
+		g.EnableSoundAsync()
 		bt.Step("ebiten_attach", "화면 준비 중…")
 		g.SetBootTracker(bt)
 		ebitenmobile.SetGame(g)

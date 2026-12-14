@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"image"
@@ -15,15 +16,21 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
+	"srpg/internal/assetpack"
 	"srpg/internal/content"
 	"srpg/internal/duel"
 	"srpg/internal/duelview"
 	"srpg/internal/scenemap"
 	"srpg/internal/sprite"
 )
+
+func readAssetFile(path string) ([]byte, error) {
+	return assetpack.ReadFile(path)
+}
 
 // Assets mirrors assets/graphics/index.json (built by tools/build_assets.py).
 type propEntry struct {
@@ -84,7 +91,12 @@ type Assets struct {
 	UI              Shots                    // UI pictures: window frame, marks, icons, unit bar
 	// Anims are the looping strips by name (index.json "anims"): flame tongues and smoke puffs the code places, and
 	// scene props that move (tree leaves, incense smoke), which play wherever a prop of that name stands
-	Anims map[string]FrameStrip
+	Anims         map[string]FrameStrip
+	preloader     *Preloader        // priority background preloader (urgentCh + bgCh)
+	sceneMapPaths map[string]string // scene map ID -> relative path under dir (lazy when packed)
+	effectsReady  bool
+	projReady     bool
+	weatherReady  bool
 }
 
 // FrameStrip is an animation whose frames are all the same size, drawn with one pivot.
@@ -157,12 +169,11 @@ type Decoration struct {
 }
 
 func loadRGBA(path string) (*image.RGBA, error) {
-	f, err := os.Open(path)
+	b, err := readAssetFile(path)
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
-	im, _, err := image.Decode(f)
+	im, _, err := image.Decode(bytes.NewReader(b))
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
@@ -221,7 +232,7 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	if err != nil {
 		return nil, err
 	}
-	b, err := os.ReadFile(filepath.Join(dir, "index.json"))
+	b, err := readAssetFile(filepath.Join(dir, "index.json"))
 	if err != nil {
 		return nil, err
 	}
@@ -286,7 +297,7 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	if err != nil {
 		return nil, err
 	}
-	statusIndex, err := os.ReadFile(filepath.Join(dir, "status", "icons.json"))
+	statusIndex, err := readAssetFile(filepath.Join(dir, "status", "icons.json"))
 	if err != nil {
 		return nil, err
 	}
@@ -300,11 +311,47 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 		a.StatusIcons[key] = statusSheet.SubImage(image.Rect(r[0], r[1], r[0]+r[2], r[1]+r[3])).(*ebiten.Image)
 	}
 	shade := color.RGBA{index.ShadowRGB[0], index.ShadowRGB[1], index.ShadowRGB[2], 255}
-	sheets, err := sprite.LoadDir(filepath.Join(dir, "..", "sprites"))
-	if err != nil {
-		return nil, err
+	pack, _ := assetpack.Default()
+	a.preloader = NewPreloader(2)
+	spritesDir := filepath.Join(dir, "..", "sprites")
+	loadSprite := func(id string) (*sprite.Sheet, error) {
+		v, err := a.preloader.Urgent("spr:"+id, func() (any, error) {
+			raw, err := readAssetFile(filepath.Join(spritesDir, id+".spr"))
+			if err != nil {
+				return nil, err
+			}
+			return sprite.Decode(raw)
+		})
+		if err != nil || v == nil {
+			return nil, err
+		}
+		return v.(*sprite.Sheet), nil
 	}
-	a.Lib = sprite.NewLibrary(sheets, shade)
+	a.Lib = sprite.NewLazyLibrary(loadSprite, shade)
+	if pack != nil {
+		for _, k := range pack.List("sprites/") {
+			if strings.HasSuffix(k, ".spr") {
+				id := strings.TrimSuffix(strings.TrimPrefix(k, "sprites/"), ".spr")
+				a.preloader.Enqueue("spr:"+id, func() (any, error) {
+					raw, err := pack.Read(k)
+					if err != nil {
+						return nil, err
+					}
+					return sprite.Decode(raw)
+				})
+			}
+		}
+	} else {
+		if sprPaths, err := filepath.Glob(filepath.Join(spritesDir, "*.spr")); err == nil {
+			for _, sp := range sprPaths {
+				id := strings.TrimSuffix(filepath.Base(sp), ".spr")
+				p := sp
+				a.preloader.Enqueue("spr:"+id, func() (any, error) {
+					return sprite.Load(p)
+				})
+			}
+		}
+	}
 	tiles, err := loadRGBA(filepath.Join(dir, index.Tileset.Image))
 	if err != nil {
 		return nil, err
@@ -354,7 +401,7 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 		if path == "" {
 			continue
 		}
-		raw, err := os.ReadFile(filepath.Join(dir, path))
+		raw, err := readAssetFile(filepath.Join(dir, path))
 		if err != nil {
 			return nil, err
 		}
@@ -364,14 +411,29 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 		}
 		sheetList = append(sheetList, sheet)
 	}
-	for _, sheet := range sheetList {
+	// Decode all prop sheets in parallel across CPU cores.
+	sheetPix := make([]*image.RGBA, len(sheetList))
+	sheetErrs := make([]error, len(sheetList))
+	var sheetWG sync.WaitGroup
+	for idx, sheet := range sheetList {
 		if sheet.Image == "" {
 			continue
 		}
-		pix, err := loadRGBA(filepath.Join(dir, sheet.Image))
-		if err != nil {
-			return nil, err
+		sheetWG.Add(1)
+		go func(i int, imgPath string) {
+			defer sheetWG.Done()
+			sheetPix[i], sheetErrs[i] = loadRGBA(filepath.Join(dir, imgPath))
+		}(idx, sheet.Image)
+	}
+	sheetWG.Wait()
+	for i, sheet := range sheetList {
+		if sheet.Image == "" {
+			continue
 		}
+		if sheetErrs[i] != nil {
+			return nil, sheetErrs[i]
+		}
+		pix := sheetPix[i]
 		prSheet := ebiten.NewImageFromImage(pix)
 		for name, p := range sheet.Sprites {
 			r := image.Rect(p.Rect[0], p.Rect[1], p.Rect[0]+p.Rect[2], p.Rect[1]+p.Rect[3])
@@ -426,19 +488,40 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	if a.SceneRules, err = scenemap.LoadCatalog(dir); err != nil {
 		return nil, err
 	}
-	for _, path := range index.Maps {
-		b, err := os.ReadFile(filepath.Join(dir, path))
-		if err != nil {
-			return nil, err
+	a.sceneMapPaths = map[string]string{}
+	if pack != nil {
+		// Defer scene-map parsing to background preloader / urgent on-demand lookup.
+		for _, path := range index.Maps {
+			id := strings.TrimSuffix(filepath.Base(path), ".json")
+			a.sceneMapPaths[id] = path
+			p := path
+			a.preloader.Enqueue("scenemap:"+id, func() (any, error) {
+				b, err := readAssetFile(filepath.Join(dir, p))
+				if err != nil {
+					return nil, err
+				}
+				sm, ok, err := scenemap.Parse(b)
+				if err != nil || !ok {
+					return nil, err
+				}
+				return sceneMapArt(sm), nil
+			})
 		}
-		sm, ok, err := scenemap.Parse(b)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", path, err)
+	} else {
+		for _, path := range index.Maps {
+			b, err := readAssetFile(filepath.Join(dir, path))
+			if err != nil {
+				return nil, err
+			}
+			sm, ok, err := scenemap.Parse(b)
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", path, err)
+			}
+			if !ok {
+				return nil, fmt.Errorf("%s: a scene map is of format %d", path, scenemap.Format)
+			}
+			a.Maps[sm.ID] = sceneMapArt(sm)
 		}
-		if !ok {
-			return nil, fmt.Errorf("%s: a scene map is of format %d", path, scenemap.Format)
-		}
-		a.Maps[sm.ID] = sceneMapArt(sm)
 	}
 	if a.Scenery, err = loadScenery(dir); err != nil {
 		return nil, err
@@ -446,21 +529,30 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	if a.snowArt, err = loadSnowArt(dir); err != nil {
 		return nil, err
 	}
-	if a.Projectiles, err = LoadShots(dir, "effects/projectiles"); err != nil {
-		return nil, err
-	}
-	if a.Weather, err = LoadShots(dir, "effects/weather"); err != nil {
-		return nil, err
-	}
-	if a.effects, err = LoadShots(dir, "effects/fx"); err != nil {
-		return nil, err
-	}
-	spellFiles, _ := filepath.Glob(filepath.Join(dir, "effects", "spells", "*.json"))
-	a.spells = map[string]bool{}
-	for _, f := range spellFiles {
-		a.spells[strings.TrimSuffix(filepath.Base(f), ".json")] = true
-	}
 	a.dir = dir
+	// Defer heavy effects PNG decoding (53 MB) to background preloader + urgent on-demand GPU upload.
+	a.Projectiles = Shots{}
+	a.Weather = Shots{}
+	a.effects = Shots{}
+	for _, shotName := range []string{"effects/fx", "effects/projectiles", "effects/weather"} {
+		sn := shotName
+		a.preloader.Enqueue("shots:"+sn, func() (any, error) {
+			return decodeShotsCPU(dir, sn)
+		})
+	}
+	a.spells = map[string]bool{}
+	if pack != nil {
+		for _, k := range pack.List("graphics/effects/spells/") {
+			if strings.HasSuffix(k, ".json") {
+				a.spells[strings.TrimSuffix(filepath.Base(k), ".json")] = true
+			}
+		}
+	} else {
+		spellFiles, _ := filepath.Glob(filepath.Join(dir, "effects", "spells", "*.json"))
+		for _, f := range spellFiles {
+			a.spells[strings.TrimSuffix(filepath.Base(f), ".json")] = true
+		}
+	}
 	if a.Outside, err = LoadShots(dir, "map/outside"); err != nil {
 		return nil, err
 	}
@@ -510,9 +602,76 @@ func (a *Assets) cutInPortrait(name string) *ebiten.Image {
 	return im
 }
 
+func (a *Assets) ensureEffects() {
+	if a.effectsReady {
+		return
+	}
+	a.effectsReady = true
+	v, err := a.preloader.Urgent("shots:effects/fx", func() (any, error) {
+		return decodeShotsCPU(a.dir, "effects/fx")
+	})
+	if err == nil && v != nil {
+		maps.Copy(a.effects, buildShotsGPU(v.(*rawShots)))
+	}
+}
+
+func (a *Assets) ensureProjectiles() Shots {
+	if !a.projReady {
+		a.projReady = true
+		v, err := a.preloader.Urgent("shots:effects/projectiles", func() (any, error) {
+			return decodeShotsCPU(a.dir, "effects/projectiles")
+		})
+		if err == nil && v != nil {
+			a.Projectiles = buildShotsGPU(v.(*rawShots))
+		}
+	}
+	return a.Projectiles
+}
+
+func (a *Assets) ensureWeather() Shots {
+	if !a.weatherReady {
+		a.weatherReady = true
+		v, err := a.preloader.Urgent("shots:effects/weather", func() (any, error) {
+			return decodeShotsCPU(a.dir, "effects/weather")
+		})
+		if err == nil && v != nil {
+			a.Weather = buildShotsGPU(v.(*rawShots))
+		}
+	}
+	return a.Weather
+}
+
+func (a *Assets) ensureSceneMap(id string) *MapArt {
+	if art := a.Maps[id]; art != nil {
+		return art
+	}
+	path, ok := a.sceneMapPaths[id]
+	if !ok {
+		return nil
+	}
+	v, err := a.preloader.Urgent("scenemap:"+id, func() (any, error) {
+		b, err := readAssetFile(filepath.Join(a.dir, path))
+		if err != nil {
+			return nil, err
+		}
+		sm, ok, err := scenemap.Parse(b)
+		if err != nil || !ok {
+			return nil, err
+		}
+		return sceneMapArt(sm), nil
+	})
+	if err != nil || v == nil {
+		return nil
+	}
+	art := v.(*MapArt)
+	a.Maps[id] = art
+	return art
+}
+
 // lookupEffect is the effect of that name. A spell's sheet (effects/spells/<name>) is read the first time it is asked
 // for: the spells together are larger than every other picture, and a battle plays only a few of them.
 func (a *Assets) lookupEffect(name string) (Shot, bool) {
+	a.ensureEffects()
 	if s, ok := a.effects[name]; ok || !a.spells[name] {
 		return s, ok
 	}

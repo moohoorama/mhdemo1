@@ -7,6 +7,7 @@
 package gui
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"image"
@@ -36,7 +37,8 @@ const Width, Height = 1280, 850
 type Game struct {
 	layer           int
 	rowSpan         int          // a narrow sheet's bottom rows run this wide (endRow); 0 for the usual row at the right
-	sound           *soundBank   // nil: silent (EnableSound)
+	sound           *soundBank
+	soundReady      chan *soundBank // receives asynchronously decoded soundBank on main thread   // nil: silent (EnableSound)
 	tracedTheme     string       // the theme last written to sfxTrace
 	show            *suigongShow // the flood a battle's cutscene is playing over its field
 	unitsHeld       bool         // a demo moves the units itself: they are not put back on their rules-state cells each frame
@@ -255,12 +257,11 @@ type Game struct {
 }
 
 func loadFont(path string) (*text.GoTextFaceSource, error) {
-	f, err := os.Open(path)
+	b, err := readAssetFile(path)
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
-	return text.NewGoTextFaceSource(f)
+	return text.NewGoTextFaceSource(bytes.NewReader(b))
 }
 
 func New(s *session.Session, fontPath string, seed uint64, auditDir string) (*Game, error) {
@@ -303,13 +304,15 @@ func NewWithProgress(s *session.Session, fontPath string, seed uint64, auditDir 
 	if a, err := loadGlyphAtlas(filepath.Join(filepath.Dir(fontPath), "..", "graphics")); err == nil {
 		g.glyphs = a
 	}
-	if err := g.validateUIContent(); err != nil {
-		return nil, err
-	}
-	for id, script := range g.assets.Duels {
-		for _, actor := range script.Supports {
-			if _, ok := s.Data.Characters[actor]; !ok {
-				return nil, fmt.Errorf("duel %s: unknown support %q", id, actor)
+	if DebugBuild {
+		if err := g.validateUIContent(); err != nil {
+			return nil, err
+		}
+		for id, script := range g.assets.Duels {
+			for _, actor := range script.Supports {
+				if _, ok := s.Data.Characters[actor]; !ok {
+					return nil, fmt.Errorf("duel %s: unknown support %q", id, actor)
+				}
 			}
 		}
 	}
@@ -1582,7 +1585,7 @@ func (g *Game) battleHUD(dst *ebiten.Image, o core.Observation) {
 // mapArt is the map of that id: a scene map from the graphics, or a battle map turned into map art from its
 // document the first time it is asked for, so starting the game does not build every battle's map.
 func (g *Game) mapArt(id string) *MapArt {
-	if art := g.assets.Maps[id]; art != nil {
+	if art := g.assets.ensureSceneMap(id); art != nil {
 		return art
 	}
 	doc, ok := g.S.Data.Maps[id]

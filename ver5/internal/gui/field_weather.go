@@ -378,7 +378,7 @@ func drawWeatherShot(c *ebiten.Image, sh Shot, frame int, sx, sy, scaleX, scaleY
 // drawWeather renders the active weather overlay on f.Canvas after drawNight and before status badges.
 func (f *Field) drawWeather(clockMS float64, units []*unitVis) {
 	w := &f.weather
-	if w.kind == "" || f.A == nil || len(f.A.Weather) == 0 {
+	if w.kind == "" || f.A == nil || len(f.A.ensureWeather()) == 0 {
 		return
 	}
 	c := f.Canvas

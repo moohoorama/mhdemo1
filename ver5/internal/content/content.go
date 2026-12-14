@@ -9,6 +9,8 @@ import (
 	"slices"
 	"sort"
 	"strings"
+
+	"srpg/internal/assetpack"
 )
 
 type Curve [][2]float64
@@ -802,6 +804,7 @@ type Data struct {
 	RuleSet        string         `json:"-"` // "" / "legacy" or "reform"
 	baseDir        string         // directory passed to LoadScenario
 	reformDir      string         // optional sibling data_reform directory
+	reformPackKey  string         // optional gob key in mounted assetpack (e.g. "gob/data_reform.gob")
 	reformCache    *Data          // cached reform Data overlay
 }
 
@@ -813,6 +816,22 @@ func Load(dir string) (*Data, error) { return LoadScenario(dir, "") }
 // it): the campaign start, the chapters' story nodes, and the stage files with their maps. Names
 // are free; a section may be split across files.
 func LoadScenario(dir, id string) (*Data, error) {
+	if id == "" {
+		if b, ok, err := assetpack.ReadRel("gob/data.gob"); ok {
+			if err != nil {
+				return nil, err
+			}
+			d, err := DecodeGobBytes(b)
+			if err != nil {
+				return nil, err
+			}
+			d.baseDir = dir
+			if p, _ := assetpack.Default(); p != nil && p.Has("gob/data_reform.gob") {
+				d.reformPackKey = "gob/data_reform.gob"
+			}
+			return d, nil
+		}
+	}
 	var d Data
 	h := sha256.New()
 	var files []string

@@ -7,7 +7,6 @@ import (
 	"log"
 	"maps"
 	"math"
-	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -82,7 +81,7 @@ func (a *Assets) inkBaseMap() (*ebiten.Image, inkMapBounds) {
 	if a.inkMapBounds == nil {
 		a.inkMapBounds = &inkMapBounds{}
 		dir := filepath.Join(a.dir, "inkmap")
-		if b, err := os.ReadFile(filepath.Join(dir, "map.json")); err == nil {
+		if b, err := readAssetFile(filepath.Join(dir, "map.json")); err == nil {
 			if err = json.Unmarshal(b, a.inkMapBounds); err != nil {
 				log.Printf("ink base map bounds: %v", err)
 			}
@@ -192,7 +191,7 @@ func (g *Game) inkCueOn(slot **inkShow, cue string) {
 
 func (g *Game) loadInkShow(name string) (*inkShow, error) {
 	dir := filepath.Join(g.assets.dir, "inkmap", name)
-	b, err := os.ReadFile(filepath.Join(dir, "show.json"))
+	b, err := readAssetFile(filepath.Join(dir, "show.json"))
 	if err != nil {
 		return nil, err
 	}

@@ -130,6 +130,8 @@ func (a *Art) TopOffset() float64 { return a.top }
 // Library caches Arts by sprite id and palette, and each sprite's tinted shadow.
 type Library struct {
 	sheets    map[string]*Sheet
+	loaded    map[string]bool
+	loader    func(id string) (*Sheet, error)
 	shadowRGB color.RGBA
 	mu        sync.Mutex
 	arts      map[string]*Art
@@ -140,12 +142,55 @@ func NewLibrary(sheets map[string]*Sheet, shadowRGB color.RGBA) *Library {
 	return &Library{sheets: sheets, shadowRGB: shadowRGB, arts: map[string]*Art{}, shadows: map[string]*ebiten.Image{}}
 }
 
+// NewLazyLibrary creates a Library that loads each sprite sheet on demand via loader (safe for concurrent Preload).
+func NewLazyLibrary(loader func(id string) (*Sheet, error), shadowRGB color.RGBA) *Library {
+	return &Library{
+		sheets:    map[string]*Sheet{},
+		loaded:    map[string]bool{},
+		loader:    loader,
+		shadowRGB: shadowRGB,
+		arts:      map[string]*Art{},
+		shadows:   map[string]*ebiten.Image{},
+	}
+}
+
 // Sheet is the baked sheet of a sprite id; nil for an unknown one.
-func (l *Library) Sheet(id string) *Sheet { return l.sheets[id] }
+func (l *Library) Sheet(id string) *Sheet {
+	l.mu.Lock()
+	if s, ok := l.sheets[id]; ok {
+		l.mu.Unlock()
+		return s
+	}
+	if l.loader == nil || l.loaded[id] {
+		l.mu.Unlock()
+		return nil
+	}
+	loader := l.loader
+	l.mu.Unlock()
+
+	s, _ := loader(id)
+
+	l.mu.Lock()
+	if existing, ok := l.sheets[id]; ok && existing != nil {
+		l.mu.Unlock()
+		return existing
+	}
+	if s != nil {
+		l.sheets[id] = s
+	}
+	l.loaded[id] = true
+	l.mu.Unlock()
+	return s
+}
+
+// Preload decodes sprite id into the CPU sheet cache without touching GPU images.
+func (l *Library) Preload(id string) {
+	_ = l.Sheet(id)
+}
 
 // Art is the sprite drawn with palette p over its defaults; nil for an unknown sprite id.
 func (l *Library) Art(id string, p Palette) *Art {
-	s := l.sheets[id]
+	s := l.Sheet(id)
 	if s == nil {
 		return nil
 	}

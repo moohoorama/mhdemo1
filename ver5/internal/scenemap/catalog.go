@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+
+	"srpg/internal/assetpack"
 )
 
 // Catalog is what the rules know of the pictures (assets/graphics/index.json) and of the scene rules
@@ -182,15 +184,15 @@ type Light struct {
 
 // LoadCatalog reads the catalog from a graphics directory (assets/graphics).
 func LoadCatalog(dir string) (*Catalog, error) {
-	index, err := os.ReadFile(filepath.Join(dir, "index.json"))
+	index, err := assetpack.ReadFile(filepath.Join(dir, "index.json"))
 	if err != nil {
 		return nil, err
 	}
-	rules, err := os.ReadFile(filepath.Join(dir, "scene.json"))
+	rules, err := assetpack.ReadFile(filepath.Join(dir, "scene.json"))
 	if err != nil {
 		return nil, err
 	}
-	scenery, err := os.ReadFile(filepath.Join(dir, "map", "scenery.json"))
+	scenery, err := assetpack.ReadFile(filepath.Join(dir, "map", "scenery.json"))
 	if err != nil && !os.IsNotExist(err) {
 		return nil, err
 	}

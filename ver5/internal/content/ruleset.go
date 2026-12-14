@@ -10,6 +10,8 @@ import (
 	"slices"
 	"sort"
 	"strings"
+
+	"srpg/internal/assetpack"
 )
 
 const (
@@ -25,13 +27,13 @@ func NormalizeRuleSet(s string) string {
 	return ""
 }
 
-// HasReform reports whether a reform dataset directory is available alongside the base data.
+// HasReform reports whether a reform dataset is available alongside the base data.
 func (d *Data) HasReform() bool {
-	return d != nil && (d.RuleSet == RuleSetReform || d.reformDir != "")
+	return d != nil && (d.RuleSet == RuleSetReform || d.reformDir != "" || d.reformPackKey != "")
 }
 
 // ForRuleSet returns d for legacy (""/"legacy") or a cached overlay loaded from assets/data_reform
-// for "reform". The base legacy Data is never mutated.
+// (or gob/data_reform.gob in the mounted assetpack) for "reform". The base legacy Data is never mutated.
 func (d *Data) ForRuleSet(ruleSet string) (*Data, error) {
 	rs := NormalizeRuleSet(ruleSet)
 	if rs == "" || d.RuleSet == rs {
@@ -39,6 +41,22 @@ func (d *Data) ForRuleSet(ruleSet string) (*Data, error) {
 	}
 	if d.reformCache != nil {
 		return d.reformCache, nil
+	}
+	if d.reformPackKey != "" {
+		if b, ok, err := assetpack.ReadRel(d.reformPackKey); ok {
+			if err != nil {
+				return nil, err
+			}
+			c, err := DecodeGobBytes(b)
+			if err != nil {
+				return nil, err
+			}
+			c.RuleSet = RuleSetReform
+			c.baseDir = d.baseDir
+			c.reformPackKey = d.reformPackKey
+			d.reformCache = c
+			return c, nil
+		}
 	}
 	if d.reformDir == "" {
 		return nil, fmt.Errorf("reform dataset not found")

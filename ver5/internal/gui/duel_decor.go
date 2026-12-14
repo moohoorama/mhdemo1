@@ -50,7 +50,7 @@ func (g *Game) duelDecor() *duelview.Decor {
 	if s := shot("speck"); len(s) > 0 {
 		d.Speck = s[0]
 	}
-	dust := a.Projectiles["dust"]
+	dust := a.ensureProjectiles()["dust"]
 	for i, f := range dust.Frames {
 		d.Dust = append(d.Dust, duelview.Sprite{Image: f, PivotX: dust.Anchor[0], PivotY: dust.Anchor[1]})
 		d.DustMS = append(d.DustMS, float64(dust.MS[i]))

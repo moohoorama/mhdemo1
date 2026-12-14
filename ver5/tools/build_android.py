@@ -114,16 +114,12 @@ def main() -> None:
             archive.extractall(unpacked)
         assets = work / "assets"
         assets.mkdir()
-        with zipfile.ZipFile(assets / "runtime.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-            for path in sorted((ROOT / "assets").rglob("*")):
-                if path.is_file() and not any(part.startswith(".") for part in path.relative_to(ROOT).parts):
-                    archive.write(path, path.relative_to(ROOT))
-        revision = hashlib.sha256((assets / "runtime.zip").read_bytes()).hexdigest()
-        (assets / "runtime.sha256").write_text(revision, encoding="ascii")
+        pack_file = assets / "assets.dat"
+        run("go", "run", "./cmd/_packassets", "-assets", ROOT / "assets", "-out", pack_file, env=env)
         resources = work / "res.zip"
         run(build_tools / "aapt2", "compile", "--dir", ROOT / "android/res", "-o", resources, env=env)
         unsigned = work / "unsigned.apk"
-        run(build_tools / "aapt2", "link", "-I", android_jar, "--manifest",
+        run(build_tools / "aapt2", "link", "-0", "dat", "-I", android_jar, "--manifest",
             ROOT / "android/AndroidManifest.xml", "-A", assets, "-o", unsigned, resources, env=env)
         classes = work / "classes"
         classes.mkdir()

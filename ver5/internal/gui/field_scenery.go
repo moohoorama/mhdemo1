@@ -46,7 +46,7 @@ type pineArt struct {
 }
 
 func loadScenery(dir string) (*Scenery, error) {
-	b, err := os.ReadFile(filepath.Join(dir, "map", "scenery.json"))
+	b, err := readAssetFile(filepath.Join(dir, "map", "scenery.json"))
 	if os.IsNotExist(err) {
 		return nil, nil
 	}

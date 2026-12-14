@@ -9,7 +9,6 @@ import (
 	"image/color"
 	"io"
 	"math"
-	"os"
 	"path/filepath"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -135,7 +134,7 @@ func (a *Assets) Surge(name string) (*Surge, error) {
 		return s, nil
 	}
 	base := filepath.Join(a.dir, "effects", "flood", name)
-	b, err := os.ReadFile(base + ".json")
+	b, err := readAssetFile(base + ".json")
 	if err != nil {
 		return nil, err
 	}
@@ -161,7 +160,7 @@ func (a *Assets) Surge(name string) (*Surge, error) {
 	if err = json.Unmarshal(b, &doc); err != nil {
 		return nil, err
 	}
-	packed, err := os.ReadFile(base + ".idx")
+	packed, err := readAssetFile(base + ".idx")
 	if err != nil {
 		return nil, err
 	}

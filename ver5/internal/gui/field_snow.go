@@ -42,7 +42,7 @@ type snowArt struct {
 }
 
 func loadSnowArt(dir string) (*snowArt, error) {
-	b, err := os.ReadFile(filepath.Join(dir, "map", "props_snow.json"))
+	b, err := readAssetFile(filepath.Join(dir, "map", "props_snow.json"))
 	if os.IsNotExist(err) {
 		return nil, nil
 	}

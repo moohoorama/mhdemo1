@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 
+	"srpg/internal/assetpack"
 	"srpg/internal/content"
 )
 
@@ -160,6 +161,12 @@ type Book struct {
 
 // Load reads every assets/scenes/*.json. A node staged in two scenes is an error.
 func Load(dir string) (*Book, error) {
+	if raw, ok, err := assetpack.ReadRel("gob/scenes.gob"); ok {
+		if err != nil {
+			return nil, err
+		}
+		return DecodeGobBytes(raw)
+	}
 	paths, err := filepath.Glob(filepath.Join(dir, "*.json"))
 	if err != nil {
 		return nil, err

@@ -5,7 +5,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"os"
 	"path/filepath"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -40,52 +39,78 @@ func (s Shot) anchor(i int) [2]float64 {
 	return s.Anchor
 }
 
-func LoadShots(dir, name string) (Shots, error) {
-	b, err := os.ReadFile(filepath.Join(dir, name+".json"))
+type rawShotEntry struct {
+	Anchor  [2]float64
+	Anchors [][2]float64
+	Frames  [][4]int
+	Light   bool
+	MS      []int
+	Hit     float64
+}
+
+type rawShots struct {
+	index map[string]rawShotEntry
+	sheet *image.RGBA
+	light *image.RGBA
+}
+
+// decodeShotsCPU reads and PNG-decodes a Shots sheet on CPU only (safe in background goroutines).
+func decodeShotsCPU(dir, name string) (*rawShots, error) {
+	b, err := readAssetFile(filepath.Join(dir, name+".json"))
 	if err != nil {
 		return nil, err
 	}
-	var index map[string]struct {
-		Anchor  [2]float64
-		Anchors [][2]float64
-		Frames  [][4]int
-		Light   bool
-		MS      []int
-		Hit     float64
-	}
+	var index map[string]rawShotEntry
 	if err := json.Unmarshal(b, &index); err != nil {
 		return nil, err
 	}
-	load := func(file string) (*ebiten.Image, error) {
-		pix, err := loadRGBA(filepath.Join(dir, file))
-		if err != nil {
-			return nil, err
-		}
-		return ebiten.NewImageFromImage(pix), nil
-	}
-	sheet, err := load(name + ".png")
+	sheet, err := loadRGBA(filepath.Join(dir, name+".png"))
 	if err != nil {
 		return nil, err
 	}
-	var light *ebiten.Image
-	p := Shots{}
-	for id, s := range index {
-		shot := Shot{Anchor: s.Anchor, Anchors: s.Anchors, MS: s.MS, Hit: s.Hit}
-		if s.Light && light == nil {
-			if light, err = load(name + "_light.png"); err != nil {
+	var light *image.RGBA
+	for _, s := range index {
+		if s.Light {
+			if light, err = loadRGBA(filepath.Join(dir, name+"_light.png")); err != nil {
 				return nil, err
 			}
+			break
 		}
+	}
+	return &rawShots{index: index, sheet: sheet, light: light}, nil
+}
+
+// buildShotsGPU uploads decoded RGBA sheets to GPU and cuts frames (must run on main/game thread).
+func buildShotsGPU(raw *rawShots) Shots {
+	if raw == nil {
+		return Shots{}
+	}
+	sheet := ebiten.NewImageFromImage(raw.sheet)
+	var light *ebiten.Image
+	if raw.light != nil {
+		light = ebiten.NewImageFromImage(raw.light)
+	}
+	p := Shots{}
+	for id, s := range raw.index {
+		shot := Shot{Anchor: s.Anchor, Anchors: s.Anchors, MS: s.MS, Hit: s.Hit}
 		for _, r := range s.Frames {
 			rect := image.Rect(r[0], r[1], r[0]+r[2], r[1]+r[3])
 			shot.Frames = append(shot.Frames, cut(sheet, rect))
-			if s.Light {
+			if s.Light && light != nil {
 				shot.Light = append(shot.Light, cut(light, rect))
 			}
 		}
 		p[id] = shot
 	}
-	return p, nil
+	return p
+}
+
+func LoadShots(dir, name string) (Shots, error) {
+	raw, err := decodeShotsCPU(dir, name)
+	if err != nil {
+		return nil, err
+	}
+	return buildShotsGPU(raw), nil
 }
 
 // frameAt is the frame of a one-shot animation t seconds in, or -1 once it has finished.

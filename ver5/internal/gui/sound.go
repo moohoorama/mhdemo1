@@ -14,6 +14,7 @@ import (
 
 	"github.com/hajimehoshi/ebiten/v2/audio"
 	"github.com/hajimehoshi/ebiten/v2/audio/vorbis"
+	"srpg/internal/assetpack"
 	"srpg/internal/content"
 	"srpg/internal/duel"
 	"srpg/internal/duelview"
@@ -55,28 +56,68 @@ var cueVariant = regexp.MustCompile(`-\d+$`)
 
 // EnableSound loads the sound effects and starts the music; the game is silent until it is called.
 func (g *Game) EnableSound() error {
-	dir := filepath.Join(g.root, "assets")
-	entries, err := os.ReadDir(filepath.Join(dir, "sounds"))
+	s, err := loadSoundBank(filepath.Join(g.root, "assets"))
 	if err != nil {
 		return err
 	}
+	g.sound = s
+	return nil
+}
+
+// EnableSoundAsync decodes sound effects in a background goroutine so boot is not blocked,
+// handing the ready soundBank to the main thread in updateMusic.
+func (g *Game) EnableSoundAsync() {
+	ch := make(chan *soundBank, 1)
+	g.soundReady = ch
+	dir := filepath.Join(g.root, "assets")
+	go func() {
+		if s, err := loadSoundBank(dir); err == nil {
+			ch <- s
+		}
+	}()
+}
+
+func loadSoundBank(dir string) (*soundBank, error) {
 	s := &soundBank{ctx: audio.NewContext(sampleRate), music: filepath.Join(dir, "music", "themes"), cues: map[string][][]byte{}, lastTick: map[string]int{}, lastPick: map[string]int{}, peak: map[string]float64{}}
-	for _, e := range entries {
-		name, ok := strings.CutSuffix(e.Name(), ".ogg")
-		if !ok {
-			continue
+	if pack, _ := assetpack.Default(); pack != nil {
+		for _, k := range pack.List("sounds/") {
+			name, ok := strings.CutSuffix(strings.TrimPrefix(k, "sounds/"), ".ogg")
+			if !ok {
+				continue
+			}
+			sec, ok := pack.Section(k)
+			if !ok {
+				continue
+			}
+			pcm, err := decodeAll(vorbis.DecodeWithSampleRate(sampleRate, sec))
+			if err != nil {
+				return nil, fmt.Errorf("sound %s: %w", k, err)
+			}
+			cue := cueVariant.ReplaceAllString(name, "")
+			s.cues[cue] = append(s.cues[cue], pcm)
 		}
-		f, err := os.Open(filepath.Join(dir, "sounds", e.Name()))
+	} else {
+		entries, err := os.ReadDir(filepath.Join(dir, "sounds"))
 		if err != nil {
-			return err
+			return nil, err
 		}
-		pcm, err := decodeAll(vorbis.DecodeWithSampleRate(sampleRate, f))
-		f.Close()
-		if err != nil {
-			return fmt.Errorf("sound %s: %w", e.Name(), err)
+		for _, e := range entries {
+			name, ok := strings.CutSuffix(e.Name(), ".ogg")
+			if !ok {
+				continue
+			}
+			f, err := os.Open(filepath.Join(dir, "sounds", e.Name()))
+			if err != nil {
+				return nil, err
+			}
+			pcm, err := decodeAll(vorbis.DecodeWithSampleRate(sampleRate, f))
+			f.Close()
+			if err != nil {
+				return nil, fmt.Errorf("sound %s: %w", e.Name(), err)
+			}
+			cue := cueVariant.ReplaceAllString(name, "")
+			s.cues[cue] = append(s.cues[cue], pcm)
 		}
-		cue := cueVariant.ReplaceAllString(name, "")
-		s.cues[cue] = append(s.cues[cue], pcm)
 	}
 	for cue, variants := range s.cues {
 		sum := 0.0
@@ -85,8 +126,7 @@ func (g *Game) EnableSound() error {
 		}
 		s.peak[cue] = sum / float64(len(variants))
 	}
-	g.sound = s
-	return nil
+	return s, nil
 }
 
 // loudestAt is the middle of the loudest 20 ms of 16-bit stereo PCM, in seconds.
@@ -259,6 +299,14 @@ func musicOn(s storage.Settings) bool { return s.Sound == "" || s.Sound == "musi
 
 // updateMusic fades toward the theme the screen asks for.
 func (g *Game) updateMusic(dt float64) {
+	if g.sound == nil && g.soundReady != nil {
+		select {
+		case s := <-g.soundReady:
+			g.sound = s
+			g.soundReady = nil
+		default:
+		}
+	}
 	if sfxTrace != nil {
 		if theme := g.musicFor(); theme != g.tracedTheme {
 			g.tracedTheme = theme
@@ -308,7 +356,9 @@ func (s *soundBank) loopEnvelope() float64 {
 func (s *soundBank) stop() {
 	if s.player != nil {
 		s.player.PauseAndStopReading()
-		s.file.Close()
+		if s.file != nil {
+			s.file.Close()
+		}
 	}
 	s.player, s.file, s.theme, s.vol, s.length, s.lastPos, s.looped = nil, nil, "", 0, 0, 0, false
 }
@@ -319,13 +369,26 @@ func (s *soundBank) start(theme string) {
 	if theme == "" {
 		return
 	}
-	f, err := os.Open(filepath.Join(s.music, theme+".ogg"))
-	if err != nil {
-		return
+	var src io.Reader
+	var f *os.File
+	if pack, _ := assetpack.Default(); pack != nil {
+		if sec, ok := pack.Section("music/themes/" + theme + ".ogg"); ok {
+			src = sec
+		}
 	}
-	stream, err := vorbis.DecodeWithSampleRate(sampleRate, f)
+	if src == nil {
+		var err error
+		f, err = os.Open(filepath.Join(s.music, theme+".ogg"))
+		if err != nil {
+			return
+		}
+		src = f
+	}
+	stream, err := vorbis.DecodeWithSampleRate(sampleRate, src)
 	if err != nil {
-		f.Close()
+		if f != nil {
+			f.Close()
+		}
 		return
 	}
 	p, err := s.ctx.NewPlayer(audio.NewInfiniteLoop(stream, stream.Length()))
@@ -350,7 +413,7 @@ type musicTable struct {
 func (g *Game) music() *musicTable {
 	if g.musicTab == nil {
 		g.musicTab = &musicTable{}
-		if b, err := os.ReadFile(filepath.Join(g.root, "assets", "music", "music.json")); err == nil {
+		if b, err := readAssetFile(filepath.Join(g.root, "assets", "music", "music.json")); err == nil {
 			_ = json.Unmarshal(b, g.musicTab)
 		}
 	}

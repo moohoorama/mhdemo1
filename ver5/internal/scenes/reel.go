@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+
+	"srpg/internal/assetpack"
 )
 
 // Reel is the title screen's backdrop: shots of the story played one after another, without a word of dialogue,
@@ -30,6 +32,12 @@ type Shot struct {
 
 // LoadReel reads the title reel.
 func LoadReel(path string) (*Reel, error) {
+	if raw, ok, err := assetpack.ReadRel("gob/title_reel.gob"); ok {
+		if err != nil {
+			return nil, err
+		}
+		return DecodeReelGobBytes(raw)
+	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
