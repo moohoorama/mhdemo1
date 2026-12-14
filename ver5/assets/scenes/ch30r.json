@@ -15,12 +15,12 @@
    "Beats": {
     "c30r-a03": [
      [
-      [{"Actor": "장비", "Move": [3, 5], "Enter": [3, 8], "Face": "NE", "Speed": 1.5}, {"Actor": "방통", "Move": [4, 5], "Enter": [4, 8], "Face": "NE", "Speed": 1.3}]
+      [{"Actor": "장비", "Move": [3, 5], "Enter": [3, 8], "Speed": 1.5, "Face": "NE"}, {"Actor": "방통", "Move": [4, 5], "Enter": [4, 8], "Speed": 1.3, "Face": "NE"}]
      ]
     ],
     "c30r-a06": [
      [
-      [{"Actor": "법정", "Move": [5, 5], "Enter": [5, 8], "Face": "NE", "Speed": 1.3}]
+      [{"Actor": "법정", "Move": [5, 5], "Enter": [5, 8], "Speed": 1.3, "Face": "NE"}]
      ]
     ],
     "c30r-a09": [
@@ -41,8 +41,10 @@
    "Nodes": ["c30r-open", "c30r-o01", "c30r-o02"],
    "Ambient": [{"CamAt": [6, 8]}],
    "Cast": {
-    "유비": {"At": [5.75, 7.75], "Face": "SE"},
-    "간옹": {"At": [6.75, 7.75], "Face": "NW"}
+    "유비": {"At": [8.25, 8.25], "Face": "SE"},
+    "간옹": {"At": [9.25, 8.25], "Face": "NW"}
+   },
+   "Beats": {
    }
   },
   "c30r-fucheng": {
@@ -71,6 +73,8 @@
    "Cast": {
     "유비": {"At": [4, 4], "Face": "SE"},
     "방통": {"At": [5, 4], "Face": "NW"}
+   },
+   "Beats": {
    }
   },
   "c30r-fushui": {
@@ -106,6 +110,8 @@
     "유비": {"At": [4, 2], "Face": "SW"},
     "황충": {"At": [3, 4], "Face": "NE"},
     "방통": {"At": [5, 4], "Face": "NW"}
+   },
+   "Beats": {
    }
   }
  }

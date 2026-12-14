@@ -1,0 +1,158 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   10,
+   9
+  ],
+  "Face": "NE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_fancheng_camp",
+   "Name": "방성 북쪽 임시 진영",
+   "Music": "suno-story",
+   "PopulationNote": "42v 영천 최종전 직전 강행군 야전 진영. 핵심 참모와 보급관만 배치",
+   "At": [
+    10,
+    9
+   ],
+   "People": {
+    "제갈량": {
+     "At": [
+      11,
+      8
+     ],
+     "Face": "SW",
+     "Sortie": {
+      "Ask": "영천 장사성으로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "zhugeliang",
+       "준비가 끝나는 대로 영천 장사성으로 나아가십시다."
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      13,
+      9
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhaoyun",
+       "장사성 동쪽 숲과 북쪽 큰길을 끝까지 경계하겠습니다. 강행군에 지친 병사들도 관 장군 구원이라면 발걸음이 가벼울 것입니다."
+      ]
+     ]
+    },
+    "방통": {
+     "At": [
+      8,
+      8
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "pangtong",
+       "조조가 일부러 판을 크게 깔았습니다. 남문으로 뚫고 들어가 합류하는 순간 덫이 터질 테니, 회복약과 해제 수단을 넉넉히 챙겨 두시지요."
+      ]
+     ]
+    },
+    "서서": {
+     "At": [
+      8,
+      10
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "xushu",
+       "영천 장사는 제가 어릴 적 뛰어놀던 고장입니다. 서쪽 영수에는 북쪽과 남쪽에 여울이 하나씩 나 있지요."
+      ]
+     ]
+    },
+    "보급장교": {
+     "At": [
+      13,
+      11
+     ],
+     "Face": "NW",
+     "Sprite": "supply_officer",
+     "Faction": "shu",
+     "Shop": "moling_camp",
+     "Talk": [
+      [
+       "보급장교",
+       "최후의 일전입니다. 필요한 군량과 인수를 빠짐없이 챙겨 가십시오."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "영천 장사성",
+   "Reason": "포위를 뚫다 추격에 몰려 장사성 안에서 성문을 지키고 있다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "영천 장사성",
+   "Reason": "관우 곁에서 장사성 남문과 북문을 수비하고 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "관중 장안 방면",
+   "Reason": "장안을 함락한 뒤 정예 기병을 추려 우회 행군 중이다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "관중 장안 방면",
+   "Reason": "장비 별동대와 함께 영천 구원로를 뚫고 있다"
+  },
+  "machao": {
+   "Where": "elsewhere",
+   "Place": "관중 장안 방면",
+   "Reason": "서량 정예 기병을 이끌고 장비와 함께 동진 중이다"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "본군 외곽 기병대",
+   "Reason": "장비 별동대와 연락을 취하며 서쪽 정찰을 맡고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "형주 후방 거점 양양을 수비하고 있다"
+  },
+  "mengda": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "상용군을 이끌고 양양 후방을 지키고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 보급로와 한수 수비를 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "본군 후방 행군대",
+   "Reason": "지친 병사들을 다독이며 본군 후미를 챙기고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "본군 보급대",
+   "Reason": "강행군 군량과 수레를 정리하고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "형주 후방 연락과 군량 보급을 총괄하고 있다"
+  }
+ }
+}

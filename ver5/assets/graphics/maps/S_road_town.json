@@ -101,8 +101,6 @@
   ["zhongyuan_cottage_4_r",-7,11,-8,-4],
   ["zhongyuan_cottage_4",7,-7,8,-4],
   ["zhongyuan_cottage_4",2,-5,8,-4],
-  ["zhongyuan_field_dry",-7,21,0,-8],
-  ["zhongyuan_field_dry",-2,21,0,-8],
   ["market_stall",2,16,0,-8],
   ["market_stall_cloth",5,16,0,-8],
   ["grain_sack",2,10,0,-8],
@@ -135,7 +133,14 @@
   ["signpost_arrow_se",16,4,0,-8],
   ["signpost_arrow_sw",13,12,0,-8],
   ["signpost_arrow_nw",4,5,0,-8],
-  ["signpost_arrow_ne",13,4,0,-8]
+  ["signpost_arrow_ne",13,4,0,-8],
+  ["zhongyuan_field_dry",14,-9,0,-8],
+  ["zhongyuan_field_dry",29,-9,0,-8],
+  ["zhongyuan_field_dry",24,1,0,-8],
+  ["zhongyuan_field_dry",-6,21,0,-8],
+  ["zhongyuan_field_dry",4,21,0,-8],
+  ["zhongyuan_field_dry",14,21,0,-8],
+  ["zhongyuan_field_dry",24,21,0,-8]
  ],
  "walls": [
   ["zhongyuan_twall",[-7,-9],[-2,-9]],

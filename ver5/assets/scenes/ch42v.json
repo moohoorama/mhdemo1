@@ -1,0 +1,120 @@
+{
+ "Scenes": {
+  "c42v-start": {
+   "Map": "S_fancheng_camp",
+   "Music": "suno-story",
+   "Nodes": [
+    "c42v-start",
+    "c42v-m00",
+    "c42v-m01",
+    "c42v-m02",
+    "c42v-m03",
+    "c42v-m04",
+    "c42v-m05",
+    "c42v-m06",
+    "c42v-m07",
+    "c42v-m08",
+    "c42v-m09",
+    "c42v-m10"
+   ],
+   "Cast": {
+    "유비": {"At": [10.75, 8.25], "Face": "SW"},
+    "제갈량": {"At": [9.25, 9.25], "Face": "NE"},
+    "방통": {"At": [8.25, 10.25], "Face": "NE"},
+    "서서": {"At": [12.25, 10.25], "Face": "NW"},
+    "조운": {"At": [12.75, 9.0], "Face": "NW"},
+    "전령": {"At": [10.75, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "messenger"}
+   },
+   "Beats": {
+    "c42v-m01": [
+     [
+      [{"Actor": "전령", "Move": [10.75, 10.0], "Face": "NE"}]
+     ]
+    ]
+   }
+  },
+  "c42v-end1": {
+   "Map": "S_field_road",
+   "Music": "quiet-water",
+   "Nodes": [
+    "c42v-end1",
+    "c42v-e100",
+    "c42v-e101",
+    "c42v-e102",
+    "c42v-e103",
+    "c42v-e104",
+    "c42v-e105",
+    "c42v-e106",
+    "c42v-e107",
+    "c42v-e108",
+    "c42v-e109",
+    "c42v-e110",
+    "c42v-e111"
+   ],
+   "Cast": {
+    "조조": {"At": [6.0, 5.0], "Face": "SE", "Hold": true},
+    "유비": {"At": [9.0, 5.0], "Face": "NW"}
+   },
+   "Beats": {
+    "c42v-e100": [
+     [
+      [{"Actor": "유비", "Move": [7.5, 5.0], "Face": "NW"}]
+     ]
+    ]
+   }
+  },
+  "c42v-end2": {
+   "Map": "S_changshe_wall",
+   "Music": "golden-bamboo",
+   "Nodes": [
+    "c42v-end2",
+    "c42v-e200",
+    "c42v-e201",
+    "c42v-e202",
+    "c42v-e203",
+    "c42v-e204",
+    "c42v-e205",
+    "c42v-e206"
+   ],
+   "Cast": {
+    "유비": {"At": [7.0, 2.5], "Face": "NE"},
+    "관우": {"At": [5.5, 2.5], "Face": "SE"},
+    "장비": {"At": [8.5, 2.5], "Face": "NW"}
+   },
+   "Beats": {}
+  },
+  "c42v-end3": {
+   "Map": "S_luoyang_hall",
+   "Music": "quiet-water",
+   "Nodes": [
+    "c42v-end3",
+    "c42v-e300",
+    "c42v-e301",
+    "c42v-e302",
+    "c42v-e303",
+    "c42v-e304",
+    "c42v-e305",
+    "c42v-e306",
+    "c42v-e307",
+    "c42v-e308",
+    "c42v-e309",
+    "c42v-e310",
+    "c42v-e311"
+   ],
+   "Ambient": [
+    {"CamAt": [6, 3]}
+   ],
+   "Cast": {
+    "헌제": {"At": [6.0, 1.0], "Face": "SW", "Hold": true, "Pose": "throne"},
+    "유비": {"At": [6.0, 6.0], "Face": "NE"}
+   },
+   "Beats": {
+    "c42v-e300": [
+     [
+      [{"Actor": "유비", "Move": [6.0, 4.0], "Face": "NE"}]
+     ]
+    ]
+   }
+  }
+ }
+}

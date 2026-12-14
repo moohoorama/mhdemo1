@@ -754,8 +754,12 @@
      "Trait": "evade_up"
     },
     {
-     "Level": 50,
+     "Level": 40,
      "Trait": "cross_strike"
+    },
+    {
+     "Level": 50,
+     "Trait": "emplaced_reach"
     },
     {
      "Level": 60,

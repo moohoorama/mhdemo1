@@ -1,0 +1,148 @@
+{
+ "Scenes": {
+  "c41v-start": {
+   "Map": "S_wudu_camp",
+   "Music": "golden-bamboo",
+   "Nodes": [
+    "c41v-start",
+    "c41v-a01",
+    "c41v-a02",
+    "c41v-a03",
+    "c41v-a04"
+   ],
+   "Ambient": [
+    {
+     "CamAt": [
+      16,
+      12
+     ]
+    }
+   ],
+   "Cast": {
+    "장비": {
+     "At": [
+      15.5,
+      12
+     ],
+     "Face": "SE"
+    },
+    "법정": {
+     "At": [
+      16.5,
+      12
+     ],
+     "Face": "NW"
+    },
+    "장임": {
+     "At": [
+      16,
+      13
+     ],
+     "Face": "NE"
+    }
+   },
+   "Beats": {
+    "c41v-a04": [
+     [
+      [
+       {
+        "Actor": "장비",
+        "Play": "action"
+       }
+      ]
+     ]
+    ]
+   }
+  },
+  "c41v-after": {
+   "Map": "S_changan_hall",
+   "Music": "suno-story",
+   "Nodes": [
+    "c41v-after",
+    "c41v-b01",
+    "c41v-b02",
+    "c41v-b03",
+    "c41v-b04",
+    "c41v-b05",
+    "c41v-b06",
+    "c41v-b07",
+    "c41v-b08",
+    "c41v-b09",
+    "c41v-b10"
+   ],
+   "Cast": {
+    "장비": {
+     "At": [
+      6,
+      1
+     ],
+     "Face": "SW"
+    },
+    "법정": {
+     "At": [
+      4,
+      3
+     ],
+     "Face": "SE"
+    },
+    "마초": {
+     "At": [
+      8,
+      3
+     ],
+     "Face": "NW"
+    },
+    "장임": {
+     "At": [
+      4,
+      5
+     ],
+     "Face": "NE"
+    },
+    "왕평": {
+     "At": [
+      8,
+      5
+     ],
+     "Face": "NW"
+    },
+    "전령": {
+     "At": [
+      6,
+      6
+     ],
+     "Face": "NE",
+     "Sprite": "messenger",
+     "Faction": "shu"
+    }
+   },
+   "Beats": {
+    "c41v-b03": [
+     [
+      [
+       {
+        "Actor": "전령",
+        "Move": [
+         6,
+         4
+        ],
+        "Face": "NE"
+       }
+      ]
+     ]
+    ],
+    "c41v-b06": [
+     [
+      [
+       {
+        "Actor": "장비",
+        "Emote": "exclaim",
+        "Face": "SW"
+       }
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}

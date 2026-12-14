@@ -1,0 +1,321 @@
+{
+ "Nodes": [
+  {
+   "ID": "c42v-start",
+   "Kind": "scene",
+   "Place": "방성 북쪽 길 — 허도 목전으로"
+  },
+  {
+   "ID": "c42v-m00",
+   "Kind": "narrate",
+   "Text": "번성을 넘어 신야와 방성을 지나 영천으로 치달리는 강행군이 이어졌다. 병사들은 지칠 대로 지쳐 있었으나, 북쪽에서 온 정찰병이 말을 몰아 달려왔다."
+  },
+  {
+   "ID": "c42v-m01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "아룁니다! 번성에서 빠진 조인의 군사가 완 남쪽 길을 틀어막았고, 관 장군께서는 동쪽으로 포위를 뚫다 추격에 몰려 영천 장사성에 갇히셨습니다!"
+  },
+  {
+   "ID": "c42v-m02",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "……이제야 판이 다 보이는구려. 완에서 관 장군을 죽이지 않고 굳이 장사성까지 몰아넣었습니다. 허도에서 하룻길입니다."
+  },
+  {
+   "ID": "c42v-m03",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 조조는 우리가 번성을 딴 뒤 숨 돌릴 틈도 없이 허도 코앞까지 뛰어들기를 기다린 것입니다. 군사들은 이미 강행군에 지쳐 있고, 적지 한복판입니다."
+  },
+  {
+   "ID": "c42v-m04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명. 자네 말이 처음부터 끝까지 다 맞았네."
+  },
+  {
+   "ID": "c42v-m05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "완에 보낸 것도 무리였고, 번성을 밟고 곧장 허도 목전까지 치고 올라가는 이 행군도 미친 짓이지."
+  },
+  {
+   "ID": "c42v-m06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……하지만 운장이 저 안에 있네. 굶주리고 다친 채로 성문 두 짝을 붙들고 있어. 내가 여기서 걸음을 멈추면, 평생 운장 얼굴을 못 보네."
+  },
+  {
+   "ID": "c42v-m07",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "주공. 장사성은 제가 자란 땅입니다. 서쪽으로 강을 등지고, 밤이면 동쪽에서 성 쪽으로 바람이 붑니다."
+  },
+  {
+   "ID": "c42v-m08",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "스무 해 전, 주공께서 황건적 진영에 불을 놓으시던 그 동쪽 숲 말씀입니까."
+  },
+  {
+   "ID": "c42v-m09",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "zhaoyun",
+   "Text": "조조가 그 숲을 비워 둘 리 없습니다. 자룡, 성문에 닿더라도 동쪽 숲에서 눈을 떼지 마십시오."
+  },
+  {
+   "ID": "c42v-m10",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "zhugeliang",
+   "Text": "명심하겠습니다."
+  },
+  {
+   "ID": "c42v-explore",
+   "Kind": "explore",
+   "Explore": "explore42v_camp",
+   "Text": "방성 북쪽 임시 진영 — 최종전 정비"
+  },
+  {
+   "ID": "c42v-m11",
+   "Kind": "narrate",
+   "Text": "그날 밤, 유비는 선봉을 이끌고 장사성 남쪽 포위망을 기습 돌파해 마침내 남문에 닿았다. 그러나 남쪽 진영이 생각보다 쉽게 열린 밤하늘 너머로, 거센 동풍이 불어오기 시작했다."
+  },
+  {
+   "ID": "c42v-battle",
+   "Kind": "battle",
+   "Stage": "B42V",
+   "Text": "영천 · 장사의 밤, 다시 — 출전 준비"
+  },
+  {
+   "ID": "c42v-end1",
+   "Kind": "scene",
+   "Place": "동쪽 숲 — 스무 해 만의 새벽"
+  },
+  {
+   "ID": "c42v-e100",
+   "Kind": "narrate",
+   "Text": "전투의 연기가 잦아든 새벽녘. 동쪽 숲 어귀 나무 밑에 조조가 검을 땅에 짚고 기대어 앉아 있었다. 유비가 혼자 걸어와 허리의 검을 풀어 발치에 내려놓고, 몇 걸음 앞에 마주 앉았다."
+  },
+  {
+   "ID": "c42v-e101",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "그날은 자리가 비어 있더니, 오늘은 제때 왔구려, 현덕."
+  },
+  {
+   "ID": "c42v-e102",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "caocao",
+   "Text": "……멀리 돌아왔소, 맹덕 공."
+  },
+  {
+   "ID": "c42v-e103",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "옛날 벼랑에서 제후들이 나를 비웃을 때, 오직 그대만 다가와 말했지. 힘이 모자랐을 뿐이라고."
+  },
+  {
+   "ID": "c42v-e104",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "……그 한마디에 다시 일어나 평생 힘을 모았는데, 결국 모자랐던 건 힘이 아니었나 보오."
+  },
+  {
+   "ID": "c42v-e105",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "caocao",
+   "Text": "나 역시 마찬가지요. 허도 후원에서 공이 천하의 영웅이라 불러 주지 않았다면, 평생 떠돌다 끝났을지도 모르오."
+  },
+  {
+   "ID": "c42v-e106",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "허…… 천둥 소리에 숟가락을 놓치던 사내가, 이제야 솔직한 말을 하는구려. 그 밤에 나눈 술이 아직도 아쉽소."
+  },
+  {
+   "ID": "c42v-e107",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "caocao",
+   "Text": "그 밤엔 정말로 간이 떨어지는 줄 알았소."
+  },
+  {
+   "ID": "c42v-e108",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "서로가 서로를 여기까지 끌고 왔으니, 미련은 없소. 천하의 영웅이 둘이라 했는데…… 이제 하나만 남았구려."
+  },
+  {
+   "ID": "c42v-e109",
+   "Kind": "say",
+   "Speaker": "caocao",
+   "Listener": "liubei",
+   "Text": "나머지는 살아남은 영웅의 몫이오, 현덕."
+  },
+  {
+   "ID": "c42v-e110",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "caocao",
+   "Text": "……편히 가시오, 맹덕 공."
+  },
+  {
+   "ID": "c42v-e111",
+   "Kind": "narrate",
+   "Text": "조조는 대답 대신 천천히 눈을 감았다. 손에서 풀린 검이 마른 낙엽 위로 기울어 누웠다. 동쪽 숲 사이로 새벽빛이 번지고, 유비는 한동안 자리를 뜨지 못한 채 조용히 그 곁을 지켰다."
+  },
+  {
+   "ID": "c42v-end2",
+   "Kind": "scene",
+   "Place": "장사성 남문 앞 — 세 형제의 아침"
+  },
+  {
+   "ID": "c42v-e200",
+   "Kind": "narrate",
+   "Text": "연기가 걷히는 장사성 앞. 붕대를 감은 관우, 갑옷이 흙먼지투성이인 장비, 유비 세 사람이 나란히 서 있었다."
+  },
+  {
+   "ID": "c42v-e201",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님. ……이번엔 정말로 죽는 줄 알았습니다."
+  },
+  {
+   "ID": "c42v-e202",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu",
+   "Text": "나도 그랬네."
+  },
+  {
+   "ID": "c42v-e203",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "허허, 둘째 형 입에서 그 소리가 다 나오네유. 형, 도원에서 한 약속 있잖여. 같은 날 죽는 건 한참 뒤로 미뤘으니, 오늘은 술이나 한잔 붓지유."
+  },
+  {
+   "ID": "c42v-e204",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "그래, 오늘은 그렇게 하세."
+  },
+  {
+   "ID": "c42v-e205",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhangfei",
+   "Text": "……익덕. 오늘만은 자네 말이 옳군."
+  },
+  {
+   "ID": "c42v-e206",
+   "Kind": "narrate",
+   "Text": "세 형제가 나란히 서서 아침 해가 떠오르는 영천 들판을 바라보았다."
+  },
+  {
+   "ID": "c42v-end3",
+   "Kind": "scene",
+   "Place": "허도 궁 — 사백 년의 짐"
+  },
+  {
+   "ID": "c42v-e300",
+   "Kind": "narrate",
+   "Text": "허도 궁전. 고요한 전각 안에 헌제가 앉아 있었다. 유비가 들어와 깊이 무릎을 꿇었다."
+  },
+  {
+   "ID": "c42v-e301",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "xiandi",
+   "Text": "폐하. 신 유비, 조조를 물리치고 이제야 용안을 뵙습니다. 이제 모든 병권을 거두어 폐하께 바치겠사옵니다."
+  },
+  {
+   "ID": "c42v-e302",
+   "Kind": "say",
+   "Speaker": "xiandi",
+   "Listener": "liubei",
+   "Text": "고개를 드시오, 황숙. 참으로 멀리 돌아오셨구려."
+  },
+  {
+   "ID": "c42v-e303",
+   "Kind": "say",
+   "Speaker": "xiandi",
+   "Listener": "liubei",
+   "Text": "……황숙. 솔직히 말하겠소. 짐은 처음부터 황제가 되고 싶었던 게 아니오."
+  },
+  {
+   "ID": "c42v-e304",
+   "Kind": "say",
+   "Speaker": "xiandi",
+   "Listener": "liubei",
+   "Text": "동탁과 이각, 조조의 손에 끌려다니며 그저 한 가지만 생각했소. 사백 년간 이어 온 한나라가 짐의 손에서 끝나는 일만은 막고 싶었을 뿐이오."
+  },
+  {
+   "ID": "c42v-e305",
+   "Kind": "narrate",
+   "Text": "헌제가 허리에서 의대조의 옥대를 풀어 유비의 손에 쥐여 주었다."
+  },
+  {
+   "ID": "c42v-e306",
+   "Kind": "say",
+   "Speaker": "xiandi",
+   "Listener": "liubei",
+   "Text": "그날 밤 몰래 건넨 약속을 황숙이 지켜 주었소. 이제 짐은 할 일을 다했으니, 이 옥대와 함께 천하의 짐을 황숙께 넘기려 하오."
+  },
+  {
+   "ID": "c42v-e307",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "xiandi",
+   "Text": "폐하, 아니 되옵니다! 신은 그저 한실의 신하로 남을 뿐이옵니다!"
+  },
+  {
+   "ID": "c42v-e308",
+   "Kind": "say",
+   "Speaker": "xiandi",
+   "Listener": "liubei",
+   "Text": "빼앗기는 것이 아니라, 짐이 평생 처음으로 제 뜻대로 내리는 명이오. 사백 년 한나라의 뒤를, 황숙께서 이어 주시오."
+  },
+  {
+   "ID": "c42v-e309",
+   "Kind": "narrate",
+   "Text": "유비가 오래 고개를 숙인 채, 떨리는 손으로 옥대를 받아 들었다."
+  },
+  {
+   "ID": "c42v-e310",
+   "Kind": "narrate",
+   "Text": "조조는 영천에서 생을 마쳤고, 위나라의 대군은 그날 밤 흩어졌다."
+  },
+  {
+   "ID": "c42v-e311",
+   "Kind": "narrate",
+   "Text": "이듬해, 유비는 한나라의 법통을 이어 보위에 올랐다. 백성들은 비로소 긴 전란의 끝을 보았다."
+  },
+  {
+   "ID": "c42v-end",
+   "Kind": "end",
+   "Text": "가상 루트 완결 — 한나라의 새벽"
+  }
+ ],
+ "Events": []
+}

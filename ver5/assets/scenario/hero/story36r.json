@@ -1,0 +1,258 @@
+{
+ "Nodes": [
+  {
+   "ID": "c36r-start",
+   "Kind": "scene",
+   "Place": "양평관 · 유비 진영"
+  },
+  {
+   "ID": "c36r-a01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 조조가 직접 대군을 이끌고 야곡을 넘어 한수 북안에 진을 쳤습니다. 서황·장합에 허저와 조홍까지 모두 앞선에 섰습니다."
+  },
+  {
+   "ID": "c36r-a02",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "조조 놈이 직접 내려왔다니 잘됐수! 이 기세로 한수를 건너가서 본진까지 밀어 버리시지요!"
+  },
+  {
+   "ID": "c36r-a03",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "zhangfei",
+   "Text": "안 됩니다, 장 장군. 조조의 대군과 야전에서 정면으로 부딪칠 까닭이 없습니다. 조조는 험한 야곡 너머에서 군량을 끌어오고 있으니, 시간이 갈수록 급한 쪽은 조조입니다."
+  },
+  {
+   "ID": "c36r-a04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "효직의 말이 옳소. 한수를 가운데 두고 남안 대영채를 굳게 지키며 버팁시다. 우리가 열흘만 흔들리지 않고 막아 내면, 조조는 아무것도 얻지 못한 채 물러날 것이오."
+  },
+  {
+   "ID": "c36r-a05",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "한수에서 병사가 건널 수 있는 여울은 서쪽·중앙·동쪽 세 곳뿐이오. 세 여울 어귀만 틀어막으면 조조 대군도 한꺼번에 들이치지 못하오."
+  },
+  {
+   "ID": "c36r-a06",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "중앙 여울과 영채 정면은 소장이 장비 장군과 함께 맡겠습니다. 적의 선봉이 영채 문턱을 넘지 못하게 하겠습니다."
+  },
+  {
+   "ID": "c36r-a07",
+   "Kind": "say",
+   "Speaker": "machao",
+   "Listener": "liubei",
+   "Text": "조조 곁에 허저가 따라왔다면, 동관에서 끝내지 못한 승부를 이번에 가리겠소. 중앙과 측면을 받치겠소."
+  },
+  {
+   "ID": "c36r-a08",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "서쪽 여울은 나와 왕 장군이 지키겠소. 장합이든 서황이든 강을 건너오면 화살비를 안겨 주지."
+  },
+  {
+   "ID": "c36r-a09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소. 전군 한수 남안 대영채로 나아가 방어선을 굳히시오!"
+  },
+  {
+   "ID": "c36r-explore-yangping",
+   "Kind": "explore",
+   "Explore": "explore36r_yangping",
+   "Opening": "c36r-open"
+  },
+  {
+   "ID": "c36r-battle",
+   "Kind": "battle",
+   "Stage": "B36R"
+  },
+  {
+   "ID": "c36r-after-camp",
+   "Kind": "scene",
+   "Place": "양평관 · 유비 진영"
+  },
+  {
+   "ID": "c36r-b01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "모두 수고했소. 열흘 넘게 조조의 파상 공세를 버텨 낸 덕분에 한중이 우리 손에 들어왔소."
+  },
+  {
+   "ID": "c36r-b02",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "조조 그 양반도 결국 꼬리를 내렸구먼! 이제 한중 창고부터 열어젖혀서 고기랑 술 좀 푸짐하게 먹어 봅시다!"
+  },
+  {
+   "ID": "c36r-b03",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공…… 척후가 북안과 남정 일대를 살피고 돌아왔습니다. 조조가 '계륵'이라 탄식하며 물러났으나, 패주한 것이 아닙니다."
+  },
+  {
+   "ID": "c36r-b04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fazheng",
+   "Text": "무슨 뜻이오, 효직?"
+  },
+  {
+   "ID": "c36r-b05",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "진형을 흐트러뜨리지 않고 안정적으로 장안으로 거두어 갔습니다. 그리고…… 남정과 북산의 군량고는 이미 텅 비어 있었습니다. 조조가 떠나기 전에 백성과 곡식을 죄다 장안으로 옮겨 놓은 것입니다."
+  },
+  {
+   "ID": "c36r-b06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "fazheng",
+   "Text": "……한중의 땅은 얻었으되, 창고는 비었다는 말이구려. 일단 성도로 돌아가 공명과 앞일을 의논합시다."
+  },
+  {
+   "ID": "c36r-after-chengdu",
+   "Kind": "scene",
+   "Place": "성도 · 관아"
+  },
+  {
+   "ID": "c36r-c01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명, 조조는 온전한 군세로 장안에 물러났고 한중의 창고는 비어 있었소. 성도 쌀값은 천정부지로 치솟고, 신하들 얼굴에도 수심이 가득하구려."
+  },
+  {
+   "ID": "c36r-c02",
+   "Kind": "say",
+   "Speaker": "liuba",
+   "Listener": "liubei",
+   "Text": "한중이라는 천험을 얻어 익주의 북쪽 문을 걸어 잠갔으니 손해는 아닙니다. 당장 곡식이 모자라도 장차 쓸모가 클 것입니다."
+  },
+  {
+   "ID": "c36r-c03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "유파 공의 말이 틀리진 않으나, 빈 곳간을 보고 흔들리는 인심은 어찌 다스린단 말이오."
+  },
+  {
+   "ID": "c36r-c04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 한중왕의 자리에 오르십시오."
+  },
+  {
+   "ID": "c36r-c05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "한중왕이라니? 조조가 스스로 위왕이라 칭한 것을 욕하던 내가 어찌 왕위에 오른단 말이오?"
+  },
+  {
+   "ID": "c36r-c06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "조조가 진형을 온전히 거두고 물러났으니, 바깥에서는 이 싸움을 온전한 승리로 보지 않을 수 있습니다. 주공께서 한중왕에 오르셔야 천하가 조조의 철수를 패퇴로 여기고, 흔들리는 신하들의 마음도 높은 자리로 채울 수 있습니다."
+  },
+  {
+   "ID": "c36r-c07",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "군사의 말씀이 지당합니다, 주공. 지금 인심을 붙잡을 길은 그뿐입니다."
+  },
+  {
+   "ID": "c36r-c08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……알겠소, 공명. 흔들리는 마음을 붙잡기 위해서라면, 내가 한중왕의 이름을 받겠소."
+  },
+  {
+   "ID": "c36r-altar",
+   "Kind": "scene",
+   "Place": "면양 · 한중왕 대단장"
+  },
+  {
+   "ID": "c36r-d01",
+   "Kind": "narrate",
+   "Text": "가을이 깊어 갈 무렵, 면양 들판에 단을 쌓고 삼군과 문무백관이 늘어선 가운데 유비가 한중왕의 자리에 오른다."
+  },
+  {
+   "ID": "c36r-d02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "all",
+   "Text": "삼군과 백관은 들으라! 오늘 우리 주공께서 한중을 평정하고 천하 앞에 한중왕의 자리에 오르시노라!"
+  },
+  {
+   "ID": "c36r-d03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "내 오늘 한중왕의 이름을 받노니, 반드시 간신을 물리치고 한실의 사직을 바로 세우리라!"
+  },
+  {
+   "ID": "c36r-d04",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "한중왕 만세! 우리 형님 만세!"
+  },
+  {
+   "ID": "c36r-d05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "……공명, 형주의 운장에게도 전장군 인수와 이 소식을 전하게. 홀로 형주를 지키는 운장이 늘 마음에 걸리는구려."
+  },
+  {
+   "ID": "c36r-d06",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "예, 주공. 곧바로 사자를 형주로 보내겠습니다."
+  },
+  {
+   "ID": "c36r-end",
+   "Kind": "end"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "c36r-open",
+   "Kind": "scene",
+   "Place": "양평관 · 유비 진영"
+  },
+  {
+   "ID": "c36r-o01",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "all",
+   "Text": "한수 북안에 조조의 깃발이 가득합니다. 채비를 마치는 대로 남안 대영채로 나가시지요."
+  },
+  {
+   "ID": "c36r-open-back",
+   "Kind": "back"
+  }
+ ]
+}

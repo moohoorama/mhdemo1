@@ -41,9 +41,9 @@
    "Music": "quiet-water",
    "Nodes": ["c14-e-sword", "c14-sw01", "c14-sw02", "c14-sw03", "c14-sw04", "c14-sw05", "c14-sw06"],
    "Cast": {
-    "유비": {"At": [8, 7], "Face": "NW"},
-    "미축": {"At": [8, 6], "Face": "SE"},
-    "미방": {"At": [10, 6], "Face": "SW"}
+    "유비": {"At": [9, 10], "Face": "NW"},
+    "미축": {"At": [9, 9], "Face": "SE"},
+    "미방": {"At": [11, 9], "Face": "SW"}
    },
    "Beats": {
     "c14-sw05": [

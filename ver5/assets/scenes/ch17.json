@@ -486,18 +486,18 @@
    "Nodes": ["c17-death", "c17-z01", "c17-z02", "c17-z03", "c17-z04"],
    "Ambient": [{"CamAt": [14, 4]}],
    "Cast": {
-    "유비": {"At": [14, 3], "Face": "SW", "Off": true},
-    "허저": {"At": [14, 6], "Face": "NE"},
-    "위병#1": {"At": [12, 5], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
-    "위병#2": {"At": [15, 5], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
-    "위병#3": {"At": [12, 7], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
-    "위병#4": {"At": [15, 7], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
-    "위병#5": {"At": [14, 8], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"}
+    "유비": {"At": [17, 3], "Face": "SW", "Off": true},
+    "허저": {"At": [17, 6], "Face": "NE"},
+    "위병#1": {"At": [15, 5], "Face": "SE", "Faction": "wei", "Sprite": "light_infantry"},
+    "위병#2": {"At": [18, 5], "Face": "SW", "Faction": "wei", "Sprite": "light_infantry"},
+    "위병#3": {"At": [15, 7], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"},
+    "위병#4": {"At": [18, 7], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry"},
+    "위병#5": {"At": [17, 8], "Face": "NE", "Faction": "wei", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c17-z01": [
      [
-      [{"Actor": "유비", "Move": [14, 4], "Enter": [14, 3], "Face": "SW"}],
+      [{"Actor": "유비", "Move": [17, 4], "Enter": [17, 3], "Face": "SW"}],
       [{"Actor": "유비", "Emote": "…"}]
      ],
      [
@@ -513,7 +513,7 @@
      [
      ],
      [
-      [{"Actor": "허저", "Move": [14, 5], "Speed": 1.6}],
+      [{"Actor": "허저", "Move": [17, 5], "Speed": 1.6}],
       [{"Actor": "허저", "Play": "action"}, {"Effect": "flash"}, {"Shake": 0.5}]
      ]
     ]

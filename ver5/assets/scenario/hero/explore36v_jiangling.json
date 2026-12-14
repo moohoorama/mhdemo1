@@ -3,8 +3,8 @@
  "Start": {
   "Area": "town",
   "At": [
-   10,
-   16
+   13,
+   17
   ],
   "Face": "SW"
  },
@@ -15,14 +15,14 @@
    "PopulationNote": "오군 삼면 포위 직전 강릉 성안 수비 점검을 위해 핵심 인원과 수비병·주민만 배치",
    "Music": "quiet-water",
    "At": [
-    10,
-    16
+    13,
+    17
    ],
    "People": {
     "이적": {
      "At": [
       6,
-      16
+      17
      ],
      "Face": "NE",
      "Sortie": {
@@ -37,7 +37,7 @@
     },
     "미축": {
      "At": [
-      14,
+      19,
       16
      ],
      "Face": "NW",
@@ -51,7 +51,7 @@
     "성문 근위병#1": {
      "At": [
       0,
-      15
+      16
      ],
      "Face": "SE",
      "Sprite": "guards",
@@ -70,7 +70,7 @@
     "성문 근위병#2": {
      "At": [
       2,
-      16
+      17
      ],
      "Face": "SE",
      "Sprite": "guards",
@@ -88,8 +88,8 @@
     },
     "강릉 백성": {
      "At": [
-      12,
-      20
+      17,
+      24
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
@@ -104,8 +104,8 @@
     },
     "대장장이": {
      "At": [
-      16,
-      20
+      21,
+      26
      ],
      "Face": "SW",
      "Sprite": "blacksmith_noncombat",
@@ -114,8 +114,8 @@
     },
     "도구 상인": {
      "At": [
-      20,
-      20
+      27,
+      24
      ],
      "Face": "SW",
      "Sprite": "merchant_noncombat",

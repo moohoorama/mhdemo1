@@ -1,0 +1,184 @@
+{
+ "Hero": "zhangfei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   30,
+   24
+  ],
+  "Face": "SE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_wudu_camp",
+   "Name": "진창 군영",
+   "Music": "golden-bamboo",
+   "PopulationNote": "41v 장안 공략전 출진 직전 진창 전진 군영. 장비 서부군 핵심 지휘관만 배치",
+   "At": [
+    30,
+    24
+   ],
+   "People": {
+    "법정": {
+     "At": [
+      33,
+      24
+     ],
+     "Face": "NW",
+     "Sortie": {
+      "Ask": "서량군과 함께 장안 공략전에 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "fazheng",
+       "북쪽 진채는 곽회, 남쪽 진채는 장합, 장안성은 조홍이 지키고 있습니다. 마초 장군의 서량 기병이 북쪽을 치는 사이 우리가 남쪽 장합 진채를 뚫고 장안성으로 합류합시다."
+      ]
+     ]
+    },
+    "장임": {
+     "At": [
+      32,
+      26
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhangren",
+       "장합은 진채 방어에 능한 장수입니다. 정면으로 서두르기보다 보병과 궁병이 호흡을 맞춰야 합니다."
+      ]
+     ]
+    },
+    "왕평": {
+     "At": [
+      28,
+      26
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "wangping",
+       "보병 대열은 모두 준비를 마쳤습니다. 장안성까지 한 번에 밀어붙이겠습니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "제갈량·조운과 함께 번성 공략전을 치르고 있다"
+  },
+  "guanyu": {
+   "Where": "elsewhere",
+   "Place": "남양 · 완성 방면",
+   "Reason": "기병 선발대를 이끌고 완성 구원에 나섰다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 본군을 보좌해 번성을 공략 중이다"
+  },
+  "pangtong": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 본군 참모로 번성 전선에 있다"
+  },
+  "xushu": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 본군과 함께 번성 방면으로 북상했다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 본군 호위 및 선봉을 맡고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "남양 · 완성 방면",
+   "Reason": "관우 기병 선발대에 합류해 출진했다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "남양 · 완성 방면",
+   "Reason": "관우 기병 선발대 선봉으로 출진했다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 본군 중보병을 이끌고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "양양 후방 수비를 맡고 있다"
+  },
+  "chendao": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 친위대를 이끌고 있다"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "형북 · 번성 방면",
+   "Reason": "유비 본군과 함께 출진했다"
+  },
+  "guanping": {
+   "Where": "elsewhere",
+   "Place": "남양 · 완성 방면",
+   "Reason": "관우 선발대에 동행했다"
+  },
+  "zhoucang": {
+   "Where": "elsewhere",
+   "Place": "남양 · 완성 방면",
+   "Reason": "관우 선발대에 동행했다"
+  },
+  "mifang": {
+   "Where": "elsewhere",
+   "Place": "강릉성",
+   "Reason": "강릉 후방 보급을 맡고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "북벌 군량 수송을 맡고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "강릉성",
+   "Reason": "강동 방면 연락을 맡고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "형주 후방 행정을 맡고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "양양성",
+   "Reason": "형북 정찰 보고를 정리하고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도성",
+   "Reason": "익주 후방 행정을 맡고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "강릉성",
+   "Reason": "강동 강화 연락을 맡고 있다"
+  },
+  "mengda": {
+   "Where": "elsewhere",
+   "Place": "상용성",
+   "Reason": "상용 수비를 맡고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "진창 군영",
+   "Reason": "서부군 발석거·공성 병력을 점검하고 있다"
+  }
+ }
+}

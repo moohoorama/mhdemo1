@@ -1,0 +1,225 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   26,
+   26
+  ],
+  "Face": "NE"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_yangping_pass",
+   "Name": "양평관 · 유비 진영",
+   "Music": "golden-bamboo",
+   "At": [
+    26,
+    26
+   ],
+   "People": {
+    "법정": {
+     "At": [
+      24,
+      24
+     ],
+     "Face": "SE",
+     "Sortie": {
+      "Ask": "한수 남안 대영채로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "fazheng",
+       "한수 남안 영채만 열흘 굳게 버티면 조조가 먼저 지칩니다. 채비가 끝났으면 나가시지요."
+      ]
+     ]
+    },
+    "장비": {
+     "At": [
+      28,
+      24
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "zhangfei",
+       "조조가 직접 내려왔다니 중앙 영채 앞은 나한테 맡겨유! 강 건너오는 놈들 족족 물에 빠뜨려 줄 테니!"
+      ]
+     ]
+    },
+    "조운": {
+     "At": [
+      30,
+      26
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "zhaoyun",
+       "중앙 여울과 영채 문 앞은 소장이 빈틈없이 막겠습니다. 적의 파상 공세가 거세겠지만 물러서지 않겠습니다."
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      22,
+      27
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "huangzhong",
+       "서쪽 여울은 내가 지키겠소. 장합이나 서황이 건너오려 들면 화살 맛을 단단히 보여 주지."
+      ]
+     ]
+    },
+    "마초": {
+     "At": [
+      32,
+      27
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "machao",
+       "조조 곁에 허저가 따라왔다 들었소. 동관에서 끝내지 못한 승부를 이번에 가리겠소."
+      ]
+     ]
+    },
+    "왕평": {
+     "At": [
+      26,
+      29
+     ],
+     "Face": "NE",
+     "Talk": [
+      [
+       "wangping",
+       "한수에서 건널 수 있는 여울은 서쪽·중앙·동쪽 세 곳뿐이오. 여울 어귀를 잡으면 수적으로 밀려도 버틸 만하오."
+      ]
+     ]
+    },
+    "위연": {
+     "At": [
+      34,
+      28
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "weiyan",
+       "동쪽 여울은 내게 맡기시오. 강을 건너오는 놈들의 허리를 끊어 놓겠소."
+      ]
+     ]
+    },
+    "보급 상인": {
+     "At": [
+      38,
+      26
+     ],
+     "Face": "SW",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "dingjun_depot"
+    },
+    "진영 병사#1": {
+     "At": [
+      38,
+      29
+     ],
+     "Face": "NW",
+     "Sprite": "light_infantry",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "조조 진영에서 밤마다 탈영병이 나온다더군요. 야곡 길이 워낙 험해서 군량이 제때 못 넘어오는 모양입니다."
+      ]
+     ]
+    },
+    "진영 병사#2": {
+     "At": [
+      22,
+      29
+     ],
+     "Face": "NE",
+     "Sprite": "archer",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "성도에서 보낸 군량 수레가 또 늦어졌습니다. 새 돈이 풀리고 쌀 구하기가 하늘의 별 따기라나요……."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 내정과 후방 군량 보급을 맡고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 성곽 수비와 후방 치안을 맡고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 행정과 문서를 정리하고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 제갈량을 보좌하고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "후방 행정을 돕고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 관아에서 사절 응대를 맡고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 외교와 행정을 맡고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 재정과 보급 장부를 맡고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 내정을 돕고 있다"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "양평관 · 대기 진영",
+   "Reason": "서량 기병을 정비하며 출전을 기다리고 있다"
+  },
+  "yanyan": {
+   "Where": "elsewhere",
+   "Place": "양평관 · 대기 진영",
+   "Reason": "연노병 대열을 정비하며 출전을 기다리고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "양평관 · 대기 진영",
+   "Reason": "공성 병기와 보급을 정비하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "양평관 · 대기 진영",
+   "Reason": "진영 외곽 경계와 출전을 준비하고 있다"
+  }
+ }
+}

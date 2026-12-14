@@ -3,8 +3,8 @@
  "Start": {
   "Area": "town",
   "At": [
-   10,
-   16
+   13,
+   17
   ],
   "Face": "SW"
  },
@@ -12,18 +12,22 @@
   "town": {
    "Map": "S_jiangling",
    "Name": "강릉성",
-   "Grass": {"hue": 14, "sat": 1.3, "val": 0.86},
+   "Grass": {
+    "hue": 14,
+    "sat": 1.3,
+    "val": 0.86
+   },
    "PopulationNote": "말릉 원정 후 강릉 귀환 시점. 백성들의 육손 소문과 핵심 막료만 배치",
    "Music": "quiet-water",
    "At": [
-    10,
-    16
+    13,
+    17
    ],
    "People": {
     "제갈량": {
      "At": [
       6,
-      16
+      17
      ],
      "Face": "NE",
      "Sortie": {
@@ -39,7 +43,7 @@
     "방통": {
      "At": [
       8,
-      16
+      17
      ],
      "Face": "NE",
      "Talk": [
@@ -51,7 +55,7 @@
     },
     "조운": {
      "At": [
-      12,
+      17,
       16
      ],
      "Face": "NW",
@@ -64,8 +68,8 @@
     },
     "강릉 노인": {
      "At": [
-      10,
-      20
+      13,
+      24
      ],
      "Face": "NE",
      "Sprite": "commoner_elder",
@@ -80,8 +84,8 @@
     },
     "강릉 아낙": {
      "At": [
-      14,
-      19
+      19,
+      23
      ],
      "Face": "NW",
      "Sprite": "commoner_woman",
@@ -97,7 +101,7 @@
     "강릉 사내": {
      "At": [
       6,
-      20
+      24
      ],
      "Face": "NE",
      "Sprite": "commoner_man",

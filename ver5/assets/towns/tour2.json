@@ -4,11 +4,11 @@
  "Start": "zhuo",
  "Areas": {
   "zhuo": {"Map": "S_zhuo", "Name": "탁군 성 안", "At": [7, 11], "Exits": [
-   {"Name": "관사", "At": [20, 9], "Object": [20, 7], "To": "office"},
-   {"Name": "저택", "At": [7, 5], "Object": [5, 5], "To": "mansion"},
-   {"Name": "무기점", "At": [19, 9], "Object": [19, 7], "To": "weapons"},
-   {"Name": "주점", "At": [8, 21], "Object": [9, 19], "To": "tavern"},
-   {"Name": "도구점", "At": [29, 9], "Object": [29, 7], "To": "tools"},
+   {"Name": "관사", "At": [24, 9], "Object": [24, 6], "To": "office"},
+   {"Name": "저택", "At": [25, 23], "Object": [26, 20], "To": "mansion"},
+   {"Name": "무기점", "At": [16, 29], "Object": [13, 29], "To": "weapons"},
+   {"Name": "주점", "At": [9, 23], "Object": [10, 21], "To": "tavern"},
+   {"Name": "도구점", "At": [36, 9], "Object": [36, 7], "To": "tools"},
    {"Name": "관문으로", "At": [-1, 11], "To": "checkpoint"}
   ]},
   "office": {"Map": "S_zhuo_office", "Name": "관사", "Zoom": 3, "At": [7, 7], "Exits": [{"Name": "거리로", "At": [13, 9], "To": "zhuo"}]},

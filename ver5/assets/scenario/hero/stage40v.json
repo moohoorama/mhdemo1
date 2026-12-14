@@ -1,13 +1,13 @@
 {
  "ID": "B40V",
- "Name": "번성 · 열린 문",
+ "Name": "번성 공략전",
  "Faction": "wei",
  "Weather": "clear",
  "Map": "map40v.json",
  "Width": 0,
  "Height": 0,
- "Max": 9,
- "TurnLimit": 16,
+ "Max": 10,
+ "TurnLimit": 22,
  "Required": [
   "liubei",
   "zhugeliang",
@@ -16,8 +16,6 @@
  "Excluded": [
   "guanyu",
   "guanping",
-  "huangzhong",
-  "weiyan",
   "zhoucang",
   "zhangfei",
   "fazheng",
@@ -32,39 +30,39 @@
   },
   {
    "Faction": "wei",
-   "Name": "조위군"
+   "Name": "조조군"
   }
  ],
  "Areas": [
   {
    "ID": 1,
    "Rect": {
-    "X": 6,
-    "Y": 19,
-    "W": 7,
-    "H": 4
+    "X": 7,
+    "Y": 21,
+    "W": 11,
+    "H": 3
    },
-   "Name": "한수 북안 도하지",
+   "Name": "한수 북안 출진지",
    "Description": "유비 본군 출진 지점"
   },
   {
    "ID": 2,
    "Rect": {
-    "X": 7,
-    "Y": 14,
-    "W": 3,
-    "H": 3
+    "X": 9,
+    "Y": 13,
+    "W": 6,
+    "H": 4
    },
-   "Name": "번성 관청",
-   "Description": "번성 내부 관청 구역"
+   "Name": "번성 내부",
+   "Description": "번성 성벽 안쪽 구역"
   },
   {
    "ID": 3,
    "Rect": {
-    "X": 13,
+    "X": 17,
     "Y": 14,
-    "W": 5,
-    "H": 2
+    "W": 6,
+    "H": 3
    },
    "Name": "동쪽 보급 진영",
    "Description": "만총과 하후상이 치중을 모아 둔 곳간 구역"
@@ -72,24 +70,24 @@
   {
    "ID": 4,
    "Rect": {
-    "X": 13,
+    "X": 17,
     "Y": 3,
-    "W": 4,
-    "H": 3
+    "W": 6,
+    "H": 4
    },
-   "Name": "신야성",
-   "Description": "북동쪽 신야성 내부"
+   "Name": "신야성 내부",
+   "Description": "북동쪽 신야성 내부 구역"
   },
   {
    "ID": 5,
    "Rect": {
-    "X": 13,
+    "X": 18,
     "Y": 0,
     "W": 3,
     "H": 2
    },
    "Name": "북쪽 완성 방면 길",
-   "Description": "위군 북상 철수 출구"
+   "Description": "조조군 북상 철수 출구"
   }
  ],
  "Groups": [
@@ -105,122 +103,153 @@
  ],
  "Allies": [
   {
-   "X": 8,
-   "Y": 19
+   "X": 11,
+   "Y": 21
   },
   {
-   "X": 9,
-   "Y": 19
-  },
-  {
-   "X": 7,
-   "Y": 19
+   "X": 12,
+   "Y": 21
   },
   {
    "X": 10,
-   "Y": 19
+   "Y": 21
   },
   {
-   "X": 8,
-   "Y": 20
+   "X": 13,
+   "Y": 21
   },
   {
    "X": 9,
-   "Y": 20
-  },
-  {
-   "X": 7,
-   "Y": 20
-  },
-  {
-   "X": 10,
-   "Y": 20
+   "Y": 22
   },
   {
    "X": 11,
-   "Y": 20
+   "Y": 22
+  },
+  {
+   "X": 12,
+   "Y": 22
+  },
+  {
+   "X": 14,
+   "Y": 22
+  },
+  {
+   "X": 10,
+   "Y": 23
+  },
+  {
+   "X": 13,
+   "Y": 23
   }
  ],
  "Enemies": [
   {
+   "Character": "troop_footman",
+   "X": 11,
+   "Y": 17,
+   "Facing": "SW",
+   "Group": "gate-guard",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.06
+  },
+  {
    "Character": "caoren",
-   "X": 8,
-   "Y": 15,
-   "Facing": "SW",
-   "Group": "fancheng",
-   "Policy": "react",
-   "Rank": "commander",
-   "Shift": -0.07
-  },
-  {
-   "Character": "troop_footman",
-   "X": 8,
-   "Y": 16,
-   "Facing": "SW",
-   "Group": "fancheng",
-   "Policy": "react",
-   "Rank": "troop",
-   "Class": "pikeman",
-   "Equipment": [
-    "steel_spear",
-    "iron_armor"
-   ],
-   "Shift": -0.11
-  },
-  {
-   "Character": "troop_footman",
-   "X": 9,
-   "Y": 16,
-   "Facing": "SW",
-   "Group": "fancheng",
-   "Policy": "react",
-   "Rank": "troop",
-   "Shift": -0.11
-  },
-  {
-   "Character": "troop_archer",
-   "X": 9,
-   "Y": 15,
-   "Facing": "SW",
-   "Group": "fancheng",
-   "Policy": "react",
-   "Rank": "troop",
-   "Shift": -0.11
-  },
-  {
-   "Character": "troop_archer",
-   "X": 7,
-   "Y": 15,
-   "Facing": "SW",
-   "Group": "fancheng",
-   "Policy": "react",
-   "Rank": "troop",
-   "Shift": -0.11
-  },
-  {
-   "Character": "troop_footman",
-   "X": 8,
-   "Y": 18,
-   "Facing": "SW",
-   "Group": "fancheng",
-   "Policy": "react",
-   "Rank": "troop",
-   "Shift": -0.11
-  },
-  {
-   "Character": "troop_footman",
-   "X": 3,
+   "X": 11,
    "Y": 14,
    "Facing": "SW",
-   "Group": "west-camp",
-   "Policy": "react",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "commander",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_scholar",
+   "X": 12,
+   "Y": 14,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
    "Rank": "troop",
-   "Class": "pikeman",
-   "Equipment": [
-    "steel_spear",
-    "iron_armor"
-   ],
-   "Shift": -0.11
+   "Class": "minister",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_archer",
+   "X": 10,
+   "Y": 15,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_archer",
+   "X": 12,
+   "Y": 15,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_archer",
+   "X": 11,
+   "Y": 16,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 10,
+   "Y": 14,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 13,
+   "Y": 15,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 16,
+   "Facing": "SW",
+   "Group": "fancheng",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_footman",
+   "X": 4,
+   "Y": 15,
+   "Facing": "SW",
+   "Group": "west-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.06
   },
   {
    "Character": "troop_archer",
@@ -228,92 +257,143 @@
    "Y": 14,
    "Facing": "SW",
    "Group": "west-camp",
-   "Policy": "react",
+   "Policy": "hold",
    "Rank": "troop",
-   "Shift": -0.11
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
   },
   {
    "Character": "troop_footman",
+   "X": 3,
+   "Y": 15,
+   "Facing": "SW",
+   "Group": "west-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_archer",
    "X": 5,
    "Y": 14,
    "Facing": "SW",
    "Group": "west-camp",
-   "Policy": "react",
+   "Policy": "hold",
    "Rank": "troop",
-   "Shift": -0.11
+   "Shift": -0.06
   },
   {
    "Character": "manchong",
-   "X": 15,
+   "X": 19,
    "Y": 14,
    "Facing": "SW",
    "Group": "east-camp",
-   "Policy": "react",
+   "Policy": "hold",
    "Rank": "officer",
-   "Shift": -0.07
+   "Shift": -0.06
   },
   {
    "Character": "xiahoushang",
-   "X": 14,
+   "X": 18,
    "Y": 14,
    "Facing": "SW",
    "Group": "east-camp",
-   "Policy": "react",
+   "Policy": "hold",
    "Rank": "officer",
-   "Shift": -0.07
+   "Shift": -0.06
   },
   {
    "Character": "troop_footman",
-   "X": 14,
+   "X": 19,
    "Y": 15,
    "Facing": "SW",
    "Group": "east-camp",
-   "Policy": "react",
+   "Policy": "hold",
    "Rank": "troop",
-   "Class": "pikeman",
-   "Equipment": [
-    "steel_spear",
-    "iron_armor"
-   ],
-   "Shift": -0.11
+   "Class": "guards",
+   "Shift": -0.06
   },
   {
    "Character": "troop_archer",
-   "X": 16,
+   "X": 20,
    "Y": 14,
    "Facing": "SW",
    "Group": "east-camp",
-   "Policy": "react",
+   "Policy": "hold",
    "Rank": "troop",
-   "Shift": -0.11
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
   },
   {
-   "Character": "troop_cavalry",
-   "X": 14,
+   "Character": "troop_archer",
+   "X": 21,
+   "Y": 15,
+   "Facing": "SW",
+   "Group": "east-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_footman",
+   "X": 19,
    "Y": 7,
    "Facing": "SW",
    "Group": "xinye",
    "Policy": "hold",
    "Rank": "troop",
-   "Shift": -0.11
+   "Class": "guards",
+   "Shift": -0.06
   },
   {
    "Character": "troop_archer",
-   "X": 14,
+   "X": 18,
    "Y": 5,
    "Facing": "SW",
    "Group": "xinye",
    "Policy": "hold",
    "Rank": "troop",
-   "Shift": -0.11
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_archer",
+   "X": 20,
+   "Y": 5,
+   "Facing": "SW",
+   "Group": "xinye",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 19,
+   "Y": 4,
+   "Facing": "SW",
+   "Group": "xinye",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.06
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 18,
+   "Y": 6,
+   "Facing": "SW",
+   "Group": "xinye",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.06
   }
  ],
  "Victory": [
   {
    "If": [
-    "any:[at:liubei:2, defeated:caoren]"
+    "any:[at:liubei:4, !alive:enemy>=1]"
    ],
-   "Text": "유비가 번성 관청에 도달하거나 조인을 격파한다"
+   "Text": "유비가 신야성에 도달하거나 조조군을 모두 격퇴한다"
   }
  ],
  "Defeat": [
@@ -337,12 +417,12 @@
      "Lines": [
       {
        "Actor": "caoren",
-       "Text": "유비가 강을 건넌다. 성문 앞까지 끌어들이되, 불필요하게 병력을 소모하지 마라.",
+       "Text": "성문 근위병과 연노·발석거는 한 치도 물러서지 마라. 유비군이 성문 안으로 발을 들이지 못하게 막아라!",
        "Listener": "all"
       },
       {
        "Actor": "liubei",
-       "Text": "운장이 완에 자리를 잡았네. 번성과 동쪽 보급 진영을 단숨에 밀어붙이세!",
+       "Text": "번성 수비가 단단하군. 성문부터 뚫고 성 안으로 밀고 들어가세!",
        "Listener": "all"
       }
      ]
@@ -350,83 +430,24 @@
    ]
   },
   {
-   "ID": "granary-captured",
+   "ID": "fancheng-breached",
    "If": [
-    "at:ally:3",
-    "!round>=6"
+    "alldefeated:gate-guard",
+    "at:ally:2"
    ],
    "Do": [
     {
      "Kind": "flag",
      "Flags": {
-      "flag-b40v-granary": 1
+      "flag-b40v-breached": 1
      }
-    },
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "liubei",
-       "Text": "동쪽 보급 진영의 곳간을 먼저 확보했군. 치중을 빠짐없이 챙겨 두게!",
-       "Listener": "all"
-      }
-     ]
     }
    ]
   },
   {
-   "ID": "outer-line-comment",
+   "ID": "caoren-retreat-xinye",
    "If": [
-    "round>=3",
-    "turnstart:ally",
-    "alive:zhaoyun"
-   ],
-   "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhaoyun",
-       "Text": "적의 방비가 생각보다 얇습니다! 밀어붙이겠습니다!",
-       "Listener": "liubei"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ID": "east-withdraw-turn6",
-   "If": [
-    "round>=6",
-    "turnstart:enemy",
-    "any:[alive:manchong, alive:xiahoushang]"
-   ],
-   "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "manchong",
-       "Text": "신야 방면 퇴로가 닫히기 전에 빠진다. 솥 하나라도 버리지 말고 대오를 맞춰라!",
-       "Listener": "all"
-      }
-     ]
-    },
-    {
-     "Kind": "ai",
-     "Targets": [
-      "east-camp",
-      "xinye"
-     ],
-     "Policy": "flee",
-     "GoalArea": 5
-    }
-   ]
-  },
-  {
-   "ID": "caoren-withdraw-turn8",
-   "If": [
-    "round>=8",
+    "flag:flag-b40v-breached",
     "turnstart:enemy",
     "alive:caoren"
    ],
@@ -436,24 +457,209 @@
      "Lines": [
       {
        "Actor": "caoren",
-       "Text": "완성이 이미 적 손에 넘어갔다. 외성에 묶여 주력을 잃을 수는 없다. 전군, 북쪽 신야로 물러나라!",
-       "Listener": "all"
-      },
-      {
-       "Actor": "liubei",
-       "Text": "조인이 끝내 성을 버리는군. 무리해서 쫓지 말고 성 안부터 수습하게.",
+       "Text": "성문이 뚫렸다! 번성과 외곽 울타리에 묶여 병력을 잃을 수는 없다. 전군, 신야성으로 물러나라!",
        "Listener": "all"
       }
      ]
     },
     {
+     "Kind": "buff",
+     "Targets": [
+      "fancheng",
+      "west-camp",
+      "east-camp"
+     ],
+     "Stat": "speed",
+     "Value": 2,
+     "Turns": 3
+    },
+    {
      "Kind": "ai",
      "Targets": [
       "fancheng",
-      "west-camp"
+      "west-camp",
+      "east-camp"
+     ],
+     "Policy": "march",
+     "GoalArea": 4
+    }
+   ]
+  },
+  {
+   "ID": "fancheng-retreat-xinye-fallback",
+   "If": [
+    "flag:flag-b40v-breached",
+    "turnstart:enemy",
+    "!alive:caoren"
+   ],
+   "Do": [
+    {
+     "Kind": "buff",
+     "Targets": [
+      "fancheng",
+      "west-camp",
+      "east-camp"
+     ],
+     "Stat": "speed",
+     "Value": 2,
+     "Turns": 3
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "fancheng",
+      "west-camp",
+      "east-camp"
+     ],
+     "Policy": "march",
+     "GoalArea": 4
+    }
+   ]
+  },
+  {
+   "ID": "xinye-regroup-defend",
+   "Every": 1,
+   "If": [
+    "flag:flag-b40v-breached",
+    "!flag:flag-b40v-retreat-north",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "fancheng@area:4",
+      "west-camp@area:4",
+      "east-camp@area:4"
+     ],
+     "Policy": "hold"
+    }
+   ]
+  },
+  {
+   "ID": "all-retreat-north-caoren",
+   "If": [
+    "!alive:enemy>=9",
+    "turnstart:enemy",
+    "alive:caoren"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "더 버틸 이유가 없다. 전군, 북쪽 완성 방면으로 일제히 철수하라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "all-retreat-north-manchong",
+   "If": [
+    "!alive:enemy>=9",
+    "turnstart:enemy",
+    "alive:manchong"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "manchong",
+       "Text": "치중을 거두고 대오를 맞춰 북쪽으로 빠져라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "all-retreat-north-xiahoushang",
+   "If": [
+    "!alive:enemy>=9",
+    "turnstart:enemy",
+    "alive:xiahoushang"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahoushang",
+       "Text": "뒤를 끊기지 마라! 북쪽 길로 전원 철수한다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "all-retreat-north-order",
+   "If": [
+    "!alive:enemy>=9",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b40v-retreat-north": 1
+     }
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "enemy"
+     ],
+     "Stat": "speed",
+     "Value": 4,
+     "Turns": 4
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "enemy"
      ],
      "Policy": "flee",
      "GoalArea": 5
+    }
+   ]
+  },
+  {
+   "ID": "enemy-exit-north",
+   "Repeat": true,
+   "If": [
+    "flag:flag-b40v-retreat-north",
+    "at:enemy:5"
+   ],
+   "Do": [
+    {
+     "Kind": "remove",
+     "Targets": [
+      "enemy@area:5"
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "after-all-retreat",
+   "If": [
+    "flag:flag-b40v-retreat-north",
+    "!alive:enemy>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "liubei",
+       "Text": "조조군이 모두 북쪽으로 물러갔군. 무리해서 쫓지 말고 일단 성부터 점령해 군사들을 정돈하세.",
+       "Listener": "all"
+      }
+     ]
     }
    ]
   }
@@ -464,26 +670,14 @@
  "Sub": [
   {
    "ID": "fancheng-swift",
-   "Text": "10턴 안에 번성 함락",
+   "Text": "16턴 안에 번성·신야 공략 완료",
    "If": [
-    "!round>=11"
+    "!round>=17"
    ],
    "Flag": "flag-b40v-swift",
    "Reward": {
     "money": 3000,
     "hubing": 2
-   }
-  },
-  {
-   "ID": "fancheng-granary",
-   "Text": "6턴 철수 전 동쪽 보급 진영 확보",
-   "If": [
-    "flag:flag-b40v-granary"
-   ],
-   "Flag": "flag-b40v-granary-done",
-   "Reward": {
-    "money": 2000,
-    "dry_ration": 3
    }
   }
  ]

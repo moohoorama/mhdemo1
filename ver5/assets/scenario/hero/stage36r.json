@@ -1,0 +1,892 @@
+{
+ "ID": "B36R",
+ "Name": "양평관 · 한수 방어전 · 계륵",
+ "Faction": "wei",
+ "StrictVictory": false,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 10,
+ "Required": [
+  "liubei",
+  "fazheng",
+  "zhaoyun",
+  "zhangfei"
+ ],
+ "Excluded": [
+  "zhugeliang",
+  "guanyu",
+  "guanping",
+  "mifang",
+  "zhoucang",
+  "liyan",
+  "maliang",
+  "masu",
+  "jiangwan",
+  "jianyong",
+  "sunqian",
+  "mizhu",
+  "yiji"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "flag:flag-b36r-jile"
+   ],
+   "Text": "10턴까지 한수 영채 주둔지 사수 (조조 계륵 철수)"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  },
+  {
+   "If": [
+    "at:enemy:12"
+   ],
+   "Text": "적이 유비 영채 주둔지를 점령"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "b36r-clean-camp",
+   "Text": "10턴 동안 적이 영채 안쪽에 들어서지 않고 승리한다",
+   "If": [
+    "!flag:flag-b36r-breached"
+   ],
+   "Flag": "flag-b36r-clean",
+   "Reward": {
+    "formation_manual": 1
+   }
+  }
+ ],
+ "Reward": {
+  "money": 3000,
+  "insu_high": 1
+ },
+ "TurnLimit": 12,
+ "Map": "map36r.json",
+ "Allies": [
+  {
+   "X": 17,
+   "Y": 23
+  },
+  {
+   "X": 16,
+   "Y": 23
+  },
+  {
+   "X": 17,
+   "Y": 20
+  },
+  {
+   "X": 16,
+   "Y": 20
+  },
+  {
+   "X": 18,
+   "Y": 20
+  },
+  {
+   "X": 17,
+   "Y": 18
+  },
+  {
+   "X": 12,
+   "Y": 21
+  },
+  {
+   "X": 12,
+   "Y": 20
+  },
+  {
+   "X": 22,
+   "Y": 21
+  },
+  {
+   "X": 22,
+   "Y": 20
+  }
+ ],
+ "Recommend": {
+  "liubei": {
+   "X": 17,
+   "Y": 23
+  },
+  "fazheng": {
+   "X": 16,
+   "Y": 23
+  },
+  "zhaoyun": {
+   "X": 17,
+   "Y": 20
+  },
+  "zhangfei": {
+   "X": 16,
+   "Y": 20
+  }
+ },
+ "Areas": [
+  {
+   "ID": 10,
+   "Name": "유비군 한수 대영채 내부",
+   "Rect": {
+    "X": 12,
+    "Y": 20,
+    "W": 11,
+    "H": 4
+   }
+  },
+  {
+   "ID": 12,
+   "Name": "유비 영채 주둔지",
+   "Rect": {
+    "X": 17,
+    "Y": 23,
+    "W": 1,
+    "H": 1
+   }
+  },
+  {
+   "ID": 21,
+   "Name": "유비 영채 서문 앞",
+   "Rect": {
+    "X": 8,
+    "Y": 20,
+    "W": 4,
+    "H": 3
+   }
+  },
+  {
+   "ID": 22,
+   "Name": "유비 영채 동문 앞",
+   "Rect": {
+    "X": 22,
+    "Y": 20,
+    "W": 4,
+    "H": 3
+   }
+  },
+  {
+   "ID": 99,
+   "Name": "북동쪽 야곡 퇴각로",
+   "Rect": {
+    "X": 29,
+    "Y": 0,
+    "W": 4,
+    "H": 3
+   }
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "zhanghe",
+   "X": 6,
+   "Y": 10,
+   "Rank": "officer",
+   "Group": "wave1-west",
+   "Policy": "march",
+   "GoalArea": 21,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 5,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-west",
+   "Policy": "march",
+   "GoalArea": 21,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 7,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-west",
+   "Policy": "march",
+   "GoalArea": 21,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 6,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-west",
+   "Policy": "march",
+   "GoalArea": 21,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 8,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-west",
+   "Policy": "march",
+   "GoalArea": 21,
+   "Facing": "SW"
+  },
+  {
+   "Character": "xuhuang",
+   "X": 6,
+   "Y": 7,
+   "Rank": "officer",
+   "Group": "wave2-west",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 5,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-west",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 7,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-west",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 5,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-west",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 7,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-west",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "caocao",
+   "X": 18,
+   "Y": 6,
+   "Rank": "boss",
+   "Group": "caocao-hq",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 16,
+   "Y": 6,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "caocao-hq",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_scholar",
+   "Class": "strategist",
+   "X": 20,
+   "Y": 6,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "caocao-hq",
+   "Policy": "react",
+   "Facing": "SW"
+  },
+  {
+   "Character": "caohong",
+   "X": 17,
+   "Y": 11,
+   "Rank": "officer",
+   "Group": "wave1-center",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 16,
+   "Y": 11,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-center",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 18,
+   "Y": 11,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-center",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 11,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-center",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_catapult",
+   "Class": "catapult",
+   "X": 17,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-center",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 19,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-center",
+   "Policy": "assault",
+   "Facing": "SW"
+  },
+  {
+   "Character": "xuchu",
+   "X": 17,
+   "Y": 8,
+   "Rank": "commander",
+   "Group": "wave2-center",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 16,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-center",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 18,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-center",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-center",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 20,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave2-center",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "guohuai",
+   "X": 27,
+   "Y": 10,
+   "Rank": "officer",
+   "Group": "wave1-east",
+   "Policy": "march",
+   "GoalArea": 22,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 26,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-east",
+   "Policy": "march",
+   "GoalArea": 22,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "heavy_cavalry",
+   "X": 28,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-east",
+   "Policy": "march",
+   "GoalArea": 22,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 27,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-east",
+   "Policy": "march",
+   "GoalArea": 22,
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "repeating_crossbow",
+   "X": 29,
+   "Y": 9,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave1-east",
+   "Policy": "march",
+   "GoalArea": 22,
+   "Facing": "SW"
+  },
+  {
+   "Character": "caoxiu",
+   "X": 28,
+   "Y": 7,
+   "Rank": "officer",
+   "Group": "wave3-east",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 27,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave3-east",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "royal_guard",
+   "X": 29,
+   "Y": 7,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave3-east",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 27,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave3-east",
+   "Policy": "hold",
+   "Facing": "SW"
+  },
+  {
+   "Character": "troop_cavalry",
+   "Class": "horse_archer",
+   "X": 29,
+   "Y": 8,
+   "Rank": "troop",
+   "Shift": -0.14,
+   "Group": "wave3-east",
+   "Policy": "hold",
+   "Facing": "SW"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b36r-opening",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caocao",
+       "Text": "하후연의 원수를 갚고 한중을 되찾겠다! 장합은 서문으로, 곽회는 동문으로 돌아 삼면에서 유비의 영채를 에워싸라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "북안 세 진영에 조조의 대군이 가득하구려! 북·서·동 세 문을 굳게 막고 열흘만 버텨 냅시다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b36r-west-engage",
+   "If": [
+    "at:enemy:21"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave1-west"
+     ],
+     "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "b36r-east-engage",
+   "If": [
+    "at:enemy:22"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave1-east"
+     ],
+     "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "b36r-wave2",
+   "If": [
+    "round>=4",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave2-center"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave2-west"
+     ],
+     "Policy": "march",
+     "GoalArea": 21
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave1-west"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave1-east"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caocao",
+       "Text": "선봉이 여울에서 막혔구나. 본진에 대기하던 허저와 서쪽 진영의 서황은 지금 즉시 출격해 영채를 뚫어라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "xuchu",
+       "Text": "기다리고 있었습니다, 승상! 정면에서 영채를 통째로 부숴 버리겠습니다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b36r-wave3",
+   "If": [
+    "round>=6",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave3-east"
+     ],
+     "Policy": "march",
+     "GoalArea": 22
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave2-west"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caocao",
+       "Text": "동쪽 진영의 조휴도 출격하라! 삼면에서 몰아붙여 유비의 영채를 무너뜨려라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "적의 마지막 예비대까지 움직였습니다! 조금만 더 버티면 우리의 승리입니다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b36r-wave3-engage",
+   "If": [
+    "round>=8",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wave3-east"
+     ],
+     "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "b36r-camp-breach",
+   "If": [
+    "at:enemy:10"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b36r-breached": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "fazheng",
+       "Text": "적이 영채 안쪽까지 밀고 들어왔습니다! 주둔지만은 절대 내주어선 안 됩니다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b36r-jile-survive",
+   "If": [
+    "round>=11",
+    "turnstart:ally",
+    "!flag:flag-b36r-jile"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caocao",
+       "Text": "닭의 갈비라……. 먹자니 살이 없고 버리자니 아깝구나. 유비가 이만큼 버티니 더 붙들 실익이 없다. 물자는 이미 다 옮겼으니 전군, 진형을 갖추어 장안으로 물러나라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "fazheng",
+       "Text": "조조가 군사를 거두어 야곡으로 물러납니다! ……진형을 흐트러뜨리지 않고 안정적으로 빠지고 있습니다.",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b36r-jile": 1
+     }
+    }
+   ]
+  },
+  {
+   "ID": "b36r-jile-pressure",
+   "If": [
+    "defeated:caocao",
+    "!flag:flag-b36r-jile"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caocao",
+       "Text": "유비가 여기까지 밀고 올라올 줄이야……. 닭의 갈비 같은 땅에 더 얽힐 까닭이 없다. 물자는 이미 장안으로 옮겼으니 전군, 진형을 갖추어 물러나라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b36r-jile": 1
+     }
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b36r-machao-xuchu",
+   "Ally": "machao",
+   "Enemy": "xuchu",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Text": "한수 강변에서 마초가 동관 이후 다시 만난 허저와 격전을 벌여 물러나게 했다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "마초가 창을 겨누다",
+     "Speech": "허저! 동관에서 끝내지 못한 승부를 오늘 여기서 가리자!",
+     "Side": 0,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "talk",
+     "Title": "허저가 포효하다",
+     "Speech": "서량의 마초로구나! 네놈이 제 발로 왔으니 오늘 결판을 내 주마!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "마초의 은창이 번개처럼 쇄도하다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "허저가 대도를 휘둘러 정면으로 받아 치다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.35
+    },
+    {
+     "Kind": "press",
+     "Title": "허저가 괴력으로 마초를 밀어붙이다",
+     "Speech": "",
+     "Side": 1,
+     "Duration": 1.25
+    },
+    {
+     "Kind": "dodge",
+     "Title": "마초가 말머리를 틀어 일격을 흘려 보내다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.15
+    },
+    {
+     "Kind": "rush-critical-block",
+     "Title": "마초의 연격이 허저의 방어를 흔들다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.45
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "허저가 거친 숨을 몰아쉬며 한 발 물러나다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.3
+    },
+    {
+     "Kind": "talk",
+     "Title": "허저가 이를 갈며 물러서다",
+     "Speech": "크윽…… 이놈 창술은 여전하구나! 일단 대오를 정비하겠다!",
+     "Side": 1,
+     "Duration": 2.8
+    },
+    {
+     "Kind": "win",
+     "Title": "허저가 본진 쪽으로 물러나다",
+     "Speech": "어디로 가느냐! 한수 남안은 단 한 치도 내주지 않는다!",
+     "Side": 0,
+     "Duration": 2.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,868 @@
+{
+ "ID": "B41V",
+ "Name": "장안 공략전",
+ "Faction": "wei",
+ "Weather": "clear",
+ "Map": "map41v.json",
+ "Width": 0,
+ "Height": 0,
+ "Max": 4,
+ "TurnLimit": 22,
+ "Required": [
+  "zhangfei",
+  "fazheng",
+  "machao",
+  "madai"
+ ],
+ "Excluded": [
+  "liubei",
+  "guanyu",
+  "zhugeliang",
+  "zhaoyun",
+  "pangtong",
+  "xushu",
+  "huangzhong",
+  "weiyan",
+  "huojun",
+  "chendao",
+  "gaoshun",
+  "mizhu",
+  "yiji",
+  "sunqian",
+  "jianyong",
+  "masu",
+  "chenzhen",
+  "fanya",
+  "mifang",
+  "guanping",
+  "zhoucang",
+  "maliang",
+  "jiangwan",
+  "fangong",
+  "liyan",
+  "mengda",
+  "wuyi"
+ ],
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "장비군",
+   "Ally": true
+  },
+  {
+   "Faction": "liuqi",
+   "Name": "익주군",
+   "Ally": true
+  },
+  {
+   "Faction": "gongsun",
+   "Name": "서량군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 1,
+   "Rect": {
+    "X": 1,
+    "Y": 15,
+    "W": 6,
+    "H": 5
+   },
+   "Name": "남쪽 익주군 출진지",
+   "Description": "장비 익주군 남로 출진 구역"
+  },
+  {
+   "ID": 2,
+   "Rect": {
+    "X": 1,
+    "Y": 4,
+    "W": 6,
+    "H": 5
+   },
+   "Name": "북쪽 서량군 진입지",
+   "Description": "마초·마대 서량 기병 북로 진입 구역"
+  },
+  {
+   "ID": 3,
+   "Rect": {
+    "X": 15,
+    "Y": 3,
+    "W": 6,
+    "H": 8
+   },
+   "Name": "북쪽 진채",
+   "Description": "곽회가 지키는 북쪽 광폭 목책 진채"
+  },
+  {
+   "ID": 4,
+   "Rect": {
+    "X": 15,
+    "Y": 13,
+    "W": 6,
+    "H": 8
+   },
+   "Name": "남쪽 진채",
+   "Description": "장합이 지키는 남쪽 광폭 목책 진채"
+  },
+  {
+   "ID": 5,
+   "Rect": {
+    "X": 26,
+    "Y": 5,
+    "W": 8,
+    "H": 19
+   },
+   "Name": "장안성 내부",
+   "Description": "조홍이 지키는 거대 장안성 서문 안쪽 시가지 및 관청"
+  },
+  {
+   "ID": 6,
+   "Rect": {
+    "X": 32,
+    "Y": 9,
+    "W": 2,
+    "H": 7
+   },
+   "Name": "동관 퇴로",
+   "Description": "조조군 성 동쪽 대로 철수 출구"
+  }
+ ],
+ "Groups": [
+  {
+   "Name": "장비 익주군",
+   "Area": 1,
+   "Required": [
+    "zhangfei",
+    "fazheng"
+   ]
+  },
+  {
+   "Name": "서량 기병대",
+   "Area": 2,
+   "Required": [
+    "machao",
+    "madai"
+   ]
+  }
+ ],
+ "Allies": [
+  {
+   "X": 5,
+   "Y": 17
+  },
+  {
+   "X": 4,
+   "Y": 17
+  },
+  {
+   "X": 5,
+   "Y": 6
+  },
+  {
+   "X": 4,
+   "Y": 6
+  }
+ ],
+ "Party": [
+  {
+   "Character": "zhangren",
+   "X": 5,
+   "Y": 16,
+   "Facing": "SE",
+   "Faction": "liuqi",
+   "AI": true,
+   "Group": "yizhou-ally",
+   "Policy": "assault",
+   "Rank": "officer"
+  },
+  {
+   "Character": "wangping",
+   "X": 5,
+   "Y": 18,
+   "Facing": "SE",
+   "Faction": "liuqi",
+   "AI": true,
+   "Group": "yizhou-ally",
+   "Policy": "assault",
+   "Rank": "officer"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 4,
+   "Y": 16,
+   "Facing": "SE",
+   "Faction": "liuqi",
+   "AI": true,
+   "Group": "yizhou-ally",
+   "Policy": "assault",
+   "Rank": "troop",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 4,
+   "Y": 18,
+   "Facing": "SE",
+   "Faction": "liuqi",
+   "AI": true,
+   "Group": "yizhou-ally",
+   "Policy": "assault",
+   "Rank": "troop",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 3,
+   "Y": 16,
+   "Facing": "SE",
+   "Faction": "liuqi",
+   "AI": true,
+   "Group": "yizhou-ally",
+   "Policy": "assault",
+   "Rank": "troop",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 3,
+   "Y": 18,
+   "Facing": "SE",
+   "Faction": "liuqi",
+   "AI": true,
+   "Group": "yizhou-ally",
+   "Policy": "assault",
+   "Rank": "troop",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 5,
+   "Y": 5,
+   "Facing": "SE",
+   "Faction": "gongsun",
+   "AI": true,
+   "Group": "liangzhou",
+   "Policy": "assault",
+   "Rank": "troop"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 5,
+   "Y": 7,
+   "Facing": "SE",
+   "Faction": "gongsun",
+   "AI": true,
+   "Group": "liangzhou",
+   "Policy": "assault",
+   "Rank": "troop"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 3,
+   "Y": 6,
+   "Facing": "SE",
+   "Faction": "gongsun",
+   "AI": true,
+   "Group": "liangzhou",
+   "Policy": "assault",
+   "Rank": "troop"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 4,
+   "Y": 5,
+   "Facing": "SE",
+   "Faction": "gongsun",
+   "AI": true,
+   "Group": "liangzhou",
+   "Policy": "assault",
+   "Rank": "troop"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 4,
+   "Y": 7,
+   "Facing": "SE",
+   "Faction": "gongsun",
+   "AI": true,
+   "Group": "liangzhou",
+   "Policy": "assault",
+   "Rank": "troop"
+  },
+  {
+   "Character": "troop_horse_archer",
+   "X": 3,
+   "Y": 5,
+   "Facing": "SE",
+   "Faction": "gongsun",
+   "AI": true,
+   "Group": "liangzhou",
+   "Policy": "assault",
+   "Rank": "troop"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "guohuai",
+   "X": 18,
+   "Y": 6,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "officer",
+   "Shift": -0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 6,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 7,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 5,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 8,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 19,
+   "Y": 6,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 18,
+   "Y": 7,
+   "Facing": "NW",
+   "Group": "north-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.09
+  },
+  {
+   "Character": "zhanghe",
+   "X": 18,
+   "Y": 16,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "commander",
+   "Shift": -0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 16,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 17,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 15,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_archer",
+   "X": 17,
+   "Y": 18,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.10
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 19,
+   "Y": 16,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 18,
+   "Y": 17,
+   "Facing": "NW",
+   "Group": "south-camp",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.09
+  },
+  {
+   "Character": "caohong",
+   "X": 29,
+   "Y": 12,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "commander",
+   "Shift": -0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 24,
+   "Y": 9,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_footman",
+   "X": 24,
+   "Y": 15,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "guards",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_scholar",
+   "X": 29,
+   "Y": 11,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "minister",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_archer",
+   "X": 26,
+   "Y": 9,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_archer",
+   "X": 26,
+   "Y": 15,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_archer",
+   "X": 27,
+   "Y": 12,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Class": "repeating_crossbow",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 27,
+   "Y": 9,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.09
+  },
+  {
+   "Character": "troop_catapult",
+   "X": 27,
+   "Y": 15,
+   "Facing": "NW",
+   "Group": "changan",
+   "Policy": "hold",
+   "Rank": "troop",
+   "Shift": -0.09
+  }
+ ],
+ "Victory": [
+  {
+   "If": [
+    "any:[at:zhangfei:5, !alive:enemy>=1]"
+   ],
+   "Text": "장비가 장안성에 입성하거나 조조군을 모두 격퇴한다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:zhangfei"
+   ],
+   "Text": "장비 퇴각"
+  }
+ ],
+ "Events": [
+  {
+   "ID": "open",
+   "If": [
+    "round>=1",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "남쪽 진채는 내가 막고, 북쪽은 곽회가 붙든다. 진채마다 발을 묶고 장안성을 지켜라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "machao",
+       "Text": "장 장군! 부친의 명으로 서량 기병이 왔소. 북쪽 곽회 진채는 우리가 부수겠소!",
+       "Listener": "zhangfei"
+      },
+      {
+       "Actor": "zhangfei",
+       "Text": "오, 맹기! 북쪽은 서량군이 치고, 남쪽은 우리가 뚫는다! 장합 이놈, 사모 맛 좀 보랑께!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "camps-breached",
+   "If": [
+    "any:[defeated:guohuai, defeated:zhanghe, !alive:north-camp>=5, !alive:south-camp>=5]"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b41v-camps-fall": 1
+     }
+    }
+   ]
+  },
+  {
+   "ID": "camps-retreat-say-zhanghe",
+   "If": [
+    "flag:flag-b41v-camps-fall",
+    "turnstart:enemy",
+    "!flag:flag-b41v-retreat",
+    "alive:zhanghe"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "진채 방어선이 뚫렸다! 남북 진채 병력은 모두 장안성 안으로 물러나 성문을 지켜라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "camps-retreat-say-guohuai",
+   "If": [
+    "flag:flag-b41v-camps-fall",
+    "turnstart:enemy",
+    "!flag:flag-b41v-retreat",
+    "!alive:zhanghe",
+    "alive:guohuai"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guohuai",
+       "Text": "진채가 무너졌다! 남은 병력은 모두 서둘러 장안성 안으로 물러나라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "camps-retreat-changan",
+   "If": [
+    "flag:flag-b41v-camps-fall",
+    "turnstart:enemy",
+    "!flag:flag-b41v-retreat"
+   ],
+   "Do": [
+    {
+     "Kind": "buff",
+     "Targets": [
+      "north-camp",
+      "south-camp"
+     ],
+     "Stat": "speed",
+     "Value": 3,
+     "Turns": 4
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "north-camp",
+      "south-camp"
+     ],
+     "Policy": "march",
+     "GoalArea": 5
+    }
+   ]
+  },
+  {
+   "ID": "changan-regroup-defend",
+   "Every": 1,
+   "If": [
+    "!flag:flag-b41v-retreat",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "north-camp@area:5",
+      "south-camp@area:5"
+     ],
+     "Policy": "hold"
+    }
+   ]
+  },
+  {
+   "ID": "all-retreat-caohong",
+   "If": [
+    "!alive:enemy>=5",
+    "turnstart:enemy",
+    "alive:caohong"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caohong",
+       "Text": "장안은 내준다! 전군, 동관과 무관으로 물러나 관문을 걸어 잠가라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "all-retreat-order",
+   "If": [
+    "!alive:enemy>=5",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b41v-retreat": 1
+     }
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "enemy"
+     ],
+     "Stat": "speed",
+     "Value": 4,
+     "Turns": 4
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "enemy"
+     ],
+     "Policy": "flee",
+     "GoalArea": 6
+    }
+   ]
+  },
+  {
+   "ID": "enemy-exit-east",
+   "Repeat": true,
+   "If": [
+    "flag:flag-b41v-retreat",
+    "at:enemy:6"
+   ],
+   "Do": [
+    {
+     "Kind": "remove",
+     "Targets": [
+      "enemy@area:6"
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "after-all-retreat",
+   "If": [
+    "flag:flag-b41v-retreat",
+    "!alive:enemy>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangfei",
+       "Text": "하하하! 놈들이 관문 뒤로 꽁무니를 뺐구먼! 장안 성 안부터 접수하세!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b41v-duel-zhangfei-zhanghe",
+   "If": [
+    "adjacent:zhangfei:zhanghe",
+    "alive:zhangfei",
+    "alive:zhanghe"
+   ],
+   "Do": [
+    {
+     "Kind": "duel",
+     "Duel": "changan-zhangfei-zhanghe"
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "changan-zhangfei-zhanghe",
+   "Ally": "zhangfei",
+   "Enemy": "zhanghe",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Melee": {
+    "zhanghe": "light_cavalry"
+   },
+   "Text": "장비가 장합과 남쪽 진채 앞에서 합을 겨루어 기세를 꺾었다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "장비가 장합을 불러 세우다",
+     "Speech": "장합 이놈! 오늘도 도망칠 셈이여? 사모 맛 좀 보고 가랑께!",
+     "Side": 0,
+     "Duration": 2.2
+    },
+    {
+     "Kind": "block",
+     "Title": "장합이 창으로 사모를 받아 내다",
+     "Speech": "장익덕, 네놈과 여기서 힘겨루기할 틈이 없다!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "장비가 힘으로 밀어붙이다",
+     "Speech": "으라앗! 입만 살았구먼!",
+     "Side": 0,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "draw",
+     "Title": "두 장수가 합을 겨루고 물러서다",
+     "Speech": "",
+     "Side": 0,
+     "Duration": 1.8
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "money": 6500
+ },
+ "Sub": [
+  {
+   "ID": "changan-swift",
+   "Text": "16턴 안에 장안 공략 완료",
+   "If": [
+    "!round>=17"
+   ],
+   "Flag": "flag-b41v-swift",
+   "Reward": {
+    "money": 3000,
+    "hubing": 2
+   }
+  }
+ ]
+}

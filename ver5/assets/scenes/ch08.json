@@ -164,14 +164,14 @@
    "Nodes": ["c08-p1", "c08-p2", "c08-p3", "c08-p4"],
    "Ambient": [{"Actor": "행인#1", "Patrol": [12, 13]}, {"Actor": "행인#2", "Patrol": [16, 8]}, {"Actor": "행인#3", "Patrol": [12, 1]}, {"Actor": "상인", "Chatter": "싸오, 싸!|기주 쌀 들어왔소"}],
    "Cast": {
-    "행인#1": {"At": [12, 2], "Face": "SW", "Faction": "merchant", "Sprite": "commoner_man"},
-    "행인#2": {"At": [2, 8], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_woman"},
-    "행인#3": {"At": [11, 12], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder"},
-    "상인": {"At": [16, 10], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man"},
-    "현병#1": {"At": [14, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "현병#2": {"At": [15, 7], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
-    "현병#3": {"At": [2, 3], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
-    "현병#4": {"At": [2, 4], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"}
+    "행인#1": {"At": [13.5, 3.5], "Face": "SW", "Faction": "merchant", "Sprite": "commoner_man"},
+    "행인#2": {"At": [2, 10], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "행인#3": {"At": [12.5, 14.5], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_elder"},
+    "상인": {"At": [18.5, 12], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man"},
+    "현병#1": {"At": [15.5, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "현병#2": {"At": [16.5, 9], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"},
+    "현병#3": {"At": [2, 5], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "현병#4": {"At": [2, 6], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c08-p2": [

@@ -6,8 +6,10 @@
    "Nodes": ["c29r-open", "c29r-o01", "c29r-o02"],
    "Ambient": [{"CamAt": [6, 8]}],
    "Cast": {
-    "유비": {"At": [5.75, 7.75], "Face": "SE"},
-    "간옹": {"At": [6.75, 7.75], "Face": "NW"}
+    "유비": {"At": [8.25, 8.25], "Face": "SE"},
+    "간옹": {"At": [9.25, 8.25], "Face": "NW"}
+   },
+   "Beats": {
    }
   },
   "c29r-council": {
@@ -82,6 +84,8 @@
    "Cast": {
     "유비": {"At": [4, 2], "Face": "SE"},
     "제갈량": {"At": [5, 2], "Face": "NW"}
+   },
+   "Beats": {
    }
   },
   "c29r-huangzhong": {
@@ -112,7 +116,7 @@
    "Beats": {
     "c29r-r02": [
      [
-      [{"Actor": "장완", "Move": [4, 5], "Enter": [4, 8], "Face": "NE", "Speed": 1.4}, {"Actor": "유비", "Face": "SW"}, {"Actor": "제갈량", "Face": "SW"}]
+      [{"Actor": "장완", "Move": [4, 5], "Enter": [4, 8], "Speed": 1.4, "Face": "NE"}, {"Actor": "유비", "Face": "SW"}, {"Actor": "제갈량", "Face": "SW"}]
      ]
     ],
     "c29r-r05": [
@@ -146,6 +150,8 @@
    "Cast": {
     "유비": {"At": [4, 2], "Face": "SE"},
     "제갈량": {"At": [5, 2], "Face": "NW"}
+   },
+   "Beats": {
    }
   },
   "c29r-lusu-3": {

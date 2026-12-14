@@ -179,16 +179,16 @@
   {
    "ID": "c40v-o03",
    "Kind": "say",
-   "Speaker": "huangzhong",
+   "Speaker": "guanping",
    "Listener": "guanyu",
-   "Text": "허, 젊은 놈들만 보낼 순 없지. 이 늙은이 창끝이 아직 녹슬지 않은 걸 남양 놈들에게 보여 줘야겠네."
+   "Text": "아버님, 기병대 정비를 마쳤습니다. 소자도 곁에서 남양 길을 열겠습니다!"
   },
   {
    "ID": "c40v-o04",
    "Kind": "say",
-   "Speaker": "weiyan",
-   "Listener": "guanyu",
-   "Text": "포위망쯤이야 단숨에 찢어 놓지요. 가시지요, 관 장군!"
+   "Speaker": "guanyu",
+   "Listener": "guanping",
+   "Text": "그래, 평아. 군사들을 재촉해 지체 없이 북으로 향하자."
   },
   {
    "ID": "c40v-river",
@@ -232,7 +232,7 @@
    "ID": "c40v-battle",
    "Kind": "battle",
    "Stage": "B40V",
-   "Text": "번성 · 열린 문 — 출전 준비"
+   "Text": "번성 공략전 — 출전 준비"
   },
   {
    "ID": "c40v-after",

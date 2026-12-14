@@ -4,7 +4,7 @@
   "Area": "town",
   "At": [
    22,
-   24
+   27
   ],
   "Face": "SW"
  },
@@ -15,14 +15,14 @@
    "Music": "golden-bamboo",
    "At": [
     22,
-    24
+    27
    ],
    "Exits": [],
    "People": {
     "장비": {
      "At": [
       30,
-      34
+      41
      ],
      "Face": "NW",
      "Sortie": {
@@ -64,7 +64,7 @@
     "마초": {
      "At": [
       14,
-      32
+      35
      ],
      "Face": "NE",
      "Talk": [
@@ -77,7 +77,7 @@
     "이엄": {
      "At": [
       42,
-      26
+      29
      ],
      "Face": "SW",
      "Talk": [
@@ -90,7 +90,7 @@
     "성도 상인": {
      "At": [
       54,
-      32
+      35
      ],
      "Face": "NW",
      "Sprite": "merchant_noncombat",

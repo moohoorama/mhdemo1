@@ -1,0 +1,1486 @@
+{
+ "ID": "B42V",
+ "Name": "영천 · 장사의 밤, 다시",
+ "Faction": "wei",
+ "Night": true,
+ "Weather": "wind",
+ "WindDir": "E",
+ "Map": "map42v.json",
+ "Width": 0,
+ "Height": 0,
+ "Max": 12,
+ "TurnLimit": 50,
+ "StrictVictory": true,
+ "Required": [
+  "liubei",
+  "guanyu",
+  "guanping"
+ ],
+ "Reserve": [
+  "zhangfei",
+  "fazheng",
+  "machao",
+  "madai",
+  "zhugeliang",
+  "pangtong",
+  "xushu",
+  "liyan",
+  "mengda",
+  "wuyi"
+ ],
+ "Excluded": [],
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "유비군",
+   "Ally": true
+  },
+  {
+   "Faction": "liuqi",
+   "Name": "형주·상용군",
+   "Ally": true
+  },
+  {
+   "Faction": "gongsun",
+   "Name": "서량·장안군",
+   "Ally": true
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Lights": [
+  {
+   "X": 13,
+   "Y": 13
+  },
+  {
+   "X": 13,
+   "Y": 16
+  },
+  {
+   "X": 13,
+   "Y": 20
+  },
+  {
+   "X": 13,
+   "Y": 21
+  },
+  {
+   "X": 16,
+   "Y": 8
+  },
+  {
+   "X": 23,
+   "Y": 16
+  },
+  {
+   "X": 16,
+   "Y": 25
+  },
+  {
+   "X": 26,
+   "Y": 14
+  },
+  {
+   "X": 26,
+   "Y": 18
+  },
+  {
+   "X": 8,
+   "Y": 31
+  },
+  {
+   "X": 15,
+   "Y": 34
+  },
+  {
+   "X": 15,
+   "Y": 46
+  }
+ ],
+ "Areas": [
+  {
+   "ID": 1,
+   "Rect": {
+    "X": 11,
+    "Y": 14,
+    "W": 6,
+    "H": 5
+   },
+   "Name": "장사성 내부",
+   "Description": "관우·관평이 지키던 장사성"
+  },
+  {
+   "ID": 2,
+   "Rect": {
+    "X": 11,
+    "Y": 19,
+    "W": 6,
+    "H": 4
+   },
+   "Name": "남문 돌파 유비 선봉대",
+   "Description": "유비 선봉대 초기 구역"
+  },
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 10,
+    "Y": 8,
+    "W": 14,
+    "H": 1
+   },
+   "Name": "북쪽 울타리 영구 화선",
+   "Description": "개전 조비·사마의 영구 점화(북)"
+  },
+  {
+   "ID": 11,
+   "Rect": {
+    "X": 23,
+    "Y": 8,
+    "W": 1,
+    "H": 18
+   },
+   "Name": "동쪽 울타리 영구 화선",
+   "Description": "개전 조비·사마의 영구 점화(동)"
+  },
+  {
+   "ID": 12,
+   "Rect": {
+    "X": 20,
+    "Y": 9,
+    "W": 3,
+    "H": 16
+   },
+   "Name": "동 진영 불씨대",
+   "Description": "동풍을 타고 서쪽으로 계속 확산하는 불씨"
+  },
+  {
+   "ID": 13,
+   "Rect": {
+    "X": 18,
+    "Y": 34,
+    "W": 6,
+    "H": 9
+   },
+   "Name": "동남쪽 숲",
+   "Description": "유비 남하 시 불이 붙는 동남쪽 숲"
+  },
+  {
+   "ID": 14,
+   "Rect": {
+    "X": 10,
+    "Y": 30,
+    "W": 12,
+    "H": 22
+   },
+   "Name": "남쪽 돌파선",
+   "Description": "유비가 남쪽(y≥30)으로 내려오면 동남 숲 화공 및 남쪽 조인·서황·만총 대군 차단"
+  },
+  {
+   "ID": 15,
+   "Rect": {
+    "X": 11,
+    "Y": 48,
+    "W": 9,
+    "H": 4
+   },
+   "Name": "남쪽 돌파 목표",
+   "Description": "초반 유비·관우 남쪽 탈출 목표 구역"
+  }
+ ],
+ "Allies": [
+  {
+   "X": 13,
+   "Y": 15
+  },
+  {
+   "X": 13,
+   "Y": 17
+  },
+  {
+   "X": 13,
+   "Y": 19
+  },
+  {
+   "X": 12,
+   "Y": 19
+  },
+  {
+   "X": 14,
+   "Y": 19
+  },
+  {
+   "X": 13,
+   "Y": 20
+  },
+  {
+   "X": 13,
+   "Y": 21
+  },
+  {
+   "X": 14,
+   "Y": 21
+  },
+  {
+   "X": 12,
+   "Y": 21
+  },
+  {
+   "X": 15,
+   "Y": 21
+  },
+  {
+   "X": 13,
+   "Y": 22
+  },
+  {
+   "X": 14,
+   "Y": 22
+  }
+ ],
+ "Party": [],
+ "Enemies": [
+  {
+   "Character": "caopi",
+   "X": 26,
+   "Y": 14,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "recruit"
+  },
+  {
+   "Character": "simayi",
+   "X": 26,
+   "Y": 18,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "officer"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 25,
+   "Y": 14,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 25,
+   "Y": 18,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 27,
+   "Y": 13,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_archer",
+   "X": 27,
+   "Y": 19,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "repeating_crossbow"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 25,
+   "Y": 16,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 26,
+   "Y": 16,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 27,
+   "Y": 15,
+   "Facing": "NW",
+   "Group": "east-fire",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 7,
+   "Facing": "SW",
+   "Group": "north-gate",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 17,
+   "Y": 7,
+   "Facing": "SW",
+   "Group": "north-gate",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 16,
+   "Y": 7,
+   "Facing": "SW",
+   "Group": "north-gate",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "heavy_cavalry"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 6,
+   "Facing": "SW",
+   "Group": "north-gate",
+   "Policy": "assault",
+   "Rank": "rabble",
+   "Class": "guards"
+  }
+ ],
+ "Victory": [
+  {
+   "If": [
+    "at:liubei:15"
+   ],
+   "Text": "유비가 남쪽 끝으로 돌파한다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "b42v-litong-down",
+   "Text": "이통 격파",
+   "If": [
+    "defeated:litong"
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "yingchuan-guanyu-litong",
+   "Ally": "guanyu",
+   "Enemy": "litong",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Text": "관우, 이통과 완성의 빚을 청산하다",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "이통이 관우 앞에 나서다",
+     "Speech": "완성 성문 앞에서 뵈었습니다, 관 장군. 이번엔 깃발을 바로 세우고 맞이하오.",
+     "Side": 1,
+     "Duration": 2.2
+    },
+    {
+     "Kind": "talk",
+     "Title": "관우가 청룡언월도를 들다",
+     "Speech": "후음의 이름을 빌렸던 자로군. 잘 왔다. 완성의 빚을 여기서 갚아 주마.",
+     "Side": 0,
+     "Duration": 2.2
+    },
+    {
+     "Kind": "block",
+     "Title": "창과 언월도가 격돌하다",
+     "Speech": "크윽……!",
+     "Side": 1,
+     "Duration": 1.2
+    },
+    {
+     "Kind": "win",
+     "Title": "관우의 일격이 이통을 베어 넘기다",
+     "Speech": "네 몫은 여기까지다!",
+     "Side": 0,
+     "Duration": 2.2
+    }
+   ]
+  }
+ ],
+ "Events": [
+  {
+   "ID": "open",
+   "If": [
+    "round>=1",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanyu",
+       "Text": "형님…… 면목이 없습니다.",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "살아 있으니 됐다. 일단 남쪽으로 빠져나가 본군과 합류하세!",
+       "Listener": "guanyu"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caopi",
+       "Text": "동쪽과 북쪽 울타리에 불을 붙여라! 동풍을 타고 장사성을 삼킬 것이다!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 10,
+     "State": "F",
+     "Turns": 99
+    },
+    {
+     "Kind": "terrain",
+     "Area": 11,
+     "State": "F",
+     "Turns": 99
+    },
+    {
+     "Kind": "terrain",
+     "Area": 12,
+     "State": "e",
+     "Turns": 99
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "simayi",
+       "Text": "불을 피해 남쪽으로 뛰는 자들을 가만두지 마라. 이통, 남쪽 길목을 막아라!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "litong",
+       "X": 15,
+       "Y": 26,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 14,
+       "Y": 26,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 26,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 27,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "litong",
+       "Text": "완성 성문 앞에서 뵈었습니다, 관 장군. 남쪽 길은 제가 틀어막겠소!",
+       "Listener": "guanyu"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "east-fire"
+     ],
+     "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "turn2-xiahoudun",
+   "If": [
+    "round>=2",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "xiahoudun",
+       "X": 26,
+       "Y": 29,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "troop"
+      },
+      {
+       "Character": "zhangliao",
+       "X": 26,
+       "Y": 30,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "troop"
+      },
+      {
+       "Character": "yuejin",
+       "X": 27,
+       "Y": 28,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "lidian",
+       "X": 27,
+       "Y": 31,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 25,
+       "Y": 28,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 25,
+       "Y": 29,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 25,
+       "Y": 30,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 25,
+       "Y": 31,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_horse_archer",
+       "X": 28,
+       "Y": 28,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "rabble"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 28,
+       "Y": 31,
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "east-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xiahoudun",
+       "Text": "허도 선봉이 당도했다! 장료·악진·이전, 동쪽에서 유비의 숨통을 조여라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "zhangliao",
+       "Text": "불길 밖으로 튀어나오는 놈들을 남쪽으로 몰아넣겠다!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "turn2-zhanghe",
+   "If": [
+    "round>=2",
+    "turnstart:enemy"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "zhanghe",
+       "X": 3,
+       "Y": 31,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "troop"
+      },
+      {
+       "Character": "guohuai",
+       "X": 2,
+       "Y": 31,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 4,
+       "Y": 30,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 4,
+       "Y": 32,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 2,
+       "Y": 30,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 2,
+       "Y": 32,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_horse_archer",
+       "X": 1,
+       "Y": 30,
+       "Facing": "SE",
+       "Side": "enemy",
+       "Group": "west-army",
+       "Policy": "assault",
+       "Rank": "rabble"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhanghe",
+       "Text": "관문을 비우고서라도 서쪽 여울을 건너 유비의 옆구리를 찌른다! 곽회, 진군하라!",
+       "Listener": "guohuai"
+      },
+      {
+       "Actor": "guohuai",
+       "Text": "예! 유비가 남쪽으로 빠지기 전에 서쪽에서 몰아붙이겠습니다!",
+       "Listener": "zhanghe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "turn3-zhangfei",
+   "If": [
+    "round>=3",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhangfei",
+       "X": 4,
+       "Y": 16,
+       "Facing": "SW"
+      },
+      {
+       "Character": "machao",
+       "X": 3,
+       "Y": 16,
+       "Facing": "SW"
+      },
+      {
+       "Character": "madai",
+       "X": 3,
+       "Y": 15,
+       "Facing": "SW"
+      },
+      {
+       "Character": "fazheng",
+       "X": 4,
+       "Y": 15,
+       "Facing": "SW"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangfei",
+       "Text": "형! 둘째 형! 강 서쪽에서 왔다유! 남쪽 여울로 돌아 건너갈 테니 조금만 버텨유!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "machao",
+       "Text": "서안 길을 따라 남쪽 여울로 돌진한다! 마대, 뒤를 받쳐라!",
+       "Listener": "madai"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "turn4-zhugeliang",
+   "If": [
+    "round>=4",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhugeliang",
+       "X": 15,
+       "Y": 40,
+       "Facing": "NE"
+      },
+      {
+       "Character": "pangtong",
+       "X": 16,
+       "Y": 40,
+       "Facing": "NE"
+      },
+      {
+       "Character": "xushu",
+       "X": 14,
+       "Y": 40,
+       "Facing": "NE"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_footman",
+       "X": 14,
+       "Y": 39,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "guards",
+       "Faction": "shu",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 39,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "guards",
+       "Faction": "shu",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 14,
+       "Y": 41,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "repeating_crossbow",
+       "Faction": "shu",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 16,
+       "Y": 41,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "repeating_crossbow",
+       "Faction": "shu",
+       "AI": true
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhugeliang",
+       "Text": "주공, 본군이 당도했습니다! 조조가 전국의 군사를 영천에 쏟은 틈을 노려 국경 전군에도 집결령을 내렸으니, 남쪽으로 내려오십시오!",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "south-caoren-ambush",
+   "If": [
+    "at:liubei:14"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b42v-caocao-arrived": 1
+     }
+    },
+    {
+     "Kind": "goals",
+     "Victory": [
+      {
+       "If": [
+        "defeated:caocao"
+       ],
+       "Text": "조조 격파"
+      }
+     ]
+    },
+    {
+     "Kind": "terrain",
+     "Area": 13,
+     "State": "F",
+     "Turns": 99
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "caoren",
+       "X": 15,
+       "Y": 44,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "troop"
+      },
+      {
+       "Character": "manchong",
+       "X": 13,
+       "Y": 44,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "xuhuang",
+       "X": 17,
+       "Y": 44,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "troop"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 13,
+       "Y": 43,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 14,
+       "Y": 43,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 43,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 17,
+       "Y": 43,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 12,
+       "Y": 44,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 18,
+       "Y": 44,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "heavy_cavalry"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 13,
+       "Y": 45,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "chariot"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 15,
+       "Y": 45,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "south-army",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "repeating_crossbow"
+      },
+      {
+       "Character": "caocao",
+       "X": 15,
+       "Y": 47,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "officer",
+       "Equipment": [
+        "xuanyuan_sword",
+        "jehwang_armor",
+        "imperial_seal"
+       ]
+      },
+      {
+       "Character": "xuchu",
+       "X": 14,
+       "Y": 47,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "officer"
+      },
+      {
+       "Character": "caochun",
+       "X": 16,
+       "Y": 47,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "xiahoushang",
+       "X": 15,
+       "Y": 46,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 13,
+       "Y": 46,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 14,
+       "Y": 46,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 46,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 17,
+       "Y": 46,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 13,
+       "Y": 47,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "royal_guard"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 17,
+       "Y": 47,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "royal_guard"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 13,
+       "Y": 48,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit",
+       "Class": "repeating_crossbow"
+      },
+      {
+       "Character": "jiaxu",
+       "X": 14,
+       "Y": 48,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit"
+      },
+      {
+       "Character": "liuye",
+       "X": 16,
+       "Y": 48,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "caocao-hq",
+       "Policy": "assault",
+       "Rank": "recruit"
+      }
+     ]
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "enemy"
+     ],
+     "Stat": "speed",
+     "Value": 2,
+     "Turns": 10
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "남쪽 길은 우리가 틀어막았다! 동남 숲에 불을 붙여라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "caocao",
+       "Text": "현덕, 드디어 그물 안으로 들어왔구나. 전군, 다른 자는 보지 말고 모두 유비를 죽여라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "조조다! 저자가 직접 여기까지 나왔구나! 전군, 모두 조조를 노려라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "border-reinforcements",
+   "If": [
+    "since:south-caoren-ambush>=1",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "liyan",
+       "X": 14,
+       "Y": 50,
+       "Facing": "NE"
+      },
+      {
+       "Character": "mengda",
+       "X": 12,
+       "Y": 50,
+       "Facing": "NE"
+      },
+      {
+       "Character": "wuyi",
+       "X": 17,
+       "Y": 50,
+       "Facing": "NE"
+      },
+      {
+       "Character": "zhangren",
+       "X": 2,
+       "Y": 31,
+       "Facing": "SE",
+       "Faction": "gongsun"
+      },
+      {
+       "Character": "wangping",
+       "X": 2,
+       "Y": 32,
+       "Facing": "SE",
+       "Faction": "gongsun"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "wenpin",
+       "X": 15,
+       "Y": 50,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "commander",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 13,
+       "Y": 51,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "guards",
+       "Faction": "liuqi",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 51,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "guards",
+       "Faction": "liuqi",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 14,
+       "Y": 51,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "repeating_crossbow",
+       "Faction": "liuqi",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 15,
+       "Y": 51,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "repeating_crossbow",
+       "Faction": "liuqi",
+       "AI": true
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 1,
+       "Y": 30,
+       "Facing": "SE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "heavy_cavalry",
+       "Faction": "gongsun",
+       "AI": true
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 1,
+       "Y": 32,
+       "Facing": "SE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "heavy_cavalry",
+       "Faction": "gongsun",
+       "AI": true
+      },
+      {
+       "Character": "troop_horse_archer",
+       "X": 0,
+       "Y": 31,
+       "Facing": "SE",
+       "Side": "ally",
+       "Group": "border-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Faction": "gongsun",
+       "AI": true
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "wenpin",
+       "Text": "형주·양양 수비군, 제갈 군사의 명을 받고 조조 본대의 등 뒤를 들이치러 왔습니다!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liyan",
+       "Text": "상용군도 합류했습니다! 조조군의 후위를 무너뜨려라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "wangping",
+       "Text": "장안 주력군도 서쪽에 당도했습니다! 장합과 곽회의 퇴로를 끊으십시오!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Recommend": {
+  "guanyu": {
+   "X": 13,
+   "Y": 15
+  },
+  "guanping": {
+   "X": 13,
+   "Y": 17
+  },
+  "liubei": {
+   "X": 13,
+   "Y": 19
+  }
+ },
+ "Groups": [
+  {
+   "Name": "장사성 수비",
+   "Area": 1,
+   "Required": [
+    "guanyu",
+    "guanping"
+   ]
+  },
+  {
+   "Name": "유비 선봉대",
+   "Area": 2,
+   "Required": [
+    "liubei"
+   ]
+  }
+ ]
+}
