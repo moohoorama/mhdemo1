@@ -101,19 +101,31 @@ func storyNode(t *testing.T, node string) *Game {
 }
 
 func TestSceneNoSkip(t *testing.T) {
-	t.Run("a click does not teleport past beats; holding accelerates at 16x", func(t *testing.T) {
+	t.Run("a click does not teleport past beats; holding accelerates at 4x current speed capped at 16x", func(t *testing.T) {
 		g := storyNode(t, "c19-yj11")
 		require.True(t, g.sceneBusy())
 		g.advanceDialogue()
 		assert.True(t, g.sceneBusy(), "a tap does not teleport past beats")
 		g.holdFast = true
-		assert.Equal(t, holdFastRate, g.speedRate(), "holding plays beats at 16x speed")
+		for _, tc := range []struct {
+			speed int
+			want  float64
+		}{
+			{0, 4},
+			{1, 4},
+			{2, 8},
+			{4, 16},
+			{8, 16},
+		} {
+			g.speed = tc.speed
+			assert.Equal(t, tc.want, g.speedRate(), "holding at speed %d plays beats at %.0fx", tc.speed, tc.want)
+		}
 	})
 	t.Run("tapping normal beats also keeps playing instead of teleporting", func(t *testing.T) {
 		g := storyNode(t, "c19-yj05")
 		require.True(t, g.sceneBusy())
 		g.advanceDialogue()
-		assert.True(t, g.sceneBusy(), "beats play through (or 16x on hold) rather than teleporting on click")
+		assert.True(t, g.sceneBusy(), "beats play through (or 4x on hold) rather than teleporting on click")
 	})
 }
 

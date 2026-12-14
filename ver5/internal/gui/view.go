@@ -25,11 +25,21 @@ func (g *Game) briefed() bool {
 }
 
 const (
-	holdFastRate      = 16.0
+	holdFastMult      = 4.0
+	holdFastMaxRate   = 16.0
 	holdFastAutoDelay = 0.25
 )
 
-// eventHoldable reports whether holding the screen accelerates the current event at 16x.
+// holdFastSpeed is the playback speed while holding an event screen: 4x the current speed, capped at 16x.
+func (g *Game) holdFastSpeed() float64 {
+	base := 1.0
+	if g.speed > 0 {
+		base = float64(g.speed)
+	}
+	return math.Min(base*holdFastMult, holdFastMaxRate)
+}
+
+// eventHoldable reports whether holding the screen accelerates the current event.
 func (g *Game) eventHoldable() bool {
 	if g.overlay() != "" || len(g.modals) > 0 || len(g.learn) > 0 || g.input {
 		return false
@@ -46,7 +56,7 @@ func (g *Game) eventHoldable() bool {
 	return false
 }
 
-// updateHoldFast arms 16x playback while the player holds down on an event screen outside the HUD panels.
+// updateHoldFast arms 4x (max 16x) playback while the player holds down on an event screen outside the HUD panels.
 func (g *Game) updateHoldFast(dt float64) {
 	if !g.eventHoldable() || !mousePressed(ebiten.MouseButtonLeft) {
 		g.holdFastArmed, g.holdFast, g.holdFastSec = false, false, 0
@@ -66,10 +76,10 @@ func (g *Game) updateHoldFast(dt float64) {
 	g.holdFastSec += dt
 }
 
-// speedRate is the replay speed as a factor: 16x while holding an event screen, else the player's setting.
+// speedRate is the replay speed as a factor: 4x current speed (max 16x) while holding an event screen, else the player's setting.
 func (g *Game) speedRate() float64 {
 	if g.holdFast {
-		return holdFastRate
+		return g.holdFastSpeed()
 	}
 	if g.show != nil {
 		return 1 // the flood is baked at its own pace

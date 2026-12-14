@@ -96,6 +96,9 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 			slots = append(slots, s)
 		}
 	}
+	if s := g.bugReportSlot(); s != nil {
+		slots = append(slots, s)
+	}
 	if s := g.campaignPolicySlot(); s != nil {
 		slots = append(slots, s)
 	}
@@ -232,7 +235,7 @@ func (g *Game) rightPanel(dst *ebiten.Image, summary string, party func()) int {
 
 func (g *Game) speedSlot() *cornerSlot {
 	if g.holdFast {
-		return &cornerSlot{label: fmt.Sprintf("배속 ×%d", int(holdFastRate)), toggle: true, on: true, click: func() { g.setSpeed(nextSpeed[g.speed]) }}
+		return &cornerSlot{label: fmt.Sprintf("배속 ×%d", int(g.holdFastSpeed())), toggle: true, on: true, click: func() { g.setSpeed(nextSpeed[g.speed]) }}
 	}
 	return &cornerSlot{label: fmt.Sprintf("배속 ×%d", g.speed), click: func() { g.setSpeed(nextSpeed[g.speed]) }}
 }

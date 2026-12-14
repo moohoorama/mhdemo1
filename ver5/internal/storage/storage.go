@@ -215,6 +215,30 @@ type envelope struct {
 
 const saveFormat = 2
 
+// MarshalSaveGzip encodes state and history into the standard gzipped save envelope
+// and returns the compressed bytes along with the SHA-256 hex digest of those bytes.
+func MarshalSaveGzip(state core.State, h *core.History, sequence uint64) ([]byte, string, error) {
+	b, err := json.Marshal(state)
+	if err != nil {
+		return nil, "", err
+	}
+	v := envelope{Sequence: sequence, Format: saveFormat, Checksum: fmt.Sprintf("%x", sha256.Sum256(b)), State: b, History: h}
+	b, err = json.Marshal(v)
+	if err != nil {
+		return nil, "", err
+	}
+	var z bytes.Buffer
+	w := gzip.NewWriter(&z)
+	if _, err := w.Write(b); err != nil {
+		return nil, "", err
+	}
+	if err := w.Close(); err != nil {
+		return nil, "", err
+	}
+	gz := z.Bytes()
+	return gz, fmt.Sprintf("%x", sha256.Sum256(gz)), nil
+}
+
 func (s Store) Save(slot string, state core.State, h *core.History, overwrite bool) error {
 	return s.save(slot, state, h, overwrite, 0)
 }
@@ -226,24 +250,11 @@ func (s Store) save(slot string, state core.State, h *core.History, overwrite bo
 	if s.Exists(slot) && !overwrite {
 		return fmt.Errorf("OverwriteRequired")
 	}
-	b, err := json.Marshal(state)
+	gz, _, err := MarshalSaveGzip(state, h, sequence)
 	if err != nil {
 		return err
 	}
-	v := envelope{Sequence: sequence, Format: saveFormat, Checksum: fmt.Sprintf("%x", sha256.Sum256(b)), State: b, History: h}
-	b, err = json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	var z bytes.Buffer
-	w := gzip.NewWriter(&z)
-	if _, err := w.Write(b); err != nil {
-		return err
-	}
-	if err := w.Close(); err != nil {
-		return err
-	}
-	if err := atomic(p, z.Bytes()); err != nil {
+	if err := atomic(p, gz); err != nil {
 		return err
 	}
 	if OnSave != nil {

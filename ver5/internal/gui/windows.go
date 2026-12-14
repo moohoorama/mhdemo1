@@ -20,7 +20,7 @@ import (
 
 var overlayTitles = map[string]string{"menu": "메뉴", "save": "저장", "load": "불러오기", "settings": "설정",
 	"confirm": "확인", "notice": "안내", "learn_confirm": "특성 배우기 확인", "equipment": "장비", "deputy": "부관 임명", "roster": "병력일람", "shop": "상점", "party": "관리", "unit": "부대", "waypoints": "장면 이동", "chronicle": "지난 이야기", "difficulty": "난이도",
-	"seed_place": "시드 위치 선택", "seed_adj": "시드 형용사 선택", "seed_officer": "시드 장수 선택", "cloud_login": "클라우드 저장"}
+	"seed_place": "시드 위치 선택", "seed_adj": "시드 형용사 선택", "seed_officer": "시드 장수 선택", "cloud_login": "클라우드 저장", "bug_report": "버그 리포팅"}
 
 func (g *Game) popupPending() bool {
 	return len(g.overlays) > 0 || len(g.modals) > 0 || len(g.learn) > 0 ||
@@ -225,6 +225,8 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 		w, h = seedOfficerW, seedOfficerH
 	case "cloud_login":
 		w, h = 560, 476
+	case "bug_report":
+		w, h = 560, 380
 	case "notice":
 		w = 560
 		if uiW < sheetNarrowW+16 {
@@ -239,7 +241,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case sheetWindows[name]:
 		w, h = sheetSize()
 		pad, strip = 16, 0
-	case name == "confirm", name == "notice", name == "learn_confirm":
+	case name == "confirm", name == "notice", name == "learn_confirm", name == "bug_report":
 		strip = 0
 	}
 	if uiW < sheetNarrowW+16 && !sheetWindows[name] { // a phone held upright: the window as wide as the screen
@@ -364,6 +366,8 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 		g.seedOfficerWindow(dst, x, y, w, h)
 	case "cloud_login":
 		g.cloudLoginWindow(dst, x, y, w, h)
+	case "bug_report":
+		g.bugReportWindow(dst, x, y, w, h)
 	case "settings":
 		set := g.settingsSetter()
 		rows := g.settingsRows(set)

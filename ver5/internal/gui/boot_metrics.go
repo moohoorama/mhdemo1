@@ -109,6 +109,10 @@ func (b *BootTracker) FinishAndReport(endpoint string) {
 // SetBootTracker attaches a startup tracker to g so the first rendered frame reports boot timing.
 func (g *Game) SetBootTracker(b *BootTracker) {
 	g.boot = b
+	if b != nil {
+		g.platformName = b.platform
+		g.deviceName = b.device
+	}
 }
 
 func (g *Game) reportFirstFrame() {

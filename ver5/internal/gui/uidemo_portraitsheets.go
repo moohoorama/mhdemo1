@@ -217,7 +217,7 @@ func init() { demos["portrait-windows"] = demoPortraitWindows }
 // portraitWindows are the ordinary windows demoPortraitWindows opens, one every 40 frames from frame 10; a window
 // is shown 30 frames after it opens.
 var portraitWindows = []string{"settings", "menu", "save", "load", "difficulty", "chronicle", "waypoints", "roster", "confirm", "learn_confirm",
-	"cloud_login", "seed_place", "seed_adj", "seed_officer"}
+	"cloud_login", "bug_report", "seed_place", "seed_adj", "seed_officer"}
 
 // demoPortraitWindows opens each ordinary window of portraitWindows on an explore node with the story's officers (-node,
 // default c12-start): frame 40 shows the first, 80 the second, and so on; the objective (frame 70+40n), a trait modal (110+40n)
@@ -249,6 +249,8 @@ func demoPortraitWindows(d *Demo) error {
 				g.askLearnConfirm(g.selected, g.roster(g.S.View())[1].ID, "siegecraft", 500, 900)
 			case "cloud_login":
 				g.openCloudLogin()
+			case "bug_report":
+				g.openBugReport()
 			case "seed_place":
 				g.openSeedPlace()
 			case "seed_adj":

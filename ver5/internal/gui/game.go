@@ -123,7 +123,7 @@ type Game struct {
 	skipping                  *scenes.Scene // the scene the skip button is paging through
 	skipUntil                 float64       // clicks wait until then after a skip stops
 	holdFastArmed             bool          // press started on the event canvas (outside HUD)
-	holdFast                  bool          // holding the event canvas: play at 16x speed
+	holdFast                  bool          // holding the event canvas: play at 4x current speed (max 16x)
 	holdFastSec               float64       // how long the hold has lasted (for auto-advancing text)
 	Verify                    bool
 	Debug                     bool  // the tools for checking the game: duels, the map editor, damage and XP scales
@@ -167,6 +167,8 @@ type Game struct {
 	question, yes, no         string
 	confirmTitle              string
 	noticeTitle, noticeBody   string
+	bugReport                 bugReportState
+	platformName, deviceName  string
 	answer                    func()
 	learnAsk                  learnConfirm
 	endAsked                  string          // the battle turn whose "all allies ordered" prompt was shown
@@ -806,6 +808,7 @@ func (g *Game) Update() error {
 	g.updatePointer()
 	g.ticks++
 	g.syncOrientation()
+	g.pollBugReport()
 	if g.fb.open { // the comment window holds the game still while the player writes
 		g.updateFeedback()
 		return nil
@@ -969,6 +972,10 @@ func (g *Game) cliInput() {
 }
 
 func (g *Game) keys() {
+	if g.overlay() == "bug_report" {
+		g.bugReportInput()
+		return
+	}
 	pressed := keyJustPressed
 	if pressed(ebiten.KeyF12) {
 		g.openFeedback()
