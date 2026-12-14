@@ -298,7 +298,7 @@ func (g *Game) acquireCard(dst *ebiten.Image, r image.Rectangle, gn gain, a floa
 func (g *Game) pieceIcon(dst *ebiten.Image, id string, x, y, s, a float64) {
 	rect(dst, float32(x), float32(y), float32(s), float32(s), fade(trough, a))
 	strokeRect(dst, float32(x)+.5, float32(y)+.5, float32(s)-1, float32(s)-1, 1, fade(goldDim, a))
-	if id == content.Money {
+	if id == content.Money || id == content.Plunder {
 		px, ox, oy := float32(drawPx), float32(drawOX), float32(drawOY)
 		cx, cy, rad := float32(x+s/2)*px+ox, float32(y+s/2)*px+oy, float32(s*.26)*px
 		vector.FillCircle(dst, cx, cy, rad, fade(gold, a), true)
@@ -427,9 +427,24 @@ func (g *Game) traitRowHeight(t string, w int) int {
 	return int(max(34, float64(strings.Count(g.traitRowDesc(t, w), "\n")+1)*14*1.45+12))
 }
 
+func (g *Game) plunderName() string {
+	if t, ok := g.S.Data.Traits[content.Plunder]; ok && t.Name != "" {
+		return t.Name
+	}
+	for _, t := range g.S.Data.Traits {
+		if t.Effects[content.FxPlunder] > 0 && t.Name != "" {
+			return t.Name
+		}
+	}
+	return "돈"
+}
+
 func (g *Game) pieceName(id string) string {
 	if id == content.Money {
 		return "돈"
+	}
+	if id == content.Plunder {
+		return g.plunderName()
 	}
 	return g.itemName(id)
 }

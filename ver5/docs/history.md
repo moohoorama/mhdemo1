@@ -1,3 +1,18 @@
+## 2026-12-15 강화 단계 표시(특성·장비 핍)를 세로 누적 막대형으로 변경
+
+- `ver5/internal/gui/trait_icon.go`: 가로 나열 방식이던 `drawStagePips`·`drawEquipPips`(자체 벡터 사각형 드로잉)를 공통 `drawVerticalPips`로 통합해 글씨 높이에 맞춘 **세로 스택(아래→위 누적)** 형태로 변경(2칸: 6×6 × 2 / 총 14px, 3칸: 6×4 × 3 / 총 16px, 가로 폭 6px). `reform` UI 데모 캡처 및 GUI 테스트 검증. 결과: `result/20261215/vertical-stage-pips/summary.md`.
+
+## 2026-12-15 특성 설명 단계 전환 버튼 확대 및 장비 UI 특성 단계 상자(핍) 표시 추가
+
+- `ver5/internal/gui/ui_kit.go`, `game.go`, `windows.go`: 특성 설명 카드(`traitCardStyled`)의 `1단`/`2단`/`3단` 전환 버튼을 36×22(11pt) → **54×32(14pt)**로 확대하고 마우스 호버뿐 아니라 클릭·터치 고정(`traitCardPreview`)도 지원하도록 개선. 특성 모달(`drawTraitModal`)의 `1단계`/`2단계`/`3단계` 버튼도 78×32(13pt) → **92×38(15pt)**로 확대.
+- `ver5/internal/gui/officer_cards.go`, `officer_window.go`, `ui_kit.go`, `equipment_window.go`: 장수 창 장비 탭(`gearCard`, `officer_window.go`), 소형 칩(`smallChips`/`smallChipWFor`), 유닛 정보창·상점·획득 팝업 공용 장비 특성 칩(`chip`, `chipWindow`) 모두에서 `heldTraitEntry`/`TraitStage`/`TraitFamily`를 반영해 다단계 특성의 **단계 상자(핍)**와 단계별 테두리 색이 일관되게 표시되도록 수정.
+- `ver5/internal/gui/reform_ui_test.go`, `uidemo_reform.go`: `TestTraitCardStageTabsAndEquipmentStagePips` 회귀 테스트 추가 및 `reform` UI 데모 캡처 검증. 결과: `result/20261215/trait-stage-ui-and-equip-pips/summary.md`.
+
+## 2026-12-15 승리표 탈취(`plunder`) 보상 한글 이름 및 돈 아이콘 표시 수정
+
+- `ver5/internal/content/explore.go`, `ver5/internal/core/engine.go`: 전투 중 탈취(`FxPlunder`)로 누적해 승리 시 정산하는 전리품 ID를 `content.Plunder` 상수로 정의해 사용 — 문자열 리터럴 `"plunder"` 중복 제거.
+- `ver5/internal/gui/result_merit.go`, `ver5/internal/gui/acquire.go`, `ver5/internal/gui/result_merit_test.go`, `ver5/internal/gui/uidemo_victory.go`: 승리표 `spoils`에서 `content.Plunder`가 `plunder ×200`과 빈 아이콘으로 나오던 문제를 수정해 돈(`content.Money`) 바로 뒤에 정렬하고, 데이터에서 `FxPlunder` 특성 이름(`탈취 200`, 미정의 시 `"돈"` 폴백)을 조회해 동전 아이콘(`pieceIcon`)과 함께 표시되도록 변경. `TestSpoilLabelAndOrder` 단위 테스트 및 `victory` UI 데모(`frame-0410.png`) 캡처 검증. 결과: `result/20261215/victory-plunder-display/summary.md`.
+
 ## 2026-12-14 길게 누르기 4배속(최대 16배) 변경 및 HUD 좌상단 버그 리포팅 클라우드 업로드 구현
 
 - `ver5/internal/gui/view.go`, `hud_corner.go`, `game.go`, `scene_skip_test.go`: 이벤트 화면 길게 누르기 배속을 고정 16배속(`holdFastRate`)에서 **현재 배속 × 4 (최대 16배속)**(`holdFastSpeed`: ×1→×4, ×2→×8, ×4→×16, ×8→×16)으로 변경하고 `TestSceneNoSkip` 회귀 테스트 갱신 — 저배속 재생 중 급격한 속도 점프 완화.

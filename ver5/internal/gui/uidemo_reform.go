@@ -156,6 +156,8 @@ func demoReform(d *Demo) error {
 				g.party.trait = fam3[2]
 			}
 			g.openOverlay("party")
+		case 95:
+			g.party.tab = 2
 		case 120:
 			g.closeOverlays()
 			g.selected = ally
@@ -176,7 +178,7 @@ func demoReform(d *Demo) error {
 		case 275:
 			// Hover the mouse over the 2단계 stage button inside traitBox to demonstrate hover preview
 			r := traitBox()
-			hx, hy := r.Min.X+36+78+8+39, r.Min.Y+114+16
+			hx, hy := r.Min.X+36+92+8+46, r.Min.Y+114+19
 			cursorPos = func() (int, int) { return hx, hy }
 		case 310:
 			g.modals = nil

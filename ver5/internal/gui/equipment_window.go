@@ -353,6 +353,14 @@ func itemChips(traits, learn, skills []string) []equipChip {
 func (g *Game) chip(dst *ebiten.Image, c equipChip, x, y float64, click func()) float64 {
 	name := g.chipName(c)
 	w := traitIconSize + 6 + g.width(name, 14)
+	stage, maxStage := 0, 0
+	if c.from != "skill" {
+		stage = g.S.Data.TraitStage(c.id)
+		if fam := g.S.Data.TraitFamily(c.id); len(fam) > 1 {
+			maxStage = len(fam)
+			w += 6 + stagePipsWidth(maxStage)
+		}
+	}
 	tag := ""
 	if c.from == "learn" {
 		tag = " 배움"
@@ -367,12 +375,17 @@ func (g *Game) chip(dst *ebiten.Image, c equipChip, x, y float64, click func()) 
 	kind, tone := g.chipLook(c)
 	g.traitIcon(dst, kind, tone, x, y, traitIconSize)
 	if c.from == "trait" && !hovered(r) {
-		g.traitLabel(dst, name, tone, g.S.Data.TraitStage(c.id), x+traitIconSize+6, y+1, 14)
+		g.traitLabel(dst, name, tone, stage, x+traitIconSize+6, y+1, 14)
 	} else {
 		g.label(dst, name, x+traitIconSize+6, y+1, 14, fg)
 	}
+	after := x + traitIconSize + 6 + g.width(name, 14)
+	if maxStage > 1 {
+		drawStagePips(dst, after+6, y+traitIconSize/2, stage, maxStage)
+		after += 6 + stagePipsWidth(maxStage)
+	}
 	if tag != "" {
-		g.label(dst, tag, x+traitIconSize+6+g.width(name, 14), y+3, 12, muted)
+		g.label(dst, tag, after, y+3, 12, muted)
 	}
 	g.addButton(r, "", click)
 	return x + w
@@ -509,7 +522,13 @@ func (g *Game) chipWindow(dst *ebiten.Image, key string, c equipChip, close func
 		kind, tone := g.chipLook(c)
 		g.titled(dst, image.Rect(x, y, x+equipInfoW, y+equipInfoH), kindNames[kind]+" · "+toneNames[tone])
 		g.traitIcon(dst, kind, tone, float64(x+28), float64(y+36), 44)
-		g.label(dst, g.chipName(c), float64(x+90), float64(y+38), 22, gold)
+		name := g.chipName(c)
+		g.label(dst, name, float64(x+90), float64(y+38), 22, gold)
+		if c.from != "skill" {
+			if fam := g.S.Data.TraitFamily(c.id); len(fam) > 1 {
+				drawStagePips(dst, float64(x+90)+g.width(name, 22)+10, float64(y+52), g.S.Data.TraitStage(c.id), len(fam))
+			}
+		}
 		note, desc := "착용하는 동안 지닌다.", ""
 		switch c.from {
 		case "trait":

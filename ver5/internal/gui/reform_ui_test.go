@@ -81,3 +81,46 @@ func TestReformUIDemoRendersAndOpensTraitModal(t *testing.T) {
 	require.NotEmpty(t, g.modals, "clicking a trait chip in battle detail should open trait modal")
 	assert.Equal(t, "trait", g.modals[0].kind)
 }
+
+func TestTraitCardStageTabsAndEquipmentStagePips(t *testing.T) {
+	setPointer(t)
+	d, err := NewDemo("../..", DemoOptions{Name: "reform", Frames: 100})
+	require.NoError(t, err)
+	g := d.g
+	g.fit(1280, 850)
+	dst := ebiten.NewImage(1280, 850)
+	t.Cleanup(dst.Deallocate)
+
+	// Find a multi-stage trait from reform data.
+	var fam []string
+	for _, id := range sorted(g.S.Data.Traits) {
+		if f := g.S.Data.TraitFamily(id); len(f) >= 2 {
+			fam = f
+			break
+		}
+	}
+	require.GreaterOrEqual(t, len(fam), 2)
+	topID := fam[len(fam)-1]
+
+	// 1) traitCardStyled registers large clickable stage buttons ("1단", "2단", ...)
+	g.buttons = nil
+	g.traitCardStyled(dst, image.Rect(100, 500, 700, 620), topID, "병종", "", "참고", muted)
+	tab1 := buttonRect(t, g, "1단")
+	tab2 := buttonRect(t, g, "2단")
+	assert.GreaterOrEqual(t, tab1.Dx(), 54)
+	assert.GreaterOrEqual(t, tab1.Dy(), 32)
+	assert.GreaterOrEqual(t, tab2.Dx(), 54)
+	assert.GreaterOrEqual(t, tab2.Dy(), 32)
+
+	pressButtonAt(g, tab1)
+	assert.Equal(t, fam[0], g.traitCardPreview[topID], "tapping 1단 pins preview to stage 1")
+	pressButtonAt(g, tab1)
+	assert.Empty(t, g.traitCardPreview[topID], "tapping pinned 1단 again clears preview")
+
+	// 2) heldTraitEntry & smallChipWFor preserve stage pips for equipment traits
+	e := g.heldTraitEntry(topID)
+	assert.True(t, e.have)
+	assert.Equal(t, len(fam), e.stage)
+	assert.Equal(t, len(fam), e.maxStage)
+	assert.Greater(t, g.smallChipWFor(topID, g.traitName(topID)), g.smallChipW(g.traitName(topID)))
+}

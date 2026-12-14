@@ -511,13 +511,14 @@ func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
 
 	// Precompute stage tab rects so hover updates shownID BEFORE drawing the header and description card.
 	tabY := r.Min.Y + 114
-	const tabH, tabGap = 32, 8
+	const tabH, tabGap = 38, 8
 	stageRects := make([]image.Rectangle, len(fam))
+	tabEndX := r.Min.X + 36
 	if multi {
 		tx := r.Min.X + 36
 		for i, fid := range fam {
 			lbl := fmt.Sprintf("%d단계", i+1)
-			tw := max(78, int(g.width(lbl, 13))+28)
+			tw := max(92, int(g.width(lbl, 15))+30)
 			sr := image.Rect(tx, tabY, tx+tw, tabY+tabH)
 			stageRects[i] = sr
 			if hovered(sr) {
@@ -525,6 +526,7 @@ func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
 			}
 			tx += tw + tabGap
 		}
+		tabEndX = tx
 	}
 
 	shownT := g.S.Data.Traits[shownID]
@@ -590,18 +592,20 @@ func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
 				rect(dst, float32(sr.Min.X+1), float32(sr.Max.Y-3), float32(sr.Dx()-2), 3, gold)
 			}
 			lbl := fmt.Sprintf("%d단계", i+1)
-			lx := float64(sr.Min.X) + (float64(sr.Dx())-g.width(lbl, 13))/2
-			ly := float64(sr.Min.Y) + (float64(sr.Dy())-13*1.45)/2
+			lx := float64(sr.Min.X) + (float64(sr.Dx())-g.width(lbl, 15))/2
+			ly := float64(sr.Min.Y) + (float64(sr.Dy())-15*1.45)/2
 			fg := color.Color(muted)
 			if isShown {
 				fg = tierTextColor(i + 1)
 			} else if isCurrent {
 				fg = ink
 			}
-			g.label(dst, lbl, lx, ly, 13, fg)
+			g.label(dst, lbl, lx, ly, 15, fg)
 		}
 		hint := "단계를 가리키면 설명을 볼 수 있습니다"
-		g.label(dst, hint, float64(r.Max.X-36)-g.width(hint, 11), float64(tabY+8), 11, muted)
+		if float64(tabEndX)+8+g.width(hint, 11) <= float64(r.Max.X-36) {
+			g.label(dst, hint, float64(r.Max.X-36)-g.width(hint, 11), float64(tabY)+(tabH-11*1.45)/2, 11, muted)
+		}
 		cardTop = tabY + tabH + 12
 	}
 

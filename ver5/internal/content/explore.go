@@ -190,6 +190,9 @@ func (d *Data) Gainable(id string) bool {
 // Money is the id that grants and rewards give money by.
 const Money = "money"
 
+// Plunder is the spoil id for money accumulated by the plunder trait during battle.
+const Plunder = "plunder"
+
 // Price is what a shop asks for an equipment or item id; 0 when it is not sold.
 // Ask is what shop asks for id: its Price, at the shop's Rate.
 func (d *Data) Ask(shop, id string) int {

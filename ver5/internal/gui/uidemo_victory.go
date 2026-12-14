@@ -1,6 +1,9 @@
 package gui
 
-import "srpg/internal/core"
+import (
+	"srpg/internal/content"
+	"srpg/internal/core"
+)
 
 func init() { demos["victory"] = demoVictory }
 
@@ -19,7 +22,7 @@ func demoVictory(d *Demo) error {
 			m := &core.Merit{
 				XP:     map[string]int{},
 				From:   map[string]int{},
-				Spoils: map[string]int{"money": 500, "bean": 2},
+				Spoils: map[string]int{content.Money: 500, content.Plunder: 200, "bean": 2},
 			}
 			xp := []int{8600, 12400, 5900, 3200, 1900}
 			n := 0

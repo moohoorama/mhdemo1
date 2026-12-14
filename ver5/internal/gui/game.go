@@ -69,7 +69,8 @@ type Game struct {
 	edgeDir                   int    // the edge_arrow frame under the cursor while edgeOn (edge_scroll.go)
 	edgeOn                    bool
 	deputyPick                string    // the candidate the deputy window previews
-	deputyInfo                equipChip // the deputy window's trait badge last pressed
+	deputyInfo                equipChip         // the deputy window's trait badge last pressed
+	traitCardPreview          map[string]string // trait card's pinned stage preview by trait id (for click/tap)
 	edgeHeld                  float64   // seconds the left button has been held on an edge arrow
 	textSeconds               float64   // the clock lines come out on: uiSeconds run at the replay speed
 	cursorHidden              bool

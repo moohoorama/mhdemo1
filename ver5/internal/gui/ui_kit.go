@@ -377,6 +377,25 @@ func (g *Game) smallChipW(name string) int {
 	return int(math.Ceil(8 + 18 + 5 + g.width(name, 13) + 10))
 }
 
+func (g *Game) smallChipWFor(id, name string) int {
+	w := float64(g.smallChipW(name))
+	if id != "" {
+		if fam := g.S.Data.TraitFamily(id); len(fam) > 1 {
+			w += 5 + stagePipsWidth(len(fam))
+		}
+	}
+	return int(math.Ceil(w))
+}
+
+func (g *Game) heldTraitEntry(id string) traitEntry {
+	stage := g.S.Data.TraitStage(id)
+	maxSt := 0
+	if fam := g.S.Data.TraitFamily(id); len(fam) > 1 {
+		maxSt = len(fam)
+	}
+	return traitEntry{id: id, stage: stage, maxStage: maxSt, have: true}
+}
+
 // smallChipAt is a placed chip: its trait, or "" for the chip that shows more or fewer, and where, from y 0.
 type smallChipAt struct {
 	id, label string
@@ -391,7 +410,7 @@ func (g *Game) layoutSmallChips(ids []string, x0, right, lines int, all, fold bo
 		out := []smallChipAt{}
 		x, line := x0, 0
 		for i, l := range labels {
-			w := g.smallChipW(l)
+			w := g.smallChipWFor(keys[i], l)
 			if keys[i] == "" {
 				w -= 18 + 5
 			}
@@ -446,15 +465,20 @@ func (g *Game) smallChips(dst *ebiten.Image, ids []string, r image.Rectangle, li
 			}
 			continue
 		}
+		fam := g.S.Data.TraitFamily(c.id)
+		st := g.S.Data.TraitStage(c.id)
 		if idle != nil && idle(c.id) {
 			rect(dst, float32(cr.Min.X), float32(cr.Min.Y), float32(cr.Dx()), smallChipH, idleChip)
 			strokeRect(dst, float32(cr.Min.X)+.5, float32(cr.Min.Y)+.5, float32(cr.Dx()-1), smallChipH-1, 1, muted)
 			g.drawDimmedTraitIcon(dst, c.id, float64(cr.Min.X+8), float64(cr.Min.Y)+(smallChipH-18)/2, 18)
 			g.label(dst, c.label, float64(cr.Min.X+31), ty, 13, faintInk)
 		} else {
-			strokeRect(dst, float32(cr.Min.X)+.5, float32(cr.Min.Y)+.5, float32(cr.Dx()-1), smallChipH-1, 1, goldDim)
+			drawTierChipFrame(dst, cr, st, false)
 			g.traitIconOf(dst, c.id, float64(cr.Min.X+8), float64(cr.Min.Y)+(smallChipH-18)/2, 18)
-			g.label(dst, c.label, float64(cr.Min.X+31), ty, 13, ink)
+			g.label(dst, c.label, float64(cr.Min.X+31), ty, 13, tierTextColor(st))
+		}
+		if len(fam) > 1 {
+			drawStagePips(dst, float64(cr.Min.X+31)+g.width(c.label, 13)+5, float64(cr.Min.Y)+smallChipH/2, st, len(fam))
 		}
 		if press != nil {
 			id := c.id
@@ -649,6 +673,9 @@ func (g *Game) traitCardHeight(id, note string, w int) int {
 		}
 	}
 	h := maxH + 38 + 10
+	if len(fam) > 1 {
+		h += 6
+	}
 	if note != "" {
 		h += 22
 	}
@@ -703,19 +730,22 @@ func (g *Game) traitCardStyled(dst *ebiten.Image, r image.Rectangle, id, from, b
 	g.card(dst, r)
 	fam := g.S.Data.TraitFamily(id)
 	shownID := id
+	if p := g.traitCardPreview[id]; p != "" && slices.Contains(fam, p) {
+		shownID = p
+	}
 	type stageTab struct {
 		fid string
 		r   image.Rectangle
 	}
 	var tabs []stageTab
 	if len(fam) > 1 {
-		const tabH, tabGap = 22, 4
+		const tabH, tabGap = 32, 6
 		rx := r.Max.X - 12
 		tabs = make([]stageTab, len(fam))
 		for i := len(fam) - 1; i >= 0; i-- {
 			lbl := fmt.Sprintf("%d단", i+1)
-			tw := max(36, int(g.width(lbl, 11))+14)
-			sr := image.Rect(rx-tw, r.Min.Y+8, rx, r.Min.Y+8+tabH)
+			tw := max(54, int(g.width(lbl, 14))+22)
+			sr := image.Rect(rx-tw, r.Min.Y+6, rx, r.Min.Y+6+tabH)
 			tabs[i] = stageTab{fid: fam[i], r: sr}
 			if hovered(sr) {
 				shownID = fam[i]
@@ -750,6 +780,18 @@ func (g *Game) traitCardStyled(dst *ebiten.Image, r image.Rectangle, id, from, b
 		g.label(dst, ellipsis(g, head, 12, int(maxHeadW)), hx, y+4, 12, muted)
 	}
 	for i, tb := range tabs {
+		fid := tb.fid
+		lbl := fmt.Sprintf("%d단", i+1)
+		g.addButton(tb.r, lbl, func() {
+			if g.traitCardPreview == nil {
+				g.traitCardPreview = map[string]string{}
+			}
+			if fid == id || g.traitCardPreview[id] == fid {
+				delete(g.traitCardPreview, id)
+			} else {
+				g.traitCardPreview[id] = fid
+			}
+		})
 		isShown := tb.fid == shownID
 		isCur := tb.fid == id
 		fg := color.Color(muted)
@@ -765,13 +807,18 @@ func (g *Game) traitCardStyled(dst *ebiten.Image, r image.Rectangle, id, from, b
 			strokeRect(dst, float32(tb.r.Min.X)+.5, float32(tb.r.Min.Y)+.5, float32(tb.r.Dx()-1), float32(tb.r.Dy()-1), 1, cardRim)
 		}
 		if isCur {
-			rect(dst, float32(tb.r.Min.X+1), float32(tb.r.Max.Y-2), float32(tb.r.Dx()-2), 2, gold)
+			rect(dst, float32(tb.r.Min.X+1), float32(tb.r.Max.Y-3), float32(tb.r.Dx()-2), 3, gold)
 		}
-		lbl := fmt.Sprintf("%d단", i+1)
-		g.label(dst, lbl, float64(tb.r.Min.X)+(float64(tb.r.Dx())-g.width(lbl, 11))/2, float64(tb.r.Min.Y)+3, 11, fg)
+		lx := float64(tb.r.Min.X) + (float64(tb.r.Dx())-g.width(lbl, 14))/2
+		ly := float64(tb.r.Min.Y) + (float64(tb.r.Dy())-14*1.45)/2
+		g.label(dst, lbl, lx, ly, 14, fg)
 	}
 
-	g.label(dst, g.traitCardDesc(shownID, r.Dx()), x+44, y+28, 14, ink)
+	descY := y + 28
+	if len(fam) > 1 {
+		descY = y + 34
+	}
+	g.label(dst, g.traitCardDesc(shownID, r.Dx()), x+44, descY, 14, ink)
 	if note != "" {
 		nx, ny := x+44, float64(r.Max.Y-24)
 		if badge != "" {

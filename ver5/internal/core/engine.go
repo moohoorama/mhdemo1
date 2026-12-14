@@ -1678,7 +1678,7 @@ func (e *Engine) settle() {
 	e.state.Result = "victory"
 	if e.state.BattlePlunder > 0 {
 		e.state.Money += e.state.BattlePlunder
-		e.spoil("plunder", e.state.BattlePlunder)
+		e.spoil(content.Plunder, e.state.BattlePlunder)
 		e.state.BattlePlunder = 0
 	}
 	e.state.Executed["won-"+stage.ID] = true

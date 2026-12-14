@@ -423,7 +423,7 @@ func (g *Game) officerEquipment(dst *ebiten.Image, of *core.Character, r image.R
 	chips := func(dst *ebiten.Image, key, from string, ids []string, x, y, right int) int {
 		x0 := x
 		for _, id := range ids {
-			e := traitEntry{id: id, have: true}
+			e := g.heldTraitEntry(id)
 			if w := g.traitChipW(e); x+w > right && x > x0 {
 				x, y = x0, y+touchH
 			}
@@ -529,10 +529,10 @@ func (g *Game) officerEquipment(dst *ebiten.Image, of *core.Character, r image.R
 		big, small := slices.Clone(grades), slices.Clone(grades)
 		key, from := slot, eq.Name
 		for _, t := range eq.Traits {
-			big = append(big, gearPiece{g.traitChipW(traitEntry{id: t, have: true}), touchH, func(x, y int) {
+			big = append(big, gearPiece{g.traitChipW(g.heldTraitEntry(t)), touchH, func(x, y int) {
 				chips(dst, key, from, []string{t}, x, y, x)
 			}})
-			w := g.smallChipW(g.traitName(t))
+			w := g.smallChipWFor(t, g.traitName(t))
 			small = append(small, gearPiece{w, smallChipH, func(x, y int) {
 				_, placed := g.smallChips(dst, []string{t}, image.Rect(x, y, x+w, y+smallChipH), 1, false, nil, nil, func(id string) {
 					if p.tip == key+"|"+id {

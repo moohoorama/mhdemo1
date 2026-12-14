@@ -250,7 +250,7 @@ func (g *Game) unitEquipment(dst *ebiten.Image, of *core.Character, r image.Rect
 		g.label(dst, ellipsis(g, slotNames[slot]+" · "+bonusText(eq.Bonus, nil), 12, cw-28), x, y+80, 12, muted)
 		cx := int(x)
 		for _, t := range eq.Traits {
-			e := traitEntry{id: t, have: true}
+			e := g.heldTraitEntry(t)
 			cx += g.traitChip(dst, cx, int(y+104), e, false, nil) + 6
 		}
 	}

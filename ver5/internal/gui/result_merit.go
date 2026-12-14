@@ -167,6 +167,28 @@ func (g *Game) podiumCard(dst *ebiten.Image, row meritRow, i int, box image.Rect
 	}
 }
 
+func spoilOrder(id string) int {
+	switch id {
+	case content.Money:
+		return 0
+	case content.Plunder:
+		return 1
+	default:
+		return 2
+	}
+}
+
+func (g *Game) spoilLabel(id string, n int) string {
+	switch id {
+	case content.Money:
+		return fmt.Sprintf("돈 %d", n)
+	case content.Plunder:
+		return fmt.Sprintf("%s %d", g.plunderName(), n)
+	default:
+		return fmt.Sprintf("%s ×%d", g.itemName(id), n)
+	}
+}
+
 // spoils lays out what the battle won in r at alpha a: an icon with the name and count of each piece, money first.
 func (g *Game) spoils(dst *ebiten.Image, o core.Observation, r image.Rectangle, a float64) {
 	won := g.S.Data.Stages[o.Stage].Reward // a game saved before the merit was kept
@@ -182,16 +204,16 @@ func (g *Game) spoils(dst *ebiten.Image, o core.Observation, r image.Rectangle, 
 		ids = append(ids, id)
 	}
 	slices.SortFunc(ids, func(p, q string) int {
-		if (p == content.Money) != (q == content.Money) {
-			if p == content.Money {
-				return -1
-			}
-			return 1
+		if op, oq := spoilOrder(p), spoilOrder(q); op != oq {
+			return op - oq
 		}
 		if p < q {
 			return -1
 		}
-		return 1
+		if p > q {
+			return 1
+		}
+		return 0
 	})
 	if len(ids) == 0 {
 		g.label(dst, "없음", float64(r.Min.X+48), float64(r.Min.Y), 14, fade(muted, a))
@@ -199,10 +221,7 @@ func (g *Game) spoils(dst *ebiten.Image, o core.Observation, r image.Rectangle, 
 	}
 	x, y := r.Min.X+48, r.Min.Y-6
 	for _, id := range ids {
-		name := fmt.Sprintf("%s ×%d", g.itemName(id), won[id])
-		if id == content.Money {
-			name = fmt.Sprintf("돈 %d", won[id])
-		}
+		name := g.spoilLabel(id, won[id])
 		w := 40 + int(g.width(name, 14)) + 18
 		if x+w > r.Max.X && x > r.Min.X+48 {
 			x, y = r.Min.X+48, y+40

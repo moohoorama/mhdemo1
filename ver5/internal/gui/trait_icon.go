@@ -91,15 +91,43 @@ func drawTierChipFrame(dst *ebiten.Image, r image.Rectangle, stage int, hover bo
 	}
 }
 
-// stagePipsWidth returns the horizontal pixel span of maxStage crisp pixel pips.
+const pipBarW = 6
+
+// stagePipsWidth returns the horizontal pixel span of the vertical stage pip stack.
 func stagePipsWidth(maxStage int) float64 {
 	if maxStage <= 1 {
 		return 0
 	}
-	return float64(maxStage*7 - 2)
+	return pipBarW
 }
 
-// drawStagePips draws maxStage crisp 5x5 square pips centred at cy:
+// drawVerticalPips draws total stacked rectangular pips centred vertically at cy, filling 1..filled from bottom to top.
+// 2-pip stacks use 6×6 squares (14px tall); 3-pip stacks use 6×4 bars (16px tall) to match label height.
+func drawVerticalPips(dst *ebiten.Image, x, cy float64, filled, total int, onC, offRim color.NRGBA) {
+	if total <= 0 {
+		return
+	}
+	var pipH float32 = 6
+	if total >= 3 {
+		pipH = 4
+	}
+	const gap float32 = 2
+	totalH := float32(total)*pipH + float32(total-1)*gap
+	bottomY := float32(cy) + totalH/2
+	px := float32(x)
+	offBg := color.NRGBA{R: 20, G: 14, B: 12, A: 160}
+	for i := 1; i <= total; i++ {
+		py := bottomY - float32(i)*pipH - float32(i-1)*gap
+		if i <= filled {
+			rect(dst, px, py, pipBarW, pipH, onC)
+		} else {
+			rect(dst, px, py, pipBarW, pipH, offBg)
+			strokeRect(dst, px+.5, py+.5, pipBarW-1, pipH-1, 1, offRim)
+		}
+	}
+}
+
+// drawStagePips draws maxStage vertically stacked pips centred at cy, rising from bottom to top:
 // owned stages are filled in the stage's harmonized ink colour; unowned stages are hollow 1px frames.
 func drawStagePips(dst *ebiten.Image, x, cy float64, stage, maxStage int) {
 	if maxStage <= 1 {
@@ -111,43 +139,27 @@ func drawStagePips(dst *ebiten.Image, x, cy float64, stage, maxStage int) {
 	} else if stage >= 3 {
 		onC = tier3Pip
 	}
-	offRim := color.NRGBA{R: 168, G: 152, B: 132, A: 120}
-	for i := 1; i <= maxStage; i++ {
-		px := float32(x) + float32((i-1)*7)
-		py := float32(cy) - 2.5
-		if i <= stage {
-			rect(dst, px, py, 5, 5, onC)
-		} else {
-			strokeRect(dst, px+.5, py+.5, 4, 4, 1, offRim)
-		}
-	}
+	offRim := color.NRGBA{R: 168, G: 152, B: 132, A: 140}
+	drawVerticalPips(dst, x, cy, stage, maxStage, onC, offRim)
 }
 
-// drawEquipPips draws total crisp 5x5 square pips for an upgradeable equipment item:
-// completed upgrades (1..done) are filled squares, remaining un-upgraded slots are hollow 1px frames.
+// drawEquipPips draws total vertically stacked pips for an upgradeable equipment item, rising from bottom to top:
+// completed upgrades (1..done) are filled, remaining un-upgraded slots are hollow 1px frames.
 func drawEquipPips(dst *ebiten.Image, x, cy float64, done, total int) {
 	if total <= 0 {
 		return
 	}
 	onC := tier3Pip
 	offRim := color.NRGBA{R: 184, G: 166, B: 140, A: 180}
-	for i := 1; i <= total; i++ {
-		px := float32(x) + float32((i-1)*7)
-		py := float32(cy) - 2.5
-		if i <= done {
-			rect(dst, px, py, 5, 5, onC)
-		} else {
-			strokeRect(dst, px+.5, py+.5, 4, 4, 1, offRim)
-		}
-	}
+	drawVerticalPips(dst, x, cy, done, total, onC, offRim)
 }
 
-// equipPipsWidth returns the horizontal pixel span of total equipment upgrade pips.
+// equipPipsWidth returns the horizontal pixel span of the vertical equipment upgrade pip stack.
 func equipPipsWidth(total int) float64 {
 	if total <= 0 {
 		return 0
 	}
-	return float64(total*7 - 2)
+	return pipBarW
 }
 
 // tierTextColor returns the crisp readable ink colour for a held trait at stage.
