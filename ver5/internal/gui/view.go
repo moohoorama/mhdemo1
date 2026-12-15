@@ -231,7 +231,7 @@ func (g *Game) sync(o core.Observation) {
 		}
 	}
 	for _, u := range o.UnitViews {
-		if g.ord.move != nil && u.ID == g.ord.actor {
+		if g.ord.hasPendingMove() && u.ID == g.ord.actor {
 			continue // shown at its tentative cell until the order is confirmed or cancelled
 		}
 		g.syncUnit(u, o)

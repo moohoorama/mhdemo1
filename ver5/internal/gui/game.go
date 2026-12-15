@@ -1110,7 +1110,6 @@ func (g *Game) mapRelease() {
 		g.mapClick(g.hover.x, g.hover.y)
 		g.sfxUnless(before, "ui-select")
 	} else if g.cancel() {
-		g.sfx("ui-back")
 	} else {
 		g.selected = ""
 	}

@@ -89,7 +89,7 @@ func (g *Game) drawCommandBar(dst *ebiten.Image) {
 	g.hudRect = bar
 	g.window(dst, sheetWindow(bar))
 	g.block(bar)
-	g.menuAnim.touch(fmt.Sprintf("%s/%p", g.ord.actor, g.ord.move), g.uiSeconds)
+	g.menuAnim.touch(fmt.Sprintf("%s/%d", g.ord.actor, len(g.ord.pending)), g.uiSeconds)
 	items := g.menuItems()
 	rects := commandBarRects(len(items))
 	g.mBtn(dst, rects[0], "취소", false, func() { g.cancel() })

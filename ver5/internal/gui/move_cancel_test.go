@@ -85,3 +85,98 @@ func TestCancelledMoveStopsWalkingInPlace(t *testing.T) {
 		})
 	}
 }
+
+func TestTerrainMoveColorThresholds(t *testing.T) {
+	assert.Equal(t, terrainMoveColor(79), terrainMoveColor(50))
+	assert.NotEqual(t, terrainMoveColor(79), terrainMoveColor(80))
+	assert.NotEqual(t, terrainMoveColor(89), terrainMoveColor(90))
+	assert.NotEqual(t, terrainMoveColor(99), terrainMoveColor(100))
+	assert.NotEqual(t, terrainMoveColor(109), terrainMoveColor(110))
+	assert.NotEqual(t, terrainMoveColor(119), terrainMoveColor(120))
+	assert.Equal(t, terrainMoveColor(120), terrainMoveColor(140))
+}
+
+func TestPrepSkillStepUndoAndSFX(t *testing.T) {
+	g, u, move := moveGame(t)
+	prepID := "test_prep_skill"
+	g.S.Data.Skills[prepID] = content.Skill{
+		Name:     "속공",
+		Kind:     "buff",
+		Mode:     content.ModeSelf,
+		Cost:     10,
+		Effect:   "move_up",
+		Duration: 1,
+		Prep:     true,
+	}
+
+	// Give the actor the prep skill and enough MP to cast it.
+	cls := g.S.Data.Classes[u.Class]
+	cls.Skills = append(append([]string(nil), cls.Skills...), prepID)
+	g.S.Data.Classes[u.Class] = cls
+	snap := g.S.Engine.Snapshot()
+	for i := range snap.Units {
+		if snap.Units[i].ID == u.ID {
+			snap.Units[i].MP = 99
+		}
+	}
+	eng, err := core.Restore(g.S.Data, snap)
+	require.NoError(t, err)
+	g.S.Engine = eng
+
+	prepCmd := core.Command{Kind: "skill", Actor: u.ID, Skill: prepID, Target: u.ID}
+
+	// Case 1: prep -> move -> step-by-step cancel (move -> prep -> deselect)
+	g.begin(u)
+	g.selected = u.ID
+	g.confirm(prepCmd)
+	assert.Equal(t, u.ID, g.ord.actor, "prep keeps actor selected")
+	assert.Equal(t, "move", g.ord.stage, "prep before move stays in move stage")
+	assert.Len(t, g.ord.pending, 1)
+	assert.Equal(t, 99, g.unitView(g.S.View(), u.ID).MP, "real engine MP untouched before confirm")
+
+	g.tentative(move.X, move.Y)
+	assert.Equal(t, "menu", g.ord.stage)
+	assert.Len(t, g.ord.pending, 2)
+
+	beforeSFX := g.sfxCalls
+	assert.True(t, g.cancel(), "1st cancel undoes move only")
+	assert.Greater(t, g.sfxCalls, beforeSFX, "cancel plays ui-back sfx")
+	assert.Equal(t, "move", g.ord.stage)
+	assert.Len(t, g.ord.pending, 1, "prep remains active")
+
+	assert.True(t, g.cancel(), "2nd cancel undoes prep")
+	assert.Equal(t, "move", g.ord.stage)
+	assert.Empty(t, g.ord.pending)
+	assert.Nil(t, g.ord.sandbox)
+	assert.Equal(t, 99, g.unitView(g.S.View(), u.ID).MP)
+
+	assert.True(t, g.cancel(), "3rd cancel deselects")
+	assert.Empty(t, g.ord.actor)
+	assert.Empty(t, g.selected)
+
+	// Case 2: move -> prep -> cancel prep -> cancel move
+	g.begin(u)
+	g.selected = u.ID
+	g.tentative(move.X, move.Y)
+	g.confirm(prepCmd)
+	assert.Equal(t, "menu", g.ord.stage, "prep after move stays in menu stage")
+	assert.Len(t, g.ord.pending, 2)
+
+	assert.True(t, g.cancel(), "1st cancel undoes prep only")
+	assert.Equal(t, "menu", g.ord.stage)
+	assert.Len(t, g.ord.pending, 1)
+
+	assert.True(t, g.cancel(), "2nd cancel undoes move")
+	assert.Equal(t, "move", g.ord.stage)
+	assert.Empty(t, g.ord.pending)
+
+	// Case 3: prep -> move -> wait commits all to real engine
+	g.confirm(prepCmd)
+	g.tentative(move.X, move.Y)
+	g.confirm(core.Command{Kind: "wait", Actor: u.ID})
+	after := g.unitView(g.S.View(), u.ID)
+	assert.True(t, after.Done)
+	assert.Equal(t, move.X, after.X)
+	assert.Equal(t, move.Y, after.Y)
+	assert.Less(t, after.MP, 99, "prep skill MP spent on confirm")
+}

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"math"
 	"sort"
 	"strings"
 
@@ -22,7 +23,7 @@ type order struct {
 	stage      string // move, menu, sub, target
 	sandbox    *core.Engine
 	preview    string // the skill whose row the pointer is on, its reach shown on the field
-	move       *core.Command
+	pending    []core.Command
 	sub        string // skill, item
 	skillTab   string
 	pick       core.Command // the chosen action, Target unset
@@ -30,6 +31,15 @@ type order struct {
 	strike     []content.Point // what the actor strikes from its tentative cell
 	attackFrom map[string]content.Point
 	armed      hoverCell // touch: the cell tapped once, waiting for a second tap
+}
+
+func (o order) hasPendingMove() bool {
+	for _, c := range o.pending {
+		if c.Kind == "move" {
+			return true
+		}
+	}
+	return false
 }
 
 // engine is where the order's options are computed: the sandbox after a tentative move.
@@ -80,6 +90,32 @@ func (g *Game) begin(u core.UnitView) {
 	}
 }
 
+// rebuildSandbox replays g.ord.pending onto a fresh snapshot of the real engine.
+func (g *Game) rebuildSandbox() {
+	if len(g.ord.pending) == 0 {
+		g.ord.sandbox = nil
+		g.ord.strike = nil
+		g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(g.ord.actor)
+		return
+	}
+	sb, err := core.Restore(g.S.Data, g.S.Engine.Snapshot())
+	if err != nil {
+		g.ord.sandbox, g.ord.pending, g.ord.strike = nil, nil, nil
+		g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(g.ord.actor)
+		return
+	}
+	for _, c := range g.ord.pending {
+		if _, err := sb.Apply(c); err != nil {
+			g.ord.sandbox, g.ord.pending, g.ord.strike = nil, nil, nil
+			g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(g.ord.actor)
+			return
+		}
+	}
+	g.ord.sandbox = sb
+	g.ord.strike = sb.Ranges(g.ord.actor).Strike
+	g.ord.moves, g.ord.attackFrom = sb.MoveAttackOptions(g.ord.actor)
+}
+
 // cancel steps the order back one stage (right click or Esc); dropping the order also
 // deselects the actor, as deselecting any other unit does.
 func (g *Game) cancel() bool {
@@ -87,27 +123,48 @@ func (g *Game) cancel() bool {
 	case "target", "sub":
 		g.ord.stage, g.ord.sub, g.ord.armed = "menu", "", hoverCell{}
 	case "menu":
+		if len(g.ord.pending) > 0 {
+			last := g.ord.pending[len(g.ord.pending)-1]
+			g.ord.pending = g.ord.pending[:len(g.ord.pending)-1]
+			g.rebuildSandbox()
+			g.player.Skip()
+			if last.Kind == "move" {
+				g.ord.stage = "move"
+			} else if u := g.unitView(g.view(), g.ord.actor); u != nil && u.Moved {
+				g.ord.stage = "menu"
+			} else {
+				g.ord.stage = "move"
+			}
+			break
+		}
 		u := g.unitView(g.S.View(), g.ord.actor)
-		if g.ord.move == nil && u != nil && u.Moved {
+		if u != nil && u.Moved {
 			g.clearOrder()
 			g.selected = ""
-			return true
+			break
 		}
-		g.ord.sandbox, g.ord.move, g.ord.strike, g.ord.stage = nil, nil, nil, "move"
-		g.player.Skip()
+		g.ord.stage = "move"
 	case "move":
+		if len(g.ord.pending) > 0 {
+			g.ord.pending = g.ord.pending[:len(g.ord.pending)-1]
+			g.rebuildSandbox()
+			g.player.Skip()
+			break
+		}
 		g.clearOrder()
 		g.selected = ""
 	default:
 		return false
 	}
+	g.sfx("ui-back")
 	return true
 }
 
 // tentative moves the actor in a sandbox and walks it there.
 func (g *Game) tentative(x, y int) {
 	c := core.Command{Kind: "move", Actor: g.ord.actor, X: x, Y: y}
-	sb, err := core.Restore(g.S.Data, g.S.Engine.Snapshot())
+	before := g.view()
+	sb, err := core.Restore(g.S.Data, g.engine().Snapshot())
 	if err != nil {
 		g.toast(koreanError(err.Error()), bad)
 		return
@@ -118,20 +175,56 @@ func (g *Game) tentative(x, y int) {
 		return
 	}
 	g.sfx("ok") // the destination is given
-	a := replay.New(g.S.View(), c.Actor)
+	a := replay.New(before, c.Actor)
 	a.Add(c, r.Events)
-	g.ord.sandbox, g.ord.move, g.ord.stage, g.ord.armed = sb, &c, "menu", hoverCell{}
+	g.ord.sandbox = sb
+	g.ord.pending = append(g.ord.pending, c)
+	g.ord.stage, g.ord.armed = "menu", hoverCell{}
 	g.ord.strike = sb.Ranges(c.Actor).Strike
 	g.player.Play([]*replay.Action{a}, sb.Observe())
 }
 
-// confirm sends the tentative move followed by the action that completes the unit's turn.
-func (g *Game) confirm(c core.Command) {
+// tentativePrep applies a Prep skill in the sandbox while keeping the actor selected.
+func (g *Game) tentativePrep(c core.Command) {
+	before := g.view()
+	sb, err := core.Restore(g.S.Data, g.engine().Snapshot())
+	if err != nil {
+		g.toast(koreanError(err.Error()), bad)
+		return
+	}
+	r, err := sb.Apply(c)
+	if err != nil {
+		g.toast(koreanError(err.Error()), bad)
+		return
+	}
 	g.sfx("ok")
-	move := g.ord.move
+	a := replay.New(before, c.Actor)
+	a.Add(c, r.Events)
+	g.ord.sandbox = sb
+	g.ord.pending = append(g.ord.pending, c)
+	g.ord.sub, g.ord.armed = "", hoverCell{}
+	obs := sb.Observe()
+	g.ord.strike = sb.Ranges(c.Actor).Strike
+	g.ord.moves, g.ord.attackFrom = sb.MoveAttackOptions(c.Actor)
+	if u := g.unitView(obs, c.Actor); u != nil && u.Moved {
+		g.ord.stage = "menu"
+	} else {
+		g.ord.stage = "move"
+	}
+	g.player.Play([]*replay.Action{a}, obs)
+}
+
+// confirm sends the pending tentative commands followed by the action that completes the unit's turn.
+func (g *Game) confirm(c core.Command) {
+	if c.Kind == "skill" && g.S.Data.Skills[c.Skill].Prep {
+		g.tentativePrep(c)
+		return
+	}
+	g.sfx("ok")
+	pending := g.ord.pending
 	g.clearOrder()
-	if move != nil {
-		if r := g.send(session.Request{Op: "command", Command: *move}); !r.OK {
+	for _, pc := range pending {
+		if r := g.send(session.Request{Op: "command", Command: pc}); !r.OK {
 			return
 		}
 	}
@@ -397,7 +490,7 @@ func (g *Game) drawMenu(dst *ebiten.Image) {
 
 func (g *Game) drawMenuAt(dst *ebiten.Image, sx, sy float64) {
 	x := int(sx + 16*g.zoom)
-	g.menuAnim.touch(fmt.Sprintf("%s/%p", g.ord.actor, g.ord.move), g.uiSeconds)
+	g.menuAnim.touch(fmt.Sprintf("%s/%d", g.ord.actor, len(g.ord.pending)), g.uiSeconds)
 	help := ""
 	held := map[string]int{"skill": 1, "item": 2}[g.ord.sub]
 	if g.ord.stage != "sub" {
@@ -530,7 +623,7 @@ func (g *Game) orderMarks(o core.Observation) []Highlight {
 	switch g.ord.stage {
 	case "move":
 		for _, p := range g.ord.moves {
-			add(p, color.RGBA{60, 130, 230, 110})
+			add(p, g.moveCellColor(e, a.ID, p))
 		}
 		for _, u := range o.UnitViews {
 			if _, ok := g.ord.attackFrom[u.ID]; ok {
@@ -667,15 +760,46 @@ func abs(n int) int {
 	return n
 }
 
-// rangeMarks tints what a unit not under orders can do next time it acts: green where it can move, red where it
+// terrainMoveColor maps a unit's terrain factor percentage to a move-tile tint.
+func terrainMoveColor(factor int) color.RGBA {
+	switch {
+	case factor < 80:
+		return color.RGBA{220, 60, 50, 115} // 빨강
+	case factor < 90:
+		return color.RGBA{235, 130, 45, 115} // 주황
+	case factor < 100:
+		return color.RGBA{230, 200, 55, 115} // 노랑
+	case factor < 110:
+		return color.RGBA{145, 215, 70, 115} // 연두
+	case factor < 120:
+		return color.RGBA{55, 190, 90, 115} // 초록
+	default:
+		return color.RGBA{60, 140, 235, 115} // 파랑
+	}
+}
+
+func (g *Game) moveCellColor(e *core.Engine, id string, p content.Point) color.RGBA {
+	if t, ok := e.Terrain(id, p.X, p.Y); ok {
+		return terrainMoveColor(int(math.Round(t.Factor * 100)))
+	}
+	return terrainMoveColor(100)
+}
+
+// rangeMarks tints what a unit not under orders can do next time it acts: terrain-tinted where it can move, red where it
 // can strike from there, violet where only its stratagems reach.
 func (g *Game) rangeMarks(id string, add func(content.Point, color.RGBA)) {
 	r := g.ranges(id)
 	done := map[content.Point]bool{}
+	for _, p := range r.Move {
+		if !done[p] {
+			done[p] = true
+			add(p, g.moveCellColor(g.S.Engine, id, p))
+		}
+	}
 	for _, layer := range []struct {
 		cells []content.Point
 		c     color.RGBA
-	}{{r.Move, color.RGBA{60, 200, 90, 110}}, {r.Attack, color.RGBA{240, 60, 30, 100}}, {r.Spell, color.RGBA{150, 80, 230, 100}}} {
+	}{{r.Attack, color.RGBA{240, 60, 30, 100}}, {r.Spell, color.RGBA{150, 80, 230, 100}}} {
 		for _, p := range layer.cells {
 			if !done[p] {
 				done[p] = true

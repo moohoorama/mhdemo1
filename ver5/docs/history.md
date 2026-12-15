@@ -1,3 +1,16 @@
+## 2026-12-15 최단 턴 속공 승리 학습 AI (`RushWeightNet` / `rushdeep`) 구현 및 학습
+
+- `ver5/internal/ai/{weights.go,eval.go,context_weights.go}`: 전투 평가기에 하위 호환 속공 파라미터 6종(`VictoryTargetWeight`, `ClearTargetWeight`, `AggroScale`, `VictoryWalkPull`, `RoutWalkPull`, `VitalKeepBackScale`) 추가 — 보스 집중 타격·경로 차단 적 제거·지형 우회 최단 접근을 상황별로 조절하기 위함.
+- `ver5/internal/ai/{rush_weights.go,rush_weights_test.go}`: 24차원 속공 상황 피처(`RushFeatures`)와 `24→8(Tanh)→24`(416파라미터) `RushWeightNet` 및 군주 생존 하한 가드레일(`SafeRushWeightsFromResiduals`) 구현·단위 테스트 추가.
+- `ver5/internal/autoplay/prep.go`, `ver5/cmd/_autoplay/main.go`, `ver5/cmd/_aideep/{main.go,rush.go}`: `RulePlayer.RushNet`, `_autoplay -player rushdeep`(`-rush-net docs/tools-ai-rush-deep-weights.json`), `_aideep -mode rush` CEM 학습 파이프라인 추가 — `deep` 기준 레벨에서 10회 시도(실패 시 재시도 포함) 평균 클리어 턴 수를 최소화하도록 학습(전체 37스테이지 OOD 10회 시도 평균 턴 `DEEP 16.66 → RUSHDEEP 15.60`, `-1.06`턴/`+6.36%` 단축, 1트 승률 `78.1% → 79.5%`).
+- `ver5/docs/{tools-ai-rush-deep-weights.json,tools-ai-rush-deep-weights.md}`: 학습된 `RushWeightNet` 가중치 및 설계·검증 문서 백업. 결과: `result/20261215/rush-deep-ai/report.md`.
+
+## 2026-12-15 난이도 5단계 재편 및 비율 기반 확률 보정 개편
+
+- `ver5/assets/data/game.json`, `ver5/internal/content/{content.go,validate.go}`: `극한 1·2`를 매우 어려움 + `SmartAI` 단일 **"극한"**(`extreme`)으로 통합(5단계: 쉬움·일반·어려움·매우 어려움·극한), 전 난이도 적 레벨 보정 `EnemyShift: 0.15` 통일, 아군 피격 보정 `TakenPct`를 `40/60/80/100/100`으로 조정, `HitBias`를 100% 대비 비율(`float64`, 쉬움 `2/3`·일반 `1/3`), `LuckBias`를 `string`(`"both"`/`"defense"`/`""`)으로 변경.
+- `ver5/internal/core/combat.go`: `effectiveHit`을 비율 블렌드(아군 공 `raw*(1-r)+100*r`, 적 공 `raw*(1-r)`), 치사 치명타·연격 보정(`effectiveCrit`, `effectiveDouble`)을 0%/100% 확정 대신 평균값(아군 공 `(p+100)/2`, 적 공 `p/2`)으로 완화하고 `어려움`은 피격(`"defense"`)에만 적용.
+- `ver5/internal/{content/officer_traits_data_test.go,core/difficulty_test.go,ai/enemy_eval_test.go,autoplay/b02_pacing_test.go}`: 5단계 난이도 및 비율/평균 확률 보정 테스트 갱신. 결과: `result/20261215/difficulty-bias-rebalance/report.md`.
+
 ## 2026-12-15 개편안(`data_reform`) 2·3단계 상시/자동 전환 시 1단계 중복 병법 숨김 처리
 
 - `ver5/internal/content/content.go`, `ver5/internal/core/engine.go`, `ver5/internal/core/read_cache.go`: `Skill.RequiresExact` 필드를 추가하고 `Engine.skills`(비캐시·`readCache` 경로 모두)에서 `RequiresExact: true`인 스킬은 `HasTraitOrHigher` 대신 활성 특성(`TraitHighest` 적용 결과)에 정확히 일치할 때만 열리도록 수정 — 상위 단계로 상시/자동 전환된 1단계 병법의 중복 표시·MP 낭비·`저격` 사거리 이중 적용 방지.
@@ -50,6 +63,23 @@
 
 - `ver5/assets/scenario/hero/stage02.json`: 북쪽(`eastcamp`) 황건적 6기 및 남쪽(`westcamp`) 황건적 8기 추가, 장보·장량 `Rank: "officer"`, 북문 앞 2기·남쪽 전열 6기 `Rank: "recruit"` 조정 — 조조·황보숭·손견·주준 등 동맹군이 2~3턴에 북·남 진영을 조기 정리하고 파재를 가로채는 현상을 방지해 3턴 파재 동쪽 진군 및 유비군 교전 흐름을 복원.
 - `ver5/internal/autoplay/b02_pacing_test.go`: `TestB02NorthSouthCampsHoldUntilRound4` 추가 — 강화안 기준 전 6개 난이도(`casual`~`extreme2`)에서 4턴 시작 시점까지 북·남 황건 진영이 전멸하지 않고, 파재·황보숭이 생존하며 파재가 동쪽으로 진출하는지 회귀 검증.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 58기 균형 복구 및 3T/4T/5T 최종 영상 갱신
+
+- `ver5/assets/scenario/hero/stage42v.json`: 이통 8기 증원분을 상쇄하기 위해 `east-fire`·`east-army`·`south-army`·`caocao-hq`에서 일반병 각 1기씩 감축해 총 적 규모 58기(명장 18 + 일반병 40) 유지.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 이통 보병 8기 강화, 제갈량 최남단 이동 및 3T/4T/5T 고정 턴 개편
+
+- `ver5/assets/data/characters_story.json`: 이통(`litong`) 병종을 `royal_guard`→`guards`(근위병/보병), 무기를 `iron_spear`→`iron_sword`로 변경.
+- `ver5/assets/scenario/hero/stage42v.json`: (1) 개전 이통 부대를 보병 위주 8기(`이통 + 근위병 5 + 연노병 2`, 총 적 62기)로 강화, (2) 제갈량·방통·서서 본군을 2T 하후돈·장합 직후인 **3턴 아군 시작(`turn3-zhugeliang`)**에 **최남단(`y=49..51`)**으로 이동, (3) 유비 조기 남하로 제갈량·조조·문빙 위치가 꼬이던 위치 트리거를 제거하고 **4턴 적 시작(`turn4-caocao-caoren`)**에 남동 숲 화공 + 조인·조조 대군 남쪽 등장(`y=44..49`) → **5턴 아군 시작(`turn5-border-reinforcements`)**에 문빙·이엄·맹달·오의가 나란히 최남단(`y=50..51`) 조조 후위에서 등장하도록 고정 턴 전개로 정비.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 일반 권성·전차대·의적 레벨 하향 (`hard` Lv58)
+
+- `ver5/assets/scenario/hero/stage42v.json`: 일반병 권성 3·전차대 2·의적 2(총 7기)를 `Rank: "rabble", Shift: -0.08`(`hard` Lv58, Lv60 최종 특성 미해금)로 낮춰 특수 근접병 폭딜 완화.
+
+## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 일반 근접병 비율 조정(근위병 13 · 권성 3 · 전차대 2 · 의적 2)
+
+- `ver5/assets/scenario/hero/stage42v.json`: 일반 근접병 20기 풀을 `근위병 70 : 권성 20 : 전차대 10 : 의적 10` 비율(최대잔여법 배분: 근위병 13 · 권성 3 · 전차대 2 · 의적 2)로 전 웨이브에 고르게 배치.
 
 ## 2026-12-14 가상 42v 영천 · 장사의 밤, 다시 (`B42V`) 적 일반병 축소(총 58기: 명장 18 + 일반병 40)
 
@@ -7235,3 +7265,10 @@
 - 2026-12-14 `internal/ai/rush.go`·`internal/autoplay/prep.go`·`internal/autoplay/calibrate.go`·`cmd/_autoplay/main.go`: `ai.RushAct`·`autoplay.RushPlayer`를 추가해 `_autoplay`(`run`·`calibrate`)에서 `-player rush`를 지원하고, `CalibrateOptions`에 콤마 구분 `Stage` 목록 및 `Stages` 개수 제한을 추가 — `rush` AI로 4개 난이도(`casual`·`easy`·`normal`·`hard`) B01~B10 80% 승률 밸런스 기준 레벨 측정(`result/20261214/rush-difficulty-balance-b01-b10/README.md`).
 - 2026-12-14 `assets/data/game.json`·`internal/content/officer_traits_data_test.go`: `casual`(쉬움) 난이도의 아군 피해 배율(`DealtPct`)을 `120` → `140`, 아군 피격 배율(`TakenPct`)을 `80` → `60`으로 조정 — `rush` AI 기준 B07·B09 패배를 해소하고 실제 캠페인 B01~B10 5/5 전원 완주(첫 시도 승률 49/50) 달성(`result/20261214/casual-damage-140-60/README.md`).
 - 2026-12-14 `assets/data/game.json`·`internal/content/officer_traits_data_test.go`: `casual`(쉬움)·`easy`(일반)의 아군 피해 강화(`DealtPct`)를 제거(100%)하고 피격 경감(`TakenPct`)만 `casual` 60%·`easy` 80%(나머지 100%)로 통일 — 아군 화력 과다로 인한 초반 성장 저하를 완화하면서도 `casual` 5/5 B10 완주·전 시드 보조목표 6/6 및 `easy` B07·B09 오프셋 개선(`+3 → +2`) 확인(`result/20261214/taken-only-60-80/README.md`).
+- 2026-12-14 `assets/scenario/hero/story34v.json`·`story36r.json`·`assets/scenes/ch34v.json`·`ch36r.json`: 한중왕 즉위식의 역사 연호(`건안 이십사년`)·사전식 표현(`사단 제단`) 및 장비 호칭(`형님`→`형`)을 정리하고, 가상(`34v`: 미합류 마초·마대·유파 및 형주 잔류 마량 제거 → 방통·장임·곽준·마속·진진 배치 및 방통 대사 추가)과 연의(`36r`: 엄안 추가, 복붙 버그 `"c34v-altar"` 비트 키→`"c36r-altar"` 교정)의 구성원 차이를 반영(`internal/scenes`·`internal/scenegraph` 통과, `result/20261214/hanzhong-king-coronation-drafts/index.html`).
+- 2026-12-15 `assets/scenario/hero/stage35v.json`·`story35v.json`·`explore35v_xiangyang.json`·`assets/scenes/ch35v.json`: 가상모드 세계선 정합성(서량 건재·적벽 부재)을 위해 `B35V` 번성 수전에서 방덕·기병 선봉 및 일기토를 제거하고 **채모·장윤의 조조 형주 수군(`cao-navy`)**으로 개편, `rule` AI `hard` 기준 `+4`(Lv56, 4/5, 17.4턴, 중 등급) 캘리브레이션 달성(`result/20261215/37r-impl/report.md`).
+- 2026-12-15 `assets/scenario/hero/stage30r.json`~`stage36r.json`·`explore30r_jiangling.json`~`explore36r_yangping.json`·`story30r.json`·`assets/scenes/ch36r.json`: 연의모드 `마량·장완·번궁`을 형주(관우 휘하) 잔류로 통일(`Excluded`·`Whereabouts`·`story30r` 대사·`ch36r` 대단장 마량→마속 교체) — 연의 `37r` 형주 6인 편성 및 전후 바둑 장면 정합성 확보.
+- 2026-12-15 `assets/scenario/hero/story37r.json`·`explore37r_fancheng.json`·`stage37r.json`·`assets/scenes/ch37r.json`·`scenario.json`·`story36r.json`: 연의모드 `37r` 「번성 전투 · 칠군 수몰」 신규 구현 — 강릉 관청(한중왕·전장군 인수 + 미방 군량 경고) → 번성 북쪽 우금 진영(방덕 관 결의) → 번성 남쪽 진영 탐험(`S_fancheng_camp`) → `B37R` 번성 전투(장맛비 자연 범람 1턴 침수 `map35v` 공용, 형주 6인 `관우·관평·주창·마량·장완·번궁` 수군 출진, 우금·방덕 칠군 & 관우↔방덕 일기토 `b37r-guanyu-pangde` 이식) → 전후 서주 번아의 괄골요독(마량 바둑) & 동오 우번의 미방 회유·강릉 개문까지 구현, `rule` AI `hard` 기준 `+2`(Lv57, 4/5, 17.2턴, 중 등급) 캘리브레이션 달성(`result/20261215/37r-impl/report.md`).
+- 2026-12-15 `tools/mapgen/layouts/hero/map35v.txt`·`assets/scenario/hero/maps/map35v.json`·`stage35v.json`·`stage37r.json`: 번성 공용 전장(`map35v`)을 `34×28` → `26×22`로 축소하고 격자 줄무늬 침수를 자연 곡선 범람원으로 정비했으며, 번성 성안에 성내 가옥(`iv-`)·관청(`io-`)·십자 석판 도로·남서 일부 침수 흔적 및 외곽 구릉·촌락·숲을 채워 시각 밀도를 개선함(`result/20261215/37r-impl/b35v_map_26x22.png`). `B35V`·`B37R` 좌표를 이전하고 난이도를 **하 (`-2 ~ +1`)** 등급(`rule` AI · `hard`)으로 재캘리브레이션(`B35V` `+1` Lv53 4/5, `B37R` 하 등급).
+- 2026-12-15 `assets/data_reform/items.json`·`assets/data_reform/traits.json`: 허도 도구점(`xudu`) 판매 병법서를 `허실`(`feint`) → `문무겸비`(`civil_martial`, 10,000전)로, 낙양 도구점(`luoyang`) 판매 병법서를 `집중`(`focus`) → `속공`(`swiftness`, 7,000전)으로 교체하고, `백보천양`(`hundred_paces`) 특성치를 `1000` → `700`으로 조정 — 도시별 병법서 구성 및 원거리 특성 비용 밸런스 조정(`result/20261215/manual-shop-and-hundred-paces-adjust/README.md`).
+- 2026-12-15 `internal/gui/command.go`·`internal/gui/game.go`·`internal/gui/view.go`·`internal/gui/portrait_battle.go`·`internal/gui/move_cancel_test.go`: 이동 가능 칸(이동 명령 `orderMarks` 및 범위 미리보기 `rangeMarks`) 색상을 병종 지형 보정(`Engine.Terrain` `Factor`) 6단계(<80 빨강·<90 주황·<100 노랑·<110 연두·<120 초록·≥120 파랑)로 표시하고, 준비병법(`Skill.Prep`)을 엔진 수정 없이 `order.sandbox`의 `pending` 스택으로 처리해 선택 유지 및 1단계씩 취소(취소 시 `ui-back` 효과음 재생)를 지원(`result/20261215/terrain-move-color-and-prep-undo/summary.md`).
