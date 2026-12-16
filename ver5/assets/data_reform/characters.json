@@ -465,11 +465,11 @@
       ],
       "Level": 9,
       "Traits": [
-        "deadly",
-        "hundred_foes",
+        "deadly_2",
+        "hundred_foes_2",
         "horse_archery",
-        "ranged_ward",
-        "ambition"
+        "ranged_ward_2",
+        "ambition_2"
       ],
       "Learn": [
         "deadly",

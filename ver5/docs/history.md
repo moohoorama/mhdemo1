@@ -1,3 +1,7 @@
+## 2026-12-17 여포(lubu) NPC 특성 플랜 2단계 상향
+
+- `ver5/assets/data_reform/characters.json`: `lubu`(여포)의 `Learn` 목록은 1단계 그대로 유지하고 NPC 플랜인 `Traits`만 `["deadly_2", "hundred_foes_2", "horse_archery", "ranged_ward_2", "ambition_2"]`로 변경 — 특성 강화안 적용 후 적 여포가 필살·일당백·원거리피해감소 1단계로 매핑되어 약해진 문제를 해소하면서, 향후 아군 합류 시에는 관우·장비와 동일하게 1단계부터 육성하도록 분리. 결과: `result/20261217/lubu-reform-traits/summary.md`.
+
 ## 2026-12-17 자웅일대검 연전 1단 하향 및 낙양 병법서 점원 대사 수정
 
 - `ver5/assets/data_reform/equipment.json`: `twin_swords`(자웅일대검)의 특성을 `relentless_2`(연전 2단)에서 `relentless`(연전 1단)로 변경하고 설명 문구를 맞춤.
@@ -7357,3 +7361,5 @@
 - `ver5/tools/doteditor/units/veteran_officer*_noncombat.yaml`, `ver5/assets/sprites/veteran_officer*_noncombat.spr`, `ver5/assets/data*/characters_story.json`, `ver5/internal/gui/uidemo_scenenode.go`: `huangzhong_noncombat` 기반 범용 노장 비전투 스프라이트 8색 세트 제작·빌드 및 엄안(`yanyan`) 적용(`veteran_officer_green_noncombat`); `uidemo_scenenode`의 `storySoFar`가 연의 루트 캡처 시 `flag-mode-virtual`을 상속하던 버그 수정 — 노장 비전투 시인성 확보 및 연의 3막 유비 일러스트(`liubei_late.png`) 정상 출력.
 - `ver5/assets/scenario/hero/story35v.json`, `ver5/assets/scenario/hero/stage35v.json`, `ver5/assets/scenes/ch35v.json`: 35v장(우금 수몰 · 관우의 미방 신뢰 회군, 가상 루트) 재작성 대본 및 연출 반영(나레이션 0줄, 전투 6줄, 관우의 미방 신뢰 회군 결단).
 - `ver5/assets/scenario/hero/story36v.json`, `ver5/assets/scenario/hero/stage36v.json`, `ver5/assets/scenes/ch36v.json`, `ver5/assets/data*/characters_story.json`: 36v장(강릉 수성 · 미방의 충성, 가상 루트) `c36v-start` 제거 후 바로 `B36V` 전투 진입, 강릉성 수비 동맹군 4명(`panjun`·`xihong` 상서, `shiren`·`haopu` 보병) 추가 및 매턴 성내 아군 전군 5대 능력치 버프 구현, `c36v-after` 5줄 대본·연출 반영.
+- `ver5/assets/scenario/hero/story41v.json`, `ver5/assets/scenario/hero/stage41v.json`, `ver5/assets/scenes/ch41v.json`: 41v장(장안 탈환 · 남양 급보, 가상 루트) 재작성 대본 및 연출 반영(나레이션 0줄, 법정 존댓말 통일, 남양 호응 복선, 전투 8줄 경량화, `c41v-after` 남양 급보 전령 진입 및 장비 충격 직후 페이드아웃).
+- `tools/illustrations/portraits/fullbody/zhangren.png`, `tools/illustrations/portraits/zhangren.png`, `ver5/assets/graphics/portraits/zhangren.png`: 장임 초상을 양눈 뜬 곧고 굳센 얼굴에 석궁을 어깨에 멘 자세로 교체 — 기존 찡그린 조준 표정이 얍삽해 보인다는 피드백 반영 (백업 `result/20261216/zhangren-portrait-redo/old_*.png`)
