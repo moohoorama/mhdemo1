@@ -3,10 +3,10 @@
   "c12-start": {
    "Map": "S_castle_out",
    "Music": "mountains-rivers",
-   "Nodes": ["c12-start", "c12-g1", "c12-g3", "c12-g4", "c12-g5"],
+   "Nodes": ["c12-start", "c12-g0", "c12-g1", "c12-g2", "c12-g2a", "c12-g2b", "c12-g2c", "c12-g2d", "c12-g2e", "c12-g3", "c12-g4", "c12-g4a", "c12-g5", "c12-g6", "c12-g7"],
    "Cast": {
     "공융": {"At": [3, 4], "Face": "SW"},
-    "태사자": {"At": [4, 4], "Face": "SW", "Faction": "han", "Sprite": "light_infantry", "Off": true},
+    "태사자": {"At": [4, 4], "Face": "SW", "Faction": "han", "Sprite": "horse_crossbow", "Off": true},
     "북해병#1": {"At": [3, 3], "Face": "SW", "Faction": "han", "Sprite": "light_infantry"},
     "유비": {"At": [3, 5], "Face": "NE"},
     "관우": {"At": [2, 6], "Face": "NE"},
@@ -14,9 +14,17 @@
     "손건": {"At": [2, 5], "Face": "NE"}
    },
    "Beats": {
-    "c12-g3": [
+    "c12-g2e": [
      [
-      [{"Actor": "태사자", "Move": [4, 4], "Enter": [5, 4]}, {"Actor": "태사자", "Face": "SW"}]
+      [{"Actor": "태사자", "Move": [4, 4], "Enter": [5, 4]}, {"Actor": "태사자", "Face": "SW"}],
+      [{"Actor": "태사자", "Play": "action"}]
+     ]
+    ],
+    "c12-g6": [
+     [
+     ],
+     [
+      [{"Actor": "태사자", "Exit": true}]
      ]
     ]
    }
@@ -25,7 +33,7 @@
    "Map": "S_xuzhou_ruin",
    "Time": "dusk",
    "Music": "mystical-china",
-   "Nodes": ["c12-village", "c12-v1", "c12-v2", "c12-v3", "c12-v4", "c12-v5", "c12-v6", "c12-v7", "c12-v8", "c12-v9"],
+   "Nodes": ["c12-village", "c12-v1", "c12-v2", "c12-v3", "c12-v3a", "c12-v3b", "c12-v3c", "c12-v4", "c12-v4a", "c12-v4b", "c12-v5", "c12-v5a", "c12-v6", "c12-v6a", "c12-v6b", "c12-v7", "c12-v7a", "c12-v7b", "c12-v7c", "c12-v8", "c12-v8a", "c12-v9", "c12-v9a", "c12-v10", "c12-v10a", "c12-v10b", "c12-v10c"],
    "Ambient": [{"Effect": "smoke", "At": [6.5, 2]}, {"Effect": "smoke", "At": [10, 1.5]}, {"Effect": "smallfire", "At": [9.5, 7]}, {"Effect": "smoke", "At": [4, 7]}, {"Effect": "smallfire", "At": [12, 6.5]}, {"Effect": "smoke", "At": [9, 7.5]}, {"Effect": "smallfire", "At": [3, 7.5]}, {"Effect": "smoke", "At": [12.5, 1.5]}],
    "Cast": {
     "유비": {"At": [4, 5], "Face": "SE"},
@@ -40,7 +48,7 @@
     "주검#4": {"At": [11, 7], "Face": "NW", "Sprite": "commoner_man", "Pose": "prone"},
     "주검#5": {"At": [5, 7], "Face": "SW", "Sprite": "commoner_oldwoman", "Pose": "prone"},
     "주검#6": {"At": [12, 3], "Face": "SE", "Sprite": "commoner_woman", "Pose": "prone"},
-    "노인": {"At": [9, 4], "Face": "NW", "Sprite": "commoner_elder"},
+    "노인": {"At": [8, 4], "Face": "NW", "Sprite": "commoner_elder"},
     "정찰병": {"At": [13, 9], "Face": "NW", "Faction": "shu", "Sprite": "light_cavalry", "Off": true}
    },
    "Beats": {
@@ -49,19 +57,41 @@
       [{"Actor": "조운", "Move": [5, 4]}, {"Actor": "조운", "Face": "SE"}]
      ]
     ],
+    "c12-v3b": [
+     [
+      [{"Actor": "유비", "Move": [6, 5]}, {"Actor": "유비", "Face": "SE"}, {"Actor": "장비", "Emote": "!"}, {"Actor": "장비", "Move": [5, 5]}, {"Actor": "장비", "Face": "SE"}]
+     ]
+    ],
+    "c12-v3c": [
+     [
+      [{"Actor": "관우", "Move": [4, 4]}, {"Actor": "관우", "Face": "SE"}]
+     ]
+    ],
     "c12-v4": [
      [
-      [{"Actor": "유비", "Move": [7, 4]}, {"Actor": "유비", "Face": "SE"}, {"Actor": "노인", "Move": [8, 4]}, {"Actor": "노인", "Face": "NW"}]
+      [{"Actor": "유비", "Move": [7, 4]}, {"Actor": "유비", "Face": "SE"}, {"Actor": "노인", "Emote": "!"}],
+      [{"Actor": "노인", "Move": [9, 4], "Back": true, "Face": "NW"}],
+      [{"Actor": "노인", "Face": "NW", "Pose": "sitground"}]
+     ]
+    ],
+    "c12-v5": [
+     [
+      [{"Actor": "손건", "Move": [4, 5]}, {"Actor": "손건", "Face": "SE"}]
      ]
     ],
     "c12-v7": [
      [
-      [{"Actor": "관우", "Say": "……"}]
+      [{"Actor": "유비", "Face": "SE"}, {"Wait": 0.8}]
      ]
     ],
     "c12-v8": [
      [
-      [{"Actor": "정찰병", "Move": [10, 5], "Via": [[10, 9]], "Enter": [13, 9], "Speed": 2}, {"Actor": "정찰병", "Face": "NW"}]
+      [{"Actor": "정찰병", "Move": [10, 5], "Via": [[10, 9]], "Enter": [13, 9], "Speed": 2}, {"Actor": "정찰병", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}]
+     ]
+    ],
+    "c12-v10": [
+     [
+      [{"Actor": "유비", "Face": "NW"}]
      ]
     ]
    }

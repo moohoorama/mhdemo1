@@ -1,0 +1,316 @@
+{
+ "Scenes": {
+  "c38r-maicheng": {
+   "Map": "S_xiaopei_office",
+   "Time": "night",
+   "Music": "mystical-china",
+   "Nodes": ["c38r-maicheng", "c38r-a01", "c38r-a02", "c38r-a03", "c38r-a04", "c38r-a05", "c38r-a06", "c38r-a07", "c38r-a08", "c38r-a09", "c38r-a10"],
+   "Cast": {
+    "관우": {"At": [3, 2], "Face": "SW"},
+    "관평": {"At": [2, 3], "Face": "SE"},
+    "주창": {"At": [4, 3], "Face": "NW"},
+    "왕보": {"At": [2, 4], "Face": "NE"},
+    "조루": {"At": [4, 4], "Face": "NE"},
+    "마량": {"At": [3, 4], "Face": "NE"}
+   },
+   "Beats": {
+    "c38r-a04": [
+     [
+      [{"Actor": "주창", "Face": "관우"}]
+     ]
+    ],
+    "c38r-a05": [
+     [
+      [{"Actor": "관우", "Face": "주창"}]
+     ]
+    ],
+    "c38r-a06": [
+     [
+      [{"Actor": "관우", "Face": "마량"}, {"Actor": "마량", "Face": "관우"}]
+     ]
+    ],
+    "c38r-a10": [
+     [
+     ],
+     [
+      [{"Actor": "마량", "Move": [3, 5], "Exit": true, "Face": "SW"}]
+     ]
+    ]
+   }
+  },
+  "c38r-maicheng-after": {
+   "Map": "S_xiaopei_office",
+   "Time": "night",
+   "Cut": true,
+   "Music": "mystical-china",
+   "Nodes": ["c38r-maicheng-after", "c38r-a11", "c38r-a12", "c38r-a13", "c38r-a14"],
+   "Cast": {
+    "관우": {"At": [3, 2], "Face": "SW"},
+    "관평": {"At": [3, 3], "Face": "NE", "Off": true},
+    "주창": {"At": [4, 3], "Face": "NW"},
+    "왕보": {"At": [2, 4], "Face": "NE"},
+    "조루": {"At": [4, 4], "Face": "NE"}
+   },
+   "Beats": {
+    "c38r-a11": [
+     [
+      [{"Actor": "관평", "Move": [3, 3], "Enter": [3, 5], "Face": "NE"}, {"Actor": "관우", "Face": "관평"}]
+     ]
+    ],
+    "c38r-a12": [
+     [
+      [{"Actor": "관우", "Face": "SW", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c38r-linju": {
+   "Map": "S_linju_river",
+   "Time": "night",
+   "Music": "mystical-china",
+   "Nodes": ["c38r-linju", "c38r-l01", "c38r-l02", "c38r-l03", "c38r-l04", "c38r-l06", "c38r-l08", "c38r-l07"],
+   "Ambient": [{"CamAt": [8, 7]}],
+   "Cast": {
+    "관우": {"At": [14.8, 8.1], "Face": "NW", "Sprite": "guanyu_royal_guard", "Mount": "red_hare", "Hold": true},
+    "적토마#1": {"At": [6.6, 8.6], "Face": "SW", "Faction": "shu", "Sprite": "light_cavalry_horse", "Mount": "red_hare", "Off": true},
+    "반장": {"At": [10.85, 5.75], "Face": "SW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "마충": {"At": [5.25, 6.15], "Face": "SE", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오병#1": {"At": [7.45, 5.25], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#2": {"At": [8.35, 5.15], "Face": "SW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#3": {"At": [9.25, 5.45], "Face": "SW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오병#4": {"At": [5.93, 6.12], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#5": {"At": [5.18, 7.1], "Face": "SE", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#6": {"At": [6.36, 7.21], "Face": "SE", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#7": {"At": [4.3, 6.67], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#8": {"At": [4.5, 5.64], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#9": {"At": [6.63, 4.68], "Face": "SW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#10": {"At": [10.05, 6.2], "Face": "NW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#11": {"At": [9.89, 7.15], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#12": {"At": [9.8, 8.25], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오병#13": {"At": [8.46, 4.21], "Face": "SW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오병#14": {"At": [10.87, 6.68], "Face": "NW", "Faction": "wu", "Sprite": "heavy_infantry", "Off": true},
+    "오병#15": {"At": [9.05, 8.33], "Face": "NE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#16": {"At": [13.61, 7.22], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#17": {"At": [10, 5.15], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오병#18": {"At": [3.52, 5.53], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#19": {"At": [4.51, 7.33], "Face": "SE", "Faction": "wu", "Sprite": "heavy_infantry", "Off": true},
+    "오병#20": {"At": [4.98, 8.28], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#21": {"At": [3.95, 4.67], "Face": "SE", "Faction": "wu", "Sprite": "heavy_infantry", "Off": true},
+    "오병#22": {"At": [4.6, 3.89], "Face": "SE", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#23": {"At": [6.46, 3.44], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#24": {"At": [7.4, 4.27], "Face": "SW", "Faction": "wu", "Sprite": "heavy_infantry", "Off": true},
+    "오병#25": {"At": [8.59, 3.41], "Face": "SW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오병#26": {"At": [9.91, 3.83], "Face": "SW", "Faction": "wu", "Sprite": "heavy_infantry", "Off": true},
+    "오병#27": {"At": [10.91, 4.11], "Face": "NW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오병#28": {"At": [11.53, 5.02], "Face": "NW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오병#29": {"At": [12.41, 5.71], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오병#30": {"At": [13.48, 6.29], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#31": {"At": [14.27, 7.63], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오병#32": {"At": [14.83, 8.26], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오병#33": {"At": [11.65, 5.83], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오병#34": {"At": [3.58, 6.62], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오궁#1": {"At": [2.71, 4.94], "Face": "SE", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#2": {"At": [4.02, 3.19], "Face": "SE", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#3": {"At": [3.91, 2.44], "Face": "SW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#4": {"At": [5.43, 2.67], "Face": "SW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#5": {"At": [7.2, 3.16], "Face": "SW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#6": {"At": [8.55, 2.65], "Face": "SW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#7": {"At": [9.39, 2.75], "Face": "SW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#8": {"At": [10.62, 2.68], "Face": "SW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#9": {"At": [11.91, 3.47], "Face": "NW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#10": {"At": [12.4, 4.24], "Face": "NW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#11": {"At": [13.44, 4.82], "Face": "NW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#12": {"At": [13.09, 5.43], "Face": "NW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#13": {"At": [14.94, 7.13], "Face": "NW", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오궁#14": {"At": [1.87, 4.69], "Face": "SE", "Faction": "wu", "Sprite": "archer", "Off": true},
+    "오증원#1": {"At": [0.8, 6.04], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#2": {"At": [0.55, 7.31], "Face": "SE", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오증원#3": {"At": [2.66, 3.02], "Face": "SE", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#4": {"At": [6.13, 2.74], "Face": "SW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#5": {"At": [8.93, 1.91], "Face": "SW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#6": {"At": [9.99, 2.48], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#7": {"At": [11.45, 2.65], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#8": {"At": [12.45, 3.06], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#9": {"At": [14.88, 3.4], "Face": "NW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#10": {"At": [15.94, 4.89], "Face": "NW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#11": {"At": [16.12, 7.13], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#12": {"At": [15.55, 7.93], "Face": "NW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#13": {"At": [1.14, 4.46], "Face": "SE", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#14": {"At": [0.38, 8.26], "Face": "SE", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#15": {"At": [3.33, 2.78], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#16": {"At": [4.69, 2.83], "Face": "SW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오증원#17": {"At": [8.7, 0.93], "Face": "SW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#18": {"At": [9.38, 0.87], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#19": {"At": [10.87, 0.46], "Face": "SW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#20": {"At": [14.14, 2.94], "Face": "NW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#21": {"At": [15.32, 4.28], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오증원#22": {"At": [16.46, 6.04], "Face": "NW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#23": {"At": [16.51, 7.68], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오증원#24": {"At": [14.17, 8.35], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오증원#25": {"At": [0.68, 5.19], "Face": "SE", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#26": {"At": [0.04, 6.2], "Face": "SE", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#27": {"At": [3, 1.32], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#28": {"At": [5.31, 0.37], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#29": {"At": [8.49, 0.28], "Face": "SW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#30": {"At": [11.73, -0.22], "Face": "SW", "Faction": "wu", "Sprite": "marine", "Off": true},
+    "오증원#31": {"At": [13.25, -0.38], "Face": "SW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#32": {"At": [15.1, 1.21], "Face": "NW", "Faction": "wu", "Sprite": "pikeman", "Off": true},
+    "오증원#33": {"At": [15.94, 3.68], "Face": "NW", "Faction": "wu", "Sprite": "light_infantry", "Off": true},
+    "오증원#34": {"At": [16.78, 4.73], "Face": "NW", "Faction": "wu", "Sprite": "guards", "Off": true},
+    "오증원#35": {"At": [16.91, 6.61], "Face": "NW", "Faction": "wu", "Sprite": "heavy_infantry", "Off": true},
+    "오증원#36": {"At": [16.06, 8.35], "Face": "NW", "Faction": "wu", "Sprite": "pikeman", "Off": true}
+   },
+   "Beats": {
+    "c38r-l01": [
+     [
+      [{"Actor": "관우", "Move": [7.2, 8.1], "Speed": 1.05, "Face": "NW", "Ease": "out"}],
+      [{"Wait": 0.35}]
+     ],
+     [
+      [{"Actor": "관우", "Face": "SW", "Sprite": "guanyu_foot"}, {"Actor": "적토마#1", "Move": [6.6, 8.6], "Enter": [7.2, 8.1], "Speed": 0.75, "Face": "SW", "Ease": "line"}]
+     ]
+    ],
+    "c38r-l02": [
+     [
+     ],
+     [
+      [{"Actor": "오병#1", "Move": [7.45, 5.25], "Enter": [4.65, 3.15], "Speed": 1.65, "Face": "관우", "Ease": "line", "Shout": "관우다!"}, {"Actor": "오병#2", "Move": [8.35, 5.15], "Enter": [11.35, 3.05], "Speed": 1.55, "After": 0.18, "Face": "관우", "Ease": "line", "Shout": "에워싸라!"}, {"Actor": "관우", "Move": [8, 7], "Speed": 1.5, "After": 0.15, "Face": "NE", "Ease": "line"}],
+      [{"Effect": "lightning", "At": [8, 7]}, {"Actor": "반장", "Move": [10.85, 5.75], "Enter": [12.75, 2.73], "Speed": 1.45, "Face": "관우", "Ease": "line"}, {"Actor": "마충", "Move": [5.25, 6.15], "Enter": [2.25, 4.89], "Speed": 1.5, "After": 0.09, "Face": "관우", "Ease": "line"}, {"Actor": "오병#29", "Move": [12.41, 5.71], "Enter": [15.56, 4.2], "Speed": 1.74, "After": 0.34, "Face": "NW", "Ease": "line"}, {"Actor": "오병#34", "Move": [3.58, 6.62], "Enter": [4.59, 3.53], "Speed": 1.75, "After": 0.44, "Face": "SE", "Ease": "line"}, {"Actor": "오병#28", "Move": [11.53, 5.02], "Enter": [14.35, 4.89], "Speed": 1.53, "After": 0.34, "Face": "NW", "Ease": "line"}, {"Actor": "오병#3", "Move": [9.25, 5.45], "Enter": [12.15, 3.45], "Speed": 1.62, "After": 0.17, "Face": "SW", "Ease": "line"}, {"Actor": "오병#19", "Move": [4.51, 7.33], "Enter": [1.68, 7.59], "Speed": 1.53, "After": 0.21, "Face": "SE", "Ease": "line"}, {"Actor": "오병#13", "Move": [8.46, 4.21], "Enter": [8.94, 2.08], "Speed": 1.32, "After": 0.12, "Face": "SW", "Ease": "line"}, {"Actor": "오병#4", "Move": [5.93, 6.12], "Enter": [8.63, 3.94], "Speed": 1.55, "After": 0.54, "Face": "SE", "Ease": "line"}, {"Actor": "오병#16", "Move": [13.61, 7.22], "Enter": [17.62, 6.52], "Speed": 1.29, "After": 0.39, "Face": "NW", "Ease": "line"}, {"Actor": "오궁#5", "Move": [7.2, 3.16], "Enter": [9.7, 3.16], "Speed": 1.67, "After": 0.61, "Face": "SW", "Ease": "line"}, {"Actor": "오병#15", "Move": [9.05, 8.33], "Enter": [12.61, 4.8], "Speed": 1.44, "After": 0.25, "Face": "NE", "Ease": "line"}, {"Actor": "오궁#2", "Move": [4.02, 3.19], "Enter": [1.02, 3.03], "Speed": 1.29, "After": 0.39, "Face": "SE", "Ease": "line"}, {"Actor": "오병#14", "Move": [10.87, 6.68], "Enter": [12.64, 4.17], "Speed": 1.49, "After": 0.38, "Face": "NW", "Ease": "line"}, {"Actor": "오병#30", "Move": [13.48, 6.29], "Enter": [12.12, 3.47], "Speed": 1.51, "After": 0.52, "Face": "NW", "Ease": "line"}, {"Actor": "오병#27", "Move": [10.91, 4.11], "Enter": [11.84, 0.83], "Speed": 1.68, "After": 0.41, "Face": "NW", "Ease": "line"}, {"Actor": "오궁#1", "Move": [2.71, 4.94], "Enter": [-0.94, 3.2], "Speed": 1.63, "After": 0.09, "Face": "SE", "Ease": "line"}, {"Actor": "오병#18", "Move": [3.52, 5.53], "Enter": [1.11, 3.81], "Speed": 1.28, "After": 0.46, "Face": "SE", "Ease": "line"}, {"Actor": "오병#12", "Move": [9.8, 8.25], "Enter": [11.75, 6.36], "Speed": 1.73, "After": 0.57, "Face": "NW", "Ease": "line"}, {"Actor": "오병#32", "Move": [14.83, 8.26], "Enter": [17.26, 8.12], "Speed": 1.79, "After": 0.27, "Face": "NW", "Ease": "line"}, {"Actor": "오병#33", "Move": [11.65, 5.83], "Enter": [15.86, 4.42], "Speed": 1.3, "After": 0.44, "Face": "NW", "Ease": "line"}, {"Actor": "오병#26", "Move": [9.91, 3.83], "Enter": [9.12, 0.7], "Speed": 1.24, "After": 0.25, "Face": "SW", "Ease": "line"}, {"Actor": "오병#25", "Move": [8.59, 3.41], "Enter": [9.05, -0.96], "Speed": 1.49, "After": 0.14, "Face": "SW", "Ease": "line"}, {"Actor": "오병#23", "Move": [6.46, 3.44], "Enter": [6.33, -1.98], "Speed": 1.79, "After": 0.33, "Face": "SW", "Ease": "line"}, {"Actor": "오병#7", "Move": [4.3, 6.67], "Enter": [1.62, 7.17], "Speed": 1.7, "After": 0.56, "Face": "SE", "Ease": "line"}, {"Actor": "오병#31", "Move": [14.27, 7.63], "Enter": [18.92, 7.61], "Speed": 1.6, "After": 0.46, "Face": "NW", "Ease": "line"}, {"Actor": "오병#22", "Move": [4.6, 3.89], "Enter": [2.58, 2.76], "Speed": 1.38, "After": 0.33, "Face": "SE", "Ease": "line"}, {"Actor": "오궁#3", "Move": [3.91, 2.44], "Enter": [1.19, -0.03], "Speed": 1.23, "After": 0.36, "Face": "SW", "Ease": "line"}, {"Actor": "오궁#4", "Move": [5.43, 2.67], "Enter": [6.65, -1.08], "Speed": 1.58, "After": 0.15, "Face": "SW", "Ease": "line"}, {"Actor": "오병#5", "Move": [5.18, 7.1], "Enter": [8.37, 5.32], "Speed": 1.6, "After": 0.19, "Face": "SE", "Ease": "line"}, {"Actor": "오병#11", "Move": [9.89, 7.15], "Enter": [11.67, 5.3], "Speed": 1.64, "After": 0.47, "Face": "NW", "Ease": "line"}, {"Actor": "오병#21", "Move": [3.95, 4.67], "Enter": [3.61, 1.88], "Speed": 1.77, "After": 0.36, "Face": "SE", "Ease": "line"}, {"Actor": "오병#17", "Move": [10, 5.15], "Enter": [12.28, 1.84], "Speed": 1.46, "After": 0.23, "Face": "NW", "Ease": "line"}, {"Actor": "오병#9", "Move": [6.63, 4.68], "Enter": [10.01, 2.5], "Speed": 1.6, "After": 0.56, "Face": "SW", "Ease": "line"}, {"Actor": "오병#6", "Move": [6.36, 7.21], "Enter": [8.85, 5.08], "Speed": 1.71, "After": 0.38, "Face": "SE", "Ease": "line"}, {"Actor": "오병#20", "Move": [4.98, 8.28], "Enter": [2.89, 7.2], "Speed": 1.75, "After": 0.47, "Face": "SE", "Ease": "line"}, {"Actor": "오병#10", "Move": [10.05, 6.2], "Enter": [12.88, 3.1], "Speed": 1.7, "After": 0.45, "Face": "NW", "Ease": "line"}, {"Actor": "오병#24", "Move": [7.4, 4.27], "Enter": [6.32, 1.77], "Speed": 1.22, "After": 0.55, "Face": "SW", "Ease": "line"}, {"Actor": "오궁#6", "Move": [8.55, 2.65], "Enter": [9.56, -0.89], "Speed": 1.61, "After": 0.48, "Face": "SW", "Ease": "line"}, {"Actor": "오병#8", "Move": [4.5, 5.64], "Enter": [0.26, 4.01], "Speed": 1.4, "After": 0.36, "Face": "SE", "Ease": "line"}]
+     ]
+    ],
+    "c38r-l03": [
+     [
+      [{"Actor": "오증원#8", "Move": [12.45, 3.06], "Enter": [11.83, -0.15], "Speed": 1.83, "After": 0.01, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#4", "Move": [6.13, 2.74], "Enter": [5.47, -1.72], "Speed": 1.4, "After": 0.13, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#11", "Move": [16.12, 7.13], "Enter": [19.34, 7.29], "Speed": 1.62, "After": 0.15, "Face": "NW", "Ease": "line"}, {"Actor": "오궁#9", "Move": [11.91, 3.47], "Enter": [12.16, -0.17], "Speed": 1.28, "After": 0.69, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#1", "Move": [0.8, 6.04], "Enter": [-1.26, 4.42], "Speed": 1.35, "After": 0.05, "Face": "SE", "Ease": "line"}, {"Actor": "오증원#7", "Move": [11.45, 2.65], "Enter": [14.98, -1.59], "Speed": 1.16, "After": 0.11, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#10", "Move": [15.94, 4.89], "Enter": [19.31, 3.99], "Speed": 1.49, "After": 0.24, "Face": "NW", "Ease": "line"}, {"Actor": "오궁#10", "Move": [12.4, 4.24], "Enter": [14.2, 2.69], "Speed": 1.72, "After": 0.37, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#6", "Move": [9.99, 2.48], "Enter": [6.87, 0.18], "Speed": 1.17, "After": 0.2, "Face": "SW", "Ease": "line"}, {"Actor": "오궁#7", "Move": [9.39, 2.75], "Enter": [7.99, -0.5], "Speed": 1.71, "After": 0.71, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#5", "Move": [8.93, 1.91], "Enter": [10.12, -1.64], "Speed": 1.17, "After": 0.13, "Face": "SW", "Ease": "line"}, {"Actor": "오궁#8", "Move": [10.62, 2.68], "Enter": [13.82, 0.37], "Speed": 1.29, "After": 0.2, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#3", "Move": [2.66, 3.02], "Enter": [3.93, -0.25], "Speed": 1.56, "After": 0.39, "Face": "SE", "Ease": "line"}, {"Actor": "오증원#9", "Move": [14.88, 3.4], "Enter": [17.38, 3.6], "Speed": 1.39, "After": 0.28, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#2", "Move": [0.55, 7.31], "Enter": [-3.2, 4.54], "Speed": 1.55, "After": 0.68, "Face": "SE", "Ease": "line"}, {"Actor": "오증원#12", "Move": [15.55, 7.93], "Enter": [18.31, 7.54], "Speed": 1.62, "After": 0.54, "Face": "NW", "Ease": "line"}]
+     ]
+    ],
+    "c38r-l04": [
+     [
+      [{"Actor": "오증원#24", "Move": [14.17, 8.35], "Enter": [17.61, 7.01], "Speed": 1.4, "After": 0.26, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#17", "Move": [8.7, 0.93], "Enter": [7.46, -1.38], "Speed": 1.32, "After": 0.54, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#14", "Move": [0.38, 8.26], "Enter": [-2.54, 7.14], "Speed": 1.42, "After": 0.42, "Face": "SE", "Ease": "line"}, {"Actor": "오궁#14", "Move": [1.87, 4.69], "Enter": [-2.45, 2.96], "Speed": 1.62, "After": 0.65, "Face": "SE", "Ease": "line"}, {"Actor": "오증원#20", "Move": [14.14, 2.94], "Enter": [16, -0.71], "Speed": 1.59, "After": 0.53, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#18", "Move": [9.38, 0.87], "Enter": [9.58, -4.15], "Speed": 1.53, "After": 0.11, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#16", "Move": [4.69, 2.83], "Enter": [0.45, -0.46], "Speed": 1.51, "After": 0.24, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#13", "Move": [1.14, 4.46], "Enter": [-2.33, 1.56], "Speed": 1.72, "After": 0.65, "Face": "SE", "Ease": "line"}, {"Actor": "오궁#11", "Move": [13.44, 4.82], "Enter": [18.49, 5.49], "Speed": 1.41, "After": 0.42, "Face": "NW", "Ease": "line"}, {"Actor": "오궁#13", "Move": [14.94, 7.13], "Enter": [18.45, 5.48], "Speed": 1.45, "After": 0.32, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#23", "Move": [16.51, 7.68], "Enter": [21.27, 6.1], "Speed": 1.65, "After": 0.42, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#19", "Move": [10.87, 0.46], "Enter": [15.11, -3.09], "Speed": 1.45, "After": 0.66, "Face": "SW", "Ease": "line"}, {"Actor": "오궁#12", "Move": [13.09, 5.43], "Enter": [16.62, 4.2], "Speed": 1.51, "After": 0.2, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#15", "Move": [3.33, 2.78], "Enter": [3.31, 0.41], "Speed": 1.24, "After": 0.22, "Face": "SE", "Ease": "line"}, {"Actor": "오증원#21", "Move": [15.32, 4.28], "Enter": [19.45, -0.41], "Speed": 1.71, "After": 0.36, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#22", "Move": [16.46, 6.04], "Enter": [21.91, 5.69], "Speed": 1.56, "After": 0.38, "Face": "NW", "Ease": "line"}]
+     ]
+    ],
+    "c38r-l06": [
+     [
+      [{"Actor": "관우", "Face": "NE"}]
+     ],
+     [
+      [{"Actor": "오병#10", "Move": [8.98, 6.62], "Speed": 0.95, "After": 0.01, "Face": "관우", "Ease": "line"}, {"Actor": "오병#11", "Move": [8.92, 7.13], "Speed": 0.8, "After": 0.02, "Face": "관우", "Ease": "line"}, {"Actor": "오병#3", "Move": [8.73, 6.23], "Speed": 0.8, "After": 0.05, "Face": "관우", "Ease": "line"}, {"Actor": "오병#2", "Move": [8.21, 6.03], "Speed": 0.8, "After": 0.11, "Face": "관우", "Ease": "line"}, {"Actor": "오병#1", "Move": [7.7, 6.07], "Speed": 0.8, "After": 0.1, "Face": "관우", "Ease": "line"}, {"Actor": "오병#4", "Move": [7.21, 6.54], "Speed": 1.05, "After": 0.06, "Face": "관우", "Ease": "line"}, {"Actor": "오병#6", "Move": [7.08, 7.13], "Speed": 0.8, "After": 0.11, "Face": "관우", "Ease": "line"}, {"Actor": "오병#15", "Move": [8.3, 8.03], "Speed": 0.8, "After": 0.11, "Face": "관우", "Ease": "line"}, {"Actor": "오병#12", "Move": [8.91, 7.69], "Speed": 0.8, "After": 0.11, "Face": "관우", "Ease": "line"}, {"Actor": "관우", "Strike": "오병#2", "Motion": "slash_r", "Push": 2, "Crit": true, "Gather": 0.08, "After": 0.12, "Kill": true}, {"After": 0.42, "Shake": 0.45}, {"After": 0.45, "Effect": "flash"}, {"Actor": "오병#10", "Move": [10.95, 5.9], "Back": true, "Speed": 3.4, "After": 0.32, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#10", "After": 0.48, "Fall": true}, {"Actor": "오병#11", "Move": [10.95, 7.4], "Back": true, "Speed": 3.4, "After": 0.33, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#11", "After": 0.49, "Fall": true}, {"Actor": "오병#3", "Move": [10.25, 4.75], "Back": true, "Speed": 3.4, "After": 0.35, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#3", "After": 0.51, "Fall": true}, {"Actor": "오병#1", "Move": [7, 4.1], "Back": true, "Speed": 3.4, "After": 0.37, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#1", "After": 0.53, "Fall": true}, {"Actor": "오병#4", "Move": [5.45, 5.55], "Back": true, "Speed": 3.4, "After": 0.39, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#4", "After": 0.55, "Fall": true}, {"Actor": "오병#6", "Move": [5.05, 7.35], "Back": true, "Speed": 3.4, "After": 0.41, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#6", "After": 0.57, "Fall": true}, {"Actor": "오병#15", "Move": [9.75, 8.6], "Back": true, "Speed": 3.4, "After": 0.44, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#15", "After": 0.57, "Fall": true}, {"Actor": "오병#12", "Move": [10.65, 8.4], "Back": true, "Speed": 3.4, "After": 0.46, "Face": "관우", "Play": "hit", "Ease": "out"}, {"Actor": "오병#12", "After": 0.62, "Fall": true}, {"Actor": "관우", "After": 0.68, "Face": "NE"}, {"Actor": "반장", "Move": [11.85, 5.25], "Back": true, "Speed": 1.5, "After": 0.58, "Face": "관우", "Emote": "!", "Ease": "line"}, {"Actor": "마충", "Move": [4.25, 6], "Back": true, "Speed": 1.5, "After": 0.62, "Face": "관우", "Emote": "!", "Ease": "line"}, {"Actor": "오증원#26", "Move": [0.04, 6.2], "Enter": [-3.95, 4.05], "Speed": 1.7, "After": 0.76, "Face": "SE", "Ease": "line"}, {"Actor": "오증원#32", "Move": [15.1, 1.21], "Enter": [17.18, -1.74], "Speed": 1.22, "After": 1.5, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#29", "Move": [8.49, 0.28], "Enter": [8.5, -2.11], "Speed": 1.65, "After": 0.83, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#28", "Move": [5.31, 0.37], "Enter": [5.86, -2.8], "Speed": 1.38, "After": 1.18, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#31", "Move": [13.25, -0.38], "Enter": [16, -3.91], "Speed": 1.52, "After": 1.25, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#30", "Move": [11.73, -0.22], "Enter": [8.62, -2.14], "Speed": 1.61, "After": 1, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#27", "Move": [3, 1.32], "Enter": [0.4, -0.21], "Speed": 1.26, "After": 0.7, "Face": "SW", "Ease": "line"}, {"Actor": "오증원#33", "Move": [15.94, 3.68], "Enter": [19.22, 1.31], "Speed": 1.22, "After": 1.04, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#36", "Move": [16.06, 8.35], "Enter": [20.82, 6.99], "Speed": 1.67, "After": 1.11, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#34", "Move": [16.78, 4.73], "Enter": [20.9, 2.98], "Speed": 1.63, "After": 1.22, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#35", "Move": [16.91, 6.61], "Enter": [20.71, 7.16], "Speed": 1.33, "After": 0.8, "Face": "NW", "Ease": "line"}, {"Actor": "오증원#25", "Move": [0.68, 5.19], "Enter": [-1.86, 3.26], "Speed": 1.7, "After": 0.75, "Face": "SE", "Ease": "line"}]
+     ]
+    ],
+    "c38r-l08": [
+     [
+      [{"Actor": "관우", "Face": "NE"}]
+     ]
+    ],
+    "c38r-l07": [
+     [
+     ],
+     [
+      [{"Actor": "반장", "Move": [8.6, 6.75], "Speed": 1.95, "Face": "관우", "Ease": "line", "Shout": "쳐라!", "Free": true}, {"Actor": "마충", "Move": [7.35, 6.82], "Speed": 1.9, "After": 0.04, "Face": "관우", "Ease": "line", "Shout": "와아아!", "Free": true}, {"Actor": "관우", "After": 0.22, "Face": "NE", "Play": "cleave"}, {"After": 0.45, "Shake": 0.45}, {"After": 0.45, "Effect": "flash"}, {"After": 0.48, "Effect": "lightning", "At": [8, 7]}, {"After": 0.8, "Effect": "lightning", "At": [8, 7]}, {"After": 0.98, "Effect": "lightning", "At": [8, 7]}, {"Actor": "오병#5", "Move": [7.65, 7.01], "Speed": 1.85, "After": 0.14, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#7", "Move": [7.65, 6.97], "Speed": 1.75, "After": 0.17, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#8", "Move": [7.67, 6.87], "Speed": 1.79, "After": 0.18, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#9", "Move": [7.82, 6.7], "Speed": 1.8, "After": 0.11, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#13", "Move": [8.06, 6.65], "Speed": 1.72, "After": 0.1, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#14", "Move": [8.35, 6.96], "Speed": 1.71, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#16", "Move": [8.79, 7.03], "Speed": 2.18, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#17", "Move": [8.26, 6.76], "Speed": 1.86, "After": 0.1, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#18", "Move": [7.57, 6.86], "Speed": 2, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#19", "Move": [7.65, 7.03], "Speed": 1.84, "After": 0.14, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#20", "Move": [7.68, 7.14], "Speed": 1.82, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#21", "Move": [7.61, 6.78], "Speed": 2.15, "After": 0.07, "Face": "관우", "Ease": "line", "Shout": "와아아!", "Free": true}, {"Actor": "오병#22", "Move": [7.67, 6.7], "Speed": 1.85, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#23", "Move": [7.82, 6.59], "Speed": 1.89, "After": 0.08, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#24", "Move": [7.93, 6.66], "Speed": 1.78, "After": 0.11, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#25", "Move": [8.06, 6.65], "Speed": 1.88, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#26", "Move": [8.18, 6.7], "Speed": 1.87, "After": 0.1, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#27", "Move": [8.32, 6.68], "Speed": 2.09, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#28", "Move": [8.39, 6.78], "Speed": 1.97, "After": 0.06, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#29", "Move": [8.43, 6.87], "Speed": 2.1, "After": 0.09, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#30", "Move": [8.45, 6.94], "Speed": 2.15, "After": 0.13, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#31", "Move": [9.17, 7.12], "Speed": 2.2, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#32", "Move": [10.12, 7.39], "Speed": 2.13, "After": 0.16, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#33", "Move": [8.33, 6.89], "Speed": 1.78, "After": 0.12, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오병#34", "Move": [7.55, 6.96], "Speed": 2.17, "After": 0.06, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#1", "Move": [7.58, 6.84], "Speed": 2.04, "After": 0.11, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#2", "Move": [7.49, 6.51], "Speed": 2.12, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#3", "Move": [7.19, 6.1], "Speed": 1.98, "After": 0.13, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#4", "Move": [7.77, 6.61], "Speed": 2.06, "After": 0.1, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#5", "Move": [7.91, 6.56], "Speed": 2.05, "After": 0.08, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#6", "Move": [8.06, 6.55], "Speed": 2.19, "After": 0.17, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#7", "Move": [8.14, 6.57], "Speed": 1.98, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#8", "Move": [8.23, 6.61], "Speed": 2.02, "After": 0.08, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#9", "Move": [8.51, 6.54], "Speed": 2.02, "After": 0.14, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#10", "Move": [8.38, 6.76], "Speed": 2.09, "After": 0.13, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#11", "Move": [8.58, 6.77], "Speed": 2.22, "After": 0.18, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#12", "Move": [8.43, 6.87], "Speed": 2.13, "After": 0.04, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#13", "Move": [10.34, 7.04], "Speed": 1.96, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오궁#14", "Move": [6, 6.25], "Speed": 1.92, "After": 0.16, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#1", "Move": [5.29, 6.64], "Speed": 1.86, "After": 0.18, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#2", "Move": [5.31, 7.11], "Speed": 2.02, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#3", "Move": [6, 5.51], "Speed": 2.16, "After": 0.11, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#4", "Move": [7.82, 6.59], "Speed": 2.1, "After": 0.11, "Face": "관우", "Ease": "line", "Shout": "죽여라!", "Free": true}, {"Actor": "오증원#5", "Move": [8.14, 6.25], "Speed": 2.07, "After": 0.04, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#6", "Move": [8.27, 6.38], "Speed": 2.17, "After": 0.13, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#7", "Move": [8.42, 6.47], "Speed": 1.93, "After": 0.17, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#8", "Move": [8.86, 6.24], "Speed": 1.97, "After": 0.07, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#9", "Move": [11.37, 5.24], "Speed": 2.24, "After": 0.16, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#10", "Move": [11.73, 6.01], "Speed": 2.14, "After": 0.16, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#11", "Move": [11.16, 7.05], "Speed": 2.09, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#12", "Move": [11.61, 7.45], "Speed": 2.18, "After": 0.04, "Face": "관우", "Ease": "line", "Shout": "와아아!", "Free": true}, {"Actor": "오증원#13", "Move": [4.78, 5.81], "Speed": 2.24, "After": 0.12, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#14", "Move": [4.33, 7.61], "Speed": 1.98, "After": 0.17, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#15", "Move": [6.47, 5.62], "Speed": 1.97, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#16", "Move": [7.51, 6.38], "Speed": 1.91, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#17", "Move": [8.15, 5.73], "Speed": 2.04, "After": 0.17, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#18", "Move": [8.49, 4.82], "Speed": 2.14, "After": 0.16, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#19", "Move": [9.15, 4.38], "Speed": 2.23, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#20", "Move": [10.5, 5.35], "Speed": 2.16, "After": 0.11, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#21", "Move": [10.65, 6.01], "Speed": 2.17, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#22", "Move": [11.6, 6.59], "Speed": 2.24, "After": 0.18, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#23", "Move": [12.51, 7.36], "Speed": 2.07, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#24", "Move": [10.22, 7.49], "Speed": 2.01, "After": 0.12, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#25", "Move": [4.37, 6.1], "Speed": 2.25, "After": 0.04, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#26", "Move": [4.16, 6.61], "Speed": 1.86, "After": 0.16, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#27", "Move": [6.24, 5], "Speed": 2.13, "After": 0.14, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#28", "Move": [7.12, 4.83], "Speed": 2.13, "After": 0.14, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#29", "Move": [8.21, 4.14], "Speed": 1.96, "After": 0.04, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#30", "Move": [9.69, 3.74], "Speed": 2.16, "After": 0.15, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#31", "Move": [10.67, 3.24], "Speed": 1.86, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#32", "Move": [11.94, 3.79], "Speed": 2.24, "After": 0.06, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#33", "Move": [11.95, 5.35], "Speed": 2.04, "After": 0.13, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#34", "Move": [12.35, 5.88], "Speed": 1.89, "After": 0.08, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#35", "Move": [12.12, 6.82], "Speed": 2.15, "After": 0.01, "Face": "관우", "Ease": "line", "Free": true}, {"Actor": "오증원#36", "Move": [11.32, 7.56], "Speed": 1.96, "After": 0.02, "Face": "관우", "Ease": "line", "Free": true}]
+     ]
+    ]
+   }
+  },
+  "c38r-chengdu": {
+   "Map": "S_hall",
+   "Time": "day",
+   "Music": "mystical-china",
+   "Nodes": ["c38r-chengdu", "c38r-c01", "c38r-c02", "c38r-c03", "c38r-c04", "c38r-c05", "c38r-c06", "c38r-c07", "c38r-c08", "c38r-c09", "c38r-c10", "c38r-c11", "c38r-c12", "c38r-c13", "c38r-c14", "c38r-c15", "c38r-c16", "c38r-c17", "c38r-c18", "c38r-c19", "c38r-c20", "c38r-c21", "c38r-c22", "c38r-c23", "c38r-c24"],
+   "Cast": {
+    "유비": {"At": [3, 1], "Face": "SW", "Pose": "sit"},
+    "제갈량": {"At": [2, 3], "Face": "SE"},
+    "조운": {"At": [4, 3], "Face": "SW"},
+    "마량": {"At": [3, 5], "Face": "NE", "Pose": "prostrate"},
+    "장비": {"At": [3, 8], "Face": "NE", "Off": true},
+    "전령": {"At": [3, 8], "Face": "NE", "Faction": "shu", "Off": true}
+   },
+   "Beats": {
+    "c38r-c05": [
+     [
+      [{"Actor": "유비", "Move": [3, 2], "Face": "SW", "Pose": "idle"}]
+     ]
+    ],
+    "c38r-c06": [
+     [
+      [{"Shake": 0.35}, {"Actor": "장비", "Move": [4, 5], "Enter": [3, 8], "Speed": 2, "Face": "NE"}]
+     ]
+    ],
+    "c38r-c08": [
+     [
+      [{"Actor": "전령", "Move": [3, 6], "Enter": [3, 8], "Speed": 1.6, "Face": "NE"}],
+      [{"Actor": "전령", "Pose": "prostrate"}]
+     ]
+    ],
+    "c38r-c11": [
+     [
+      [{"Wait": 0.6}],
+      [{"Actor": "유비", "Move": [3, 4], "Speed": 1.5, "Face": "SW"}, {"Shake": 0.35}]
+     ]
+    ],
+    "c38r-c13": [
+     [
+      [{"Actor": "유비", "Move": [3, 3], "Back": true, "Speed": 0.5, "Face": "SW"}]
+     ]
+    ],
+    "c38r-c15": [
+     [
+      [{"Wait": 0.6}],
+      [{"Shake": 0.25}, {"Actor": "장비", "Face": "SW"}]
+     ],
+     [
+      [{"Actor": "장비", "Move": [3, 8], "Exit": true, "Speed": 2, "Face": "SW"}, {"Actor": "전령", "Move": [3, 8], "Exit": true, "Speed": 1.6, "Face": "SW", "Pose": "idle"}]
+     ]
+    ],
+    "c38r-c16": [
+     [
+      [{"Actor": "전령", "Move": [3, 6], "Enter": [3, 8], "Speed": 1.8, "Face": "NE"}],
+      [{"Actor": "전령", "Pose": "prostrate"}]
+     ]
+    ],
+    "c38r-c22": [
+     [
+      [{"Actor": "유비", "Face": "제갈량"}]
+     ]
+    ],
+    "c38r-c24": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c38r-expedition": {
+   "Map": "S_hall",
+   "Time": "day",
+   "Music": "mystical-china",
+   "Nodes": ["c38r-expedition", "c38r-e01", "c38r-e02", "c38r-e02b", "c38r-e03", "c38r-e04", "c38r-e05"],
+   "Cast": {
+    "유비": {"At": [3, 1], "Face": "SW", "Pose": "sit"},
+    "제갈량": {"At": [2, 3], "Face": "SE"},
+    "조운": {"At": [4, 3], "Face": "SW"},
+    "마량": {"At": [3, 5], "Face": "NE", "Pose": "prostrate"}
+   },
+   "Beats": {
+    "c38r-e02": [
+     [
+      [{"Wait": 0.5}]
+     ]
+    ],
+    "c38r-e02b": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Pose": "idle"}]
+     ]
+    ],
+    "c38r-e04": [
+     [
+      [{"Shake": 0.35}, {"Actor": "유비", "Face": "제갈량", "Play": "action"}]
+     ]
+    ],
+    "c38r-e05": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}, {"Shake": 0.25}]
+     ]
+    ]
+   }
+  }
+ }
+}

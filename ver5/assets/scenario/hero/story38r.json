@@ -1,0 +1,437 @@
+{
+ "Nodes": [
+  {
+   "ID": "c38r-maicheng",
+   "Kind": "scene",
+   "Place": "맥성 · 성안"
+  },
+  {
+   "ID": "c38r-a01",
+   "Kind": "say",
+   "Speaker": "wangbao",
+   "Listener": "guanyu",
+   "Text": "장군, 강릉의 미방이 오군에 성문을 열었습니다. 번성 앞 병사들도 식구들 소식에 밤새 성벽을 넘어 흩어졌습니다."
+  },
+  {
+   "ID": "c38r-a02",
+   "Kind": "say",
+   "Speaker": "zhaolei",
+   "Listener": "guanyu",
+   "Text": "동쪽에서는 조인과 서황이 기병을 몰아 밀고 내려오고, 서쪽 산길엔 여몽과 육손의 오군이 겹겹이 깔렸습니다. 남은 군사는 이제 수백뿐입니다."
+  },
+  {
+   "ID": "c38r-a03",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "wangbao",
+   "Text": "강릉이 열렸다면 병사들 식구가 모두 오군 손에 들어갔겠지. 제 식구 찾아 떠난 자들을 붙잡을 수는 없다."
+  },
+  {
+   "ID": "c38r-a04",
+   "Kind": "say",
+   "Speaker": "zhoucang",
+   "Listener": "guanyu",
+   "Text": "미방 그놈이 감히 성문을 열어! 장군님, 여기서 당장 강릉으로 돌아가 그놈 목부터 베어 오겠습니다!"
+  },
+  {
+   "ID": "c38r-a05",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhoucang",
+   "Text": "그만두어라, 주창. 이미 엎질러진 물이다. 지금 급한 것은 성도의 형님께 이곳 사정을 알리는 일이다."
+  },
+  {
+   "ID": "c38r-a06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang",
+   "Text": "계상. 자네는 장완, 번궁과 함께 지금 당장 서쪽 샛길로 빠져 성도로 가게."
+  },
+  {
+   "ID": "c38r-a07",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "장군을 두고 어찌 혼자 가라 하십니까! 저도 여기 남아 끝까지 함께 싸우겠습니다."
+  },
+  {
+   "ID": "c38r-a08",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang",
+   "Text": "형주가 어찌 무너졌는지, 누가 성문을 열었는지 형님께 전할 사람이 있어야 하네. 칼을 든 자는 여기 남고, 붓을 든 자는 살아 돌아가야지."
+  },
+  {
+   "ID": "c38r-a09",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang",
+   "Text": "부탁하네, 계상. 형님께 면목이 없다는 말은 굳이 전하지 말게. 다만 형주 백성들을 잊지 말아 달라 전해 주게."
+  },
+  {
+   "ID": "c38r-a10",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "명심하겠습니다, 장군. 반드시 살아 돌아가 형님께 전하겠습니다."
+  },
+  {
+   "ID": "c38r-maicheng-after",
+   "Kind": "scene",
+   "Place": "맥성 · 관청"
+  },
+  {
+   "ID": "c38r-a11",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버지, 마량 공 일행이 서쪽 골짜기로 무사히 빠져나갔습니다."
+  },
+  {
+   "ID": "c38r-a12",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "좋다. 이제 우리도 서쪽 성채를 향해 포위를 뚫는다."
+  },
+  {
+   "ID": "c38r-a13",
+   "Kind": "say",
+   "Speaker": "zhoucang",
+   "Listener": "guanyu",
+   "Text": "장군님, 이 주창의 목이 붙어 있는 한 청룡도 앞길은 제가 엽니다!"
+  },
+  {
+   "ID": "c38r-a14",
+   "Kind": "say",
+   "Speaker": "wangbao",
+   "Listener": "guanyu",
+   "Text": "저희가 뒤를 막겠습니다. 장군께서는 앞만 보고 뚫고 나가십시오."
+  },
+  {
+   "ID": "c38r-explore",
+   "Kind": "explore",
+   "Explore": "explore38r_maicheng"
+  },
+  {
+   "ID": "c38r-battle",
+   "Kind": "battle",
+   "Stage": "B38R"
+  },
+  {
+   "ID": "c38r-branch",
+   "Kind": "branch",
+   "Cases": [
+    {
+     "If": [
+      "flag:flag-b38r-reached"
+     ],
+     "Next": "c38r-linju"
+    }
+   ],
+   "Next": "c38r-chengdu"
+  },
+  {
+   "ID": "c38r-linju",
+   "Kind": "scene",
+   "Place": "임저 · 강가"
+  },
+  {
+   "ID": "c38r-l01",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "self",
+   "Text": "적토야, 너도 이제 나이 들고 지쳤구나. 잠시 목을 축이거라."
+  },
+  {
+   "ID": "c38r-l02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "self",
+   "Text": "평아. 주창. 왕보, 조루. 다들 무사히 빠져나갔기를."
+  },
+  {
+   "ID": "c38r-l03",
+   "Kind": "say",
+   "Speaker": "mazhong",
+   "Listener": "guanyu",
+   "Text": "관 장군! 사방이 이미 막혔소. 갈 곳도 없으니 순순히 항복하시오!"
+  },
+  {
+   "ID": "c38r-l04",
+   "Kind": "say",
+   "Speaker": "panzhang",
+   "Listener": "guanyu",
+   "Text": "주공께서도 장군을 해칠 뜻은 없으시오. 창을 버리면 목숨만은 살려 드리겠소!"
+  },
+  {
+   "ID": "c38r-l06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "panzhang",
+   "Text": "한의 장수가 어찌 개돼지에게 굽히겠느냐!"
+  },
+  {
+   "ID": "c38r-l08",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "self",
+   "Text": "형님과 익덕을 만나야 하는데. 조금 더 걸리겠군.",
+   "Next": "c38r-chengdu"
+  },
+  {
+   "ID": "c38r-l07",
+   "Kind": "say",
+   "Speaker": "panzhang",
+   "Listener": "all",
+   "Text": "물러서지 마라! 모두 한꺼번에 쳐라!"
+  },
+  {
+   "ID": "c38r-chengdu",
+   "Kind": "scene",
+   "Place": "성도 · 궁궐 대청"
+  },
+  {
+   "ID": "c38r-c01",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "주공! 형주가 넘어갔습니다!"
+  },
+  {
+   "ID": "c38r-c02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang",
+   "Text": "계상! 어찌 자네가 혼자 왔는가? 운장은 어디 있나!"
+  },
+  {
+   "ID": "c38r-c03",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "강릉의 미방이 오군에 성문을 열었습니다! 관우 장군께서는 남은 군사 수백으로 맥성에 고립되어 계십니다!"
+  },
+  {
+   "ID": "c38r-c04",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "제발 지금 당장 구원군을 보내 주소서! 하루라도 늦으면 장군께서 위태롭습니다!"
+  },
+  {
+   "ID": "c38r-c05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "당장 군사를 꾸려라! 내가 직접 가겠다! 공명, 당장 병력을 모으시오!"
+  },
+  {
+   "ID": "c38r-c06",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "형! 둘째 형이 맥성에 갇혔다면서유?! 미방 그 배신자 놈부터 찢어 버릴 겨! 내 지금 당장 달려갈 테니 말리지 마슈!"
+  },
+  {
+   "ID": "c38r-c07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕, 진정하게! 나도 지금 당장 나설 참일세!"
+  },
+  {
+   "ID": "c38r-c08",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주, 주공! 형주에서 급보가 닿았습니다!"
+  },
+  {
+   "ID": "c38r-c09",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "말해라! 운장이 포위를 뚫었느냐!"
+  },
+  {
+   "ID": "c38r-c10",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "관우 장군과 관평 공자께서 맥성을 빠져나오시다, 임저에서 오군 매복에 걸려 끝내 순절하셨습니다!"
+  },
+  {
+   "ID": "c38r-c11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "거짓말 마라! 운장이 어찌 오놈들에게 죽어! 다시 알아보고 오너라!"
+  },
+  {
+   "ID": "c38r-c12",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공, 죽여 주십시오. 임저 강가에서 확인된 사실이옵니다."
+  },
+  {
+   "ID": "c38r-c13",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "운장이. 운장이 나보다 먼저 갔단 말인가."
+  },
+  {
+   "ID": "c38r-c14",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "둘째 형이 죽었다고? 거짓말이지유? 형, 이거 거짓말이쥬?"
+  },
+  {
+   "ID": "c38r-c15",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "내 지금 싹 다 소집해서 올게! 손씨 성 가진 놈들은 이제 세상에 없는 겨!"
+  },
+  {
+   "ID": "c38r-c16",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "주공! 북쪽에서 급보가 왔습니다! 조조가 죽고, 아들 조비가 헌제 폐하를 폐하고 위나라를 세웠다 합니다!"
+  },
+  {
+   "ID": "c38r-c17",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "그럼 폐하께서는 어디 계신가?"
+  },
+  {
+   "ID": "c38r-c18",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "들리는 소문으로는 이미 이 세상에 계시지 않다고 합니다."
+  },
+  {
+   "ID": "c38r-c19",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "이놈들……"
+  },
+  {
+   "ID": "c38r-c20",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 비통한 마음이야 신도 마찬가지입니다. 허나 지금은 군사를 일으킬 상황이 아닙니다."
+  },
+  {
+   "ID": "c38r-c21",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "주공, 제갈 군사의 말이 옳습니다. 익주 민심이 흔들리고 있습니다. 우선 안을 다지며 때를 기다려야 합니다."
+  },
+  {
+   "ID": "c38r-c22",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명. 한중을 얻었을 때 자네가 뭐라 했소? 흔들리는 인심을 붙잡으려면 더 높은 자리에 올라야 한다 하지 않았소."
+  },
+  {
+   "ID": "c38r-c23",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "내가 황제가 되겠다. 군심을 잡고, 황제의 명으로써 천하 모두에게 알리겠다."
+  },
+  {
+   "ID": "c38r-c24",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "오를 멸한다. 운장의 복수를 하겠다. 이제 오나라의 백성은 없다. 그럼에도 오의 백성이라 한다면 그는 나의 백성이 아니다!"
+  },
+  {
+   "ID": "c38r-expedition",
+   "Kind": "scene",
+   "Place": "성도 · 궁궐 대청"
+  },
+  {
+   "ID": "c38r-e01",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "폐하! 낭중에서 급보가 날아들었습니다! 장비 장군께서 밤중 부하 범강과 장달에게 피살되시고, 두 역적이 오나라로 달아났다 합니다!"
+  },
+  {
+   "ID": "c38r-e02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "……익덕까지……"
+  },
+  {
+   "ID": "c38r-e02b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang",
+   "Text": "……그리고 그놈들이 오나라로 갔다고?"
+  },
+  {
+   "ID": "c38r-e03",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "폐하, 진정하소서. 오나라에서 형님이 사자로 오셨습니다. 일단 이야기라도 들어 보는 건 어떻습니까?"
+  },
+  {
+   "ID": "c38r-e04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명의 형이니 목숨만은 살려 보내겠다. 허나 사자의 말은 한마디도 듣지 않겠다. 당장 쫓아내라!"
+  },
+  {
+   "ID": "c38r-e05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "돌아가 손권에게 전하라. 한 하늘 아래 같이 살 수 없다! 전군, 동오를 치러 출병한다!"
+  },
+  {
+   "ID": "c38r-leave-guanyu",
+   "Kind": "leave",
+   "Character": "guanyu"
+  },
+  {
+   "ID": "c38r-leave-guanping",
+   "Kind": "leave",
+   "Character": "guanping"
+  },
+  {
+   "ID": "c38r-leave-zhoucang",
+   "Kind": "leave",
+   "Character": "zhoucang"
+  },
+  {
+   "ID": "c38r-leave-zhangfei",
+   "Kind": "leave",
+   "Character": "zhangfei"
+  },
+  {
+   "ID": "c38r-leave-wangbao",
+   "Kind": "leave",
+   "Character": "wangbao",
+   "Next": "c39r-leave-fazheng"
+  }
+ ],
+ "Events": []
+}

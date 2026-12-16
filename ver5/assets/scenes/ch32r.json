@@ -4,23 +4,23 @@
    "Map": "S_fushui_camp",
    "Music": "suno-story",
    "Nodes": ["c32r-start", "c32r-a01", "c32r-a02", "c32r-a03", "c32r-a04", "c32r-a05", "c32r-a06", "c32r-a07"],
-   "Ambient": [{"CamAt": [11, 10]}],
+   "Ambient": [{"CamAt": [17, 16]}],
    "Cast": {
-    "유비": {"At": [11, 9], "Face": "SW"},
-    "장비": {"At": [10, 11], "Face": "NE"},
-    "엄안": {"At": [9, 11.5], "Face": "NE"},
-    "제갈량": {"At": [12, 11], "Face": "NE"},
-    "조운": {"At": [13, 11.5], "Face": "NE"}
+    "유비": {"At": [17, 15], "Face": "SW"},
+    "장비": {"At": [16, 17], "Face": "NE"},
+    "엄안": {"At": [15, 17.5], "Face": "NE"},
+    "제갈량": {"At": [18, 17], "Face": "NE"},
+    "조운": {"At": [19, 17.5], "Face": "NE"}
    },
    "Beats": {
     "c32r-a04": [
      [
-      [{"Actor": "엄안", "Move": [9.5, 10.5], "Face": "NE"}]
+      [{"Actor": "엄안", "Move": [15.5, 16.5], "Face": "NE"}]
      ]
     ],
     "c32r-a05": [
      [
-      [{"Actor": "제갈량", "Move": [12, 10], "Face": "NW"}]
+      [{"Actor": "제갈량", "Move": [18, 16], "Face": "NW"}]
      ]
     ]
    }
@@ -29,10 +29,12 @@
    "Map": "S_fushui_camp",
    "Music": "golden-bamboo",
    "Nodes": ["c32r-open", "c32r-o01"],
-   "Ambient": [{"CamAt": [11, 10]}],
+   "Ambient": [{"CamAt": [17, 16]}],
    "Cast": {
-    "유비": {"At": [10.5, 10], "Face": "SE"},
-    "제갈량": {"At": [11.5, 10], "Face": "NW"}
+    "유비": {"At": [16.5, 16], "Face": "SE"},
+    "제갈량": {"At": [17.5, 16], "Face": "NW"}
+   },
+   "Beats": {
    }
   },
   "c32r-after": {

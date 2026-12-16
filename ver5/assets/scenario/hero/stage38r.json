@@ -1,0 +1,646 @@
+{
+ "ID": "B38R",
+ "Name": "맥성 전투",
+ "Faction": "wu",
+ "ContinueOnDefeat": true,
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "관우군",
+   "Ally": true
+  },
+  {
+   "Faction": "wu",
+   "Name": "손권군"
+  },
+  {
+   "Faction": "wei",
+   "Name": "조조군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 3,
+ "Required": [
+  "guanyu",
+  "guanping",
+  "zhoucang"
+ ],
+ "Excluded": [
+  "liubei",
+  "zhugeliang",
+  "zhangfei",
+  "zhaoyun",
+  "huangzhong",
+  "machao",
+  "madai",
+  "fazheng",
+  "weiyan",
+  "wangping",
+  "yanyan",
+  "liyan",
+  "wuyi",
+  "huojun",
+  "gaoshun",
+  "chendao",
+  "mizhu",
+  "sunqian",
+  "jianyong",
+  "yiji",
+  "masu",
+  "mifang",
+  "xushu",
+  "chenzhen",
+  "fanya",
+  "pangtong",
+  "mengda",
+  "maliang",
+  "jiangwan",
+  "fangong"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "at:guanyu:10"
+   ],
+   "Text": "관우가 서쪽 성채에 도달한다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:guanyu"
+   ],
+   "Text": "관우 퇴각 (컷신 없이 다음 장으로 진행)"
+  }
+ ],
+ "TurnLimit": 20,
+ "Map": "map38r.json",
+ "Allies": [
+  {
+   "X": 25,
+   "Y": 11
+  },
+  {
+   "X": 26,
+   "Y": 10
+  },
+  {
+   "X": 26,
+   "Y": 12
+  }
+ ],
+ "Recommend": {
+  "guanyu": {
+   "X": 25,
+   "Y": 11
+  },
+  "guanping": {
+   "X": 26,
+   "Y": 10
+  },
+  "zhoucang": {
+   "X": 26,
+   "Y": 12
+  }
+ },
+ "Areas": [
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 1,
+    "Y": 11,
+    "W": 1,
+    "H": 1
+   },
+   "Name": "서쪽 성채"
+  },
+  {
+   "ID": 6,
+   "Rect": {
+    "X": 10,
+    "Y": 7,
+    "W": 8,
+    "H": 3
+   },
+   "Name": "위쪽 우회 평지"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "xusheng",
+   "X": 21,
+   "Y": 9,
+   "Rank": "officer",
+   "Policy": "react",
+   "Facing": "SE",
+   "Group": "wu-tier1",
+   "Faction": "wu"
+  },
+  {
+   "Character": "troop_footman",
+   "X": 20,
+   "Y": 8,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "SE",
+   "Group": "wu-tier1",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_footman",
+   "X": 20,
+   "Y": 10,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "SE",
+   "Group": "wu-tier1",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_footman",
+   "X": 22,
+   "Y": 9,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "SE",
+   "Group": "wu-tier1",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_archer",
+   "X": 19,
+   "Y": 9,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "SE",
+   "Group": "wu-tier1",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "panzhang",
+   "X": 14,
+   "Y": 14,
+   "Rank": "officer",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier2",
+   "Faction": "wu"
+  },
+  {
+   "Character": "troop_marine",
+   "X": 13,
+   "Y": 13,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier2",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 14,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier2",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_footman",
+   "X": 13,
+   "Y": 15,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier2",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_archer",
+   "X": 12,
+   "Y": 14,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier2",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "lumeng",
+   "X": 4,
+   "Y": 10,
+   "Rank": "officer",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier3",
+   "Faction": "wu",
+   "Shift": -0.1
+  },
+  {
+   "Character": "luxun",
+   "X": 4,
+   "Y": 12,
+   "Rank": "officer",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier3",
+   "Faction": "wu",
+   "Shift": -0.1
+  },
+  {
+   "Character": "troop_footman",
+   "X": 5,
+   "Y": 11,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier3",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_archer",
+   "X": 3,
+   "Y": 9,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier3",
+   "Faction": "wu",
+   "Shift": -0.12
+  },
+  {
+   "Character": "troop_archer",
+   "X": 3,
+   "Y": 13,
+   "Rank": "troop",
+   "Policy": "hold",
+   "Facing": "SE",
+   "Group": "wu-tier3",
+   "Faction": "wu",
+   "Shift": -0.12
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b38r-opening",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "wangbao",
+       "X": 24,
+       "Y": 11,
+       "Rank": "officer",
+       "Facing": "NW",
+       "Group": "mc-guard",
+       "Faction": "shu"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "zhaolei",
+       "X": 25,
+       "Y": 10,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Group": "mc-guard",
+       "Side": "ally",
+       "AI": true,
+       "Faction": "shu"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 25,
+       "Y": 12,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Group": "mc-guard",
+       "Side": "ally",
+       "AI": true,
+       "Faction": "shu"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 27,
+       "Y": 11,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Group": "mc-guard",
+       "Side": "ally",
+       "AI": true,
+       "Faction": "shu"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanyu",
+       "Text": "맥성은 이미 나섰다. 저 서쪽 성채까지만 뚫으면 익주로 닿는다!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "guanping",
+       "Text": "앞길에 오군이 세 겹으로 포진해 있습니다. 소장이 앞장서 길을 열겠습니다!",
+       "Listener": "guanyu"
+      },
+      {
+       "Actor": "zhoucang",
+       "Text": "오놈들 따위가 장군님 앞을 막아? 대도로 싹 밀어 버리겠습니다!",
+       "Listener": "guanyu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b38r-wei-pursuit",
+   "If": [
+    "round>=3"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "caoren",
+       "X": 28,
+       "Y": 12,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "wei-pursuit",
+       "Faction": "wei"
+      },
+      {
+       "Character": "xuhuang",
+       "X": 28,
+       "Y": 10,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "wei-pursuit",
+       "Faction": "wei"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 29,
+       "Y": 11,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "wei-pursuit",
+       "Faction": "wei",
+       "Shift": -0.12
+      },
+      {
+       "Character": "troop_footman",
+       "X": 29,
+       "Y": 12,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "wei-pursuit",
+       "Faction": "wei",
+       "Shift": -0.12
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 29,
+       "Y": 10,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "wei-pursuit",
+       "Faction": "wei",
+       "Shift": -0.12
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 28,
+       "Y": 11,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NW",
+       "Side": "enemy",
+       "Group": "wei-pursuit",
+       "Faction": "wei",
+       "Shift": -0.12
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "관우가 맥성을 빠져나왔다! 기병대는 뒤를 쫓아 관우를 쳐라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "xuhuang",
+       "Text": "운장, 오늘 일은 나랏일이오. 이대로 보낼 수는 없소!",
+       "Listener": "guanyu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b38r-ambush",
+   "If": [
+    "at:ally:6"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "mazhong",
+       "X": 13,
+       "Y": 6,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Side": "enemy",
+       "Group": "wu-ambush",
+       "Faction": "wu",
+       "Shift": -0.1
+      },
+      {
+       "Character": "troop_archer",
+       "X": 12,
+       "Y": 6,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Side": "enemy",
+       "Group": "wu-ambush",
+       "Faction": "wu",
+       "Shift": -0.12
+      },
+      {
+       "Character": "troop_archer",
+       "X": 14,
+       "Y": 6,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Side": "enemy",
+       "Group": "wu-ambush",
+       "Faction": "wu",
+       "Shift": -0.12
+      },
+      {
+       "Character": "troop_footman",
+       "X": 11,
+       "Y": 6,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Side": "enemy",
+       "Group": "wu-ambush",
+       "Faction": "wu",
+       "Shift": -0.12
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "wu-tier2"
+     ],
+     "Policy": "assault"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "mazhong",
+       "Text": "걸려들었다! 육손 도독 말씀대로 이 샛길로 돌아왔구나! 숲에서 일제히 쏴라!",
+       "Listener": "guanyu"
+      },
+      {
+       "Actor": "panzhang",
+       "Text": "위쪽 숲에서 신호가 올랐다! 전군 위로 올라가 관우를 에워싸라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b38r-reached",
+   "If": [
+    "at:guanyu:10"
+   ],
+   "Do": [
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b38r-reached": 1
+     }
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanyu",
+       "Text": "포위망을 뚫었다. 적토야, 조금만 더 버텨 다오.",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b38r-guanyu-xuhuang",
+   "Ally": "guanyu",
+   "Enemy": "xuhuang",
+   "Outcome": "draw",
+   "AllyResult": "stay",
+   "EnemyResult": "stay",
+   "Text": "옛 정을 뒤로하고 나랏일로 맞선 서황과 다섯 합을 겨루었으나, 독화살 상처 여파로 물러났다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "서황이 앞을 막아서다",
+     "Speech": "운장, 옛 정은 잠시 접어 두겠소. 오늘 일은 나랏일이오!",
+     "Side": 1,
+     "Duration": 2.6
+    },
+    {
+     "Kind": "talk",
+     "Title": "관우의 응수",
+     "Speech": "공명, 말로 다툴 때가 아니오. 길을 비키시오!",
+     "Side": 0,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "첫 합",
+     "Speech": "하앗!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "block",
+     "Title": "서황이 받아내다",
+     "Speech": "독화살 상처가 아직 남았건만…… 이 무게는 여전하군!",
+     "Side": 1,
+     "Duration": 2.2
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "서황의 반격",
+     "Speech": "받아라!",
+     "Side": 1,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "yielding-block",
+     "Title": "상처가 도지다",
+     "Speech": "크윽…… 팔이……! 여기서 시간을 끌 수는 없군!",
+     "Side": 0,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "draw",
+     "Title": "서로 물러서다",
+     "Speech": "서쪽으로 뚫고 나간다!",
+     "Side": 0,
+     "Duration": 1.8
+    }
+   ]
+  }
+ ]
+}

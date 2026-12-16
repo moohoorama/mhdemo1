@@ -3,8 +3,8 @@
  "Start": {
   "Area": "camp",
   "At": [
-   22,
-   20
+   28,
+   26
   ],
   "Face": "SW"
  },
@@ -13,15 +13,16 @@
    "Map": "S_fushui_camp",
    "Name": "부수관 · 촉 진영",
    "Music": "golden-bamboo",
+   "PopulationNote": "부수관 전선 임시 진영으로 핵심 장수와 보급관만 배치(외곽 숲 완충 지대 포함)",
    "At": [
-    22,
-    20
+    28,
+    26
    ],
    "People": {
     "제갈량": {
      "At": [
-      22,
-      24
+      28,
+      30
      ],
      "Face": "NE",
      "Sortie": {
@@ -36,8 +37,8 @@
     },
     "장비": {
      "At": [
-      18,
-      22
+      24,
+      28
      ],
      "Face": "SE",
      "Talk": [
@@ -49,8 +50,8 @@
     },
     "엄안": {
      "At": [
-      16,
-      20
+      22,
+      26
      ],
      "Face": "SE",
      "Talk": [
@@ -62,8 +63,8 @@
     },
     "조운": {
      "At": [
-      26,
-      22
+      32,
+      28
      ],
      "Face": "NW",
      "Talk": [
@@ -75,8 +76,8 @@
     },
     "황충": {
      "At": [
-      19,
-      18
+      25,
+      24
      ],
      "Face": "SE",
      "Talk": [
@@ -88,8 +89,8 @@
     },
     "위연": {
      "At": [
-      25,
-      18
+      31,
+      24
      ],
      "Face": "SW",
      "Talk": [
@@ -101,8 +102,8 @@
     },
     "군량 보급관": {
      "At": [
-      17,
-      25
+      23,
+      31
      ],
      "Face": "NE",
      "Sprite": "merchant_noncombat",
@@ -111,8 +112,8 @@
     },
     "원정 병사": {
      "At": [
-      27,
-      25
+      33,
+      31
      ],
      "Face": "NW",
      "Sprite": "light_infantry",
@@ -140,8 +141,8 @@
   },
   "maliang": {
    "Where": "elsewhere",
-   "Place": "부수관 · 군량고",
-   "Reason": "형주 원군 군량 분배 중"
+   "Place": "형주 · 강릉",
+   "Reason": "관우 곁에서 형주 군정과 문서를 보좌하고 있다"
   },
   "masu": {
    "Where": "elsewhere",
@@ -150,8 +151,8 @@
   },
   "jiangwan": {
    "Where": "elsewhere",
-   "Place": "부수관 · 관청",
-   "Reason": "파군 귀순 병사 편제 정리 중"
+   "Place": "형주 · 강릉",
+   "Reason": "형주 후방 행정과 군량 보급을 챙기고 있다"
   },
   "jianyong": {
    "Where": "elsewhere",
@@ -172,6 +173,11 @@
    "Where": "elsewhere",
    "Place": "부수관 · 관청",
    "Reason": "형주 관우 군과 연락 유지 중"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "형주 · 강릉",
+   "Reason": "관우 휘하에서 형주 방비를 맡고 있다"
   }
  }
 }

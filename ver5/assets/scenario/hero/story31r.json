@@ -10,35 +10,56 @@
    "Kind": "say",
    "Speaker": "fazheng",
    "Listener": "liubei",
-   "Text": "낙성으로 가는 길은 둘입니다. 동쪽 큰길은 넓어 대군이 지나기 좋고, 남서쪽 산 사이 샛길은 좁지만 낙성 뒤쪽으로 곧장 닿습니다."
+   "Text": "낙성으로 가는 길은 둘입니다. 동쪽 큰길은 넓어 본군이 지나기 좋고, 남서쪽 산 사이 샛길은 좁지만 낙성 서문 뒤쪽으로 곧장 닿습니다."
   },
   {
    "ID": "c31r-a02",
    "Kind": "say",
    "Speaker": "pangtong",
    "Listener": "liubei",
-   "Text": "주공께서 본군을 이끌고 큰길로 나가십시오. 제가 위연과 별동대를 이끌고 산 사이 샛길로 돌아 낙성의 뒤를 치겠습니다."
+   "Text": "주공께서 본군을 이끌고 큰길로 나가십시오. 제가 문장과 별동대를 이끌고 샛길로 돌아 낙성의 뒤를 치겠습니다."
   },
   {
    "ID": "c31r-a03",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "pangtong",
-   "Text": "샛길은 험하다 들었소. 사원이 직접 나설 것까지야 있겠소?"
+   "Text": "사원, 부수관을 얻느라 이미 피를 보았소. 험한 샛길까지 그대가 직접 나설 것까지야 있겠소?"
   },
   {
    "ID": "c31r-a04",
    "Kind": "say",
-   "Speaker": "pangtong",
-   "Listener": "liubei",
-   "Text": "큰일을 앞두고 몸을 사릴 수야 없지요. 양쪽에서 동시에 들이쳐야 장임도 버티지 못합니다."
+   "Speaker": "huangzhong",
+   "Listener": "pangtong",
+   "Text": "촉 땅의 골짜기는 숲이 깊고 비탈이 가파르오. 좁은 샛길은 복병이 숨기 딱 좋은 자리니, 방 군사께서는 본군에 남으시는 편이 낫소."
   },
   {
    "ID": "c31r-a05",
    "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "부수관에서 칼을 뽑게 한 이가 바로 접니다. 여기서 시간을 끌면 유장이 방비를 굳히고, 익주 땅에 더 큰 피가 흐릅니다."
+  },
+  {
+   "ID": "c31r-a06",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "양쪽에서 동시에 들이쳐 단숨에 끝내야 합니다. 공명이 형주에서 올라오기 전에, 낙성 성문을 열어 두겠습니다."
+  },
+  {
+   "ID": "c31r-a07",
+   "Kind": "say",
+   "Speaker": "weiyan",
+   "Listener": "liubei",
+   "Text": "염려 마십시오, 주공! 험한 산길이라도 제가 선봉에 서서 방 군사를 모시고 단숨에 뚫어 보이겠습니다."
+  },
+  {
+   "ID": "c31r-a08",
+   "Kind": "say",
    "Speaker": "liubei",
    "Listener": "all",
-   "Text": "좋소. 진영에서 채비를 마치는 대로 두 길로 나누어 출진하세."
+   "Text": "사원의 뜻이 그러하다면 더 말리지 않겠소. 진영에서 채비를 마치는 대로 두 길로 나누어 출진하세."
   },
   {
    "ID": "c31r-explore",
@@ -53,22 +74,45 @@
   },
   {
    "ID": "c31r-h01",
-   "Kind": "narrate",
-   "Text": "출발하려는 순간, 방통이 탄 말이 돌부리에 걸려 앞다리를 꺾고 넘어졌다."
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "사원, 무슨 일 있소?"
   },
   {
    "ID": "c31r-h02",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "pangtong",
-   "Text": "사원, 다친 데는 없소? 말이 영 불안하구려. 내 말을 타시오. 순하고 산길에서도 발이 빠르오."
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "별일 아닙니다. 출발하려는데 말이 돌부리에 걸려 앞다리를 꺾고 주저앉아 버렸습니다."
   },
   {
    "ID": "c31r-h03",
    "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "다친 데는 없소? 말이 영 거칠고 불안하구려. 내 흰 말을 타고 가시오. 순하고 산길에서도 발을 헛디디지 않소."
+  },
+  {
+   "ID": "c31r-h04",
+   "Kind": "say",
    "Speaker": "pangtong",
    "Listener": "liubei",
-   "Text": "주공의 흰 말을 제가 어찌…… 고맙습니다. 낙성 성문 앞에서 뵙겠습니다."
+   "Text": "주공께서 아끼시는 말을 제가 어찌 타겠습니까. 다른 말로 갈아타면 됩니다."
+  },
+  {
+   "ID": "c31r-h05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "부수관 이후로 사원이 홀로 무거운 짐을 졌소. 험한 길에 보내면서 말 한 필마저 아끼겠소? 어서 오르시오."
+  },
+  {
+   "ID": "c31r-h06",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "이 은혜는 낙성 성문을 열어 갚겠습니다. 주공, 성문 앞에서 술잔을 올리며 기다리겠습니다."
   },
   {
    "ID": "c31r-battle",
@@ -89,42 +133,42 @@
   {
    "ID": "c31r-z01",
    "Kind": "narrate",
-   "Text": "부수관 진영으로 물러난 유비는 방통에게 빌려주었던 말의 빈 안장 앞에 한참을 말없이 서 있었다."
+   "Text": "부수관 진영으로 물러난 유비는 주인을 잃고 돌아온 흰 말의 빈 안장 앞에 한참을 말없이 서 있었다."
   },
   {
    "ID": "c31r-z02",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "weiyan",
-   "Text": "……내 말을 빌려주지만 않았어도. 사원이 내 대신 화살을 맞았구려."
+   "Speaker": "weiyan",
+   "Listener": "liubei",
+   "Text": "주공, 면목이 없습니다. 장임의 복병이 흰 말을 보자마자 주공이신 줄 알고 화살을 퍼부었습니다. 제가 끝내 방 군사를 지켜내지 못했습니다."
   },
   {
    "ID": "c31r-z03",
    "Kind": "say",
-   "Speaker": "fazheng",
-   "Listener": "liubei",
-   "Text": "주공, 슬퍼만 하실 때가 아닙니다. 장임이 기세를 타고 밀고 내려옵니다. 지금 병력만으로는 낙성을 뚫기 어렵습니다."
+   "Speaker": "liubei",
+   "Listener": "weiyan",
+   "Text": "문장, 자네 탓이 아니오. 내 말을 빌려주지만 않았어도, 사원이 내 대신 화살을 맞을 일은 없었을 텐데."
   },
   {
    "ID": "c31r-z04",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "guanping",
-   "Text": "관평, 네가 지금 즉시 형주로 달려가거라. 공명과 장비, 조운에게 군사를 이끌고 익주로 올라오라 전하라."
+   "Speaker": "fazheng",
+   "Listener": "liubei",
+   "Text": "주공, 슬픔에 잠겨 계실 틈이 없습니다. 장임이 기세를 타고 밀고 내려옵니다. 지금 병력만으로는 낙성을 뚫기 어렵습니다."
   },
   {
    "ID": "c31r-z05",
    "Kind": "say",
-   "Speaker": "guanping",
-   "Listener": "liubei",
-   "Text": "예, 백부님! 그러면 형주는……?"
+   "Speaker": "liubei",
+   "Listener": "guanping",
+   "Text": "관평, 네가 지금 즉시 형주로 달려가거라. 공명과 익덕, 자룡에게 군사를 이끌고 익주로 올라오라 전하고, 운장은 형주를 지키라 일러 두거라."
   },
   {
    "ID": "c31r-z06",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "guanping",
-   "Text": "운장 혼자 형주를 지키라 전하라. 미방과 주창이 곁에 있으니 당분간 버틸 수 있을 것이다."
+   "Speaker": "guanping",
+   "Listener": "liubei",
+   "Text": "예, 백부님!"
   },
   {
    "ID": "c31r-leave-guanping",

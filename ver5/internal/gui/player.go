@@ -195,6 +195,14 @@ func (u *unitVis) update(dt float64) {
 			u.animT = 0
 		} else if u.quick > 0 && u.anim == u.quickAnim {
 			u.animT += dt * u.quick
+		} else if w := u.walk; w != nil && w.ease && u.anim == u.walking() {
+			dur := w.dur
+			if dur <= 0 {
+				dur = stepTime
+			}
+			raw := math.Min(1, w.t/dur)
+			// Match walk animation cadence to the sin(raw*pi/2) ease-out instantaneous velocity.
+			u.animT += dt * math.Max(0.22, (math.Pi/2)*math.Cos(raw*math.Pi/2))
 		} else {
 			u.animT += dt
 		}

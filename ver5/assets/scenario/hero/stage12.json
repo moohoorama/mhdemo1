@@ -22,6 +22,16 @@
      "Lines": [
       {
        "Actor": "gaoshun",
+       "Text": "먼저 가시오. 다리는 내가 막겠소.",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "gaoshun",
        "Text": "…………",
        "Listener": "self"
       }
@@ -32,7 +42,7 @@
      "Lines": [
       {
        "Actor": "liubei",
-       "Text": "저 다리 건너 깃발…… 고순이다! 다리를 뚫고 서주성으로 간다!",
+       "Text": "저 동쪽 다리 깃발, 고순이다! 다리를 뚫고 서주성으로 간다!",
        "Listener": "all"
       }
      ]
@@ -50,7 +60,7 @@
      "Lines": [
       {
        "Actor": "yujin",
-       "Text": "화살로는 끝이 안 나는군. 내가 직접 다리를 건넌다. 기병은 뒤를 따르라!",
+       "Text": "화살로는 끝이 안 나는군. 내가 직접 다리를 건넌다!",
        "Listener": "all"
       }
      ]
@@ -165,8 +175,13 @@
      "Lines": [
       {
        "Actor": "caoren",
-       "Text": "서쪽 다리를 건넌다. 성까지 길을 쓸어라.",
+       "Text": "서쪽 다리를 건넌다. 서주성 서문까지 길을 쓸어라!",
        "Listener": "all"
+      },
+      {
+       "Actor": "zhaoyun",
+       "Text": "서쪽 다리 너머로 조조군 본대가 내려옵니다!",
+       "Listener": "liubei"
       }
      ]
     }
@@ -272,8 +287,13 @@
      "Lines": [
       {
        "Actor": "yuejin",
-       "Text": "동쪽 다리로 밀고 들어간다. 선봉은 내가 선다, 뒤처지지 마라!",
+       "Text": "동쪽 다리로 밀고 들어간다. 선봉은 내가 선다!",
        "Listener": "all"
+      },
+      {
+       "Actor": "zhangfei",
+       "Text": "동쪽에서도 또 몰려오네유! 형, 뒤는 나한테 맡기슈!",
+       "Listener": "liubei"
       }
      ]
     }
@@ -290,7 +310,7 @@
      "Lines": [
       {
        "Actor": "zhugexuan",
-       "Text": "(마을 안) ……여기서 끝날 수는 없다.",
+       "Text": "아이들은 담장 뒤에 숨겼다. 여기서 끝날 수는 없다.",
        "Listener": "self"
       }
      ]

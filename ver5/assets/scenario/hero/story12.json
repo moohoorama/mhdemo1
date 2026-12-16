@@ -6,11 +6,58 @@
    "Place": "북해성 문 앞"
   },
   {
+   "ID": "c12-g0",
+   "Kind": "narrate",
+   "Text": "관해의 무리가 흩어지고, 북해성의 닫혔던 성문이 열렸다."
+  },
+  {
    "ID": "c12-g1",
    "Kind": "say",
    "Speaker": "kongrong",
    "Listener": "liubei",
    "Text": "옛말에 이르기를, 어려울 때 온 벗이 참된 벗이라 하였소. 현덕 공께 큰 빚을 졌구려."
+  },
+  {
+   "ID": "c12-g2",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "kongrong",
+   "Text": "문거 공께서 무사하시니 다행입니다. 연합 진영에서 뵌 인연이 있는데 어찌 지나치겠습니까."
+  },
+  {
+   "ID": "c12-g2a",
+   "Kind": "say",
+   "Speaker": "kongrong",
+   "Listener": "liubei",
+   "Text": "성 안 곳간을 열어 백성들에게 죽을 쑤고 있소. 서주로 떠나기 전에 잠시 들러 숨이라도 돌리고 가시오."
+  },
+  {
+   "ID": "c12-g2b",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "kongrong",
+   "Text": "아이구, 그 말씀 참 반갑구먼유! 황건 놈들 쫓느라 목이 다 말랐는디."
+  },
+  {
+   "ID": "c12-g2c",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhangfei",
+   "Text": "익덕. 서주 일이 급하다."
+  },
+  {
+   "ID": "c12-g2d",
+   "Kind": "say",
+   "Speaker": "sunqian",
+   "Listener": "liubei",
+   "Text": "그렇습니다. 저희가 북해에 들른 사이에도 조조군이 서주 땅을 짓밟고 있을 것입니다."
+  },
+  {
+   "ID": "c12-g2e",
+   "Kind": "say",
+   "Speaker": "taishici",
+   "Listener": "liubei",
+   "Text": "현덕 공, 잠시 걸음을 멈춰 주시오."
   },
   {
    "ID": "c12-g3",
@@ -27,11 +74,32 @@
    "Event": "grant-c12-taishici"
   },
   {
+   "ID": "c12-g4a",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "taishici",
+   "Text": "자의 공, 그리 귀한 것을 어찌 받겠소. 포위를 뚫고 달려온 것은 공이 아니오."
+  },
+  {
    "ID": "c12-g5",
    "Kind": "say",
    "Speaker": "taishici",
    "Listener": "liubei",
-   "Text": "어머니께 은혜를 갚았다 말씀드릴 수 있게 되었소. 다음에 만날 때는 이 화살로 빚을 갚겠소."
+   "Text": "어머니께서 공융 공께 입은 은혜를 갚으라 하셨소. 이제야 그 말씀을 지켰소."
+  },
+  {
+   "ID": "c12-g6",
+   "Kind": "say",
+   "Speaker": "taishici",
+   "Listener": "liubei",
+   "Text": "다음에 만날 때는 이 화살로 오늘의 빚을 갚겠소. 부디 서주에서 무사하시오."
+  },
+  {
+   "ID": "c12-g7",
+   "Kind": "say",
+   "Speaker": "kongrong",
+   "Listener": "liubei",
+   "Text": "태사자는 곧은 사람일세. 현덕 공, 채비가 끝나면 성 밖까지 배웅하겠소."
   },
   {
    "ID": "c12-walk",
@@ -46,63 +114,182 @@
   {
    "ID": "c12-v1",
    "Kind": "narrate",
-   "Text": "북해를 떠나 남쪽으로 내려가 서주 땅에 들어서자, 연기가 보였다."
+   "Text": "북해를 떠나 남쪽으로 내려가 서주 땅에 들어서자, 해 질 녘 하늘 아래 검은 연기가 피어오르고 있었다."
   },
   {
    "ID": "c12-v2",
    "Kind": "say",
    "Speaker": "zhangfei",
-   "Listener": "all",
-   "Text": "연기 나는 걸 보니, 여기서도 한바탕 붙었나 보네유."
+   "Listener": "liubei",
+   "Text": "저기 보슈, 형! 연기 나는 걸 보니 여기서도 한바탕 붙었나 보네유."
   },
   {
    "ID": "c12-v3",
    "Kind": "say",
    "Speaker": "zhaoyun",
    "Listener": "zhangfei",
-   "Text": "싸움이라기엔……. 쓰러진 건 백성들뿐이군요."
+   "Text": "싸움이라기엔 이상합니다."
+  },
+  {
+   "ID": "c12-v3a",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "쓰러진 자들 손에 칼도 창도 없습니다. 전부 백성들뿐입니다."
+  },
+  {
+   "ID": "c12-v3b",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "뭐여? 진짜로 다 농사꾼들이잖아! 어르신에 아낙까지!"
+  },
+  {
+   "ID": "c12-v3c",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "조 자 깃발입니다. 불에 반쯤 그을렸군요."
   },
   {
    "ID": "c12-v4",
    "Kind": "say",
    "Speaker": "town_elder",
-   "Listener": "all",
-   "Text": "조조 놈이 지 아비 원수를 갚는다면서…… 살아 있는 건 다 죽이고 다녔어……."
+   "Listener": "liubei",
+   "Text": "또 왔소? 더 죽일 사람도 없소."
+  },
+  {
+   "ID": "c12-v4a",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "town_elder",
+   "Text": "어르신, 놀라지 마시오. 우리는 서주를 도우러 온 군사요."
+  },
+  {
+   "ID": "c12-v4b",
+   "Kind": "say",
+   "Speaker": "town_elder",
+   "Listener": "liubei",
+   "Text": "다 불태우고 갔소. 늙은이도, 아낙도. 살려 달라 빌었는데도."
   },
   {
    "ID": "c12-v5",
    "Kind": "say",
    "Speaker": "sunqian",
    "Listener": "liubei",
-   "Text": "조 장군의 부친이 서주 땅에서 해를 입으셨습니다. 사군의 부하였던 자가 저지른 일이고, 사군께서는 알지도 못하셨습니다……."
+   "Text": "조조의 부친이 서주 땅을 지나다 해를 입었습니다."
+  },
+  {
+   "ID": "c12-v5a",
+   "Kind": "say",
+   "Speaker": "sunqian",
+   "Listener": "liubei",
+   "Text": "사군께서 사자를 보내 사죄하셨으나, 조조는 듣지 않고 지나는 고을마다 이리 불을 지르고 있습니다."
   },
   {
    "ID": "c12-v6",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "sunqian",
-   "Text": "그렇다고 이게…… 이게 사람이 할 짓이유!"
+   "Text": "아비 원수를 갚는다고 애먼 백성 목을 쳐? 칼 든 놈이랑 싸울 일이지, 이게 사람이 할 짓이유!"
+  },
+  {
+   "ID": "c12-v6a",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님. 저 연기는 싸움의 연기가 아닙니다."
+  },
+  {
+   "ID": "c12-v6b",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "원수를 갚는 게 아니라, 서주 전체에 겁을 심으려 지른 불입니다."
   },
   {
    "ID": "c12-v7",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "guanyu",
+   "Text": "낙양이 불타던 밤, 제후들이 눈치만 볼 때 백성을 몰고 가는 동탁을 홀로 쫓자고 나선 사람일세."
+  },
+  {
+   "ID": "c12-v7a",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "guanyu",
+   "Text": "형양에서 등을 맞대고 여울을 건넌 뒤엔, 고향에서 따라온 제 군사들을 마당에 눕히고 괴로워하던 사람이었지."
+  },
+  {
+   "ID": "c12-v7b",
+   "Kind": "say",
+   "Speaker": "liubei",
    "Listener": "self",
-   "Text": "……맹덕 공."
+   "Text": "맹덕 공. 그날 벼랑 위에서 하신 말씀이 이런 뜻이었습니까."
+  },
+  {
+   "ID": "c12-v7c",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "현덕 공, 연기가 이 마을 하나가 아닙니다. 남쪽 강가 너머에서도 붉은빛이 보입니다."
   },
   {
    "ID": "c12-v8",
    "Kind": "say",
    "Speaker": "scout",
    "Listener": "liubei",
-   "Text": "남쪽 길에 서주성으로 가는 피난민 행렬이 있습니다! 조조군 기병이 뒤를 쫓고 있습니다!"
+   "Text": "보고드립니다! 남쪽 사수 강가에 서주성으로 가는 피난민 행렬이 몰려 있습니다!"
+  },
+  {
+   "ID": "c12-v8a",
+   "Kind": "say",
+   "Speaker": "scout",
+   "Listener": "liubei",
+   "Text": "조조군 선봉이 동쪽 다리 앞까지 들이닥쳤습니다!"
   },
   {
    "ID": "c12-v9",
    "Kind": "say",
    "Speaker": "sunqian",
    "Listener": "liubei",
-   "Text": "고순 장군도 팽성 사람들을 데리고 그 길로 오고 있을 겁니다."
+   "Text": "고순 장군입니다! 단양에서 팽성으로 옮겨 온 식구들을 데리고 그 길로 오고 있을 겁니다."
+  },
+  {
+   "ID": "c12-v9a",
+   "Kind": "say",
+   "Speaker": "scout",
+   "Listener": "liubei",
+   "Text": "서쪽 다리 건너 마을에도 피난민들이 갇혀 있습니다!"
+  },
+  {
+   "ID": "c12-v10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "불을 지르는 자가 있으면, 끄는 자도 있어야지."
+  },
+  {
+   "ID": "c12-v10a",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "운장, 익덕, 자룡. 다리를 뚫고 서주성으로 가세. 한 사람이라도 더 살려야 하네!"
+  },
+  {
+   "ID": "c12-v10b",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "liubei",
+   "Text": "형님. 앞장서겠습니다."
+  },
+  {
+   "ID": "c12-v10c",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "liubei",
+   "Text": "좋아유! 조조 놈 부하들, 내 사모로 똑똑히 물어봐 주겄슈!"
   },
   {
    "ID": "c12-battle",
