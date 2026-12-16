@@ -516,7 +516,7 @@
      "Lines": [
       {
        "Actor": "caoren",
-       "Text": "전군 들어라! 형주의 주력이 한중으로 빠진 지금, 단계 들판에서 관우군을 뿌리 뽑아 주마!",
+       "Text": "관우의 발을 묶어라! 한 치도 밀리지 마라!",
        "Listener": "all"
       }
      ]
@@ -526,7 +526,7 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "조인이 보병을 몰고 여울을 건넜구나. 전군, 앞선 보병들부터 한꺼번에 밟아 버려라!",
+       "Text": "번성의 쥐새끼들이 제 발로 나왔군. 전군, 정면으로 부딪쳐라.",
        "Listener": "all"
       }
      ]
@@ -600,7 +600,7 @@
      "Lines": [
       {
        "Actor": "caochun",
-       "Text": "만총 공의 계책대로다! 호표기 전원, 상류 평지를 뚫고 관우의 뒤를 쳐라!",
+       "Text": "여기다! 호표기, 관우의 등 뒤를 뚫어라!",
        "Listener": "all"
       }
      ]
@@ -610,7 +610,56 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "과연 상류에서 기병을 돌렸군. 병력을 나눠 주니 오히려 좋다. 조인부터 꺾고 저 호표기까지 각개격파한다!",
+       "Text": "예상대로 상류로 돌았군! 호표기가 뒤를 치기 전에 막아 내라!",
+       "Listener": "guanping"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "guanping",
+       "Text": "여기서 한 걸음도 못 지나간다! 호표기를 막아라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "caochun-blocked",
+   "If": [
+    "flag:flag-b33v-caochun",
+    "defeated:caochun"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhoucang",
+       "Text": "기병이 막혔습니다! 장군님, 조인 본대의 옆구리를 찢어 버리겠습니다!",
+       "Listener": "guanyu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "caoren-retreat",
+   "If": [
+    "defeated:caoren",
+    "flag:flag-b33v-caochun",
+    "defeated:caochun"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "caoren",
+       "Text": "호표기마저 막혔다! 전군, 번성으로 물러난다!",
        "Listener": "all"
       }
      ]

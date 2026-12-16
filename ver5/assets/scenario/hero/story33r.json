@@ -3,42 +3,42 @@
   {
    "ID": "c33r-start",
    "Kind": "scene",
-   "Place": "가맹관 · 남쪽 진영"
+   "Place": "낙성 · 관청"
   },
   {
    "ID": "c33r-a01",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "주공, 낙성이 떨어져 성도가 눈앞인데 한중의 장로가 마초와 마대를 가맹관으로 보냈다는 급보입니다."
+   "Text": "주공, 급보입니다. 한중의 장로가 마초와 마대를 가맹관으로 내려보냈다 합니다. 가맹관이 뚫리면 우리 배후가 끊깁니다."
   },
   {
    "ID": "c33r-a02",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "zhugeliang",
-   "Text": "서량의 금마초라…… 조조에게 고향을 잃고 장로에게 몸을 의탁했다더니, 결국 가맹관으로 내려왔구려."
+   "Text": "서량의 금마초가 직접 내려왔단 말인가."
   },
   {
    "ID": "c33r-a03",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "형님, 걱정 마십시오! 서량 제일의 장수라니 이 장익덕이 한 번 겨뤄 보고 싶었습니다. 가맹관 북문은 제가 맡겠습니다!"
+   "Text": "형님, 걱정 마슈! 서량 제일의 창술이라니 이 장익덕이 한 번 겨뤄 보고 싶었구먼. 가맹관 북문은 내가 맡을 겨!"
   },
   {
    "ID": "c33r-a04",
    "Kind": "say",
    "Speaker": "zhugeliang",
    "Listener": "liubei",
-   "Text": "장로는 이미 마초의 위세를 의심하고 있습니다. 마초의 기세를 한 번 꺾어 놓으면, 뒤이어 이회를 보내 설득할 길이 열릴 것입니다."
+   "Text": "장로 쪽 첩보를 보면, 장로의 측근들이 이미 마초의 위세를 시기해 참소하고 있습니다. 북문에서 마초의 기세만 한 번 꺾어 놓으면, 제가 직접 나서 마초를 설득할 길이 열릴 것입니다."
   },
   {
    "ID": "c33r-a05",
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "all",
-   "Text": "좋소. 정예 여섯만 추려 가맹관 북문을 막으세. 해가 지기 전에 채비를 마치게."
+   "Text": "좋소. 관문 앞이 좁으니 정예 여섯만 추려 가맹관으로 올라가세. 서둘러 채비를 마치게."
   },
   {
    "ID": "c33r-explore",
@@ -54,22 +54,38 @@
   {
    "ID": "c33r-after",
    "Kind": "scene",
-   "Place": "성도 · 성문 안 광장"
+   "Place": "가맹관 · 남쪽 진영"
   },
   {
-   "ID": "c33r-z01",
-   "Kind": "narrate",
-   "Text": "가맹관의 밤싸움이 끝난 뒤, 제갈량이 보낸 사자 이회가 마초를 설득해 마초와 마대가 유비에게 귀순했다. 마초가 군사를 이끌고 성도 성문 밖에 서자, 마침내 유장이 성문을 열었다."
+   "ID": "c33r-b01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "주공, 밤새 마초 장군을 만나 설득을 마쳤습니다. 마초 장군이 직접 주공을 뵙겠다고 찾아왔습니다."
   },
   {
-   "ID": "c33r-z02",
+   "ID": "c33r-b02",
    "Kind": "say",
    "Speaker": "machao",
    "Listener": "liubei",
-   "Text": "서량의 마초, 이제야 주인을 만났습니다. 아우 마대와 함께 주공을 위해 창을 들겠습니다."
+   "Text": "서량의 마초, 이제야 주인을 만났습니다. 한중에서는 장로의 의심 속에 돌아갈 길마저 막혔으나, 공명 선생의 말씀을 듣고 어둠을 버려야 할 때임을 깨달았습니다."
   },
   {
-   "ID": "c33r-z03",
+   "ID": "c33r-b03",
+   "Kind": "say",
+   "Speaker": "machao",
+   "Listener": "liubei",
+   "Text": "아우 마대와 함께 황숙을 위해 창을 들겠습니다."
+  },
+  {
+   "ID": "c33r-b04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "machao",
+   "Text": "마초 장군, 어서 일어나시오! 서량의 호걸이 내 손을 잡아 주니, 천군만마를 얻은 것보다 든든하구려."
+  },
+  {
+   "ID": "c33r-b05",
    "Kind": "say",
    "Speaker": "madai",
    "Listener": "liubei",
@@ -88,18 +104,70 @@
    "Event": "join-madai-33r"
   },
   {
-   "ID": "c33r-z04",
+   "ID": "c33r-b06",
+   "Kind": "say",
+   "Speaker": "machao",
+   "Listener": "zhangfei",
+   "Text": "다만 어젯밤 장비 장군과 제대로 자웅을 겨뤄 보고 싶었는데, 이제는 그럴 수 없게 된 것이 아쉽구려."
+  },
+  {
+   "ID": "c33r-b07",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "machao",
+   "Text": "하하! 나도 마찬가지구먼! 같은 편이면 뭐 어때유, 지금 당장 한판 붙어 볼까유?"
+  },
+  {
+   "ID": "c33r-b08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕, 그만하게! 귀한 손님을 모셔 놓고 무슨 소린가."
+  },
+  {
+   "ID": "c33r-b09",
+   "Kind": "say",
+   "Speaker": "machao",
+   "Listener": "liubei",
+   "Text": "이쯤 되었으니 황숙께 선물을 하나 올리고 싶습니다. 유장은 지금 이 마맹기 하나만 믿고 버티고 있을 것입니다. 제가 황숙께 귀의한 것을 알면 성 안의 전의가 크게 꺾일 것입니다."
+  },
+  {
+   "ID": "c33r-b10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "좋소! 마초 장군과 함께 성도로 나아가세!"
+  },
+  {
+   "ID": "c33r-chengdu",
+   "Kind": "scene",
+   "Place": "성도 · 성문 앞"
+  },
+  {
+   "ID": "c33r-z01",
+   "Kind": "narrate",
+   "Text": "마초가 성문 앞에 서서 항복을 권하자, 더는 기댈 방도가 없던 유장은 성문을 열고 나왔다."
+  },
+  {
+   "ID": "c33r-z02",
    "Kind": "say",
    "Speaker": "liuzhang",
    "Listener": "liubei",
-   "Text": "더 싸워 보았자 성 안 백성만 죽어 나갈 뿐이오. 익주는 이제 유 공께 맡기겠소. 부디 백성들을 잘 거두어 주시오."
+   "Text": "모자란 나 때문에 익주의 백성들이 오래도록 고생이 많았소. 황숙께 익주의 인수를 바치오니, 부디 백성들에게 자비를 베풀어 주시오."
   },
   {
-   "ID": "c33r-z05",
+   "ID": "c33r-z03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "liuzhang",
+   "Text": "유장 공께 나쁜 감정은 없소. 허나 이것이 난세요. 난세를 끝내기 위해 어쩔 수 없이 택한 길이니, 부디 노여워 마시오."
+  },
+  {
+   "ID": "c33r-z04",
    "Kind": "say",
    "Speaker": "liyan",
    "Listener": "liubei",
-   "Text": "전 익주 장수 이엄, 유장 공의 뜻을 받들어 이제부터 주공을 섬기겠습니다."
+   "Text": "전 익주 장수 이엄, 익주의 문무 관원을 대표해 주공을 섬기겠습니다. 익주의 관문과 군정은 저희에게 맡겨 주십시오."
   },
   {
    "ID": "c33r-join-liyan",
@@ -108,25 +176,11 @@
    "Event": "join-liyan-33r"
   },
   {
-   "ID": "c33r-z06",
+   "ID": "c33r-z05",
    "Kind": "say",
    "Speaker": "liuba",
-   "Listener": "liubei",
-   "Text": "……인의를 말씀하시며 들어오셨으나, 결국 익주를 손에 넣으셨구려. 앞날이 참으로 볼 만하겠습니다."
-  },
-  {
-   "ID": "c33r-z07",
-   "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "liuba",
-   "Text": "유파 공의 꾸짖음, 달게 받겠소. 오래 싸워 지친 익주를 살리는 일부터 함께 의논합시다."
-  },
-  {
-   "ID": "c33r-z08",
-   "Kind": "say",
-   "Speaker": "zhugeliang",
-   "Listener": "liubei",
-   "Text": "주공, 이로써 익주가 평정되었습니다. 다만 조조가 한중을 노리고 있다는 소식이 들려오니, 숨을 고르는 대로 북쪽 방비를 다져야 합니다.",
+   "Listener": "self",
+   "Text": "(어쩔 수 없긴. 간악한 녀석이.)",
    "Next": "c34r-start"
   }
  ],
@@ -141,7 +195,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "형님, 군량 보급관에게 회복약이랑 술도 챙겨 두십시오. 준비되면 북문 앞 저에게 오시면 바로 나갑니다!"
+   "Text": "형님, 군량 보급관에게 회복약이랑 술도 챙겨 두슈. 준비되면 북문 앞 나한테 오면 바로 나가는 겨!"
   },
   {
    "ID": "c33r-open-back",

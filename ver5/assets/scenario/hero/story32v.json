@@ -3,42 +3,49 @@
   {
    "ID": "c32v-yangping",
    "Kind": "scene",
-   "Place": "양평관 · 관청"
+   "Place": "무도 산길 · 진창 앞 야영지"
   },
   {
    "ID": "c32v-a01",
    "Kind": "say",
-   "Speaker": "fazheng",
-   "Listener": "liubei",
-   "Text": "주공, 상용의 공명 선생이 한수 길에 깃발을 늘려 남정의 하후연을 묶어 두고 있습니다. 지금이 무도를 넘어 진창을 칠 때입니다."
+   "Speaker": "zhangfei",
+   "Listener": "liubei·pangtong",
+   "Text": "으아, 허리야. 황충 영감과 법정에게 양평관 맡기고 산길을 몇 날 며칠 기어온 겨. 말도 못 타고 걸었더니 다리가 다 뻣뻣하구먼."
   },
   {
    "ID": "c32v-a02",
    "Kind": "say",
-   "Speaker": "liubei",
-   "Listener": "fazheng·huangzhong",
-   "Text": "그렇다면 효직과 한승 장군이 양평관을 굳게 지켜 주게. 하후연이 뒤늦게 돌아서더라도 이곳이 뚫리면 안 되네."
+   "Speaker": "pangtong",
+   "Listener": "zhangfei",
+   "Text": "장 장군, 불평은 저 성문을 부순 뒤에 하십시오. 보십시오. 횃불도 드문드문하고 성루의 보초도 졸고 있지 않습니까."
   },
   {
    "ID": "c32v-a03",
    "Kind": "say",
-   "Speaker": "huangzhong",
-   "Listener": "liubei",
-   "Text": "걱정 마십시오, 주공. 늙은 뼈마디가 아직 멀쩡합니다. 양평관 문턱은 파리 한 마리 못 넘기게 막겠습니다."
+   "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "과연 사원의 말대로구려. 상용의 공명과 자룡이 남정의 하후연을 꽉 붙들어 둔 덕에, 이곳 진창은 우리 움직임을 전혀 눈치채지 못했소."
   },
   {
    "ID": "c32v-a04",
    "Kind": "say",
    "Speaker": "pangtong",
    "Listener": "liubei",
-   "Text": "좋소. 양평관은 두 분께 맡기고, 우리는 저족 우두머리 뇌정의 안내를 받아 산맥 소로로 빠져 위수 북안의 진창을 급습하지요."
+   "Text": "한중에서 하후연과 정면으로 힘겨루기를 해 봐야 피만 쏟을 뿐입니다. 하지만 장안 코앞인 진창을 찌르면 이야기가 달라지지요. 조조의 목줄을 쥔 채 판을 통째로 뒤흔드는 겁니다."
   },
   {
    "ID": "c32v-a05",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "하하, 진창 창고에 곡식만 아니라 술독도 좀 쌓여 있으면 좋겠구먼! 형님, 어서 갑시다!"
+   "Text": "하하하! 방 군사, 그 말 들으니 다리 아픈 게 싹 가시는구먼! 형, 산길 고생한 값은 내가 저 성문짝 부수면서 톡톡히 받아 낼 테니 선봉은 내게 맡겨 주슈!"
+  },
+  {
+   "ID": "c32v-a06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhangfei·pangtong",
+   "Text": "좋네, 익덕. 기습은 속도가 생명일세. 해가 뜨기 전에 단숨에 진창을 들이치세. 전군, 기습 준비하라!"
   },
   {
    "ID": "c32v-walk",
@@ -59,56 +66,51 @@
   {
    "ID": "c32v-b01",
    "Kind": "say",
-   "Speaker": "pangtong",
+   "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "주공, 진창성의 곡식 창고를 고스란히 손에 넣었습니다. 동쪽 큰길로 나가면 장안이 지척이니 조조도 손 놓고 앉아 있지는 못할 것입니다."
+   "Text": "허허, 속이 다 후련하구먼! 이 기세로 장안까지 밀고 들어가면 조조 놈 얼굴이 볼만하겠슈, 형!"
   },
   {
    "ID": "c32v-b02",
    "Kind": "say",
-   "Speaker": "zhangfei",
-   "Listener": "liubei",
-   "Text": "곽회란 놈, 성문을 닫아걸고 꽤 질기게 버티더구먼. 근디 조조 놈은 두통 때문에 장안에 묶여 있는 거 아니유?"
+   "Speaker": "liubei",
+   "Listener": "zhangfei",
+   "Text": "익덕, 병사들이 산길을 넘어 곧장 싸웠으니 숨부터 고르게 해야 하네. 무리해서는 안 되지."
   },
   {
    "ID": "c32v-b03",
    "Kind": "say",
    "Speaker": "liubei",
+   "Listener": "pangtong",
+   "Text": "사원, 얼굴이 어둡구려. 진창을 손에 넣었는데 무슨 염려가 있는 것이오?"
+  },
+  {
+   "ID": "c32v-b04",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei",
+   "Text": "주공, 조조는 그리 만만한 자가 아닙니다. 진창이 떨어졌으니 장안을 지키려 한중에서 군사를 뺄 수도 있겠지요. 하지만 제가 조조라면 그 수를 그대로 받아 주지 않을 겁니다."
+  },
+  {
+   "ID": "c32v-b05",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "pangtong",
+   "Text": "어이, 방 군사. 장안 코앞에 칼을 들이댔는데 딴짓을 할 여유가 어딨슈?"
+  },
+  {
+   "ID": "c32v-b06",
+   "Kind": "say",
+   "Speaker": "pangtong",
+   "Listener": "liubei·zhangfei",
+   "Text": "우리 주력이 한중과 이곳 관중에 묶여 있다는 뜻은, 곧 뒤가 비었다는 뜻이기도 합니다. 조조가 장안은 수비만 굳히고, 오히려 번성 쪽 군사로 형주의 관 장군을 역공한다면 어쩌시겠습니까."
+  },
+  {
+   "ID": "c32v-b07",
+   "Kind": "say",
+   "Speaker": "liubei",
    "Listener": "pangtong·zhangfei",
-   "Text": "방심할 수 없네, 익덕. 조조는 가만히 당하고 있을 사람이 아닐세. 우리가 촉과 한중에 힘을 쏟은 사이 다른 곳을 찔러 올지도 모르니, 양평관과 형주에 전령을 띄워 두게."
-  },
-  {
-   "ID": "c32v-changan",
-   "Kind": "scene",
-   "Place": "장안 · 조조 막사"
-  },
-  {
-   "ID": "c32v-c01",
-   "Kind": "say",
-   "Speaker": "messenger",
-   "Listener": "caocao",
-   "Text": "승상, 급보입니다! 유비군이 무도 산맥 소로로 빠져나와 위수를 건너 진창을 빼앗았습니다!"
-  },
-  {
-   "ID": "c32v-c02",
-   "Kind": "say",
-   "Speaker": "liuye",
-   "Listener": "caocao",
-   "Text": "승상, 진창을 내주면 유비와 서량이 맞닿습니다. 조휴 장군이 잔도로 달려갔으나 이미 늦었습니다."
-  },
-  {
-   "ID": "c32v-c03",
-   "Kind": "say",
-   "Speaker": "caocao",
-   "Listener": "liuye",
-   "Text": "유비가 촉과 한중에 저만큼 병력을 쏟았다면…… 형주는 괜찮은지 보자."
-  },
-  {
-   "ID": "c32v-c04",
-   "Kind": "say",
-   "Speaker": "caocao",
-   "Listener": "liuye",
-   "Text": "자효에게 명을 내려 양양 서쪽으로 밀고 들어가라 이르거라. 그리고 한중의 묘재에게는 한중을 버리고 돌아오라 전하라."
+   "Text": "운장이 있는 형주를 친다! 과연 조조라면 능히 그럴 자일세. 당장 빠른 말을 띄워 형주의 운장에게 경계를 늦추지 말라 전하게!"
   }
  ],
  "Events": []

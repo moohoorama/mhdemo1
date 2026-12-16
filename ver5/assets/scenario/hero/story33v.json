@@ -10,21 +10,49 @@
    "Kind": "say",
    "Speaker": "caoren",
    "Listener": "manchong·caochun",
-   "Text": "승상의 명이 내려왔다. 유비가 한중과 촉에 주력을 쏟은 지금, 형주는 틀림없이 비어 있을 터. 대군으로 한수 여울을 넘어 양양 서쪽을 단숨에 밀어붙인다."
+   "Text": "유비가 진창을 기습해 빼앗았소. 승상께서는 여기서 형주 관우를 쳐 유비의 발목을 잡으라 명하셨소."
   },
   {
    "ID": "c33v-a02",
    "Kind": "say",
    "Speaker": "manchong",
    "Listener": "caoren",
-   "Text": "장군, 관우는 정면에서 쉽게 꺾일 상대가 아닙니다. 장군께서 보병 본대로 여울을 건너 관우의 눈을 묶으시는 사이, 조순 장군의 호표기가 한수 상류 평지로 돌아 뒤를 치게 하시지요."
+   "Text": "관우는 성문 뒤에 숨어 버틸 위인이 아닙니다. 번성에서 군사가 움직이면 필시 단계 들판까지 나와 정면으로 맞설 것입니다."
   },
   {
    "ID": "c33v-a03",
    "Kind": "say",
+   "Speaker": "caoren",
+   "Listener": "manchong",
+   "Text": "정면에서 청룡도와 맞부딪치는 건 어리석은 짓이오."
+  },
+  {
+   "ID": "c33v-a04",
+   "Kind": "say",
+   "Speaker": "manchong",
+   "Listener": "caoren·caochun",
+   "Text": "그러니 두 갈래로 나눠야 합니다. 장군께서 보병 본대로 정면을 눌러 관우의 시선을 묶어 두십시오. 그 사이 기병이 상류 평지를 크게 돌아 관우의 등 뒤를 찌르는 겁니다."
+  },
+  {
+   "ID": "c33v-a05",
+   "Kind": "say",
    "Speaker": "caochun",
    "Listener": "caoren·manchong",
-   "Text": "좋소. 상류 강과 산맥 사이 평지로 달리면 순식간에 관우의 등 뒤를 찌를 수 있소. 내 호표기가 때를 맞춰 들이치리다."
+   "Text": "상류 평지는 말이 달리기 좋은 땅이오. 내 호표기가 그 길로 돌아 들어가면 관우라도 뒤통수를 막지는 못하오."
+  },
+  {
+   "ID": "c33v-a06",
+   "Kind": "say",
+   "Speaker": "caoren",
+   "Listener": "caochun",
+   "Text": "좋소. 내가 단계 들판에서 관우를 붙잡아 두겠소. 호표기는 내가 신호를 올릴 때까지 기척을 숨기시오."
+  },
+  {
+   "ID": "c33v-a07",
+   "Kind": "say",
+   "Speaker": "caochun",
+   "Listener": "caoren",
+   "Text": "걱정 마시오. 번성으로 돌아올 때는 관우의 깃발을 꺾어 오겠소."
   },
   {
    "ID": "c33v-xiangyang",
@@ -34,30 +62,79 @@
   {
    "ID": "c33v-b01",
    "Kind": "say",
-   "Speaker": "guanping",
-   "Listener": "guanyu",
-   "Text": "아버지, 급보입니다! 조인이 대규모 보병을 이끌고 한수 중간 여울을 건너 양양 서쪽 단계 들판에 진을 쳤습니다."
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "진창에서 형님의 급보가 닿았소. 성은 빼앗았으나 조조가 형주를 역공할 수 있으니 경계하라 하셨소."
   },
   {
    "ID": "c33v-b02",
    "Kind": "say",
-   "Speaker": "guanyu",
-   "Listener": "all",
-   "Text": "형님이 한중에서 큰 판을 벌이셨으니, 여기 판은 내가 막는다."
+   "Speaker": "messenger",
+   "Listener": "guanyu",
+   "Text": "보고드립니다! 번성 성문이 열리고 조인의 보병 본대가 남하하고 있습니다. 호표기 깃발도 함께 보였습니다!"
   },
   {
    "ID": "c33v-b03",
    "Kind": "say",
-   "Speaker": "maliang",
+   "Speaker": "zhoucang",
    "Listener": "guanyu",
-   "Text": "장군, 조인 곁에 만총과 조순이 함께 왔습니다. 정면의 보병만 볼 것이 아니라, 한수 상류 쪽 기병의 움직임도 경계하셔야 합니다."
+   "Text": "주공께서 경계하라 하시기가 무섭게 기어나왔습니다! 장군님, 어서 나가 혼쭐을 내 줍시다!"
   },
   {
    "ID": "c33v-b04",
    "Kind": "say",
    "Speaker": "guanyu",
-   "Listener": "maliang·guanping",
-   "Text": "적이 스스로 병력을 나눠 주니 오히려 반가운 일이다. 여울 앞 조인부터 맹공으로 꺾고, 뒤늦게 오는 기병까지 차례로 각개격파하면 될 뿐. 서문 밖 진영으로 나가자."
+   "Listener": "xushu",
+   "Text": "원직, 조인이 본대와 호표기를 함께 끌고 나왔소. 어떻게 보시오."
+  },
+  {
+   "ID": "c33v-b05",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "guanyu",
+   "Text": "조인은 묵직하게 정면을 누르는 장수입니다. 정면에서 장군의 발을 묶어 두고, 호표기를 상류 평지로 돌려 배후를 노릴 공산이 큽니다."
+  },
+  {
+   "ID": "c33v-b06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "성 안에서 버티면 상류 길목까지 내주게 되오. 단계 들판으로 나가 정면에서 꺾어 놓겠소."
+  },
+  {
+   "ID": "c33v-b07",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "guanyu",
+   "Text": "상류 평지 길목으로 호표기가 돌아 나올 수 있으니, 싸우다 상류 쪽 기척이 보이면 곧장 병력을 돌려 기세를 꺾어야 합니다."
+  },
+  {
+   "ID": "c33v-b08",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버님, 정면이든 상류든 명하시는 곳으로 달려가 호표기를 막아 내겠습니다."
+  },
+  {
+   "ID": "c33v-b09",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "guanping",
+   "Text": "호표기는 만만한 기병이 아니다. 무리해 쫓지 말고, 기세만 꺾어라."
+  },
+  {
+   "ID": "c33v-b10",
+   "Kind": "say",
+   "Speaker": "zhoucang",
+   "Listener": "guanyu",
+   "Text": "호표기가 돌아 나와도 걱정 마십시오! 정면은 장군님과 제가 쓸어버리겠습니다!"
+  },
+  {
+   "ID": "c33v-b11",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "전군 출진한다. 단계 들판에서 조인을 맞이하라."
   },
   {
    "ID": "c33v-walk",
@@ -73,21 +150,49 @@
   {
    "ID": "c33v-after",
    "Kind": "scene",
-   "Place": "양양 · 관청"
+   "Place": "단계 들판"
   },
   {
    "ID": "c33v-c01",
    "Kind": "say",
-   "Speaker": "guanping",
+   "Speaker": "zhoucang",
    "Listener": "guanyu",
-   "Text": "아버지, 조인은 크게 꺾여 번성 안으로 도망쳤고, 상류로 돌아든 조순의 호표기도 물러났습니다!"
+   "Text": "장군님, 조인 놈이 꼬리를 감추고 번성으로 달아났습니다!"
   },
   {
    "ID": "c33v-c02",
    "Kind": "say",
    "Speaker": "guanyu",
-   "Listener": "guanping·maliang",
-   "Text": "평아, 조순의 호표기를 정면에서 버텨 낸 솜씨가 제법이었다. 조조가 번성을 구하려 또 군사를 보낼 터이니, 강 건너 동태를 놓치지 말고 살피거라."
+   "Listener": "guanping",
+   "Text": "평아. 호표기의 기세를 맞서 물러서지 않았다. 잘했다."
+  },
+  {
+   "ID": "c33v-c03",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu·xushu",
+   "Text": "서서 선생께서 미리 짚어 주신 덕분입니다. 저는 그저 버텼을 뿐입니다."
+  },
+  {
+   "ID": "c33v-c04",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "guanping",
+   "Text": "알고 있어도 버텨 내는 건 다른 일이다. 오늘 잘 싸웠다."
+  },
+  {
+   "ID": "c33v-c05",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "guanyu",
+   "Text": "장군, 조인을 몰아냈으나 안심할 때는 아닙니다. 진창을 잃은 조조가 이대로 물러설 리 없습니다."
+  },
+  {
+   "ID": "c33v-c06",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "xushu",
+   "Text": "알고 있소. 조조가 번성에 더 큰 군사를 보낼 테지. 성으로 돌아가 방비를 굳히겠소."
   },
   {
    "ID": "c33v-wu",
@@ -97,9 +202,23 @@
   {
    "ID": "c33v-d01",
    "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "lumeng",
+   "Text": "장군, 북쪽 전황이 들어왔습니다. 유비는 한중과 진창에 묶여 있고, 관우는 방금 단계 들판에서 조인을 물리친 뒤 번성 쪽에 눈을 고정하고 있습니다."
+  },
+  {
+   "ID": "c33v-d02",
+   "Kind": "say",
    "Speaker": "lumeng",
    "Listener": "all",
-   "Text": "유비는 한중과 진창에 묶여 있고, 관우의 눈은 번성 북쪽에 쏠려 있다…… 지금 형주를 치지 않으면 강동은 영영 강 남쪽에 갇힌다."
+   "Text": "유비는 서쪽에 묶여 있고, 관우의 눈은 번성 북쪽에 쏠려 있다."
+  },
+  {
+   "ID": "c33v-d03",
+   "Kind": "say",
+   "Speaker": "lumeng",
+   "Listener": "messenger",
+   "Text": "칼날이 앞만 보고 있을 때, 등 뒤는 비어 있는 법이지. 강을 건널 배와 군량을 조용히 챙겨 두어라."
   }
  ],
  "Events": []

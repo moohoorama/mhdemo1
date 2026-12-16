@@ -429,53 +429,19 @@
      "Lines": [
       {
        "Actor": "guohuai",
-       "Text": "남서쪽 산맥 소로에서 촉군이?! 위수를 건너기 전에 다리 초소부터 막고, 잔도 쪽 조휴 장군에게 급보를 띄워라!",
+       "Text": "유비군이다! 한중에는 하후연 장군이 버티고 있는데 무도 산길을 넘어왔단 말이냐!",
        "Listener": "all"
-      }
-     ]
-    },
-    {
-     "Kind": "cutscene",
-     "Steps": [
-      [
-       {
-        "Kind": "face",
-        "Unit": "pangtong",
-        "Facing": "SE"
-       },
-       {
-        "Kind": "face",
-        "Unit": "liubei",
-        "Facing": "NW"
-       }
-      ]
-     ]
-    },
-    {
-     "Kind": "say",
-     "Lines": [
+      },
+      {
+       "Actor": "zhangfei",
+       "Text": "하하하! 하늘에서 뚝 떨어졌슈! 잠 덜 깬 놈들, 연인 장익덕의 사모 맛 좀 보랑께!",
+       "Listener": "all"
+      },
       {
        "Actor": "pangtong",
-       "Text": "주공, 서쪽 여울과 중앙 목교로 위수를 건너 진창 관청을 쥐십시오. 우하단 잔도로 조휴의 원군이 달려올 터이니, 날랜 부대로 잔도 남단에 불을 놓아 끊어 두면 한결 수월합니다.",
-       "Listener": "liubei"
+       "Text": "적들이 아직 대열도 못 갖췄습니다! 성문을 닫기 전에 밀고 들어가십시오!",
+       "Listener": "all"
       }
-     ]
-    },
-    {
-     "Kind": "cutscene",
-     "Steps": [
-      [
-       {
-        "Kind": "face",
-        "Unit": "pangtong",
-        "Facing": "NE"
-       },
-       {
-        "Kind": "face",
-        "Unit": "liubei",
-        "Facing": "NE"
-       }
-      ]
      ]
     }
    ]
@@ -495,9 +461,9 @@
      "Kind": "say",
      "Lines": [
       {
-       "Actor": "pangtong",
-       "Text": "우하단 잔도를 끊었습니다! 조휴의 원군은 중앙 목교로 크게 돌아와야 할 것입니다.",
-       "Listener": "liubei"
+       "Actor": "liubei",
+       "Text": "남동쪽 잔도에 불을 질러 적의 증원 길을 끊어라!",
+       "Listener": "all"
       }
      ]
     }
@@ -520,7 +486,7 @@
      "Lines": [
       {
        "Actor": "guohuai",
-       "Text": "서쪽 여울을 건너왔구나! 서문을 닫아걸고 조휴 장군이 올 때까지 성을 굳게 지켜라!",
+       "Text": "서문을 굳게 걸어 잠가라! 조휴 장군의 원군이 올 때까지만 버티면 된다!",
        "Listener": "all"
       }
      ]
@@ -585,8 +551,13 @@
      "Lines": [
       {
        "Actor": "caoxiu",
-       "Text": "진창이 급습당했다니! 잔도를 타고 단숨에 달려가 곽회 장군을 구한다!",
+       "Text": "진창이 뚫릴 순 없다! 기병대는 산길을 타고 당장 성 앞으로 달려라!",
        "Listener": "all"
+      },
+      {
+       "Actor": "pangtong",
+       "Text": "조휴의 기병이 들이닥쳤습니다! 뒤를 잡히기 전에 곽회부터 꺾으십시오!",
+       "Listener": "liubei"
       }
      ]
     }

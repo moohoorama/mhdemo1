@@ -1,0 +1,217 @@
+{
+ "Nodes": [
+  {
+   "ID": "c39r-leave-fazheng",
+   "Kind": "leave",
+   "Character": "fazheng"
+  },
+  {
+   "ID": "c39r-start",
+   "Kind": "scene",
+   "Place": "자귀 · 촉한 본영"
+  },
+  {
+   "ID": "c39r-a01",
+   "Kind": "say",
+   "Speaker": "zhangbao_shu",
+   "Listener": "liubei",
+   "Text": "폐하! 선봉은 소장에게 맡겨 주십시오! 아버지 원수 놈들 목을 제일 먼저 베어 오겠습니다!"
+  },
+  {
+   "ID": "c39r-a02",
+   "Kind": "say",
+   "Speaker": "guanxing",
+   "Listener": "zhangbao_shu",
+   "Text": "장포, 소리가 너무 크다. 선봉은 기세만으로 서는 자리가 아니다. 폐하, 소장이 앞장서겠습니다."
+  },
+  {
+   "ID": "c39r-a03",
+   "Kind": "say",
+   "Speaker": "zhangbao_shu",
+   "Listener": "guanxing",
+   "Text": "뭐라? 기세가 없으면 싸움은 뭘로 이기나! 내 창끝이 네 칼보다 한 발은 빠를 게다!"
+  },
+  {
+   "ID": "c39r-a04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "그만들 두게. 둘 다 꼭 제 아비를 닮았구먼."
+  },
+  {
+   "ID": "c39r-a05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "운장의 아들과 익덕의 아들이 내 앞에 섰으니, 이제야 동오로 갈 채비가 다 된 듯하네. 선봉은 둘이 함께 서게."
+  },
+  {
+   "ID": "c39r-a06",
+   "Kind": "say",
+   "Speaker": "guanxing",
+   "Listener": "liubei",
+   "Text": "명을 받들겠습니다, 폐하."
+  },
+  {
+   "ID": "c39r-a07",
+   "Kind": "say",
+   "Speaker": "zhangbao_shu",
+   "Listener": "guanxing",
+   "Text": "하하, 좋다! 관흥, 누가 먼저 오군 깃발을 꺾는지 두고 보자!"
+  },
+  {
+   "ID": "c39r-join-guanxing",
+   "Kind": "join",
+   "Character": "guanxing"
+  },
+  {
+   "ID": "c39r-join-zhangbao",
+   "Kind": "join",
+   "Character": "zhangbao_shu"
+  },
+  {
+   "ID": "c39r-a08",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "폐하, 오나라에서는 육손을 대도독으로 삼아 이릉 방면을 맡겼다 합니다. 산길이 좁고 숲이 깊어 대군이 움직이기 어려우니, 보폭을 늦추셔야 합니다."
+  },
+  {
+   "ID": "c39r-a09",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "마량 선생 말씀이 옳습니다, 폐하. 두 젊은 장수의 혈기가 너무 앞섭니다. 오군이 순순히 물러나며 우리를 좁은 협곡으로 끌어들이는 기색입니다."
+  },
+  {
+   "ID": "c39r-a10",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang",
+   "Text": "계상, 왕평. 내 아우 둘이 저 강 너머에서 눈을 감지 못하고 있네. 지금 발을 늦추라는 말이 어찌 입에서 나오는가."
+  },
+  {
+   "ID": "c39r-a11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "전군 출병하라! 앞을 막는 오군은 한 놈도 살려 두지 마라!"
+  },
+  {
+   "ID": "c39r-explore",
+   "Kind": "explore",
+   "Explore": "explore39r_zigui"
+  },
+  {
+   "ID": "c39r-luxun",
+   "Kind": "scene",
+   "Place": "이릉 동쪽 · 오군 본영"
+  },
+  {
+   "ID": "c39r-b01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "luxun",
+   "Text": "대도독! 촉군 선봉이 이릉 앞까지 밀고 내려왔습니다! 손환 장군께서 급히 구원병을 청하십니다!"
+  },
+  {
+   "ID": "c39r-b02",
+   "Kind": "say",
+   "Speaker": "luxun",
+   "Listener": "messenger",
+   "Text": "손환 장군께 전하시오. 구원병은 보내지 않겠소."
+  },
+  {
+   "ID": "c39r-b03",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "luxun",
+   "Text": "대도독! 이대로 두면 손환 장군께서 고립되십니다!"
+  },
+  {
+   "ID": "c39r-b04",
+   "Kind": "say",
+   "Speaker": "luxun",
+   "Listener": "messenger",
+   "Text": "촉군은 지금 분노로 눈이 멀어 기세가 하늘을 찌르오. 칼날이 가장 날카로울 때 부딪치는 건 어리석은 짓이오. 성문을 닫고 기다리라 하시오."
+  },
+  {
+   "ID": "c39r-battle",
+   "Kind": "battle",
+   "Stage": "B39R"
+  },
+  {
+   "ID": "c39r-after",
+   "Kind": "scene",
+   "Place": "서릉 앞 · 마른 숲 연영"
+  },
+  {
+   "ID": "c39r-c01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "오군 놈들이 성문을 걸어 잠그고 코빼기도 안 비치는군. 뙤약볕 아래 병사들이 지쳤으니, 저 숲속 그늘을 따라 영채를 길게 이어 세우게."
+  },
+  {
+   "ID": "c39r-c02",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "폐하, 아니 됩니다! 숲속에 영채를 저리 길게 늘어세우시면 어찌합니까!"
+  },
+  {
+   "ID": "c39r-c03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang",
+   "Text": "더위에 쓰러지는 병사를 두고 볼 수는 없지 않은가. 물길도 가깝고 그늘도 깊으니 이만한 자리가 없네."
+  },
+  {
+   "ID": "c39r-c04",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "폐하, 나무가 바싹 말라 있습니다. 오군이 밤중에 불이라도 놓으면 영채가 줄줄이 타올라 손쓸 틈도 없이 당합니다!"
+  },
+  {
+   "ID": "c39r-c05",
+   "Kind": "say",
+   "Speaker": "wangping",
+   "Listener": "liubei",
+   "Text": "폐하, 오군이 병력을 아끼며 싸움을 피하는 기색이 심상치 않습니다. 육손이 분명 노리는 바가 있을 것입니다."
+  },
+  {
+   "ID": "c39r-c06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "육손이라는 젊은 서생이 겁을 먹고 숨은 걸 가지고 무슨 걱정이 그리 많은가. 내가 평생 싸움터를 누볐는데, 진영 하나 못 세울까 보냐."
+  },
+  {
+   "ID": "c39r-c07",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "폐하, 제발 한 번만 더 헤아려 주십시오."
+  },
+  {
+   "ID": "c39r-c08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "maliang",
+   "Text": "그만! 내 뜻은 정해졌네. 계상은 진영이나 그려서 성도의 승상에게 보내게. 우리가 여기까지 밀고 들어왔다는 걸 알리면 승상도 안심할 걸세."
+  },
+  {
+   "ID": "c39r-c09",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "liubei",
+   "Text": "승상께서 이 그림을 보시면, 통곡하실 터인데."
+  },
+  {
+   "ID": "c39r-end",
+   "Kind": "end"
+  }
+ ],
+ "Events": []
+}

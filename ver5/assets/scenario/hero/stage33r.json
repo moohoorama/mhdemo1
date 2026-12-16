@@ -1,6 +1,6 @@
 {
  "ID": "B33R",
- "Name": "가맹관 전투 · 횃불 아래",
+ "Name": "가맹관 전투",
  "Faction": "wei",
  "Night": true,
  "StrictVictory": false,
@@ -244,7 +244,7 @@
       },
       {
        "Actor": "liubei",
-       "Text": "기세가 대단하구려…… 관문 안뜰만은 내주지 않도록 다들 발을 맞추세!",
+       "Text": "기세가 대단하구려. 관문 안뜰만은 내주지 않도록 다들 발을 맞추세!",
        "Listener": "all"
       }
      ]
@@ -547,5 +547,10 @@
     }
    ]
   }
+ ],
+ "Excluded": [
+  "maliang",
+  "jiangwan",
+  "fangong"
  ]
 }

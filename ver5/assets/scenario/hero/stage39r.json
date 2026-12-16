@@ -1,0 +1,669 @@
+{
+ "ID": "B39R",
+ "Name": "서릉 전투",
+ "Faction": "wu",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "촉한군",
+   "Ally": true
+  },
+  {
+   "Faction": "barbarian",
+   "Name": "무릉 만군",
+   "Ally": true
+  },
+  {
+   "Faction": "wu",
+   "Name": "손권군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 12,
+ "Required": [
+  "liubei",
+  "guanxing",
+  "zhangbao_shu"
+ ],
+ "Excluded": [
+  "zhugeliang",
+  "machao",
+  "weiyan",
+  "zhaoyun",
+  "madai",
+  "fazheng",
+  "guanyu",
+  "guanping",
+  "zhoucang",
+  "zhangfei",
+  "wangbao",
+  "pangtong",
+  "mifang",
+  "xushu",
+  "mengda",
+  "fanya",
+  "jianyong",
+  "sunqian",
+  "mizhu",
+  "chendao",
+  "gaoshun",
+  "chenzhen"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "defeated:sunhuan"
+   ],
+   "Text": "손환을 물리친다"
+  },
+  {
+   "If": [
+    "defeated:liyi",
+    "defeated:xieqing",
+    "at:sunhuan:11"
+   ],
+   "Text": "손환을 동쪽 끝으로 몰아낸다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "Sub": [
+  {
+   "ID": "b39r-catch-sunhuan",
+   "Text": "손환이 동쪽 끝으로 도망치기 전에 손환을 직접 물리친다",
+   "If": [
+    "defeated:sunhuan"
+   ],
+   "Flag": "flag-b39r-catch-sunhuan",
+   "Reward": {
+    "manual_pursuit": 1,
+    "fine_liquor": 3
+   }
+  }
+ ],
+ "TurnLimit": 20,
+ "Map": "map39r.json",
+ "Allies": [
+  {
+   "X": 2,
+   "Y": 12
+  },
+  {
+   "X": 3,
+   "Y": 11
+  },
+  {
+   "X": 3,
+   "Y": 13
+  },
+  {
+   "X": 2,
+   "Y": 10
+  },
+  {
+   "X": 2,
+   "Y": 14
+  },
+  {
+   "X": 4,
+   "Y": 11
+  },
+  {
+   "X": 4,
+   "Y": 12
+  },
+  {
+   "X": 4,
+   "Y": 13
+  },
+  {
+   "X": 1,
+   "Y": 11
+  },
+  {
+   "X": 1,
+   "Y": 12
+  },
+  {
+   "X": 1,
+   "Y": 13
+  },
+  {
+   "X": 3,
+   "Y": 12
+  }
+ ],
+ "Recommend": {
+  "liubei": {
+   "X": 2,
+   "Y": 12
+  },
+  "guanxing": {
+   "X": 4,
+   "Y": 11
+  },
+  "zhangbao_shu": {
+   "X": 4,
+   "Y": 13
+  }
+ },
+ "Areas": [
+  {
+   "ID": 11,
+   "Rect": {
+    "X": 31,
+    "Y": 10,
+    "W": 3,
+    "H": 5
+   },
+   "Name": "동쪽 퇴로"
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "liyi",
+   "X": 11,
+   "Y": 11,
+   "Rank": "officer",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 11,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 12,
+   "Y": 11,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_archer",
+   "X": 12,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 9,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 10,
+   "Y": 9,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_archer",
+   "X": 13,
+   "Y": 10,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp1",
+   "Shift": 0.08
+  },
+  {
+   "Character": "xieqing",
+   "X": 15,
+   "Y": 16,
+   "Rank": "officer",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 15,
+   "Y": 17,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 16,
+   "Y": 16,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_archer",
+   "X": 16,
+   "Y": 17,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 13,
+   "Y": 16,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_archer",
+   "X": 18,
+   "Y": 16,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 14,
+   "Y": 14,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp2",
+   "Shift": 0.08
+  },
+  {
+   "Character": "sunhuan",
+   "X": 20,
+   "Y": 11,
+   "Rank": "commander",
+   "Policy": "hold",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.1
+  },
+  {
+   "Character": "troop_footman",
+   "X": 20,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_footman",
+   "X": 21,
+   "Y": 11,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_archer",
+   "X": 21,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 18,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 23,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_scholar",
+   "X": 21,
+   "Y": 10,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  },
+  {
+   "Character": "troop_archer",
+   "X": 22,
+   "Y": 11,
+   "Rank": "troop",
+   "Policy": "react",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-camp3",
+   "Shift": 0.08
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b39r-opening",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangbao_shu",
+       "Text": "거기 오군 놈들! 장익덕의 아들 장포가 왔다! 목 씻고 덤벼라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "guanxing",
+       "Text": "도망칠 길은 없다. 형주의 빚을 오늘 여기서 받아 가겠다.",
+       "Listener": "all"
+      },
+      {
+       "Actor": "liyi",
+       "Text": "뭐야, 저 애송이들이 어찌 이리 사납단 말이냐! 진열을 세워라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "sunhuan",
+       "Text": "선봉이 뚫렸다! 당장 대도독께 구원을 청해라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b39r-shamoke",
+   "If": [
+    "round>=4"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "shamoke",
+       "X": 10,
+       "Y": 20,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "barbarian",
+       "Group": "wuling-ally",
+       "Side": "ally",
+       "AI": true
+      },
+      {
+       "Character": "troop_bandit",
+       "X": 9,
+       "Y": 20,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "barbarian",
+       "Group": "wuling-ally",
+       "Side": "ally",
+       "AI": true,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_bandit",
+       "X": 11,
+       "Y": 20,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "barbarian",
+       "Group": "wuling-ally",
+       "Side": "ally",
+       "AI": true,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_bandit",
+       "X": 10,
+       "Y": 21,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "barbarian",
+       "Group": "wuling-ally",
+       "Side": "ally",
+       "AI": true,
+       "Shift": -0.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b39r-luxun-refuse",
+   "If": [
+    "round>=5",
+    "alive:sunhuan"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "sunhuan",
+       "Text": "뭐라? 대도독이 구원병을 안 보내고 버티라 했다고? 대체 무슨 생각이란 말이냐!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b39r-sunhuan-retreat",
+   "If": [
+    "round>=6",
+    "alive:sunhuan",
+    "defeated:liyi"
+   ],
+   "Do": [
+    {
+     "Kind": "ai",
+     "Targets": [
+      "sunhuan"
+     ],
+     "Policy": "flee",
+     "GoalArea": 11
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "liubei",
+       "Text": "보아라! 오군 놈들이 싸워 보지도 못하고 달아난다! 기세를 몰아 이릉까지 밀어붙여라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "sunhuan",
+       "Text": "전군, 성 안으로 물러나라!",
+       "Listener": "all"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": [
+  {
+   "ID": "b39r-guanxing-liyi",
+   "Ally": "guanxing",
+   "Enemy": "liyi",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Text": "관흥이 아버지 관우의 기세를 이어받아 단 세 합 만에 이이를 베어 넘겼다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "관흥이 창을 겨누다",
+     "Speech": "네놈이 오군 선봉 이이냐! 아버지의 원수, 여기서 갚아 주마!",
+     "Side": 0,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "talk",
+     "Title": "이이의 응수",
+     "Speech": "애송이가 감히 내 앞을 막아? 네 아비 뒤를 따르게 해 주마!",
+     "Side": 1,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "격돌",
+     "Speech": "하앗!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "critical-block",
+     "Title": "관흥의 일격",
+     "Speech": "받아라!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "hit",
+     "Title": "이이가 쓰러지다",
+     "Speech": "크악…… 어찌 이리 빠르단 말이냐……!",
+     "Side": 1,
+     "Duration": 2.0
+    },
+    {
+     "Kind": "win",
+     "Title": "관흥의 승리",
+     "Speech": "이제 시작일 뿐이다!",
+     "Side": 0,
+     "Duration": 1.8
+    }
+   ]
+  },
+  {
+   "ID": "b39r-zhangbao_shu-xieqing",
+   "Ally": "zhangbao_shu",
+   "Enemy": "xieqing",
+   "Outcome": "victory",
+   "AllyResult": "stay",
+   "EnemyResult": "retreat",
+   "Text": "장포가 호방한 기세로 사정을 몰아붙여 단숨에 꺾었다.",
+   "Beats": [
+    {
+     "Kind": "talk",
+     "Title": "장포의 도발",
+     "Speech": "야, 사정! 네놈이 여기 대장이냐? 내 창맛 좀 보랑께!",
+     "Side": 0,
+     "Duration": 2.4
+    },
+    {
+     "Kind": "talk",
+     "Title": "사정의 응수",
+     "Speech": "건방진 놈! 당장 말에서 끌어내려 주마!",
+     "Side": 1,
+     "Duration": 2.2
+    },
+    {
+     "Kind": "rush-block",
+     "Title": "맞부딪치다",
+     "Speech": "으라앗!",
+     "Side": 0,
+     "Duration": 1.6
+    },
+    {
+     "Kind": "hit",
+     "Title": "사정이 밀려나다",
+     "Speech": "으윽…… 이 괴력은……!",
+     "Side": 1,
+     "Duration": 1.8
+    },
+    {
+     "Kind": "win",
+     "Title": "장포의 승리",
+     "Speech": "하하하! 안국 형님, 나도 한 놈 잡았슈!",
+     "Side": 0,
+     "Duration": 2.0
+    }
+   ]
+  }
+ ],
+ "Reward": {
+  "money": 3000,
+  "baijiu": 5
+ }
+}

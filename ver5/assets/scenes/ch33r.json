@@ -1,19 +1,28 @@
 {
  "Scenes": {
   "c33r-start": {
-   "Map": "S_jiameng_pass",
-   "Music": "suno-story",
+   "Map": "S_xuzhou_hall",
+   "Music": "suno-intrigue",
    "Nodes": ["c33r-start", "c33r-a01", "c33r-a02", "c33r-a03", "c33r-a04", "c33r-a05"],
-   "Ambient": [{"CamAt": [7, 11]}],
    "Cast": {
-    "유비": {"At": [7, 10.5], "Face": "SW"},
-    "제갈량": {"At": [6, 11.5], "Face": "NE"},
-    "장비": {"At": [8, 11.5], "Face": "NW"}
+    "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "제갈량": {"At": [2, 2], "Face": "SE"},
+    "장비": {"At": [6, 2], "Face": "NW"}
    },
    "Beats": {
+    "c33r-a01": [
+     [
+      [{"Actor": "제갈량", "Move": [3, 2], "Face": "NE"}]
+     ]
+    ],
     "c33r-a03": [
      [
-      [{"Actor": "장비", "Move": [7.5, 11], "Face": "NW"}]
+      [{"Actor": "장비", "Move": [5, 2], "Face": "NW"}]
+     ]
+    ],
+    "c33r-a05": [
+     [
+      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "유비", "Face": "SW"}]
      ]
     ]
    }
@@ -31,28 +40,88 @@
    }
   },
   "c33r-after": {
-   "Map": "S_chengdu",
+   "Map": "S_jiameng_pass",
    "Music": "suno-story",
-   "Nodes": ["c33r-after", "c33r-z01", "c33r-z02", "c33r-z03", "c33r-z04", "c33r-z05", "c33r-z06", "c33r-z07", "c33r-z08"],
-   "Ambient": [{"CamAt": [22, 12]}],
+   "Nodes": ["c33r-after", "c33r-b01", "c33r-b02", "c33r-b03", "c33r-b04", "c33r-b05", "c33r-b06", "c33r-b07", "c33r-b08", "c33r-b09", "c33r-b10"],
+   "Ambient": [{"CamAt": [7, 11]}],
    "Cast": {
-    "유비": {"At": [22, 12.5], "Face": "SW"},
-    "제갈량": {"At": [20.5, 12.5], "Face": "SE"},
-    "마초": {"At": [21.5, 14.5], "Face": "NE"},
-    "마대": {"At": [20.5, 15], "Face": "NE"},
-    "유장": {"At": [23.5, 14], "Face": "NW"},
-    "이엄": {"At": [24.5, 14.5], "Face": "NW"},
-    "유파": {"At": [25, 13.5], "Face": "NW"}
+    "유비": {"At": [7, 10], "Face": "SW"},
+    "제갈량": {"At": [5.5, 10.5], "Face": "SE"},
+    "장비": {"At": [8.5, 11.5], "Face": "NW"},
+    "마초": {"At": [7, 12.5], "Face": "NE"},
+    "마대": {"At": [6, 13], "Face": "NE"}
    },
    "Beats": {
-    "c33r-z04": [
+    "c33r-b02": [
      [
-      [{"Actor": "유장", "Move": [23, 13.5], "Face": "NW"}]
+      [{"Actor": "마초", "Move": [7, 11.5], "Face": "NE"}, {"Actor": "마대", "Move": [6, 12], "Face": "NE"}]
      ]
     ],
-    "c33r-z06": [
+    "c33r-b04": [
      [
-      [{"Actor": "유파", "Move": [24, 13], "Face": "NW"}]
+      [{"Actor": "유비", "Move": [7, 10.5], "Face": "SW"}]
+     ]
+    ],
+    "c33r-b06": [
+     [
+      [{"Actor": "마초", "Face": "SE"}]
+     ]
+    ],
+    "c33r-b07": [
+     [
+      [{"Actor": "장비", "Move": [8, 11.5], "Face": "NW"}]
+     ]
+    ],
+    "c33r-b08": [
+     [
+      [{"Actor": "유비", "Face": "SE", "Emote": "!"}]
+     ]
+    ],
+    "c33r-b09": [
+     [
+      [{"Actor": "마초", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c33r-b10": [
+     [
+      [{"Actor": "유비", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c33r-chengdu": {
+   "Map": "S_castle_out_open",
+   "Music": "suno-story",
+   "Nodes": ["c33r-chengdu", "c33r-z01", "c33r-z02", "c33r-z03", "c33r-z04", "c33r-z05"],
+   "Ambient": [{"CamAt": [4.2, 4.6]}],
+   "Cast": {
+    "유장": {"At": [3.5, 3.9], "Face": "SW"},
+    "이엄": {"At": [2.7, 3.9], "Face": "SW"},
+    "유파": {"At": [4.3, 3.9], "Face": "SW"},
+    "익주 문관#1": {"At": [1.8, 4], "Face": "SW", "Faction": "han", "Sprite": "official_noncombat"},
+    "익주 문관#2": {"At": [5.2, 4], "Face": "SW", "Faction": "han", "Sprite": "official_noncombat"},
+    "익주 무관#1": {"At": [2.2, 4.3], "Face": "SW", "Faction": "han", "Sprite": "infantry_noncombat"},
+    "익주 무관#2": {"At": [4.8, 4.3], "Face": "SW", "Faction": "han", "Sprite": "infantry_noncombat"},
+    "유비": {"At": [4.5, 5.1], "Face": "NE"},
+    "제갈량": {"At": [5.3, 5.3], "Face": "NE"},
+    "장비": {"At": [4.9, 5.7], "Face": "NE"},
+    "마초": {"At": [5.8, 5], "Face": "NE"},
+    "마대": {"At": [6.4, 5.4], "Face": "NE"}
+   },
+   "Beats": {
+    "c33r-z02": [
+     [
+      [{"Actor": "유장", "Move": [3.5, 4.1], "Face": "SW"}]
+     ]
+    ],
+    "c33r-z04": [
+     [
+      [{"Actor": "이엄", "Play": "action"}, {"Actor": "익주 문관#1", "Play": "action"}, {"Actor": "익주 문관#2", "Play": "action"}, {"Actor": "익주 무관#1", "Play": "action"}, {"Actor": "익주 무관#2", "Play": "action"}]
+     ]
+    ],
+    "c33r-z05": [
+     [
+      [{"Actor": "유파", "Face": "SE"}]
      ]
     ]
    }

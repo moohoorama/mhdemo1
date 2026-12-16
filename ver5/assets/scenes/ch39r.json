@@ -1,0 +1,145 @@
+{
+ "Scenes": {
+  "c39r-start": {
+   "Map": "S_zigui_camp",
+   "Music": "suno-story",
+   "Nodes": ["c39r-start", "c39r-a01", "c39r-a02", "c39r-a03", "c39r-a04", "c39r-a05", "c39r-a06", "c39r-a07", "c39r-a08", "c39r-a09", "c39r-a10", "c39r-a11"],
+   "Cast": {
+    "유비": {"At": [10.75, 7.75], "Face": "SW"},
+    "마량": {"At": [9.25, 8.75], "Face": "SE"},
+    "왕평": {"At": [12.25, 8.75], "Face": "NW"},
+    "관흥": {"At": [9.75, 10.75], "Face": "NE"},
+    "장포": {"At": [11.75, 10.75], "Face": "NE"}
+   },
+   "Beats": {
+    "c39r-a01": [
+     [
+      [{"Actor": "장포", "Move": [11.75, 9.75], "Face": "NE"}],
+      [{"Actor": "장포", "Face": "NE", "Play": "action"}]
+     ]
+    ],
+    "c39r-a02": [
+     [
+      [{"Actor": "관흥", "Move": [9.75, 9.75], "Face": "NE"}],
+      [{"Actor": "관흥", "Look": "장포"}]
+     ]
+    ],
+    "c39r-a03": [
+     [
+      [{"Actor": "장포", "Look": "관흥", "Play": "action"}]
+     ]
+    ],
+    "c39r-a04": [
+     [
+      [{"Actor": "유비", "Move": [10.75, 8.5], "Face": "SW"}, {"Actor": "관흥", "Face": "NE"}, {"Actor": "장포", "Face": "NE"}]
+     ]
+    ],
+    "c39r-a05": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}]
+     ]
+    ],
+    "c39r-a07": [
+     [
+      [{"Actor": "장포", "Look": "관흥", "Play": "action"}]
+     ]
+    ],
+    "c39r-a08": [
+     [
+      [{"Actor": "마량", "Move": [9.5, 8.5], "Face": "SE"}, {"Actor": "유비", "Look": "마량"}]
+     ]
+    ],
+    "c39r-a09": [
+     [
+      [{"Actor": "왕평", "Move": [12, 8.5], "Face": "NW"}, {"Actor": "유비", "Look": "왕평"}]
+     ]
+    ],
+    "c39r-a10": [
+     [
+      [{"Actor": "유비", "Face": "SW"}]
+     ]
+    ],
+    "c39r-a11": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c39r-luxun": {
+   "Map": "S_tent_lux",
+   "Music": "mystical-china",
+   "Nodes": ["c39r-luxun", "c39r-b01", "c39r-b02", "c39r-b03", "c39r-b04"],
+   "Cast": {
+    "육손": {"At": [4, 2], "Face": "SW"},
+    "전령": {"At": [4, 4.75], "Face": "NE", "Faction": "wu", "Sprite": "light_infantry", "Off": true}
+   },
+   "Beats": {
+    "c39r-b01": [
+     [
+      [{"Actor": "전령", "Move": [4, 3.5], "Enter": [4, 4.75], "Speed": 2.2}],
+      [{"Actor": "전령", "Face": "NE", "Play": "exhausted"}]
+     ]
+    ],
+    "c39r-b02": [
+     [
+      [{"Actor": "육손", "Face": "SW"}]
+     ]
+    ],
+    "c39r-b03": [
+     [
+      [{"Actor": "전령", "Face": "NE", "Play": "action"}]
+     ]
+    ],
+    "c39r-b04": [
+     [
+      [{"Actor": "육손", "Face": "SW", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c39r-after": {
+   "Map": "S_zigui_camp",
+   "Music": "mystical-china",
+   "Nodes": ["c39r-after", "c39r-c01", "c39r-c02", "c39r-c03", "c39r-c04", "c39r-c05", "c39r-c06", "c39r-c07", "c39r-c08", "c39r-c09"],
+   "Cast": {
+    "유비": {"At": [10.75, 7.75], "Face": "SW"},
+    "마량": {"At": [9.75, 9.75], "Face": "NE"},
+    "왕평": {"At": [11.75, 9.75], "Face": "NE"}
+   },
+   "Beats": {
+    "c39r-c01": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}]
+     ]
+    ],
+    "c39r-c02": [
+     [
+      [{"Actor": "마량", "Move": [9.75, 9], "Face": "NE"}],
+      [{"Actor": "마량", "Face": "NE", "Play": "action"}]
+     ]
+    ],
+    "c39r-c05": [
+     [
+      [{"Actor": "왕평", "Move": [11.75, 9], "Face": "NE"}]
+     ]
+    ],
+    "c39r-c06": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}]
+     ]
+    ],
+    "c39r-c08": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}]
+     ]
+    ],
+    "c39r-c09": [
+     [
+      [{"Actor": "유비", "Move": [10.75, 6.25], "Face": "NE"}, {"Actor": "마량", "Face": "NE", "Play": "exhausted"}]
+     ]
+    ]
+   }
+  }
+ }
+}
