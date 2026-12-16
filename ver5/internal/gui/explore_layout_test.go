@@ -65,6 +65,43 @@ func TestExplorePeopleSpaced(t *testing.T) {
 	}
 }
 
+// TestExploreShopHawkersNearDoor checks that every shop crier (Notice: "shop:<id>") stands right beside
+// the shop's entrance (Manhattan distance <= 2 in small tiles).
+func TestExploreShopHawkersNearDoor(t *testing.T) {
+	d, err := NewDemo("../..", DemoOptions{Name: "hudpanel"})
+	require.NoError(t, err)
+	for _, name := range slices.Sorted(maps.Keys(d.g.S.Data.Explores)) {
+		x := d.g.S.Data.Explores[name]
+		shopArea := map[string]string{}
+		for aid, a := range x.Areas {
+			for _, p := range a.People {
+				if p.Shop != "" {
+					shopArea[p.Shop] = aid
+				}
+			}
+		}
+		for _, aid := range slices.Sorted(maps.Keys(x.Areas)) {
+			a := x.Areas[aid]
+			for _, k := range slices.Sorted(maps.Keys(a.People)) {
+				p := a.People[k]
+				sid, ok := strings.CutPrefix(p.Notice, "shop:")
+				if !ok {
+					continue
+				}
+				target := shopArea[sid]
+				for _, e := range a.Exits {
+					if e.To != target {
+						continue
+					}
+					dist := abs(p.At[0]-e.At[0]) + abs(p.At[1]-e.At[1])
+					assert.LessOrEqual(t, dist, 2,
+						"%s/%s: %s %v is too far from %s %v (manhattan %d > 2)", name, aid, k, p.At, e.Name, e.At, dist)
+				}
+			}
+		}
+	}
+}
+
 // exploreBody is a person's figure (canvas px, what a click picks) and name plate (UI px).
 type exploreBody struct {
 	key   string

@@ -532,7 +532,7 @@
     "주점 점원": {
      "At": [
       25,
-      30
+      27
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
@@ -553,7 +553,7 @@
     "도구점 점원": {
      "At": [
       26,
-      44
+      41
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
