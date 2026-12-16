@@ -370,3 +370,96 @@ func TestReformSupersededStage1SkillsHidden(t *testing.T) {
 	ch.Learned = []string{"exhort_2"}
 	checkSkills(ch, "rouse", true, "exhort_2 keeps rouse")
 }
+
+func TestPrepSkillLevelUpDefersLearningUntilTurnEnds(t *testing.T) {
+	data := loadReformData(t)
+	var battleNode string
+	for _, n := range data.Nodes {
+		if n.Kind == "battle" {
+			battleNode = n.ID
+			break
+		}
+	}
+	e, err := NewAtWith(data, 1, battleNode, "normal", Start{RuleSet: content.RuleSetReform})
+	if err != nil {
+		t.Fatalf("NewAtWith: %v", err)
+	}
+	if _, err := e.Apply(Command{Kind: "start"}); err != nil {
+		t.Fatalf("start battle: %v", err)
+	}
+	if e.state.Phase == "deployment" {
+		plan, err := e.DeploymentPlan()
+		if err != nil {
+			t.Fatalf("DeploymentPlan: %v", err)
+		}
+		for _, cmd := range plan {
+			if _, err := e.Apply(cmd); err != nil {
+				t.Fatalf("deploy cmd %+v: %v", cmd, err)
+			}
+		}
+	}
+	u := e.unit("liubei")
+	if u == nil {
+		t.Fatal("liubei not on field")
+	}
+	ch := e.char("liubei")
+	ch.Learned = append(ch.Learned, "brace_prep")
+	ch.XP = 9999
+	ch.Points = 2000
+	u.MP = 50
+	// Place an enemy adjacent to liubei so basic attack is legal.
+	var enemy *Unit
+	for id := range e.unitIDs {
+		v := e.unit(id)
+		if v.Faction != u.Faction && v.HP > 0 {
+			enemy = v
+			break
+		}
+	}
+	if enemy == nil {
+		t.Fatal("no enemy on field")
+	}
+	for _, d := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
+		if e.occupied(u.X+d[0], u.Y+d[1]) == nil {
+			enemy.X, enemy.Y = u.X+d[0], u.Y+d[1]
+			break
+		}
+	}
+
+	// Cast Prep skill "brace" at 99/100 XP -> levels up, but Learning must be deferred so attack stays legal.
+	if _, err := e.Apply(Command{Kind: "skill", Actor: u.ID, Target: u.ID, Skill: "brace"}); err != nil {
+		t.Fatalf("brace: %v", err)
+	}
+	u = e.unit(u.ID)
+	ch = e.char(u.ID)
+	if !u.Prepped || u.Done {
+		t.Fatalf("expected Prepped=true Done=false, got Prepped=%v Done=%v", u.Prepped, u.Done)
+	}
+	if len(e.state.Learning) != 0 {
+		t.Fatalf("expected Learning deferred during Prep, got %v", e.state.Learning)
+	}
+	if len(e.state.PendingLearning) == 0 {
+		t.Fatalf("expected PendingLearning to hold leveled actor (level=%d xp=%d canLearn=%v)", ch.Level, ch.XP, e.canLearn(ch))
+	}
+
+	// Basic attack must still be legal and executable.
+	hasAttack := false
+	for _, c := range e.LegalActions(u.ID).Commands {
+		if c.Kind == "attack" && c.Target == enemy.ID {
+			hasAttack = true
+			break
+		}
+	}
+	if !hasAttack {
+		t.Fatalf("expected attack on %s to remain legal after Prep level-up", enemy.ID)
+	}
+	if _, err := e.Apply(Command{Kind: "attack", Actor: u.ID, Target: enemy.ID}); err != nil {
+		t.Fatalf("attack after Prep level-up: %v", err)
+	}
+	if !contains(e.state.Learning, u.ID) {
+		t.Fatalf("expected Learning to open after finishing turn, got %v", e.state.Learning)
+	}
+	if len(e.state.PendingLearning) != 0 {
+		t.Fatalf("expected PendingLearning cleared, got %v", e.state.PendingLearning)
+	}
+}

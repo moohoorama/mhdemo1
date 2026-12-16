@@ -89,6 +89,7 @@ type State struct {
 	Choices                           map[string]string // choice node -> the option taken
 	DamagePct, XPPct                  int               `json:",omitempty"` // damage dealt and experience gained in percent; 0 is 100
 	Learning                          []string          // characters whose learning window is open, in order
+	PendingLearning                   []string          `json:",omitempty"` // deferred from a Prep skill until the actor finishes its turn
 	Merit                             *Merit            `json:",omitempty"` // what the battle fought last has brought, from its start
 	BattlePlunder                     int               `json:",omitempty"` // plunder money accumulated during battle, granted on victory (preserved across save/load)
 	Checkpoint                        *State            `json:",omitempty"`

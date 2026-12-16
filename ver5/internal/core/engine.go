@@ -428,7 +428,18 @@ func (e *Engine) Apply(c Command) (r Result, err error) {
 	if err = t.execute(c); err != nil {
 		return Result{}, err
 	}
+	prevLearning := len(t.state.Learning)
 	t.flushXP()
+	if c.Kind == "skill" && t.data.Skills[c.Skill].Prep {
+		for _, id := range t.state.Learning[prevLearning:] {
+			if !contains(t.state.PendingLearning, id) {
+				t.state.PendingLearning = append(t.state.PendingLearning, id)
+			}
+		}
+		t.state.Learning = t.state.Learning[:prevLearning]
+	} else if c.Kind == "attack" || c.Kind == "item" || c.Kind == "skill" || c.Kind == "wait" || c.Kind == "end_turn" {
+		t.flushPendingLearning()
+	}
 	t.settle()
 	if err = t.checkInMap(); err != nil {
 		return Result{}, fmt.Errorf("%w (after %s by %s)", err, c.Kind, c.Actor)
@@ -1141,7 +1152,8 @@ func (e *Engine) execute(c Command) error {
 		e.enter()
 		return nil
 	case "continue":
-		if e.state.Phase != "result" || e.state.Result != "victory" {
+		st := e.data.Stages[e.state.Stage]
+		if e.state.Phase != "result" || (e.state.Result != "victory" && !st.ContinueOnDefeat) {
 			return fail("WrongPhase")
 		}
 		next := e.data.After(e.state.Node)
@@ -1270,6 +1282,16 @@ func (e *Engine) execute(c Command) error {
 	}
 	return fail("UnknownCommand")
 }
+
+func (e *Engine) flushPendingLearning() {
+	for _, id := range e.state.PendingLearning {
+		if !contains(e.state.Learning, id) {
+			e.state.Learning = append(e.state.Learning, id)
+		}
+	}
+	e.state.PendingLearning = nil
+}
+
 func (e *Engine) prepare(c Command) error {
 	kind := e.data.Node(e.state.Node).Kind
 	if e.state.Phase != "scenario" && !e.Deploying() || kind != "battle" && (kind != "explore" || c.Kind == "deploy" || c.Kind == "start") {
