@@ -51,10 +51,9 @@
   {
    "If": [
     "alldefeated:qijun-yujin",
-    "alldefeated:qijun-pangde",
-    "defeated:pangde"
+    "alldefeated:cao-navy"
    ],
-   "Text": "우금과 방덕의 칠군을 모두 물리친다"
+   "Text": "우금의 칠군과 채모·장윤의 수군을 모두 물리친다"
   }
  ],
  "Defeat": [
@@ -68,12 +67,11 @@
  "Sub": [
   {
    "ID": "swift-flood",
-   "Text": "10턴 이내에 칠군을 모두 물리친다",
+   "Text": "10턴 이내에 우금군과 조조 수군을 모두 물리친다",
    "If": [
     "!round>=11",
     "alldefeated:qijun-yujin",
-    "alldefeated:qijun-pangde",
-    "defeated:pangde"
+    "alldefeated:cao-navy"
    ],
    "Flag": "flag-b35v-swift",
    "Reward": {
@@ -86,204 +84,131 @@
  "Map": "map35v.json",
  "Allies": [
   {
-   "X": 8,
-   "Y": 22
+   "X": 5,
+   "Y": 18
   },
   {
-   "X": 9,
-   "Y": 22
-  },
-  {
-   "X": 7,
-   "Y": 22
-  },
-  {
-   "X": 10,
-   "Y": 22
-  },
-  {
-   "X": 8,
-   "Y": 23
-  },
-  {
-   "X": 9,
-   "Y": 23
+   "X": 6,
+   "Y": 18
   },
   {
    "X": 7,
-   "Y": 23
+   "Y": 18
   },
   {
-   "X": 10,
-   "Y": 23
+   "X": 4,
+   "Y": 18
+  },
+  {
+   "X": 5,
+   "Y": 19
+  },
+  {
+   "X": 6,
+   "Y": 19
+  },
+  {
+   "X": 7,
+   "Y": 19
+  },
+  {
+   "X": 4,
+   "Y": 19
   }
  ],
  "Recommend": {
   "guanyu": {
-   "X": 8,
-   "Y": 22
+   "X": 6,
+   "Y": 18
   },
   "guanping": {
-   "X": 9,
-   "Y": 22
+   "X": 7,
+   "Y": 18
   },
   "zhoucang": {
-   "X": 7,
-   "Y": 22
+   "X": 5,
+   "Y": 18
   }
  },
  "Enemies": [
   {
-   "Character": "pangde",
-   "X": 12,
-   "Y": 14,
+   "Character": "caimao",
+   "X": 15,
+   "Y": 18,
    "Rank": "officer",
-   "Group": "qijun-pangde-boss",
+   "Shift": -0.18,
+   "Group": "cao-navy",
    "Policy": "assault",
    "Side": "enemy",
-   "Facing": "SW",
-   "Shift": -0.06
+   "Facing": "NW"
   },
   {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 11,
-   "Y": 15,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 13,
-   "Y": 15,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 10,
-   "Y": 16,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
+   "Character": "zhangyun",
    "X": 14,
-   "Y": 16,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
+   "Y": 19,
+   "Rank": "officer",
+   "Shift": -0.2,
+   "Group": "cao-navy",
    "Policy": "assault",
    "Side": "enemy",
-   "Facing": "SW"
+   "Facing": "NW"
   },
   {
-   "Character": "troop_horse_archer",
-   "Class": "horse_archer",
-   "X": 11,
-   "Y": 13,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_horse_archer",
-   "Class": "horse_archer",
-   "X": 13,
-   "Y": 13,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_horse_archer",
-   "Class": "horse_archer",
+   "Character": "troop_footman",
+   "Class": "guards",
    "X": 14,
-   "Y": 14,
+   "Y": 17,
    "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-pangde",
+   "Shift": -0.2,
+   "Group": "cao-navy",
    "Policy": "assault",
    "Side": "enemy",
-   "Facing": "SW"
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_footman",
+   "Class": "guards",
+   "X": 15,
+   "Y": 19,
+   "Rank": "troop",
+   "Shift": -0.2,
+   "Group": "cao-navy",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
+  },
+  {
+   "Character": "troop_archer",
+   "Class": "archer",
+   "X": 16,
+   "Y": 18,
+   "Rank": "troop",
+   "Shift": -0.2,
+   "Group": "cao-navy",
+   "Policy": "assault",
+   "Side": "enemy",
+   "Facing": "NW"
   },
   {
    "Character": "yujin",
-   "X": 6,
-   "Y": 9,
+   "X": 5,
+   "Y": 6,
    "Rank": "officer",
+   "Shift": -0.14,
    "Group": "qijun-yujin",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW",
-   "Shift": -0.1
-  },
-  {
-   "Character": "troop_footman",
-   "Class": "guards",
-   "X": 7,
-   "Y": 9,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
   {
    "Character": "troop_footman",
    "Class": "guards",
-   "X": 5,
-   "Y": 10,
+   "X": 4,
+   "Y": 6,
    "Rank": "troop",
-   "Shift": -0.16,
+   "Shift": -0.2,
    "Group": "qijun-yujin",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "Class": "guards",
-   "X": 7,
-   "Y": 10,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-yujin",
-   "Policy": "assault",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "Class": "guards",
-   "X": 8,
-   "Y": 10,
-   "Rank": "troop",
-   "Shift": -0.16,
-   "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
@@ -291,66 +216,66 @@
    "Character": "troop_footman",
    "Class": "guards",
    "X": 6,
-   "Y": 11,
+   "Y": 6,
    "Rank": "troop",
-   "Shift": -0.16,
+   "Shift": -0.2,
    "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
   {
    "Character": "troop_footman",
    "Class": "guards",
-   "X": 5,
-   "Y": 8,
+   "X": 4,
+   "Y": 7,
    "Rank": "troop",
-   "Shift": -0.16,
+   "Shift": -0.2,
    "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
   {
    "Character": "troop_footman",
    "Class": "guards",
-   "X": 8,
-   "Y": 8,
+   "X": 6,
+   "Y": 7,
    "Rank": "troop",
-   "Shift": -0.16,
+   "Shift": -0.2,
    "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
   {
    "Character": "troop_archer",
    "Class": "archer",
-   "X": 6,
-   "Y": 8,
+   "X": 5,
+   "Y": 7,
    "Rank": "troop",
-   "Shift": -0.16,
+   "Shift": -0.2,
    "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
   {
    "Character": "troop_scholar",
    "Class": "strategist",
-   "X": 7,
-   "Y": 8,
+   "X": 3,
+   "Y": 7,
    "Rank": "troop",
-   "Shift": -0.16,
+   "Shift": -0.2,
    "Group": "qijun-yujin",
-   "Policy": "assault",
+   "Policy": "react",
    "Side": "enemy",
    "Facing": "SW"
   },
   {
    "Character": "caoren",
-   "X": 26,
-   "Y": 11,
+   "X": 20,
+   "Y": 9,
    "Rank": "commander",
    "Group": "fancheng-hold",
    "Policy": "hold",
@@ -359,8 +284,8 @@
   },
   {
    "Character": "manchong",
-   "X": 27,
-   "Y": 11,
+   "X": 21,
+   "Y": 9,
    "Rank": "officer",
    "Group": "fancheng-hold",
    "Policy": "hold",
@@ -370,8 +295,8 @@
   {
    "Character": "troop_archer",
    "Class": "archer",
-   "X": 23,
-   "Y": 11,
+   "X": 17,
+   "Y": 9,
    "Rank": "troop",
    "Group": "fancheng-hold",
    "Policy": "hold",
@@ -381,288 +306,27 @@
   {
    "Character": "troop_archer",
    "Class": "archer",
-   "X": 26,
-   "Y": 15,
-   "Rank": "troop",
-   "Group": "fancheng-hold",
-   "Policy": "hold",
-   "Side": "enemy",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "Class": "archer",
-   "X": 26,
-   "Y": 7,
+   "X": 20,
+   "Y": 5,
    "Rank": "troop",
    "Group": "fancheng-hold",
    "Policy": "hold",
    "Side": "enemy",
    "Facing": "NE"
-  }
- ],
- "Duels": [
+  },
   {
-   "ID": "b35v-guanyu-pangde",
-   "Ally": "guanyu",
-   "Enemy": "pangde",
-   "Outcome": "victory",
-   "AllyResult": "stay",
-   "EnemyResult": "retreat",
-   "Melee": {
-    "guanyu": "royal_guard",
-    "pangde": "heavy_cavalry"
-   },
-   "Text": "치열한 대접전 끝에 관우가 청룡언월도로 방덕의 기세를 꺾어 물러나게 했다.",
-   "Beats": [
-    {
-     "Kind": "talk",
-     "Title": "방덕이 백마를 몰아 관우 앞에 나서다",
-     "Speech": "관우! 내가 관을 짊어지고 왔노라! 네 목을 베거나 내가 이 물에 묻히거나 둘 중 하나다!",
-     "Side": 1,
-     "Duration": 3.8
-    },
-    {
-     "Kind": "talk",
-     "Title": "관우가 청룡언월도를 비껴 들다",
-     "Speech": "기개는 가상하구나. 허나 물에 잠긴 군사로 나를 막겠다니 어리석다.",
-     "Side": 0,
-     "Duration": 3.4
-    },
-    {
-     "Kind": "approach",
-     "Title": "물보라를 일으키며 청룡언월도와 방덕의 대도가 맞붙다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.2
-    },
-    {
-     "Kind": "rush-block",
-     "Title": "방덕이 결사적인 기세로 선제 일격을 날리다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.4
-    },
-    {
-     "Kind": "block",
-     "Title": "관우가 청룡도로 묵직하게 받아 내다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "block",
-     "Title": "관우가 언월도를 돌려 되받아 치다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "block",
-     "Title": "방덕이 한 치도 물러서지 않고 막아 세우다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "critical-block",
-     "Title": "두 대도가 정면 충돌하며 물보라가 사방으로 튀다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.35
-    },
-    {
-     "Kind": "rush-block",
-     "Title": "방덕이 죽음을 각오한 연격을 퍼붓다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.4
-    },
-    {
-     "Kind": "yielding-block",
-     "Title": "관우도 서량 맹장의 패기에 잠시 숨을 고르다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.3
-    },
-    {
-     "Kind": "talk",
-     "Title": "관우가 눈썹을 치켜올리다",
-     "Speech": "과연 마초와 함께 서량을 누비던 백마장군이구나! 허투루 볼 수 없겠어!",
-     "Side": 0,
-     "Duration": 3.4
-    },
-    {
-     "Kind": "talk",
-     "Title": "방덕이 호통치다",
-     "Speech": "헛소리 마라! 오늘 네 목을 베어 위왕께 바치겠다!",
-     "Side": 1,
-     "Duration": 3.0
-    },
-    {
-     "Kind": "press",
-     "Title": "관우가 적토마를 몰아 정면으로 압박하다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.25
-    },
-    {
-     "Kind": "rush-block",
-     "Title": "관우의 청룡언월도가 번개처럼 내리꽂히다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.4
-    },
-    {
-     "Kind": "block",
-     "Title": "방덕이 두 손으로 대도를 받쳐 막아 내다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "dodge",
-     "Title": "방덕의 날카로운 찌르기를 관우가 말 위에서 비켜 내다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.15
-    },
-    {
-     "Kind": "block",
-     "Title": "관우가 곧바로 옆구리를 노려 베다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "yielding-block",
-     "Title": "방덕의 백마가 물살에 미끄러지며 잠시 흔들리다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.3
-    },
-    {
-     "Kind": "block",
-     "Title": "방덕이 기세를 추슬러 정면으로 되받아 치다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "block",
-     "Title": "관우가 흔들림 없이 정면으로 맞서다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "rush-critical-block",
-     "Title": "방덕의 회심의 일격을 관우가 청룡도로 튕겨 내다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.5
-    },
-    {
-     "Kind": "block",
-     "Title": "관우가 틈을 놓치지 않고 몰아치다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "block",
-     "Title": "방덕도 대도를 세워 정면으로 받아 내다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "talk",
-     "Title": "방덕이 이를 악물다",
-     "Speech": "이 물살만 아니었어도…… 끝까지 버텨 내겠다!",
-     "Side": 1,
-     "Duration": 2.8
-    },
-    {
-     "Kind": "block",
-     "Title": "방덕이 필사적으로 대도를 휘둘러 맞서다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "dodge",
-     "Title": "방덕의 거친 베기를 관우가 침착하게 피하다",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.15
-    },
-    {
-     "Kind": "rush-block",
-     "Title": "관우가 물살을 가르며 맹렬히 쇄도하다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.4
-    },
-    {
-     "Kind": "yielding-block",
-     "Title": "방덕이 거듭된 격돌에 조금씩 밀려나다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.3
-    },
-    {
-     "Kind": "block",
-     "Title": "방덕이 마지막 힘을 짜내 반격해 보지만",
-     "Speech": "",
-     "Side": 1,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "block",
-     "Title": "관우가 가볍게 흘려 내며 기세를 완전히 잡다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.05
-    },
-    {
-     "Kind": "rush-block",
-     "Title": "관우의 연속 베기가 방덕의 방어를 몰아붙이다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.4
-    },
-    {
-     "Kind": "yielding-block",
-     "Title": "방덕의 백마가 깊은 물에 발을 헛디디다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.3
-    },
-    {
-     "Kind": "critical-block",
-     "Title": "관우의 청룡언월도가 방덕의 대도를 크게 쳐 내다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.35
-    },
-    {
-     "Kind": "hit",
-     "Title": "관우의 칼등이 방덕의 어깨를 쳐 기세를 꺾어 놓다",
-     "Speech": "",
-     "Side": 0,
-     "Duration": 1.25
-    },
-    {
-     "Kind": "win",
-     "Title": "방덕이 물살에 밀려 말머리를 돌리다",
-     "Speech": "칫…… 물살 때문에 말이 발을 못 디디는군! 오늘은 물러난다!",
-     "Side": 0,
-     "Duration": 1.6
-    }
-   ]
+   "Character": "troop_archer",
+   "Class": "archer",
+   "X": 20,
+   "Y": 13,
+   "Rank": "troop",
+   "Group": "fancheng-hold",
+   "Policy": "hold",
+   "Side": "enemy",
+   "Facing": "SW"
   }
  ],
+ "Duels": [],
  "Events": [
   {
    "ID": "opening-flood",
@@ -674,16 +338,14 @@
     {
      "Kind": "damage",
      "Targets": [
-      "qijun-yujin",
-      "qijun-pangde"
+      "qijun-yujin"
      ],
-     "Value": 40
+     "Value": 45
     },
     {
      "Kind": "buff",
      "Targets": [
-      "qijun-yujin",
-      "qijun-pangde"
+      "qijun-yujin"
      ],
      "Stat": "attack",
      "Value": -20,
@@ -692,8 +354,7 @@
     {
      "Kind": "buff",
      "Targets": [
-      "qijun-yujin",
-      "qijun-pangde"
+      "qijun-yujin"
      ],
      "Stat": "mind",
      "Value": -20,
@@ -702,8 +363,7 @@
     {
      "Kind": "buff",
      "Targets": [
-      "qijun-yujin",
-      "qijun-pangde"
+      "qijun-yujin"
      ],
      "Stat": "defense",
      "Value": -20,
@@ -712,8 +372,7 @@
     {
      "Kind": "buff",
      "Targets": [
-      "qijun-yujin",
-      "qijun-pangde"
+      "qijun-yujin"
      ],
      "Stat": "agility",
      "Value": -20,
@@ -722,8 +381,7 @@
     {
      "Kind": "buff",
      "Targets": [
-      "qijun-yujin",
-      "qijun-pangde"
+      "qijun-yujin"
      ],
      "Stat": "morale",
      "Value": -20,
@@ -734,75 +392,20 @@
      "Lines": [
       {
        "Actor": "yujin",
-       "Text": "물이 이리 불어날 줄이야…… 전군, 제방으로 올라 버텨라!",
+       "Text": "물이 턱밑까지 찼다! 흩어지지 말고 대오를 유지하라!",
        "Listener": "all"
       },
       {
-       "Actor": "pangde",
-       "Text": "물러설 곳은 없다! 기병들이 발이 묶였다면 내가 앞장서 활을 쏘겠다!",
+       "Actor": "caimao",
+       "Text": "우 장군, 내가 물 위를 막겠다! 장윤, 전선을 앞으로 붙여라!",
        "Listener": "all"
       },
       {
        "Actor": "guanyu",
-       "Text": "칠군이 물에 잠겨 꼼짝 못 하는구나. 전군, 배를 몰아 우금과 방덕의 무리를 단숨에 쓸어 버려라!",
+       "Text": "물에 갇힌 칠군과 낡은 배 몇 척이로군. 전군, 한꺼번에 밀어붙여라!",
        "Listener": "all"
       }
      ]
-    }
-   ]
-  },
-  {
-   "ID": "pangde-ambition",
-   "Every": 1,
-   "If": [
-    "turnstart:enemy",
-    "alive:pangde"
-   ],
-   "Do": [
-    {
-     "Kind": "buff",
-     "Targets": [
-      "pangde"
-     ],
-     "Stat": "attack",
-     "Value": 20,
-     "Turns": 2
-    },
-    {
-     "Kind": "buff",
-     "Targets": [
-      "pangde"
-     ],
-     "Stat": "mind",
-     "Value": 20,
-     "Turns": 2
-    },
-    {
-     "Kind": "buff",
-     "Targets": [
-      "pangde"
-     ],
-     "Stat": "defense",
-     "Value": 20,
-     "Turns": 2
-    },
-    {
-     "Kind": "buff",
-     "Targets": [
-      "pangde"
-     ],
-     "Stat": "agility",
-     "Value": 20,
-     "Turns": 2
-    },
-    {
-     "Kind": "buff",
-     "Targets": [
-      "pangde"
-     ],
-     "Stat": "morale",
-     "Value": 20,
-     "Turns": 2
     }
    ]
   },
@@ -817,13 +420,23 @@
      "Lines": [
       {
        "Actor": "yujin",
-       "Text": "이 물 위에서 병사들을 더 죽일 수는 없다…… 창을 거두고 항복하겠소.",
+       "Text": "더 버티면 남은 병사들까지 물귀신이 된다. 무기를 내려놓겠다.",
        "Listener": "guanyu"
       },
       {
        "Actor": "guanyu",
-       "Text": "우금이 스스로 항복하다니…… 의외로군. 무기를 거두고 배에 태워라.",
-       "Listener": "all"
+       "Text": "조조의 절월을 쥔 대장이 목숨을 구걸하는가.",
+       "Listener": "yujin"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "yujin",
+       "Text": "치욕은 내가 감당하겠다. 병사들만은 살려 달라.",
+       "Listener": "guanyu"
       }
      ]
     }

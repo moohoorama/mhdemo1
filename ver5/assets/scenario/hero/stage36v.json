@@ -213,6 +213,50 @@
    "Policy": "hold",
    "Faction": "shu",
    "Facing": "SE"
+  },
+  {
+   "Character": "panjun",
+   "X": 15,
+   "Y": 14,
+   "AI": true,
+   "Rank": "officer",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "NE"
+  },
+  {
+   "Character": "xihong",
+   "X": 17,
+   "Y": 14,
+   "AI": true,
+   "Rank": "officer",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "NE"
+  },
+  {
+   "Character": "shiren",
+   "X": 13,
+   "Y": 16,
+   "AI": true,
+   "Rank": "officer",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "NW"
+  },
+  {
+   "Character": "haopu",
+   "X": 20,
+   "Y": 16,
+   "AI": true,
+   "Rank": "officer",
+   "Group": "gate-guards",
+   "Policy": "hold",
+   "Faction": "shu",
+   "Facing": "SE"
   }
  ],
  "Enemies": [
@@ -1006,20 +1050,75 @@
      "Lines": [
       {
        "Actor": "guanyu",
-       "Text": "자방! 문을 닫고 있으시오! 내가 북쪽에서 여몽의 등을 친다!",
-       "Listener": "mifang"
+       "Text": "오나라 놈들, 뒤통수를 치다니. 전군, 저 쥐새끼 같은 것들을 도륙하라!",
+       "Listener": "all"
       },
       {
        "Actor": "mifang",
-       "Text": "관 장군께서 오셨다! 성문 근위병들은 한 발짝도 물러서지 말고 문턱을 지켜라!",
-       "Listener": "all"
-      },
-      {
-       "Actor": "lumeng",
-       "Text": "콜록…… 관우가 벌써 내려왔단 말인가! 전군, 북쪽을 막으며 강릉 성안을 밀어붙여라!",
+       "Text": "원군이다, 원군이야! 천하 제일 관운장이 오셨다! 이제 천하의 검이 도착했으니 우리는 천하의 방패가 된다! 모두 조금만 더 버텨라!!",
        "Listener": "all"
       }
      ]
+    }
+   ]
+  },
+  {
+   "ID": "jiangling-defense-buff",
+   "Every": 1,
+   "If": [
+    "round>=1",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "attack",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "defense",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "mind",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "agility",
+     "Value": 20,
+     "Turns": 2
+    },
+    {
+     "Kind": "buff",
+     "Targets": [
+      "mifang",
+      "gate-guards"
+     ],
+     "Stat": "morale",
+     "Value": 20,
+     "Turns": 2
     }
    ]
   },

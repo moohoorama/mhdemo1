@@ -7153,6 +7153,138 @@
      ]
     }
    }
+  },
+  "panjun": {
+   "Name": "반준",
+   "Biography": "자는 승명. 형주 무릉 출신의 명사로 관우의 치중종사를 맡아 형주 행정을 돌본다.",
+   "Class": "minister",
+   "Stats": [
+    58,
+    42,
+    82,
+    60,
+    62,
+    74
+   ],
+   "Level": 20,
+   "Traits": [
+    "first_aid"
+   ],
+   "Learn": [
+    "first_aid"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "strategist",
+    "Palette": {
+     "themeA": "#1b4f72",
+     "themeB": "#f4d03f",
+     "themeC": "#d4e6f1",
+     "iron": "#e5e7e9"
+    }
+   }
+  },
+  "shiren": {
+   "Name": "사인",
+   "Biography": "자는 군의. 공안성을 지키는 형주 장수로 관우 휘하에서 후방 수비를 맡는다.",
+   "Class": "heavy_infantry",
+   "Stats": [
+    68,
+    66,
+    52,
+    58,
+    54,
+    60
+   ],
+   "Level": 20,
+   "Traits": [
+    "grit"
+   ],
+   "Learn": [
+    "grit"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "heavy_infantry",
+    "Palette": {
+     "themeA": "#4a5a7a",
+     "iron": "#c8b890"
+    }
+   }
+  },
+  "haopu": {
+   "Name": "학보",
+   "Biography": "자는 자태. 영릉 태수를 지낸 형주 문무 겸비의 장수로 강릉 수비에 합류한다.",
+   "Class": "heavy_infantry",
+   "Stats": [
+    70,
+    64,
+    66,
+    60,
+    56,
+    64
+   ],
+   "Level": 20,
+   "Traits": [
+    "tenacity"
+   ],
+   "Learn": [
+    "tenacity"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "heavy_infantry",
+    "Palette": {
+     "themeA": "#7a4a3a",
+     "iron": "#d0c8b0"
+    }
+   }
+  },
+  "xihong": {
+   "Name": "습굉",
+   "Biography": "형주 양양의 명문 습씨 출신 문관. 강릉에서 군정과 수성 방비를 보좌한다.",
+   "Class": "minister",
+   "Stats": [
+    55,
+    38,
+    78,
+    58,
+    60,
+    72
+   ],
+   "Level": 20,
+   "Traits": [
+    "fortune"
+   ],
+   "Learn": [
+    "fortune"
+   ],
+   "Equipment": [
+    "bamboo_fan",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "strategist",
+    "Palette": {
+     "themeA": "#6c3483",
+     "themeB": "#f5b041",
+     "themeC": "#ebdef0",
+     "iron": "#d5dbdb"
+    }
+   }
   }
  }
 }

@@ -1,257 +1,125 @@
 {
  "Scenes": {
-  "c35v-weicamp": {
+  "c35v-wei": {
    "Map": "S_fancheng_camp",
    "Music": "suno-story",
-   "Nodes": [
-    "c35v-weicamp",
-    "c35v-a01",
-    "c35v-a02",
-    "c35v-a03"
-   ],
+   "Nodes": ["c35v-wei", "c35v-a01", "c35v-a02", "c35v-a03", "c35v-a04", "c35v-a05", "c35v-a06", "c35v-a07", "c35v-a08"],
    "Cast": {
-    "우금": {
-     "At": [
-      10.75,
-      8.25
-     ],
-     "Face": "SW"
-    },
-    "방덕": {
-     "At": [
-      10.75,
-      10.25
-     ],
-     "Face": "NE"
-    }
+    "우금": {"At": [10.75, 8.25], "Face": "SW"},
+    "채모": {"At": [10.75, 10.25], "Face": "NE"}
    },
    "Beats": {
     "c35v-a01": [
      [
-      [
-       {
-        "Actor": "방덕",
-        "Play": "action"
-       }
-      ]
+      [{"Actor": "채모", "Play": "action"}]
      ]
     ],
-    "c35v-a02": [
+    "c35v-a04": [
      [
-      [
-       {
-        "Actor": "우금",
-        "Play": "action"
-       }
-      ]
+      [{"Actor": "우금", "Play": "action"}]
      ]
     ],
-    "c35v-a03": [
+    "c35v-a06": [
      [
-      [
-       {
-        "Actor": "방덕",
-        "Face": "SW"
-       }
-      ]
+      [{"Actor": "채모", "Move": [10.75, 9.5], "Face": "NE"}],
+      [{"Actor": "채모", "Play": "action"}]
+     ]
+    ],
+    "c35v-a07": [
+     [
+      [{"Actor": "우금", "Play": "action"}]
+     ]
+    ],
+    "c35v-a08": [
+     [
+      [{"Actor": "채모", "Face": "SW"}]
      ]
     ]
    }
   },
-  "c35v-xiangyang": {
+  "c35v-start": {
    "Map": "S_xuzhou_hall",
    "Music": "mystical-china",
-   "Nodes": [
-    "c35v-xiangyang",
-    "c35v-b01",
-    "c35v-b02",
-    "c35v-b03",
-    "c35v-b04",
-    "c35v-b05"
-   ],
+   "Nodes": ["c35v-start", "c35v-b01", "c35v-b02", "c35v-b03", "c35v-b04", "c35v-b05", "c35v-b06", "c35v-b07", "c35v-b08", "c35v-b09", "c35v-b10", "c35v-b11"],
    "Cast": {
-    "관우": {
-     "At": [
-      4,
-      1
-     ],
-     "Face": "SW",
-     "Pose": "sit"
-    },
-    "전령": {
-     "At": [
-      4,
-      5
-     ],
-     "Face": "NE",
-     "Sprite": "messenger",
-     "Faction": "shu"
-    },
-    "관평": {
-     "At": [
-      3,
-      4
-     ],
-     "Face": "NE"
-    },
-    "마량": {
-     "At": [
-      6,
-      3
-     ],
-     "Face": "NW"
-    },
-    "주창": {
-     "At": [
-      2,
-      3
-     ],
-     "Face": "SE"
-    }
+    "관우": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
+    "전령": {"At": [4, 5], "Face": "NE", "Faction": "shu", "Sprite": "messenger"},
+    "관평": {"At": [3, 4], "Face": "NE"},
+    "마량": {"At": [6, 3], "Face": "NW"},
+    "서서": {"At": [2, 3], "Face": "SE"}
    },
    "Beats": {
-    "c35v-b02": [
+    "c35v-b01": [
      [
-      [
-       {
-        "Actor": "관우",
-        "Pose": "idle"
-       },
-       {
-        "Actor": "관우",
-        "Face": "SW"
-       }
-      ]
+      [{"Actor": "전령", "Move": [4, 3.5], "Face": "NE"}]
+     ]
+    ],
+    "c35v-b03": [
+     [
+      [{"Actor": "관우", "Pose": "idle"}, {"Actor": "관우", "Face": "SW"}],
+      [{"Actor": "전령", "Move": [4, 6.5], "Face": "SW"}]
+     ]
+    ],
+    "c35v-b04": [
+     [
+      [{"Actor": "마량", "Face": "NE"}, {"Actor": "관우", "Face": "SE"}]
      ]
     ],
     "c35v-b05": [
      [
-      [
-       {
-        "Actor": "관우",
-        "Play": "action"
-       }
-      ]
+      [{"Actor": "서서", "Face": "NE"}, {"Actor": "관우", "Face": "NW"}]
+     ]
+    ],
+    "c35v-b06": [
+     [
+      [{"Actor": "관평", "Move": [3.5, 3.25], "Face": "NE"}, {"Actor": "관우", "Face": "SW"}]
+     ]
+    ],
+    "c35v-b08": [
+     [
+      [{"Actor": "서서", "Play": "action"}]
+     ]
+    ],
+    "c35v-b10": [
+     [
+      [{"Actor": "관우", "Face": "SW"}]
+     ]
+    ],
+    "c35v-b11": [
+     [
+      [{"Actor": "관우", "Play": "action"}]
      ]
     ]
    }
   },
   "c35v-after": {
    "Map": "S_fancheng_camp",
-   "Music": "mystical-china",
-   "Nodes": [
-    "c35v-after",
-    "c35v-c01",
-    "c35v-c02",
-    "c35v-c03"
-   ],
-   "Cast": {
-    "관우": {
-     "At": [
-      10.75,
-      8.25
-     ],
-     "Face": "SW"
-    },
-    "관평": {
-     "At": [
-      9.25,
-      9.75
-     ],
-     "Face": "NE"
-    },
-    "우금": {
-     "At": [
-      11.75,
-      10.25
-     ],
-     "Face": "NE"
-    }
-   },
-   "Beats": {
-    "c35v-c02": [
-     [
-      [
-       {
-        "Actor": "관우",
-        "Face": "SE"
-       },
-       {
-        "Actor": "우금",
-        "Face": "NW"
-       }
-      ]
-     ]
-    ],
-    "c35v-c03": [
-     [
-      [
-       {
-        "Actor": "우금",
-        "Move": [
-         11.75,
-         13.25
-        ],
-        "Face": "SW"
-       }
-      ]
-     ]
-    ]
-   }
-  },
-  "c35v-after2": {
-   "Map": "S_fancheng_camp",
    "Music": "suno-story",
-   "Nodes": [
-    "c35v-after2",
-    "c35v-d01",
-    "c35v-d02",
-    "c35v-d03",
-    "c35v-d04",
-    "c35v-d05"
-   ],
+   "Nodes": ["c35v-after", "c35v-c01", "c35v-c02", "c35v-c03", "c35v-c04", "c35v-c05", "c35v-c06", "c35v-c07", "c35v-c08", "c35v-c09", "c35v-c10"],
    "Cast": {
-    "관우": {
-     "At": [
-      10.75,
-      8.25
-     ],
-     "Face": "SW"
-    },
-    "관평": {
-     "At": [
-      9.75,
-      10.25
-     ],
-     "Face": "NE"
-    },
-    "마량": {
-     "At": [
-      11.75,
-      10.25
-     ],
-     "Face": "NE"
-    }
+    "관우": {"At": [10.75, 8.25], "Face": "SW"},
+    "관평": {"At": [9.75, 10.25], "Face": "NE"},
+    "마량": {"At": [11.75, 10.25], "Face": "NE"}
    },
    "Beats": {
-    "c35v-d03": [
+    "c35v-c01": [
      [
-      [
-       {
-        "Actor": "관우",
-        "Play": "action"
-       }
-      ]
+      [{"Actor": "관평", "Play": "action"}]
      ]
     ],
-    "c35v-d05": [
+    "c35v-c04": [
      [
-      [
-       {
-        "Actor": "관우",
-        "Face": "SW"
-       }
-      ]
+      [{"Actor": "마량", "Move": [11.5, 9.5], "Face": "NW"}, {"Actor": "관우", "Face": "SE"}]
+     ]
+    ],
+    "c35v-c07": [
+     [
+      [{"Actor": "관우", "Play": "action"}]
+     ]
+    ],
+    "c35v-c10": [
+     [
+      [{"Actor": "관우", "Face": "SW"}, {"Actor": "관우", "Play": "action"}]
      ]
     ]
    }

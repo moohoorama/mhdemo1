@@ -1,3 +1,13 @@
+## 2026-12-17 자웅일대검 연전 1단 하향 및 낙양 병법서 점원 대사 수정
+
+- `ver5/assets/data_reform/equipment.json`: `twin_swords`(자웅일대검)의 특성을 `relentless_2`(연전 2단)에서 `relentless`(연전 1단)로 변경하고 설명 문구를 맞춤.
+- `ver5/assets/scenario/hero/explore03.json`: 낙양 `도구점 점원`의 병법서 안내 대사를 낙양·업·하비·양양·성도 등 대도시에서 판매하며 "허창? 거기도 큰 도시가 되면 팔겠지요."라고 덧붙이는 대사로 수정 — 반동탁 이전 시대에 허창이 아직 대도시가 아니었던 고증 반영. 결과: `result/20261217/twin-swords-and-luoyang-bookshop/summary.md`.
+
+## 2026-12-17 전투맵 이동 가능 칸 파동 밝기 애니메이션 적용
+
+- `ver5/internal/gui/command.go`: `order`에 `moveCosts map[content.Point]int`와 `setMoveOptions()`를 추가해 이동 가능 칸별 소모 이동력을 캐시하고, `orderMarks`의 `"move"` 단계에서 `moveWaveColor()`로 2초 주기(60fps 기준 120프레임)의 `math.Sin((frame - cost*15) / 120 * 2π)` 파동 밝기·투명도 변조(RGB `±18%`, Alpha `±22`)를 적용 — 아군 위치를 중심으로 소모 이동력 마름모 윤곽을 따라 바깥쪽으로 은은하게 퍼져나가는 이동 범위 연출 구현.
+- `ver5/internal/gui/move_wave_test.go`: `moveWaveColor`의 2초 주기 반복 및 소모 이동력 증가에 따른 바깥쪽 위상 지연(파동 전파)을 검증하는 단위 테스트 추가. 결과: `result/20261217/move-range-ripple/summary.md`.
+
 ## 2026-12-16 Android 버그리포팅 텍스트 입력 누락 및 키보드 닫기 불가 수정
 
 - `ver5/internal/gui/bug_report.go`: `bugReportInput()`에서 `AndroidTextInput != nil`일 때 `exp/textinput.Composer.Update()` 호출을 건너뛰고 뒤로가기(`KeyEscape`)만 처리하도록 수정 — Android에서 매 프레임 Ebitengine `exp/textinput`이 `EbitenView`에 IME를 강제 재활성화해 한글 음절이 누락되고 소프트 키보드가 닫히지 않던 문제 해소, 입력은 네이티브 `RequestAndroidTextInput` 다이얼로그로 일원화.
@@ -7345,3 +7355,5 @@
 - `ver5/assets/scenario/hero/story32r.json`, `ver5/assets/graphics/maps/S_fushui_camp.json`, `ver5/assets/scenes/ch32r.json`: `c32r-a06`/`c32r-a07`에서 엄안 "목 잘리는 장수는 없다" 일화 자체 제거, `S_fushui_camp` 좁은 목책 울타리 제거 및 화면 사방 너머까지 이어지는 대형 진채(군막·깃발·무기 거치대·모닥불·보급품 130개)로 확장, `c32r-start` 고정 병사 14명 분산 배치 — 사용자 피드백 2건 반영.
 - `ver5/assets/graphics/maps/S_fushui_camp.json`: 중앙 지휘 본진과 외곽 병사 숙영·보급 구역을 `bashu_fence` 목책 16개로 깔끔하게 구획하고 오브젝트를 130개→66개로 줄 맞춰 정돈 — 난잡함 해소 및 대군 진채 중심부 구도 확립.
 - `ver5/tools/doteditor/units/veteran_officer*_noncombat.yaml`, `ver5/assets/sprites/veteran_officer*_noncombat.spr`, `ver5/assets/data*/characters_story.json`, `ver5/internal/gui/uidemo_scenenode.go`: `huangzhong_noncombat` 기반 범용 노장 비전투 스프라이트 8색 세트 제작·빌드 및 엄안(`yanyan`) 적용(`veteran_officer_green_noncombat`); `uidemo_scenenode`의 `storySoFar`가 연의 루트 캡처 시 `flag-mode-virtual`을 상속하던 버그 수정 — 노장 비전투 시인성 확보 및 연의 3막 유비 일러스트(`liubei_late.png`) 정상 출력.
+- `ver5/assets/scenario/hero/story35v.json`, `ver5/assets/scenario/hero/stage35v.json`, `ver5/assets/scenes/ch35v.json`: 35v장(우금 수몰 · 관우의 미방 신뢰 회군, 가상 루트) 재작성 대본 및 연출 반영(나레이션 0줄, 전투 6줄, 관우의 미방 신뢰 회군 결단).
+- `ver5/assets/scenario/hero/story36v.json`, `ver5/assets/scenario/hero/stage36v.json`, `ver5/assets/scenes/ch36v.json`, `ver5/assets/data*/characters_story.json`: 36v장(강릉 수성 · 미방의 충성, 가상 루트) `c36v-start` 제거 후 바로 `B36V` 전투 진입, 강릉성 수비 동맹군 4명(`panjun`·`xihong` 상서, `shiren`·`haopu` 보병) 추가 및 매턴 성내 아군 전군 5대 능력치 버프 구현, `c36v-after` 5줄 대본·연출 반영.
