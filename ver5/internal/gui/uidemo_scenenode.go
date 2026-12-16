@@ -69,6 +69,11 @@ func storySoFar(g *Game, node string) error {
 			}
 		}
 	}
+	// Romance-route nodes (e.g. c32r-start) should not inherit virtual-route flags
+	// accumulated while scanning earlier virtual branch nodes in flat file order.
+	if isRomanceNode(node) {
+		delete(st.Flags, "flag-mode-virtual")
+	}
 	if def, _ := g.scenes.For(node); def != nil {
 		if walk := g.S.Engine.ExploreFile(); walk != nil {
 			for _, area := range sorted(walk.Areas) {
@@ -85,4 +90,15 @@ func storySoFar(g *Game, node string) error {
 	}
 	g.S.Engine = e
 	return nil
+}
+
+func isRomanceNode(id string) bool {
+	if len(id) < 4 || id[0] != 'c' {
+		return false
+	}
+	i := 1
+	for i < len(id) && id[i] >= '0' && id[i] <= '9' {
+		i++
+	}
+	return i > 1 && i+1 < len(id) && id[i] == 'r' && id[i+1] == '-'
 }

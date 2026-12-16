@@ -1,6 +1,6 @@
 {
  "ID": "B32R",
- "Name": "낙성 재공략 · 금안교",
+ "Name": "낙성 전투",
  "Faction": "wei",
  "StrictVictory": false,
  "Armies": [
@@ -364,19 +364,19 @@
      "Kind": "say",
      "Lines": [
       {
+       "Actor": "zhangren",
+       "Text": "유비의 원군이 왔느냐! 낙성 문턱은 한 발짝도 못 넘는다!",
+       "Listener": "all"
+      },
+      {
        "Actor": "liubei",
-       "Text": "사원의 넋이 아직 이 골짜기에 있소. 오늘은 반드시 낙성을 연다!",
+       "Text": "장임은 굳센 장수니 정면으로 밀지 마시오. 금안교 너머로 끌어들이세!",
        "Listener": "all"
       },
       {
        "Actor": "zhangfei",
-       "Text": "장임 이놈, 내 형님과 방 군사께 감히 화살을 쏴?! 이 장익덕이 네 목을 치러 왔다!",
+       "Text": "장임 이놈아! 쥐새끼처럼 성 안에만 처박혀 있을 겨? 나와서 한 판 붙어 보랑께!",
        "Listener": "zhangren"
-      },
-      {
-       "Actor": "zhangren",
-       "Text": "장비까지 올라왔구나! 허나 낙성 성벽과 동쪽 길목은 쉽게 내주지 않는다. 전군, 놈들을 막아라!",
-       "Listener": "all"
       }
      ]
     }
@@ -389,16 +389,6 @@
     "alive:zhangren"
    ],
    "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhangren",
-       "Text": "장비의 기세가 예사롭지 않다…… 성 안을 지나 서쪽 금안교로 물러나 전열을 가다듬겠다!",
-       "Listener": "zhangfei"
-      }
-     ]
-    },
     {
      "Kind": "ai",
      "Targets": [
@@ -417,16 +407,6 @@
     "!duel:b32r-zhangfei-zhangren"
    ],
    "Do": [
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhangren",
-       "Text": "동쪽 전선이 밀리고 있다! 서쪽 금안교 너머로 물러나 다시 태세를 갖추겠다!",
-       "Listener": "all"
-      }
-     ]
-    },
     {
      "Kind": "ai",
      "Targets": [
@@ -464,13 +444,13 @@
      "Kind": "say",
      "Lines": [
       {
-       "Actor": "zhugeliang",
-       "Text": "주공, 금안교 서쪽에 복병을 세웠습니다. 장임을 이쪽으로 몰아 주십시오.",
-       "Listener": "liubei"
+       "Actor": "zhaoyun",
+       "Text": "장임, 이미 늦었소! 금안교는 끊겼고 퇴로는 막혔소!",
+       "Listener": "zhangren"
       },
       {
-       "Actor": "zhaoyun",
-       "Text": "금안교는 제가 막겠습니다! 장임을 잡는 대로 서문으로 곧장 합류하겠습니다!",
+       "Actor": "zhugeliang",
+       "Text": "이제 퇴로는 없다. 장임을 생포하라!",
        "Listener": "all"
       }
      ]
@@ -502,14 +482,9 @@
      "Kind": "say",
      "Lines": [
       {
-       "Actor": "zhugeliang",
-       "Text": "장임 장군, 금안교까지 잘 오셨소. 앞에는 조운이, 뒤에는 익덕이 있으니 이제 도망칠 곳은 없소!",
-       "Listener": "zhangren"
-      },
-      {
        "Actor": "zhangren",
-       "Text": "뭣이…… 금안교 건너편까지 복병을 묻어 두었단 말이냐!",
-       "Listener": "zhugeliang"
+       "Text": "입만 산 놈이! 전군, 금안교를 넘어 저 자의 목을 베어라!",
+       "Listener": "zhangfei"
       }
      ]
     },
@@ -519,6 +494,24 @@
       "zhangren"
      ],
      "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "b32r-zhangren-defeated",
+   "If": [
+    "defeated:zhangren"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangren",
+       "Text": "크윽, 제갈량의 덫이었구나! 나를 베어라!",
+       "Listener": "all"
+      }
+     ]
     }
    ]
   }
@@ -692,5 +685,10 @@
     }
    ]
   }
+ ],
+ "Excluded": [
+  "maliang",
+  "jiangwan",
+  "fangong"
  ]
 }

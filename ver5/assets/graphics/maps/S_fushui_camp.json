@@ -16,123 +16,68 @@
   "val": 0.84
  },
  "ground": [
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  "....................................................................",
-  ".......................d....d.......dd.d...d........................",
-  "......................ddddddddddddddddddddddddd.....................",
-  ".....................dddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................dddddddddddddddddddddddddd....................",
-  "......................dddddddddddddddddddddddddd....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................dddddddddddddddddddddddddd....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  ".....................dddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................ddddddddddddddddddddddddd.....................",
-  "......................dddddddddddddddddddddddddd....................",
-  ".........................d...d.dddddddd.d...dd.d....................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd..............................",
-  "...............................ddddddd.............................."
+  ".......dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.d......",
+  "......dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd......",
+  "......d.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.......",
+  ".......dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.d......",
+  "......dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd......",
+  "......d.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.......",
+  ".dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd.d",
+  "dd.dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd",
+  "d.dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd.",
+  ".dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd.d",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  ".dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd.d",
+  "dd.dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd",
+  "d.dd.dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.dd.dd.",
+  ".......dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.d......",
+  "......dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd......",
+  "......d.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.......",
+  ".......dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd.d......",
+  "......dd.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd......",
+  "......d.dd.dd.dd.dd.dd.ddddddddddddddddddddddd.dd.dd.dd.dd.dd......."
  ],
  "objects": [
-  [
-   "stree_bamboo_0",
-   18,
-   18
-  ],
-  [
-   "stree_bamboo_1",
-   24,
-   16
-  ],
-  [
-   "stree_pine_1",
-   42,
-   16
-  ],
-  [
-   "stree_bamboo_0",
-   48,
-   18
-  ],
-  [
-   "stree_bamboo_1",
-   50,
-   24
-  ],
-  [
-   "stree_bamboo_0",
-   50,
-   32
-  ],
-  [
-   "stree_pine_0",
-   16,
-   26
-  ],
-  [
-   "stree_pine_1",
-   18,
-   42
-  ],
-  [
-   "stree_bamboo_1",
-   46,
-   44
-  ],
-  [
-   "stree_pine_0",
-   28,
-   16
-  ],
-  [
-   "stree_bamboo_0",
-   36,
-   16
-  ],
   [
    "command_tent",
    34,
@@ -164,109 +109,480 @@
    29
   ],
   [
-   "tent_round",
-   26,
-   27
+   "banner",
+   20,
+   20
   ],
   [
-   "tent_round",
+   "banner",
+   26,
+   20
+  ],
+  [
+   "banner",
    42,
-   27
+   20
+  ],
+  [
+   "banner",
+   48,
+   20
+  ],
+  [
+   "banner",
+   20,
+   38
+  ],
+  [
+   "banner",
+   48,
+   38
   ],
   [
    "weapon_rack",
-   26,
-   33
+   20,
+   23
+  ],
+  [
+   "weapon_rack",
+   48,
+   23
   ],
   [
    "armor_stand",
-   42,
-   33
+   20,
+   37
   ],
   [
-   "grain_sack",
-   25,
+   "armor_stand",
+   48,
    37
+  ],
+  [
+   "brazier",
+   29,
+   41
+  ],
+  [
+   "brazier",
+   39,
+   41
+  ],
+  [
+   "tent",
+   22,
+   8
+  ],
+  [
+   "tent",
+   27,
+   8
+  ],
+  [
+   "tent",
+   22,
+   13
+  ],
+  [
+   "tent",
+   27,
+   13
+  ],
+  [
+   "tent",
+   41,
+   8
+  ],
+  [
+   "tent",
+   46,
+   8
+  ],
+  [
+   "tent",
+   41,
+   13
+  ],
+  [
+   "tent",
+   46,
+   13
+  ],
+  [
+   "banner",
+   30,
+   16
+  ],
+  [
+   "banner",
+   38,
+   16
+  ],
+  [
+   "campfire",
+   24,
+   16
+  ],
+  [
+   "campfire",
+   44,
+   16
+  ],
+  [
+   "tent_round",
+   8,
+   22
+  ],
+  [
+   "tent_round",
+   14,
+   22
+  ],
+  [
+   "banner",
+   16,
+   25
   ],
   [
    "grain_cart",
-   41,
+   8,
+   34
+  ],
+  [
+   "grain_cart",
+   13,
+   34
+  ],
+  [
+   "grain_sack",
+   8,
    37
   ],
   [
-   "watchtower",
-   24,
-   39
+   "grain_sack",
+   11,
+   37
   ],
   [
-   "watchtower",
-   44,
-   39
+   "cauldron",
+   14,
+   37
   ],
   [
-   "antler_barrier_v",
+   "water_bucket",
+   16,
+   35
+  ],
+  [
+   "tent",
+   55,
+   22
+  ],
+  [
+   "tent",
+   61,
+   22
+  ],
+  [
+   "banner",
+   52,
+   25
+  ],
+  [
+   "tent_round",
+   55,
+   35
+  ],
+  [
+   "tent_round",
+   61,
+   35
+  ],
+  [
+   "weapon_rack",
+   52,
+   35
+  ],
+  [
+   "campfire",
+   58,
+   29
+  ],
+  [
+   "tent",
+   22,
+   45
+  ],
+  [
+   "tent",
+   27,
+   45
+  ],
+  [
+   "tent_round",
+   22,
+   51
+  ],
+  [
+   "shield_wall",
+   26,
+   52
+  ],
+  [
+   "campfire",
+   25,
+   48
+  ],
+  [
+   "banner",
    29,
    42
   ],
   [
-   "antler_barrier_v",
+   "tent",
+   41,
+   45
+  ],
+  [
+   "tent",
+   46,
+   45
+  ],
+  [
+   "tent_round",
+   46,
+   51
+  ],
+  [
+   "shield_wall",
+   42,
+   52
+  ],
+  [
+   "campfire",
+   43,
+   48
+  ],
+  [
+   "banner",
    39,
    42
+  ],
+  [
+   "tent",
+   10,
+   10
+  ],
+  [
+   "tent",
+   58,
+   10
+  ],
+  [
+   "tent",
+   10,
+   48
+  ],
+  [
+   "tent",
+   58,
+   48
+  ],
+  [
+   "stree_bamboo_0",
+   4,
+   6
+  ],
+  [
+   "stree_pine_0",
+   63,
+   6
+  ],
+  [
+   "stree_bamboo_1",
+   4,
+   54
+  ],
+  [
+   "stree_pine_1",
+   63,
+   54
   ]
  ],
  "walls": [
   [
    "bashu_fence",
    [
-    22,
-    22
+    18,
+    18
    ],
    [
-    46,
-    22
+    30,
+    18
    ]
   ],
   [
    "bashu_fence",
    [
-    22,
-    22
+    38,
+    18
    ],
    [
-    22,
-    40
+    50,
+    18
    ]
   ],
   [
    "bashu_fence",
    [
-    46,
-    22
-   ],
-   [
-    46,
-    40
-   ]
-  ],
-  [
-   "bashu_fence",
-   [
-    22,
+    18,
     40
    ],
    [
-    31,
+    29,
     40
    ]
   ],
   [
    "bashu_fence",
    [
-    37,
+    39,
     40
    ],
    [
-    46,
+    50,
+    40
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    18,
+    18
+   ],
+   [
+    18,
+    26
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    18,
+    32
+   ],
+   [
+    18,
+    40
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    50,
+    18
+   ],
+   [
+    50,
+    26
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    50,
+    32
+   ],
+   [
+    50,
+    40
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    18,
+    4
+   ],
+   [
+    18,
+    16
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    50,
+    4
+   ],
+   [
+    50,
+    16
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    18,
+    42
+   ],
+   [
+    18,
+    55
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    50,
+    42
+   ],
+   [
+    50,
+    55
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    4,
+    18
+   ],
+   [
+    16,
+    18
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    4,
+    40
+   ],
+   [
+    16,
+    40
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    52,
+    18
+   ],
+   [
+    64,
+    18
+   ]
+  ],
+  [
+   "bashu_fence",
+   [
+    52,
+    40
+   ],
+   [
+    64,
     40
    ]
   ]

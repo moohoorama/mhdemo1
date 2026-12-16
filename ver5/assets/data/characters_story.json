@@ -5247,7 +5247,8 @@
       "#cfc4ab",
       "#7d735e"
      ]
-    }
+    },
+    "NoPortrait": true
    },
    "Playable": true
   },
@@ -5276,7 +5277,25 @@
     "leather_armor"
    ],
    "Look": {
-    "Faction": "shu"
+    "Faction": "shu",
+    "NoPortrait": true,
+    "Palette": {
+     "themeA": [
+      "#e6d2a2",
+      "#b89f6b",
+      "#6b5a36"
+     ],
+     "themeB": [
+      "#4a6b8a",
+      "#2f4963",
+      "#182838"
+     ],
+     "iron": [
+      "#f0f4fa",
+      "#c2ccd9",
+      "#707a87"
+     ]
+    }
    }
   },
   "machong_wu": {
@@ -6360,6 +6379,7 @@
    ],
    "Look": {
     "Faction": "shu",
+    "Scene": "veteran_officer_green_noncombat",
     "Portrait": "yanyan",
     "Palette": {
      "iron": [
@@ -6980,7 +7000,7 @@
   "litong": {
    "Name": "이통",
    "Biography": "조조의 용장. 여남과 남양 일대를 지키며 굳건히 싸웠다.",
-   "Class": "royal_guard",
+   "Class": "guards",
    "Stats": [
     81,
     84,
@@ -6999,7 +7019,7 @@
     "counter_art"
    ],
    "Equipment": [
-    "iron_spear",
+    "iron_sword",
     "iron_armor"
    ],
    "Look": {
@@ -7075,6 +7095,343 @@
       "#4f5e78",
       "#323e52",
       "#1a212e"
+     ]
+    }
+   }
+  },
+  "mazhong": {
+   "Name": "마충",
+   "Biography": "동오 반장 휘하의 사마. 임저 일대의 험한 산길에 매복하여 퇴로를 끊는 데 능하다.",
+   "Class": "repeating_crossbow",
+   "Stats": [
+    72,
+    74,
+    62,
+    78,
+    70,
+    56
+   ],
+   "Level": 36,
+   "Traits": [
+    "anti_cavalry",
+    "pursuit"
+   ],
+   "Learn": [
+    "anti_cavalry",
+    "pursuit"
+   ],
+   "Equipment": [
+    "short_bow",
+    "leather_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "NoPortrait": true,
+    "Palette": {
+     "themeA": [
+      "#2f363d",
+      "#1b2026",
+      "#0d1014"
+     ],
+     "themeB": [
+      "#e8b84b",
+      "#b58928",
+      "#634810"
+     ],
+     "iron": [
+      "#d8e2eb",
+      "#9eb0bf",
+      "#56636e"
+     ]
+    }
+   }
+  },
+  "guanxing": {
+   "Name": "관흥",
+   "Biography": "자는 안국. 관우의 아들로 아버지의 원수를 갚기 위해 동오 원정 선봉에 나선 젊은 촉한 기병 장수.",
+   "Class": "royal_guard",
+   "Stats": [
+    72,
+    80,
+    52,
+    62,
+    48,
+    72
+   ],
+   "Level": 45,
+   "Traits": [
+    "charge_aim",
+    "intimidate"
+   ],
+   "Learn": [
+    "charge_aim",
+    "intimidate"
+   ],
+   "Equipment": [
+    "steel_spear",
+    "iron_armor"
+   ],
+   "Playable": true,
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "guanxing",
+    "Palette": {
+     "themeA": [
+      "#2ecc71",
+      "#1e8f4e",
+      "#0e4a27"
+     ],
+     "themeB": [
+      "#ffe066",
+      "#ccab2e",
+      "#705c12"
+     ],
+     "iron": [
+      "#f5f9fc",
+      "#c5d6e3",
+      "#6f8291"
+     ]
+    }
+   }
+  },
+  "shamoke": {
+   "Name": "사마가",
+   "Biography": "무릉 만이의 왕. 촉한의 부름을 받아 산길을 넘어 서릉 전선에 참전한 맹장.",
+   "Class": "outlaw",
+   "Stats": [
+    52,
+    84,
+    46,
+    74,
+    88,
+    72
+   ],
+   "Level": 45,
+   "Traits": [
+    "grit",
+    "pursuit"
+   ],
+   "Learn": [
+    "grit",
+    "pursuit"
+   ],
+   "Equipment": [
+    "copper_sword",
+    "cotton_clothes"
+   ],
+   "Look": {
+    "Faction": "barbarian",
+    "Portrait": "shamoke",
+    "Palette": {
+     "themeA": [
+      "#8e44ad",
+      "#5b2c6f",
+      "#2e123b"
+     ],
+     "themeB": [
+      "#1abc9c",
+      "#117a65",
+      "#083d32"
+     ],
+     "themeC": [
+      "#fff3b0",
+      "#e0c25c",
+      "#8f7624"
+     ],
+     "iron": [
+      "#f7f9fa",
+      "#cad2d9",
+      "#727b85"
+     ],
+     "faction": [
+      "#ff2e63",
+      "#b8143e",
+      "#5e051c"
+     ]
+    }
+   }
+  },
+  "sunhuan": {
+   "Name": "손환",
+   "Biography": "자는 숙무. 손권의 조카이자 안동중랑장으로, 육손의 원군 없이 서릉 전선에서 촉한 대군을 맞선다.",
+   "Class": "guards",
+   "Stats": [
+    83,
+    74,
+    70,
+    56,
+    62,
+    68
+   ],
+   "Level": 45,
+   "Traits": [
+    "iron_lock",
+    "discipline"
+   ],
+   "Learn": [
+    "iron_lock",
+    "discipline"
+   ],
+   "Equipment": [
+    "steel_sword",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "Portrait": "sunhuan",
+    "Palette": {
+     "themeA": [
+      "#f5e6d3",
+      "#c9b399",
+      "#75634e"
+     ],
+     "themeB": [
+      "#d94136",
+      "#9e241b",
+      "#540e09"
+     ],
+     "iron": [
+      "#f2d68a",
+      "#bf9f4e",
+      "#695420"
+     ]
+    }
+   }
+  },
+  "liyi": {
+   "Name": "이이",
+   "Biography": "동오 손환 휘하의 선봉 장수. 서릉 제1진채를 지키다 관흥과 맞붙는다.",
+   "Class": "royal_guard",
+   "Stats": [
+    66,
+    72,
+    48,
+    60,
+    54,
+    52
+   ],
+   "Level": 42,
+   "Traits": [
+    "charge_aim"
+   ],
+   "Learn": [
+    "charge_aim"
+   ],
+   "Equipment": [
+    "steel_spear",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "NoPortrait": true,
+    "Palette": {
+     "themeA": [
+      "#f5ecd2",
+      "#ccbda0",
+      "#7a6f59"
+     ],
+     "themeB": [
+      "#2a528a",
+      "#17335c",
+      "#0a1a33"
+     ],
+     "iron": [
+      "#ffe082",
+      "#c7a33e",
+      "#6e581b"
+     ]
+    }
+   }
+  },
+  "xieqing": {
+   "Name": "사정",
+   "Biography": "동오 손환 휘하의 장수. 서릉 남쪽 제2진채를 지키다 장포와 맞붙는다.",
+   "Class": "guards",
+   "Stats": [
+    64,
+    70,
+    50,
+    58,
+    52,
+    50
+   ],
+   "Level": 42,
+   "Traits": [
+    "grit"
+   ],
+   "Learn": [
+    "grit"
+   ],
+   "Equipment": [
+    "steel_sword",
+    "iron_armor"
+   ],
+   "Look": {
+    "Faction": "wu",
+    "NoPortrait": true,
+    "Palette": {
+     "themeA": [
+      "#6e5245",
+      "#473228",
+      "#241711"
+     ],
+     "themeB": [
+      "#e09f5a",
+      "#ad7234",
+      "#5c3914"
+     ],
+     "iron": [
+      "#d4d9de",
+      "#9ea5ad",
+      "#585e66"
+     ]
+    }
+   }
+  },
+  "zhangbao_shu": {
+   "Name": "장포",
+   "Biography": "장비의 아들로 관흥과 의형제를 맺고 동오 원정 선봉에 나선 호방한 촉한 기병 장수.",
+   "Class": "royal_guard",
+   "Stats": [
+    70,
+    83,
+    51,
+    55,
+    62,
+    73
+   ],
+   "Level": 45,
+   "Traits": [
+    "roar",
+    "grit"
+   ],
+   "Learn": [
+    "roar",
+    "grit"
+   ],
+   "Equipment": [
+    "steel_spear",
+    "iron_armor"
+   ],
+   "Playable": true,
+   "Look": {
+    "Faction": "shu",
+    "Portrait": "zhangbao_shu",
+    "Palette": {
+     "themeA": [
+      "#222026",
+      "#121014",
+      "#060508"
+     ],
+     "themeB": [
+      "#ff3b30",
+      "#b81d13",
+      "#5e0904"
+     ],
+     "iron": [
+      "#85929e",
+      "#566573",
+      "#273746"
      ]
     }
    }

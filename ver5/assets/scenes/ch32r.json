@@ -3,24 +3,48 @@
   "c32r-start": {
    "Map": "S_fushui_camp",
    "Music": "suno-story",
-   "Nodes": ["c32r-start", "c32r-a01", "c32r-a02", "c32r-a03", "c32r-a04", "c32r-a05", "c32r-a06", "c32r-a07"],
+   "Nodes": ["c32r-start", "c32r-a01", "c32r-a02", "c32r-a03", "c32r-a04", "c32r-a05", "c32r-a06", "c32r-a07", "c32r-a08", "c32r-a09", "c32r-a10"],
    "Ambient": [{"CamAt": [17, 16]}],
    "Cast": {
     "유비": {"At": [17, 15], "Face": "SW"},
     "장비": {"At": [16, 17], "Face": "NE"},
     "엄안": {"At": [15, 17.5], "Face": "NE"},
     "제갈량": {"At": [18, 17], "Face": "NE"},
-    "조운": {"At": [19, 17.5], "Face": "NE"}
+    "조운": {"At": [19, 17.5], "Face": "NE"},
+    "촉군 보초#1": {"At": [15.5, 13.5], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
+    "촉군 보초#2": {"At": [18.5, 13.5], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
+    "촉군 문지기#1": {"At": [15.5, 19.5], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
+    "촉군 문지기#2": {"At": [18.5, 19.5], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
+    "촉군 병사#1": {"At": [13.5, 15.5], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
+    "촉군 병사#2": {"At": [20.5, 14.8], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "촉군 병사#3": {"At": [14.5, 19.2], "Face": "NE", "Faction": "shu", "Sprite": "archer"},
+    "촉군 병사#4": {"At": [19.5, 19.2], "Face": "NW", "Faction": "shu", "Sprite": "archer"},
+    "촉군 병사#5": {"At": [10.5, 12.2], "Face": "SE", "Faction": "shu", "Sprite": "light_infantry"},
+    "촉군 병사#6": {"At": [23.5, 13.5], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "촉군 병사#7": {"At": [12.2, 19.5], "Face": "NE", "Faction": "shu", "Sprite": "pikeman"},
+    "촉군 병사#8": {"At": [23.5, 17.5], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
+    "촉군 병사#9": {"At": [13.5, 10.5], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
+    "촉군 병사#10": {"At": [20.5, 10.5], "Face": "SE", "Faction": "shu", "Sprite": "archer"}
    },
    "Beats": {
+    "c32r-a01": [
+     [
+      [{"Actor": "제갈량", "Move": [18, 16.5], "Face": "NW"}]
+     ]
+    ],
     "c32r-a04": [
+     [
+      [{"Actor": "장비", "Move": [16, 16.5], "Face": "NE"}]
+     ]
+    ],
+    "c32r-a07": [
      [
       [{"Actor": "엄안", "Move": [15.5, 16.5], "Face": "NE"}]
      ]
     ],
-    "c32r-a05": [
+    "c32r-a09": [
      [
-      [{"Actor": "제갈량", "Move": [18, 16], "Face": "NW"}]
+      [{"Actor": "제갈량", "Move": [17.8, 16], "Face": "NW"}]
      ]
     ]
    }
@@ -40,7 +64,7 @@
   "c32r-after": {
    "Map": "S_luocheng_hall",
    "Music": "suno-story",
-   "Nodes": ["c32r-after", "c32r-z01", "c32r-z02", "c32r-z03", "c32r-z04", "c32r-surrender-01", "c32r-surrender-02", "c32r-next-01", "c32r-next-02"],
+   "Nodes": ["c32r-after", "c32r-z01", "c32r-z02", "c32r-z03", "c32r-z04", "c32r-z05", "c32r-surrender-01", "c32r-surrender-02", "c32r-surrender-03", "c32r-next-01"],
    "Ambient": [{"CamAt": [5, 5]}],
    "Cast": {
     "유비": {"At": [5, 2], "Face": "SW", "Pose": "sit"},

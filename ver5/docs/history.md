@@ -1,3 +1,10 @@
+## 2026-12-16 Android 버그리포팅 텍스트 입력 누락 및 키보드 닫기 불가 수정
+
+- `ver5/internal/gui/bug_report.go`: `bugReportInput()`에서 `AndroidTextInput != nil`일 때 `exp/textinput.Composer.Update()` 호출을 건너뛰고 뒤로가기(`KeyEscape`)만 처리하도록 수정 — Android에서 매 프레임 Ebitengine `exp/textinput`이 `EbitenView`에 IME를 강제 재활성화해 한글 음절이 누락되고 소프트 키보드가 닫히지 않던 문제 해소, 입력은 네이티브 `RequestAndroidTextInput` 다이얼로그로 일원화.
+- `ver5/android/src/com/orca/srpg/ver5/MainActivity.java`: `showTextInputDialog()`의 비마스킹(`!masked`) 입력 타입을 `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`에서 `TYPE_CLASS_TEXT | TYPE_TEXT_FLAG_MULTI_LINE`(최대 5줄)으로 변경하고 `OnShowListener`에서 포커스·소프트 키보드 표시를 요청 — 한글 IME 조합 및 다중 줄 버그 증상 입력과 정상적인 키보드 닫기 지원.
+- `ver5/internal/gui/bug_report_test.go`: Android 환경(`AndroidTextInput != nil`)에서 `bugReportInput()`이 `exp/textinput`을 호출하지 않고 뒤로가기로 오버레이를 닫는지 검증하는 단위 테스트 추가.
+- `ver5/internal/core/{types.go,engine.go,reform_test.go}`: 버그 리포트 #2(`장비가 대비 후공격 안됨`) 수정 — `Prep` 책략(`대비` 등) 사용 시 경험치 획득으로 레벨업하면 즉시 `state.Learning`이 열려 `LegalActions`/`MoveAttackOptions`가 공격·이동·도구를 막던 문제를 해소하기 위해 `State.PendingLearning`에 보류했다가 해당 유닛의 행동 종료(`attack`/`item`/`skill`/`wait`/`end_turn`) 시 `Learning`으로 반영하도록 변경 및 회귀 테스트(`TestPrepSkillLevelUpDefersLearningUntilTurnEnds`) 추가. 결과: `result/20261216/android-bugreport-keyboard/summary.md`.
+
 ## 2026-12-15 군량고(`G`) 구조물 타일(`granary`, `burnt_granary`) 신규 제작 및 `B28V` 적용
 
 - `tools/spritetool/assets/ver5-sites/{granary.png,burnt_granary.png}`, `ver5/assets/graphics/map/extra.png`, `ver5/assets/graphics/index.json`: B1(초가 차양 + 3단 쌀가마니 + 보급 상자·곡식 바구니·손수레)과 B3(불타 무너진 목조 뼈대·잿더미·부서진 수레) 기반으로 `64×56`(`pivot: [32, 40]`) 도트 타일 제작 — 바닥 땅을 제거하고 투명 배경 + 반투명 알파 접지 그림자만 적용해 초원·성내 돌바닥·흙길 어디에 얹어도 자연스럽게 어우러지도록 구현.
@@ -7332,3 +7339,9 @@
 - `ver5/tools/doteditor/units/guanyu_surgery.yaml`, `ver5/assets/sprites/guanyu_surgery.spr`, `ver5/assets/scenario/hero/story37r.json`, `ver5/assets/scenes/ch37r.json`, `ver5/assets/scenario/hero/stage37r.json`: 37r장(번성 · 수몰 칠군 · 괄골요독) 대본 및 연출 보강, `class-sprite-3d`로 괄골요독 전용 도트(`guanyu_surgery`) 신규 제작, 장면 3 미방 컷신 삭제(38r장 급보로 반전 유지)
 - `tools/unit3d/scene_props3d.py`, `ver5/assets/graphics/map/extra.png`, `ver5/assets/graphics/index.json`, `ver5/assets/scenes/ch37r.json`, `ver5/assets/graphics/maps/S_fancheng_camp.json`: 3D 셀셰이딩 바둑판 탁자 소품(`go_table`) 제작 및 `c37r-surgery` 관우·마량 정가운데 배치, `S_fancheng_camp` 외곽 12소타일 확장(공백 0%)
 - `ver5/assets/graphics/maps/S_fancheng_camp.json`, `ver5/assets/scenes/ch37r.json`: `S_fancheng_camp` 외곽 대폭 확장(공백 0%)·목책/막사/화로/망루·촉군 병사 엑스트라 8명(순찰 포함) 배치, `c37r-surgery`를 야외에서 실내 장수 군막(`S_tent_mid`, `Time: night`)으로 변경
+
+- `ver5/assets/scenario/hero/story32r.json`, `ver5/assets/scenario/hero/stage32r.json`, `ver5/assets/scenes/ch32r.json`: 32r장(엄안 의석 · 금안교 장임 처형 · 오의 항복) 재작성 대본 및 연출 반영(나레이션 0줄, 전투 7줄 경량화, `c32r-start`/`c32r-after` 동선·시선 보강) — 저평가 2.0점 챕터 보강.
+- `ver5/assets/graphics/maps/S_fushui_camp.json`, `ver5/assets/scenario/hero/story32r.json`, `ver5/assets/scenes/ch32r.json`: `S_fushui_camp` 진영 오브젝트(군막·깃발·무기 거치대·모닥불·보급품·방패벽 등) 풍성하게 보강, `c32r-start` 고정 병사 8명 배치, 엄안 자기 자랑 대사를 장비가 대신 전하고 엄안이 겸손히 답하도록 수정 — 사용자 피드백 반영.
+- `ver5/assets/scenario/hero/story32r.json`, `ver5/assets/graphics/maps/S_fushui_camp.json`, `ver5/assets/scenes/ch32r.json`: `c32r-a06`/`c32r-a07`에서 엄안 "목 잘리는 장수는 없다" 일화 자체 제거, `S_fushui_camp` 좁은 목책 울타리 제거 및 화면 사방 너머까지 이어지는 대형 진채(군막·깃발·무기 거치대·모닥불·보급품 130개)로 확장, `c32r-start` 고정 병사 14명 분산 배치 — 사용자 피드백 2건 반영.
+- `ver5/assets/graphics/maps/S_fushui_camp.json`: 중앙 지휘 본진과 외곽 병사 숙영·보급 구역을 `bashu_fence` 목책 16개로 깔끔하게 구획하고 오브젝트를 130개→66개로 줄 맞춰 정돈 — 난잡함 해소 및 대군 진채 중심부 구도 확립.
+- `ver5/tools/doteditor/units/veteran_officer*_noncombat.yaml`, `ver5/assets/sprites/veteran_officer*_noncombat.spr`, `ver5/assets/data*/characters_story.json`, `ver5/internal/gui/uidemo_scenenode.go`: `huangzhong_noncombat` 기반 범용 노장 비전투 스프라이트 8색 세트 제작·빌드 및 엄안(`yanyan`) 적용(`veteran_officer_green_noncombat`); `uidemo_scenenode`의 `storySoFar`가 연의 루트 캡처 시 `flag-mode-virtual`을 상속하던 버그 수정 — 노장 비전투 시인성 확보 및 연의 3막 유비 일러스트(`liubei_late.png`) 정상 출력.
