@@ -208,23 +208,32 @@ public final class MainActivity extends Activity {
             return;
         }
         EditText input = new EditText(this);
-        input.setSingleLine(true);
         if (masked) {
+            input.setSingleLine(true);
             input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         } else {
-            input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            input.setSingleLine(false);
+            input.setMaxLines(5);
+            input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         }
         if (initial != null) {
             input.setText(initial);
             input.setSelection(initial.length());
         }
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
             .setTitle(title)
             .setView(input)
             .setPositiveButton("확인", (d, w) -> Mobile.submitTextInput(reqID, true, input.getText().toString()))
             .setNegativeButton("취소", (d, w) -> Mobile.submitTextInput(reqID, false, ""))
             .setOnCancelListener(d -> Mobile.submitTextInput(reqID, false, ""))
-            .show();
+            .create();
+        dialog.setOnShowListener(d -> {
+            input.requestFocus();
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+            }
+        });
+        dialog.show();
     }
 
     @Override protected void onNewIntent(Intent intent) {

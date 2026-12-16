@@ -82,6 +82,15 @@ func (g *Game) bugReportInput() {
 	if bugReportSending.Load() {
 		return
 	}
+	if AndroidTextInput != nil {
+		// On Android, text input goes through the native EditText dialog (RequestAndroidTextInput).
+		// Running exp/textinput.Composer.Update() every frame would force-open Ebitengine's IME on
+		// EbitenView, prevent dismissing the soft keyboard, and drop Hangul syllables.
+		if keyJustPressed(ebiten.KeyEscape) {
+			g.closeOverlay()
+		}
+		return
+	}
 	done, cancel := g.bugReport.entry.update()
 	if cancel {
 		g.closeOverlay()
