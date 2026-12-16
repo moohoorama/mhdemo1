@@ -884,6 +884,38 @@ def map_table():
     return cast_shadow(im), pivot
 
 
+def go_table():
+    """A low Go table (바둑판 탁자): a low plank table with a thick bright-wood Go board in the centre, crisp grid
+    lines and black/white stones on top, and a pair of stone bowls (흑·백 바둑통) on either side."""
+    m.meshes = []
+    w, d, h = 1.2, .92, .44
+    m.box(V(0, 0, h - .025), V(w, d, .05), P.PLANK)
+    m.box(V(0, 0, h - .085), V(w - .08, d - .08, .08), P.PLANK_DARK)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            m.box(V(sx * (w / 2 - .08), sy * (d / 2 - .08), (h - .05) / 2), V(.09, .09, h - .05), P.PLANK_DARK)
+    bw, bh = .64, .09
+    m.box(V(0, 0, h + bh / 2), V(bw, bw, bh), STRAW)  # bright-wood Go board
+    # Pair of stone bowls (바둑통) on either side of the board
+    disc((-.46, .08, h), (-.46, .08, h + .11), .105, P.PLANK_DARK, n=12)
+    disc((-.46, .08, h + .11), (-.46, .08, h + .13), .075, DARK_STEEL, n=10)  # black stones
+    disc((.46, -.08, h), (.46, -.08, h + .11), .105, P.PLANK_DARK, n=12)
+    disc((.46, -.08, h + .11), (.46, -.08, h + .13), .075, WAX, n=10)  # white stones
+    im, pivot = draw()
+    gz = h + bh + .005
+    grid = []
+    for k in (-.20, 0.0, .20):
+        for t in np.linspace(-.24, .24, 24):
+            grid.append((k, t, gz))
+            grid.append((t, k, gz))
+    on_top(im, pivot, grid, 'T')
+    black_stones = [(-.14, .14, gz), (.04, .16, gz), (.16, -.02, gz), (-.12, -.16, gz)]
+    white_stones = [(-.16, -.02, gz), (0.0, 0.0, gz), (.14, .14, gz), (.04, -.16, gz)]
+    on_top(im, pivot, black_stones, '0')
+    on_top(im, pivot, white_stones, '6')
+    return cast_shadow(im), pivot
+
+
 def bed():
     """A low bed (평상) along v: a plank platform on a deep apron and four short legs, a red quilt over most of it,
     a white pillow at the near end."""
@@ -1351,7 +1383,7 @@ PROPS = {'weapon_rack': weapon_rack, 'armor_stand': armor_stand, 'candle_stand':
          'rock_pile_0': rock_pile, 'rock_pile_1': lambda: rock_pile(1), 'rock_pile_2': lambda: rock_pile(2), 'beacon': beacon,
          'shrine': shrine, 'granary_round': granary_round, 'granary_raised': granary_raised,
          'field_bare': field, 'field_sprout': lambda: field('sprout'), 'field_ripe': lambda: field('ripe'),
-         'field_trampled': lambda: field('trampled'), 'map_table': map_table, 'bed': bed}
+         'field_trampled': lambda: field('trampled'), 'map_table': map_table, 'go_table': go_table, 'bed': bed}
 GROUND = {'bloody_cloth', 'broken_spear', 'fallen_flag', 'straw_mat', 'fallen_petals', 'flagstones_0', 'flagstones_1',
           'field_bare', 'field_sprout', 'field_ripe', 'field_trampled'}  # drawn under the units
 

@@ -1,0 +1,185 @@
+{
+ "Nodes": [
+  {
+   "ID": "c37r-start",
+   "Kind": "scene",
+   "Place": "번성 앞 · 관우 진영"
+  },
+  {
+   "ID": "c37r-a01",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버님, 정찰을 마쳤습니다. 우금과 방덕의 칠군이 한수 북쪽 저지대에 진을 쳤습니다."
+  },
+  {
+   "ID": "c37r-a02",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "guanping",
+   "Text": "저지대라. 비가 이토록 쏟아지는데 강가 낮은 땅에 진을 풀었단 말이냐."
+  },
+  {
+   "ID": "c37r-a03",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "방덕이 산 위로 옮기자고 간언했으나 우금이 듣지 않았다고 합니다. 다만 방덕은 출진할 때부터 빈 관을 수레에 싣고 왔더군요."
+  },
+  {
+   "ID": "c37r-a04",
+   "Kind": "say",
+   "Speaker": "zhoucang",
+   "Listener": "guanyu",
+   "Text": "장군님, 방덕 그놈이 제 목숨을 걸고 덤비겠다는 수작입니다. 제가 먼저 나가 그 관에 제 몸을 눕혀 주겠습니다."
+  },
+  {
+   "ID": "c37r-a05",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhoucang",
+   "Text": "서두를 것 없다. 제 무덤을 싣고 왔으니 그 기개는 가벼이 보지 말라."
+  },
+  {
+   "ID": "c37r-a06",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "장군, 한수 물길이 이미 둑 끝까지 차올랐습니다. 상류 둑만 터뜨리면 칠군이 진을 친 골짜기는 순식간에 물바다가 됩니다."
+  },
+  {
+   "ID": "c37r-a07",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "zhoucang",
+   "Text": "주창. 상류 둑과 배편은 준비되었느냐."
+  },
+  {
+   "ID": "c37r-a08",
+   "Kind": "say",
+   "Speaker": "zhoucang",
+   "Listener": "guanyu",
+   "Text": "예, 장군님! 배와 뗏목은 이미 갈대숲 뒤에 숨겨 두었습니다. 명만 내리시면 당장 둑을 무너뜨리겠습니다."
+  },
+  {
+   "ID": "c37r-a09",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "all",
+   "Text": "좋다. 물길이 열리면 배를 띄워 칠군을 집어삼킨다. 전군, 출진하라."
+  },
+  {
+   "ID": "c37r-join-guanyu",
+   "Kind": "join",
+   "Character": "guanyu",
+   "Event": "join-guanyu-37r"
+  },
+  {
+   "ID": "c37r-join-guanping",
+   "Kind": "join",
+   "Character": "guanping",
+   "Event": "join-guanping-37r"
+  },
+  {
+   "ID": "c37r-join-zhoucang",
+   "Kind": "join",
+   "Character": "zhoucang",
+   "Event": "join-zhoucang-37r"
+  },
+  {
+   "ID": "c37r-walk",
+   "Kind": "explore",
+   "Explore": "explore37r_fancheng"
+  },
+  {
+   "ID": "c37r-battle",
+   "Kind": "battle",
+   "Stage": "B37R",
+   "Text": "번성 전투 · 칠군 수몰 — 출전 준비"
+  },
+  {
+   "ID": "c37r-surgery",
+   "Kind": "scene",
+   "Place": "번성 남쪽 · 관우 진영"
+  },
+  {
+   "ID": "c37r-c01",
+   "Kind": "say",
+   "Speaker": "fanya",
+   "Listener": "guanyu",
+   "Text": "장군, 성벽에서 날아온 화살에 독이 묻어 있었습니다. 독기가 이미 뼈까지 스며들어 살을 가르고 뼈를 긁어내야 합니다."
+  },
+  {
+   "ID": "c37r-c02",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "fanya",
+   "Text": "뼈를 긁어내다니! 마취약도 없이 어찌 그 고통을 견디십니까?"
+  },
+  {
+   "ID": "c37r-c03",
+   "Kind": "say",
+   "Speaker": "fanya",
+   "Listener": "guanyu",
+   "Text": "기둥에 쇠고리를 박아 팔을 묶고, 눈을 가리시는 편이 좋겠습니다. 조금이라도 움직이시면 칼이 빗나갑니다."
+  },
+  {
+   "ID": "c37r-c04",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "fanya",
+   "Text": "묶을 것 없다. 장부가 어찌 팔 하나 묶고 칼을 받겠느냐. 그냥 시작하시오."
+  },
+  {
+   "ID": "c37r-c05",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang",
+   "Text": "계상, 다음 수를 두시오. 바둑판 앞에서 넋을 놓고 있을 텐가."
+  },
+  {
+   "ID": "c37r-c06",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "알겠습니다, 장군. 여기 두겠습니다."
+  },
+  {
+   "ID": "c37r-c07",
+   "Kind": "say",
+   "Speaker": "zhoucang",
+   "Listener": "guanyu",
+   "Text": "장군님……"
+  },
+  {
+   "ID": "c37r-c08",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang",
+   "Text": "소리가 요란하군. 계상, 이쪽 귀가 비었소. 수를 잘못 보았구려."
+  },
+  {
+   "ID": "c37r-c09",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "내 손이 떨려 돌을 잘못 놓았습니다. 소인이 졌습니다."
+  },
+  {
+   "ID": "c37r-c10",
+   "Kind": "say",
+   "Speaker": "fanya",
+   "Listener": "guanyu",
+   "Text": "독을 모두 긁어냈습니다. 태산에서 목숨을 구해 주신 뒤로 수많은 장수를 보았으나, 장군 같은 분은 처음입니다."
+  },
+  {
+   "ID": "c37r-c11",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "fanya",
+   "Text": "고생했소, 번아 선생. 이 팔이 아직 청룡도를 들 수 있으니, 번성도 머지않아 떨어질 것이오.",
+   "Next": "c38r-maicheng"
+  }
+ ],
+ "Events": []
+}

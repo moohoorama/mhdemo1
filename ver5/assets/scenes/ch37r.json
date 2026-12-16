@@ -1,0 +1,118 @@
+{
+ "Scenes": {
+  "c37r-start": {
+   "Map": "S_fancheng_camp",
+   "Weather": "rain:3",
+   "Music": "suno-story",
+   "Nodes": ["c37r-start", "c37r-a01", "c37r-a02", "c37r-a03", "c37r-a04", "c37r-a05", "c37r-a06", "c37r-a07", "c37r-a08", "c37r-a09"],
+   "Ambient": [],
+   "Cast": {
+    "관우": {"At": [10.75, 8.25], "Face": "SW"},
+    "관평": {"At": [9.5, 9.75], "Face": "NE"},
+    "주창": {"At": [11.5, 9.75], "Face": "NW"},
+    "마량": {"At": [12, 8.25], "Face": "NW"},
+    "병사#1": {"At": [8.5, 7.25], "Face": "SW", "Faction": "shu", "Sprite": "guards"},
+    "병사#2": {"At": [13.5, 7.25], "Face": "SW", "Faction": "shu", "Sprite": "guards"},
+    "병사#3": {"At": [7.5, 9.5], "Face": "SE", "Faction": "shu", "Sprite": "pikeman"},
+    "병사#4": {"At": [14.5, 9.5], "Face": "SW", "Faction": "shu", "Sprite": "pikeman"},
+    "병사#5": {"At": [8.75, 12.25], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"},
+    "병사#6": {"At": [13.25, 12.25], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"},
+    "병사#7": {"At": [9.5, 14.5], "Face": "SE", "Faction": "shu", "Sprite": "pikeman"},
+    "병사#8": {"At": [7, 11.5], "Face": "SW", "Faction": "shu", "Sprite": "light_infantry"}
+   },
+   "Beats": {
+    "c37r-a01": [
+     [
+      [{"Actor": "관평", "Play": "action"}]
+     ]
+    ],
+    "c37r-a04": [
+     [
+      [{"Actor": "주창", "Play": "action"}, {"Actor": "관우", "Face": "SE"}]
+     ]
+    ],
+    "c37r-a06": [
+     [
+      [{"Actor": "마량", "Play": "action"}, {"Actor": "관우", "Face": "SE"}]
+     ]
+    ],
+    "c37r-a08": [
+     [
+      [{"Actor": "주창", "Play": "action"}]
+     ]
+    ],
+    "c37r-a09": [
+     [
+      [{"Actor": "관우", "Face": "SW", "Play": "action"}]
+     ]
+    ]
+   }
+  },
+  "c37r-surgery": {
+   "Map": "S_tent_mid",
+   "Time": "night",
+   "Music": "mystical-china",
+   "Nodes": ["c37r-surgery", "c37r-c01", "c37r-c02", "c37r-c03", "c37r-c04", "c37r-c05", "c37r-c06", "c37r-c07", "c37r-c08", "c37r-c09", "c37r-c10", "c37r-c11"],
+   "Ambient": [{"Prop": ["go_table", 3.5, 3.25]}, {"CamAt": [3.25, 3]}],
+   "Cast": {
+    "관우": {"At": [2.75, 3.25], "Face": "SE", "Sprite": "guanyu_surgery", "Hold": true},
+    "마량": {"At": [4.25, 3.25], "Face": "NW", "Hold": true},
+    "번아": {"At": [2.75, 4], "Face": "NE"},
+    "관평": {"At": [1.75, 2.75], "Face": "SE", "Hold": true},
+    "주창": {"At": [2, 3.75], "Face": "SE", "Hold": true}
+   },
+   "Beats": {
+    "c37r-c01": [
+     [
+      [{"Actor": "번아", "Play": "action"}]
+     ]
+    ],
+    "c37r-c02": [
+     [
+      [{"Actor": "관평", "Emote": "!"}]
+     ]
+    ],
+    "c37r-c04": [
+     [
+      [{"Actor": "관우"}]
+     ]
+    ],
+    "c37r-c05": [
+     [
+      [{"Actor": "관우", "Play": "action"}]
+     ]
+    ],
+    "c37r-c06": [
+     [
+      [{"Actor": "마량", "Play": "action"}]
+     ]
+    ],
+    "c37r-c07": [
+     [
+      [{"Actor": "번아", "Play": "action"}, {"Actor": "주창", "Emote": "..."}, {"Actor": "관평", "Emote": "..."}]
+     ]
+    ],
+    "c37r-c08": [
+     [
+      [{"Actor": "관우", "Play": "action"}, {"Actor": "번아", "Play": "action"}]
+     ]
+    ],
+    "c37r-c09": [
+     [
+      [{"Actor": "마량", "Emote": "!"}, {"Actor": "주창"}]
+     ]
+    ],
+    "c37r-c10": [
+     [
+      [{"Actor": "번아", "Play": "action"}]
+     ]
+    ],
+    "c37r-c11": [
+     [
+      [{"Actor": "관우"}]
+     ]
+    ]
+   }
+  }
+ }
+}
