@@ -28,6 +28,7 @@ type order struct {
 	skillTab   string
 	pick       core.Command // the chosen action, Target unset
 	moves      []content.Point
+	moveCosts  map[content.Point]int
 	strike     []content.Point // what the actor strikes from its tentative cell
 	attackFrom map[string]content.Point
 	armed      hoverCell // touch: the cell tapped once, waiting for a second tap
@@ -81,10 +82,15 @@ func (g *Game) targetView(o core.Observation, c core.Command) *core.UnitView {
 
 func (g *Game) clearOrder() { g.ord = order{} }
 
+func (g *Game) setMoveOptions(e *core.Engine, actor string) {
+	g.ord.moves, g.ord.attackFrom = e.MoveAttackOptions(actor)
+	g.ord.moveCosts = e.MoveCosts(actor)
+}
+
 // begin starts an order for an ally that can still act.
 func (g *Game) begin(u core.UnitView) {
 	g.ord = order{actor: u.ID, stage: "move"}
-	g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(u.ID)
+	g.setMoveOptions(g.S.Engine, u.ID)
 	if u.Moved {
 		g.ord.stage = "menu"
 	}
@@ -95,25 +101,25 @@ func (g *Game) rebuildSandbox() {
 	if len(g.ord.pending) == 0 {
 		g.ord.sandbox = nil
 		g.ord.strike = nil
-		g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(g.ord.actor)
+		g.setMoveOptions(g.S.Engine, g.ord.actor)
 		return
 	}
 	sb, err := core.Restore(g.S.Data, g.S.Engine.Snapshot())
 	if err != nil {
 		g.ord.sandbox, g.ord.pending, g.ord.strike = nil, nil, nil
-		g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(g.ord.actor)
+		g.setMoveOptions(g.S.Engine, g.ord.actor)
 		return
 	}
 	for _, c := range g.ord.pending {
 		if _, err := sb.Apply(c); err != nil {
 			g.ord.sandbox, g.ord.pending, g.ord.strike = nil, nil, nil
-			g.ord.moves, g.ord.attackFrom = g.S.Engine.MoveAttackOptions(g.ord.actor)
+			g.setMoveOptions(g.S.Engine, g.ord.actor)
 			return
 		}
 	}
 	g.ord.sandbox = sb
 	g.ord.strike = sb.Ranges(g.ord.actor).Strike
-	g.ord.moves, g.ord.attackFrom = sb.MoveAttackOptions(g.ord.actor)
+	g.setMoveOptions(sb, g.ord.actor)
 }
 
 // cancel steps the order back one stage (right click or Esc); dropping the order also
@@ -205,7 +211,7 @@ func (g *Game) tentativePrep(c core.Command) {
 	g.ord.sub, g.ord.armed = "", hoverCell{}
 	obs := sb.Observe()
 	g.ord.strike = sb.Ranges(c.Actor).Strike
-	g.ord.moves, g.ord.attackFrom = sb.MoveAttackOptions(c.Actor)
+	g.setMoveOptions(sb, c.Actor)
 	if u := g.unitView(obs, c.Actor); u != nil && u.Moved {
 		g.ord.stage = "menu"
 	} else {
@@ -623,7 +629,7 @@ func (g *Game) orderMarks(o core.Observation) []Highlight {
 	switch g.ord.stage {
 	case "move":
 		for _, p := range g.ord.moves {
-			add(p, g.moveCellColor(e, a.ID, p))
+			add(p, moveWaveColor(g.moveCellColor(e, a.ID, p), g.ord.moveCosts[p], g.uiSeconds))
 		}
 		for _, u := range o.UnitViews {
 			if _, ok := g.ord.attackFrom[u.ID]; ok {
@@ -783,6 +789,34 @@ func (g *Game) moveCellColor(e *core.Engine, id string, p content.Point) color.R
 		return terrainMoveColor(int(math.Round(t.Factor * 100)))
 	}
 	return terrainMoveColor(100)
+}
+
+// moveWaveColor applies a subtle 1-second sinusoidal brightness wave that ripples
+// outward from the acting unit by movement cost without dimming tiles into looking impassable.
+func moveWaveColor(base color.RGBA, cost int, seconds float64) color.RGBA {
+	const (
+		cycleFrames = 60.0 // 1 second at 60 fps
+		costPhase   = 8.0  // frames of phase lag per movement cost (outward ripple)
+	)
+	frame := seconds * 60.0
+	wave := math.Sin((frame - float64(cost)*costPhase) / cycleFrames * 2 * math.Pi)
+	mul := 1.0 + 0.09*wave
+	return color.RGBA{
+		R: clampByte(math.Round(float64(base.R) * mul)),
+		G: clampByte(math.Round(float64(base.G) * mul)),
+		B: clampByte(math.Round(float64(base.B) * mul)),
+		A: clampByte(math.Round(float64(base.A) + 10*wave)),
+	}
+}
+
+func clampByte(v float64) uint8 {
+	if v < 0 {
+		return 0
+	}
+	if v > 255 {
+		return 255
+	}
+	return uint8(v)
 }
 
 // rangeMarks tints what a unit not under orders can do next time it acts: terrain-tinted where it can move, red where it

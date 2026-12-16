@@ -5,7 +5,7 @@
 
 ## 2026-12-17 전투맵 이동 가능 칸 파동 밝기 애니메이션 적용
 
-- `ver5/internal/gui/command.go`: `order`에 `moveCosts map[content.Point]int`와 `setMoveOptions()`를 추가해 이동 가능 칸별 소모 이동력을 캐시하고, `orderMarks`의 `"move"` 단계에서 `moveWaveColor()`로 2초 주기(60fps 기준 120프레임)의 `math.Sin((frame - cost*15) / 120 * 2π)` 파동 밝기·투명도 변조(RGB `±18%`, Alpha `±22`)를 적용 — 아군 위치를 중심으로 소모 이동력 마름모 윤곽을 따라 바깥쪽으로 은은하게 퍼져나가는 이동 범위 연출 구현.
+- `ver5/internal/gui/command.go`: `order`에 `moveCosts map[content.Point]int`와 `setMoveOptions()`를 추가해 이동 가능 칸별 소모 이동력을 캐시하고, `orderMarks`의 `"move"` 단계에서 `moveWaveColor()`로 1초 주기(60fps 기준 60프레임)의 `math.Sin((frame - cost*8) / 60 * 2π)` 파동 밝기·투명도 변조(RGB `±9%`, Alpha `±10`)를 적용 — 이동 불가 칸과 혼동되지 않는 가시성을 유지하면서 아군 중심으로 바깥쪽으로 은은하게 퍼지는 이동 범위 연출 구현.
 - `ver5/internal/gui/move_wave_test.go`: `moveWaveColor`의 2초 주기 반복 및 소모 이동력 증가에 따른 바깥쪽 위상 지연(파동 전파)을 검증하는 단위 테스트 추가. 결과: `result/20261217/move-range-ripple/summary.md`.
 
 ## 2026-12-16 Android 버그리포팅 텍스트 입력 누락 및 키보드 닫기 불가 수정

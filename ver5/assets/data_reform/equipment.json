@@ -379,7 +379,7 @@
   "twin_swords": {
    "Owner": "liubei",
    "Name": "자웅일대검",
-   "Desc": "탁현 대장장이가 청룡언월도·장팔사모와 같은 강철로 한 쌍을 맞춰 벼린 두 자루 칼. 반드시 연속 공격한다.",
+   "Desc": "탁현 대장장이가 청룡언월도·장팔사모와 같은 강철로 한 쌍을 맞춰 벼린 두 자루 칼. 연전 준비병법으로 연속 공격을 확정한다.",
    "Slot": "weapon",
    "Type": "sword",
    "Icon": "twin",
@@ -392,7 +392,7 @@
     0
    ],
    "Traits": [
-    "relentless_2"
+    "relentless"
    ]
   },
   "qinggang_sword": {
