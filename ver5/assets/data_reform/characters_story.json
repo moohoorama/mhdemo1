@@ -7202,10 +7202,10 @@
    ],
    "Level": 20,
    "Traits": [
-    "grit"
+    "hold_ground"
    ],
    "Learn": [
-    "grit"
+    "hold_ground"
    ],
    "Equipment": [
     "copper_sword",
