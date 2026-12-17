@@ -481,9 +481,13 @@ func with(name string) string {
 // contrast, a top-lit wash, under the UI sheet's gold double rim and corner studs sliced nine ways.
 func (g *Game) window(dst *ebiten.Image, r image.Rectangle) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
+	bg := lacquer
+	if portrait {
+		bg = color.NRGBA{R: 25, G: 28, B: 31, A: 255} // Agent 1 deep ink-wash charcoal on ruyi cloud texture
+	}
 	rect(dst, x+3, y+4, w, h, color.NRGBA{A: 90})
-	rect(dst, x, y, w, h, lacquer)
-	g.ruyiPanel(dst, float64(x+4), float64(y+4), float64(w-8), float64(h-8), lacquer, 1)
+	rect(dst, x, y, w, h, bg)
+	g.ruyiPanel(dst, float64(x+4), float64(y+4), float64(w-8), float64(h-8), bg, 1)
 	op := &ebiten.DrawImageOptions{} // the wash: eight bands, each 1/16 of the body high
 	op.GeoM.Scale(float64(w-8), float64(h-8)/16)
 	op.GeoM.Translate(float64(x+4), float64(y+4))
@@ -586,12 +590,23 @@ func btnTextY(r image.Rectangle, size float64) float64 {
 func (g *Game) btnFace(dst *ebiten.Image, r image.Rectangle, label string, click func()) (color.NRGBA, float64) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 	body, rim, fg := lacquer2, goldDim, ink
+	if portrait {
+		body, rim = color.NRGBA{R: 34, G: 37, B: 41, A: 255}, color.NRGBA{R: 116, G: 108, B: 92, A: 255}
+	}
 	if click == nil {
-		body, fg = color.NRGBA{R: 40, G: 34, B: 30, A: 235}, color.NRGBA{R: 138, G: 130, B: 118, A: 255}
+		if portrait {
+			body, fg = color.NRGBA{R: 25, G: 28, B: 31, A: 235}, color.NRGBA{R: 126, G: 124, B: 118, A: 255}
+		} else {
+			body, fg = color.NRGBA{R: 40, G: 34, B: 30, A: 235}, color.NRGBA{R: 138, G: 130, B: 118, A: 255}
+		}
 	} else {
 		g.addButton(r, label, click)
 		if hovered(r) {
-			body, rim = hoverC, gold
+			if portrait {
+				body, rim = color.NRGBA{R: 46, G: 51, B: 56, A: 255}, gold
+			} else {
+				body, rim = hoverC, gold
+			}
 		}
 	}
 	rect(dst, x, y, w, h, body)
@@ -623,13 +638,24 @@ func (g *Game) toggleBtn(dst *ebiten.Image, r image.Rectangle, label string, on 
 func (g *Game) choiceBtn(dst *ebiten.Image, r image.Rectangle, label string, on bool, click func()) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 	body, rim, fg := lacquer2, goldDim, ink
+	if portrait {
+		body, rim = color.NRGBA{R: 34, G: 37, B: 41, A: 255}, color.NRGBA{R: 116, G: 108, B: 92, A: 255}
+	}
 	switch {
 	case on:
-		body, rim, fg = color.NRGBA{R: 26, G: 19, B: 15, A: 255}, gold, gold
+		if portrait {
+			body, rim, fg = color.NRGBA{R: 46, G: 44, B: 36, A: 255}, gold, gold
+		} else {
+			body, rim, fg = color.NRGBA{R: 26, G: 19, B: 15, A: 255}, gold, gold
+		}
 	case click != nil:
 		g.addButton(r, label, click)
 		if hovered(r) {
-			body, rim = hoverC, gold
+			if portrait {
+				body, rim = color.NRGBA{R: 46, G: 51, B: 56, A: 255}, gold
+			} else {
+				body, rim = hoverC, gold
+			}
 		}
 	default:
 		fg = muted

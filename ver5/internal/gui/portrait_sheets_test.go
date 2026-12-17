@@ -75,24 +75,18 @@ func TestSheetSizeKeepsOutOfTheCutout(t *testing.T) {
 	assert.Equal(t, 1403-16, h, "under the punch hole")
 }
 
-func TestNarrowPartyWindowIsAListThenOneOfficer(t *testing.T) {
+func TestNarrowPartyWindowShowsTopStripAndDetailTogether(t *testing.T) {
 	g, draw := portraitSheetGame(t)
 	require.Less(t, uiW, sheetNarrowW+16)
 	g.modals, g.learn = nil, nil
-	g.party.detail = true
 	require.True(t, g.openOverlay("party"))
-	assert.False(t, g.party.detail, "a window opens on the list")
 	draw()
-	assert.False(t, hasButton(g, "‹ 목록"))
-	assert.True(t, hasButton(g, "표"), "the list step has the views")
-
-	g.party.detail = true
-	draw()
-	require.True(t, hasButton(g, "‹ 목록"))
-	assert.False(t, hasButton(g, "표"), "the officer step has no view tabs")
+	assert.False(t, hasButton(g, "‹ 목록"), "no separate list/detail modal detour")
+	assert.True(t, hasButton(g, "표"), "top view tabs stay visible")
+	assert.True(t, hasButton(g, "소지품"), "belongings tab stays visible")
+	assert.True(t, hasButton(g, "열전"), "officer detail tabs show at a glance")
 	assert.True(t, hasButton(g, "특성"))
-	pressButtonAt(g, buttonRect(t, g, "‹ 목록"))
-	assert.False(t, g.party.detail)
+	assert.True(t, hasButton(g, "장비"))
 }
 
 func TestNarrowSheetRowsSpanTheWindow(t *testing.T) {

@@ -8,7 +8,51 @@ import (
 	"srpg/internal/core"
 )
 
-func init() { demos["portrait-battle"] = demoPortraitBattle }
+func init() {
+	demos["portrait-battle"] = demoPortraitBattle
+	demos["portrait-btn-styles"] = demoPortraitBtnStyles
+}
+
+func demoPortraitBtnStyles(d *Demo) error {
+	if err := d.battle(d.stage); err != nil {
+		return err
+	}
+	g := d.g
+	actor, _, err := d.pairOwn()
+	if err != nil {
+		return err
+	}
+	snap := g.S.Engine.Snapshot()
+	for i, u := range snap.Units {
+		if u.ID == actor {
+			for j, c := range snap.Characters {
+				if c.ID == u.Character {
+					traits := []string{"fire", "water", "earth"}
+					snap.Characters[j].TraitsOverride = &traits
+				}
+			}
+			snap.Units[i].MP = 92
+		}
+	}
+	if g.S.Engine, err = core.Restore(g.S.Data, snap); err != nil {
+		return err
+	}
+	g.sync(g.S.View())
+	d.step = func(f int) {
+		switch f {
+		case 10:
+			u := g.unitView(g.S.View(), actor)
+			g.mapClick(u.X, u.Y)
+			g.ord.stage = "menu"
+			g.layers.btnStyle = 0
+		case 30:
+			g.layers.btnStyle = 1
+		case 50:
+			g.layers.btnStyle = 2
+		}
+	}
+	return nil
+}
 
 // demoPortraitBattle plays a portrait battle by tapping, the way a thumb does: select an officer (frame 30), move
 // (70), the command bar (130), its 병법 list (150) and 도구 list (210), the attack forecast (270), the blow (300),

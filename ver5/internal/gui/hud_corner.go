@@ -119,12 +119,17 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	if portrait { // a strip across the screen: the slots wrap into rows and the party's summary sits on the head
 		w = safe.Dx() - 2*edgeGap
 	}
+	btnH := cornerBtnH
+	if portrait {
+		btnH = touchH // 44 UI px (~73 physical px) touch-friendly top bar in portrait
+	}
+	rowH := 1 + cornerPad + btnH + cornerPad
 	cols := max(1, min(len(slots), (w-2*cornerPad+cornerGap)/(cornerSlotW+cornerGap)))
 	rows := max(1, (len(slots)+cols-1)/cols)
 	k := g.foldK(&g.leftFold, g.leftFolded)
 	h := cornerHeadH
 	if len(slots) > 0 {
-		h += int(float64(cornerRowH+(rows-1)*(cornerBtnH+cornerGap))*k + .5)
+		h += int(float64(rowH+(rows-1)*(btnH+cornerGap))*k + .5)
 	}
 	r := image.Rect(safe.Min.X+edgeGap, hudTop(), safe.Min.X+edgeGap+w, hudTop()+h)
 	g.window(dst, r)
@@ -166,8 +171,8 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	sw := (w - 2*cornerPad - (cols-1)*cornerGap) / cols
 	for i, s := range slots {
 		sx := r.Min.X + cornerPad + i%cols*(sw+cornerGap)
-		sy := r.Min.Y + cornerHeadH + 1 + cornerPad + i/cols*(cornerBtnH+cornerGap)
-		g.cornerButton(dst, image.Rect(sx, sy, sx+sw, sy+cornerBtnH), s)
+		sy := r.Min.Y + cornerHeadH + 1 + cornerPad + i/cols*(btnH+cornerGap)
+		g.cornerButton(dst, image.Rect(sx, sy, sx+sw, sy+btnH), s)
 	}
 }
 
@@ -358,10 +363,14 @@ func (g *Game) battleLeftPanel(dst *ebiten.Image, o core.Observation, sub string
 		weather = "기상 · " + name
 	}
 	slots := []*cornerSlot{g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end}
-	if portrait && end != nil { // the right panel's 관리 and 메뉴 join the strip
-		slots = append(slots,
-			&cornerSlot{label: "관리", click: func() { g.openOverlay("roster") }, rim: g.manageRim},
-			&cornerSlot{label: "메뉴", click: func() { g.openOverlay("menu") }})
+	if portrait && end != nil { // portrait top strip: 배속 · 목표 · 지도 · 관리 · 메뉴 (진영 종료 lives in the fixed thumb dock)
+		slots = []*cornerSlot{
+			g.speedSlot(),
+			g.goalSlot(),
+			{label: "지도", toggle: true, on: g.layers.miniShow, click: func() { g.layers.miniShow = !g.layers.miniShow }},
+			{label: "관리", click: func() { g.openOverlay("roster") }, rim: g.manageRim},
+			{label: "메뉴", click: func() { g.openOverlay("menu") }},
+		}
 		g.leftHead = func(dst *ebiten.Image, right, y float64) { g.battleHeadRight(dst, g.player.shownTurn(o), right, y) }
 		defer func() { g.leftHead = nil }()
 	}

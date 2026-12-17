@@ -51,6 +51,13 @@ type Assets struct {
 	Dragon          *ebiten.Image // grey dragon pattern for narration
 	Ruyi            *ebiten.Image // grey ruyi pattern for dialogue
 	RuyiMean        float64       // the ruyi pattern's mean grey, 0–1, so a tint can set its mean colour (see ruyiPanel)
+	BtnWood         *ebiten.Image // grayscale lacquered wood grain tile for buttons/cards
+	BtnWoodMean     float64
+	BtnSilk         *ebiten.Image // grayscale silk brocade tile for accent buttons
+	BtnSilkMean     float64
+	BtnMetal        *ebiten.Image // grayscale hammered metal tile for attack buttons
+	BtnMetalMean    float64
+	BtnRim          *ebiten.Image // grayscale 64x64 9-slice ornate button frame (corner 18px)
 	Shou            *ebiten.Image // grey shou pattern for central windows
 	VictoryRibbon   *ebiten.Image // ink-wash crimson-gold ribbon for the victory banner
 	VictorySeal     *ebiten.Image // hand-carved vermilion "승전" seal for the victory banner
@@ -293,6 +300,18 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	a := &Assets{Bubble: bubble, Dragon: ebiten.NewImageFromImage(dragon), Ruyi: ebiten.NewImageFromImage(ruyiGrey), RuyiMean: meanGrey(ruyiGrey), Shou: ebiten.NewImageFromImage(patternGrey(shou)), Duels: scripts, Tiles: map[int]Sprite{}, TileShadow: map[int]Sprite{},
 		Animations: map[string]TileAnimation{}, Structures: map[string]Sprite{}, Sites: map[string]Sprite{}, Maps: map[string]*MapArt{},
 		Rise: index.Structures.Rise, CliffRise: index.Structures.CliffRise, portraits: map[string]*ebiten.Image{}, cutInPortraits: map[string]*ebiten.Image{}, Props: map[string]Prop{}}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "btn-wood-tile.png")); err == nil {
+		a.BtnWood, a.BtnWoodMean = ebiten.NewImageFromImage(im), meanGrey(im)
+	}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "btn-silk-tile.png")); err == nil {
+		a.BtnSilk, a.BtnSilkMean = ebiten.NewImageFromImage(im), meanGrey(im)
+	}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "btn-metal-tile.png")); err == nil {
+		a.BtnMetal, a.BtnMetalMean = ebiten.NewImageFromImage(im), meanGrey(im)
+	}
+	if im, err := loadRGBA(filepath.Join(dir, "ui", "btn-rim-9slice.png")); err == nil {
+		a.BtnRim = ebiten.NewImageFromImage(im)
+	}
 	statusPixels, err := loadRGBA(filepath.Join(dir, "status", "icons.png"))
 	if err != nil {
 		return nil, err

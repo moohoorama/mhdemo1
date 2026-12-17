@@ -15,13 +15,15 @@ import (
 // picked and the one looked at.
 type partyView struct {
 	items            bool
-	detail           bool // a narrow sheet shows the picked officer, not the list
+	detail           bool // kept for compatibility; portrait now shows top strip + detail together
 	table            bool // the officers as a table rather than the list beside the one picked
 	tab, view        int  // the picked officer's tab (officerTabs) and the table's kind (officerViews)
 	learning         bool // opened by a level-up for the officers still learning; closing it ends their learning
 	filter, item     string
 	trait            string
 	tip              string // the equipment trait whose description shows on 장비, as "slot|trait"
+	rosterScroll     int    // horizontal offset for portrait top officer strip
+	bagScroll        int    // row scroll offset for portrait 3-col belongings grid
 	sortieSlots      tableList
 	deputyLayer      *ebiten.Image // the deputy plate drawn large, then masked to its rounded corners
 	deputyMask       *ebiten.Image
@@ -138,15 +140,76 @@ func (g *Game) belongingsTab(dst *ebiten.Image, o core.Observation, x, y, w, h i
 			rows[i].wear = "창고"
 		}
 	}
+	if sheetNarrow(w) { // portrait: 3-column square tile grid (handles many consumables) + compact bottom detail
+		const detailH = 264
+		gridR := image.Rect(x+12, y+54, x+w-12, y+h-detailH-10)
+		detailR := image.Rect(x+12, y+h-detailH, x+w-12, y+h)
+		const cols = 3
+		gap := 8
+		scrollW := 0
+		tileH := 104
+		visRows := max(1, (gridR.Dy()+gap)/(tileH+gap))
+		totRows := (len(shown) + cols - 1) / cols
+		maxScroll := max(0, totRows-visRows)
+		p.bagScroll = max(0, min(p.bagScroll, maxScroll))
+		if maxScroll > 0 {
+			scrollW = 46
+			midY := gridR.Min.Y + gridR.Dy()/2
+			upR := image.Rect(gridR.Max.X-scrollW+4, midY-54, gridR.Max.X, midY-4)
+			dnR := image.Rect(gridR.Max.X-scrollW+4, midY+4, gridR.Max.X, midY+54)
+			var upFn, dnFn func()
+			if p.bagScroll > 0 {
+				upFn = func() { p.bagScroll-- }
+			}
+			if p.bagScroll < maxScroll {
+				dnFn = func() { p.bagScroll++ }
+			}
+			g.mBtn(dst, upR, "▲", false, upFn)
+			g.mBtn(dst, dnR, "▼", false, dnFn)
+		}
+		tileW := (gridR.Dx() - scrollW - (cols-1)*gap) / cols
+		start := p.bagScroll * cols
+		for row := 0; row < visRows; row++ {
+			for col := 0; col < cols; col++ {
+				idx := start + row*cols + col
+				if idx >= len(shown) {
+					break
+				}
+				b := shown[idx]
+				rRow := rows[idx]
+				tr := image.Rect(gridR.Min.X+col*(tileW+gap), gridR.Min.Y+row*(tileH+gap), gridR.Min.X+col*(tileW+gap)+tileW, gridR.Min.Y+row*(tileH+gap)+tileH)
+				bid := b.id
+				g.mBtn(dst, tr, "", b.id == cur.id, func() { p.item = bid })
+				if guide && b.id == seal && cur.id != seal {
+					g.promoteRim(dst, tr.Inset(2))
+				}
+				_, isEq := g.S.Data.Equipment[b.id]
+				dimIcon := !isEq && !rRow.ok
+				g.itemIconByID(dst, b.id, float64(tr.Min.X+(tileW-36)/2), float64(tr.Min.Y+8), 1.1, dimIcon)
+				nm := ellipsis(g, g.itemName(b.id), 12, tileW-10)
+				nc := ink
+				if dimIcon {
+					nc = muted
+				}
+				g.label(dst, nm, float64(tr.Min.X+tileW/2)-g.width(nm, 12)/2, float64(tr.Min.Y+52), 12, nc)
+				sub := fmt.Sprintf("×%d", b.count())
+				subC := gold
+				if rRow.wear != "" {
+					sub = rRow.wear
+					if rRow.wear == "창고" {
+						subC = muted
+					}
+				}
+				g.label(dst, sub, float64(tr.Min.X+tileW/2)-g.width(sub, 12)/2, float64(tr.Min.Y+74), 12, subC)
+			}
+		}
+		g.belongingDetail(dst, cur, detailR)
+		return cur.id
+	}
 	detailW := min(320, w/3)
 	tableW := w - 32 - detailW - 16
 	tableR := image.Rect(x+16, y+56, x+16+tableW, y+h)
 	detailR := image.Rect(x+16+tableW+16, y, x+w-16, y+h)
-	if sheetNarrow(w) { // the thing described under the table
-		const detailH = 340
-		tableR = image.Rect(x+16, y+56, x+w-16, y+h-detailH-12)
-		detailR = image.Rect(x+16, y+h-detailH, x+w-16, y+h)
-	}
 	drawTable(g, dst, &p.list, table[goodsRow]{
 		cols: g.goodsColumns(goodsNumber("count", "수량", func(r *goodsRow) int { return r.count }),
 			column[goodsRow]{key: "wear", label: "장착", w: 150, text: true, get: func(r *goodsRow) (string, float64) { return r.wear, 0 }}),

@@ -339,7 +339,15 @@ func (g *Game) mapClick(x, y int) {
 	g.clearOrder()
 	if here == nil {
 		g.selected = ""
+		if portrait {
+			g.layers.tileCell = hoverCell{x, y, true}
+			g.layers.dockMode = ""
+		}
 		return
+	}
+	if portrait {
+		g.layers.tileCell = hoverCell{}
+		g.layers.dockMode = ""
 	}
 	g.selected = here.ID
 	if here.Faction == "ally" && !here.AI && o.Turn == "ally" && !here.Done {
@@ -901,7 +909,7 @@ func (g *Game) threatUnion(o core.Observation) []content.Point {
 // 병력, 병법치 and 경험치 after a normal and a critical blow, and the odds. The panel sits
 // beside the target, clear of every unit, and never takes the cursor from the map.
 func (g *Game) forecast(dst *ebiten.Image) {
-	if g.ord.stage != "target" || !g.hover.ok || g.busy() {
+	if portrait || g.ord.stage != "target" || !g.hover.ok || g.busy() {
 		return
 	}
 	e := g.engine()

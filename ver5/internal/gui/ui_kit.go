@@ -162,7 +162,11 @@ func (g *Game) tabRow(dst *ebiten.Image, x, y int, labels []string, on int, pick
 		r := image.Rect(x, y, x+w, y+touchH)
 		fg := muted
 		if i == on {
-			rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), touchH, color.NRGBA{R: 46, G: 32, B: 25, A: 255})
+			bg := color.NRGBA{R: 46, G: 32, B: 25, A: 255}
+			if portrait {
+				bg = color.NRGBA{R: 38, G: 42, B: 47, A: 255}
+			}
+			rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(w), touchH, bg)
 			rect(dst, float32(r.Min.X), float32(r.Max.Y-3), float32(w), 3, gold)
 			fg = gold
 		} else if pick != nil {
@@ -492,8 +496,12 @@ func (g *Game) smallChips(dst *ebiten.Image, ids []string, r image.Rectangle, li
 // inside it a dark line and a faint gold one.
 func (g *Game) card(dst *ebiten.Image, r image.Rectangle) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
+	bg := cardBg
+	if portrait {
+		bg = color.NRGBA{R: 30, G: 33, B: 37, A: 255} // Agent 1 ink-card tone with ruyi cloud texture
+	}
 	rect(dst, x, y+h, w, 3, color.NRGBA{A: 90})
-	g.ruyiPanel(dst, float64(x), float64(y), float64(w), float64(h), cardBg, .5)
+	g.ruyiPanel(dst, float64(x), float64(y), float64(w), float64(h), bg, .5)
 	strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, goldDim)
 	strokeRect(dst, x+2.5, y+2.5, w-5, h-5, 3, color.NRGBA{A: 70})
 	strokeRect(dst, x+4.5, y+4.5, w-9, h-9, 1, color.NRGBA{R: 226, G: 182, B: 93, A: 46})

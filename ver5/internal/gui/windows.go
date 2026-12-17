@@ -347,8 +347,21 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 		if g.S.Engine == nil {
 			items[1].click = nil
 		}
-		for i, it := range items {
-			g.btn(dst, image.Rect(left, y+64+i*54, x+w-32, y+64+i*54+42), it.label, it.click)
+		if portrait {
+			// Compact 2-column square-ish menu tiles in portrait
+			const cols = 2
+			gap := 10
+			bw := (w - 64 - gap) / cols
+			bh := 76
+			for i, it := range items {
+				col, row := i%cols, i/cols
+				r := image.Rect(left+col*(bw+gap), y+64+row*(bh+gap), left+col*(bw+gap)+bw, y+64+row*(bh+gap)+bh)
+				g.mBtn(dst, r, it.label, i == 0, it.click)
+			}
+		} else {
+			for i, it := range items {
+				g.btn(dst, image.Rect(left, y+64+i*54, x+w-32, y+64+i*54+42), it.label, it.click)
+			}
 		}
 	case "save", "load":
 		g.saveWindow(dst, name, x, y, w, h)
@@ -386,6 +399,9 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 		}
 		help := "조작: 클릭 선택 · 우클릭/Esc 취소 · 드래그/가장자리 화살표 클릭/방향키 화면 이동 · 휠 확대\n" +
 			spaceHint + "F 재생 속도 · Enter 재생 건너뛰기 · F5/F9 저장/불러오기"
+		if portrait {
+			help = "터치 조작: 탭으로 선택 · 이동/사거리 바깥을 탭하면 취소됩니다."
+		}
 		if w < 700 {
 			help = wrapWidth(help, g.face(13), float64(w-64))
 		}
@@ -728,16 +744,26 @@ func (g *Game) resultWindow(dst *ebiten.Image, o core.Observation) {
 	st := g.S.Data.Stages[o.Stage]
 	r := resultBox(o.Result)
 	if o.Result != "victory" {
-		g.titled(dst, r, "패배")
+		title := "패배"
+		if st.ContinueOnDefeat {
+			title = "전투 종료"
+		}
+		g.titled(dst, r, title)
 		if portrait {
 			g.defeatPortrait(dst, o, r)
 			return
 		}
 		g.centered(dst, st.Name, float64(uiW/2), 290, 28, bad)
 		g.centered(dst, g.defeatReason(o), float64(uiW/2), 346, 19, ink)
-		g.btn(dst, image.Rect(r.Min.X+40, 404, r.Min.X+260, 440), "재배치", func() { g.request(session.Request{Op: "retry"}) })
-		g.btn(dst, image.Rect(r.Max.X-260, 404, r.Max.X-40, 440), "재출진", func() { g.request(session.Request{Op: "resortie"}) })
-		g.centered(dst, "재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", float64(uiW/2), 448, 13, muted)
+		if st.ContinueOnDefeat {
+			g.btn(dst, image.Rect(r.Min.X+40, 404, r.Min.X+260, 440), "계속 진행", func() { g.command(core.Command{Kind: "continue"}) })
+			g.btn(dst, image.Rect(r.Max.X-260, 404, r.Max.X-40, 440), "재배치", func() { g.request(session.Request{Op: "retry"}) })
+			g.centered(dst, "이대로 이야기를 이어가거나, 다시 도전할 수 있습니다.", float64(uiW/2), 448, 13, muted)
+		} else {
+			g.btn(dst, image.Rect(r.Min.X+40, 404, r.Min.X+260, 440), "재배치", func() { g.request(session.Request{Op: "retry"}) })
+			g.btn(dst, image.Rect(r.Max.X-260, 404, r.Max.X-40, 440), "재출진", func() { g.request(session.Request{Op: "resortie"}) })
+			g.centered(dst, "재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", float64(uiW/2), 448, 13, muted)
+		}
 		g.btn(dst, image.Rect(r.Min.X+40, 466, r.Min.X+260, 502), "불러오기", func() { g.openOverlay("load") })
 		g.btn(dst, image.Rect(r.Max.X-260, 466, r.Max.X-40, 502), "시작 메뉴", func() { g.request(session.Request{Op: "title"}) })
 		return
@@ -770,10 +796,17 @@ func (g *Game) defeatPortrait(dst *ebiten.Image, o core.Observation, r image.Rec
 		by := y + 116 + i*(touchH+8)
 		g.btn(dst, image.Rect(x0, by, x1, by+touchH), label, click)
 	}
-	row(0, "재배치", func() { g.request(session.Request{Op: "retry"}) })
-	row(1, "재출진", func() { g.request(session.Request{Op: "resortie"}) })
-	note := wrapWidth("재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", g.face(13), float64(r.Dx()-64))
-	g.label(dst, note, float64(x0), float64(y+116+2*(touchH+8)+2), 13, muted)
+	if st.ContinueOnDefeat {
+		row(0, "계속 진행", func() { g.command(core.Command{Kind: "continue"}) })
+		row(1, "재배치", func() { g.request(session.Request{Op: "retry"}) })
+		note := wrapWidth("이대로 이야기를 이어가거나, 다시 도전할 수 있습니다.", g.face(13), float64(r.Dx()-64))
+		g.label(dst, note, float64(x0), float64(y+116+2*(touchH+8)+2), 13, muted)
+	} else {
+		row(0, "재배치", func() { g.request(session.Request{Op: "retry"}) })
+		row(1, "재출진", func() { g.request(session.Request{Op: "resortie"}) })
+		note := wrapWidth("재출진: 이번 싸움에서 오른 레벨을 지닌 채 다시 배치합니다. 저장에 그 횟수가 남습니다.", g.face(13), float64(r.Dx()-64))
+		g.label(dst, note, float64(x0), float64(y+116+2*(touchH+8)+2), 13, muted)
+	}
 	by := 3*(touchH+8) + 36
 	row2 := func(i int, label string, click func()) {
 		top := y + 116 + by + i*(touchH+8)

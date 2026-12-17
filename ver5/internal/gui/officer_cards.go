@@ -25,6 +25,45 @@ func (g *Game) officerBio(dst *ebiten.Image, o core.Observation, of *core.Charac
 	if err != nil {
 		return
 	}
+	if portrait || r.Dx() < 560 {
+		// Agent 1 square-card proportions (spacious 3x2 near-square cards + unified bottom strip + bio)
+		cl := g.S.Data.Classes[of.Class]
+		reach := fmt.Sprint(cl.Range)
+		if cl.MinRange > 1 {
+			reach = fmt.Sprintf("%d~%d", cl.MinRange, cl.Range)
+		}
+		gap := 10
+		cw := (r.Dx() - 2*gap) / 3
+		ch := min(142, max(108, (r.Dy()-240)/2))
+		for i, a := range hexAxes {
+			col, row := i%3, i/3
+			cr := image.Rect(r.Min.X+col*(cw+gap), r.Min.Y+row*(ch+gap), r.Min.X+col*(cw+gap)+cw, r.Min.Y+row*(ch+gap)+ch)
+			g.drawSquareStatCard(dst, cr, a.stat, fmt.Sprint(a.get(stats)), fmt.Sprintf("%s %d", a.attr, attrs[a.attrIdx]), ink)
+		}
+		sy := r.Min.Y + 2*(ch+gap) + 2
+		g.drawSquareStatCard(dst, image.Rect(r.Min.X, sy, r.Min.X+cw, sy+68), "이동", fmt.Sprint(cl.Move), "", ink)
+		g.drawSquareStatCard(dst, image.Rect(r.Min.X+cw+gap, sy, r.Min.X+2*cw+gap, sy+68), "사거리", reach, "", ink)
+		mpVal := fmt.Sprintf("%d (+%d)", stats.MaxMP, stats.Recovery)
+		g.drawSquareStatCard(dst, image.Rect(r.Min.X+2*(cw+gap), sy, r.Min.X+3*cw+2*gap, sy+68), "병법치", mpVal, "", mpC)
+
+		progress := core.ExperienceProgress(of.XP)
+		ey := sy + 78
+		g.label(dst, fmt.Sprintf("경험치 %.0f / 100", progress), float64(r.Min.X+4), float64(ey), 12, muted)
+		bar(dst, float32(r.Min.X+116), float32(ey+5), float32(r.Dx()-120), 7, progress/100, gold)
+
+		bio := image.Rect(r.Min.X, ey+24, r.Max.X, r.Max.Y)
+		if bio.Dy() > 54 {
+			g.card(dst, bio)
+			g.label(dst, "열전", float64(bio.Min.X+16), float64(bio.Min.Y+12), 14, gold)
+			text := g.S.Data.Characters[of.Def].Biography
+			if text == "" {
+				text = "등록된 열전이 없습니다."
+			}
+			lines := max(1, (bio.Dy()-48)/24)
+			g.labelSpaced(dst, clipLines(wrapWidth(text, g.face(15), float64(bio.Dx()-32)), lines), float64(bio.Min.X+16), float64(bio.Min.Y+40), 15, 1.65, ink)
+		}
+		return
+	}
 	const faceW, gap = 184, 12
 	compact := r.Dy() < 400
 	topH := min(290, r.Dy()-120)

@@ -276,6 +276,9 @@ const briefTraitRows = 8
 // brief is the small card right of the cursor while it rests on a cell: the unit on it, if
 // any, then the terrain. While a target is being picked the forecast takes its place.
 func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
+	if portrait {
+		return
+	}
 	if !g.hover.ok || g.ord.stage == "target" || g.ord.stage == "menu" || g.ord.stage == "sub" {
 		return
 	}

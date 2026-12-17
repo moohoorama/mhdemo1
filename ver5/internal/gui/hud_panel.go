@@ -117,22 +117,18 @@ func (g *Game) battleHUDPanel(dst *ebiten.Image, o core.Observation) {
 	var top image.Rectangle
 	g.hudRect, g.hudShown, g.hudBody = image.Rectangle{}, "", image.Rectangle{}
 	if portrait {
-		x, iw = safe.Min.X, safe.Dx()
-		if g.commandBarUp() {
-			g.drawCommandBar(dst)
-			return
-		}
-	} else {
-		topH := hudHeaderH + int(cornerRowH*g.foldK(&g.hudFold, g.hudFolded)+.5)
-		top = image.Rect(x, y, x+infoW, y+topH)
-		g.window(dst, top)
-		g.block(top)
-		g.hudHead(dst, o, top)
-		if topH > hudHeaderH {
-			g.cornerButtons(clipTo(dst, top), x, y+hudHeaderH, func() { g.openOverlay("roster") })
-		}
-		g.hudRect = top
+		g.drawPortraitBattleDock(dst, o)
+		return
 	}
+	topH := hudHeaderH + int(cornerRowH*g.foldK(&g.hudFold, g.hudFolded)+.5)
+	top = image.Rect(x, y, x+infoW, y+topH)
+	g.window(dst, top)
+	g.block(top)
+	g.hudHead(dst, o, top)
+	if topH > hudHeaderH {
+		g.cornerButtons(clipTo(dst, top), x, y+hudHeaderH, func() { g.openOverlay("roster") })
+	}
+	g.hudRect = top
 	tabsH := hudTabsHeight()
 	grip := 4
 	if tab == "log" {

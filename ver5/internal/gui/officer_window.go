@@ -46,11 +46,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		view = 1
 	}
 	narrow := sheetNarrow(w)
-	detail := narrow && view == 0 && (p.detail || p.learning && len(roster) == 1) // a narrow sheet shows the list or one officer
-	viewsEnd := x + 8
-	if !detail {
-		viewsEnd = g.tabRow(dst, x+8, y+4, []string{"목록", "표", "소지품"}, view, func(i int) { p.table, p.items, p.insu = i == 1, i == 2, insuState{} })
-	}
+	viewsEnd := g.tabRow(dst, x+8, y+4, []string{"목록", "표", "소지품"}, view, func(i int) { p.table, p.items, p.insu = i == 1, i == 2, insuState{} })
 	if view == 2 && g.overlay() == "party" && slices.ContainsFunc(roster, func(c core.Character) bool {
 		return len(g.equipmentAdvice(o, c.ID)) > 0
 	}) {
@@ -58,7 +54,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 	}
 	seal, promote := g.promoteGuide()
 	promote = promote && g.overlay() == "party"
-	if promote && view != 2 && !detail {
+	if promote && view != 2 {
 		g.promoteRim(dst, g.tabRect(x+8, y+4, []string{"목록", "표", "소지품"}, 2))
 	}
 	switch {
@@ -97,41 +93,138 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay)
 		return
 	}
+	if narrow {
+		// Portrait / narrow master-detail: top horizontal officer strip + square-ish detail below!
+		rect(dst, float32(x+8), float32(y+52), float32(w-16), 1, goldDim)
+		cntTxt := fmt.Sprintf("%d명", len(roster))
+		g.label(dst, cntTxt, float64(x+w-14)-g.width(cntTxt, 14), float64(y+18), 14, muted)
+		stripY := y + 58
+		const stripH = 104
+		const chipGap = 8
+		innerW := w - 24
+		navW := 0
+		perRow := min(5, max(1, (innerW+chipGap)/94))
+		if len(roster) > perRow {
+			navW = 36
+		}
+		availW := innerW
+		if navW > 0 {
+			availW -= 2*navW + 8
+		}
+		chipW := (availW - (perRow-1)*chipGap) / perRow
+		maxScroll := max(0, len(roster)-perRow)
+		p.rosterScroll = max(0, min(p.rosterScroll, maxScroll))
+		sx0 := x + 12
+		if navW > 0 {
+			var prevFn, nextFn func()
+			if p.rosterScroll > 0 {
+				prevFn = func() { p.rosterScroll-- }
+			}
+			if p.rosterScroll < maxScroll {
+				nextFn = func() { p.rosterScroll++ }
+			}
+			g.mBtn(dst, image.Rect(sx0, stripY, sx0+navW, stripY+stripH), "◀", false, prevFn)
+			g.mBtn(dst, image.Rect(x+w-12-navW, stripY, x+w-12, stripY+stripH), "▶", false, nextFn)
+			sx0 += navW + 4
+		}
+		for i := 0; i < perRow && p.rosterScroll+i < len(roster); i++ {
+			c := roster[p.rosterScroll+i]
+			cx := sx0 + i*(chipW+chipGap)
+			cr := image.Rect(cx, stripY, cx+chipW, stripY+stripH)
+			sel := c.ID == g.selected
+			id := c.ID
+			g.mBtn(dst, cr, "", sel, func() { g.selected, p.trait = id, "" })
+			g.portrait(dst, c.ID, c.Class, float64(cr.Min.X+(chipW-50)/2), float64(cr.Min.Y+8), 50)
+			nm := g.name(c.ID)
+			g.label(dst, nm, float64(cr.Min.X+chipW/2)-g.width(nm, 13)/2, float64(cr.Min.Y+62), 13, ink)
+			lv := fmt.Sprintf("Lv.%d", c.Level)
+			g.label(dst, lv, float64(cr.Min.X+chipW/2)-g.width(lv, 11)/2, float64(cr.Min.Y+81), 11, muted)
+			if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
+				rect(dst, float32(cr.Max.X-12), float32(cr.Min.Y+5), 7, 7, gold)
+			}
+		}
+
+		var of *core.Character
+		for i := range o.Characters {
+			if o.Characters[i].ID == g.selected {
+				of = &o.Characters[i]
+			}
+		}
+		if of == nil {
+			g.mBtn(dst, image.Rect(x+w-16-148, y+h-60, x+w-16, y+h-60+touchH), "닫기", false, g.closeOverlay)
+			return
+		}
+		dy := stripY + stripH + 8
+		rect(dst, float32(x+12), float32(dy), float32(w-24), 1, goldDim)
+		dy += 8
+		nx := float64(x + 14)
+		if p.learning {
+			g.tag(dst, "레벨 업", nx, float64(dy+8))
+			nx += g.width("레벨 업", 13) + 28
+		}
+		g.label(dst, g.name(of.ID), nx, float64(dy+6), 18, gold)
+		cls := fmt.Sprintf("%s · Lv%d", g.S.Data.Classes[of.Class].Name, of.Level)
+		g.label(dst, cls, nx+g.width(g.name(of.ID), 18)+10, float64(dy+10), 13, muted)
+		dy += 40
+		tabs := officerTabs
+		if o.Dialogue.Kind == "explore" && !p.learning {
+			tabs = officerManagementTabs
+		}
+		p.tab = min(p.tab, len(tabs)-1)
+		tw := (w - 28 - (len(tabs)-1)*6) / len(tabs)
+		for i, tname := range tabs {
+			idx := i
+			tr := image.Rect(x+14+i*(tw+6), dy, x+14+i*(tw+6)+tw, dy+touchH)
+			g.mBtn(dst, tr, tname, p.tab == idx, func() { p.tab = idx })
+			if p.tab == idx {
+				rect(dst, float32(tr.Min.X+4), float32(tr.Max.Y-4), float32(tr.Dx()-8), 3, gold)
+			} else if g.overlay() == "party" && i == 2 && len(g.equipmentAdvice(o, of.ID)) > 0 {
+				rect(dst, float32(tr.Max.X-13), float32(tr.Min.Y+7), 7, 7, gold)
+			}
+		}
+		body := image.Rect(x+14, dy+touchH+10, x+w-14, y+h-68)
+		var acts []action
+		switch p.tab {
+		case 0:
+			g.officerBio(dst, o, of, body)
+		case 1:
+			acts = append(acts, g.officerTraits(dst, of, body)...)
+		case 2:
+			if lead := g.servedBy(o, of.ID); lead != "" {
+				g.label(dst, "부관은 장비를 장착할 수 없습니다. "+g.name(lead)+"의 부관을 그만두면 장비를 들 수 있습니다.", float64(body.Min.X), float64(body.Min.Y+16), 14, muted)
+			} else {
+				g.officerEquipment(dst, of, body)
+			}
+		case 3:
+			acts = g.officerDeputy(dst, o, of, body)
+		}
+		if len(acts) == 0 {
+			g.mBtn(dst, image.Rect(x+w-16-148, y+h-60, x+w-16, y+h-60+touchH), "닫기", false, g.closeOverlay)
+		} else {
+			g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, acts...)
+		}
+		return
+	}
 	listW := 300
 	if w >= 1100 {
 		listW = 340
 	}
-	if narrow {
-		listW = w
-	}
-	if !detail {
-		if !narrow {
-			rect(dst, float32(x+listW), float32(y+8), 1, float32(h-16), goldDim)
+	rect(dst, float32(x+listW), float32(y+8), 1, float32(h-16), goldDim)
+	rect(dst, float32(x+8), float32(y+52), float32(listW-16), 1, goldDim)
+	g.label(dst, fmt.Sprintf("%d명", len(roster)), float64(viewsEnd+10), float64(y+19), 13, muted)
+	g.listRows(dst, &p.officers, image.Rect(x+6, y+54, x+listW-4, y+h-6), len(roster), listRowH, func(i int, rr image.Rectangle) {
+		c := roster[i]
+		note, noteC := fmt.Sprintf("특성치 %d", c.Points), muted
+		if g.hasAffordable(c) {
+			noteC = good
 		}
-		rect(dst, float32(x+8), float32(y+52), float32(listW-16), 1, goldDim)
-		g.label(dst, fmt.Sprintf("%d명", len(roster)), float64(viewsEnd+10), float64(y+19), 13, muted)
-		listBottom := y + h - 6
-		if narrow {
-			listBottom = y + h - 68
+		g.officerPairRow(dst, o, rr, c, pairRowKind(roster, c), c.ID == g.selected, note, noteC)
+		if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
+			left := rr.Min.X + 62
+			right := left + int(g.width(g.name(c.ID), 16)) + 4
+			recommendationRim(dst, image.Rect(left-4, rr.Min.Y+4, right, rr.Min.Y+29))
 		}
-		g.listRows(dst, &p.officers, image.Rect(x+6, y+54, x+listW-4, listBottom), len(roster), listRowH, func(i int, rr image.Rectangle) {
-			c := roster[i]
-			note, noteC := fmt.Sprintf("특성치 %d", c.Points), muted
-			if g.hasAffordable(c) {
-				noteC = good
-			}
-			g.officerPairRow(dst, o, rr, c, pairRowKind(roster, c), c.ID == g.selected, note, noteC)
-			if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
-				left := rr.Min.X + 62
-				right := left + int(g.width(g.name(c.ID), 16)) + 4
-				recommendationRim(dst, image.Rect(left-4, rr.Min.Y+4, right, rr.Min.Y+29))
-			}
-		}, func(i int) { g.selected, p.trait, p.detail = roster[i].ID, "", true })
-		if narrow {
-			g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay)
-			return
-		}
-	}
+	}, func(i int) { g.selected, p.trait = roster[i].ID, "" })
 
 	var of *core.Character
 	for i := range o.Characters {
@@ -143,14 +236,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		return
 	}
 	rx := x + listW + 16
-	if narrow {
-		rx = x + 16
-	}
 	nx := float64(rx)
-	if narrow {
-		g.mBtn(dst, image.Rect(x+8, y+4, x+8+96, y+4+touchH), "‹ 목록", false, func() { p.detail = false })
-		nx = float64(x + 8 + 96 + 14)
-	}
 	if p.learning {
 		g.tag(dst, "레벨 업", nx, float64(y+14))
 		nx += g.width("레벨 업", 13) + 30
