@@ -66,14 +66,74 @@ func safeHeight() int {
 	return safe.Dy()
 }
 
-// mBtn is a button of the phone layout: its label 15 and centred, gold when it is the main thing to do.
+// mBtn is a button of the phone layout: wood-textured with a 9-slice carved rim, gold accent when main.
 func (g *Game) mBtn(dst *ebiten.Image, r image.Rectangle, label string, main bool, click func()) {
-	fg, _ := g.btnFace(dst, r, label, click)
+	fg, sz := g.btnFace(dst, r, label, click)
 	if main && click != nil {
 		fg = gold
-		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx()-1), float32(r.Dy()-1), 1.5, gold)
+		if g.assets != nil && g.assets.BtnRim != nil {
+			var cs ebiten.ColorScale
+			cs.Scale(float32(gold.R)/180, float32(gold.G)/180, float32(gold.B)/180, 1)
+			nineSliceTinted(dst, g.assets.BtnRim, 8, 5, r, cs)
+		} else {
+			strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx()-1), float32(r.Dy()-1), 1.5, gold)
+		}
 	}
-	g.label(dst, label, float64(r.Min.X)+(float64(r.Dx())-g.width(label, 15))/2, float64(r.Min.Y)+(float64(r.Dy())-15*1.45)/2, 15, fg)
+	if r.Dy() >= 28 {
+		sz = 15
+	}
+	tx := float64(r.Min.X) + (float64(r.Dx())-g.width(label, sz))/2
+	ty := float64(r.Min.Y) + (float64(r.Dy())-sz*1.45)/2
+	g.label(dst, label, tx, ty+1, sz, color.NRGBA{10, 7, 4, 110})
+	g.label(dst, label, tx, ty, sz, fg)
+}
+
+// roleBtn draws a semantic-colored wood-textured 9-slice button ("item" green, "gold" slate-blue, "atk" crimson, etc.).
+func (g *Game) roleBtn(dst *ebiten.Image, r image.Rectangle, label, tag, role string, click func()) {
+	if tag == "" {
+		tag = label
+	}
+	baseC, rimC, titleC := uiTheme.BtnBg, uiTheme.BtnRim, ink
+	switch role {
+	case "item":
+		baseC, rimC, titleC = uiTheme.ItemBg, uiTheme.ItemRim, uiTheme.ItemTitle
+	case "gold":
+		baseC, rimC, titleC = uiTheme.GoldBg, uiTheme.GoldRim, uiTheme.GoldTitle
+	case "atk":
+		baseC, rimC, titleC = uiTheme.AtkBg, uiTheme.AtkRim, uiTheme.AtkTitle
+	case "wait":
+		baseC, rimC, titleC = uiTheme.WaitBg, uiTheme.WaitRim, uiTheme.WaitTitle
+	}
+	if click != nil {
+		g.addButton(r, tag, click)
+		if hovered(r) {
+			rimC = gold
+		}
+	} else {
+		baseC.A, rimC.A, titleC.A = 135, 130, 145
+	}
+	var tex *ebiten.Image
+	var mean float64
+	if g.assets != nil {
+		tex, mean = g.assets.BtnWood, g.assets.BtnWoodMean
+	}
+	rect(dst, float32(r.Min.X+1), float32(r.Min.Y+2), float32(r.Dx()), float32(r.Dy()), color.NRGBA{A: 72})
+	g.texturedFill(dst, r, tex, mean, baseC, 1)
+	if g.assets != nil && g.assets.BtnRim != nil {
+		var cs ebiten.ColorScale
+		cs.Scale(float32(rimC.R)/180, float32(rimC.G)/180, float32(rimC.B)/180, float32(rimC.A)/255)
+		nineSliceTinted(dst, g.assets.BtnRim, 8, 5, r, cs)
+	} else {
+		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx()-1), float32(r.Dy()-1), 1, rimC)
+	}
+	sz := 14.0
+	if r.Dy() < 30 {
+		sz = 12.0
+	}
+	tx := float64(r.Min.X) + (float64(r.Dx())-g.width(label, sz))/2
+	ty := float64(r.Min.Y) + (float64(r.Dy())-sz*1.45)/2
+	g.label(dst, label, tx, ty+1, sz, color.NRGBA{10, 7, 4, 110})
+	g.label(dst, label, tx, ty, sz, titleC)
 }
 
 // action is one button of an action row; a nil click draws it disabled.

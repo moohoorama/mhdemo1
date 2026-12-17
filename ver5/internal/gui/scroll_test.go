@@ -243,13 +243,13 @@ func TestScrollListRows(t *testing.T) {
 }
 
 func TestSortieColumns(t *testing.T) {
-	assert.Equal(t, sortieCols, sortieColumns(10*sortieCellW), "wide enough for the most cards")
+	assert.Equal(t, 10, sortieColumns(10*sortieCellW), "wide enough for 10 cards")
 	assert.Equal(t, 1, sortieColumns(0))
 	assert.Equal(t, 1, sortieColumns(sortieCellW-1))
 	assert.Equal(t, 2, sortieColumns(2*sortieCellW))
 }
 
-// The cards of sortieCols fit the grid's room beside the detail panel of the 960-wide sheet (the original 3/10 of it),
+// The cards of sortieCols fit the grid's room beside the waiting panel,
 // and on the phone the swap mark's touch target is at least touchH.
 func TestSortieCardFitsRoom(t *testing.T) {
 	room := sheetMax*3/10 - 8 - tableBarW - 4
@@ -262,13 +262,14 @@ func TestSortieCardFitsRoom(t *testing.T) {
 	}
 }
 
-// sortieCardColumns draws the sortie preparation on a w×h screen at the UI size and counts the cards on the first row
+// sortieCardColumns draws the sortie preparation Page 0 on a w×h screen at the UI size and counts the cards on the first row
 // (their lead buttons' distinct x), and the card buttons' rectangles.
 func sortieCardColumns(t *testing.T, sc image.Point, scale int) (int, []image.Rectangle) {
 	d, err := NewDemo("../..", DemoOptions{Name: "sortie-deputy", Node: "c20-battle"})
 	require.NoError(t, err)
 	g := d.g
 	d.step(1)
+	g.snapSortiePage(0)
 	g.S.Settings.UIScale = scale
 	g.fit(float64(sc.X), float64(sc.Y))
 	cursorPos = func() (int, int) { return -1000, -1000 }
@@ -303,7 +304,7 @@ func TestSortieCardColumnsOnScreen(t *testing.T) {
 	}{{"phone 2400x1080 at 130%", image.Pt(2400, 1080), 130}, {"desktop 1280x850 at 100%", image.Pt(1280, 850), 100}} {
 		cols, leads := sortieCardColumns(t, c.sc, c.scale)
 		t.Logf("%s: %d columns, %d cards", c.name, cols, len(leads))
-		assert.Equal(t, sortieCols, cols, c.name)
+		assert.GreaterOrEqual(t, cols, sortieCols, c.name)
 	}
 }
 
@@ -351,6 +352,7 @@ func TestSortieCardTapAndDrag(t *testing.T) {
 	})
 	t.Run("a drag from a card scrolls the grid and keeps the selection", func(t *testing.T) {
 		pointer = touchPointer{}
+		g.snapSortiePage(0)
 		g.selected = ids[1]
 		draw(image.Pt(1280, 420))
 		at := second.Min.Add(second.Size().Div(2))

@@ -583,7 +583,8 @@ func btnTextY(r image.Rectangle, size float64) float64 {
 	return float64(r.Min.Y) + (float64(r.Dy())-size*1.45)/2 - size*.1
 }
 
-// btnFace draws a raised button, registers it unless click is nil, and gives its label's colour and size.
+// btnFace draws a wood-textured raised button with a 9-slice carved rim, registers it unless click is nil,
+// and gives its label's colour and size.
 func (g *Game) btnFace(dst *ebiten.Image, r image.Rectangle, label string, click func()) (color.NRGBA, float64) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 	body, rim, fg := uiTheme.BtnBg, uiTheme.BtnRim, ink
@@ -595,9 +596,23 @@ func (g *Game) btnFace(dst *ebiten.Image, r image.Rectangle, label string, click
 			body, rim = uiTheme.BtnHover, gold
 		}
 	}
-	rect(dst, x, y, w, h, body)
-	strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, rim)
-	rect(dst, x+1, y+1, w-2, 1, color.NRGBA{R: 255, G: 255, B: 255, A: 28})
+	var tex *ebiten.Image
+	var mean float64
+	if g.assets != nil {
+		tex, mean = g.assets.BtnWood, g.assets.BtnWoodMean
+	}
+	if click != nil {
+		rect(dst, x+1, y+2, w, h, color.NRGBA{A: 72})
+	}
+	g.texturedFill(dst, r, tex, mean, body, 1)
+	if g.assets != nil && g.assets.BtnRim != nil {
+		var cs ebiten.ColorScale
+		cs.Scale(float32(rim.R)/180, float32(rim.G)/180, float32(rim.B)/180, float32(rim.A)/255)
+		nineSliceTinted(dst, g.assets.BtnRim, 8, 5, r, cs)
+	} else {
+		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, rim)
+		rect(dst, x+1, y+1, w-2, 1, color.NRGBA{R: 255, G: 255, B: 255, A: 28})
+	}
 	if h < 28 {
 		return fg, 13
 	}

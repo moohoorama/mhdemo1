@@ -1,6 +1,9 @@
-## 2026-12-17 출전 준비 UI(B안 + 좌우 슬라이드 관리 전환) 설계서 작성
+## 2026-12-17 출전 준비 UI(B안 + 좌우 슬라이드 관리 전환) 설계 및 구현
 
-- `ver5/docs/plan-sortie-slide-ui.md`: 기존 `◀`/`▶` 화살표 버튼을 제거하고 페이지 1(좌측 `출전 부대` 얼굴+부관 카드 메인 + 우측 `대기 장수` 원클릭 표)에서 우측 `상세`·카드 클릭 시 왼쪽으로 슬라이드되어 페이지 2(`장수 관리` 전체 화면: 좌측 아군 목록 + 우측 `장비·특성·부관·열전`)가 펼쳐지는 2페이지 슬라이드 UI 설계서 작성 — 출전/비출전 조작 직관화 및 기존 `officerEquipment`/`officerTraits`/`officerDeputy` 재사용·모바일/테마 대응 기준 정리. 결과: `result/20261217/sortie-slot-ui-proposal/`.
+- `ver5/docs/plan-sortie-slide-ui.md`: 기존 `◀`/`▶` 화살표 버튼을 제거하고 페이지 1(좌측 `출전 부대` 얼굴+부관 카드 메인 + 우측 `대기 장수` 원클릭 표)에서 우측 `상세`·카드 클릭 시 왼쪽으로 슬라이드되어 페이지 2(`장수 관리` 전체 화면: 좌측 아군 목록 + 우측 `장비·특성·부관·열전`)가 펼쳐지는 2페이지 슬라이드 UI 설계서 작성.
+- `ver5/internal/gui/{party.go,sortie.go,sortie_unified.go,game.go,campaign_auto.go}`: 2페이지 가로 슬라이드(`phase`+`bezier` 0.26s ease-out, 전환 중 오프스크린 버튼 차단, `ESC`로 편성 복귀) 구현 — `◀`/`▶` 화살표 제거, 좌측 출전 카드에 벡터 X `제외` 칩·카드 클릭(관리 슬라이드)·부관 메달(`부관` 탭 직행) 연결, 우측 대기 장수 리스트(`출전`/`상세`, `기본·전투·열전` 뷰) 및 좌/우 세로 슬라이드 핸들(`관리`/`편성`) 추가, 페이지 2 좌측 `pairRoster` 아군 목록 + 우측 4탭(`장비·특성·부관·열전`) 기존 렌더러 통합.
+- `ver5/internal/gui/{skin.go,ui_kit.go,sortie.go,sortie_unified.go}`: 공통 버튼 렌더러(`btnFace`, `mBtn`)에 목판 운문 부조 재질(`BtnWood`)과 음각 목조 9-slice 테두리(`BtnRim`)를 적용하고 역할별 컬러 버튼(`roleBtn`: `출전` 초록·`부관` 남청·`제외` 붉은색)을 도입, 세로(`sheetNarrow`) 출전 화면에서 중복 세로 핸들을 제거하고 탭 액션 줄을 푸터 위로 분리해 겹침 해소.
+- `ver5/internal/gui/{sortie_deputy_test.go,scroll_test.go,uidemo_sortie.go,uidemo_zz_tmp_sortie_deputy.go}`: 페이지 0/1 전 해상도(세로 `1080×2400@160` 포함) 버튼 겹침·이탈 검사, `TestSortieSlideNavigation`, 데모 갱신 및 실게임 캡처(`result/20261217/sortie-slot-ui-proposal/sortie_slide.mp4`, `after_sortie/`, `portrait_sortie/`) 검증 완료.
 
 ## 2026-12-17 조조군 주요 무장 전용 장비, `EquipmentAt` 착용 시기 시스템 및 `SS` 등급 표기 추가
 

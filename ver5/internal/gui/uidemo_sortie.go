@@ -42,36 +42,23 @@ func demoSortie(d *Demo) error {
 	d.step = func(f int) {
 		o := g.S.View()
 		switch f {
+		case 20:
+			g.selected = head
 		case 50:
-			g.selected = head
-		case 80: // press the last 출전 pill as a player would, so the row under it cannot steal the press
-			for i := len(g.buttons) - 1; i >= 0; i-- {
-				if b := g.buttons[i]; b.label == "출전" {
-					at := b.rect.Min.Add(b.rect.Size().Div(2))
-					cursorPos = func() (int, int) { return at.X, at.Y }
-					g.leftClick()
-					cursorPos = func() (int, int) { return -1000, -1000 }
-					break
-				}
-			}
-		case 110:
-			g.selected = head
-			g.openOverlay("deputy")
-		case 125:
-			g.closeOverlay()
-		case 140:
-			g.party.tab = 1
-			g.openOverlay("party")
-		case 155:
-			g.closeOverlay()
-			g.selected = head
-			g.openUnit(false)
-		case 180:
-			g.unitWin.tab = 2
-		case 190:
-			g.unitWin.tab, g.unitWin.side = 1, 1
-		case 200:
-			g.closeOverlay()
+			// Slide left into Page 1 (장수 관리 > 장비)
+			g.openSortieManage(head, 0)
+		case 90:
+			// Switch to 부관 tab on Page 1
+			g.party.sortieManageTab = 2
+		case 120:
+			// Switch to 특성 tab on Page 1
+			g.party.sortieManageTab = 1
+		case 150:
+			// Switch to 열전 tab on Page 1
+			g.party.sortieManageTab = 3
+		case 175:
+			// Slide back right to Page 0 (출전 편성)
+			g.setSortiePage(0)
 		case 210:
 			if slices.Contains(o.Deployment, lord) {
 				g.startSortie()

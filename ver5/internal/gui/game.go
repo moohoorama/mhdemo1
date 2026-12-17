@@ -1008,6 +1008,8 @@ func (g *Game) keys() {
 		case len(g.modals) > 0:
 			g.closeModal()
 		case len(g.learn) > 0:
+		case g.inSortie() && g.party.sortiePage == 1:
+			g.setSortiePage(0)
 		case g.deploying() && g.deploymentSelected != "":
 			g.deploymentSelected = ""
 		case g.cancel():

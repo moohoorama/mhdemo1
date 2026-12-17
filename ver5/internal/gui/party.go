@@ -28,8 +28,16 @@ type partyView struct {
 	deputyLayer      *ebiten.Image // the deputy plate drawn large, then masked to its rounded corners
 	deputyMask       *ebiten.Image
 	sortieBrightness map[string]sortieTransition
-	sortieView       int       // table or editing view in the sortie
-	sortieTab        int       // the sortie's tab of the picked officer (sortieTabs)
+	sortieView       int       // Page 1 waiting list stat view (0: 기본, 1: 전투력, 2: 열전)
+	sortieTab        int       // legacy alias synced with sortieManageTab
+	sortiePage       int       // 0: 출전 편성(B안), 1: 장수 관리 전체
+	sortieSlideFrom  float64   // visual slide start (0.0..1.0)
+	sortieSlideAt    float64   // uiSeconds when slide started
+	sortieSlideInit  bool      // whether slide state has been initialized
+	sortieManageTab  int       // Page 2 detail tab (0: 장비, 1: 특성, 2: 부관, 3: 열전)
+	sortieNode       string    // last battle node seen in drawSortie (resets page to 0 on change)
+	sortieManageList tableList // Page 2 left roster scroll state
+	sortieWaitList   tableList // Page 1 right waiting list scroll state
 	depLead          string    // the lead the 부관 tab last showed, so another lead starts on their own deputy
 	depAll           bool      // the traits the candidate picked brings are all shown, past the lines they get
 	shelves          tableList // the 특성 tab's shelves scrolled, in steps of shelfStep

@@ -89,21 +89,20 @@ func TestSortieDeputy(t *testing.T) {
 		g.selected = lead
 	})
 
-	t.Run("clicking the deputy portrait selects and reveals the deputy", func(t *testing.T) {
+	t.Run("clicking the deputy portrait opens Page 1 on the deputy tab", func(t *testing.T) {
 		lead := g.selected
 		deputy := g.officer(g.S.View(), lead).Deputy
 		require.NotEmpty(t, deputy)
-		g.party.sortieView, g.party.officerList.top = 0, 0
+		g.snapSortiePage(0)
+		g.party.sortieView = 0
 		draw(image.Pt(2400, 1080), 207)
 		for g.party.sortieSlots.top = 0; !slices.ContainsFunc(g.buttons, func(b button) bool { return b.label == g.name(deputy) }) && g.party.sortieSlots.top < 20; g.party.sortieSlots.top++ {
 			draw(image.Pt(2400, 1080), 207)
 		}
 		g.pressLabel(g.name(deputy))
-		require.Equal(t, deputy, g.selected)
-		assert.Zero(t, g.party.sortieView)
-		require.True(t, g.party.officerList.revealSelected)
-		draw(image.Pt(2400, 1080), 207)
-		assert.False(t, g.party.officerList.revealSelected)
+		require.Equal(t, lead, g.selected)
+		assert.Equal(t, 1, g.party.sortiePage)
+		assert.Equal(t, 2, g.party.sortieManageTab)
 		g.selected = lead
 	})
 
@@ -111,7 +110,8 @@ func TestSortieDeputy(t *testing.T) {
 		lead := g.selected
 		deputy := g.officer(g.S.View(), lead).Deputy
 		require.NotEmpty(t, deputy)
-		g.party.sortieView = 5
+		g.party.sortieManageTab = 2
+		g.snapSortiePage(1)
 		g.deputyFresh()
 		draw(image.Pt(2400, 1080), 207)
 		area := slices.IndexFunc(g.wheelAreas, func(a wheelArea) bool { return a.l == &g.party.deputies })
@@ -136,27 +136,40 @@ func TestSortieDeputy(t *testing.T) {
 	screens := []struct {
 		size  image.Point
 		scale int
-	}{{image.Pt(2400, 1080), 130}, {image.Pt(2400, 1080), 207}, {image.Pt(1280, 850), 100}}
-	for _, sc := range screens {
-		for tab := range sortieTabs {
-			t.Run(fmt.Sprintf("buttons/%dx%d@%d/%s", sc.size.X, sc.size.Y, sc.scale, sortieTabs[tab]), func(t *testing.T) {
-				g.party.sortieView = []int{2, 4, 3, 5}[tab]
-				draw(sc.size, sc.scale)
-				screen := image.Rect(0, 0, uiW, uiH)
-				for i, a := range g.buttons {
-					if a.rect.Empty() {
-						continue
-					}
-					assert.True(t, a.rect.In(screen), "%q leaves the screen: %v", a.label, a.rect)
-					for _, b := range g.buttons[i+1:] {
-						if a.label == "" || b.label == "" { // a row's own press lies under what it holds
-							continue
-						}
-						if in := a.rect.Intersect(b.rect); in.Dx() > 2 && in.Dy() > 2 {
-							t.Errorf("%q %v overlaps %q %v", a.label, a.rect, b.label, b.rect)
-						}
-					}
+	}{{image.Pt(2400, 1080), 130}, {image.Pt(2400, 1080), 207}, {image.Pt(1280, 850), 100}, {image.Pt(1080, 2400), 160}}
+	checkButtons := func(t *testing.T) {
+		t.Helper()
+		screen := image.Rect(0, 0, uiW, uiH)
+		for i, a := range g.buttons {
+			if a.rect.Empty() {
+				continue
+			}
+			assert.True(t, a.rect.In(screen), "%q leaves the screen: %v", a.label, a.rect)
+			for _, b := range g.buttons[i+1:] {
+				if a.label == "" || b.label == "" { // a row's own press lies under what it holds
+					continue
 				}
+				if in := a.rect.Intersect(b.rect); in.Dx() > 2 && in.Dy() > 2 {
+					t.Errorf("%q %v overlaps %q %v", a.label, a.rect, b.label, b.rect)
+				}
+			}
+		}
+	}
+	for _, sc := range screens {
+		for view := range 3 {
+			t.Run(fmt.Sprintf("buttons/page0/%dx%d@%d/v%d", sc.size.X, sc.size.Y, sc.scale, view), func(t *testing.T) {
+				g.snapSortiePage(0)
+				g.party.sortieView = view
+				draw(sc.size, sc.scale)
+				checkButtons(t)
+			})
+		}
+		for tab := range sortieManageTabs {
+			t.Run(fmt.Sprintf("buttons/page1/%dx%d@%d/%s", sc.size.X, sc.size.Y, sc.scale, sortieManageTabs[tab]), func(t *testing.T) {
+				g.snapSortiePage(1)
+				g.party.sortieManageTab = tab
+				draw(sc.size, sc.scale)
+				checkButtons(t)
 			})
 		}
 	}
@@ -178,6 +191,50 @@ func TestSortieTransition(t *testing.T) {
 	check(5.1, false, 1)
 	check(5.15, false, 0.75)
 	check(5.16, true, 1)
+}
+
+func TestSortieSlideNavigation(t *testing.T) {
+	d, err := NewDemo("../..", DemoOptions{Name: "sortie-deputy", Node: "c20-battle"})
+	require.NoError(t, err)
+	g := d.g
+	defer g.Close()
+	d.step(1)
+	g.snapSortiePage(0)
+	draw := func(dt float64) {
+		g.fit(1280, 850)
+		g.advance(dt)
+		dst := ebiten.NewImage(1280, 850)
+		defer dst.Deallocate()
+		g.Draw(dst)
+	}
+	draw(1.0 / 60)
+	require.Equal(t, 0, g.party.sortiePage)
+	assert.InDelta(t, 0.0, g.sortieSlidePos(), 1e-6)
+
+	// No legacy ◀ / ▶ arrow buttons exist.
+	for _, b := range g.buttons {
+		assert.NotEqual(t, "◀", b.label)
+		assert.NotEqual(t, "▶", b.label)
+	}
+
+	// Clicking right-edge handle triggers slide toward Page 1.
+	g.pressLabel("관리 화면")
+	require.Equal(t, 1, g.party.sortiePage)
+	draw(sortieSlideDur / 4)
+	mid := g.sortieSlidePos()
+	assert.Greater(t, mid, 0.1)
+	assert.Less(t, mid, 0.99)
+
+	// After slide finishes, Page 1 is settled and left-edge return handle is present.
+	draw(sortieSlideDur)
+	assert.InDelta(t, 1.0, g.sortieSlidePos(), 1e-6)
+	require.True(t, slices.ContainsFunc(g.buttons, func(b button) bool { return b.label == "편성 화면" }))
+
+	// Clicking left-edge handle returns to Page 0.
+	g.pressLabel("편성 화면")
+	require.Equal(t, 0, g.party.sortiePage)
+	draw(sortieSlideDur + 0.05)
+	assert.InDelta(t, 0.0, g.sortieSlidePos(), 1e-6)
 }
 
 func TestStoryManagementDeputy(t *testing.T) {

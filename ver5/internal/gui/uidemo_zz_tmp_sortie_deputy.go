@@ -67,7 +67,8 @@ func demoSortieDeputy(d *Demo) error {
 		p := &g.party
 		switch f {
 		case 1:
-			g.selected, p.sortieView = lead, 5
+			g.selected, p.sortieManageTab = lead, 2
+			g.snapSortiePage(1)
 		case 40:
 			g.deputyPick = look
 		case 60:
@@ -83,6 +84,7 @@ func demoSortieDeputy(d *Demo) error {
 			g.deputyInfo = equipChip{}
 		case 110:
 			g.selected, p.sortieView = lead, 1
+			g.snapSortiePage(0)
 		case 114:
 			o := g.S.View()
 			if c := g.officer(o, "zhaoyun"); c != nil && g.mountOf(*c) == "baima" && !slices.Contains(o.Deployment, c.ID) && g.servedBy(o, c.ID) == "" {
@@ -97,14 +99,16 @@ func demoSortieDeputy(d *Demo) error {
 			}
 		case 120:
 			g.selected, p.sortieView = dep, 2
+			g.snapSortiePage(0)
 		case 124:
 			p.sortieView = 0
 		case 130:
-			g.selected, p.sortieView = lead, 3
+			g.selected, p.sortieManageTab = lead, 0
+			g.snapSortiePage(1)
 		case 136:
-			p.sortieView = 4
+			p.sortieManageTab = 1
 		case 142:
-			p.sortieView = 2
+			p.sortieManageTab = 3
 		case 150:
 			g.selected = lead
 			g.openOverlay("deputy")

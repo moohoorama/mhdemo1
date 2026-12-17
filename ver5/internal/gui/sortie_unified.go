@@ -73,13 +73,11 @@ func (g *Game) sortieSlots(o core.Observation) []string {
 	return ids
 }
 
-// sortieColumns is how many cards a row holds in avail px: sortieCols at most (3 on both the desktop and the phone), and
-// fewer where the window is too narrow for that many.
-func sortieColumns(avail int) int { return max(1, min(sortieCols, avail/sortieCellW)) }
+// sortieColumns is how many cards a row holds in avail px.
+func sortieColumns(avail int) int { return max(1, avail/sortieCellW) }
 
 // The card is sized in fixed pixels, not for the window: the officer's card, the deputy's medal that overhangs its
-// bottom-right corner (sizes per platform in platform_*.go), and the margin around both. The cards of sortieCols
-// fit the grid's room beside the detail panel (drawSortie's leftMax).
+// bottom-right corner (sizes per platform in platform_*.go), and the margin around both.
 const (
 	sortiePad   = 3
 	sortieOutX  = sortieMedal / 11
@@ -89,82 +87,110 @@ const (
 )
 
 // sortieCell draws the sortie slot i, an officer's card with its deputy's medal, with its corner at (x, y).
-// Rule: a picture selects that person; the swap mark (or an empty medal's +) opens the lead's deputy window.
+// Rule: clicking the portrait opens Page 1 (장수 관리) for that officer; clicking the top-right remove chip returns
+// a non-locked officer to the waiting list; clicking the deputy medal opens Page 1 directly on the 부관 tab.
 func (g *Game) sortieCell(dst *ebiten.Image, o core.Observation, ids []string, i, x, y int) {
 	lead := image.Rect(x+sortiePad, y+sortiePad, x+sortiePad+sortieLeadW, y+sortiePad+sortieLeadH)
 	if i >= len(ids) {
-		g.sortieSlot(dst, lead)
+		g.sortieEmptySlot(dst, lead)
 		return
 	}
 	id := ids[i]
 	of := g.officer(o, id)
 	if of == nil {
-		g.sortieSlot(dst, lead)
+		g.sortieEmptySlot(dst, lead)
 		return
 	}
 
-	var medal, swap image.Rectangle
+	var medal image.Rectangle
 	var deputy *core.Character
 	canDeputy := of.Deputy != "" || g.S.Engine.CanDeputize(id)
 	if canDeputy {
 		medal = image.Rect(lead.Max.X+sortieOutX-sortieMedal, lead.Max.Y+sortieOutY-sortieMedal, lead.Max.X+sortieOutX, lead.Max.Y+sortieOutY)
 		deputy = g.officer(o, of.Deputy)
-		c := medal.Min.Add(image.Pt(sortieMedal/2, sortieMedal/2))
-		off := sortieMedal * 35 / 100 // the medal rim at 45 degrees
-		swap = image.Rect(c.X-off-sortieSwap/2, c.Y-off-sortieSwap/2, c.X-off+sortieSwap/2, c.Y-off+sortieSwap/2)
+	}
+
+	locked := g.sortieLocked(id)
+	var remR image.Rectangle
+	if !locked {
+		remR = image.Rect(lead.Max.X-18, lead.Min.Y, lead.Max.X, lead.Min.Y+18)
 	}
 
 	idle := g.overlay() == "" && len(g.modals) == 0 && !touchUI
-	onMedal := idle && canDeputy && (hovered(medal) || deputy != nil && hovered(swap))
-	showSwap := deputy != nil && (onMedal || touchUI && deputy.ID == g.selected)
+	onMedal := idle && canDeputy && hovered(medal)
+	onRem := idle && !locked && hovered(remR)
 	g.sortieSlot(dst, lead)
-	lit := id == g.selected || idle && hovered(lead) && !onMedal
+	lit := id == g.selected || idle && hovered(lead) && !onMedal && !onRem
 	g.sortieLeadArt(dst, of, lead, g.sortieLight(id, lit))
-	if g.sortieLocked(id) {
+	if locked {
 		tags := []string{"필수"}
 		if g.sortieReserve(o, id) { // an ambush is a stratagem: the player sees only that the officer comes by an event
 			tags = []string{"이벤트", "출전"}
 		}
-		for i, tag := range tags {
-			x, y := float64(lead.Min.X+2), float64(lead.Max.Y-16-15*(len(tags)-1-i))
-			write(dst, tag, g.boldFace(13), x+1, y+1, color.Black)
-			write(dst, tag, g.boldFace(13), x, y, gold)
+		for idx, tag := range tags {
+			tx, ty := float64(lead.Min.X+2), float64(lead.Max.Y-16-15*(len(tags)-1-idx))
+			write(dst, tag, g.boldFace(13), tx+1, ty+1, color.Black)
+			write(dst, tag, g.boldFace(13), tx, ty, gold)
 		}
 	}
 	g.sortieLeadName(dst, lead, id, lit)
-	g.addButton(lead, "", func() { g.selected, g.party.trait, g.party.tip = id, "", "" })
+	// Keep the lead button at exact sortieLeadW × sortieLeadH (label "") so drag-scroll and card clicks work cleanly.
+	g.addButton(lead, "", func() { g.openSortieManage(id, -1) })
+
+	if !locked {
+		g.sortieRemoveChip(dst, remR, onRem)
+		g.addButton(remR, g.name(id)+" 제외", func() { g.togglePrep(id) })
+	}
 
 	if canDeputy {
-		openDeputy := func() {
-			if g.openOverlay("deputy") {
-				g.selected, g.party.trait, g.party.tip = id, "", ""
-			}
-		}
 		hit := medal
 		if touchUI {
-			hit = hit.Inset(-6)
+			hit = hit.Inset(-4)
 		}
 		if deputy != nil {
 			g.sortieMedalPlate(dst, medal, deputy, g.sortieLight(id+"/deputy", deputy.ID == g.selected || id == g.selected || onMedal))
-			g.addButton(hit, g.name(deputy.ID), func() {
-				g.selected, g.party.trait, g.party.tip = deputy.ID, "", ""
-				g.party.officerList.revealSelected = g.party.sortieView < 3
-			})
-			if showSwap {
-				g.sortieSwapMark(dst, swap)
-				g.addButton(sortieSwapHit(swap), g.name(id)+" 부관 교체", openDeputy)
-			}
+			g.addButton(hit, g.name(deputy.ID), func() { g.openSortieManage(id, 2) })
 		} else {
 			g.sortieMedalPlate(dst, medal, nil, g.sortieLight(id+"/deputy", onMedal))
-			g.addButton(hit, g.name(id)+" 부관 선택", openDeputy)
+			g.addButton(hit, g.name(id)+" 부관 선택", func() { g.openSortieManage(id, 2) })
 		}
 	}
 	switch {
+	case g.overlay() == "" && len(g.equipmentAdvice(o, id)) > 0:
+		recommendationRim(dst, lead)
 	case id == g.selected:
 		g.sortieSlotRim(dst, lead, gold)
 	case deputy != nil && deputy.ID == g.selected:
 		g.sortieRoundRim(dst, medal, gold)
 	}
+}
+
+// sortieEmptySlot draws an unfilled sortie slot with a subtle + mark.
+func (g *Game) sortieEmptySlot(dst *ebiten.Image, lead image.Rectangle) {
+	g.sortieSlot(dst, lead)
+	px := float32(drawPx)
+	cx := (float32(lead.Min.X) + float32(lead.Dx())/2)*px + float32(drawOX)
+	cy := (float32(lead.Min.Y) + float32(lead.Dy())/2)*px + float32(drawOY)
+	arm := 7 * px
+	vector.StrokeLine(dst, cx-arm, cy, cx+arm, cy, 2*px, goldDim, true)
+	vector.StrokeLine(dst, cx, cy-arm, cx, cy+arm, 2*px, goldDim, true)
+	g.addButton(lead, "", func() { g.toast("우측 대기 장수에서 출전을 누르세요", muted) })
+}
+
+// sortieRemoveChip draws a compact vector X button at the top-right corner of a removable sortie card.
+func (g *Game) sortieRemoveChip(dst *ebiten.Image, r image.Rectangle, hot bool) {
+	bg := uiTheme.AtkBg
+	if hot {
+		bg = color.NRGBA{R: min(255, bg.R+35), G: min(255, bg.G+18), B: min(255, bg.B+18), A: 255}
+	}
+	rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), bg)
+	strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx()-1), float32(r.Dy()-1), 1, uiTheme.AtkRim)
+	px := float32(drawPx)
+	cx := (float32(r.Min.X) + float32(r.Dx())/2)*px + float32(drawOX)
+	cy := (float32(r.Min.Y) + float32(r.Dy())/2)*px + float32(drawOY)
+	arm := 3.6 * px
+	vector.StrokeLine(dst, cx-arm, cy-arm, cx+arm, cy+arm, 1.6*px, uiTheme.AtkTitle, true)
+	vector.StrokeLine(dst, cx+arm, cy-arm, cx-arm, cy+arm, 1.6*px, uiTheme.AtkTitle, true)
 }
 
 // sortieLeadArt fills the card with the officer's portrait, cropped from the top to the card's shape; an officer
@@ -470,4 +496,274 @@ func (g *Game) sortieTable(dst *ebiten.Image, o core.Observation, ids []string, 
 			rect(dst, float32(rr.Min.X+1), float32(rr.Min.Y+1), float32(rr.Dx()-3), float32(rr.Dy()-2), color.NRGBA{R: 78, G: 144, B: 98, A: 46})
 		}
 	}, pick: func(r *row) { g.selected = r.c.ID; p.trait = ""; p.tip = "" }}, rows, tableRect)
+}
+
+// sortieWaitPanel draws the right pane of Page 0 (B안): non-deployed officers (waiting first, then deputies dimmed)
+// with one-click 출전 and 상세 buttons plus compact 기본/전투/열전 stat views.
+func (g *Game) sortieWaitPanel(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
+	p := &g.party
+	var waiting, deputies []core.Character
+	for _, id := range g.sortieCards(o) {
+		if slices.Contains(o.Deployment, id) || g.sortieReserve(o, id) {
+			continue
+		}
+		of := g.officer(o, id)
+		if of == nil {
+			continue
+		}
+		if g.servedBy(o, id) != "" {
+			deputies = append(deputies, *of)
+		} else {
+			waiting = append(waiting, *of)
+		}
+	}
+	list := append(waiting, deputies...)
+
+	title := fmt.Sprintf("대기 장수 (%d명)", len(waiting))
+	g.label(dst, title, float64(r.Min.X+4), float64(r.Min.Y+6), 15, gold)
+
+	views := []string{"기본", "전투", "열전"}
+	p.sortieView = min(max(p.sortieView, 0), len(views)-1)
+	const vw, vh, vgap = 46, 26, 4
+	vx := r.Max.X - len(views)*vw - (len(views)-1)*vgap
+	for i, lbl := range views {
+		idx := i
+		vr := image.Rect(vx+i*(vw+vgap), r.Min.Y+2, vx+i*(vw+vgap)+vw, r.Min.Y+2+vh)
+		g.mBtn(dst, vr, lbl, p.sortieView == idx, func() { p.sortieView = idx })
+	}
+
+	area := image.Rect(r.Min.X, r.Min.Y+34, r.Max.X, r.Max.Y)
+	if len(list) == 0 {
+		g.label(dst, "대기 중인 장수가 없습니다.", float64(area.Min.X+12), float64(area.Min.Y+18), 14, muted)
+		g.label(dst, "좌측 출전 카드를 눌러 장비를 정비하세요.", float64(area.Min.X+12), float64(area.Min.Y+42), 12, muted)
+		return
+	}
+
+	const rowH = 52
+	g.listRows(dst, &p.sortieWaitList, area, len(list), rowH, func(i int, rr image.Rectangle) {
+		c := list[i]
+		lead := g.servedBy(o, c.ID)
+		isDep := lead != ""
+		picked := c.ID == g.selected
+		bg := uiTheme.CardBg
+		if picked {
+			bg = uiTheme.SelBg
+		}
+		inner := image.Rect(rr.Min.X+1, rr.Min.Y+2, rr.Max.X-2, rr.Max.Y-2)
+		rect(dst, float32(inner.Min.X), float32(inner.Min.Y), float32(inner.Dx()), float32(inner.Dy()), bg)
+		rim := uiTheme.WellRim
+		if picked {
+			rim = gold
+		}
+		strokeRect(dst, float32(inner.Min.X)+.5, float32(inner.Min.Y)+.5, float32(inner.Dx()-1), float32(inner.Dy()-1), 1, rim)
+
+		// Left one-click 출전 (or 부관) wood-textured role button
+		actR := image.Rect(inner.Min.X+6, inner.Min.Y+(inner.Dy()-34)/2, inner.Min.X+60, inner.Min.Y+(inner.Dy()+34)/2)
+		if isDep {
+			g.roleBtn(dst, actR, "부관", g.name(c.ID)+" 부관", "gold", func() { g.togglePrep(c.ID) })
+		} else {
+			g.roleBtn(dst, actR, "출전", g.name(c.ID)+" 출전", "item", func() { g.togglePrep(c.ID) })
+		}
+
+		// Right 상세 button -> slides left into Page 1 (장수 관리)
+		detR := image.Rect(inner.Max.X-58, inner.Min.Y+(inner.Dy()-34)/2, inner.Max.X-6, inner.Min.Y+(inner.Dy()+34)/2)
+		g.mBtn(dst, detR, "상세", false, func() { g.openSortieManage(c.ID, -1) })
+
+		// Middle: name + class/Lv + stats
+		midX := float64(actR.Max.X + 8)
+		midW := detR.Min.X - actR.Max.X - 14
+		nameC := ink
+		if isDep {
+			nameC = dimInk
+		}
+		nm := ellipsis(g, g.name(c.ID), 14, max(40, midW/2))
+		g.label(dst, nm, midX, float64(inner.Min.Y+5), 14, nameC)
+		clsTxt := fmt.Sprintf("%s Lv.%d", g.className(c.Class), c.Level)
+		if isDep {
+			clsTxt = g.name(lead) + " 부관"
+		}
+		clsX := midX + g.width(nm, 14) + 6
+		if rem := midW - int(g.width(nm, 14)) - 6; rem > 24 {
+			g.label(dst, ellipsis(g, clsTxt, 11, rem), clsX, float64(inner.Min.Y+8), 11, muted)
+		}
+		if g.overlay() == "" && !isDep && len(g.equipmentAdvice(o, c.ID)) > 0 {
+			recommendationRim(dst, image.Rect(int(midX)-3, inner.Min.Y+4, int(midX+g.width(nm, 14))+4, inner.Min.Y+24))
+		}
+
+		st, at, _ := g.S.Engine.DeputyStats(c.ID, c.Deputy)
+		var statLine string
+		switch p.sortieView {
+		case 0:
+			statLine = fmt.Sprintf("병력 %d · 병법 %d · 특성치 %d", st.MaxHP, st.MaxMP, c.Points)
+		case 1:
+			statLine = fmt.Sprintf("공 %d · 방 %d · 정 %d · 순 %d", st.Attack, st.Defense, st.Mind, st.Agility)
+		default:
+			statLine = fmt.Sprintf("통 %d · 무 %d · 지 %d · 매 %d", at[0], at[1], at[2], at[5])
+		}
+		statC := muted
+		if !isDep && g.hasAffordable(c) && p.sortieView == 0 {
+			statC = good
+		}
+		g.label(dst, ellipsis(g, statLine, 11, max(40, midW)), midX, float64(inner.Min.Y+27), 11, statC)
+	}, nil)
+}
+
+// sortieOrderedRoster orders all living officers for Page 1's left roster: deployed officers (with deputies paired
+// right beneath their leader via pairRoster) followed by waiting officers.
+func (g *Game) sortieOrderedRoster(o core.Observation) []core.Character {
+	var dep, wait []core.Character
+	for _, c := range pairRoster(g.roster(o)) {
+		if slices.Contains(o.Deployment, c.ID) || g.sortieReserve(o, c.ID) || g.servedBy(o, c.ID) != "" {
+			dep = append(dep, c)
+		} else {
+			wait = append(wait, c)
+		}
+	}
+	return append(dep, wait...)
+}
+
+// sortieManageRoster draws the full paired roster on the left of Page 1 (장수 관리) so the player can step
+// through every officer continuously without closing the management view.
+func (g *Game) sortieManageRoster(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
+	p := &g.party
+	roster := g.sortieOrderedRoster(o)
+	g.label(dst, fmt.Sprintf("아군 장수 (%d명)", len(roster)), float64(r.Min.X+4), float64(r.Min.Y+6), 14, gold)
+	area := image.Rect(r.Min.X, r.Min.Y+32, r.Max.X, r.Max.Y)
+	const rowH = 48
+	g.listRows(dst, &p.sortieManageList, area, len(roster), rowH, func(i int, rr image.Rectangle) {
+		c := roster[i]
+		lead := g.servedBy(o, c.ID)
+		isDep := lead != ""
+		picked := c.ID == g.selected
+		inner := image.Rect(rr.Min.X+1, rr.Min.Y+2, rr.Max.X-2, rr.Max.Y-2)
+		if isDep {
+			inner.Min.X += 12
+		}
+		bg := uiTheme.CardBg
+		if picked {
+			bg = uiTheme.SelBg
+		}
+		rect(dst, float32(inner.Min.X), float32(inner.Min.Y), float32(inner.Dx()), float32(inner.Dy()), bg)
+		rim := uiTheme.WellRim
+		if picked {
+			rim = gold
+		}
+		strokeRect(dst, float32(inner.Min.X)+.5, float32(inner.Min.Y)+.5, float32(inner.Dx()-1), float32(inner.Dy()-1), 1, rim)
+
+		// Status badge on the right
+		badge, bfg, bbg, brim := "대기", faintInk, uiTheme.WellBg, uiTheme.WellRim
+		switch {
+		case isDep:
+			badge, bfg, bbg, brim = "부관", depInk, pillDep, depRim
+		case g.sortieReserve(o, c.ID):
+			badge, bfg, bbg, brim = "이벤트", gold, pillOut, gold
+		case g.sortieLocked(c.ID):
+			badge, bfg, bbg, brim = "필수", gold, pillOut, gold
+		case slices.Contains(o.Deployment, c.ID):
+			badge, bfg, bbg, brim = "출전", gold, pillOut, goldDim
+		}
+		const bw, bh = 44, 22
+		br := image.Rect(inner.Max.X-bw-6, inner.Min.Y+(inner.Dy()-bh)/2, inner.Max.X-6, inner.Min.Y+(inner.Dy()+bh)/2)
+		rect(dst, float32(br.Min.X), float32(br.Min.Y), float32(br.Dx()), float32(br.Dy()), bbg)
+		strokeRect(dst, float32(br.Min.X)+.5, float32(br.Min.Y)+.5, float32(br.Dx()-1), float32(br.Dy()-1), 1, brim)
+		g.label(dst, badge, float64(br.Min.X+br.Dx()/2)-g.width(badge, 11)/2, float64(br.Min.Y+4), 11, bfg)
+
+		textW := br.Min.X - inner.Min.X - 12
+		nameC := ink
+		if isDep {
+			nameC = dimInk
+		}
+		nm := ellipsis(g, g.name(c.ID), 14, max(36, textW))
+		g.label(dst, nm, float64(inner.Min.X+8), float64(inner.Min.Y+4), 14, nameC)
+		if g.overlay() == "" && !isDep && len(g.equipmentAdvice(o, c.ID)) > 0 {
+			recommendationRim(dst, image.Rect(inner.Min.X+5, inner.Min.Y+3, inner.Min.X+11+int(g.width(nm, 14)), inner.Min.Y+23))
+		}
+		sub := fmt.Sprintf("%s Lv.%d", g.className(c.Class), c.Level)
+		subC := muted
+		if g.hasAffordable(c) {
+			subC = good
+		}
+		g.label(dst, ellipsis(g, sub, 11, max(36, textW)), float64(inner.Min.X+8), float64(inner.Min.Y+25), 11, subC)
+	}, func(i int) {
+		g.selected, p.trait, p.tip = roster[i].ID, "", ""
+	})
+}
+
+// sortieManageStrip draws a compact horizontal officer strip for narrow portrait screens on Page 1.
+func (g *Game) sortieManageStrip(dst *ebiten.Image, o core.Observation, roster []core.Character, r image.Rectangle) {
+	if len(roster) == 0 {
+		return
+	}
+	const gap = 6
+	perRow := min(len(roster), max(1, (r.Dx()+gap)/84))
+	cw := (r.Dx() - (perRow-1)*gap) / perRow
+	idx := slices.IndexFunc(roster, func(c core.Character) bool { return c.ID == g.selected })
+	if idx < 0 {
+		idx = 0
+	}
+	start := max(0, min(idx-perRow/2, len(roster)-perRow))
+	for i := range perRow {
+		c := roster[start+i]
+		cr := image.Rect(r.Min.X+i*(cw+gap), r.Min.Y+4, r.Min.X+i*(cw+gap)+cw, r.Max.Y-4)
+		g.mBtn(dst, cr, ellipsis(g, g.name(c.ID), 13, cw-10), c.ID == g.selected, func() {
+			g.selected, g.party.trait, g.party.tip = c.ID, "", ""
+		})
+	}
+}
+
+// sortieManageDetail draws the right detail pane of Page 1 (장수 관리): officer header + quick deploy toggle +
+// 4 tabs (장비 / 특성 / 부관 / 열전) reusing the existing officer management renderers.
+func (g *Game) sortieManageDetail(dst *ebiten.Image, o core.Observation, of *core.Character, r image.Rectangle) []action {
+	p := &g.party
+	lead := g.servedBy(o, of.ID)
+	nameInk := gold
+	if lead != "" {
+		nameInk = dimInk
+	}
+	nm := g.name(of.ID)
+	g.label(dst, nm, float64(r.Min.X+4), float64(r.Min.Y+10), 17, nameInk)
+
+	tx := r.Min.X + int(g.width(nm, 17)) + 18
+	p.sortieManageTab = min(max(p.sortieManageTab, 0), len(sortieManageTabs)-1)
+	g.tabRow(dst, tx, r.Min.Y, sortieManageTabs, p.sortieManageTab, func(i int) {
+		p.sortieManageTab = i
+		p.tip = ""
+	})
+	if g.overlay() == "" && p.sortieManageTab != 0 && lead == "" && len(g.equipmentAdvice(o, of.ID)) > 0 {
+		recommendationRim(dst, g.tabRect(tx, r.Min.Y, sortieManageTabs, 0).Inset(4))
+	}
+
+	// Quick deploy toggle on the top right for non-locked, non-deputy officers.
+	if !g.sortieLocked(of.ID) && lead == "" {
+		const bw, bh = 68, 32
+		br := image.Rect(r.Max.X-bw, r.Min.Y+6, r.Max.X, r.Min.Y+6+bh)
+		if slices.Contains(o.Deployment, of.ID) {
+			g.roleBtn(dst, br, "제외", "제외", "atk", func() { g.togglePrep(of.ID) })
+		} else {
+			g.roleBtn(dst, br, "출전", "출전", "item", func() { g.togglePrep(of.ID) })
+		}
+	}
+
+	rect(dst, float32(r.Min.X), float32(r.Min.Y+48), float32(r.Dx()), 1, goldDim)
+	body := image.Rect(r.Min.X, r.Min.Y+56, r.Max.X, r.Max.Y)
+	var acts []action
+	switch p.sortieManageTab {
+	case 0: // 장비
+		p.sortieTab = 2
+		if lead != "" {
+			g.label(dst, "부관은 장비를 장착할 수 없습니다. "+g.name(lead)+"의 부관을 그만두면 장비를 들 수 있습니다.", float64(body.Min.X), float64(body.Min.Y+16), 14, muted)
+		} else {
+			g.officerEquipment(dst, of, body)
+		}
+	case 1: // 특성
+		p.sortieTab = 1
+		acts = g.officerTraits(dst, of, body)
+	case 2: // 부관
+		p.sortieTab = 3
+		acts = g.officerDeputy(dst, o, of, body)
+	case 3: // 열전
+		p.sortieTab = 0
+		g.officerBio(dst, o, of, body)
+	}
+	return acts
 }
