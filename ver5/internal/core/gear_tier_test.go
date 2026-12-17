@@ -59,3 +59,38 @@ func TestPlainGearTierFollowsTheChapter(t *testing.T) {
 		assert.Equal(t, "copper_sword", e.char(foot.Character).Equipment["weapon"])
 	})
 }
+
+func TestEquipmentAtFollowsChapter(t *testing.T) {
+	base, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	d, err := base.ForRuleSet(content.RuleSetReform)
+	require.NoError(t, err)
+
+	// Chapter 12: yujin has neither golden_breastplate (ch24) nor yujin_tally (ch35).
+	eq12 := map[string]string{"weapon": "copper_sword", "armor": "leather_armor"}
+	d.ApplyEquipmentAt("yujin", 12, eq12)
+	assert.Equal(t, "leather_armor", eq12["armor"])
+	assert.Empty(t, eq12["accessory"])
+
+	// Chapter 24: yujin equips golden_breastplate, still no yujin_tally.
+	eq24 := map[string]string{"weapon": "copper_sword", "armor": "leather_armor"}
+	d.ApplyEquipmentAt("yujin", 24, eq24)
+	assert.Equal(t, "golden_breastplate", eq24["armor"])
+	assert.Empty(t, eq24["accessory"])
+
+	// Chapter 35: yujin equips both golden_breastplate and yujin_tally.
+	eq35 := map[string]string{"weapon": "copper_sword", "armor": "leather_armor"}
+	d.ApplyEquipmentAt("yujin", 35, eq35)
+	assert.Equal(t, "golden_breastplate", eq35["armor"])
+	assert.Equal(t, "yujin_tally", eq35["accessory"])
+
+	// Zhang He: no silver_armor/liguang_bow at ch19, equips both at ch26.
+	zh19 := map[string]string{"weapon": "short_bow", "armor": "leather_armor"}
+	d.ApplyEquipmentAt("zhanghe", 19, zh19)
+	assert.Equal(t, "short_bow", zh19["weapon"])
+	assert.Equal(t, "leather_armor", zh19["armor"])
+	zh26 := map[string]string{"weapon": "short_bow", "armor": "leather_armor"}
+	d.ApplyEquipmentAt("zhanghe", 26, zh26)
+	assert.Equal(t, "liguang_bow", zh26["weapon"])
+	assert.Equal(t, "silver_armor", zh26["armor"])
+}

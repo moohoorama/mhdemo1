@@ -474,20 +474,20 @@
    "Level": 8,
    "Traits": [
     "charge_aim",
-    "forced_march",
-    "cross_shot_art",
+    "swiftness",
+    "mobile_guard",
     "suppression_mastery"
    ],
    "Learn": [
     "charge_aim",
-    "forced_march",
-    "cross_shot_art",
+    "swiftness",
+    "mobile_guard",
     "suppression_mastery"
    ],
    "Equipment": [
-    "short_bow",
+    "crimson_bow",
     "leather_armor",
-    "war_horse"
+    "march_banner"
    ],
    "Look": {
     "Faction": "wei",
@@ -524,7 +524,7 @@
    ],
    "Equipment": [
     "copper_sword",
-    "leather_armor"
+    "black_iron_armor"
    ],
    "Look": {
     "Portrait": "caoren",
@@ -1947,6 +1947,10 @@
       "#7d7668"
      ]
     }
+   },
+   "EquipmentAt": {
+    "golden_breastplate": 24,
+    "yujin_tally": 35
    }
   },
   "yuejin": {
@@ -1973,7 +1977,7 @@
     "hundred_foes"
    ],
    "Equipment": [
-    "copper_spear",
+    "azure_halberd",
     "mirror_armor"
    ],
    "Look": {
@@ -2961,7 +2965,7 @@
     "breakthrough"
    ],
    "Equipment": [
-    "copper_spear",
+    "great_axe",
     "leather_armor"
    ],
    "Look": {
@@ -3000,8 +3004,9 @@
     "deadly"
    ],
    "Equipment": [
-    "copper_sword",
-    "cotton_clothes"
+    "heavy_blade",
+    "cotton_clothes",
+    "featherless_arrow"
    ],
    "Look": {
     "Portrait": "xuchu",

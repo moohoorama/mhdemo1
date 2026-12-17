@@ -1,3 +1,18 @@
+## 2026-12-17 조조군 주요 무장 전용 장비, `EquipmentAt` 착용 시기 시스템 및 `SS` 등급 표기 추가
+
+- `ver5/internal/content/{content.go,scenario.go,spawn.go,validate.go}`, `ver5/internal/core/{engine.go,gear_tier_test.go}`: `Character.EquipmentAt`(장비 ID → 장착 시작 챕터 번호)과 `Stage.Chapter`를 추가해 NPC 무장이 지정 챕터부터 자동으로 해당 슬롯 장비를 장착하도록 구현(`ApplyEquipmentAt`) 및 단위 테스트(`TestEquipmentAtFollowsChapter`) 추가 — 초반 등장 시기와 후반 격파 보상 시기에 따라 무장 장비를 캐릭터 데이터 한 곳에서 관리하기 위함.
+- `ver5/internal/gui/{acquire.go,equipment_window_test.go}`: `bonusGrade()`에 `+6 → "SS"` 등급을 추가하고 `TestBonusGrades` 갱신 — 허저 `대도`(공 +6, 특성 없음)의 깡공 특화 정체성을 UI에서 직관적으로 표시하기 위함.
+- `ver5/assets/{data,data_reform}/traits.json`: `palm_wind`(장풍) 1·2단계(`palm_wind_2`, `palm_range: 2`) 및 물리 명중 시 2턴 부동 특성 `hit_root`(부동 공격) 추가.
+- `ver5/assets/{data,data_reform}/equipment.json`: 신규 장비 6종(`great_axe` 대부, `heavy_blade` 대도, `featherless_arrow` 몰우전, `azure_halberd` 청룡극, `black_iron_armor` 흑철갑, `crimson_bow` 적궁백시) 추가.
+- `ver5/assets/{data,data_reform}/{characters.json,characters_story.json}`, `ver5/assets/scenario/hero/{stage25.json,stage34v.json}`: 조조(`맹덕신서`), 서황(`대부`), 허저(`대도`+`몰우전`), 하후연(`적궁백시`+`행군기`, 특성 `기습·저지·속공·기동전술`, `stage34v` 하후연 격파 보상도 `적궁백시`로 변경), 장합(`이광의 활`·`백은갑옷` 26장부터, `책략방어`→`교화`로 책사 킬러화), 조인(`흑철갑`, `stage25` 보조목표 보상도 `흑철갑`으로 변경), 악진(`청룡극`+`거울갑옷`), 우금(`금흉갑` 24장부터·`가절월` 35장부터) 반영. 결과: `result/20261217/wei-officer-equipment/summary.md`.
+
+## 2026-12-17 세로(Portrait) 모바일 UI 전면 재설계 구현 및 사례 조사
+
+- `ver5/docs/survey/others/ui.md`: 파이어 엠블렘 히어로즈, 폴리토피아, Into the Breach, 삼국지 조조전 온라인, 랑그릿사 모바일, 소드 오브 콘발라리아의 모바일 UI/UX 사례를 정리하고 `ver5` 세로 모바일 최종 설계 원칙을 도출.
+- `ver5/assets/graphics/ui/btn-{wood,silk,metal}-tile.png`, `btn-rim-9slice.png`, `ver5/internal/gui/assets.go`: 세로 모바일 버튼·카드용 저대비 회색조 재질 3종(메인 조각 목판 운문 부조 A, 초저대비 능라 비단·단조 청동 비늘)과 5px 슬림 음각 홈 목조 9-slice 프레임을 확정 적용하고 RGB 곱하기(`texturedFill`, `nineSliceTinted`) 파이프라인에 통합.
+- `ver5/internal/gui/portrait_battle.go`, `hud_panel.go`, `hud.go`, `command.go`, `hud_corner.go`: 전투 세로 화면을 높이 고정 하단 독(`portraitDockH=264`)으로 전면 개편 — 좌하단 통합 정보칸(폰트 확대 + `지형/보정/이동` 3칸 미니카드, 맵 가림 0%), 우하단 재질·9-slice 컴팩트 커맨드 패드(3×2 / 2×2, `›` 제거, 아군·적군 공통 `정보` 전체 화면 상세창), 고정 앵커 병법/도구·전투 기록(스크롤)·전장 일람 서브독, 바깥 탭 취소 및 상단 슬림 바(`배속·목표·지도·관리·메뉴`) 적용.
+- `ver5/internal/gui/officer_window.go`, `officer_cards.go`, `party.go`, `windows.go`, `portrait_sheets_test.go`: 세로 장수 관리를 균등폭 상단 스트립(`◀/▶`, 추천 점 분리) + 하단 정사각 상세(`열전` 3×2 목패결 카드, 컴팩트 `닫기`)로 개편하고, `소지품` 3열 정사각 그리드(장비 정상 밝기, 컴팩트 `▲/▼`, 겹침 없는 상세 카드) 및 모바일 설정 터치 안내문 적용. 결과: `result/20261217/portrait-mobile-ui-redesign/report.md`.
+
 ## 2026-12-17 여포(lubu) NPC 특성 플랜 2단계 상향
 
 - `ver5/assets/data_reform/characters.json`: `lubu`(여포)의 `Learn` 목록은 1단계 그대로 유지하고 NPC 플랜인 `Traits`만 `["deadly_2", "hundred_foes_2", "horse_archery", "ranged_ward_2", "ambition_2"]`로 변경 — 특성 강화안 적용 후 적 여포가 필살·일당백·원거리피해감소 1단계로 매핑되어 약해진 문제를 해소하면서, 향후 아군 합류 시에는 관우·장비와 동일하게 1단계부터 육성하도록 분리. 결과: `result/20261217/lubu-reform-traits/summary.md`.

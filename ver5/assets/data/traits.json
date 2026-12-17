@@ -2365,6 +2365,16 @@
     "aura_buff:defense": 20,
     "aura_buff:morale": 20
    }
+  },
+  "hit_root": {
+   "Name": "부동사격",
+   "Desc": "물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다. 상태이상 면역은 막는다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1500,
+   "Effects": {
+    "hit_status:root": 2
+   }
   }
  }
 }

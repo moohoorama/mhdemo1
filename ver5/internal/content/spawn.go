@@ -183,6 +183,33 @@ func (d *Data) GearAt(id string, tier int) string {
 	return id
 }
 
+// ApplyEquipmentAt overlays a character's chapter-gated EquipmentAt entries onto eq for the given chapter.
+// When multiple entries target the same slot and qualify (chapter >= threshold), the highest threshold wins.
+func (d *Data) ApplyEquipmentAt(def string, chapter int, eq map[string]string) {
+	if chapter < 1 {
+		return
+	}
+	at := d.Characters[def].EquipmentAt
+	if len(at) == 0 {
+		return
+	}
+	bestCh := map[string]int{}
+	for _, id := range slices.Sorted(maps.Keys(at)) {
+		ch := at[id]
+		if chapter < ch {
+			continue
+		}
+		slot := d.Equipment[id].Slot
+		if slot == "" {
+			continue
+		}
+		if prev, ok := bestCh[slot]; !ok || ch > prev {
+			bestCh[slot] = ch
+			eq[slot] = id
+		}
+	}
+}
+
 // JoinLevel is the level an officer who joins before the order-th battle is raised to: the stage level with a
 // troop's lead, shifted by the difficulty (EnemyShift), so the newcomer stands to that difficulty's enemy as on normal.
 func (r Rules) JoinLevel(order int, shift float64) int {

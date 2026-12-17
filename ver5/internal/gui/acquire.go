@@ -553,10 +553,15 @@ func bonusText(b [6]float64, gain []statDelta) string {
 }
 
 // bonusGrade is an equipment bonus as the grade it shows as, the same whoever wears it: D +1, C +2,
-// B +3, A +4, S +5.
+// B +3, A +4, S +5, SS +6.
 func bonusGrade(v float64) string {
-	if n := int(v); float64(n) == v && n >= 1 && n <= 5 {
-		return string("DCBAS"[n-1])
+	if n := int(v); float64(n) == v {
+		if n >= 1 && n <= 5 {
+			return string("DCBAS"[n-1])
+		}
+		if n == 6 {
+			return "SS"
+		}
 	}
 	return fmt.Sprintf("%+g", v)
 }

@@ -65,7 +65,7 @@ func countOf(xs []string, x string) int {
 }
 
 func TestBonusGrades(t *testing.T) {
-	for v, want := range map[float64]string{1: "D", 2: "C", 3: "B", 4: "A", 5: "S", 1.5: "+1.5", 6: "+6"} {
+	for v, want := range map[float64]string{1: "D", 2: "C", 3: "B", 4: "A", 5: "S", 6: "SS", 1.5: "+1.5", 7: "+7"} {
 		assert.Equal(t, want, bonusGrade(v), v)
 	}
 	b := [6]float64{3, 0, 1}

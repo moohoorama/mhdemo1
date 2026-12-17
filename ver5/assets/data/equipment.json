@@ -1193,6 +1193,111 @@
    "Traits": [
     "imperial_hp"
    ]
+  },
+  "great_axe": {
+   "Name": "대부",
+   "Desc": "서황이 휘두르던 거대한 도끼. 함진: 물리 공격이 명중하면 대상의 방어력을 낮춘다.",
+   "Slot": "weapon",
+   "Type": "spear",
+   "Icon": "halberd",
+   "Bonus": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "break_line"
+   ]
+  },
+  "heavy_blade": {
+   "Name": "대도",
+   "Desc": "허저가 호치의 괴력으로 휘두르는 육중한 큰 칼. 별다른 기교 없이 압도적인 위력으로 내리친다.",
+   "Slot": "weapon",
+   "Type": "sword",
+   "Icon": "dao",
+   "Bonus": [
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "featherless_arrow": {
+   "Name": "몰우전",
+   "Desc": "깃 없이 깎아 던지는 암기. 장풍: 거리 2의 적에게도 원거리 물리 공격을 날린다.",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "talisman",
+   "Bonus": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "palm_wind"
+   ]
+  },
+  "azure_halberd": {
+   "Name": "청룡극",
+   "Desc": "성벽을 먼저 오르던 악진의 창극. 공성: 물리 공격 시 대상의 지형 보정이 100을 넘으면 100으로 본다.",
+   "Slot": "weapon",
+   "Type": "spear",
+   "Icon": "spear",
+   "Bonus": [
+    3,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "Traits": [
+    "siegecraft"
+   ]
+  },
+  "black_iron_armor": {
+   "Name": "흑철갑",
+   "Desc": "검은 무쇠판을 겹겹이 두른 중갑. 철벽: 한 번의 피해가 최대 병력 10%를 넘으면 초과분을 절반으로 줄인다.",
+   "Slot": "armor",
+   "Type": "armor",
+   "Icon": "iron_armor",
+   "Bonus": [
+    0,
+    4,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Traits": [
+    "ironwall"
+   ]
+  },
+  "crimson_bow": {
+   "Name": "적궁백시",
+   "Desc": "천자가 정벌을 명하며 내리던 붉은 활과 흰 화살. 부동사격: 물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다.",
+   "Slot": "weapon",
+   "Type": "bow",
+   "Icon": "steel_bow",
+   "Bonus": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "hit_root"
+   ]
   }
  }
 }

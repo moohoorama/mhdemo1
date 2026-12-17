@@ -31,7 +31,7 @@ func (d *Data) Validate() error {
 		return fmt.Errorf("rules: growth incomplete")
 	}
 	for _, v := range r.Difficulties {
-		if v.ID == "" || v.Name == "" || v.XPPct <= 0 || v.DealtPct < 0 || v.TakenPct < 0 || v.HitBias < 0 {
+		if v.ID == "" || v.Name == "" || v.XPPct <= 0 || v.DealtPct < 0 || v.TakenPct < 0 || v.HitBias < 0 || v.HitBias > 1 || (v.LuckBias != "" && v.LuckBias != "defense" && v.LuckBias != "both") {
 			return fmt.Errorf("rules: difficulty %q incomplete", v.ID)
 		}
 		if v.rules != nil && (!growth(*v.rules) || v.rules.StageLevelStep < 0) {
@@ -246,6 +246,12 @@ func (d *Data) Validate() error {
 			e, ok := d.Equipment[eq]
 			if !ok || !d.Carries(cl, c.Traits, e) {
 				return fmt.Errorf("equipment %s on %s", eq, id)
+			}
+		}
+		for eq, ch := range c.EquipmentAt {
+			e, ok := d.Equipment[eq]
+			if !ok || ch < 1 || !d.Carries(cl, c.Traits, e) {
+				return fmt.Errorf("equipment %s at chapter %d on %s", eq, ch, id)
 			}
 		}
 		for key := range c.Look.Sprites {

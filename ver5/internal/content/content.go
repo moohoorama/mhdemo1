@@ -228,6 +228,7 @@ type Character struct {
 	Traits                   []string       // own trait plan for an NPC appearance, in order, one more every Rules.TraitPlanStep levels; officers in the party start with none
 	TraitAt                  map[string]int `json:",omitempty"` // traits an NPC appearance holds from a level on, besides its plan (조조: 패기 at 15, 패도 at 35)
 	Learn, Equipment         []string
+	EquipmentAt              map[string]int `json:",omitempty"` // equipment an NPC appearance wears from a chapter number on (우금: 가절월 at 35)
 	Look                     Look
 }
 type Equipment struct {
@@ -628,10 +629,12 @@ func (s Stage) RoutVictory() bool {
 
 type Stage struct {
 	TurnLimit          int           `json:",omitempty"`
+	ContinueOnDefeat   bool          `json:",omitempty"`
 	Events             []BattleEvent `json:",omitempty"`
 	Areas              []Area        `json:",omitempty"`
 	ID, Name           string
 	Order              int               `json:"-"` // which battle of the story this is, from 1; 0 when no battle node leads here
+	Chapter            int               `json:"-"` // the chapter number of the battle node that leads here; 0 when none does
 	GearTier           int               `json:"-"` // the tier of plain gear the stage's soldiers wear (Rules.GearTiers by chapter); 0 when no battle node leads here
 	Width, Height, Max int               // Max is how many officers may sortie
 	Required           []string          `json:",omitempty"` // officers who must sortie, if the player has them
@@ -1015,8 +1018,8 @@ type Difficulty struct {
 	XPPct          int
 	DealtPct       int             `json:",omitempty"` // the player's side deals this percent of its damage to the other (0: 100)
 	TakenPct       int             `json:",omitempty"` // and takes this percent of the damage dealt to it (0: 100); duels keep their own
-	HitBias        int             `json:",omitempty"` // hidden hit-chance adjustment in percentage points in the player's favor when 0 < chance < 100
-	LuckBias       bool            `json:",omitempty"` // hidden lethal crit/double adjustment: prevents enemy lethal crit/double (<100%) and guarantees ally lethal crit/double (>0%)
+	HitBias        float64         `json:",omitempty"` // hidden hit-chance blend ratio in [0,1] toward 100% (ally attack) / 0% (enemy attack) when 0 < chance < 100
+	LuckBias       string          `json:",omitempty"` // hidden lethal crit/double adjustment: "both" (ally (p+100)/2, enemy p/2), "defense" (enemy p/2 only), or "" (none)
 	SmartAI        bool            `json:",omitempty"` // uses tactical EnemyEval + EnemyWeightNet for enemy units while preserving stage policies
 	Debug          bool            `json:",omitempty"`
 	Rules          json.RawMessage `json:",omitempty"`

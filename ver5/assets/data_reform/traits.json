@@ -38,7 +38,9 @@
    },
    "Needs": [
     "melee"
-   ]
+   ],
+   "Group": "palm_wind",
+   "Stage": 1
   },
   "relentless": {
    "Name": "연전",
@@ -3401,6 +3403,34 @@
    "Cost": 3000,
    "Effects": {
     "hp_scale": 1.0
+   }
+  },
+  "palm_wind_2": {
+   "Name": "장풍",
+   "Desc": "거리 2까지 원거리 물리 공격을 할 수 있다(원거리 판정). 원시·난사 등 원거리 특성과 조합된다.",
+   "Kind": "tactic",
+   "Tone": "attack",
+   "Cost": 1200,
+   "Effects": {
+    "palm_range": 2
+   },
+   "Needs": [
+    "melee"
+   ],
+   "Group": "palm_wind",
+   "Stage": 2,
+   "Requires": [
+    "palm_wind"
+   ]
+  },
+  "hit_root": {
+   "Name": "부동 공격",
+   "Desc": "물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다. 상태이상 면역은 막는다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1500,
+   "Effects": {
+    "hit_status:root": 2
    }
   }
  }

@@ -876,7 +876,7 @@
    ],
    "Level": 11,
    "Traits": [
-    "adaptable",
+    "ethical_renewal",
     "sure_footing",
     "charge_aim"
    ],
@@ -884,7 +884,7 @@
     "cross_shot_art": 20
    },
    "Learn": [
-    "adaptable",
+    "ethical_renewal",
     "sure_footing",
     "charge_aim",
     "cross_shot_art"
@@ -900,6 +900,10 @@
      "horseSkin": "#8a8e98",
      "saddle": "#302a20"
     }
+   },
+   "EquipmentAt": {
+    "liguang_bow": 26,
+    "silver_armor": 26
    }
   },
   "chunyuqiong": {
@@ -1204,7 +1208,8 @@
    ],
    "Equipment": [
     "yitian_sword",
-    "leather_armor"
+    "leather_armor",
+    "mengde_book"
    ],
    "Look": {
     "Portrait": "caocao",

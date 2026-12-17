@@ -1539,6 +1539,7 @@ func (e *Engine) spawn(id, def, side string, x, y int, sp content.Spawn) *Unit {
 		}
 	}
 	if sp.Equipment == nil && c.Temp {
+		e.data.ApplyEquipmentAt(def, e.stageChapter(), c.Equipment)
 		e.tierGear(c, e.stageGearTier())
 	}
 	if c.Temp {
@@ -1599,6 +1600,14 @@ func (e *Engine) stageGearTier() int {
 		return 0
 	}
 	return e.data.Stages[e.state.Stage].GearTier
+}
+
+// stageChapter is the chapter number of the current battle, or 0 outside a chapter battle.
+func (e *Engine) stageChapter() int {
+	if e.state.Stage < 0 || e.state.Stage >= len(e.data.Stages) {
+		return 0
+	}
+	return e.data.Stages[e.state.Stage].Chapter
 }
 
 // tierGear steps the plain gear c wears (a 구리검) to the tier of the story's chapter (a 철검 in the second).

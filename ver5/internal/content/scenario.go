@@ -167,19 +167,20 @@ func (d *Data) loadScenario(dir, want string, h hash.Hash) error {
 		d.Maps[s.ID] = doc
 		d.Stages = append(d.Stages, doc.Compile())
 	}
-	order, tier, count, opened := map[string]int{}, map[string]int{}, 0, map[int]int{}
+	order, tier, chapter, count, opened := map[string]int{}, map[string]int{}, map[string]int{}, 0, map[int]int{}
 	for _, c := range d.Chapters {
 		count = d.chapterOpens(c, count, opened)
 		for _, id := range slices.Concat(c.Nodes, c.Events) {
 			if n := d.Node(id); n.Kind == "battle" && order[n.Stage] == 0 {
 				count++
-				order[n.Stage], tier[n.Stage] = count, d.Rules.GearTierOf(c.Number())
+				order[n.Stage], tier[n.Stage], chapter[n.Stage] = count, d.Rules.GearTierOf(c.Number()), c.Number()
 			}
 		}
 	}
 	for i := range d.Stages {
 		d.Stages[i].Order = order[d.Stages[i].ID]
 		d.Stages[i].GearTier = tier[d.Stages[i].ID]
+		d.Stages[i].Chapter = chapter[d.Stages[i].ID]
 	}
 	return d.checkForks()
 }
