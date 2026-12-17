@@ -122,11 +122,11 @@ func (g *Game) drawSquareStatCard(dst *ebiten.Image, r image.Rectangle, title, v
 	if g.assets != nil {
 		wood, mean = g.assets.BtnWood, g.assets.BtnWoodMean
 	}
-	baseC := color.NRGBA{R: 32, G: 35, B: 39, A: 245} // Agent 1 ink-card tone with wood relief A!
-	g.texturedFill(dst, r, wood, mean, baseC, 1)
+	g.texturedFill(dst, r, wood, mean, uiTheme.StatCardBg, 1)
 	if g.assets != nil && g.assets.BtnRim != nil {
 		var cs ebiten.ColorScale
-		cs.Scale(138.0/180, 124.0/180, 96.0/180, 0.85)
+		rc := uiTheme.StatCardRim
+		cs.Scale(float32(rc.R)/180, float32(rc.G)/180, float32(rc.B)/180, float32(rc.A)/255)
 		nineSliceTinted(dst, g.assets.BtnRim, 8, 5, r, cs)
 	} else {
 		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx()-1), float32(r.Dy()-1), 1, goldDim)
@@ -172,32 +172,22 @@ func (g *Game) drawPortraitStyledTile(dst *ebiten.Image, r image.Rectangle, labe
 
 	var tex *ebiten.Image
 	var mean float64
-	// Agent 1 Ink-Wash Palette applied to real carved wood relief A + slim grooved wood rim!
-	baseC := color.NRGBA{34, 37, 41, 255}     // deep ink-charcoal (도구/대기/정보/기록/일람)
-	rimC := color.NRGBA{122, 114, 96, 255}    // muted antique gold-stone rim
-	titleC := color.NRGBA{239, 236, 228, 255} // hanji off-white
-	noteC := color.NRGBA{182, 177, 166, 255}
+	baseC := uiTheme.TileBg
+	rimC := uiTheme.TileRim
+	titleC := uiTheme.TileTitle
+	noteC := uiTheme.TileNote
 	if g.assets != nil {
 		tex, mean = g.assets.BtnWood, g.assets.BtnWoodMean
 	}
 	switch role {
 	case "atk":
-		baseC = color.NRGBA{106, 44, 39, 255}   // Agent 1 muted cinnabar (#6A2C27)
-		rimC = color.NRGBA{176, 98, 89, 255}    // #B06259
-		titleC = color.NRGBA{246, 240, 232, 255}
+		baseC, rimC, titleC = uiTheme.AtkBg, uiTheme.AtkRim, uiTheme.AtkTitle
 	case "gold":
-		baseC = color.NRGBA{37, 54, 72, 255}    // Agent 1 calm mineral indigo (#253648) for 병법/다음 아군
-		rimC = color.NRGBA{106, 138, 170, 255}  // #6283A3
-		titleC = color.NRGBA{239, 244, 249, 255}
-		noteC = color.NRGBA{196, 214, 232, 255}
+		baseC, rimC, titleC, noteC = uiTheme.GoldBg, uiTheme.GoldRim, uiTheme.GoldTitle, uiTheme.GoldNote
 	case "end":
-		baseC = color.NRGBA{46, 36, 32, 255}    // subtle warm umber for 진영 종료
-		rimC = color.NRGBA{148, 114, 82, 255}
-		titleC = color.NRGBA{235, 224, 208, 255}
+		baseC, rimC, titleC = uiTheme.EndBg, uiTheme.EndRim, uiTheme.EndTitle
 	case "cancel":
-		baseC = color.NRGBA{26, 29, 32, 255}    // recessed dark ink (#1A1D20)
-		rimC = color.NRGBA{90, 86, 78, 255}
-		titleC = color.NRGBA{194, 189, 179, 255}
+		baseC, rimC, titleC = uiTheme.CancelBg, uiTheme.CancelRim, uiTheme.CancelTitle
 	}
 
 	if disabled {

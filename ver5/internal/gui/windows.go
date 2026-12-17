@@ -563,12 +563,8 @@ func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
 
 	// Native GUI pills under title (kind/tone, cost, class tier, current/preview state)
 	px, py := hx, float64(r.Min.Y+64)
-	pillBg := color.NRGBA{R: 38, G: 28, B: 22, A: 255}
-	if portrait {
-		pillBg = color.NRGBA{R: 34, G: 37, B: 41, A: 255}
-	}
-	px += g.uiPill(dst, px, py, g.traitKindName(shownID), 12, pillBg, goldDim, ink) + 6
-	px += g.uiPill(dst, px, py, fmt.Sprintf("특성치 %d", shownT.Cost), 12, pillBg, goldDim, gold) + 6
+	px += g.uiPill(dst, px, py, g.traitKindName(shownID), 12, uiTheme.PillBg, goldDim, ink) + 6
+	px += g.uiPill(dst, px, py, fmt.Sprintf("특성치 %d", shownT.Cost), 12, uiTheme.PillBg, goldDim, gold) + 6
 	if shownT.MinClassTier == 1 {
 		px += g.uiPill(dst, px, py, "중급 병종", 12, color.NRGBA{R: 48, G: 38, B: 24, A: 255}, goldDim, ink) + 6
 	} else if shownT.MinClassTier >= 2 {
@@ -602,18 +598,10 @@ func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
 			if isShown {
 				drawTierChipFrame(dst, sr, i+1, false)
 			} else if isCurrent {
-				bg := color.NRGBA{R: 46, G: 33, B: 22, A: 255}
-				if portrait {
-					bg = color.NRGBA{R: 42, G: 45, B: 50, A: 255}
-				}
-				rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), bg)
+				rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), uiTheme.StageCur)
 				strokeRect(dst, float32(sr.Min.X)+.5, float32(sr.Min.Y)+.5, float32(sr.Dx()-1), float32(sr.Dy()-1), 1, goldDim)
 			} else {
-				bg := color.NRGBA{R: 28, G: 20, B: 16, A: 255}
-				if portrait {
-					bg = color.NRGBA{R: 28, G: 31, B: 35, A: 255}
-				}
-				rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), bg)
+				rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), uiTheme.StageBg)
 				strokeRect(dst, float32(sr.Min.X)+.5, float32(sr.Min.Y)+.5, float32(sr.Dx()-1), float32(sr.Dy()-1), 1, cardRim)
 			}
 			if isCurrent {
@@ -639,11 +627,7 @@ func (g *Game) drawTraitModal(dst *ebiten.Image, m *modal) {
 
 	// Single recessed description card showing ONLY the active/hovered stage
 	card := image.Rect(r.Min.X+36, cardTop, r.Max.X-36, r.Max.Y-touchH-26)
-	descBg := color.NRGBA{R: 22, G: 15, B: 12, A: 220}
-	if portrait {
-		descBg = color.NRGBA{R: 22, G: 25, B: 28, A: 235}
-	}
-	rect(dst, float32(card.Min.X), float32(card.Min.Y), float32(card.Dx()), float32(card.Dy()), descBg)
+	rect(dst, float32(card.Min.X), float32(card.Min.Y), float32(card.Dx()), float32(card.Dy()), uiTheme.WellBg)
 	strokeRect(dst, float32(card.Min.X)+.5, float32(card.Min.Y)+.5, float32(card.Dx()-1), float32(card.Dy()-1), 1, cardRim)
 	desc := wrapWidth(g.traitDesc(shownID), g.face(17), float64(card.Dx()-36))
 	g.label(dst, desc, float64(card.Min.X+18), float64(card.Min.Y+16), 17, ink)
@@ -942,7 +926,10 @@ func (g *Game) settingsRows(set func(change func(v *storage.Settings)) func()) [
 			{"자동", s.Orientation == "auto", set(func(v *storage.Settings) { v.Orientation = "auto" })},
 		}})
 	}
-	rows = append(rows, settingRow{"UI 크기", scales})
+	rows = append(rows, settingRow{"UI 크기", scales}, settingRow{"UI 테마", []choice{
+		{"수묵", g.activeThemeName() == "ink", set(func(v *storage.Settings) { v.Theme = "ink" })},
+		{"갈색", g.activeThemeName() == "lacquer", set(func(v *storage.Settings) { v.Theme = "lacquer" })},
+	}})
 	if g.Debug {
 		rows = append(rows, settingRow{"데미지 배율", damages}, settingRow{"경험치 배율", xps}, settingRow{"장면 카메라 가로", camW}, settingRow{"장면 카메라 세로", camH},
 			settingRow{"전투 글자", []choice{
@@ -1008,16 +995,9 @@ func (g *Game) guideRow(dst *ebiten.Image, x, y, w int, title string, set func(f
 		on := !*t.off(&v)
 		r := image.Rect(x+i*(bw+6), y+24, x+i*(bw+6)+bw, y+56)
 		g.addButton(r, t.name, set(func(v *storage.Settings) { *t.off(v) = on }))
-		body, rim := lacquer2, goldDim
-		if portrait {
-			body, rim = color.NRGBA{R: 34, G: 37, B: 41, A: 255}, color.NRGBA{R: 116, G: 108, B: 92, A: 255}
-		}
+		body, rim := uiTheme.BtnBg, uiTheme.BtnRim
 		if hovered(r) {
-			if portrait {
-				body, rim = color.NRGBA{R: 46, G: 51, B: 56, A: 255}, gold
-			} else {
-				body, rim = hoverC, gold
-			}
+			body, rim = uiTheme.BtnHover, gold
 		}
 		rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), body)
 		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx())-1, float32(r.Dy())-1, 1, rim)

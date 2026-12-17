@@ -239,9 +239,9 @@ func (g *Game) acquireCard(dst *ebiten.Image, r image.Rectangle, gn gain, a floa
 			strokeRect(dst, x-i*2, y-i*2, w+i*4, h+i*4, 2, fade(color.NRGBA{R: 226, G: 182, B: 93, A: uint8(70 - 10*i)}, a))
 		}
 	}
-	body := lacquer
+	body := uiTheme.WindowBg
 	if hover {
-		body = lacquer2
+		body = uiTheme.BtnBg
 	}
 	body.A = 255 // the story's lines stay under the cards, not through them
 	rect(dst, x, y, w, h, fade(body, a))

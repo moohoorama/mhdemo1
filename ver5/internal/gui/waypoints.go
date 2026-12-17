@@ -215,9 +215,9 @@ func (g *Game) waypointWindow(dst *ebiten.Image, x, y, w, h int) {
 			continue
 		}
 		l.row(i, r, view, func() { g.pickWaypoint(wp.Node) })
-		body, rim := lacquer2, goldDim
+		body, rim := uiTheme.BtnBg, uiTheme.BtnRim
 		if hovered(r.Intersect(view)) {
-			body, rim = hoverC, gold
+			body, rim = uiTheme.BtnHover, gold
 		}
 		rect(clip, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), body)
 		strokeRect(clip, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx())-1, float32(r.Dy())-1, 1, rim)
@@ -347,12 +347,12 @@ func (g *Game) waypointSetup(dst *ebiten.Image, r image.Rectangle) {
 			g.jumpFlags[f.Flag] = !g.jumpFlags[f.Flag]
 		})
 		on := g.jumpFlags[f.Flag]
-		body, rim, fg := lacquer2, goldDim, ink
+		body, rim, fg := uiTheme.BtnBg, uiTheme.BtnRim, ink
 		switch {
 		case on:
-			body, rim, fg = color.NRGBA{R: 26, G: 19, B: 15, A: 255}, gold, gold
+			body, rim, fg = uiTheme.BtnActiveBg, gold, gold
 		case hovered(b.Intersect(view)):
-			body, rim = hoverC, gold
+			body, rim = uiTheme.BtnHover, gold
 		}
 		rect(clip, float32(b.Min.X), float32(b.Min.Y), float32(b.Dx()), float32(b.Dy()), body)
 		strokeRect(clip, float32(b.Min.X)+.5, float32(b.Min.Y)+.5, float32(b.Dx())-1, float32(b.Dy())-1, 1, rim)

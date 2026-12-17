@@ -67,6 +67,7 @@ type Settings struct {
 	InstantText bool   `json:"instant_text,omitempty"` // the GUI shows lines whole instead of letter by letter
 	AutoText    bool   `json:"auto_text,omitempty"`    // the GUI turns to the next line on its own a while after one is out
 	UIScale     int    `json:"ui_scale,omitempty"`     // percent; 0 is the platform default
+	Theme       string `json:"theme,omitempty"`        // UI colour theme: "" default (ink in portrait, lacquer in landscape), "ink" (수묵), "lacquer" (갈색)
 	Orientation string `json:"orientation,omitempty"`  // phone screen direction: "" landscape, "portrait", "auto" follows the sensor
 	DamagePct   int    `json:"damage_pct,omitempty"`   // damage dealt in percent; 0 is DefaultScalePct
 	XPPct       int    `json:"xp_pct,omitempty"`       // experience gained in percent; 0 is DefaultScalePct

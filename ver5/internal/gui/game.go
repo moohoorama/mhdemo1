@@ -1130,6 +1130,7 @@ func (g *Game) LayoutF(w, h float64) (float64, float64) {
 // Draw draws the frame; a fixed-layout screen goes to its own canvas, centred in the window.
 func (g *Game) Draw(dst *ebiten.Image) {
 	defer g.reportFirstFrame()
+	g.syncTheme()
 	if g.sceneEdit != nil {
 		g.drawSceneEditFrame(dst)
 		return

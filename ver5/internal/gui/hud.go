@@ -616,21 +616,12 @@ func (g *Game) detailTraits(dst *ebiten.Image, r image.Rectangle, traits []trait
 				g.traitIconOf(dst, id, float64(cell.Min.X+4), float64(cell.Min.Y+4), 16)
 				g.label(dst, labelText, float64(cell.Min.X+23), float64(cell.Min.Y+4), 12, tierTextColor(t.stage))
 			} else {
-				bg := color.NRGBA{R: 26, G: 20, B: 16, A: 190}
-				rimC := color.NRGBA{R: 62, G: 48, B: 38, A: 160}
-				if portrait {
-					bg = color.NRGBA{R: 24, G: 27, B: 30, A: 190}
-					rimC = color.NRGBA{R: 56, G: 62, B: 68, A: 160}
-				}
+				bg := uiTheme.WellBg
 				if hovered(cell) {
-					if portrait {
-						bg = color.NRGBA{R: 36, G: 40, B: 46, A: 215}
-					} else {
-						bg = color.NRGBA{R: 38, G: 28, B: 22, A: 215}
-					}
+					bg = uiTheme.WellHover
 				}
 				rect(dst, float32(cell.Min.X), float32(cell.Min.Y), float32(cell.Dx()), float32(cell.Dy()), bg)
-				strokeRect(dst, float32(cell.Min.X)+.5, float32(cell.Min.Y)+.5, float32(cell.Dx()-1), float32(cell.Dy()-1), 1, rimC)
+				strokeRect(dst, float32(cell.Min.X)+.5, float32(cell.Min.Y)+.5, float32(cell.Dx()-1), float32(cell.Dy()-1), 1, uiTheme.WellRim)
 				g.drawDimmedTraitIcon(dst, id, float64(cell.Min.X+4), float64(cell.Min.Y+4), 16)
 				g.label(dst, labelText, float64(cell.Min.X+23), float64(cell.Min.Y+4), 12, dimInk)
 			}

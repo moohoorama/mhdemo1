@@ -481,10 +481,7 @@ func with(name string) string {
 // contrast, a top-lit wash, under the UI sheet's gold double rim and corner studs sliced nine ways.
 func (g *Game) window(dst *ebiten.Image, r image.Rectangle) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
-	bg := lacquer
-	if portrait {
-		bg = color.NRGBA{R: 25, G: 28, B: 31, A: 255} // Agent 1 deep ink-wash charcoal on ruyi cloud texture
-	}
+	bg := uiTheme.WindowBg
 	rect(dst, x+3, y+4, w, h, color.NRGBA{A: 90})
 	rect(dst, x, y, w, h, bg)
 	g.ruyiPanel(dst, float64(x+4), float64(y+4), float64(w-8), float64(h-8), bg, 1)
@@ -550,11 +547,7 @@ func (g *Game) titlePlate(dst *ebiten.Image, r image.Rectangle, title string) {
 
 func (g *Game) titledPattern(dst *ebiten.Image, r image.Rectangle, title string) {
 	g.window(dst, r)
-	tint, alpha := [3]float32{.52, .35, .25}, float32(.62)
-	if portrait {
-		tint, alpha = [3]float32{.24, .26, .28}, .36
-	}
-	g.drawPattern(dst, g.assets.Shou, float64(r.Min.X+9), float64(r.Min.Y+9), float64(r.Dx()-18), float64(r.Dy()-18), 0, 0, patternScale, tint, alpha)
+	g.drawPattern(dst, g.assets.Shou, float64(r.Min.X+9), float64(r.Min.Y+9), float64(r.Dx()-18), float64(r.Dy()-18), 0, 0, patternScale, uiTheme.ShouTint, uiTheme.ShouAlpha)
 	g.titlePlate(dst, r, title)
 }
 
@@ -593,24 +586,13 @@ func btnTextY(r image.Rectangle, size float64) float64 {
 // btnFace draws a raised button, registers it unless click is nil, and gives its label's colour and size.
 func (g *Game) btnFace(dst *ebiten.Image, r image.Rectangle, label string, click func()) (color.NRGBA, float64) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
-	body, rim, fg := lacquer2, goldDim, ink
-	if portrait {
-		body, rim = color.NRGBA{R: 34, G: 37, B: 41, A: 255}, color.NRGBA{R: 116, G: 108, B: 92, A: 255}
-	}
+	body, rim, fg := uiTheme.BtnBg, uiTheme.BtnRim, ink
 	if click == nil {
-		if portrait {
-			body, fg = color.NRGBA{R: 25, G: 28, B: 31, A: 235}, color.NRGBA{R: 126, G: 124, B: 118, A: 255}
-		} else {
-			body, fg = color.NRGBA{R: 40, G: 34, B: 30, A: 235}, color.NRGBA{R: 138, G: 130, B: 118, A: 255}
-		}
+		body, fg = uiTheme.BtnDisabled, uiTheme.BtnDisFg
 	} else {
 		g.addButton(r, label, click)
 		if hovered(r) {
-			if portrait {
-				body, rim = color.NRGBA{R: 46, G: 51, B: 56, A: 255}, gold
-			} else {
-				body, rim = hoverC, gold
-			}
+			body, rim = uiTheme.BtnHover, gold
 		}
 	}
 	rect(dst, x, y, w, h, body)
@@ -641,25 +623,14 @@ func (g *Game) toggleBtn(dst *ebiten.Image, r image.Rectangle, label string, on 
 // and does nothing, the others are raised buttons. Labels are centred.
 func (g *Game) choiceBtn(dst *ebiten.Image, r image.Rectangle, label string, on bool, click func()) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
-	body, rim, fg := lacquer2, goldDim, ink
-	if portrait {
-		body, rim = color.NRGBA{R: 34, G: 37, B: 41, A: 255}, color.NRGBA{R: 116, G: 108, B: 92, A: 255}
-	}
+	body, rim, fg := uiTheme.BtnBg, uiTheme.BtnRim, ink
 	switch {
 	case on:
-		if portrait {
-			body, rim, fg = color.NRGBA{R: 46, G: 44, B: 36, A: 255}, gold, gold
-		} else {
-			body, rim, fg = color.NRGBA{R: 26, G: 19, B: 15, A: 255}, gold, gold
-		}
+		body, rim, fg = uiTheme.BtnActiveBg, gold, gold
 	case click != nil:
 		g.addButton(r, label, click)
 		if hovered(r) {
-			if portrait {
-				body, rim = color.NRGBA{R: 46, G: 51, B: 56, A: 255}, gold
-			} else {
-				body, rim = hoverC, gold
-			}
+			body, rim = uiTheme.BtnHover, gold
 		}
 	default:
 		fg = muted
@@ -685,27 +656,14 @@ func (g *Game) arrow(dst *ebiten.Image, r image.Rectangle, up bool, click func()
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 	fg := white
 	if click == nil {
-		if portrait {
-			rect(dst, x, y, w, h, color.NRGBA{R: 25, G: 28, B: 31, A: 235})
-			strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, color.NRGBA{R: 54, G: 58, B: 64, A: 255})
-			fg = color.NRGBA{R: 84, G: 88, B: 94, A: 255}
-		} else {
-			rect(dst, x, y, w, h, color.NRGBA{R: 30, G: 24, B: 20, A: 235})
-			strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, color.NRGBA{R: 58, G: 48, B: 40, A: 255})
-			fg = color.NRGBA{R: 74, G: 66, B: 58, A: 255}
-		}
+		rect(dst, x, y, w, h, uiTheme.ArrowDisBg)
+		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, uiTheme.ArrowDisRim)
+		fg = uiTheme.ArrowDisFg
 	} else {
 		g.addButton(r, "", click)
-		body := lacquer2
-		if portrait {
-			body = color.NRGBA{R: 34, G: 37, B: 41, A: 255}
-		}
+		body := uiTheme.BtnBg
 		if hovered(r) {
-			if portrait {
-				body = color.NRGBA{R: 46, G: 51, B: 56, A: 255}
-			} else {
-				body = hoverC
-			}
+			body = uiTheme.BtnHover
 		}
 		rect(dst, x, y, w, h, body)
 		rect(dst, x, y, w, 2, color.NRGBA{R: 255, G: 244, B: 220, A: 150})

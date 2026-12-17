@@ -290,11 +290,7 @@ func (g *Game) listRows(dst *ebiten.Image, l *tableList, r image.Rectangle, n, r
 // rowBack paints a list row's ground: picked rows lit with a gold bar on the left, and the line under every row.
 func rowBack(dst *ebiten.Image, rr image.Rectangle, picked bool) {
 	if picked {
-		bg := selBg
-		if portrait {
-			bg = color.NRGBA{R: 44, G: 48, B: 54, A: 255}
-		}
-		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()), float32(rr.Dy()), bg)
+		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()), float32(rr.Dy()), uiTheme.SelBg)
 		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()), gold)
 	}
 	rect(dst, float32(rr.Min.X), float32(rr.Max.Y-1), float32(rr.Dx()), 1, cardRim)
@@ -500,10 +496,7 @@ func (g *Game) smallChips(dst *ebiten.Image, ids []string, r image.Rectangle, li
 // inside it a dark line and a faint gold one.
 func (g *Game) card(dst *ebiten.Image, r image.Rectangle) {
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
-	bg := cardBg
-	if portrait {
-		bg = color.NRGBA{R: 30, G: 33, B: 37, A: 255} // Agent 1 ink-card tone with ruyi cloud texture
-	}
+	bg := uiTheme.CardBg
 	rect(dst, x, y+h, w, 3, color.NRGBA{A: 90})
 	g.ruyiPanel(dst, float64(x), float64(y), float64(w), float64(h), bg, .5)
 	strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, goldDim)
