@@ -116,8 +116,10 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 		head += 16 + g.width(money, 15)
 	}
 	w := min(max(need, int(head)), safe.Dx()-2*edgeGap-8-infoW)
+	xEdge := edgeGap
 	if portrait { // a strip across the screen: the slots wrap into rows and the party's summary sits on the head
-		w = safe.Dx() - 2*edgeGap
+		xEdge = portraitEdgeInset
+		w = safe.Dx() - 2*xEdge
 	}
 	btnH := cornerBtnH
 	if portrait {
@@ -131,7 +133,7 @@ func (g *Game) leftPanel(dst *ebiten.Image, place, sub, money string, all ...*co
 	if len(slots) > 0 {
 		h += int(float64(rowH+(rows-1)*(btnH+cornerGap))*k + .5)
 	}
-	r := image.Rect(safe.Min.X+edgeGap, hudTop(), safe.Min.X+edgeGap+w, hudTop()+h)
+	r := image.Rect(safe.Min.X+xEdge, hudTop(), safe.Min.X+xEdge+w, hudTop()+h)
 	g.window(dst, r)
 	g.block(r)
 	g.leftBottom = r.Max.Y

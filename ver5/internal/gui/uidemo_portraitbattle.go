@@ -128,11 +128,11 @@ func demoPortraitBattle(d *Demo) error {
 		case 150:
 			click("병법")
 		case 190:
-			click("병법") // the held button closes the list
+			click("명령")
 		case 210:
 			click("도구")
 		case 250:
-			click("도구")
+			click("명령")
 		case 262:
 			click("공격")
 			aim(enemy)
@@ -146,9 +146,12 @@ func demoPortraitBattle(d *Demo) error {
 		case 340:
 			g.hover = hoverCell{}
 			g.selected = ""
+			g.ord.stage, g.ord.sub, g.ord.actor = "", "", ""
 			g.hudBase = "units"
+			g.layers.dockMode = "units"
 		case 370:
 			g.hudBase = "log"
+			g.layers.dockMode = "log"
 		case 400:
 			for _, u := range g.S.View().UnitViews {
 				if u.Faction == "ally" && u.ID != actor && other == "" {
@@ -156,8 +159,11 @@ func demoPortraitBattle(d *Demo) error {
 				}
 			}
 			g.selected, g.hudBase = other, "units"
+			g.layers.dockMode = ""
+			g.layers.infoUnit = other
 			g.detailTab = 0
 		case 440:
+			g.layers.infoUnit = ""
 			g.infoFolded = true
 		case 470:
 			g.infoFolded = false

@@ -20,7 +20,10 @@ import (
 //     Sub-modes (병법/도구, 기록, 일람) open INSIDE the same fixed-height dock with
 //     fixed top-anchor tabs and a scrollable body, never covering the map.
 
-const portraitDockH = 264
+const (
+	portraitDockH     = 304
+	portraitEdgeInset = 18 // keep touch targets clear of phone cases / curved screen edges (~30 physical px)
+)
 
 // battleLayers holds portrait battle layout state.
 type battleLayers struct {
@@ -30,10 +33,9 @@ type battleLayers struct {
 	miniBig     bool      // whether the minimap overlay is enlarged
 	dockMode    string    // "" (split info+cmd), "log", "units"
 	infoUnit    string    // non-empty while fullscreen battle unit info overlay is open
-	infoTab     int       // 0: 열전(능력), 1: 특성, 2: 장비, 3: 병법
 	tileCell    hoverCell // last tapped empty tile for bottom-left Tile Brief
-	subScroll   int       // row scroll offset inside fixed-dock skill/item grid
-	btnStyle    int       // 0: A 칠기·금선, 1: B 한지·인주, 2: C 모던 먹물
+	subList     tableList // native drag-scroll state for fixed-dock skill/item grid
+	btnStyle    int       // 0: default ink-wash carved wood
 	seen        string
 }
 
@@ -274,11 +276,10 @@ func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	}
 }
 
-// drawPortraitSplitDock draws the left unified info card and right compact command pad.
+// drawPortraitSplitDock draws the left unified info card and right compact command pad with safe edge insets.
 func (g *Game) drawPortraitSplitDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
-	pad := 10
 	gap := 10
-	inner := dock.Inset(pad)
+	inner := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-10)
 	leftW := int(float64(inner.Dx()-gap) * 0.48)
 	leftR := image.Rect(inner.Min.X, inner.Min.Y, inner.Min.X+leftW, inner.Max.Y)
 	rightR := image.Rect(leftR.Max.X+gap, inner.Min.Y, inner.Max.X, inner.Max.Y)
@@ -573,7 +574,7 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 		g.drawSquareCmdBtn(dst, grid3x2(1), "병법", "", sklFn != nil, sklFn)
 		g.drawSquareCmdBtn(dst, grid3x2(2), "도구", "", false, itmFn)
 		g.drawSquareCmdBtn(dst, grid3x2(3), "대기", "", false, waitFn)
-		g.drawSquareCmdBtn(dst, grid3x2(4), "정보", "", false, func() { g.layers.infoUnit, g.layers.infoTab = actorID, 0 })
+		g.drawSquareCmdBtn(dst, grid3x2(4), "정보", "", false, func() { g.layers.infoUnit = actorID })
 		g.drawSquareCmdBtn(dst, grid3x2(5), "취소", "", false, func() { g.cancel() })
 		return
 	}
@@ -581,7 +582,7 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 	// Case 3: Enemy or Acted Ally Selected -> ONLY '상세 정보' + '취소'
 	if g.selected != "" {
 		selID := g.selected
-		g.drawSquareCmdBtn(dst, grid2x2(0), "상세 정보", "전체 화면", true, func() { g.layers.infoUnit, g.layers.infoTab = selID, 0 })
+		g.drawSquareCmdBtn(dst, grid2x2(0), "상세 정보", "전체 화면", true, func() { g.layers.infoUnit = selID })
 		g.drawSquareCmdBtn(dst, grid2x2(1), "취소", "선택 해제", false, func() { g.selected = "" })
 		return
 	}
@@ -616,14 +617,13 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 	g.drawSquareCmdBtn(dst, grid2x2(3), "진영 종료", "턴 넘김", endFn != nil, endFn)
 }
 
-// drawPortraitSubDock draws the fixed-anchor 병법/도구 drawer inside the EXACT SAME 264px dock.
-// Category tabs are pinned to the top edge of the dock and NEVER shift vertically regardless of count.
+// drawPortraitSubDock draws the fixed-anchor 병법/도구 drawer inside the fixed dock with native touch-drag scrolling.
 func (g *Game) drawPortraitSubDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
-	hdrH := 44
-	hdr := image.Rect(dock.Min.X+8, dock.Min.Y+6, dock.Max.X-8, dock.Min.Y+6+hdrH)
-	backW := 86
-	g.mBtn(dst, image.Rect(hdr.Max.X-backW, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "← 명령", false, func() {
-		g.ord.stage, g.ord.sub, g.layers.subScroll = "menu", "", 0
+	hdrH := 42
+	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+8, dock.Max.X-portraitEdgeInset, dock.Min.Y+8+hdrH)
+	backW := 84
+	g.mBtn(dst, image.Rect(hdr.Max.X-backW, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "명령", false, func() {
+		g.ord.stage, g.ord.sub, g.layers.subList.top = "menu", "", 0
 	})
 
 	if g.ord.sub == "skill" {
@@ -649,7 +649,7 @@ func (g *Game) drawPortraitSubDock(dst *ebiten.Image, o core.Observation, dock i
 		}
 		mpLabel := fmt.Sprintf("병법치 %d/%d", curMP, maxMP)
 		mpW := int(g.width(mpLabel, 13)) + 14
-		g.label(dst, mpLabel, float64(hdr.Max.X-backW-mpW), float64(hdr.Min.Y+13), 13, mpC)
+		g.label(dst, mpLabel, float64(hdr.Max.X-backW-mpW), float64(hdr.Min.Y+12), 13, mpC)
 		tabAreaW := hdr.Dx() - backW - mpW - 8
 		if len(cats) > 0 {
 			tw := min(88, (tabAreaW-max(0, len(cats)-1)*4)/len(cats))
@@ -657,231 +657,128 @@ func (g *Game) drawPortraitSubDock(dst *ebiten.Image, o core.Observation, dock i
 				cat := name
 				tx := hdr.Min.X + i*(tw+4)
 				g.mBtn(dst, image.Rect(tx, hdr.Min.Y, tx+tw, hdr.Max.Y), cat, cat == g.ord.skillTab, func() {
-					g.ord.skillTab, g.layers.subScroll = cat, 0
+					g.ord.skillTab, g.layers.subList.top = cat, 0
 				})
 			}
 		}
 	} else {
-		g.label(dst, "도구 선택", float64(hdr.Min.X+6), float64(hdr.Min.Y+12), 16, gold)
+		g.label(dst, "도구 선택", float64(hdr.Min.X+4), float64(hdr.Min.Y+11), 16, gold)
 	}
 
-	rect(dst, float32(dock.Min.X+8), float32(hdr.Max.Y+4), float32(dock.Dx()-16), 1, goldDim)
+	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+4), float32(hdr.Dx()), 1, goldDim)
 
-	// Fixed-height 2-column scrollable grid of skills/items
+	// Native touch-drag scrollable 2-column grid with live scrollbar!
 	items := g.subItems()
-	body := image.Rect(dock.Min.X+8, hdr.Max.Y+10, dock.Max.X-8, dock.Max.Y-8)
+	body := image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-8)
 	if len(items) == 0 {
 		g.label(dst, "사용할 수 있는 항목이 없습니다.", float64(body.Min.X+8), float64(body.Min.Y+16), 14, muted)
 		return
 	}
 	const cols = 2
-	gap := 8
-	cardH := 62
-	visibleRows := max(1, (body.Dy()+gap)/(cardH+gap))
+	gap := 6
+	cardH := 54
+	rowStep := cardH + gap
 	totalRows := (len(items) + cols - 1) / cols
-	maxScroll := max(0, totalRows-visibleRows)
-	g.layers.subScroll = max(0, min(g.layers.subScroll, maxScroll))
-
-	scrollW := 0
-	if maxScroll > 0 {
-		scrollW = 42
-		upR := image.Rect(body.Max.X-scrollW+4, body.Min.Y, body.Max.X, body.Min.Y+body.Dy()/2-3)
-		dnR := image.Rect(body.Max.X-scrollW+4, body.Min.Y+body.Dy()/2+3, body.Max.X, body.Max.Y)
-		var upFn, dnFn func()
-		if g.layers.subScroll > 0 {
-			upFn = func() { g.layers.subScroll-- }
-		}
-		if g.layers.subScroll < maxScroll {
-			dnFn = func() { g.layers.subScroll++ }
-		}
-		g.mBtn(dst, upR, "▲", false, upFn)
-		g.mBtn(dst, dnR, "▼", false, dnFn)
+	visRows := max(1, (body.Dy()+gap)/rowStep)
+	l := &g.layers.subList
+	l.top = max(0, min(l.top, totalRows-visRows))
+	l.end = max(0, totalRows-visRows)
+	right := body.Max.X
+	if totalRows > visRows {
+		right -= tableBarW + 6
 	}
-
-	cardW := (body.Dx() - scrollW - gap) / cols
-	startIdx := g.layers.subScroll * cols
-	for r := 0; r < visibleRows; r++ {
+	area := g.beginScroll(body, l, rowStep)
+	cardW := (right - body.Min.X - gap) / cols
+	for r := 0; r < visRows && l.top+r < totalRows; r++ {
 		for c := 0; c < cols; c++ {
-			idx := startIdx + r*cols + c
+			idx := (l.top+r)*cols + c
 			if idx >= len(items) {
 				break
 			}
 			it := items[idx]
-			cr := image.Rect(body.Min.X+c*(cardW+gap), body.Min.Y+r*(cardH+gap), body.Min.X+c*(cardW+gap)+cardW, body.Min.Y+r*(cardH+gap)+cardH)
+			cr := image.Rect(body.Min.X+c*(cardW+gap), body.Min.Y+r*rowStep, body.Min.X+c*(cardW+gap)+cardW, body.Min.Y+r*rowStep+cardH)
 			g.mBtn(dst, cr, "", false, it.click)
 			lc := ink
 			if it.click == nil {
 				lc = muted
 			}
-			g.label(dst, it.label, float64(cr.Min.X+10), float64(cr.Min.Y+8), 14, lc)
+			g.label(dst, it.label, float64(cr.Min.X+10), float64(cr.Min.Y+7), 14, lc)
 			if it.note != "" {
 				nTxt := it.note
 				if g.ord.sub == "skill" && !strings.HasPrefix(nTxt, "MP") {
 					nTxt = "MP " + nTxt
 				}
-				g.label(dst, nTxt, float64(cr.Max.X-10)-g.width(nTxt, 13), float64(cr.Min.Y+9), 13, gold)
+				g.label(dst, nTxt, float64(cr.Max.X-10)-g.width(nTxt, 12), float64(cr.Min.Y+8), 12, gold)
 			}
 			if it.help != "" {
 				help := it.help
 				if i := strings.IndexByte(help, '\n'); i >= 0 {
 					help = help[:i]
 				}
-				g.label(dst, clipLines(wrapWidth(help, g.face(11), float64(cr.Dx()-20)), 1), float64(cr.Min.X+10), float64(cr.Min.Y+34), 11, muted)
+				g.label(dst, clipLines(wrapWidth(help, g.face(11), float64(cr.Dx()-20)), 1), float64(cr.Min.X+10), float64(cr.Min.Y+30), 11, muted)
 			}
 		}
 	}
+	if totalRows > visRows {
+		g.tableBar(dst, l, image.Rect(body.Max.X-tableBarW, body.Min.Y+2, body.Max.X, body.Max.Y-2), visRows, totalRows)
+	}
+	g.endScroll(area)
 }
 
-// drawPortraitLogDock draws the scrollable battle log inside the fixed 264px dock.
+// drawPortraitLogDock draws the scrollable battle log inside the fixed dock.
 func (g *Game) drawPortraitLogDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
-	hdrH := 40
-	hdr := image.Rect(dock.Min.X+8, dock.Min.Y+6, dock.Max.X-8, dock.Min.Y+6+hdrH)
-	g.label(dst, "전투 기록", float64(hdr.Min.X+6), float64(hdr.Min.Y+10), 15, gold)
+	hdrH := 42
+	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+8, dock.Max.X-portraitEdgeInset, dock.Min.Y+8+hdrH)
+	g.label(dst, "전투 기록", float64(hdr.Min.X+4), float64(hdr.Min.Y+11), 15, gold)
 	if o.Turn == "ally" {
-		g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "✕ 닫기", false, func() {
+		g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "닫기", false, func() {
 			g.layers.dockMode = ""
 		})
 	}
-	rect(dst, float32(dock.Min.X+8), float32(hdr.Max.Y+4), float32(dock.Dx()-16), 1, goldDim)
-	g.hudBody = image.Rect(dock.Min.X+4, hdr.Max.Y+6, dock.Max.X-4, dock.Max.Y-4)
+	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+4), float32(hdr.Dx()), 1, goldDim)
+	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+8, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
 	g.hudShown = "log"
 	g.drawBattleLog(dst)
 }
 
-// drawPortraitUnitsDock draws the scrollable battle unit roster inside the fixed 264px dock.
+// drawPortraitUnitsDock draws the scrollable battle unit roster inside the fixed dock.
 func (g *Game) drawPortraitUnitsDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
-	hdrH := 40
-	hdr := image.Rect(dock.Min.X+8, dock.Min.Y+6, dock.Max.X-8, dock.Min.Y+6+hdrH)
-	g.label(dst, "전장 부대 일람", float64(hdr.Min.X+6), float64(hdr.Min.Y+10), 15, gold)
-	g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "✕ 닫기", false, func() {
+	hdrH := 42
+	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+8, dock.Max.X-portraitEdgeInset, dock.Min.Y+8+hdrH)
+	g.label(dst, "전장 부대 일람", float64(hdr.Min.X+4), float64(hdr.Min.Y+11), 15, gold)
+	g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "닫기", false, func() {
 		g.layers.dockMode = ""
 	})
-	rect(dst, float32(dock.Min.X+8), float32(hdr.Max.Y+4), float32(dock.Dx()-16), 1, goldDim)
-	g.hudBody = image.Rect(dock.Min.X+4, hdr.Max.Y+6, dock.Max.X-4, dock.Max.Y-4)
+	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+4), float32(hdr.Dx()), 1, goldDim)
+	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+8, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
 	g.hudShown = "units"
 	g.hudUnits(dst, o, g.hudBody)
 }
 
-// drawPortraitUnitOverlay draws the fullscreen unit info sheet for any ally or enemy unit.
+// drawPortraitUnitOverlay opens the full-detail unit sheet reusing g.detail(dst, o) so ZERO info is lost
+// (preserves buffs, deputy, XP bar, trait stages/costs/categories, equipment bonuses & attached traits, skills).
 func (g *Game) drawPortraitUnitOverlay(dst *ebiten.Image, o core.Observation) {
 	u := g.unitView(o, g.layers.infoUnit)
 	if u == nil {
 		g.layers.infoUnit = ""
 		return
 	}
-	rect(dst, 0, 0, float32(uiW), float32(uiH), color.NRGBA{A: 205})
-	r := image.Rect(safe.Min.X+12, safe.Min.Y+14, safe.Max.X-12, safe.Max.Y-14)
+	rect(dst, 0, 0, float32(uiW), float32(uiH), color.NRGBA{A: 210})
+	r := image.Rect(safe.Min.X+portraitEdgeInset, safe.Min.Y+16, safe.Max.X-portraitEdgeInset, safe.Max.Y-16)
 	g.window(dst, r)
 	g.block(image.Rect(0, 0, uiW, uiH))
 
-	// Header
-	g.portrait(dst, u.ID, u.Class, float64(r.Min.X+16), float64(r.Min.Y+16), 56)
-	g.label(dst, u.Name, float64(r.Min.X+84), float64(r.Min.Y+16), 20, teamColor(u))
-	cls := fmt.Sprintf("%s · Lv%d", g.S.Data.Classes[u.Class].Name, u.Level)
-	g.label(dst, cls, float64(r.Min.X+84), float64(r.Min.Y+44), 13, muted)
-	g.mBtn(dst, image.Rect(r.Max.X-96, r.Min.Y+16, r.Max.X-16, r.Min.Y+16+touchH), "✕ 닫기", false, func() {
+	// Reuse the full native detail() renderer inside the overlay body!
+	oldSel, oldBody := g.selected, g.hudBody
+	g.selected = g.layers.infoUnit
+	g.hudBody = image.Rect(r.Min.X+6, r.Min.Y+8, r.Max.X-6, r.Max.Y-touchH-20)
+	g.detail(dst, o)
+	g.selected, g.hudBody = oldSel, oldBody
+
+	// Compact close button inset cleanly from right & bottom edges
+	g.mBtn(dst, image.Rect(r.Max.X-16-148, r.Max.Y-14-touchH, r.Max.X-16, r.Max.Y-14), "닫기", false, func() {
 		g.layers.infoUnit = ""
 	})
-
-	// Fixed 4 tabs: 능력 / 특성 / 장비 / 병법
-	tabs := []string{"능력", "특성", "장비", "병법"}
-	tabY := r.Min.Y + 84
-	tw := (r.Dx() - 32 - 3*6) / 4
-	for i, name := range tabs {
-		idx := i
-		tx := r.Min.X + 16 + i*(tw+6)
-		g.mBtn(dst, image.Rect(tx, tabY, tx+tw, tabY+touchH), name, g.layers.infoTab == idx, func() {
-			g.layers.infoTab = idx
-		})
-	}
-	rect(dst, float32(r.Min.X+16), float32(tabY+touchH+8), float32(r.Dx()-32), 1, goldDim)
-
-	body := image.Rect(r.Min.X+16, tabY+touchH+18, r.Max.X-16, r.Max.Y-16)
-	switch g.layers.infoTab {
-	case 0:
-		// 3x2 Square-Stack Cards for the 6 real hexAxes stats!
-		cw := (body.Dx() - 16) / 3
-		ch := 92
-		attrs := u.Attributes
-		for i, a := range hexAxes {
-			col, row := i%3, i/3
-			cr := image.Rect(body.Min.X+col*(cw+8), body.Min.Y+row*(ch+8), body.Min.X+col*(cw+8)+cw, body.Min.Y+row*(ch+8)+ch)
-			sub := fmt.Sprintf("%s %d", a.attr, attrs[a.attrIdx])
-			g.drawSquareStatCard(dst, cr, a.stat, fmt.Sprint(a.get(u.Stats)), sub, ink)
-		}
-		// Move / Range / MP 3-col square stack
-		cl := g.S.Data.Classes[u.Class]
-		reach := fmt.Sprint(cl.Range)
-		if cl.MinRange > 1 {
-			reach = fmt.Sprintf("%d~%d", cl.MinRange, cl.Range)
-		}
-		sy := body.Min.Y + 2*(ch+8) + 8
-		g.drawSquareStatCard(dst, image.Rect(body.Min.X, sy, body.Min.X+cw, sy+74), "이동", fmt.Sprint(cl.Move), "", ink)
-		g.drawSquareStatCard(dst, image.Rect(body.Min.X+cw+8, sy, body.Min.X+2*cw+8, sy+74), "사거리", reach, "", ink)
-		g.drawSquareStatCard(dst, image.Rect(body.Min.X+2*(cw+8), sy, body.Min.X+3*cw+16, sy+74), "병법치", fmt.Sprintf("%d/%d", u.MP, u.Stats.MaxMP), "", mpC)
-
-		// Biography if available
-		if chDef, ok := g.S.Data.Characters[u.Def]; ok && chDef.Biography != "" {
-			by := sy + 88
-			bioR := image.Rect(body.Min.X, by, body.Max.X, body.Max.Y)
-			if bioR.Dy() > 60 {
-				g.card(dst, bioR)
-				g.label(dst, "열전", float64(bioR.Min.X+14), float64(bioR.Min.Y+12), 13, gold)
-				txt := wrapWidth(chDef.Biography, g.face(14), float64(bioR.Dx()-28))
-				g.labelSpaced(dst, clipLines(txt, max(2, (bioR.Dy()-44)/22)), float64(bioR.Min.X+14), float64(bioR.Min.Y+36), 14, 1.5, ink)
-			}
-		}
-	case 1:
-		y := body.Min.Y
-		for _, tid := range u.Traits {
-			tr := g.S.Data.Traits[tid]
-			cr := image.Rect(body.Min.X, y, body.Max.X, y+72)
-			if cr.Max.Y > body.Max.Y {
-				break
-			}
-			g.card(dst, cr)
-			g.label(dst, tr.Name, float64(cr.Min.X+14), float64(cr.Min.Y+10), 15, gold)
-			g.label(dst, clipLines(wrapWidth(tr.Desc, g.face(13), float64(cr.Dx()-28)), 2), float64(cr.Min.X+14), float64(cr.Min.Y+34), 13, ink)
-			y += 80
-		}
-		if len(u.Traits) == 0 {
-			g.label(dst, "보유한 특성이 없습니다.", float64(body.Min.X+8), float64(body.Min.Y+16), 14, muted)
-		}
-	case 2:
-		var equip map[string]string
-		if of := g.officer(o, u.Character); of != nil {
-			equip = of.Equipment
-		}
-		slots := []struct{ k, v string }{
-			{"무기", g.itemName(equip["weapon"])},
-			{"방어구", g.itemName(equip["armor"])},
-			{"장신구", g.itemName(equip["accessory"])},
-		}
-		cw := (body.Dx() - 8) / 2
-		for i, s := range slots {
-			col, row := i%2, i/2
-			cr := image.Rect(body.Min.X+col*(cw+8), body.Min.Y+row*92, body.Min.X+col*(cw+8)+cw, body.Min.Y+row*92+84)
-			val := s.v
-			if val == "" {
-				val = "없음"
-			}
-			g.drawSquareStatCard(dst, cr, s.k, val, "", ink)
-		}
-	case 3:
-		cw := (body.Dx() - 8) / 2
-		for i, sid := range u.Skills {
-			sk := g.S.Data.Skills[sid]
-			col, row := i%2, i/2
-			cr := image.Rect(body.Min.X+col*(cw+8), body.Min.Y+row*92, body.Min.X+col*(cw+8)+cw, body.Min.Y+row*92+84)
-			if cr.Max.Y > body.Max.Y {
-				break
-			}
-			g.drawSquareStatCard(dst, cr, skillCategory(sk), sk.Name, fmt.Sprintf("병법 %d", sk.Cost), ink)
-		}
-		if len(u.Skills) == 0 {
-			g.label(dst, "보유한 병법이 없습니다.", float64(body.Min.X+8), float64(body.Min.Y+16), 14, muted)
-		}
-	}
 }
 
 // commandBarRects kept for compatibility with portrait_battle_test.go and portrait helpers.

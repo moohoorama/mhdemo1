@@ -2,6 +2,7 @@ package gui
 
 import (
 	"image"
+	"strings"
 	"testing"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -37,11 +38,15 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 	}
 	assertNoOverlap := func(phase string) {
 		t.Helper()
+		const forbidden = "✕✖▲▼◀▶←→"
 		for i := 0; i < len(g.buttons); i++ {
 			a := g.buttons[i]
 			if a.label == "" {
 				continue
 			}
+			assert.False(t, strings.ContainsAny(a.label, forbidden), "%s: button %q must not use emoji/unsupported symbols", phase, a.label)
+			assert.GreaterOrEqual(t, a.rect.Min.X, safe.Min.X+portraitEdgeInset, "%s: button %q respects left edge inset", phase, a.label)
+			assert.LessOrEqual(t, a.rect.Max.X, safe.Max.X-portraitEdgeInset, "%s: button %q respects right edge inset", phase, a.label)
 			for j := i + 1; j < len(g.buttons); j++ {
 				b := g.buttons[j]
 				if b.label == "" {
@@ -113,11 +118,8 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 		}
 	}
 	draw()
-	assert.True(t, hasButton(g, "✕ 닫기"), "fullscreen enemy info overlay opens cleanly")
-	assert.True(t, hasButton(g, "능력"))
-	assert.True(t, hasButton(g, "특성"))
-	assert.True(t, hasButton(g, "장비"))
-	assert.True(t, hasButton(g, "병법"))
+	assert.True(t, hasButton(g, "닫기"), "fullscreen enemy info overlay opens cleanly without missing glyph")
+	assert.False(t, hasButton(g, "✕ 닫기"), "no unsupported emoji/symbol glyph in close button")
 
 	// 7. Portrait sheets: belongings & officer management non-overlap
 	g.layers.infoUnit = ""
@@ -130,6 +132,15 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 		clR := buttonRect(t, g, "닫기")
 		assert.False(t, eqR.Overlaps(clR), "belongings action and close never overlap")
 		assert.Less(t, eqR.Max.Y, clR.Min.Y, "belongings action sits cleanly above close")
+	}
+
+	// 8. Map scroll at 1x zoom clears the fixed bottom dock (no bottom clipping)
+	g.closeOverlay()
+	g.zoom = 1.0
+	g.camX, g.camY = g.clampCam(g.camX, 1e6)
+	if box, ok := g.battleBox(); ok {
+		bottomScreenUI := ((box[1][1]-g.camY)*g.zoom + float64(worldH)/2) * worldPx / uiPx
+		assert.LessOrEqual(t, bottomScreenUI, float64(g.layers.bottom)+4, "at 1x zoom, map bottom scrolls clear above fixed dock")
 	}
 }
 

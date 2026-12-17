@@ -290,7 +290,11 @@ func (g *Game) listRows(dst *ebiten.Image, l *tableList, r image.Rectangle, n, r
 // rowBack paints a list row's ground: picked rows lit with a gold bar on the left, and the line under every row.
 func rowBack(dst *ebiten.Image, rr image.Rectangle, picked bool) {
 	if picked {
-		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()), float32(rr.Dy()), selBg)
+		bg := selBg
+		if portrait {
+			bg = color.NRGBA{R: 44, G: 48, B: 54, A: 255}
+		}
+		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), float32(rr.Dx()), float32(rr.Dy()), bg)
 		rect(dst, float32(rr.Min.X), float32(rr.Min.Y), 4, float32(rr.Dy()), gold)
 	}
 	rect(dst, float32(rr.Min.X), float32(rr.Max.Y-1), float32(rr.Dx()), 1, cardRim)

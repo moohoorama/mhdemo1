@@ -439,7 +439,8 @@ func (g *Game) clampCam(x, y float64) (float64, float64) {
 	}
 	u, v := g.cellAt(x, y)
 	x, y = f.Center(math.Max(-.5, math.Min(float64(f.Map.W)-.5, u)), math.Max(-.5, math.Min(float64(f.Map.H)-.5, v)))
-	// zoomed far out, the view also stays on the canvas
+	// zoomed far out, the view also stays on the canvas; in portrait battle, leave room so the map's
+	// bottom and top edges can scroll clear of the fixed bottom dock and top strip even at 1x zoom.
 	vp, size := g.battleViewport(), f.Size()
 	within := func(c, view, size float64) float64 {
 		if view >= size {
@@ -447,7 +448,19 @@ func (g *Game) clampCam(x, y float64) (float64, float64) {
 		}
 		return math.Max(view/2, math.Min(size-view/2, c))
 	}
-	return within(x, float64(vp.Dx())/g.zoom, float64(size.X)), within(y, float64(vp.Dy())/g.zoom, float64(size.Y))
+	cx := within(x, float64(vp.Dx())/g.zoom, float64(size.X))
+	viewH := float64(vp.Dy()) / g.zoom
+	if g.battleLayered() && g.zoom > 0 {
+		extraTop := float64(g.layers.top) * uiPx / worldPx / g.zoom
+		extraBot := float64(uiH-g.layers.bottom) * uiPx / worldPx / g.zoom
+		minY := viewH/2 - extraTop
+		maxY := float64(size.Y) - viewH/2 + extraBot
+		if minY > maxY {
+			return cx, (minY + maxY) / 2
+		}
+		return cx, math.Max(minY, math.Min(maxY, y))
+	}
+	return cx, within(y, viewH, float64(size.Y))
 }
 
 // camCanGo reports whether the camera can move a little way (dx, dy) from where it is.

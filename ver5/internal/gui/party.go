@@ -22,8 +22,8 @@ type partyView struct {
 	filter, item     string
 	trait            string
 	tip              string // the equipment trait whose description shows on 장비, as "slot|trait"
-	rosterScroll     int    // horizontal offset for portrait top officer strip
-	bagScroll        int    // row scroll offset for portrait 3-col belongings grid
+	rosterScroll     int       // horizontal offset for portrait top officer strip
+	bagList          tableList // native drag-scroll state for portrait 3-col belongings grid
 	sortieSlots      tableList
 	deputyLayer      *ebiten.Image // the deputy plate drawn large, then masked to its rounded corners
 	deputyMask       *ebiten.Image
@@ -140,44 +140,34 @@ func (g *Game) belongingsTab(dst *ebiten.Image, o core.Observation, x, y, w, h i
 			rows[i].wear = "창고"
 		}
 	}
-	if sheetNarrow(w) { // portrait: 3-column square tile grid (handles many consumables) + compact bottom detail
+	if sheetNarrow(w) { // portrait: native touch-drag 3-column square tile grid + compact bottom detail
 		const detailH = 264
-		gridR := image.Rect(x+12, y+54, x+w-12, y+h-detailH-10)
-		detailR := image.Rect(x+12, y+h-detailH, x+w-12, y+h)
+		gridR := image.Rect(x+portraitEdgeInset, y+54, x+w-portraitEdgeInset, y+h-detailH-10)
+		detailR := image.Rect(x+portraitEdgeInset, y+h-detailH, x+w-portraitEdgeInset, y+h)
 		const cols = 3
 		gap := 8
-		scrollW := 0
 		tileH := 104
-		visRows := max(1, (gridR.Dy()+gap)/(tileH+gap))
+		rowStep := tileH + gap
 		totRows := (len(shown) + cols - 1) / cols
-		maxScroll := max(0, totRows-visRows)
-		p.bagScroll = max(0, min(p.bagScroll, maxScroll))
-		if maxScroll > 0 {
-			scrollW = 46
-			midY := gridR.Min.Y + gridR.Dy()/2
-			upR := image.Rect(gridR.Max.X-scrollW+4, midY-54, gridR.Max.X, midY-4)
-			dnR := image.Rect(gridR.Max.X-scrollW+4, midY+4, gridR.Max.X, midY+54)
-			var upFn, dnFn func()
-			if p.bagScroll > 0 {
-				upFn = func() { p.bagScroll-- }
-			}
-			if p.bagScroll < maxScroll {
-				dnFn = func() { p.bagScroll++ }
-			}
-			g.mBtn(dst, upR, "▲", false, upFn)
-			g.mBtn(dst, dnR, "▼", false, dnFn)
+		visRows := max(1, (gridR.Dy()+gap)/rowStep)
+		l := &p.bagList
+		l.top = max(0, min(l.top, totRows-visRows))
+		l.end = max(0, totRows-visRows)
+		right := gridR.Max.X
+		if totRows > visRows {
+			right -= tableBarW + 6
 		}
-		tileW := (gridR.Dx() - scrollW - (cols-1)*gap) / cols
-		start := p.bagScroll * cols
-		for row := 0; row < visRows; row++ {
+		area := g.beginScroll(gridR, l, rowStep)
+		tileW := (right - gridR.Min.X - (cols-1)*gap) / cols
+		for row := 0; row < visRows && l.top+row < totRows; row++ {
 			for col := 0; col < cols; col++ {
-				idx := start + row*cols + col
+				idx := (l.top+row)*cols + col
 				if idx >= len(shown) {
 					break
 				}
 				b := shown[idx]
 				rRow := rows[idx]
-				tr := image.Rect(gridR.Min.X+col*(tileW+gap), gridR.Min.Y+row*(tileH+gap), gridR.Min.X+col*(tileW+gap)+tileW, gridR.Min.Y+row*(tileH+gap)+tileH)
+				tr := image.Rect(gridR.Min.X+col*(tileW+gap), gridR.Min.Y+row*rowStep, gridR.Min.X+col*(tileW+gap)+tileW, gridR.Min.Y+row*rowStep+tileH)
 				bid := b.id
 				g.mBtn(dst, tr, "", b.id == cur.id, func() { p.item = bid })
 				if guide && b.id == seal && cur.id != seal {
@@ -203,6 +193,10 @@ func (g *Game) belongingsTab(dst *ebiten.Image, o core.Observation, x, y, w, h i
 				g.label(dst, sub, float64(tr.Min.X+tileW/2)-g.width(sub, 12)/2, float64(tr.Min.Y+74), 12, subC)
 			}
 		}
+		if totRows > visRows {
+			g.tableBar(dst, l, image.Rect(gridR.Max.X-tableBarW, gridR.Min.Y+2, gridR.Max.X, gridR.Max.Y-2), visRows, totRows)
+		}
+		g.endScroll(area)
 		g.belongingDetail(dst, cur, detailR)
 		return cur.id
 	}

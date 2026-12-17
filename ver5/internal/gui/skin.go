@@ -550,7 +550,11 @@ func (g *Game) titlePlate(dst *ebiten.Image, r image.Rectangle, title string) {
 
 func (g *Game) titledPattern(dst *ebiten.Image, r image.Rectangle, title string) {
 	g.window(dst, r)
-	g.drawPattern(dst, g.assets.Shou, float64(r.Min.X+9), float64(r.Min.Y+9), float64(r.Dx()-18), float64(r.Dy()-18), 0, 0, patternScale, [3]float32{.52, .35, .25}, .62)
+	tint, alpha := [3]float32{.52, .35, .25}, float32(.62)
+	if portrait {
+		tint, alpha = [3]float32{.24, .26, .28}, .36
+	}
+	g.drawPattern(dst, g.assets.Shou, float64(r.Min.X+9), float64(r.Min.Y+9), float64(r.Dx()-18), float64(r.Dy()-18), 0, 0, patternScale, tint, alpha)
 	g.titlePlate(dst, r, title)
 }
 
@@ -681,14 +685,27 @@ func (g *Game) arrow(dst *ebiten.Image, r image.Rectangle, up bool, click func()
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 	fg := white
 	if click == nil {
-		rect(dst, x, y, w, h, color.NRGBA{R: 30, G: 24, B: 20, A: 235})
-		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, color.NRGBA{R: 58, G: 48, B: 40, A: 255})
-		fg = color.NRGBA{R: 74, G: 66, B: 58, A: 255}
+		if portrait {
+			rect(dst, x, y, w, h, color.NRGBA{R: 25, G: 28, B: 31, A: 235})
+			strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, color.NRGBA{R: 54, G: 58, B: 64, A: 255})
+			fg = color.NRGBA{R: 84, G: 88, B: 94, A: 255}
+		} else {
+			rect(dst, x, y, w, h, color.NRGBA{R: 30, G: 24, B: 20, A: 235})
+			strokeRect(dst, x+.5, y+.5, w-1, h-1, 1, color.NRGBA{R: 58, G: 48, B: 40, A: 255})
+			fg = color.NRGBA{R: 74, G: 66, B: 58, A: 255}
+		}
 	} else {
 		g.addButton(r, "", click)
 		body := lacquer2
+		if portrait {
+			body = color.NRGBA{R: 34, G: 37, B: 41, A: 255}
+		}
 		if hovered(r) {
-			body = hoverC
+			if portrait {
+				body = color.NRGBA{R: 46, G: 51, B: 56, A: 255}
+			} else {
+				body = hoverC
+			}
 		}
 		rect(dst, x, y, w, h, body)
 		rect(dst, x, y, w, 2, color.NRGBA{R: 255, G: 244, B: 220, A: 150})

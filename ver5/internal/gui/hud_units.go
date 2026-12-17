@@ -118,7 +118,7 @@ func panelTable() unitTable {
 		cells:  []unitCell{classCell, countCell("level", "레벨", func(u *core.UnitView) int { return u.Level }), hpCell, mpCell, orderCell},
 		nameW:  110,
 		widths: []int{0, 0, 0, 0, 56},
-		rowH:   36, headH: 30, size: 14,
+		rowH:   34, headH: 28, size: 14,
 	}
 }
 

@@ -46,16 +46,20 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		view = 1
 	}
 	narrow := sheetNarrow(w)
-	viewsEnd := g.tabRow(dst, x+8, y+4, []string{"목록", "표", "소지품"}, view, func(i int) { p.table, p.items, p.insu = i == 1, i == 2, insuState{} })
+	tabX := x + 8
+	if narrow {
+		tabX = x + portraitEdgeInset
+	}
+	viewsEnd := g.tabRow(dst, tabX, y+4, []string{"목록", "표", "소지품"}, view, func(i int) { p.table, p.items, p.insu = i == 1, i == 2, insuState{} })
 	if view == 2 && g.overlay() == "party" && slices.ContainsFunc(roster, func(c core.Character) bool {
 		return len(g.equipmentAdvice(o, c.ID)) > 0
 	}) {
-		recommendationRim(dst, g.tabRect(x+8, y+4, []string{"목록", "표", "소지품"}, 0).Inset(4))
+		recommendationRim(dst, g.tabRect(tabX, y+4, []string{"목록", "표", "소지품"}, 0).Inset(4))
 	}
 	seal, promote := g.promoteGuide()
 	promote = promote && g.overlay() == "party"
 	if promote && view != 2 {
-		g.promoteRim(dst, g.tabRect(x+8, y+4, []string{"목록", "표", "소지품"}, 2))
+		g.promoteRim(dst, g.tabRect(tabX, y+4, []string{"목록", "표", "소지품"}, 2))
 	}
 	switch {
 	case p.items:
@@ -101,11 +105,12 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		stripY := y + 58
 		const stripH = 104
 		const chipGap = 8
-		innerW := w - 24
+		padX := portraitEdgeInset
+		innerW := w - 2*padX
 		navW := 0
 		perRow := min(5, max(1, (innerW+chipGap)/94))
 		if len(roster) > perRow {
-			navW = 36
+			navW = 46
 		}
 		availW := innerW
 		if navW > 0 {
@@ -114,7 +119,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		chipW := (availW - (perRow-1)*chipGap) / perRow
 		maxScroll := max(0, len(roster)-perRow)
 		p.rosterScroll = max(0, min(p.rosterScroll, maxScroll))
-		sx0 := x + 12
+		sx0 := x + padX
 		if navW > 0 {
 			var prevFn, nextFn func()
 			if p.rosterScroll > 0 {
@@ -123,8 +128,8 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			if p.rosterScroll < maxScroll {
 				nextFn = func() { p.rosterScroll++ }
 			}
-			g.mBtn(dst, image.Rect(sx0, stripY, sx0+navW, stripY+stripH), "◀", false, prevFn)
-			g.mBtn(dst, image.Rect(x+w-12-navW, stripY, x+w-12, stripY+stripH), "▶", false, nextFn)
+			g.mBtn(dst, image.Rect(sx0, stripY, sx0+navW, stripY+stripH), "이전", false, prevFn)
+			g.mBtn(dst, image.Rect(x+w-padX-navW, stripY, x+w-padX, stripY+stripH), "다음", false, nextFn)
 			sx0 += navW + 4
 		}
 		for i := 0; i < perRow && p.rosterScroll+i < len(roster); i++ {
@@ -155,9 +160,9 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			return
 		}
 		dy := stripY + stripH + 8
-		rect(dst, float32(x+12), float32(dy), float32(w-24), 1, goldDim)
+		rect(dst, float32(x+padX), float32(dy), float32(w-2*padX), 1, goldDim)
 		dy += 8
-		nx := float64(x + 14)
+		nx := float64(x + padX)
 		if p.learning {
 			g.tag(dst, "레벨 업", nx, float64(dy+8))
 			nx += g.width("레벨 업", 13) + 28
@@ -171,10 +176,10 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			tabs = officerManagementTabs
 		}
 		p.tab = min(p.tab, len(tabs)-1)
-		tw := (w - 28 - (len(tabs)-1)*6) / len(tabs)
+		tw := (w - 2*padX - (len(tabs)-1)*6) / len(tabs)
 		for i, tname := range tabs {
 			idx := i
-			tr := image.Rect(x+14+i*(tw+6), dy, x+14+i*(tw+6)+tw, dy+touchH)
+			tr := image.Rect(x+padX+i*(tw+6), dy, x+padX+i*(tw+6)+tw, dy+touchH)
 			g.mBtn(dst, tr, tname, p.tab == idx, func() { p.tab = idx })
 			if p.tab == idx {
 				rect(dst, float32(tr.Min.X+4), float32(tr.Max.Y-4), float32(tr.Dx()-8), 3, gold)
@@ -182,7 +187,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 				rect(dst, float32(tr.Max.X-13), float32(tr.Min.Y+7), 7, 7, gold)
 			}
 		}
-		body := image.Rect(x+14, dy+touchH+10, x+w-14, y+h-68)
+		body := image.Rect(x+padX, dy+touchH+10, x+w-padX, y+h-68)
 		var acts []action
 		switch p.tab {
 		case 0:
