@@ -100,14 +100,14 @@ func TestNarrowSheetRowsSpanTheWindow(t *testing.T) {
 	w, _ := sheetSize()
 	x := (uiW - w) / 2
 	closeBtn := buttonRect(t, g, "닫기")
-	assert.Equal(t, x+w-16, closeBtn.Max.X)
+	assert.Equal(t, x+w-portraitEdgeInset, closeBtn.Max.X)
 	row := image.Rectangle{}
 	for _, b := range g.buttons {
 		if b.rect.Min.Y == closeBtn.Min.Y {
 			row = row.Union(b.rect)
 		}
 	}
-	assert.Equal(t, x+16, row.Min.X, "the actions and 닫기 fill the row")
+	assert.Equal(t, x+portraitEdgeInset, row.Min.X, "the actions and 닫기 fill the row")
 	assert.Equal(t, 0, g.rowSpan, "the span ends with the window")
 }
 

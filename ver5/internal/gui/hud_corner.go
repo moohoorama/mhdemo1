@@ -365,10 +365,11 @@ func (g *Game) battleLeftPanel(dst *ebiten.Image, o core.Observation, sub string
 		weather = "기상 · " + name
 	}
 	slots := []*cornerSlot{g.speedSlot(), g.zoomSlot(g.cameraLocked()), g.goalSlot(), end}
-	if portrait && end != nil { // portrait top strip: 배속 · 목표 · 지도 · 관리 · 메뉴 (진영 종료 lives in the fixed thumb dock)
+	if portrait && end != nil { // portrait top strip: 배속 · 목표 · 위협 · 지도 · 관리 · 메뉴 (진영 종료 lives in the fixed thumb dock)
 		slots = []*cornerSlot{
 			g.speedSlot(),
 			g.goalSlot(),
+			{label: "위협", toggle: true, on: g.threatAll, click: func() { g.threatAll = !g.threatAll }},
 			{label: "지도", toggle: true, on: g.layers.miniShow, click: func() { g.layers.miniShow = !g.layers.miniShow }},
 			{label: "관리", click: func() { g.openOverlay("roster") }, rim: g.manageRim},
 			{label: "메뉴", click: func() { g.openOverlay("menu") }},

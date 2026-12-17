@@ -98,56 +98,18 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		return
 	}
 	if narrow {
-		// Portrait / narrow master-detail: top horizontal officer strip + square-ish detail below!
-		rect(dst, float32(x+8), float32(y+52), float32(w-16), 1, goldDim)
-		cntTxt := fmt.Sprintf("%d명", len(roster))
-		g.label(dst, cntTxt, float64(x+w-14)-g.width(cntTxt, 14), float64(y+18), 14, muted)
-		stripY := y + 58
-		const stripH = 104
-		const chipGap = 8
+		// Portrait / narrow master-detail: paired horizontal drag-scroll officer strip + square-ish detail below!
 		padX := portraitEdgeInset
-		innerW := w - 2*padX
-		navW := 0
-		perRow := min(5, max(1, (innerW+chipGap)/94))
-		if len(roster) > perRow {
-			navW = 46
-		}
-		availW := innerW
-		if navW > 0 {
-			availW -= 2*navW + 8
-		}
-		chipW := (availW - (perRow-1)*chipGap) / perRow
-		maxScroll := max(0, len(roster)-perRow)
-		p.rosterScroll = max(0, min(p.rosterScroll, maxScroll))
-		sx0 := x + padX
-		if navW > 0 {
-			var prevFn, nextFn func()
-			if p.rosterScroll > 0 {
-				prevFn = func() { p.rosterScroll-- }
-			}
-			if p.rosterScroll < maxScroll {
-				nextFn = func() { p.rosterScroll++ }
-			}
-			g.mBtn(dst, image.Rect(sx0, stripY, sx0+navW, stripY+stripH), "이전", false, prevFn)
-			g.mBtn(dst, image.Rect(x+w-padX-navW, stripY, x+w-padX, stripY+stripH), "다음", false, nextFn)
-			sx0 += navW + 4
-		}
-		for i := 0; i < perRow && p.rosterScroll+i < len(roster); i++ {
-			c := roster[p.rosterScroll+i]
-			cx := sx0 + i*(chipW+chipGap)
-			cr := image.Rect(cx, stripY, cx+chipW, stripY+stripH)
-			sel := c.ID == g.selected
-			id := c.ID
-			g.mBtn(dst, cr, "", sel, func() { g.selected, p.trait = id, "" })
-			g.portrait(dst, c.ID, c.Class, float64(cr.Min.X+(chipW-50)/2), float64(cr.Min.Y+8), 50)
-			nm := g.name(c.ID)
-			g.label(dst, nm, float64(cr.Min.X+chipW/2)-g.width(nm, 13)/2, float64(cr.Min.Y+62), 13, ink)
-			lv := fmt.Sprintf("Lv.%d", c.Level)
-			g.label(dst, lv, float64(cr.Min.X+chipW/2)-g.width(lv, 11)/2, float64(cr.Min.Y+81), 11, muted)
-			if g.overlay() == "party" && len(g.equipmentAdvice(o, c.ID)) > 0 {
-				rect(dst, float32(cr.Max.X-12), float32(cr.Min.Y+5), 7, 7, gold)
-			}
-		}
+		rect(dst, float32(x+padX), float32(y+52), float32(w-2*padX), 1, goldDim)
+		cntTxt := fmt.Sprintf("%d명", len(roster))
+		g.label(dst, cntTxt, float64(x+w-padX)-g.width(cntTxt, 14), float64(y+18), 14, muted)
+		stripY := y + 58
+		const stripH = 116
+		stripR := image.Rect(x+padX, stripY, x+w-padX, stripY+stripH)
+		g.drawPortraitOfficerStrip(dst, o, roster, stripR, &p.rosterStrip, g.overlay() == "party",
+			func(id string) { g.selected, p.trait = id, "" },
+			func(_, depID string) { g.selected, p.trait = depID, "" },
+		)
 
 		var of *core.Character
 		for i := range o.Characters {
@@ -156,10 +118,10 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			}
 		}
 		if of == nil {
-			g.mBtn(dst, image.Rect(x+w-16-148, y+h-60, x+w-16, y+h-60+touchH), "닫기", false, g.closeOverlay)
+			g.mBtn(dst, image.Rect(x+w-padX-148, y+h-60, x+w-padX, y+h-60+touchH), "닫기", false, g.closeOverlay)
 			return
 		}
-		dy := stripY + stripH + 8
+		dy := stripY + stripH + 6
 		rect(dst, float32(x+padX), float32(dy), float32(w-2*padX), 1, goldDim)
 		dy += 8
 		nx := float64(x + padX)
@@ -204,9 +166,9 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			acts = g.officerDeputy(dst, o, of, body)
 		}
 		if len(acts) == 0 {
-			g.mBtn(dst, image.Rect(x+w-16-148, y+h-60, x+w-16, y+h-60+touchH), "닫기", false, g.closeOverlay)
+			g.mBtn(dst, image.Rect(x+w-padX-148, y+h-60, x+w-padX, y+h-60+touchH), "닫기", false, g.closeOverlay)
 		} else {
-			g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, acts...)
+			g.closeRow(dst, x+w-padX, y+h-60, g.closeOverlay, acts...)
 		}
 		return
 	}
@@ -275,6 +237,103 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 		acts = g.officerDeputy(dst, o, of, body)
 	}
 	g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, acts...)
+}
+
+// drawPortraitOfficerStrip draws a horizontal touch-drag-scrollable officer strip where each lead officer
+// is grouped with their deputy (large lead portrait + bottom-right deputy medal, matching the sortie grid).
+func (g *Game) drawPortraitOfficerStrip(dst *ebiten.Image, o core.Observation, roster []core.Character, r image.Rectangle, l *tableList, showAdvice bool, onPickLead func(id string), onPickDeputy func(leadID, depID string)) {
+	// Group lead + deputy into a single card by listing only non-deputy officers on the strip.
+	cards := make([]core.Character, 0, len(roster))
+	for _, c := range roster {
+		if g.servedBy(o, c.ID) == "" {
+			cards = append(cards, c)
+		}
+	}
+	if len(cards) == 0 {
+		return
+	}
+	const gap = 8
+	const barH = 8
+	cardArea := image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-barH-4)
+	fit := min(len(cards), max(1, (cardArea.Dx()+gap)/96))
+	cardW := (cardArea.Dx() - (fit-1)*gap) / fit
+	stepW := cardW + gap
+
+	l.top = max(0, min(l.top, len(cards)-fit))
+	l.end = max(0, len(cards)-fit)
+
+	area := g.beginHScroll(r, l, stepW)
+	for i := 0; i < fit && l.top+i < len(cards); i++ {
+		c := cards[l.top+i]
+		cx := cardArea.Min.X + i*stepW
+		cr := image.Rect(cx, cardArea.Min.Y, cx+cardW, cardArea.Max.Y)
+		dep := g.officer(o, c.Deputy)
+		leadSel := c.ID == g.selected
+		depSel := dep != nil && dep.ID == g.selected
+		id := c.ID
+		g.mBtn(dst, cr, "", leadSel || depSel, func() { onPickLead(id) })
+
+		face := min(58, cardW-20)
+		fx := cr.Min.X + (cardW-face)/2
+		fy := cr.Min.Y + 6
+		g.portrait(dst, c.ID, c.Class, float64(fx), float64(fy), float64(face))
+		if dep != nil {
+			const medalSz = 28
+			mx := min(cr.Max.X-4, fx+face+6)
+			my := fy + face + 2
+			medalR := image.Rect(mx-medalSz, my-medalSz, mx, my)
+			g.sortieMedalPlate(dst, medalR, dep, g.sortieLight(c.ID+"/strip-dep", depSel))
+			if depSel {
+				g.sortieRoundRim(dst, medalR, gold)
+			}
+			depID := dep.ID
+			g.addButton(medalR.Inset(-3), g.name(depID), func() { onPickDeputy(id, depID) })
+		}
+		nm := ellipsis(g, g.name(c.ID), 13, cardW-8)
+		g.label(dst, nm, float64(cr.Min.X+cardW/2)-g.width(nm, 13)/2, float64(fy+face+4), 13, ink)
+		lv := fmt.Sprintf("Lv.%d", c.Level)
+		if dep != nil {
+			lv = ellipsis(g, fmt.Sprintf("Lv.%d·%s", c.Level, g.name(dep.ID)), 10, cardW-6)
+		}
+		g.label(dst, lv, float64(cr.Min.X+cardW/2)-g.width(lv, 10)/2, float64(fy+face+21), 10, muted)
+		if showAdvice && len(g.equipmentAdvice(o, c.ID)) > 0 {
+			rect(dst, float32(cr.Max.X-11), float32(cr.Min.Y+5), 7, 7, gold)
+		}
+	}
+	if len(cards) > fit {
+		track := image.Rect(r.Min.X, cardArea.Max.Y+4, r.Max.X, r.Max.Y)
+		g.tableHBar(dst, l, track, fit, len(cards))
+	}
+	g.endScroll(area)
+}
+
+// tableHBar draws a horizontal scrollbar for a drag-scrollable horizontal strip.
+func (g *Game) tableHBar(dst *ebiten.Image, l *tableList, track image.Rectangle, fit, n int) {
+	rect(dst, float32(track.Min.X), float32(track.Min.Y), float32(track.Dx()), float32(track.Dy()), trough)
+	if n <= fit || track.Dx() <= 0 {
+		return
+	}
+	tw := max(28, track.Dx()*fit/n)
+	tx := track.Min.X + (track.Dx()-tw)*l.top/max(1, n-fit)
+	thumb := image.Rect(tx, track.Min.Y, tx+tw, track.Max.Y)
+	c := goldDim
+	if hovered(thumb) || (g.tableDrag != nil && g.tableDrag.l == l && g.tableDrag.perPx > 0) {
+		c = gold
+	}
+	rect(dst, float32(thumb.Min.X), float32(thumb.Min.Y), float32(thumb.Dx()), float32(thumb.Dy()), c)
+	g.addGrab(track, func() {
+		x, y := cursorPos()
+		p := image.Pt(x, y)
+		if p.In(thumb) {
+			g.tableDrag = &tableDrag{l: l, horiz: true, press: p, top: l.top, perPx: float64(n-fit) / float64(max(1, track.Dx()-tw))}
+			return
+		}
+		if x < thumb.Min.X {
+			l.top = max(0, l.top-fit)
+		} else {
+			l.top = min(n-fit, l.top+fit)
+		}
+	})
 }
 
 // tag is a small red plate with a label, as the window titles are.

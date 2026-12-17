@@ -299,6 +299,7 @@ func (g *Game) tableBar(dst *ebiten.Image, l *tableList, track image.Rectangle, 
 type tableDrag struct {
 	l     *tableList
 	rowH  int
+	horiz bool
 	press image.Point
 	top   int
 	moved bool
@@ -318,8 +319,17 @@ const (
 
 // pressTable starts holding a press on l's rows; pick runs if it is let go without dragging.
 func (g *Game) pressTable(l *tableList, rowH int, pick func()) {
+	g.pressTableAxis(l, rowH, false, pick)
+}
+
+// pressTableAxis starts holding a vertical or horizontal drag press on l.
+func (g *Game) pressTableAxis(l *tableList, step int, horiz bool, pick func()) {
 	x, y := cursorPos()
-	g.tableDrag = &tableDrag{l: l, rowH: rowH, press: image.Pt(x, y), top: l.top, pick: pick, last: y}
+	last := y
+	if horiz {
+		last = x
+	}
+	g.tableDrag = &tableDrag{l: l, rowH: max(1, step), horiz: horiz, press: image.Pt(x, y), top: l.top, pick: pick, last: last}
 }
 
 // updateTableDrag follows the press held on a table: the rows follow the pointer once it moves
@@ -330,18 +340,21 @@ func (g *Game) updateTableDrag() bool {
 	if d == nil {
 		return false
 	}
-	_, y := cursorPos()
-	dy := y - d.press.Y
+	x, y := cursorPos()
+	cur, delta := y, y-d.press.Y
+	if d.horiz {
+		cur, delta = x, x-d.press.X
+	}
 	if mousePressed(ebiten.MouseButtonLeft) {
 		switch {
 		case d.perPx > 0:
-			d.l.top = d.top + int(float64(dy)*d.perPx+.5)
-		case d.moved || abs(dy) > dragStartPx:
+			d.l.top = d.top + int(float64(delta)*d.perPx+.5)
+		case d.moved || abs(delta) > dragStartPx:
 			d.moved = true
-			d.l.top = d.top - dy/d.rowH
-			d.speed = .6*d.speed + .4*float64(y-d.last)
+			d.l.top = d.top - delta/d.rowH
+			d.speed = .6*d.speed + .4*float64(cur-d.last)
 		}
-		d.last = y
+		d.last = cur
 		return true
 	}
 	g.tableDrag = nil

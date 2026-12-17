@@ -286,7 +286,7 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 	r := image.Rect(x, y, x+w, y+h+strip)
 	g.overlayActs = nil
 	if sheetWindows[name] && sheetNarrow(w) {
-		g.rowSpan = w - 32
+		g.rowSpan = w - 2*portraitEdgeInset
 	}
 	defer func() {
 		g.rowSpan = 0

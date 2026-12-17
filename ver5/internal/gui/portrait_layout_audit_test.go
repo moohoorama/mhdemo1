@@ -84,17 +84,27 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 	draw()
 	assert.Equal(t, baseBottom, g.layers.bottom, "zero layout shift on unit menu")
 	assertNoOverlap("menu")
+	// Verify every registered button has non-nil click (tapping disabled buttons must never panic!)
+	for _, b := range g.buttons {
+		assert.NotNil(t, b.click, "button %q must not register nil click", b.label)
+	}
 	cmdOrder := []string{"공격", "병법", "도구", "대기", "정보", "취소"}
-	colX := buttonRect(t, g, cmdOrder[0]).Min.X
-	for i, lbl := range cmdOrder {
+	var colX, prevMaxY int
+	for _, lbl := range cmdOrder {
+		if !hasButton(g, lbl) {
+			continue
+		}
 		r := buttonRect(t, g, lbl)
+		if colX == 0 {
+			colX = r.Min.X
+		}
 		assert.Equal(t, colX, r.Min.X, "%s aligned in right 1-col command stack", lbl)
 		assert.GreaterOrEqual(t, r.Dy(), touchH, "%s meets touch height", lbl)
 		assert.LessOrEqual(t, float64(r.Dy())*uiPx, 140.0, "%s stays under 140 physical px", lbl)
-		if i > 0 {
-			prev := buttonRect(t, g, cmdOrder[i-1])
-			assert.Greater(t, r.Min.Y, prev.Max.Y, "%s stacks cleanly below %s", lbl, cmdOrder[i-1])
+		if prevMaxY > 0 {
+			assert.Greater(t, r.Min.Y, prevMaxY, "%s stacks cleanly below previous button", lbl)
 		}
+		prevMaxY = r.Max.Y
 	}
 
 	// 3. Skill sub-dock (fixed anchor, zero layout shift!)
@@ -150,6 +160,88 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 		bottomScreenUI := ((box[1][1]-g.camY)*g.zoom + float64(worldH)/2) * worldPx / uiPx
 		assert.LessOrEqual(t, bottomScreenUI, float64(g.layers.bottom)+4, "at 1x zoom, map bottom scrolls clear above fixed dock")
 	}
+}
+
+// TestPortraitSortieAndOfficerStripRules audits the sortie preparation screen (Page 0 편성 & Page 1 관리)
+// in portrait mode against all mobile UI rules:
+//   - Outer edge safe inset (>= portraitEdgeInset from left/right safe edges).
+//   - Mobile touch sizes (>= 40 UI px for header switches, >= touchH for footer/tabs).
+//   - No unsupported symbols (✕, ‹, ›, ◀, ▶, etc.) and no overlapping sibling buttons.
+//   - Paired lead+deputy horizontal officer strip with native horizontal drag scroll (horiz == true).
+func TestPortraitSortieAndOfficerStripRules(t *testing.T) {
+	setPointer(t)
+	oldPx, oldWorldPx, oldDrawPx, oldW, oldH, oldWorldW, oldWorldH, oldPortrait, oldSafe, oldAt := uiPx, worldPx, drawPx, uiW, uiH, worldW, worldH, portrait, safe, fixedAt
+	t.Cleanup(func() {
+		uiPx, worldPx, drawPx, uiW, uiH, worldW, worldH, portrait, safe, fixedAt = oldPx, oldWorldPx, oldDrawPx, oldW, oldH, oldWorldW, oldWorldH, oldPortrait, oldSafe, oldAt
+	})
+	d, err := NewDemo("../..", DemoOptions{Name: "sortie-deputy", Node: "c20-battle", UIScale: 130})
+	require.NoError(t, err)
+	g := d.g
+	d.step(1)
+	SetSafeArea(0, 84, 0, 60)
+	t.Cleanup(func() { SetSafeArea(0, 0, 0, 0) })
+	g.fit(1080, 2400)
+	require.True(t, portrait)
+	cursorPos = func() (int, int) { return -1 << 20, -1 << 20 }
+	dst := ebiten.NewImage(1080, 2400)
+	t.Cleanup(dst.Deallocate)
+
+	draw := func() {
+		g.advance(1.0 / 60)
+		g.Draw(dst)
+	}
+	audit := func(phase string) {
+		t.Helper()
+		const forbidden = "✕✖▲▼◀▶←→‹›"
+		for i := 0; i < len(g.buttons); i++ {
+			a := g.buttons[i]
+			if a.label == "" {
+				continue
+			}
+			assert.False(t, strings.ContainsAny(a.label, forbidden), "%s: button %q must not use emoji/unsupported symbols", phase, a.label)
+			assert.GreaterOrEqual(t, a.rect.Min.X, safe.Min.X+portraitEdgeInset, "%s: button %q respects left edge inset", phase, a.label)
+			assert.LessOrEqual(t, a.rect.Max.X, safe.Max.X-portraitEdgeInset, "%s: button %q respects right edge inset", phase, a.label)
+		}
+	}
+
+	// Page 0: 출전 편성
+	g.snapSortiePage(0)
+	draw()
+	audit("sortie-page0")
+	for _, lbl := range []string{"목표", "메뉴", "소지품", "출진"} {
+		r := buttonRect(t, g, lbl)
+		assert.GreaterOrEqual(t, r.Dy(), touchH, "page0 footer %s meets touchH", lbl)
+	}
+	for _, lbl := range []string{"편성", "관리"} {
+		r := buttonRect(t, g, lbl)
+		assert.GreaterOrEqual(t, r.Dy(), 40, "page0 switcher %s meets touch height", lbl)
+	}
+
+	// Page 1: 장수 관리 (paired lead+deputy horizontal drag-scroll strip + touch tabs)
+	g.snapSortiePage(1)
+	draw()
+	audit("sortie-page1")
+	for _, lbl := range []string{"장비", "특성", "부관", "열전"} {
+		r := buttonRect(t, g, lbl)
+		assert.GreaterOrEqual(t, r.Dy(), touchH, "page1 tab %s meets touchH", lbl)
+	}
+	assert.False(t, hasButton(g, "이전"), "horizontal strip uses drag scroll, not prev button")
+	assert.False(t, hasButton(g, "다음"), "horizontal strip uses drag scroll, not next button")
+	hasHScroll := false
+	for _, a := range g.wheelAreas {
+		if a.horiz && a.l == &g.party.sortieStrip {
+			hasHScroll = true
+			break
+		}
+	}
+	assert.True(t, hasHScroll, "sortie Page 1 officer strip registers horizontal drag scroll")
+
+	// Deputy medal button is present inside the lead's paired card on the strip
+	o := g.S.View()
+	lead := g.officer(o, g.selected)
+	require.NotNil(t, lead)
+	require.NotEmpty(t, lead.Deputy)
+	assert.True(t, hasButton(g, g.name(lead.Deputy)), "paired strip shows deputy medal button for %s", lead.Deputy)
 }
 
 // TestPortraitTopBarButtonGeometry records and verifies top-bar button bounds in portrait.

@@ -22,7 +22,8 @@ type partyView struct {
 	filter, item     string
 	trait            string
 	tip              string // the equipment trait whose description shows on 장비, as "slot|trait"
-	rosterScroll     int       // horizontal offset for portrait top officer strip
+	rosterStrip      tableList // horizontal drag-scroll state for portrait top officer strip (party)
+	sortieStrip      tableList // horizontal drag-scroll state for portrait top officer strip (sortie Page 1)
 	bagList          tableList // native drag-scroll state for portrait 3-col belongings grid
 	sortieSlots      tableList
 	deputyLayer      *ebiten.Image // the deputy plate drawn large, then masked to its rounded corners

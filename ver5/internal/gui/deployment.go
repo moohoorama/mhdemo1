@@ -257,7 +257,7 @@ func (g *Game) deploymentBar() image.Rectangle {
 		if strip == 0 {
 			strip = storyStripBottom()
 		}
-		return image.Rect(safe.Min.X+edgeGap, strip+8, safe.Max.X-edgeGap, strip+8+64)
+		return image.Rect(safe.Min.X+portraitEdgeInset, strip+8, safe.Max.X-portraitEdgeInset, strip+8+64)
 	}
 	return image.Rect(safe.Max.X-edgeGap-infoW, hudTop(), safe.Max.X-edgeGap, hudTop()+64)
 }
@@ -267,7 +267,7 @@ func (g *Game) deploymentListRect(o core.Observation) image.Rectangle {
 	if portrait { // the bar under the strip, the list across the bottom
 		top := g.deploymentBar().Max.Y + 12
 		h := min(safe.Max.Y-edgeGap-top, int(float64(uiH)*.42), 48+len(g.placeable(o))*touchH+8)
-		return image.Rect(safe.Min.X+edgeGap, safe.Max.Y-edgeGap-h, safe.Max.X-edgeGap, safe.Max.Y-edgeGap)
+		return image.Rect(safe.Min.X+portraitEdgeInset, safe.Max.Y-edgeGap-h, safe.Max.X-portraitEdgeInset, safe.Max.Y-edgeGap)
 	}
 	top := hudTop() + 64 + 12
 	h := min(safe.Max.Y-edgeGap-top, 48+len(g.placeable(o))*touchH+8)

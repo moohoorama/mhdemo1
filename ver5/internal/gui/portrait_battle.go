@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"srpg/internal/content"
 	"srpg/internal/core"
 )
 
@@ -184,7 +185,9 @@ func (g *Game) drawSquareCmdBtn(dst *ebiten.Image, r image.Rectangle, label, not
 }
 
 func (g *Game) drawPortraitStyledTile(dst *ebiten.Image, r image.Rectangle, label, note, role string, click func()) {
-	g.addButton(r, label, click)
+	if click != nil {
+		g.addButton(r, label, click)
+	}
 	disabled := click == nil
 	x, y, w, h := float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy())
 
@@ -301,11 +304,51 @@ func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	}
 }
 
-// drawPortraitSplitDock draws the left unified info card (58%) and right compact command pad (40%)
-// using width-percentage sizing so proportions stay consistent across all phone screens.
+// drawPortraitSplitDock draws the fixed bottom dock:
+//   - Unit selected / move / menu: 50% 4-tab unit detail | 21% always-on tile info (move target or current) | 26% 1-col commands
+//   - Target forecast / idle / empty tile: 70% full forecast or summary+objectives+weather | 28% 1-col commands
 func (g *Game) drawPortraitSplitDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
 	inner := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-10)
 	innerW := inner.Dx()
+	viewO := o
+	if g.ord.sandbox != nil {
+		viewO = g.view()
+	}
+
+	// Unit selected (and not in target forecast mode) -> 3-column 50% / 21% / 26% split!
+	var activeUnit *core.UnitView
+	if g.ord.stage != "target" {
+		if g.ord.actor != "" {
+			activeUnit = g.unitView(viewO, g.ord.actor)
+		} else if g.selected != "" {
+			activeUnit = g.unitView(viewO, g.selected)
+		}
+		if activeUnit != nil && activeUnit.HP <= 0 {
+			activeUnit = nil
+		}
+	}
+
+	if activeUnit != nil {
+		gap := 8
+		unitW := int(math.Round(float64(innerW) * 0.50))
+		tileW := int(math.Round(float64(innerW) * 0.21))
+		unitR := image.Rect(inner.Min.X, inner.Min.Y, inner.Min.X+unitW, inner.Max.Y)
+		tileR := image.Rect(unitR.Max.X+gap, inner.Min.Y, unitR.Max.X+gap+tileW, inner.Max.Y)
+		rightR := image.Rect(tileR.Max.X+gap, inner.Min.Y, inner.Max.X, inner.Max.Y)
+
+		g.card(dst, unitR)
+		g.drawPortraitUnitBrief(dst, viewO, activeUnit, unitR)
+
+		// Middle 21% card: move destination tile while moving (armed), else current tile under unit!
+		tx, ty, tag := activeUnit.X, activeUnit.Y, "현재 지형"
+		if g.ord.stage == "move" && g.ord.armed.ok && !g.fogHiddenCell(viewO, g.ord.armed.x, g.ord.armed.y) {
+			tx, ty, tag = g.ord.armed.x, g.ord.armed.y, "이동 대상"
+		}
+		g.drawPortraitSideTileCard(dst, viewO, activeUnit, tx, ty, tag, tileR)
+		g.drawPortraitCommandPad(dst, o, rightR, innerW)
+		return
+	}
+
 	gap := max(8, int(math.Round(float64(innerW)*portraitDockGapRate)))
 	leftW := int(math.Round(float64(innerW) * portraitInfoWRatio))
 	leftR := image.Rect(inner.Min.X, inner.Min.Y, inner.Min.X+leftW, inner.Max.Y)
@@ -415,8 +458,26 @@ func (g *Game) drawPortraitInfoCard(dst *ebiten.Image, o core.Observation, r ima
 		}
 		drawObj(b.state, mc, b.text)
 	}
+	w, wd := o.Weather, o.WindDir
+	if w == "" && o.Map != nil {
+		w = o.Map.Weather
+	}
+	if wd == "" && o.Map != nil {
+		wd = o.Map.WindDir
+	}
+	if wName := core.WeatherDisplayName(w, wd); wName != "" && objY+20 <= float64(r.Max.Y-10) {
+		desc := core.WeatherDesc(w)
+		wLine := wName
+		if desc != "" {
+			wLine += " — " + desc
+		}
+		drawObj("기상", gold, wLine)
+	}
 }
 
+// drawPortraitForecastInCard renders the FULL landscape-grade combat/skill/item forecast directly inside
+// the 70% left info card: both sides' HP/MP/XP gauges (normal & crit, LV UP), hit/crit/double odds,
+// counter availability/damage/odds, lethal/effect/multi-target summary — zero map obstruction!
 func (g *Game) drawPortraitForecastInCard(dst *ebiten.Image, o core.Observation, r image.Rectangle) bool {
 	aim := g.ord.armed
 	if !aim.ok {
@@ -445,30 +506,74 @@ func (g *Game) drawPortraitForecastInCard(dst *ebiten.Image, o core.Observation,
 	if a == nil || t == nil {
 		return false
 	}
-	x, y := float64(r.Min.X+12), float64(r.Min.Y+10)
-	g.label(dst, "전투 예측", x, y, 12, gold)
-	g.label(dst, fmt.Sprintf("%s → %s", a.Name, t.Name), x, y+22, 14, ink)
-
-	dmg := p.Damage[t.ID]
-	heal := p.Healing
 	counter := e.CounterDamage(*c) * 2 / 3
-	hit := int(math.Round(p.Hit))
-
-	lbl1, val1, col1 := "예상 피해", fmt.Sprintf("-%d", dmg), color.Color(color.NRGBA{255, 165, 165, 255})
-	if heal > 0 && dmg == 0 {
-		lbl1, val1, col1 = "예상 회복", fmt.Sprintf("+%d", heal), good
+	dmg, crit := p.Damage[t.ID], p.CritDamage[t.ID]
+	lines := []string{}
+	switch {
+	case dmg >= t.HP:
+		lines = append(lines, "격파!")
+	case crit >= t.HP:
+		lines = append(lines, "치명타 시 격파!")
 	}
-	val3 := "없음"
-	if counter > 0 {
-		val3 = fmt.Sprintf("-%d", counter)
+	if p.Effect != "" && p.MaxDamage == 0 && p.Healing == 0 {
+		if effect := statusLabels[p.Effect]; effect != "" {
+			lines = append(lines, "효과: "+effect)
+		}
 	}
-	cw := (r.Dx() - 24 - 12) / 3
-	cy := r.Min.Y + 58
-	g.drawSquareStatCard(dst, image.Rect(r.Min.X+12, cy, r.Min.X+12+cw, cy+74), lbl1, val1, "", col1)
-	g.drawSquareStatCard(dst, image.Rect(r.Min.X+12+cw+6, cy, r.Min.X+12+2*cw+6, cy+74), "명중", fmt.Sprintf("%d%%", hit), "", ink)
-	g.drawSquareStatCard(dst, image.Rect(r.Min.X+12+2*(cw+6), cy, r.Min.X+12+3*cw+12, cy+74), "반격", val3, "", ink)
+	if len(p.Targets) > 1 {
+		lines = append(lines, "대상 "+strings.Join(names(g, p.Targets), " · "))
+	}
 
-	g.label(dst, "대상 재탭 또는 [실행] 확정", x, float64(r.Max.Y-26), 11, muted)
+	self := t.ID == a.ID
+	hostile := t.Faction != a.Faction
+	title := map[string]string{"attack": "공격 예측", "skill": g.skillName(c.Skill), "item": g.itemName(c.Item)}[c.Kind]
+	x, y := r.Min.X+14, r.Min.Y+10
+	bw := float32(r.Dx() - 28)
+
+	g.label(dst, title, float64(x), float64(y), 14, gold)
+	if len(lines) > 0 {
+		summary := ellipsis(g, strings.Join(lines, " · "), 12, r.Dx()-110)
+		g.label(dst, summary, float64(r.Max.X-14)-g.width(summary, 12), float64(y+2), 12, bad)
+	}
+	y += 22
+	odds := fmt.Sprintf("명중 %.0f%%", p.Hit)
+	if c.Kind == "item" {
+		odds = "효과 확정"
+	} else {
+		odds += fmt.Sprintf("   치명 %.0f%%   2회 %.0f%%", p.Crit, p.Double)
+	}
+
+	if self {
+		y = g.side(dst, a, x, y, sideChange{hp: [2]int{p.Healing, p.Healing}, mp: p.MPRecovery - p.Cost, xp: [2]int{p.XP, p.CritXP}})
+		rect(dst, float32(x), float32(y+4), bw, 1, goldDim)
+		g.label(dst, odds, float64(x), float64(y+10), 14, gold)
+		return true
+	}
+
+	// Target side (normal & crit HP loss/heal, MP recovery) + Attack odds
+	y = g.side(dst, t, x, y, sideChange{hp: [2]int{p.Healing - dmg, p.Healing - crit}, mp: p.MPRecovery})
+	g.label(dst, odds, float64(x), float64(y+2), 13, gold)
+	y += 22
+	rect(dst, float32(x), float32(y+2), bw, 1, goldDim)
+	y += 8
+
+	// Counter header + Attacker side (counter HP loss, remaining MP, expected XP / LV UP) + Counter odds
+	back := [2]int{-counter, -counter}
+	if dmg >= t.HP {
+		back[0] = 0
+	}
+	if crit >= t.HP {
+		back[1] = 0
+	}
+	if hostile {
+		cLabel := "반격 불가"
+		if hit, critical, double, ok := e.CounterOdds(*c); ok {
+			cLabel = fmt.Sprintf("반격(생존 시)  명중 %.0f%%  치명 %.0f%%  2회 %.0f%%", hit, critical, double)
+		}
+		g.label(dst, ellipsis(g, cLabel, 12, r.Dx()-28), float64(x), float64(y), 12, gold)
+		y += 18
+	}
+	g.side(dst, a, x, y, sideChange{hp: back, mp: -p.Cost, xp: [2]int{p.XP, p.CritXP}})
 	return true
 }
 
@@ -481,17 +586,72 @@ func (g *Game) drawPortraitUnitBrief(dst *ebiten.Image, o core.Observation, u *c
 	g.selected, g.hudBody = oldSel, oldBody
 }
 
+// drawPortraitSideTileCard draws the always-on 21% middle tile info column beside the 50% unit card:
+// shows move-target terrain while moving (armed) or the unit's current tile otherwise, including weather & element modifiers.
+func (g *Game) drawPortraitSideTileCard(dst *ebiten.Image, o core.Observation, u *core.UnitView, cx, cy int, tag string, r image.Rectangle) {
+	g.card(dst, r)
+	cell := g.engine().Cell(cx, cy)
+	x, y := float64(r.Min.X+10), float64(r.Min.Y+10)
+	maxW := float64(r.Dx() - 20)
+	tagC := color.Color(gold)
+	if tag == "이동 대상" {
+		tagC = good
+	}
+	g.label(dst, tag, x, y, 11, tagC)
+	y += 18
+	tName := g.S.Data.CellName(cell)
+	g.label(dst, ellipsis(g, tName, 15, r.Dx()-20), x, y, 15, ink)
+	y += 22
+	g.label(dst, fmt.Sprintf("(%d, %d)", cx+1, cy+1), x, y, 11, muted)
+	y += 20
+	rect(dst, float32(r.Min.X+10), float32(y), float32(r.Dx()-20), 1, color.NRGBA{140, 122, 91, 80})
+	y += 8
+
+	var move *content.Terrain
+	class := "병종"
+	if u != nil {
+		if t, ok := g.engine().Terrain(u.ID, cx, cy); ok {
+			move, class = &t, g.S.Data.Classes[u.Class].Name
+		}
+	}
+	w, wd := o.Weather, o.WindDir
+	if w == "" && o.Map != nil {
+		w = o.Map.Weather
+	}
+	if wd == "" && o.Map != nil {
+		wd = o.Map.WindDir
+	}
+	lines := terrainInfoLinesWithWeather(g.S.Data, cell, move, class, w, wd)
+	for _, line := range lines {
+		if y+16 > float64(r.Max.Y-8) {
+			break
+		}
+		wrapped := clipLines(wrapWidth(line, g.face(11), maxW), 2)
+		lc := color.Color(ink)
+		if strings.Contains(line, "보정") || strings.Contains(line, "+") {
+			lc = gold
+		} else if strings.Contains(line, "없음") || strings.Contains(line, "불가") {
+			lc = muted
+		}
+		g.label(dst, wrapped, x, y, 11, lc)
+		y += float64(strings.Count(wrapped, "\n")+1)*15 + 4
+	}
+}
+
 func (g *Game) drawPortraitTileBrief(dst *ebiten.Image, o core.Observation, cx, cy int, r image.Rectangle) {
 	cell := g.engine().Cell(cx, cy)
 	d := g.S.Data.Props(cell)
-	x, y := float64(r.Min.X+12), float64(r.Min.Y+10)
-	g.label(dst, "지형 BRIEF", x, y, 11, good)
+	x, y := float64(r.Min.X+14), float64(r.Min.Y+10)
+	g.label(dst, "지형 정보", x, y, 12, good)
 	tName := g.S.Data.CellName(cell)
-	g.label(dst, fmt.Sprintf("%s  (%d, %d)", tName, cx+1, cy+1), x, y+22, 16, ink)
+	g.label(dst, fmt.Sprintf("%s  (%d, %d)", tName, cx+1, cy+1), x, y+20, 16, ink)
 
+	var move *content.Terrain
+	class := "병종"
 	factorStr, costStr := "—", "—"
 	if iu := g.infoUnit(o); iu != nil {
 		if t, ok := g.engine().Terrain(iu.ID, cx, cy); ok {
+			move, class = &t, g.S.Data.Classes[iu.Class].Name
 			factorStr = fmt.Sprintf("%.0f%%", t.Factor*100)
 			if t.Cost > 0 {
 				costStr = fmt.Sprintf("%d", t.Cost)
@@ -506,13 +666,30 @@ func (g *Game) drawPortraitTileBrief(dst *ebiten.Image, o core.Observation, cx, 
 	} else if d.RestMP > 1 {
 		restStr = fmt.Sprintf("MP×%d", d.RestMP)
 	}
-	cw := (r.Dx() - 24 - 12) / 3
-	sy := r.Min.Y + 58
-	g.drawSquareStatCard(dst, image.Rect(r.Min.X+12, sy, r.Min.X+12+cw, sy+74), "보정", factorStr, "", ink)
-	g.drawSquareStatCard(dst, image.Rect(r.Min.X+12+cw+6, sy, r.Min.X+12+2*cw+6, sy+74), "이동", costStr, "", ink)
-	g.drawSquareStatCard(dst, image.Rect(r.Min.X+12+2*(cw+6), sy, r.Min.X+12+3*cw+12, sy+74), "회복", restStr, "", good)
+	cw := (r.Dx() - 28 - 12) / 3
+	sy := r.Min.Y + 52
+	g.drawSquareStatCard(dst, image.Rect(r.Min.X+14, sy, r.Min.X+14+cw, sy+66), "보정", factorStr, "", gold)
+	g.drawSquareStatCard(dst, image.Rect(r.Min.X+14+cw+6, sy, r.Min.X+14+2*cw+6, sy+66), "이동", costStr, "", ink)
+	g.drawSquareStatCard(dst, image.Rect(r.Min.X+14+2*(cw+6), sy, r.Min.X+14+3*cw+12, sy+66), "회복", restStr, "", good)
 
-	g.label(dst, "빈 타일 · 바깥 탭으로 취소", x, float64(r.Max.Y-26), 11, muted)
+	// Full terrain & weather element modifiers below cards
+	w, wd := o.Weather, o.WindDir
+	if w == "" && o.Map != nil {
+		w = o.Map.Weather
+	}
+	if wd == "" && o.Map != nil {
+		wd = o.Map.WindDir
+	}
+	ly := float64(sy + 76)
+	rect(dst, float32(r.Min.X+14), float32(ly), float32(r.Dx()-28), 1, color.NRGBA{140, 122, 91, 80})
+	ly += 8
+	for _, line := range terrainInfoLinesWithWeather(g.S.Data, cell, move, class, w, wd) {
+		if ly+16 > float64(r.Max.Y-10) {
+			break
+		}
+		g.label(dst, ellipsis(g, line, 12, r.Dx()-28), x, ly, 12, ink)
+		ly += 18
+	}
 }
 
 // drawPortraitCommandPad draws compact square-ish command tiles in the bottom-right slot.

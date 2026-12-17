@@ -116,33 +116,44 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 		g.selected = ids[0]
 	}
 
+	narrow := sheetNarrow(w)
+	padX := 8
+	if narrow {
+		padX = portraitEdgeInset
+	}
 	st := g.S.Data.Stages[o.Stage]
-	g.label(dst, "출전 준비", float64(x+16), float64(y+10), 18, gold)
+	g.label(dst, "출전 준비", float64(x+padX+2), float64(y+10), 18, gold)
 	count := fmt.Sprintf("출전 %d / %d", g.sortieCount(o, o.Deployment), st.Max)
 	if len(st.Reserve) > 0 {
 		count += " (이벤트 출전 제외)"
 	}
-	g.label(dst, count, float64(x+114), float64(y+15), 13, muted)
+	g.label(dst, count, float64(x+padX+100), float64(y+15), 13, muted)
 	if name := core.WeatherDisplayName(st.Weather, st.WindDir); name != "" {
-		g.label(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(st.Weather)), float64(x+16), float64(y+34), 12, gold)
+		g.label(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(st.Weather)), float64(x+padX+2), float64(y+34), 12, gold)
 	}
 
-	// Fixed top-right page switcher: 편성 / 관리
-	const swW, swH, swGap = 68, 32, 6
-	swRight := x + w - 14
+	// Fixed top-right page switcher: 편성 / 관리 (touch-sized & edge-inset in portrait)
+	swW, swH, swGap := 68, 32, 6
+	hdrBot := y + 52
+	if narrow {
+		swW, swH, hdrBot = 74, 40, y+58
+	}
+	swRight := x + w - padX
+	if !narrow {
+		swRight = x + w - 14
+	}
 	g.mBtn(dst, image.Rect(swRight-swW, y+10, swRight, y+10+swH), "관리", p.sortiePage == 1, func() { g.setSortiePage(1) })
 	g.mBtn(dst, image.Rect(swRight-2*swW-swGap, y+10, swRight-swW-swGap, y+10+swH), "편성", p.sortiePage == 0, func() { g.setSortiePage(0) })
-	rect(dst, float32(x+8), float32(y+52), float32(w-16), 1, goldDim)
+	rect(dst, float32(x+padX), float32(hdrBot), float32(w-2*padX), 1, goldDim)
 
 	foot := y + h - 60
-	narrow := sheetNarrow(w)
 	vpBot := foot - 6
 	actY := foot
 	if narrow && p.sortiePage == 1 && (p.sortieManageTab == 1 || p.sortieManageTab == 2) {
 		actY = foot - touchH - 6
 		vpBot = actY - 6
 	}
-	vp := image.Rect(x+8, y+56, x+w-8, vpBot)
+	vp := image.Rect(x+padX, hdrBot+4, x+w-padX, vpBot)
 	pos := g.sortieSlidePos()
 	sliding := pos > 0.001 && pos < 0.999
 
@@ -165,17 +176,22 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 
 	// Fixed bottom footer (shared across Page 0 and Page 1)
 	btnW := 88
+	startLabel := "출진 ›"
 	if narrow {
-		btnW = 76
+		btnW = 74
+		startLabel = "출진"
 	}
-	g.mBtn(dst, image.Rect(x+8, foot, x+8+btnW, foot+touchH), "목표", false, g.openObjective)
-	g.mBtn(dst, image.Rect(x+16+btnW, foot, x+16+2*btnW, foot+touchH), "메뉴", false, func() { g.openOverlay("menu") })
-	right := x + w - 16
+	g.mBtn(dst, image.Rect(x+padX, foot, x+padX+btnW, foot+touchH), "목표", false, g.openObjective)
+	g.mBtn(dst, image.Rect(x+padX+btnW+8, foot, x+padX+2*btnW+8, foot+touchH), "메뉴", false, func() { g.openOverlay("menu") })
+	right := x + w - padX
+	if !narrow {
+		right = x + w - 16
+	}
 	belongings := action{"소지품", false, func() { // the seals can be used before the battle too
 		p.items, p.table, p.insu = true, false, insuState{}
 		g.openOverlay("party")
 	}}
-	row := []action{belongings, {"출진 ›", true, g.startSortie}}
+	row := []action{belongings, {startLabel, true, g.startSortie}}
 	left := g.actionRow(dst, right, foot, row...)
 	if len(acts) > 0 {
 		if actY != foot {
@@ -223,10 +239,10 @@ func (g *Game) drawSortiePage2(dst *ebiten.Image, o core.Observation, vp image.R
 	p := &g.party
 	of := g.officer(o, g.selected)
 
-	// Narrow portrait layout: full width (top 편성/관리 switcher replaces side handle), officer strip + detail below.
+	// Narrow portrait layout: full width (top 편성/관리 switcher replaces side handle), paired drag-scroll strip + detail below.
 	if sheetNarrow(vp.Dx()) {
 		roster := g.sortieOrderedRoster(o)
-		stripH := 52
+		stripH := 116
 		stripR := image.Rect(vp.Min.X, vp.Min.Y, vp.Max.X, vp.Min.Y+stripH)
 		g.sortieManageStrip(dst, o, roster, stripR)
 		detailR := image.Rect(vp.Min.X, stripR.Max.Y+6, vp.Max.X, vp.Max.Y)

@@ -249,12 +249,19 @@ type wheelArea struct {
 	r        image.Rectangle
 	l        *tableList
 	rowH     int
+	horiz    bool
 	from, to int
 }
 
-// beginScroll opens the scroll area r of l. The returned index is for endScroll, which closes the buttons the area owns.
+// beginScroll opens the vertical scroll area r of l. The returned index is for endScroll, which closes the buttons the area owns.
 func (g *Game) beginScroll(r image.Rectangle, l *tableList, rowH int) int {
 	g.wheelAreas = append(g.wheelAreas, wheelArea{r: unframed(r), l: l, rowH: rowH, from: len(g.buttons)})
+	return len(g.wheelAreas) - 1
+}
+
+// beginHScroll opens a horizontal drag-scroll area r of l with card pitch stepW.
+func (g *Game) beginHScroll(r image.Rectangle, l *tableList, stepW int) int {
+	g.wheelAreas = append(g.wheelAreas, wheelArea{r: unframed(r), l: l, rowH: max(1, stepW), horiz: true, from: len(g.buttons)})
 	return len(g.wheelAreas) - 1
 }
 
@@ -263,7 +270,7 @@ func (g *Game) beginScroll(r image.Rectangle, l *tableList, rowH int) int {
 func (g *Game) pressArea(x, y int) bool {
 	for k := len(g.wheelAreas) - 1; k >= 0; k-- {
 		if a := g.wheelAreas[k]; image.Pt(x, y).In(a.r) {
-			g.pressTable(a.l, a.rowH, nil)
+			g.pressTableAxis(a.l, a.rowH, a.horiz, nil)
 			return true
 		}
 	}
@@ -288,7 +295,7 @@ func (g *Game) scrollAreaOf(i int) *wheelArea {
 func (g *Game) pressButton(i int) {
 	b := g.buttons[i]
 	if a := g.scrollAreaOf(i); a != nil && !b.grab {
-		g.pressTable(a.l, a.rowH, func() { g.runButton(b) })
+		g.pressTableAxis(a.l, a.rowH, a.horiz, func() { g.runButton(b) })
 		return
 	}
 	g.runButton(b)
@@ -298,6 +305,9 @@ func (g *Game) pressButton(i int) {
 func (g *Game) runButton(b button) {
 	if b.denied {
 		g.sfx("ui-denied")
+	}
+	if b.click == nil {
+		return
 	}
 	before := g.sfxCalls
 	b.click()
