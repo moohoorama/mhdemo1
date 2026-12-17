@@ -66,7 +66,9 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 		r := buttonRect(t, g, lbl)
 		assert.GreaterOrEqual(t, r.Min.Y, baseBottom, "%s inside dock", lbl)
 		assert.GreaterOrEqual(t, r.Dy(), touchH, "%s meets touch height", lbl)
+		assert.LessOrEqual(t, float64(r.Dy())*uiPx, 140.0, "%s stays sleek under 140 physical px", lbl)
 	}
+	assert.Equal(t, baseBottom+10, buttonRect(t, g, "다음 아군").Min.Y, "top row flush with left info card top")
 
 	// 2. Active ally selected (menu stage)
 	actor := ""
@@ -82,12 +84,18 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 	draw()
 	assert.Equal(t, baseBottom, g.layers.bottom, "zero layout shift on unit menu")
 	assertNoOverlap("menu")
-	row0Y := buttonRect(t, g, "공격").Min.Y
-	row1Y := buttonRect(t, g, "대기").Min.Y
-	assert.Equal(t, row0Y, buttonRect(t, g, "병법").Min.Y, "row 0 top aligned")
-	assert.Equal(t, row0Y, buttonRect(t, g, "도구").Min.Y, "row 0 top aligned")
-	assert.Equal(t, row1Y, buttonRect(t, g, "정보").Min.Y, "row 1 top aligned")
-	assert.Equal(t, row1Y, buttonRect(t, g, "취소").Min.Y, "row 1 top aligned")
+	cmdOrder := []string{"공격", "병법", "도구", "대기", "정보", "취소"}
+	colX := buttonRect(t, g, cmdOrder[0]).Min.X
+	for i, lbl := range cmdOrder {
+		r := buttonRect(t, g, lbl)
+		assert.Equal(t, colX, r.Min.X, "%s aligned in right 1-col command stack", lbl)
+		assert.GreaterOrEqual(t, r.Dy(), touchH, "%s meets touch height", lbl)
+		assert.LessOrEqual(t, float64(r.Dy())*uiPx, 140.0, "%s stays under 140 physical px", lbl)
+		if i > 0 {
+			prev := buttonRect(t, g, cmdOrder[i-1])
+			assert.Greater(t, r.Min.Y, prev.Max.Y, "%s stacks cleanly below %s", lbl, cmdOrder[i-1])
+		}
+	}
 
 	// 3. Skill sub-dock (fixed anchor, zero layout shift!)
 	g.ord.stage, g.ord.sub = "sub", "skill"

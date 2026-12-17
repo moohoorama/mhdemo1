@@ -42,7 +42,7 @@ func TestCommandBarRects(t *testing.T) {
 		}
 		assert.Less(t, rs[0].Dx(), rs[1].Dx(), "the cancel is the narrowest")
 	}
-	assert.Equal(t, commandBarH, safe.Max.Y-12-commandBarTop())
+	assert.Equal(t, commandBarH(), safe.Max.Y-12-commandBarTop())
 }
 
 func TestSheetAndBarCoverTheScreenEdges(t *testing.T) {

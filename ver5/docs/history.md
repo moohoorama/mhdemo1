@@ -1,3 +1,7 @@
+## 2026-12-17 출전 준비 UI(B안 + 좌우 슬라이드 관리 전환) 설계서 작성
+
+- `ver5/docs/plan-sortie-slide-ui.md`: 기존 `◀`/`▶` 화살표 버튼을 제거하고 페이지 1(좌측 `출전 부대` 얼굴+부관 카드 메인 + 우측 `대기 장수` 원클릭 표)에서 우측 `상세`·카드 클릭 시 왼쪽으로 슬라이드되어 페이지 2(`장수 관리` 전체 화면: 좌측 아군 목록 + 우측 `장비·특성·부관·열전`)가 펼쳐지는 2페이지 슬라이드 UI 설계서 작성 — 출전/비출전 조작 직관화 및 기존 `officerEquipment`/`officerTraits`/`officerDeputy` 재사용·모바일/테마 대응 기준 정리. 결과: `result/20261217/sortie-slot-ui-proposal/`.
+
 ## 2026-12-17 조조군 주요 무장 전용 장비, `EquipmentAt` 착용 시기 시스템 및 `SS` 등급 표기 추가
 
 - `ver5/internal/content/{content.go,scenario.go,spawn.go,validate.go}`, `ver5/internal/core/{engine.go,gear_tier_test.go}`: `Character.EquipmentAt`(장비 ID → 장착 시작 챕터 번호)과 `Stage.Chapter`를 추가해 NPC 무장이 지정 챕터부터 자동으로 해당 슬롯 장비를 장착하도록 구현(`ApplyEquipmentAt`) 및 단위 테스트(`TestEquipmentAtFollowsChapter`) 추가 — 초반 등장 시기와 후반 격파 보상 시기에 따라 무장 장비를 캐릭터 데이터 한 곳에서 관리하기 위함.
@@ -8,6 +12,7 @@
 
 ## 2026-12-17 세로(Portrait) 모바일 UI 전면 재설계 구현 및 사례 조사
 
+- `ver5/internal/gui/{theme.go,hud.go,portrait_battle.go,portrait_battle_test.go,portrait_layout_audit_test.go,hud_units.go,hud_corner.go}`: 세로 전투 하단 고정 독을 가로폭(`100%`) 기준 백분율 비례 설계(독 높이 `58%`, 좌측 정보창 `70%` / 간격 `2%` / 우측 1열 세로 명령 스택 `28%`, 4개 버튼 `25%×4`·6개 버튼 `16.7%×6` 상하단 일치 및 물리 `140px` 미만 유지)로 개편 — 대기 좌측에 `전황 요약 + 전투 목표`, 유닛 선택·명령 좌측에 기존 네이티브 `g.detail(dst, o)` 4탭(`능력|특성|장비|열전`) 직접 임베드(`hud.go` 컴팩트 헤더 분기), 우측 1열 명령 버튼에 UI 컬러 아트 디렉터 서브에이전트 시안 중 확정된 **안 3(훈연 칠기 고금속 패티나: `L 20~28%` 훈연 엄버 기조 + 통일된 고청동/백동 테두리 + 상아금 서체)** 적용, `전장 부대 일람` 필터(`40px`)·행(`44px`) 상향 및 우상단 `닫기` 정렬 일치 완료. 결과: `result/20261217/portrait-mobile-ui-redesign/qa_captures/battle_final/`.
 - `ver5/internal/gui/{theme.go,theme_test.go,game.go,skin.go,ui_kit.go,hud.go,windows.go,portrait_battle.go,acquire.go,waypoints.go}`, `ver5/internal/storage/storage.go`: UI 색상 시스템을 `theme.go`(`guiTheme` 구조체)로 중앙 집중화하고 `수묵(ink)`·`갈색(lacquer)` 2가지 테마를 도입 — `Settings.Theme`와 설정 화면 `UI 테마` 행을 추가해 가로·세로 어떤 화면에서도 두 톤을 자유롭게 전환할 수 있도록 통합(미지정 시 세로 기본 `수묵`, 가로 기본 `갈색`), 곳곳에 흩어져 있던 `if portrait` 색상 분기와 인라인 RGB 리터럴을 전부 `uiTheme` 토큰 참조로 치환 및 단위 테스트(`TestThemeSwitchingInLandscapeAndPortrait`) 검증 완료.
 - `ver5/internal/gui/{portrait_battle.go,party.go,view.go,skin.go,ui_kit.go,windows.go,hud.go,hud_units.go,hud_corner.go,officer_window.go,uidemo_portraitbattle.go,portrait_layout_audit_test.go}`: 실기기 Android QA 피드백 7건 전량 수정 — ① `✕`/`←`/`◀`/`▶` 등 미지원 특수기호 제거(`닫기`/`명령`/`이전`/`다음`) 및 금지 원칙 명문화, ② 전투 전체 화면 정보창(`drawPortraitUnitOverlay`)을 기존 네이티브 `g.detail(dst, o)` 재사용으로 전환해 버프·부관·경험치·특성(특성치/구분/단계/강화 미리보기)·장비(성능/부착 특성) 정보 100% 보존, ③ 화면 좌우 최외각 `portraitEdgeInset=18` UI px 터치 안전 여백을 상단 바·하단 독·관리·소지품 전반에 적용, ④ 병법 서브독(`cardH=54`)과 소지품 그리드의 `▲/▼` 버튼 스크롤을 네이티브 드래그 연동 스크롤바(`beginScroll`/`tableBar`/`endScroll`)로 교체, ⑤ `clampCam`에 고정 하단 독 높이(`extraBot`)를 반영해 1배율 축소 시 전장 하단 잘림 해소, ⑥ `titledPattern`(전투 목표·메뉴·확인), `arrow`, `rowBack`, 특성 팝업, 길 안내 호버 등 잔존 갈색 톤을 수묵 차콜로 완전 통일, ⑦ `portraitDockH=304`·`panelTable().rowH=34`로 조정해 `전장 부대 일람` 하단 빈 여백 해소 및 회귀 테스트·실게임 캡처(`result/20261217/portrait-mobile-ui-redesign/qa_captures/`) 검증 완료.
 - `ver5/docs/survey/others/ui.md`: 파이어 엠블렘 히어로즈, 폴리토피아, Into the Breach, 삼국지 조조전 온라인, 랑그릿사 모바일, 소드 오브 콘발라리아의 모바일 UI/UX 사례를 정리하고 `ver5` 세로 모바일 최종 설계 원칙을 도출.

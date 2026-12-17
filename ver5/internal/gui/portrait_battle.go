@@ -21,8 +21,13 @@ import (
 //     fixed top-anchor tabs and a scrollable body, never covering the map.
 
 const (
-	portraitDockH     = 304
-	portraitEdgeInset = 18 // keep touch targets clear of phone cases / curved screen edges (~30 physical px)
+	// Width-percentage layout ratios (100% = safe portrait width / inner dock width)
+	// so every phone resolution keeps consistent proportions without hardcoded pixel bloat.
+	portraitDockHRatio  = 0.58 // dock height = 58% of safe width (~380 UI px on 1080x2400 @ 130%)
+	portraitInfoWRatio  = 0.70 // left unified info card = 70% of inner width (right 1-col command stack = 28%, gap = 2%)
+	portraitDockGapRate = 0.02 // gap between left info card and right command column
+	portraitBtnHRatio   = 0.13 // max command button height = 13% of inner width (~80 UI px, ~132 physical px < 140px)
+	portraitEdgeInset   = 18   // keep touch targets clear of phone cases / curved screen edges (~30 physical px)
 )
 
 // battleLayers holds portrait battle layout state.
@@ -47,12 +52,19 @@ func hudTabsHeight() int {
 	return hudTabsH
 }
 
+// portraitDockHeight returns the fixed dock height as a percentage of portrait width,
+// capped at 42% of safe screen height for unusual aspect ratios.
+func portraitDockHeight() int {
+	h := int(math.Round(float64(safe.Dx()) * portraitDockHRatio))
+	capH := max(220, int(math.Round(float64(safe.Dy())*0.42)))
+	return max(220, min(h, capH))
+}
+
 // portraitDockTop is the fixed top edge of the portrait battle dock, clear of the gesture edge.
-func portraitDockTop() int { return safe.Max.Y - 12 - portraitDockH }
+func portraitDockTop() int { return safe.Max.Y - 12 - portraitDockHeight() }
 
-// commandBarH and commandBarTop remain exported-to-package helpers aligned to the fixed dock.
-const commandBarH = portraitDockH
-
+// commandBarH and commandBarTop remain package helpers aligned to the fixed dock.
+func commandBarH() int   { return portraitDockHeight() }
 func commandBarTop() int { return portraitDockTop() }
 
 // battleLayered reports whether the screen is a battle with the fixed portrait dock over its map.
@@ -146,7 +158,7 @@ func (g *Game) drawSquareStatCard(dst *ebiten.Image, r image.Rectangle, title, v
 	g.label(dst, sub, cx-g.width(sub, 12)/2, float64(r.Min.Y)+float64(r.Dy())*.74, 12, gold)
 }
 
-// drawSquareCmdBtn draws a compact square-ish command tile with restrained color hierarchy & uniform baseline.
+// drawSquareCmdBtn draws a semantic-colored command button in the right column.
 func (g *Game) drawSquareCmdBtn(dst *ebiten.Image, r image.Rectangle, label, note string, accent bool, click func()) {
 	role := ""
 	switch label {
@@ -154,6 +166,12 @@ func (g *Game) drawSquareCmdBtn(dst *ebiten.Image, r image.Rectangle, label, not
 		role = "atk"
 	case "병법", "다음 아군":
 		role = "gold"
+	case "도구":
+		role = "item"
+	case "대기":
+		role = "wait"
+	case "정보", "상세 정보":
+		role = "info"
 	case "진영 종료":
 		role = "end"
 	case "취소":
@@ -176,6 +194,7 @@ func (g *Game) drawPortraitStyledTile(dst *ebiten.Image, r image.Rectangle, labe
 	rimC := uiTheme.TileRim
 	titleC := uiTheme.TileTitle
 	noteC := uiTheme.TileNote
+	darkText := false
 	if g.assets != nil {
 		tex, mean = g.assets.BtnWood, g.assets.BtnWoodMean
 	}
@@ -184,11 +203,18 @@ func (g *Game) drawPortraitStyledTile(dst *ebiten.Image, r image.Rectangle, labe
 		baseC, rimC, titleC = uiTheme.AtkBg, uiTheme.AtkRim, uiTheme.AtkTitle
 	case "gold":
 		baseC, rimC, titleC, noteC = uiTheme.GoldBg, uiTheme.GoldRim, uiTheme.GoldTitle, uiTheme.GoldNote
+	case "item":
+		baseC, rimC, titleC = uiTheme.ItemBg, uiTheme.ItemRim, uiTheme.ItemTitle
+	case "wait":
+		baseC, rimC, titleC = uiTheme.WaitBg, uiTheme.WaitRim, uiTheme.WaitTitle
+	case "info":
+		baseC, rimC, titleC, noteC = uiTheme.InfoBg, uiTheme.InfoRim, uiTheme.InfoTitle, uiTheme.InfoNote
 	case "end":
 		baseC, rimC, titleC = uiTheme.EndBg, uiTheme.EndRim, uiTheme.EndTitle
 	case "cancel":
 		baseC, rimC, titleC = uiTheme.CancelBg, uiTheme.CancelRim, uiTheme.CancelTitle
 	}
+	darkText = (int(titleC.R)+int(titleC.G)+int(titleC.B))/3 < 128
 
 	if disabled {
 		baseC.A, rimC.A, titleC.A, noteC.A = 115, 110, 115, 95
@@ -204,30 +230,39 @@ func (g *Game) drawPortraitStyledTile(dst *ebiten.Image, r image.Rectangle, labe
 		strokeRect(dst, x+.5, y+.5, w-1, h-1, 1.5, rimC)
 	}
 
-	// Restrained drop shadow (offset 0,1, alpha 0.45) + optically centered Korean baseline
+	// Restrained drop shadow for light text; omit shadow for crisp black text on white/yellow buttons
 	shadowC := color.NRGBA{10, 7, 4, 115}
 	if disabled {
 		shadowC.A = 60
 	}
 	cx := float64(r.Min.X + r.Dx()/2)
 	if note == "" {
-		const sz = 18.0
+		sz := 17.0
+		if r.Dy() < 60 {
+			sz = 16.0
+		}
 		tx := cx - g.width(label, sz)/2
 		ty := float64(r.Min.Y) + (float64(r.Dy())-sz*1.32)/2 - 1
-		g.label(dst, label, tx, ty+1, sz, shadowC)
+		if !darkText {
+			g.label(dst, label, tx, ty+1, sz, shadowC)
+		}
 		g.label(dst, label, tx, ty, sz, titleC)
 		return
 	}
-	// Tight 2-line group vertically centered as one unit (4px gap)
-	const tsz, nsz, gap = 17.0, 12.0, 4.0
+	// Tight 2-line group vertically centered as one unit (3px gap)
+	const tsz, nsz, gap = 16.0, 11.5, 3.0
 	blockH := tsz*1.25 + gap + nsz*1.25
 	y0 := float64(r.Min.Y) + (float64(r.Dy())-blockH)/2 - 1
 	tx := cx - g.width(label, tsz)/2
 	nx := cx - g.width(note, nsz)/2
-	g.label(dst, label, tx, y0+1, tsz, shadowC)
+	if !darkText {
+		g.label(dst, label, tx, y0+1, tsz, shadowC)
+	}
 	g.label(dst, label, tx, y0, tsz, titleC)
 	ny := y0 + tsz*1.25 + gap
-	g.label(dst, note, nx, ny+1, nsz, shadowC)
+	if !darkText {
+		g.label(dst, note, nx, ny+1, nsz, shadowC)
+	}
 	g.label(dst, note, nx, ny, nsz, noteC)
 }
 
@@ -266,16 +301,18 @@ func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	}
 }
 
-// drawPortraitSplitDock draws the left unified info card and right compact command pad with safe edge insets.
+// drawPortraitSplitDock draws the left unified info card (58%) and right compact command pad (40%)
+// using width-percentage sizing so proportions stay consistent across all phone screens.
 func (g *Game) drawPortraitSplitDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
-	gap := 10
 	inner := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-10)
-	leftW := int(float64(inner.Dx()-gap) * 0.48)
+	innerW := inner.Dx()
+	gap := max(8, int(math.Round(float64(innerW)*portraitDockGapRate)))
+	leftW := int(math.Round(float64(innerW) * portraitInfoWRatio))
 	leftR := image.Rect(inner.Min.X, inner.Min.Y, inner.Min.X+leftW, inner.Max.Y)
 	rightR := image.Rect(leftR.Max.X+gap, inner.Min.Y, inner.Max.X, inner.Max.Y)
 
 	g.drawPortraitInfoCard(dst, o, leftR)
-	g.drawPortraitCommandPad(dst, o, rightR)
+	g.drawPortraitCommandPad(dst, o, rightR, innerW)
 }
 
 // drawPortraitInfoCard renders all 3 battle info types inside the fixed bottom-left slot:
@@ -318,9 +355,9 @@ func (g *Game) drawPortraitInfoCard(dst *ebiten.Image, o core.Observation, r ima
 		return
 	}
 
-	// Default idle summary: stage status + unacted allies count
-	x, y := float64(r.Min.X+12), float64(r.Min.Y+12)
-	g.label(dst, "전황 요약", x, y, 12, gold)
+	// Default idle summary: stage status + battle objectives right inside the generous 70% left panel!
+	x, y := float64(r.Min.X+14), float64(r.Min.Y+12)
+	g.label(dst, "전황 요약", x, y, 13, gold)
 	unacted, allies, enemies := 0, 0, 0
 	for _, uv := range o.UnitViews {
 		if uv.HP <= 0 {
@@ -340,18 +377,44 @@ func (g *Game) drawPortraitInfoCard(dst *ebiten.Image, o core.Observation, r ima
 		{"아군", fmt.Sprintf("%d", allies)},
 		{"적군", fmt.Sprintf("%d", enemies)},
 	}
-	cw := (r.Dx() - 24 - 12) / 3
-	cy := r.Min.Y + 46
+	cw := (r.Dx() - 28 - 12) / 3
+	cy := r.Min.Y + 38
 	for i, c := range cells {
-		cr := image.Rect(r.Min.X+12+i*(cw+6), cy, r.Min.X+12+i*(cw+6)+cw, cy+68)
+		cr := image.Rect(r.Min.X+14+i*(cw+6), cy, r.Min.X+14+i*(cw+6)+cw, cy+64)
 		vc := ink
 		if i == 0 && unacted > 0 {
 			vc = gold
 		}
 		g.drawSquareStatCard(dst, cr, c[0], c[1], "", vc)
 	}
-	g.label(dst, "유닛이나 타일을 탭하면", x, float64(r.Max.Y-42), 12, muted)
-	g.label(dst, "여기에 정보가 표시됩니다.", x, float64(r.Max.Y-24), 12, muted)
+
+	// Battle objectives below summary (fills the 70% idle panel with immediate tactical value)
+	objY := float64(cy + 74)
+	rect(dst, float32(r.Min.X+14), float32(objY), float32(r.Dx()-28), 1, color.NRGBA{140, 122, 91, 90})
+	objY += 10
+	g.label(dst, "전투 목표", x, objY, 13, gold)
+	objY += 22
+	brief := g.objective(o)
+	maxW := float64(r.Dx() - 28 - 44)
+	drawObj := func(tag string, tagC color.Color, text string) {
+		if text == "" || objY+20 > float64(r.Max.Y-10) {
+			return
+		}
+		g.label(dst, tag, x, objY, 12, tagC)
+		wrapped := clipLines(wrapWidth(text, g.face(12), maxW), 2)
+		g.label(dst, wrapped, x+42, objY, 12, ink)
+		lines := strings.Count(wrapped, "\n") + 1
+		objY += float64(lines)*18 + 6
+	}
+	drawObj("승리", good, brief.win)
+	drawObj("패배", bad, brief.lose)
+	for _, b := range brief.subs {
+		mc := color.Color(muted)
+		if b.lit {
+			mc = good
+		}
+		drawObj(b.state, mc, b.text)
+	}
 }
 
 func (g *Game) drawPortraitForecastInCard(dst *ebiten.Image, o core.Observation, r image.Rectangle) bool {
@@ -410,64 +473,12 @@ func (g *Game) drawPortraitForecastInCard(dst *ebiten.Image, o core.Observation,
 }
 
 func (g *Game) drawPortraitUnitBrief(dst *ebiten.Image, o core.Observation, u *core.UnitView, r image.Rectangle) {
-	// Agent 1 proportions: generous portrait + full-width stacked HP/MP bars + hairline 3-col terrain strip
-	x, y := float64(r.Min.X+14), float64(r.Min.Y+12)
-	g.portrait(dst, u.ID, u.Class, x, y, 52)
-	g.label(dst, u.Name, x+64, y+2, 19, teamColor(u))
-	cls := fmt.Sprintf("%s · Lv.%d", g.S.Data.Classes[u.Class].Name, u.Level)
-	g.label(dst, cls, x+64, y+29, 13, muted)
-
-	// Full-width HP & MP bars (label + numbers ABOVE bar, like Agent 1!)
-	bw := float32(r.Dx() - 28)
-	gy := float64(r.Min.Y + 76)
-	g.label(dst, "병력", x, gy, 12, muted)
-	hpTxt := fmt.Sprintf("%d / %d", u.HP, u.Stats.MaxHP)
-	g.label(dst, hpTxt, float64(r.Max.X-14)-g.width(hpTxt, 13), gy-1, 13, ink)
-	bar(dst, float32(x), float32(gy+19), bw, 7, float64(u.HP)/float64(max(1, u.Stats.MaxHP)), color.NRGBA{92, 146, 107, 255})
-
-	gy += 35
-	g.label(dst, "병법", x, gy, 12, muted)
-	mpTxt := fmt.Sprintf("%d / %d", u.MP, u.Stats.MaxMP)
-	g.label(dst, mpTxt, float64(r.Max.X-14)-g.width(mpTxt, 13), gy-1, 13, ink)
-	mpFrac := 0.0
-	if u.Stats.MaxMP > 0 {
-		mpFrac = float64(u.MP) / float64(u.Stats.MaxMP)
-	}
-	bar(dst, float32(x), float32(gy+19), bw, 7, mpFrac, color.NRGBA{78, 127, 168, 255})
-
-	// Hairline divider + spacious 3-col terrain strip (Agent 1 style)
-	divY := float32(r.Max.Y - 72)
-	rect(dst, float32(r.Min.X+14), divY, bw, 1, color.NRGBA{140, 122, 91, 90})
-
-	cell := g.engine().Cell(u.X, u.Y)
-	tName := g.S.Data.CellName(cell)
-	factorStr, costStr := "—", "—"
-	if t, ok := g.engine().Terrain(u.ID, u.X, u.Y); ok {
-		factorStr = fmt.Sprintf("%.0f%%", t.Factor*100)
-		if t.Cost > 0 {
-			costStr = fmt.Sprintf("%d", t.Cost)
-		} else {
-			costStr = "불가"
-		}
-	}
-	colW := float64(r.Dx()-28) / 3
-	cols := [3]struct {
-		k, v string
-		c    color.Color
-	}{
-		{"지형", tName, ink},
-		{"보정", factorStr, gold},
-		{"이동", costStr, ink},
-	}
-	for i, c := range cols {
-		cx := float64(r.Min.X+14) + colW*(float64(i)+.5)
-		if i > 0 {
-			sx := float32(float64(r.Min.X+14) + colW*float64(i))
-			rect(dst, sx, divY+12, 1, 44, color.NRGBA{140, 122, 91, 80})
-		}
-		g.label(dst, c.k, cx-g.width(c.k, 12)/2, float64(divY+12), 12, muted)
-		g.label(dst, c.v, cx-g.width(c.v, 16)/2, float64(divY+34), 16, c.c)
-	}
+	// Reuse the full native 4-tab detail() (능력 | 특성 | 장비 | 열전) directly inside the 70% left info card!
+	oldSel, oldBody := g.selected, g.hudBody
+	g.selected = u.ID
+	g.hudBody = r
+	g.detail(dst, o)
+	g.selected, g.hudBody = oldSel, oldBody
 }
 
 func (g *Game) drawPortraitTileBrief(dst *ebiten.Image, o core.Observation, cx, cy int, r image.Rectangle) {
@@ -505,26 +516,23 @@ func (g *Game) drawPortraitTileBrief(dst *ebiten.Image, o core.Observation, cx, 
 }
 
 // drawPortraitCommandPad draws compact square-ish command tiles in the bottom-right slot.
-func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
-	gap := 8
-	// Helper for 2x2 grid
-	grid2x2 := func(i int) image.Rectangle {
-		col, row := i%2, i/2
-		bw := (r.Dx() - gap) / 2
-		bh := min(104, (r.Dy()-gap)/2)
-		y0 := r.Min.Y + (r.Dy()-(bh*2+gap))/2
-		return image.Rect(r.Min.X+col*(bw+gap), y0+row*(bh+gap), r.Min.X+col*(bw+gap)+bw, y0+row*(bh+gap)+bh)
-	}
-	// Helper for 3x2 grid
-	grid3x2 := func(i int) image.Rectangle {
-		col, row := i%3, i/3
-		bw := (r.Dx() - 2*gap) / 3
-		bh := min(100, (r.Dy()-gap)/2)
-		y0 := r.Min.Y + (r.Dy()-(bh*2+gap))/2
-		return image.Rect(r.Min.X+col*(bw+gap), y0+row*(bh+gap), r.Min.X+col*(bw+gap)+bw, y0+row*(bh+gap)+bh)
+func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r image.Rectangle, innerW int) {
+	// Vertical 1-column stack:
+	//   - 4 buttons (25% each) and 6 buttons (16.7% each) span 100% of r.Dy() flush top-to-bottom with the left card.
+	//   - 2 buttons keep the 25% (quarter) button height so they stay sleek (< 140 physical px).
+	stackRect := func(i, n int) image.Rectangle {
+		gap := 6
+		if n <= 4 {
+			gap = 9
+		}
+		slots := max(4, n)
+		avail := r.Dy() - (slots-1)*gap
+		y := r.Min.Y + (avail*i)/slots + i*gap
+		yMax := r.Min.Y + (avail*(i+1))/slots + i*gap
+		return image.Rect(r.Min.X, y, r.Max.X, yMax)
 	}
 
-	// Case 1: Target selection
+	// Case 1: Target selection (실행 / 취소 stacked vertically)
 	if g.ord.stage == "target" && g.ord.actor != "" && !g.busy() {
 		var confirmFn func()
 		note := "대상 선택"
@@ -538,12 +546,12 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 				}
 			}
 		}
-		g.drawSquareCmdBtn(dst, grid2x2(0), "실행", note, confirmFn != nil, confirmFn)
-		g.drawSquareCmdBtn(dst, grid2x2(1), "취소", "이전으로", false, func() { g.cancel() })
+		g.drawSquareCmdBtn(dst, stackRect(0, 2), "실행", note, confirmFn != nil, confirmFn)
+		g.drawSquareCmdBtn(dst, stackRect(1, 2), "취소", "이전으로", false, func() { g.cancel() })
 		return
 	}
 
-	// Case 2: Active Ally Selected (move or menu stage)
+	// Case 2: Active Ally Selected -> 6 commands stacked vertically top-to-bottom
 	if g.ord.actor != "" && !g.busy() {
 		items := g.menuItems()
 		find := func(lbl string) (string, func()) {
@@ -559,25 +567,24 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 		_, itmFn := find("도구")
 		_, waitFn := find("대기")
 		actorID := g.ord.actor
-		// All 6 command buttons strictly 1-line centered for uniform horizontal baseline!
-		g.drawSquareCmdBtn(dst, grid3x2(0), "공격", "", atkFn != nil, atkFn)
-		g.drawSquareCmdBtn(dst, grid3x2(1), "병법", "", sklFn != nil, sklFn)
-		g.drawSquareCmdBtn(dst, grid3x2(2), "도구", "", false, itmFn)
-		g.drawSquareCmdBtn(dst, grid3x2(3), "대기", "", false, waitFn)
-		g.drawSquareCmdBtn(dst, grid3x2(4), "정보", "", false, func() { g.layers.infoUnit = actorID })
-		g.drawSquareCmdBtn(dst, grid3x2(5), "취소", "", false, func() { g.cancel() })
+		g.drawSquareCmdBtn(dst, stackRect(0, 6), "공격", "", atkFn != nil, atkFn)
+		g.drawSquareCmdBtn(dst, stackRect(1, 6), "병법", "", sklFn != nil, sklFn)
+		g.drawSquareCmdBtn(dst, stackRect(2, 6), "도구", "", itmFn != nil, itmFn)
+		g.drawSquareCmdBtn(dst, stackRect(3, 6), "대기", "", waitFn != nil, waitFn)
+		g.drawSquareCmdBtn(dst, stackRect(4, 6), "정보", "", false, func() { g.layers.infoUnit = actorID })
+		g.drawSquareCmdBtn(dst, stackRect(5, 6), "취소", "", false, func() { g.cancel() })
 		return
 	}
 
-	// Case 3: Enemy or Acted Ally Selected -> ONLY '상세 정보' + '취소'
+	// Case 3: Enemy or Acted Ally Selected -> 상세 정보 / 취소 stacked vertically
 	if g.selected != "" {
 		selID := g.selected
-		g.drawSquareCmdBtn(dst, grid2x2(0), "상세 정보", "전체 화면", true, func() { g.layers.infoUnit = selID })
-		g.drawSquareCmdBtn(dst, grid2x2(1), "취소", "선택 해제", false, func() { g.selected = "" })
+		g.drawSquareCmdBtn(dst, stackRect(0, 2), "상세 정보", "전체 화면", true, func() { g.layers.infoUnit = selID })
+		g.drawSquareCmdBtn(dst, stackRect(1, 2), "취소", "선택 해제", false, func() { g.selected = "" })
 		return
 	}
 
-	// Case 4: Idle -> 2x2: 다음 아군 / 기록 / 일람 / 진영 종료
+	// Case 4: Idle -> 다음 아군 / 기록 / 일람 / 진영 종료 stacked vertically
 	var nextAlly *core.UnitView
 	for i := range o.UnitViews {
 		u := &o.UnitViews[i]
@@ -601,10 +608,10 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 	if !g.busy() && o.Phase == "battle" && o.Turn == "ally" {
 		endFn = g.endPhase
 	}
-	g.drawSquareCmdBtn(dst, grid2x2(0), "다음 아군", nextNote, nextFn != nil, nextFn)
-	g.drawSquareCmdBtn(dst, grid2x2(1), "기록", "전투 로그", false, func() { g.layers.dockMode = "log" })
-	g.drawSquareCmdBtn(dst, grid2x2(2), "일람", "부대 목록", false, func() { g.layers.dockMode = "units" })
-	g.drawSquareCmdBtn(dst, grid2x2(3), "진영 종료", "턴 넘김", endFn != nil, endFn)
+	g.drawSquareCmdBtn(dst, stackRect(0, 4), "다음 아군", nextNote, nextFn != nil, nextFn)
+	g.drawSquareCmdBtn(dst, stackRect(1, 4), "기록", "전투 로그", false, func() { g.layers.dockMode = "log" })
+	g.drawSquareCmdBtn(dst, stackRect(2, 4), "일람", "부대 목록", false, func() { g.layers.dockMode = "units" })
+	g.drawSquareCmdBtn(dst, stackRect(3, 4), "진영 종료", "턴 넘김", endFn != nil, endFn)
 }
 
 // drawPortraitSubDock draws the fixed-anchor 병법/도구 drawer inside the fixed dock with native touch-drag scrolling.
@@ -718,15 +725,15 @@ func (g *Game) drawPortraitSubDock(dst *ebiten.Image, o core.Observation, dock i
 // drawPortraitLogDock draws the scrollable battle log inside the fixed dock.
 func (g *Game) drawPortraitLogDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
 	hdrH := 42
-	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+8, dock.Max.X-portraitEdgeInset, dock.Min.Y+8+hdrH)
+	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+12, dock.Max.X-portraitEdgeInset, dock.Min.Y+12+hdrH)
 	g.label(dst, "전투 기록", float64(hdr.Min.X+4), float64(hdr.Min.Y+11), 15, gold)
 	if o.Turn == "ally" {
 		g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "닫기", false, func() {
 			g.layers.dockMode = ""
 		})
 	}
-	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+4), float32(hdr.Dx()), 1, goldDim)
-	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+8, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
+	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+6), float32(hdr.Dx()), 1, goldDim)
+	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
 	g.hudShown = "log"
 	g.drawBattleLog(dst)
 }
@@ -734,13 +741,13 @@ func (g *Game) drawPortraitLogDock(dst *ebiten.Image, o core.Observation, dock i
 // drawPortraitUnitsDock draws the scrollable battle unit roster inside the fixed dock.
 func (g *Game) drawPortraitUnitsDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
 	hdrH := 42
-	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+8, dock.Max.X-portraitEdgeInset, dock.Min.Y+8+hdrH)
+	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+12, dock.Max.X-portraitEdgeInset, dock.Min.Y+12+hdrH)
 	g.label(dst, "전장 부대 일람", float64(hdr.Min.X+4), float64(hdr.Min.Y+11), 15, gold)
 	g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "닫기", false, func() {
 		g.layers.dockMode = ""
 	})
-	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+4), float32(hdr.Dx()), 1, goldDim)
-	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+8, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
+	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+6), float32(hdr.Dx()), 1, goldDim)
+	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
 	g.hudShown = "units"
 	g.hudUnits(dst, o, g.hudBody)
 }

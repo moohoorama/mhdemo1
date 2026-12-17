@@ -118,7 +118,7 @@ func panelTable() unitTable {
 		cells:  []unitCell{classCell, countCell("level", "레벨", func(u *core.UnitView) int { return u.Level }), hpCell, mpCell, orderCell},
 		nameW:  110,
 		widths: []int{0, 0, 0, 0, 56},
-		rowH:   34, headH: 28, size: 14,
+		rowH:   44, headH: 30, size: 14,
 	}
 }
 
@@ -257,9 +257,13 @@ func (g *Game) updateUnitList() bool {
 func (g *Game) hudUnits(dst *ebiten.Image, o core.Observation, r image.Rectangle) {
 	t := panelTable()
 	t.pick = g.focusOfficer
-	x := r.Min.X + 10
-	g.unitFilterRow(dst, &g.unitsList, image.Rect(x, r.Min.Y+6, r.Max.X-10, r.Min.Y+32))
-	g.unitTable(dst, o, &g.unitsList, t, image.Rect(x, r.Min.Y+unitToolsH, r.Max.X-10, r.Max.Y))
+	padX, filterH, toolsH := 10, 26, unitToolsH
+	if portrait {
+		padX, filterH, toolsH = 0, 40, 48
+	}
+	x0, x1 := r.Min.X+padX, r.Max.X-padX
+	g.unitFilterRow(dst, &g.unitsList, image.Rect(x0, r.Min.Y+4, x1, r.Min.Y+4+filterH))
+	g.unitTable(dst, o, &g.unitsList, t, image.Rect(x0, r.Min.Y+toolsH, x1, r.Max.Y))
 }
 
 // unitFilterRow draws the three filter buttons across r.

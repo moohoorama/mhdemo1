@@ -434,13 +434,23 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 	}
 	r := g.detailRect()
 	x, y, w, h := r.Min.X, r.Min.Y, r.Dx(), r.Dy()
-	g.portrait(dst, u.ID, u.Class, float64(x+14), float64(y+14), 56)
-	g.label(dst, u.Name, float64(x+82), float64(y+10), 19, teamColor(u))
+	compact := portrait && h < 420
+	faceSz := 56.0
+	nameX := x + 82
+	if compact {
+		faceSz, nameX = 44, x+66
+	}
+	g.portrait(dst, u.ID, u.Class, float64(x+14), float64(y+10), faceSz)
+	g.label(dst, u.Name, float64(nameX), float64(y+8), 18, teamColor(u))
 	def := ""
 	if u.Faction == "ally" && !u.AI {
 		def = u.Def
 	}
-	g.classRank(dst, def, u.Class, u.Level, fmt.Sprintf("  Lv%d", u.Level), float64(x+82), float64(y+40), 13, ink)
+	clsY := y + 40
+	if compact {
+		clsY = y + 32
+	}
+	g.classRank(dst, def, u.Class, u.Level, fmt.Sprintf("  Lv%d", u.Level), float64(nameX), float64(clsY), 13, ink)
 	state := ""
 	switch {
 	case u.AI:
@@ -451,9 +461,9 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 	case u.Moved:
 		state = "이동함"
 	}
-	g.label(dst, state, float64(x+w-16)-g.width(state, 12), float64(y+14), 12, muted)
+	g.label(dst, state, float64(x+w-16)-g.width(state, 12), float64(y+10), 12, muted)
 	points := fmt.Sprintf("특성치 %d", u.Points)
-	g.label(dst, points, float64(x+w-16)-g.width(points, 13), float64(y+40), 13, gold)
+	g.label(dst, points, float64(x+w-16)-g.width(points, 13), float64(clsY), 13, gold)
 	recovery := g.unitRecovery(u.ID, o.Revision)
 	gauge := func(by int, name string, now, maxV int, k float64, c color.Color, recovery int, showRecovery bool) {
 		v := fmt.Sprintf("%d / %d", now, maxV)
@@ -469,19 +479,30 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 		bar(dst, float32(x+70), float32(by+6), float32(max(20, left-float64(x+80))), 7, k, c)
 		g.label(dst, v, left, float64(by), 12, ink)
 	}
+	gY0, gStep := y+81, 18
+	if compact {
+		gY0, gStep = y+60, 17
+	}
 	k := float64(u.HP) / float64(max(1, u.Stats.MaxHP))
-	gauge(y+81, "병력", u.HP, u.Stats.MaxHP, k, hpColor(k), recovery.HP, recovery.TerrainHP || recovery.HP > 0)
-	gauge(y+99, "병법치", u.MP, u.Stats.MaxMP, float64(u.MP)/float64(max(1, u.Stats.MaxMP)), mpColor(u.MP, u.Stats.MaxMP, g.uiSeconds), recovery.MP, true)
+	gauge(gY0, "병력", u.HP, u.Stats.MaxHP, k, hpColor(k), recovery.HP, recovery.TerrainHP || recovery.HP > 0)
+	gauge(gY0+gStep, "병법치", u.MP, u.Stats.MaxMP, float64(u.MP)/float64(max(1, u.Stats.MaxMP)), mpColor(u.MP, u.Stats.MaxMP, g.uiSeconds), recovery.MP, true)
 	if u.Faction == "ally" {
-		gauge(y+117, "경험치", int(u.XPProgress), 100, u.XPProgress/100, xpC, 0, false)
+		gauge(gY0+2*gStep, "경험치", int(u.XPProgress), 100, u.XPProgress/100, xpC, 0, false)
 	}
-	if of := g.officer(o, u.Character); of != nil && of.Deputy != "" { // the deputy riding with it, in place of the hint
-		g.deputyTag(dst, o, of.Deputy, float64(x+82), float64(y+61), float64(x+w-16))
-	} else {
-		g.label(dst, "+수치: 다음 자기 턴 회복 · 현재 위치", float64(x+82), float64(y+62), 10, muted)
+	if !compact {
+		if of := g.officer(o, u.Character); of != nil && of.Deputy != "" { // the deputy riding with it, in place of the hint
+			g.deputyTag(dst, o, of.Deputy, float64(nameX), float64(y+61), float64(x+w-16))
+		} else {
+			g.label(dst, "+수치: 다음 자기 턴 회복 · 현재 위치", float64(nameX), float64(y+62), 10, muted)
+		}
+	} else if of := g.officer(o, u.Character); of != nil && of.Deputy != "" {
+		g.deputyTag(dst, o, of.Deputy, float64(nameX), float64(y+48), float64(x+w-16))
 	}
-	tabStep, tabW, tabH := 75, 72, 30
-	if portrait { // the sheet's width, in touch-sized buttons
+	tabStep, tabW, tabH, tabY := 75, 72, 30, y+138
+	if compact {
+		tabStep, tabH, tabY = (w-24)/4, 32, y+113
+		tabW = tabStep - 3
+	} else if portrait { // fullscreen sheet's width, in touch-sized buttons
 		tabStep, tabH = (w-24)/4, touchH-10
 		tabW = tabStep - 3
 	}
@@ -491,12 +512,12 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 		if g.detailTab != i {
 			click = func() { g.detailTab, g.detailPage = i, 0 }
 		}
-		g.btn(dst, image.Rect(bx, y+138, bx+tabW, y+138+tabH), title, click)
+		g.btn(dst, image.Rect(bx, tabY, bx+tabW, tabY+tabH), title, click)
 		if g.detailTab == i {
-			rect(dst, float32(bx), float32(y+136+tabH), float32(tabW), 2, gold)
+			rect(dst, float32(bx), float32(tabY+tabH-2), float32(tabW), 2, gold)
 		}
 	}
-	body := image.Rect(x+16, y+180+tabH-30, x+w-16, y+h-12)
+	body := image.Rect(x+16, tabY+tabH+10, x+w-16, y+h-10)
 	switch g.detailTab {
 	case 0:
 		// the statuses stand two (three when many) to a row under the hexagon, which shrinks to leave them room

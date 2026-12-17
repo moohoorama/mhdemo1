@@ -40,19 +40,29 @@ type guiTheme struct {
 	TileRim     color.NRGBA
 	TileTitle   color.NRGBA
 	TileNote    color.NRGBA
-	AtkBg       color.NRGBA // 공격 / 실행
-	AtkRim      color.NRGBA
-	AtkTitle    color.NRGBA
-	GoldBg      color.NRGBA // 병법 / 다음 아군
-	GoldRim     color.NRGBA
-	GoldTitle   color.NRGBA
-	GoldNote    color.NRGBA
-	EndBg       color.NRGBA // 진영 종료
-	EndRim      color.NRGBA
-	EndTitle    color.NRGBA
-	CancelBg    color.NRGBA // 취소
-	CancelRim   color.NRGBA
-	CancelTitle color.NRGBA
+	AtkBg        color.NRGBA // 공격 / 실행 (붉은색)
+	AtkRim       color.NRGBA
+	AtkTitle     color.NRGBA
+	GoldBg       color.NRGBA // 병법 / 다음 아군 (남청색)
+	GoldRim      color.NRGBA
+	GoldTitle    color.NRGBA
+	GoldNote     color.NRGBA
+	ItemBg       color.NRGBA // 도구 (초록색)
+	ItemRim      color.NRGBA
+	ItemTitle    color.NRGBA
+	WaitBg       color.NRGBA // 대기 (노란색)
+	WaitRim      color.NRGBA
+	WaitTitle    color.NRGBA
+	InfoBg       color.NRGBA // 정보 / 상세 정보 (흰색 바탕 + 검정 글씨)
+	InfoRim      color.NRGBA
+	InfoTitle    color.NRGBA
+	InfoNote     color.NRGBA
+	EndBg        color.NRGBA // 진영 종료
+	EndRim       color.NRGBA
+	EndTitle     color.NRGBA
+	CancelBg     color.NRGBA // 취소 (검은색에 가까운 어두운 회색)
+	CancelRim    color.NRGBA
+	CancelTitle  color.NRGBA
 }
 
 var (
@@ -81,23 +91,33 @@ var (
 		ShouAlpha:   .36,
 		StatCardBg:  color.NRGBA{R: 32, G: 35, B: 39, A: 245},
 		StatCardRim: color.NRGBA{R: 138, G: 124, B: 96, A: 217},
-		TileBg:      color.NRGBA{R: 34, G: 37, B: 41, A: 255},
-		TileRim:     color.NRGBA{R: 122, G: 114, B: 96, A: 255},
-		TileTitle:   color.NRGBA{R: 239, G: 236, B: 228, A: 255},
-		TileNote:    color.NRGBA{R: 182, G: 177, B: 166, A: 255},
-		AtkBg:       color.NRGBA{R: 106, G: 44, B: 39, A: 255},
-		AtkRim:      color.NRGBA{R: 176, G: 98, B: 89, A: 255},
-		AtkTitle:    color.NRGBA{R: 246, G: 240, B: 232, A: 255},
-		GoldBg:      color.NRGBA{R: 37, G: 54, B: 72, A: 255},
-		GoldRim:     color.NRGBA{R: 106, G: 138, B: 170, A: 255},
-		GoldTitle:   color.NRGBA{R: 239, G: 244, B: 249, A: 255},
-		GoldNote:    color.NRGBA{R: 196, G: 214, B: 232, A: 255},
-		EndBg:       color.NRGBA{R: 46, G: 36, B: 32, A: 255},
-		EndRim:      color.NRGBA{R: 148, G: 114, B: 82, A: 255},
-		EndTitle:    color.NRGBA{R: 235, G: 224, B: 208, A: 255},
-		CancelBg:    color.NRGBA{R: 26, G: 29, B: 32, A: 255},
-		CancelRim:   color.NRGBA{R: 90, G: 86, B: 78, A: 255},
-		CancelTitle: color.NRGBA{R: 194, G: 189, B: 179, A: 255},
+		TileBg:      color.NRGBA{R: 44, G: 41, B: 38, A: 255},
+		TileRim:     color.NRGBA{R: 124, G: 114, B: 94, A: 255},
+		TileTitle:   color.NRGBA{R: 236, G: 230, B: 218, A: 255},
+		TileNote:    color.NRGBA{R: 178, G: 172, B: 160, A: 255},
+		AtkBg:       color.NRGBA{R: 96, G: 40, B: 34, A: 255},
+		AtkRim:      color.NRGBA{R: 166, G: 132, B: 98, A: 255},
+		AtkTitle:    color.NRGBA{R: 250, G: 236, B: 212, A: 255},
+		GoldBg:      color.NRGBA{R: 38, G: 58, B: 68, A: 255},
+		GoldRim:     color.NRGBA{R: 136, G: 132, B: 112, A: 255},
+		GoldTitle:   color.NRGBA{R: 236, G: 238, B: 234, A: 255},
+		GoldNote:    color.NRGBA{R: 184, G: 194, B: 194, A: 255},
+		ItemBg:      color.NRGBA{R: 46, G: 66, B: 50, A: 255},
+		ItemRim:     color.NRGBA{R: 136, G: 132, B: 106, A: 255},
+		ItemTitle:   color.NRGBA{R: 236, G: 238, B: 228, A: 255},
+		WaitBg:      color.NRGBA{R: 90, G: 70, B: 36, A: 255},
+		WaitRim:     color.NRGBA{R: 164, G: 142, B: 96, A: 255},
+		WaitTitle:   color.NRGBA{R: 250, G: 238, B: 210, A: 255},
+		InfoBg:      color.NRGBA{R: 68, G: 64, B: 58, A: 255},
+		InfoRim:     color.NRGBA{R: 126, G: 118, B: 102, A: 255},
+		InfoTitle:   color.NRGBA{R: 230, G: 224, B: 212, A: 255},
+		InfoNote:    color.NRGBA{R: 178, G: 172, B: 160, A: 255},
+		EndBg:       color.NRGBA{R: 70, G: 40, B: 28, A: 255},
+		EndRim:      color.NRGBA{R: 162, G: 124, B: 82, A: 255},
+		EndTitle:    color.NRGBA{R: 248, G: 232, B: 206, A: 255},
+		CancelBg:    color.NRGBA{R: 18, G: 17, B: 17, A: 255},
+		CancelRim:   color.NRGBA{R: 72, G: 68, B: 62, A: 255},
+		CancelTitle: color.NRGBA{R: 174, G: 168, B: 158, A: 255},
 	}
 
 	// themeLacquer is the traditional warm walnut/lacquer brown palette (갈색).
@@ -129,19 +149,29 @@ var (
 		TileRim:     color.NRGBA{R: 142, G: 110, B: 62, A: 255},
 		TileTitle:   color.NRGBA{R: 242, G: 232, B: 212, A: 255},
 		TileNote:    color.NRGBA{R: 198, G: 184, B: 158, A: 255},
-		AtkBg:       color.NRGBA{R: 122, G: 42, B: 34, A: 255},
-		AtkRim:      color.NRGBA{R: 194, G: 108, B: 88, A: 255},
-		AtkTitle:    color.NRGBA{R: 248, G: 238, B: 222, A: 255},
-		GoldBg:      color.NRGBA{R: 108, G: 76, B: 34, A: 255},
-		GoldRim:     color.NRGBA{R: 204, G: 164, B: 84, A: 255},
-		GoldTitle:   color.NRGBA{R: 252, G: 242, B: 214, A: 255},
-		GoldNote:    color.NRGBA{R: 228, G: 204, B: 146, A: 255},
-		EndBg:       color.NRGBA{R: 72, G: 46, B: 32, A: 255},
-		EndRim:      color.NRGBA{R: 166, G: 124, B: 74, A: 255},
-		EndTitle:    color.NRGBA{R: 240, G: 226, B: 202, A: 255},
-		CancelBg:    color.NRGBA{R: 42, G: 32, B: 26, A: 255},
-		CancelRim:   color.NRGBA{R: 108, G: 88, B: 66, A: 255},
-		CancelTitle: color.NRGBA{R: 202, G: 188, B: 168, A: 255},
+		AtkBg:       color.NRGBA{R: 102, G: 42, B: 34, A: 255},
+		AtkRim:      color.NRGBA{R: 174, G: 136, B: 96, A: 255},
+		AtkTitle:    color.NRGBA{R: 250, G: 236, B: 212, A: 255},
+		GoldBg:      color.NRGBA{R: 42, G: 60, B: 70, A: 255},
+		GoldRim:     color.NRGBA{R: 142, G: 136, B: 112, A: 255},
+		GoldTitle:   color.NRGBA{R: 238, G: 240, B: 234, A: 255},
+		GoldNote:    color.NRGBA{R: 188, G: 196, B: 194, A: 255},
+		ItemBg:      color.NRGBA{R: 50, G: 70, B: 50, A: 255},
+		ItemRim:     color.NRGBA{R: 142, G: 136, B: 106, A: 255},
+		ItemTitle:   color.NRGBA{R: 238, G: 240, B: 228, A: 255},
+		WaitBg:      color.NRGBA{R: 96, G: 74, B: 36, A: 255},
+		WaitRim:     color.NRGBA{R: 172, G: 148, B: 98, A: 255},
+		WaitTitle:   color.NRGBA{R: 250, G: 238, B: 210, A: 255},
+		InfoBg:      color.NRGBA{R: 74, G: 66, B: 58, A: 255},
+		InfoRim:     color.NRGBA{R: 134, G: 122, B: 102, A: 255},
+		InfoTitle:   color.NRGBA{R: 232, G: 226, B: 212, A: 255},
+		InfoNote:    color.NRGBA{R: 182, G: 174, B: 160, A: 255},
+		EndBg:       color.NRGBA{R: 74, G: 44, B: 30, A: 255},
+		EndRim:      color.NRGBA{R: 168, G: 128, B: 82, A: 255},
+		EndTitle:    color.NRGBA{R: 248, G: 232, B: 206, A: 255},
+		CancelBg:    color.NRGBA{R: 20, G: 18, B: 17, A: 255},
+		CancelRim:   color.NRGBA{R: 78, G: 72, B: 64, A: 255},
+		CancelTitle: color.NRGBA{R: 178, G: 172, B: 160, A: 255},
 	}
 
 	// uiTheme is the active palette synced at the start of every frame.

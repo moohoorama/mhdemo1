@@ -216,7 +216,7 @@ func exploreBarTop() int { return safe.Max.Y - edgeGap - exploreBarH }
 
 // exploreBar is the bottom bar of the walk on a portrait screen.
 func (g *Game) exploreBar(dst *ebiten.Image, party func()) {
-	r := image.Rect(safe.Min.X+edgeGap, exploreBarTop(), safe.Max.X-edgeGap, safe.Max.Y-edgeGap)
+	r := image.Rect(safe.Min.X+portraitEdgeInset, exploreBarTop(), safe.Max.X-portraitEdgeInset, safe.Max.Y-edgeGap)
 	g.window(dst, r)
 	g.block(r)
 	sw := (r.Dx() - 2*cornerPad - cornerGap) / 2
