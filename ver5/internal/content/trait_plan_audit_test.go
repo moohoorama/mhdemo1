@@ -7,19 +7,15 @@ import (
 	"srpg/internal/content"
 )
 
-// TestOfficerTraitsDataReformPlanAndNeeds audits the reform dataset so that:
+// TestOfficerTraitsDataPlanAndNeeds audits the trait data so that:
 //  1. Every class Plan trait belongs to that class's own lineage Pool/Traits/Learn (by enhancement Group),
 //     respects MinClassTier <= class.Tier, satisfies ranged/melee/mounted Needs, and never duplicates
 //     the same enhancement Group at the same Level.
 //  2. Every named character's Traits and Learn satisfy ranged/melee/mounted Needs of their class.
-func TestOfficerTraitsDataReformPlanAndNeeds(t *testing.T) {
-	base, err := content.Load("../../assets/data")
+func TestOfficerTraitsDataPlanAndNeeds(t *testing.T) {
+	d, err := content.Load("../../assets/data")
 	if err != nil {
-		t.Fatalf("load base data: %v", err)
-	}
-	d, err := base.ForRuleSet(content.RuleSetReform)
-	if err != nil {
-		t.Fatalf("load reform data: %v", err)
+		t.Fatalf("load data: %v", err)
 	}
 
 	parents := map[string][]string{}
@@ -71,6 +67,9 @@ func TestOfficerTraitsDataReformPlanAndNeeds(t *testing.T) {
 	}
 
 	for cid, cl := range d.Classes {
+		if cl.Deprecated {
+			continue
+		}
 		groups := lineageGroups(cid, map[string]bool{})
 		type lvlGroup struct {
 			level int

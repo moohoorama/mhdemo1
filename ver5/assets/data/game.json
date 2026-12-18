@@ -116,7 +116,7 @@
     "Tier": 3
    }
   ],
-  "SideShareMax": 0.5,
+  "SideShareMax": 0.6,
   "TraitPlanStep": 15,
   "Difficulties": [
    {
@@ -197,7 +197,11 @@
   "MagicWardFrom": 40,
   "MagicWardSpan": 110,
   "ManaMaxFactor": 8,
-  "ManaRecoveryFactor": 1.5
+  "ManaRecoveryFactor": 1.5,
+  "MagicHitByMorale": true,
+  "PoisonNonLethal": true,
+  "PlunderOnVictory": true,
+  "MaxRangeExtend": 2
  },
  "Factions": {
   "wei": {

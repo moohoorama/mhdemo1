@@ -33,15 +33,14 @@ type Request struct {
 	Actor, Slot string
 	Node        string                `json:"node,omitempty"`       // the waypoint a jump starts at
 	Difficulty  string                `json:"difficulty,omitempty"` // a new game's difficulty; none is normal
-	RuleSet     string                `json:"ruleset,omitempty"`    // trait dataset: "" / "legacy" or "reform"
 	Random      content.RandomOptions `json:"random,omitempty"`     // optional trait randomizer settings for new/jump
 	Flags       []string              `json:"flags,omitempty"`      // a jump: the battle flags the story before left
-	Level       int               `json:"level,omitempty"`      // a jump: the party's level; none is the next battle's
-	Overwrite   bool              `json:"overwrite"`
-	Discard     bool              `json:"discard_current"`
-	Changed     bool              `json:"load_changed"`    // load a save made before the data changed
-	Route       string            `json:"route,omitempty"` // chronicle_load: the arm of the fork the point (Node) was kept on; none off the forks
-	Settings    *storage.Settings `json:"settings,omitempty"`
+	Level       int                   `json:"level,omitempty"`      // a jump: the party's level; none is the next battle's
+	Overwrite   bool                  `json:"overwrite"`
+	Discard     bool                  `json:"discard_current"`
+	Changed     bool                  `json:"load_changed"`    // load a save made before the data changed
+	Route       string                `json:"route,omitempty"` // chronicle_load: the arm of the fork the point (Node) was kept on; none off the forks
+	Settings    *storage.Settings     `json:"settings,omitempty"`
 }
 type Response struct {
 	ID          any               `json:"id,omitempty"`
@@ -133,7 +132,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		e, err := core.NewGameWithOptions(s.sourceData(), q.Seed, q.Difficulty, q.Random, q.RuleSet)
+		e, err := core.NewGameWithRandom(s.sourceData(), q.Seed, q.Difficulty, q.Random)
 		if err != nil {
 			return nil, err
 		}
@@ -150,7 +149,7 @@ func (s *Session) handle(q Request, r *Response) ([]core.Event, error) {
 		if err := discard(); err != nil {
 			return nil, err
 		}
-		e, err := core.NewAtWith(s.sourceData(), q.Seed, q.Node, q.Difficulty, core.Start{Flags: q.Flags, Level: q.Level, Random: q.Random, RuleSet: q.RuleSet})
+		e, err := core.NewAtWith(s.sourceData(), q.Seed, q.Node, q.Difficulty, core.Start{Flags: q.Flags, Level: q.Level, Random: q.Random})
 		if err != nil {
 			return nil, err
 		}

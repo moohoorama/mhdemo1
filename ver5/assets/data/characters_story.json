@@ -14,10 +14,10 @@
    ],
    "Level": 5,
    "Traits": [
-    "grit"
+    "do_or_die"
    ],
    "Learn": [
-    "grit"
+    "do_or_die"
    ],
    "Equipment": [
     "copper_sword",
@@ -142,13 +142,16 @@
    "Level": 9,
    "Traits": [
     "half_cost",
+    "fire",
     "firecraft",
-    "exhort"
+    "exhort",
+    "melee_ward"
    ],
    "Learn": [
     "half_cost",
     "firecraft",
-    "exhort"
+    "exhort",
+    "melee_ward"
    ],
    "Equipment": [
     "copper_sword",
@@ -179,11 +182,15 @@
    "Level": 8,
    "Traits": [
     "physical_ward",
-    "discipline"
+    "do_or_die",
+    "diamond",
+    "melee_ward"
    ],
    "Learn": [
     "physical_ward",
-    "discipline"
+    "do_or_die",
+    "diamond",
+    "melee_ward"
    ],
    "Equipment": [
     "copper_sword",
@@ -281,12 +288,12 @@
    ],
    "Level": 6,
    "Traits": [
-    "cross_shot_art",
-    "self_ward"
+    "range_shot",
+    "castle_mind"
    ],
    "Learn": [
-    "cross_shot_art",
-    "self_ward"
+    "range_shot",
+    "castle_mind"
    ],
    "Equipment": [
     "short_bow",
@@ -316,10 +323,10 @@
    ],
    "Level": 5,
    "Traits": [
-    "vanguard"
+    "spirit_prep"
    ],
    "Learn": [
-    "vanguard"
+    "spirit_prep"
    ],
    "Equipment": [
     "copper_spear",
@@ -383,12 +390,14 @@
    "Traits": [
     "ambush_crit",
     "pursuit",
-    "intimidate"
+    "intimidate",
+    "crescent_formation"
    ],
    "Learn": [
     "ambush_crit",
     "pursuit",
-    "intimidate"
+    "intimidate",
+    "crescent_formation"
    ],
    "Equipment": [
     "copper_sword",
@@ -425,12 +434,10 @@
    ],
    "Level": 9,
    "Traits": [
-    "grit",
     "do_or_die",
     "charge_aim"
    ],
    "Learn": [
-    "grit",
     "do_or_die",
     "charge_aim"
    ],
@@ -474,15 +481,15 @@
    "Level": 8,
    "Traits": [
     "charge_aim",
+    "suppressing_shot_xhy",
     "swiftness",
-    "mobile_guard",
-    "suppression_mastery"
+    "mobile_tactics"
    ],
    "Learn": [
     "charge_aim",
+    "suppressing_shot_xhy",
     "swiftness",
-    "mobile_guard",
-    "suppression_mastery"
+    "mobile_tactics"
    ],
    "Equipment": [
     "crimson_bow",
@@ -513,14 +520,16 @@
    ],
    "Level": 8,
    "Traits": [
-    "ironwall",
     "iron_lock",
-    "grit"
+    "do_or_die",
+    "physical_ward",
+    "castle_mind"
    ],
    "Learn": [
-    "ironwall",
     "iron_lock",
-    "grit"
+    "do_or_die",
+    "physical_ward",
+    "castle_mind"
    ],
    "Equipment": [
     "copper_sword",
@@ -550,11 +559,13 @@
    "Level": 8,
    "Traits": [
     "supply",
-    "bodyguard"
+    "bodyguard",
+    "generosity"
    ],
    "Learn": [
     "supply",
-    "bodyguard"
+    "bodyguard",
+    "generosity"
    ],
    "Equipment": [
     "copper_sword",
@@ -677,12 +688,13 @@
    ],
    "Level": 3,
    "Traits": [
-    "footwork",
-    "firecraft"
+    "fire",
+    "firecraft",
+    "magic_ward"
    ],
    "Learn": [
-    "footwork",
-    "firecraft"
+    "firecraft",
+    "magic_ward"
    ],
    "Equipment": [
     "cloth_gloves",
@@ -1088,13 +1100,13 @@
    ],
    "Level": 20,
    "Traits": [
-    "break_line",
-    "discipline",
+    "spell_lower_defense",
+    "composure",
     "breakthrough"
    ],
    "Learn": [
-    "break_line",
-    "discipline",
+    "spell_lower_defense",
+    "composure",
     "breakthrough"
    ],
    "Equipment": [
@@ -1246,10 +1258,10 @@
    ],
    "Level": 5,
    "Traits": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Learn": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Equipment": [
     "copper_sword",
@@ -1545,16 +1557,18 @@
    ],
    "Level": 9,
    "Traits": [
-    "spell_reflect",
-    "counter_scheme",
     "forced_march",
-    "iron_lock"
+    "iron_lock",
+    "deep_scheme",
+    "cunning",
+    "insight"
    ],
    "Learn": [
-    "spell_reflect",
-    "counter_scheme",
     "forced_march",
-    "iron_lock"
+    "iron_lock",
+    "deep_scheme",
+    "cunning",
+    "insight"
    ],
    "Equipment": [
     "bamboo_slips",
@@ -1589,7 +1603,9 @@
    "Traits": [
     "fire_god",
     "half_cost",
-    "ambition"
+    "ambition",
+    "break_formation",
+    "mind_aura"
    ],
    "TraitAt": {
     "break_formation": 24,
@@ -1633,18 +1649,20 @@
    "Traits": [
     "still_recovery",
     "ethical_renewal",
-    "civil_martial"
+    "civil_martial",
+    "noble_house",
+    "firecraft"
    ],
    "TraitAt": {
-    "castle_defense": 25,
+    "brace_prep_2": 25,
     "noble_house": 25
    },
    "Learn": [
     "still_recovery",
     "ethical_renewal",
     "civil_martial",
-    "castle_defense",
-    "noble_house"
+    "noble_house",
+    "firecraft"
    ],
    "Equipment": [
     "treasure_sword",
@@ -1676,18 +1694,18 @@
    "Level": 9,
    "Playable": true,
    "Traits": [
-    "far_sight",
+    "snipe_prep",
     "volley",
-    "range_power",
     "ambush_crit",
-    "sure_footing"
+    "rough_terrain",
+    "highland_shot"
    ],
    "Learn": [
-    "far_sight",
+    "snipe_prep",
     "volley",
-    "range_power",
     "ambush_crit",
-    "sure_footing"
+    "rough_terrain",
+    "highland_shot"
    ],
    "Equipment": [
     "iron_core_bow",
@@ -1720,7 +1738,10 @@
    "Level": 9,
    "Traits": [
     "civil_martial",
-    "charge_aim"
+    "charge_aim",
+    "drain",
+    "flood",
+    "crush"
    ],
    "TraitAt": {
     "drain": 20
@@ -1728,7 +1749,9 @@
    "Learn": [
     "civil_martial",
     "charge_aim",
-    "drain"
+    "drain",
+    "flood",
+    "crush"
    ],
    "Equipment": [
     "copper_sword",
@@ -1759,13 +1782,13 @@
    "Level": 20,
    "Playable": true,
    "Traits": [
-    "blunt_strike",
-    "onslaught",
+    "spell_lower_agility",
+    "weak_point",
     "side_strike"
    ],
    "Learn": [
-    "blunt_strike",
-    "onslaught",
+    "spell_lower_agility",
+    "weak_point",
     "side_strike"
    ],
    "Equipment": [
@@ -1850,7 +1873,8 @@
    "Traits": [
     "sure_shot",
     "lone_warrior",
-    "retaliate"
+    "retaliate",
+    "volley"
    ],
    "TraitAt": {
     "volley": 20
@@ -1919,14 +1943,16 @@
    ],
    "Level": 12,
    "Traits": [
-    "discipline",
     "strict_order",
-    "bodyguard"
+    "bodyguard",
+    "cheer",
+    "guard_prep"
    ],
    "Learn": [
-    "discipline",
     "strict_order",
-    "bodyguard"
+    "bodyguard",
+    "cheer",
+    "guard_prep"
    ],
    "Equipment": [
     "copper_sword",
@@ -1967,14 +1993,16 @@
    ],
    "Level": 12,
    "Traits": [
-    "vanguard",
+    "spirit_prep",
     "breakthrough",
-    "hundred_foes"
+    "hundred_foes",
+    "spell_lower_defense"
    ],
    "Learn": [
-    "vanguard",
+    "spirit_prep",
     "breakthrough",
-    "hundred_foes"
+    "hundred_foes",
+    "spell_lower_defense"
    ],
    "Equipment": [
     "azure_halberd",
@@ -1999,10 +2027,10 @@
    ],
    "Level": 5,
    "Traits": [
-    "taoism"
+    "mengde_notes"
    ],
    "Learn": [
-    "taoism"
+    "mengde_notes"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -2190,12 +2218,14 @@
    ],
    "Level": 20,
    "Traits": [
-    "spell_reflect",
-    "stratagem"
+    "stratagem",
+    "tenacity",
+    "exhort"
    ],
    "Learn": [
-    "spell_reflect",
-    "stratagem"
+    "stratagem",
+    "tenacity",
+    "exhort"
    ],
    "Equipment": [
     "bamboo_slips",
@@ -2239,11 +2269,13 @@
    "Level": 20,
    "Traits": [
     "assist",
-    "intimidate"
+    "intimidate",
+    "palm_wind"
    ],
    "Learn": [
     "assist",
-    "intimidate"
+    "intimidate",
+    "palm_wind"
    ],
    "Equipment": [
     "copper_sword",
@@ -2291,10 +2323,10 @@
    ],
    "Level": 10,
    "Traits": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Learn": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Equipment": [
     "copper_sword",
@@ -2335,10 +2367,10 @@
    ],
    "Level": 10,
    "Traits": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Learn": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Equipment": [
     "copper_sword",
@@ -2486,10 +2518,10 @@
    ],
    "Level": 10,
    "Traits": [
-    "grit"
+    "do_or_die"
    ],
    "Learn": [
-    "grit"
+    "do_or_die"
    ],
    "Equipment": [
     "copper_sword",
@@ -2639,11 +2671,11 @@
    "Level": 20,
    "Traits": [
     "charge_aim",
-    "grit"
+    "do_or_die"
    ],
    "Learn": [
     "charge_aim",
-    "grit"
+    "do_or_die"
    ],
    "Equipment": [
     "copper_spear",
@@ -2758,6 +2790,7 @@
    ],
    "Level": 20,
    "Traits": [
+    "fire",
     "firecraft",
     "foresight"
    ],
@@ -2919,11 +2952,11 @@
    ],
    "Level": 12,
    "Traits": [
-    "patience",
+    "physical_ward",
     "composure"
    ],
    "Learn": [
-    "patience",
+    "physical_ward",
     "composure"
    ],
    "Equipment": [
@@ -2953,16 +2986,18 @@
    ],
    "Level": 12,
    "Traits": [
-    "ironwall",
-    "discipline",
+    "iron_armor",
+    "composure",
     "intimidate",
-    "breakthrough"
+    "breakthrough",
+    "crescent_formation"
    ],
    "Learn": [
-    "ironwall",
-    "discipline",
+    "iron_armor",
+    "composure",
     "intimidate",
-    "breakthrough"
+    "breakthrough",
+    "crescent_formation"
    ],
    "Equipment": [
     "great_axe",
@@ -2994,13 +3029,13 @@
    "Traits": [
     "bodyguard",
     "fortune",
-    "ironwall",
+    "iron_armor",
     "deadly"
    ],
    "Learn": [
     "bodyguard",
     "fortune",
-    "ironwall",
+    "iron_armor",
     "deadly"
    ],
    "Equipment": [
@@ -3040,14 +3075,14 @@
    ],
    "Level": 12,
    "Traits": [
-    "self_ward",
+    "castle_mind",
     "lecture",
     "even_hand",
     "iron_lock",
     "cheer"
    ],
    "Learn": [
-    "self_ward",
+    "castle_mind",
     "lecture",
     "even_hand",
     "iron_lock",
@@ -3083,7 +3118,8 @@
    "Traits": [
     "half_cost",
     "cunning",
-    "flood"
+    "flood",
+    "erudition"
    ],
    "TraitAt": {
     "erudition": 20
@@ -3120,6 +3156,8 @@
    ],
    "Level": 12,
    "Traits": [
+    "stratagem",
+    "confusion_debate",
     "tenacity",
     "cunning"
    ],
@@ -3161,13 +3199,11 @@
    "Traits": [
     "spell_leech",
     "venom",
-    "deadly_poison",
     "crush"
    ],
    "Learn": [
     "spell_leech",
     "venom",
-    "deadly_poison",
     "crush"
    ],
    "Equipment": [
@@ -3198,13 +3234,13 @@
    ],
    "Level": 20,
    "Traits": [
-    "break_line",
-    "discipline",
+    "spell_lower_defense",
+    "composure",
     "breakthrough"
    ],
    "Learn": [
-    "break_line",
-    "discipline",
+    "spell_lower_defense",
+    "composure",
     "breakthrough"
    ],
    "Equipment": [
@@ -3487,10 +3523,10 @@
    "Level": 20,
    "Playable": true,
    "Traits": [
-    "earth_boost"
+    "do_or_die"
    ],
    "Learn": [
-    "earth_boost"
+    "do_or_die"
    ],
    "Equipment": [
     "copper_sword",
@@ -3731,13 +3767,13 @@
    "Level": 30,
    "Playable": true,
    "Traits": [
-    "vanguard",
+    "spirit_prep",
     "charge_aim",
     "lone_warrior",
     "relentless"
    ],
    "Learn": [
-    "vanguard",
+    "spirit_prep",
     "charge_aim",
     "lone_warrior",
     "relentless"
@@ -3900,12 +3936,10 @@
    "Level": 30,
    "Traits": [
     "swim",
-    "ironwall",
     "supply"
    ],
    "Learn": [
     "swim",
-    "ironwall",
     "supply"
    ],
    "Equipment": [
@@ -3964,11 +3998,9 @@
    ],
    "Level": 30,
    "Traits": [
-    "ironwall",
     "bodyguard"
    ],
    "Learn": [
-    "ironwall",
     "bodyguard"
    ],
    "Equipment": [
@@ -4026,11 +4058,9 @@
    ],
    "Level": 30,
    "Traits": [
-    "ironwall",
     "bodyguard"
    ],
    "Learn": [
-    "ironwall",
     "bodyguard"
    ],
    "Equipment": [
@@ -4156,11 +4186,11 @@
    "Level": 30,
    "Traits": [
     "breakthrough",
-    "vanguard"
+    "spirit_prep"
    ],
    "Learn": [
     "breakthrough",
-    "vanguard"
+    "spirit_prep"
    ],
    "Equipment": [
     "copper_spear",
@@ -4240,12 +4270,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "ironwall",
+    "iron_armor",
     "physical_ward",
     "bodyguard"
    ],
    "Learn": [
-    "ironwall",
+    "iron_armor",
     "physical_ward",
     "bodyguard"
    ],
@@ -4272,12 +4302,10 @@
    ],
    "Level": 30,
    "Traits": [
-    "swim",
-    "ironwall"
+    "swim"
    ],
    "Learn": [
-    "swim",
-    "ironwall"
+    "swim"
    ],
    "Equipment": [
     "copper_sword",
@@ -4303,13 +4331,11 @@
    "Level": 30,
    "Traits": [
     "charge_aim",
-    "charge",
-    "swiftness"
+    "charge"
    ],
    "Learn": [
     "charge_aim",
-    "charge",
-    "swiftness"
+    "charge"
    ],
    "Equipment": [
     "copper_spear",
@@ -4389,14 +4415,15 @@
     "charge_aim",
     "diamond",
     "terrain_footing",
-    "side_strike"
+    "side_strike",
+    "crush"
    ],
    "Learn": [
     "charge_aim",
     "diamond",
     "terrain_footing",
     "side_strike",
-    "brocade_raider"
+    "crush"
    ],
    "Equipment": [
     "copper_sword",
@@ -4424,7 +4451,7 @@
     }
    },
    "TraitAt": {
-    "brocade_raider": 20
+    "crush_2": 20
    }
   },
   "lusu": {
@@ -4635,12 +4662,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "self_ward",
+    "castle_mind",
     "insight",
     "tenacity"
    ],
    "Learn": [
-    "self_ward",
+    "castle_mind",
     "insight",
     "tenacity"
    ],
@@ -4666,12 +4693,13 @@
    "Level": 30,
    "Traits": [
     "spread",
-    "cunning"
+    "cunning",
+    "scheme_support"
    ],
    "Learn": [
-    "square_strike",
     "spread",
-    "cunning"
+    "cunning",
+    "scheme_support"
    ],
    "Equipment": [
     "short_bow",
@@ -4682,7 +4710,7 @@
     "NoPortrait": true
    },
    "TraitAt": {
-    "square_strike": 50
+    "range_shot_3": 50
    }
   },
   "hanhao": {
@@ -4699,11 +4727,11 @@
    "Level": 30,
    "Traits": [
     "bodyguard",
-    "discipline"
+    "composure"
    ],
    "Learn": [
     "bodyguard",
-    "discipline"
+    "composure"
    ],
    "Equipment": [
     "copper_sword",
@@ -4727,11 +4755,11 @@
    "Level": 30,
    "Traits": [
     "swiftness",
-    "cross_shot_art"
+    "range_shot"
    ],
    "Learn": [
     "swiftness",
-    "cross_shot_art"
+    "range_shot"
    ],
    "Equipment": [
     "short_bow",
@@ -4757,8 +4785,7 @@
     "sure_shot"
    ],
    "Learn": [
-    "sure_shot",
-    "suppression_mastery"
+    "sure_shot"
    ],
    "Equipment": [
     "short_bow",
@@ -4767,9 +4794,7 @@
    "Look": {
     "Faction": "wei"
    },
-   "TraitAt": {
-    "suppression_mastery": 20
-   }
+   "TraitAt": {}
   },
   "wenpin_foot": {
    "Name": "문빙",
@@ -4785,12 +4810,10 @@
    ],
    "Level": 30,
    "Traits": [
-    "ironwall",
     "physical_ward",
     "bodyguard"
    ],
    "Learn": [
-    "ironwall",
     "physical_ward",
     "bodyguard"
    ],
@@ -4858,12 +4881,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "range_power",
-    "deadly"
+    "deadly",
+    "fallen_phoenix"
    ],
    "Learn": [
-    "range_power",
-    "deadly"
+    "deadly",
+    "fallen_phoenix"
    ],
    "Equipment": [
     "short_bow",
@@ -4905,14 +4928,14 @@
    ],
    "Level": 30,
    "Traits": [
-    "cross_shot_art",
+    "range_shot",
     "do_or_die",
-    "patience"
+    "physical_ward"
    ],
    "Learn": [
-    "cross_shot_art",
+    "range_shot",
     "do_or_die",
-    "patience"
+    "physical_ward"
    ],
    "Equipment": [
     "short_bow",
@@ -4967,12 +4990,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "vanguard",
+    "spirit_prep",
     "hundred_foes",
     "breakthrough"
    ],
    "Learn": [
-    "vanguard",
+    "spirit_prep",
     "hundred_foes",
     "breakthrough"
    ],
@@ -4997,12 +5020,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "discipline",
+    "composure",
     "bodyguard",
     "swiftness"
    ],
    "Learn": [
-    "discipline",
+    "composure",
     "bodyguard",
     "swiftness"
    ],
@@ -5040,11 +5063,11 @@
    ],
    "Level": 30,
    "Traits": [
-    "discipline",
+    "composure",
     "exhort"
    ],
    "Learn": [
-    "discipline",
+    "composure",
     "exhort"
    ],
    "Equipment": [
@@ -5199,11 +5222,9 @@
    ],
    "Level": 30,
    "Traits": [
-    "ironwall",
     "bodyguard"
    ],
    "Learn": [
-    "ironwall",
     "bodyguard"
    ],
    "Equipment": [
@@ -5228,12 +5249,10 @@
    ],
    "Level": 30,
    "Traits": [
-    "exhort",
-    "discipline"
+    "exhort"
    ],
    "Learn": [
-    "exhort",
-    "discipline"
+    "exhort"
    ],
    "Equipment": [
     "copper_sword",
@@ -5271,11 +5290,11 @@
    "Level": 30,
    "Traits": [
     "bodyguard",
-    "grit"
+    "do_or_die"
    ],
    "Learn": [
     "bodyguard",
-    "grit"
+    "do_or_die"
    ],
    "Equipment": [
     "copper_sword",
@@ -5342,12 +5361,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "discipline",
+    "composure",
     "pursuit",
     "anti_cavalry"
    ],
    "Learn": [
-    "discipline",
+    "composure",
     "pursuit",
     "anti_cavalry"
    ],
@@ -5403,13 +5422,13 @@
    "Level": 30,
    "Traits": [
     "forced_march",
-    "vanguard",
+    "spirit_prep",
     "lone_warrior",
     "reprisal"
    ],
    "Learn": [
     "forced_march",
-    "vanguard",
+    "spirit_prep",
     "lone_warrior",
     "reprisal"
    ],
@@ -5442,12 +5461,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "swiftness",
-    "pursuit"
+    "pursuit",
+    "charge_aim"
    ],
    "Learn": [
-    "swiftness",
-    "pursuit"
+    "pursuit",
+    "charge_aim"
    ],
    "Equipment": [
     "short_bow",
@@ -5576,11 +5595,9 @@
    ],
    "Level": 30,
    "Traits": [
-    "discipline",
     "physical_ward"
    ],
    "Learn": [
-    "discipline",
     "physical_ward"
    ],
    "Equipment": [
@@ -5606,12 +5623,13 @@
    "Level": 30,
    "Traits": [
     "range_power",
-    "suppressing_shot"
+    "spell_slowness",
+    "castle_mind"
    ],
    "Learn": [
-    "square_strike",
     "range_power",
-    "suppressing_shot"
+    "spell_slowness",
+    "castle_mind"
    ],
    "Equipment": [
     "short_bow",
@@ -5623,7 +5641,7 @@
    },
    "Playable": true,
    "TraitAt": {
-    "square_strike": 50
+    "range_shot_3": 50
    }
   },
   "wulan": {
@@ -5639,12 +5657,12 @@
    ],
    "Level": 30,
    "Traits": [
-    "vanguard",
-    "grit"
+    "spirit_prep",
+    "do_or_die"
    ],
    "Learn": [
-    "vanguard",
-    "grit"
+    "spirit_prep",
+    "do_or_die"
    ],
    "Equipment": [
     "copper_spear",
@@ -5728,14 +5746,14 @@
    ],
    "Level": 30,
    "Traits": [
-    "discipline",
-    "ironwall",
-    "iron_lock"
+    "crush",
+    "vital_strike",
+    "weak_point"
    ],
    "Learn": [
-    "discipline",
-    "ironwall",
-    "iron_lock"
+    "crush",
+    "vital_strike",
+    "weak_point"
    ],
    "Equipment": [
     "copper_sword",
@@ -5825,12 +5843,12 @@
    "Playable": true,
    "Traits": [
     "guard_commission",
-    "discipline",
+    "composure",
     "supply"
    ],
    "Learn": [
     "guard_commission",
-    "discipline",
+    "composure",
     "supply"
    ],
    "Equipment": [
@@ -5979,8 +5997,8 @@
    "Template": true,
    "Traits": [
     "dash",
-    "charge_strike",
-    "impact"
+    "charge_aim_2",
+    "charge_aim_3"
    ],
    "Learn": [],
    "Equipment": [
@@ -6012,12 +6030,12 @@
    "Level": 30,
    "Playable": true,
    "Traits": [
-    "break_line",
-    "discipline"
+    "spell_lower_defense",
+    "composure"
    ],
    "Learn": [
-    "break_line",
-    "discipline"
+    "spell_lower_defense",
+    "composure"
    ],
    "Equipment": [
     "copper_spear",
@@ -6056,12 +6074,12 @@
    "Playable": true,
    "Traits": [
     "anti_cavalry",
-    "discipline",
+    "composure",
     "guard_prep"
    ],
    "Learn": [
     "anti_cavalry",
-    "discipline",
+    "composure",
     "guard_prep"
    ],
    "Equipment": [
@@ -6100,13 +6118,11 @@
    "Level": 34,
    "Traits": [
     "bodyguard",
-    "adaptable",
-    "discipline"
+    "adaptable"
    ],
    "Learn": [
     "bodyguard",
-    "adaptable",
-    "discipline"
+    "adaptable"
    ],
    "Equipment": [
     "copper_sword",
@@ -6261,12 +6277,12 @@
    ],
    "Level": 36,
    "Traits": [
-    "vanguard",
-    "break_line"
+    "spirit_prep",
+    "spell_lower_defense"
    ],
    "Learn": [
-    "vanguard",
-    "break_line"
+    "spirit_prep",
+    "spell_lower_defense"
    ],
    "Equipment": [
     "steel_sword",
@@ -6343,10 +6359,10 @@
    ],
    "Level": 35,
    "Traits": [
-    "discipline"
+    "plunder"
    ],
    "Learn": [
-    "discipline"
+    "plunder"
    ],
    "Equipment": [
     "iron_sword",
@@ -6420,13 +6436,13 @@
    "Level": 34,
    "Traits": [
     "iron_lock",
-    "self_ward",
-    "patience"
+    "castle_mind",
+    "physical_ward"
    ],
    "Learn": [
     "iron_lock",
-    "self_ward",
-    "patience"
+    "castle_mind",
+    "physical_ward"
    ],
    "Equipment": [
     "steel_spear",
@@ -6469,17 +6485,17 @@
    "Level": 34,
    "Traits": [
     "pursuit",
-    "roar",
+    "spell_lower_attack",
     "charge_aim",
     "armor_pierce",
-    "vanguard"
+    "spirit_prep"
    ],
    "Learn": [
     "pursuit",
-    "roar",
+    "spell_lower_attack",
     "charge_aim",
     "armor_pierce",
-    "vanguard"
+    "spirit_prep"
    ],
    "Equipment": [
     "steel_sword",
@@ -6521,11 +6537,11 @@
    ],
    "Level": 5,
    "Traits": [
-    "sure_footing",
+    "rough_terrain",
     "terrain_footing"
    ],
    "Learn": [
-    "sure_footing",
+    "rough_terrain",
     "terrain_footing"
    ],
    "Equipment": [
@@ -6566,12 +6582,10 @@
    "Level": 34,
    "Traits": [
     "bodyguard",
-    "grit",
     "do_or_die"
    ],
    "Learn": [
     "bodyguard",
-    "grit",
     "do_or_die"
    ],
    "Equipment": [
@@ -6603,13 +6617,11 @@
    "Level": 34,
    "Traits": [
     "relentless",
-    "vanguard",
-    "gale"
+    "spirit_prep"
    ],
    "Learn": [
     "relentless",
-    "vanguard",
-    "gale"
+    "spirit_prep"
    ],
    "Equipment": [
     "copper_spear",
@@ -6643,14 +6655,14 @@
    ],
    "Level": 34,
    "Traits": [
-    "sure_shot",
+    "firecraft",
     "hold_ground",
-    "discipline"
+    "composure"
    ],
    "Learn": [
-    "sure_shot",
+    "firecraft",
     "hold_ground",
-    "discipline"
+    "composure"
    ],
    "Equipment": [
     "copper_sword",
@@ -6722,12 +6734,12 @@
    "Level": 34,
    "Traits": [
     "physical_ward",
-    "discipline",
+    "composure",
     "retaliate"
    ],
    "Learn": [
     "physical_ward",
-    "discipline",
+    "composure",
     "retaliate"
    ],
    "Equipment": [
@@ -6759,14 +6771,14 @@
    "Level": 34,
    "Traits": [
     "insight",
-    "discipline",
-    "patience",
+    "composure",
+    "physical_ward",
     "half_cost"
    ],
    "Learn": [
     "insight",
-    "discipline",
-    "patience",
+    "composure",
+    "physical_ward",
     "half_cost"
    ],
    "Equipment": [
@@ -6799,13 +6811,11 @@
    "Level": 34,
    "Traits": [
     "composure",
-    "discipline",
     "strict_order",
     "adaptable"
    ],
    "Learn": [
     "composure",
-    "discipline",
     "strict_order",
     "adaptable"
    ],
@@ -6876,13 +6886,13 @@
    "Level": 34,
    "Traits": [
     "composure",
-    "patience",
-    "self_ward"
+    "physical_ward",
+    "castle_mind"
    ],
    "Learn": [
     "composure",
-    "patience",
-    "self_ward"
+    "physical_ward",
+    "castle_mind"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -6914,13 +6924,11 @@
    "Level": 34,
    "Traits": [
     "cunning",
-    "deep_scheme",
-    "spell_reflect"
+    "deep_scheme"
    ],
    "Learn": [
     "cunning",
-    "deep_scheme",
-    "spell_reflect"
+    "deep_scheme"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -6950,12 +6958,10 @@
    ],
    "Level": 34,
    "Traits": [
-    "discipline",
     "composure",
     "bodyguard"
    ],
    "Learn": [
-    "discipline",
     "composure",
     "bodyguard"
    ],
@@ -6994,11 +7000,11 @@
     "Faction": "han"
    },
    "Traits": [
-    "emplaced_reach",
-    "highland_shot",
-    "far_sight",
+    "emplaced_reach_2",
+    "highland_shot_2",
+    "snipe_prep_2",
     "hundred_paces",
-    "cross_strike"
+    "range_shot_2"
    ],
    "Learn": []
   },
@@ -7213,11 +7219,11 @@
    ],
    "Level": 45,
    "Traits": [
-    "grit",
+    "do_or_die_2",
     "pursuit"
    ],
    "Learn": [
-    "grit",
+    "do_or_die_2",
     "pursuit"
    ],
    "Equipment": [
@@ -7270,12 +7276,10 @@
    ],
    "Level": 45,
    "Traits": [
-    "iron_lock",
-    "discipline"
+    "iron_lock"
    ],
    "Learn": [
-    "iron_lock",
-    "discipline"
+    "iron_lock"
    ],
    "Equipment": [
     "steel_sword",
@@ -7362,10 +7366,10 @@
    ],
    "Level": 42,
    "Traits": [
-    "grit"
+    "do_or_die_2"
    ],
    "Learn": [
-    "grit"
+    "do_or_die_2"
    ],
    "Equipment": [
     "steel_sword",
@@ -7407,12 +7411,12 @@
    ],
    "Level": 45,
    "Traits": [
-    "roar",
-    "grit"
+    "spell_lower_attack",
+    "do_or_die_2"
    ],
    "Learn": [
-    "roar",
-    "grit"
+    "spell_lower_attack",
+    "do_or_die_2"
    ],
    "Equipment": [
     "steel_spear",
@@ -7489,10 +7493,10 @@
    ],
    "Level": 20,
    "Traits": [
-    "grit"
+    "hold_ground"
    ],
    "Learn": [
-    "grit"
+    "hold_ground"
    ],
    "Equipment": [
     "copper_sword",

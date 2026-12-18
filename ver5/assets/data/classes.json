@@ -91,7 +91,6 @@
    "Pool": [
     "deputy_appoint",
     "iron_armor",
-    "shield_art",
     "formation_guard",
     "castle_footing"
    ],
@@ -102,11 +101,11 @@
     },
     {
      "Level": 20,
-     "Trait": "brace_prep"
+     "Trait": "deputy_appoint"
     },
     {
      "Level": 20,
-     "Trait": "deputy_appoint"
+     "Trait": "brace_prep"
     }
    ],
    "Promotes": [
@@ -139,9 +138,8 @@
    "Pool": [
     "deputy_appoint",
     "long_spear",
-    "siegecraft",
     "assist",
-    "suppressing_shot"
+    "spell_slowness"
    ],
    "Plan": [
     {
@@ -182,13 +180,10 @@
    "Sprite": "chariot",
    "Portrait": "chariot",
    "Pool": [
-    "vital_strike",
-    "impact",
-    "mobile_attack",
-    "mobile_guard",
+    "siegecraft",
+    "mobile_tactics",
     "charge",
-    "trample",
-    "defense_increase"
+    "trample"
    ],
    "Plan": [
     {
@@ -201,23 +196,23 @@
     },
     {
      "Level": 30,
-     "Trait": "vital_strike"
+     "Trait": "charge"
     },
     {
      "Level": 40,
-     "Trait": "mobile_attack"
-    },
-    {
-     "Level": 45,
-     "Trait": "mobile_guard"
+     "Trait": "mobile_tactics"
     },
     {
      "Level": 50,
      "Trait": "assist"
     },
     {
+     "Level": 55,
+     "Trait": "mobile_tactics_2"
+    },
+    {
      "Level": 60,
-     "Trait": "pierce"
+     "Trait": "trample"
     }
    ],
    "Tags": [
@@ -248,11 +243,9 @@
    "Sprite": "guards",
    "Portrait": "guards",
    "Pool": [
-    "castle_defense",
+    "shield_art",
     "siegecraft",
     "composure",
-    "castle_mind",
-    "defense_increase",
     "hold_ground"
    ],
    "Plan": [
@@ -262,11 +255,11 @@
     },
     {
      "Level": 20,
-     "Trait": "brace_prep"
+     "Trait": "deputy_appoint"
     },
     {
      "Level": 20,
-     "Trait": "deputy_appoint"
+     "Trait": "brace_prep"
     },
     {
      "Level": 30,
@@ -274,7 +267,7 @@
     },
     {
      "Level": 40,
-     "Trait": "castle_defense"
+     "Trait": "brace_prep_2"
     },
     {
      "Level": 50,
@@ -359,8 +352,7 @@
     "deputy_appoint",
     "counter_ward",
     "magic_ward",
-    "melee_ward",
-    "charge_strike"
+    "melee_ward"
    ],
    "Plan": [
     {
@@ -407,8 +399,7 @@
    "Pool": [
     "deputy_appoint",
     "aim_prep",
-    "suppressing_shot",
-    "mounted_shot",
+    "spell_slowness",
     "close_shot"
    ],
    "Plan": [
@@ -418,15 +409,11 @@
     },
     {
      "Level": 20,
-     "Trait": "dash"
+     "Trait": "spell_slowness"
     },
     {
      "Level": 20,
-     "Trait": "suppressing_shot"
-    },
-    {
-     "Level": 30,
-     "Trait": "mounted_shot"
+     "Trait": "dash"
     }
    ],
    "Tags": [
@@ -462,11 +449,9 @@
    "Portrait": "horse_crossbow",
    "MinRange": 2,
    "Pool": [
-    "reload_prep",
     "fire_arrow_art",
-    "rapid_art",
-    "agility_increase",
-    "armor_pierce"
+    "armor_pierce",
+    "range_power"
    ],
    "Plan": [
     {
@@ -482,20 +467,12 @@
      "Trait": "fire_arrow_art"
     },
     {
-     "Level": 30,
-     "Trait": "mounted_shot"
+     "Level": 40,
+     "Trait": "spell_slowness"
     },
     {
      "Level": 40,
      "Trait": "aim_prep"
-    },
-    {
-     "Level": 40,
-     "Trait": "suppressing_shot"
-    },
-    {
-     "Level": 60,
-     "Trait": "rapid_art"
     }
    ],
    "Tags": [
@@ -529,11 +506,9 @@
    "Portrait": "royal_guard",
    "Pool": [
     "diagonal",
-    "impact",
     "vital_strike",
-    "attack_increase",
     "armor_pierce",
-    "surrounded_defense"
+    "swiftness"
    ],
    "Plan": [
     {
@@ -554,7 +529,7 @@
     },
     {
      "Level": 50,
-     "Trait": "impact"
+     "Trait": "armor_pierce"
     },
     {
      "Level": 60,
@@ -590,7 +565,6 @@
    "Portrait": "archer",
    "MinRange": 2,
    "Pool": [
-    "evade_up",
     "accuracy_up",
     "aim_prep",
     "snipe_prep"
@@ -633,7 +607,6 @@
     "deputy_appoint",
     "water",
     "fire_arrow_art",
-    "reload_prep",
     "highland_shot"
    ],
    "Promotes": [
@@ -676,8 +649,7 @@
    "Portrait": "repeating_crossbow",
    "MinRange": 2,
    "Pool": [
-    "penetrate_art",
-    "rapid_art",
+    "pierce",
     "range_power",
     "dense_fire",
     "double_power"
@@ -693,11 +665,7 @@
     },
     {
      "Level": 30,
-     "Trait": "evade_up"
-    },
-    {
-     "Level": 40,
-     "Trait": "rapid_art"
+     "Trait": "range_power"
     },
     {
      "Level": 50,
@@ -705,7 +673,7 @@
     },
     {
      "Level": 60,
-     "Trait": "penetrate_art"
+     "Trait": "pierce"
     }
    ]
   },
@@ -735,8 +703,7 @@
    "MinRange": 2,
    "Pool": [
     "siegecraft",
-    "cross_strike",
-    "morale_increase",
+    "range_shot",
     "stone_mark",
     "emplaced_reach"
    ],
@@ -751,15 +718,15 @@
     },
     {
      "Level": 30,
-     "Trait": "evade_up"
+     "Trait": "stone_mark"
     },
     {
      "Level": 40,
-     "Trait": "cross_strike"
+     "Trait": "range_shot"
     },
     {
      "Level": 50,
-     "Trait": "emplaced_reach"
+     "Trait": "range_shot_2"
     },
     {
      "Level": 60,
@@ -849,7 +816,7 @@
     "spread",
     "water",
     "earth",
-    "focus"
+    "scheme_support"
    ],
    "Plan": [
     {
@@ -870,7 +837,7 @@
     },
     {
      "Level": 22,
-     "Trait": "focus"
+     "Trait": "scheme_support"
     },
     {
      "Level": 25,
@@ -914,10 +881,8 @@
    "Prefer": "magic",
    "Pool": [
     "terrain_craft",
-    "fire_boost",
-    "water_boost",
-    "earth_boost",
-    "mind_increase"
+    "focus",
+    "spell_reflect"
    ],
    "Plan": [
     {
@@ -950,19 +915,11 @@
     },
     {
      "Level": 40,
-     "Trait": "terrain_craft"
+     "Trait": "scheme_support"
     },
     {
      "Level": 40,
-     "Trait": "fire_boost"
-    },
-    {
-     "Level": 45,
-     "Trait": "water_boost"
-    },
-    {
-     "Level": 50,
-     "Trait": "earth_boost"
+     "Trait": "terrain_craft"
     }
    ]
   },
@@ -1064,12 +1021,10 @@
    "Prefer": "status",
    "Pool": [
     "stratagem",
-    "stratagem_spread",
     "status_double",
     "weak_point",
-    "mind_increase",
     "spread",
-    "spell_invert"
+    "break_formation"
    ],
    "Plan": [
     {
@@ -1106,7 +1061,7 @@
     },
     {
      "Level": 45,
-     "Trait": "stratagem_spread"
+     "Trait": "stratagem_2"
     },
     {
      "Level": 50,
@@ -1149,17 +1104,16 @@
     "deputy_appoint",
     "exhort",
     "status_cure",
-    "relief_boost",
-    "relief_spread"
+    "relief_support"
    ],
    "Plan": [
     {
      "Level": 1,
-     "Trait": "relief"
+     "Trait": "fire"
     },
     {
      "Level": 1,
-     "Trait": "fire"
+     "Trait": "relief"
     },
     {
      "Level": 12,
@@ -1171,11 +1125,7 @@
     },
     {
      "Level": 18,
-     "Trait": "relief_boost"
-    },
-    {
-     "Level": 21,
-     "Trait": "relief_spread"
+     "Trait": "relief_support"
     }
    ],
    "Promotes": [
@@ -1210,22 +1160,19 @@
    ],
    "Prefer": "heal",
    "Pool": [
-    "exhort_boost",
     "lasting_buffs",
     "terrain_mend",
     "ward_physical",
-    "ward_physical_spread",
-    "ward_magic",
-    "ward_magic_spread"
+    "ward_magic"
    ],
    "Plan": [
     {
      "Level": 1,
-     "Trait": "relief"
+     "Trait": "fire"
     },
     {
      "Level": 1,
-     "Trait": "fire"
+     "Trait": "relief"
     },
     {
      "Level": 12,
@@ -1237,15 +1184,15 @@
     },
     {
      "Level": 18,
-     "Trait": "relief_boost"
+     "Trait": "relief_support"
     },
     {
      "Level": 21,
-     "Trait": "relief_spread"
+     "Trait": "relief_support_2"
     },
     {
      "Level": 30,
-     "Trait": "exhort_boost"
+     "Trait": "exhort_2"
     },
     {
      "Level": 35,
@@ -1281,6 +1228,7 @@
    ],
    "Prefer": "status",
    "Pool": [
+    "deputy_appoint",
     "fire",
     "spell_seal",
     "spell_root",
@@ -1316,7 +1264,8 @@
    ],
    "Promotes": [
     "mystic"
-   ]
+   ],
+   "Deprecated": true
   },
   "mystic": {
    "Name": "선술사",
@@ -1349,8 +1298,7 @@
     "spell_disarm",
     "spell_lower_defense",
     "spell_lower_mind",
-    "status_double",
-    "mind_increase"
+    "status_double"
    ],
    "Plan": [
     {
@@ -1422,15 +1370,11 @@
    "Pool": [
     "deputy_appoint",
     "fire",
-    "fire_boost",
     "spread",
     "water",
-    "water_boost",
     "relief",
     "exhort",
     "brace_prep",
-    "defense_increase",
-    "mind_increase",
     "swim"
    ],
    "Plan": [
@@ -1440,11 +1384,11 @@
     },
     {
      "Level": 1,
-     "Trait": "water"
+     "Trait": "relief"
     },
     {
      "Level": 1,
-     "Trait": "relief"
+     "Trait": "water"
     },
     {
      "Level": 1,
@@ -1463,24 +1407,8 @@
      "Trait": "brace_prep"
     },
     {
-     "Level": 25,
-     "Trait": "defense_increase"
-    },
-    {
-     "Level": 30,
-     "Trait": "fire_boost"
-    },
-    {
-     "Level": 30,
-     "Trait": "water_boost"
-    },
-    {
      "Level": 35,
      "Trait": "spread"
-    },
-    {
-     "Level": 35,
-     "Trait": "mind_increase"
     }
    ]
   },
@@ -1512,10 +1440,10 @@
     "diagonal",
     "brace_prep",
     "shield_art",
-    "footwork",
+    "evade_up",
     "vital_strike",
     "water",
-    "counter_boost",
+    "counter_art",
     "composure"
    ],
    "Plan": [
@@ -1529,19 +1457,27 @@
     },
     {
      "Level": 20,
-     "Trait": "footwork"
+     "Trait": "evade_up"
     },
     {
      "Level": 30,
      "Trait": "water"
     },
     {
+     "Level": 35,
+     "Trait": "evade_up_2"
+    },
+    {
      "Level": 40,
      "Trait": "shield_art"
     },
     {
+     "Level": 45,
+     "Trait": "counter_art"
+    },
+    {
      "Level": 50,
-     "Trait": "counter_boost"
+     "Trait": "counter_art_2"
     },
     {
      "Level": 60,
@@ -1646,7 +1582,6 @@
    "Portrait": "ruffian",
    "Pool": [
     "deputy_appoint",
-    "venom",
     "ambush_crit",
     "diagonal",
     "first_aid",
@@ -1690,10 +1625,9 @@
    "Sprite": "outlaw",
    "Portrait": "outlaw",
    "Pool": [
-    "vital_strike",
+    "venom",
     "crit_boost",
     "relief",
-    "morale_increase",
     "drain"
    ],
    "Plan": [
@@ -1711,11 +1645,11 @@
     },
     {
      "Level": 40,
-     "Trait": "venom"
+     "Trait": "drain"
     },
     {
      "Level": 40,
-     "Trait": "drain"
+     "Trait": "venom"
     },
     {
      "Level": 50,
@@ -1723,7 +1657,7 @@
     },
     {
      "Level": 60,
-     "Trait": "vital_strike"
+     "Trait": "crit_boost"
     }
    ]
   },
@@ -1791,7 +1725,6 @@
    "Pool": [
     "deputy_appoint",
     "diagonal",
-    "first_aid",
     "drain",
     "water_footing"
    ],
@@ -1837,11 +1770,10 @@
    "Sprite": "fist_saint",
    "Portrait": "fist_saint",
    "Pool": [
-    "spirit_spread",
     "palm_wind",
-    "fire_boost",
-    "counter_boost",
-    "agility_increase"
+    "vital_strike",
+    "diamond",
+    "evade_up"
    ],
    "Plan": [
     {
@@ -1866,7 +1798,7 @@
     },
     {
      "Level": 60,
-     "Trait": "fire_boost"
+     "Trait": "diamond"
     }
    ]
   }

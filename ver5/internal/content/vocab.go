@@ -71,11 +71,11 @@ const (
 	FxRangedSure         = "ranged_sure"          // its ranged attacks always hit
 	FxRout               = "rout:"                // + status: defeating a foe lowers that stat of the foes around it
 	FxHitDebuff          = "hit_debuff:"          // + status: a landed physical hit lowers that stat of the target
-	FxTurnBuff           = "turn_buff:"           // + status: a buff of this percent on itself each own turn
+	FxTurnBuff           = "turn_buff:"           // + status: a buff (Rules.BuffPercent) on itself each own turn
 	FxCrush              = "crush"                // felling a foe lowers every stat of the foes around it
 	FxScorn              = "scorn"                // physical blows from a foe at least 10 below its 무력 deal this share less
 	FxImmune             = "immune:"              // + element: spells of the element deal it no damage, no critical, no mark
-	FxAuraBuff           = "aura_buff:"           // + status: a buff of this percent on the allies around it each own turn
+	FxAuraBuff           = "aura_buff:"           // + status: a buff (Rules.BuffPercent) on the allies around it each own turn
 	FxBulwark            = "bulwark"              // blows above this share of max HP deal half above it
 	FxCritImmune         = "crit_immune"          // a blow that would crit is blocked
 	FxRangedImmune       = "ranged_immune"        // ranged attackers always miss
@@ -99,7 +99,7 @@ const (
 	FxSpellRange         = "spell_range"          // spell reach
 	FxSpellSure          = "spell_sure"           // its damaging spells always hit
 	FxConfusionSure      = "confusion_sure"       // its single-target confusion spell always hits
-	FxSpellStat          = "spell_stat:"          // + stat: decreases that stat after damaging spells
+	FxSpellStat          = "spell_stat:"          // + stat: a damaging spell that hurts lowers that stat (Rules.BuffPercent)
 	FxDebuffTurns        = "debuff_turns"         // extra turns on the stat debuffs, confusion and ailments this unit casts
 	FxCritConfusion      = "crit_confusion"       // a physical critical applies confusion
 	FxRangedSlow         = "ranged_slow"          // move reduction from its first direct hit, melee or ranged

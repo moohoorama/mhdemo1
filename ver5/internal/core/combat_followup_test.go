@@ -392,8 +392,8 @@ func TestCrossShot(t *testing.T) {
 			id, trait, class, skill string
 			level                   int
 		}{
-			{"handang", "cross_shot_art", "archer", "cross_shot", 6},
-			{"zhanghe", "cross_shot_art", "horse_archer", "cross_shot", 20},
+			{"handang", "range_shot", "archer", "cross_shot", 6},
+			{"zhanghe", "range_shot", "horse_archer", "cross_shot", 20},
 			{"taishici", "volley", "horse_archer", "barrage", 20},
 		} {
 			officer := data.Characters[tc.id]
@@ -405,53 +405,58 @@ func TestCrossShot(t *testing.T) {
 		}
 	})
 
-	t.Run("pays once and hits only the center and the cross arms", func(t *testing.T) {
+	prep := func(t *testing.T, class, weapon string, traits ...string) (*Engine, *Unit, *Unit) {
 		e, u, center := arena(t)
 		e.data.Skills["cross_shot"] = data.Skills["cross_shot"]
-		e.data.Traits["cross_shot_art"] = data.Traits["cross_shot_art"]
-		e.char(u.Character).Class = "archer"
-		e.char(u.Character).Equipment["weapon"] = "short_bow"
-		with(e, u.ID, "cross_shot_art")
+		for _, id := range traits {
+			e.data.Traits[id] = data.Traits[id]
+		}
+		e.char(u.Character).Class = class
+		e.char(u.Character).Equipment["weapon"] = weapon
+		with(e, u.ID, traits...)
 		e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
 		center.X, center.Y, center.HP = 7, 6, 10000
+		u.MP = 64
+		return e, u, center
+	}
+
+	t.Run("the prep pays once and spreads the next shot over the cross arms", func(t *testing.T) {
+		e, u, center := prep(t, "archer", "short_bow", "range_shot")
 		arm, diagonal := e.unit("troop#1"), e.unit("troop#2")
 		arm.X, arm.Y, arm.HP = 7, 7, 10000
 		diagonal.X, diagonal.Y, diagonal.HP = 8, 7, 10000
-		u.MP = 64
 
-		s := e.data.Skills["cross_shot"]
-		_, share, cells := e.victims(u, center, s)
-		assert.Len(t, cells, 4)
-		assert.Equal(t, map[string]float64{center.ID: 1, arm.ID: .5}, share)
-
-		cmd := Command{Kind: "skill", Actor: u.ID, Target: center.ID, Skill: "cross_shot"}
+		cmd := Command{Kind: "skill", Actor: u.ID, Target: u.ID, Skill: "cross_shot"}
 		preview, err := e.Preview(cmd)
 		require.NoError(t, err)
-		assert.Equal(t, 32, preview.Cost)
-		assert.ElementsMatch(t, []string{center.ID, arm.ID}, preview.Targets)
-		require.NoError(t, e.useSkill(u, cmd))
-		assert.Equal(t, 32, u.MP)
-		assert.Less(t, center.HP, 10000)
-		assert.Less(t, arm.HP, 10000)
-		assert.Equal(t, 10000, diagonal.HP)
+		assert.Equal(t, 24, preview.Cost)
+		apply(t, e, cmd)
+		u = e.unit(u.ID)
+		assert.Equal(t, 40, u.MP)
+		assert.True(t, u.Prepped)
+		assert.False(t, u.Acted, "the prep leaves the attack")
+		require.Positive(t, u.Status["prep_cross_shot"].Turns)
+
+		_, share, cells := e.victims(u, center, e.basic())
+		assert.Len(t, cells, 4)
+		assert.Equal(t, map[string]float64{center.ID: 1, arm.ID: .3}, share)
+
+		apply(t, e, Command{Kind: "attack", Actor: u.ID, Target: center.ID})
+		assert.Less(t, e.unit(center.ID).HP, 10000)
+		assert.Less(t, e.unit(arm.ID).HP, 10000)
+		assert.Equal(t, 10000, e.unit(diagonal.ID).HP)
+		assert.Equal(t, 40, e.unit(u.ID).MP)
+		assert.NotContains(t, e.unit(u.ID).Status, "prep_cross_shot", "spent on the shot")
 	})
 
-	t.Run("a rider shooting with 기사 casts it with a lance", func(t *testing.T) {
-		e, u, center := arena(t)
-		e.data.Skills["cross_shot"] = data.Skills["cross_shot"]
-		e.data.Traits["cross_shot_art"] = data.Traits["cross_shot_art"]
-		e.data.Traits["horse_archery"] = data.Traits["horse_archery"]
-		e.char(u.Character).Class = "rider"
-		e.char(u.Character).Equipment["weapon"] = "spear"
-		with(e, u.ID, "cross_shot_art", "horse_archery")
-		e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
-		center.X, center.Y, center.HP = 7, 6, 10000
-		u.MP = 64
+	t.Run("a rider shooting with 기사 spreads it with a lance", func(t *testing.T) {
+		e, u, center := prep(t, "rider", "spear", "range_shot", "horse_archery")
+		arm := e.unit("troop#1")
+		arm.X, arm.Y, arm.HP = 7, 7, 10000
 
-		cmd := Command{Kind: "skill", Actor: u.ID, Target: center.ID, Skill: "cross_shot"}
-		_, err := e.Preview(cmd)
-		require.NoError(t, err)
-		require.NoError(t, e.useSkill(u, cmd))
-		assert.Less(t, center.HP, 10000)
+		apply(t, e, Command{Kind: "skill", Actor: u.ID, Target: u.ID, Skill: "cross_shot"})
+		apply(t, e, Command{Kind: "attack", Actor: u.ID, Target: center.ID})
+		assert.Less(t, e.unit(center.ID).HP, 10000)
+		assert.Less(t, e.unit(arm.ID).HP, 10000)
 	})
 }

@@ -1,9 +1,0 @@
-{
-  "Rules": {
-    "MagicHitByMorale": true,
-    "PoisonNonLethal": true,
-    "PlunderOnVictory": true,
-    "MaxRangeExtend": 2,
-    "SideShareMax": 0.6
-  }
-}

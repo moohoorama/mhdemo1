@@ -275,7 +275,7 @@
    "Cost": 300,
    "Requires": [],
    "Effects": {
-    "turn_buff:defense": 20
+    "turn_buff:defense": 1
    }
   },
   "dash": {

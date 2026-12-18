@@ -156,7 +156,7 @@ func TestB24FireTrap(t *testing.T) {
 		assert.Positive(t, z.HP)
 		assert.Positive(t, x.HP)
 		assert.Equal(t, "assault", x.Policy)
-		assert.Contains(t, x.Traits, "gale", "절영 gives 하후돈 the speed")
+		assert.Contains(t, x.Traits, "dash_2", "절영 gives 하후돈 the speed")
 	})
 
 	t.Run("the fire is lit at once when zhaoyun reaches the lure area", func(t *testing.T) {

@@ -1,5 +1,5 @@
 // Command _packassets builds a single read-only assets.dat archive containing
-// pre-validated gob binaries (data, data_reform, scenes, title_reel) plus all
+// pre-validated gob binaries (data, scenes, title_reel) plus all
 // non-audio runtime assets (graphics, sprites, fonts, worldmap, etc.).
 package main
 
@@ -26,7 +26,7 @@ func main() {
 	t0 := time.Now()
 	var items []assetpack.Item
 
-	// 1. Pre-load, validate, and gob-encode base + reform content.Data.
+	// 1. Pre-load, validate, and gob-encode content.Data.
 	dataDir := filepath.Join(*assetsDir, "data")
 	base, err := content.Load(dataDir)
 	if err != nil {
@@ -38,19 +38,6 @@ func main() {
 	}
 	items = append(items, assetpack.Item{Path: "gob/data.gob", Data: bytes.Clone(buf.Bytes())})
 	fmt.Printf("  gob/data.gob: %.2f MiB\n", float64(buf.Len())/(1024*1024))
-
-	if base.HasReform() {
-		ref, err := base.ForRuleSet(content.RuleSetReform)
-		if err != nil {
-			fail("ForRuleSet(reform)", err)
-		}
-		buf.Reset()
-		if err := ref.EncodeGob(&buf); err != nil {
-			fail("encode data_reform.gob", err)
-		}
-		items = append(items, assetpack.Item{Path: "gob/data_reform.gob", Data: bytes.Clone(buf.Bytes())})
-		fmt.Printf("  gob/data_reform.gob: %.2f MiB\n", float64(buf.Len())/(1024*1024))
-	}
 
 	// 2. Pre-load and gob-encode scenes Book and title Reel.
 	scenesDir := filepath.Join(*assetsDir, "scenes")
@@ -104,7 +91,7 @@ func main() {
 			// Skip raw JSON directories already compiled into gob/*.gob.
 			// Music & sounds are packed into assets.dat and streamed directly via pread SectionReader.
 			switch rel {
-			case "data", "data_reform", "scenario", "scenes":
+			case "data", "scenario", "scenes":
 				return filepath.SkipDir
 			}
 			return nil

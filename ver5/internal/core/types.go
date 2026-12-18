@@ -33,14 +33,14 @@ type Unit struct {
 	Facing                               string `json:",omitempty"`
 	X, Y, HP, MP                         int
 	Moved, Acted, Attacked, Done, Spared bool
-	Prepped                              bool `json:",omitempty"` // used a Prep skill this turn: no more skills, move & basic attack still open
-	InvulnTurns                          int  `json:",omitempty"` // damage immunity until next own turn (reform 호운)
-	MoveLocked                           bool   `json:",omitempty"`
-	WalkedLastTurn                       bool   `json:",omitempty"`
+	Prepped                              bool           `json:",omitempty"` // used a Prep skill this turn: no more skills, move & basic attack still open
+	InvulnTurns                          int            `json:",omitempty"` // damage immunity until next own turn (reform 호운)
+	MoveLocked                           bool           `json:",omitempty"`
+	WalkedLastTurn                       bool           `json:",omitempty"`
 	Steps                                int            `json:",omitempty"` // cells walked this turn (돌진, 충격)
 	MovedFrom                            *content.Point `json:",omitempty"` // pre-move cell kept until Done in fog so uncommitted moves do not reveal fog
-	LastSteps                            int    `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (돌진, 기동공격, 기동방어)
-	Rank                                 string `json:",omitempty"` // the stage's rank for the spawn
+	LastSteps                            int            `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (돌진, 기동공격, 기동방어)
+	Rank                                 string         `json:",omitempty"` // the stage's rank for the spawn
 	Status                               map[string]Status
 	Items                                map[string]int
 }
@@ -61,7 +61,6 @@ type State struct {
 	Format                            int
 	Core, Rules, Content, ContentHash string
 	AI, Difficulty                    string
-	RuleSet                           string                `json:",omitempty"` // "" / "legacy" or "reform"
 	Random                            content.RandomOptions `json:",omitempty"`
 	Revision                          uint64
 	Seed, RNG                         uint64

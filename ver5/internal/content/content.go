@@ -190,6 +190,7 @@ type Class struct {
 	Shoot                           string // class whose look a unit takes when FxMountedRange lets it shoot from range
 	Portrait                        string // stands in for officers without a portrait of their own
 	Prefer                          string `json:",omitempty"` // the kind of skill an AI caster of the class reaches for first: magic, status or heal
+	Deprecated                      bool   `json:",omitempty"` // kept in the data (a class above may inherit its pool) but out of use: no officer serves in it and the design audits skip it
 	pool                            []string
 }
 type Colors []string
@@ -805,11 +806,7 @@ type Data struct {
 	nodeAt         map[string]int // node id -> its index in Nodes when loaded; Node checks it still holds there
 	difficulty     string         // the difficulty whose Rules this copy took (ForDifficulty)
 	random         RandomOptions  // the randomizer options this copy took (ForRandom)
-	RuleSet        string         `json:"-"` // "" / "legacy" or "reform"
 	baseDir        string         // directory passed to LoadScenario
-	reformDir      string         // optional sibling data_reform directory
-	reformPackKey  string         // optional gob key in mounted assetpack (e.g. "gob/data_reform.gob")
-	reformCache    *Data          // cached reform Data overlay
 }
 
 // Load reads the bundle with the first scenario of the scenario folder; see LoadScenario.
@@ -830,9 +827,6 @@ func LoadScenario(dir, id string) (*Data, error) {
 				return nil, err
 			}
 			d.baseDir = dir
-			if p, _ := assetpack.Default(); p != nil && p.Has("gob/data_reform.gob") {
-				d.reformPackKey = "gob/data_reform.gob"
-			}
 			return d, nil
 		}
 	}
@@ -868,11 +862,6 @@ func LoadScenario(dir, id string) (*Data, error) {
 	}
 	d.Hash = fmt.Sprintf("%x", h.Sum(nil))
 	d.baseDir = dir
-	if rd := filepath.Join(filepath.Dir(dir), "data_reform"); rd != dir {
-		if st, err := os.Stat(rd); err == nil && st.IsDir() {
-			d.reformDir = rd
-		}
-	}
 	d.nodeAt = make(map[string]int, len(d.Nodes))
 	for i, n := range d.Nodes {
 		d.nodeAt[n.ID] = i

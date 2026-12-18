@@ -372,13 +372,13 @@
     0
    ],
    "Traits": [
-    "keen_edge"
+    "accuracy_up_2"
    ]
   },
   "twin_swords": {
    "Owner": "liubei",
    "Name": "자웅일대검",
-   "Desc": "탁현 대장장이가 청룡언월도·장팔사모와 같은 강철로 한 쌍을 맞춰 벼린 두 자루 칼. 반드시 연속 공격한다.",
+   "Desc": "탁현 대장장이가 청룡언월도·장팔사모와 같은 강철로 한 쌍을 맞춰 벼린 두 자루 칼. 연전 준비병법으로 연속 공격을 확정한다.",
    "Slot": "weapon",
    "Type": "sword",
    "Icon": "twin",
@@ -427,7 +427,7 @@
     0
    ],
    "Traits": [
-    "heaven_blade"
+    "evade_up_3"
    ]
   },
   "treasure_sword": {
@@ -490,7 +490,7 @@
     ]
    },
    "Traits": [
-    "gale"
+    "dash_2"
    ]
   },
   "ration_bag": {
@@ -529,7 +529,9 @@
    ],
    "Traits": [
     "rough_terrain"
-   ]
+   ],
+   "UpgradeTo": "route_map_2",
+   "UpgradeCost": 3500
   },
   "medicine_pouch": {
    "Name": "약주머니",
@@ -565,7 +567,9 @@
    ],
    "Traits": [
     "exhort"
-   ]
+   ],
+   "UpgradeTo": "tactics_primer_2",
+   "UpgradeCost": 2500
   },
   "imperial_seal": {
    "Name": "옥새",
@@ -638,7 +642,7 @@
     0
    ],
    "Traits": [
-    "red_hare"
+    "charge_2"
    ],
    "Palette": {
     "horseSkin": [
@@ -668,8 +672,10 @@
     1
    ],
    "Traits": [
-    "castle_defense"
-   ]
+    "brace_prep_2"
+   ],
+   "UpgradeTo": "tangni_armor_2",
+   "UpgradeCost": 7500
   },
   "mirror_armor": {
    "Name": "거울갑옷",
@@ -686,7 +692,7 @@
     1
    ],
    "Traits": [
-    "ranged_ward"
+    "ranged_ward_2"
    ]
   },
   "fire_manual": {
@@ -742,8 +748,10 @@
     0
    ],
    "Traits": [
-    "heavy_blow"
-   ]
+    "armor_pierce"
+   ],
+   "UpgradeTo": "qinglong_blade_2",
+   "UpgradeCost": 5000
   },
   "serpent_spear": {
    "Owner": "zhangfei",
@@ -761,8 +769,10 @@
     0
    ],
    "Traits": [
-    "pierce"
-   ]
+    "pierce_2"
+   ],
+   "UpgradeTo": "serpent_spear_2",
+   "UpgradeCost": 5000
   },
   "baima": {
    "Owner": "zhaoyun",
@@ -793,7 +803,7 @@
     ]
    },
    "Traits": [
-    "gale"
+    "dash_2"
    ]
   },
   "bean_pouch": {
@@ -813,7 +823,9 @@
    ],
    "Traits": [
     "bean_pouch"
-   ]
+   ],
+   "UpgradeTo": "bean_pouch_2",
+   "UpgradeCost": 5000
   },
   "sanjian_blade": {
    "Name": "삼첨도",
@@ -830,7 +842,7 @@
     0
    ],
    "Traits": [
-    "keen_edge"
+    "accuracy_up_2"
    ]
   },
   "dilu": {
@@ -849,7 +861,7 @@
     0
    ],
    "Traits": [
-    "sure_footing"
+    "rough_terrain_2"
    ]
   },
   "yang_youji_bow": {
@@ -921,7 +933,7 @@
     1
    ],
    "Traits": [
-    "golden_guard"
+    "diamond_2"
    ]
   },
   "mengde_book": {
@@ -976,7 +988,9 @@
    ],
    "Traits": [
     "half_cost"
-   ]
+   ],
+   "UpgradeTo": "white_feather_fan_2",
+   "UpgradeCost": 5000
   },
   "crane_robe": {
    "Name": "학창의",
@@ -993,8 +1007,10 @@
     0
    ],
    "Traits": [
-    "crane_calm"
-   ]
+    "focus_2"
+   ],
+   "UpgradeTo": "crane_robe_2",
+   "UpgradeCost": 7500
   },
   "zhuge_kerchief": {
    "Name": "제갈건",
@@ -1029,7 +1045,7 @@
     0
    ],
    "Traits": [
-    "discipline"
+    "composure"
    ]
   },
   "iron_core_bow": {
@@ -1101,8 +1117,10 @@
     0
    ],
    "Traits": [
-    "patience"
-   ]
+    "physical_ward"
+   ],
+   "UpgradeTo": "yujin_tally_2",
+   "UpgradeCost": 7500
   },
   "march_banner": {
    "Name": "행군기",
@@ -1137,7 +1155,7 @@
     0
    ],
    "Traits": [
-    "brocade_raider"
+    "crush_2"
    ]
   },
   "water_manual": {
@@ -1156,6 +1174,192 @@
    ],
    "Traits": [
     "flood"
+   ]
+  },
+  "bean_pouch_2": {
+   "Owner": "zhangfei",
+   "Name": "콩주머니·강",
+   "Desc": "공융이 군사들 배 곯지 않게 늘 지니던 주머니. 공격을 받고 버티면 콩을 하나 꺼내 먹는다. [강화] 콩주머니 2단계(콩주머니 회복량 +50%(물심양면과 합산).)",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "bean_pouch",
+   "Bonus": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "bean_pouch_2"
+   ]
+  },
+  "crane_robe_2": {
+   "Name": "학창의·강",
+   "Desc": "학의 깃털처럼 흰 도사의 옷. 학창: 매 자기 차례 정신력 강화. [강화] 집중 3단계(매 자기 차례 자신과 사방 4칸 아군 정신력·사기 자동 강화(3턴).)",
+   "Slot": "armor",
+   "Type": "robe",
+   "Icon": "robe",
+   "Bonus": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "focus_3"
+   ]
+  },
+  "qinglong_blade_2": {
+   "Owner": "guanyu",
+   "Name": "청룡언월도·강",
+   "Desc": "여든두 근의 언월도. 칼날에 용이 서렸다. [강화] 관통 2단계(물리 공격(반격 포함) 시 대상 방어력 20% 무시.)",
+   "Slot": "weapon",
+   "Type": "spear",
+   "Icon": "yanyuedao",
+   "Bonus": [
+    3,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "Traits": [
+    "armor_pierce_2"
+   ]
+  },
+  "serpent_spear_2": {
+   "Owner": "zhangfei",
+   "Name": "장팔사모·강",
+   "Desc": "한 장 여덟 자, 뱀처럼 휜 날의 창. [강화] 찔러공격 3단계(상시 찔러공격, 대상 뒤 적에게 60% 피해.)",
+   "Slot": "weapon",
+   "Type": "spear",
+   "Icon": "spear",
+   "Bonus": [
+    3,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "Traits": [
+    "pierce_3"
+   ]
+  },
+  "route_map_2": {
+   "Name": "지도·강",
+   "Desc": "지형을 적은 지도. [강화] 험지이동 2단계(이동력 저하 없음 + 지형 보정 최소 100%.)",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "map",
+   "Price": 1200,
+   "Bonus": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "Traits": [
+    "rough_terrain_2"
+   ]
+  },
+  "tactics_primer_2": {
+   "Name": "병법입문·강",
+   "Desc": "병법 입문서. 독려 책략을 쓰게 한다. [강화] 독려 2단계(기민(사방 순·20), 고양(사방 사·20), 강행(단일 이속+2) 해금.)",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "primer",
+   "Bonus": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "exhort_2"
+   ],
+   "UpgradeTo": "tactics_primer_3",
+   "UpgradeCost": 2500
+  },
+  "tactics_primer_3": {
+   "Name": "병법입문·극",
+   "Desc": "병법 입문서. 독려 책략을 쓰게 한다. [강화] 독려 3단계(분발(사방 공·30), 강진(사방 방·30) 해금.)",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "primer",
+   "Bonus": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "exhort_3"
+   ]
+  },
+  "tangni_armor_2": {
+   "Name": "당예개갑·강",
+   "Desc": "매 자기 차례 방어력 20% 강화. [강화] 대비 3단계(매 자기 차례 자신과 사방 4칸 아군 방어력·정신력 자동 강화(3턴).)",
+   "Slot": "armor",
+   "Type": "armor",
+   "Icon": "diamond",
+   "Bonus": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Traits": [
+    "brace_prep_3"
+   ]
+  },
+  "white_feather_fan_2": {
+   "Name": "백우선·강",
+   "Desc": "흰 깃털 부채. 백출: 병법치 소모가 절반. [강화] 백출 2단계(병법치 소모 -50%.)",
+   "Slot": "weapon",
+   "Type": "fan",
+   "Icon": "fan",
+   "Bonus": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "half_cost_2"
+   ]
+  },
+  "yujin_tally_2": {
+   "Name": "가절월·강",
+   "Desc": "조조가 칠군 총대장 우금에게 내린 가절월. 인내: 매 자기 차례 물리 피해 −20% 강화가 걸린다. [강화] 물리피해감소 2단계(물리 피해 -20%.)",
+   "Slot": "accessory",
+   "Type": "any",
+   "Icon": "seal",
+   "Bonus": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Traits": [
+    "physical_ward_2"
    ]
   },
   "xuanyuan_sword": {
@@ -1196,7 +1400,7 @@
   },
   "great_axe": {
    "Name": "대부",
-   "Desc": "서황이 휘두르던 거대한 도끼. 함진: 물리 공격이 명중하면 대상의 방어력을 낮춘다.",
+   "Desc": "서황이 휘두르던 거대한 도끼. 방어력 저하: 물리 공격이 명중하면 대상의 방어력을 낮춘다.",
    "Slot": "weapon",
    "Type": "spear",
    "Icon": "halberd",
@@ -1209,7 +1413,7 @@
     0
    ],
    "Traits": [
-    "break_line"
+    "spell_lower_defense"
    ]
   },
   "heavy_blade": {
@@ -1229,7 +1433,7 @@
   },
   "featherless_arrow": {
    "Name": "몰우전",
-   "Desc": "깃 없이 깎아 던지는 암기. 장풍: 거리 2의 적에게도 원거리 물리 공격을 날린다.",
+   "Desc": "깃 없이 깎아 던지는 암기. 장풍 2단계: 거리 2의 적에게도 원거리 물리 공격을 날린다.",
    "Slot": "accessory",
    "Type": "any",
    "Icon": "talisman",
@@ -1242,7 +1446,7 @@
     0
    ],
    "Traits": [
-    "palm_wind"
+    "palm_wind_2"
    ]
   },
   "azure_halberd": {
@@ -1265,7 +1469,7 @@
   },
   "black_iron_armor": {
    "Name": "흑철갑",
-   "Desc": "검은 무쇠판을 겹겹이 두른 중갑. 철벽: 한 번의 피해가 최대 병력 10%를 넘으면 초과분을 절반으로 줄인다.",
+   "Desc": "검은 무쇠판을 겹겹이 두른 중갑. 철갑 2단계: 한 번의 피해가 최대 병력 10%를 넘으면 초과분을 절반으로 줄인다.",
    "Slot": "armor",
    "Type": "armor",
    "Icon": "iron_armor",
@@ -1278,12 +1482,12 @@
     1
    ],
    "Traits": [
-    "ironwall"
+    "iron_armor_2"
    ]
   },
   "crimson_bow": {
    "Name": "적궁백시",
-   "Desc": "천자가 정벌을 명하며 내리던 붉은 활과 흰 화살. 부동사격: 물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다.",
+   "Desc": "천자가 정벌을 명하며 내리던 붉은 활과 흰 화살. 부동 공격: 물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다.",
    "Slot": "weapon",
    "Type": "bow",
    "Icon": "steel_bow",

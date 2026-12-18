@@ -513,13 +513,14 @@ func TestOfficerSpellSpecialties(t *testing.T) {
 			id, class string
 			traits    []string
 		}{
-			{"guojia", "diplomat", []string{"tenacity", "cunning"}},
+			{"guojia", "diplomat", []string{"stratagem", "confusion_debate", "tenacity", "cunning"}},
 			{"pangtong", "strategist", []string{"chain", "firecraft", "spell_slowness"}},
 		} {
 			officer := data.Characters[tc.id]
 			assert.Equal(t, tc.class, officer.Class)
 			assert.Equal(t, tc.traits, officer.Traits)
-			for _, id := range tc.traits {
+			// the plan may carry a class trait ahead of the own trait that needs it (곽가's 혼란 before 논변)
+			for _, id := range officer.Learn {
 				assert.NotContains(t, data.Classes[tc.class].AllPool(), id)
 			}
 		}
@@ -595,7 +596,7 @@ func TestOfficerReformBatch(t *testing.T) {
 		confuse := contentData.Skills["confuse"]
 		confuse.Sure = true
 		e.spell(u, v, confuse, Command{Kind: "skill"})
-		assert.Equal(t, 3, v.Status["confusion"].Turns)
+		assert.Equal(t, confuse.Duration, v.Status["confusion"].Turns, "약화 연장 leaves ailments as they are")
 		assert.Equal(t, 100.0, e.hitChance(u, v, e.basic()))
 		assert.Equal(t, 100.0, e.hitChance(u, v, contentData.Skills["scorch"]))
 		assert.Less(t, e.hitChance(u, v, contentData.Skills["great_confusion"]), 100.0)
@@ -616,22 +617,22 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 	data, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 
-	t.Run("physical critical confuses and the first strike drains spell points", func(t *testing.T) {
+	t.Run("physical critical confuses and each landed strike steals spell points", func(t *testing.T) {
 		e, u, v := arena(t)
-		for _, id := range []string{"liaolai", "deadly", "brocade_raider"} {
+		for _, id := range []string{"liaolai", "deadly_2", "crush_2"} {
 			e.data.Traits[id] = data.Traits[id]
 			with(e, u.ID, id)
 		}
 		e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
 		u.MP = 0
 		v.HP, v.MP = 10000, 15
-		require.GreaterOrEqual(t, e.stats(v).MaxMP/2, 15)
+		require.GreaterOrEqual(t, e.stats(u).MaxMP, 10)
 		s := e.basic()
 		s.Strikes = 2
 		e.physical(u, v, s, Command{Kind: "skill"})
 		assert.Equal(t, 1, v.Status["confusion"].Turns)
-		assert.Zero(t, v.MP)
-		assert.Equal(t, 7, u.MP)
+		assert.Equal(t, 5, v.MP)
+		assert.Equal(t, 10, u.MP)
 	})
 
 	t.Run("named guard reduces only its damage kind", func(t *testing.T) {

@@ -178,7 +178,7 @@ func TestTraitAtLevels(t *testing.T) {
 	cao := d.Characters["caocao"]
 	at := func(level int) []string { return d.PlannedTraits("caocao", cao.Class, level, nil) }
 	assert.Contains(t, at(1), "versatile")
-	for trait, level := range map[string]int{"civil_martial": 10, "ambition": 15, "feint": 20, "hegemony": 30} {
+	for trait, level := range map[string]int{"civil_martial": 10, "ambition": 15, "feint": 20, "ambition_2": 30} {
 		t.Run(trait, func(t *testing.T) {
 			assert.NotContains(t, at(level-1), trait)
 			assert.Contains(t, at(level), trait)

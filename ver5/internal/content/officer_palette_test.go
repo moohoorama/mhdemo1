@@ -143,7 +143,7 @@ func TestOfficerPaletteDistinction(t *testing.T) {
 	recolorGroups := []string{"faction", "themeA", "themeB", "themeC", "iron", "horseSkin", "saddle"}
 	checkedSpr := map[string]bool{}
 	for _, cl := range d.Classes {
-		if cl.Sprite == "" || checkedSpr[cl.Sprite] {
+		if cl.Deprecated || cl.Sprite == "" || checkedSpr[cl.Sprite] {
 			continue
 		}
 		checkedSpr[cl.Sprite] = true

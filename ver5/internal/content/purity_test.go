@@ -37,6 +37,11 @@ func TestEngineSourceNamesNoGameContent(t *testing.T) {
 		engine[w] = true
 	}
 	engine["계략"] = true // the command menu's tab of status skills, also a trait name
+	// labels of prepared-stance statuses (events.go statusLabels) named after the trait or skill that gives them,
+	// and screen headings that happen to match a name (the map panel 지도, the info tab 정보)
+	for _, w := range []string{"연전", "찔러공격", "필살", "사방격", "지도", "정보"} {
+		engine[w] = true
+	}
 	banned := map[string]string{}
 	add := func(kind, s string) {
 		if s != "" && !engine[s] && len(s) > 1 {
@@ -48,6 +53,9 @@ func TestEngineSourceNamesNoGameContent(t *testing.T) {
 		add("character name", c.Name)
 	}
 	for id, c := range d.Classes {
+		if c.Deprecated {
+			continue
+		}
 		add("class", id)
 		add("class name", c.Name)
 	}

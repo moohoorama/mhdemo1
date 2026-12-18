@@ -57,18 +57,7 @@ func NewGame(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
 
 // NewGameWithRandom is a new game at the given difficulty and optional trait randomization.
 func NewGameWithRandom(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) (*Engine, error) {
-	return NewGameWithOptions(d, seed, difficulty, randOpt, "")
-}
-
-// NewGameWithOptions is a new game at the given difficulty, optional trait randomization, and ruleSet ("", "legacy", or "reform").
-func NewGameWithOptions(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions, ruleSet string) (*Engine, error) {
-	if rs := content.NormalizeRuleSet(ruleSet); rs != "" {
-		var err error
-		if d, err = d.ForRuleSet(rs); err != nil {
-			return nil, err
-		}
-	}
-	e, err := beginAtWithRuleSet(d, seed, difficulty, randOpt, ruleSet)
+	e, err := beginAtWith(d, seed, difficulty, randOpt)
 	if err != nil {
 		return nil, err
 	}
@@ -78,21 +67,17 @@ func NewGameWithOptions(d *content.Data, seed uint64, difficulty string, randOpt
 
 // beginAt is begin at the given difficulty ("" is normal).
 func beginAt(d *content.Data, seed uint64, difficulty string) (*Engine, error) {
-	return beginAtWithRuleSet(d, seed, difficulty, content.RandomOptions{}, "")
+	return beginAtWith(d, seed, difficulty, content.RandomOptions{})
 }
 
 func beginAtWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) (*Engine, error) {
-	return beginAtWithRuleSet(d, seed, difficulty, randOpt, "")
-}
-
-func beginAtWithRuleSet(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions, ruleSet string) (*Engine, error) {
 	if difficulty == "" {
 		difficulty = "normal"
 	}
 	if _, ok := d.Rules.DifficultyOf(difficulty); !ok && difficulty != "normal" {
 		return nil, fail("UnknownDifficulty")
 	}
-	return beginWithRuleSet(d, seed, difficulty, randOpt, ruleSet), nil
+	return beginWith(d, seed, difficulty, randOpt), nil
 }
 
 // difficulty is what the campaign's difficulty changes; a game whose rules name none plays as normal.
@@ -118,16 +103,8 @@ func begin(d *content.Data, seed uint64, difficulty string) *Engine {
 }
 
 func beginWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) *Engine {
-	return beginWithRuleSet(d, seed, difficulty, randOpt, "")
-}
-
-func beginWithRuleSet(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions, ruleSet string) *Engine {
 	c := d.Campaign
-	rs := content.NormalizeRuleSet(ruleSet)
-	if rs == "" {
-		rs = content.NormalizeRuleSet(d.RuleSet)
-	}
-	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, RuleSet: rs, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
+	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
 		Seed: seed, RNG: seed, Phase: "scenario", Node: c.Start, Inventory: copyOf(c.Inventory), Warehouse: copyOf(c.Warehouse),
 		Deployment: append([]string{}, c.Deployment...), Executed: map[string]bool{}, Flags: map[string]int{}, Choices: map[string]string{}, Money: c.Money}
 	if s.Inventory == nil {
@@ -1663,8 +1640,8 @@ func (e *Engine) startStatus(u *Unit) map[string]Status {
 func (e *Engine) turnBuffs(u *Unit) map[string]int {
 	out := map[string]int{}
 	for id := range content.StatStatuses {
-		if k := int(e.fx(u, content.FxTurnBuff+id)); k > 0 {
-			out[id] = k
+		if e.has(u, content.FxTurnBuff+id) {
+			out[id] = e.data.Rules.BuffPercent
 		}
 	}
 	for _, id := range []string{"physical_guard", "magic_guard"} {

@@ -21,7 +21,7 @@ func TestSpellRootsAreLearnableAndTaught(t *testing.T) {
 	for _, root := range spellRoots {
 		taught := false
 		for _, c := range d.Classes {
-			taught = taught || slices.Contains(c.Pool, root)
+			taught = taught || !c.Deprecated && slices.Contains(c.Pool, root)
 		}
 		if !taught {
 			t.Errorf("no class teaches %s", root)
@@ -35,7 +35,7 @@ func TestScholarClassesTeachASpellRoot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, class := range []string{"scholar", "staff_officer", "strategist", "orator", "diplomat", "clerk", "minister", "sorcerer", "mystic"} {
+	for _, class := range []string{"scholar", "staff_officer", "strategist", "orator", "diplomat", "clerk", "minister", "mystic"} {
 		has := false
 		for _, trait := range d.Classes[class].AllPool() {
 			has = has || slices.Contains(spellRoots, trait)

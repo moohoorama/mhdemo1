@@ -21,7 +21,7 @@
    "Kind": "physical",
    "Mode": "ranged",
    "Shape": "all",
-   "Cost": 80,
+   "Cost": 60,
    "Hit": 90,
    "Min": 1,
    "Coeff": 0.5,
@@ -42,22 +42,27 @@
    "Duration": 2,
    "Requires": [
     "counter_art"
-   ]
+   ],
+   "Prep": true,
+   "RequiresExact": true
   },
   "cross_shot": {
-   "Name": "십자사격",
-   "Desc": "선택한 적을 중심으로 십자 5칸을 쏜다. 중심은 100%, 주변 적은 50% 피해.",
-   "Kind": "physical",
-   "Mode": "ranged",
-   "Shape": "cross",
-   "Cost": 32,
-   "Hit": 90,
-   "Min": 1,
-   "Coeff": 1,
-   "SideCoeff": 0.5,
+   "Name": "사방격",
+   "Desc": "이번 턴 원거리 공격이 십자 사방 범위(주변 30%, 준비병법).",
+   "Kind": "buff",
+   "Mode": "self",
+   "Shape": "single",
+   "Cost": 24,
+   "Hit": 100,
+   "Duration": 1,
+   "Effect": "prep_cross_shot",
+   "Prep": true,
+   "PrepConsume": true,
+   "Tab": "martial",
    "Requires": [
-    "cross_shot_art"
-   ]
+    "range_shot"
+   ],
+   "RequiresExact": true
   },
   "eightfold": {
    "Sound": "eightfold",
@@ -66,7 +71,7 @@
    "Kind": "mixed",
    "Mode": "any",
    "Shape": "square",
-   "Cost": 60,
+   "Cost": 80,
    "Hit": 100,
    "Effect": "attack+defense",
    "Max": 3,
@@ -106,7 +111,7 @@
    "Coeff": 1.5,
    "Requires": [
     "fire",
-    "fire_boost"
+    "scheme_support"
    ]
   },
   "fire_array": {
@@ -143,8 +148,8 @@
    "Coeff": 1.2,
    "Requires": [
     "fire",
-    "fire_boost",
-    "spread"
+    "scheme_support",
+    "spread_2"
    ]
   },
   "fire_dragon": {
@@ -155,7 +160,7 @@
    "Kind": "magic",
    "Mode": "any",
    "Shape": "cross",
-   "Cost": 40,
+   "Cost": 48,
    "Hit": 110,
    "Element": "fire",
    "Min": 1,
@@ -163,8 +168,8 @@
    "Coeff": 1,
    "Requires": [
     "fire",
-    "fire_boost",
-    "spread"
+    "scheme_support",
+    "spread_2"
    ]
   },
   "torrent": {
@@ -197,7 +202,7 @@
    "Coeff": 1.5,
    "Requires": [
     "water",
-    "water_boost"
+    "scheme_support"
    ]
   },
   "water_array": {
@@ -223,7 +228,7 @@
    "Kind": "magic",
    "Mode": "any",
    "Shape": "single",
-   "Cost": 46,
+   "Cost": 48,
    "Hit": 110,
    "Element": "water",
    "Min": 1,
@@ -231,8 +236,8 @@
    "Coeff": 1.5,
    "Requires": [
     "water",
-    "water_boost",
-    "spread"
+    "scheme_support",
+    "spread_2"
    ]
   },
   "water_dragon": {
@@ -251,8 +256,8 @@
    "Coeff": 1,
    "Requires": [
     "water",
-    "water_boost",
-    "spread"
+    "scheme_support",
+    "spread_2"
    ]
   },
   "rockfall": {
@@ -285,7 +290,7 @@
    "Coeff": 1.5,
    "Requires": [
     "earth",
-    "earth_boost"
+    "scheme_support"
    ]
   },
   "earthquake": {
@@ -320,8 +325,8 @@
    "Coeff": 2,
    "Requires": [
     "earth",
-    "earth_boost",
-    "spread"
+    "scheme_support",
+    "spread_2"
    ]
   },
   "earth_dragon": {
@@ -340,8 +345,8 @@
    "Coeff": 1,
    "Requires": [
     "earth",
-    "earth_boost",
-    "spread"
+    "scheme_support",
+    "spread_2"
    ]
   },
   "minor_supply": {
@@ -386,8 +391,7 @@
    "Max": 3,
    "Coeff": 3,
    "Requires": [
-    "relief",
-    "relief_boost"
+    "relief_support"
    ]
   },
   "awaken": {
@@ -401,7 +405,6 @@
    "Effect": "cure",
    "Max": 3,
    "Requires": [
-    "relief",
     "status_cure"
    ]
   },
@@ -416,9 +419,7 @@
    "Effect": "cure",
    "Max": 3,
    "Requires": [
-    "relief",
-    "status_cure",
-    "relief_spread"
+    "status_cure_2"
    ]
   },
   "reinforce": {
@@ -433,8 +434,7 @@
    "Max": 3,
    "Coeff": 1.5,
    "Requires": [
-    "relief",
-    "relief_spread"
+    "relief_support"
    ]
   },
   "grand_reinforce": {
@@ -449,9 +449,7 @@
    "Max": 3,
    "Coeff": 1.5,
    "Requires": [
-    "relief",
-    "relief_boost",
-    "relief_spread"
+    "relief_support_2"
    ]
   },
   "transport": {
@@ -467,26 +465,22 @@
    "Max": 99,
    "Coeff": 3,
    "Requires": [
-    "relief",
-    "relief_boost",
-    "relief_spread"
+    "relief_support_2"
    ]
   },
   "counsel": {
    "Name": "간언",
-   "Desc": "병법치 48을 써서 아군 한 명의 병법치를 48 올린다.",
+   "Desc": "병법치 24를 써서 아군 한 명의 병법치를 48 올린다.",
    "Kind": "heal",
    "Mode": "any",
    "Shape": "single",
-   "Cost": 48,
+   "Cost": 24,
    "Hit": 100,
    "Effect": "refill",
    "Max": 3,
    "Coeff": 48,
    "Requires": [
-    "relief",
-    "relief_boost",
-    "relief_spread"
+    "relief_support_2"
    ]
   },
   "swift_wit": {
@@ -495,13 +489,13 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",
-   "Cost": 14,
+   "Cost": 20,
    "Hit": 95,
    "Effect": "agility",
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort"
+    "exhort_2"
    ]
   },
   "uplift": {
@@ -510,13 +504,13 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",
-   "Cost": 14,
+   "Cost": 20,
    "Hit": 95,
    "Effect": "morale",
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort"
+    "exhort_2"
    ]
   },
   "rouse": {
@@ -554,10 +548,10 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "single",
-   "Cost": 24,
+   "Cost": 40,
    "Hit": 100,
    "Duration": 3,
-   "Name": "휘기",
+   "Name": "치명타부여",
    "Desc": "아군 1기의 다음 물리 공격이 반드시 치명타.",
    "Effect": "sure_crit",
    "Max": 3,
@@ -571,14 +565,13 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",
-   "Cost": 40,
+   "Cost": 30,
    "Hit": 90,
    "Effect": "defense",
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort",
-    "exhort_boost"
+    "exhort_3"
    ]
   },
   "rally": {
@@ -587,14 +580,13 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",
-   "Cost": 40,
+   "Cost": 30,
    "Hit": 90,
    "Effect": "attack",
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort",
-    "exhort_boost"
+    "exhort_3"
    ]
   },
   "forced_march": {
@@ -610,8 +602,7 @@
    "Duration": 3,
    "Coeff": 2,
    "Requires": [
-    "exhort",
-    "exhort_boost"
+    "exhort_2"
    ]
   },
   "seal_spell": {
@@ -689,7 +680,7 @@
    "Kind": "status",
    "Mode": "any",
    "Shape": "single",
-   "Cost": 60,
+   "Cost": 32,
    "Hit": 40,
    "Effect": "confusion",
    "Min": 1,
@@ -706,34 +697,15 @@
    "Kind": "status",
    "Mode": "any",
    "Shape": "cross",
-   "Cost": 60,
+   "Cost": 48,
    "Hit": 30,
    "Effect": "confusion",
    "Min": 1,
    "Max": 3,
    "Duration": 1,
    "Requires": [
-    "stratagem",
-    "stratagem_spread"
+    "stratagem_2"
    ]
-  },
-  "poison_fog": {
-   "Name": "독무",
-   "Desc": "십자 범위 적에게 독을 건다.",
-   "Kind": "status",
-   "Mode": "any",
-   "Shape": "cross",
-   "Cost": 72,
-   "Hit": 50,
-   "Effect": "poison",
-   "Min": 1,
-   "Max": 3,
-   "Duration": 3,
-   "Requires": [
-    "stratagem",
-    "stratagem_spread"
-   ],
-   "Deprecated": true
   },
   "first_aid": {
    "Name": "응급처치",
@@ -755,58 +727,33 @@
    "Kind": "buff",
    "Mode": "self",
    "Shape": "single",
-   "Cost": 24,
+   "Cost": 18,
    "Hit": 100,
    "Effect": "defense+mind",
    "Duration": 3,
    "Requires": [
     "brace_prep"
-   ]
+   ],
+   "Prep": true,
+   "RequiresExact": true
   },
-  "reload": {
-   "Tab": "martial",
-   "Name": "장전",
-   "Desc": "자신의 공격력을 3턴 높인다.",
+  "penetrate": {
+   "Name": "찔러공격",
+   "Desc": "이번 턴 공격이 대상 뒤 적에게 35% 피해(준비병법).",
    "Kind": "buff",
    "Mode": "self",
    "Shape": "single",
-   "Cost": 16,
+   "Cost": 24,
    "Hit": 100,
-   "Effect": "attack",
-   "Duration": 3,
+   "Duration": 1,
+   "Effect": "prep_pierce",
+   "Prep": true,
+   "PrepConsume": true,
+   "Tab": "martial",
    "Requires": [
-    "reload_prep"
-   ]
-  },
-  "rapid_fire": {
-   "Name": "연발",
-   "Desc": "원거리 공격을 두 번 한다.",
-   "Kind": "physical",
-   "Mode": "ranged",
-   "Shape": "single",
-   "Cost": 36,
-   "Hit": 90,
-   "Min": 1,
-   "Coeff": 1,
-   "Strikes": 2,
-   "Requires": [
-    "rapid_art"
-   ]
-  },
-  "penetrate": {
-   "Name": "찌르기",
-   "Desc": "목표 뒤의 적도 50% 피해를 받는다.",
-   "Kind": "physical",
-   "Mode": "ranged",
-   "Shape": "single",
-   "Cost": 40,
-   "Hit": 90,
-   "Min": 1,
-   "Coeff": 1,
-   "Pierce": 0.5,
-   "Requires": [
-    "penetrate_art"
-   ]
+    "pierce"
+   ],
+   "RequiresExact": true
   },
   "fire_arrow": {
    "Name": "화시",
@@ -833,11 +780,12 @@
    "Shape": "single",
    "Cost": 18,
    "Hit": 100,
-   "Effect": "guard",
+   "Effect": "ward_physical",
    "Duration": 2,
    "Requires": [
     "guard_prep"
-   ]
+   ],
+   "Prep": true
   },
   "aim": {
    "Tab": "martial",
@@ -852,7 +800,9 @@
    "Duration": 3,
    "Requires": [
     "aim_prep"
-   ]
+   ],
+   "Prep": true,
+   "RequiresExact": true
   },
   "snipe": {
    "Name": "저격",
@@ -867,7 +817,8 @@
    "Reach": 2,
    "Requires": [
     "snipe_prep"
-   ]
+   ],
+   "RequiresExact": true
   },
   "focus": {
    "Kind": "buff",
@@ -881,7 +832,9 @@
    "Effect": "mind+morale",
    "Requires": [
     "focus"
-   ]
+   ],
+   "Prep": true,
+   "RequiresExact": true
   },
   "spirit": {
    "Kind": "buff",
@@ -895,22 +848,9 @@
    "Effect": "attack+agility",
    "Requires": [
     "spirit_prep"
-   ]
-  },
-  "spirit_wide": {
-   "Kind": "buff",
-   "Mode": "self",
-   "Shape": "cross",
-   "Cost": 24,
-   "Hit": 100,
-   "Duration": 3,
-   "Name": "기합확산",
-   "Desc": "자신을 포함한 십자 5칸의 아군에게 공격력·순발 버프.",
-   "Effect": "attack+agility",
-   "Requires": [
-    "spirit_prep",
-    "spirit_spread"
-   ]
+   ],
+   "Prep": true,
+   "RequiresExact": true
   },
   "ambition": {
    "Kind": "buff",
@@ -924,7 +864,9 @@
    "Effect": "attack+defense+mind+agility+morale",
    "Requires": [
     "ambition"
-   ]
+   ],
+   "Prep": true,
+   "RequiresExact": true
   },
   "extend_range": {
    "Kind": "buff",
@@ -934,9 +876,9 @@
    "Hit": 100,
    "Duration": 3,
    "Name": "사거리 확장",
-   "Desc": "아군 1기의 공격 사거리 +1(근접은 근접 판정 유지).",
+   "Desc": "아군 1기의 공격 사거리 +2(근접은 근접 판정 유지).",
    "Effect": "range",
-   "Coeff": 1,
+   "Coeff": 2,
    "Max": 3,
    "Requires": [
     "extend_prep"
@@ -946,7 +888,7 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "single",
-   "Cost": 20,
+   "Cost": 40,
    "Hit": 100,
    "Duration": 3,
    "Name": "찔러 태세",
@@ -961,30 +903,15 @@
    "Kind": "buff",
    "Mode": "any",
    "Shape": "single",
-   "Cost": 28,
+   "Cost": 60,
    "Hit": 100,
    "Duration": 3,
    "Name": "사방 태세",
-   "Desc": "아군 1기의 일반 공격이 십자 범위가 된다(주변 50%).",
-   "Effect": "stance_cross",
+   "Desc": "아군 1기의 일반 공격이 십자 범위가 된다(주변 30%).",
+   "Effect": "stance_cross_30",
    "Max": 3,
    "Requires": [
-    "stance_prep"
-   ]
-  },
-  "stance_square": {
-   "Kind": "buff",
-   "Mode": "any",
-   "Shape": "single",
-   "Cost": 36,
-   "Hit": 100,
-   "Duration": 3,
-   "Name": "팔방 태세",
-   "Desc": "아군 1기의 일반 공격이 3×3 범위가 된다(주변 50%).",
-   "Effect": "stance_square",
-   "Max": 3,
-   "Requires": [
-    "stance_prep"
+    "stance_prep_2"
    ]
   },
   "meditate": {
@@ -1045,8 +972,7 @@
    "Duration": 3,
    "Coeff": 1,
    "Requires": [
-    "guard_commission",
-    "relief_spread"
+    "guard_commission_2"
    ]
   },
   "commission_magic": {
@@ -1078,8 +1004,7 @@
    "Duration": 3,
    "Coeff": 1,
    "Requires": [
-    "guard_commission",
-    "relief_spread"
+    "guard_commission_2"
    ]
   },
   "ward_physical": {
@@ -1109,8 +1034,7 @@
    "Max": 3,
    "Duration": 2,
    "Requires": [
-    "ward_physical",
-    "ward_physical_spread"
+    "ward_physical_2"
    ]
   },
   "ward_magic": {
@@ -1140,8 +1064,7 @@
    "Max": 3,
    "Duration": 2,
    "Requires": [
-    "ward_magic",
-    "ward_magic_spread"
+    "ward_magic_2"
    ]
   },
   "terrain_fire": {
@@ -1196,6 +1119,106 @@
    "Requires": [
     "terrain_craft",
     "earth"
+   ]
+  },
+  "swiftness_prep": {
+   "Name": "속공",
+   "Desc": "자신의 이동력 +2(준비병법).",
+   "Kind": "buff",
+   "Mode": "self",
+   "Shape": "single",
+   "Cost": 28,
+   "Hit": 100,
+   "Duration": 1,
+   "Coeff": 2,
+   "Effect": "speed",
+   "Prep": true,
+   "Tab": "martial",
+   "Requires": [
+    "swiftness"
+   ],
+   "RequiresExact": true
+  },
+  "deadly_prep": {
+   "Name": "필살",
+   "Desc": "이번 턴 공격이 물리 치명타 확정(준비병법).",
+   "Kind": "buff",
+   "Mode": "self",
+   "Shape": "single",
+   "Cost": 32,
+   "Hit": 100,
+   "Duration": 1,
+   "Effect": "prep_sure_crit",
+   "Prep": true,
+   "PrepConsume": true,
+   "Tab": "martial",
+   "Requires": [
+    "deadly"
+   ],
+   "RequiresExact": true
+  },
+  "relentless_prep": {
+   "Name": "연전",
+   "Desc": "이번 턴 공격이 연속공격 확정(준비병법).",
+   "Kind": "buff",
+   "Mode": "self",
+   "Shape": "single",
+   "Cost": 28,
+   "Hit": 100,
+   "Duration": 1,
+   "Effect": "prep_sure_double",
+   "Prep": true,
+   "PrepConsume": true,
+   "Tab": "martial",
+   "Requires": [
+    "relentless"
+   ],
+   "RequiresExact": true
+  },
+  "inspire_cross": {
+   "Name": "치명타부여(사방)",
+   "Desc": "십자 범위 아군의 다음 물리 공격이 반드시 치명타.",
+   "Kind": "buff",
+   "Mode": "any",
+   "Shape": "cross",
+   "Cost": 80,
+   "Hit": 100,
+   "Duration": 3,
+   "Effect": "sure_crit",
+   "Max": 3,
+   "Requires": [
+    "inspire_prep_2"
+   ]
+  },
+  "first_aid_2": {
+   "Name": "대응급처치",
+   "Desc": "자신의 병력을 대보급 수준으로 회복한다.",
+   "Kind": "heal",
+   "Mode": "self",
+   "Shape": "single",
+   "Cost": 16,
+   "Hit": 100,
+   "Effect": "heal",
+   "Coeff": 2.0,
+   "Requires": [
+    "first_aid_2"
+   ]
+  },
+  "seal_spell_cross": {
+   "Sound": "scheme",
+   "Name": "대봉책",
+   "Desc": "십자 범위 적 한 명의 책략을 막는다.",
+   "Kind": "status",
+   "Mode": "any",
+   "Shape": "cross",
+   "Cost": 44,
+   "Hit": 60,
+   "Effect": "seal",
+   "Min": 1,
+   "Max": 3,
+   "Duration": 2,
+   "Requires": [
+    "spell_seal_2"
    ]
   }
  }

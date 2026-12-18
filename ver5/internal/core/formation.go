@@ -228,7 +228,7 @@ func (e *Engine) promoteAway(c Command) error {
 	return nil
 }
 
-// learnTraitAway spends a learn_trait consumable (such as 봉추의 병법서) outside a battle to permanently teach its trait.
+// learnTraitAway spends a learn_trait consumable (such as 병법서·연환) outside a battle to permanently teach its trait.
 func (e *Engine) learnTraitAway(c Command, it content.Item) error {
 	if !e.preparing() {
 		return fail("WrongPhase")

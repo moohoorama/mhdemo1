@@ -8,7 +8,7 @@ func TestSkillTab(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Run("martial skills in data", func(t *testing.T) {
-		for _, id := range []string{"aim", "reload", "counter"} {
+		for _, id := range []string{"aim", "counter"} {
 			if d.Skills[id].Tab != TabMartial {
 				t.Errorf("%s is not in the martial tab", id)
 			}

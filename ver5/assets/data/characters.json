@@ -65,8 +65,8 @@
    "Lord": true,
    "Playable": true,
    "Traits": [
-    "exhort",
     "chivalry",
+    "exhort",
     "benevolence",
     "fortune",
     "ambition"
@@ -130,18 +130,18 @@
    "Level": 3,
    "Playable": true,
    "Traits": [
-    "opening",
-    "charge_aim",
     "intimidate",
     "deadly",
-    "awe"
+    "opening",
+    "charge_aim",
+    "mobile_tactics"
    ],
    "Learn": [
     "intimidate",
     "deadly",
     "opening",
     "charge_aim",
-    "awe"
+    "mobile_tactics"
    ],
    "Equipment": [
     "copper_spear",
@@ -188,17 +188,17 @@
    "Level": 3,
    "Playable": true,
    "Traits": [
-    "roar",
-    "grit",
-    "hundred_foes",
     "sweep_art",
+    "do_or_die",
+    "hundred_foes",
+    "spell_lower_attack",
     "arrogance"
    ],
    "Learn": [
     "sweep_art",
-    "grit",
+    "do_or_die",
     "hundred_foes",
-    "roar",
+    "spell_lower_attack",
     "arrogance"
    ],
    "Equipment": [
@@ -247,15 +247,15 @@
    "Playable": true,
    "Traits": [
     "supply",
-    "dispirit",
-    "cheer",
-    "relief"
+    "spell_lower_morale",
+    "relief",
+    "extra_sub_slot"
    ],
    "Learn": [
     "supply",
-    "dispirit",
-    "cheer",
-    "relief"
+    "spell_lower_morale",
+    "relief",
+    "extra_sub_slot"
    ],
    "Equipment": [
     "short_bow",
@@ -390,12 +390,12 @@
    "Level": 6,
    "Traits": [
     "opening",
-    "vanguard",
+    "spirit_prep",
     "pursuit"
    ],
    "Learn": [
     "opening",
-    "vanguard",
+    "spirit_prep",
     "pursuit"
    ],
    "Equipment": [
@@ -467,16 +467,18 @@
    ],
    "Level": 9,
    "Traits": [
-    "deadly",
-    "hundred_foes",
+    "deadly_2",
+    "hundred_foes_2",
     "horse_archery",
-    "missile_immunity"
+    "ranged_ward_2",
+    "ambition_2"
    ],
    "Learn": [
     "deadly",
     "hundred_foes",
     "horse_archery",
-    "missile_immunity"
+    "ranged_ward",
+    "ambition"
    ],
    "Equipment": [
     "fangtian_halberd",
@@ -513,14 +515,12 @@
    "Traits": [
     "insight",
     "stratagem",
-    "venom",
-    "deadly_poison"
+    "venom"
    ],
    "Learn": [
     "insight",
     "stratagem",
-    "venom",
-    "deadly_poison"
+    "venom"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -606,13 +606,13 @@
    "Level": 3,
    "Traits": [
     "lecture",
-    "even_hand",
-    "swiftness"
+    "swiftness",
+    "erudition"
    ],
    "Learn": [
     "lecture",
-    "even_hand",
-    "swiftness"
+    "swiftness",
+    "erudition"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -648,9 +648,9 @@
    ],
    "Level": 8,
    "Traits": [
-    "breakthrough",
     "versatile",
     "lone_warrior",
+    "breakthrough",
     "terrain_footing",
     "daring"
    ],
@@ -763,13 +763,13 @@
    ],
    "Level": 10,
    "Traits": [
-    "four_generations",
+    "formation_guard",
     "exhort",
     "even_hand",
     "noble_house"
    ],
    "Learn": [
-    "four_generations",
+    "formation_guard",
     "exhort",
     "even_hand",
     "noble_house"
@@ -842,11 +842,11 @@
    "Level": 10,
    "Traits": [
     "relentless",
-    "grit"
+    "do_or_die"
    ],
    "Learn": [
     "relentless",
-    "grit"
+    "do_or_die"
    ],
    "Equipment": [
     "copper_spear",
@@ -877,17 +877,18 @@
    "Level": 11,
    "Traits": [
     "ethical_renewal",
-    "sure_footing",
-    "charge_aim"
+    "rough_terrain",
+    "charge_aim",
+    "range_shot"
    ],
    "TraitAt": {
-    "cross_shot_art": 20
+    "range_shot": 20
    },
    "Learn": [
     "ethical_renewal",
-    "sure_footing",
+    "rough_terrain",
     "charge_aim",
-    "cross_shot_art"
+    "range_shot"
    ],
    "Equipment": [
     "short_bow",
@@ -1026,15 +1027,11 @@
    "Level": 9,
    "Traits": [
     "brace_prep",
-    "castle_defense",
-    "discipline",
-    "spell_reflect"
+    "composure"
    ],
    "Learn": [
     "brace_prep",
-    "castle_defense",
-    "discipline",
-    "spell_reflect"
+    "composure"
    ],
    "Equipment": [
     "bamboo_fan",
@@ -1108,10 +1105,10 @@
    ],
    "Level": 8,
    "Traits": [
-    "four_generations"
+    "plunder"
    ],
    "Learn": [
-    "four_generations"
+    "plunder"
    ],
    "Equipment": [
     "copper_sword",
@@ -1138,13 +1135,13 @@
    ],
    "Level": 10,
    "Traits": [
-    "vanguard",
+    "spirit_prep",
     "intimidate",
     "do_or_die",
     "hundred_foes"
    ],
    "Learn": [
-    "vanguard",
+    "spirit_prep",
     "intimidate",
     "do_or_die",
     "hundred_foes"
@@ -1191,20 +1188,24 @@
    ],
    "Level": 14,
    "Traits": [
-    "versatile"
+    "versatile",
+    "ambition",
+    "civil_martial",
+    "feint",
+    "weak_point"
    ],
    "TraitAt": {
     "civil_martial": 10,
     "ambition": 15,
     "feint": 20,
-    "hegemony": 30
+    "ambition_2": 30
    },
    "Learn": [
     "versatile",
     "ambition",
     "civil_martial",
     "feint",
-    "hegemony"
+    "weak_point"
    ],
    "Equipment": [
     "yitian_sword",
@@ -1488,10 +1489,10 @@
    ],
    "Level": 1,
    "Traits": [
-    "block_up"
+    "evade_up"
    ],
    "Learn": [
-    "block_up"
+    "evade_up"
    ],
    "Equipment": [
     "copper_spear",
@@ -1561,10 +1562,10 @@
    ],
    "Level": 1,
    "Traits": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Learn": [
-    "break_line"
+    "spell_lower_defense"
    ],
    "Equipment": [
     "copper_spear",
@@ -1595,14 +1596,15 @@
     "hundred_foes",
     "relentless",
     "breakthrough",
-    "swiftness"
+    "liaolai",
+    "lone_warrior"
    ],
    "Learn": [
     "hundred_foes",
     "relentless",
     "breakthrough",
-    "swiftness",
-    "liaolai"
+    "liaolai",
+    "lone_warrior"
    ],
    "Equipment": [
     "copper_spear",
@@ -1712,12 +1714,12 @@
    "Playable": true,
    "Traits": [
     "bodyguard",
-    "counter_boost",
+    "counter_art",
     "do_or_die"
    ],
    "Learn": [
     "bodyguard",
-    "counter_boost",
+    "counter_art",
     "do_or_die"
    ],
    "Equipment": [

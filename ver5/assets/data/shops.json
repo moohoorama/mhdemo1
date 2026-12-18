@@ -10,7 +10,8 @@
     "cloth_gloves",
     "leather_armor",
     "cotton_clothes"
-   ]
+   ],
+   "Smith": true
   },
   "weapons_iron": {
    "Name": "대장간",
@@ -22,7 +23,8 @@
     "leather_gloves",
     "bronze_armor",
     "leather_clothes"
-   ]
+   ],
+   "Smith": true
   },
   "weapons_steel": {
    "Name": "대장간",
@@ -34,7 +36,8 @@
     "iron_gloves",
     "iron_armor",
     "tiger_skin"
-   ]
+   ],
+   "Smith": true
   },
   "luoyang": {
    "Name": "도구점",

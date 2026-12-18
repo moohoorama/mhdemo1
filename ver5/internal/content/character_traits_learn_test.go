@@ -9,7 +9,8 @@ import (
 )
 
 // TestOfficerLearnContainsTraitsAndTraitAt verifies that every named officer's Learn list
-// is a superset of Traits ∪ TraitAt.
+// (with the class pool) covers Traits ∪ TraitAt: each of them, or a lower stage of its group (the later stages are
+// bought on top).
 //
 // Intent: whether an officer appears as an NPC or joins as a playable ally is decided by the
 // scenario, not by the character definition itself. Managing all officers by the same rule—so
@@ -25,13 +26,17 @@ func TestOfficerLearnContainsTraitsAndTraitAt(t *testing.T) {
 		if strings.HasPrefix(id, "troop_") {
 			continue
 		}
+		pool := append(slices.Clone(c.Learn), d.Classes[c.Class].AllPool()...)
+		learns := func(tr string) bool {
+			return slices.ContainsFunc(pool, func(l string) bool { return d.TraitGroup(l) == d.TraitGroup(tr) })
+		}
 		for _, tr := range c.Traits {
-			if !slices.Contains(c.Learn, tr) {
+			if !learns(tr) {
 				t.Errorf("officer %s (%s): Traits contains %q, which is missing from Learn", id, c.Name, tr)
 			}
 		}
 		for tr := range c.TraitAt {
-			if !slices.Contains(c.Learn, tr) {
+			if !learns(tr) {
 				t.Errorf("officer %s (%s): TraitAt contains %q, which is missing from Learn", id, c.Name, tr)
 			}
 		}

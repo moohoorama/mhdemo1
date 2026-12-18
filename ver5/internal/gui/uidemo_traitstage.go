@@ -8,26 +8,21 @@ import (
 )
 
 func init() {
-	demos["reform"] = demoReform
-	demos["smith_reform"] = demoSmithReform
+	demos["traitstage"] = demoTraitStage
+	demos["smith-upgrade"] = demoSmithUpgrade
 }
 
-// demoReform captures the reform ruleset UI surfaces:
-// - frame 15: difficulty overlay showing the 현행 / 강화안 toggle
+// demoTraitStage captures the stage-trait UI surfaces:
+// - frame 15: difficulty overlay
 // - frame 60: party officer trait sheet (1/2/3-stage chips with Tone icons, stage borders/dots, 1/2/3-stage card & upgrade action)
 // - frame 90: equipment overlay showing 4 slots (extra_sub_slot -> 장신구2) & blacksmith 강화 button
 // - frame 120: battle HUD detail traits tab (2-column chips, Tone colours + stage 2/3 borders/dots, no Prep label)
 // - frame 150: battle HUD trait popup modal for a 3-stage trait
 // - frame 180: battle HUD brief card hovering the tiered officer (Tone colours + stage 2/3 pill borders)
-func demoReform(d *Demo) error {
+func demoTraitStage(d *Demo) error {
 	g := d.g
-	rd, err := g.S.Data.ForRuleSet(content.RuleSetReform)
-	if err != nil {
-		return err
-	}
-	g.S.Data = rd
+	rd := g.S.Data
 	g.Debug = true
-	g.legacyMode = false
 	if err := d.battle(d.stage); err != nil {
 		return err
 	}
@@ -62,7 +57,6 @@ func demoReform(d *Demo) error {
 	}
 	// Promote first ally to a tier-2 class in their family and give them stage 1, 2, 3 traits + extra_sub_slot.
 	d.edit(func(s *core.State) {
-		s.RuleSet = content.RuleSetReform
 		s.Money = 25000
 		for _, a := range accItems {
 			s.Warehouse[a]++
@@ -189,16 +183,12 @@ func demoReform(d *Demo) error {
 	return nil
 }
 
-// demoSmithReform opens an exploration blacksmith in reform mode directly on the 장비 강화 tab
+// demoSmithUpgrade opens an exploration blacksmith directly on the 장비 강화 tab
 // with upgradeable worn & warehouse items so the blacksmith upgrade UI can be visually captured.
-func demoSmithReform(d *Demo) error {
+func demoSmithUpgrade(d *Demo) error {
 	g := d.g
-	rd, err := g.S.Data.ForRuleSet(content.RuleSetReform)
-	if err != nil {
-		return err
-	}
-	g.S.Data = rd
-	// Jump straight to the first explore node in reform mode so the blacksmith opens immediately.
+	rd := g.S.Data
+	// Jump straight to the first explore node so the blacksmith opens immediately.
 	var exploreNode string
 	for _, n := range rd.Nodes {
 		if n.Kind == "explore" {
@@ -206,7 +196,7 @@ func demoSmithReform(d *Demo) error {
 			break
 		}
 	}
-	e, err := core.NewAtWith(rd, 1, exploreNode, "normal", core.Start{RuleSet: content.RuleSetReform})
+	e, err := core.NewAtWith(rd, 1, exploreNode, "normal", core.Start{})
 	if err != nil {
 		return err
 	}
@@ -229,7 +219,6 @@ func demoSmithReform(d *Demo) error {
 		}
 	}
 	d.edit(func(s *core.State) {
-		s.RuleSet = content.RuleSetReform
 		s.Node = s.Explore
 		if smithArea != "" {
 			s.Spot.Area = smithArea

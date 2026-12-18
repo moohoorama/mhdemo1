@@ -66,7 +66,7 @@ func TestABuffLaysAnAilment(t *testing.T) {
 	})
 	u := e.unit("boss")
 	assert.Equal(t, 1, u.Status["confusion"].Turns)
-	assert.Equal(t, -30, u.Status["attack"].Value)
+	assert.Equal(t, -e.data.Rules.BuffPercent, u.Status["attack"].Value, "the event's -30 is a debuff, always BuffPercent")
 	assert.Equal(t, 99, u.Status["attack"].Turns, "no Turns: for the rest of the battle")
 	assert.True(t, confused(u))
 	_, err := Restore(e.Data(), e.Snapshot())

@@ -347,13 +347,21 @@ func (e *Engine) statusImmune(v *Unit) bool {
 	return false
 }
 
-// applyStatus puts a status on v. A stat percentage replaces an opposite one and otherwise keeps the stronger.
-// applyStatus puts status id on v and reports whether that changed anything. A buff and a debuff of one stat cancel
+// applyStatus puts status id on v and reports whether that changed anything. A stat buff or debuff is always
+// Rules.BuffPercent whatever its source; only the sign of value counts. A buff and a debuff of one stat cancel
 // out, the later one ending the earlier, so a stat steps from down to even to up; one of the same side keeps the
 // stronger value and the longer of the two durations.
 func (e *Engine) applyStatus(v *Unit, id string, turns, value int) bool {
 	if content.IsHarmful(id, value) && e.statusImmune(v) {
 		return false
+	}
+	if content.StatStatuses[id] {
+		switch {
+		case value > 0:
+			value = e.data.Rules.BuffPercent
+		case value < 0:
+			value = -e.data.Rules.BuffPercent
+		}
 	}
 	old := v.Status[id]
 	if old.Turns > 0 && value != 0 && old.Value != 0 && (value > 0) != (old.Value > 0) {
@@ -1270,8 +1278,8 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			if hit && n > 0 && q.HP > 0 {
 				turns := e.debuffTurns(u)
 				for stat := range content.StatStatuses {
-					if k := int(e.fx(u, content.FxSpellStat+stat)); k > 0 {
-						e.applyStatus(q, stat, turns, -k)
+					if e.has(u, content.FxSpellStat+stat) {
+						e.applyStatus(q, stat, turns, -R.BuffPercent)
 					}
 				}
 			}
@@ -1724,7 +1732,7 @@ func (e *Engine) endFaction() {
 		u.Attacked = false
 		u.Done = false
 		u.InvulnTurns = 0
-		// Reform self-buff stage 3 (4-orthogonal cross aura + self, 3 turns) & 8-way formations (1 turn + FxBuffExtendAll)
+		// Self-buff stage 3 (4-orthogonal cross aura + self, 3 turns) & 8-way formations (1 turn + FxBuffExtendAll)
 		extAll := int(e.fx(u, content.FxBuffExtendAll))
 		if k := int(e.fx(u, content.FxCrossAuraHaste)); k > 0 {
 			for _, p := range []content.Point{{}, {X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
@@ -1734,10 +1742,10 @@ func (e *Engine) endFaction() {
 			}
 		}
 		for sid := range content.StatStatuses {
-			if k := int(e.fx(u, content.FxCrossAuraBuff+sid)); k > 0 {
+			if e.has(u, content.FxCrossAuraBuff+sid) {
 				for _, p := range []content.Point{{}, {X: 1}, {X: -1}, {Y: 1}, {Y: -1}} {
 					if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && q.Faction == u.Faction {
-						e.applyStatus(q, sid, 3+extAll, k)
+						e.applyStatus(q, sid, 3+extAll, R.BuffPercent)
 					}
 				}
 			}
@@ -1750,10 +1758,10 @@ func (e *Engine) endFaction() {
 			}
 		}
 		for sid := range content.StatStatuses {
-			if k := int(e.fx(u, content.FxAuraBuffSelf+sid)); k > 0 {
+			if e.has(u, content.FxAuraBuffSelf+sid) {
 				for _, p := range append([]content.Point{{}}, ring[:]...) {
 					if q := e.occupied(u.X+p.X, u.Y+p.Y); q != nil && q.Faction == u.Faction {
-						e.applyStatus(q, sid, 1+extAll, k)
+						e.applyStatus(q, sid, 1+extAll, R.BuffPercent)
 					}
 				}
 			}
@@ -1796,8 +1804,8 @@ func (e *Engine) endFaction() {
 				e.applyStatus(v, "speed", R.BuffTurns, int(k))
 			}
 			for sid := range content.StatStatuses {
-				if k := once(content.FxAuraBuff + sid); k > 0 {
-					e.applyStatus(v, sid, R.BuffTurns, int(k))
+				if once(content.FxAuraBuff+sid) > 0 {
+					e.applyStatus(v, sid, R.BuffTurns, R.BuffPercent)
 				}
 			}
 		}

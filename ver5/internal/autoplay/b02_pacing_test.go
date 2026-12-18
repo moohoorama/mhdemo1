@@ -13,11 +13,7 @@ import (
 // until Round 4 so allied AI (Cao Cao, Sun Jian, Huangfu Song, Zhu Jun) does not
 // wipe them out on Turn 2-3 and intercept Bo Cai before he marches east on Turn 3.
 func TestB02NorthSouthCampsHoldUntilRound4(t *testing.T) {
-	base, err := content.Load("../../assets/data")
-	if err != nil {
-		t.Fatal(err)
-	}
-	d, err := base.ForRuleSet(content.RuleSetReform)
+	d, err := content.Load("../../assets/data")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -2,10 +2,14 @@ package core
 
 import (
 	"encoding/json"
+	"maps"
 	"math"
 	"slices"
 	"srpg/internal/content"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func data(t *testing.T) *content.Data {
@@ -1079,15 +1083,27 @@ func TestRestoreChangedFitsThePartyToTheData(t *testing.T) {
 		}
 	}
 	h.Learned = append(h.Learned, "dropped_trait")
-	h.Equipment["weapon"] = "dropped_blade"
+	h.Equipment["accessory"] = "dropped_charm"
+	unwearable := ""
+	for _, id := range slices.Sorted(maps.Keys(e.data.Equipment)) {
+		if eq := e.data.Equipment[id]; eq.Slot == "weapon" && !e.data.Carries(e.data.Classes[h.Class], nil, eq) {
+			unwearable = id
+			break
+		}
+	}
+	require.NotEmpty(t, unwearable)
+	h.Equipment["weapon"] = unwearable
+	s.Inventory = map[string]int{"dropped_item": 2}
+	s.Warehouse = map[string]int{"dropped_blade": 1}
 	r, err := RestoreChanged(e.data, s)
-	if err != nil {
-		t.Fatal(err)
-	}
+	require.NoError(t, err)
 	c := r.char("hero")
-	if slices.Contains(c.Learned, "dropped_trait") || c.Equipment["weapon"] != "" {
-		t.Fatalf("hero keeps what the data dropped: %v %v", c.Learned, c.Equipment)
-	}
+	assert.NotContains(t, c.Learned, "dropped_trait")
+	assert.Empty(t, c.Equipment["accessory"])
+	assert.Empty(t, c.Equipment["weapon"])
+	assert.NotContains(t, r.state.Inventory, "dropped_item")
+	assert.Equal(t, 1, r.state.Warehouse[unwearable], "the unwearable weapon waits in the warehouse")
+	assert.NotContains(t, r.state.Warehouse, "dropped_blade")
 }
 
 func TestRestoreChangedFindsTheBattleByNodeAfterStageOrderChanges(t *testing.T) {
@@ -1107,4 +1123,17 @@ func TestRestoreChangedFindsTheBattleByNodeAfterStageOrderChanges(t *testing.T) 
 	if got.Stage != original || got.Checkpoint.Stage != original {
 		t.Fatalf("restored stage %d and checkpoint %d, want %d", got.Stage, got.Checkpoint.Stage, original)
 	}
+}
+
+// Stat buffs and debuffs are Rules.BuffPercent whatever value their source carries; movement keeps its own.
+func TestStatStatusIsAlwaysBuffPercent(t *testing.T) {
+	e := battle(t)
+	R := e.data.Rules
+	h := e.unit("hero")
+	e.applyStatus(h, "attack", 2, 1)
+	e.applyStatus(h, "defense", 2, -35)
+	e.applyStatus(h, "speed", 2, 2)
+	assert.Equal(t, R.BuffPercent, h.Status["attack"].Value)
+	assert.Equal(t, -R.BuffPercent, h.Status["defense"].Value)
+	assert.Equal(t, 2, h.Status["speed"].Value)
 }

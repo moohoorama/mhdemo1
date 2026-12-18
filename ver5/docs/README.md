@@ -35,7 +35,7 @@
 | [stage_lv_balance.md](stage_lv_balance.md) | 스테이지 레벨 정책, 적 수, 재는 법 |
 | [balance-battle.md](balance-battle.md) | 전투 밸런스 정리본(사본): 규칙·병종·특성·책략·장비·인물·1~10판 짜임과 계산 수치 |
 | [balance-traits-sim.md](balance-traits-sim.md) | 특성 대결 시뮬레이션: 같은 병종끼리 한쪽만 특성을 줬을 때의 승률·남은 병력 차이 |
-| [logic-traits.md](logic-traits.md) | 특성과 책략 |
+| [logic-traits.md](logic-traits.md) | 특성 단계·학습·준비병법·책략 계통·병종 학습 풀·부관 |
 | [logic-duel.md](logic-duel.md) | 일기토 규칙 |
 | [logic-battle-event.md](logic-battle-event.md) | 전투 이벤트와 승패 판정 |
 | [logic-campaign.md](logic-campaign.md) | 진행 구조, 출전·배치, 보상 |
@@ -47,7 +47,7 @@
 | [data-scenario-node.md](data-scenario-node.md) | 시나리오 노드·스테이지·이벤트 JSON 필드 |
 | [data-map.md](data-map.md) | 맵 문서 형식과 저장 |
 | [data-character.md](data-character.md) | 장수 열전 |
-| [data-item.md](data-item.md) | 장비와 아이템 |
+| [data-item.md](data-item.md) | 장비와 아이템, 대장간 강화, 병법서 |
 | [data-speech-style.md](data-speech-style.md) | 장수별 말투 |
 
 ## presentation

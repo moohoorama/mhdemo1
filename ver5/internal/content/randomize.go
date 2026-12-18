@@ -1,7 +1,6 @@
 package content
 
 import (
-	"fmt"
 	"hash/fnv"
 	"maps"
 	"math/rand/v2"
@@ -189,7 +188,8 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 	// 3. Learn-trait consumable randomization (no Requires allowed, no duplicates across manuals).
 	usedManual := map[string]bool{}
 	ownerBound := map[string]bool{}
-	// First bind owner-specific manuals to their owner's highest-cost non-Requires randomized trait.
+	// First bind owner-specific manuals to their owner: the trait the manual teaches while the owner still has it
+	// (방통's 연환), else the owner's highest-cost trait a manual can teach (one without Requires).
 	for _, iid := range slices.Sorted(maps.Keys(out.Items)) {
 		pm := out.Items[iid]
 		if pm.Effect != ItemLearnTrait || pm.Owner == "" {
@@ -197,15 +197,15 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 		}
 		pick := ""
 		if pt, ok := out.Characters[pm.Owner]; ok {
-			bestCost := -1
-			for _, tid := range pt.Learn {
-				tr := d.Traits[tid]
-				if len(tr.Requires) > 0 {
-					continue
-				}
-				if tr.Cost > bestCost {
-					bestCost = tr.Cost
-					pick = tid
+			if slices.Contains(pt.Learn, pm.Trait) {
+				pick = pm.Trait
+			} else {
+				bestCost := -1
+				for _, tid := range pt.Learn {
+					if tr := d.Traits[tid]; len(tr.Requires) == 0 && tr.Cost > bestCost {
+						bestCost = tr.Cost
+						pick = tid
+					}
 				}
 			}
 		}
@@ -215,13 +215,7 @@ func (d *Data) ForRandom(opt RandomOptions) *Data {
 		}
 		if pick != "" {
 			pm.Trait = pick
-			tr := d.Traits[pick]
-			ownerName := d.Characters[pm.Owner].Name
-			if tr.Desc != "" {
-				pm.Desc = fmt.Sprintf("%s이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다. %s", ownerName, tr.Name, tr.Desc)
-			} else {
-				pm.Desc = fmt.Sprintf("%s이 남긴 병법서. 소모하면 장수 1명이 %s 특성을 영구 습득한다.", ownerName, tr.Name)
-			}
+			fillLearnTraitItem(&out, &pm, true)
 			usedManual[pick] = true
 			ownerBound[iid] = true
 			out.Items[iid] = pm

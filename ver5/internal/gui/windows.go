@@ -212,11 +212,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	case "menu":
 		h += 54
 	case "difficulty":
-		extra := 136
-		if g.Debug && g.S.Data.HasReform() {
-			extra += 50
-		}
-		w, h = 680, 84+len(g.difficulties())*difficultyRowH+extra
+		w, h = 680, 84+len(g.difficulties())*difficultyRowH+136
 	case "seed_place":
 		w, h = seedPlaceW, seedPlaceH
 	case "seed_adj":
@@ -1292,18 +1288,6 @@ func (g *Game) ensureRandomSeed() {
 	}
 }
 
-// currentRuleSet returns "reform" by default whenever data_reform is available,
-// falling back to "" (legacy) only in debug mode when the legacy toggle is active.
-func (g *Game) currentRuleSet() string {
-	if !g.S.Data.HasReform() {
-		return ""
-	}
-	if g.Debug && g.legacyMode {
-		return ""
-	}
-	return content.RuleSetReform
-}
-
 // currentRandomOptions returns the active RandomOptions for a new game.
 func (g *Game) currentRandomOptions() content.RandomOptions {
 	if !g.randMode {
@@ -1315,7 +1299,7 @@ func (g *Game) currentRandomOptions() content.RandomOptions {
 }
 
 // difficultyWindow picks the difficulty of a new game, or of one started at the picked waypoint: each one a
-// button with its name over its description, plus the fixed-size trait ruleset & randomizer panel below.
+// button with its name over its description, plus the fixed-size randomizer panel below.
 func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 	diffs := g.difficulties()
 	for i, v := range diffs {
@@ -1323,29 +1307,20 @@ func (g *Game) difficultyWindow(dst *ebiten.Image, x, y, w int) {
 		top := y + 64 + i*difficultyRowH
 		g.btn(dst, image.Rect(x+32, top, x+w-32, top+difficultyRowH-12), "", func() {
 			randOpt := g.currentRandomOptions()
-			ruleSet := g.currentRuleSet()
 			g.closeOverlays()
 			if g.jumpNode != "" {
 				g.jump(g.jumpNode, id)
 				return
 			}
-			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id, RuleSet: ruleSet, Random: randOpt})
+			g.request(session.Request{Op: "new", Seed: g.seed, Difficulty: id, Random: randOpt})
 		})
 		g.label(dst, v.Name, float64(x+52), float64(top+8), 21, ink)
 		g.label(dst, wrapWidth(v.Desc, g.face(15), float64(w-104)), float64(x+52), float64(top+36), 15, muted)
 	}
 
 	// Randomizer mode section (fixed height so toggling never shifts buttons or resizes the window).
-	// In debug mode, also show the trait ruleset selector (현행 / 강화안) right above it.
 	ry := y + 64 + len(diffs)*difficultyRowH + 8
 	strokeLine(dst, float32(x+32), float32(ry-8), float32(x+w-32), float32(ry-8), 1, color.NRGBA{R: 130, G: 112, B: 88, A: 120})
-	if g.Debug && g.S.Data.HasReform() {
-		rsW := (w - 64 - 12) / 2
-		g.toggleBtn(dst, image.Rect(x+32, ry, x+32+rsW, ry+40), "특성 체계: 강화안", !g.legacyMode, func() { g.legacyMode = false })
-		g.toggleBtn(dst, image.Rect(x+32+rsW+12, ry, x+w-32, ry+40), "특성 체계: 현행", g.legacyMode, func() { g.legacyMode = true })
-		ry += 50
-	}
-
 	toggleMode := func() {
 		g.randMode = !g.randMode
 		if g.randMode {

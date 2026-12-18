@@ -1,3 +1,34 @@
+## 2026-12-18 강화·약화 20% 고정, NPC 화계·혼란, 방통 병법서, 부동·봉격 2단계 삭제, 방술사 폐기
+
+- `ver5/internal/core/combat.go`, `engine.go`, `ver5/internal/ai/eval.go`: 능력치 버프·디버프는 출처와 상관없이 ±`Rules.BuffPercent` — `applyStatus`가 부호만 보고 비율을 맞추고, 책략 약화(`spell_stat:`)·차례 버프(`turn_buff:`)·진형(`aura_buff_self:`·`cross_aura_buff:`·`aura_buff:`)이 데이터 숫자 대신 공통 비율을 씀. 개편(82d370d3) 때 책략 약화 값이 1로 들어가 −1%만 걸리던 버그 수정, AI도 20%로 평가.
+- `ver5/assets/data/traits.json`, `ver5/internal/testdata/mini/traits.json`, `ver5/internal/content/vocab.go`: 위 효과 키의 값을 있음 표시 1로 통일·주석 수정 — 숫자가 비율로 오해되지 않게.
+- `ver5/assets/data/characters_story.json`: 황보숭·번궁·허사 계획(`Traits`)에 화계를 화공 바로 앞에, 곽가 계획에 혼란을 논변 바로 앞에 넣음 — 선행 없이 화공·논변만 있어 효과가 없던 것.
+- `ver5/internal/content/randomize.go`, `ver5/internal/core/formation.go`: 무작위 모드의 방통 병법서는 방통이 연환을 가졌으면 연환, 아니면 방통 특성 중 선행 없는 가장 비싼 것을 가르치고 이름·설명을 그 특성으로 다시 씀("방통이 남긴 병법서" 설명 삭제) — 다른 특성을 가르쳐도 "병법서·연환"으로 남던 것.
+- `ver5/assets/data/traits.json`, `equipment.json`: 부동·봉격 2단계 삭제(여는 책략이 없었음), 1단계는 단계 없는 특성으로. 2단계만 주던 대장간 강화 정신부→정신부·강 삭제.
+- `ver5/internal/core/api.go`: 데이터가 바뀐 뒤 불러오는 세이브는 빠진 아이템·창고 장비를 버리고(`adaptStock`), 들 수 없게 된 장착 장비는 인벤토리가 아니라 창고로 보냄 — 정신부·강을 가진 세이브가 열리고, 장비가 아이템 주머니에 들어가 불러오기가 거부되던 버그 수정.
+- `ver5/internal/content/content.go`, `ver5/assets/data/classes.json`: 병종 `Deprecated` 필드, 방술사에 표시 — 선술사가 풀을 물려받아 데이터엔 남기되 쓰지 않는 병종.
+- `ver5/internal/content/*_test.go`: 병종 설계 점검(풀·계획·선행·책략 뿌리·숲 이동·팔레트·명칭)에서 폐기 병종을 건너뜀, `TestDeprecatedClassesAreOutOfUse` 추가(장수·승급·배치가 폐기 병종으로 가지 않음). `ver5/internal/core/learn_trait_item_test.go`(40개 시드로 연환 유지·대체 둘 다 확인), `core_test.go`(세이브 적응·20% 고정) 보강, `area_target_test.go`·`event_waves_test.go`·`scene_actions_test.go`(이벤트 −30·−40 → −20)·`gear_ch22_test.go`(효과 값 1)·`trait_stage_test.go`(정신부 강화 목록 제외) 현행화.
+- `ver5/docs/logic-traits.md`, `logic-combat.md`, `balance-battle.md`, `data-item.md`: 20% 고정 규칙, 병법서 `Owner`, 방술사 폐기, 세이브 적응 반영, 부동·봉격 2단계 미결 항목 삭제. 결과: `result/20261218/trait-cleanup-buff20-npc-fire/`.
+
+## 2026-12-18 규칙 데이터 한 벌로 합치기(현규칙만 남김)·문서 현행화
+
+- `ver5/assets/data/{traits,classes,skills,equipment,items}.json`: 개편 데이터(`assets/data_reform`)로 통째로 교체 — 게임이 이미 쓰던 현규칙을 유일한 데이터로. 옛 규칙은 git에 남는다.
+- `ver5/assets/data/{characters,characters_story,shops}.json`: 키마다 개편 항목으로 덮고 개편에 없던 항목(이통·조진·마충·관흥·이이·일반 부대 발석거, 상점 50곳)은 그대로. 왕보·조루의 `Look`은 더 완전한 옛 쪽(초상 없음·팔레트)을 살림 — 합친 결과가 게임이 쓰던 데이터와 같은지 전 항목 비교로 확인.
+- `ver5/assets/data/game.json`: `Rules`에 개편 규칙 값(`MagicHitByMorale`·`PoisonNonLethal`·`PlunderOnVictory`·`MaxRangeExtend` 2·`SideShareMax` 0.6) 반영.
+- `ver5/assets/data_reform/`, `ver5/tools/build_reform_data.py`: `trash/20261218-rules-single-dataset/`로 옮김 — 두 벌을 같이 고치던 일을 없앰.
+- `ver5/internal/content/ruleset.go` → `trait_stage.go`, `content.go`: 규칙세트 전환(`ForRuleSet`·`HasReform`·`RuleSet`·data_reform 탐색·gob 키) 삭제, 단계 특성 함수만 남김.
+- `ver5/internal/core/{engine,api,waypoint,types}.go`, `ver5/internal/session/session.go`: `NewGameWithOptions`·`Start.RuleSet`·`State.RuleSet`·`Request.RuleSet` 삭제 — 새 게임·이어하기·지점 시작이 늘 한 데이터.
+- `ver5/internal/gui/{windows,game,waypoints}.go`, `uidemo_reform.go` → `uidemo_traitstage.go`: 디버그 "특성 체계: 강화안/현행" 토글 삭제, 데모 이름 `reform`→`traitstage`, `smith_reform`→`smith-upgrade`.
+- `ver5/cmd/srpg-cli/main.go`, `ver5/cmd/_packassets/main.go`: `-ruleset` 옵션·`data_reform.gob` 삭제 — srpg-cli·자동전투·밸런스 측정 등 모든 도구가 현규칙으로 돈다.
+- `ver5/internal/content`·`core`·`gui`·`autoplay` 테스트: 옛 규칙 결정을 고정하던 테스트(병종 풀 목록, 2026-11-17 특성 결정, 원시·곽가 논변·독계 순서, 장전 등) 삭제·현행화, 단계 특성 규칙(위 단계만 계획에 둬도 됨, 반 풀 포함)에 맞춰 선행·Learn 점검 수정.
+- `ver5/docs/logic-traits.md` 외 문서: 현규칙만 기술하도록 다시 씀(승급 20·40, 단계 특성, 책략 명중 사기 등), 옛 개편 설계 노트는 trash로. `AGENTS.md`에 데이터는 `assets/data` 한 벌이라는 줄 추가. 결과: `result/20261218/rules-single-dataset/`.
+
+## 2026-12-18 보조칸 추가를 병종 풀에서 빼 간옹 고유 특성으로
+
+- `ver5/assets/data_reform/classes.json`: 상급 병종 14종 학습 풀에서 `extra_sub_slot`(보조칸 추가) 삭제 — 병종마다 같은 범용 특성이 끼어 상급 정체성을 흐리고 비용 합만 1,000 늘렸기 때문.
+- `ver5/assets/data_reform/characters.json`: 간옹 `Learn`·`Traits`에 `extra_sub_slot` 추가 — 고유 특성이 약한 개인에게 개성을 주려고.
+- `ver5/assets/data_reform/traits.json`, `ver5/tools/build_reform_data.py`: 보조칸 추가 설명에서 "상급 공통" 삭제, 생성 스크립트의 병종 풀에서도 제거 — 데이터와 스크립트 일치.
+
 ## 2026-12-17 실행 오류(패닉) 발생 시 버그 리포트 자동 업로드 구현
 
 - `ver5/internal/gui/bug_report.go`, `bug_report_test.go`: 수동 버그 리포트의 메타/세이브 스냅샷 조립 로직을 `buildBugReport`로 공통화(엔진 상태 손상 시 `recover` 보호 포함)하고, `[AUTO-CRASH]` 접두사·6000자 안전 절단(`formatCrashSymptom`)을 적용해 초기 부팅(`g == nil`) 및 실행 중 크래시를 `/v1/bug-reports`로 전송하는 `ReportCrash` 및 단위 테스트(`TestFormatCrashSymptom`, `TestReportCrashStartupAndRuntime`) 추가 — 치명적 오류 발생 시 사용자가 직접 제보하지 않아도 스택 트레이스와 직전 세이브를 자동 수집하기 위함.

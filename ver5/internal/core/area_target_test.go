@@ -22,7 +22,7 @@ func TestAreaTargetsHitOnlyUnitsStandingInTheArea(t *testing.T) {
 			areaStage(do("buff", content.Action{Targets: []string{"enemy@area:1"}, Stat: "attack", Value: -30}))(s)
 			s.Enemies[2].X, s.Enemies[2].Y = 4, 6 // out of the area
 		})
-		assert.Equal(t, -30, e.unit("troop#1").Status["attack"].Value, "inside")
+		assert.Equal(t, -e.data.Rules.BuffPercent, e.unit("troop#1").Status["attack"].Value, "inside; a debuff is always BuffPercent")
 		assert.Empty(t, e.unit("troop#2").Status, "outside")
 		assert.Empty(t, e.unit("boss").Status, "outside")
 		assert.Empty(t, e.unit("hero").Status, "inside no area, and not an enemy")

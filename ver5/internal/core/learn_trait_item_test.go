@@ -1,6 +1,7 @@
 package core
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 
@@ -63,24 +64,32 @@ func TestManualAutoMetaNeedsAndRandomizer(t *testing.T) {
 	assert.True(t, e.CanLearnTraitOfficer("manual_horse_archery", "guanyu"))
 	assert.True(t, e.CanLearnTraitAway("manual_horse_archery", "guanyu"))
 
-	// Randomizer: manuals get randomized without Requires and without duplicates; pangtong_manual follows pangtong
-	rd := d.ForRandom(content.RandomOptions{Seed: "낙양 최강 방통"})
-	seen := map[string]bool{}
-	for id, it := range rd.Items {
-		if it.Effect != content.ItemLearnTrait {
-			continue
+	// Randomizer: manuals get randomized without Requires and without duplicates, named after what they teach;
+	// pangtong_manual teaches 연환 while 방통 still has it, else one of 방통's traits.
+	kept, moved := false, false
+	for i := range 40 {
+		rd := d.ForRandom(content.RandomOptions{Seed: fmt.Sprintf("낙양 최강 방통 %d", i)})
+		seen := map[string]bool{}
+		for id, it := range rd.Items {
+			if it.Effect != content.ItemLearnTrait {
+				continue
+			}
+			tr, ok := rd.Traits[it.Trait]
+			require.True(t, ok, "manual %s trait %s exists", id, it.Trait)
+			assert.Empty(t, tr.Requires, "manual %s must not pick a trait with Requires", id)
+			assert.False(t, seen[it.Trait], "manual %s duplicate trait %s", id, it.Trait)
+			seen[it.Trait] = true
+			assert.Equal(t, "병법서·"+tr.Name, it.Name, id)
+			assert.Contains(t, it.Desc, tr.Name, id)
 		}
-		tr, ok := rd.Traits[it.Trait]
-		require.True(t, ok, "manual %s trait %s exists", id, it.Trait)
-		assert.Empty(t, tr.Requires, "manual %s must not pick a trait with Requires", id)
-		assert.False(t, seen[it.Trait], "manual %s duplicate trait %s", id, it.Trait)
-		seen[it.Trait] = true
-		if id == "pangtong_manual" {
-			assert.Equal(t, "봉추의 병법서", it.Name)
-			assert.Contains(t, it.Desc, tr.Name)
+		it, learn := rd.Items["pangtong_manual"], rd.Characters["pangtong"].Learn
+		assert.Contains(t, learn, it.Trait)
+		if slices.Contains(learn, "chain") {
+			assert.Equal(t, "chain", it.Trait)
+			kept = true
 		} else {
-			assert.Equal(t, "병법서·"+tr.Name, it.Name)
-			assert.Contains(t, it.Desc, tr.Name)
+			moved = true
 		}
 	}
+	assert.True(t, kept && moved, "the seeds cover 방통 with and without 연환")
 }

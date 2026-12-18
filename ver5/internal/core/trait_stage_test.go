@@ -7,40 +7,28 @@ import (
 	"srpg/internal/content"
 )
 
-func loadReformData(t *testing.T) *content.Data {
+func loadTraitData(t *testing.T) *content.Data {
 	t.Helper()
-	base, err := content.Load("../../assets/data")
+	d, err := content.Load("../../assets/data")
 	if err != nil {
-		t.Fatalf("load base: %v", err)
+		t.Fatalf("load data: %v", err)
 	}
-	ref, err := base.ForRuleSet(content.RuleSetReform)
-	if err != nil {
-		t.Fatalf("ForRuleSet(reform): %v", err)
-	}
-	return ref
+	return d
 }
 
-func TestReformRuleSetEngineFeatures(t *testing.T) {
+func TestTraitStageEngineFeatures(t *testing.T) {
 	base, err := content.Load("../../assets/data")
 	if err != nil {
 		t.Fatalf("load base: %v", err)
 	}
 
-	// 1. NewGameWithOptions selects reform dataset and restores cleanly via Snapshot -> Restore
-	e, err := NewGameWithOptions(base, 42, "normal", content.RandomOptions{}, content.RuleSetReform)
+	// 1. A new game restores cleanly via Snapshot -> Restore
+	e, err := NewGame(base, 42, "normal")
 	if err != nil {
-		t.Fatalf("NewGameWithOptions(reform): %v", err)
+		t.Fatalf("NewGame: %v", err)
 	}
-	if e.state.RuleSet != content.RuleSetReform || e.data.RuleSet != content.RuleSetReform {
-		t.Fatalf("expected reform ruleset, got state=%q data=%q", e.state.RuleSet, e.data.RuleSet)
-	}
-	snap := e.Snapshot()
-	restored, err := Restore(base, snap)
-	if err != nil {
-		t.Fatalf("Restore reform snapshot with base data: %v", err)
-	}
-	if restored.data.RuleSet != content.RuleSetReform {
-		t.Fatalf("restored data ruleset = %q, want reform", restored.data.RuleSet)
+	if _, err := Restore(base, e.Snapshot()); err != nil {
+		t.Fatalf("Restore snapshot: %v", err)
 	}
 
 	// 2. Enhancement group highest-stage deduplication across learned + equipment + deputy
@@ -110,10 +98,10 @@ func TestReformRuleSetEngineFeatures(t *testing.T) {
 		t.Fatalf("upgrade failed: equip=%q money=%d", liubei.Equipment["accessory"], e.state.Money)
 	}
 
-	// Verify all 10 reform equipment items with tiered traits have UpgradeTo & Cost = nextTrait.Cost*5
+	// Equipment whose trait has a next stage upgrades at the smith (정신부's 부동 has none)
 	for _, id := range []string{
 		"qinglong_blade", "serpent_spear", "white_feather_fan", "yujin_tally", "bean_pouch",
-		"crane_robe", "tangni_armor", "route_map", "strategist_talisman",
+		"crane_robe", "tangni_armor", "route_map",
 		"tactics_primer", "tactics_primer_2",
 	} {
 		eq, ok := e.data.Equipment[id]
@@ -135,7 +123,7 @@ func TestReformRuleSetEngineFeatures(t *testing.T) {
 }
 
 func TestReformPrepSkillAndCombatRules(t *testing.T) {
-	ref := loadReformData(t)
+	ref := loadTraitData(t)
 	// Start at stage 1 battle (first battle node)
 	var battleNode string
 	for _, n := range ref.Nodes {
@@ -144,7 +132,7 @@ func TestReformPrepSkillAndCombatRules(t *testing.T) {
 			break
 		}
 	}
-	e, err := NewAtWith(ref, 99, battleNode, "normal", Start{RuleSet: content.RuleSetReform})
+	e, err := NewAtWith(ref, 99, battleNode, "normal", Start{})
 	if err != nil {
 		t.Fatalf("NewAtWith reform: %v", err)
 	}
@@ -227,7 +215,7 @@ func TestReformPrepSkillAndCombatRules(t *testing.T) {
 }
 
 func TestReformPierce3TiersAndSerpentSpear(t *testing.T) {
-	ref := loadReformData(t)
+	ref := loadTraitData(t)
 	var battleNode string
 	for _, n := range ref.Nodes {
 		if n.Kind == "battle" {
@@ -235,7 +223,7 @@ func TestReformPierce3TiersAndSerpentSpear(t *testing.T) {
 			break
 		}
 	}
-	e, err := NewAtWith(ref, 101, battleNode, "normal", Start{RuleSet: content.RuleSetReform})
+	e, err := NewAtWith(ref, 101, battleNode, "normal", Start{})
 	if err != nil {
 		t.Fatalf("NewAtWith reform: %v", err)
 	}
@@ -305,9 +293,9 @@ func TestReformSupersededStage1SkillsHidden(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load base: %v", err)
 	}
-	e, err := NewGameWithOptions(base, 42, "normal", content.RandomOptions{}, content.RuleSetReform)
+	e, err := NewGame(base, 42, "normal")
 	if err != nil {
-		t.Fatalf("NewGameWithOptions(reform): %v", err)
+		t.Fatalf("NewGame: %v", err)
 	}
 
 	cases := []struct {
@@ -372,7 +360,7 @@ func TestReformSupersededStage1SkillsHidden(t *testing.T) {
 }
 
 func TestPrepSkillLevelUpDefersLearningUntilTurnEnds(t *testing.T) {
-	data := loadReformData(t)
+	data := loadTraitData(t)
 	var battleNode string
 	for _, n := range data.Nodes {
 		if n.Kind == "battle" {
@@ -380,7 +368,7 @@ func TestPrepSkillLevelUpDefersLearningUntilTurnEnds(t *testing.T) {
 			break
 		}
 	}
-	e, err := NewAtWith(data, 1, battleNode, "normal", Start{RuleSet: content.RuleSetReform})
+	e, err := NewAtWith(data, 1, battleNode, "normal", Start{})
 	if err != nil {
 		t.Fatalf("NewAtWith: %v", err)
 	}

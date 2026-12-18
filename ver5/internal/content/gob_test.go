@@ -27,21 +27,11 @@ func TestGobRoundTripAndSpeed(t *testing.T) {
 
 	t.Logf("JSON Load: %v | Gob Decode (%d bytes): %v (%.1fx faster)", jsonDur, buf.Len(), gobDur, float64(jsonDur)/float64(max(1, gobDur)))
 	assertGobFidelity(t, base, dec)
-
-	// Also verify reform dataset round-trip.
-	ref, err := base.ForRuleSet(content.RuleSetReform)
-	require.NoError(t, err)
-	var rbuf bytes.Buffer
-	require.NoError(t, ref.EncodeGob(&rbuf))
-	rdec, err := content.DecodeGobBytes(rbuf.Bytes())
-	require.NoError(t, err)
-	assertGobFidelity(t, ref, rdec)
 }
 
 func assertGobFidelity(t *testing.T, want, got *content.Data) {
 	t.Helper()
 	assert.Equal(t, want.Hash, got.Hash, "Hash")
-	assert.Equal(t, want.RuleSet, got.RuleSet, "RuleSet")
 	assert.Equal(t, want.Terrain, got.Terrain, "Terrain (including Cost == &0)")
 	assert.Equal(t, want.Boats, got.Boats, "Boats")
 	assert.Equal(t, want.Grounds, got.Grounds, "Grounds")

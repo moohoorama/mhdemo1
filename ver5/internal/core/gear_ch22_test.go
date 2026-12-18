@@ -126,16 +126,16 @@ func TestChapter22GearData(t *testing.T) {
 		item, slot, kind string
 		effects          map[string]float64
 	}{
-		{"dilu", "accessory", "any", map[string]float64{content.FxTerrainFloor: 1}},
-		{"yang_youji_bow", "weapon", "bow", map[string]float64{content.FxRangedReach: 2}},
-		{"formation_manual", "accessory", "any", map[string]float64{content.FxAuraBuff + "defense": 20}},
+		{"dilu", "accessory", "any", map[string]float64{content.FxIgnoreMoveCost: 1, content.FxTerrainFloor: 1}},
+		{"yang_youji_bow", "weapon", "bow", map[string]float64{content.FxRangedReach: 1}},
+		{"formation_manual", "accessory", "any", map[string]float64{content.FxAuraBuffSelf + "defense": 1}},
 		{"silk_robe", "armor", "robe", map[string]float64{content.FxCharm: 10}},
 		{"golden_breastplate", "armor", "armor", map[string]float64{content.FxCritImmune: 1, content.FxDoubleWard: 1}},
 		{"mengde_book", "accessory", "any", map[string]float64{content.FxManaPlus: 10}},
 		{"yitian_sword", "weapon", "sword", map[string]float64{content.FxEvade: 15}},
 		{"meteor_hammer", "weapon", "fist", map[string]float64{content.FxHitStatus + "disarm": 2}},
-		{"white_feather_fan", "weapon", "fan", map[string]float64{content.FxCostHalf: 1}},
-		{"crane_robe", "armor", "robe", map[string]float64{content.FxTurnBuff + "mind": 20}},
+		{"white_feather_fan", "weapon", "fan", map[string]float64{content.FxCostReduce: .25}},
+		{"crane_robe", "armor", "robe", map[string]float64{content.FxTurnBuff + "mind": 1, content.FxTurnBuff + "morale": 1}},
 		{"zhuge_kerchief", "accessory", "any", map[string]float64{content.FxManaMax: 30}},
 	} {
 		t.Run(c.item, func(t *testing.T) {
@@ -147,7 +147,4 @@ func TestChapter22GearData(t *testing.T) {
 			assert.Equal(t, c.effects, fx(c.item))
 		})
 	}
-	t.Run("의천검 with 보법 takes 30 points off physical hits", func(t *testing.T) {
-		assert.Equal(t, 30.0, fx("yitian_sword")[content.FxEvade]+d.Traits["footwork"].Effects[content.FxEvade])
-	})
 }

@@ -25,7 +25,7 @@ func do(kind string, a content.Action) content.BattleEvent {
 func TestBuffIsTheSameDebuffASkillWouldGive(t *testing.T) {
 	e := battleWith(t, withEvents(do("buff", content.Action{Targets: []string{"troops"}, Stat: "attack", Value: -40, Turns: 3})))
 	for _, id := range []string{"troop#1", "troop#2"} {
-		assert.Equal(t, -40, e.unit(id).Status["attack"].Value)
+		assert.Equal(t, -e.data.Rules.BuffPercent, e.unit(id).Status["attack"].Value, "the event's -40 is a debuff, always BuffPercent")
 		assert.Equal(t, 3, e.unit(id).Status["attack"].Turns)
 	}
 	assert.Empty(t, e.unit("boss").Status, "only the named group")

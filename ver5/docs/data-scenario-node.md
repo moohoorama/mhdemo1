@@ -133,7 +133,7 @@ assets/scenario/
 | `Rank` | 직급 `rabble`(오합지졸) `recruit`(신병) `troop`(병졸) `officer`(장수) `commander`(대장) `boss`(거물). 생략하면 템플릿은 `troop`, 이름 있는 인물은 `officer`. 레벨은 스테이지 순번에서 계산한다([stage_lv_balance.md](stage_lv_balance.md) 1절). |
 | `Shift` | 직급 몫에 더하는 비율(선택). 대군이라 한 레벨 낮게 둘 때 −0.07, 두 레벨이면 −0.12. |
 | `Level` | `Rules.StageLevelBase`가 0인 규칙(시험용 묶음)에서만: 0이면 인물의 레벨, 아니면 덮어쓴다. 스테이지 레벨을 쓰는 규칙에서는 검증 실패. |
-| `Class` | 병종 덮어쓰기. 인물 병종과 같은 계열(`Class.Family`, 없으면 `Terrain`)이어야 한다. 적은 레벨이 15·30 이상이면 이 병종에서 다시 승급한다(logic-growth.md 4절). |
+| `Class` | 병종 덮어쓰기. 인물 병종과 같은 계열(`Class.Family`, 없으면 `Terrain`)이어야 한다. 적은 레벨이 20·40 이상이면 이 병종에서 다시 승급한다(logic-growth.md 4절). |
 | `Facing` | 처음 방향. `NE`, `SE`, `SW`, `NW` 중 하나. 생략하면 엔진이 전투 목표 쪽으로 돌린다([presentation-facing.md](presentation-facing.md) 3절). |
 | `HP`, `MP` | 처음 값. 생략하면 병력은 최대, 병법은 0. 최대치로 잘리고 `HP`는 1 이상, `MP`는 0 이상이어야 한다. |
 | `HPPct` | `HP` 대신 최대 병력에 대한 처음 병력 비율(1~99). 레벨이 난이도마다 달라 절댓값을 정하기 어려운 "깎인 채 시작하는 적"에 쓴다(B25). `HP`와 함께 쓸 수 없다. |
@@ -147,7 +147,7 @@ assets/scenario/
 | `Group` | 같은 이름을 가진 스폰을 이벤트 조건·`remove`가 한꺼번에 가리킨다(이름 있는 인물은 인물 ID로도 가리킬 수 있다). |
 | `Side` | 이벤트가 만드는 스폰만: `ally`(기본, AI 아군) 또는 `enemy`. |
 | `DuelFirst` | 이번 차례에 아직 안 치른 일기토 상대와 맞닿을 칸에 닿으면 AI가 그 칸으로 먼저 간다. 닿지 않으면 평소대로 움직이고, 상대를 멀리서 치지는 않는다. |
-| `Deputy` | 적·AI 동맹 장수의 부관(인물 ID). 이름 있는 NPC 장수만 둔다. 부관은 유닛 없이 주장의 레벨로 따라와 특성과 더 높은 능력치를 빌려준다([logic-traits.md](logic-traits.md) 4.2절). |
+| `Deputy` | 적·AI 동맹 장수의 부관(인물 ID). 이름 있는 NPC 장수만 둔다. 부관은 유닛 없이 주장의 레벨로 따라와 특성과 더 높은 능력치를 빌려준다([logic-traits.md](logic-traits.md) 6.3절). |
 
 `Traits`·`Equipment` 검증은 다음과 같다. 특성은 모두 정의에 있어야 한다. 장비는 모두 정의에 있고, 같은 칸(`Slot`)에 둘 이상 없으며, 무기·방어구는 결과 병종의 `Weapon`·`Armor` 형식과 맞아야 한다. 덮어쓴 특성이 `Requires`로 요구하는 선행 특성은 (덮어쓴 특성 + 장비가 주는 특성) 안에 있어야 한다. 병력·병법 최대치는 엔진이 계산하며 저장하지 않는다.
 

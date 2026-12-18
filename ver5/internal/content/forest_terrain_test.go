@@ -12,6 +12,9 @@ func TestForestStepCost(t *testing.T) {
 		t.Fatal(err)
 	}
 	for id, c := range d.Classes {
+		if c.Deprecated {
+			continue
+		}
 		want := 1
 		if slices.Contains(c.Tags, "mounted") || slices.Contains(c.Tags, "siege") {
 			want = 2

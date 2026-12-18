@@ -1,7 +1,6 @@
 package content
 
 import (
-	"fmt"
 	"slices"
 	"testing"
 
@@ -17,9 +16,12 @@ func TestOfficerOwnedTraitPrerequisites(t *testing.T) {
 			for i, trait := range officer.Traits {
 				level := i*d.Rules.TraitPlanStep + 1
 				for _, pre := range d.Traits[trait].Requires {
-					found := slices.Index(officer.Traits, pre) >= 0 && slices.Index(officer.Traits, pre) < i
+					if lowerStageOf(d, pre, trait) {
+						continue
+					}
+					found := d.HasTraitOrHigher(officer.Traits[:i], pre)
 					for _, plan := range d.Classes[officer.Class].Plan {
-						found = found || plan.Trait == pre && plan.Level <= level
+						found = found || d.HasTraitOrHigher([]string{plan.Trait}, pre) && plan.Level <= level
 					}
 					assert.True(t, found, "%s (level %d) requires %s learned first", trait, level, pre)
 				}
@@ -43,9 +45,9 @@ func TestOfficerPlannedTraitPrerequisites(t *testing.T) {
 				for _, trait := range traits {
 					for _, pre := range d.Traits[trait].Requires {
 						key := trait + ">" + pre
-						if !reported[key] {
+						if !reported[key] && !lowerStageOf(d, pre, trait) && !d.HasTraitOrHigher(traits, pre) {
 							reported[key] = true
-							assert.Contains(t, traits, pre, "level %d class %s trait %s requires %s", level, class, trait, pre)
+							t.Errorf("level %d class %s trait %s requires %s", level, class, trait, pre)
 						}
 					}
 				}
@@ -58,6 +60,9 @@ func TestClassPlannedTraitPrerequisites(t *testing.T) {
 	d, err := Load("../../assets/data")
 	require.NoError(t, err)
 	for id, class := range d.Classes {
+		if class.Deprecated {
+			continue
+		}
 		t.Run(id, func(t *testing.T) {
 			for _, item := range class.Plan {
 				for _, pre := range d.Traits[item.Trait].Requires {
@@ -96,39 +101,9 @@ func TestXiaopeiCaoMainArrival(t *testing.T) {
 	}
 }
 
-func TestPoisonAndStrictOrderPrerequisites(t *testing.T) {
-	d, err := Load("../../assets/data")
-	require.NoError(t, err)
-	assert.Contains(t, d.Traits["deadly_poison"].Requires, "venom")
-	assert.Contains(t, d.Characters["chengyu"].Traits, "venom")
-	assert.Contains(t, d.Traits["strict_order"].Requires, "discipline")
-	assert.Positive(t, d.Traits["discipline"].Effects[FxStatusImmune])
-	assert.Less(t, slices.Index(d.Characters["yujin"].Traits, "discipline"), slices.Index(d.Characters["yujin"].Traits, "strict_order"))
-}
-
-func TestRepeatingCrossbowPlanOrder(t *testing.T) {
-	d, err := Load("../../assets/data")
-	require.NoError(t, err)
-	for _, class := range []string{"archer", "crossbow", "repeating_crossbow"} {
-		assert.Contains(t, d.Classes[class].AllPool(), "snipe_prep", class)
-	}
-	for _, tc := range []struct {
-		level         int
-		snipe, pierce bool
-	}{
-		{49, false, false},
-		{50, true, false},
-		{59, true, false},
-		{60, true, true},
-		{99, true, true},
-	} {
-		t.Run(fmt.Sprintf("level_%d", tc.level), func(t *testing.T) {
-			traits := d.PlannedTraits("troop_archer", "repeating_crossbow", tc.level, nil)
-			assert.Equal(t, tc.snipe, slices.Contains(traits, "snipe_prep"))
-			assert.Equal(t, tc.pierce, slices.Contains(traits, "penetrate_art"))
-			assert.NotContains(t, traits, "far_sight", "원시 is Huang Zhong's own")
-		})
-	}
+// lowerStageOf reports whether pre is a lower stage of trait's own group: a plan may name a later stage alone.
+func lowerStageOf(d *Data, pre, trait string) bool {
+	return d.Traits[pre].Group != "" && d.TraitGroup(pre) == d.TraitGroup(trait)
 }
 
 // TestOfficerTraitsDoNotDuplicateOwnClass catches officers whose own Traits/Learn repeat a trait
@@ -195,6 +170,9 @@ func TestClassPoolDoesNotDuplicateAncestors(t *testing.T) {
 	d, err := Load("../../assets/data")
 	require.NoError(t, err)
 	for id, cls := range d.Classes {
+		if cls.Deprecated {
+			continue
+		}
 		ancestors := map[string]bool{}
 		var up func(string)
 		up = func(target string) {

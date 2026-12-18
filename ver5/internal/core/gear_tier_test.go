@@ -61,9 +61,7 @@ func TestPlainGearTierFollowsTheChapter(t *testing.T) {
 }
 
 func TestEquipmentAtFollowsChapter(t *testing.T) {
-	base, err := content.Load("../../assets/data")
-	require.NoError(t, err)
-	d, err := base.ForRuleSet(content.RuleSetReform)
+	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 
 	// Chapter 12: yujin has neither golden_breastplate (ch24) nor yujin_tally (ch35).

@@ -426,18 +426,14 @@ func slotMatches(equipSlot, slot string) bool {
 // RestoreChanged restores a state saved before the data last changed (while the game is still being
 // made, a save should outlive an edited line or map); the engine carries the data's hash from then on.
 func RestoreChanged(d *content.Data, s State) (*Engine, error) {
-	if rs := content.NormalizeRuleSet(s.RuleSet); rs != "" && d.RuleSet != rs {
-		var err error
-		if d, err = d.ForRuleSet(rs); err != nil {
-			return nil, fail("IncompatibleSave")
-		}
-	}
 	s = copyOf(s)
 	s.ContentHash = d.Hash
 	adaptCharacters(d, &s)
+	adaptStock(d, &s)
 	if s.Checkpoint != nil {
 		s.Checkpoint.ContentHash = d.Hash
 		adaptCharacters(d, s.Checkpoint)
+		adaptStock(d, s.Checkpoint)
 		if n := d.Node(s.Checkpoint.Node); n.Kind == "battle" {
 			old := s.Checkpoint.Stage
 			s.Checkpoint.Stage = d.StageIndex(n.Stage)
@@ -463,9 +459,15 @@ func reported(e *Engine, warnings []string, err error) (*Engine, error) {
 	return e, err
 }
 
+// adaptStock drops the items and stored equipment the data no longer has.
+func adaptStock(d *content.Data, s *State) {
+	maps.DeleteFunc(s.Inventory, func(id string, _ int) bool { _, ok := d.Items[id]; return !ok })
+	maps.DeleteFunc(s.Warehouse, func(id string, _ int) bool { _, ok := d.Equipment[id]; return !ok })
+}
+
 // adaptCharacters fits the party of a save to edited data: a learned trait the data dropped is forgotten, an
 // officer whose class the data moved out of his old line takes the class his level reaches on the new one, and
-// a piece of equipment the officer can no longer wear goes back to the inventory.
+// a piece of equipment the officer can no longer wear goes back to the warehouse.
 func adaptCharacters(d *content.Data, s *State) {
 	for _, o := range append(pointers(s.Characters), pointers(s.Away)...) {
 		def, ok := d.Characters[o.Def]
@@ -494,10 +496,10 @@ func adaptCharacters(d *content.Data, s *State) {
 			}
 			delete(o.Equipment, slot)
 			if _, ok := d.Equipment[eq]; ok {
-				if s.Inventory == nil {
-					s.Inventory = map[string]int{}
+				if s.Warehouse == nil {
+					s.Warehouse = map[string]int{}
 				}
-				s.Inventory[eq]++
+				s.Warehouse[eq]++
 			}
 		}
 	}
@@ -526,12 +528,6 @@ func corrupt(code, format string, a ...any) error {
 // one cell) always fails. A state that only breaks a rule (gear the class cannot carry, a status the list lacks)
 // fails too, unless lenientRestore: then the engine runs it and the mismatch comes back as a warning.
 func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, error) {
-	if rs := content.NormalizeRuleSet(s.RuleSet); rs != "" && d.RuleSet != rs {
-		var err error
-		if d, err = d.ForRuleSet(rs); err != nil {
-			return nil, nil, fail("IncompatibleSave")
-		}
-	}
 	R := d.Rules
 	if s.AI != AIPolicyVersion || !knownDifficulty(d, s.Difficulty) || s.Format != 5 || s.Core != CoreVersion || s.Rules != RulesVersion || s.Content != d.Version {
 		return nil, nil, fail("IncompatibleSave")

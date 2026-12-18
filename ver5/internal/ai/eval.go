@@ -625,7 +625,8 @@ func (x *evaluator) usesMP(u *core.UnitView) bool {
 	return false
 }
 
-// spellStats is the stats a damaging spell of mine lowers on whom it hurts (방어력 저하 and the like), in percent.
+// spellStats is the stats a damaging spell of mine lowers on whom it hurts (방어력 저하 and the like), in percent:
+// a debuff is always Rules.BuffPercent.
 func (x *evaluator) spellStats(s content.Skill) map[string]int {
 	if s.Kind != content.KindMagic {
 		return nil
@@ -634,7 +635,7 @@ func (x *evaluator) spellStats(s content.Skill) map[string]int {
 	for _, t := range x.me.Traits {
 		for k, v := range x.e.Data().Traits[t].Effects {
 			if stat, ok := strings.CutPrefix(k, content.FxSpellStat); ok && v > 0 {
-				out[stat] += int(v)
+				out[stat] = x.e.Data().Rules.BuffPercent
 			}
 		}
 	}
