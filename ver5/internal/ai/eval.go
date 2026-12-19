@@ -71,8 +71,9 @@ type evaluator struct {
 	enemyUnits []core.UnitView                   // living enemy units (cached once per rankEval)
 	victory    []string
 	vital   []string              // own units whose fall loses the battle besides the lord (a defeat goal's defeated:X)
-	goal    *walkGrid // walking distance to the area a victory goal sends me to; nil without one
-	escort  *walkGrid // walking distance to the stretch of way ahead of another unit a victory goal sends somewhere
+	goal        *walkGrid // walking distance to the area a victory goal sends me to; nil without one
+	escort      *walkGrid // walking distance to the stretch of way ahead of another unit a victory goal sends somewhere
+	victoryWalk *walkGrid // walking distance to living victory targets (bosses) when VictoryWalkPull > 0
 	clear   []string              // opponents near that stretch
 	pending bool                  // that goal's story condition does not hold yet
 	stop    content.Point         // the farthest cell this turn's move reaches along my whole walk to that goal
@@ -133,10 +134,10 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 			if x.FarmKills && x.canFarm() && !x.sub.noFarm && !x.menaces(u) {
 				w *= .6
 			} else {
-				w *= 3
+				w *= x.weights().VictoryTargetWeight
 			}
 		} else if slices.Contains(x.clear, u.ID) {
-			w *= 2
+			w *= x.weights().ClearTargetWeight
 		}
 		if x.sub.nearDefendArea(u.X, u.Y, 4) {
 			w *= x.weights().SubDefendNear
@@ -145,10 +146,10 @@ func (x *evaluator) worth(u *core.UnitView, hp int) float64 {
 		if x.FarmKills && x.canFarm() && !x.menaces(u) {
 			w *= .6
 		} else {
-			w *= 3
+			w *= x.weights().VictoryTargetWeight
 		}
 	} else if slices.Contains(x.clear, u.ID) {
-		w *= 2
+		w *= x.weights().ClearTargetWeight
 	}
 	if x.nearDefendArea(u.X, u.Y, 4) {
 		w *= 2.0
@@ -499,6 +500,9 @@ func (x *evaluator) action(c core.Command, duels bool) (float64, bool) {
 		if back := int(float64(x.e.CounterDamage(c)) / x.e.Data().Rules.CritMultiplier); back > 0 {
 			gain -= x.worth(me, me.HP) - x.worth(me, me.HP-back)
 		}
+		if ag := x.weights().AggroScale; ag != 1.0 && gain > 0 {
+			gain *= ag
+		}
 	case p.Healing > 0 || p.MPRecovery > 0:
 		var mine []*core.UnitView
 		for _, id := range p.Targets {
@@ -774,9 +778,9 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 			turns = (max(d, far(walk, c.X, c.Y)) - hi + step - 1) / step
 		}
 		wt := x.weights()
-		val := wt.MoveAttackDiscount * x.focusOf(v.ID) * (x.worth(&v, v.HP) - x.worth(&v, v.HP-hit)) * math.Pow(wt.MoveTurnDecay, float64(turns))
+		val := wt.MoveAttackDiscount * wt.AggroScale * x.focusOf(v.ID) * (x.worth(&v, v.HP) - x.worth(&v, v.HP-hit)) * math.Pow(wt.MoveTurnDecay, float64(turns))
 		if d > hi && keepBack {
-			val *= .35 // stay near the front safely instead of fleeing to map corners when no target is in range
+			val *= wt.VitalKeepBackScale // stay near the front safely instead of fleeing to map corners when no target is in range
 		}
 		if d <= hi {
 			// Account for counterattack if target survives and can strike back at distance d.
@@ -795,6 +799,21 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 		}
 	}
 	best += .01 * float64(far(walk, me.X, me.Y)-far(walk, c.X, c.Y)) // walls: a step that walks nearer breaks ties
+	if wt := x.weights(); x.victoryWalk != nil && wt.VictoryWalkPull > 0 {
+		delta := float64(far(x.victoryWalk, me.X, me.Y) - far(x.victoryWalk, c.X, c.Y))
+		pull := wt.VictoryWalkPull * x.worth(me, me.HP) / float64(step)
+		if keepBack {
+			pull *= 0.4
+		}
+		best += pull * delta
+	} else if wt.RoutWalkPull > 0 && x.goal == nil && me.Faction == "ally" {
+		delta := float64(far(walk, me.X, me.Y) - far(walk, c.X, c.Y))
+		pull := wt.RoutWalkPull * x.worth(me, me.HP) / float64(step)
+		if keepBack {
+			pull *= 0.35
+		}
+		best += pull * delta
+	}
 	best += x.positionBonus(content.Point{X: c.X, Y: c.Y})
 	if id := x.e.DuelAt(me.ID, c.X, c.Y); duels && id != "" {
 		for _, d := range x.o.Map.Duels {
@@ -821,6 +840,10 @@ func (x *evaluator) move(c core.Command, walk *walkGrid, duels bool) float64 {
 				capVal = max(1.25, wt.SubGoalAreaCap*1.15) * w
 			} else if keepBack {
 				capVal = wt.SubGoalVitalCap * w
+			}
+			if !keepBack && far(x.sub.goalArea, c.X, c.Y) > 0 && x.W > 0 {
+				// Never suicide into lethal range while merely walking toward an objective area.
+				capVal = min(capVal, 0.85*x.W*w)
 			}
 			best += min(capVal, max(-capVal, (capVal/fStep)*delta))
 			if x.onWay && x.stop == (content.Point{X: c.X, Y: c.Y}) && (!keepBack || (me.HP*10 >= me.Stats.MaxHP*7 && (x.sub.goalLeaves || x.incoming(me, content.Point{X: c.X, Y: c.Y}) == 0))) {
@@ -1164,6 +1187,17 @@ func rankEval(e *core.Engine, o core.Observation, me *core.UnitView, options []c
 	}
 	if x.sub != nil && x.sub.clearGoal {
 		x.goal, x.escort, x.clear, x.onWay = nil, nil, nil, false
+	}
+	if x.weights().VictoryWalkPull > 0 && len(x.victory) > 0 && me.Faction == "ally" && x.goal == nil {
+		var bossPts []content.Point
+		for _, en := range x.enemyUnits {
+			if slices.Contains(x.victory, en.ID) {
+				bossPts = append(bossPts, content.Point{X: en.X, Y: en.Y})
+			}
+		}
+		if len(bossPts) > 0 {
+			x.victoryWalk = walkingFrom(e, o, me, bossPts)
+		}
 	}
 	if x.sub != nil && (x.sub.rushLimit > 0 || x.sub.goalLeaves) && len(x.sub.goalCells) > 0 && far(x.sub.goalArea, me.X, me.Y) > 0 && !me.Moved {
 		if (x.sub.goalLeaves && me.HP*10 >= me.Stats.MaxHP*5) || (!lord(x.e, *me) && !slices.Contains(x.vital, me.ID)) || (x.e.Data().Classes[me.Class].Move >= 6 && me.HP*10 >= me.Stats.MaxHP*7) {

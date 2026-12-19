@@ -183,8 +183,8 @@
   },
   "maliang": {
    "Where": "elsewhere",
-   "Place": "성도 · 관아",
-   "Reason": "익주 행정과 문서를 정리하고 있다"
+   "Place": "형주 · 강릉",
+   "Reason": "관우 곁에서 형주 군정과 문서를 보좌하고 있다"
   },
   "masu": {
    "Where": "elsewhere",
@@ -193,8 +193,8 @@
   },
   "jiangwan": {
    "Where": "elsewhere",
-   "Place": "성도 · 관아",
-   "Reason": "후방 행정을 돕고 있다"
+   "Place": "형주 · 강릉",
+   "Reason": "형주 후방 행정과 군량 보급을 챙기고 있다"
   },
   "jianyong": {
    "Where": "elsewhere",
@@ -215,6 +215,11 @@
    "Where": "elsewhere",
    "Place": "성도 · 관아",
    "Reason": "성도 외교·행정을 돕고 있다"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "형주 · 강릉",
+   "Reason": "관우 휘하에서 형주 방비를 맡고 있다"
   }
  }
 }

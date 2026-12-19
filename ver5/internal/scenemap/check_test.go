@@ -30,11 +30,11 @@ func TestCheck(t *testing.T) {
 	t.Run("a wide object close to the wall in front of it", func(t *testing.T) {
 		m, c := load(t, "S_xiangyang")
 		assert.Empty(t, Check(m, c), "the map as it is")
-		m.Objects = append(m.Objects, Object{Name: "house_tile_x", U: 44, V: 39}, Object{Name: "house_tile", U: 44, V: 37},
-			Object{Name: "house_tile", U: 25, V: 36}, Object{Name: "stree_plum_0", U: 30, V: 39})
+		m.Objects = append(m.Objects, Object{Name: "house_tile_x", U: 56, V: 49}, Object{Name: "house_tile", U: 56, V: 47},
+			Object{Name: "house_tile", U: 30, V: 46}, Object{Name: "stree_plum_0", U: 42, V: 49})
 		assert.Equal(t, []Problem{
-			{44, 39, "house_tile_x가 앞쪽 성벽과 2칸 이내"},
-			{44, 37, "house_tile가 앞쪽 성벽과 2칸 이내"},
+			{56, 49, "house_tile_x가 앞쪽 성벽과 2칸 이내"},
+			{56, 47, "house_tile가 앞쪽 성벽과 2칸 이내"},
 		}, Check(m, c))
 	})
 }

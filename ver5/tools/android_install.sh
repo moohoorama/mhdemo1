@@ -5,7 +5,7 @@
 adb=$1
 apk=$2
 if [ -n "$ANDROID_SERIAL" ]; then
-	exec "$adb" -s "$ANDROID_SERIAL" install -r "$apk"
+	exec "$adb" -s "$ANDROID_SERIAL" install -r --no-incremental "$apk"
 fi
 seen=" "
 done_any=0
@@ -15,7 +15,7 @@ for conn in $("$adb" devices | awk 'NR > 1 && $2 == "device" { print $1 }'); do
 	[ -n "$hw" ] || hw=$conn
 	case "$seen" in *" $hw "*) echo "skip $conn (same device as before: $hw)"; continue ;; esac
 	seen="$seen$hw "
-	if "$adb" -s "$conn" install -r "$apk"; then
+	if "$adb" -s "$conn" install -r --no-incremental "$apk"; then
 		echo "installed on $conn ($hw)"
 		done_any=1
 	else

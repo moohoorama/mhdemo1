@@ -29,9 +29,10 @@ var (
 	seedsFlag   = flag.String("seeds", "1", "campaign seeds, comma-separated")
 	// 기본 플레이어: rule(일반 규칙) | growth(성장 중심) | sub(부목표 중심)
 	// 특수용 플레이어: base(구 기준선) | evo(진화 유전자) | search(탐색 롤아웃) | value(가치망) | policy(정책망) | neural(공동 학습 신경망)
-	playerFlag  = flag.String("player", "rule", "기본: rule | deep | growth | sub / 특수용: base | evo | search | value | policy | neural")
+	playerFlag  = flag.String("player", "rule", "기본: rule | deep | rushdeep | campaigndeep | growth | sub / 특수용: base | rush | evo | search | value | policy | neural")
 	weightNet   = flag.String("weight-net", "docs/tools-ai-deep-weights.json", "deep: ContextWeightNet JSON weights")
-	completeNet = flag.String("complete-net", "docs/tools-ai-complete-deep-weights.json", "completedeep: CompleteWeightNet JSON weights")
+	rushNet     = flag.String("rush-net", "docs/tools-ai-rush-deep-weights.json", "rushdeep: RushWeightNet JSON weights")
+	campaignNet = flag.String("campaign-net", "docs/tools-ai-campaign-deep-weights.json", "campaigndeep: CampaignWeightNet JSON weights")
 	battleModel = flag.String("battle-model", "assets/autoplay/battle.json", "neural: battle policy and value networks")
 	genomeFlag  = flag.String("genome", "reports/autoplay/genome.json", "the tuned genome (evo and the players built on it)")
 	stages      = flag.Int("stages", 0, "battles to fight at most; 0 all")
@@ -390,18 +391,26 @@ func player(d *content.Data, name string) autoplay.Player {
 		var net ai.ContextWeightNet
 		check(json.Unmarshal(raw, &net))
 		return &autoplay.RulePlayer{Label: "deep", D: d, G: g, WeightNet: &net}
+	case "rushdeep":
+		g, err := autoplay.Strategy(autoplay.DefaultGenome(), *strategy)
+		check(err)
+		raw, err := os.ReadFile(*rushNet)
+		check(err)
+		var net ai.RushWeightNet
+		check(json.Unmarshal(raw, &net))
+		return &autoplay.RulePlayer{Label: "rushdeep", D: d, G: g, RushNet: &net}
 	case "growth":
 		return autoplay.NewGrowthPlayer(d)
 	case "sub":
 		return autoplay.NewSubPlayer(d)
-	case "completedeep":
-		raw, err := os.ReadFile(*completeNet)
+	case "campaigndeep", "campaign":
+		raw, err := os.ReadFile(*campaignNet)
 		check(err)
-		var net ai.CompleteWeightNet
+		var net ai.CampaignWeightNet
 		check(json.Unmarshal(raw, &net))
 		sp := autoplay.NewSubPlayer(d)
-		sp.Label = "completedeep"
-		sp.CompleteNet = &net
+		sp.Label = "campaigndeep"
+		sp.CampaignNet = &net
 		return sp
 	case "evo":
 		return &autoplay.RulePlayer{Label: "evo", D: d, G: genome()}

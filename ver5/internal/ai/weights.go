@@ -27,8 +27,14 @@ type Weights struct {
 	SubKillPull        float64 `json:"sub_kill_pull"`        // default 0.35
 	SubProtectPull     float64 `json:"sub_protect_pull"`     // default 0.30
 	SubKillWorth       float64 `json:"sub_kill_worth"`       // default 3.50
-	SubDefendNear      float64 `json:"sub_defend_near"`      // default 2.50
-	SubAvoidPen        float64 `json:"sub_avoid_pen"`        // default 20.0
+	SubDefendNear       float64 `json:"sub_defend_near"`       // default 2.50
+	SubAvoidPen         float64 `json:"sub_avoid_pen"`         // default 20.0
+	VictoryTargetWeight float64 `json:"victory_target_weight"` // default 3.0
+	ClearTargetWeight   float64 `json:"clear_target_weight"`   // default 2.0
+	AggroScale          float64 `json:"aggro_scale"`           // default 1.0
+	VictoryWalkPull     float64 `json:"victory_walk_pull"`     // default 0.0
+	RoutWalkPull        float64 `json:"rout_walk_pull"`        // default 0.0
+	VitalKeepBackScale  float64 `json:"vital_keep_back_scale"` // default 0.35
 }
 
 var defaultWeights = Weights{
@@ -56,8 +62,14 @@ var defaultWeights = Weights{
 	SubKillPull:        0.35,
 	SubProtectPull:     0.30,
 	SubKillWorth:       3.50,
-	SubDefendNear:      2.50,
-	SubAvoidPen:        20.0,
+	SubDefendNear:       2.50,
+	SubAvoidPen:         20.0,
+	VictoryTargetWeight: 3.0,
+	ClearTargetWeight:   2.0,
+	AggroScale:          1.0,
+	VictoryWalkPull:     0.0,
+	RoutWalkPull:        0.0,
+	VitalKeepBackScale:  0.35,
 }
 
 // DefaultWeights returns a copy of the baseline AI weights.
@@ -101,6 +113,12 @@ func (w Weights) ToSlice() []float64 {
 		w.SubKillWorth,
 		w.SubDefendNear,
 		w.SubAvoidPen,
+		w.VictoryTargetWeight,
+		w.ClearTargetWeight,
+		w.AggroScale,
+		w.VictoryWalkPull,
+		w.RoutWalkPull,
+		w.VitalKeepBackScale,
 	}
 }
 
@@ -146,6 +164,14 @@ func WeightsFromSlice(s []float64) Weights {
 		w.SubKillWorth = clamp(s[23], 1.5, 10.0)
 		w.SubDefendNear = clamp(s[24], 1.0, 6.0)
 		w.SubAvoidPen = clamp(s[25], 5.0, 50.0)
+	}
+	if len(s) >= 32 {
+		w.VictoryTargetWeight = clamp(s[26], 1.5, 15.0)
+		w.ClearTargetWeight = clamp(s[27], 1.0, 8.0)
+		w.AggroScale = clamp(s[28], 0.5, 3.0)
+		w.VictoryWalkPull = clamp(s[29], 0.0, 1.5)
+		w.RoutWalkPull = clamp(s[30], 0.0, 1.2)
+		w.VitalKeepBackScale = clamp(s[31], 0.1, 1.2)
 	}
 	return w
 }

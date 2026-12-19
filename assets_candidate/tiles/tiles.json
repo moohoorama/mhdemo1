@@ -25397,6 +25397,25 @@
      3
     ]
    }
+  },
+  "go_table": {
+   "file": "tiles/go_table.png",
+   "size": [
+    35,
+    27
+   ],
+   "pivot": [
+    18,
+    18
+   ],
+   "layer": "object",
+   "shadow_mask": {
+    "file": "tiles/go_table_shadow.png",
+    "pivot": [
+     16,
+     8
+    ]
+   }
   }
  }
 }

@@ -2,6 +2,7 @@
 package mobile
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"sync"
@@ -24,6 +25,11 @@ var apkPackPath string
 var apkPackOffset int64
 var apkPackLength int64
 var bootTracker *gui.BootTracker
+var savesDir string
+var activeGame *gui.Game
+var crashReportOnce sync.Once
+var crashReportID int64
+var crashReportErr error
 
 // BootProgress receives human-readable loading stage labels on Android while StartWithProgress runs.
 type BootProgress interface {
@@ -69,6 +75,7 @@ func StartWithProgress(root, zone string, cb BootProgress) error {
 		bootTracker = bt
 
 		setZone(zone)
+		savesDir = filepath.Join(root, "saves")
 		assetsDir := filepath.Join(root, "runtime", "assets")
 		if apkPackPath != "" && apkPackLength > 0 {
 			bt.Step("pack_mount", "에셋 팩 여는 중…")
@@ -105,6 +112,7 @@ func StartWithProgress(root, zone string, cb BootProgress) error {
 			return
 		}
 		g.EnableSoundAsync()
+		activeGame = g
 		bt.Step("ebiten_attach", "화면 준비 중…")
 		g.SetBootTracker(bt)
 		ebitenmobile.SetGame(g)
@@ -153,4 +161,14 @@ func SubmitTextInput(reqID int, ok bool, text string) {
 // SubmitOAuthCode delivers the Google OAuth authorization code from an Android deep link.
 func SubmitOAuthCode(code, errMsg string) {
 	gui.SubmitAndroidOAuthCode(code, errMsg)
+}
+
+// ReportCrash uploads a fatal startup or runtime error to /v1/bug-reports once per process.
+func ReportCrash(errText string) (int64, error) {
+	crashReportOnce.Do(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		crashReportID, crashReportErr = gui.ReportCrash(ctx, savesDir, "android", bootDevice, errText, activeGame)
+	})
+	return crashReportID, crashReportErr
 }

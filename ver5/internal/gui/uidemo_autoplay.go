@@ -9,6 +9,7 @@ import (
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"srpg/internal/core"
+	"srpg/internal/replay"
 )
 
 func init() { demos["autoplay"] = demoAutoplay }
@@ -136,17 +137,36 @@ func demoAutoplay(d *Demo) error {
 			}
 			return
 		}
-		step := rec.steps[next]
 		before := e.Observe()
-		r, err := applyAutoplayRecord(e, step)
-		if err != nil {
-			d.err = err
-			return
+		turn, army := before.Turn, before.Army
+		actions := []*replay.Action{}
+		events := []core.Event{}
+		for next < len(rec.steps) {
+			o := e.Observe()
+			if len(actions) > 0 && (o.Phase != "battle" || o.Turn != turn || o.Army != army) {
+				break
+			}
+			step := rec.steps[next]
+			var a *replay.Action
+			if n := len(actions); n > 0 && actions[n-1].Actor == step.Command.Actor && step.Command.Actor != "" && !actions[n-1].Barrier {
+				a = actions[n-1]
+			} else {
+				a = replay.New(o, step.Command.Actor)
+				actions = append(actions, a)
+			}
+			r, err := applyAutoplayRecord(e, step)
+			if err != nil {
+				d.err = err
+				return
+			}
+			next++
+			a.Add(step.Command, r.Events)
+			events = append(events, r.Events...)
+			g.logCommand(step.Command, r.Events)
 		}
-		next++
-		g.logCommand(step.Command, r.Events)
-		g.record(&before, r.Events)
-		g.replayOne(before, step.Command, r.Events)
+		replay.Link(actions)
+		g.record(&before, events)
+		g.player.PlayAI(before, actions, e.Observe())
 	}
 	return nil
 }

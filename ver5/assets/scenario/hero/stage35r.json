@@ -1,6 +1,6 @@
 {
  "ID": "B35R",
- "Name": "정군산 전투 · 노장의 깃발",
+ "Name": "정군산 전투",
  "Faction": "wei",
  "Weather": "wind",
  "WindDir": "S",
@@ -43,7 +43,8 @@
   "jianyong",
   "sunqian",
   "mizhu",
-  "yiji"
+  "yiji",
+  "fangong"
  ],
  "Victory": [
   {

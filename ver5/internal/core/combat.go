@@ -411,21 +411,22 @@ type blow struct {
 
 // strike is one blow: hit, critical and damage, with a missed blow still landing a share of it for 급소-like traits.
 // It reports the damage dealt, whether the blow hit and whether it was critical.
-// effectiveHit applies the difficulty's hidden hit-chance bias to raw (displayed) hit chance.
+// effectiveHit applies the difficulty's hidden hit-chance blend ratio to raw (displayed) hit chance:
+// ally attacks blend toward 100% (raw*(1-r) + 100*r) and enemy attacks blend toward 0% (raw*(1-r)).
 // Chances at 0% or 100% are never altered. Only hostile pairs are biased in the player's favor.
 func (e *Engine) effectiveHit(u, v *Unit, raw float64) float64 {
 	if raw <= 0 || raw >= 100 || u.Faction == v.Faction {
 		return raw
 	}
-	bias := float64(e.difficulty().HitBias)
-	if bias == 0 {
+	r := e.difficulty().HitBias
+	if r <= 0 {
 		return raw
 	}
 	if u.Faction == "ally" {
-		return clamp(raw+bias, 0, 100)
+		return clamp(raw*(1-r)+100*r, 0, 100)
 	}
 	if v.Faction == "ally" {
-		return clamp(raw-bias, 0, 100)
+		return clamp(raw*(1-r), 0, 100)
 	}
 	return raw
 }
@@ -441,29 +442,33 @@ func (e *Engine) blowDamage(u, v *Unit, s content.Skill, b blow, crit bool) int 
 	return int(math.Floor(e.bulwark(v, d)))
 }
 
-// luckCrit adjusts a non-forced, non-0%/100% critical roll under LuckBias:
-// an enemy critical that would fell an ally never triggers; an ally critical that would fell an enemy always triggers.
-func (e *Engine) luckCrit(u, v *Unit, s content.Skill, b blow, rawCrit float64, crit bool) bool {
-	if !e.difficulty().LuckBias || rawCrit <= 0 || rawCrit >= 100 || u.Faction == v.Faction {
-		return crit
+// effectiveCrit adjusts a non-0%/100% critical chance when a critical blow would be lethal:
+// under LuckBias "both" or "defense", lethal enemy crits are halved (raw/2);
+// under LuckBias "both", lethal ally crits are averaged with 100% ((raw+100)/2).
+func (e *Engine) effectiveCrit(u, v *Unit, s content.Skill, b blow, rawCrit float64) float64 {
+	lb := e.difficulty().LuckBias
+	if lb == "" || rawCrit <= 0 || rawCrit >= 100 || u.Faction == v.Faction {
+		return rawCrit
 	}
 	if e.blowDamage(u, v, s, b, true) < v.HP {
-		return crit
+		return rawCrit
 	}
-	if v.Faction == "ally" {
-		return false
+	if v.Faction == "ally" && (lb == "both" || lb == "defense") {
+		return rawCrit / 2
 	}
-	if u.Faction == "ally" && !e.has(v, content.FxCritImmune) {
-		return true
+	if u.Faction == "ally" && lb == "both" && !e.has(v, content.FxCritImmune) {
+		return (rawCrit + 100) / 2
 	}
-	return crit
+	return rawCrit
 }
 
-// luckDouble adjusts a non-forced, non-0%/100% double-attack decision after the first strike under LuckBias:
-// an enemy double strike that would fell an ally never triggers; an ally double strike that would fell an enemy always triggers.
-func (e *Engine) luckDouble(u *Unit, vs []*Unit, s content.Skill, share map[string]float64, x ext, derived bool, rawDouble float64, doSecond bool) bool {
-	if !e.difficulty().LuckBias || rawDouble <= 0 || rawDouble >= 100 {
-		return doSecond
+// effectiveDouble adjusts a non-0%/100% double-attack chance when the second strike would be lethal:
+// under LuckBias "both" or "defense", lethal enemy doubles are halved (raw/2);
+// under LuckBias "both", lethal ally doubles are averaged with 100% ((raw+100)/2).
+func (e *Engine) effectiveDouble(u *Unit, vs []*Unit, s content.Skill, share map[string]float64, x ext, derived bool, rawDouble float64) float64 {
+	lb := e.difficulty().LuckBias
+	if lb == "" || rawDouble <= 0 || rawDouble >= 100 {
+		return rawDouble
 	}
 	secondMult := e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
 	for _, v := range vs {
@@ -474,14 +479,14 @@ func (e *Engine) luckDouble(u *Unit, vs []*Unit, s content.Skill, share map[stri
 		if e.blowDamage(u, v, s, b, false) < v.HP {
 			continue
 		}
-		if v.Faction == "ally" {
-			return false
+		if v.Faction == "ally" && (lb == "both" || lb == "defense") {
+			return rawDouble / 2
 		}
-		if u.Faction == "ally" && !e.has(v, content.FxDoubleWard) {
-			return true
+		if u.Faction == "ally" && lb == "both" && !e.has(v, content.FxDoubleWard) {
+			return (rawDouble + 100) / 2
 		}
 	}
-	return doSecond
+	return rawDouble
 }
 
 func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
@@ -506,8 +511,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		crit = e.critForced(u, v, s)
 		if !crit {
 			rawCrit := e.critChance(u, v, s)
-			crit = float64(e.rand(100)) < rawCrit
-			crit = e.luckCrit(u, v, s, b, rawCrit, crit)
+			crit = float64(e.rand(100)) < e.effectiveCrit(u, v, s, b, rawCrit)
 		}
 		if crit && e.has(v, content.FxCritImmune) || b.second && e.has(v, content.FxDoubleWard) {
 			hit, crit = false, false
@@ -631,18 +635,15 @@ func (e *Engine) leech(u *Unit, dealt int) {
 func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[string]float64, x ext, derived, knocks, twice bool) map[string]int {
 	rawDouble := e.doubleChance(u, aim, s)
 	forceSecond := twice || s.Strikes > 1
-	doSecond := forceSecond
+	doubleRoll := 0.0
 	if !forceSecond {
-		doSecond = float64(e.rand(100)) < rawDouble
+		doubleRoll = float64(e.rand(100))
 	}
 	dealt := map[string]int{}
 	var marked []*Unit
 	for i := 0; i < 2; i++ {
 		if i == 1 {
-			if !forceSecond {
-				doSecond = e.luckDouble(u, vs, s, share, x, derived, rawDouble, doSecond)
-			}
-			if !doSecond {
+			if !forceSecond && doubleRoll >= e.effectiveDouble(u, vs, s, share, x, derived, rawDouble) {
 				break
 			}
 		}

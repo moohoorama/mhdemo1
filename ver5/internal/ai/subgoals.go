@@ -36,12 +36,17 @@ type subPlan struct {
 }
 
 func buildSubPlan(x *evaluator) *subPlan {
-	if !x.SubGoals || x.me.Faction != "ally" {
+	if x.me.Faction != "ally" || x.o.Map == nil {
 		return nil
 	}
 	subs := x.o.Map.Sub
-	if len(subs) == 0 {
-		return nil
+	if !x.SubGoals || len(subs) == 0 {
+		sp := &subPlan{}
+		applyVictoryAreaPlan(x, sp)
+		if sp.goalArea == nil && !sp.clearGoal {
+			return nil
+		}
+		return sp
 	}
 	done := x.e.SubDone()
 	sp := &subPlan{
@@ -517,23 +522,84 @@ func buildSubPlan(x *evaluator) *subPlan {
 	}
 	// Victory flag-capture areas (e.g., capture depots before escaping) and fled:me escape areas.
 	if sp.duelTarget == "" && sp.goalArea == nil {
-		var uncapturedAreas []int
-		var myFleeArea int
-		for _, vg := range x.o.Map.Victory {
-			allFlagsDone := true
-			for _, cond := range vg.If {
-				if strings.HasPrefix(cond, "flag:") {
-					fn := strings.TrimPrefix(cond, "flag:")
-					if x.o.Flags[fn] == 0 && x.o.PendingFlags[fn] == 0 {
-						allFlagsDone = false
-						for _, ev := range x.o.Map.Events {
-							if !eventSetsFlag(ev, fn) {
-								continue
-							}
-							for _, ec := range ev.If {
-								if strings.HasPrefix(ec, "at:ally:") {
-									if a, err := strconv.Atoi(strings.TrimPrefix(ec, "at:ally:")); err == nil && !slices.Contains(uncapturedAreas, a) {
-										uncapturedAreas = append(uncapturedAreas, a)
+		applyVictoryAreaPlan(x, sp)
+	}
+	if len(sp.defendAreas) > 0 {
+		sp.defendCells = map[content.Point]bool{}
+		for _, a := range sp.defendAreas {
+			for _, p := range stageAreaCells(x.o.Map, a) {
+				sp.defendCells[p] = true
+			}
+		}
+	}
+	if len(sp.avoidAreas) > 0 {
+		sp.avoidCells = map[content.Point]bool{}
+		for _, a := range sp.avoidAreas {
+			for _, p := range stageAreaCells(x.o.Map, a) {
+				sp.avoidCells[p] = true
+			}
+		}
+	}
+	if !sp.delayWin && (len(sp.protect) > 0 || len(sp.defendAreas) > 0 || len(sp.avoidAreas) > 0 || sp.rushLimit > 0) {
+		sp.noFarm = true
+	}
+	return sp
+}
+
+// eventLeavesUnit reports whether ev contains a cutscene leave step for unitID.
+func eventLeavesUnit(ev content.BattleEvent, unitID string) bool {
+	for _, a := range ev.Do {
+		if a.Kind == "cutscene" {
+			for _, grp := range a.Steps {
+				for _, st := range grp {
+					if st.Kind == "leave" && st.Unit == unitID {
+						return true
+					}
+				}
+			}
+		}
+	}
+	return false
+}
+
+// applyVictoryAreaPlan guides allies to capture prerequisite Victory flag areas
+// (e.g. "flag:..." set by "at:ally:<area>" or "at:<unit>:<area>") and then escape via "fled:<me>" areas.
+// It runs for all ally evaluators regardless of SubGoals because these are main Victory conditions.
+func applyVictoryAreaPlan(x *evaluator, sp *subPlan) {
+	type reqArea struct {
+		area int
+		unit string // "" for any ally ("at:ally:<area>"), or specific unit ID ("at:<id>:<area>")
+	}
+	var uncaptured []reqArea
+	var myFleeArea int
+	for _, vg := range x.o.Map.Victory {
+		for _, cond := range vg.If {
+			if strings.HasPrefix(cond, "flag:") {
+				fn := strings.TrimPrefix(cond, "flag:")
+				if x.o.Flags[fn] == 0 && x.o.PendingFlags[fn] == 0 {
+					for _, ev := range x.o.Map.Events {
+						if !eventSetsFlag(ev, fn) {
+							continue
+						}
+						for _, ec := range ev.If {
+							if strings.HasPrefix(ec, "at:") {
+								parts := strings.Split(ec, ":")
+								if len(parts) == 3 {
+									if a, err := strconv.Atoi(parts[2]); err == nil {
+										u := parts[1]
+										if u == "ally" {
+											u = ""
+										}
+										exists := false
+										for _, ra := range uncaptured {
+											if ra.area == a && ra.unit == u {
+												exists = true
+												break
+											}
+										}
+										if !exists {
+											uncaptured = append(uncaptured, reqArea{area: a, unit: u})
+										}
 									}
 								}
 							}
@@ -541,27 +607,71 @@ func buildSubPlan(x *evaluator) *subPlan {
 					}
 				}
 			}
-			for _, cond := range vg.If {
-				if cond == "fled:"+x.me.ID {
-					for _, ev := range x.o.Map.Events {
-						for _, ec := range ev.If {
-							if strings.HasPrefix(ec, "at:"+x.me.ID+":") {
-								if a, err := strconv.Atoi(strings.TrimPrefix(ec, "at:"+x.me.ID+":")); err == nil {
-									myFleeArea = a
-								}
+		}
+		for _, cond := range vg.If {
+			if cond == "fled:"+x.me.ID {
+				for _, ev := range x.o.Map.Events {
+					if !eventLeavesUnit(ev, x.me.ID) {
+						continue
+					}
+					for _, ec := range ev.If {
+						if strings.HasPrefix(ec, "at:"+x.me.ID+":") {
+							if a, err := strconv.Atoi(strings.TrimPrefix(ec, "at:"+x.me.ID+":")); err == nil {
+								myFleeArea = a
 							}
 						}
 					}
 				}
 			}
-			_ = allFlagsDone
 		}
-		if len(uncapturedAreas) > 0 {
-			sp.clearGoal = true
+	}
+	if len(uncaptured) > 0 {
+		sp.clearGoal = true
+		mustFlee := map[string]bool{}
+		for _, vg := range x.o.Map.Victory {
+			for _, cond := range vg.If {
+				if strings.HasPrefix(cond, "fled:") {
+					mustFlee[strings.TrimPrefix(cond, "fled:")] = true
+				}
+			}
+		}
+		// Check if any uncaptured area specifically requires this unit, or if all require OTHER specific units.
+		var mySpecific []int
+		var anyAlly []int
+		var otherSpecific []int
+		for _, ra := range uncaptured {
+			if ra.unit == x.me.ID {
+				mySpecific = append(mySpecific, ra.area)
+			} else if ra.unit == "" {
+				anyAlly = append(anyAlly, ra.area)
+			} else {
+				otherSpecific = append(otherSpecific, ra.area)
+			}
+		}
+		var chosen []content.Point
+		if len(mySpecific) > 0 {
+			// This unit is specifically required at an area (e.g. Huang Zhong at Wan Castle granary).
+			slices.Sort(mySpecific)
+			chosen = stageAreaCells(x.o.Map, mySpecific[0])
+		} else if len(anyAlly) == 0 && len(otherSpecific) > 0 {
+			// Prerequisite area requires a DIFFERENT specific unit.
+			if mustFlee[x.me.ID] && myFleeArea > 0 {
+				// Another must-flee unit (e.g. Zhao Yun on the decoy flank) heads straight back to its escape area!
+				chosen = stageAreaCells(x.o.Map, myFleeArea)
+				sp.goalLeaves = true
+			} else {
+				// Non-flee escorts push toward the required unit's objective area to clear the path.
+				slices.Sort(otherSpecific)
+				chosen = stageAreaCells(x.o.Map, otherSpecific[0])
+			}
+		} else {
+			var uncapturedAreas []int
+			for _, ra := range uncaptured {
+				if !slices.Contains(uncapturedAreas, ra.area) {
+					uncapturedAreas = append(uncapturedAreas, ra.area)
+				}
+			}
 			slices.Sort(uncapturedAreas)
-			// If me is already standing in an uncaptured area, hold it until the flag triggers;
-			// otherwise partition non-AI allies across uncaptured areas so multiple areas are captured in parallel.
-			var chosen []content.Point
 			mePt := content.Point{X: x.me.X, Y: x.me.Y}
 			for _, a := range uncapturedAreas {
 				cells := stageAreaCells(x.o.Map, a)
@@ -586,117 +696,54 @@ func buildSubPlan(x *evaluator) *subPlan {
 					}
 				}
 				if len(open) > 0 {
-					// Identify units that must escape (fled:X in Victory) so they stay on the closest
-					// uncaptured areas near the exit while non-escaping allies push to the farther areas.
-					mustFlee := map[string]bool{}
-					for _, vg := range x.o.Map.Victory {
-						for _, cond := range vg.If {
-							if strings.HasPrefix(cond, "fled:") {
-								mustFlee[strings.TrimPrefix(cond, "fled:")] = true
-							}
+					slices.Sort(open)
+					type aInfo struct {
+						id   string
+						move int
+					}
+					var nonFlee []aInfo
+					for _, u := range x.allyUnits {
+						if !u.AI && !mustFlee[u.ID] {
+							nonFlee = append(nonFlee, aInfo{id: u.ID, move: x.e.Data().Classes[u.Class].Move})
 						}
 					}
-					// Keep open area order deterministic (Area ID). Ranged must-flee units (e.g. horse_crossbow)
-					// stay out of solo depot rushes until flags are done; melee/non-flee allies partition fastest-first
-					// across farthest-first areas (12 -> 11 -> 10).
-					slices.Sort(open)
-					myLo, _ := x.e.AttackRange(x.me.ID)
-					if mustFlee[x.me.ID] && myLo >= 2 {
-						// Pure-ranged escape-vital unit (lo>=2, cannot melee counter) stays safe with the party until flags are captured.
-						nonFleeAlive := 0
-						for _, u := range x.allyUnits {
-							if !u.AI && !mustFlee[u.ID] {
-								nonFleeAlive++
-							}
+					slices.SortFunc(nonFlee, func(a, b aInfo) int {
+						if a.move != b.move {
+							return b.move - a.move
 						}
-						if nonFleeAlive == 0 {
-							chosen = stageAreaCells(x.o.Map, open[0])
-						}
+						return strings.Compare(a.id, b.id)
+					})
+					if mustFlee[x.me.ID] {
+						chosen = stageAreaCells(x.o.Map, open[0])
 					} else {
-						// Vital must-flee units (e.g. Zhao Yun) take the closest open area near the exit;
-						// non-vital allies stay stably committed to the farthest open areas (2+ on the farthest
-						// area so they survive the push and never flip targets when closer areas are captured).
-						if mustFlee[x.me.ID] {
-							chosen = stageAreaCells(x.o.Map, open[0])
+						myRank := -1
+						for i, a := range nonFlee {
+							if a.id == x.me.ID {
+								myRank = i
+								break
+							}
+						}
+						if sp.rushLimit > 0 && len(open) >= 3 && len(nonFlee) >= 6 && myRank >= 0 {
+							idx := (len(open) - 1) - ((myRank / 2) % len(open))
+							chosen = stageAreaCells(x.o.Map, open[idx])
 						} else {
-							type aInfo struct {
-								id   string
-								move int
-							}
-							var nonFlee []aInfo
-							for _, u := range x.allyUnits {
-								if !u.AI && !mustFlee[u.ID] {
-									nonFlee = append(nonFlee, aInfo{id: u.ID, move: x.e.Data().Classes[u.Class].Move})
-								}
-							}
-							slices.SortFunc(nonFlee, func(a, b aInfo) int {
-								if a.move != b.move {
-									return b.move - a.move
-								}
-								return strings.Compare(a.id, b.id)
-							})
-							myRank := -1
-							for i, a := range nonFlee {
-								if a.id == x.me.ID {
-									myRank = i
-									break
-								}
-							}
-							// When rushing 3+ open areas simultaneously (e.g. 4-city timed capture), distribute
-							// non-flee fighters across all open areas (2 per area) so they capture in parallel.
-							if sp.rushLimit > 0 && len(open) >= 3 && myRank >= 0 {
-								idx := (len(open) - 1) - ((myRank / 2) % len(open))
-								chosen = stageAreaCells(x.o.Map, open[idx])
-							} else if len(mustFlee) > 0 && len(open) >= 2 && myRank >= 0 {
-								// When vital must-flee units (e.g. Zhao Yun) are capturing open[0], assign at least one
-								// non-flee ally to open[0] as well so the vital unit never pushes into a guarded depot solo.
-								idx := (len(open) - 1) - (myRank % len(open))
-								chosen = stageAreaCells(x.o.Map, open[idx])
-							} else {
-								// Send ranks 0..1 (or all if only 1 open area) to the farthest area open[len-1],
-								// and the remaining non-flee allies to the next farthest area open[len-2].
-								farIdx := len(open) - 1
-								if myRank >= 2 && len(open) >= 2 {
-									farIdx = len(open) - 2
-								}
-								chosen = stageAreaCells(x.o.Map, open[farIdx])
-							}
+							chosen = stageAreaCells(x.o.Map, open[0])
 						}
 					}
 				}
 			}
-			if len(chosen) > 0 {
-				sp.goalArea, _ = goalRoute(x.e, x.o, x.me, chosen)
-				sp.goalCells = chosen
-			}
-		} else if myFleeArea > 0 {
-			if cells := stageAreaCells(x.o.Map, myFleeArea); len(cells) > 0 {
-				sp.goalArea, _ = goalRoute(x.e, x.o, x.me, cells)
-				sp.goalCells = cells
-				sp.goalLeaves = true
-			}
+		}
+		if len(chosen) > 0 {
+			sp.goalArea, _ = goalRoute(x.e, x.o, x.me, chosen)
+			sp.goalCells = chosen
+		}
+	} else if myFleeArea > 0 {
+		if cells := stageAreaCells(x.o.Map, myFleeArea); len(cells) > 0 {
+			sp.goalArea, _ = goalRoute(x.e, x.o, x.me, cells)
+			sp.goalCells = cells
+			sp.goalLeaves = true
 		}
 	}
-	if len(sp.defendAreas) > 0 {
-		sp.defendCells = map[content.Point]bool{}
-		for _, a := range sp.defendAreas {
-			for _, p := range stageAreaCells(x.o.Map, a) {
-				sp.defendCells[p] = true
-			}
-		}
-	}
-	if len(sp.avoidAreas) > 0 {
-		sp.avoidCells = map[content.Point]bool{}
-		for _, a := range sp.avoidAreas {
-			for _, p := range stageAreaCells(x.o.Map, a) {
-				sp.avoidCells[p] = true
-			}
-		}
-	}
-	if !sp.delayWin && (len(sp.protect) > 0 || len(sp.defendAreas) > 0 || len(sp.avoidAreas) > 0 || sp.rushLimit > 0) {
-		sp.noFarm = true
-	}
-	return sp
 }
 
 // victoryIsWaypoint reports whether every current Victory clause is actually an intermediate waypoint

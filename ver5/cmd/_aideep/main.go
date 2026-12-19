@@ -424,11 +424,12 @@ func evalFullCampaign(d *content.Data, cfg Config, net *ai.ContextWeightNet, rou
 }
 
 func main() {
-	mode := flag.String("mode", "basic", "training mode: basic | complete | enemy")
+	mode := flag.String("mode", "stage", "training mode: stage | campaign | rush | enemy | basic")
 	dataDir := flag.String("data", "assets/data", "data dir")
-	cfgPath := flag.String("cfg", "", "path to best.json")
-	allyNetPath := flag.String("ally-net", "docs/tools-ai-deep-weights.json", "enemy mode: ally ContextWeightNet JSON")
-	outPath := flag.String("out", "", "path to save best ContextWeightNet JSON")
+	cfgPath := flag.String("cfg", "", "path to best.json (basic mode)")
+	allyNetPath := flag.String("ally-net", "docs/tools-ai-deep-weights.json", "enemy/rush mode: ally ContextWeightNet JSON")
+	deepCalPath := flag.String("deep-cal", "", "stage/rush mode: optional calibration report JSON")
+	outPath := flag.String("out", "", "path to save best weight net JSON")
 	targetsFlag := flag.String("targets", "B06,B09,B10,B12,B15,B16,B19,B21,B22,B31R", "target stages")
 	popSize := flag.Int("pop", 12, "CEM population")
 	eliteSize := flag.Int("elite", 4, "CEM elite")
@@ -441,12 +442,20 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	if *mode == "complete" {
-		runCompleteMode(d, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route, *diff)
+	if *mode == "stage" {
+		runStageDeepMode(d, *deepCalPath, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route, *diff)
+		return
+	}
+	if *mode == "campaign" {
+		runCampaignMode(d, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route, *diff)
 		return
 	}
 	if *mode == "enemy" {
 		runEnemyMode(d, *allyNetPath, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route)
+		return
+	}
+	if *mode == "rush" {
+		runRushMode(d, *allyNetPath, *deepCalPath, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route, *diff)
 		return
 	}
 

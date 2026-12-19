@@ -70,7 +70,7 @@
     "방통": {"At": [7, 6], "Face": "SW"},
     "조운": {"At": [6, 8], "Face": "NE"},
     "황충": {"At": [7, 8], "Face": "NE"},
-    "전령": {"At": [10, 9], "Face": "NW", "Off": true, "Faction": "jing", "Sprite": "light_infantry"}
+    "전령": {"At": [10, 9], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c28v-c04": [
@@ -80,7 +80,7 @@
     ],
     "c28v-c06": [
      [
-      [{"Actor": "전령", "Move": [8, 8], "Enter": [10, 9], "Face": "NW", "Speed": 1.6}, {"Actor": "유비", "Face": "SE"}, {"Actor": "서서", "Face": "SE"}, {"Actor": "방통", "Face": "SE"}]
+      [{"Actor": "전령", "Move": [8, 8], "Enter": [10, 9], "Speed": 1.6, "Face": "NW"}, {"Actor": "유비", "Face": "SE"}, {"Actor": "서서", "Face": "SE"}, {"Actor": "방통", "Face": "SE"}]
      ]
     ],
     "c28v-c07": [

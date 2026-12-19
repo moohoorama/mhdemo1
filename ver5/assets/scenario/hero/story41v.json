@@ -3,35 +3,56 @@
   {
    "ID": "c41v-start",
    "Kind": "scene",
-   "Place": "진창 · 군영"
+   "Place": "장안 · 외곽 진영"
   },
   {
    "ID": "c41v-a01",
    "Kind": "say",
-   "Speaker": "fazheng",
-   "Listener": "zhangfei",
-   "Text": "장 장군, 관중의 위군 움직임이 수상합니다. 세작을 짙게 풀어 보니, 보름 전부터 장안 수비병이 조금씩 동쪽으로 빠져나가고 있습니다."
+   "Speaker": "zhangfei",
+   "Listener": "fazheng",
+   "Text": "저 성벽 좀 보슈, 효직! 드디어 장안 코앞까지 왔구먼!"
   },
   {
    "ID": "c41v-a02",
    "Kind": "say",
-   "Speaker": "zhangfei",
-   "Listener": "fazheng",
-   "Text": "둘째 형이 남양으로 나갔다더니, 급해서 여기서 병력을 빼 돌린 모양이구먼."
+   "Speaker": "fazheng",
+   "Listener": "zhangfei",
+   "Text": "곧 한의 옛 도읍 장안입니다. 우리가 장안을 치면 남양의 관 장군님께 몰린 위군의 공세도 약해질 수밖에 없습니다."
   },
   {
    "ID": "c41v-a03",
    "Kind": "say",
-   "Speaker": "fazheng",
-   "Listener": "zhangfei",
-   "Text": "그렇다면 지금이 기회입니다. 장안 앞이 엷어졌습니다. 서량 마등 공께도 기병을 청해 두었으니, 북쪽은 서량군이 곽회 진채를 치고 남쪽은 우리가 장합 진채를 뚫어 장안성에서 합류합시다."
+   "Speaker": "zhangfei",
+   "Listener": "fazheng",
+   "Text": "그러니 더 서둘러야지유! 내가 선봉에 서서 성문까지 단숨에 밀어붙이면 그만인겨!"
   },
   {
    "ID": "c41v-a04",
    "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "zhangfei",
+   "Text": "조홍과 장합이 성 밖에 영채를 겹겹이 세워 두었습니다. 성벽을 곧장 치면 영채의 적들이 등 뒤를 찌를 터이니, 외곽 영채부터 깨뜨려 적을 성 안으로 몰아넣으십시오."
+  },
+  {
+   "ID": "c41v-a05",
+   "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "fazheng",
-   "Text": "허허, 효직 말이면 틀림없지! 형이랑 둘째 형이 남쪽에서 힘쓰는데 나만 손 빨고 있을 순 없잖여. 당장 치러 가세!"
+   "Text": "외곽부터 밟아서 성 안으로 싹 몰아넣는다 이거구먼? 그다음엔 어쩌는겨?"
+  },
+  {
+   "ID": "c41v-a06",
+   "Kind": "say",
+   "Speaker": "fazheng",
+   "Listener": "zhangfei",
+   "Text": "곧 마초 장군과 마대 장군도 서쪽에서 합류할 것입니다. 영채가 무너지는 순간 네 방향에서 성문을 조이면 조홍도 버티지 못합니다."
+  },
+  {
+   "ID": "c41v-a07",
+   "Kind": "say",
+   "Speaker": "zhangfei",
+   "Listener": "all",
+   "Text": "하하하! 좋구먼! 맹기까지 오면 위군 놈들 도망갈 구멍도 없겠슈! 전군 출진 준비혀! 장안을 되찾아 보이랑께!"
   },
   {
    "ID": "c41v-walk",
@@ -66,70 +87,49 @@
    "Kind": "say",
    "Speaker": "zhangren",
    "Listener": "zhangfei",
-   "Text": "성내 소탕을 마쳤습니다. 장합과 조홍, 곽회 주력은 동관·무관으로 빠져나가 관문을 굳게 닫았습니다."
+   "Text": "동문과 북문 모두 장악했습니다. 도망친 조홍의 잔병들도 동쪽으로 십 리 밖까지 밀어냈소."
   },
   {
    "ID": "c41v-b02",
    "Kind": "say",
    "Speaker": "zhangfei",
-   "Listener": "all",
-   "Text": "하하하! 옛 서울 장안을 우리 손에 넣었구먼! 형이 알면 얼마나 좋아할겨!"
+   "Listener": "zhangren",
+   "Text": "허허, 고생 많았슈, 장 장군! 우리가 기어코 장안 땅에 깃발을 꽂았구먼! 형이 알면 얼마나 좋아할겨!"
   },
   {
    "ID": "c41v-b03",
    "Kind": "say",
-   "Speaker": "messenger",
-   "Listener": "fazheng",
-   "Text": "법정 어른! 남양에서 온 급보입니다!"
+   "Speaker": "fazheng",
+   "Listener": "zhangfei",
+   "Text": "성내 백성들의 동요도 잦아들었습니다. 이제 군량을 거두고 성벽만 보수하면 관중은 완전히 우리 손에 들어옵니다."
   },
   {
    "ID": "c41v-b04",
    "Kind": "say",
-   "Speaker": "fazheng",
+   "Speaker": "messenger",
    "Listener": "zhangfei",
-   "Text": "……장 장군."
+   "Text": "장, 장군! 남양에서 급보입니다!"
   },
   {
    "ID": "c41v-b05",
    "Kind": "say",
    "Speaker": "zhangfei",
-   "Listener": "fazheng",
-   "Text": "왜 그려? 남양에 무슨 일 있슈?"
+   "Listener": "messenger",
+   "Text": "남양? 둘째 형한테 무슨 일이라도 생긴 겨? 어서 말해 보랑께!"
   },
   {
    "ID": "c41v-b06",
    "Kind": "say",
-   "Speaker": "fazheng",
+   "Speaker": "messenger",
    "Listener": "zhangfei",
-   "Text": "완성이 함정이었습니다. 관 장군께서 포위를 뚫고 동쪽으로 밀려나시다…… 영천 장사성에 갇히셨답니다."
+   "Text": "관우 장군께서 완성의 거짓 항복에 속으시어, 위군에 밀려 동쪽으로 후퇴하셨습니다!"
   },
   {
    "ID": "c41v-b07",
    "Kind": "say",
    "Speaker": "zhangfei",
-   "Listener": "fazheng",
-   "Text": "……동관도 막히고, 무관도 막혔다고?"
-  },
-  {
-   "ID": "c41v-b08",
-   "Kind": "say",
-   "Speaker": "fazheng",
-   "Listener": "zhangfei",
-   "Text": "예. 대군으로는 관중을 나갈 길이 없습니다. 장합과 적 주력이 관문 뒤에 버티고 있어, 장안을 비울 수도 없습니다."
-  },
-  {
-   "ID": "c41v-b09",
-   "Kind": "say",
-   "Speaker": "zhangfei",
-   "Listener": "wangping",
-   "Text": "……왕평. 네가 주력을 맡아 장안을 지켜라."
-  },
-  {
-   "ID": "c41v-b10",
-   "Kind": "say",
-   "Speaker": "zhangfei",
-   "Listener": "machao·fazheng",
-   "Text": "맹기, 효직. 정예 기병만 추려. 말은 넉넉히 챙겨야 할 겨."
+   "Listener": "all",
+   "Text": "뭐?! 둘째 형이?!"
   }
  ],
  "Events": []

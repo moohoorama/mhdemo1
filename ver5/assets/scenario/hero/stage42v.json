@@ -271,14 +271,14 @@
    "Class": "guards"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_brawler",
    "X": 25,
    "Y": 18,
    "Facing": "NW",
    "Group": "east-fire",
    "Policy": "assault",
    "Rank": "rabble",
-   "Class": "guards"
+   "Shift": -0.08
   },
   {
    "Character": "troop_footman",
@@ -322,16 +322,6 @@
   },
   {
    "Character": "troop_footman",
-   "X": 27,
-   "Y": 15,
-   "Facing": "NW",
-   "Group": "east-fire",
-   "Policy": "assault",
-   "Rank": "rabble",
-   "Class": "guards"
-  },
-  {
-   "Character": "troop_footman",
    "X": 15,
    "Y": 7,
    "Facing": "SW",
@@ -361,14 +351,14 @@
    "Class": "heavy_cavalry"
   },
   {
-   "Character": "troop_footman",
+   "Character": "troop_bandit",
    "X": 15,
    "Y": 6,
    "Facing": "SW",
    "Group": "north-gate",
    "Policy": "assault",
    "Rank": "rabble",
-   "Class": "guards"
+   "Shift": -0.08
   }
  ],
  "Victory": [
@@ -513,6 +503,17 @@
       },
       {
        "Character": "troop_footman",
+       "X": 13,
+       "Y": 26,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
        "X": 14,
        "Y": 26,
        "Facing": "NE",
@@ -535,6 +536,17 @@
       },
       {
        "Character": "troop_footman",
+       "X": 17,
+       "Y": 26,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "guards"
+      },
+      {
+       "Character": "troop_footman",
        "X": 15,
        "Y": 27,
        "Facing": "NE",
@@ -543,6 +555,28 @@
        "Policy": "assault",
        "Rank": "rabble",
        "Class": "guards"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 14,
+       "Y": 27,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "repeating_crossbow"
+      },
+      {
+       "Character": "troop_archer",
+       "X": 16,
+       "Y": 27,
+       "Facing": "NE",
+       "Side": "enemy",
+       "Group": "litong-grp",
+       "Policy": "assault",
+       "Rank": "rabble",
+       "Class": "repeating_crossbow"
       }
      ]
     },
@@ -668,17 +702,6 @@
        "Group": "east-army",
        "Policy": "assault",
        "Rank": "rabble"
-      },
-      {
-       "Character": "troop_footman",
-       "X": 28,
-       "Y": 31,
-       "Facing": "NW",
-       "Side": "enemy",
-       "Group": "east-army",
-       "Policy": "assault",
-       "Rank": "rabble",
-       "Class": "guards"
       }
      ]
     },
@@ -803,6 +826,105 @@
    ]
   },
   {
+   "ID": "turn3-zhugeliang",
+   "If": [
+    "round>=3",
+    "turnstart:ally"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhugeliang",
+       "X": 15,
+       "Y": 50,
+       "Facing": "NE"
+      },
+      {
+       "Character": "pangtong",
+       "X": 16,
+       "Y": 50,
+       "Facing": "NE"
+      },
+      {
+       "Character": "xushu",
+       "X": 14,
+       "Y": 50,
+       "Facing": "NE"
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_footman",
+       "X": 14,
+       "Y": 49,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "guards",
+       "Faction": "shu",
+       "AI": true
+      },
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 49,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "guards",
+       "Faction": "shu",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 14,
+       "Y": 51,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "repeating_crossbow",
+       "Faction": "shu",
+       "AI": true
+      },
+      {
+       "Character": "troop_archer",
+       "X": 16,
+       "Y": 51,
+       "Facing": "NE",
+       "Side": "ally",
+       "Group": "zgl-ally",
+       "Policy": "assault",
+       "Rank": "troop",
+       "Class": "repeating_crossbow",
+       "Faction": "shu",
+       "AI": true
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhugeliang",
+       "Text": "주공, 본군이 당도했습니다! 조조가 전국의 군사를 영천에 쏟은 틈을 노려 국경 전군에도 집결령을 내렸으니, 남쪽으로 내려오십시오!",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ID": "turn3-zhangfei",
    "If": [
     "round>=3",
@@ -856,108 +978,10 @@
    ]
   },
   {
-   "ID": "turn4-zhugeliang",
+   "ID": "turn4-caocao-caoren",
    "If": [
     "round>=4",
-    "turnstart:ally"
-   ],
-   "Do": [
-    {
-     "Kind": "join",
-     "Spawns": [
-      {
-       "Character": "zhugeliang",
-       "X": 15,
-       "Y": 40,
-       "Facing": "NE"
-      },
-      {
-       "Character": "pangtong",
-       "X": 16,
-       "Y": 40,
-       "Facing": "NE"
-      },
-      {
-       "Character": "xushu",
-       "X": 14,
-       "Y": 40,
-       "Facing": "NE"
-      }
-     ]
-    },
-    {
-     "Kind": "spawn",
-     "Spawns": [
-      {
-       "Character": "troop_footman",
-       "X": 14,
-       "Y": 39,
-       "Facing": "NE",
-       "Side": "ally",
-       "Group": "zgl-ally",
-       "Policy": "assault",
-       "Rank": "troop",
-       "Class": "guards",
-       "Faction": "shu",
-       "AI": true
-      },
-      {
-       "Character": "troop_footman",
-       "X": 15,
-       "Y": 39,
-       "Facing": "NE",
-       "Side": "ally",
-       "Group": "zgl-ally",
-       "Policy": "assault",
-       "Rank": "troop",
-       "Class": "guards",
-       "Faction": "shu",
-       "AI": true
-      },
-      {
-       "Character": "troop_archer",
-       "X": 14,
-       "Y": 41,
-       "Facing": "NE",
-       "Side": "ally",
-       "Group": "zgl-ally",
-       "Policy": "assault",
-       "Rank": "troop",
-       "Class": "repeating_crossbow",
-       "Faction": "shu",
-       "AI": true
-      },
-      {
-       "Character": "troop_archer",
-       "X": 16,
-       "Y": 41,
-       "Facing": "NE",
-       "Side": "ally",
-       "Group": "zgl-ally",
-       "Policy": "assault",
-       "Rank": "troop",
-       "Class": "repeating_crossbow",
-       "Faction": "shu",
-       "AI": true
-      }
-     ]
-    },
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "zhugeliang",
-       "Text": "주공, 본군이 당도했습니다! 조조가 전국의 군사를 영천에 쏟은 틈을 노려 국경 전군에도 집결령을 내렸으니, 남쪽으로 내려오십시오!",
-       "Listener": "liubei"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ID": "south-caoren-ambush",
-   "If": [
-    "at:liubei:14"
+    "turnstart:enemy"
    ],
    "Do": [
     {
@@ -989,7 +1013,7 @@
       {
        "Character": "caoren",
        "X": 15,
-       "Y": 44,
+       "Y": 45,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -999,7 +1023,7 @@
       {
        "Character": "manchong",
        "X": 13,
-       "Y": 44,
+       "Y": 45,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -1009,7 +1033,7 @@
       {
        "Character": "xuhuang",
        "X": 17,
-       "Y": 44,
+       "Y": 45,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -1017,20 +1041,21 @@
        "Rank": "troop"
       },
       {
-       "Character": "troop_footman",
+       "Character": "troop_cavalry",
        "X": 13,
-       "Y": 43,
+       "Y": 44,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
        "Policy": "assault",
        "Rank": "rabble",
-       "Class": "guards"
+       "Class": "chariot",
+       "Shift": -0.08
       },
       {
        "Character": "troop_footman",
        "X": 14,
-       "Y": 43,
+       "Y": 44,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -1041,7 +1066,7 @@
       {
        "Character": "troop_footman",
        "X": 16,
-       "Y": 43,
+       "Y": 44,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -1050,20 +1075,20 @@
        "Class": "guards"
       },
       {
-       "Character": "troop_footman",
+       "Character": "troop_brawler",
        "X": 17,
-       "Y": 43,
+       "Y": 44,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
        "Policy": "assault",
        "Rank": "rabble",
-       "Class": "guards"
+       "Shift": -0.08
       },
       {
        "Character": "troop_cavalry",
        "X": 12,
-       "Y": 44,
+       "Y": 45,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -1074,7 +1099,7 @@
       {
        "Character": "troop_cavalry",
        "X": 18,
-       "Y": 44,
+       "Y": 45,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
@@ -1083,31 +1108,20 @@
        "Class": "heavy_cavalry"
       },
       {
-       "Character": "troop_cavalry",
+       "Character": "troop_footman",
        "X": 13,
-       "Y": 45,
+       "Y": 46,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "south-army",
        "Policy": "assault",
        "Rank": "rabble",
-       "Class": "chariot"
-      },
-      {
-       "Character": "troop_archer",
-       "X": 15,
-       "Y": 45,
-       "Facing": "NE",
-       "Side": "enemy",
-       "Group": "south-army",
-       "Policy": "assault",
-       "Rank": "rabble",
-       "Class": "repeating_crossbow"
+       "Class": "guards"
       },
       {
        "Character": "caocao",
        "X": 15,
-       "Y": 47,
+       "Y": 48,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1122,7 +1136,7 @@
       {
        "Character": "xuchu",
        "X": 14,
-       "Y": 47,
+       "Y": 48,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1132,7 +1146,7 @@
       {
        "Character": "caochun",
        "X": 16,
-       "Y": 47,
+       "Y": 48,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1142,7 +1156,7 @@
       {
        "Character": "xiahoushang",
        "X": 15,
-       "Y": 46,
+       "Y": 47,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1150,20 +1164,20 @@
        "Rank": "recruit"
       },
       {
-       "Character": "troop_footman",
+       "Character": "troop_bandit",
        "X": 13,
-       "Y": 46,
+       "Y": 47,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
        "Policy": "assault",
-       "Rank": "recruit",
-       "Class": "guards"
+       "Rank": "rabble",
+       "Shift": -0.08
       },
       {
        "Character": "troop_footman",
        "X": 14,
-       "Y": 46,
+       "Y": 47,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1174,7 +1188,7 @@
       {
        "Character": "troop_footman",
        "X": 16,
-       "Y": 46,
+       "Y": 47,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1185,7 +1199,7 @@
       {
        "Character": "troop_footman",
        "X": 17,
-       "Y": 46,
+       "Y": 47,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1196,7 +1210,7 @@
       {
        "Character": "troop_cavalry",
        "X": 13,
-       "Y": 47,
+       "Y": 48,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1207,7 +1221,7 @@
       {
        "Character": "troop_cavalry",
        "X": 17,
-       "Y": 47,
+       "Y": 48,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1216,20 +1230,9 @@
        "Class": "royal_guard"
       },
       {
-       "Character": "troop_archer",
-       "X": 13,
-       "Y": 48,
-       "Facing": "NE",
-       "Side": "enemy",
-       "Group": "caocao-hq",
-       "Policy": "assault",
-       "Rank": "recruit",
-       "Class": "repeating_crossbow"
-      },
-      {
        "Character": "jiaxu",
        "X": 14,
-       "Y": 48,
+       "Y": 49,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1239,7 +1242,7 @@
       {
        "Character": "liuye",
        "X": 16,
-       "Y": 48,
+       "Y": 49,
        "Facing": "NE",
        "Side": "enemy",
        "Group": "caocao-hq",
@@ -1280,9 +1283,9 @@
    ]
   },
   {
-   "ID": "border-reinforcements",
+   "ID": "turn5-border-reinforcements",
    "If": [
-    "since:south-caoren-ambush>=1",
+    "round>=5",
     "turnstart:ally"
    ],
    "Do": [
@@ -1297,13 +1300,13 @@
       },
       {
        "Character": "mengda",
-       "X": 12,
+       "X": 16,
        "Y": 50,
        "Facing": "NE"
       },
       {
        "Character": "wuyi",
-       "X": 17,
+       "X": 13,
        "Y": 50,
        "Facing": "NE"
       },

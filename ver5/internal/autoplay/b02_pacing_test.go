@@ -18,7 +18,7 @@ func TestB02NorthSouthCampsHoldUntilRound4(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	diffs := []string{"casual", "easy", "normal", "hard", "extreme1", "extreme2"}
+	diffs := []string{"casual", "easy", "normal", "hard", "extreme"}
 	for _, diff := range diffs {
 		t.Run(diff, func(t *testing.T) {
 			e, err := core.NewAtWith(d, 1, "c02-battle", diff, core.Start{StoryGear: true})

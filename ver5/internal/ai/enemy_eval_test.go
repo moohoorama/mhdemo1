@@ -106,25 +106,14 @@ func TestExtremeDifficultyUsesSmartAI(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 
-	d1, ok := d.Rules.DifficultyOf("extreme1")
+	diff, ok := d.Rules.DifficultyOf("extreme")
 	require.True(t, ok)
-	assert.Equal(t, "극한 1", d1.Name)
-	assert.True(t, d1.SmartAI)
-	assert.Equal(t, 0.0, d1.EnemyShift)
-	assert.True(t, d1.LuckBias)
+	assert.Equal(t, "극한", diff.Name)
+	assert.True(t, diff.SmartAI)
+	assert.Equal(t, 0.15, diff.EnemyShift)
+	assert.Equal(t, "", diff.LuckBias)
 
-	d2, ok := d.Rules.DifficultyOf("extreme2")
-	require.True(t, ok)
-	assert.Equal(t, "극한 2", d2.Name)
-	assert.True(t, d2.SmartAI)
-	assert.Equal(t, 0.15, d2.EnemyShift)
-	assert.False(t, d2.LuckBias)
-
-	e1, err := core.NewGame(d, 1, "extreme1")
+	e, err := core.NewGame(d, 1, "extreme")
 	require.NoError(t, err)
-	assert.True(t, e1.Difficulty().SmartAI)
-
-	e2, err := core.NewGame(d, 1, "extreme2")
-	require.NoError(t, err)
-	assert.True(t, e2.Difficulty().SmartAI)
+	assert.True(t, e.Difficulty().SmartAI)
 }

@@ -580,19 +580,19 @@
      "Kind": "say",
      "Lines": [
       {
-       "Actor": "zhanghe",
-       "Text": "남쪽 진채는 내가 막고, 북쪽은 곽회가 붙든다. 진채마다 발을 묶고 장안성을 지켜라!",
-       "Listener": "all"
-      },
-      {
-       "Actor": "machao",
-       "Text": "장 장군! 부친의 명으로 서량 기병이 왔소. 북쪽 곽회 진채는 우리가 부수겠소!",
-       "Listener": "zhangfei"
-      },
-      {
        "Actor": "zhangfei",
-       "Text": "오, 맹기! 북쪽은 서량군이 치고, 남쪽은 우리가 뚫는다! 장합 이놈, 사모 맛 좀 보랑께!",
+       "Text": "조홍 이놈아! 장안 성문 열 준비나 혀라! 연인 장익덕이 왔다!",
        "Listener": "all"
+      },
+      {
+       "Actor": "caohong",
+       "Text": "촉군 놈들이 감히 장안을 넘보느냐! 외곽 영채에서 한 놈도 들여보내지 마라!",
+       "Listener": "all"
+      },
+      {
+       "Actor": "fazheng",
+       "Text": "서두르지 마시고 외곽 영채부터 차례로 부수십시오. 적의 발을 묶으면 성문은 절로 열릴 것입니다.",
+       "Listener": "zhangfei"
       }
      ]
     }
@@ -626,7 +626,7 @@
      "Lines": [
       {
        "Actor": "zhanghe",
-       "Text": "진채 방어선이 뚫렸다! 남북 진채 병력은 모두 장안성 안으로 물러나 성문을 지켜라!",
+       "Text": "외곽이 뚫렸다! 여기서 더 버티면 포위당한다, 성 안으로 물러나라!",
        "Listener": "all"
       }
      ]
@@ -648,7 +648,7 @@
      "Lines": [
       {
        "Actor": "guohuai",
-       "Text": "진채가 무너졌다! 남은 병력은 모두 서둘러 장안성 안으로 물러나라!",
+       "Text": "장 장군의 말씀대로 성벽을 등지고 막아야 합니다! 서둘러 성문을 닫아라!",
        "Listener": "all"
       }
      ]
@@ -715,7 +715,7 @@
      "Lines": [
       {
        "Actor": "caohong",
-       "Text": "장안은 내준다! 전군, 동관과 무관으로 물러나 관문을 걸어 잠가라!",
+       "Text": "장안은 여기까지다! 전군 동관과 무관으로 물러나 관문을 걸어 잠가라!",
        "Listener": "all"
       }
      ]
@@ -797,6 +797,21 @@
     "alive:zhanghe"
    ],
    "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangfei",
+       "Text": "어딜 도망치려는겨, 장합! 내 사모 맛이나 보고 가랑께!",
+       "Listener": "zhanghe"
+      },
+      {
+       "Actor": "zhanghe",
+       "Text": "네놈의 기세만 믿고 날뛰는 꼴을 더는 못 보겠다. 덤벼라, 장비!",
+       "Listener": "zhangfei"
+      }
+     ]
+    },
     {
      "Kind": "duel",
      "Duel": "changan-zhangfei-zhanghe"

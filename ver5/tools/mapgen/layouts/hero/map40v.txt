@@ -1,27 +1,29 @@
-# 24x26 번성 · 열린 문 (B40V) - 한수(남) · 백하(동) 자연 합류 지형, 번성(서남) -> 신야(북동) -> 완성 방면(북)
-n-- n-- u-- u-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- w-- g-- u-- n--
-n-- u-- u-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- gt- g-- w-- g-- u-- n--
-u-- u-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- c-- c-- m-O c-- c-- c-- g-- w-- g-- g-- u-- n--
-u-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- c-- g-- w-- g-- gt- u-- n--
-u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- io- i-- i-- c-- g-- w-- g-- g-- u-- u--
-g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- c-- g-- g-- w-- g-- g-- u--
-g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- m-O c-- c-- c-- g-- g-- w-- g-- g-- u--
-u-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- w-- g-- g-- u--
-u-- g-- g-- g-- u-- u-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- w-- g-- u-- n--
-u-- g-- g-- u-- u-- gt- gt- g-- g-- g-- g-- g-- l-- l-- g-- g-- u-- g-- g-- w-- g-- g-- u-- n--
-g-- g-- g-- gt- gt- gt- g-- g-- g-- g-- g-- l-- l-- g-- gt- gt- g-- g-- g-- w-- g-- g-- u-- n--
-g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- gt- g-- g-- g-- g-- w-- g-- g-- u-- u--
-g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- u--
-u-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- u--
-u-- g-- g-- d-- dk- g-- c-- i-- i-- i-- i-- c-- g-- d-- d-- gk- d-- g-- w-- g-- g-- g-- u-- n--
-g-- g-- dz- d-- dz- dz- c-- i-- io- i-- i-- c-- gz- gz- d-- d-- gz- gz- w-- g-- g-- g-- u-- n--
-g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- u-- n--
-g-- g-- g-- g-- g-- g-- c-- c-- m-O c-- c-- c-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- u-- n--
-g-- g-- g-- gt- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- gt- g-- w-- g-- g-- g-- g-- g-- u--
-g-- g-- gt- gt- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- gt- gt- g-- g-- w-- g-- g-- g-- g-- u--
-g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- u--
-g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g--
-w-- w-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- w-- w-- w-- w--
-w-- w-- w-- w-- g-- g-- s-- s-- l-- s-- s-- g-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- w-- w--
-w-- w-- w-- w-- w-- w-- s-- s-- wb- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
-w-- w-- w-- w-- w-- w-- w-- s-- wb- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+# 32x28 번성 공략전 (B40V) - 한수(남) · 백하(동) 자연 합류, 번성(서남) -> 신야성(북동) -> 완성 방면(북)
+n-- n-- u-- u-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- w-- g-- g-- u-- n-- n--
+n-- u-- u-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- w-- w-- g-- gt- u-- n-- n--
+u-- u-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- w-- g-- g-- g-- u-- u-- n--
+u-- g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- w-- g-- g-- gt- g-- u-- n--
+u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- io- i-- i-- i-- c-- g-- w-- w-- g-- g-- g-- u-- u--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- g-- w-- g-- g-- g-- g-- u--
+g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- g-- w-- g-- g-- g-- g-- u--
+u-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- g-- w-- g-- g-- g-- u-- u--
+u-- g-- g-- g-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- w-- w-- g-- g-- g-- u-- n--
+u-- g-- g-- u-- u-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- g-- g-- u-- g-- g-- g-- w-- g-- g-- gt- g-- u-- n--
+g-- g-- g-- gt- gt- gt- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- g-- g-- gt- gt- g-- g-- g-- w-- w-- g-- g-- g-- g-- u-- n--
+g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- u-- u--
+g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- c-- m-O c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- g-- u--
+u-- g-- g-- g-- g-- g-- g-- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- g-- g-- g-- g-- g-- g-- g-- w-- w-- g-- g-- g-- g-- g-- u--
+u-- g-- g-- d-- dk- d-- g-- g-- c-- i-- i-- io- i-- i-- i-- c-- g-- d-- d-- gk- d-- d-- g-- g-- g-- w-- g-- g-- g-- g-- u-- n--
+g-- g-- g-- d-- d-- d-- g-- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- d-- d-- d-- d-- d-- g-- g-- g-- w-- g-- g-- g-- g-- u-- n--
+g-- g-- dz- dz- d-- dz- dz- g-- c-- i-- i-- i-- i-- i-- i-- c-- g-- gz- gz- d-- d-- gz- gz- g-- w-- w-- g-- g-- g-- g-- u-- n--
+g-- g-- g-- g-- g-- g-- g-- g-- c-- c-- c-- m-O c-- c-- c-- c-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- u-- n--
+g-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- u-- n--
+g-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- gt- gt- g-- g-- w-- w-- g-- g-- g-- g-- g-- u--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- u--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- u--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- w-- w-- g-- g-- g-- g-- g--
+w-- w-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- g-- g-- g-- g-- s-- s-- s-- wb- s-- s-- g-- g-- g-- s-- s-- s-- g-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- s-- s-- s-- s-- wb- s-- s-- w-- w-- w-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- wb- s-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--

@@ -122,8 +122,8 @@
   },
   "maliang": {
    "Where": "elsewhere",
-   "Place": "부수관 · 군량고",
-   "Reason": "진격 군량 분배 중"
+   "Place": "형주 · 강릉",
+   "Reason": "관우 곁에서 형주 군정과 문서를 보좌하고 있다"
   },
   "masu": {
    "Where": "elsewhere",
@@ -132,8 +132,8 @@
   },
   "jiangwan": {
    "Where": "elsewhere",
-   "Place": "부수관 · 관청",
-   "Reason": "항복한 익주 병사 편제 정리 중"
+   "Place": "형주 · 강릉",
+   "Reason": "형주 후방 행정과 군량 보급을 챙기고 있다"
   },
   "jianyong": {
    "Where": "elsewhere",
@@ -154,6 +154,11 @@
    "Where": "elsewhere",
    "Place": "부수관 · 관청",
    "Reason": "형주 연락선 유지 중"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "형주 · 강릉",
+   "Reason": "관우 휘하에서 형주 방비를 맡고 있다"
   }
  }
 }

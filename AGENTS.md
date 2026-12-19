@@ -98,21 +98,23 @@ strength, not a fixed number of levels. Joining officers are raised to the stage
 play it through `go run ./cmd/srpg-cli -slot 9` (numbered menus, letter maps; the slot carries the game
 between runs) to check the placement and the order of the story, and only then capture the GUI.
 When the user asks "전투 난이도 측정해줘" (measure battle difficulty), run
-`go run ./cmd/_autoplay calibrate -player <rule|deep|completedeep> -route <romance|virtual> -stage <ID> -trials 5 -target 4 -par 4`
+`go run ./cmd/_autoplay calibrate -player <rule|deep|campaigndeep|rushdeep> -route <romance|virtual> -stage <ID> -trials 5 -target 4 -par 4`
 (which measures under `hard` / "매우 어려움" and binary-searches the **level offset
 relative to the stage base level at which the player achieves ≥80% win rate**, e.g. 4/5 wins): `-4` (4 levels
 below base) means an easy battle, `+4` means somewhat hard, and `+8` means a very tough battle.
 That offset is the stage's **balance level** (밸런스 레벨): a harder stage needs a higher level to reach 80%.
 
-The three autoplay players (`-player`) measure the balance level for different purposes; pick by situation:
+The autoplay players (`-player`) measure the balance level for different purposes; pick by situation:
 - `rule`: rule-based AI, fastest to run. Use it for quick looks and iterating while tuning.
-- `deep`: `rule` plus the learned `ContextWeightNet` (`docs/tools-ai-deep-weights.json`), which sets the evaluation
-  weights per situation. It just clears the battle (main objective only) and is stronger than `rule`, so its balance
-  level is lower (B39V: `rule` +10, `deep` +3). Use it for the plain "can it be beaten" level.
-- `completedeep`: `SubPlayer` plus the learned `CompleteWeightNet` (`docs/tools-ai-complete-deep-weights.json`), aiming at
-  the secondary objectives (보조목표) too. Use it when the stage's secondary objectives matter for its difficulty.
-`cmd/_aideep` trains the weight nets (`-mode complete` for `completedeep`) with CEM. State which player a balance
-level was measured with when you report it.
+- `deep`: `rule` plus the learned `ContextWeightNet` (`docs/tools-ai-deep-weights.json`), optimized per-stage for
+  highest win rate and lowest clear level (main objective only). Use it for the plain "can it be beaten" level.
+- `campaigndeep`: `SubPlayer` plus the learned `CampaignWeightNet` (`docs/tools-ai-campaign-deep-weights.json`),
+  trained for full-campaign play including secondary objectives (보조목표). Use it when secondary objectives or
+  full-campaign progression matter.
+- `rushdeep`: `rule` plus the learned `RushWeightNet` (`docs/tools-ai-rush-deep-weights.json`), trained to minimize
+  retry-inclusive average clear turns at `deep` reference levels.
+`cmd/_aideep` trains the weight nets (`-mode stage` for `deep`, `-mode campaign` for `campaigndeep`, `-mode rush`
+for `rushdeep`) with CEM. State which player a balance level was measured with when you report it.
 
 Never force a duel because an officer's HP dropped (a battle event that opens a duel at "HP under half", or a
 victory goal turned into a duel so that only that officer can finish the fight). The user rejected it outright
@@ -136,11 +138,11 @@ user the folder path when you report.
 Every time you change something, record it in `ver5/docs/history.md`. Each entry lists the changed
 file name, what was changed, and the intent (or reason): `파일이름: 수정내역 — 의도`.
 
-Tests are split into three complementary tiers in `ver5/Makefile` (`test-design` ∪ `test-balance` ∪ `test-bug` = all `./internal/...`, so no test is missed):
-- `make test-design`: **mandatory** after editing characters, traits, equipment, scenarios, explores, scenes, or maps (`content` static design audits including `TestOfficerTraitsDoNotDuplicateOwnClass`, `TestOfficerPaletteDistinction`, and `TestFactionColorsStandApartInEveryStage`, plus `scenes`, `scenemap`, `scenegraph`). When adding a new class sprite or a new officer without a unique sprite, follow the palette distinction rules in `ver5/docs/presentation-sprite.md` (장수·병종 시인성 및 팔레트 규칙).
 Trait, class, officer, equipment, item, skill and shop data and the battle rules (`game.json` `Rules`) live in one dataset,
 `ver5/assets/data/`, which holds the current rules (staged traits, class tiers); `ver5/docs/logic-traits.md` describes the trait system.
 
+Tests are split into three complementary tiers in `ver5/Makefile` (`test-design` ∪ `test-balance` ∪ `test-bug` = all `./internal/...`, so no test is missed):
+- `make test-design`: **mandatory** after editing characters, traits, equipment, scenarios, explores, scenes, or maps (`content` static design audits including `TestOfficerTraitsDoNotDuplicateOwnClass`, `TestOfficerPaletteDistinction`, and `TestFactionColorsStandApartInEveryStage`, plus `scenes`, `scenemap`, `scenegraph`). When adding a new class sprite or a new officer without a unique sprite, follow the palette distinction rules in `ver5/docs/presentation-sprite.md` (장수·병종 시인성 및 팔레트 규칙).
 - `make test-balance STAGE=<ID> ROUTE=<romance|virtual>`: run after tuning battle maps, spawns, events, or difficulty (`_facecheck`, `_autoplay calibrate -player rule`, plus `ai` and `autoplay` tests).
 - `make test-bug`: exact complement of `test-design` and `test-balance` (`content -skip DESIGN_CONTENT_RE` plus every remaining package under `./internal/...` — `core`, `duel`, `duelview`, `gui`, `cli`, `mapedit`, `maplight`, `replay`, `session`, `sprite`, `storage`, and any future package). Run after changing engine rules, combat formulas, saves, or UI logic.
 

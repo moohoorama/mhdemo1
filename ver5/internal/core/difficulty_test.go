@@ -21,14 +21,14 @@ func TestDifficultyLeadsEnemiesAndScalesExperience(t *testing.T) {
 	}
 	easy, normal, hard := at(t, "easy"), at(t, "normal"), at(t, "hard")
 
-	t.Run("enemies lead by the difficulty's share", func(t *testing.T) {
+	t.Run("all difficulties share hard enemy shift", func(t *testing.T) {
 		lv := func(e *Engine) int { return e.char("yuanshao").Level }
-		assert.Less(t, lv(easy), lv(normal))
-		assert.Less(t, lv(normal), lv(hard))
+		assert.Equal(t, lv(hard), lv(easy))
+		assert.Equal(t, lv(hard), lv(normal))
 	})
-	t.Run("an allied army follows the difficulty like the enemy while joining officers share hard's fixed shift", func(t *testing.T) {
-		assert.Less(t, easy.char("gongsunzan").Level, normal.char("gongsunzan").Level)
-		assert.Less(t, normal.char("gongsunzan").Level, hard.char("gongsunzan").Level)
+	t.Run("allied armies and joining officers share hard's fixed shift across all difficulties", func(t *testing.T) {
+		assert.Equal(t, hard.char("gongsunzan").Level, easy.char("gongsunzan").Level)
+		assert.Equal(t, hard.char("gongsunzan").Level, normal.char("gongsunzan").Level)
 		assert.Equal(t, hard.char("zhaoyun").Level, easy.char("zhaoyun").Level)
 		assert.Equal(t, hard.char("zhaoyun").Level, normal.char("zhaoyun").Level)
 	})
@@ -116,28 +116,28 @@ func TestHiddenDifficultyCombatBiases(t *testing.T) {
 	require.NotNil(t, enemy)
 	e.char("liubei").Level = e.char("yuanshao").Level
 
-	t.Run("effectiveHit biases hostile rolls without altering 0% or 100%", func(t *testing.T) {
-		e.state.Difficulty = "easy" // HitBias 10
-		assert.Equal(t, 95.0, e.effectiveHit(ally, enemy, 85))
-		assert.Equal(t, 25.0, e.effectiveHit(ally, enemy, 15))
-		assert.Equal(t, 75.0, e.effectiveHit(enemy, ally, 85))
-		assert.Equal(t, 5.0, e.effectiveHit(enemy, ally, 15))
+	t.Run("effectiveHit blends hostile rolls by ratio without altering 0% or 100%", func(t *testing.T) {
+		e.state.Difficulty = "easy" // HitBias 1/3
+		assert.InDelta(t, 80.0, e.effectiveHit(ally, enemy, 70), 1e-9)
+		assert.InDelta(t, 40.0, e.effectiveHit(ally, enemy, 10), 1e-9)
+		assert.InDelta(t, 60.0, e.effectiveHit(enemy, ally, 90), 1e-9)
+		assert.InDelta(t, 20.0, e.effectiveHit(enemy, ally, 30), 1e-9)
 		assert.Equal(t, 0.0, e.effectiveHit(ally, enemy, 0))
 		assert.Equal(t, 100.0, e.effectiveHit(ally, enemy, 100))
 		assert.Equal(t, 0.0, e.effectiveHit(enemy, ally, 0))
 		assert.Equal(t, 100.0, e.effectiveHit(enemy, ally, 100))
 		assert.Equal(t, 50.0, e.effectiveHit(ally, ally, 50), "same faction is untouched")
 
-		e.state.Difficulty = "casual" // HitBias 15
-		assert.Equal(t, 100.0, e.effectiveHit(ally, enemy, 90))
-		assert.Equal(t, 70.0, e.effectiveHit(enemy, ally, 85))
+		e.state.Difficulty = "casual" // HitBias 2/3
+		assert.InDelta(t, 90.0, e.effectiveHit(ally, enemy, 70), 1e-9)
+		assert.InDelta(t, 30.0, e.effectiveHit(enemy, ally, 90), 1e-9)
 
 		e.state.Difficulty = "normal" // HitBias 0
 		assert.Equal(t, 85.0, e.effectiveHit(ally, enemy, 85))
 		assert.Equal(t, 85.0, e.effectiveHit(enemy, ally, 85))
 	})
 
-	t.Run("luckCrit prevents lethal enemy crit and guarantees lethal ally crit when LuckBias is on", func(t *testing.T) {
+	t.Run("effectiveCrit averages lethal rolls with 100%/0% by LuckBias mode", func(t *testing.T) {
 		basic := e.data.Rules.BasicAttack
 		b := blow{share: 1}
 		allyCritDmg := e.blowDamage(ally, enemy, basic, b, true)
@@ -145,32 +145,35 @@ func TestHiddenDifficultyCombatBiases(t *testing.T) {
 		require.Greater(t, allyCritDmg, 0)
 		require.Greater(t, enemyCritDmg, 0)
 
-		e.state.Difficulty = "normal" // LuckBias true
-		// Lethal ally crit -> forced true (when 0 < rawCrit < 100)
+		e.state.Difficulty = "easy" // LuckBias "both"
 		enemy.HP = allyCritDmg
-		assert.True(t, e.luckCrit(ally, enemy, basic, b, 5, false))
-		assert.False(t, e.luckCrit(ally, enemy, basic, b, 0, false), "0% never triggers")
-		// Non-lethal ally crit -> untouched
+		assert.InDelta(t, 60.0, e.effectiveCrit(ally, enemy, basic, b, 20), 1e-9)
+		assert.Equal(t, 0.0, e.effectiveCrit(ally, enemy, basic, b, 0), "0% never triggers")
 		enemy.HP = allyCritDmg + 10
-		assert.False(t, e.luckCrit(ally, enemy, basic, b, 5, false))
+		assert.Equal(t, 20.0, e.effectiveCrit(ally, enemy, basic, b, 20), "non-lethal untouched")
 
-		// Lethal enemy crit -> forced false (when 0 < rawCrit < 100)
 		ally.HP = enemyCritDmg
-		assert.False(t, e.luckCrit(enemy, ally, basic, b, 50, true))
-		assert.True(t, e.luckCrit(enemy, ally, basic, b, 100, true), "100% still triggers")
-		// Non-lethal enemy crit -> untouched
+		assert.InDelta(t, 25.0, e.effectiveCrit(enemy, ally, basic, b, 50), 1e-9)
+		assert.Equal(t, 100.0, e.effectiveCrit(enemy, ally, basic, b, 100), "100% still triggers")
 		ally.HP = enemyCritDmg + 10
-		assert.True(t, e.luckCrit(enemy, ally, basic, b, 50, true))
+		assert.Equal(t, 50.0, e.effectiveCrit(enemy, ally, basic, b, 50), "non-lethal untouched")
 
-		// Hard has LuckBias false -> untouched
+		// Normal has LuckBias "defense" -> only enemy lethal crit is halved; ally offense untouched
+		e.state.Difficulty = "normal"
+		enemy.HP = allyCritDmg
+		assert.Equal(t, 20.0, e.effectiveCrit(ally, enemy, basic, b, 20))
+		ally.HP = enemyCritDmg
+		assert.InDelta(t, 25.0, e.effectiveCrit(enemy, ally, basic, b, 50), 1e-9)
+
+		// Hard has LuckBias "" -> untouched
 		e.state.Difficulty = "hard"
 		enemy.HP = allyCritDmg
-		assert.False(t, e.luckCrit(ally, enemy, basic, b, 5, false))
+		assert.Equal(t, 20.0, e.effectiveCrit(ally, enemy, basic, b, 20))
 		ally.HP = enemyCritDmg
-		assert.True(t, e.luckCrit(enemy, ally, basic, b, 50, true))
+		assert.Equal(t, 50.0, e.effectiveCrit(enemy, ally, basic, b, 50))
 	})
 
-	t.Run("luckDouble prevents lethal enemy double and guarantees lethal ally double when LuckBias is on", func(t *testing.T) {
+	t.Run("effectiveDouble averages lethal rolls with 100%/0% by LuckBias mode", func(t *testing.T) {
 		basic := e.data.Rules.BasicAttack
 		share := map[string]float64{enemy.ID: 1, ally.ID: 1}
 		allySecondDmg := e.blowDamage(ally, enemy, basic, blow{share: e.data.Rules.DoubleShare, second: true}, false)
@@ -178,19 +181,60 @@ func TestHiddenDifficultyCombatBiases(t *testing.T) {
 		require.Greater(t, allySecondDmg, 0)
 		require.Greater(t, enemySecondDmg, 0)
 
-		e.state.Difficulty = "normal" // LuckBias true
+		e.state.Difficulty = "easy" // LuckBias "both"
 		enemy.HP = allySecondDmg
-		assert.True(t, e.luckDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 10, false))
-		assert.False(t, e.luckDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 0, false), "0% never triggers")
+		assert.InDelta(t, 55.0, e.effectiveDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 10), 1e-9)
+		assert.Equal(t, 0.0, e.effectiveDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 0))
 
 		ally.HP = enemySecondDmg
-		assert.False(t, e.luckDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 50, true))
-		assert.True(t, e.luckDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 100, true), "100% still triggers")
+		assert.InDelta(t, 25.0, e.effectiveDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 50), 1e-9)
+		assert.Equal(t, 100.0, e.effectiveDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 100))
 
-		e.state.Difficulty = "hard" // LuckBias false
+		e.state.Difficulty = "normal" // LuckBias "defense"
 		enemy.HP = allySecondDmg
-		assert.False(t, e.luckDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 10, false))
+		assert.Equal(t, 10.0, e.effectiveDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 10))
 		ally.HP = enemySecondDmg
-		assert.True(t, e.luckDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 50, true))
+		assert.InDelta(t, 25.0, e.effectiveDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 50), 1e-9)
+
+		e.state.Difficulty = "hard" // LuckBias ""
+		enemy.HP = allySecondDmg
+		assert.Equal(t, 10.0, e.effectiveDouble(ally, []*Unit{enemy}, basic, share, ext{}, false, 10))
+		ally.HP = enemySecondDmg
+		assert.Equal(t, 50.0, e.effectiveDouble(enemy, []*Unit{ally}, basic, share, ext{}, false, 50))
 	})
+}
+
+func TestDifficultyProbabilityBiasFormulas(t *testing.T) {
+	d := &content.Data{
+		Rules: content.Rules{
+			DoubleShare: 1.0,
+			Difficulties: []content.Difficulty{
+				{ID: "casual", Name: "쉬움", EnemyShift: 0.15, XPPct: 80, TakenPct: 40, HitBias: 2.0 / 3.0, LuckBias: "both"},
+				{ID: "easy", Name: "일반", EnemyShift: 0.15, XPPct: 80, TakenPct: 60, HitBias: 1.0 / 3.0, LuckBias: "both"},
+				{ID: "normal", Name: "어려움", EnemyShift: 0.15, XPPct: 80, TakenPct: 80, LuckBias: "defense"},
+				{ID: "hard", Name: "매우 어려움", EnemyShift: 0.15, XPPct: 80},
+				{ID: "extreme", Name: "극한", EnemyShift: 0.15, XPPct: 80, SmartAI: true},
+			},
+		},
+	}
+	e := fromState(d, State{Difficulty: "casual"})
+	ally := &Unit{ID: "a", Faction: "ally", HP: 100}
+	enemy := &Unit{ID: "e", Faction: "enemy", HP: 100}
+
+	// HitBias 2/3 (casual)
+	assert.InDelta(t, 90.0, e.effectiveHit(ally, enemy, 70), 1e-9)
+	assert.InDelta(t, 80.0, e.effectiveHit(ally, enemy, 40), 1e-9)
+	assert.InDelta(t, 30.0, e.effectiveHit(enemy, ally, 90), 1e-9)
+	assert.Equal(t, 0.0, e.effectiveHit(ally, enemy, 0))
+	assert.Equal(t, 100.0, e.effectiveHit(ally, enemy, 100))
+
+	// HitBias 1/3 (easy)
+	e.state.Difficulty = "easy"
+	assert.InDelta(t, 80.0, e.effectiveHit(ally, enemy, 70), 1e-9)
+	assert.InDelta(t, 60.0, e.effectiveHit(enemy, ally, 90), 1e-9)
+
+	// HitBias 0 (normal/hard/extreme)
+	e.state.Difficulty = "normal"
+	assert.Equal(t, 70.0, e.effectiveHit(ally, enemy, 70))
+	assert.Equal(t, 70.0, e.effectiveHit(enemy, ally, 70))
 }

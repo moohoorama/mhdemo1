@@ -216,7 +216,7 @@
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "한중왕 만세! 우리 형님 만세!"
+   "Text": "한중왕 만세! 우리 형 만세유!"
   },
   {
    "ID": "c36r-d05",
@@ -231,10 +231,6 @@
    "Speaker": "zhugeliang",
    "Listener": "liubei",
    "Text": "예, 주공. 곧바로 사자를 형주로 보내겠습니다."
-  },
-  {
-   "ID": "c36r-end",
-   "Kind": "end"
   }
  ],
  "Events": [

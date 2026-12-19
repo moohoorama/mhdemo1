@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"expvar"
 	"flag"
 	"fmt"
@@ -12,11 +13,13 @@ import (
 	_ "net/http/pprof"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"srpg/internal/content"
 	"srpg/internal/gui"
 	"srpg/internal/session"
 	"strconv"
 	"strings"
+	"time"
 )
 
 func main() {
@@ -95,9 +98,31 @@ func main() {
 		ebiten.SetWindowIcon([]image.Image{icon})
 	}
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
-	if err = ebiten.RunGame(g); err != nil {
+	if err = runGameWithCrashReport(g); err != nil {
 		fail(err)
 	}
+}
+
+func runGameWithCrashReport(g *gui.Game) (err error) {
+	if !g.Verify {
+		defer func() {
+			r := recover()
+			if r == nil {
+				return
+			}
+			msg := fmt.Sprintf("panic: %v\n%s", r, debug.Stack())
+			fmt.Fprintln(os.Stderr, msg)
+			ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+			defer cancel()
+			if id, uerr := g.ReportCrash(ctx, msg); uerr == nil {
+				fmt.Fprintf(os.Stderr, "auto crash report uploaded (#%d)\n", id)
+			} else {
+				fmt.Fprintf(os.Stderr, "auto crash report failed: %v\n", uerr)
+			}
+			err = fmt.Errorf("panic: %v", r)
+		}()
+	}
+	return ebiten.RunGame(g)
 }
 
 // resourcePath keeps an existing path and otherwise searches the installed layout.

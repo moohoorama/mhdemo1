@@ -119,49 +119,7 @@ func (g *Game) submitBugReport() {
 		return
 	}
 
-	platform := g.platformName
-	if platform == "" {
-		if AndroidTextInput != nil {
-			platform = "android"
-		} else {
-			platform = runtime.GOOS
-		}
-	}
-	meta := cloudsave.BugReportMeta{
-		Symptom:   symptom,
-		Platform:  platform,
-		Device:    g.deviceName,
-		BuildRef:  BuildRef,
-		BuildTime: BuildTime,
-		Screen:    g.S.Screen,
-	}
-
-	endpoint := cloudsave.DefaultEndpoint
-	bearer := ""
-	if cfg, err := cloudsave.LoadConfig(g.S.Store.Dir); err == nil {
-		if cfg.Endpoint != "" {
-			endpoint = cfg.Endpoint
-		}
-		if cfg.Enabled && cfg.Token != "" {
-			bearer = cfg.Token
-			meta.AccountID = cfg.AccountID
-		}
-	}
-
-	var saveGzip []byte
-	if g.S.Engine != nil {
-		o := g.S.View()
-		meta.Phase = o.Phase
-		if o.Stage >= 0 && o.Stage < len(g.S.Data.Stages) {
-			meta.Stage = g.S.Data.Stages[o.Stage].ID
-		}
-		meta.Node = o.Node
-		meta.Turn = o.Round
-		if gz, sha, err := storage.MarshalSaveGzip(g.S.Engine.Snapshot(), g.S.Engine.History(), 0); err == nil {
-			saveGzip = gz
-			meta.SaveSHA256 = sha
-		}
-	}
+	endpoint, bearer, meta, saveGzip := g.buildBugReport(symptom)
 
 	go func() {
 		defer bugReportSending.Store(false)
@@ -176,6 +134,111 @@ func (g *Game) submitBugReport() {
 		}
 		bugReportMu.Unlock()
 	}()
+}
+
+const maxCrashSymptomRunes = 6000
+
+func formatCrashSymptom(errText string) string {
+	s := strings.TrimSpace(errText)
+	if s == "" {
+		s = "unknown error"
+	}
+	if !strings.HasPrefix(s, "[AUTO-CRASH]") {
+		s = "[AUTO-CRASH]\n" + s
+	}
+	runes := []rune(s)
+	if len(runes) > maxCrashSymptomRunes {
+		const suffix = "\n...(truncated)"
+		s = string(runes[:maxCrashSymptomRunes-len([]rune(suffix))]) + suffix
+	}
+	return s
+}
+
+func (g *Game) buildBugReport(symptom string) (endpoint, bearer string, meta cloudsave.BugReportMeta, saveGzip []byte) {
+	platform := ""
+	device := ""
+	savesDir := ""
+	if g != nil {
+		platform = g.platformName
+		device = g.deviceName
+		if g.S != nil {
+			meta.Screen = g.S.Screen
+			savesDir = g.S.Store.Dir
+		}
+	}
+	if platform == "" {
+		if AndroidTextInput != nil {
+			platform = "android"
+		} else {
+			platform = runtime.GOOS
+		}
+	}
+	meta.Symptom = symptom
+	meta.Platform = platform
+	meta.Device = device
+	meta.BuildRef = BuildRef
+	meta.BuildTime = BuildTime
+
+	endpoint = cloudsave.DefaultEndpoint
+	if savesDir != "" {
+		if cfg, err := cloudsave.LoadConfig(savesDir); err == nil {
+			if cfg.Endpoint != "" {
+				endpoint = cfg.Endpoint
+			}
+			if cfg.Enabled && cfg.Token != "" {
+				bearer = cfg.Token
+				meta.AccountID = cfg.AccountID
+			}
+		}
+	}
+
+	if g != nil && g.S != nil && g.S.Engine != nil {
+		func() {
+			defer func() { _ = recover() }()
+			o := g.S.View()
+			meta.Phase = o.Phase
+			if g.S.Data != nil && o.Stage >= 0 && o.Stage < len(g.S.Data.Stages) {
+				meta.Stage = g.S.Data.Stages[o.Stage].ID
+			}
+			meta.Node = o.Node
+			meta.Turn = o.Round
+			if gz, sha, err := storage.MarshalSaveGzip(g.S.Engine.Snapshot(), g.S.Engine.History(), 0); err == nil {
+				saveGzip = gz
+				meta.SaveSHA256 = sha
+			}
+		}()
+	}
+	return endpoint, bearer, meta, saveGzip
+}
+
+// ReportCrash uploads an unhandled crash/error report along with the current save snapshot (when available).
+func (g *Game) ReportCrash(ctx context.Context, errText string) (int64, error) {
+	return ReportCrash(ctx, "", "", "", errText, g)
+}
+
+// ReportCrash uploads an unhandled crash/error report to /v1/bug-reports.
+// g may be nil when the crash happens during startup before the Game instance is created.
+func ReportCrash(ctx context.Context, savesDir, platform, device, errText string, g *Game) (int64, error) {
+	symptom := formatCrashSymptom(errText)
+	endpoint, bearer, meta, saveGzip := g.buildBugReport(symptom)
+	if platform != "" {
+		meta.Platform = platform
+	}
+	if meta.Device == "" && device != "" {
+		meta.Device = device
+	}
+	if g == nil && savesDir != "" {
+		if cfg, err := cloudsave.LoadConfig(savesDir); err == nil {
+			if cfg.Endpoint != "" {
+				endpoint = cfg.Endpoint
+			}
+			if cfg.Enabled && cfg.Token != "" {
+				bearer = cfg.Token
+				meta.AccountID = cfg.AccountID
+			}
+		}
+	}
+	return cloudsave.SubmitBugReport(ctx, endpoint, bearer, meta, saveGzip)
 }
 
 func (g *Game) bugReportWindow(dst *ebiten.Image, x, y, w, h int) {

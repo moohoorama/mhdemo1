@@ -347,6 +347,9 @@ func (ev *enemyEvaluator) tileRisk(pt content.Point) float64 {
 	if dmg <= 0 {
 		return 0
 	}
+	if r := ev.me.Rank; ev.me.Policy == "assault" && !ev.meIsBoss && (r == "" || r == "rabble" || r == "recruit" || r == "troop") {
+		dmg *= 0.5 // assaulting rank and file press on instead of holding back from reach
+	}
 	riskMult := 1.0
 	if ev.meIsBoss {
 		riskMult = ev.wt.BossRiskMult

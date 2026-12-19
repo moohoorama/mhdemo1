@@ -3,8 +3,8 @@
   "c07-gate": {
    "Map": "S_coalition_camp",
    "Time": "night",
-   "Music": "emerald-peaks",
    "Glow": "fire_nw",
+   "Music": "emerald-peaks",
    "Nodes": ["c07-gate", "c07-g1", "c07-g2", "c07-g3", "c07-g4", "c07-g5", "c07-g7"],
    "Ambient": [{"CamAt": [32, 18]}, {"Effect": "fire", "At": [33, 19]}],
    "Cast": {
@@ -80,8 +80,8 @@
   "c07-out": {
    "Map": "S_coalition_camp",
    "Time": "night",
-   "Music": "emerald-peaks",
    "Glow": "fire_nw",
+   "Music": "emerald-peaks",
    "Nodes": ["c07-out", "c07-b1", "c07-b2", "c07-b3", "c07-b4", "c07-b5", "c07-b6", "c07-b7", "c07-b8"],
    "Cast": {
     "위병#1": {"At": [19, 17], "Face": "SW", "Faction": "yuan", "Sprite": "guards"},
@@ -134,8 +134,8 @@
   "c07-out2": {
    "Map": "S_coalition_camp",
    "Time": "night",
-   "Music": "emerald-peaks",
    "Glow": "fire_nw",
+   "Music": "emerald-peaks",
    "Nodes": ["c07-out2", "c07-d1", "c07-d2", "c07-d3", "c07-d4", "c07-d5"],
    "Cast": {
     "위병#1": {"At": [19, 17], "Face": "SW", "Faction": "yuan", "Sprite": "guards"},

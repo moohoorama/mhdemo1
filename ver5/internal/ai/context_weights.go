@@ -11,7 +11,7 @@ import (
 
 const (
 	ContextFeatureDim = 24
-	ContextHiddenDim  = 24
+	ContextHiddenDim  = 12
 	ContextOutputDim  = 24
 	ContextParamCount = ContextFeatureDim*ContextHiddenDim + ContextHiddenDim + ContextHiddenDim*ContextOutputDim + ContextOutputDim
 )
@@ -152,8 +152,14 @@ func SafeWeightsFromResiduals(z [ContextOutputDim]float64) (n, m, w, xp float64,
 		SubKillPull:        d.SubKillPull,
 		SubProtectPull:     d.SubProtectPull,
 		SubKillWorth:       d.SubKillWorth,
-		SubDefendNear:      d.SubDefendNear,
-		SubAvoidPen:        d.SubAvoidPen,
+		SubDefendNear:       d.SubDefendNear,
+		SubAvoidPen:         d.SubAvoidPen,
+		VictoryTargetWeight: d.VictoryTargetWeight,
+		ClearTargetWeight:   d.ClearTargetWeight,
+		AggroScale:          d.AggroScale,
+		VictoryWalkPull:     d.VictoryWalkPull,
+		RoutWalkPull:        d.RoutWalkPull,
+		VitalKeepBackScale:  d.VitalKeepBackScale,
 	}
 
 	// Enforce structural invariants across weights.
@@ -186,6 +192,9 @@ func BlendWeightsEMA(prev, cur Weights, alpha float64) Weights {
 // victory objective type, goal geometry/slack, lord threat, and engagement density.
 func ContextFeatures(e *core.Engine, o core.Observation) [ContextFeatureDim]float64 {
 	var f [ContextFeatureDim]float64
+	if o.Map == nil {
+		return f
+	}
 	diag := float64(max(1, o.Map.Width+o.Map.Height))
 
 	// 1. Victory / defeat objective types (0..4)
@@ -248,7 +257,7 @@ func ContextFeatures(e *core.Engine, o core.Observation) [ContextFeatureDim]floa
 				enemyThreat[pt] = true
 			}
 		} else {
-			if u.Faction == "player" {
+			if !u.AI {
 				players = append(players, u)
 				mpSum += u.MP
 				mpMax += u.Stats.MaxMP
@@ -338,8 +347,9 @@ func ContextFeatures(e *core.Engine, o core.Observation) [ContextFeatureDim]floa
 	f[15] = clampF(math.Log((myPow+1)/(enPow+1))/2.0, -1.5, 1.5)
 
 	// Threat on lord / vital units
+	vitalIDs := content.DefeatTargets(o.Map.Defeat)
 	for _, u := range players {
-		if lord(e, u) || slices.Contains(goalUnits, u.ID) {
+		if lord(e, u) || slices.Contains(vitalIDs, u.ID) || slices.Contains(goalUnits, u.ID) {
 			pt := content.Point{X: u.X, Y: u.Y}
 			if enemyThreat[pt] {
 				lordThreatRatio = max(lordThreatRatio, 1.0-float64(u.HP)/float64(max(1, u.Stats.MaxHP))+0.3)

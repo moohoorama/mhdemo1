@@ -1,6 +1,6 @@
 {
  "ID": "B34R",
- "Name": "파서 전투 · 술 취한 장비",
+ "Name": "파서 전투",
  "Faction": "wei",
  "Weather": "fog",
  "StrictVictory": false,
@@ -34,7 +34,10 @@
   "guanping",
   "mifang",
   "zhoucang",
-  "leitong"
+  "leitong",
+  "maliang",
+  "jiangwan",
+  "fangong"
  ],
  "Victory": [
   {

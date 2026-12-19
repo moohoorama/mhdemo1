@@ -24,11 +24,6 @@
     "마을사람#7": {"At": [5, 6], "Face": "NE", "Faction": "merchant", "Sprite": "commoner_man"}
    },
    "Beats": {
-    "c04-a7": [
-     [
-      [{"Actor": "관구의", "Face": "NW"}, {"Actor": "유비", "Look": "SE"}]
-     ]
-    ],
     "c04-a1": [
      [
       [{"Actor": "유비", "Move": [6, 4], "Enter": [18, 4]}, {"Actor": "관우", "Move": [7, 3], "Enter": [18, 4], "After": 0.6}, {"Actor": "장비", "Move": [7, 5], "Enter": [18, 4], "After": 1.2}],
@@ -39,6 +34,11 @@
      [
       [{"Actor": "마을사람#7", "Chatter": "-"}, {"Actor": "도겸", "Move": [8, 4], "Enter": [18, 4]}, {"Actor": "관구의", "Move": [9, 3], "Enter": [18, 4], "After": 0.4}, {"Actor": "서주병#1", "Move": [10, 4], "Enter": [18, 4], "After": 0.6}, {"Actor": "서주병#2", "Move": [10, 3], "Enter": [18, 4], "After": 1.2}, {"Actor": "서주병#3", "Move": [10, 5], "Enter": [18, 4], "After": 1.8}],
       [{"Actor": "도겸", "Face": "NW"}, {"Actor": "관구의", "Face": "NW"}, {"Actor": "서주병#1", "Face": "NW"}, {"Actor": "서주병#2", "Face": "NW"}, {"Actor": "서주병#3", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}, {"Actor": "관우", "Face": "SE"}, {"Actor": "장비", "Face": "SE"}]
+     ]
+    ],
+    "c04-a7": [
+     [
+      [{"Actor": "관구의", "Face": "NW"}, {"Actor": "유비", "Look": "SE"}]
      ]
     ],
     "c04-a11": [

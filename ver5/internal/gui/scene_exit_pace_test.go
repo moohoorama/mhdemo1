@@ -91,9 +91,9 @@ func TestDoorExitFadesWithinOneCell(t *testing.T) {
 	assert.Less(t, leaveDist, 1.0, "door fade finishes within 1 cell")
 	assert.Less(t, leaveTime, 0.3, "door fade finishes promptly")
 
-	// Enter from tavern door at (4, 10).
-	g.openScene(&scenes.Scene{ID: "door-enter", Map: mapID, Cast: map[string]scenes.Actor{"장비": {At: []float64{4, 10}, Face: "NW", Off: true}}})
-	g.startStep(scenes.Step{Actor: "장비", Enter: []float64{4, 10}, Move: []float64{1, 6}})
+	// Enter from tavern door at (4, 11) ("주점 문" at [9, 23]).
+	g.openScene(&scenes.Scene{ID: "door-enter", Map: mapID, Cast: map[string]scenes.Actor{"장비": {At: []float64{4, 11}, Face: "NW", Off: true}}})
+	g.startStep(scenes.Step{Actor: "장비", Enter: []float64{4, 11}, Move: []float64{1, 6}})
 	v = g.scene.actors["장비"]
 	require.NotNil(t, v)
 	assert.Less(t, v.arriving, 0.3, "door enter fades in promptly")

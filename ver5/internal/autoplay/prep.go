@@ -417,6 +417,7 @@ type RulePlayer struct {
 	G         Genome
 	Weights   *ai.Weights
 	WeightNet *ai.ContextWeightNet
+	RushNet   *ai.RushWeightNet
 
 	lastStage int
 	lastRound int
@@ -438,7 +439,27 @@ func (r *RulePlayer) Prepare(e *core.Engine, try int) {
 func (r *RulePlayer) Learn(e *core.Engine) core.Command { return r.G.Learn(r.D, e) }
 func (r *RulePlayer) Act(e *core.Engine, actor string) core.Command {
 	ev := r.G.Eval(r.D, e)
-	if r.WeightNet != nil {
+	if r.RushNet != nil {
+		o := e.Observe()
+		if o.Stage != r.lastStage || o.Round != r.lastRound {
+			feat := ai.RushFeatures(e, o)
+			n, m, w, xp, wt := ai.SafeRushWeightsFromResiduals(r.RushNet.Forward(feat))
+			if r.hasPrev && o.Stage == r.lastStage {
+				wt = ai.BlendWeightsEMA(r.prevW, wt, 0.35)
+			}
+			r.prevW = wt
+			r.hasPrev = true
+			r.lastStage = o.Stage
+			r.lastRound = o.Round
+			r.curN, r.curM, r.curW, r.curXP = n, m, w, xp
+		}
+		wCopy := r.prevW
+		ev.N, ev.M, ev.W, ev.XP = r.curN, r.curM, r.curW, r.curXP
+		ev.FarmKills = false
+		ev.SubGoals = false
+		ev.BuffXP = false
+		ev.Weights = &wCopy
+	} else if r.WeightNet != nil {
 		o := e.Observe()
 		if o.Stage != r.lastStage || o.Round != r.lastRound {
 			feat := ai.ContextFeatures(e, o)
@@ -514,7 +535,7 @@ func (p *GrowthPlayer) Act(e *core.Engine, actor string) core.Command {
 // SubPlayer extends GrowthPlayer with active secondary (bonus) objective pursuit (SubGoals).
 type SubPlayer struct {
 	GrowthPlayer
-	CompleteNet *ai.CompleteWeightNet
+	CampaignNet *ai.CampaignWeightNet
 }
 
 // NewSubPlayer builds a SubPlayer that actively pursues all stage secondary objectives.
@@ -529,11 +550,11 @@ func (p *SubPlayer) Act(e *core.Engine, actor string) core.Command {
 	ev.ConserveItems = true
 	ev.FarmKills = true
 	ev.SubGoals = true
-	if p.CompleteNet != nil {
+	if p.CampaignNet != nil {
 		o := e.Observe()
 		if o.Stage != p.lastStage || o.Round != p.lastRound {
-			feat := ai.CompleteFeatures(e, o)
-			n, m, w, xp, wt := ai.SafeCompleteWeightsFromResiduals(p.CompleteNet.Forward(feat))
+			feat := ai.CampaignFeatures(e, o)
+			n, m, w, xp, wt := ai.SafeCampaignWeightsFromResiduals(p.CampaignNet.Forward(feat))
 			if p.hasPrev && o.Stage == p.lastStage {
 				wt = ai.BlendWeightsEMA(p.prevW, wt, 0.35)
 			}

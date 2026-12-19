@@ -1,6 +1,6 @@
 {
  "ID": "B36R",
- "Name": "양평관 · 한수 방어전 · 계륵",
+ "Name": "한수 전투",
  "Faction": "wei",
  "StrictVictory": false,
  "Armies": [
@@ -36,7 +36,8 @@
   "jianyong",
   "sunqian",
   "mizhu",
-  "yiji"
+  "yiji",
+  "fangong"
  ],
  "Victory": [
   {

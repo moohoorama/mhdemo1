@@ -382,10 +382,10 @@ func (f *Field) nativeObjects(items *[]drawItem) {
 }
 
 // siteSprite names the strongpoint sprite of each one-cell site tile.
-var siteSprite = map[byte]string{'k': "camp", 'v': "village", 'o': "castle", 'B': "beacon"}
+var siteSprite = map[byte]string{'k': "camp", 'v': "village", 'o': "castle", 'B': "beacon", 'G': "granary"}
 
 // burntSite names the picture a site burns down to; the castle does not burn.
-var burntSite = map[byte]string{'k': "burnt_camp", 'v': "burnt_village"}
+var burntSite = map[byte]string{'k': "burnt_camp", 'v': "burnt_village", 'G': "burnt_granary"}
 
 // siteVariants is how many pictures a site has, named <name>_0, _1, ...: a cell takes picture (x + 2y) mod n, so
 // with four pictures its eight neighbours all take another one than it does.
@@ -410,7 +410,7 @@ func (f *Field) nativeSites(items *[]drawItem) {
 		for x := v[0] / 2; x < (v[0]+v[2])/2; x++ {
 			var site byte
 			best := 0
-			for _, t := range []byte{'k', 'v', 'o', 'B'} {
+			for _, t := range []byte{'k', 'v', 'o', 'B', 'G'} {
 				if n := cellHas(x, y, t); n > best {
 					site, best = t, n
 				}

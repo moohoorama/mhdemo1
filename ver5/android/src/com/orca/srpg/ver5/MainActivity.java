@@ -44,6 +44,7 @@ import java.util.zip.ZipInputStream;
 public final class MainActivity extends Activity {
     private EbitenView gameView;
     private boolean resumed;
+    private boolean crashReported;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -260,8 +261,38 @@ public final class MainActivity extends Activity {
     private void showError(Exception error) {
         Log.e("SRPG", "Game initialization/update failed", error);
         if (isFinishing() || isDestroyed()) return;
-        new AlertDialog.Builder(this).setTitle("실행 오류").setMessage(error.toString())
-            .setPositiveButton("닫기", (dialog, which) -> finish()).show();
+        String detail = errorDetail(error);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle("실행 오류")
+            .setMessage("오류 리포트를 자동 전송하는 중…\n\n" + detail)
+            .setPositiveButton("닫기", (d, which) -> finish())
+            .create();
+        dialog.show();
+        if (crashReported) return;
+        crashReported = true;
+        new Thread(() -> {
+            String status;
+            try {
+                long id = Mobile.reportCrash(detail);
+                status = "오류 리포트가 자동 전송되었습니다 (#" + id + ")";
+            } catch (Exception uploadErr) {
+                Log.e("SRPG", "Failed to auto-upload crash report", uploadErr);
+                status = "오류 리포트 자동 전송에 실패했습니다.";
+            }
+            final String finalStatus = status;
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed() && dialog.isShowing()) {
+                    dialog.setMessage(finalStatus + "\n\n" + detail);
+                }
+            });
+        }, "srpg-crash-report").start();
+    }
+
+    private static String errorDetail(Exception error) {
+        String s = error.toString();
+        if (s != null && s.contains("goroutine ")) return s;
+        String trace = Log.getStackTraceString(error);
+        return (trace != null && !trace.isEmpty()) ? trace : String.valueOf(error);
     }
 
     // "" landscape, "portrait", "auto" (all four ways, unless the user locked rotation).

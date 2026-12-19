@@ -8,6 +8,8 @@
    "Cast": {
     "유비": {"At": [5.75, 8.25], "Face": "NE"},
     "간옹": {"At": [6.75, 7.25], "Face": "SW"}
+   },
+   "Beats": {
    }
   },
   "c28r-council": {
@@ -21,12 +23,12 @@
     "곽준": {"At": [1.75, 4.25], "Face": "SE"},
     "제갈량": {"At": [4.25, 3.75], "Face": "NW"},
     "조운": {"At": [4.25, 4.75], "Face": "NW"},
-    "전령": {"At": [3.25, 5.25], "Face": "NE", "Off": true, "Faction": "shu", "Sprite": "light_infantry"}
+    "전령": {"At": [3.25, 5.25], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c28r-a01": [
      [
-      [{"Actor": "전령", "Move": [3.25, 4.25], "Enter": [3.25, 5.25], "Face": "NE", "Speed": 1.6}]
+      [{"Actor": "전령", "Move": [3.25, 4.25], "Enter": [3.25, 5.25], "Speed": 1.6, "Face": "NE"}]
      ]
     ],
     "c28r-a04": [

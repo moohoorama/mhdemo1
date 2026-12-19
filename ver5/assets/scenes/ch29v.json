@@ -95,7 +95,7 @@
     ],
     "c29v-c13": [
      [
-      [{"Actor": "맹달", "Move": [3, 5], "Enter": [3, 7], "Face": "NE", "Speed": 1.5}, {"Actor": "유비", "Face": "SW"}]
+      [{"Actor": "맹달", "Move": [3, 5], "Enter": [3, 7], "Speed": 1.5, "Face": "NE"}, {"Actor": "유비", "Face": "SW"}]
      ]
     ],
     "c29v-c15": [
@@ -119,7 +119,7 @@
     "c29v-d03": [
      [
       [{"Actor": "신탐", "Move": [2, 6], "Exit": true}],
-      [{"Actor": "제갈량", "Move": [3, 4], "Enter": [2, 6], "Face": "NW", "Speed": 1.6}, {"Actor": "조운", "Face": "SE"}, {"Actor": "위연", "Face": "SE"}]
+      [{"Actor": "제갈량", "Move": [3, 4], "Enter": [2, 6], "Speed": 1.6, "Face": "NW"}, {"Actor": "조운", "Face": "SE"}, {"Actor": "위연", "Face": "SE"}]
      ]
     ]
    }
@@ -131,12 +131,12 @@
    "Cast": {
     "하후연": {"At": [2, 1], "Face": "SE"},
     "하후상": {"At": [3, 3], "Face": "NW"},
-    "전령": {"At": [3, 4], "Face": "NW", "Off": true, "Faction": "wei", "Sprite": "light_infantry"}
+    "전령": {"At": [3, 4], "Face": "NW", "Faction": "wei", "Sprite": "light_infantry", "Off": true}
    },
    "Beats": {
     "c29v-e01": [
      [
-      [{"Actor": "전령", "Move": [2, 3], "Enter": [3, 4], "Face": "NE", "Speed": 1.6}, {"Actor": "하후연", "Face": "SW"}]
+      [{"Actor": "전령", "Move": [2, 3], "Enter": [3, 4], "Speed": 1.6, "Face": "NE"}, {"Actor": "하후연", "Face": "SW"}]
      ]
     ],
     "c29v-e02": [
