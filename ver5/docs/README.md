@@ -30,15 +30,16 @@
 
 | 문서 | 내용 |
 |---|---|
-| [logic-combat.md](logic-combat.md) | 전투 흐름, 능력치, 피해·명중, 병법·MP, 버프, 지형 |
-| [logic-growth.md](logic-growth.md) | 경험치, 레벨, 승급, 부관 |
+| [logic-combat.md](logic-combat.md) | 전투 흐름, 능력치, 피해 계수·명중·치명·연타, 병법·MP, 행동 순서·격퇴 후속, 회복, 버프, 지형 |
+| [logic-growth.md](logic-growth.md) | 경험치, 레벨·특성치, 승급, 부관 |
 | [stage_lv_balance.md](stage_lv_balance.md) | 스테이지 레벨 정책, 적 수, 재는 법 |
 | [balance-battle.md](balance-battle.md) | 전투 밸런스 정리본(사본): 규칙·병종·특성·책략·장비·인물·1~10판 짜임과 계산 수치 |
 | [balance-traits-sim.md](balance-traits-sim.md) | 특성 대결 시뮬레이션: 같은 병종끼리 한쪽만 특성을 줬을 때의 승률·남은 병력 차이 |
-| [logic-traits.md](logic-traits.md) | 특성 단계·학습·준비병법·책략 계통·병종 학습 풀·부관 |
+| [logic-traits.md](logic-traits.md) | 특성 단계·학습·계통 무료 특성·병법서·준비병법·발휘 조건·책략 계통·병종 학습 풀·고유 후보·부관 |
 | [logic-duel.md](logic-duel.md) | 일기토 규칙 |
 | [logic-battle-event.md](logic-battle-event.md) | 전투 이벤트와 승패 판정 |
 | [logic-campaign.md](logic-campaign.md) | 진행 구조, 출전·배치, 보상 |
+| [ver6/README.md](ver6/README.md) | ver6 육성 개편(2026-12-20 적용)의 설계 기록: 특성·시스템 명세, 특성 목록(catalog.json), 코드 지도, 테스트 설계. 지금 규칙은 위 logic 문서가 기준 |
 
 ## data
 
@@ -76,7 +77,7 @@
 | [tools-scene-viewer.md](tools-scene-viewer.md) | 모든 장면 맵을 같은 기준으로 보는 브라우저 뷰어 |
 | [tools-build.md](tools-build.md) | 에셋 빌드 명령, Android 빌드 |
 | [system-architecture.md](system-architecture.md) | 패키지 구조, 데이터 번들, 결정성 |
-| [system-save.md](system-save.md) | 저장, 자동 저장, 호환 |
+| [system-save.md](system-save.md) | 저장, 자동 저장, 호환, 규칙 이관 |
 | [system-chronicle.md](system-chronicle.md) | 지난 이야기: 도달한 장·전투마다 숨은 저장, 갈림길(갈래별 기록), 다시 하기 |
 
 ## 해야 할 일

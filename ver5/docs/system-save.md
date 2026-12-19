@@ -70,9 +70,9 @@
 
 | 항목 | 값(지금) | 정의 위치 |
 |---|---|---|
-| 상태 형식 `Format` | 4 | `core/engine.go` |
+| 상태 형식 `Format` | 5 | `core/engine.go` |
 | 코어 `Core` | `2` | `core.CoreVersion` |
-| 규칙 `Rules` | `rules-14` | `core.RulesVersion` |
+| 규칙 `Rules` | `rules-16`(옛 `rules-15`는 이관해서 받는다, 아래 규칙 이관) | `core.RulesVersion` |
 | AI 정책 `AI` | `greedy-12` | `core.AIPolicyVersion` |
 | 난이도 | `normal` | 고정 |
 | 콘텐츠 버전 `Content` | `ver5-1` | `assets/data/game.json`의 `Version` |
@@ -81,8 +81,24 @@
 - 콘텐츠 해시는 `assets/data/` 아래 모든 `.json`(맵 문서 포함)을 경로 순으로 정렬해 파일 경로와 바이트를 이어 해시한 값이다. 글자 하나만 바뀌어도, 맵 에디터로 저장해도
   이전 세이브는 모두 호환되지 않는다. `assets/scenes/`·그림·스프라이트는 해시에 들어가지 않으므로 바꿔도 세이브는 유효하다.
 - 규칙 계산이 달라지는 코드 변경은 `RulesVersion`을 올린다. AI 선택이 달라지면 `AIPolicyVersion`을 올린다. 올리지 않으면 같은 세이브가 다른 결과로 이어진다.
+- `Rules`가 `rules-15`(ver6 육성 개편 전)인 저장은 다른 항목이 맞으면 `IncompatibleSave`가 아니라 `ChangedContent`로 돌려준다. 확인을 거쳐 `RestoreChanged`로 불러오면 아래 규칙 이관을 한 번 한다.
 - 호환이 맞아도 `Restore`는 내용을 검증한다: 단계·노드 종류, 인물·병종·장비·특성 참조, 레벨·경험치 범위, 출전 명단, 유닛 위치와 중복, 고정 배치,
   승패 조건에 필요한 보스, 체크포인트의 모양. 어긋나면 `CorruptSave`·`CorruptCheckpoint`(`저장 파일이 손상되었습니다`)다.
+
+## 규칙 이관 (rules-15 → rules-16)
+
+ver6 육성 개편(2026-12-20)이 특성·병종·특성치 규칙을 바꾸었으므로 그 전 저장(`rules-15`)은 불러올 때 한 번 옮긴다(`core/migrate_v6.go`의 `migrateV6`, D-220·D-680·D-682).
+
+- 길: `Restore`가 `ChangedContent`를 돌려주고, `RestoreChanged`가 본체와 `Checkpoint`를 각자의 `Rules`로 보아 `migrateRules` → `migrateV6`를 한 뒤 `Rules`를 `rules-16`으로 바꾼다. 그다음 데이터 변경 때와 같은 `adaptCharacters`(데이터에 없는 특성 id 삭제)·`adaptStock`을 한다. `adaptCharacters`는 `Owner` 특성을 지우지 않는다.
+- 대상: 편성 장수(`Characters`)와 떠난 장수(`Away`) 모두.
+- 장수마다 순서대로:
+  1. 병종: 데이터에서 없어진 병종(전차대)은 인물 데이터의 병종 계통에서 레벨이 닿는 병종으로(`PromotedAt`), 등급이 레벨보다 높아진 병종(40레벨 미만의 장창병)은 레벨에 맞는 앞 병종으로 내린다. 인수는 돌려주지 않는다. 계통 무료 특성은 바뀐 병종으로 판정한다.
+  2. 배운 특성(`Learned`)을 목록 순으로: 없어진 특성(`Migration.Removed`의 키)이 통합 대상을 가졌고 그 대상이 학습 가능하며 이미 가진 것이 아니면 대상으로 바꾼다. 그렇지 않은 없어진 특성, 이제 비용 0인 특성(장비 전용 단계), 계통 무료 특성은 지우고 특성치를 돌려준다. 남는 특성은 중복 없이 둔다. 데이터에도 이관표에도 없는 id는 돌려주지 않고 지운다.
+     "이미 가짐"은 계통 무료 특성, 이미 옮긴 결과, 원래 목록에서 그대로 남을 특성 가운데 같은 무리의 같거나 높은 단계가 있는 것이다.
+  3. 판 배치 특성(`TraitsOverride`)은 통합 대상으로 바꾸거나 지운다(돌려주지 않는다).
+  4. 플레이어 장수는 특성치 `PointsPerLevel`(100)을 더 받는다(1레벨에 100점을 주는 새 규칙에 맞춤).
+- 기록 재생(`NewFromHistory`)도 `RestoreChanged`로 시작 상태를 이관한다. 옛 명령을 새 규칙으로 다시 두므로 결과가 옛 게임과 다를 수 있다.
+- 돌려주는 특성치 = max(그 특성의 옛 비용, `Rules.LearnCost`). 이관표(없어진 특성 42개의 통합 대상 `Removed`, 옛 비용 `OldCost`)는 엔진 코드가 아니라 데이터 `assets/data/migration.json`에 있다. 특성 데이터가 다시 바뀌어도 이 표는 개편 시점 그대로 둔다. 검증은 `Removed`의 키가 데이터에 없고 대상은 있는지 본다(`validate.go`).
 
 ## 재도전 체크포인트
 

@@ -1,0 +1,6942 @@
+{
+ "version": 1,
+ "note": "ver6 특성 목록(명세 역할, 2026-12-19). 규칙은 rules-traits.md. fx 키는 제안이며 의미는 바꾸지 않는다. learnable=false 단계는 장비 전용(cost 0, 학습·병법서 불가). minTier는 rules-systems D-202 식(1단계 0, 예외 부관임명 1·보조칸 추가 2, k단계 min(2, T+k−1)). traits[].id는 무리 id(1단계 id)이고 removed[].id는 사라지는 단계 id다. sources의 random은 무작위 모드 장비·병법서 추첨 풀(D-166).",
+ "traits": [
+  {
+   "id": "crit_boost",
+   "name": "치명타지원",
+   "status": "개편",
+   "group": "치명·연타",
+   "stages": [
+    {
+     "id": "crit_boost",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 타격과 공격 책략의 치명타율 +20%p",
+     "fx": {
+      "crit_chance": 20
+     },
+     "learnable": true
+    },
+    {
+     "id": "crit_boost_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "1단계 + 치명타가 난 타격의 피해 계수 +50%p(보통 첫 타 150%→200%)",
+     "fx": {
+      "crit_chance": 20,
+      "crit_boost": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:의적(상급)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 치명타와 연속공격의 발동률·부록 적병",
+   "decisions": [
+    "D-104",
+    "D-106"
+   ]
+  },
+  {
+   "id": "double_power",
+   "name": "연속공격지원",
+   "status": "개편",
+   "group": "치명·연타",
+   "stages": [
+    {
+     "id": "double_power",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격의 연속공격률 +20%p",
+     "fx": {
+      "double_chance": 20
+     },
+     "learnable": true
+    },
+    {
+     "id": "double_power_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "1단계 + 둘째 타 피해 계수 +50%p(일반 공격 둘째 타 50%→100%)",
+     "fx": {
+      "double_chance": 20,
+      "double_power": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:연노병(상급)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7·부록 궁병",
+   "decisions": [
+    "D-103",
+    "D-106"
+   ]
+  },
+  {
+   "id": "fist_art",
+   "name": "권법",
+   "status": "신설",
+   "group": "치명·연타",
+   "stages": [
+    {
+     "id": "fist_art",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·반격의 연속공격률 +20%p",
+     "fx": {
+      "double_chance": 20
+     },
+     "learnable": true
+    },
+    {
+     "id": "fist_art_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "연속공격률 총 +40%p",
+     "fx": {
+      "double_chance": 40
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:권성(상급)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7·부록 무도가, result v6-fist-confirm-navy",
+   "decisions": [
+    "D-106"
+   ]
+  },
+  {
+   "id": "flying_general",
+   "name": "비장",
+   "status": "신설",
+   "group": "치명·연타",
+   "stages": [
+    {
+     "id": "flying_general",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신보다 무력이 낮은 적에게 물리 타격이 명중하면 반드시 치명타",
+     "fx": {
+      "crit_vs_weaker": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:여포",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 연전과 필살의 희소성, ver6_officer_styles.md 적군 주요",
+   "decisions": [
+    "D-106",
+    "D-113",
+    "D-132"
+   ]
+  },
+  {
+   "id": "relentless",
+   "name": "연전",
+   "status": "개편",
+   "group": "치명·연타",
+   "stages": [
+    {
+     "id": "relentless",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "연전 준비병법(병법치 28): 이번 차례 물리 공격의 연속공격 확정",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "equip:자웅일대검",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 연전과 필살의 희소성·§8 장비 유지",
+   "decisions": [
+    "D-117"
+   ]
+  },
+  {
+   "id": "deadly",
+   "name": "필살",
+   "status": "개편",
+   "group": "치명·연타",
+   "stages": [
+    {
+     "id": "deadly",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "필살 준비병법(병법치 32): 이번 차례 물리 공격의 치명타 확정",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 연전과 필살의 희소성",
+   "decisions": [
+    "D-117"
+   ]
+  },
+  {
+   "id": "firecraft",
+   "name": "화공",
+   "status": "유지",
+   "group": "확정 치명",
+   "stages": [
+    {
+     "id": "firecraft",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "화계 공격 책략이 명중하면 반드시 치명타",
+     "fx": {
+      "crit:fire": 1
+     },
+     "learnable": true,
+     "requires": [
+      "fire"
+     ]
+    }
+   ],
+   "sources": [
+    "officer:제갈량",
+    "officer:번궁",
+    "officer:육손",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 화공은 현행 유지",
+   "decisions": [
+    "D-112",
+    "D-114"
+   ],
+   "needs": [
+    "spell:attack"
+   ]
+  },
+  {
+   "id": "flood",
+   "name": "수공",
+   "status": "유지",
+   "group": "확정 치명",
+   "stages": [
+    {
+     "id": "flood",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "수계 공격 책략이 명중하면 반드시 치명타",
+     "fx": {
+      "crit:water": 1
+     },
+     "learnable": true,
+     "requires": [
+      "water"
+     ]
+    }
+   ],
+   "sources": [
+    "officer:장완",
+    "officer:여몽",
+    "officer:순유",
+    "equip:수계서",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §6 수계와 지계의 출처·§7",
+   "decisions": [
+    "D-112"
+   ]
+  },
+  {
+   "id": "earthcraft",
+   "name": "지공",
+   "status": "유지",
+   "group": "확정 치명",
+   "stages": [
+    {
+     "id": "earthcraft",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "지계 공격 책략이 명중하면 반드시 치명타",
+     "fx": {
+      "crit:earth": 1
+     },
+     "learnable": true,
+     "requires": [
+      "earth"
+     ]
+    }
+   ],
+   "sources": [
+    "officer:법정",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7",
+   "decisions": [
+    "D-112"
+   ]
+  },
+  {
+   "id": "fire_god",
+   "name": "화신",
+   "status": "유지",
+   "group": "확정 치명",
+   "stages": [
+    {
+     "id": "fire_god",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "화계 책략 위력 +20%p, 반드시 성공, 반드시 치명타",
+     "fx": {
+      "power:fire": 0.2,
+      "sure:fire": 1,
+      "crit:fire": 1
+     },
+     "learnable": true,
+     "requires": [
+      "fire"
+     ]
+    }
+   ],
+   "sources": [
+    "officer:주유",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "result v6-marine-confirm-next",
+   "decisions": [
+    "D-112",
+    "D-114"
+   ]
+  },
+  {
+   "id": "deep_scheme",
+   "name": "심모",
+   "status": "개편",
+   "group": "확정 치명",
+   "stages": [
+    {
+     "id": "deep_scheme",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "지력이 자신보다 낮은 적에게 적대 책략은 반드시 성공, 공격 책략은 반드시 치명타",
+     "fx": {
+      "scheme_vs_dull": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:사마의",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 심모, ver6_officer_styles.md 육손과 사마의 확정안",
+   "decisions": [
+    "D-112",
+    "D-113"
+   ],
+   "needs": [
+    "spell:attack|spell:scheme"
+   ]
+  },
+  {
+   "id": "physical_power",
+   "name": "물리피해증가",
+   "status": "신설",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "physical_power",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주는 모든 물리 타격의 피해 계수 +10%p",
+     "fx": {
+      "physical_power": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "physical_power_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+20%p",
+     "fx": {
+      "physical_power": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:친위대(상급)",
+    "class:연노병(상급)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §3 상성과 배치 원칙·부록",
+   "decisions": [
+    "D-102"
+   ]
+  },
+  {
+   "id": "physical_ward",
+   "name": "물리피해감소",
+   "status": "재배치",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "physical_ward",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "받는 물리 타격의 피해 계수 −10%p",
+     "fx": {
+      "physical_ward": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "physical_ward_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "−20%p",
+     "fx": {
+      "physical_ward": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:중기병(중급)",
+    "officer:방덕",
+    "equip:가절월(1)",
+    "equip:가절월·강(2)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 1,
+   "doc": "ver6_concept.md §3·부록 기병",
+   "decisions": [
+    "D-102",
+    "D-119"
+   ]
+  },
+  {
+   "id": "momentum",
+   "name": "기세",
+   "status": "신설",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "momentum",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신에게 걸린 서로 다른 강화 종류 하나당 주는 물리·책략 피해 +10%p(최대 5종)",
+     "fx": {
+      "momentum": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:상서(상급)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 약점공략과 기세·부록 문관",
+   "decisions": [
+    "D-109",
+    "D-123"
+   ]
+  },
+  {
+   "id": "weak_point",
+   "name": "약점공략",
+   "status": "개편",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "weak_point",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대상에게 걸린 서로 다른 약화 종류 하나당 주는 물리·책략 피해 +10%p(최대 5종)",
+     "fx": {
+      "weak_point": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:세객(중급)",
+    "officer:관평",
+    "officer:이엄",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 약점공략과 기세·부록 문관",
+   "decisions": [
+    "D-109",
+    "D-124"
+   ]
+  },
+  {
+   "id": "opening",
+   "name": "개전",
+   "status": "개편",
+   "group": "조건부 피해",
+   "stages": [
+    {
+     "id": "opening",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "타격 직전 대상 병력이 최대의 75% 이상이면 피해 계수 +30%p",
+     "fx": {
+      "opening_flat": 0.3,
+      "opening_threshold": 0.75
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:화웅",
+    "officer:안량",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "result v6-first-four-cost·v6-guanyu-review",
+   "decisions": [
+    "D-115"
+   ]
+  },
+  {
+   "id": "pursuit",
+   "name": "추살",
+   "status": "개편",
+   "group": "조건부 피해",
+   "stages": [
+    {
+     "id": "pursuit",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대상 병력이 최대의 50% 이하면 주는 물리 피해 +30%p",
+     "fx": {
+      "dmg_vs_wounded": 0.3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:황충",
+    "officer:진진",
+    "officer:마대",
+    "officer:뇌동",
+    "officer:관흥",
+    "officer:문추",
+    "officer:장료",
+    "npc:추격조",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "result v6-first-four-cost",
+   "decisions": [
+    "D-115",
+    "D-116"
+   ]
+  },
+  {
+   "id": "fallen_phoenix",
+   "name": "낙봉",
+   "status": "개편",
+   "group": "조건부 피해",
+   "stages": [
+    {
+     "id": "fallen_phoenix",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "문관 병종 대상에게 주는 물리 피해 +30%p",
+     "fx": {
+      "dmg_vs_scholar": 0.3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장임",
+    "officer:장합",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-116"
+   ]
+  },
+  {
+   "id": "anti_cavalry",
+   "name": "대기병 전술",
+   "status": "개편",
+   "group": "조건부 피해",
+   "stages": [
+    {
+     "id": "anti_cavalry",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "기병 대상에게 주는 물리 피해 +30%p",
+     "fx": {
+      "dmg_vs_mounted": 0.3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:진진",
+    "officer:국의",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-116"
+   ]
+  },
+  {
+   "id": "ambush_crit",
+   "name": "난전",
+   "status": "개편",
+   "group": "조건부 피해",
+   "stages": [
+    {
+     "id": "ambush_crit",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "산·숲(매복 칸)에 서서 주는 물리 피해 +30%p",
+     "fx": {
+      "dmg_ambush": 0.3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:엄안",
+    "officer:뇌동",
+    "npc:험지 길막기 조",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §8 통합 후보(산악지형보조 → 난전)",
+   "decisions": [
+    "D-116",
+    "D-119"
+   ]
+  },
+  {
+   "id": "armor_pierce",
+   "name": "관통",
+   "status": "개편",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "armor_pierce",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 타격(반격 포함) 시 대상 방어력 10% 무시",
+     "fx": {
+      "armor_pierce": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "armor_pierce_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 방어력 20% 무시",
+     "fx": {
+      "armor_pierce": 0.2
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "officer:고순",
+    "officer:오란",
+    "officer:악진",
+    "officer:안량",
+    "equip:청룡언월도(1)",
+    "equip:청룡언월도·강(2)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 관우(질주와 청룡언월도 합산)",
+   "decisions": [
+    "D-100",
+    "D-130"
+   ]
+  },
+  {
+   "id": "gallop",
+   "name": "질주",
+   "status": "신설",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "gallop",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "명령한 물리 공격의 첫 타에서 이번 차례 걸은 칸당 대상 방어력 3% 관통",
+     "fx": {
+      "gallop_pierce": 0.03
+     },
+     "learnable": true
+    },
+    {
+     "id": "gallop_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "칸당 관통 5%, 첫 타 명중률 칸당 +3%p",
+     "fx": {
+      "gallop_pierce": 0.05,
+      "gallop_accuracy": 3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:관우",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 관우의 위압·질주·격파·속공",
+   "decisions": [
+    "D-130"
+   ]
+  },
+  {
+   "id": "vital_strike",
+   "name": "급소",
+   "status": "개편",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "vital_strike",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 타격이 빗나가도 그 타격 피해의 70%를 준다",
+     "fx": {
+      "miss_half": 0.7
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:이엄",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-100",
+    "D-116"
+   ]
+  },
+  {
+   "id": "do_or_die",
+   "name": "결사",
+   "status": "유지",
+   "group": "조건부 공방",
+   "stages": [
+    {
+     "id": "do_or_die",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "병력이 50% 아래로 줄어든 비율만큼 공격력 증가",
+     "fx": {
+      "low_hp_attack": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "do_or_die_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "공격력·방어력 모두 증가",
+     "fx": {
+      "low_hp_attack": 1,
+      "low_hp_defense": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:진도",
+    "officer:유벽",
+    "officer:오란",
+    "officer:뇌동",
+    "officer:방덕",
+    "officer:안량",
+    "officer:조인",
+    "officer:하후돈",
+    "officer:손견",
+    "npc:길목 조",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_officer_styles.md 진도 확정안",
+   "decisions": [
+    "D-154"
+   ]
+  },
+  {
+   "id": "hundred_foes",
+   "name": "일당백",
+   "status": "개편",
+   "group": "조건부 공방",
+   "stages": [
+    {
+     "id": "hundred_foes",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸의 적 1명당 방어력 +4%",
+     "fx": {
+      "surrounded_defense": 0.04
+     },
+     "learnable": true
+    },
+    {
+     "id": "hundred_foes_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "적 1명당 공격력·방어력 각 +4%",
+     "fx": {
+      "outnumbered": 0.04
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장비",
+    "officer:장포",
+    "officer:여포",
+    "officer:악진",
+    "officer:손견",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 일당백과 일기당천",
+   "decisions": [
+    "D-151"
+   ]
+  },
+  {
+   "id": "lone_warrior",
+   "name": "일기당천",
+   "status": "유지",
+   "group": "조건부 공방",
+   "stages": [
+    {
+     "id": "lone_warrior",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸에 아군이 없으면 공격력·방어력 +10%",
+     "fx": {
+      "lone": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마초",
+    "officer:위연",
+    "officer:뇌동",
+    "officer:화웅",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 1,
+   "doc": "ver6_concept.md §7",
+   "decisions": [
+    "D-151"
+   ]
+  },
+  {
+   "id": "daring",
+   "name": "일신시담",
+   "status": "개편",
+   "group": "조건부 공방",
+   "stages": [
+    {
+     "id": "daring",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸에 아군이 없으면 공격력·방어력 +10%",
+     "fx": {
+      "lone": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:조운",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 1,
+   "doc": "ver6_concept.md §7 조운의 전지형보조와 일신시담",
+   "decisions": [
+    "D-151"
+   ]
+  },
+  {
+   "id": "formation_guard",
+   "name": "밀집대형",
+   "status": "유지",
+   "group": "조건부 공방",
+   "stages": [
+    {
+     "id": "formation_guard",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸의 아군 1명당 방어력 +3%",
+     "fx": {
+      "formation_defense": 0.03
+     },
+     "learnable": true
+    },
+    {
+     "id": "formation_guard_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "아군 1명당 공격력·방어력 각 +3%",
+     "fx": {
+      "companions": 0.03
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:중보병(중급)",
+    "officer:원소",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md 부록 보병",
+   "decisions": []
+  },
+  {
+   "id": "arrogance",
+   "name": "안하무인",
+   "status": "유지",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "arrogance",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "상대 무력이 자신보다 20 넘게 낮으면 받는 물리 피해 −25%p",
+     "fx": {
+      "scorn": 0.25,
+      "scorn_gap": 20
+     },
+     "learnable": true
+    },
+    {
+     "id": "arrogance_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "−50%p",
+     "fx": {
+      "scorn": 0.5,
+      "scorn_gap": 20
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:위연",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "result v6-weiyan-jiangwan",
+   "decisions": [
+    "D-113",
+    "D-154"
+   ]
+  },
+  {
+   "id": "adaptable",
+   "name": "책략방어",
+   "status": "유지",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "adaptable",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "받는 책략 피해 −30%p",
+     "fx": {
+      "magic_ward_passive": 0.3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:곽준",
+    "equip:백은갑옷",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "range_power",
+   "name": "원거리 위력",
+   "status": "개편",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "range_power",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "원거리 물리 타격 피해 거리 1칸당 +5%p(최대 +20%p)",
+     "fx": {
+      "range_power_step": 0.05
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:황충",
+    "officer:오의",
+    "officer:엄안",
+    "officer:장임",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-116"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "dense_fire",
+   "name": "밀집사격",
+   "status": "개편",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "dense_fire",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸 아군 1명당 원거리 물리 피해 +5%p",
+     "fx": {
+      "dense_fire": 0.05
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:국의",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-116"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "charge_aim",
+   "name": "기습",
+   "status": "개편",
+   "group": "명중",
+   "stages": [
+    {
+     "id": "charge_aim",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "이번 차례 이동한 칸당 물리 명중 +3%p",
+     "fx": {
+      "charge_accuracy": 3
+     },
+     "learnable": true
+    },
+    {
+     "id": "charge_aim_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "1단계 + 걸은 칸당 공격력 +4%(다음 자기 차례 시작까지, 반격 포함)",
+     "fx": {
+      "charge_accuracy": 3,
+      "charge_power": 0.04
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마대",
+    "officer:맹달",
+    "officer:장임",
+    "officer:장료",
+    "officer:장합",
+    "officer:하후돈",
+    "officer:하후연",
+    "officer:문추",
+    "officer:감녕",
+    "npc:측면 조",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md §7 미축의 화덕성군과 관평의 행군(기습은 실제 이동 칸)",
+   "decisions": [
+    "D-115"
+   ]
+  },
+  {
+   "id": "accuracy_up",
+   "name": "공격명중률증가",
+   "status": "유지",
+   "group": "명중",
+   "stages": [
+    {
+     "id": "accuracy_up",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 명중률 +5%p",
+     "fx": {
+      "accuracy": 5
+     },
+     "learnable": true
+    },
+    {
+     "id": "accuracy_up_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+15%p",
+     "fx": {
+      "accuracy": 15
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:경기병(초급·무료)",
+    "class:궁병(초급)",
+    "equip:고정도(2)",
+    "equip:삼첨도(2)",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md 부록 기병·궁병",
+   "decisions": []
+  },
+  {
+   "id": "footwork",
+   "name": "보법",
+   "status": "신설",
+   "group": "회피",
+   "stages": [
+    {
+     "id": "footwork",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적 물리 공격의 명중률 −10%p",
+     "fx": {
+      "evade": 10
+     },
+     "learnable": true
+    },
+    {
+     "id": "footwork_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "−20%p",
+     "fx": {
+      "evade": 20
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:위연",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_officer_styles.md 위연을 반격으로 버티는 권성으로",
+   "decisions": [
+    "D-118"
+   ]
+  },
+  {
+   "id": "sure_shot",
+   "name": "백발백중",
+   "status": "유지",
+   "group": "명중",
+   "stages": [
+    {
+     "id": "sure_shot",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "원거리 공격이 반드시 명중",
+     "fx": {
+      "ranged_sure": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:조성",
+    "equip:철태궁",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-112"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "shield_art",
+   "name": "방패술",
+   "status": "통합",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "shield_art",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "원거리 물리 타격을 받을 때 방어 계수 +10%",
+     "fx": {
+      "ranged_defense": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "shield_art_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+20%",
+     "fx": {
+      "ranged_defense": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "npc:수군",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "ver6_concept.md 부록 수군·§8 통합 후보(원거리피해감소 → 방패술)",
+   "decisions": [
+    "D-119"
+   ]
+  },
+  {
+   "id": "mobile_tactics",
+   "name": "기동전술",
+   "status": "유지",
+   "group": "피해 증감",
+   "stages": [
+    {
+     "id": "mobile_tactics",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자기 차례에 이동했으면 다음 자기 차례까지 받는 물리 피해 −10%p",
+     "fx": {
+      "mobile_guard": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "mobile_tactics_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 주는 물리 피해 +10%p",
+     "fx": {
+      "mobile_guard": 0.1,
+      "mobile_attack": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:하후연",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-154"
+   ]
+  },
+  {
+   "id": "morale_increase",
+   "name": "사기 증가",
+   "status": "유지",
+   "group": "능력치",
+   "stages": [
+    {
+     "id": "morale_increase",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "사기 +10%",
+     "fx": {
+      "stat_increase:morale": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장료",
+    "manual"
+   ],
+   "domain": "A",
+   "bundle": 1,
+   "doc": "ver6_concept.md §8 삭제 후보(사기 증가는 남김)",
+   "decisions": [
+    "D-107",
+    "D-155"
+   ]
+  },
+  {
+   "id": "mp_attack",
+   "name": "공격술",
+   "status": "신설",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "mp_attack",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "현재 병법치 1당 공격력 +0.25%(40당 +10%)",
+     "fx": {
+      "mp_stat:attack": 0.0025
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:친위대(상급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §4 병법치를 모아 싸우는 상급 특성·부록 기병",
+   "decisions": [
+    "D-107"
+   ]
+  },
+  {
+   "id": "mp_defense",
+   "name": "방어술",
+   "status": "신설",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "mp_defense",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "현재 병법치 1당 방어력 +0.25%(40당 +10%)",
+     "fx": {
+      "mp_stat:defense": 0.0025
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:근위병(상급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §4 병법치를 모아 싸우는 상급 특성·부록 보병",
+   "decisions": [
+    "D-107"
+   ]
+  },
+  {
+   "id": "mp_agility",
+   "name": "신법",
+   "status": "신설",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "mp_agility",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "현재 병법치 1당 순발력 +0.25%(40당 +10%)",
+     "fx": {
+      "mp_stat:agility": 0.0025
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:권성(상급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §4 병법치를 모아 싸우는 상급 특성·부록 무도가",
+   "decisions": [
+    "D-107"
+   ]
+  },
+  {
+   "id": "mp_morale",
+   "name": "투혼",
+   "status": "신설",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "mp_morale",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "현재 병법치 1당 사기 +0.25%(40당 +10%)",
+     "fx": {
+      "mp_stat:morale": 0.0025
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:의적(상급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §4 병법치를 모아 싸우는 상급 특성·부록 적병",
+   "decisions": [
+    "D-107"
+   ]
+  },
+  {
+   "id": "mp_mind",
+   "name": "심법",
+   "status": "신설",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "mp_mind",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "현재 병법치 1당 정신력 +0.25%(40당 +10%)",
+     "fx": {
+      "mp_stat:mind": 0.0025
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:군사(상급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §4 병법치를 모아 싸우는 상급 특성·부록 문관",
+   "decisions": [
+    "D-107"
+   ]
+  },
+  {
+   "id": "foresight",
+   "name": "군략",
+   "status": "개편",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "foresight",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "전투를 최대 병법치의 50%로 시작",
+     "fx": {
+      "start_mana": 0.5
+     },
+     "learnable": true
+    },
+    {
+     "id": "foresight_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "1단계 + 매 자기 차례 병법치 회복량 +10",
+     "fx": {
+      "start_mana": 0.5,
+      "mana_plus": 10
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:책사(중급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §5 부관과 문관의 군략·부록 문관",
+   "decisions": [
+    "D-146"
+   ]
+  },
+  {
+   "id": "crush",
+   "name": "격파",
+   "status": "개편",
+   "group": "격퇴",
+   "stages": [
+    {
+     "id": "crush",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적을 격퇴할 때마다 자신의 최대 병법치 20% 회복",
+     "fx": {
+      "kill_mana_pct": 0.2
+     },
+     "learnable": true
+    },
+    {
+     "id": "crush_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 1단계 + 물리 명중마다 적 병법치를 최대 5 흡수",
+     "fx": {
+      "kill_mana_pct": 0.2,
+      "hit_mana_steal": 5
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "officer:관우",
+    "officer:방통",
+    "officer:번궁",
+    "officer:마대",
+    "officer:이엄",
+    "officer:관흥",
+    "officer:문추",
+    "officer:감녕",
+    "officer:여몽",
+    "equip:금범령(2)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 관우·§8 장비 유지와 예외 조율(금범령)",
+   "decisions": [
+    "D-108",
+    "D-148"
+   ]
+  },
+  {
+   "id": "fighting_spirit",
+   "name": "투지",
+   "status": "신설",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "fighting_spirit",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적의 공격으로 피해를 받을 때마다(공격 한 번당) 병법치 10 회복",
+     "fx": {
+      "hurt_mana": 10
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장비",
+    "officer:유벽",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "result v6-zhangfei-four",
+   "decisions": [
+    "D-128"
+   ]
+  },
+  {
+   "id": "exhort",
+   "name": "독려",
+   "status": "개편",
+   "group": "강화 책략",
+   "stages": [
+    {
+     "id": "exhort",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "분기(단일 공)·견고(단일 방)·기민(십자 순)·고양(십자 사)·강행(단일 이동력+2) 사용",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "exhort_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 1단계 + 분발(십자 공) 사용",
+     "fx": {},
+     "learnable": false
+    },
+    {
+     "id": "exhort_3",
+     "stage": 3,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 2단계 + 강진(십자 방) 사용",
+     "fx": {},
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "class:종사(중급)",
+    "class:도독",
+    "officer:유비",
+    "officer:왕보",
+    "officer:손권",
+    "officer:진교",
+    "equip:병법입문(1)",
+    "equip:병법입문·강(2)",
+    "equip:병법입문·극(3)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §6 세객과 종사·§7 유비·§8 장비 조율",
+   "decisions": [
+    "D-144"
+   ]
+  },
+  {
+   "id": "virtue",
+   "name": "인덕",
+   "status": "신설",
+   "group": "강화 확산·회복",
+   "stages": [
+    {
+     "id": "virtue",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 거는 강화가 원래 대상에 인접한 아군 한 명을 두 번째 중심으로 같은 효과·범위·지속으로 한 번 더 적용",
+     "fx": {
+      "buff_spread": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "virtue_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "1단계 + 원래 범위와 전파 범위에서 각각, 적용 직후 대상에게 걸린 서로 다른 강화 종류당 최대 병력 5% 회복",
+     "fx": {
+      "buff_spread": 1,
+      "spread_heal": 0.05
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:유비",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 유비의 독려·용인술·패기·인덕",
+   "decisions": [
+    "D-125",
+    "D-109",
+    "D-126"
+   ]
+  },
+  {
+   "id": "ambition",
+   "name": "패기",
+   "status": "개편",
+   "group": "강화",
+   "stages": [
+    {
+     "id": "ambition",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신의 공격력·방어력·정신력·순발력·사기 강화 3턴(병법치 36). 행동을 끝낸다",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:유비",
+    "officer:조조",
+    "officer:손권",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 유비",
+   "decisions": [
+    "D-139"
+   ]
+  },
+  {
+   "id": "rejuvenate",
+   "name": "회춘",
+   "status": "신설",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "rejuvenate",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 받는 모든 병력 회복량 2배",
+     "fx": {
+      "heal_taken": 1.0
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:미방",
+    "officer:유벽",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 회복과 역습",
+   "decisions": [
+    "D-126"
+   ]
+  },
+  {
+   "id": "comeback",
+   "name": "재기",
+   "status": "신설",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "comeback",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "실제로 회복한 병력 ÷ 최대 병력만큼 다음 직접 공격의 주 대상 첫 타 피해 계수 +(최대 +100%p)",
+     "fx": {
+      "comeback": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:미방",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 회복과 역습",
+   "decisions": [
+    "D-126"
+   ]
+  },
+  {
+   "id": "encourage",
+   "name": "격려",
+   "status": "신설",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "encourage",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 직접 치료한 아군(자신 포함)의 다음 직접 공격 주 대상 첫 타 피해 +20%p",
+     "fx": {
+      "encourage": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:미축",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §8·result v6-heal-trio",
+   "decisions": [
+    "D-127"
+   ]
+  },
+  {
+   "id": "first_aid",
+   "name": "응급치료",
+   "status": "개편",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "first_aid",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 10): 자신의 잃은 병력 20% 회복",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "first_aid_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "1단계 유지 + 매 자기 차례 시작에 잃은 병력 20% 자동 회복",
+     "fx": {
+      "wound_regen": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:흉적(중급)",
+    "officer:미방",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 회복과 역습·부록 적병",
+   "decisions": [
+    "D-138"
+   ]
+  },
+  {
+   "id": "drain",
+   "name": "심공",
+   "status": "재배치",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "drain",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "실제로 준 물리 피해의 10%만큼 자신 회복",
+     "fx": {
+      "life_steal": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "drain_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "20%",
+     "fx": {
+      "life_steal": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:권사(중급)",
+    "officer:허저",
+    "officer:여몽",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 무도가",
+   "decisions": [
+    "D-126"
+   ]
+  },
+  {
+   "id": "lecture",
+   "name": "강론",
+   "status": "유지",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "lecture",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자기 차례 시작에 인접 아군이 최대 병법치 10% 회복",
+     "fx": {
+      "aura_mana": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:손건",
+    "officer:왕보",
+    "officer:비위",
+    "officer:순욱",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "generosity",
+   "name": "물심양면",
+   "status": "유지",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "generosity",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 쓰는 회복 도구 회복량 1.5배",
+     "fx": {
+      "item_power": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:미축",
+    "officer:조홍",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-126"
+   ]
+  },
+  {
+   "id": "supply",
+   "name": "보급",
+   "status": "유지",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "supply",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "쓴 도구가 대상 주변 8칸 아군 중 병력이 가장 적은 1명에게도 적용",
+     "fx": {
+      "item_share": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:간옹",
+    "officer:미축",
+    "officer:장완",
+    "officer:조홍",
+    "equip:군량낭",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "relief",
+   "name": "구휼",
+   "status": "유지",
+   "group": "회복 책략",
+   "stages": [
+    {
+     "id": "relief",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "소보급(병력)·헌책(병법치) 사용",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:서생(초급)",
+    "class:도독",
+    "officer:간옹",
+    "equip:약주머니",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 문관",
+   "decisions": []
+  },
+  {
+   "id": "brace_prep",
+   "name": "대비",
+   "status": "유지",
+   "group": "자기 강화",
+   "stages": [
+    {
+     "id": "brace_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 18): 자신의 방어력·정신력 강화 3턴",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "brace_prep_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "매 자기 차례 시작에 자신에게 자동 적용(준비병법은 목록에서 빠짐)",
+     "fx": {
+      "turn_buff:defense": 1,
+      "turn_buff:mind": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "brace_prep_3",
+     "stage": 3,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 매 자기 차례 자신과 사방 4칸 아군에게 3턴",
+     "fx": {
+      "cross_aura_buff:defense": 1,
+      "cross_aura_buff:mind": 1
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "class:경보병(초급·무료)",
+    "equip:당예개갑(2)",
+    "equip:당예개갑·강(3)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 보병·§8 장비 조율",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "aim_prep",
+   "name": "조준",
+   "status": "유지",
+   "group": "자기 강화",
+   "stages": [
+    {
+     "id": "aim_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 12): 자신의 순발력·사기 강화 3턴",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "aim_prep_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "매 자기 차례 자동 적용",
+     "fx": {
+      "turn_buff:agility": 1,
+      "turn_buff:morale": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:궁병(초급·무료)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 궁병",
+   "decisions": []
+  },
+  {
+   "id": "spirit_prep",
+   "name": "기합",
+   "status": "유지",
+   "group": "자기 강화",
+   "stages": [
+    {
+     "id": "spirit_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 18): 자신의 공격력·순발력 강화 3턴",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "spirit_prep_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "매 자기 차례 자동 적용",
+     "fx": {
+      "turn_buff:attack": 1,
+      "turn_buff:agility": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:무도가(초급·무료)",
+    "officer:주창",
+    "officer:장포",
+    "officer:오란",
+    "officer:화웅",
+    "officer:악진",
+    "officer:손견",
+    "npc:전열 깨기 조",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 무도가",
+   "decisions": []
+  },
+  {
+   "id": "focus",
+   "name": "집중",
+   "status": "재배치",
+   "group": "자기 강화",
+   "stages": [
+    {
+     "id": "focus",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 18): 자신의 정신력·사기 강화 3턴",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "focus_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "매 자기 차례 자동 적용",
+     "fx": {
+      "turn_buff:mind": 1,
+      "turn_buff:morale": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "focus_3",
+     "stage": 3,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 매 자기 차례 자신과 사방 4칸 아군 3턴",
+     "fx": {
+      "cross_aura_buff:mind": 1,
+      "cross_aura_buff:morale": 1
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "class:서생(초급)",
+    "equip:학창의(2)",
+    "equip:학창의·강(3)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 문관·§8 장비 조율",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "swiftness",
+   "name": "속공",
+   "status": "개편",
+   "group": "자기 강화",
+   "stages": [
+    {
+     "id": "swiftness",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 28): 자신의 공격력 강화 3턴과 이동력 +2(이번 차례)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "swiftness_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "매 자기 차례 시작에 공격력 강화와 이동력 +2 자동",
+     "fx": {
+      "turn_buff:attack": 1,
+      "haste": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:노기병(상급)",
+    "officer:관우",
+    "officer:주창",
+    "officer:진진",
+    "officer:관흥",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 관우·부록 기병",
+   "decisions": [
+    "D-158"
+   ]
+  },
+  {
+   "id": "iron_lock",
+   "name": "방진",
+   "status": "재배치",
+   "group": "진형",
+   "stages": [
+    {
+     "id": "iron_lock",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "매 자기 차례 자신과 주변 8칸 아군 방어력 강화(1턴)",
+     "fx": {
+      "aura_buff_self:defense": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:도독",
+    "officer:곽준",
+    "officer:왕평",
+    "officer:조인",
+    "officer:사마의",
+    "officer:국의",
+    "officer:순욱",
+    "npc:주력 곁 조",
+    "equip:진법서",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md 부록 도독(방진)",
+   "decisions": [
+    "D-109",
+    "D-125"
+   ]
+  },
+  {
+   "id": "even_hand",
+   "name": "장사진",
+   "status": "유지",
+   "group": "진형",
+   "stages": [
+    {
+     "id": "even_hand",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "매 자기 차례 자신과 주변 8칸 아군 순발력 강화(1턴)",
+     "fx": {
+      "aura_buff_self:agility": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:왕보",
+    "officer:비위",
+    "officer:손권",
+    "officer:순욱",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-109",
+    "D-125"
+   ]
+  },
+  {
+   "id": "cheer",
+   "name": "금쇄진",
+   "status": "유지",
+   "group": "진형",
+   "stages": [
+    {
+     "id": "cheer",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "매 자기 차례 자신과 주변 8칸 아군 사기 강화(1턴)",
+     "fx": {
+      "aura_buff_self:morale": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마량",
+    "officer:비위",
+    "officer:원소",
+    "officer:우금",
+    "officer:순욱",
+    "npc:후열 조",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-109",
+    "D-125"
+   ]
+  },
+  {
+   "id": "mind_aura",
+   "name": "학익진",
+   "status": "유지",
+   "group": "진형",
+   "stages": [
+    {
+     "id": "mind_aura",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "매 자기 차례 자신과 주변 8칸 아군 정신력 강화(1턴)",
+     "fx": {
+      "aura_buff_self:mind": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:주유",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-109",
+    "D-125"
+   ]
+  },
+  {
+   "id": "crescent_formation",
+   "name": "언월진",
+   "status": "유지",
+   "group": "진형",
+   "stages": [
+    {
+     "id": "crescent_formation",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "매 자기 차례 자신과 주변 8칸 아군 공격력 강화(1턴)",
+     "fx": {
+      "aura_buff_self:attack": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마초",
+    "officer:서황",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-109",
+    "D-125"
+   ]
+  },
+  {
+   "id": "forced_march",
+   "name": "추행진",
+   "status": "유지",
+   "group": "진형",
+   "stages": [
+    {
+     "id": "forced_march",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "매 자기 차례 자신과 주변 8칸 아군 이동력 +2(1턴)",
+     "fx": {
+      "aura_haste_self": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마초",
+    "officer:사마의",
+    "equip:행군기",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §7 행군",
+   "decisions": []
+  },
+  {
+   "id": "lasting_buffs",
+   "name": "강화 연장",
+   "status": "개편",
+   "group": "강화",
+   "stages": [
+    {
+     "id": "lasting_buffs",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 건 강화(1턴 진형 포함) 지속 +4턴",
+     "fx": {
+      "buff_extend_all": 4
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마량",
+    "officer:원소",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-116"
+   ]
+  },
+  {
+   "id": "still_recovery",
+   "name": "지구전",
+   "status": "유지",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "still_recovery",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "직전 자기 차례에 이동하지 않았으면 자연 병법치 회복량 2배",
+     "fx": {
+      "still_recovery": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:육손",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "half_cost",
+   "name": "백출",
+   "status": "유지",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "half_cost",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "병법치 소모 −25%(반올림, 최소 1)",
+     "fx": {
+      "cost_reduce": 0.25
+     },
+     "learnable": true
+    },
+    {
+     "id": "half_cost_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] −50%",
+     "fx": {
+      "cost_reduce": 0.5
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "officer:마속",
+    "officer:순유",
+    "officer:주유",
+    "equip:백우선(1)",
+    "equip:백우선·강(2)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-100"
+   ]
+  },
+  {
+   "id": "erudition",
+   "name": "박학",
+   "status": "유지",
+   "group": "병법치",
+   "stages": [
+    {
+     "id": "erudition",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "최대 병법치 1.5배",
+     "fx": {
+      "mp_scale": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:제갈량",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §4·result v6-erudition-split",
+   "decisions": []
+  },
+  {
+   "id": "ally_support",
+   "name": "아군지원",
+   "status": "신설",
+   "group": "강화 책략",
+   "stages": [
+    {
+     "id": "ally_support",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "독려·상태이상치료의 단일 책략은 중심+사방 5칸, 사방 책략은 중심+팔방 9칸으로 넓힌다",
+     "fx": {
+      "widen_support": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:상서(상급)",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §6 세객과 종사·부록 문관",
+   "decisions": [
+    "D-145",
+    "D-304",
+    "D-646"
+   ],
+   "needs": [
+    "spell:support"
+   ]
+  },
+  {
+   "id": "guard_commission",
+   "name": "감군",
+   "status": "개편",
+   "group": "보호 책략",
+   "stages": [
+    {
+     "id": "guard_commission",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "인내(단일: 받는 물리 피해 계수 −30%p 3턴)·교변(단일: 받는 책략 피해 계수 −30%p 3턴)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "guard_commission_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "인내 확산·교변 확산(십자) 추가",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장완",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 1,
+   "doc": "ver6_concept.md §7 감군의 인내와 교변 조정안",
+   "decisions": [
+    "D-156"
+   ]
+  },
+  {
+   "id": "civil_martial",
+   "name": "문무겸비",
+   "status": "유지",
+   "group": "능력치",
+   "stages": [
+    {
+     "id": "civil_martial",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "장비를 반영한 공격력·정신력 중 낮은 쪽을 두 값의 평균까지 올린다",
+     "fx": {
+      "blend_bonus": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:서서",
+    "officer:조조",
+    "officer:여몽",
+    "manual"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "counter_art",
+   "name": "반격술",
+   "status": "재배치",
+   "group": "반격",
+   "stages": [
+    {
+     "id": "counter_art",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 18): 2턴 동안 반격 타격의 피해 계수 +50%p",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "counter_art_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "항상 반격 피해 계수 +50%p(준비병법 빠짐)",
+     "fx": {
+      "counter_boost": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:경보병(초급)",
+    "class:무도가(초급)",
+    "npc:수군",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 1,
+   "doc": "ver6_concept.md 부록 보병·무도가",
+   "decisions": [
+    "D-105"
+   ]
+  },
+  {
+   "id": "counter_ward",
+   "name": "반격피해감소",
+   "status": "개편",
+   "group": "반격",
+   "stages": [
+    {
+     "id": "counter_ward",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 공격해 받은 반격·호위의 피해 계수 −50%p",
+     "fx": {
+      "counter_ward": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:중기병(중급)",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 1,
+   "doc": "ver6_concept.md §3·부록 기병",
+   "decisions": [
+    "D-105"
+   ]
+  },
+  {
+   "id": "retaliate",
+   "name": "응징",
+   "status": "유지",
+   "group": "반격",
+   "stages": [
+    {
+     "id": "retaliate",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "사거리·거리와 무관하게 모든 물리 공격에 반격",
+     "fx": {
+      "retaliate": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "bodyguard",
+   "name": "호위",
+   "status": "재배치",
+   "group": "반격",
+   "stages": [
+    {
+     "id": "bodyguard",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸 아군을 근접 공격한 적이 자신의 일반 공격 범위 안이면 기본 계수 50%로 한 번 반격",
+     "fx": {
+      "guardian": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:근위병(상급)",
+    "officer:허저",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 보병",
+   "decisions": [
+    "D-122"
+   ]
+  },
+  {
+   "id": "palm_wind",
+   "name": "장풍",
+   "status": "재배치",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "palm_wind",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대각선과 직선 두 칸까지 근접 공격·반격(마름모, 근접 판정)",
+     "fx": {
+      "palm_melee": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "palm_wind_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 거리 2(대각·직선 2칸)를 원거리 물리 공격으로(1단계의 근접 마름모는 주지 않음, D-307)",
+     "fx": {
+      "palm_range": 2
+     },
+     "learnable": false,
+     "decisions": [
+      "D-307"
+     ]
+    }
+   ],
+   "sources": [
+    "class:권사(중급)",
+    "equip:몰우전(2)",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 무도가·§8 몰우전",
+   "decisions": [
+    "D-148",
+    "D-159",
+    "D-307"
+   ],
+   "needs": [
+    "melee"
+   ]
+  },
+  {
+   "id": "assist",
+   "name": "협동",
+   "status": "유지",
+   "group": "협공",
+   "stages": [
+    {
+     "id": "assist",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "아군의 공격에 가세: 지원 공격 기본 계수 35%",
+     "fx": {
+      "assist": 0.35
+     },
+     "learnable": true
+    },
+    {
+     "id": "assist_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "70%",
+     "fx": {
+      "assist": 0.7
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:장창병(상급)",
+    "officer:국의",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 보병",
+   "decisions": [
+    "D-161"
+   ]
+  },
+  {
+   "id": "halberd_sweep",
+   "name": "요극",
+   "status": "개편",
+   "group": "격퇴 연쇄",
+   "stages": [
+    {
+     "id": "halberd_sweep",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 적을 격퇴하면 공격 범위 안 병력이 가장 적은 적에게 기본 계수 50% 일반 공격, 그 적도 격퇴하면 이어서",
+     "fx": {
+      "retreat_sweep": 0.5
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:방천화극"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 관우(방천화극)·data-item.md",
+   "decisions": [
+    "D-108",
+    "D-111"
+   ]
+  },
+  {
+   "id": "intimidate",
+   "name": "위압",
+   "status": "개편",
+   "group": "격퇴",
+   "stages": [
+    {
+     "id": "intimidate",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적을 격퇴하면 격퇴 지점 주변 8칸 적의 공격력·사기 약화",
+     "fx": {
+      "rout:attack": 1,
+      "rout:morale": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "intimidate_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 방어력·순발력 약화(4종)",
+     "fx": {
+      "rout:attack": 1,
+      "rout:morale": 1,
+      "rout:defense": 1,
+      "rout:agility": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:관우",
+    "officer:서황",
+    "officer:손견",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 관우",
+   "decisions": [
+    "D-152"
+   ]
+  },
+  {
+   "id": "weaken",
+   "name": "약화",
+   "status": "신설",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "weaken",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상의 순발력·사기 약화",
+     "fx": {
+      "hit_debuff:agility": 1,
+      "hit_debuff:morale": 1,
+      "spell_stat:agility": 1,
+      "spell_stat:morale": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "weaken_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+ 공격력 약화",
+     "fx": {
+      "hit_debuff:agility": 1,
+      "hit_debuff:morale": 1,
+      "hit_debuff:attack": 1,
+      "spell_stat:agility": 1,
+      "spell_stat:morale": 1,
+      "spell_stat:attack": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "weaken_3",
+     "stage": 3,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+ 방어력·정신력 약화(5종)",
+     "fx": {
+      "hit_debuff:agility": 1,
+      "hit_debuff:morale": 1,
+      "hit_debuff:attack": 1,
+      "hit_debuff:defense": 1,
+      "hit_debuff:mind": 1,
+      "spell_stat:agility": 1,
+      "spell_stat:morale": 1,
+      "spell_stat:attack": 1,
+      "spell_stat:defense": 1,
+      "spell_stat:mind": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:세객(중급)",
+    "officer:간옹",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §6 세객과 종사·부록 문관",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "status_double",
+   "name": "약화 연장",
+   "status": "유지",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "status_double",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 건 능력치·이동력·사거리 약화 지속 +2턴",
+     "fx": {
+      "debuff_turns_only": 2
+     },
+     "learnable": true
+    },
+    {
+     "id": "status_double_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+4턴",
+     "fx": {
+      "debuff_turns_only": 4
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:손건",
+    "officer:맹달",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "result v6-sunqian-four",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "spell_lower_attack",
+   "name": "공격력 저하",
+   "status": "유지",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "spell_lower_attack",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상의 공격력 약화",
+     "fx": {
+      "hit_debuff:attack": 1,
+      "spell_stat:attack": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장비",
+    "officer:위연",
+    "officer:장포",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8(능력치 저하는 개별 효과로 남김)",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "spell_lower_defense",
+   "name": "방어력 저하",
+   "status": "유지",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "spell_lower_defense",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상의 방어력 약화",
+     "fx": {
+      "hit_debuff:defense": 1,
+      "spell_stat:defense": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:고순",
+    "officer:이적",
+    "officer:이엄",
+    "officer:악진",
+    "officer:맹달",
+    "equip:대부",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8(능력치 저하는 개별 효과로 남김)",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "spell_lower_agility",
+   "name": "순발력 저하",
+   "status": "유지",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "spell_lower_agility",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상의 순발력 약화",
+     "fx": {
+      "hit_debuff:agility": 1,
+      "spell_stat:agility": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:관평",
+    "npc:사격 지원 조",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8(능력치 저하는 개별 효과로 남김)",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "spell_lower_morale",
+   "name": "사기 저하",
+   "status": "유지",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "spell_lower_morale",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상의 사기 약화",
+     "fx": {
+      "hit_debuff:morale": 1,
+      "spell_stat:morale": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마대",
+    "officer:화웅",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8(능력치 저하는 개별 효과로 남김)",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "spell_lower_mind",
+   "name": "정신력 저하",
+   "status": "유지",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "spell_lower_mind",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상의 정신력 약화",
+     "fx": {
+      "hit_debuff:mind": 1,
+      "spell_stat:mind": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장임",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8(능력치 저하는 개별 효과로 남김)",
+   "decisions": [
+    "D-153"
+   ]
+  },
+  {
+   "id": "break_formation",
+   "name": "파진",
+   "status": "유지",
+   "group": "강화 제거",
+   "stages": [
+    {
+     "id": "break_formation",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "공격·상태이상 책략에 맞은 적의 강화를 모두 지운다",
+     "fx": {
+      "dispel_buffs": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "break_formation_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "능력치·이동력·사거리 강화를 같은 남은 턴의 약화로 뒤집고 나머지 강화는 지운다",
+     "fx": {
+      "dispel_buffs": 1,
+      "spell_invert": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:종횡가(상급)",
+    "officer:서서",
+    "officer:주유",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 문관",
+   "decisions": []
+  },
+  {
+   "id": "erosion",
+   "name": "침식",
+   "status": "신설",
+   "group": "상태이상",
+   "stages": [
+    {
+     "id": "erosion",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "공격 책략이 명중한 적에게 침식(3턴): 지형 흔적의 불이익 2배",
+     "fx": {
+      "erosion": 2
+     },
+     "learnable": true
+    },
+    {
+     "id": "erosion_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "3배",
+     "fx": {
+      "erosion": 3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:손건",
+    "officer:이적",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 침식 상태이상",
+   "decisions": [
+    "D-121"
+   ]
+  },
+  {
+   "id": "insight",
+   "name": "간파",
+   "status": "유지",
+   "group": "책략 방어",
+   "stages": [
+    {
+     "id": "insight",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적의 공격·상태이상·약화 책략을 받지 않는다",
+     "fx": {
+      "dispel": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:조운",
+    "officer:조조",
+    "officer:가후",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 조운",
+   "decisions": [
+    "D-112"
+   ]
+  },
+  {
+   "id": "fortune",
+   "name": "호운",
+   "status": "유지",
+   "group": "생존",
+   "stages": [
+    {
+     "id": "fortune",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "전투 중 처음 병력이 0이 될 때 1로 버티고 다음 자기 차례 시작까지 피해를 받지 않는다",
+     "fx": {
+      "last_stand_invuln": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:미방",
+    "officer:진도",
+    "officer:허저",
+    "officer:손권",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-111"
+   ]
+  },
+  {
+   "id": "strict_order",
+   "name": "엄명",
+   "status": "유지",
+   "group": "상태 면역",
+   "stages": [
+    {
+     "id": "strict_order",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신이 상태이상·약화에 걸리지 않는다",
+     "fx": {
+      "status_immune": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:우금",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-112"
+   ]
+  },
+  {
+   "id": "composure",
+   "name": "침착",
+   "status": "유지",
+   "group": "상태 해제",
+   "stages": [
+    {
+     "id": "composure",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자기 차례 시작에 자신의 상태이상·약화 해제",
+     "fx": {
+      "cleanse": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:고순",
+    "officer:진도",
+    "officer:서서",
+    "officer:왕평",
+    "officer:서황",
+    "equip:금쇄갑",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "ethical_renewal",
+   "name": "교화",
+   "status": "유지",
+   "group": "상태 해제",
+   "stages": [
+    {
+     "id": "ethical_renewal",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "차례 시작에 자신과 주변 8칸 아군의 상태이상·약화 해제",
+     "fx": {
+      "aura_clean_stats": 1,
+      "cleanse": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장합",
+    "officer:육손",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "shift_blame",
+   "name": "전가",
+   "status": "유지",
+   "group": "상태",
+   "stages": [
+    {
+     "id": "shift_blame",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자기 차례 시작에 자신의 해로운 상태·약화를 인접 적 1명에게 넘긴다",
+     "fx": {
+      "pass_ailments": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "defect",
+   "name": "변절",
+   "status": "신설",
+   "group": "강화 탈취",
+   "stages": [
+    {
+     "id": "defect",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자기 차례 시작에 주변 8칸 적 1명의 강화를 걷어 자신에게 같은 종류·남은 턴으로 건다",
+     "fx": {
+      "steal_buffs": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:맹달",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_officer_styles.md 가상 경로 동맹군",
+   "decisions": [
+    "D-133"
+   ]
+  },
+  {
+   "id": "status_cure",
+   "name": "상태이상치료",
+   "status": "유지",
+   "group": "상태 해제",
+   "stages": [
+    {
+     "id": "status_cure",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "각성(단일: 상태이상·약화 해제)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "status_cure_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+ 대각성(십자)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:종사(중급)",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 문관",
+   "decisions": []
+  },
+  {
+   "id": "stratagem",
+   "name": "혼란",
+   "status": "유지",
+   "group": "상태이상",
+   "stages": [
+    {
+     "id": "stratagem",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "혼란(단일, 병법치 32, 1턴)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "stratagem_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 대혼란(십자, 병법치 48)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:조조",
+    "officer:곽가",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_officer_styles.md 후반 조조의 대혼란",
+   "decisions": [
+    "D-165"
+   ]
+  },
+  {
+   "id": "confusion_debate",
+   "name": "논변",
+   "status": "유지",
+   "group": "상태이상",
+   "stages": [
+    {
+     "id": "confusion_debate",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 혼란 책략이 반드시 명중",
+     "fx": {
+      "confusion_sure": 1
+     },
+     "learnable": true,
+     "requires": [
+      "stratagem"
+     ]
+    }
+   ],
+   "sources": [
+    "officer:곽가",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "liaolai",
+   "name": "료래",
+   "status": "유지",
+   "group": "상태이상",
+   "stages": [
+    {
+     "id": "liaolai",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 치명타가 명중하면 혼란 1턴",
+     "fx": {
+      "crit_confusion": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장료",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "spell_reflect",
+   "name": "반계",
+   "status": "유지",
+   "group": "책략 방어",
+   "stages": [
+    {
+     "id": "spell_reflect",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신을 노린 적 공격 책략을 시전자에게 되돌린다",
+     "fx": {
+      "reflect": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "spell_reflect_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "상태이상·약화 책략까지 되돌린다",
+     "fx": {
+      "reflect": 1,
+      "reflect_status": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "reprisal",
+   "name": "보복",
+   "status": "개편",
+   "group": "피격 누적",
+   "stages": [
+    {
+     "id": "reprisal",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "피해를 받은 타격마다 1중첩, 다음 직접 공격의 모든 타격 피해 계수 +5%p×중첩",
+     "fx": {
+      "reprisal": 0.05
+     },
+     "learnable": true
+    },
+    {
+     "id": "reprisal_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 주변 8칸 아군이 피해를 받은 타격도 센다",
+     "fx": {
+      "reprisal": 0.05,
+      "reprisal_ally": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:마초",
+    "officer:법정",
+    "officer:진도",
+    "officer:유벽",
+    "officer:오란",
+    "officer:장포",
+    "officer:방덕",
+    "officer:하후돈",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 1,
+   "doc": "ver6_officer_styles.md 진도 확정안·보복과 공격 책략",
+   "decisions": [
+    "D-129",
+    "D-102"
+   ]
+  },
+  {
+   "id": "side_strike",
+   "name": "횡격",
+   "status": "통합",
+   "group": "범위",
+   "stages": [
+    {
+     "id": "side_strike",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격(근접·원거리)이 대상 양옆 두 칸의 적에게도 40%",
+     "fx": {
+      "flank": 0.4
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "npc:수군",
+    "officer:관평",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 수군·§8 통합 후보(칼날바퀴 → 횡격)",
+   "decisions": [
+    "D-119"
+   ]
+  },
+  {
+   "id": "breakthrough",
+   "name": "돌파",
+   "status": "재배치",
+   "group": "밀어내기",
+   "stages": [
+    {
+     "id": "breakthrough",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "첫 타가 명중하면 대상을 한 칸 밀어낸다. 밀 수 없으면 그 타격 피해 계수 +25%p",
+     "fx": {
+      "knockback": 0.25
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "npc:수군",
+    "officer:조운",
+    "officer:고순",
+    "officer:안량",
+    "officer:서황",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 1,
+   "doc": "ver6_concept.md 부록 수군",
+   "decisions": [
+    "D-102",
+    "D-110"
+   ]
+  },
+  {
+   "id": "sweep_art",
+   "name": "무쌍술",
+   "status": "유지",
+   "group": "범위",
+   "stages": [
+    {
+     "id": "sweep_art",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "무쌍(병법치 40): 공격 범위 안의 적을 하나씩 차례로 일반 공격",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:장비",
+    "officer:여포",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "melee"
+   ]
+  },
+  {
+   "id": "guard_prep",
+   "name": "경계",
+   "status": "유지",
+   "group": "보호",
+   "stages": [
+    {
+     "id": "guard_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 18): 자신에게 방호(다음 물리 타격 1회 차단, 2턴)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:진진",
+    "officer:왕평",
+    "officer:우금",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "iron_armor",
+   "name": "철갑",
+   "status": "유지",
+   "group": "피해 상한",
+   "stages": [
+    {
+     "id": "iron_armor",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "한 타격이 최대 병력 20%를 넘으면 넘은 만큼 반감",
+     "fx": {
+      "bulwark": 0.2
+     },
+     "learnable": true
+    },
+    {
+     "id": "iron_armor_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "기준 10%",
+     "fx": {
+      "bulwark": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:중보병(중급)",
+    "officer:허저",
+    "equip:흑철갑(2)",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 보병",
+   "decisions": [
+    "D-102"
+   ]
+  },
+  {
+   "id": "diamond",
+   "name": "금강",
+   "status": "유지",
+   "group": "피해 차단",
+   "stages": [
+    {
+     "id": "diamond",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자신을 노린 연속공격의 둘째 타 차단",
+     "fx": {
+      "double_ward": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "diamond_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 치명타가 된 타격 차단(책략 포함)",
+     "fx": {
+      "double_ward": 1,
+      "crit_immune": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:감녕",
+    "equip:금흉갑(2)",
+    "manual"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-154"
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "화계",
+   "status": "유지",
+   "group": "속성",
+   "stages": [
+    {
+     "id": "fire",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "화계 단일 공격 책략 초열",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:서생(초급·무료)",
+    "class:무도가(초급)",
+    "class:도독",
+    "equip:화계서",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md 부록 문관",
+   "decisions": []
+  },
+  {
+   "id": "water",
+   "name": "수계",
+   "status": "유지",
+   "group": "속성",
+   "stages": [
+    {
+     "id": "water",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "수계 단일 공격 책략 탁류",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:도독(무료)",
+    "officer:주창",
+    "officer:이적",
+    "officer:마량",
+    "officer:장완",
+    "officer:순유",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md §6 수계와 지계의 출처",
+   "decisions": []
+  },
+  {
+   "id": "earth",
+   "name": "지계",
+   "status": "유지",
+   "group": "속성",
+   "stages": [
+    {
+     "id": "earth",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "지계 단일 공격 책략 낙석",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:적병(초급)",
+    "officer:법정",
+    "officer:마속",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md 부록 적병",
+   "decisions": []
+  },
+  {
+   "id": "spread",
+   "name": "확산",
+   "status": "개편",
+   "group": "책략 해금",
+   "stages": [
+    {
+     "id": "spread",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "보유 속성의 화진·수진·지진(십자) 사용",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "spread_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+ 방화·수몰·낙진(3×3 흔적) 사용. 비책과 함께면 폭염·화룡/해일·수룡/거암·지룡",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:책사(중급)",
+    "class:종횡가(상급)",
+    "class:도독",
+    "officer:이적",
+    "officer:마량",
+    "officer:번궁",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md §6 군사의 속성은 편성으로 완성한다",
+   "decisions": [
+    "D-142"
+   ]
+  },
+  {
+   "id": "scheme_support",
+   "name": "비책",
+   "status": "개편",
+   "group": "책략 해금",
+   "stages": [
+    {
+     "id": "scheme_support",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "보유 속성의 업화·격류·산사태 사용. 확산 2단계와 함께면 최상위 책략",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:군사(상급)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md §6",
+   "decisions": [
+    "D-142",
+    "D-143"
+   ]
+  },
+  {
+   "id": "eight_formation",
+   "name": "팔진도",
+   "status": "유지",
+   "group": "책략",
+   "stages": [
+    {
+     "id": "eight_formation",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "팔진도(3×3: 아군 공·방 강화, 적 공·방 약화)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:제갈량",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "spell_mimic",
+   "name": "책략모방",
+   "status": "유지",
+   "group": "책략",
+   "stages": [
+    {
+     "id": "spell_mimic",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "사방 인접 유닛(아군·적)이 쓸 수 있는 책략을 자신도 사용",
+     "fx": {
+      "spell_mimic": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:제갈량",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "chain",
+   "name": "연환",
+   "status": "유지",
+   "group": "책략",
+   "stages": [
+    {
+     "id": "chain",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 대상 책략이 대상 주변 8칸 같은 편 중 병력 최소 1명에게도 걸림",
+     "fx": {
+      "chain": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:방통",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "single_spell"
+   ]
+  },
+  {
+   "id": "tenacity",
+   "name": "집요",
+   "status": "유지",
+   "group": "책략",
+   "stages": [
+    {
+     "id": "tenacity",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대상이 잃은 병력 비율의 절반만큼 책략 피해 계수 가산",
+     "fx": {
+      "finisher": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:방통",
+    "officer:마속",
+    "officer:가후",
+    "officer:곽가",
+    "officer:진교",
+    "officer:우번",
+    "npc:책략 집중 조",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "spell:attack"
+   ]
+  },
+  {
+   "id": "cunning",
+   "name": "귀모",
+   "status": "유지",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "cunning",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "책략 사거리 +2",
+     "fx": {
+      "spell_range": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:손건",
+    "officer:마속",
+    "officer:가후",
+    "officer:사마의",
+    "officer:곽가",
+    "officer:순유",
+    "officer:우번",
+    "npc:원거리 책략 조",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "spell"
+   ]
+  },
+  {
+   "id": "magic_ward",
+   "name": "책략회피",
+   "status": "재배치",
+   "group": "책략 방어",
+   "stages": [
+    {
+     "id": "magic_ward",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적 책략 명중률 −15%p",
+     "fx": {
+      "spell_ward": 15
+     },
+     "learnable": true
+    },
+    {
+     "id": "magic_ward_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "−30%p",
+     "fx": {
+      "spell_ward": 30
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:경기병(초급)",
+    "officer:번궁",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 기병",
+   "decisions": []
+  },
+  {
+   "id": "spell_slowness",
+   "name": "이동속도 저하",
+   "status": "개편",
+   "group": "이동 방해",
+   "stages": [
+    {
+     "id": "spell_slowness",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·공격 책략이 명중한 대상 이동력 −2",
+     "fx": {
+      "ranged_slow": 2,
+      "spell_slow": 2
+     },
+     "learnable": true
+    },
+    {
+     "id": "spell_slowness_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "−3",
+     "fx": {
+      "ranged_slow": 3,
+      "spell_slow": 3
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:궁기병(중급)",
+    "officer:방통",
+    "officer:오의",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 기병",
+   "decisions": [
+    "D-135"
+   ]
+  },
+  {
+   "id": "suppress_shot",
+   "name": "견제사격",
+   "status": "신설",
+   "group": "이동 방해",
+   "stages": [
+    {
+     "id": "suppress_shot",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "직접 일반 사격이 명중하면 표적과 그 사방의 적 이동력 −2(다음 적 차례까지)",
+     "fx": {
+      "suppress_cross": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:노기병(상급)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 기병",
+   "decisions": [
+    "D-134"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "snipe_prep",
+   "name": "저격",
+   "status": "개편",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "snipe_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 18): 이번 차례 사격 사거리 +2",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "snipe_prep_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "상시 원거리 사거리 +2(준비병법 빠짐)",
+     "fx": {
+      "ranged_reach": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:궁병(초급)",
+    "officer:조성",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 궁병·§9",
+   "decisions": [
+    "D-140"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "emplaced_reach",
+   "name": "거치",
+   "status": "개편",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "emplaced_reach",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "이동하지 않은 차례 원거리 사거리 +2",
+     "fx": {
+      "emplaced_reach": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:발석거(상급)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 궁병",
+   "decisions": [
+    "D-147"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "highland_shot",
+   "name": "고지사격",
+   "status": "개편",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "highland_shot",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "구릉에서 원거리 사거리 +2",
+     "fx": {
+      "highland_reach": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:노병(중급)",
+    "officer:황충",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 궁병",
+   "decisions": [
+    "D-147"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "range_shot",
+   "name": "범위사격",
+   "status": "개편",
+   "group": "범위",
+   "stages": [
+    {
+     "id": "range_shot",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법 사방격(병법치 24): 이번 차례 원거리 일반 공격이 십자(중심 100%·사방 각 40%)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "range_shot_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+ 준비병법 팔방격(병법치 24): 십자 40%·대각 30%의 3×3. 사방격도 남는다",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:발석거(상급)",
+    "officer:방덕",
+    "officer:장합",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 궁병·§9(사방격은 준비병법)",
+   "decisions": [
+    "D-141"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "volley",
+   "name": "난사",
+   "status": "유지",
+   "group": "범위",
+   "stages": [
+    {
+     "id": "volley",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "난사(병법치 60, 계수 0.5): 공격 범위 안 모든 적 사격",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:황충",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "horse_archery",
+   "name": "기사",
+   "status": "유지",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "horse_archery",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "기병이면 거리 2에 사격(원거리 판정)",
+     "fx": {
+      "mounted_range": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:여포",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "mounted"
+   ]
+  },
+  {
+   "id": "diagonal",
+   "name": "대각공격",
+   "status": "유지",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "diagonal",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대각선 인접 칸도 근접 공격(장창과 함께면 마름모)",
+     "fx": {
+      "diagonal": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:경보병(초급)",
+    "class:흉적(중급)",
+    "npc:수군",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록",
+   "decisions": [],
+   "needs": [
+    "melee"
+   ]
+  },
+  {
+   "id": "long_spear",
+   "name": "장창",
+   "status": "유지",
+   "group": "사거리",
+   "stages": [
+    {
+     "id": "long_spear",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "상하좌우 두 칸까지 근접 공격",
+     "fx": {
+      "long_reach": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:장창병(상급)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 보병",
+   "decisions": [],
+   "needs": [
+    "melee"
+   ]
+  },
+  {
+   "id": "siegecraft",
+   "name": "공성",
+   "status": "재배치",
+   "group": "지형",
+   "stages": [
+    {
+     "id": "siegecraft",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격 시 대상 지형 배율 상한 100%",
+     "fx": {
+      "terrain_cap": 1.0
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:노병(중급)",
+    "equip:청룡극",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md 부록 궁병",
+   "decisions": [
+    "D-147"
+   ]
+  },
+  {
+   "id": "stone_mark",
+   "name": "투석",
+   "status": "유지",
+   "group": "지형 흔적",
+   "stages": [
+    {
+     "id": "stone_mark",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "원거리 물리 공격이 명중한 모든 칸에 돌무더기",
+     "fx": {
+      "stone_mark": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:오의",
+    "officer:유엽",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "terrain_mend",
+   "name": "지형정비",
+   "status": "유지",
+   "group": "지형 흔적",
+   "stages": [
+    {
+     "id": "terrain_mend",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "지형정비: 아군 한 명 주변 3×3의 불씨·물웅덩이·돌무더기 제거",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:오의",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": []
+  },
+  {
+   "id": "terrain_use",
+   "name": "지리활용",
+   "status": "신설",
+   "group": "지형 흔적",
+   "stages": [
+    {
+     "id": "terrain_use",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "타격 직전 불씨·물웅덩이·돌무더기 위에 선 적에게 직접 공격 피해 계수 +25%p",
+     "fx": {
+      "mark_power": 0.25
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:법정",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_officer_styles.md 보복과 공격 책략·result v6-allies-25-28",
+   "decisions": [
+    "D-157"
+   ]
+  },
+  {
+   "id": "swim",
+   "name": "수영",
+   "status": "개편",
+   "group": "지형",
+   "stages": [
+    {
+     "id": "swim",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물(여울·다리 제외) 지형 배율 +10%, 수계 피해 −50%p, 비가 오면 매 자기 차례 시작에 자신 공격력·방어력 강화",
+     "fx": {
+      "swim_factor": 0.1,
+      "ward:water": 0.5,
+      "rain_buff:attack": 1,
+      "rain_buff:defense": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "npc:수군(무료)",
+    "class:도독",
+    "officer:주창",
+    "npc:물가 조",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md §3 수군·도독·부록",
+   "decisions": [
+    "D-136",
+    "D-119"
+   ]
+  },
+  {
+   "id": "terrain_footing",
+   "name": "전지형보조",
+   "status": "개편",
+   "group": "지형",
+   "stages": [
+    {
+     "id": "terrain_footing",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "모든 지형에서 자기 지형 배율 +10%p(공·방)",
+     "fx": {
+      "terrain_factor": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:조운",
+    "officer:감녕",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 1,
+   "doc": "ver6_concept.md §7 조운",
+   "decisions": [
+    "D-151"
+   ]
+  },
+  {
+   "id": "rough_terrain",
+   "name": "험지이동",
+   "status": "재배치",
+   "group": "이동",
+   "stages": [
+    {
+     "id": "rough_terrain",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "진입 가능한 지형의 이동 비용 증가 무시(비용 1)",
+     "fx": {
+      "ignore_move_cost": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "rough_terrain_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] + 자기 지형 배율 최소 100%",
+     "fx": {
+      "ignore_move_cost": 1,
+      "terrain_floor": 1
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "class:궁기병(중급)",
+    "officer:엄안",
+    "equip:지도(1)",
+    "equip:지도·강(2)",
+    "equip:적로(2)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 기병",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "dash",
+   "name": "이동력상승",
+   "status": "유지",
+   "group": "이동",
+   "stages": [
+    {
+     "id": "dash",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "이동력 +1",
+     "fx": {
+      "move": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "dash_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 이동력 +2",
+     "fx": {
+      "move": 2
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "class:경기병(초급)",
+    "equip:절영(2)",
+    "equip:백마(2)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 기병",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "charge",
+   "name": "돌격",
+   "status": "재배치",
+   "group": "이동",
+   "stages": [
+    {
+     "id": "charge",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적의 견제(ZOC) 무시",
+     "fx": {
+      "ignore_zoc": 1
+     },
+     "learnable": true
+    },
+    {
+     "id": "charge_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "+ 이동력 +2",
+     "fx": {
+      "ignore_zoc": 1,
+      "move": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "npc:수군",
+    "officer:문추",
+    "officer:하후돈",
+    "equip:적토마(2)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md 부록 수군",
+   "decisions": [
+    "D-150",
+    "D-154"
+   ]
+  },
+  {
+   "id": "fire_star",
+   "name": "화덕성군",
+   "status": "개편",
+   "group": "면역",
+   "stages": [
+    {
+     "id": "fire_star",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "화계 공격 책략에 피해·치명·흔적이 없고, 불씨의 차례 시작 손실도 받지 않는다",
+     "fx": {
+      "immune:fire": 1,
+      "ember_immune": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:미축",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 미축의 화덕성군",
+   "decisions": [
+    "D-114"
+   ]
+  },
+  {
+   "id": "guerrilla",
+   "name": "유격전",
+   "status": "신설",
+   "group": "지형",
+   "stages": [
+    {
+     "id": "guerrilla",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "산·숲에서 자기 차례 병법치 회복 +10, 주는 물리 피해 +10%p",
+     "fx": {
+      "guerrilla_mana": 10,
+      "guerrilla_power": 0.1
+     },
+     "learnable": true
+    },
+    {
+     "id": "guerrilla_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 산·숲에서 매 자기 차례 최대 병력 10% 회복",
+     "fx": {
+      "guerrilla_mana": 10,
+      "guerrilla_power": 0.1,
+      "guerrilla_regen": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:적병(초급)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 2,
+   "doc": "ver6_concept.md §3·부록 적병",
+   "decisions": [
+    "D-137"
+   ]
+  },
+  {
+   "id": "castle_mind",
+   "name": "수성",
+   "status": "개편",
+   "group": "지형",
+   "stages": [
+    {
+     "id": "castle_mind",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "성·성내·관문·열린 성문 칸에서 방어력·정신력 중 낮은 쪽을 높은 쪽까지 올림",
+     "fx": {
+      "castle_defense_mind": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:곽준",
+    "officer:서서",
+    "officer:조인",
+    "officer:가후",
+    "npc:거점 조",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8 통합 후보(성내지형보조 → 수성)",
+   "decisions": [
+    "D-116",
+    "D-160"
+   ]
+  },
+  {
+   "id": "hold_ground",
+   "name": "진지고수",
+   "status": "개편",
+   "group": "지형",
+   "stages": [
+    {
+     "id": "hold_ground",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "이동 없이 차례를 마치면 다음 자기 차례까지 방어력 +20%",
+     "fx": {
+      "hold_ground": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:곽준",
+    "officer:왕평",
+    "officer:엄안",
+    "officer:우금",
+    "officer:조인",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-116"
+   ]
+  },
+  {
+   "id": "march",
+   "name": "행군",
+   "status": "신설",
+   "group": "이동",
+   "stages": [
+    {
+     "id": "march",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "현재 병법치 20당 이동력 +1",
+     "fx": {
+      "march": 20
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:관평",
+    "officer:관흥",
+    "officer:하후연",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md §7 미축의 화덕성군과 관평의 행군",
+   "decisions": [
+    "D-131"
+   ]
+  },
+  {
+   "id": "pierce",
+   "name": "찔러공격",
+   "status": "유지",
+   "group": "범위",
+   "stages": [
+    {
+     "id": "pierce",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "준비병법(병법치 24): 이번 차례 공격이 대상 뒤 적에게도 35%",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "pierce_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 상시 뒤 35%",
+     "fx": {
+      "pierce": 0.35
+     },
+     "learnable": false
+    },
+    {
+     "id": "pierce_3",
+     "stage": 3,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 상시 뒤 60%",
+     "fx": {
+      "pierce": 0.6
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:장팔사모(2)",
+    "equip:장팔사모·강(3)",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8 장비 유지",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "suppressing_shot_xhy",
+   "name": "저지",
+   "status": "유지",
+   "group": "이동 방해",
+   "stages": [
+    {
+     "id": "suppressing_shot_xhy",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "사격(원거리 물리 타격) 명중 시 이동력 −2(이동속도 저하와 합산, 근접 타격에는 없음)",
+     "fx": {
+      "shot_slow": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:하후연",
+    "manual"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-135",
+    "D-311",
+    "D-664"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "deputy_appoint",
+   "name": "부관임명",
+   "status": "유지",
+   "group": "부관",
+   "stages": [
+    {
+     "id": "deputy_appoint",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "부관 한 명을 두고 능력치와 학습 특성을 공유",
+     "fx": {
+      "deputy_appoint": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:중보병",
+    "class:장창병",
+    "class:중기병",
+    "class:궁기병",
+    "class:노병",
+    "class:책사",
+    "class:세객",
+    "class:종사",
+    "class:흉적",
+    "class:권사",
+    "class:도독",
+    "npc:수군",
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 1,
+   "doc": "ver6_concept.md §3·§5",
+   "decisions": [
+    "D-155"
+   ]
+  },
+  {
+   "id": "benevolence",
+   "name": "용인술",
+   "status": "유지",
+   "group": "부관",
+   "stages": [
+    {
+     "id": "benevolence",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "부관의 여섯 능력치를 각각 10 높게 보고 반영",
+     "fx": {
+      "deputy_plus": 10
+     },
+     "learnable": true,
+     "requires": [
+      "deputy_appoint"
+     ]
+    }
+   ],
+   "sources": [
+    "officer:유비",
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 1,
+   "doc": "ver6_concept.md §7 유비",
+   "decisions": []
+  },
+  {
+   "id": "extra_sub_slot",
+   "name": "보조칸 추가",
+   "status": "유지",
+   "group": "장비",
+   "stages": [
+    {
+     "id": "extra_sub_slot",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 2,
+     "summary": "보조장비 칸 +1(같은 장신구 중복 불가)",
+     "fx": {
+      "extra_sub_slot": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:간옹",
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_officer_styles.md 간옹",
+   "decisions": []
+  },
+  {
+   "id": "plunder",
+   "name": "탈취",
+   "status": "유지",
+   "group": "도구",
+   "stages": [
+    {
+     "id": "plunder",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "플레이어 장수의 물리 타격 명중(피해 1 이상)마다 50전, 승리 시 받음",
+     "fx": {
+      "plunder": 50
+     },
+     "learnable": true
+    },
+    {
+     "id": "plunder_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "100전",
+     "fx": {
+      "plunder": 100
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "class:적병(초급·무료)",
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md 부록 적병",
+   "decisions": []
+  },
+  {
+   "id": "versatile",
+   "name": "다재다능",
+   "status": "유지",
+   "group": "장비",
+   "stages": [
+    {
+     "id": "versatile",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "검과 창도 장착",
+     "fx": {
+      "wield:spear": 1,
+      "wield:sword": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "silk_grace",
+   "name": "풍채",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "silk_grace",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 매력 +10",
+     "fx": {
+      "charm": 10
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:비단 도포"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "silk_kerchief",
+   "name": "윤건",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "silk_kerchief",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 최대 병법치 +30(병법치 비례 보정 상한 +7.5%p)",
+     "fx": {
+      "mana_max": 30
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:제갈건"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "mengde_notes",
+   "name": "신서",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "mengde_notes",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 매 차례 병법치 회복 +10(군략 2단계와 합산)",
+     "fx": {
+      "mana_plus": 10
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:맹덕신서"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "meditate_art",
+   "name": "명상",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "meditate_art",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 명상: 병력 5%를 깎아 병법치 20% 회복",
+     "fx": {},
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:삼략"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "heaven_mandate",
+   "name": "천명",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "heaven_mandate",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 매 차례 인접 아군 공격·방어·사기 강화(3턴)",
+     "fx": {
+      "aura_buff:attack": 1,
+      "aura_buff:defense": 1,
+      "aura_buff:morale": 1
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:옥새"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "imperial_hp",
+   "name": "제황",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "imperial_hp",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 최대 병력 2배",
+     "fx": {
+      "hp_scale": 1.0
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:제황갑"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "resolve_strike",
+   "name": "회심",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "resolve_strike",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 일반 공격과 공격 책략이 반드시 치명타",
+     "fx": {
+      "crit_always": 1,
+      "spell_crit": 1
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:헌원검"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "qinggang_edge",
+   "name": "횡베기",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "qinggang_edge",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 근접 공격 때 대상 쪽 자기 주변 4칸 적에게도 30%",
+     "fx": {
+      "sweep": 0.3
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:청홍검"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "meteor_strike",
+   "name": "봉격 공격",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "meteor_strike",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 물리 명중 시 봉격 2턴(확정)",
+     "fx": {
+      "hit_status:disarm": 2
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:유성추"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148",
+    "D-164"
+   ]
+  },
+  {
+   "id": "hit_seal",
+   "name": "봉책 공격",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "hit_seal",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 물리 명중 시 봉책 2턴(확정)",
+     "fx": {
+      "hit_status:seal": 2
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:이광의 활"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148",
+    "D-164"
+   ]
+  },
+  {
+   "id": "hit_root",
+   "name": "부동 공격",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "hit_root",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 물리 명중 시 부동 2턴(확정)",
+     "fx": {
+      "hit_status:root": 2
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:적궁백시"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148",
+    "D-164"
+   ]
+  },
+  {
+   "id": "hundred_paces",
+   "name": "백보천양",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "hundred_paces",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 원거리 사거리 +1",
+     "fx": {
+      "ranged_reach": 1
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:양유기의 활"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·data-item.md 2절",
+   "decisions": [
+    "D-148"
+   ]
+  },
+  {
+   "id": "bean_pouch",
+   "name": "콩주머니",
+   "status": "유지",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "bean_pouch",
+     "stage": 1,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 피격 뒤 잃은 병력 800 이상이면 콩 1개를 먹어 800 회복",
+     "fx": {
+      "pouch_heal": 800
+     },
+     "learnable": false
+    },
+    {
+     "id": "bean_pouch_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 회복량 +50%(물심양면과 합산)",
+     "fx": {
+      "pouch_heal": 800,
+      "pouch_bonus": 0.5
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:콩주머니(1)",
+    "equip:콩주머니·강(2)"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "data-item.md 2절",
+   "decisions": [
+    "D-126",
+    "D-148"
+   ]
+  },
+  {
+   "id": "evade_up",
+   "name": "회피율보조",
+   "status": "개편",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "evade_up_3",
+     "stage": 3,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 적 물리 공격의 명중률 −15%p",
+     "fx": {
+      "evade": 15
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:의천검"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 장비 유지·D-203",
+   "decisions": [
+    "D-118",
+    "D-148"
+   ]
+  },
+  {
+   "id": "ranged_ward",
+   "name": "원거리피해감소",
+   "status": "개편",
+   "group": "장비 전용",
+   "stages": [
+    {
+     "id": "ranged_ward_2",
+     "stage": 2,
+     "cost": 0,
+     "minTier": 0,
+     "summary": "[장비 전용] 받는 원거리 물리 피해 −30%p",
+     "fx": {
+      "ranged_ward": 0.3
+     },
+     "learnable": false
+    }
+   ],
+   "sources": [
+    "equip:거울갑옷"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_concept.md §8 통합 보류",
+   "decisions": [
+    "D-119",
+    "D-148"
+   ]
+  },
+  {
+   "id": "noble_house",
+   "name": "명가",
+   "status": "유지",
+   "group": "능력치",
+   "stages": [
+    {
+     "id": "noble_house",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "최대 병력 1.5배",
+     "fx": {
+      "hp_scale": 0.5
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "officer:원소",
+    "officer:육손",
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "ver6_officer_styles.md 원소",
+   "decisions": []
+  },
+  {
+   "id": "venom",
+   "name": "독공",
+   "status": "개편",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "venom",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "물리 공격·적대 책략 명중 시 독(3턴), 자신이 건 독 피해 2배",
+     "fx": {
+      "poison_on_hit": 1,
+      "poison_boost": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163",
+    "D-116"
+   ]
+  },
+  {
+   "id": "feint",
+   "name": "허실",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "feint",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "공격 책략이 반드시 명중",
+     "fx": {
+      "spell_sure": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "blood_pay",
+   "name": "고육",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "blood_pay",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "모자란 병법치를 그 10배 병력으로 낸다",
+     "fx": {
+      "blood_cost": 10
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "taoism",
+   "name": "도술",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "taoism",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "자기 차례 시작 인접 아군 각자 잃은 병력 20% 회복",
+     "fx": {
+      "aura_wound_heal": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "acupuncture",
+   "name": "침술",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "acupuncture",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "아군에게 회복·강화 책략을 걸면 상태이상·약화도 해제",
+     "fx": {
+      "spell_cure": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "medicine",
+   "name": "의술",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "medicine",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "회복 책략 회복량 +50%",
+     "fx": {
+      "heal_bonus": 0.5
+     },
+     "learnable": true,
+     "requires": [
+      "relief"
+     ]
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "fire_arrow_art",
+   "name": "화시",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "fire_arrow_art",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "화시: 물리 70% + 정신 기반 화염 70%, 맞힌 칸에 불씨",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163",
+    "D-522"
+   ],
+   "needs": [
+    "ranged"
+   ]
+  },
+  {
+   "id": "spell_disarm",
+   "name": "봉격",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "spell_disarm",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 봉격 책략",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "extend_prep",
+   "name": "사거리 확장",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "extend_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "사거리 확장 책략: 아군 1명 사거리 +2(3턴)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "close_shot",
+   "name": "근접사격",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "close_shot",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "원거리 기본 공격이 거리 1에도 닿는다",
+     "fx": {
+      "close_shot": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163",
+    "D-522"
+   ],
+   "needs": [
+    "no_melee"
+   ]
+  },
+  {
+   "id": "agility_increase",
+   "name": "순발력 증가",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "agility_increase",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "순발력 +10%(합산 계수)",
+     "fx": {
+      "stat_increase:agility": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "spell_leech",
+   "name": "유계",
+   "status": "개편",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "spell_leech",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "공격 책략 실제 피해의 20% 회복",
+     "fx": {
+      "spell_leech_damage": 0.2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163",
+    "D-116"
+   ]
+  },
+  {
+   "id": "spell_root",
+   "name": "부동",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "spell_root",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 부동 책략",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "equip:정신부",
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163",
+    "D-164"
+   ]
+  },
+  {
+   "id": "spell_seal",
+   "name": "봉책",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "spell_seal",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 봉책",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "spell_seal_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 대봉책(십자)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "ward_physical",
+   "name": "방호",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "ward_physical",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 아군 물리 1타 차단(2턴)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "ward_physical_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 방호 확산(십자)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "ward_magic",
+   "name": "방책",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "ward_magic",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "단일 아군 적대 책략 1회 차단(2턴)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "ward_magic_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 방책 확산(십자)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "relief_support",
+   "name": "구휼지원",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "relief_support",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대보급·원군",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "relief_support_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 대원군·수송·간언",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "inspire_prep",
+   "name": "치명타부여",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "inspire_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "아군 1명의 다음 물리 공격 치명 확정",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "inspire_prep_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 사방 치명타부여",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "stance_prep",
+   "name": "타격범위 변경",
+   "status": "유지",
+   "group": "병법서·무작위",
+   "stages": [
+    {
+     "id": "stance_prep",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "찔러 태세(뒤 50%)",
+     "fx": {},
+     "learnable": true
+    },
+    {
+     "id": "stance_prep_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "+ 사방 태세(주변 30%)",
+     "fx": {},
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual"
+   ],
+   "domain": "E",
+   "bundle": 5,
+   "doc": "현행 traits.json",
+   "decisions": [
+    "D-163"
+   ]
+  },
+  {
+   "id": "battle_will",
+   "name": "전의",
+   "status": "신설",
+   "group": "회복",
+   "stages": [
+    {
+     "id": "battle_will",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "직접 공격에서 치명타가 명중하면 행동당 한 번 최대 병력 10% 회복",
+     "fx": {
+      "crit_heal": 0.1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual",
+    "random"
+   ],
+   "domain": "B",
+   "bundle": 3,
+   "doc": "ver6_concept.md §8 우선 신설·result 20261218 trait-synergy-inventory",
+   "decisions": [
+    "D-166",
+    "D-167",
+    "D-126"
+   ]
+  },
+  {
+   "id": "reversal",
+   "name": "반전",
+   "status": "신설",
+   "group": "반격",
+   "stages": [
+    {
+     "id": "reversal",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "적의 물리 타격을 피하면 다음 반격의 첫 타가 확정 치명타",
+     "fx": {
+      "evade_counter_crit": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual",
+    "random"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8 우선 신설·result 20261218 trait-synergy-inventory",
+   "decisions": [
+    "D-166",
+    "D-168",
+    "D-112"
+   ]
+  },
+  {
+   "id": "victory_surge",
+   "name": "승세",
+   "status": "신설",
+   "group": "격퇴",
+   "stages": [
+    {
+     "id": "victory_surge",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "주변 8칸의 다른 아군이 적을 격퇴하면 자신에게 공격력 강화(1턴)",
+     "fx": {
+      "ally_rout_buff:attack": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual",
+    "random"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8 추가 신설·result 20261218 trait-synergy-inventory",
+   "decisions": [
+    "D-166",
+    "D-169",
+    "D-108"
+   ]
+  },
+  {
+   "id": "exposed_gap",
+   "name": "허점",
+   "status": "신설",
+   "group": "약화",
+   "stages": [
+    {
+     "id": "exposed_gap",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "직접 물리 공격의 타격이 빗나가면 대상 순발력 약화",
+     "fx": {
+      "miss_debuff:agility": 1
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual",
+    "random"
+   ],
+   "domain": "C",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8 추가 신설·result 20261218 trait-synergy-inventory",
+   "decisions": [
+    "D-166",
+    "D-170",
+    "D-109"
+   ]
+  },
+  {
+   "id": "lure",
+   "name": "유인",
+   "status": "신설",
+   "group": "이동 방해",
+   "stages": [
+    {
+     "id": "lure",
+     "stage": 1,
+     "cost": 1000,
+     "minTier": 0,
+     "summary": "대상을 실제로 밀어내면 밀린 대상과 그 칸 사방의 적 이동력 −2(다음 적 차례까지)",
+     "fx": {
+      "push_slow": 2
+     },
+     "learnable": true
+    }
+   ],
+   "sources": [
+    "manual",
+    "random"
+   ],
+   "domain": "D",
+   "bundle": 4,
+   "doc": "ver6_concept.md §8 추가 신설·result 20261218 trait-synergy-inventory",
+   "decisions": [
+    "D-166",
+    "D-171",
+    "D-134"
+   ],
+   "needs": [
+    "knockback"
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "id": "rapid_growth",
+   "name": "괄목상대",
+   "to": null,
+   "reason": "정액 학습비(1,000)와 충돌해 삭제(§8 삭제 후보 채택)"
+  },
+  {
+   "id": "grass_footing",
+   "name": "초원지형보조",
+   "to": null,
+   "reason": "맨 초원 소폭 보정, 구매 가치 낮음(§8 삭제 후보)"
+  },
+  {
+   "id": "attack_increase",
+   "name": "공격력 증가",
+   "to": null,
+   "reason": "상시 수치만, 배정처 없음(§8)"
+  },
+  {
+   "id": "defense_increase",
+   "name": "방어력 증가",
+   "to": null,
+   "reason": "상시 수치만(§8)"
+  },
+  {
+   "id": "mind_increase",
+   "name": "정신력 증가",
+   "to": null,
+   "reason": "상시 수치만(§8)"
+  },
+  {
+   "id": "melee_ward",
+   "name": "근접피해감소",
+   "to": "physical_ward",
+   "reason": "물리피해감소로 통합(§8)"
+  },
+  {
+   "id": "melee_ward_2",
+   "name": "근접피해감소",
+   "to": "physical_ward_2",
+   "reason": "물리피해감소로 통합"
+  },
+  {
+   "id": "ranged_ward",
+   "name": "원거리피해감소(1단계)",
+   "to": "shield_art",
+   "reason": "학습 경로는 방패술로 통합, 거울갑옷의 2단계는 장비 전용으로 남김"
+  },
+  {
+   "id": "mountain_footing",
+   "name": "산악지형보조",
+   "to": "ambush_crit",
+   "reason": "난전으로 통합(§8)"
+  },
+  {
+   "id": "castle_footing",
+   "name": "성내지형보조",
+   "to": "castle_mind",
+   "reason": "수성으로 통합(§8)"
+  },
+  {
+   "id": "water_footing",
+   "name": "물지형보조",
+   "to": "swim",
+   "reason": "수영으로 통합(§8)"
+  },
+  {
+   "id": "trample",
+   "name": "칼날바퀴",
+   "to": "side_strike",
+   "reason": "횡격으로 통합, 전차대 폐지(§3·§8)"
+  },
+  {
+   "id": "chivalry",
+   "name": "의협",
+   "to": "first_aid_2",
+   "reason": "응급치료 2단계로 통합(§7 회복과 역습)"
+  },
+  {
+   "id": "terrain_craft",
+   "name": "지형 조성",
+   "to": "spread_2",
+   "reason": "확산 2단계로 통합(§6)"
+  },
+  {
+   "id": "evade_up",
+   "name": "회피율보조",
+   "to": "footwork",
+   "reason": "학습 단계는 보법으로 통합(D-118), 3단계는 의천검 장비 전용으로 남김"
+  },
+  {
+   "id": "evade_up_2",
+   "name": "회피율보조",
+   "to": "footwork",
+   "reason": "보법으로 통합"
+  },
+  {
+   "id": "aim_prep_3",
+   "name": "조준 3단계",
+   "to": "aim_prep_2",
+   "reason": "주변 지원은 진형에(§8 단계 압축)"
+  },
+  {
+   "id": "spirit_prep_3",
+   "name": "기합 3단계",
+   "to": "spirit_prep_2",
+   "reason": "단계 압축"
+  },
+  {
+   "id": "swiftness_3",
+   "name": "속공 3단계",
+   "to": "swiftness_2",
+   "reason": "단계 압축(아군 이동 지원은 추행진)"
+  },
+  {
+   "id": "ambition_2",
+   "name": "패기 2단계",
+   "to": "ambition",
+   "reason": "추가 강화·자동 발동 없음(§7)"
+  },
+  {
+   "id": "relentless_2",
+   "name": "연전 2단계",
+   "to": "relentless",
+   "reason": "단독 상시 확정 삭제(D-117)"
+  },
+  {
+   "id": "deadly_2",
+   "name": "필살 2단계",
+   "to": "deadly",
+   "reason": "단독 상시 확정 삭제(D-117)"
+  },
+  {
+   "id": "weak_point_2",
+   "name": "약점공략 2단계",
+   "to": "weak_point",
+   "reason": "확정 치명 삭제, 1단계 개편"
+  },
+  {
+   "id": "siegecraft_2",
+   "name": "공성 2단계",
+   "to": "siegecraft",
+   "reason": "90% 강화 제외(부록)"
+  },
+  {
+   "id": "emplaced_reach_2",
+   "name": "거치 2단계",
+   "to": "emplaced_reach",
+   "reason": "+2만(부록)"
+  },
+  {
+   "id": "highland_shot_2",
+   "name": "고지 사격 2단계",
+   "to": "highland_shot",
+   "reason": "피해 보너스 제외(부록)"
+  },
+  {
+   "id": "range_shot_3",
+   "name": "범위사격 3단계",
+   "to": "range_shot_2",
+   "reason": "상시 팔방은 2단계의 팔방격 준비병법으로"
+  },
+  {
+   "id": "counter_ward_2",
+   "name": "반격피해감소 2단계",
+   "to": "counter_ward",
+   "reason": "1단계에 50%p(부록)"
+  },
+  {
+   "id": "charge_aim_3",
+   "name": "기습 3단계",
+   "to": "charge_aim_2",
+   "reason": "3단계 특성은 2단계로(D-115)"
+  },
+  {
+   "id": "ambush_crit_2",
+   "name": "난전 2단계",
+   "to": "ambush_crit",
+   "reason": "S2: 1단계 +30%p"
+  },
+  {
+   "id": "fallen_phoenix_2",
+   "name": "낙봉 2단계",
+   "to": "fallen_phoenix",
+   "reason": "S2"
+  },
+  {
+   "id": "anti_cavalry_2",
+   "name": "대기병 전술 2단계",
+   "to": "anti_cavalry",
+   "reason": "S2"
+  },
+  {
+   "id": "pursuit_2",
+   "name": "추살 2단계",
+   "to": "pursuit",
+   "reason": "S2·D-115"
+  },
+  {
+   "id": "opening_2",
+   "name": "개전 2단계",
+   "to": "opening",
+   "reason": "D-115"
+  },
+  {
+   "id": "vital_strike_2",
+   "name": "급소 2단계",
+   "to": "vital_strike",
+   "reason": "S2"
+  },
+  {
+   "id": "dense_fire_2",
+   "name": "밀집사격 2단계",
+   "to": "dense_fire",
+   "reason": "S2"
+  },
+  {
+   "id": "range_power_2",
+   "name": "원거리 위력 2단계",
+   "to": "range_power",
+   "reason": "S2"
+  },
+  {
+   "id": "hold_ground_2",
+   "name": "진지고수 2단계",
+   "to": "hold_ground",
+   "reason": "S2"
+  },
+  {
+   "id": "castle_mind_2",
+   "name": "수성 2단계",
+   "to": "castle_mind",
+   "reason": "S2"
+  },
+  {
+   "id": "lasting_buffs_2",
+   "name": "강화 연장 2단계",
+   "to": "lasting_buffs",
+   "reason": "S2"
+  },
+  {
+   "id": "venom_2",
+   "name": "독공 2단계",
+   "to": "venom",
+   "reason": "S2"
+  },
+  {
+   "id": "spell_leech_2",
+   "name": "유계 2단계",
+   "to": "spell_leech",
+   "reason": "S2"
+  }
+ ],
+ "summary": {
+  "traits": 195,
+  "stages": 261,
+  "learnableStages": 232,
+  "equipOnlyStages": 29,
+  "equipOnlyTraits": 16,
+  "removedStageIds": 42,
+  "byStatus": {
+   "개편": 46,
+   "신설": 29,
+   "유지": 106,
+   "재배치": 12,
+   "통합": 2
+  },
+  "byDomain": {
+   "A": 39,
+   "B": 39,
+   "C": 39,
+   "D": 38,
+   "E": 40
+  },
+  "byBundle": {
+   "1": 12,
+   "2": 49,
+   "3": 37,
+   "4": 59,
+   "5": 38
+  },
+  "currentDataTraits": 178,
+  "currentDataStages": 263
+ }
+}

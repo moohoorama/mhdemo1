@@ -8078,3 +8078,166 @@
 ## Android 원격 대화 음성 지원 확인
 
 - `android-codex-voice.md`: 음성 지원 범위와 접근성 사용법 기록 — 모바일에서 작업 대화를 이어가기 위해.
+
+## ver6 테스트 하네스·시범 사례 (2026-12-19, 테스트 설계 리드)
+
+- `internal/core/engine.go`: 상태에 저장하지 않는 `pinned map[rollKind]int`, `rollKind`(명중·치명·연타·지원/상태 책략 명중), `roll(kind, n)` 추가, Apply·replace가 pinned를 넘김 — 시험에서 판정 종류별로 난수를 고정하기 위해(nil이면 현행과 같음).
+- `internal/core/combat.go`: 명중(508)·치명(514)·연타(640)·지원/상태 책략 명중(1303) 판정을 `rand` → `roll`로 — 같은 이유. 그 밖의 엔진 코드는 그대로.
+- `internal/core/v6harness_test.go`: ver6 테스트 하네스(실제 정의 + 평지 전장, 배치·상태·지형·난수 고정·명령·사건 모으기·대조 실행·기대값 로더), 커버리지 메타 테스트 `TestV6Coverage`, 하네스 자체 시험 `TestV6Harness` 신설 — 구현 전에 손계산 예상값으로 특성 시험을 쓰기 위해.
+- `internal/core/v6_p_pilot_test.go`(태그 v6p), `internal/core/testdata/v6/expected-A.json`·`expected-B.json`: 시범 12사례(연속공격지원·물리피해증가·인덕·대비) — 사례 형식 증명.
+- `docs/ver6/tests-guide.md`, `docs/ver6/README.md`: 영역 테스트 설계자 지침과 파일 목록 — 영역별 설계를 같은 품질로 하게.
+
+## 2026-12-19 ver6 육성 개편 — 구현 1 데이터 기반
+
+- `internal/content/content.go`: `Rules.LearnCost`·`Rules.ExpAreaShare`, `Class.Free`, `Character.PlanSkip`, `Data.FreeTrait(class)` 추가 — ver6 정액 학습비·범위 경험치·무료 특성·NPC 계획 제외를 데이터로 둘 자리(0·빈 값이면 현행).
+- `internal/content/validate.go`: LearnCost > 0이면 특성 Cost ∈ {0, LearnCost}, 병종 Pool·장수 Learn·장비 Learn·Free·병법서 Trait은 학습 가능(Cost == LearnCost, 병법서는 1단계 이하), Free는 계통 첫 병종 자기 Pool의 1단계, PlanSkip id 존재 검사, 장수 장비 검사에 TraitAt 특성 포함 — 정액제(D-201)·무료 특성(D-204)·조조 의천검(D-210) 검증.
+- `internal/content/spawn.go`: PlannedTraits가 PlanSkip을 건너뜀, SpawnTraits가 TraitAt 특성도 셈 — 유엽 범위사격 강화 제외(D-213), TraitAt 다재다능의 장비 검사.
+- `internal/content/vocab.go`: catalog 새 효과 키 40개 등록, `trait_discount` 삭제, Needs `knockback`, 기술 효과 `heal_missing`·`swift`·`prep_square_shot`, 상태 `prep_square_shot`·`erosion`·`encourage`·`reversal`, physical_guard·magic_guard 0.3·사방격 0.4 — 개편 특성·기술이 데이터 검증을 통과하게(처리 구현은 다음 묶음).
+- `internal/core/engine.go`: TraitCost의 괄목상대 할인 분기 삭제 — 삭제된 효과 키 정리(2.1절).
+- `internal/core/needs.go`: 돌파(knockback 효과) 보유를 Needs knockback으로 판정 — 유인의 발휘 조건(D-171·D-300).
+- `internal/gui/uidemo_deputy_trait.go`: 삭제된 공격력 증가 → 순발력 증가 — 데모가 지운 특성을 쓰지 않게.
+- `assets/data/traits.json`: catalog.json 기준 195종·261단계(학습 가능 232·장비 전용 Cost 0 29), 삭제 42단계 제거, 정액 1,000·단계 등급·새 효과·설명, 몰우전은 palm_range만(D-307) — ver6 특성 체계.
+- `assets/data/skills.json`: 독려 책략 선행(분발 2단계·강진 3단계), 방화·수몰·낙진 확산 2단계, 패기 행동 소모, 저격·응급치료 준비병법, 대응급처치 삭제, 속공 준비병법 공격력+이동력, 사방격 2단계에서도 남김, 팔방격 신설 — 명세 4.3절.
+- `assets/data/classes.json`: 전차대 삭제, 장창병 상급(Tier 2·능력치 시험안), 경보병 갈래는 중보병 하나, 궁기병·노기병 공격 보정 14, 계통 첫 병종 8개 Free, 28개 병종 Pool·Plan 교체 — 병종 경로 11개와 일반병 자동 학습표(D-204·D-205·D-207·D-511).
+- `assets/data/mapeditor.json`: 전차대 제거 — 병종 폐지.
+- `assets/data/characters.json`, `assets/data/characters_story.json`: 배정표 155개 자료의 Class·Traits·Learn·TraitAt(유비 계획 순서 D-510), 유엽 PlanSkip, 배정표 밖 장수·템플릿 이관(황보숭·주준·제갈현·고패·조루·목순·동탁·호표기·고지발석병), 전차대 7명 → 장창병 — 장수 배정표(6절).
+- `assets/data/game.json`: Rules.LearnCost 1000, ExpAreaShare 0.3 — 정액 학습비와 범위 책략 경험치 30%.
+- `assets/data/terrain.json`: 돌무더기 상태 이동 비용 3 → 2 — D-121.
+- `assets/data/items.json`, `assets/data/shops.json`: 괄목상대 병법서 → 박학, 신설 병법서 5권(전의·반전·승세·허점·유인, 10,000)을 허도·하비·업·양양·성도 병법서 상점에 — D-216·D-300·D-514.
+- `assets/data/equipment.json`: 금범령·병법입문 1·2·3 설명 — 격파 2단계·독려 책략 재배치에 맞춤(효과는 그대로).
+- `assets/scenario/hero/stage27r.json`: 적벽 조조 Spawn.Traits 삭제 — 같은 인물은 같은 계획(D-214).
+- `assets/scenario/hero/stage42v.json`: 친위대 계통 일반병의 전차대 덮어쓰기 삭제 — 병종 폐지.
+- `internal/content/officer_traits_data_test.go`, `spell_costs_test.go`, `spell_roots_test.go`, `stock_test.go`, `terrain_test.go`, `character_traits_learn_test.go`: 옛 규칙 단정을 ver6로(기존테스트변경 T-001~T-009) — 의도한 데이터 변경 반영.
+- `internal/core/combat.go`: castSpell에 `heal_missing`(잃은 병력 × Coeff 회복)·`swift`(공격력 강화 + 이번 차례 이동력) 처리 — 응급치료·속공 준비병법 데이터 교체로 기존 회복·이동력이 사라지지 않게(회춘·인덕 연결은 묶음 3).
+- `internal/core/close_shot_test.go`, `coalition_test.go`, `combat_followup_test.go`, `crit_marks_test.go`, `learn_trait_item_test.go`, `npc_deputy_test.go`, `officer_traits_test.go`, `shop_advert_test.go`, `trait_rules_test.go`, `trait_stage_test.go`, `traits_test.go`: 옛 규칙·삭제 특성 단정을 ver6로(기존테스트변경 T-010~T-023) — 의도한 데이터 변경 반영.
+
+## 2026-12-19 ver6 육성 개편 — 구현 2 공통식·묶음 1·2
+- `internal/core/combat.go`: 피해 계수 K를 damageAt 한 곳에서 합성(둘째 타 = 첫 타 rule × 0.5 + 연속공격지원 2단계 가산, 치명 +0.5(치명타지원 2단계 +1.0), 반격술·반격피해감소·돌파(밀 수 없음)·보복을 가산·감산으로, 물리피해증가·개전(75% 이상 +0.3)·기세·약점공략(강화·약화 종류, 최대 5)·지리활용·유격전·질주 관통 추가), 치명·연타 확률 = 자연분 0~70 + 특성 %p(100 이상 굴림 생략), 비장·심모 확정과 심모 확정 명중, 안하무인·비장·심모는 유효 능력치 비교, 금강이 막은 타격엔 급소 없음, 피해 0 명중이면 돌파 밀기 없음, 보복 2단계 주변 아군 쌓기, 유격전 차례 시작 병법치·병력 회복, 철갑은 발휘 중인 특성만, 마지막 내림 floorDown — rules-traits.md 0절·3절(D-102~D-113, D-620~D-630).
+- `internal/core/rules.go`: 다섯 전투 능력치를 "1 + 가산 합" 계수 하나로(능력치 증가 곱셈 → 가산), 병법치 비례(mp_stat) 틀, 능력치 내림 여유 — D-107·D-623.
+- `internal/core/engine.go`: traits()에 본인·부관의 계통 무료 특성, 부관은 DeputyTraits 그대로 공유, 능력치 증가 주장·부관 합산 예외 삭제, 효과는 Needs를 채운 특성만(activeTraits), 무료 특성 엔진 단위 캐시, 요극 표시(sweeping) — D-155·D-204·D-217·D-301·D-631.
+- `internal/core/needs.go`: Needs 판정 meetsNeeds 공유, 책략 없이 보는 abilitiesOf(spells=false) — 게이트 비용 줄이기(D-631).
+- `internal/core/read_cache.go`: 읽기 캐시의 특성 효과도 activeTraits로, 능력치 증가 합산 예외 삭제 — D-301·D-155.
+- `internal/core/formation.go`: DeputyTraits에 부관의 무료 특성 — D-204·D-217.
+- `internal/core/battle_events.go`: 요극 연쇄 동안 sweeping 표시 — 질주는 명령한 공격 첫 타만(D-130·D-627).
+- `internal/core/api.go`: 공격 예측·반격 예측·StrikeAtWorst를 새 K로(명령한 공격 첫 타, 표시 확률은 100에서 자름) — D-630.
+- `internal/content/spawn.go`: PromotedFrom을 정렬 없이 한 번 훑기(결과 같음) — 무료 특성 조회 비용(D-631).
+- `internal/core/counter_boost_test.go`, `combat_followup_test.go`, `class_trait_overhaul_test.go`, `class_reform_test.go`, `close_shot_test.go`, `traits_test.go`: 옛 규칙·옛 함수 단정을 ver6로(기존테스트변경 T-100~T-106).
+
+## 2026-12-19 ver6 육성 개편 — 독립 검증(중간)
+- `internal/core/testdata/v6/expected-S.json`: S-11-3 `palm_wind_2` 예상값 {palm_melee 1, palm_range 2} → {palm_range 2}(calc에 정오표 표시) — 동결 전 결정 D-307이 이 사례에 반영되지 않았음(정오표 E-1, P-300). 동결 사본은 그대로.
+- `internal/core/v6_s_classes_test.go`: S-6-3 own_at 단정에서 예상값도 정렬해 집합 비교 — own()이 실제 값만 정렬하던 비교 결함(정오표 E-2, P-302, 예상값 불변).
+- `internal/core/v6_a_coeff_test.go`: A-pursuit-1 대상 병력 최대/4 → 최대/3 — 기대 피해 858이 병력 855보다 커서 잘리던 준비 결함(정오표 E-3, P-320, 예상값 불변).
+- `internal/core/v6_a_pierce_test.go`: A-gallop-3 대상에 군마(순발 +1) — 청룡언월도 순발 +1로 순발비가 1을 넘던 준비 결함, 자연 명중 80 전제를 맞춤(정오표 E-4, P-321, 예상값 불변).
+
+## 2026-12-19 ver6 육성 개편 — 보충 사례 X(D-310)
+- `internal/core/v6harness_test.go`: TestV6Coverage가 영역 X를 받아들임(id 정규식 `[A-ESX]`, X는 특성 영역 검사·특성별 집계 제외, 상대 비율 보고에 X) — 보충 사례 파일이 태그 없는 커버리지 시험을 깨지 않게(D-520, 정오표 E-5, 기존 사례 값·검사 불변).
+- `internal/core/testdata/v6/expected-X.json`: 보충 20사례(발휘 조건 게이트·기술 게이트·예측 화면 = 실제·질주/지리활용 vs 요극/협동·급소 vs 경계 상태) — 변형 시험이 잡지 못한 공백(P-405)을 손계산 사례로 메움, 작성 즉시 동결.
+- `internal/core/v6_x_gate_test.go`·`v6_x_preview_test.go`·`v6_x_sweep_test.go`: 보충 사례 테스트(도우미 접두사 v6x) — 같은 이유.
+- `docs/ver6/tests-X.md`: 보충 사례 표·분류·판별력 확인 결과 — 같은 이유.
+
+## 2026-12-19 ver6 육성 개편 — 묶음 3(강화·회복·병법치)과 중간 검증 지적 수정
+- `internal/core/combat.go`: 병력 회복 공통 함수 heal(회춘 ×2 → 최대까지 → 재기 누적, 적용마다 heal 사건, Text = 같은 회복을 보여 주는 화면 사건)으로 책략 회복·응급치료·도구·콩주머니·심공·유계·전의·차례 시작 회복·주변 오라를 모음 — D-303·D-640.
+- `internal/core/combat.go`: 재기·격려를 명령한 공격 시작에 꺼내 주 대상 첫 타(ext.aim)에만, 격려 상태는 차례로 줄지 않음 — D-126·D-127·D-641~D-643.
+- `internal/core/combat.go`: 인덕 전파(두 번째 중심 고르기)와 2단계 강화 회복, 차례 시작 자동 강화도 전파 — D-125·D-306·D-644.
+- `internal/core/combat.go`: 차례 시작을 손실(독·화상·지형) 먼저, 그다음 회복·강화로 두 단계 — 다른 유닛을 회복시키는 인덕 전파도 recover-hp에 들게(D-645).
+- `internal/core/combat.go`: 아군지원이 독려·상태이상치료 책략을 한 모양 넓힘, 투지(공격 끝·반격 전 병법치 +10), 전의(교환 끝 치명 회복) — D-145·D-128·D-167·D-646~D-648.
+- `internal/core/combat.go`: 막힌 물리 타격 판정 physicalBlock 하나(경계에 막힌 타격에 급소 없음), 지리활용은 요극 제외 — P-401·P-403, D-410·D-309·D-650·D-651.
+- `internal/core/engine.go`: skills = 발휘 중인 특성이 여는 기술만, activeTraits의 책략 Need 판정을 그 기술로(순환 끊기); aimAt·aimShare·critLanded 필드 — P-402, D-308·D-649.
+- `internal/core/needs.go`: abilitiesOf가 기술 목록을 받음, 아군지원 책략(Support)이 spell:support를 채움 — D-649·D-646.
+- `internal/core/types.go`: Unit.Comeback(재기로 쌓인 회복 병력) — D-641.
+- `internal/core/api.go`: 공격 예측·StrikeAtWorst에 주 대상 첫 타(재기·격려), 예측 대상에 넓어진 모양, 저장 검사에 Comeback 범위 — D-643·D-646·D-641.
+- `internal/core/rules.go`: SkillShape(아군지원으로 넓어진 모양) — 화면 범위 표시가 실제와 같게(D-646).
+- `internal/content/content.go`·`vocab.go`: Skill.Support, Need 토큰 spell:support — D-304·D-646.
+- `assets/data/skills.json`: 분기·견고·기민·고양·강행·분발·강진·각성·대각성에 Support — 아군지원이 넓히는 책략(D-646, 결과 폴더 impl-3-bundle3/apply_data.py).
+- `assets/data/traits.json`: 아군지원 Needs spell:buff|spell:heal → spell:support — 구휼만으로는 발휘하지 않게(D-304).
+- `internal/gui/player.go`·`events.go`, `internal/cli/play.go`: Text가 있는 heal 사건은 따로 보이지 않음(그 회복은 recover-hp·item·pouch-heal이 보임) — 이중 표시 방지(D-640).
+- `internal/gui/events.go`: 상태 이름표 팔방격·격려·반전·침식, 격려 상태 글 — 새 상태(D-607·D-642), TestStatusLabels.
+- `internal/gui/command.go`: 책략 범위 표시가 SkillShape를 따름 — 아군지원(D-646).
+- `internal/gui/ui_kit.go`: 발휘 조건 이름표 "독려·상태이상치료 책략" — spell:support(D-646).
+- `internal/core/trait_stage_test.go`, `internal/content/purity_test.go`, `internal/gui/editor_test.go`: 새 규칙 반영(기존테스트변경 T-200~T-202).
+
+## 2026-12-19 ver6 육성 개편 — 묶음 4(반격·격퇴·연쇄·상태·사거리·이동·지형)
+- `internal/core/combat.go`: 격퇴 후속을 afterFalls 하나로 — 격퇴마다 격퇴자의 격파(최대 병법치 20% 회복, recover-mp 사건) → 위압 → 주변 8칸 아군 승세(공격력 강화 1턴) → 요극(연쇄 밖일 때) 순서, 요극 연쇄의 교환마다도 격파·위압·승세 — D-108·D-169, D-660.
+- `internal/core/battle_events.go`: 요극 연쇄가 교환마다 그 교환의 격퇴 후속을 처리(요극은 다시 부르지 않음), 대상은 범위 안 병력 최소·같으면 ID 순 — D-108, D-660.
+- `internal/core/combat.go`: 반전(피한 물리 타격 → reversal 상태, 다음 반격 첫 타 확정 치명·소모, 자기 차례 시작에 사라짐)·허점(명령한 물리 공격의 빗나감 → 대상 순발력 약화, 행동당 대상 한 번) — 방호·경계·금강·혼란 공격자는 '피함' 아님(D-168·D-170, D-661·D-662).
+- `internal/core/combat.go`: 침식(공격 책략 명중·피해 1 이상 → erosion 3턴 값 = 배율), 차례 시작 불씨 손실 = floor(최대×10×배율/100), 화덕성군은 불씨 손실 면제 — D-121·D-453·D-114, D-663.
+- `internal/core/rules.go`: 침식 상태면 흔적 칸의 돌무더기 추가 비용과 흔적의 불리한 배율(기병 물웅덩이)을 배율만큼(험지이동은 그 뒤 비용 1), 행군 이동력 +floor(min(병법치, 최대)/20) — D-121·D-131, D-663.
+- `internal/core/combat.go`: 한 타격의 이동력 저하를 한 번만 — 대상 = max(이동속도 저하 + 사격이면 저지, 주변 저하), 사방 적 = 견제사격(명령한 일반 공격의 사격)·유인(실제로 밀었을 때) 중 큰 값, 지속 1턴 + 약화 연장(책략 이동속도 저하도) — D-134·D-135·D-171·D-302·D-311, D-664.
+- `internal/core/combat.go`: 호운이 출처 없는 지형 손실에도 발동, 차례 시작에 발동한 무적은 다음 자기 차례 시작까지(InvulnTurns를 차례 시작마다 1씩 줄임) — D-111·D-451, D-665.
+- `internal/core/combat.go`: 변절(자기 차례 시작, 침착·전가 뒤, 주변 8칸 적 중 7종 강화가 가장 많은 1명의 강화를 같은 값·남은 턴으로 가져옴), 교화의 주변 아군 상태이상도 해제 — D-133·D-454, D-666·D-667.
+- `internal/core/combat.go`: 파진은 상태이상·복합 책략에서도 그 책략의 약화를 걸기 전에(반사돼 돌아온 상태 책략에는 시전자 자신의 파진 없음) — 명세 1.3 파진 "약화 부여 전", D-668.
+- `internal/core/engine.go`: 행동 끝·대기의 준비 상태 정리를 prep_* 전체로(팔방격 prep_square_shot 포함), 수영 비 강화를 차례 시작 자동 강화(turnBuffs)에 — P-406·D-136, D-669·D-670.
+- `internal/content/vocab.go`: erosion을 상태이상(Harmful)에, 새 효과 키 shot_slow(저지: 사격에만), 쓰이지 않는 kill_mana 삭제 — D-121·D-311, D-663·D-664·D-670.
+- `assets/data/traits.json`: 저지 효과 ranged_slow 2 → shot_slow 2, 설명 "(이동속도 저하와 합산)" — 사격 명중에만 걸게(D-311, D-664).
+- `assets/data/skills.json`: 경계 기술 설명 "다음 근접 물리 공격 1회를 완전히 피한다" → "다음 물리 공격 1회를 완전히 막는다(2턴)" — 효과(방호)가 원거리도 막으므로 설명을 효과에 맞춤(명세 1.3 경계).
+- `internal/core/status_unify_test.go`: 교화(aura_clean_stats)가 주변 아군의 상태이상도 푼다 — D-454(기존테스트변경 T-300).
+- `internal/core/bundle4_rules_test.go`: 동결 사례가 닿지 않는 묶음 4 규칙 넷(저지는 사격에만, 파진은 약화 전, 요극 연쇄 격퇴의 승세, 유인·이동속도 저하·약화 연장을 한 번에 적용) — 회귀 방지.
+- `internal/core/api.go`: 반격 예측(CounterOdds)의 치명 확률은 반전을 쥔 대상이면 100 — 예측 = 실제 첫 타(D-523, D-661).
+
+## 2026-12-19 ver6 육성 개편 — 구현 5 시스템 규칙·묶음 5 마무리
+- `internal/core/engine.go`·`internal/core/waypoint.go`: 새로 만드는 장수·웨이포인트 정확 레벨의 특성치를 P × (레벨 − 1) → P × 레벨 — D-200(1레벨 100점, 10레벨에 첫 구매).
+- `internal/core/engine.go`: 학습 목록(learnable)에 계통 무료 특성을 "이미 가짐"으로 넣고 그 무리의 강화 단계를 학습 풀에 — 무료 특성은 사지 않고 2단계만 1,000점에(D-204).
+- `internal/core/formation.go`: 병법서 거부를 "본인(innate·배운 것·무료)이 같은 무리 같거나 높은 단계를 가짐"뿐으로, 고유 계획·발휘 조건(TraitIdle) 검사 삭제; 일기토로 한쪽이 쓰러지면 afterFall(격파·위압·승세·요극) — D-216·D-312, D-685·D-687.
+- `internal/core/combat.go`: 격퇴 후속을 afterFall(u, v)로 분리; 책략 경험치를 대상마다 큰 값 하나로 모아 시전 끝에 최대 + 0.3 × 나머지(Rules.ExpAreaShare), 준비병법은 지원 경험치 0 — D-219·D-683.
+- `internal/core/growth.go`: areaXP(범위 책략 경험치 합산식) — D-219.
+- `internal/core/api.go`: 예측 경험치도 같은 식, rules-15 저장은 ChangedContent → RestoreChanged에서 본체·Checkpoint 각각 이관, adaptCharacters가 Owner 특성을 지우지 않음 — D-220·D-684.
+- `internal/core/types.go`: RulesVersion rules-15 → rules-16 — D-220.
+- `internal/core/migrate_v6.go`(새): ver5 저장 이관(전차대·등급 초과 병종 내림, 삭제·통합 특성 바꿈/환급, 무료 특성 환급, 플레이어 +100) — D-220·D-682.
+- `internal/content/content.go`·`internal/content/validate.go`: Data.Migration(삭제 특성 → 통합 대상, 옛 비용)과 검증 — 이관표를 엔진 소스 밖 데이터로(D-680).
+- `assets/data/migration.json`(새): 삭제 42개의 통합 대상과 삭제·장비 전용·무료 특성의 ver5 비용 — D-680.
+- `assets/data/random_seeds.json`: RandomSeeds.ExcludedUniques ["relentless", "deadly"] — 무작위 고유 후보 제외(D-681).
+- `internal/content/randomize.go`: 무작위 배정 재작성(가격대 삭제, 고유 후보 = 계열 풀 밖·standalone 첫 자리·선행 사슬·wield 유지, 장비 톤 단계, 병법서 Owner 우선·선행 허용, 경로별 수계·지계 보완) — D-218·D-686.
+- `internal/core/bundle5_rules_test.go`(새): 일기토 격퇴의 격파·위압·승세와 요극 — D-312 회귀 방지.
+- `internal/core/campaign_content_test.go`·`story_test.go`·`trait_stage_test.go`·`learn_trait_item_test.go`·`auto_duel_test.go`, `internal/content/randomize_test.go`, `internal/autoplay/calibrate_test.go`·`strategy_test.go`·`prep_test.go`·`variety_test.go`: 옛 규칙 단정을 새 규칙으로 — 기존테스트변경 T-400~T-409.
+
+## 2026-12-20 ver6 육성 개편 — 문서 갱신(문서만, 코드·데이터 변경 없음)
+- `docs/logic-traits.md`: 개편 후 동작으로 다시 씀 — 단계(장비 전용 단계, 2단계 상시화 무리), 최상위 단계·부관 합산 예외 폐지, MinClassTier 식(D-202), 출처표에 계통 무료 특성, 3.2 계통 무료 특성 표, 3.3 특성치 레벨×100·정액 1,000·10레벨 첫 구매·학습 조건, 3.4 병법서 제한 해제(거부는 본인 같거나 높은 단계뿐, 신설 5권·박학), 4 준비병법 14종(패기 제외, 저격·응급치료·팔방격), 5.2 발휘 조건 토큰·효과 게이트(D-301)·기술 게이트(D-308), 5.3 새 특성 메모, 5.4 책략 계통(비책·확산 2단계·아군지원), 5.5 병종 경로 11개와 무료 특성(전차대 폐지), 6.1 고유 후보 넷, 6.2 NPC 계획(PlanSkip·일반병 계획 구조), 6.3 Owner·장비 전용 목록, 6.4 부관 공유, 6.5 무작위 모드, 7 기본 모드에서 얻을 곳 없는 특성 — 구현이 끝난 ver6 규칙을 현행 규칙 문서로(코드가 기준).
+- `docs/logic-growth.md`: 경험치(준비병법 0, 책략 한 번 = 최대 + 나머지 30%, 명령 끝 일괄 지급), 특성치 P×레벨·정액 1,000, 유효 능력치 비교, 승급(전차대 폐지·장창병 상급·PromotedAt 두 갈래 설명), 코드 줄 함수명 — 개편 후 동작과 맞춤.
+- `docs/logic-combat.md`: 피해 계수 K 합성(가산·감산·종류 세기), 능력치 계수 하나(병법치 비례 포함), 치명·연타 자연분 0~70 + 특성 %p·100 이상 확정, 확정 치명 목록·금강·급소, 반격 계수(반격술 가산)·협동·돌파 +0.25, 차례 끝·차례 시작 두 단계 순서(변절·침식·화덕성군·인덕·응급치료 2단계·유격전), 4.2 행동 순서·4.3 격퇴 후속(격파→위압→승세→요극, 일기토 포함)·4.4 피해 0 명중, 5 상태 덮어쓰기 규칙(상쇄)·이동력 저하 한 번 적용·새 상태, 6 공통 회복 경로·재기·격려, 7 지형(돌무더기 비용 2·물웅덩이 그룹별 값·흔적 땅·침식·호운), 군략 시작 병법치 50% — 코드와 다르던 곳 고침(선견 1/4, 공성 2단계, 상태 덮어쓰기, 물웅덩이 모든 병종 −0.1, 흔적 땅 gdi 등).
+- `docs/data-item.md`: 2절 장비 전용 특성·단계 표(병법입문·당예개갑·학창의·몰우전·금범령 등 장비 조율), 요극(격퇴 후속 뒤·보복만 받음·반격 격퇴 포함), 콩주머니·신서·백보천양, 대장간 값 설명(5배 식 → 데이터 값 그대로), 병법서 `Trait`·`Owner`·사용 조건·서른 권과 판매처, `hp` 아이템 회복 설명 — 개편 후 동작과 맞춤.
+- `docs/data-character.md`: 병종 열의 창 계열(경보병→중보병→장창병), 전투 스타일 열이 배정 전 구상임과 실제 배정 위치, 미방·장포 행의 옛 단계·전차 표현, logic-traits 절 번호 — 전차대 폐지·무료 특성 반영.
+- `assets/data/README.md`: classes(Free·Pool·Plan, Grants 삭제)·characters·items 행, migration.json·random_seeds.json·shops.json 행 추가, 특성 규칙 절(LearnCost·무료 특성·Owner·책략 계통), 책략 뿌리 학습 가능, 요극 설명(존재하지 않던 counter_always·turn_defense 삭제) — 데이터 번들 설명을 현행으로.
+- `docs/system-save.md`: 호환 표(Format 5, rules-16), rules-15 저장은 ChangedContent → 규칙 이관 절(migrateV6 순서, migration.json, 환급 = max(옛 비용, 1,000), +100점, 기록 재생) — 저장 이관 규칙을 문서로.
+- `docs/README.md`: logic-combat·logic-growth·logic-traits·system-save 설명 갱신, ver6/README.md 행 추가 — 색인을 현행으로.
+- `docs/presentation-ui.md`·`docs/data-scenario-node.md`·`docs/balance-battle.md`·`docs/todo/engine.md`·`tools/scenario_doc/README.md`: logic-traits·logic-combat 절 번호 참조 고침 — 다시 쓴 문서의 절 번호에 맞춤.
+- `docs/ver6/rules-traits.md`: 머리에 "게임에 적용됨, 설계 기록" 안내, 아군지원 Needs `spell:support`(D-646), 저지 사격에만·효과 키 `shot_slow`(D-311·D-664), 이동속도 저하 + 저지 표, 화시 Needs ranged·근접사격 Needs no_melee(P-230·D-522), 4.3 데이터 요약 — 명세의 남은 불일치를 결정 번호와 함께 정리.
+- `docs/ver6/catalog.json`: 아군지원 needs `spell:support`(D-304·D-646), 저지 fx `shot_slow`·요약(D-311·D-664), 화시 needs ranged·근접사격 needs no_melee(D-522), 몰우전(장풍 2단계) 요약에서 "1단계 +" 삭제(D-307) — 명세 목록을 구현과 맞춤(테스트가 읽는 id·단계·비용·등급은 그대로).
+- `docs/ver6/rules-systems.md`: 머리 안내, 이관표 위치 migration.json(D-680)·이관 순서 병종 먼저(D-682), 무작위 연전·필살 제외 목록 RandomSeeds.ExcludedUniques(D-681) — 구현 결정 반영.
+- `docs/ver6/codemap.md`: 머리 안내, 몰우전 palm_melee 없음(D-307), 이관표 데이터(D-680), ExcludedUniques(D-681), 새 필드 표에 Data.Migration·RandomSeeds.ExcludedUniques·Skill.Support·Unit.Comeback — 구현 결과와 맞춤.
+- `docs/ver6/README.md`: 산출물 표 최신화(tests-X, 코드 쪽 예상값·테스트·이관표, 기록 폴더의 frozen·ERRATA·v6status 등) — 작업 공간 안내.
+- `ver5/idea/ver6_concept.md`·`ver5/idea/ver6_officer_styles.md`(본 저장소 `~/orca/mhdemo1/ver5/idea/`, 워크트리에는 없음): 맨 위에 "2026-12-20 게임에 적용됨 — 구현 기준 문서·설계 결정" 한 단락 — 논의 기록 본문은 그대로 두고 기준 문서를 가리킴.
+- `internal/core/v6_b_heal_test.go`·`v6_b_buff_test.go`·`v6_e_spell_test.go`·`testdata/v6/expected-S.json`(최종 독립 검증, 정오표 E-6~E-9): B-battle_will-2/double의 a 매력 100·B-virtue-2 InDelta·E-medicine-3의 d 매력 120(사례 준비, 예상값 불변), S-10-4 준비병법 목록에 팔방격(D-141 반영 예상값 정오표) — 사례 쪽 결함 4건(P-340·341·380·381)을 고쳐 v6 사례 719/719.
+
+## 2026-12-19 ver6 육성 개편 — 수정(최종 검증 후)
+- `internal/core/api.go`: FogVisionCells가 자기 대상 사거리 강화(저격 준비)로 늘어날 기본 공격 사거리까지 시야로 셈(D-750), Preview가 칸에 쓴 책략의 주 대상을 그 칸의 유닛으로 봄(P-431) — 개편 전 저격(사거리+2 공격)의 시야 복원, 예측 = 실제 첫 타.
+- `internal/core/combat.go`: rangeBuff(사거리 강화 값, MaxRangeExtend)를 castSpell과 시야가 함께 씀, 준비병법이 새로 건 사거리 상태에 Prep 표시(원정 등과 합쳐지면 없음)·invertBuffs가 Prep 지움, UnitView.ComebackPercent(재기 누적 %, 내림) — 저격 사거리는 그 사격에만(P-360), 재기 누적 표시(P-430).
+- `internal/core/types.go`: Status.Prep(행동이 끝나면 사라질 준비병법 상태) — P-360.
+- `internal/core/engine.go`: dropPrep이 Prep 표시된 상태도 지움 — P-360.
+- `internal/core/fixfinal_rules_test.go`(새 파일): 저격 시야·칸 대상 예측의 재기·저격 사거리 정리·재기 % 시험 — 최종 수정 회귀 시험.
+- `internal/gui/hud.go`·`events.go`: 유닛 창 상태 목록에 "재기 +N%"(comebackText) — P-430.
+- `internal/gui/ui_kit.go`: needLabels에 knockback "밀어내기 수단" — 유인 발휘 조건 빈칸(P-470).
+- `internal/gui/need_labels_test.go`(새 파일): content.Needs의 모든 토큰에 이름표가 있는지 — P-470 회귀 방지.
+- `internal/cli/play.go`: 장수 줄에 "재기 +N%" — P-430.
+- `assets/scenario/hero/stage39v.json`: 아군 노병 계열 일반병 8기 Spawn에 Traits [snipe_prep] — B39V 안개 연출의 시야 보존(D-313, 시야 330칸 = 개편 전).
+- `assets/data/items.json`: 병법서 13권(manual_relief_support·ward_physical·ward_magic·xushi(허실)·fire_arrow_art·extend_prep·agility_increase·close_shot·pierce·venom·shift_blame·spell_disarm·spell_seal, 값 10,000) — 기본 모드에서 얻을 곳 없는 특성(D-314, D-752).
+- `assets/data/shops.json`: 13권을 허도·하비·업·양양·성도 도구점에, 구휼지원은 서주 도구점(14장)에도 — D-314(2부 첫 상점부터, 구휼지원은 1막 후반).
+- `assets/data/equipment.json`: 의천검(보법과 함께 25%p·2단계 35%p)·거울갑옷(30%)·청홍검(대상 쪽 네 칸 30%)·백은갑옷(받는 책략 피해 늘 30%) 설명을 효과대로 — P-472.
+- `assets/data/skills.json`: 인내·인내 확산(−30%)·교변·교변 확산(−30%) 설명을 상태 효과(D-607)대로 — P-472.
+- `internal/content/stock_test.go`·`internal/core/shop_advert_test.go`: 서주·허도 첫 판매 목록에 새 병법서(T-500·T-501) — D-314의 의도된 변경.
+- `docs/logic-traits.md`·`docs/data-item.md`·`docs/logic-combat.md`: 7절 1번(NPC만 가진 특성)·병법서 마흔세 권·저격 사거리 정리와 시야·재기 표시·칸 대상 예측 — 코드와 맞춤.
+- `internal/core/combat.go`(D-760): 보복 가산을 요극 타격에서 뺌(`x.ordered && !e.sweeping`, 지리활용과 같은 범위) — D-316, 보충 X2 X-reprisal-1. 동결 C-reprisal-5(요극 포함 0.6)는 정오표 대기(P-480).
+- `internal/core/fixfinal_rules_test.go`: 자기 차례 요극 타격에 보복 없음 시험 — D-316 회귀 방지.
+- `docs/data-item.md`·`docs/logic-combat.md`: 요극에 보복이 붙지 않음 — D-316.
+
+## 2026-12-20 ver6 육성 개편 — 보충 사례 X2(D-530)
+- `internal/core/testdata/v6/expected-X.json`: 끝에 보충 사례 X2 11건(허점 행동당 대상 한 번·보복 범위·병법서 획득처·재기 표시 값·칸 대상 책략 예측) 덧붙임, 앞 20사례는 그대로 — 최종 검증의 공백 P-439와 결정 D-316·D-314, 수정 P-430·P-431을 손계산 사례로 고정(하네스가 별도 파일을 받지 못해 같은 파일, D-530).
+- `internal/core/v6_x_scope_test.go`·`v6_x_sources_test.go`·`v6_x_aim_test.go`(새 파일): 위 11사례 시험(TestV6X_ExposedOnce·ReprisalScope·ManualSources·ComebackView·CellAim) — 하네스 명령·공개 API(Preview·Observe·UnitView.ComebackPercent)만 씀.
+- `docs/ver6/tests-X2.md`(새 파일): 사례 표·분류(PASS 10·FAIL-의도 1 — X-reprisal-1은 D-316 미반영)·판별력 확인 — 사례 문서.
+- `internal/core/combat.go`·`internal/core/fixfinal_rules_test.go`·`docs/data-item.md`·`docs/logic-combat.md`(D-761): 바로 위 D-760(보복 요극 제외)을 되돌림 — 오케스트레이터 D-317이 D-316을 철회(보복은 자기 차례 요극 포함, 현행 유지).
+- `assets/data/shops.json`(D-762): 성도(31v) 전용 병법서 4권(치명타부여·타격범위 변경·반계·박학)을 강하 보급소(28r)에, 낙양 병법서 4권(군략·부관임명·탈취·속공)을 허도(17장)에도 — D-318(병법서는 연의·가상 두 경로 모두 2부 이후 한 상점 이상).
+- `internal/content/stock_test.go`(T-502): 강하(28r) 첫 판매에 병법서 4권 — D-318.
+- `assets/data/items.json`·`assets/data/shops.json`(D-763): NPC 전용이던 학습 가능 1단계 15종(돌격·논변·심모·밀집사격·교화·화신·비장·기동전술·사기 증가·개전·방패술·지구전·혼란·엄명·저지)의 병법서를 허도·하비·업·양양·성도에 — D-319(기본 모드에서 얻을 곳 없는 특성 0).
+- `internal/content/stock_test.go`·`internal/core/shop_advert_test.go`(T-503·T-504): 허도 첫 판매에 새 병법서 15권 — D-319.
+- `internal/gui/uidemo_portraitsheets.go`(D-764): 데모 장수 특성치 900 → max(900, Rules.LearnCost) — 정액 비용 1,000에서도 특성 탭 "배우기" 버튼이 보이게(D-320, TestNarrowSheetRowsSpanTheWindow 순서 의존 실패 제거).
+- `docs/data-item.md`·`docs/logic-traits.md`: 병법서 쉰여덟 권·NPC 전용이던 15종 판매(D-319), 7절 1번을 "병법서로만 얻는 특성"으로 — 데이터와 맞춤.
+- `internal/core/testdata/v6/expected-X.json`(최종 독립 검증, 정오표 E-11): X-reprisal-1의 자기 차례 요극 K 0.5 → 0.6(at100 50 → 60, calc·decisions D-317) — 철회된 D-316으로 손계산한 보충 사례를 D-317·D-129에 맞춤(다른 사례 바이트 불변).

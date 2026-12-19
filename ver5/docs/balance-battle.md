@@ -236,7 +236,7 @@ MP 회복   = ⌊병종 RecoveryBase + 1.5 × 400 / (140 − 지력)⌋         
 
 ## 4. 병법·책략
 
-책략 계통과 여는 특성은 [logic-traits.md](logic-traits.md) 5.3절, 병법치·계수·사거리는 `assets/data/skills.json`이 기준이다.
+책략 계통과 여는 특성은 [logic-traits.md](logic-traits.md) 5.4절, 병법치·계수·사거리는 `assets/data/skills.json`이 기준이다.
 
 ### 4.1 책략 피해 예시 (치명타 없음, 데미지 80%)
 
