@@ -30,11 +30,12 @@ const rangePowerCells = 4
 // walked is the cells the unit walked in its own last turn, which count until its next turn begins.
 func (e *Engine) walked(u *Unit) int { return u.Steps + u.LastSteps }
 
-// ext is what a blow brings to its damage coefficient besides the unit's traits: the rule coefficient it starts
+// ext carries hit modifiers besides the unit's traits: the rule coefficient it starts
 // from (a counter's, a second strike's, 요극's; zero is 1), shares added to and taken off it, and a critical's.
 type ext struct {
 	rule, plus, minus float64
 	crit              bool
+	ailmentBonus      int
 }
 
 func (x ext) base() float64 {
@@ -544,7 +545,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		v.Status["reprisal"] = st
 	}
 	if hit && n > 0 && (phys || s.Kind == content.KindMagic) && u.Faction != v.Faction {
-		e.poisonOnHit(u, v)
+		e.poisonOnHit(u, v, b.x.ailmentBonus)
 	}
 	if hit && n > 0 && phys {
 		if k := e.fx(u, content.FxPlunder); k > 0 && !u.NPC() {
@@ -566,19 +567,19 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 			}
 		}
 		if crit && v.HP > 0 && e.has(u, content.FxCritConfusion) {
-			e.applyStatus(v, "confusion", e.extendHarmful(u, 1), 0)
+			e.applyStatus(v, "confusion", e.extendHarmful(u, 1+b.x.ailmentBonus), 0)
 		}
 		for id := range content.Harmful {
 			if k := int(e.fx(u, content.FxHitStatus+id)); k > 0 {
-				e.applyStatus(v, id, e.extendHarmful(u, k), 0)
+				e.applyStatus(v, id, e.extendHarmful(u, k+b.x.ailmentBonus), 0)
 			}
 		}
 	}
 	return n, hit, crit
 }
 
-func (e *Engine) poisonOnHit(u, v *Unit) {
-	if e.has(u, content.FxPoison) && e.applyStatus(v, "poison", e.extendHarmful(u, 3), 0) {
+func (e *Engine) poisonOnHit(u, v *Unit, bonus int) {
+	if e.has(u, content.FxPoison) && e.applyStatus(v, "poison", e.extendHarmful(u, 3+bonus), 0) {
 		status := v.Status["poison"]
 		status.Source = u.ID
 		v.Status["poison"] = status
@@ -740,6 +741,9 @@ const (
 // dealt to each victim. It is aimed at the first of aims and also hits the rest, each widened by u's area
 // traits, and strikes twice like any attack of u's. u heals by what it deals.
 func (e *Engine) strikeBack(u *Unit, aims []*Unit, x ext, kind answer) map[string]int {
+	if kind == answerCounter {
+		x.ailmentBonus = 1 // The attacker loses one turn of ailments when its current turn ends.
+	}
 	var vs []*Unit
 	var area []content.Point
 	share := map[string]float64{}
@@ -1311,7 +1315,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		useful := false
 		recovered := 0
 		turns := s.Duration
-		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) {
+		if s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally {
 			if turns >= 2 {
 				turns += int(e.fx(u, content.FxBuffExtend))
 			}
@@ -1372,7 +1376,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 					e.emit("effect", u.ID, q.ID, 0)
 				}
 			}
-			e.poisonOnHit(u, q)
+			e.poisonOnHit(u, q, 0)
 		}
 		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && e.has(u, content.FxSpellInvert) {
 			useful = invertBuffs(q) || useful
