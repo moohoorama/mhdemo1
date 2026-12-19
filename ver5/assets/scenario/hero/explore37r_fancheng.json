@@ -1,0 +1,239 @@
+{
+ "Hero": "guanyu",
+ "Start": {
+  "Area": "camp",
+  "At": [
+   22,
+   16
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "camp": {
+   "Map": "S_fancheng_camp",
+   "Name": "번성 남쪽 진영",
+   "Music": "suno-story",
+   "At": [
+    22,
+    16
+   ],
+   "People": {
+    "관평": {
+     "At": [
+      22,
+      23
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "번성 앞 물길로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "guanping",
+       "수군 배마다 병사와 노꾼을 다 실어 두었습니다. 명령만 내리시면 곧바로 출진하겠습니다."
+      ]
+     ]
+    },
+    "주창": {
+     "At": [
+      17,
+      19
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhoucang",
+       "방덕이란 놈이 관을 싣고 왔다지요? 헤엄이라면 누구에게도 안 지니 물에 빠진 놈들부터 대도로 건져 올리겠습니다!"
+      ]
+     ]
+    },
+    "마량": {
+     "At": [
+      27,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "maliang",
+       "열흘째 내린 큰비로 증구천 저지대가 온통 물에 잠겼습니다. 우금과 방덕의 칠군이 발이 묶인 지금이 단번에 칠 때입니다."
+      ]
+     ]
+    },
+    "장완": {
+     "At": [
+      18,
+      14
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "jiangwan",
+       "한중왕 즉위 소식에 형주 병사들의 사기가 높습니다. 다만 강릉에서 올라올 군량 배와 강동 쪽 동향이 조금 마음에 걸립니다."
+      ]
+     ]
+    },
+    "번궁": {
+     "At": [
+      26,
+      14
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "fangong",
+       "물길이 사방으로 열렸으니 배로 치고 빠지기 딱 좋은 판입니다. 저도 앞장서겠습니다."
+      ]
+     ]
+    },
+    "보급관": {
+     "At": [
+      16,
+      23
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "weapons_steel"
+    },
+    "형주 병사#1": {
+     "At": [
+      27,
+      23
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "주공께서 한중왕에 오르셨다더군요! 우리 장군님도 전장군 인수를 받으셨으니 이제 허창까지 밀고 올라갈 차례입니다!"
+      ]
+     ]
+    },
+    "형주 병사#2": {
+     "At": [
+      22,
+      29
+     ],
+     "Face": "NE",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "강 건너 방덕이란 장수가 백마를 타고 관까지 싣고 왔다지만, 이 큰물에 말발굽이 버텨 낼 리가 있겠습니까."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중왕에 올라 익주와 한중의 정무를 총괄하고 있다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 내정과 보급을 총괄하고 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "낭중",
+   "Reason": "파서와 낭중 방면을 지키고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중왕 유비의 곁을 호위하고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "한중 방비를 맡고 있다"
+  },
+  "machao": {
+   "Where": "elsewhere",
+   "Place": "한중 · 양평관",
+   "Reason": "한중 서북 관문을 지키고 있다"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "한중 · 양평관",
+   "Reason": "마초와 함께 양평관을 지키고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "상서령으로서 익주 정무를 보좌하고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "한중태수로 임명되어 북쪽을 지키고 있다"
+  },
+  "wangping": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "위연 휘하에서 한중을 지키고 있다"
+  },
+  "yanyan": {
+   "Where": "elsewhere",
+   "Place": "파서",
+   "Reason": "익주 동부 방비를 맡고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 성곽 수비를 맡고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 본군을 정비하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "가맹관",
+   "Reason": "익주 북쪽 길목을 지키고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "본군 정예 훈련을 맡고 있다"
+  },
+  "chendao": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중왕 친위대를 지휘하고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 재정과 보급을 맡고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 외교와 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 관아에서 사절을 맞고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 행정을 보좌하고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 제갈량을 보좌하고 있다"
+  }
+ }
+}

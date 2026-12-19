@@ -1,0 +1,229 @@
+{
+ "Hero": "liubei",
+ "Start": {
+  "Area": "zigui",
+  "At": [
+   22,
+   16
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "zigui": {
+   "Map": "S_zigui_camp",
+   "Name": "자귀 촉한 본영",
+   "Music": "suno-story",
+   "At": [
+    22,
+    16
+   ],
+   "People": {
+    "관흥": {
+     "At": [
+      22,
+      22
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "서릉 앞 오군 진채로 출진하시겠습니까?"
+     },
+     "Talk": [
+      [
+       "guanxing",
+       "폐하, 선봉은 소장에게 맡겨 주십시오. 서릉 앞 오군 진채를 단숨에 깨뜨리겠습니다."
+      ]
+     ]
+    },
+    "장포": {
+     "At": [
+      17,
+      20
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhangbao_shu",
+       "안국 형님, 누가 먼저 적장 목을 베나 내기합시다! 아버지 사모에 부끄럽지 않게 싸우겠습니다!"
+      ]
+     ]
+    },
+    "황충": {
+     "At": [
+      27,
+      18
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "huangzhong",
+       "폐하, 젊은이들 기세가 좋습니다만 이 늙은이 칼도 아직 무디지 않았소. 정군산 때처럼 앞장서겠소."
+      ]
+     ]
+    },
+    "마량": {
+     "At": [
+      18,
+      14
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "maliang",
+       "무현과 자귀가 너무 쉽게 열렸습니다. 법정 공이나 승상께서 곁에 계셨다면 신중히 살피자 하셨을 텐데……."
+      ]
+     ]
+    },
+    "왕평": {
+     "At": [
+      26,
+      14
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "wangping",
+       "북쪽은 장강이고 남쪽은 험한 무릉 산줄기입니다. 손환이 진채 셋으로 동쪽 큰길을 가로막고 있더군요."
+      ]
+     ]
+    },
+    "보급관": {
+     "At": [
+      15,
+      24
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "dingjun_depot"
+    },
+    "촉군 병사#1": {
+     "At": [
+      28,
+      24
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "무릉 만이 왕 사마가가 남쪽 산길로 호응해 온다더군요! 오군 놈들 꼼짝없이 포위될 겁니다!"
+      ]
+     ]
+    },
+    "촉군 병사#2": {
+     "At": [
+      22,
+      28
+     ],
+     "Face": "NE",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "강동 본대엔 감녕과 서성 같은 숙장들이 버티고 있다던데, 대도독 육손이 꼼짝도 않고 뒤로 물러나 있답니다."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에 남아 익주 내정과 군량 보급을 총괄하고 있다"
+  },
+  "machao": {
+   "Where": "elsewhere",
+   "Place": "한중 · 양주 방면",
+   "Reason": "북서 변경과 한중 서쪽을 지키고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "한중 태수로 북쪽 위군을 막고 있다"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "한중 · 양주 방면",
+   "Reason": "마초와 함께 변경을 지키고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "강주 · 후방 진영",
+   "Reason": "동오 출병을 간언한 뒤 강주에서 후방 보급을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 관아에서 사절과 내정을 돌보고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 행정을 맡고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 재정과 군자금을 맡고 있다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "형주에서 돌아와 성도 군량 보급을 돕고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "영안 · 방면",
+   "Reason": "촉한 동쪽 요충지 수비를 맡고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 관아에서 제갈량을 보좌하고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 제갈량을 보좌하고 있다"
+  },
+  "chendao": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 궁성 호위를 맡고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 본군 훈련을 맡고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 본군을 정비하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "가맹관",
+   "Reason": "익주 북쪽 관문을 지키고 있다"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "자귀 · 후방",
+   "Reason": "자귀 본영 외곽 경계를 맡고 있다"
+  },
+  "yanyan": {
+   "Where": "elsewhere",
+   "Place": "파군",
+   "Reason": "파군 일대 치안을 지키고 있다"
+  },
+  "chenzhen": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 외교 문서를 맡고 있다"
+  }
+ }
+}

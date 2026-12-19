@@ -93,7 +93,16 @@
     "scroll_d_shade_thumb",
     "scroll_e_shade_track",
     "scroll_e_shade_thumb",
-    "select_rim"
+    "select_rim",
+    "item_march_banner",
+    "item_xuanyuan_sword",
+    "item_jehwang_armor",
+    "item_great_axe",
+    "item_heavy_blade",
+    "item_featherless_arrow",
+    "item_azure_halberd",
+    "item_black_iron_armor",
+    "item_crimson_bow"
   ],
   "outline": "#000000",
   "sprites": {
@@ -2698,6 +2707,307 @@
       "layers": {
         "rim": {
           "gen": "select_rim"
+        }
+      }
+    },
+    "item_march_banner": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_march_banner.png",
+      "solid": 0.5,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#1a1f28",
+            "b": "#1c2c70",
+            "c": "#383e44",
+            "d": "#3a2016",
+            "e": "#6a3826",
+            "f": "#6a4410",
+            "g": "#9a5a32",
+            "h": "#a87a22",
+            "i": "#bcc2c6",
+            "j": "#d49a2a",
+            "l": "#d8dce6",
+            "m": "#f8d458",
+            "n": "#ffffff"
+          }
+        }
+      }
+    },
+    "item_xuanyuan_sword": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_xuanyuan_sword.png",
+      "solid": 0.35,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#16141c",
+            "a": "#185c60",
+            "b": "#2a8a88",
+            "c": "#5cbcb2",
+            "d": "#6a1a16",
+            "e": "#8a4a2a",
+            "f": "#94d0b8",
+            "g": "#a4302a",
+            "h": "#a87a22",
+            "i": "#d49a2a",
+            "j": "#e04838",
+            "l": "#f8d458",
+            "m": "#fff2b0",
+            "n": "#ffffff"
+          }
+        }
+      }
+    },
+    "item_jehwang_armor": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_jehwang_armor.png",
+      "solid": 0.5,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#3a2016",
+            "b": "#6a1a16",
+            "c": "#6a4410",
+            "d": "#9a5a32",
+            "e": "#a4302a",
+            "f": "#a87a22",
+            "g": "#d49a2a",
+            "h": "#f8d458"
+          }
+        }
+      }
+    },
+    "item_great_axe": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_great_axe.png",
+      "solid": 0.35,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#2a3342",
+            "b": "#383e44",
+            "c": "#3a2016",
+            "d": "#4e5870",
+            "e": "#6a1a16",
+            "f": "#76829a",
+            "g": "#868d93",
+            "h": "#a4302a",
+            "i": "#a87a22",
+            "j": "#bcc2c6",
+            "l": "#d49a2a",
+            "m": "#d8dce6",
+            "n": "#f8d458",
+            "o": "#ffffff"
+          }
+        }
+      }
+    },
+    "item_heavy_blade": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_heavy_blade.png",
+      "solid": 0.35,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#383e44",
+            "b": "#3a2016",
+            "c": "#4e5870",
+            "d": "#6a1a16",
+            "e": "#868d93",
+            "f": "#a4302a",
+            "g": "#a87a22",
+            "h": "#d49a2a",
+            "i": "#f8d458",
+            "j": "#ffffff"
+          }
+        }
+      }
+    },
+    "item_featherless_arrow": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_featherless_arrow.png",
+      "solid": 0.5,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#2a3342",
+            "b": "#3a2016",
+            "c": "#4e5870",
+            "d": "#76829a",
+            "e": "#a4b4c9",
+            "f": "#d8dce6"
+          }
+        }
+      }
+    },
+    "item_azure_halberd": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_azure_halberd.png",
+      "solid": 0.35,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#185c60",
+            "b": "#1c2c70",
+            "c": "#2a8a88",
+            "d": "#3a2016",
+            "e": "#4e5870",
+            "f": "#5cbcb2",
+            "g": "#6a4410",
+            "h": "#76829a",
+            "i": "#868d93",
+            "j": "#a87a22",
+            "l": "#bcc2c6",
+            "m": "#d49a2a",
+            "n": "#d8dce6",
+            "o": "#f8d458",
+            "p": "#fff2b0",
+            "q": "#ffffff"
+          }
+        }
+      }
+    },
+    "item_black_iron_armor": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_black_iron_armor.png",
+      "solid": 0.5,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#1a1f28",
+            "b": "#2a3342",
+            "c": "#383e44",
+            "d": "#3a2016",
+            "e": "#4e5870",
+            "f": "#6a1a16",
+            "g": "#6a3826",
+            "h": "#76829a",
+            "i": "#a4302a",
+            "j": "#a4b4c9"
+          }
+        }
+      }
+    },
+    "item_crimson_bow": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_crimson_bow.png",
+      "solid": 0.2,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#3a2016",
+            "b": "#6a1a16",
+            "c": "#6a3826",
+            "d": "#6a4410",
+            "e": "#a4302a",
+            "f": "#a87a22",
+            "g": "#bcc2c6",
+            "h": "#d49a2a",
+            "i": "#d8dce6",
+            "j": "#e04838",
+            "l": "#f8d458",
+            "m": "#fff2b0",
+            "n": "#ffffff"
+          }
         }
       }
     }

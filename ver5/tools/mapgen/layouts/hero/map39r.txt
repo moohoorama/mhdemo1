@@ -1,0 +1,27 @@
+# 34x24 연의 39r 서릉 전투 · 구하러 오지 않는 도독 (장강 남안 서릉 들판)
+# 북쪽 장강(v=0..3), 서쪽 촉한 출진(u=1..4,v=9..14), 중앙 오군 3진채(이이/사정/손환), 남쪽 무릉 산길(4T 사마가), 동쪽 퇴로(Area 11 u=31..33)
+
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+s-- s-- s-- w-- w-- s-- s-- s-- s-- w-- w-- s-- s-- s-- w-- w-- w-- s-- s-- s-- s-- w-- w-- s-- s-- s-- w-- w-- s-- s-- s-- s-- w-- w--
+g-- g-- g-- s-- s-- g-- g-- g-- g-- s-- s-- g-- g-- g-- s-- s-- s-- g-- g-- g-- g-- s-- s-- g-- g-- g-- s-- s-- g-- g-- g-- g-- s-- s--
+u-- u-- u-- u-- u-- u-- g-w g-- g-- g-- g-- g-- g-- g-- g-- g-- g-w g-- g-- g-- g-- g-- g-- g-- g-w g-- g-- g-- g-- g-w g-- g-- g-- g--
+u-- u-- u-- u-- u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+gt- gt- gt- gt- g-- g-- g-- gt- gt- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- gt- gt- g-- gt- g-- gt- g-- g-- g-- gt- g-- g--
+gt- gt- gt- g-- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- gt- g-- g-- g-- g-- g-- gt- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- d-r g-- g-- g-- g-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- gv- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gz- gz- gz- g-- g-- g-- g-- g-- gz- gz- gz- gz- g-- g-- g-- d-r g-- l-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- lk- g-- gz- g-- g-- g-- g-- g-- gz- lk- g-- gz- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l--
+g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- gz- gz- gz- gz- g-- g-- g-- g-- g-- gz- gz- gz- gz- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- g-- g-- g-- d-r g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- d-r g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- gz- gz- gz- gz- g-- g-- g-- g-- gt- g-- g-- l-- g-- g-- g-- g-- gt- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- l-- l-- l-- l-- lk- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- gt- gt- g-- g-- g-- g--
+u-- u-- u-- gt- gt- gt- gt- g-- g-- gt- l-- g-- g-- g-- gz- g-- g-- gz- g-- g-- gv- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g--
+u-- u-- u-- gt- gt- gt- gt- g-- g-- g-- l-- g-- gt- g-- gz- gz- gz- gz- g-- g-- g-- gt- g-- g-- g-- u-- u-- u-- u-- u-- u-- u-- u-- u--
+u-- u-- u-- gt- gt- gt- gt- g-- g-- g-- l-- g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- u-- u-- u-- u-- u-- u-- u-- u-- u--
+u-- u-- u-- u-- u-- u-- u-- u-- u-- gt- l-- gt- gt- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u--
+u-- u-- u-- u-- u-- u-- u-- u-- u-- gt- l-- gt- gt- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u-- u--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- gt- l-- gt- gt- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- gt- g-- gt- gt- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--

@@ -1,0 +1,241 @@
+{
+ "Hero": "guanyu",
+ "Start": {
+  "Area": "maicheng",
+  "At": [
+   20,
+   14
+  ],
+  "Face": "SW"
+ },
+ "Areas": {
+  "maicheng": {
+   "Map": "S_maicheng",
+   "Name": "맥성 성안",
+   "Music": "mystical-china",
+   "At": [
+    20,
+    14
+   ],
+   "People": {
+    "관평": {
+     "At": [
+      20,
+      20
+     ],
+     "Face": "NE",
+     "Sortie": {
+      "Ask": "서쪽 산길로 포위를 뚫으시겠습니까?"
+     },
+     "Talk": [
+      [
+       "guanping",
+       "말 안장과 횃불을 모두 챙겼습니다. 서쪽 산길로 돌파할 준비가 끝났습니다."
+      ]
+     ]
+    },
+    "주창": {
+     "At": [
+      15,
+      17
+     ],
+     "Face": "SE",
+     "Talk": [
+      [
+       "zhoucang",
+       "강릉이 넘어갔어도 저는 장군님 곁을 한 발짝도 떠나지 않습니다. 앞길을 막는 오놈들은 죄다 베어 넘기겠습니다!"
+      ]
+     ]
+    },
+    "왕보": {
+     "At": [
+      25,
+      17
+     ],
+     "Face": "NW",
+     "Talk": [
+      [
+       "wangbao",
+       "서쪽 산길은 북쪽이 험산이고 남쪽이 저수입니다. 오군이 세 겹으로 길을 막고 있고, 가운데는 샛길처럼 보이는 평지도 있으니 매복을 조심하십시오."
+      ]
+     ]
+    },
+    "조루": {
+     "At": [
+      24,
+      13
+     ],
+     "Face": "SW",
+     "Talk": [
+      [
+       "zhaolei",
+       "동쪽에서 조인과 서황의 추격대가 따라붙고 있습니다. 오래 지체하면 뒤가 막히니 서둘러 서쪽 성채로 빠져나가야 합니다."
+      ]
+     ]
+    },
+    "보급관": {
+     "At": [
+      14,
+      21
+     ],
+     "Face": "SE",
+     "Sprite": "merchant_noncombat",
+     "Faction": "merchant",
+     "Shop": "dingjun_depot"
+    },
+    "형주 잔병#1": {
+     "At": [
+      26,
+      21
+     ],
+     "Face": "NW",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "강릉에 둔 식구들 걱정에 밤새 도망친 놈들이 많습니다만…… 저는 끝까지 장군님을 따라가겠습니다."
+      ]
+     ]
+    },
+    "형주 잔병#2": {
+     "At": [
+      20,
+      24
+     ],
+     "Face": "NE",
+     "Sprite": "guards",
+     "Faction": "shu",
+     "Talk": [
+      [
+       "",
+       "조금만 뚫고 서쪽 성채까지만 닿으면 익주 쪽으로 빠져나갈 수 있습니다!"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "Whereabouts": {
+  "liubei": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중왕에 올라 익주와 한중의 정무를 총괄하고 있다"
+  },
+  "zhugeliang": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 내정과 보급을 총괄하고 있다"
+  },
+  "zhangfei": {
+   "Where": "elsewhere",
+   "Place": "낭중",
+   "Reason": "파서와 낭중 방면을 지키고 있다"
+  },
+  "zhaoyun": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중왕 유비의 곁을 호위하고 있다"
+  },
+  "huangzhong": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "한중 방비를 맡고 있다"
+  },
+  "machao": {
+   "Where": "elsewhere",
+   "Place": "한중 · 양평관",
+   "Reason": "한중 서북 관문을 지키고 있다"
+  },
+  "madai": {
+   "Where": "elsewhere",
+   "Place": "한중 · 양평관",
+   "Reason": "마초와 함께 양평관을 지키고 있다"
+  },
+  "fazheng": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "상서령으로서 익주 정무를 보좌하고 있다"
+  },
+  "weiyan": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "한중태수로 임명되어 북쪽을 지키고 있다"
+  },
+  "wangping": {
+   "Where": "elsewhere",
+   "Place": "한중 · 남정",
+   "Reason": "위연 휘하에서 한중을 지키고 있다"
+  },
+  "yanyan": {
+   "Where": "elsewhere",
+   "Place": "파서",
+   "Reason": "익주 동부 방비를 맡고 있다"
+  },
+  "liyan": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 성곽 수비를 맡고 있다"
+  },
+  "wuyi": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "익주 본군을 정비하고 있다"
+  },
+  "huojun": {
+   "Where": "elsewhere",
+   "Place": "가맹관",
+   "Reason": "익주 북쪽 길목을 지키고 있다"
+  },
+  "gaoshun": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "본군 정예 훈련을 맡고 있다"
+  },
+  "chendao": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "한중왕 친위대를 지휘하고 있다"
+  },
+  "mizhu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 재정과 보급을 맡고 있다"
+  },
+  "sunqian": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 외교와 행정을 맡고 있다"
+  },
+  "jianyong": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 관아에서 사절을 맞고 있다"
+  },
+  "yiji": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도 행정을 보좌하고 있다"
+  },
+  "masu": {
+   "Where": "elsewhere",
+   "Place": "성도 · 관아",
+   "Reason": "성도에서 제갈량을 보좌하고 있다"
+  },
+  "maliang": {
+   "Where": "elsewhere",
+   "Place": "익주 길목",
+   "Reason": "관우의 명을 받아 성도의 유비에게 형주 위급을 알리러 먼저 떠났다"
+  },
+  "jiangwan": {
+   "Where": "elsewhere",
+   "Place": "익주 길목",
+   "Reason": "마량과 함께 성도로 형주 소식을 전하러 먼저 떠났다"
+  },
+  "fangong": {
+   "Where": "elsewhere",
+   "Place": "익주 길목",
+   "Reason": "마량·장완을 호위해 성도로 먼저 떠났다"
+  }
+ }
+}

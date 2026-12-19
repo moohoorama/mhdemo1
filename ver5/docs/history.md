@@ -1,3 +1,7 @@
+## 2026-12-19 육성 개편 검증 설계
+
+- result/20261219/v6-trait-test-plan/검증설계.md: 구현 지침과 특성별 단일·조합 검증안 작성 — 상대 특성에 따른 판정 차이 확인.
+
 ## 2026-12-19 육성 개편 기획서 반영
 
 - ver5/idea/ver6_concept.md: 무작위 배정 기준과 장비 유지 원칙, 특성 변경에 따른 조율안 기록 — 합의한 규칙과 검토할 효과 구분.
@@ -8241,3 +8245,39 @@
 - `internal/gui/uidemo_portraitsheets.go`(D-764): 데모 장수 특성치 900 → max(900, Rules.LearnCost) — 정액 비용 1,000에서도 특성 탭 "배우기" 버튼이 보이게(D-320, TestNarrowSheetRowsSpanTheWindow 순서 의존 실패 제거).
 - `docs/data-item.md`·`docs/logic-traits.md`: 병법서 쉰여덟 권·NPC 전용이던 15종 판매(D-319), 7절 1번을 "병법서로만 얻는 특성"으로 — 데이터와 맞춤.
 - `internal/core/testdata/v6/expected-X.json`(최종 독립 검증, 정오표 E-11): X-reprisal-1의 자기 차례 요극 K 0.5 → 0.6(at100 50 → 60, calc·decisions D-317) — 철회된 D-316으로 손계산한 보충 사례를 D-317·D-129에 맞춤(다른 사례 바이트 불변).
+
+## 2026-12-19 최근 보물 조사
+
+- result/20261219/recent-treasures-1219-2/summary.md: 몰우전 등 신규 보물 6종과 착용자·효과 정리 — 데이터 통합으로 옮겨진 강화형과 구분.
+
+## 2026-12-19 보물 외형 조사
+
+- result/20261219/treasure-visual-research/summary.md: 보물 9종의 문헌 근거와 디자인 제안 정리 — 게임 효과와 외형을 연결하기 위해.
+
+## 2026-12-19 위군 보물도감 시안
+
+- result/20261219/treasure-nine-design/{index.html,sheet.png,build.py,pixelize.py,template.html,check.py,summary.md}: 몰우전 등 9종 원화와 36×36 아이콘 비교 및 브라우저 검증 — 적용 전 크기와 배경별 시인성 확인.
+
+## 2026-12-19 보물 도트 화풍 비교
+
+- result/20261219/treasure-tone-check/{compare.py,index.html,compare.png,light.png,summary.md}: 기존 UI 시트와 시안 9종을 실제 크기와 3배로 비교 — 색감과 축소 시 가독성 검토.
+
+## 2026-12-19 헌원검 세부 묘사
+
+- result/20261219/xuanyuan-icon-refine/{refine.mjs,헌원검-36.png,index.html,items.html,gallery.html,test.py}: 헌원검 도트의 별자리와 검날·용 장식 명암 복원 및 비교 검증 — 원화의 특징을 작은 아이콘에서도 유지.
+
+## 2026-12-19 검신 윤곽 비교
+
+- result/20261219/blade-contour-review/{contour.mjs,index.html,verify.py,summary.md,*.png}: 헌원검·의천검·고정도·대도 도트의 검신 윤곽과 반사광을 정리한 비교 시안 — 축소 상태의 울렁임 완화.
+
+## 2026-12-19 보물 9종과 기존 검 2종 아이콘 반영
+
+- tools/spritetool/assets/ver5-ui/{sources/item_*.png,settings.json,pixels.json}: 보물 원화 9장과 전용 도트를 추가하고 고정도·의천검 도트를 교체 — 헌원검·대도까지 검신 4종의 승인된 윤곽을 유지.
+- ver5/assets/data/equipment.json: 보물 9종에 전용 Icon 연결, 몰우전 설명을 허저가 던지는 돌덩이로 수정 — 공유 그림과 설명 불일치 해소.
+- ver5/assets/graphics/ui/{ui.png,ui.json}: 기존 pair_hook 프레임을 보존하고 시트 갱신 — 승인된 11종 외의 기존 UI 픽셀과 좌표 유지.
+- tools/illustrations/portraits/cutin_raw/guards/guards.png, ver5/assets/graphics/portraits/cutin/guards.jpg: 기존 guards 초상으로 일기토 컷인 생성 — 필수 설계 검사 중 확인한 B42V 이통의 누락된 병종 초상 보완.
+- result/20261219/apply-treasure-icons/{summary.md,icons.json,apply.py,preserve.py,verify.py,treasures.go,capture.sh,captures.png}: 시트 대조 및 획득 화면 기록 — 최종 적용 검증.
+
+## 2026-12-19 보조도구 보강안
+
+- result/20261219/accessory-ideas/summary.md: 상점 보조장비 6종과 보조목표 보물 3종 제안 — 전장별 장비 선택 폭 확대.
