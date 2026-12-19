@@ -171,14 +171,15 @@ func TestOfficerTraits(t *testing.T) {
 	})
 }
 
-// 조조 gains each planned trait at its specified level.
+// 조조 gains each planned trait at its level: 다재다능 from TraitAt 1, the rest one every TraitPlanStep (ver6 6.3절).
 func TestTraitAtLevels(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 	cao := d.Characters["caocao"]
 	at := func(level int) []string { return d.PlannedTraits("caocao", cao.Class, level, nil) }
 	assert.Contains(t, at(1), "versatile")
-	for trait, level := range map[string]int{"civil_martial": 10, "ambition": 15, "feint": 20, "ambition_2": 30} {
+	assert.Contains(t, at(1), "civil_martial")
+	for trait, level := range map[string]int{"ambition": 16, "insight": 31, "stratagem": 46, "stratagem_2": 61} {
 		t.Run(trait, func(t *testing.T) {
 			assert.NotContains(t, at(level-1), trait)
 			assert.Contains(t, at(level), trait)

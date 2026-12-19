@@ -31,6 +31,9 @@ func TestOfficerLearnContainsTraitsAndTraitAt(t *testing.T) {
 			return slices.ContainsFunc(pool, func(l string) bool { return d.TraitGroup(l) == d.TraitGroup(tr) })
 		}
 		for _, tr := range c.Traits {
+			if d.Traits[tr].Cost == 0 { // equipment-only traits may sit in an NPC plan but are never learned (ver6 D-212)
+				continue
+			}
 			if !learns(tr) {
 				t.Errorf("officer %s (%s): Traits contains %q, which is missing from Learn", id, c.Name, tr)
 			}

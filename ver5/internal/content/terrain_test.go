@@ -41,7 +41,7 @@ func TestStatesOverlayTheLayersBelow(t *testing.T) {
 	assert.Equal(t, d.Move(cav, cell("gt-"), false), d.Move(cav, cell("gte"), false), "embers only burn: the tree's factor and cost stay")
 	assert.InDelta(t, 0.95, d.Move(cav, cell("g-w"), false).Factor, 1e-9, "wet grass: ten points off the grass's 105%")
 	assert.InDelta(t, 0.7, d.Move(cav, cell("gtw"), false).Factor, 1e-9, "and off the tree's 80%")
-	assert.Equal(t, Terrain{Factor: 1.05, Cost: 3}, d.Move(cav, cell("g-r"), false), "rubble: three steps, the grass's factor")
+	assert.Equal(t, Terrain{Factor: 1.05, Cost: 2}, d.Move(cav, cell("g-r"), false), "rubble: two steps (ver6 D-121), the grass's factor")
 	assert.Zero(t, d.Move(cav, cell("g-F"), false).Cost, "flames cannot be entered")
 	assert.Zero(t, d.Move(cav, cell("gvF"), false).Cost, "not even over a village")
 	assert.Equal(t, d.Move(cav, cell("gt-"), false), d.Move(cav, cell("gts"), false), "soot changes nothing")

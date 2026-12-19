@@ -72,7 +72,7 @@ func TestVarietyLearningUsesGrantedTraits(t *testing.T) {
 			d, err := content.Load("../../assets/data")
 			require.NoError(t, err)
 			def := d.Characters["liubei"]
-			def.Learn = append(def.Learn, "fire", "fire_boost")
+			def.Learn = append(def.Learn, "fire", "firecraft")
 			d.Characters["liubei"] = def
 			e, err := core.NewAt(d, 1, "c16-battle", "easy")
 			require.NoError(t, err)
@@ -96,9 +96,9 @@ func TestVarietyLearningUsesGrantedTraits(t *testing.T) {
 			e, err = core.Restore(d, s)
 			require.NoError(t, err)
 			v := NewVariety(d, nil, 1, 5)
-			v.goals["liubei"] = "fire_boost"
-			assert.Equal(t, "fire_boost", v.next(e, "liubei"))
-			_, err = e.Apply(core.Command{Kind: "learn", Actor: "liubei", Trait: "fire_boost"})
+			v.goals["liubei"] = "firecraft"
+			assert.Equal(t, "firecraft", v.next(e, "liubei"))
+			_, err = e.Apply(core.Command{Kind: "learn", Actor: "liubei", Trait: "firecraft"})
 			require.NoError(t, err)
 		})
 	}

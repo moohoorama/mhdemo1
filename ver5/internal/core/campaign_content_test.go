@@ -490,7 +490,7 @@ func TestOfficersJoinInTheClassTheirLevelReaches(t *testing.T) {
 				o := e.char("yiji")
 				require.NotNil(t, o)
 				assert.Equal(t, 39, o.Level)
-				assert.Equal(t, e.data.Rules.PointsPerLevel*(39-1), o.Points)
+				assert.Equal(t, e.data.Rules.PointsPerLevel*39, o.Points)
 				assert.Equal(t, "heavy_infantry", o.Class)
 			})
 		}
@@ -502,14 +502,14 @@ func TestOfficersJoinInTheClassTheirLevelReaches(t *testing.T) {
 				require.NoError(t, err)
 				require.NotNil(t, e.char("liubei"))
 				assert.Equal(t, 1, e.char("liubei").Level)
-				assert.Zero(t, e.char("liubei").Points)
+				assert.Equal(t, d.Rules.PointsPerLevel, e.char("liubei").Points, "P × level")
 				for _, id := range []string{"guanyu", "zhangfei"} {
 					node := d.Node("c01-o-join-" + id)
 					require.Equal(t, 1, e.joinOrder(node))
 					e.once(node)
 					require.NotNil(t, e.char(id))
 					assert.Equal(t, 1, e.char(id).Level, id)
-					assert.Zero(t, e.char(id).Points, id)
+					assert.Equal(t, d.Rules.PointsPerLevel, e.char(id).Points, id)
 				}
 			})
 		}

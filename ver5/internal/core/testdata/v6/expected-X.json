@@ -1,0 +1,1122 @@
+{
+ "note": "보충 사례 X(D-310): 변형 시험이 잡지 못한 공백(P-405) — 발휘 조건 게이트·기술 게이트, 예측 화면 = 실제, 질주·지리활용 vs 요극·협동, 급소 vs 경계 상태. 예상값은 명세·결정 손계산. 기존 699사례는 건드리지 않는다.",
+ "cases": [
+  {
+   "id": "X-horse_archery-1",
+   "trait": "horse_archery",
+   "name": "기사",
+   "kind": "boundary",
+   "stage": 1,
+   "related": [
+    "suppressing_shot_xhy"
+   ],
+   "setup": "판 R: r 경기병 Lv20 능력치 전부 50, 기사·저지 (3,2), 적 E1 경보병 (5,2) 거리 2. 판 F: f 경보병 기사·저지 (3,8), 적 E2 (4,8) 인접, 적 E3 (5,8) 거리 2. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "각 판에서 TraitIdle(기사·저지)을 읽고, 거리 2 공격 가능 여부를 fork에서 시도한 뒤 r은 E1을 사격, f는 E2를 근접 공격. 맞은 적의 이동력(speed) 상태를 읽는다.",
+   "expect": {
+    "rider": {
+     "idle": {
+      "horse_archery": false,
+      "suppressing_shot_xhy": false
+     },
+     "reach2": true,
+     "speed": [
+      1,
+      -2
+     ]
+    },
+    "foot": {
+     "idle": {
+      "horse_archery": true,
+      "suppressing_shot_xhy": true
+     },
+     "reach2": false,
+     "speed": [
+      0,
+      0
+     ]
+    }
+   },
+   "calc": "기사 Needs mounted: 경기병(기병) 충족, 경보병 불충족. ranged 토큰 = 원거리 병종 또는 기사를 가진 기병(logic-traits.md 216, 현행 유지) → 경기병+기사는 저지(Needs ranged) 충족, 경보병+기사는 기사가 발휘되지 않아 ranged 불충족 → 저지도 발휘 안 됨(D-301). r: 거리 2 사격 가능(기사 1단계 \"기병이면 거리 2에 사격\"), 명중 → 저지 −2, 지속 1턴 + 약화 연장 0 = [1, −2](D-135). f: 거리 2 불가(근접 사거리 1), 근접 명중 뒤에도 저지 효과 0 → [0, 0]. 화면 회색 칩(TraitIdle)과 효과가 같다.",
+   "doc": "rules-traits.md 1.0(발휘 조건)·1.4 기사·저지 / logic-traits.md 216 / ver6_concept.md §2 \"발동 조건 유지\"",
+   "decisions": [
+    "D-301",
+    "D-135"
+   ],
+   "go": "TestV6X_NeedsGate/X-horse_archery-1",
+   "opponent": false
+  },
+  {
+   "id": "X-cunning-1",
+   "trait": "cunning",
+   "name": "귀모",
+   "kind": "boundary",
+   "stage": 1,
+   "related": [
+    "spell_mimic",
+    "fire"
+   ],
+   "setup": "M: 경보병 Lv20 능력치 전부 50, 책략모방·귀모 (5,2), 병법치 60. 아군 S: 경보병 화계 (5,1)(M과 사방 인접). 적 F4 (9,2) 거리 4, 적 F6 (11,2) 거리 6. 대조 C: 경보병 화계·귀모 (5,8), 병법치 60, 적 G6 (11,8) 거리 6. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "TraitIdle(M·C, 귀모), M의 기술 목록에 초열(scorch, 사거리 1~4)이 있는지, 초열을 F4·F6에 걸 수 있는지(fork 시도), C가 G6에 걸 수 있는지.",
+   "expect": {
+    "m_has_scorch": true,
+    "m_idle": true,
+    "m_reach4": true,
+    "m_reach6": false,
+    "c_idle": false,
+    "c_reach6": true
+   },
+   "calc": "귀모 Needs spell(자기 책략). M의 자기 기술 = 경보병 무료 대비(자기 대상)뿐 → spell 불충족 → 귀모 발휘 안 됨(TraitIdle 참). 책략모방으로 빌린 초열은 쓸 수 있지만(책략모방 1단계) 귀모 +2는 붙지 않는다(D-521) → 사거리 1~4: F4 가능, F6 불가. C는 화계가 초열을 열어 spell 충족 → 귀모 발휘 → 사거리 1~6: G6 가능(D-cunning-1과 같은 값).",
+   "doc": "rules-traits.md 1.0·1.4 귀모·책략모방 / D-301",
+   "decisions": [
+    "D-301",
+    "D-521"
+   ],
+   "go": "TestV6X_NeedsGate/X-cunning-1",
+   "opponent": false
+  },
+  {
+   "id": "X-long_spear-1",
+   "trait": "long_spear",
+   "name": "장창",
+   "kind": "single",
+   "stage": 1,
+   "setup": "m: 경보병 Lv20 능력치 전부 50, 장창 (5,2), 적 E2 (5,4) 직선 거리 2. q: 궁병 장창 (5,8), 적 A1 (6,8) 인접.",
+   "action": "TraitIdle(m·q, 장창), m→E2·q→A1 일반 공격 가능 여부(fork 시도).",
+   "expect": {
+    "melee_idle": false,
+    "melee_reach2": true,
+    "archer_idle": true,
+    "archer_reach1": false
+   },
+   "calc": "장창 Needs melee: 경보병 충족 → 상하좌우 두 칸까지 근접 공격(1단계) → E2 가능. 궁병은 불충족 → 장창 효과 0: 근접 공격이 생기지 않고 궁병 최소 사거리 2 그대로 → 인접 A1 불가. TraitIdle 값과 효과가 같다(D-301).",
+   "doc": "rules-traits.md 1.0·1.4 장창 / D-301",
+   "decisions": [
+    "D-301"
+   ],
+   "go": "TestV6X_NeedsGate/X-long_spear-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-long_spear-2",
+   "trait": "long_spear",
+   "name": "장창",
+   "kind": "combo",
+   "stage": 1,
+   "related": [
+    "close_shot"
+   ],
+   "setup": "m: 경보병 Lv20 능력치 전부 50 (2,2), 부관 = 궁병 능력치 전부 10 [장창·근접사격]. 적 M2 (2,4) 직선 거리 2. r: 궁병 (10,8), 부관 = 경보병 능력치 전부 10 [장창·근접사격]. 적 R1 (11,8) 인접.",
+   "action": "TraitIdle(m·r, 장창·근접사격), m→M2·r→R1 일반 공격 가능 여부(fork 시도).",
+   "expect": {
+    "m": {
+     "idle": {
+      "long_spear": false,
+      "close_shot": true
+     },
+     "reach2": true
+    },
+    "r": {
+     "idle": {
+      "long_spear": true,
+      "close_shot": false
+     },
+     "reach1": true
+    }
+   },
+   "calc": "부관에게서 받은 특성은 주장 부대(병종)로 판정한다(D-217, rules-systems.md 8.1). 부관 자신의 병종은 보지 않는다. m(근접): 장창 발휘 → 직선 2칸 M2 가능, 근접사격(Needs no_melee, 현행·D-522) 미발휘. r(궁병): 장창 미발휘, 근접사격 발휘 → 원거리 병종 최소 사거리 1(logic-traits.md 142) → 인접 R1 사격 가능.",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 1.0·1.4 장창 / logic-traits.md 142 근접사격",
+   "decisions": [
+    "D-217",
+    "D-301",
+    "D-522"
+   ],
+   "go": "TestV6X_NeedsGate/X-long_spear-2",
+   "opponent": false
+  },
+  {
+   "id": "X-suppressing_shot_xhy-1",
+   "trait": "suppressing_shot_xhy",
+   "name": "저지",
+   "kind": "combo",
+   "stage": 1,
+   "opponent": true,
+   "related": [
+    "horse_archery"
+   ],
+   "setup": "아군 a: 경보병 Lv20 능력치 전부 50 (5,2), 적 E: 경보병 저지·기사 (6,2) 인접. 아군 c: 경보병 (5,8), 적 F: 궁병 저지 (5,10) 거리 2. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "아군 차례를 끝내고 적 차례에 E가 a를 근접 공격, F가 c를 사격. TraitIdle(E·F)과 a·c의 이동력 상태.",
+   "expect": {
+    "idle": {
+     "E": {
+      "suppressing_shot_xhy": true,
+      "horse_archery": true
+     },
+     "F": {
+      "suppressing_shot_xhy": false
+     }
+    },
+    "a_speed": [
+     0,
+     0
+    ],
+    "c_speed": [
+     1,
+     -2
+    ]
+   },
+   "calc": "발휘 조건은 적 유닛에도 같다(D-301). E(경보병): 기사 Needs mounted 불충족 → ranged 토큰 없음 → 저지 미발휘 → a [0, 0]. F(궁병): 저지 발휘 → 사격 명중으로 c 이동력 −2, 지속 1턴 + 약화 연장 0 = [1, −2](D-135, 다음 아군 차례 끝까지).",
+   "doc": "rules-traits.md 1.0·1.4 저지·기사 / D-301·D-135",
+   "decisions": [
+    "D-301",
+    "D-135"
+   ],
+   "go": "TestV6X_NeedsGate/X-suppressing_shot_xhy-1"
+  },
+  {
+   "id": "X-snipe_prep-1",
+   "trait": "snipe_prep",
+   "name": "저격",
+   "kind": "single",
+   "stage": 1,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 저격 1단계 (2,2), 병법치 100. 적 d (5,2) 거리 3. b: 궁병 저격 1단계 (2,8), 병법치 30.",
+   "action": "TraitIdle(a·b, 저격), 두 유닛의 기술 목록에 저격(snipe)이 있는지. a가 저격을 써 본다(거부되어야 함) → 병법치, a→d 공격 가능 여부(fork).",
+   "expect": {
+    "melee": {
+     "idle": true,
+     "has_snipe": false,
+     "snipe_refused": true,
+     "mp_after": 100,
+     "attack_at_3": false
+    },
+    "archer": {
+     "idle": false,
+     "has_snipe": true
+    }
+   },
+   "calc": "저격 Needs ranged. 경보병은 불충족 → 저격이 여는 기술 \"저격\"은 목록에 없고 사용도 거부(D-308) → 병법치 100 그대로, 사거리 보정이 없어 3칸 앞 d를 칠 수 없다(근접 사거리 1). 궁병은 충족 → 목록에 저격. (P-402 재현 준비와 같다.)",
+   "doc": "rules-traits.md 1.4 저격 / D-308·D-301",
+   "decisions": [
+    "D-308",
+    "D-301"
+   ],
+   "go": "TestV6X_SkillGate/X-snipe_prep-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-range_shot-1",
+   "trait": "range_shot",
+   "name": "범위사격",
+   "kind": "boundary",
+   "stage": 2,
+   "related": [
+    "volley",
+    "fire_arrow_art"
+   ],
+   "setup": "m: 경보병 Lv20 능력치 전부 50, 범위사격 1·2단계·난사·화시 (2,2), 병법치 100. 적 E (4,2) 거리 2. a: 궁병 같은 특성 (2,8), 병법치 100.",
+   "action": "TraitIdle(m·a, 네 특성), 두 유닛의 기술 목록 중 사방격·팔방격·난사·화시, m이 각 기술을 쓸 수 있는지(fork 시도: 사방격·팔방격은 자기, 난사·화시는 E).",
+   "expect": {
+    "melee": {
+     "idle": {
+      "range_shot": true,
+      "range_shot_2": true,
+      "volley": true,
+      "fire_arrow_art": true
+     },
+     "skills": [],
+     "refused": {
+      "cross_shot": true,
+      "square_shot": true,
+      "barrage": true,
+      "fire_arrow": true
+     }
+    },
+    "archer": {
+     "idle": {
+      "range_shot": false,
+      "range_shot_2": false,
+      "volley": false,
+      "fire_arrow_art": false
+     },
+     "skills": [
+      "cross_shot",
+      "square_shot",
+      "barrage",
+      "fire_arrow"
+     ]
+    }
+   },
+   "calc": "네 특성 모두 Needs ranged(화시는 현행 데이터·D-308 목록, 명세 누락은 P-230 → D-522). 경보병: 모두 발휘 안 됨 → 여는 기술 넷 모두 목록에 없고 사용 거부(D-308). 자기 강화형 사방격·팔방격도 거부된다(현행은 쓰임). 궁병: 모두 발휘 → 넷 모두 목록에(범위사격 2단계 = 사방격 + 팔방격, 1.4).",
+   "doc": "rules-traits.md 1.4 범위사격·난사, 1.5 화시 / D-308",
+   "decisions": [
+    "D-308",
+    "D-522"
+   ],
+   "go": "TestV6X_SkillGate/X-range_shot-1",
+   "opponent": false
+  },
+  {
+   "id": "X-sweep_art-1",
+   "trait": "sweep_art",
+   "name": "무쌍술",
+   "kind": "boundary",
+   "stage": 1,
+   "setup": "q: 궁병 Lv20 능력치 전부 50, 무쌍술 (2,2), 병법치 50, 적 Q1 (3,2). m: 궁병 (2,6), 병법치 50, 부관 = 경보병 능력치 전부 10 [무쌍술], 적 M1 (3,6). n: 경보병 (8,9), 병법치 50, 부관 = 궁병 능력치 전부 10 [무쌍술], 적 E (9,9) 인접(n의 공격 범위 안 유일한 적). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "TraitIdle(q·m·n, 무쌍술), 기술 목록의 무쌍(sweep), q→Q1·m→M1 무쌍 시도(fork). n이 E에게 무쌍.",
+   "expect": {
+    "archer": {
+     "idle": true,
+     "has_sweep": false,
+     "refused": true
+    },
+    "archer_with_deputy": {
+     "idle": true,
+     "has_sweep": false,
+     "refused": true
+    },
+    "melee_with_deputy": {
+     "idle": false,
+     "has_sweep": true,
+     "mp_after": 10,
+     "k": 1.0,
+     "at100": 100
+    }
+   },
+   "calc": "무쌍술 Needs melee, 주장 부대 기준(D-217). 궁병 q·m: 미발휘 → 무쌍이 목록에 없고 거부(D-308; 부관에게서 받아도 같다). n(경보병): 부관의 무쌍술 발휘 → 무쌍(병법치 40, 계수 1) → E 한 타 K 1.0 → floor(B×1.0), 병법치 50 − 40 = 10.",
+   "doc": "rules-traits.md 1.3 무쌍술 / rules-systems.md 8.1 / D-308",
+   "decisions": [
+    "D-308",
+    "D-217"
+   ],
+   "go": "TestV6X_SkillGate/X-sweep_art-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-snipe_prep-2",
+   "trait": "snipe_prep",
+   "name": "저격",
+   "kind": "combo",
+   "stage": 1,
+   "related": [
+    "range_shot"
+   ],
+   "setup": "r: 궁병 Lv20 능력치 전부 50 (2,2), 병법치 30, 부관 = 경보병 능력치 전부 10 [저격·범위사격]. 적 F (7,2) 거리 5. m: 경보병 (2,8), 병법치 30, 부관 = 궁병 능력치 전부 10 [저격·범위사격]. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "TraitIdle(r·m, 저격·범위사격), 기술 목록 중 저격·사방격. r: F 공격 가능 여부 → 저격 → 병법치 → F 공격 가능 여부 → F 공격. m: 저격 시도.",
+   "expect": {
+    "archer_leader": {
+     "idle": {
+      "snipe_prep": false,
+      "range_shot": false
+     },
+     "skills": [
+      "snipe",
+      "cross_shot"
+     ],
+     "reach5_before": false,
+     "mp_after": 12,
+     "reach5_after": true,
+     "k": 1.0,
+     "at100": 100
+    },
+    "melee_leader": {
+     "idle": {
+      "snipe_prep": true,
+      "range_shot": true
+     },
+     "skills": [],
+     "snipe_refused": true
+    }
+   },
+   "calc": "부관 공유 특성의 기술은 주장 기술처럼 쓰되 발휘 조건은 주장 부대(D-217·D-308). r(궁병): 저격·사방격이 열린다. 궁병 사거리 2~3 → F(5) 불가, 저격(병법치 18) 뒤 +2 → 5 가능, 30 − 18 = 12, 일반 사격 한 타 K 1.0. m(경보병): 두 특성 모두 미발휘 → 목록에 없고 저격 거부.",
+   "doc": "rules-traits.md 1.4 저격·범위사격 / rules-systems.md 8.1 / D-308",
+   "decisions": [
+    "D-308",
+    "D-217"
+   ],
+   "go": "TestV6X_SkillGate/X-snipe_prep-2",
+   "opponent": false
+  },
+  {
+   "id": "X-physical_power-1",
+   "trait": "physical_power",
+   "name": "물리피해증가",
+   "kind": "single",
+   "stage": 1,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 물리피해증가 1단계 (5,6). 적 d: 경보병 Lv20 능력치 전부 50 (6,6). 대조 B = a의 물리피해증가를 뺀 a→d, Bd = d→a.",
+   "action": "공격 예측(Preview)·반격 예측(CounterDamage·CounterOdds)을 읽은 뒤, 새 전장 둘에서 실제 공격: plain(명중 0·치명 99·연타 99), critical(명중 0·치명 0·연타 99).",
+   "expect": {
+    "preview": {
+     "hit": 80,
+     "crit": 10,
+     "double": 10,
+     "damage_k": 1.1,
+     "damage_at100": 110,
+     "crit_k": 1.6,
+     "crit_at100": 160
+    },
+    "counter_preview": {
+     "crit_k": 1.0,
+     "at100": 100,
+     "hit": 80,
+     "crit": 10,
+     "double": 10
+    },
+    "plain": {
+     "first_k": 1.1,
+     "counter_k": 0.5
+    },
+    "critical": {
+     "first_k": 1.6,
+     "counter_k": 1.0
+    }
+   },
+   "calc": "같은 병종·레벨·능력치 → 명중 80, 자연 치명·연타 clamp(10 + 30×(1−1)) = 10(0.6). 예측 피해 = 명령한 공격 첫 타(D-630·D-523): K = 1 + 0.1 = 1.1, 치명 1 + 0.5 + 0.1 = 1.6(0.4·0.7). 반격 예측 = 반격 첫 타 치명(최대): 0.5 + 0.5 = 1.0, 확률은 d→a 80·10·10. 실제: plain 첫 타 floor(B×1.1) = 예측 피해, 반격 floor(Bd×0.5). critical 첫 타 floor(B×1.6) = 예측 치명 피해, 반격(치명 10 > 0) floor(Bd×1.0) = 반격 예측.",
+   "doc": "rules-traits.md 0.4·0.6·0.7, 1.1 물리피해증가 / D-630·D-626",
+   "decisions": [
+    "D-630",
+    "D-626",
+    "D-523"
+   ],
+   "go": "TestV6X_Preview/X-physical_power-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-counter_art-1",
+   "trait": "counter_art",
+   "name": "반격술",
+   "kind": "combo",
+   "stage": 2,
+   "opponent": true,
+   "related": [
+    "physical_power",
+    "crit_boost",
+    "counter_ward",
+    "physical_ward"
+   ],
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 물리피해증가 1·2단계·치명타지원 1·2단계·반격피해감소 (5,6). 적 d: 경보병 Lv20 [50,50,50,50,50,120](병력 많게), 반격술 1·2단계·물리피해감소 1단계 (6,6). 대조 B = a·d의 K 항목 특성을 뺀 a→d, Bd = d의 반격술을 뺀 d→a(반격술은 반격에만).",
+   "action": "예측(Preview·CounterDamage·CounterOdds)을 읽고, 새 전장 둘에서 실제 공격: critical(명중 0·치명 0·연타 0), plain(명중 0·치명 99·연타 0). a의 두 타와 d의 반격 두 타.",
+   "expect": {
+    "preview": {
+     "hit": 80,
+     "crit": 30,
+     "double": 10,
+     "damage_k": 1.1,
+     "crit_k": 2.1,
+     "at100": [
+      110,
+      210
+     ]
+    },
+    "counter_preview": {
+     "crit_k": 1.0,
+     "at100": 100,
+     "hit": 80,
+     "crit": 10,
+     "double": 10
+    },
+    "critical": {
+     "a_k": [
+      2.1,
+      1.6
+     ],
+     "d_k": [
+      1.0,
+      0.75
+     ]
+    },
+    "plain": {
+     "a_k": [
+      1.1,
+      0.6
+     ],
+     "d_k": [
+      0.5,
+      0.25
+     ]
+    }
+   },
+   "calc": "a→d: 치명률 10 + 20 = 30, 연타 10. 첫 타 K = 1 + 0.2(물리피해증가 2) − 0.1(물리피해감소) = 1.1, 치명 1.1 + 0.5 + 0.5(치명타지원 2) = 2.1. 둘째 타 0.5 + 0.2 − 0.1 = 0.6, 치명 0.6 + 1.0 = 1.6. d의 반격(a의 반격피해감소 −0.5, d의 반격술 2단계 +0.5, D-105·D-452): 첫 타 0.5 + 0.5 − 0.5 = 0.5, 치명 1.0; 둘째 타 0.25 + 0.5 − 0.5 = 0.25, 치명 0.75. 예측은 첫 타: 1.1·2.1, 반격 예측 1.0(치명), 확률 80·10·10(d→a).",
+   "doc": "rules-traits.md 0.4·0.6·0.7, 1.1 물리피해증가·치명타지원, 1.3 반격술·반격피해감소 / D-630",
+   "decisions": [
+    "D-630",
+    "D-626",
+    "D-523",
+    "D-105"
+   ],
+   "go": "TestV6X_Preview/X-counter_art-1"
+  },
+  {
+   "id": "X-crit_boost-1",
+   "trait": "crit_boost",
+   "name": "치명타지원",
+   "kind": "boundary",
+   "stage": 1,
+   "related": [
+    "fist_art",
+    "double_power"
+   ],
+   "setup": "a: 경보병 Lv30 [50,50,50,120,120,50], 치명타지원 1단계·권법 1·2단계·연속공격지원 1단계 (5,6). 적 d: 경보병 Lv20 [50,50,50,10,10,120] (6,6). 명중 0·연타 99 고정, 치명 난수 89·90을 각각 새 전장에서. 대조 B = a→d(K 항목 없음).",
+   "action": "치명률·연타율(래퍼)과 예측(Crit·Double·피해)을 읽고 a가 d를 공격.",
+   "expect": {
+    "crit_chance": 90,
+    "double_chance": 130,
+    "preview": {
+     "crit": 90,
+     "double": 100,
+     "damage_k": 1.0,
+     "crit_k": 1.5
+    },
+    "at_89": {
+     "crit": [
+      true,
+      true
+     ],
+     "k": [
+      1.5,
+      1.0
+     ]
+    },
+    "at_90": {
+     "crit": [
+      false,
+      false
+     ],
+     "k": [
+      1.0,
+      0.5
+     ]
+    }
+   },
+   "calc": "사기비·순발비 ≥ 3 → 자연분 상한 70(0.6, 70% 제한은 자연분에만). 치명 70 + 20 = 90, 연타 70 + 40(권법 2) + 20 = 130 ≥ 100 → 굴리지 않고 두 타. 예측 표시는 100에서 자름(D-626): 치명 90, 연타 100. 난수 89 < 90 → 두 타 모두 치명: 1 + 0.5 = 1.5, 0.5 + 0.5 = 1.0. 90 → 치명 없음: 1.0, 0.5. 최종 확률에 70 제한을 잘못 걸면 89에서 치명이 사라진다(변형 ①).",
+   "doc": "rules-traits.md 0.6·0.7, 1.1 치명타지원·권법·연속공격지원 / D-106·D-626",
+   "decisions": [
+    "D-106",
+    "D-626",
+    "D-523"
+   ],
+   "go": "TestV6X_Preview/X-crit_boost-1",
+   "opponent": false
+  },
+  {
+   "id": "X-gallop-1",
+   "trait": "gallop",
+   "name": "질주",
+   "kind": "boundary",
+   "stage": 2,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 질주 1·2단계 (1,6). 적 d: 경보병 Lv20 능력치 전부 50 (6,6). a가 (5,6)으로 4칸 걷는다. 대조 B0 = 질주를 뺀 a→d(관통 없음), D0 = d의 전투 방어력.",
+   "action": "걸은 뒤 예측(Hit·Crit·Double·Damage·CritDamage)을 읽고, 새 전장 둘에서 실제 공격: plain(명중 0·치명 99·연타 0), critical(명중 0·치명 0·연타 0).",
+   "expect": {
+    "steps": 4,
+    "first_pierce": 0.2,
+    "preview": {
+     "hit": 92,
+     "crit": 10,
+     "double": 10,
+     "damage_k": 1.0,
+     "crit_k": 1.5
+    },
+    "plain": {
+     "first_k": 1.0,
+     "second_k": 0.5
+    },
+    "critical": {
+     "first_k": 1.5,
+     "second_k": 1.0
+    }
+   },
+   "calc": "질주 2단계 4칸: 첫 타 관통 0.05×4 = 0.2, 명중 80 + 3×4 = 92(0.5). 첫 타 base = A − D0×0.8 + 600 = B0 + 0.2·D0(0.2). 예측 피해 = 첫 타 floor((B0 + 0.2·D0)×1.0), 치명 ×1.5(D-630: 예측도 lead). 실제 plain 첫 타 = 예측, 둘째 타 관통 없음 floor(B0×0.5)(D-130). critical 첫 타 floor((B0 + 0.2·D0)×1.5) = 예측 치명 피해, 둘째 타 floor(B0×1.0).",
+   "doc": "rules-traits.md 0.2·0.5·0.7, 1.1 질주 / D-130·D-627·D-630",
+   "decisions": [
+    "D-130",
+    "D-627",
+    "D-630",
+    "D-523"
+   ],
+   "go": "TestV6X_Preview/X-gallop-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-counter_art-2",
+   "trait": "counter_art",
+   "name": "반격술",
+   "kind": "combo",
+   "stage": 1,
+   "opponent": true,
+   "related": [
+    "physical_power"
+   ],
+   "setup": "아군 a: 경보병 Lv20 능력치 전부 50, 반격술 1단계 (5,6), 병법치 30. 적 d: 경보병 Lv20 능력치 전부 50, 물리피해증가 1단계 (6,6). a가 반격(준비병법)을 쓰고 대기, 아군 차례 끝. 대조(적 차례) Bd = d의 물리피해증가를 뺀 d→a, Ba = a→d.",
+   "action": "적 차례에 d→a 공격 예측(Preview·CounterDamage·CounterOdds)을 읽고, 명중 0·치명 0·연타 99로 d가 a를 공격.",
+   "expect": {
+    "mp_after_prep": 12,
+    "preview": {
+     "hit": 80,
+     "crit": 10,
+     "double": 10,
+     "damage_k": 1.1,
+     "crit_k": 1.6
+    },
+    "counter_preview": {
+     "crit_k": 1.5,
+     "at100": 150,
+     "hit": 80,
+     "crit": 10,
+     "double": 10
+    },
+    "critical": {
+     "d_k": 1.6,
+     "a_counter_k": 1.5
+    }
+   },
+   "calc": "반격 준비 병법치 18 → 30 − 18 = 12. 준비 상태는 적 차례까지 남는다(2턴). d→a 예측 첫 타 K = 1 + 0.1 = 1.1, 치명 1.6. a의 반격 예측(치명) = 반격 0.5 + 치명 0.5 + 반격술 준비 0.5 = 1.5(D-105·D-622). 실제 치명 난수 0: d 첫 타 1.6, a 반격 첫 타 1.5 = 예측과 같다.",
+   "doc": "rules-traits.md 0.4·0.7, 1.3 반격술 / D-622·D-630",
+   "decisions": [
+    "D-105",
+    "D-622",
+    "D-630",
+    "D-523"
+   ],
+   "go": "TestV6X_Preview/X-counter_art-2"
+  },
+  {
+   "id": "X-halberd_sweep-1",
+   "trait": "halberd_sweep",
+   "name": "요극",
+   "kind": "combo",
+   "stage": 1,
+   "related": [
+    "gallop",
+    "gallop_2"
+   ],
+   "setup": "p: 장창병 Lv20 능력치 전부 50, 방천화극(요극), 질주 1·2단계 (1,6). 적은 모두 장창병 Lv20 능력치 전부 50(장비 없음, 순발비 1): d1 (6,6) 병력 1, d3 (5,7) 가득. p가 (5,6)으로 4칸 걷는다. 치명 99·연타 99, 명중 난수 80·79를 각각 새 전장에서. 대조 B0 = 질주를 뺀 p→d3.",
+   "action": "걸은 뒤 p→d1 첫 타 명중률(래퍼)을 읽고 p가 d1을 공격(격퇴 → 요극으로 d3).",
+   "expect": {
+    "steps": 4,
+    "first_hit": 92,
+    "sweep_hit": 80,
+    "at_80": {
+     "d1_hit": true,
+     "sweep_hit": false
+    },
+    "at_79": {
+     "sweep_hit": true,
+     "sweep_k": 0.5,
+     "at100": 50
+    }
+   },
+   "calc": "질주는 명령한 공격의 첫 타만, 요극 제외(D-130·D-627). 첫 타 명중 80 + 3×4 = 92 → 난수 80에서 명중, d1 격퇴. 요극 타격은 질주 명중 가산 없음 → 80 → 난수 80 빗나감, 79 명중. 요극 피해 = 관통 없는 B0 × 0.5(요극 기본 계수) → floor(B0×0.5). 질주가 요극에 붙으면(변형 m12) 80에서 명중하고 피해가 floor((B0 + 0.2·D0)×0.5).",
+   "doc": "rules-traits.md 0.1·0.4, 1.1 질주, 1.3 요극 / D-130·D-627",
+   "decisions": [
+    "D-130",
+    "D-627"
+   ],
+   "go": "TestV6X_SweepLead/X-halberd_sweep-1",
+   "opponent": false
+  },
+  {
+   "id": "X-terrain_use-1",
+   "trait": "terrain_use",
+   "name": "지리활용",
+   "kind": "combo",
+   "stage": 1,
+   "related": [
+    "halberd_sweep",
+    "reprisal"
+   ],
+   "setup": "p: 장창병 Lv20 능력치 전부 50, 방천화극(요극), 지리활용·보복 (5,6), 보복 2중첩. 적 경보병: d1 (6,6) 병력 1, d3 (5,7) 병력 1,500, d3 칸에 돌무더기(3라운드). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 대조 B = 지리활용·보복(특성·중첩)을 뺀 p→d3(흔적은 그대로).",
+   "action": "p가 d1을 공격(격퇴 → 요극으로 돌무더기 위 d3).",
+   "expect": {
+    "mark_cell": "l-r",
+    "sweep_k": 0.6,
+    "at100": 60
+   },
+   "calc": "요극 기본 0.5 + 보복 0.05×2 = 0.6(보복은 요극 포함, D-129). 지리활용 +0.25는 명령한 직접 공격에만, 요극·반격·협동·호위 제외(D-309) → 요극에는 없음. 현행(요극을 ordered로 봄)은 0.85.",
+   "doc": "rules-traits.md 0.4, 1.3 보복·요극, 1.4 지리활용 / D-309·D-129",
+   "decisions": [
+    "D-309",
+    "D-129",
+    "D-157"
+   ],
+   "go": "TestV6X_SweepLead/X-terrain_use-1",
+   "opponent": false
+  },
+  {
+   "id": "X-gallop-2",
+   "trait": "gallop",
+   "name": "질주",
+   "kind": "boundary",
+   "stage": 2,
+   "related": [
+    "assist"
+   ],
+   "setup": "p: 경보병 Lv20 능력치 전부 50, 질주 1·2단계·협동 1단계 (1,6). 아군 w: 경보병 (6,5). 적 d: 경보병 (6,6). p가 (5,6)으로 4칸 걷는다(d와 인접). 치명 99·연타 99, 명중 난수 80·79를 각각 새 전장에서. 대조 B0 = 질주를 뺀 p→d.",
+   "action": "w가 d를 공격 → p가 협동.",
+   "expect": {
+    "steps": 4,
+    "assist_hit": 80,
+    "at_80": {
+     "assist_hit": false
+    },
+    "at_79": {
+     "assist_hit": true,
+     "assist_k": 0.35,
+     "at100": 35
+    }
+   },
+   "calc": "협동은 p의 명령한 공격이 아니다 → 질주 관통·명중 없음(D-130 \"반격·협동·호위·요극 제외\"). p의 걸은 칸 4가 남아 있어도 협동 명중 = 자연 80 → 난수 80 빗나감, 79 명중. 피해 = 협동 1단계 기본 계수 0.35 × 관통 없는 B0 → floor(B0×0.35).",
+   "doc": "rules-traits.md 0.4, 1.1 질주, 1.3 협동 / D-130·D-627",
+   "decisions": [
+    "D-130",
+    "D-627"
+   ],
+   "go": "TestV6X_SweepLead/X-gallop-2",
+   "opponent": false
+  },
+  {
+   "id": "X-vital_strike-1",
+   "trait": "vital_strike",
+   "name": "급소",
+   "kind": "single",
+   "stage": 1,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 급소 (5,6). 적 d: 경보병 Lv20 능력치 전부 50 (6,6), 경계 상태(guard, 2턴). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a→d 명중률(래퍼)을 읽고 a가 d를 공격.",
+   "expect": {
+    "hit_chance": 0,
+    "blows": 1,
+    "damage": 0,
+    "miss": true
+   },
+   "calc": "경계 상태는 근접 물리 타격을 막는다 → 명중률 0(0.5 막기). 급소는 막힌 타격을 제외(1.1, D-410) → 피해 0. 자연 연타 10, 난수 99 → 한 타. 현행은 floor(B×0.7) = 462(P-401).",
+   "doc": "rules-traits.md 0.5·1.1 급소 / D-410",
+   "decisions": [
+    "D-410"
+   ],
+   "go": "TestV6X_VitalBlock/X-vital_strike-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-vital_strike-2",
+   "trait": "vital_strike",
+   "name": "급소",
+   "kind": "boundary",
+   "stage": 1,
+   "setup": "a: 궁병 Lv20 능력치 전부 50, 급소 (3,6). 적 d: 경보병 Lv20 능력치 전부 50 (5,6) 거리 2, 경계 상태(guard, 2턴). 치명 99·연타 99, 명중 난수 99·0을 각각 새 전장에서. 대조 B = a→d.",
+   "action": "a→d 명중률(래퍼)을 읽고 a가 d를 사격.",
+   "expect": {
+    "blocked": false,
+    "miss_k": 0.7,
+    "miss_at100": 70,
+    "hit_k": 1.0,
+    "hit_at100": 100
+   },
+   "calc": "경계 상태는 근접만 막는다(0.5 \"경계 상태(근접) → 0\") → 사격은 막기가 아니고 명중 판정을 한다. 난수 99(명중률 < 100) → 명중 판정에서 빗나감 → 급소 floor(B×0.7). 난수 0 → 명중 floor(B×1.0).",
+   "doc": "rules-traits.md 0.5·1.1 급소 / D-410",
+   "decisions": [
+    "D-410"
+   ],
+   "go": "TestV6X_VitalBlock/X-vital_strike-2",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-vital_strike-3",
+   "trait": "vital_strike",
+   "name": "급소",
+   "kind": "combo",
+   "stage": 1,
+   "opponent": true,
+   "related": [
+    "relentless",
+    "physical_power"
+   ],
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 급소·물리피해증가 1단계·연전 (5,6), 병법치 60. b: 궁병 Lv20 능력치 전부 50, 급소·물리피해증가 1단계 (6,8). 적 d: 경보병 Lv20 능력치 전부 50 (6,6), 경계 상태(guard, 2턴). 명중 99·치명 99·연타 99. 대조 Bb = b의 물리피해증가를 뺀 b→d.",
+   "action": "a가 연전 준비(연타 확정) 뒤 d를 공격. 이어서 b가 d를 사격(거리 2).",
+   "expect": {
+    "a_blows": 2,
+    "a_damage": [
+     0,
+     0
+    ],
+    "b_miss_k": 0.77,
+    "b_at100": 77
+   },
+   "calc": "연전 준비 → 연타 확정(0.6) → 두 타. 경계 상태가 두 타 모두 막음(근접, 명중률 0) → 급소 없음 [0, 0](D-410). b의 사격은 경계가 막지 않음 → 난수 99 빗나감 → 급소 B×K×0.7, K = 1 + 0.1 = 1.1 → floor(Bb×0.77)(0.2: 급소 0.7은 K 밖 곱셈).",
+   "doc": "rules-traits.md 0.2·0.5·0.6·1.1 급소·연전·물리피해증가 / D-410",
+   "decisions": [
+    "D-410"
+   ],
+   "go": "TestV6X_VitalBlock/X-vital_strike-3"
+  },
+  {
+   "id": "X-exposed_gap-1",
+   "trait": "exposed_gap",
+   "name": "허점",
+   "kind": "boundary",
+   "stage": 1,
+   "opponent": true,
+   "setup": "판 S(같은 행동): 아군 a 경보병 Lv20 능력치 전부 50 (5,6) 허점, 적 d 경보병 Lv20 능력치 전부 50 (6,6) 순발력 강화 {3, +20}(h.buff). 난수: 명중 99(빗나감)·치명 99·연타 0·지원 책략 0. 판 T(두 행동): 같은 a·d에 아군 b 경보병 허점 (7,6), 연타 99(한 타).",
+   "action": "S: a가 d를 공격(두 타 모두 빗나감, d의 반격도 빗나감) 뒤 d의 순발력 상태. T: a가 d를 공격(한 타 빗나감) 뒤, 이어서 b가 d를 공격(한 타 빗나감) 뒤 각각 d의 순발력 상태.",
+   "expect": {
+    "buff": [
+     3,
+     20
+    ],
+    "same_action": {
+     "a_blows": 2,
+     "a_misses": 2,
+     "agility": [
+      0,
+      0
+     ]
+    },
+    "two_actions": {
+     "after_a": [
+      0,
+      0
+     ],
+     "after_b": [
+      3,
+      -20
+     ]
+    }
+   },
+   "calc": "준비: d 순발력 강화 {3, +20}(BuffTurns 3, BuffPercent 20). 연타율 = clamp(10 + 30×(r − 1), 0, 70), r = a 순발 / d 순발(강화 ×1.2) ≈ 1/1.2 → 약 5 > 0이라 연타 난수 0에서 두 타. S: 첫 타 빗나감 → 허점이 d에 순발력 약화(−20, 지속 3 + a의 약화 연장 0 = 3)를 건다 → 강화와 약화가 만나 둘 다 사라짐(rules-traits.md 0.10 \"상쇄돼 사라진 종류는 0\", 현행 applyStatus) → [0, 0]. 둘째 타 빗나감: 같은 행동·같은 대상이라 다시 걸지 않음(1.3 허점 \"한 행동에서 대상당 한 번\", 3절 판정표 \"같은 행동의 둘째 타도 빗나가도 한 번\") → [0, 0] 그대로. 다시 걸면 [3, −20](P-439 변형 v14). d의 반격(명중 99)도 빗나가지만 d는 허점이 없어 자기 순발력에 닿지 않는다. T: a 한 타 빗나감 → 상쇄 [0, 0]. b의 공격은 다른 행동이라 대상당 한 번이 새로 시작 → 빗나감 → 약화 [3, −20](3 + b의 약화 연장 0).",
+   "doc": "rules-traits.md 1.3 허점·3절 판정 우선순위 표 허점 행·0.10(상쇄) / 문제와해결 P-439",
+   "decisions": [
+    "D-170",
+    "D-662",
+    "D-109",
+    "D-153"
+   ],
+   "go": "TestV6X_ExposedOnce/X-exposed_gap-1",
+   "related": []
+  },
+  {
+   "id": "X-exposed_gap-2",
+   "trait": "exposed_gap",
+   "name": "허점",
+   "kind": "combo",
+   "stage": 1,
+   "opponent": true,
+   "related": [
+    "range_shot"
+   ],
+   "setup": "아군 a 궁병 Lv20 능력치 전부 50 (3,6) 허점·범위사격, 병법치 60, 사방격(cross_shot) 사용 → 사방격 준비(십자 40%), 연전 준비 상태(prep_sure_double, 두 타 확정). 적 d 경보병 (5,6) 거리 2, 적 d2 경보병 (5,5)(d의 십자 이웃), 둘 다 순발력 강화 {3, +20}. 난수: 명중 99·치명 99·연타 99.",
+   "action": "a가 d를 사격한다(d와 대상 밖 d2가 각각 두 타). 끝난 뒤 d·d2의 순발력 상태.",
+   "expect": {
+    "blows": {
+     "d": 2,
+     "d2": 2
+    },
+    "agility": {
+     "d": [
+      0,
+      0
+     ],
+     "d2": [
+      0,
+      0
+     ]
+    }
+   },
+   "calc": "사방격 준비 → 원거리 일반 공격이 d와 십자 이웃 d2를 함께 친다(d2는 대상 밖 피격자, 몫 0.4). 연전 준비 → 두 타 확정, 피격자마다 첫 타·둘째 타. 명중 99 → 네 타격 모두 빗나감. 허점은 주 대상·대상 밖 피격자 모두에, 한 행동에서 대상당 한 번(1.3 허점): 첫 타 — d 빗나감 → d 강화 상쇄 [0, 0], d2 빗나감 → d2는 다른 대상이라 따로 한 번 → 상쇄 [0, 0]; 둘째 타 — 둘 다 이미 걸었으므로 없음. 결과 둘 다 [0, 0]. \"행동에 한 번\"을 대상과 무관하게 두면 d2는 [3, +20] 그대로, 대상당 제한이 없으면 둘 다 [3, −20]. 반격: d·d2는 근접이고 거리 2·3이라 없다.",
+   "doc": "rules-traits.md 1.3 허점(\"주 대상·대상 밖 피격자 모두\", \"한 행동에서 대상당 한 번\")·1.4 범위사격(사방격) / P-439",
+   "decisions": [
+    "D-170",
+    "D-662"
+   ],
+   "go": "TestV6X_ExposedOnce/X-exposed_gap-2"
+  },
+  {
+   "id": "X-reprisal-1",
+   "trait": "reprisal",
+   "name": "보복",
+   "kind": "boundary",
+   "stage": 1,
+   "related": [
+    "halberd_sweep"
+   ],
+   "setup": "판 S(요극): 아군 p 장창병 Lv20 능력치 전부 50 (5,6) 방천화극(요극)·보복, 보복 2중첩(h.status). 적 d1 경보병 (6,6) 병력 1, 적 d3 경보병 (5,7) 병력 1,500. 판 W(둘째 타): 같은 p(보복 2중첩, 연전 준비 상태), 적 d 경보병 매력 120 (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 대조 B는 보복 특성·상태를 뺀 fork의 rawDamage.",
+   "action": "S: 자기 차례에 p가 d1을 공격 → d1 격퇴 → 요극으로 d3. 요극 타격 피해, 행동 뒤 보복 중첩. W: p가 d를 공격(두 타).",
+   "expect": {
+    "stacks": 2,
+    "sweep_k": 0.6,
+    "sweep_at100": 60,
+    "after_action": 0,
+    "double_ks": [
+     1.1,
+     0.6
+    ],
+    "double_at100": [
+     110,
+     60
+    ]
+   },
+   "calc": "정오표 E-11(D-317이 D-316을 철회): 보복은 명령한 행동 안의 타격 — 명령한 공격의 모든 타격과 그 행동에서 이어지는 자기 차례 요극 — 에 가산하고 반격·협동·호위·적 차례 반격 격퇴 요극에는 붙지 않는다(D-129 \"명령한 공격의 모든 타격(둘째 타·대상 밖·요극)\"). S: 요극 K = 요극 기본 계수 0.5 + 보복 0.05×2 = 0.6 → floor(B×0.6)(B 870이면 522). (철회된 D-316이면 0.5 → 435 — 이 사례가 구별한다. 동결 원본은 D-316으로 0.5·50.) 행동 끝에 중첩 0(D-129, rules-traits.md 0.9-6). W: 명령한 공격의 모든 타격에 +0.05×2 = +0.1 가산(0.4 가산표 보복, D-102) → 첫 타 1 + 0.1 = 1.1, 둘째 타 0.5 + 0.1 = 0.6(둘째 타 몫 0.5에 가산) → floor(B×1.1), floor(B×0.6). 표 값 110·60.",
+   "doc": "결정 D-317(D-316 철회)·D-129 / rules-traits.md 0.4 가산표 보복·0.9-6·1.3 보복 / 문제와해결 P-475",
+   "decisions": [
+    "D-317",
+    "D-129",
+    "D-102"
+   ],
+   "go": "TestV6X_ReprisalScope/X-reprisal-1",
+   "opponent": false
+  },
+  {
+   "id": "X-reprisal-2",
+   "trait": "reprisal",
+   "name": "보복",
+   "kind": "boundary",
+   "stage": 1,
+   "related": [
+    "halberd_sweep"
+   ],
+   "setup": "아군 p 장창병 Lv20 능력치 전부 50 (5,6) 방천화극·보복. 적 e 경보병 매력 120 (4,6), 적 d1 경보병 (6,6) 병력 1, 적 d3 궁병 (5,7) 병력 1,500(최소 사거리 2라 인접한 p의 요극에 반격하지 못한다). 아군 차례를 끝내고 적 차례에 p 보복 2중첩. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "적 차례: e가 p를 공격(p 반격) → d1이 p를 공격(p 반격으로 d1 격퇴 → 요극으로 d3). p의 반격·요극 타격 피해, 끝난 뒤 p의 보복 중첩.",
+   "expect": {
+    "stacks_set": 2,
+    "counter_k": 0.5,
+    "counter_at100": 50,
+    "sweep_k": 0.5,
+    "sweep_at100": 50,
+    "stacks_after": 4
+   },
+   "calc": "반격과 반격 격퇴로 시작한 요극은 명령한 공격이 아니므로 보복 가산 없음(D-129 \"반격은 쓰지도 소모하지도 않음\", D-316 \"요극은 자기 차례든 적 차례든\") → 반격 첫 타 K 0.5 → floor(B_e×0.5), 요극 K 0.5 → floor(B_d3×0.5). 요극 대상: p 공격 범위 안 생존 적 e·d3 중 병력 최소 d3(1,500 < e). 요극 교환도 피격자의 반격을 부르지만(0.9-5) d3는 궁병이라 인접 반격이 없어 그 피격이 쌓이지 않는다. 쌓기: e의 타격(피해 ≥ 1) +1 → 3, d1의 타격 +1 → 4(1.3 보복 \"피해를 받은 타격마다 1중첩\"). 반격·요극은 쓰지도 소모하지도 않고, 적 차례라 p의 \"자기 진영 차례 끝\" 초기화도 없다 → 4.",
+   "doc": "결정 D-316·D-108(반격 격퇴도 후속) / rules-traits.md 1.3 보복·요극·3절 \"반격·호위 vs 보복\" / 문제와해결 P-475",
+   "decisions": [
+    "D-316",
+    "D-129",
+    "D-108"
+   ],
+   "go": "TestV6X_ReprisalScope/X-reprisal-2",
+   "opponent": false
+  },
+  {
+   "id": "X-reprisal-3",
+   "trait": "reprisal",
+   "name": "보복",
+   "kind": "combo",
+   "stage": 1,
+   "related": [
+    "assist",
+    "bodyguard"
+   ],
+   "setup": "판 A(협동, 아군 차례): 아군 w 경보병 (5,6), 아군 g 경보병 협동·보복 (6,5), 적 d 경보병 매력 120 (6,6), g 보복 2중첩. 판 G(호위, 적 차례): 아군 y 경보병 (5,6), 아군 q 경보병 호위·보복 (6,5), 적 e 경보병 매력 120 (6,6). 아군 차례를 끝낸 뒤 q 보복 2중첩. 모두 Lv20 능력치 전부 50(매력만 표기). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "A: w가 d를 공격 → g의 협동 타격. G: e가 y를 공격 → y 반격 → q의 호위 타격. 각 타격 피해와 끝난 뒤 g·q의 보복 중첩.",
+   "expect": {
+    "stacks": 2,
+    "assist_k": 0.35,
+    "assist_at100": 35,
+    "guard_k": 0.5,
+    "guard_at100": 50,
+    "g_after": 2,
+    "q_after": 2
+   },
+   "calc": "협동 1단계 지원 공격 기본 계수 35%(1.3 협동), 호위 기본 계수 50%(1.3 호위). 둘 다 명령한 공격이 아니므로 보복 가산 없음·쓰지도 소모하지도 않음(D-129, D-316, 1.3 호위 \"보복·재기를 쓰지도 소모하지도 않음\") → floor(B_g×0.35), floor(B_q×0.5), 중첩 2 그대로. 보복이 붙으면 0.45·0.6. g·q는 피격되지 않고 2단계(주변 아군 피격 셈)도 아니라 쌓이지도 않는다.",
+   "doc": "결정 D-316 / rules-traits.md 1.3 보복·협동·호위·3절 \"반격·호위 vs 보복·재기·격려\"",
+   "decisions": [
+    "D-316",
+    "D-129",
+    "D-122",
+    "D-161"
+   ],
+   "go": "TestV6X_ReprisalScope/X-reprisal-3",
+   "opponent": false
+  },
+  {
+   "id": "X-sources-1",
+   "trait": "",
+   "name": "특성 획득처",
+   "kind": "single",
+   "stage": 1,
+   "setup": "실제 기본 모드 데이터(v6StoryData: traits·characters·classes·equipment·items·shops·이야기 장·노드·탐험).",
+   "action": "학습 가능한 특성 무리(어느 단계든 Cost > 0)마다 얻을 곳을 찾는다: 장수 정의의 Learn, 폐기 아닌 병종의 AllPool·Free, 장비의 Traits·Learn, 그 무리를 가르치는 병법서(learn_trait) 중 걷기 상점에서 팔거나 이야기 데이터(스테이지·목표·노드 보상)에 나오는 것. 어디에도 없는 무리를 모은다.",
+   "expect": {
+    "unsourced": []
+   },
+   "calc": "D-314: 장수·병종·장비 어디에도 기본 모드 획득처가 없는 학습 가능 특성은 병법서 manual_<id>를 만들어 판다 (D-163 \"배정처 없는 특성은 병법서로 남긴다\"의 완성). 따라서 모든 학습 가능 무리에 얻을 곳이 하나 이상 → 목록 []. P-471이 찾은 9종(구휼지원·방호·방책·허실·화시·사거리 확장·순발력 증가·근접사격·찔러공격)과 D-300의 신설 5종이 대표다. 장수 출처는 P-471과 같이 장수 정의의 Learn(이야기 NPC 포함)으로 센다(D-532).",
+   "doc": "결정 D-314·D-163·D-300 / rules-systems.md 2.2(학습 풀)·7절 / 문제와해결 P-471",
+   "decisions": [
+    "D-314",
+    "D-163",
+    "D-300",
+    "D-532"
+   ],
+   "go": "TestV6X_ManualSources/X-sources-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-sources-2",
+   "trait": "",
+   "name": "특성 획득처",
+   "kind": "boundary",
+   "stage": 1,
+   "setup": "실제 기본 모드 데이터(v6StoryData: traits·characters·classes·equipment·items·shops·이야기 장·노드·탐험). 장의 Act: 1막(01~16), 2막(공통), 2막-연의·2막-가상, 3막-…(content.Chapter.Act).",
+   "action": "named(P-471의 9종) 무리마다 그 무리를 가르치는 병법서가 Act \"2막\" 장의 걷기 상점에서 팔리는지, 신설 5종의 병법서가 Act \"1막\" 장 상점·Act \"2막\" 장 상점에서 팔리는지.",
+   "expect": {
+    "named": [
+     "agility_increase",
+     "close_shot",
+     "extend_prep",
+     "feint",
+     "fire_arrow_art",
+     "pierce",
+     "relief_support",
+     "ward_magic",
+     "ward_physical"
+    ],
+    "named_not_in_act2": [],
+    "new_five": [
+     "battle_will",
+     "exposed_gap",
+     "lure",
+     "reversal",
+     "victory_surge"
+    ],
+    "new_five_in_act1": false,
+    "new_five_in_act2": true
+   },
+   "calc": "D-314: 얻을 곳 없던 특성의 병법서는 \"D-300과 같은 규칙으로 2부(공통 2막) 상점부터\" 판다 → 9종 모두 공통 2막 상점 판매 → 빠진 것 []. D-300·D-514: 신설 5종(전의·반전·승세·허점·유인)은 Act \"2막\" 장 상점 하나 이상이 팔고, Act \"1막\" 장 상점은 팔지 않는다(초반 난이도). 구휼지원의 1막 후반 판매는 X-relief_support-1이 따로 본다(그 판매가 신설 5종을 1막에 끌어들이지 않았는지가 이 사례의 경계).",
+   "doc": "결정 D-314·D-300·D-514 / rules-systems.md 7절 / 문제와해결 P-471·P-216",
+   "decisions": [
+    "D-314",
+    "D-300",
+    "D-514"
+   ],
+   "go": "TestV6X_ManualSources/X-sources-2",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-relief_support-1",
+   "trait": "relief_support",
+   "name": "구휼지원",
+   "kind": "boundary",
+   "stage": 1,
+   "setup": "실제 기본 모드 데이터(v6StoryData: traits·characters·classes·equipment·items·shops·이야기 장·노드·탐험). 1막 후반 = Act \"1막\" 장(플레이 순서)의 뒤 절반(16장이면 09~16장, D-531).",
+   "action": "구휼지원(relief_support)을 가르치는 병법서를 찾아, 가르치는 단계와 1막 후반·공통 2막 장의 걷기 상점 판매 여부를 본다.",
+   "expect": {
+    "teaches": "relief_support",
+    "act1_late": true,
+    "act2": true
+   },
+   "calc": "D-314: 구휼지원처럼 상서 계열 책략(대보급·원군 등)을 여는 회복 핵심은 2부 상점에 더해 1막 후반 상점에도 둔다 (종사 경로 플레이어가 막히지 않게) → 1막 후반 판매 참, 공통 2막 판매 참. 병법서 한 권 = 1단계 영구 학습(rules-systems.md 7.1·7.2 \"Trait은 1단계\") → 가르치는 단계 relief_support.",
+   "doc": "결정 D-314 / rules-systems.md 7.1·7.2 / 문제와해결 P-471",
+   "decisions": [
+    "D-314",
+    "D-531"
+   ],
+   "go": "TestV6X_ManualSources/X-relief_support-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-comeback-1",
+   "trait": "comeback",
+   "name": "재기",
+   "kind": "single",
+   "stage": 1,
+   "setup": "아군 T 적병 Lv20 능력치 [50,50,50,50,50,100] (5,6) 재기, 아군 S 경보병 (4,6), 아군 S2 경보병 (5,5), 적 d 경보병 매력 120 (6,6). 재고 콩 1·쌀 1. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "① T 병력 = 최대 − 800, S가 T에게 콩 → Observe()의 T 유닛 보기(UnitView)에서 재기 누적(Comeback)·최대 병력·화면 표시 값 ComebackPercent()(cli 유닛 줄·gui 상태 줄의 \"재기 +N%\"가 쓰는 수). ② T 병력 = 1, S2가 T에게 쌀 → 다시 본다. ③ T가 d를 공격한 뒤 다시 본다.",
+   "expect": {
+    "bean": {
+     "lost": 800,
+     "comeback": 800,
+     "pct_at4000": 20
+    },
+    "cap": {
+     "at_max": true,
+     "pct": 100
+    },
+    "after_attack": {
+     "comeback": 0,
+     "pct": 0
+    }
+   },
+   "calc": "재기 누적 = Σ실제 회복(D-641: 유닛의 Comeback 필드, 최대 병력까지), 화면 표시 \"재기 +N%\"의 N = floor(min(1, 누적/최대)×100)(P-430 제안, D-533). ① 콩 800, 잃은 800 → 실제 800 → 누적 800, 표시 floor(100×800/최대)(4,000이면 20). ② 쌀 4,000, 잃은 최대−1(적병 매력 100의 최대 ≤ 4,001, B-comeback-2와 같은 준비) → 실제 최대−1 → 누적 min(최대, 800 + 최대 − 1) = 최대 → 표시 100(상한 1.0). ③ 명령한 공격이 시작될 때 전부 꺼낸다(D-126·D-643) → 누적 0, 표시 0(줄 없음). \"재기 +N%\" 글자 자체는 gui comebackText·cli 유닛 줄 안쪽이라 core 테스트에서 관찰할 수 없어, 두 화면이 함께 읽는 엔진 공개 값(UnitView.Comeback·ComebackPercent)까지 본다(D-533·P-242).",
+   "doc": "문제와해결 P-430 / 결정 D-641·D-643·D-126 / rules-traits.md 1.2 재기·0.12",
+   "decisions": [
+    "D-641",
+    "D-643",
+    "D-126",
+    "D-533"
+   ],
+   "go": "TestV6X_ComebackView/X-comeback-1",
+   "related": [],
+   "opponent": false
+  },
+  {
+   "id": "X-encourage-1",
+   "trait": "encourage",
+   "name": "격려",
+   "kind": "boundary",
+   "stage": 1,
+   "related": [
+    "spread",
+    "fire"
+   ],
+   "setup": "아군 s 서생 Lv20 능력치 전부 50 (2,6) 화계·확산·확산 2단계, 병법치 80, 격려 상태 {1, 20}(D-642 값 = round(0.2×100)). 적 d 경보병 매력 120 (4,6)(s에서 거리 2), 적 d2 경보병 매력 120 (5,6)(d 칸의 3×3 안). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 대조 B = 격려 상태를 뺀 fork의 rawDamage(방화).",
+   "action": "변형 cell: 방화(terrain_fire)를 d가 선 칸 (4,6)에 쓰는 명령의 Preview, 그리고 실제 시전. 변형 unit: 새 전장에서 방화를 d에게(대상 지정) 쓰는 명령의 Preview와 실제 시전. 끝난 뒤 s의 격려 상태.",
+   "expect": {
+    "share": 0.2,
+    "d_k": 1.2,
+    "d_at100": 120,
+    "d2_k": 1.0,
+    "d2_at100": 100,
+    "after_cast": [
+     0,
+     0
+    ]
+   },
+   "calc": "격려 = 명령한 공격(공격 책략 포함)의 주 대상 첫 타 +0.2(0.4 가산표, 1.2 격려). 칸에 쓴 책략의 주 대상은 그 칸에 선 유닛이다(D-643: useSkill aimAt = 그 칸의 유닛, castSpell은 그 대상의 타격 하나). 방화 피해 = B × K, B는 Coeff 0.25·MagicPower 1.5·지력 방어(곱셈 항목)를 담은 대조값. 평지라 속성 지형 0(game.json ElementTerrain fire: g·t만), 날씨 없음, 치명 없음 → d: K = 1 + 0.2 = 1.2, d2: 1.0. 예측 = 실제 첫 타(D-523·D-630) → Preview.Damage[d] = floor(B_d×1.2) = 실제 d 타격, Preview.Damage[d2] = floor(B_d2×1.0) = 실제. 대상 지정(unit)도 같은 값. 시전 시작에 격려 소모(빗나가도) → [0, 0].",
+   "doc": "문제와해결 P-431 / 결정 D-523·D-643·D-642·D-127 / rules-traits.md 0.4·0.9-3·1.2 격려",
+   "decisions": [
+    "D-523",
+    "D-643",
+    "D-642",
+    "D-127"
+   ],
+   "go": "TestV6X_CellAim/X-encourage-1",
+   "opponent": false
+  },
+  {
+   "id": "X-comeback-2",
+   "trait": "comeback",
+   "name": "재기",
+   "kind": "combo",
+   "stage": 1,
+   "opponent": true,
+   "related": [
+    "rejuvenate",
+    "spread",
+    "water"
+   ],
+   "setup": "아군 s 서생 Lv20 능력치 [50,50,50,50,50,120] (2,6) 수계·확산·확산 2단계·재기·회춘, 병법치 80, 아군 S 경보병 (2,5) 재고 콩 1. 적 d 경보병 매력 120 (4,6) 교변 상태(magic_guard 3턴), 적 d2 경보병 매력 120 (4,7). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 대조 B_d = d의 교변을 뺀 fork의 rawDamage(수몰), B_d2 = rawDamage(수몰) — 둘 다 회복 전(재기 0)에 잰다.",
+   "action": "s 병력 = 최대 − 1,600, S가 s에게 콩. 수몰(terrain_water)을 d가 선 칸 (4,6)에 쓰는 명령의 Preview, 실제 시전. 끝난 뒤 s의 재기 누적(UnitView).",
+   "expect": {
+    "lost": 1600,
+    "heal": 1600,
+    "ward": 0.3,
+    "d_at4000": 110,
+    "d2_k": 1.0,
+    "d2_at100": 100,
+    "comeback_after": 0
+   },
+   "calc": "회복(0.12절): 콩 800 → 받는 쪽 회춘 ×2 = 1,600 → 잃은 1,600까지 → 실제 1,600 → 재기 누적 1,600. 수몰 = 수계 지형 책략(확산 2단계, 3×3, Coeff 0.25). 주 대상 d(그 칸에 선 유닛)의 첫 타 K = 1 + min(1, 1,600/최대(s)) − 교변 0.3(0.4 감산표 \"교변 상태 + 책략방어\") → floor(B_d×K). 최대 4,000이면 1 + 0.4 − 0.3 = 1.1 → 표 값 110. d2는 주 대상이 아니라 K 1.0. 예측 = 실제 첫 타(D-523·D-643). 시전 시작에 재기 전부 소모(D-126) → 0. 평지라 수계 속성 지형 0(ElementTerrain water: s·w만).",
+   "doc": "문제와해결 P-431 / 결정 D-523·D-643·D-126·D-641 / rules-traits.md 0.4·0.12·1.2 회춘·재기",
+   "decisions": [
+    "D-523",
+    "D-643",
+    "D-126",
+    "D-641"
+   ],
+   "go": "TestV6X_CellAim/X-comeback-2"
+  }
+ ]
+}

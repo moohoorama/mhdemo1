@@ -69,6 +69,9 @@ func TestEditorTraitChoicesBelongToOfficer(t *testing.T) {
 		base := content.Spawn{Character: id}
 		traits := g.editorPreview(base).Traits
 		owned := append([]string{}, c.Traits...)
+		for t := range c.TraitAt { // ver6: what it holds from a level on is offered too (조조's 다재다능)
+			owned = append(owned, t)
+		}
 		for _, eq := range c.Equipment {
 			owned = append(owned, d.Equipment[eq].Traits...)
 		}

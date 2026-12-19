@@ -1,0 +1,4166 @@
+{
+ "note": "영역 E(부관·장비·학습 경로) 사례. 손계산은 각 calc, 표는 docs/ver6/tests-E.md. 생성기: result/20261219/20261219-ver6-growth-impl/tests-E/gen_expected_E.py",
+ "cases": [
+  {
+   "id": "E-deputy_appoint-1",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병 Lv20 (5,6), 특성 없음. 후보 b: 경보병 Lv20 (9,9), 능력치 전부 10, 배운 특성 [대각공격, 구휼]. 출전 준비 화면처럼 전투를 잠시 멈추고(phase scenario) 부관 명령을 낸다.",
+   "action": "a가 b를 부관으로 지정 → 거부 확인 → a에게 부관임명을 배우게 하고 다시 지정.",
+   "expect": {
+    "refusal": "DeputyUnavailable",
+    "deputy": "b",
+    "shared_traits": [
+     "diagonal",
+     "relief"
+    ],
+    "shared_skills": [
+     "minor_supply",
+     "petition"
+    ]
+   },
+   "calc": "부관을 두는 쪽(주장)이 부관임명을 가져야 한다(8.1, 현행 CanDeputize) → 첫 명령은 DeputyUnavailable. 배운 뒤 지정되고, 부관이 배운 특성 [대각공격, 구휼]은 개수 제한 없이 주장 특성에 더해진다(8.1). 구휼이 여는 소보급·헌책은 주장 자신의 기술처럼 쓴다(8.1 마지막 항).",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 0.11 / ver6_concept.md §5",
+   "decisions": [
+    "D-155",
+    "D-217",
+    "D-490"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-1"
+  },
+  {
+   "id": "E-deputy_appoint-2",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "boundary",
+   "related": [
+    "brace_prep_2"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병, 배운 특성 [부관임명, 대비 1단계]. 부관(능력치 10): 배운 특성 [대비 1, 대비 2, 대각공격, 독공, 탈취, 근접사격, 다재다능, 도술].",
+   "action": "a의 특성 목록을 읽는다.",
+   "expect": {
+    "has": [
+     "deputy_appoint",
+     "brace_prep_2",
+     "diagonal",
+     "venom",
+     "plunder",
+     "close_shot",
+     "versatile",
+     "taoism"
+    ],
+    "lacks": [
+     "brace_prep"
+    ]
+   },
+   "calc": "같은 무리(대비)는 출처 무관 최고 단계 하나만 남는다(TraitHighest) → 대비 2단계만, 1단계는 목록에 없다. 서로 다른 특성 6종은 개수 제한 없이 모두 공유(8.1).",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 0.11",
+   "decisions": [
+    "D-155",
+    "D-217"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-2"
+  },
+  {
+   "id": "E-deputy_appoint-3",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "boundary",
+   "related": [
+    "resolve_strike",
+    "imperial_hp",
+    "mengde_notes"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병 (5,6), 부관임명. 부관(능력치 10, 경보병)이 헌원검·제황갑·맹덕신서를 입었다. 적 d (6,6). 대조: 부관 없는 같은 a. 난수: 명중 0, 치명 99, 연타 99.",
+   "action": "a의 특성·최대 병력·병법치 회복·치명률을 대조와 비교하고, a가 d를 공격한다.",
+   "expect": {
+    "lacks": [
+     "resolve_strike",
+     "imperial_hp",
+     "mengde_notes"
+    ],
+    "forced_chance": 100,
+    "crit": false
+   },
+   "calc": "부관의 장비 특성은 공유하지 않는다(8.1, D-217). 회심·제황·신서가 a에 없고 최대 병력(제황 ×2 없음)·회복(+10 없음)·치명률(확정 100 아님)이 대조와 같다. 부관 능력치가 전부 낮아 섞기 없음. 치명 난수 99 → 자연 치명(10%)으로는 치명이 아니다.",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 0.11 / ver6_concept.md §5",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-3"
+  },
+  {
+   "id": "E-deputy_appoint-4",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "combo",
+   "related": [
+    "focus_3"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 서생 (5,6), 부관임명, 부관 서생(능력치 10). 아군 b (6,6) 사방, c (6,7) 대각. 두 경우: ① 주장이 학창의·강, ② 부관이 학창의·강. 상태를 모두 지운 뒤 다음 아군 차례까지 넘긴다.",
+   "action": "자기 차례 시작의 자동 강화를 읽는다.",
+   "expect": {
+    "leader_worn": {
+     "a": {
+      "mind": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     },
+     "b": {
+      "mind": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     },
+     "c": {
+      "mind": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     }
+    },
+    "deputy_worn": {
+     "a": {
+      "mind": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     },
+     "b": {
+      "mind": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     },
+     "c": {
+      "mind": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "학창의·강 = 집중 3단계(장비 전용): 매 자기 차례 자신과 사방 4칸 아군 정신력·사기 강화 3턴(+20, 11.2 표). ① a·b는 [3, 20], 대각 c는 사방 밖이라 없음. ② 부관 장비 특성은 공유되지 않으므로(D-217) 아무에게도 없음.",
+   "doc": "rules-systems.md 11.2 학창의·강 / 8.1 / ver6_concept.md §8 장비 유지",
+   "decisions": [
+    "D-148",
+    "D-203",
+    "D-217"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-4"
+  },
+  {
+   "id": "E-deputy_appoint-5",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "combo",
+   "related": [
+    "lone_warrior",
+    "fire"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병 (5,6), 부관임명. 부관: 서생(서생 계통 → 무료 화계), 능력치 10, 배운 특성 [일기당천]. 적 d (12,6) 멀리. 그 뒤 아군 b를 (6,7)에 놓는다.",
+   "action": "a의 공격력을 b 배치 전·후로 읽고, a의 기술 목록을 본다.",
+   "expect": {
+    "alone_k": 1.1,
+    "with_ally_k": 1.0,
+    "free_skill": "scorch"
+   },
+   "calc": "발동 조건은 주장 부대 기준(0.11, 8.1). 일기당천(부관)은 a 주변 8칸에 아군이 없을 때 공격 계수 +0.1 → floor(A×1.1)(A = 부관의 일기당천을 뺀 대조 공격력). b가 a 대각에 서면 조건 불충족 → A. 부관의 무료 특성(화계)도 공유(D-204·8.1 traits 식 FreeTrait(d)) → a 기술에 초열.",
+   "doc": "rules-systems.md 3절·8.1 / rules-traits.md 0.8·0.11",
+   "decisions": [
+    "D-204",
+    "D-217"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-5"
+  },
+  {
+   "id": "E-deputy_appoint-6",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 친위대 Lv20, 관우 능력치 [100,98,79,65,85,92], 부관임명. 부관: 군사, 제갈량 능력치 [98,38,100,82,96,95]. 대조: 부관 없는 a.",
+   "action": "a의 반영 능력치(편성 화면 값)·최대 병법치·회복·정신력을 읽는다.",
+   "expect": {
+    "leader_stats": [
+     100,
+     98,
+     79,
+     65,
+     85,
+     92
+    ],
+    "deputy_stats": [
+     98,
+     38,
+     100,
+     82,
+     96,
+     95
+    ],
+    "ratio": 0.93,
+    "attrs": [
+     100,
+     98,
+     98,
+     80,
+     95,
+     94
+    ],
+    "max_mp": 104,
+    "recovery": 16,
+    "control_recovery": 11,
+    "mind": 439,
+    "control_mind": 346
+   },
+   "calc": "반영률 a = (92×2 + 95)/300 = 0.93(기획서 5절). 부관이 높은 항목만 섞는다: 지력 79 + (100−79)×0.93 = 98.53 → 표시 98, 민첩 65×0.07 + 82×0.93 = 80.81 → 80, 사기 85×0.07 + 96×0.93 = 95.23 → 95, 매력 92×0.07 + 95×0.93 = 94.79 → 94. 통솔·무력은 관우가 높아 그대로. 최대 병법치 floor(24 + 8×400/(140−100)) = 104. 회복 floor(2 + 1.5×400/(140−98.53)) = floor(2 + 14.468) = 16(단독 floor(2 + 600/61) = 11). 정신력 floor(30×(400/41.47 + 5)) = floor(439.37) = 439(단독 floor(30×(400/61+5)) = 346): 98.53을 내림 전 그대로 쓴다.",
+   "doc": "ver6_concept.md §5 관우와 제갈량 / rules-systems.md 8.3·8.4 반영률 / rules-traits.md 0.14 군략·공격술 연쇄",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-6"
+  },
+  {
+   "id": "E-deputy_appoint-7",
+   "trait": "deputy_appoint",
+   "name": "부관임명",
+   "kind": "combo",
+   "related": [
+    "exhort",
+    "exhort_2",
+    "exhort_3"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병 (5,6), 부관임명, 부관(능력치 10). 경우: 주장이 병법입문 / 병법입문·강 / 병법입문·극을 입음, 부관이 병법입문·극을 입음.",
+   "action": "a의 기술 목록에서 독려 책략 7종(분기·견고·기민·고양·강행·분발·강진)을 확인한다.",
+   "expect": {
+    "exhort_skills": [
+     "rouse",
+     "harden",
+     "swift_wit",
+     "uplift",
+     "forced_march",
+     "rally",
+     "fortify_line"
+    ],
+    "worn": {
+     "tactics_primer": [
+      "rouse",
+      "harden",
+      "swift_wit",
+      "uplift",
+      "forced_march"
+     ],
+     "tactics_primer_2": [
+      "rouse",
+      "harden",
+      "swift_wit",
+      "uplift",
+      "forced_march",
+      "rally"
+     ],
+     "tactics_primer_3": [
+      "rouse",
+      "harden",
+      "swift_wit",
+      "uplift",
+      "forced_march",
+      "rally",
+      "fortify_line"
+     ]
+    }
+   },
+   "calc": "장비 조율(11.2, 기획서 8절): 병법입문 = 독려 1단계 → 분기·견고·기민·고양·강행 5종. 병법입문·강 = 독려 2단계(장비 전용) → + 분발. 병법입문·극 = 독려 3단계 → + 강진(7종). 부관이 입으면 장비 특성 미공유 → 0종.",
+   "doc": "rules-systems.md 11.2 병법입문 / ver6_concept.md §7 유비의 독려 표 / §8 장비별 조율안",
+   "decisions": [
+    "D-148",
+    "D-203",
+    "D-217"
+   ],
+   "go": "TestV6E_DeputyAppoint/E-deputy_appoint-7"
+  },
+  {
+   "id": "E-benevolence-1",
+   "trait": "benevolence",
+   "name": "용인술",
+   "kind": "single",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병, 유비 능력치 [91,76,82,75,87,99], 배운 특성 [부관임명, 용인술]. 부관: 관우 능력치 [100,98,79,65,85,92].",
+   "action": "a의 반영 능력치(DeputyStats)를 읽는다.",
+   "expect": {
+    "leader_class": "light_infantry",
+    "leader_stats": [
+     91,
+     76,
+     82,
+     75,
+     87,
+     99
+    ],
+    "leader_traits": [
+     "deputy_appoint",
+     "benevolence"
+    ],
+    "leader_equip": [],
+    "deputy_stats": [
+     100,
+     98,
+     79,
+     65,
+     85,
+     92
+    ],
+    "deputy_traits": [],
+    "ratio": 1.0,
+    "attrs": [
+     110,
+     108,
+     89,
+     75,
+     95,
+     102
+    ]
+   },
+   "calc": "용인술: 부관 여섯 능력치를 +10으로 본다 → 110/108/89/75/95/102. a = (99×2 + 102)/300 = 1.0. 부관+10 > 주장인 항목만 주장×0 + (부관+10)×1: 통솔 110, 무력 108, 지력 89, 사기 95, 매력 102. 민첩 75 = 75는 '높을 때만'이 아니므로 주장 값 75.",
+   "doc": "rules-systems.md 8.3·8.4 용인술 예시 / ver6_concept.md §7 유비",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_Benevolence/E-benevolence-1"
+  },
+  {
+   "id": "E-benevolence-2",
+   "trait": "benevolence",
+   "name": "용인술",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같되 용인술을 부관(관우)이 배웠고 주장 유비는 부관임명만.",
+   "action": "a의 반영 능력치를 읽는다.",
+   "expect": {
+    "leader_class": "light_infantry",
+    "leader_stats": [
+     91,
+     76,
+     82,
+     75,
+     87,
+     99
+    ],
+    "leader_traits": [
+     "deputy_appoint"
+    ],
+    "leader_equip": [],
+    "deputy_stats": [
+     100,
+     98,
+     79,
+     65,
+     85,
+     92
+    ],
+    "deputy_traits": [
+     "benevolence",
+     "deputy_appoint"
+    ],
+    "ratio": 0.9667,
+    "attrs": [
+     99,
+     97,
+     82,
+     75,
+     87,
+     99
+    ]
+   },
+   "calc": "용인술은 주장 본인 것만 센다(8.3, 현행 ownFx) → +10 없음. a = (99×2 + 92)/300 = 0.9667. 통솔 91×0.0333 + 100×0.9667 = 99.7 → 99, 무력 76×0.0333 + 98×0.9667 = 97.27 → 97, 지력·민첩·사기·매력은 부관이 낮아 82/75/87/99.",
+   "doc": "rules-systems.md 8.3",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_Benevolence/E-benevolence-2"
+  },
+  {
+   "id": "E-benevolence-3",
+   "trait": "benevolence",
+   "name": "용인술",
+   "kind": "combo",
+   "related": [
+    "silk_grace",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 서생, 능력치 [91,76,82,75,87,80], 부관임명·용인술, 비단 도포(풍채 매력 +10) 착용. 부관: 관우. 대조: 같은 준비에서 비단 도포의 특성만 뺀 사본.",
+   "action": "a의 반영 능력치를 본편·대조에서 읽는다.",
+   "expect": {
+    "leader_class": "scholar",
+    "leader_stats": [
+     91,
+     76,
+     82,
+     75,
+     87,
+     80
+    ],
+    "leader_traits": [
+     "deputy_appoint",
+     "benevolence"
+    ],
+    "leader_equip": [
+     "silk_robe"
+    ],
+    "deputy_stats": [
+     100,
+     98,
+     79,
+     65,
+     85,
+     92
+    ],
+    "deputy_traits": [],
+    "ratio": 0.94,
+    "attrs": [
+     108,
+     106,
+     88,
+     75,
+     94,
+     101
+    ],
+    "control_attrs": [
+     107,
+     103,
+     88,
+     75,
+     93,
+     99
+    ]
+   },
+   "calc": "주장 매력은 풍채로 90 → a = (90×2 + 102)/300 = 0.94. 통솔 91×0.06 + 110×0.94 = 108.86 → 108, 무력 4.56 + 101.52 = 106.08 → 106, 지력 4.92 + 83.66 = 88.58 → 88, 민첩 75, 사기 5.22 + 89.3 = 94.52 → 94, 매력(90 < 102) 5.4 + 95.88 = 101.28 → 101. 대조(매력 80): a = (160 + 102)/300 = 0.8733 → 107.59/103.95/88.11/75/93.99/99.21 → 107/103/88/75/93/99.",
+   "doc": "rules-systems.md 8.3 / rules-traits.md 1.5 풍채 / 현행 data 풍채 설명(부관 보정률)",
+   "decisions": [
+    "D-217",
+    "D-492"
+   ],
+   "go": "TestV6E_Benevolence/E-benevolence-3"
+  },
+  {
+   "id": "E-benevolence-4",
+   "trait": "benevolence",
+   "name": "용인술",
+   "kind": "boundary",
+   "related": [
+    "silk_grace",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 서생, 유비 능력치 [91,76,82,75,87,99], 부관임명·용인술, 비단 도포. 부관: 관우. 대조: 비단 도포 특성만 뺀 사본.",
+   "action": "a의 반영 능력치를 읽는다(반영률이 1을 넘는 경우).",
+   "expect": {
+    "leader_class": "scholar",
+    "leader_stats": [
+     91,
+     76,
+     82,
+     75,
+     87,
+     99
+    ],
+    "leader_traits": [
+     "deputy_appoint",
+     "benevolence"
+    ],
+    "leader_equip": [
+     "silk_robe"
+    ],
+    "deputy_stats": [
+     100,
+     98,
+     79,
+     65,
+     85,
+     92
+    ],
+    "deputy_traits": [],
+    "ratio": 1.0667,
+    "attrs": [
+     111,
+     110,
+     89,
+     75,
+     95,
+     109
+    ],
+    "control_attrs": [
+     110,
+     108,
+     89,
+     75,
+     95,
+     102
+    ]
+   },
+   "calc": "매력 99 + 풍채 10 = 109 → a = (109×2 + 102)/300 = 1.0667. 명세는 a의 상한을 두지 않으므로(현행 유지, D-492) 주장×(1−a) + (부관+10)×a: 통솔 91×(−0.0667) + 110×1.0667 = 111.27 → 111, 무력 −5.07 + 115.2 = 110.13 → 110, 지력 −5.47 + 94.93 = 89.47 → 89, 민첩 75, 사기 −5.8 + 101.33 = 95.53 → 95, 매력 109 > 102 → 109. 대조(매력 99): 1단계와 같은 110/108/89/75/95/102.",
+   "doc": "rules-systems.md 8.3 (상한 없음) / 결정 D-492 / 문제 P-191",
+   "decisions": [
+    "D-217",
+    "D-492"
+   ],
+   "go": "TestV6E_Benevolence/E-benevolence-4"
+  },
+  {
+   "id": "E-agility_increase-1",
+   "trait": "agility_increase",
+   "name": "순발력 증가",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20, 능력치 50, 배운 특성 [순발력 증가]. 대조: 같은 a에서 순발력 증가를 뺀 fork.",
+   "action": "a의 전투 순발력을 읽는다.",
+   "expect": {
+    "k": 1.1,
+    "at343": 377
+   },
+   "calc": "순발 계수 = 1 + 0.1(순발력 증가) → floor(B×1.1), B = 대조 순발력. 표: B 343이면 floor(377.3) = 377.",
+   "doc": "rules-traits.md 0.8·1.5 순발력 증가",
+   "decisions": [
+    "D-107"
+   ],
+   "go": "TestV6E_AgilityIncrease/E-agility_increase-1"
+  },
+  {
+   "id": "E-agility_increase-2",
+   "trait": "agility_increase",
+   "name": "순발력 증가",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병, 배운 특성 [부관임명, 순발력 증가]. 부관(능력치 10)도 순발력 증가를 배움. 대조: 둘 다 뺀 fork.",
+   "action": "a의 전투 순발력을 읽는다.",
+   "expect": {
+    "k": 1.1
+   },
+   "calc": "같은 특성은 출처 무관 한 번(0.11), 현행의 stat_increase 주장·부관 합산 예외 폐지(8.2) → +0.1만: floor(B×1.1). 현행은 0.2를 더해 floor(B×1.2).",
+   "doc": "rules-systems.md 8.2·8.4 stat_increase / rules-traits.md 0.11 / ver6_concept.md §5",
+   "decisions": [
+    "D-155",
+    "D-217"
+   ],
+   "go": "TestV6E_AgilityIncrease/E-agility_increase-2"
+  },
+  {
+   "id": "E-agility_increase-3",
+   "trait": "agility_increase",
+   "name": "순발력 증가",
+   "kind": "combo",
+   "related": [
+    "spell_lower_agility",
+    "exhort"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 경보병, 순발력 증가. 변형 ① 적의 순발력 저하로 순발력 약화(−20, 3턴), ② 기민으로 순발력 강화(+20, 3턴). 대조: 특성·상태를 뺀 fork.",
+   "action": "a의 전투 순발력을 읽는다.",
+   "expect": {
+    "variants": {
+     "debuff": {
+      "status": -20,
+      "k": 0.9,
+      "at343": 308
+     },
+     "buff": {
+      "status": 20,
+      "k": 1.3,
+      "at343": 445
+     }
+    }
+   },
+   "calc": "정신·순발·사기 계수 = 1 + 강화·약화(±0.2) + 순발력 증가(0.1)를 합산(0.8, 현행 곱셈에서 바뀜). ① 1 + 0.1 − 0.2 = 0.9 → floor(B×0.9)(343이면 308; 현행 floor(377×0.8) = 301). ② 1.3 → floor(B×1.3)(343이면 445; 현행 floor(377×1.2) = 452).",
+   "doc": "rules-traits.md 0.8 현행에서 바뀜",
+   "decisions": [
+    "D-107"
+   ],
+   "go": "TestV6E_AgilityIncrease/E-agility_increase-3"
+  },
+  {
+   "id": "E-silk_grace-1",
+   "trait": "silk_grace",
+   "name": "풍채",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 Lv20, 능력치 50, 비단 도포 착용. 대조 ①: 비단 도포 특성만 뺀 사본에서 매력 60인 같은 a. 대조 ②: 같은 사본에서 매력 50.",
+   "action": "a의 매력(반영 능력치)과 최대 병력을 읽는다.",
+   "expect": {
+    "charm": 60
+   },
+   "calc": "풍채(장비 전용): 매력 +10 → 60. 최대 병력은 매력으로 계산하므로 매력 60인 장수(같은 장비 보너스)의 최대 병력과 같고, 특성 없는 도포(매력 50)보다 크다.",
+   "doc": "rules-traits.md 1.5 풍채 / rules-systems.md 11.2 비단 도포",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_HPScale/E-silk_grace-1"
+  },
+  {
+   "id": "E-silk_grace-2",
+   "trait": "silk_grace",
+   "name": "풍채",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 서생, 능력치 50, 부관임명. 부관: 서생 [60,60,60,60,60,55]이 비단 도포를 입음.",
+   "action": "a의 반영 능력치와 특성을 읽는다.",
+   "expect": {
+    "deputy_stats": [
+     60,
+     60,
+     60,
+     60,
+     60,
+     55
+    ],
+    "ratio": 0.5167,
+    "attrs": [
+     55,
+     55,
+     55,
+     55,
+     55,
+     52
+    ]
+   },
+   "calc": "부관의 장비 특성(풍채)은 공유되지 않고 반영률의 부관 매력에도 들어가지 않는다 → 부관 매력 55. a = (50×2 + 55)/300 = 0.5167. 다섯 능력치 50×0.4833 + 60×0.5167 = 55.17 → 55, 매력 50×0.4833 + 55×0.5167 = 52.58 → 52. (풍채가 섞였다면 a = 0.55, 매력 58.)",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 1.5 풍채 조건",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_HPScale/E-silk_grace-2"
+  },
+  {
+   "id": "E-silk_grace-3",
+   "trait": "silk_grace",
+   "name": "풍채",
+   "kind": "combo",
+   "related": [
+    "noble_house"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생, 능력치 50, 배운 특성 [명가], 비단 도포. 대조: 비단 도포 특성만 뺀 사본에서 매력 60, 명가 없음.",
+   "action": "a의 최대 병력을 읽는다.",
+   "expect": {
+    "charm": 60,
+    "hp_k": 1.5
+   },
+   "calc": "풍채 매력 +10이 먼저 병력 식에 들어가고 그 뒤 명가 ×1.5 → floor(B60×1.5), B60 = 매력 60 대조의 최대 병력.",
+   "doc": "rules-traits.md 1.5 풍채·명가",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_HPScale/E-silk_grace-3"
+  },
+  {
+   "id": "E-noble_house-1",
+   "trait": "noble_house",
+   "name": "명가",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20, 능력치 50, 명가. 대조: 명가를 뺀 fork.",
+   "action": "a의 최대 병력을 읽는다.",
+   "expect": {
+    "hp_k": 1.5,
+    "at2000": 3000
+   },
+   "calc": "명가: 최대 병력 1.5배 → floor(B×1.5).",
+   "doc": "rules-traits.md 1.5 명가 / ver6_officer_styles.md 원소",
+   "decisions": [],
+   "go": "TestV6E_HPScale/E-noble_house-1"
+  },
+  {
+   "id": "E-noble_house-2",
+   "trait": "noble_house",
+   "name": "명가",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint",
+    "imperial_hp"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병, 부관임명. 부관(능력치 10): 명가를 배웠고 제황갑을 입음. 대조: 부관 없는 a.",
+   "action": "a의 최대 병력과 특성을 읽는다.",
+   "expect": {
+    "hp_k": 1.5
+   },
+   "calc": "부관이 배운 특성(명가)은 공유되고 부관 장비(제황)는 아니다(8.1) → floor(B×1.5)(×2.5 아님).",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 0.11",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_HPScale/E-noble_house-2"
+  },
+  {
+   "id": "E-noble_house-3",
+   "trait": "noble_house",
+   "name": "명가",
+   "kind": "combo",
+   "related": [
+    "iron_armor"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv30 (5,6). 적 d (6,6): 경보병 Lv20, 명가·철갑. 난수: 명중 0, 치명 99, 연타 99.",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "hp_k": 1.5,
+    "bulwark": 0.2
+   },
+   "calc": "d 최대 병력 = floor(B×1.5)(명가). 철갑 기준 = 최대 병력×0.2(명가 반영). 한 타격 raw가 기준 T를 넘으면 T + (raw − T)/2 → floor. 준비에서 raw > T를 확인한다.",
+   "doc": "rules-traits.md 0.2 철갑 / 1.5 명가",
+   "decisions": [],
+   "go": "TestV6E_HPScale/E-noble_house-3"
+  },
+  {
+   "id": "E-imperial_hp-1",
+   "trait": "imperial_hp",
+   "name": "제황",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20, 제황갑 착용. 대조: 제황갑 특성만 뺀 사본(장비 보너스 유지)에서 같은 a.",
+   "action": "a의 최대 병력을 읽는다.",
+   "expect": {
+    "hp_k": 2.0
+   },
+   "calc": "제황(장비 전용): 최대 병력 2배(+100%) → floor(B×2). 명가 통합 미적용(통합 보류).",
+   "doc": "rules-traits.md 1.5 제황 / rules-systems.md 11.2 제황갑 / ver6_concept.md §8 통합 보류",
+   "decisions": [
+    "D-119",
+    "D-148"
+   ],
+   "go": "TestV6E_HPScale/E-imperial_hp-1"
+  },
+  {
+   "id": "E-imperial_hp-2",
+   "trait": "imperial_hp",
+   "name": "제황",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병, 부관임명. 부관(능력치 10)이 제황갑을 입음. 대조: 부관 없는 a.",
+   "action": "a의 최대 병력을 읽는다.",
+   "expect": {
+    "hp_k": 1.0
+   },
+   "calc": "부관 장비 특성은 공유되지 않는다 → 대조와 같다.",
+   "doc": "rules-systems.md 8.1",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_HPScale/E-imperial_hp-2"
+  },
+  {
+   "id": "E-imperial_hp-3",
+   "trait": "imperial_hp",
+   "name": "제황",
+   "kind": "combo",
+   "related": [
+    "noble_house"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병, 명가 + 제황갑. 대조: 제황갑 특성만 뺀 사본, 명가 없음.",
+   "action": "a의 최대 병력을 읽는다.",
+   "expect": {
+    "hp_k": 2.5
+   },
+   "calc": "제황(+1.0)과 명가(+0.5)는 서로 다른 특성이라 합산 → ×2.5 → floor(B×2.5).",
+   "doc": "rules-traits.md 1.5 명가 조건(제황과 합산 +150%)",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_HPScale/E-imperial_hp-3"
+  },
+  {
+   "id": "E-silk_kerchief-1",
+   "trait": "silk_kerchief",
+   "name": "윤건",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20, 제갈건 착용. 대조: 장비를 벗긴 fork.",
+   "action": "a의 최대 병법치를 읽는다.",
+   "expect": {
+    "max_mp_plus": 30
+   },
+   "calc": "윤건(장비 전용): 최대 병법치 +30 → 대조 + 30(제갈건 보너스는 정신 +1뿐이라 병법치 식에 영향 없음).",
+   "doc": "rules-traits.md 1.5 윤건 / rules-systems.md 11.2 제갈건",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_ManaGear/E-silk_kerchief-1"
+  },
+  {
+   "id": "E-silk_kerchief-2",
+   "trait": "silk_kerchief",
+   "name": "윤건",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① 주장 a: 부관임명, 부관(능력치 10)이 제갈건 착용, 대조는 부관 없는 a. ② a가 제갈건을 입고 병법치 = 옛 최대(대조) + 25에서 다음 자기 차례까지.",
+   "action": "① 최대 병법치 비교, ② 차례 시작 병법치 회복 뒤 병법치.",
+   "expect": {
+    "max_mp_plus": 30,
+    "start_over_old_max": 25
+   },
+   "calc": "① 부관 장비 미공유 → 대조와 같음. ② 회복(경보병 8)은 새 최대(옛 + 30)까지만: min(옛+30, 옛+25+8) = 옛 + 30.",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 0.13 병법치 회복",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_ManaGear/E-silk_kerchief-2"
+  },
+  {
+   "id": "E-silk_kerchief-3",
+   "trait": "silk_kerchief",
+   "name": "윤건",
+   "kind": "combo",
+   "related": [
+    "mp_attack"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병, 공격술 + 제갈건, 병법치 = 최대(+30 포함). 대조: 공격술을 뺀 fork의 공격력 A.",
+   "action": "a의 전투 공격력을 읽는다.",
+   "expect": {
+    "max_mp_plus": 30,
+    "per_point": 0.0025,
+    "kerchief_share": 0.075
+   },
+   "calc": "공격 계수 = 1 + 0.0025×P, P = min(현재, 최대) = 최대(대조 + 30) → floor(A×(1 + 0.0025×최대)). 윤건 +30은 상한을 0.0025×30 = +7.5%p 올린다.",
+   "doc": "rules-traits.md 0.8 병법치 비례 / 1.5 윤건",
+   "decisions": [
+    "D-107"
+   ],
+   "go": "TestV6E_ManaGear/E-silk_kerchief-3"
+  },
+  {
+   "id": "E-mengde_notes-1",
+   "trait": "mengde_notes",
+   "name": "신서",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20, 맹덕신서 착용, 병법치 0. 대조: 장비를 벗긴 fork의 회복량 R.",
+   "action": "다음 자기 차례 시작까지 넘긴다.",
+   "expect": {
+    "recovery_plus": 10
+   },
+   "calc": "신서(장비 전용): 매 차례 병법치 회복 +10 → 회복량 R + 10, 차례 시작 병법치 = min(최대, R + 10).",
+   "doc": "rules-traits.md 1.5 신서 / 0.13",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_ManaGear/E-mengde_notes-1"
+  },
+  {
+   "id": "E-mengde_notes-2",
+   "trait": "mengde_notes",
+   "name": "신서",
+   "kind": "boundary",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 부관임명, 부관(능력치 10)이 맹덕신서 착용. 대조: 부관 없는 a.",
+   "action": "a의 회복량을 읽는다.",
+   "expect": {
+    "recovery_plus": 0
+   },
+   "calc": "부관 장비 미공유 → 대조 + 0.",
+   "doc": "rules-systems.md 8.1",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6E_ManaGear/E-mengde_notes-2"
+  },
+  {
+   "id": "E-mengde_notes-3",
+   "trait": "mengde_notes",
+   "name": "신서",
+   "kind": "combo",
+   "related": [
+    "foresight",
+    "foresight_2",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 경보병, 부관임명, 맹덕신서 착용. 부관(능력치 10): 군략 1·2단계. 대조: 장비 벗기고 부관 군략을 뺀 fork의 회복량 R.",
+   "action": "a의 회복량과 전투 시작 병법치를 읽는다.",
+   "expect": {
+    "recovery_plus": 20,
+    "start_share": 0.5
+   },
+   "calc": "군략 2단계(부관, 공유) +10과 신서(주장 장비) +10은 서로 다른 특성의 같은 효과라 합산 → R + 20(8.2·8.4). 부관의 군략 1단계: 주장 병법치를 최대의 절반으로 시작 → floor(최대×0.5).",
+   "doc": "rules-systems.md 8.2·8.4 군략+신서 / ver6_concept.md §5",
+   "decisions": [
+    "D-155",
+    "D-217"
+   ],
+   "go": "TestV6E_ManaGear/E-mengde_notes-3"
+  },
+  {
+   "id": "E-meditate_art-1",
+   "trait": "meditate_art",
+   "name": "명상",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20, 삼략 착용, 병력 최대, 병법치 0.",
+   "action": "a가 명상을 자신에게 쓴다.",
+   "expect": {
+    "skill": "meditate",
+    "hp_share": 0.05,
+    "mp_share": 0.2
+   },
+   "calc": "명상: 병력 ceil(최대 병력×0.05)를 내고 병법치 floor(최대 병법치×0.2)를 얻는다(현행 HPCost 0.05·Coeff 0.2).",
+   "doc": "rules-traits.md 1.5 명상 / rules-systems.md 11.2 삼략",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_Meditate/E-meditate_art-1"
+  },
+  {
+   "id": "E-meditate_art-2",
+   "trait": "meditate_art",
+   "name": "명상",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 삼략. ① 병력 = 비용 c, ② 병력 = c + 1, ③ 병법치 = 최대 − 3.",
+   "action": "각각 명상을 쓴다.",
+   "expect": {
+    "skill": "meditate",
+    "hp_share": 0.05,
+    "refusal": "InsufficientHP",
+    "hp_left": 1,
+    "mp_room": 3
+   },
+   "calc": "① 남은 병력이 비용 이하면 쓸 수 없다(InsufficientHP). ② c + 1 → 병력 1. ③ 회복은 최대까지만 → 최대.",
+   "doc": "rules-traits.md 1.5 명상 (현행)",
+   "decisions": [],
+   "go": "TestV6E_Meditate/E-meditate_art-2"
+  },
+  {
+   "id": "E-meditate_art-3",
+   "trait": "meditate_art",
+   "name": "명상",
+   "kind": "combo",
+   "related": [
+    "reprisal",
+    "fighting_spirit"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 삼략, 보복. 별도로 삼략 + 투지인 a. 둘 다 병법치 0.",
+   "action": "각각 명상을 쓴다.",
+   "expect": {
+    "skill": "meditate",
+    "reprisal": [
+     0,
+     0
+    ],
+    "mp_share": 0.2
+   },
+   "calc": "명상의 병력 비용은 피격이 아니다(3절 투지·보복 vs 고육·명상·독·지형, D-128) → 보복 중첩 0, 투지 +10 없음 → 병법치 = floor(최대×0.2)만.",
+   "doc": "rules-traits.md 3절·0.9 / D-128",
+   "decisions": [
+    "D-128"
+   ],
+   "go": "TestV6E_Meditate/E-meditate_art-3"
+  },
+  {
+   "id": "E-heaven_mandate-1",
+   "trait": "heaven_mandate",
+   "name": "천명",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 (5,6) 옥새 착용. 아군 b (6,7) 대각 인접, c (7,6) 거리 2. 상태를 지우고 다음 아군 차례까지.",
+   "action": "차례 시작 뒤 상태를 읽는다.",
+   "expect": {
+    "after": {
+     "a": {
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     },
+     "b": {
+      "attack": [
+       3,
+       20
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     },
+     "c": {
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "천명(장비 전용): 매 차례 주변 8칸 아군의 공격·방어·사기 강화(+20, BuffTurns 3). b만. 자신과 거리 2는 아님.",
+   "doc": "rules-traits.md 1.5 천명 / 0.13 주변 오라",
+   "decisions": [
+    "D-148",
+    "D-500"
+   ],
+   "go": "TestV6E_HeavenMandate/E-heaven_mandate-1"
+  },
+  {
+   "id": "E-heaven_mandate-2",
+   "trait": "heaven_mandate",
+   "name": "천명",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a1 (5,6)·a2 (7,6) 둘 다 옥새. 아군 b (6,6)는 둘 모두에 인접. 적 e (5,5)는 a1에 인접.",
+   "action": "다음 아군 차례 시작 뒤 상태.",
+   "expect": {
+    "after": {
+     "b": {
+      "attack": [
+       3,
+       20
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     },
+     "e": {
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     },
+     "a1": {
+      "attack": [
+       0,
+       0
+      ]
+     },
+     "a2": {
+      "attack": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "같은 종류의 오라는 받는 쪽마다 한 번(0.13) → b는 +20 한 번([3,20], 40 아님). 적은 대상 아님. a1·a2는 서로 거리 2라 받지 않음.",
+   "doc": "rules-traits.md 0.13",
+   "decisions": [
+    "D-500"
+   ],
+   "go": "TestV6E_HeavenMandate/E-heaven_mandate-2"
+  },
+  {
+   "id": "E-heaven_mandate-3",
+   "trait": "heaven_mandate",
+   "name": "천명",
+   "kind": "combo",
+   "related": [
+    "brace_prep_3"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a (5,6): 옥새 + 당예개갑·강(대비 3단계). 아군 b (6,6) 사방, c (6,7) 대각.",
+   "action": "다음 아군 차례 시작 뒤 상태.",
+   "expect": {
+    "after": {
+     "a": {
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       0,
+       0
+      ],
+      "mind": [
+       3,
+       20
+      ]
+     },
+     "b": {
+      "attack": [
+       3,
+       20
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ],
+      "mind": [
+       3,
+       20
+      ]
+     },
+     "c": {
+      "attack": [
+       3,
+       20
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ],
+      "mind": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "당예개갑·강: 매 자기 차례 자신과 사방 아군 방어·정신 강화 3턴(11.2). 천명: 주변 8칸 아군 공격·방어·사기. a는 대비 3(자신 포함)만, b는 둘 다(방어는 같은 종류 한 번), c는 대각이라 천명만.",
+   "doc": "rules-systems.md 11.2 당예개갑·강 / rules-traits.md 1.5 천명 / 0.13",
+   "decisions": [
+    "D-148",
+    "D-203"
+   ],
+   "go": "TestV6E_HeavenMandate/E-heaven_mandate-3"
+  },
+  {
+   "id": "E-heaven_mandate-4",
+   "trait": "heaven_mandate",
+   "name": "천명",
+   "kind": "combo",
+   "related": [
+    "spell_lower_attack"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a (5,6) 옥새. 아군 b (6,6)는 적의 공격력 저하로 공격력 약화(−20, 3턴). 상태를 정리한 뒤 다음 아군 차례.",
+   "action": "차례 시작 뒤 b 상태.",
+   "expect": {
+    "after": {
+     "b": {
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     }
+    }
+   },
+   "calc": "천명의 공격력 강화(+20)와 남은 약화(−20)가 상쇄되어 그 종류는 사라진다(0.10, 현행 applyStatus). 방어·사기는 새로 [3, 20].",
+   "doc": "rules-traits.md 0.10 상쇄 / 0.13",
+   "decisions": [
+    "D-109"
+   ],
+   "go": "TestV6E_HeavenMandate/E-heaven_mandate-4"
+  },
+  {
+   "id": "E-heaven_mandate-5",
+   "trait": "heaven_mandate",
+   "name": "천명",
+   "kind": "combo",
+   "related": [
+    "virtue"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a (5,6): 옥새 + 인덕. 아군 b (6,6) 인접, c (7,6)는 b에만 인접.",
+   "action": "다음 아군 차례 시작 뒤 상태.",
+   "expect": {
+    "after": {
+     "b": {
+      "attack": [
+       3,
+       20
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     },
+     "c": {
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       0,
+       0
+      ],
+      "morale": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "진형·천명·팔진도는 인덕 대상 아님(D-125, 3절) → 두 번째 중심으로 퍼지지 않는다. c는 없음.",
+   "doc": "rules-traits.md 3절 인덕 전파분 / D-125",
+   "decisions": [
+    "D-125"
+   ],
+   "go": "TestV6E_HeavenMandate/E-heaven_mandate-5"
+  },
+  {
+   "id": "E-resolve_strike-1",
+   "trait": "resolve_strike",
+   "name": "회심",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 (5,6) 헌원검 착용. 적 d (6,6). 난수: 명중 0, 치명 99, 연타 99. B = 같은 준비의 rawDamage(치명 없음, 헌원검 보너스 포함).",
+   "action": "a가 d를 일반 공격한다.",
+   "expect": {
+    "crit": true,
+    "first_k": 1.5,
+    "at100": 150
+   },
+   "calc": "회심(장비 전용): 일반 공격이 반드시 치명 → 첫 타 K = 1 + 0.5 = 1.5 → floor(B×1.5). 치명 난수 99여도 확정.",
+   "doc": "rules-traits.md 0.6 치명 확정·0.7 / 1.5 회심",
+   "decisions": [
+    "D-104",
+    "D-148"
+   ],
+   "go": "TestV6E_CertainCrit/E-resolve_strike-1"
+  },
+  {
+   "id": "E-resolve_strike-2",
+   "trait": "resolve_strike",
+   "name": "회심",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같되 a 민첩 120(연타 자연분 > 0)·매력 100, 연타 난수 0(두 타). d는 Lv30·매력 100(병력 3,360)이라 두 타를 버틴다. 이어서 적 차례에 d가 a를 공격해 a가 반격한다(연타 99).",
+   "action": "a의 두 타와 a의 반격을 읽는다.",
+   "expect": {
+    "first_k": 1.5,
+    "second_k": 1.0,
+    "counter_k": 1.0,
+    "at100": [
+     150,
+     100,
+     100
+    ]
+   },
+   "calc": "치명은 타격마다 +0.5(0.7): 첫 타 1 + 0.5 = 1.5, 둘째 타 0.5 + 0.5 = 1.0(현행은 몫 곱셈이라 0.75), 반격 0.5 + 0.5 = 1.0(현행도 가산이라 같다). 회심은 반격 등 모든 물리 타격에 걸린다(D-493).",
+   "doc": "rules-traits.md 0.4·0.7 / 결정 D-493 / 문제 P-192",
+   "decisions": [
+    "D-104",
+    "D-493"
+   ],
+   "go": "TestV6E_CertainCrit/E-resolve_strike-2"
+  },
+  {
+   "id": "E-resolve_strike-3",
+   "trait": "resolve_strike",
+   "name": "회심",
+   "kind": "combo",
+   "related": [
+    "diamond",
+    "diamond_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 헌원검. 적 d: 금강 1·2단계. 난수 sure.",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "miss": true,
+    "damage": 0
+   },
+   "calc": "확정 치명 vs 금강 2단계: 그 타격 전체가 빗나감(3절, D-112) → 피해 0.",
+   "doc": "rules-traits.md 3절",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6E_CertainCrit/E-resolve_strike-3"
+  },
+  {
+   "id": "E-resolve_strike-4",
+   "trait": "resolve_strike",
+   "name": "회심",
+   "kind": "combo",
+   "related": [
+    "versatile",
+    "fire",
+    "fire_star"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 서생, 배운 특성 [다재다능, 화계], 헌원검(다재다능으로 검 장착), 병법치 99. 적 d1 (7,6) 보통, 적 d2 (5,8) 화덕성군. 난수 sure.",
+   "action": "a가 d1에게 초열, 다음 차례 d2에게 초열.",
+   "expect": {
+    "spell_k": 1.5,
+    "d2_cell": "l--"
+   },
+   "calc": "회심: 공격 책략도 반드시 치명 → floor(Bs×1.5), Bs = rawDamage(a, d1, 초열). 화덕성군 vs 회심(화계): 피해 0, 치명·흔적 없음(3절, D-114).",
+   "doc": "rules-traits.md 1.5 회심 / 3절",
+   "decisions": [
+    "D-114",
+    "D-493"
+   ],
+   "go": "TestV6E_CertainCrit/E-resolve_strike-4"
+  },
+  {
+   "id": "E-qinggang_edge-1",
+   "trait": "qinggang_edge",
+   "name": "횡베기",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 (5,6) 청홍검. 적 d (6,6), s1 (5,5), s2 (6,7). 난수 sure. B = 각 피격자의 rawDamage.",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "share": 0.3,
+    "at100": 30
+   },
+   "calc": "횡베기: 근접 공격 때 대상 쪽(정면 좌우 90°) 자기 주변 4칸 적에게도 몫 0.3 → d floor(Bd), s1·s2 floor(B×0.3).",
+   "doc": "rules-traits.md 0.2 몫 / 1.5 횡베기",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_QinggangEdge/E-qinggang_edge-1"
+  },
+  {
+   "id": "E-qinggang_edge-2",
+   "trait": "qinggang_edge",
+   "name": "횡베기",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a (5,6) 청홍검 → d (6,6). 적 s3 (4,5)·s5 (4,6)는 a 뒤쪽, s4 (5,7)는 a 옆.",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "share": 0.3,
+    "untouched": [
+     "s3",
+     "s5"
+    ]
+   },
+   "calc": "대상 방향(1,0)과 내적 ≥ 0인 칸만(정면 칸 제외): s4 (0,1)은 맞고 floor(B×0.3), s3 (−1,−1)·s5 (−1,0)은 없음.",
+   "doc": "rules-traits.md 1.5 횡베기(대상 쪽 자기 주변 4칸)",
+   "decisions": [],
+   "go": "TestV6E_QinggangEdge/E-qinggang_edge-2"
+  },
+  {
+   "id": "E-qinggang_edge-3",
+   "trait": "qinggang_edge",
+   "name": "횡베기",
+   "kind": "combo",
+   "related": [
+    "inspire_prep",
+    "diamond_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a (5,6) 청홍검, 아군 c (4,6)가 치명타부여로 a에게 확정 치명. 적 d (6,6), s1 (5,5) 금강 1·2단계, s2 (6,7).",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "crit_k": 1.5,
+    "share": 0.3,
+    "side_at100": 45
+   },
+   "calc": "치명타부여 상태는 그 공격의 모든 타격(대상 밖 포함)을 치명으로(D-497): d floor(B×1.5), s2 floor(B×1.5×0.3)(몫은 곱셈). s1은 금강 2단계로 치명 타격 빗나감(피해 0).",
+   "doc": "rules-traits.md 0.2·0.7 / 3절 / 결정 D-497",
+   "decisions": [
+    "D-112",
+    "D-497"
+   ],
+   "go": "TestV6E_QinggangEdge/E-qinggang_edge-3"
+  },
+  {
+   "id": "E-meteor_strike-1",
+   "trait": "meteor_strike",
+   "name": "봉격 공격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 무도가 유성추 착용, 적 d (6,6) 화계. 난수 sure.",
+   "action": "a가 d를 공격하고, 적 차례에 d가 a를 공격하려 한다.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "refusal": "Disarmed"
+   },
+   "calc": "봉격 공격(장비 전용): 물리 명중 시 봉격 2턴 확정 → d.disarm [2, 0], 적 차례에 Disarmed로 거부.",
+   "doc": "rules-traits.md 1.5 봉격 공격 / D-164",
+   "decisions": [
+    "D-148",
+    "D-164"
+   ],
+   "go": "TestV6E_HitStatus/E-meteor_strike-1"
+  },
+  {
+   "id": "E-meteor_strike-2",
+   "trait": "meteor_strike",
+   "name": "봉격 공격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 무도가 유성추. ① 명중 난수 99(빗나감), ② d가 무적(호운 무적 상태, 피해 0 명중).",
+   "action": "각각 a가 d를 공격한다.",
+   "expect": {
+    "on_miss": [
+     0,
+     0
+    ],
+    "on_zero": [
+     0,
+     0
+    ]
+   },
+   "calc": "빗나가면 없음. 명중했지만 피해 0이면 명중 후속 효과 없음(D-110, 3절 '봉격/봉책/부동 공격') → disarm 없음.",
+   "doc": "rules-traits.md 3절 피해 0 명중",
+   "decisions": [
+    "D-110"
+   ],
+   "go": "TestV6E_HitStatus/E-meteor_strike-2"
+  },
+  {
+   "id": "E-hit_seal-1",
+   "trait": "hit_seal",
+   "name": "봉책 공격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 이광의 활 착용, 적 d (6,6) 화계. 난수 sure.",
+   "action": "a가 d를 공격하고, 적 차례에 d(화계, 병법치 50)가 초열을 쓰려 한다.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "refusal": "Sealed"
+   },
+   "calc": "봉책 공격(장비 전용): 물리 명중 시 봉책 2턴 확정 → d.seal [2, 0], 적 차례에 Sealed로 거부.",
+   "doc": "rules-traits.md 1.5 봉책 공격 / D-164",
+   "decisions": [
+    "D-148",
+    "D-164"
+   ],
+   "go": "TestV6E_HitStatus/E-hit_seal-1"
+  },
+  {
+   "id": "E-hit_seal-2",
+   "trait": "hit_seal",
+   "name": "봉책 공격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 이광의 활. ① 명중 난수 99(빗나감), ② d가 무적(호운 무적 상태, 피해 0 명중).",
+   "action": "각각 a가 d를 공격한다.",
+   "expect": {
+    "on_miss": [
+     0,
+     0
+    ],
+    "on_zero": [
+     0,
+     0
+    ]
+   },
+   "calc": "빗나가면 없음. 명중했지만 피해 0이면 명중 후속 효과 없음(D-110, 3절 '봉격/봉책/부동 공격') → seal 없음.",
+   "doc": "rules-traits.md 3절 피해 0 명중",
+   "decisions": [
+    "D-110"
+   ],
+   "go": "TestV6E_HitStatus/E-hit_seal-2"
+  },
+  {
+   "id": "E-hit_root-1",
+   "trait": "hit_root",
+   "name": "부동 공격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 적궁백시 착용, 적 d (6,6) 화계. 난수 sure.",
+   "action": "a가 d를 공격하고, 적 차례에 d가 (7,7)로 움직이려 한다.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "refusal": "Immobilized"
+   },
+   "calc": "부동 공격(장비 전용): 물리 명중 시 부동 2턴 확정 → d.root [2, 0], 적 차례에 Immobilized로 거부.",
+   "doc": "rules-traits.md 1.5 부동 공격 / D-164",
+   "decisions": [
+    "D-148",
+    "D-164"
+   ],
+   "go": "TestV6E_HitStatus/E-hit_root-1"
+  },
+  {
+   "id": "E-hit_root-2",
+   "trait": "hit_root",
+   "name": "부동 공격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 적궁백시. ① 명중 난수 99(빗나감), ② d가 무적(호운 무적 상태, 피해 0 명중).",
+   "action": "각각 a가 d를 공격한다.",
+   "expect": {
+    "on_miss": [
+     0,
+     0
+    ],
+    "on_zero": [
+     0,
+     0
+    ]
+   },
+   "calc": "빗나가면 없음. 명중했지만 피해 0이면 명중 후속 효과 없음(D-110, 3절 '봉격/봉책/부동 공격') → root 없음.",
+   "doc": "rules-traits.md 3절 피해 0 명중",
+   "decisions": [
+    "D-110"
+   ],
+   "go": "TestV6E_HitStatus/E-hit_root-2"
+  },
+  {
+   "id": "E-meteor_strike-3",
+   "trait": "meteor_strike",
+   "name": "봉격 공격",
+   "kind": "combo",
+   "related": [
+    "strict_order"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 무도가 유성추 (5,6). 적 d (6,6) 엄명. 난수 sure.",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "status": [
+     0,
+     0
+    ],
+    "counters": 1
+   },
+   "calc": "엄명: 상태이상에 걸리지 않음 → 봉격 없음. 봉격되지 않은 d가 같은 교환에서 반격 1타.",
+   "doc": "rules-traits.md 1.3 엄명 / 3절",
+   "decisions": [],
+   "go": "TestV6E_HitStatus/E-meteor_strike-3"
+  },
+  {
+   "id": "E-hit_seal-3",
+   "trait": "hit_seal",
+   "name": "봉책 공격",
+   "kind": "combo",
+   "related": [
+    "status_cure"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병 이광의 활 (4,6). 적 d (6,6) 화계, 적 d2 (7,6) 상태이상치료. 난수 sure.",
+   "action": "a가 d를 쏘고, 적 차례에 d2가 d에게 각성, 이어서 d가 초열.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "after_cure": [
+     0,
+     0
+    ]
+   },
+   "calc": "봉책 [2, 0] → 각성이 상태이상 해제 → d는 초열을 쓸 수 있다.",
+   "doc": "rules-traits.md 1.3 상태이상치료 / 1.5 봉책 공격",
+   "decisions": [],
+   "go": "TestV6E_HitStatus/E-hit_seal-3"
+  },
+  {
+   "id": "E-hit_root-3",
+   "trait": "hit_root",
+   "name": "부동 공격",
+   "kind": "combo",
+   "related": [
+    "composure"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병 적궁백시 (4,6). 적 d (6,6) 침착. 난수 sure.",
+   "action": "a가 d를 쏘고 적 차례로 넘긴 뒤 d가 이동.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "at_turn_start": [
+     0,
+     0
+    ]
+   },
+   "calc": "부동 [2, 0] → 침착: 자기 차례 시작에 상태이상 해제(0.13 ①) → 이동 가능.",
+   "doc": "rules-traits.md 0.13 / 1.3 침착",
+   "decisions": [],
+   "go": "TestV6E_HitStatus/E-hit_root-3"
+  },
+  {
+   "id": "E-hundred_paces-1",
+   "trait": "hundred_paces",
+   "name": "백보천양",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 (2,6) 양유기의 활. 적 d (6,6) 거리 4. 대조: 활 없는 궁병.",
+   "action": "a의 공격 사거리를 읽고 d를 공격한다.",
+   "expect": {
+    "band": [
+     2,
+     4
+    ],
+    "control_band": [
+     2,
+     3
+    ],
+    "refusal": "OutOfRange"
+   },
+   "calc": "백보천양(장비 전용): 원거리 사거리 +1 → 2~4. 대조 2~3에서는 거리 4 공격이 OutOfRange.",
+   "doc": "rules-traits.md 1.5 백보천양",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_RangedGear/E-hundred_paces-1"
+  },
+  {
+   "id": "E-hundred_paces-2",
+   "trait": "hundred_paces",
+   "name": "백보천양",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 (1,6) 양유기의 활. 적 d (6,6) 거리 5, 적 e (2,6) 거리 1.",
+   "action": "a가 d, e를 공격하려 한다.",
+   "expect": {
+    "refusal": "OutOfRange"
+   },
+   "calc": "최대 사거리는 4까지(거리 5 거부), 최소 사거리 2는 그대로(거리 1 거부).",
+   "doc": "rules-traits.md 1.5 백보천양",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-hundred_paces-2"
+  },
+  {
+   "id": "E-hundred_paces-3",
+   "trait": "hundred_paces",
+   "name": "백보천양",
+   "kind": "combo",
+   "related": [
+    "extend_prep",
+    "ranged_ward_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병 (2,6) 양유기의 활, 아군 b(서생, 사거리 확장)가 a에게 사거리 확장(+2). 적 d (8,6) 거리 6, 거울갑옷. 대조 B: 거울갑옷 특성만 뺀 사본.",
+   "action": "a가 d를 쏜다.",
+   "expect": {
+    "band": [
+     2,
+     6
+    ],
+    "k": 0.7
+   },
+   "calc": "사거리 = 3 + 백보천양 1 + 사거리 강화 2 = 6. 거울갑옷(원거리피해감소 2단계) −0.3 → floor(B×0.7).",
+   "doc": "rules-traits.md 0.4 감산 / 1.5 백보천양·사거리 확장·원거리피해감소",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-hundred_paces-3"
+  },
+  {
+   "id": "E-evade_up-1",
+   "trait": "evade_up",
+   "name": "회피율보조",
+   "kind": "single",
+   "related": [],
+   "stage": 3,
+   "opponent": false,
+   "setup": "a: 경보병 (5,6). 적 d (6,6) 의천검. 같은 능력치(순발비 1). 대조: d 장비를 벗긴 fork.",
+   "action": "a→d 명중률을 읽는다.",
+   "expect": {
+    "natural": 80,
+    "chance": 65
+   },
+   "calc": "명중 = HitCurve(1) = 80 − 회피율보조 3단계(의천검) 15 = 65.",
+   "doc": "rules-traits.md 0.5 명중 / 1.5 회피율보조",
+   "decisions": [
+    "D-118",
+    "D-148"
+   ],
+   "go": "TestV6E_RangedGear/E-evade_up-1"
+  },
+  {
+   "id": "E-evade_up-2",
+   "trait": "evade_up",
+   "name": "회피율보조",
+   "kind": "boundary",
+   "related": [],
+   "stage": 3,
+   "opponent": false,
+   "setup": "1과 같다. 명중 난수 64, 65. 별도로 서생(봉책) a가 의천검 d에게 봉책을 거는 명중률(대조: 장비 벗김).",
+   "action": "a가 d를 공격(각각).",
+   "expect": {
+    "hit_roll": 64,
+    "miss_roll": 65
+   },
+   "calc": "명중률 65 → 난수 64 명중, 65 빗나감. 회피율보조는 물리 명중만 → 책략 명중률은 대조와 같다.",
+   "doc": "rules-traits.md 0.5",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-evade_up-2"
+  },
+  {
+   "id": "E-evade_up-3",
+   "trait": "evade_up",
+   "name": "회피율보조",
+   "kind": "combo",
+   "related": [
+    "accuracy_up",
+    "footwork"
+   ],
+   "stage": 3,
+   "opponent": true,
+   "setup": "a: 공격명중률증가. 적 d: 의천검, 뒤에 보법 1단계를 배운다.",
+   "action": "a→d 명중률을 보법 전·후로 읽는다.",
+   "expect": {
+    "without_footwork": 70,
+    "chance": 60
+   },
+   "calc": "80 + 5 − 15 = 70. 보법(−10)과 의천검(−15)은 서로 다른 특성이라 합산(0.5) → 80 + 5 − 15 − 10 = 60.",
+   "doc": "rules-traits.md 0.5 / D-118",
+   "decisions": [
+    "D-118"
+   ],
+   "go": "TestV6E_RangedGear/E-evade_up-3"
+  },
+  {
+   "id": "E-ranged_ward-1",
+   "trait": "ranged_ward",
+   "name": "원거리피해감소",
+   "kind": "single",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 궁병 (3,6). 적 d (5,6) 거울갑옷. 난수 sure. 대조 B: 거울갑옷 특성만 뺀 사본의 rawDamage(방어 보너스 유지).",
+   "action": "a가 d를 쏜다.",
+   "expect": {
+    "k": 0.7,
+    "at100": 70
+   },
+   "calc": "원거리피해감소 2단계(장비 전용): 받는 원거리 물리 −0.3 → K 0.7 → floor(B×0.7).",
+   "doc": "rules-traits.md 0.4 감산 / 1.5 원거리피해감소 / rules-systems.md 11.2 거울갑옷",
+   "decisions": [
+    "D-119",
+    "D-148"
+   ],
+   "go": "TestV6E_RangedGear/E-ranged_ward-1"
+  },
+  {
+   "id": "E-ranged_ward-2",
+   "trait": "ranged_ward",
+   "name": "원거리피해감소",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 경보병 (4,6), 적 d (5,6) 거울갑옷. 대조 B: 특성 뺀 사본.",
+   "action": "a가 d를 근접 공격한다.",
+   "expect": {
+    "k": 1.0
+   },
+   "calc": "근접 타격에는 적용하지 않는다 → floor(B).",
+   "doc": "rules-traits.md 0.4 (원거리 물리만)",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-ranged_ward-2"
+  },
+  {
+   "id": "E-ranged_ward-3",
+   "trait": "ranged_ward",
+   "name": "원거리피해감소",
+   "kind": "combo",
+   "related": [
+    "palm_wind_2",
+    "fire_arrow_art"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "적 d (5,6) 거울갑옷. a: 무도가, 몰우전(장풍 2단계 장비 전용) 착용, 화시를 배움, 병법치 30. 변형: 일반 공격을 (3,6) 직선 거리 2 / (4,5) 대각 / (4,6) 직선 거리 1에서, 화시를 (3,6) 거리 2에서. 대조 B: 거울갑옷 특성 뺀 사본, 같은 자리·같은 기술.",
+   "action": "a가 d를 공격(또는 화시).",
+   "expect": {
+    "variants": {
+     "straight2": {
+      "k": 0.7
+     },
+     "diagonal": {
+      "k": 0.7
+     },
+     "straight1": {
+      "k": 1.0
+     },
+     "fire_arrow2": {
+      "k": 0.7
+     }
+    }
+   },
+   "calc": "몰우전 = 장풍 2단계(D-307): 거리 1은 기본 근접, 거리 2(대각·직선 2칸)는 원거리 물리 공격(palm_melee 보정 없음). 직선 2·대각 일반 공격은 원거리 → 거울갑옷(원거리 물리 −0.3) → K 0.7 → floor(B×0.7). 직선 1은 근접 → K 1.0 → floor(B). 화시(원거리 병법)도 거리 2에서 원거리 → K 0.7(원시·난사와 조합, 기획서 8절).",
+   "doc": "ver6_concept.md §8 몰우전 / rules-traits.md 1.3 장풍(D-307) / rules-systems.md 11.2 몰우전 / 결정 D-307",
+   "decisions": [
+    "D-148",
+    "D-203",
+    "D-307"
+   ],
+   "go": "TestV6E_RangedGear/E-ranged_ward-3"
+  },
+  {
+   "id": "E-ranged_ward-4",
+   "trait": "ranged_ward",
+   "name": "원거리피해감소",
+   "kind": "combo",
+   "related": [
+    "shield_art"
+   ],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 궁병 (3,6). 적 d (5,6): 방패술 + 거울갑옷. 대조 B': 거울갑옷 특성만 뺀 사본(방패술 유지)의 rawDamage.",
+   "action": "a가 d를 쏜다.",
+   "expect": {
+    "k": 0.7
+   },
+   "calc": "방패술은 원거리 피격 때 방어 계수 +0.1(B'에 들어감), 거울갑옷은 K −0.3 → floor(B'×0.7). 통합 보류라 둘 다 적용(D-119).",
+   "doc": "rules-traits.md 0.2·0.4 / 2절 장비 전용으로 남는 것",
+   "decisions": [
+    "D-119"
+   ],
+   "go": "TestV6E_RangedGear/E-ranged_ward-4"
+  },
+  {
+   "id": "E-close_shot-1",
+   "trait": "close_shot",
+   "name": "근접사격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 (5,6) 근접사격. 적 d (6,6). 난수 sure. 대조: 근접사격 없는 궁병.",
+   "action": "a의 사거리를 읽고 d를 공격한다.",
+   "expect": {
+    "band": [
+     1,
+     3
+    ],
+    "refusal": "OutOfRange"
+   },
+   "calc": "원거리 기본 공격이 거리 1에도 닿는다 → 1~3, 피해 floor(B). 대조는 최소 사거리 2라 OutOfRange.",
+   "doc": "rules-traits.md 1.5 근접사격",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-close_shot-1"
+  },
+  {
+   "id": "E-close_shot-2",
+   "trait": "close_shot",
+   "name": "근접사격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "궁병 a (1,6)·경보병 m (1,9) 모두 근접사격. 적 d (5,6) 거리 4.",
+   "action": "m의 사거리를 읽고 a가 d를 공격하려 한다.",
+   "expect": {
+    "melee_band": [
+     1,
+     1
+    ],
+    "refusal": "OutOfRange"
+   },
+   "calc": "근접 병종은 바뀌지 않는다(1~1). 궁병 최대 사거리 3은 그대로 → 거리 4 거부.",
+   "doc": "rules-traits.md 1.5 근접사격",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-close_shot-2"
+  },
+  {
+   "id": "E-close_shot-3",
+   "trait": "close_shot",
+   "name": "근접사격",
+   "kind": "combo",
+   "related": [
+    "ranged_ward_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병 (5,6) 근접사격. 적 d (6,6) 거울갑옷. 대조 B: 거울갑옷 특성 뺀 사본.",
+   "action": "a가 d를 쏜다(d가 근접 반격).",
+   "expect": {
+    "k": 0.7,
+    "counter_k": 0.5
+   },
+   "calc": "거리 1에서도 원거리 판정 → 거울갑옷 −0.3 → floor(B×0.7). d의 반격은 근접 B = 0.5 → floor(Bc×0.5).",
+   "doc": "rules-traits.md 0.4",
+   "decisions": [],
+   "go": "TestV6E_RangedGear/E-close_shot-3"
+  },
+  {
+   "id": "E-bean_pouch-1",
+   "trait": "bean_pouch",
+   "name": "콩주머니",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv40·매력 100(최대 4,200) (5,6) 콩주머니, 파티 콩 1개, 잃은 병력 700. 적 d (6,6). 난수 sure.",
+   "action": "적 차례에 d가 a를 공격한다.",
+   "expect": {
+    "lost_before": 700,
+    "threshold": 800,
+    "heal": 800,
+    "beans_left": 0
+   },
+   "calc": "교환 뒤 잃은 병력 700 + 피해 ≥ 800 → 콩 1개를 먹어 800 회복(현행), 콩 0개.",
+   "doc": "rules-traits.md 1.5 콩주머니 / 0.12",
+   "decisions": [
+    "D-148",
+    "D-498"
+   ],
+   "go": "TestV6E_BeanPouch/E-bean_pouch-1"
+  },
+  {
+   "id": "E-bean_pouch-2",
+   "trait": "bean_pouch",
+   "name": "콩주머니",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① 잃은 병력 0에서 d의 한 타(< 800), ② 잃은 병력 700이지만 콩 0개.",
+   "action": "적 차례에 d가 a를 공격한다.",
+   "expect": {
+    "threshold": 800,
+    "lost_before": 700
+   },
+   "calc": "① 문턱 800 미달 → 먹지 않음(콩 1개 그대로). ② 콩이 떨어지면 없음.",
+   "doc": "rules-traits.md 1.5 콩주머니 소모·종료",
+   "decisions": [],
+   "go": "TestV6E_BeanPouch/E-bean_pouch-2"
+  },
+  {
+   "id": "E-bean_pouch-3",
+   "trait": "bean_pouch",
+   "name": "콩주머니",
+   "kind": "combo",
+   "related": [
+    "rejuvenate",
+    "comeback"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 콩주머니 + 회춘·재기, 잃은 병력 1,100. 적 d (6,6)가 공격, 이어 a가 적 d2 (4,6)를 공격. B = 회복 전 rawDamage(a, d2).",
+   "action": "d의 공격 → 콩 → a의 다음 공격.",
+   "expect": {
+    "lost_before": 1100,
+    "heal": 1600
+   },
+   "calc": "문턱은 기본 800(회춘 무관). 양 800 → 회춘 ×2 = 1,600 → 실제 = 잃은 병력(1,100 + 피해 < 1,600) → 가득. 재기 += 실제/최대 → 다음 명령한 공격 첫 타 floor(B×(1 + 실제/최대)).",
+   "doc": "rules-traits.md 0.12 / 0.14 회춘·재기 / ver6_concept.md §7 회복과 역습",
+   "decisions": [
+    "D-126",
+    "D-498"
+   ],
+   "go": "TestV6E_BeanPouch/E-bean_pouch-3"
+  },
+  {
+   "id": "E-bean_pouch-4",
+   "trait": "bean_pouch",
+   "name": "콩주머니",
+   "kind": "boundary",
+   "related": [
+    "generosity"
+   ],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 콩주머니·강. 변형 ① 잃은 1,300, ② 물심양면도 배우고 잃은 1,700.",
+   "action": "적 차례에 d가 a를 공격한다.",
+   "expect": {
+    "variants": {
+     "pouch2": {
+      "traits": [],
+      "lost_before": 1300,
+      "heal": 1200
+     },
+     "pouch2_generosity": {
+      "traits": [
+       "generosity"
+      ],
+      "lost_before": 1700,
+      "heal": 1600
+     }
+    }
+   },
+   "calc": "2단계: 회복량 +50% → 800×1.5 = 1,200. 물심양면(+0.5)과 합산 → 800×(1 + 0.5 + 0.5) = 1,600.",
+   "doc": "rules-traits.md 1.5 콩주머니 2단계·0.12 ①",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6E_BeanPouch/E-bean_pouch-4"
+  },
+  {
+   "id": "E-plunder-1",
+   "trait": "plunder",
+   "name": "탈취",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "전장의 StrictVictory를 끈다(적을 모두 쓰러뜨리면 승리). a: 경보병 탈취 (5,6), 적 d (6,6) 하나. 난수 sure.",
+   "action": "a가 d를 공격 → 다음 차례 d 병력 1로 두고 다시 공격(격퇴 → 승리).",
+   "expect": {
+    "after_first": 50,
+    "paid": 100,
+    "result": "victory"
+   },
+   "calc": "물리 타격 명중(피해 ≥ 1)마다 50전을 전투 중 쌓고(돈은 그대로) 승리 때 받는다: 두 번 명중 → 100전 지급.",
+   "doc": "rules-traits.md 1.5 탈취 / ver6_concept.md 부록 적병",
+   "decisions": [
+    "D-499"
+   ],
+   "go": "TestV6E_Plunder/E-plunder-1"
+  },
+  {
+   "id": "E-plunder-2",
+   "trait": "plunder",
+   "name": "탈취",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 탈취 1·2단계 (5,6). 적 d (6,6) 탈취(적 NPC). 난수 sure.",
+   "action": "a가 d를 공격(d 반격) → 적 차례에 a 병력 1, d가 a를 공격(아군 전멸 → 패배).",
+   "expect": {
+    "after_hit": 100,
+    "result": "defeat"
+   },
+   "calc": "2단계 100전. 적(플레이어 장수 아님)의 탈취는 쌓지 않는다. 패배하면 받지 못한다.",
+   "doc": "rules-traits.md 1.5 탈취 소모·종료",
+   "decisions": [
+    "D-499"
+   ],
+   "go": "TestV6E_Plunder/E-plunder-2"
+  },
+  {
+   "id": "E-plunder-3",
+   "trait": "plunder",
+   "name": "탈취",
+   "kind": "combo",
+   "related": [
+    "fortune"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 탈취. 적 d: 호운, 병력 10. 난수 sure, 연타 0(두 타).",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "d_hp_before": 10,
+    "d_hp_after": 1,
+    "plunder": 50
+   },
+   "calc": "첫 타가 병력 0을 만들려 하자 호운 발동(병력 1, 무적) → 첫 타 피해 9(≥ 1) → 50전. 둘째 타는 무적이라 피해 0 → 명중 후속 효과(탈취) 없음(D-110).",
+   "doc": "rules-traits.md 3절 호운·피해 0 명중",
+   "decisions": [
+    "D-110",
+    "D-111"
+   ],
+   "go": "TestV6E_Plunder/E-plunder-3"
+  },
+  {
+   "id": "E-plunder-4",
+   "trait": "plunder",
+   "name": "탈취",
+   "kind": "combo",
+   "related": [
+    "crush_2"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 탈취 + 금범령(격파 2단계). 적 d1 (6,6) 병법치 9, 적 d2 (4,6) 병법치 3·병력 1. a 병법치 0.",
+   "action": "a가 d1을 공격 → 다음 차례 a 병법치 0으로 두고 d2를 공격(격퇴).",
+   "expect": {
+    "d1_mp": 9,
+    "steal_1": 5,
+    "d2_mp": 3,
+    "plunder": 100,
+    "crush_share": 0.2
+   },
+   "calc": "금범령: 물리 명중마다 적 병법치 최대 5 흡수(d1: 5, d2: 3) + 격퇴 시 최대 병법치 20% 회복(11.2). d2 격퇴 뒤 a 병법치 = 3 + floor(최대×0.2)(현행 +10). 탈취 50×2 = 100.",
+   "doc": "rules-systems.md 11.2 금범령 / ver6_concept.md §8 장비별 조율안",
+   "decisions": [
+    "D-148",
+    "D-203"
+   ],
+   "go": "TestV6E_Plunder/E-plunder-4"
+  },
+  {
+   "id": "E-versatile-1",
+   "trait": "versatile",
+   "name": "다재다능",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경기병(창) (5,6), b: 궁병(활) (7,6). 창고에 청홍검 2·방천화극 1. 준비 화면 장착 명령.",
+   "action": "a에 청홍검 장착(거부) → a·b 다재다능 → a 청홍검, b 방천화극.",
+   "expect": {
+    "refusal": "IncompatibleEquipment",
+    "a_weapon": "qinggang_sword",
+    "b_weapon": "fangtian_halberd"
+   },
+   "calc": "다재다능: 병종 무기에 더해 검과 창 장착 → 창 병종 검, 활 병종 창 가능. 배우기 전에는 IncompatibleEquipment.",
+   "doc": "rules-traits.md 1.5 다재다능",
+   "decisions": [
+    "D-163",
+    "D-490"
+   ],
+   "go": "TestV6E_Versatile/E-versatile-1"
+  },
+  {
+   "id": "E-versatile-2",
+   "trait": "versatile",
+   "name": "다재다능",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 다재다능. 창고에 이광의 활·유성추·정신부·비단 도포.",
+   "action": "각각 장착 명령.",
+   "expect": {
+    "refused": [
+     "liguang_bow",
+     "meteor_hammer",
+     "strategist_talisman",
+     "silk_robe"
+    ],
+    "refusal": "IncompatibleEquipment"
+   },
+   "calc": "검·창만 → 활·권(주먹)·부채 무기와 병종에 맞지 않는 갑옷(도포)은 여전히 거부.",
+   "doc": "rules-traits.md 1.5 다재다능",
+   "decisions": [],
+   "go": "TestV6E_Versatile/E-versatile-2"
+  },
+  {
+   "id": "E-versatile-3",
+   "trait": "versatile",
+   "name": "다재다능",
+   "kind": "combo",
+   "related": [
+    "deputy_appoint",
+    "qinggang_edge",
+    "physical_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "주장 a: 경기병, 부관임명, 부관(능력치 10) 다재다능. 적 d (6,6), 적 s (5,5) 물리피해감소. 준비 화면에서 a에 청홍검.",
+   "action": "a가 d를 공격한다.",
+   "expect": {
+    "side_k": 0.9,
+    "share": 0.3,
+    "at100": 27
+   },
+   "calc": "부관의 다재다능 공유(8.1, D-496) → 주장이 검 장착. 횡베기 몫 0.3, s의 물리피해감소 −0.1 → K 0.9 → floor(B×0.9×0.3), B = 물리피해감소를 뺀 대조.",
+   "doc": "rules-systems.md 8.1 / rules-traits.md 0.2·0.4",
+   "decisions": [
+    "D-217",
+    "D-496"
+   ],
+   "go": "TestV6E_Versatile/E-versatile-3"
+  },
+  {
+   "id": "E-extra_sub_slot-1",
+   "trait": "extra_sub_slot",
+   "name": "보조칸 추가",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 보조칸 추가. 창고에 맹덕신서·제갈건. 준비 화면 장착.",
+   "action": "맹덕신서 장착 → 제갈건 장착(슬롯 미지정).",
+   "expect": {
+    "slots": [
+     "mengde_book",
+     "zhuge_kerchief"
+    ],
+    "max_mp_plus": 30,
+    "recovery_plus": 10
+   },
+   "calc": "보조장비 칸 +1 → 둘째 장신구는 accessory2로. 두 장신구 특성 모두 작동: 최대 병법치 +30, 회복 +10.",
+   "doc": "rules-traits.md 1.5 보조칸 추가",
+   "decisions": [
+    "D-490"
+   ],
+   "go": "TestV6E_ExtraSubSlot/E-extra_sub_slot-1"
+  },
+  {
+   "id": "E-extra_sub_slot-2",
+   "trait": "extra_sub_slot",
+   "name": "보조칸 추가",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① 보조칸 추가 없는 a: 맹덕신서 장착 뒤 제갈건을 accessory2로. ② 보조칸 추가 a: 맹덕신서 2개를 accessory·accessory2로.",
+   "action": "장착 명령.",
+   "expect": {
+    "without": "InvalidSlot",
+    "duplicate": "DuplicateAccessory"
+   },
+   "calc": "칸이 없으면 InvalidSlot, 같은 장신구 중복은 불가 DuplicateAccessory(현행).",
+   "doc": "rules-traits.md 1.5 보조칸 추가(같은 장신구 중복 불가)",
+   "decisions": [],
+   "go": "TestV6E_ExtraSubSlot/E-extra_sub_slot-2"
+  },
+  {
+   "id": "E-extra_sub_slot-3",
+   "trait": "extra_sub_slot",
+   "name": "보조칸 추가",
+   "kind": "combo",
+   "related": [
+    "exhort_2",
+    "crush_2"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 보조칸 추가. 창고에 병법입문·강·금범령. 준비 화면 장착.",
+   "action": "두 장신구를 장착하고 특성·기술 목록을 읽는다.",
+   "expect": {
+    "traits": [
+     "exhort_2",
+     "crush_2"
+    ],
+    "skills": [
+     "rouse",
+     "harden",
+     "swift_wit",
+     "uplift",
+     "forced_march",
+     "rally"
+    ],
+    "not_skills": [
+     "fortify_line"
+    ]
+   },
+   "calc": "두 장신구 특성이 모두 붙는다. 병법입문·강 = 독려 2단계: 다섯 책략 + 분발, 강진은 없음(11.2).",
+   "doc": "rules-systems.md 11.2 병법입문·강·금범령",
+   "decisions": [
+    "D-148",
+    "D-203"
+   ],
+   "go": "TestV6E_ExtraSubSlot/E-extra_sub_slot-3"
+  },
+  {
+   "id": "E-extra_sub_slot-4",
+   "trait": "extra_sub_slot",
+   "name": "보조칸 추가",
+   "kind": "combo",
+   "related": [
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "주장 a: 부관임명, 보조칸 추가 없음. 부관(능력치 10)이 보조칸 추가를 배움. 창고에 맹덕신서·제갈건.",
+   "action": "맹덕신서 장착, 제갈건을 accessory2로 장착.",
+   "expect": {
+    "slots": [
+     "mengde_book",
+     "zhuge_kerchief"
+    ]
+   },
+   "calc": "부관 특성은 전부 공유(8.1) → 보조칸 추가도 주장에게 적용(D-496).",
+   "doc": "rules-systems.md 8.1",
+   "decisions": [
+    "D-217",
+    "D-496"
+   ],
+   "go": "TestV6E_ExtraSubSlot/E-extra_sub_slot-4"
+  },
+  {
+   "id": "E-venom-1",
+   "trait": "venom",
+   "name": "독공",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 독공 (5,6), 적 d (6,6). 난수 sure.",
+   "action": "a가 d를 공격하고 적 차례 시작까지.",
+   "expect": {
+    "poison": [
+     3,
+     0
+    ],
+    "percent": 5,
+    "boost_k": 2
+   },
+   "calc": "독공(1단계화, D-116): 물리 명중 시 독 3턴 + 자신이 건 독 2배 → 차례 시작 손실 = floor(최대×5/100)×2(현행 1단계는 ×1).",
+   "doc": "rules-traits.md 1.5 독공 / D-116",
+   "decisions": [
+    "D-116",
+    "D-163"
+   ],
+   "go": "TestV6E_Venom/E-venom-1"
+  },
+  {
+   "id": "E-venom-2",
+   "trait": "venom",
+   "name": "독공",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① a가 d를 공격 뒤 d 병력 30. ② d가 무적(피해 0 명중).",
+   "action": "① 적 차례 시작 ② 공격 직후 상태.",
+   "expect": {
+    "d_hp": 30,
+    "d_hp_after": 1,
+    "on_zero": [
+     0,
+     0
+    ]
+   },
+   "calc": "독으로 퇴각하지 않음(병력 1 남김, 현행). 피해 0 명중은 독 없음(D-110).",
+   "doc": "rules-traits.md 1.5 독공 조건 / 3절",
+   "decisions": [
+    "D-110"
+   ],
+   "go": "TestV6E_Venom/E-venom-2"
+  },
+  {
+   "id": "E-venom-3",
+   "trait": "venom",
+   "name": "독공",
+   "kind": "combo",
+   "related": [
+    "composure"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 독공. 적 d: 침착.",
+   "action": "a가 d를 공격하고 적 차례 시작.",
+   "expect": {
+    "poison": [
+     3,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "calc": "차례 시작 순서: 침착(해제)이 독 피해보다 먼저(0.13 ①→②) → 피해 없음, 독 해제.",
+   "doc": "rules-traits.md 0.13",
+   "decisions": [],
+   "go": "TestV6E_Venom/E-venom-3"
+  },
+  {
+   "id": "E-venom-4",
+   "trait": "venom",
+   "name": "독공",
+   "kind": "combo",
+   "related": [
+    "spell_seal"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 독공 + 봉책, 병법치 40. 적 d (7,6). 난수 sure(지원 책략 명중 0).",
+   "action": "a가 d에게 봉책.",
+   "expect": {
+    "after": {
+     "d": {
+      "seal": [
+       2,
+       0
+      ],
+      "poison": [
+       3,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "독공: 적대 책략 명중 시에도 독 3턴 → 봉책 [2, 0] + 독 [3, 0].",
+   "doc": "rules-traits.md 1.5 독공",
+   "decisions": [],
+   "go": "TestV6E_Venom/E-venom-4"
+  },
+  {
+   "id": "E-feint-1",
+   "trait": "feint",
+   "name": "허실",
+   "kind": "single",
+   "related": [
+    "fire"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생, 사기 10, 화계(+허실), 병법치 50 (5,6). 적 d: Lv30 사기 120 (7,6). 대조: 허실 없는 a. 명중 난수 99.",
+   "action": "a가 d에게 초열.",
+   "expect": {
+    "roll": 99,
+    "feint": {
+     "chance": 100,
+     "hit": true
+    },
+    "control": {
+     "chance": 80,
+     "hit": false
+    }
+   },
+   "calc": "사기 a = floor(30×(400/130 + 9)) = 362, d = floor(40×(400/20 + 8)) = 1120 → (362−1120)/1120×50 = −33.8 → −30 → 110 − 30 = 80. 허실 → 100. 난수 99: 허실은 명중, 대조는 빗나감.",
+   "doc": "rules-traits.md 0.5 책략 명중 / 1.5 허실",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_Feint/E-feint-1"
+  },
+  {
+   "id": "E-feint-2",
+   "trait": "feint",
+   "name": "허실",
+   "kind": "boundary",
+   "related": [
+    "spell_seal"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 사기 10, 허실 + 봉책. 적 d Lv30 사기 120. 지원·상태 책략 명중 난수 29, 30.",
+   "action": "a가 d에게 봉책.",
+   "expect": {
+    "chance": 30,
+    "hit_roll": 29,
+    "miss_roll": 30,
+    "seal": [
+     2,
+     0
+    ]
+   },
+   "calc": "허실은 공격 책략만 → 상태 책략 봉책 명중 = 60 − 30 = 30 그대로. 29 명중, 30 빗나감.",
+   "doc": "rules-traits.md 0.5",
+   "decisions": [],
+   "go": "TestV6E_Feint/E-feint-2"
+  },
+  {
+   "id": "E-feint-3",
+   "trait": "feint",
+   "name": "허실",
+   "kind": "combo",
+   "related": [
+    "insight",
+    "ward_magic"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 서생 화계·허실, 병법치 50. 적 d1 (7,6) 간파. 적 d2 (5,8) 방책 상태 [2, 0].",
+   "action": "a가 d1에게 초열, 다음 차례 d2에게 초열.",
+   "expect": {
+    "insight_chance": 0,
+    "blocked_by": "ward_magic",
+    "ward_after": [
+     0,
+     0
+    ]
+   },
+   "calc": "허실 vs 간파: 간파가 막음(명중 0). 허실 vs 방책 상태: 방책이 막고 소모(3절, D-112).",
+   "doc": "rules-traits.md 3절",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6E_Feint/E-feint-3"
+  },
+  {
+   "id": "E-blood_pay-1",
+   "trait": "blood_pay",
+   "name": "고육",
+   "kind": "single",
+   "related": [
+    "extend_prep"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 고육 + 사거리 확장, 병법치 10 (5,6). 아군 b: 궁병 (6,6).",
+   "action": "a가 b에게 사거리 확장(병법치 30).",
+   "expect": {
+    "mp_after": 0,
+    "hp_paid": 200,
+    "range": [
+     3,
+     2
+    ]
+   },
+   "calc": "모자란 병법치 20을 그 10배 병력으로 낸다 → 병력 −200, 병법치 0. 사거리 확장은 정상 [3, 2].",
+   "doc": "rules-traits.md 1.5 고육 / 0.9 ②",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_BloodPay/E-blood_pay-1"
+  },
+  {
+   "id": "E-blood_pay-2",
+   "trait": "blood_pay",
+   "name": "고육",
+   "kind": "boundary",
+   "related": [
+    "extend_prep"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같되 ① a 병력 200, ② a 병력 201.",
+   "action": "사거리 확장.",
+   "expect": {
+    "hp_paid": 200,
+    "refusal": "InsufficientMP",
+    "range": [
+     3,
+     2
+    ]
+   },
+   "calc": "낼 병력보다 많아야 쓸 수 있다(현행 u.HP > 낼 병력) → ① 거부, ② 병력 1 남김.",
+   "doc": "rules-traits.md 1.5 고육 (현행)",
+   "decisions": [],
+   "go": "TestV6E_BloodPay/E-blood_pay-2"
+  },
+  {
+   "id": "E-blood_pay-3",
+   "trait": "blood_pay",
+   "name": "고육",
+   "kind": "combo",
+   "related": [
+    "spell_seal",
+    "ward_magic"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 고육 + 봉책, 병법치 6. 적 d (7,6) 방책 상태 [2, 0].",
+   "action": "a가 d에게 봉책(병법치 36).",
+   "expect": {
+    "mp_before": 6,
+    "hp_paid": 300,
+    "blocked_by": "ward_magic",
+    "after": {
+     "d": {
+      "seal": [
+       0,
+       0
+      ],
+      "ward_magic": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "비용 30×10 = 300은 시전 전에 낸다(0.9 ②). 방책이 막고 소모 → 봉책 없음.",
+   "doc": "rules-traits.md 0.9 / 3절",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6E_BloodPay/E-blood_pay-3"
+  },
+  {
+   "id": "E-blood_pay-4",
+   "trait": "blood_pay",
+   "name": "고육",
+   "kind": "combo",
+   "related": [
+    "reprisal",
+    "fighting_spirit"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 고육 + 사거리 확장 + 보복, 병법치 10. 별도로 고육 + 사거리 확장 + 투지인 a.",
+   "action": "각각 b에게 사거리 확장.",
+   "expect": {
+    "reprisal": [
+     0,
+     0
+    ],
+    "mp_after": 0
+   },
+   "calc": "고육 병력은 투지·보복의 피격으로 세지 않음(1.5 고육 조건, D-128) → 보복 중첩 0, 투지 +10 없음(병법치 0).",
+   "doc": "rules-traits.md 1.5 고육 / 3절 / D-128",
+   "decisions": [
+    "D-128"
+   ],
+   "go": "TestV6E_BloodPay/E-blood_pay-4"
+  },
+  {
+   "id": "E-fire_arrow_art-1",
+   "trait": "fire_arrow_art",
+   "name": "화시",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병 화시 (3,6), 병법치 30. 적 d (5,6). 난수 sure. Bp = rawDamage(a, d, 일반 공격).",
+   "action": "a가 d에게 화시.",
+   "expect": {
+    "coeff": 0.7,
+    "magic_coeff": 0.7,
+    "magic_level_scale": 10,
+    "cell": "l-e",
+    "mp_after": 10
+   },
+   "calc": "화시 = 물리 Bp×0.7 + 책략식 max(1, a 정신 − d 정신 + (레벨+10)×10)×0.7(0.2, D-494) → floor. 맞힌 칸에 불씨(l-e). 병법치 30 − 20 = 10.",
+   "doc": "rules-traits.md 0.2 (화시) / 1.5 화시 / 결정 D-494",
+   "decisions": [
+    "D-163",
+    "D-494"
+   ],
+   "go": "TestV6E_FireArrow/E-fire_arrow_art-1"
+  },
+  {
+   "id": "E-fire_arrow_art-2",
+   "trait": "fire_arrow_art",
+   "name": "화시",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① 명중 난수 99(명중률 약 85). ② 병법치 19.",
+   "action": "a가 d에게 화시.",
+   "expect": {
+    "cell": "l--",
+    "mp_short": 19,
+    "refusal": "InsufficientMP"
+   },
+   "calc": "빗나가면 불씨 없음. 병법치 20 미만이면 쓸 수 없다.",
+   "doc": "rules-traits.md 1.5 화시 (현행)",
+   "decisions": [],
+   "go": "TestV6E_FireArrow/E-fire_arrow_art-2"
+  },
+  {
+   "id": "E-fire_arrow_art-3",
+   "trait": "fire_arrow_art",
+   "name": "화시",
+   "kind": "combo",
+   "related": [
+    "fire_star"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "1과 같되 d가 화덕성군.",
+   "action": "a가 d에게 화시 → 적 차례 시작.",
+   "expect": {
+    "coeff": 0.7,
+    "magic_coeff": 0.7,
+    "magic_level_scale": 10,
+    "cell": "l-e",
+    "ember_loss": 0
+   },
+   "calc": "화시는 물리 병법이라 화덕성군도 피해를 받고 불씨가 생긴다(D-495). 화덕성군은 불씨의 차례 시작 손실을 받지 않는다(1.4 화덕성군 개편, 0.13 ②) → 손실 0(현행 10%).",
+   "doc": "rules-traits.md 1.4 화덕성군 / 0.13 / 결정 D-495",
+   "decisions": [
+    "D-114",
+    "D-495"
+   ],
+   "go": "TestV6E_FireArrow/E-fire_arrow_art-3"
+  },
+  {
+   "id": "E-extend_prep-1",
+   "trait": "extend_prep",
+   "name": "사거리 확장",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 사거리 확장 (5,7), 병법치 30. 아군 b: 궁병 (5,6). 적 d (10,6) 거리 5.",
+   "action": "a가 b에게 사거리 확장 → b가 d를 공격.",
+   "expect": {
+    "range": [
+     3,
+     2
+    ],
+    "band": [
+     2,
+     5
+    ]
+   },
+   "calc": "사거리 +2(3턴, MaxRangeExtend 2) → 궁병 2~5 → 거리 5 공격 가능.",
+   "doc": "rules-traits.md 1.5 사거리 확장",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_ExtendRange/E-extend_prep-1"
+  },
+  {
+   "id": "E-extend_prep-2",
+   "trait": "extend_prep",
+   "name": "사거리 확장",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같되 적 d (11,6) 거리 6. 그 뒤 자기 차례 끝을 세 번.",
+   "action": "b가 d를 공격하려 하고, 차례를 넘기며 사거리 상태를 읽는다.",
+   "expect": {
+    "refusal": "OutOfRange",
+    "turns_after": [
+     2,
+     1,
+     0
+    ],
+    "band_after": [
+     2,
+     3
+    ]
+   },
+   "calc": "+2까지만 → 거리 6 거부. 자기 진영 차례가 끝날 때마다 지속 −1 → 2, 1, 0(소멸) → 2~3.",
+   "doc": "rules-traits.md 1.5 사거리 확장 / 0.10",
+   "decisions": [],
+   "go": "TestV6E_ExtendRange/E-extend_prep-2"
+  },
+  {
+   "id": "E-extend_prep-3",
+   "trait": "extend_prep",
+   "name": "사거리 확장",
+   "kind": "combo",
+   "related": [
+    "hundred_paces"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "b: 궁병 양유기의 활. a가 b에게 사거리 확장. 적 d (11,6) 거리 6.",
+   "action": "b의 사거리를 읽고 d를 공격.",
+   "expect": {
+    "band": [
+     2,
+     6
+    ]
+   },
+   "calc": "3 + 백보천양 1 + 사거리 강화 2 = 6.",
+   "doc": "rules-traits.md 1.5",
+   "decisions": [],
+   "go": "TestV6E_ExtendRange/E-extend_prep-3"
+  },
+  {
+   "id": "E-extend_prep-4",
+   "trait": "extend_prep",
+   "name": "사거리 확장",
+   "kind": "combo",
+   "related": [
+    "virtue"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 사거리 확장 + 인덕 (5,3). b: 궁병 (5,6) 거리 3, c: 궁병 (6,6) b에만 인접.",
+   "action": "a가 b에게 사거리 확장.",
+   "expect": {
+    "after": {
+     "b": {
+      "range": [
+       3,
+       2
+      ]
+     },
+     "c": {
+      "range": [
+       3,
+       2
+      ]
+     }
+    }
+   },
+   "calc": "인덕: 원래 대상에 인접한 아군 한 명을 두 번째 중심으로 같은 효과·지속 한 번 더(사거리 강화도 대상, 1.5 사거리 확장 조건). b 옆 아군은 c뿐.",
+   "doc": "rules-traits.md 1.2 인덕 / 1.5 사거리 확장",
+   "decisions": [
+    "D-125"
+   ],
+   "go": "TestV6E_ExtendRange/E-extend_prep-4"
+  },
+  {
+   "id": "E-spell_disarm-1",
+   "trait": "spell_disarm",
+   "name": "봉격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 봉격 (5,6), 병법치 50. 적 d (7,6). 난수 sure.",
+   "action": "a가 d에게 봉격 → 적 차례에 d를 (6,6)으로 옮겨 a를 공격하려 한다.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "mp_after": 14,
+    "refusal": "Disarmed"
+   },
+   "calc": "단일 봉격 책략(병법치 36, 2턴) → d.disarm [2, 0], 병법치 14, 물리 공격 Disarmed.",
+   "doc": "rules-traits.md 1.5 봉격",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_StatusSpells/E-spell_disarm-1"
+  },
+  {
+   "id": "E-spell_disarm-2",
+   "trait": "spell_disarm",
+   "name": "봉격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a·d 같은 경보병·능력치(사기 같음). 지원·상태 책략 명중 난수 59, 60.",
+   "action": "a가 d에게 봉격.",
+   "expect": {
+    "chance": 60,
+    "hit_roll": 59,
+    "miss_roll": 60,
+    "status": [
+     2,
+     0
+    ]
+   },
+   "calc": "명중 = 60 + clamp(0) = 60 → 59 성공, 60 실패.",
+   "doc": "rules-traits.md 0.5 책략 명중",
+   "decisions": [],
+   "go": "TestV6E_StatusSpells/E-spell_disarm-2"
+  },
+  {
+   "id": "E-spell_disarm-3",
+   "trait": "spell_disarm",
+   "name": "봉격",
+   "kind": "combo",
+   "related": [
+    "strict_order",
+    "insight"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "변형: d가 엄명 / 간파.",
+   "action": "a가 d에게 봉격.",
+   "expect": {
+    "variants": {
+     "strict_order": {
+      "d_traits": [
+       "strict_order"
+      ],
+      "chance": 0,
+      "status": [
+       0,
+       0
+      ]
+     },
+     "insight": {
+      "d_traits": [
+       "insight"
+      ],
+      "chance": 0,
+      "status": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "상태이상 책략 vs 엄명 → 0, vs 간파 → 0(0.5 책략).",
+   "doc": "rules-traits.md 0.5 / 3절",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6E_StatusSpells/E-spell_disarm-3"
+  },
+  {
+   "id": "E-spell_root-1",
+   "trait": "spell_root",
+   "name": "부동",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 부동 (5,6), 병법치 50. 적 d (7,6). 난수 sure.",
+   "action": "a가 d에게 부동 → 적 차례 d 이동.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "refusal": "Immobilized"
+   },
+   "calc": "단일 부동 2턴 → 이동 Immobilized.",
+   "doc": "rules-traits.md 1.5 부동",
+   "decisions": [
+    "D-163",
+    "D-164"
+   ],
+   "go": "TestV6E_StatusSpells/E-spell_root-1"
+  },
+  {
+   "id": "E-spell_root-2",
+   "trait": "spell_root",
+   "name": "부동",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생, 정신부(부동을 주는 장비) 착용, 배운 특성 없음. 적 d: 서생(사기 같음). 명중 난수 59, 60.",
+   "action": "a가 d에게 부동.",
+   "expect": {
+    "chance": 60,
+    "hit_roll": 59,
+    "miss_roll": 60,
+    "status": [
+     2,
+     0
+    ]
+   },
+   "calc": "장비 출처(정신부)로도 같은 책략 → 명중 60: 59 성공, 60 실패.",
+   "doc": "rules-traits.md 1.5 부동 출처 equip:정신부 / rules-systems.md 11.2",
+   "decisions": [
+    "D-164"
+   ],
+   "go": "TestV6E_StatusSpells/E-spell_root-2"
+  },
+  {
+   "id": "E-spell_root-3",
+   "trait": "spell_root",
+   "name": "부동",
+   "kind": "combo",
+   "related": [
+    "magic_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 부동. 적 d: 책략회피. 명중 난수 44, 45.",
+   "action": "a가 d에게 부동.",
+   "expect": {
+    "chance": 45,
+    "hit_roll": 44,
+    "miss_roll": 45,
+    "status": [
+     2,
+     0
+    ]
+   },
+   "calc": "책략회피 −15 → 60 − 15 = 45.",
+   "doc": "rules-traits.md 0.5 / 1.4 책략회피",
+   "decisions": [],
+   "go": "TestV6E_StatusSpells/E-spell_root-3"
+  },
+  {
+   "id": "E-spell_seal-1",
+   "trait": "spell_seal",
+   "name": "봉책",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 봉책, 병법치 50. 적 d (7,6) 화계. 난수 sure.",
+   "action": "a가 d에게 봉책 → 적 차례 d가 초열.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "refusal": "Sealed"
+   },
+   "calc": "단일 봉책 2턴 → 책략 Sealed.",
+   "doc": "rules-traits.md 1.5 봉책",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_StatusSpells/E-spell_seal-1"
+  },
+  {
+   "id": "E-spell_seal-2",
+   "trait": "spell_seal",
+   "name": "봉책",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "① 봉책 1단계만 배운 a의 기술 목록. ② 봉책 1·2단계 a, 병법치 50. 적 d (7,6), d2 (8,6), d3 (7,5) 사방, d4 (8,5) 대각.",
+   "action": "a가 d에게 대봉책.",
+   "expect": {
+    "cross_skill": "seal_spell_cross",
+    "after": {
+     "d": {
+      "seal": [
+       2,
+       0
+      ]
+     },
+     "d2": {
+      "seal": [
+       2,
+       0
+      ]
+     },
+     "d3": {
+      "seal": [
+       2,
+       0
+      ]
+     },
+     "d4": {
+      "seal": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "2단계: + 대봉책(십자). 1단계에는 없음. 십자 안 d·d2·d3 봉책, 대각 d4는 밖.",
+   "doc": "rules-traits.md 1.5 봉책 2단계",
+   "decisions": [],
+   "go": "TestV6E_StatusSpells/E-spell_seal-2"
+  },
+  {
+   "id": "E-spell_seal-3",
+   "trait": "spell_seal",
+   "name": "봉책",
+   "kind": "combo",
+   "related": [
+    "spell_reflect",
+    "spell_reflect_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 봉책. 적 d: 반계 1·2단계.",
+   "action": "a가 d에게 봉책.",
+   "expect": {
+    "after": {
+     "a": {
+      "seal": [
+       2,
+       0
+      ]
+     },
+     "d": {
+      "seal": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "반계 2단계: 상태이상 책략도 시전자에게 되돌린다 → a가 봉책.",
+   "doc": "rules-traits.md 1.3 반계",
+   "decisions": [],
+   "go": "TestV6E_StatusSpells/E-spell_seal-3"
+  },
+  {
+   "id": "E-ward_physical-1",
+   "trait": "ward_physical",
+   "name": "방호",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 방호 (4,6), 병법치 60. 아군 b (5,6). 적 d (6,6). 난수 sure.",
+   "action": "a가 b에게 방호 → 적 차례에 d가 b를 공격.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "blocked_by": "ward_physical",
+    "after": [
+     0,
+     0
+    ]
+   },
+   "calc": "단일 아군 물리 1타 차단(2턴) → 첫 타 막힘(miss, ward_physical), 피해 0, 방호 소모.",
+   "doc": "rules-traits.md 1.5 방호 / 0.5 막기",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_Wards/E-ward_physical-1"
+  },
+  {
+   "id": "E-ward_physical-2",
+   "trait": "ward_physical",
+   "name": "방호",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같되 d의 연타 난수 0(두 타). B = rawDamage(d, b).",
+   "action": "적 차례에 d가 b를 공격.",
+   "expect": {
+    "blocked_by": "ward_physical",
+    "second_k": 0.5
+   },
+   "calc": "방호는 한 타만 → 첫 타 차단, 둘째 타 K 0.5 → floor(B×0.5).",
+   "doc": "rules-traits.md 0.4 둘째 타 / 1.5 방호",
+   "decisions": [],
+   "go": "TestV6E_Wards/E-ward_physical-2"
+  },
+  {
+   "id": "E-ward_physical-3",
+   "trait": "ward_physical",
+   "name": "방호",
+   "kind": "combo",
+   "related": [
+    "sure_shot"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "1과 같되 d가 궁병 백발백중 (7,6), b까지 거리 2.",
+   "action": "적 차례에 d가 b를 쏜다.",
+   "expect": {
+    "chance": 0,
+    "blocked_by": "ward_physical"
+   },
+   "calc": "백발백중(확정 명중) vs 방호: 막기가 먼저(3절) → 명중 0, 차단.",
+   "doc": "rules-traits.md 3절",
+   "decisions": [],
+   "go": "TestV6E_Wards/E-ward_physical-3"
+  },
+  {
+   "id": "E-ward_physical-4",
+   "trait": "ward_physical",
+   "name": "방호",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "① 방호 1단계 a의 기술 목록. ② 방호 1·2단계 a (4,6), b (5,6), c (5,7) b의 사방, e (6,7) b의 대각.",
+   "action": "a가 b에게 방호 확산.",
+   "expect": {
+    "spread_skill": "ward_physical_spread",
+    "after": {
+     "a": {
+      "ward_physical": [
+       2,
+       0
+      ]
+     },
+     "b": {
+      "ward_physical": [
+       2,
+       0
+      ]
+     },
+     "c": {
+      "ward_physical": [
+       2,
+       0
+      ]
+     },
+     "e": {
+      "ward_physical": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "2단계: + 방호 확산(십자) → b와 사방 아군(a 포함, c) [2, 0], 대각 e 없음. 1단계에는 기술 없음.",
+   "doc": "rules-traits.md 1.5 방호 2단계",
+   "decisions": [],
+   "go": "TestV6E_Wards/E-ward_physical-4"
+  },
+  {
+   "id": "E-ward_magic-1",
+   "trait": "ward_magic",
+   "name": "방책",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 방책 (4,6), b (5,6). 적 d: 서생 화계 (7,6).",
+   "action": "a가 b에게 방책 → 적 차례 d가 b에게 초열.",
+   "expect": {
+    "status": [
+     2,
+     0
+    ],
+    "blocked_by": "ward_magic",
+    "after": [
+     0,
+     0
+    ]
+   },
+   "calc": "단일 아군 적대 책략 1회 차단(2턴) → 막힘, 피해 0, 소모.",
+   "doc": "rules-traits.md 1.5 방책",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_Wards/E-ward_magic-1"
+  },
+  {
+   "id": "E-ward_magic-2",
+   "trait": "ward_magic",
+   "name": "방책",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같고 적 d2: 서생 화계 (5,8).",
+   "action": "d의 초열(막힘) → d2의 초열.",
+   "expect": {
+    "after": [
+     0,
+     0
+    ]
+   },
+   "calc": "한 번만 막는다 → 둘째 책략은 명중·피해.",
+   "doc": "rules-traits.md 1.5 방책",
+   "decisions": [],
+   "go": "TestV6E_Wards/E-ward_magic-2"
+  },
+  {
+   "id": "E-ward_magic-3",
+   "trait": "ward_magic",
+   "name": "방책",
+   "kind": "combo",
+   "related": [
+    "feint"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "1과 같되 d가 허실.",
+   "action": "적 차례 d가 b에게 초열.",
+   "expect": {
+    "chance": 0,
+    "blocked_by": "ward_magic"
+   },
+   "calc": "허실 vs 방책 상태: 방책이 막고 소모(3절, D-112).",
+   "doc": "rules-traits.md 3절",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6E_Wards/E-ward_magic-3"
+  },
+  {
+   "id": "E-ward_magic-4",
+   "trait": "ward_magic",
+   "name": "방책",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "① 방책 1단계의 기술 목록. ② 방책 1·2단계 a (4,6), b (5,6), c (5,7), e (6,7).",
+   "action": "a가 b에게 방책 확산.",
+   "expect": {
+    "spread_skill": "ward_magic_spread",
+    "after": {
+     "a": {
+      "ward_magic": [
+       2,
+       0
+      ]
+     },
+     "b": {
+      "ward_magic": [
+       2,
+       0
+      ]
+     },
+     "c": {
+      "ward_magic": [
+       2,
+       0
+      ]
+     },
+     "e": {
+      "ward_magic": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "2단계: + 방책 확산(십자).",
+   "doc": "rules-traits.md 1.5 방책 2단계",
+   "decisions": [],
+   "go": "TestV6E_Wards/E-ward_magic-4"
+  },
+  {
+   "id": "E-inspire_prep-1",
+   "trait": "inspire_prep",
+   "name": "치명타부여",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 치명타부여 (4,6), 병법치 80. 아군 b (5,6). 적 d (6,6) Lv40·매력 100. 난수 sure.",
+   "action": "a가 b에게 치명타부여 → b가 d를 공격.",
+   "expect": {
+    "status": [
+     3,
+     0
+    ],
+    "first_k": 1.5,
+    "after": [
+     0,
+     0
+    ]
+   },
+   "calc": "다음 물리 공격 치명 확정 → 첫 타 K 1.5 → floor(B×1.5). 공격 뒤 소모.",
+   "doc": "rules-traits.md 1.5 치명타부여 / 0.7",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_Inspire/E-inspire_prep-1"
+  },
+  {
+   "id": "E-inspire_prep-2",
+   "trait": "inspire_prep",
+   "name": "치명타부여",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "1과 같되 b 민첩 120(Lv40 d에게도 연타 자연분 > 0), 연타 난수 0(두 타). 다음 자기 차례 b의 치명률.",
+   "action": "b가 d를 공격 → 다음 차례.",
+   "expect": {
+    "first_k": 1.5,
+    "second_k": 1.0,
+    "after": [
+     0,
+     0
+    ],
+    "forced_chance": 100
+   },
+   "calc": "그 공격의 둘째 타도 치명 → 0.5 + 0.5 = 1.0(현행 0.75). 한 공격에 소모 → 다음 공격은 확정 아님(치명률 < 100).",
+   "doc": "rules-traits.md 0.7",
+   "decisions": [
+    "D-104",
+    "D-497"
+   ],
+   "go": "TestV6E_Inspire/E-inspire_prep-2"
+  },
+  {
+   "id": "E-inspire_prep-3",
+   "trait": "inspire_prep",
+   "name": "치명타부여",
+   "kind": "combo",
+   "related": [
+    "diamond",
+    "diamond_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "1과 같되 d가 금강 1·2단계.",
+   "action": "b가 d를 공격.",
+   "expect": {
+    "damage": 0
+   },
+   "calc": "확정 치명(치명타부여) vs 금강 2단계: 그 타격 빗나감(3절, D-112).",
+   "doc": "rules-traits.md 3절",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6E_Inspire/E-inspire_prep-3"
+  },
+  {
+   "id": "E-inspire_prep-4",
+   "trait": "inspire_prep",
+   "name": "치명타부여",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "① 1단계 기술 목록. ② 치명타부여 1·2단계 a (4,6), b (5,6), c (5,7), e (6,7).",
+   "action": "a가 b에게 치명타부여(사방).",
+   "expect": {
+    "cross_skill": "inspire_cross",
+    "after": {
+     "a": {
+      "sure_crit": [
+       3,
+       0
+      ]
+     },
+     "b": {
+      "sure_crit": [
+       3,
+       0
+      ]
+     },
+     "c": {
+      "sure_crit": [
+       3,
+       0
+      ]
+     },
+     "e": {
+      "sure_crit": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "2단계: + 사방 치명타부여 → b와 사방 아군(a·c) [3, 0], 대각 e 없음.",
+   "doc": "rules-traits.md 1.5 치명타부여 2단계",
+   "decisions": [],
+   "go": "TestV6E_Inspire/E-inspire_prep-4"
+  },
+  {
+   "id": "E-stance_prep-1",
+   "trait": "stance_prep",
+   "name": "타격범위 변경",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 타격범위 변경 (4,6), 병법치 60. 아군 b (5,6). 적 d (6,6), d2 (7,6) 뒤. 난수 sure.",
+   "action": "a가 b에게 찔러 태세 → b가 d를 공격.",
+   "expect": {
+    "status": [
+     3,
+     0
+    ],
+    "share": 0.5
+   },
+   "calc": "찔러 태세: 대상 뒤 칸 몫 0.5 → d floor(Bd), d2 floor(B2×0.5).",
+   "doc": "rules-traits.md 0.2 몫 / 1.5 타격범위 변경",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_Stance/E-stance_prep-1"
+  },
+  {
+   "id": "E-stance_prep-2",
+   "trait": "stance_prep",
+   "name": "타격범위 변경",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "① 1단계 기술 목록. ② 1·2단계 a. 적 d (6,6), d2 (7,6), d3 (6,5), d4 (6,7) 사방, d5 (7,7) 대각.",
+   "action": "a가 b에게 사방 태세 → b가 d를 공격.",
+   "expect": {
+    "cross_skill": "stance_cross",
+    "share": 0.3
+   },
+   "calc": "2단계: + 사방 태세(주변 30%) → d2·d3·d4 floor(B×0.3), d5 없음.",
+   "doc": "rules-traits.md 1.5 타격범위 변경 2단계",
+   "decisions": [],
+   "go": "TestV6E_Stance/E-stance_prep-2"
+  },
+  {
+   "id": "E-stance_prep-3",
+   "trait": "stance_prep",
+   "name": "타격범위 변경",
+   "kind": "combo",
+   "related": [
+    "physical_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "1과 같되 d2가 물리피해감소. B = 물리피해감소를 뺀 대조.",
+   "action": "b가 d를 공격.",
+   "expect": {
+    "k": 0.9,
+    "share": 0.5,
+    "at100": 45
+   },
+   "calc": "K = 1 − 0.1 = 0.9, 몫 0.5 → floor(B×0.9×0.5).",
+   "doc": "rules-traits.md 0.2·0.4",
+   "decisions": [],
+   "go": "TestV6E_Stance/E-stance_prep-3"
+  },
+  {
+   "id": "E-taoism-1",
+   "trait": "taoism",
+   "name": "도술",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 도술 (5,6), 아군 b (6,6). 둘 다 잃은 병력 1,000.",
+   "action": "다음 아군 차례 시작.",
+   "expect": {
+    "lost": 1000,
+    "b_heal": 200,
+    "a_heal": 0
+   },
+   "calc": "자기 차례 시작 인접 아군 각자 잃은 병력 20% → floor(1,000×0.2) = 200. 자신은 아님.",
+   "doc": "rules-traits.md 1.5 도술 / 0.12",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_HealPaths/E-taoism-1"
+  },
+  {
+   "id": "E-taoism-2",
+   "trait": "taoism",
+   "name": "도술",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a1 (5,6)·a2 (7,6) 도술, 아군 b (6,6) 둘에 인접, 아군 c (3,6) 거리 2, 적 e (5,5). 모두 잃은 1,000.",
+   "action": "다음 아군 차례 시작.",
+   "expect": {
+    "lost": 1000,
+    "healed": {
+     "b": 200,
+     "c": 0,
+     "e": 0
+    }
+   },
+   "calc": "같은 오라는 한 번(0.13) → b 200(400 아님). 거리 2·적은 없음.",
+   "doc": "rules-traits.md 0.13",
+   "decisions": [],
+   "go": "TestV6E_HealPaths/E-taoism-2"
+  },
+  {
+   "id": "E-taoism-3",
+   "trait": "taoism",
+   "name": "도술",
+   "kind": "combo",
+   "related": [
+    "venom"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a 도술 (5,6), b (6,6), 적 d (7,6) 독공. 난수 sure.",
+   "action": "적 차례 d가 b를 공격(독) → 다음 아군 차례 시작.",
+   "expect": {
+    "poison": [
+     3,
+     0
+    ],
+    "poison_percent": 5,
+    "poison_k": 2,
+    "heal_share": 0.2
+   },
+   "calc": "차례 시작: 독(floor(최대×5/100)×2, 독공) 먼저 → 도술 floor((최대 − 남은 병력)×0.2)(0.13 ②→오라).",
+   "doc": "rules-traits.md 0.13 / 1.5 독공",
+   "decisions": [
+    "D-116"
+   ],
+   "go": "TestV6E_HealPaths/E-taoism-3"
+  },
+  {
+   "id": "E-taoism-4",
+   "trait": "taoism",
+   "name": "도술",
+   "kind": "combo",
+   "related": [
+    "rejuvenate",
+    "comeback"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a 도술, b (6,6) 회춘·재기, 잃은 1,000. 적 d (7,6). B = 회복 전 rawDamage(b, d).",
+   "action": "다음 아군 차례 시작 → b가 d를 공격.",
+   "expect": {
+    "lost": 1000,
+    "b_heal": 400
+   },
+   "calc": "도술 200 → 회춘 ×2 = 400 → 실제 400 → 재기 +400/최대 → b 첫 타 floor(B×(1 + 400/최대)). 도술은 회복 경로(0.12).",
+   "doc": "rules-traits.md 0.12 / 1.5 도술 조건(회춘·재기 적용)",
+   "decisions": [
+    "D-126",
+    "D-498"
+   ],
+   "go": "TestV6E_HealPaths/E-taoism-4"
+  },
+  {
+   "id": "E-acupuncture-1",
+   "trait": "acupuncture",
+   "name": "침술",
+   "kind": "single",
+   "related": [
+    "relief"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 지력 40(정신력 480) 구휼·침술, 병법치 100 (5,6). 아군 b (6,6): 잃은 1,000, 독 [3,0], 공격력 약화, 방어력 강화.",
+   "action": "a가 b에게 소보급.",
+   "expect": {
+    "lost": 1000,
+    "heal": 765,
+    "after": {
+     "b": {
+      "poison": [
+       0,
+       0
+      ],
+      "attack": [
+       0,
+       0
+      ],
+      "defense": [
+       3,
+       20
+      ]
+     }
+    }
+   },
+   "calc": "소보급 양 = floor(((20+10)×9 + 480×0.5)×1.5) = floor(510×1.5) = 765. 침술: 상태이상·약화 해제, 강화는 남김.",
+   "doc": "rules-traits.md 1.5 침술 / 0.12",
+   "decisions": [
+    "D-163",
+    "D-501"
+   ],
+   "go": "TestV6E_HealPaths/E-acupuncture-1"
+  },
+  {
+   "id": "E-acupuncture-2",
+   "trait": "acupuncture",
+   "name": "침술",
+   "kind": "boundary",
+   "related": [
+    "exhort"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 독려·침술. 아군 b (6,6)·c (6,7): 둘 다 독·순발력 약화, b는 사기 강화도.",
+   "action": "a가 b에게 견고.",
+   "expect": {
+    "after": {
+     "b": {
+      "poison": [
+       0,
+       0
+      ],
+      "agility": [
+       0,
+       0
+      ],
+      "defense": [
+       3,
+       20
+      ],
+      "morale": [
+       3,
+       20
+      ]
+     },
+     "c": {
+      "poison": [
+       3,
+       0
+      ],
+      "agility": [
+       3,
+       -20
+      ]
+     }
+    }
+   },
+   "calc": "강화 책략도 침술 발동. 책략이 닿은 b만 해제, c는 그대로(D-501).",
+   "doc": "rules-traits.md 1.5 침술",
+   "decisions": [
+    "D-501"
+   ],
+   "go": "TestV6E_HealPaths/E-acupuncture-2"
+  },
+  {
+   "id": "E-acupuncture-3",
+   "trait": "acupuncture",
+   "name": "침술",
+   "kind": "combo",
+   "related": [
+    "venom",
+    "spell_lower_agility"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a 구휼·침술 (5,6), b (6,6), 적 d (7,6) 독공·순발력 저하. 난수 sure.",
+   "action": "적 차례 d가 b 공격 → 아군 차례 a가 b에게 소보급.",
+   "expect": {
+    "struck": {
+     "b": {
+      "poison": [
+       3,
+       0
+      ],
+      "agility": [
+       3,
+       -20
+      ]
+     }
+    },
+    "after": {
+     "b": {
+      "poison": [
+       0,
+       0
+      ],
+      "agility": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "적의 독공(독)·순발력 저하(명중 시 약화) → 침술 소보급으로 둘 다 해제.",
+   "doc": "rules-traits.md 1.5 침술",
+   "decisions": [],
+   "go": "TestV6E_HealPaths/E-acupuncture-3"
+  },
+  {
+   "id": "E-acupuncture-4",
+   "trait": "acupuncture",
+   "name": "침술",
+   "kind": "combo",
+   "related": [
+    "rejuvenate"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a 구휼·침술. b: Lv40 매력 100(최대 4,200), 회춘, 잃은 2,000, 독.",
+   "action": "a가 b에게 소보급.",
+   "expect": {
+    "lost": 2000,
+    "heal": 1530,
+    "after": {
+     "b": {
+      "poison": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "765 → 회춘 ×2 = 1,530(< 잃은 2,000) + 독 해제.",
+   "doc": "rules-traits.md 0.12",
+   "decisions": [
+    "D-126"
+   ],
+   "go": "TestV6E_HealPaths/E-acupuncture-4"
+  },
+  {
+   "id": "E-medicine-1",
+   "trait": "medicine",
+   "name": "의술",
+   "kind": "single",
+   "related": [
+    "relief"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 지력 40(정신력 480) 구휼(+의술). b: Lv40 매력 100, 잃은 2,000. 대조: 의술 없는 a.",
+   "action": "a가 b에게 소보급.",
+   "expect": {
+    "lost": 2000,
+    "with": 1147,
+    "control": 765
+   },
+   "calc": "의술: 회복 책략 양 +50% → floor(510×1.5×1.5) = floor(1,147.5) = 1,147. 대조 765.",
+   "doc": "rules-traits.md 1.5 의술 / 0.12 ①",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_HealPaths/E-medicine-1"
+  },
+  {
+   "id": "E-medicine-2",
+   "trait": "medicine",
+   "name": "의술",
+   "kind": "boundary",
+   "related": [
+    "relief"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① a 구휼(의술 없음), b가 의술. ② a 구휼·의술이 b(병법치 0)에게 헌책.",
+   "action": "소보급 / 헌책.",
+   "expect": {
+    "lost": 2000,
+    "heal": 765,
+    "mp_refill": 24
+   },
+   "calc": "주는 쪽 보정 → 받는 쪽 의술은 무관(765). 병법치 회복(헌책 24)은 병력 회복이 아니라 의술 밖.",
+   "doc": "rules-traits.md 0.12 (병법치 회복 제외)",
+   "decisions": [],
+   "go": "TestV6E_HealPaths/E-medicine-2"
+  },
+  {
+   "id": "E-medicine-3",
+   "trait": "medicine",
+   "name": "의술",
+   "kind": "combo",
+   "related": [
+    "rejuvenate",
+    "comeback"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a 구휼·의술. b: Lv40 매력 100, 회춘·재기, 잃은 3,000. 적 d (7,6). B = 회복 전 rawDamage(b, d).",
+   "action": "a가 b에게 소보급 → b가 d를 공격.",
+   "expect": {
+    "lost": 3000,
+    "heal": 2294
+   },
+   "calc": "① 의술 1,147 → ② 회춘 ×2 = 2,294 → ③ 실제 2,294 → ④ 재기 += 2,294/최대 → 첫 타 floor(B×(1 + 2,294/최대)).",
+   "doc": "rules-traits.md 0.12 순서 / 0.14",
+   "decisions": [
+    "D-126",
+    "D-498"
+   ],
+   "go": "TestV6E_HealPaths/E-medicine-3"
+  },
+  {
+   "id": "E-spell_leech-1",
+   "trait": "spell_leech",
+   "name": "유계",
+   "kind": "single",
+   "related": [
+    "fire"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 화계·유계, 병법치 50, 잃은 1,000 (5,6). 적 d (7,6). 난수 sure.",
+   "action": "a가 d에게 초열.",
+   "expect": {
+    "lost": 1000,
+    "share": 0.2
+   },
+   "calc": "유계(1단계화, D-116): 공격 책략 실제 피해의 20% → floor(n×0.2)(현행 1단계 10%).",
+   "doc": "rules-traits.md 1.5 유계 / D-116",
+   "decisions": [
+    "D-116",
+    "D-163"
+   ],
+   "go": "TestV6E_HealPaths/E-spell_leech-1"
+  },
+  {
+   "id": "E-spell_leech-2",
+   "trait": "spell_leech",
+   "name": "유계",
+   "kind": "boundary",
+   "related": [
+    "fire"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "① 잃은 병력 5. ② 잃은 1,000, d를 (6,6)에 옮기고 일반 공격.",
+   "action": "① 초열 ② 일반 공격.",
+   "expect": {
+    "lost": 5
+   },
+   "calc": "회복은 잃은 만큼만(→ 가득). 일반(물리) 공격은 유계 밖 → heal 없음.",
+   "doc": "rules-traits.md 0.12 ③",
+   "decisions": [],
+   "go": "TestV6E_HealPaths/E-spell_leech-2"
+  },
+  {
+   "id": "E-spell_leech-3",
+   "trait": "spell_leech",
+   "name": "유계",
+   "kind": "combo",
+   "related": [
+    "adaptable",
+    "fire_star"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "① d가 책략방어. ② 다른 전장에서 d가 화덕성군.",
+   "action": "a가 d에게 초열.",
+   "expect": {
+    "k": 0.7,
+    "share": 0.2
+   },
+   "calc": "① 피해 floor(B×0.7)(책략방어 −0.3), 회복 floor(피해×0.2). ② 피해 0 → 회복 0.",
+   "doc": "rules-traits.md 0.4 / 3절",
+   "decisions": [
+    "D-114"
+   ],
+   "go": "TestV6E_HealPaths/E-spell_leech-3"
+  },
+  {
+   "id": "E-spell_leech-4",
+   "trait": "spell_leech",
+   "name": "유계",
+   "kind": "combo",
+   "related": [
+    "rejuvenate",
+    "comeback"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 Lv40 매력 100, 화계·유계·회춘·재기, 잃은 2,000. 적 d (7,6), d2 (6,6). B = 회복 전 rawDamage(a, d2).",
+   "action": "a가 d에게 초열 → 다음 차례 a가 d2를 공격.",
+   "expect": {
+    "lost": 2000,
+    "share": 0.2,
+    "rejuvenate_k": 2
+   },
+   "calc": "유계 floor(n×0.2) → 회춘 ×2 → min(잃은) → 재기 → 다음 공격 첫 타 floor(B×(1 + 실제/최대)). 초열 자신은 재기를 시작에 꺼내므로(0 → 소모) 이번 회복은 다음 공격에 남는다(D-126).",
+   "doc": "rules-traits.md 0.9 ③·0.12",
+   "decisions": [
+    "D-126",
+    "D-498"
+   ],
+   "go": "TestV6E_HealPaths/E-spell_leech-4"
+  },
+  {
+   "id": "E-relief_support-1",
+   "trait": "relief_support",
+   "name": "구휼지원",
+   "kind": "single",
+   "related": [
+    "relief"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 서생 지력 40 구휼·구휼지원 (5,6). b: Lv40 매력 100, 잃은 2,000.",
+   "action": "기술 목록 확인 → a가 b에게 대보급.",
+   "expect": {
+    "lost": 2000,
+    "heal": 1530,
+    "skills": [
+     "medium_supply",
+     "reinforce"
+    ],
+    "not_skills": [
+     "grand_reinforce",
+     "transport",
+     "counsel"
+    ]
+   },
+   "calc": "1단계: 대보급·원군. 대보급 양 floor(510×3) = 1,530.",
+   "doc": "rules-traits.md 1.5 구휼지원",
+   "decisions": [
+    "D-163"
+   ],
+   "go": "TestV6E_HealPaths/E-relief_support-1"
+  },
+  {
+   "id": "E-relief_support-2",
+   "trait": "relief_support",
+   "name": "구휼지원",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a (4,6). 아군 b (6,6), c (7,6) b의 사방, e (7,7) b의 대각, 모두 잃은 2,000. 변형 ① 1단계 원군, ② 2단계 대원군.",
+   "action": "a가 b에게 원군 / 대원군.",
+   "expect": {
+    "variants": {
+     "reinforce": {
+      "traits": [
+       "relief",
+       "relief_support"
+      ],
+      "skill": "reinforce",
+      "lost": 2000,
+      "healed": {
+       "b": 765,
+       "c": 765,
+       "e": 0
+      }
+     },
+     "grand_reinforce": {
+      "traits": [
+       "relief",
+       "relief_support",
+       "relief_support_2"
+      ],
+      "skill": "grand_reinforce",
+      "lost": 2000,
+      "healed": {
+       "b": 765,
+       "c": 765,
+       "e": 765
+      }
+     }
+    }
+   },
+   "calc": "원군 십자 floor(510×1.5) = 765씩, 대각 밖. 대원군(2단계, 3×3)은 대각까지.",
+   "doc": "rules-traits.md 1.5 구휼지원 2단계",
+   "decisions": [],
+   "go": "TestV6E_HealPaths/E-relief_support-2"
+  },
+  {
+   "id": "E-relief_support-3",
+   "trait": "relief_support",
+   "name": "구휼지원",
+   "kind": "combo",
+   "related": [
+    "medicine",
+    "rejuvenate"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a (4,6) 구휼·구휼지원·의술. b (6,6) 회춘, c (7,6). 둘 다 Lv40 매력 100, 잃은 3,000.",
+   "action": "a가 b에게 원군.",
+   "expect": {
+    "lost": 3000,
+    "healed": {
+     "b": 2294,
+     "c": 1147
+    }
+   },
+   "calc": "원군 양 floor(510×1.5×1.5) = 1,147(의술). 회춘은 받는 쪽마다: b ×2 = 2,294, c 1,147.",
+   "doc": "rules-traits.md 0.12",
+   "decisions": [
+    "D-126"
+   ],
+   "go": "TestV6E_HealPaths/E-relief_support-3"
+  },
+  {
+   "id": "E-relief_support-4",
+   "trait": "relief_support",
+   "name": "구휼지원",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "① 1단계 a가 거리 10의 f에게 수송. ② 2단계 a (4,6), f (14,6) 잃은 2,000, b (5,6) 병법치 0.",
+   "action": "수송 → 다음 차례 b에게 간언.",
+   "expect": {
+    "refusal": "UnavailableSkill",
+    "lost": 2000,
+    "transport_heal": 1530,
+    "counsel_mp": 48
+   },
+   "calc": "2단계만 수송(사거리 99, 계수 3 → 1,530)·간언(병법치 48).",
+   "doc": "rules-traits.md 1.5 구휼지원 2단계",
+   "decisions": [],
+   "go": "TestV6E_HealPaths/E-relief_support-4"
+  }
+ ]
+}

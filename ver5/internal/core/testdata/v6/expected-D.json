@@ -1,0 +1,3301 @@
+{
+ "note": "영역 D(책략·사거리·지형·이동) 기대값. 손계산 원본, 동결 뒤 변경 금지(바꾸려면 검증 역할이 정오표로). 형식은 docs/ver6/tests-guide.md, 테스트는 internal/core/v6_d_*_test.go(태그 v6d), 사례 표는 docs/ver6/tests-D.md.",
+ "cases": [
+  {
+   "id": "D-fire-1",
+   "trait": "fire",
+   "name": "화계",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "시전자 c: 경보병 Lv20 능력치 전부 50, 화계만, (3,6), 병법치 60. 적 E (7,6) 거리 4, 적 F (8,6) 거리 5. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "c의 속성 책략 목록을 보고, F·E에 초열을 시도한 뒤 E에 초열을 쓴다.",
+   "expect": {
+    "spells": [
+     "scorch"
+    ],
+    "reach_4": true,
+    "reach_5": false,
+    "crit": false,
+    "k": 1.0,
+    "mp_cost": 24,
+    "cell_after": "l--"
+   },
+   "calc": "책략 표(ver6_concept.md §6) 화계 행 기본 = 초열만. 초열 Max 4 → 거리 4 가능·5 불가. 평지 속성 지형 0, 날씨 없음, 사기 같음 → 자연 치명 10% < 난수 99 → 치명 없음 → K = 1 → floor(B). 책략 B = 대조 rawDamage(시전자 정신 − 대상 정신 + 30×10)×Coeff×1.5×(1−(지력 50−40)/110), 0.3절. 병법치 60 − 24 = 36. 치명이 없으니 흔적 없음(l--).",
+   "doc": "rules-traits.md 0.3·0.4·1.4 화계 / ver6_concept.md §6 책략 표",
+   "decisions": [],
+   "go": "TestV6D_Fire/D-fire-1"
+  },
+  {
+   "id": "D-fire-2",
+   "trait": "fire",
+   "name": "화계",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 확산·확산 2단계·비책만(속성 없음), (3,6), 병법치 60. m: 경보병 Lv20 능력치 전부 50, 배운 특성 없이 장비 화계서(fire_manual, 화계)만, (3,8). 적 E (6,6).",
+   "action": "c와 m의 속성 책략 목록, c의 초열 시도.",
+   "expect": {
+    "unlock_only_spells": [],
+    "unlock_only_casts": false,
+    "manual_spells": [
+     "scorch"
+    ]
+   },
+   "calc": "각 행의 책략은 그 행의 속성을 요구한다(책략 표). 해금 특성(확산·비책)만으로는 0개, 초열 명령은 거부. 장비가 준 화계도 보유 특성(0.11 장비 특성 포함) → m은 초열 1개(해금 특성이 없어 다른 책략 없음).",
+   "doc": "rules-traits.md 0.11·1.4 화계·확산·비책 / ver6_concept.md §6",
+   "decisions": [],
+   "go": "TestV6D_Fire/D-fire-2"
+  },
+  {
+   "id": "D-fire-3",
+   "trait": "fire",
+   "name": "화계",
+   "kind": "combo",
+   "related": [
+    "firecraft",
+    "adaptable"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·화공, (3,6), 병법치 60. 적 E: 책략방어(adaptable), 초원 칸 g-- (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = c에서 화공, E에서 책략방어를 빼고 E를 평지(6,9)로 옮긴 대조의 rawDamage(초열).",
+   "action": "c가 E에 초열.",
+   "expect": {
+    "crit": true,
+    "k": 1.35,
+    "at100": 135,
+    "cell_after": "g-e"
+   },
+   "calc": "화공: 화계 공격 책략 명중 → 확정 치명 +0.5. 초원 화계 지형 +0.15(ElementTerrain g 15). 책략방어 −0.3(0.4 감산). K = 1 + 0.5 + 0.15 − 0.3 = 1.35 → floor(B×1.35), 기본 100이면 135. 치명이라 E 칸에 불씨(g-e).",
+   "doc": "rules-traits.md 0.4·0.6(확정 치명)·1.1 화공·책략방어·1.4 화계",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6D_Fire/D-fire-3"
+  },
+  {
+   "id": "D-water-1",
+   "trait": "water",
+   "name": "수계",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 수계만, (3,6), 병법치 60. 적 E (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "c의 속성 책략 목록, E에 탁류.",
+   "expect": {
+    "spells": [
+     "torrent"
+    ],
+    "k": 1.0,
+    "mp_cost": 24
+   },
+   "calc": "수계 행 기본 = 탁류만. 평지, 치명 없음 → K = 1 → floor(B). 병법치 24.",
+   "doc": "rules-traits.md 1.4 수계 / ver6_concept.md §6",
+   "decisions": [],
+   "go": "TestV6D_Water/D-water-1"
+  },
+  {
+   "id": "D-water-2",
+   "trait": "water",
+   "name": "수계",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "s: 경보병 Lv20 능력치 전부 50, 수영·수공만(수계 없음), (3,2). n: 수군(marine) 배운 특성 없음(개편 뒤 무료 수영), (3,6). w: 경보병 Lv20 능력치 전부 50, 수계, (3,10). 적 E (6,2).",
+   "action": "세 유닛의 속성 책략 목록, s의 탁류 시도.",
+   "expect": {
+    "swim_flood_spells": [],
+    "marine_spells": [],
+    "water_spells": [
+     "torrent"
+    ],
+    "swim_flood_casts": false
+   },
+   "calc": "수영·수공(수계서)은 수계를 열지 않는다(1.4 수계·수영, §6 수계와 지계의 출처). 수군의 무료 수영도 같다 → 0개, 탁류 거부. 수계 1개 → 탁류.",
+   "doc": "rules-traits.md 1.4 수계·수영·1.1 수공 / ver6_concept.md §6",
+   "decisions": [
+    "D-136"
+   ],
+   "go": "TestV6D_Water/D-water-2"
+  },
+  {
+   "id": "D-water-3",
+   "trait": "water",
+   "name": "수계",
+   "kind": "combo",
+   "related": [
+    "flood",
+    "swim"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 수계·수공, (3,6), 병법치 60. 적 S: 수영, (6,6) 칸에 물웅덩이 흔적(3라운드). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = c 수공·S 수영을 빼고 S를 평지로 옮긴 대조의 rawDamage(탁류).",
+   "action": "c가 S에 탁류.",
+   "expect": {
+    "crit": true,
+    "k": 1.45,
+    "at100": 145,
+    "cell_after": "l-w"
+   },
+   "calc": "수공: 확정 치명 +0.5. 흔적 위 같은 속성 +0.45(CritMarkPower). 수영 수계 피해 −0.5. K = 1 + 0.5 + 0.45 − 0.5 = 1.45. 치명 흔적은 이미 물웅덩이(l-w 유지).",
+   "doc": "rules-traits.md 0.4·1.1 수공·1.4 수영",
+   "decisions": [
+    "D-136"
+   ],
+   "go": "TestV6D_Water/D-water-3"
+  },
+  {
+   "id": "D-earth-1",
+   "trait": "earth",
+   "name": "지계",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 지계만, (3,6), 병법치 60. 적 E (7,6) 거리 4, F (8,6) 거리 5. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "목록, 사거리 시도, E에 낙석.",
+   "expect": {
+    "spells": [
+     "rockfall"
+    ],
+    "reach_4": true,
+    "reach_5": false,
+    "k": 1.0,
+    "mp_cost": 24
+   },
+   "calc": "지계 행 기본 = 낙석. Max 4. K = 1 → floor(B). 병법치 24.",
+   "doc": "rules-traits.md 1.4 지계 / ver6_concept.md 부록 적병",
+   "decisions": [],
+   "go": "TestV6D_Earth/D-earth-1"
+  },
+  {
+   "id": "D-earth-2",
+   "trait": "earth",
+   "name": "지계",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "지계 시전자 셋 c_hill (3,2)·c_waste (3,6)·c_grass (3,10), 병법치 60. 적 E_hill 구릉 u-- (6,2), E_waste 황무지 d-- (6,6), E_grass 초원 g-- (6,10). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = E_hill을 평지로 옮긴 대조의 rawDamage(낙석)(세 적의 능력치가 같아 B가 같다).",
+   "action": "각 시전자가 자기 적에게 낙석.",
+   "expect": {
+    "k": {
+     "hill": 1.3,
+     "waste": 1.15,
+     "grass": 1.0
+    },
+    "at100": {
+     "hill": 130,
+     "waste": 115,
+     "grass": 100
+    }
+   },
+   "calc": "속성 지형(현행 ElementTerrain earth: d 15, u·U·r 30). 구릉 K = 1.30, 황무지 1.15, 초원은 지계 보정 없음 1.0.",
+   "doc": "rules-traits.md 0.3·0.4(속성 지형) / game.json ElementTerrain",
+   "decisions": [],
+   "go": "TestV6D_Earth/D-earth-2"
+  },
+  {
+   "id": "D-earth-3",
+   "trait": "earth",
+   "name": "지계",
+   "kind": "combo",
+   "related": [
+    "earthcraft",
+    "diamond"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c (3,6)·c2 (3,9): 경보병 Lv20 능력치 전부 50, 지계·지공, 병법치 60. 적 D: 금강·금강 2단계, (6,6). 적 E (6,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = c2에서 지공을 뺀 대조(지공은 K 항목 없음).",
+   "action": "c가 D에, c2가 E에 낙석.",
+   "expect": {
+    "diamond_hit": false,
+    "diamond_damage": 0,
+    "diamond_cell": "l--",
+    "plain_crit": true,
+    "plain_k": 1.5,
+    "plain_cell": "l-r"
+   },
+   "calc": "지공: 지계 명중 → 확정 치명. 금강 2단계 대상이면 확정 치명 타격 전체가 빗나감(3절, D-112) → 피해 0, 흔적 없음. E에게는 치명 K = 1 + 0.5 = 1.5, 치명 흔적 돌무더기(l-r).",
+   "doc": "rules-traits.md 0.6 차단·3절 확정 치명 vs 금강 2단계·1.1 지공",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6D_Earth/D-earth-3"
+  },
+  {
+   "id": "D-spread-1",
+   "trait": "spread",
+   "name": "확산",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·확산, (3,6), 병법치 60. 적 E0 (7,6) 중심, E1 (7,5)·E2 (8,6)·E3 (7,7) 사방, E4 (8,7) 대각. 아군 A (6,6) 사방. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "목록, E0에 화진.",
+   "expect": {
+    "spells": [
+     "scorch",
+     "fire_array"
+    ],
+    "hit": [
+     "E0",
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "spared": [
+     "E4",
+     "A"
+    ],
+    "k": 1.0,
+    "mp_cost": 32
+   },
+   "calc": "확산 1단계 = 보유 속성의 십자 책략(화진). 화진 Coeff 0.7(B에 포함), 십자 = 중심과 사방의 적만(아군 A·대각 E4 제외). 각 타격 K = 1 → floor(B_i). 병법치 32.",
+   "doc": "rules-traits.md 1.4 확산 / ver6_concept.md §6",
+   "decisions": [
+    "D-142"
+   ],
+   "go": "TestV6D_Spread/D-spread-1"
+  },
+  {
+   "id": "D-spread-2",
+   "trait": "spread",
+   "name": "확산",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·확산·확산 2단계(비책 없음), (3,6), 병법치 60. 적 E (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "확산 2단계의 선행 조건, 목록, (6,6) 칸에 방화.",
+   "expect": {
+    "spread_2_requires": [
+     "spread"
+    ],
+    "spells": [
+     "scorch",
+     "fire_array",
+     "terrain_fire"
+    ],
+    "k": 1.0,
+    "mark_cell": "l-e",
+    "outside_cell": "l--",
+    "mp_cost": 32
+   },
+   "calc": "D-142: 확산 2단계 선행은 확산만(현행 책략지원 선행 삭제). 방화 = 속성 + 확산 2단계(지형 조성 흡수). 강화 뒤에도 화진 유지. 방화 Coeff 0.25(B에 포함), 흔적은 피해 뒤 깔려 E의 타격은 K = 1. 3×3 아홉 칸 불씨(l-e), 바깥 (8,6)은 그대로. 병법치 32.",
+   "doc": "rules-traits.md 1.4 확산·4.3 skills.json / ver6_concept.md §6",
+   "decisions": [
+    "D-142"
+   ],
+   "go": "TestV6D_Spread/D-spread-2"
+  },
+  {
+   "id": "D-spread-3",
+   "trait": "spread",
+   "name": "확산",
+   "kind": "combo",
+   "related": [
+    "water",
+    "swim"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 수계·확산, (3,6), 병법치 60. 적 S0: 수영, (7,6) 중심. 적 E1 (7,5) 평지. 적 E2 (8,6), 그 칸에 물웅덩이 흔적. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = rawDamage(c, E1, 수진)(셋의 능력치가 같다).",
+   "action": "c가 S0에 수진.",
+   "expect": {
+    "k": {
+     "S0": 0.5,
+     "E1": 1.0,
+     "E2": 1.45
+    },
+    "at100": {
+     "S0": 50,
+     "E1": 100,
+     "E2": 145
+    }
+   },
+   "calc": "십자 범위의 대상마다 K: S0 = 1 − 0.5(수영) = 0.5, E1 = 1, E2 = 1 + 0.45(같은 속성 흔적) = 1.45.",
+   "doc": "rules-traits.md 0.4·1.4 확산·수영",
+   "decisions": [
+    "D-136"
+   ],
+   "go": "TestV6D_Spread/D-spread-3"
+  },
+  {
+   "id": "D-spread-4",
+   "trait": "spread",
+   "name": "확산",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "설정 6가지 × 속성 3가지 = 18명(경보병 Lv20 능력치 전부 50, 아군)을 놓는다. 각자 속성 하나 + 설정의 해금 특성.",
+   "action": "각 유닛의 속성 책략 목록을 본다.",
+   "expect": {
+    "configs": {
+     "base": [],
+     "spread": [
+      "spread"
+     ],
+     "spread_2": [
+      "spread",
+      "spread_2"
+     ],
+     "scheme": [
+      "scheme_support"
+     ],
+     "scheme_spread": [
+      "spread",
+      "scheme_support"
+     ],
+     "all": [
+      "spread",
+      "spread_2",
+      "scheme_support"
+     ]
+    },
+    "spells": {
+     "base": {
+      "fire": [
+       "scorch"
+      ],
+      "water": [
+       "torrent"
+      ],
+      "earth": [
+       "rockfall"
+      ]
+     },
+     "spread": {
+      "fire": [
+       "scorch",
+       "fire_array"
+      ],
+      "water": [
+       "torrent",
+       "water_array"
+      ],
+      "earth": [
+       "rockfall",
+       "earthquake"
+      ]
+     },
+     "spread_2": {
+      "fire": [
+       "scorch",
+       "fire_array",
+       "terrain_fire"
+      ],
+      "water": [
+       "torrent",
+       "water_array",
+       "terrain_water"
+      ],
+      "earth": [
+       "rockfall",
+       "earthquake",
+       "terrain_earth"
+      ]
+     },
+     "scheme": {
+      "fire": [
+       "scorch",
+       "blaze"
+      ],
+      "water": [
+       "torrent",
+       "rapids"
+      ],
+      "earth": [
+       "rockfall",
+       "landslide"
+      ]
+     },
+     "scheme_spread": {
+      "fire": [
+       "scorch",
+       "fire_array",
+       "blaze"
+      ],
+      "water": [
+       "torrent",
+       "water_array",
+       "rapids"
+      ],
+      "earth": [
+       "rockfall",
+       "earthquake",
+       "landslide"
+      ]
+     },
+     "all": {
+      "fire": [
+       "scorch",
+       "fire_array",
+       "terrain_fire",
+       "blaze",
+       "inferno",
+       "fire_dragon"
+      ],
+      "water": [
+       "torrent",
+       "water_array",
+       "terrain_water",
+       "rapids",
+       "tsunami",
+       "water_dragon"
+      ],
+      "earth": [
+       "rockfall",
+       "earthquake",
+       "terrain_earth",
+       "landslide",
+       "boulder",
+       "earth_dragon"
+      ]
+     }
+    }
+   },
+   "calc": "책략 표 전수: 기본 = 속성만, 확산 = +십자, 확산 2단계 = +지형(방화·수몰·낙진), 비책 = +업화·격류·산사태, 비책 + 확산 2단계 = +최상위 둘(폭염·화룡/해일·수룡/거암·지룡). 다른 행의 책략은 열리지 않는다. 확산 1단계 + 비책은 최상위 없음.",
+   "doc": "rules-traits.md 1.4 확산·비책·4.3 / ver6_concept.md §6 표",
+   "decisions": [
+    "D-142"
+   ],
+   "go": "TestV6D_Spread/D-spread-4"
+  },
+  {
+   "id": "D-scheme_support-1",
+   "trait": "scheme_support",
+   "name": "비책",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·비책, (3,6), 병법치 60. 적 E (6,6) 거리 3, F (7,6) 거리 4. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "목록, 사거리 시도, E에 업화.",
+   "expect": {
+    "spells": [
+     "scorch",
+     "blaze"
+    ],
+    "reach_3": true,
+    "reach_4": false,
+    "k": 1.0,
+    "mp_cost": 38
+   },
+   "calc": "비책 = 보유 속성의 업화(확산 없음 → 화진·방화·최상위 없음). 업화 Max 3, Coeff 1.5(B에 포함), K = 1. 병법치 38.",
+   "doc": "rules-traits.md 1.4 비책 / ver6_concept.md §6",
+   "decisions": [
+    "D-142"
+   ],
+   "go": "TestV6D_SchemeSupport/D-scheme_support-1"
+  },
+  {
+   "id": "D-scheme_support-2",
+   "trait": "scheme_support",
+   "name": "비책",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "s1: 경보병 Lv20 능력치 전부 50, 화계·확산·비책, (3,2). s2: 경보병 Lv20 능력치 전부 50, 화계·확산·확산 2단계·비책, (3,6). 둘 다 병법치 60. 적 E0 (6,6), E1 (6,5), E2 (6,2). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "최상위 책략 목록, s1의 화룡 시도, s2가 E0에 화룡.",
+   "expect": {
+    "top_spread1": [],
+    "spread1_casts": false,
+    "top_spread2": [
+     "inferno",
+     "fire_dragon"
+    ],
+    "kept_spread2": [
+     "scorch",
+     "fire_array",
+     "blaze"
+    ],
+    "k": 1.0,
+    "mp_cost": 48
+   },
+   "calc": "최상위 = 속성 + 비책 + 확산 2단계. 확산 1단계면 없음(시도 거부). 강화 뒤에도 초열·화진·업화 유지. 화룡 십자 Coeff 1(B에 포함), K = 1. 병법치 48.",
+   "doc": "rules-traits.md 1.4 비책 / ver6_concept.md §6",
+   "decisions": [
+    "D-142"
+   ],
+   "go": "TestV6D_SchemeSupport/D-scheme_support-2"
+  },
+  {
+   "id": "D-scheme_support-3",
+   "trait": "scheme_support",
+   "name": "비책",
+   "kind": "combo",
+   "related": [
+    "water",
+    "cunning",
+    "swim"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "주장 c: 경보병 Lv20 능력치 전부 50, 수계·귀모, (2,6), 병법치 60, 부관 능력치 전부 10·비책. 적 S: 수영, (7,6) 거리 5. 적 T (8,6) 거리 6. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = S 수영을 뺀 대조.",
+   "action": "c의 목록, 사거리 시도, S에 격류.",
+   "expect": {
+    "spells_include": [
+     "torrent",
+     "rapids"
+    ],
+    "reach_5": true,
+    "reach_6": false,
+    "k": 0.5,
+    "at100": 50,
+    "mp_cost": 38
+   },
+   "calc": "D-143: 부관에게서 받은 비책으로 주장이 자기 속성·사거리·병법치로 격류를 쓴다. 사거리 3 + 귀모 2 = 5. 수영 −0.5 → K 0.5. 주장 병법치 60 − 38.",
+   "doc": "rules-traits.md 0.11·1.4 비책·귀모 / rules-systems.md 8.1",
+   "decisions": [
+    "D-143"
+   ],
+   "go": "TestV6D_SchemeSupport/D-scheme_support-3"
+  },
+  {
+   "id": "D-eight_formation-1",
+   "trait": "eight_formation",
+   "name": "팔진도",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "P: 경보병 Lv20 능력치 전부 50, 팔진도, (3,6), 병법치 80. 아군 A (6,6)·B (5,5)·C (4,6), 적 E1 (7,7)·E2 (6,5)·E3 (8,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "P가 A를 중심으로 팔진도.",
+   "expect": {
+    "mp_cost": 80,
+    "mp_after": 0,
+    "ally": [
+     2,
+     20
+    ],
+    "enemy": [
+     2,
+     -20
+    ],
+    "outside": [
+     0,
+     0
+    ]
+   },
+   "calc": "팔진도: 3×3, 아군 공격력·방어력 강화, 적 공격력·방어력 약화, 2턴(Duration 2), ±20(BuffPercent). 3×3 밖(C·E3·P)은 없음. 병법치 80 → 0.",
+   "doc": "rules-traits.md 1.4 팔진도 / skills.json eightfold",
+   "decisions": [],
+   "go": "TestV6D_EightFormation/D-eight_formation-1"
+  },
+  {
+   "id": "D-eight_formation-2",
+   "trait": "eight_formation",
+   "name": "팔진도",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "P: 팔진도, (3,6). 아군 A (6,6), 적 E (7,7). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "병법치 79로 시도, 80으로 시전한 뒤 차례를 네 번 넘기며 A·E의 공격력 상태를 본다.",
+   "expect": {
+    "mp_short": 79,
+    "short_casts": false,
+    "timeline": {
+     "cast": {
+      "ally": [
+       2,
+       20
+      ],
+      "enemy": [
+       2,
+       -20
+      ]
+     },
+     "r1_ally_end": {
+      "ally": [
+       1,
+       20
+      ],
+      "enemy": [
+       2,
+       -20
+      ]
+     },
+     "r1_enemy_end": {
+      "ally": [
+       1,
+       20
+      ],
+      "enemy": [
+       1,
+       -20
+      ]
+     },
+     "r2_ally_end": {
+      "ally": [
+       0,
+       0
+      ],
+      "enemy": [
+       1,
+       -20
+      ]
+     },
+     "r2_enemy_end": {
+      "ally": [
+       0,
+       0
+      ],
+      "enemy": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "calc": "비용 80 미만이면 거부. 지속 2: 차례를 끝내는 진영의 상태만 1 준다(tests-guide 4절) → A: 2 → 1(1R 아군 끝) → 0(2R 아군 끝), E: 2 → 1(1R 적 끝) → 0(2R 적 끝).",
+   "doc": "rules-traits.md 1.4 팔진도(2턴)",
+   "decisions": [],
+   "go": "TestV6D_EightFormation/D-eight_formation-2"
+  },
+  {
+   "id": "D-eight_formation-3",
+   "trait": "eight_formation",
+   "name": "팔진도",
+   "kind": "combo",
+   "related": [
+    "insight",
+    "strict_order"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "P: 팔진도, (3,6), 병법치 80. 아군 A (6,6), 적 I: 간파 (7,6), 적 N (6,7), 적 S: 엄명 (5,5). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "P가 A 중심 팔진도.",
+   "expect": {
+    "ally": [
+     2,
+     20
+    ],
+    "insight": [
+     0,
+     0
+    ],
+    "plain_enemy": [
+     2,
+     -20
+    ],
+    "strict_order": [
+     0,
+     0
+    ]
+   },
+   "calc": "방어 우선: 간파는 적 책략(복합 포함) 명중 0, 엄명은 약화가 걸리지 않음 → I·S 약화 없음. N은 2턴 약화, A는 강화.",
+   "doc": "rules-traits.md 0.5 책략 명중·3절·1.3 간파·엄명",
+   "decisions": [
+    "D-112"
+   ],
+   "go": "TestV6D_EightFormation/D-eight_formation-3"
+  },
+  {
+   "id": "D-spell_mimic-1",
+   "trait": "spell_mimic",
+   "name": "책략모방",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "M: 경보병 Lv20 능력치 전부 50, 책략모방, (5,6), 병법치 60. 아군 S: 화계, (5,5) 사방 인접. 적 E (8,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "M의 목록, M이 E에 초열.",
+   "expect": {
+    "spells": [
+     "scorch"
+    ],
+    "k": 1.0,
+    "mp_cost": 24
+   },
+   "calc": "사방 인접 유닛의 책략을 자기 것으로 쓴다(M 자신의 정신·병법치). K = 1 → floor(B(M→E)). 병법치 24.",
+   "doc": "rules-traits.md 1.4 책략모방",
+   "decisions": [],
+   "go": "TestV6D_SpellMimic/D-spell_mimic-1"
+  },
+  {
+   "id": "D-spell_mimic-2",
+   "trait": "spell_mimic",
+   "name": "책략모방",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "M: 책략모방, (5,6). S1: 화계, (6,7) 대각. S2: 지계, (5,8) 거리 2. S3: 궁병·난사, (4,6) 사방 인접. M2: 책략모방, (6,6) 사방 인접. S4: 수계, (7,6)(M2에만 인접).",
+   "action": "M과 M2의 목록.",
+   "expect": {
+    "m_lacks": [
+     "scorch",
+     "rockfall",
+     "barrage",
+     "torrent"
+    ],
+    "m2_has": [
+     "torrent"
+    ]
+   },
+   "calc": "사방 인접만(대각·거리 2 제외), 책략만(물리 병법 난사 제외), 모방한 책략은 다시 모방되지 않음(M2가 모방한 탁류를 M은 못 씀).",
+   "doc": "rules-traits.md 1.4 책략모방",
+   "decisions": [],
+   "go": "TestV6D_SpellMimic/D-spell_mimic-2"
+  },
+  {
+   "id": "D-spell_mimic-3",
+   "trait": "spell_mimic",
+   "name": "책략모방",
+   "kind": "combo",
+   "related": [
+    "water",
+    "swim"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "M: 책략모방, (5,6), 병법치 60. 적 W: 수계·수영, (6,6) 사방 인접. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = W 수영을 뺀 대조.",
+   "action": "M이 W에게서 모방한 탁류를 W에게 쓴다.",
+   "expect": {
+    "spells_include": [
+     "torrent"
+    ],
+    "k": 0.5,
+    "at100": 50
+   },
+   "calc": "적의 책략도 모방(아군·적). 대상 수영 −0.5 → K 0.5.",
+   "doc": "rules-traits.md 1.4 책략모방·수영",
+   "decisions": [],
+   "go": "TestV6D_SpellMimic/D-spell_mimic-3"
+  },
+  {
+   "id": "D-chain-1",
+   "trait": "chain",
+   "name": "연환",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·연환, (3,6), 병법치 60. 적 E1 (6,6), E2 (7,7) 병력 1,000, E3 (6,5) 만병. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "c가 E1에 초열.",
+   "expect": {
+    "weak_hp": 1000,
+    "blows_e1": 1,
+    "blows_e2": 1,
+    "blows_e3": 0,
+    "k": 1.0,
+    "mp_cost": 24
+   },
+   "calc": "단일 책략이 대상 주변 8칸 같은 편 중 병력 최소 1명(E2)에게도 걸린다. E3 없음. 비용은 한 번(24). E2 K = 1 → floor(B(c→E2)).",
+   "doc": "rules-traits.md 1.4 연환",
+   "decisions": [],
+   "go": "TestV6D_Chain/D-chain-1"
+  },
+  {
+   "id": "D-chain-2",
+   "trait": "chain",
+   "name": "연환",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: c 화계·연환, 적 E1 (6,6), 적 E2 (6,8)(거리 2) 병력 1,000, 아군 A (7,6) 병력 1,000. 판 2: c 화계·확산·연환, 적 E1 (6,6), 적 E4 (7,7) 병력 1,000.",
+   "action": "판 1: E1에 초열. 판 2: E1에 화진.",
+   "expect": {
+    "single_blows": 1,
+    "area_chain_blows": 0,
+    "aimed_blows": 1
+   },
+   "calc": "주변 8칸 밖·다른 편은 대상 아님 → 판 1은 E1 한 타격. 연환 Needs single_spell: 범위 책략(화진)에는 붙지 않음 → E4 없음.",
+   "doc": "rules-traits.md 1.4 연환",
+   "decisions": [],
+   "go": "TestV6D_Chain/D-chain-2"
+  },
+  {
+   "id": "D-chain-3",
+   "trait": "chain",
+   "name": "연환",
+   "kind": "combo",
+   "related": [
+    "tenacity",
+    "adaptable"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·연환·집요, (3,6), 병법치 60. 적 E1 (6,6) 만병. 적 E2 매력 40(최대 1,980)·책략방어, (7,7), 병력 990. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B1 = c 집요를 뺀 대조, B2 = c 집요·E2 책략방어를 뺀 대조.",
+   "action": "c가 E1에 초열(연환으로 E2에도).",
+   "expect": {
+    "e2_max_hp": 1980,
+    "e2_hp": 990,
+    "k_e1": 1.0,
+    "k_e2": 0.95,
+    "at100_e2": 95
+   },
+   "calc": "E1 만병: 집요 0.5×0 → K 1. E2: 집요 0.5×(1 − 990/1980) = 0.25, 책략방어 −0.3 → K = 0.95. 최대 병력 = floor(3×30×(400/100+18)) = 1,980.",
+   "doc": "rules-traits.md 0.4·1.4 연환·집요",
+   "decisions": [],
+   "go": "TestV6D_Chain/D-chain-3"
+  },
+  {
+   "id": "D-tenacity-1",
+   "trait": "tenacity",
+   "name": "집요",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·집요, (3,6), 병법치 60. 적 E: 매력 40(최대 1,980), 병력 990, (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 집요를 뺀 대조.",
+   "action": "c가 E에 초열.",
+   "expect": {
+    "max_hp": 1980,
+    "hp": 990,
+    "k": 1.25,
+    "at100": 125
+   },
+   "calc": "집요 = 0.5 × (1 − 990/1980) = 0.25 가산 → K 1.25.",
+   "doc": "rules-traits.md 0.4(집요)·1.4 집요",
+   "decisions": [],
+   "go": "TestV6D_Tenacity/D-tenacity-1"
+  },
+  {
+   "id": "D-tenacity-2",
+   "trait": "tenacity",
+   "name": "집요",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "변형마다 새 전장. c (3,6): full·quarter는 경보병 Lv20 능력치 전부 50 화계·집요(병법치 60), physical은 궁병 집요. 적 E 매력 100(최대 floor(90×(400/40+18)) = 2,520) (5,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "full: 만병에 초열. quarter: 병력 630(25%)에 초열. physical: 병력 1,260(50%)에 일반 사격.",
+   "expect": {
+    "max_hp": 2520,
+    "variants": {
+     "full": {
+      "hp": 2520,
+      "k": 1.0,
+      "physical": false
+     },
+     "quarter": {
+      "hp": 630,
+      "k": 1.375,
+      "physical": false
+     },
+     "physical": {
+      "hp": 1260,
+      "k": 1.0,
+      "physical": true
+     }
+    }
+   },
+   "calc": "만병 → 가산 0 → 1.0. 25% 남음 → 0.5×0.75 = 0.375 → 1.375(피해가 남은 병력 630보다 작게 매력 100). 집요는 공격 책략만(Needs spell:attack, 0.4 표) → 물리 1.0.",
+   "doc": "rules-traits.md 0.4·1.4 집요",
+   "decisions": [],
+   "go": "TestV6D_Tenacity/D-tenacity-2"
+  },
+  {
+   "id": "D-tenacity-3",
+   "trait": "tenacity",
+   "name": "집요",
+   "kind": "combo",
+   "related": [
+    "swim",
+    "guard_commission"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 수계·집요, (3,6), 병법치 60. 적 S: 매력 40·수영, 병력 990, 교변 상태(magic_guard 3턴). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 집요·수영·교변을 뺀 대조.",
+   "action": "c가 S에 탁류.",
+   "expect": {
+    "max_hp": 1980,
+    "hp": 990,
+    "k": 0.45,
+    "at100": 45
+   },
+   "calc": "K = 1 + 0.25(집요) − 0.3(교변, D-156: 현행 0.5에서 바뀜) − 0.5(수영) = 0.45.",
+   "doc": "rules-traits.md 0.4·1.2 감군·1.4 수영 / ver6_concept.md §7 감군",
+   "decisions": [
+    "D-156"
+   ],
+   "go": "TestV6D_Tenacity/D-tenacity-3"
+  },
+  {
+   "id": "D-cunning-1",
+   "trait": "cunning",
+   "name": "귀모",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·귀모, (2,6), 병법치 60. 적 E6 (8,6) 거리 6, E7 (9,6) 거리 7. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사거리 시도, E6에 초열.",
+   "expect": {
+    "reach_6": true,
+    "reach_7": false,
+    "k": 1.0
+   },
+   "calc": "초열 Max 4 + 귀모 2 = 6. 피해 계수는 그대로 1.",
+   "doc": "rules-traits.md 1.4 귀모",
+   "decisions": [],
+   "go": "TestV6D_Cunning/D-cunning-1"
+  },
+  {
+   "id": "D-cunning-2",
+   "trait": "cunning",
+   "name": "귀모",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 화계·귀모, (2,6), 병법치 60. 적 E3 (5,6) 거리 3, E4 (2,10) 거리 4, E6 (8,6) 거리 6.",
+   "action": "a의 일반 사격(E3·E4)과 초열(E6) 시도.",
+   "expect": {
+    "shot_3": true,
+    "shot_4": false,
+    "spell_6": true
+   },
+   "calc": "귀모는 책략 사거리만(Needs spell). 궁병 사격 사거리 3 그대로, 초열은 6.",
+   "doc": "rules-traits.md 1.4 귀모",
+   "decisions": [],
+   "go": "TestV6D_Cunning/D-cunning-2"
+  },
+  {
+   "id": "D-cunning-3",
+   "trait": "cunning",
+   "name": "귀모",
+   "kind": "combo",
+   "related": [
+    "magic_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계·귀모, 사거리 강화 상태(range +2, 3턴), (2,6), 병법치 60. 적 W: 책략회피 2단계, (10,6) 거리 8. 적 V (11,6) 거리 9. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 명중 경계는 새 전장 둘(난수 79·80).",
+   "action": "사거리 시도, W에 초열(명중 난수 79 / 80).",
+   "expect": {
+    "range_buff": 2,
+    "reach_8": true,
+    "reach_9": false,
+    "hit": 80
+   },
+   "calc": "사거리 4 + 귀모 2 + 사거리 강화 2 = 8(합산). 명중 = Hit 110 + 사기 보정 0 − 30 = 80 → 79 명중, 80 빗나감.",
+   "doc": "rules-traits.md 0.5 책략 명중·1.4 귀모·책략회피",
+   "decisions": [],
+   "go": "TestV6D_Cunning/D-cunning-3"
+  },
+  {
+   "id": "D-magic_ward-1",
+   "trait": "magic_ward",
+   "name": "책략회피",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계, (3,6), 병법치 60. 적 W: 책략회피, (6,6). 적 N (6,8) 대조. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 명중 경계는 새 전장 둘(난수 94·95).",
+   "action": "명중률, W에 초열(난수 94 / 95).",
+   "expect": {
+    "control_hit": 100,
+    "hit": 95,
+    "k": 1.0,
+    "miss_damage": 0
+   },
+   "calc": "명중 = 110 + 0(사기 같음) − 15 = 95(대조는 110 → 상한 100). 94 명중 → floor(B), 95 빗나감 → 0.",
+   "doc": "rules-traits.md 0.5·1.4 책략회피",
+   "decisions": [],
+   "go": "TestV6D_MagicWard/D-magic_ward-1"
+  },
+  {
+   "id": "D-magic_ward-2",
+   "trait": "magic_ward",
+   "name": "책략회피",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "적 W: 책략회피 2단계, (6,6). c: 화계 (3,6). s: 혼란(stratagem) (3,8). a: 궁병 (6,3). P: 팔진도 (3,4). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "각자 W에 대한 명중률: 초열, 혼란(confuse), 일반 사격(책략회피를 뺀 대조와 비교), 팔진도.",
+   "expect": {
+    "scorch_hit": 80,
+    "confuse_hit": 10,
+    "eightfold_hit": 100
+   },
+   "calc": "2단계 −30: 초열 110 − 30 = 80, 혼란 40 − 30 = 10. 물리 사격 무관(대조와 같음). 복합 책략 팔진도는 Hit 100 고정(현행) → 100(D-470).",
+   "doc": "rules-traits.md 0.5·1.4 책략회피",
+   "decisions": [
+    "D-470"
+   ],
+   "go": "TestV6D_MagicWard/D-magic_ward-2"
+  },
+  {
+   "id": "D-magic_ward-3",
+   "trait": "magic_ward",
+   "name": "책략회피",
+   "kind": "combo",
+   "related": [
+    "fire_god",
+    "deep_scheme"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "적 W: 책략회피 2단계, 지력 50, (6,6). g: 화계·화신 (3,6). hi: 지력 80, 화계·심모 (3,4). lo: 지력 40, 화계·심모 (3,8).",
+   "action": "세 시전자의 W에 대한 초열 명중률.",
+   "expect": {
+    "fire_god_hit": 100,
+    "deep_scheme_higher_int_hit": 100,
+    "deep_scheme_lower_int_hit": 80
+   },
+   "calc": "확정은 회피보다 먼저(0.5): 화신 → 100. 심모는 대상 유효 지력 < 시전자일 때만 확정(D-112·D-113, 현행은 지력 비교 없음·확정 명중 없음) → hi 100, lo는 일반 80.",
+   "doc": "rules-traits.md 0.5·1.1 화신·심모·1.4 책략회피",
+   "decisions": [
+    "D-112",
+    "D-113"
+   ],
+   "go": "TestV6D_MagicWard/D-magic_ward-3"
+  },
+  {
+   "id": "D-spell_slowness-1",
+   "trait": "spell_slowness",
+   "name": "이동속도 저하",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 이동속도 저하, (2,6). c: 경보병 Lv20 능력치 전부 50, 화계·이동속도 저하, (2,9), 병법치 60. 적 E (4,6)·E2 (5,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 빗나감 대조: 새 전장에서 명중 난수 99.",
+   "action": "a가 E를 사격, c가 E2에 초열. 적 차례에 E가 동쪽으로 걸을 수 있는 칸, 다음 적 차례에 다시 잰다.",
+   "expect": {
+    "speed": [
+     1,
+     -2
+    ],
+    "slowed_farthest": 2,
+    "recovered_farthest": 4,
+    "miss_speed": [
+     0,
+     0
+    ]
+   },
+   "calc": "물리(직접 공격 주 대상 첫 타)·공격 책략 명중·피해 1 이상 → 이동력 −2, 지속 1(다음 적 차례 끝까지). 경보병 이동 4 → 2. 적 차례가 끝나면 사라져 4. 빗나가면 없음.",
+   "doc": "rules-traits.md 1.4 이동속도 저하",
+   "decisions": [
+    "D-135"
+   ],
+   "go": "TestV6D_SpellSlowness/D-spell_slowness-1"
+  },
+  {
+   "id": "D-spell_slowness-2",
+   "trait": "spell_slowness",
+   "name": "이동속도 저하",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 궁병, 이동속도 저하 2단계, (2,6). 적 E (4,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 E를 사격, 적 차례에 E의 이동 범위.",
+   "expect": {
+    "speed": [
+     1,
+     -3
+    ],
+    "slowed_farthest": 1
+   },
+   "calc": "2단계 −3(D-135, 신설 단계) → 4 − 3 = 1.",
+   "doc": "rules-traits.md 1.4 이동속도 저하",
+   "decisions": [
+    "D-135"
+   ],
+   "go": "TestV6D_SpellSlowness/D-spell_slowness-2"
+  },
+  {
+   "id": "D-spell_slowness-3",
+   "trait": "spell_slowness",
+   "name": "이동속도 저하",
+   "kind": "combo",
+   "related": [
+    "suppressing_shot_xhy",
+    "status_double",
+    "strict_order"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "a1 (2,2)·a2 (2,6): 궁병, 이동속도 저하 2단계·저지·약화 연장. c: 경보병 Lv20 능력치 전부 50, 화계·이동속도 저하·약화 연장, (2,10), 병법치 60. 적 E1 (4,2), 적 E2: 엄명 (4,6), 적 E3 (5,10). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a1→E1 사격, a2→E2 사격, c→E3 초열.",
+   "expect": {
+    "speed": {
+     "summed": [
+      3,
+      -5
+     ],
+     "strict_order": [
+      0,
+      0
+     ],
+     "spell_extended": [
+      3,
+      -2
+     ]
+    }
+   },
+   "calc": "같은 타격에서 이동속도 저하 2단계 3 + 저지 2 = −5(D-135), 지속 1 + 약화 연장 2 = 3. 엄명이 막음(3절). 책략 경로도 약화 연장 적용(D-135 '물리·책략 같게', 현행 책략은 1턴) → [3, −2].",
+   "doc": "rules-traits.md 1.3 약화 연장·엄명·1.4 이동속도 저하·저지·3절",
+   "decisions": [
+    "D-135",
+    "D-153"
+   ],
+   "go": "TestV6D_SpellSlowness/D-spell_slowness-3"
+  },
+  {
+   "id": "D-suppress_shot-1",
+   "trait": "suppress_shot",
+   "name": "견제사격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "s: 궁병, 견제사격, (2,6). 적 E0 (5,6) 표적, 사방에 적 N (5,5)·E (6,6)·S (5,7), 아군 A (4,6), 대각 적 C (6,7). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "s가 E0를 일반 사격.",
+   "expect": {
+    "speed": {
+     "E0": [
+      1,
+      -2
+     ],
+     "N": [
+      1,
+      -2
+     ],
+     "E": [
+      1,
+      -2
+     ],
+     "S": [
+      1,
+      -2
+     ],
+     "C": [
+      0,
+      0
+     ],
+     "A": [
+      0,
+      0
+     ]
+    },
+    "blows": 1
+   },
+   "calc": "직접 일반 사격 명중·피해 1 이상 → 표적과 그 사방의 적 이동력 −2, 1턴(D-134). 아군·대각 없음. 주변 피해 없음(타격 1회).",
+   "doc": "rules-traits.md 1.4 견제사격",
+   "decisions": [
+    "D-134"
+   ],
+   "go": "TestV6D_SuppressShot/D-suppress_shot-1"
+  },
+  {
+   "id": "D-suppress_shot-2",
+   "trait": "suppress_shot",
+   "name": "견제사격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: s 궁병 견제사격 (2,6), 적 E0 (5,6)·N (5,5), 명중 난수 99(빗나감). 판 2: s 궁병 견제사격 (2,6), 적 궁병 R (2,9), 적 N (3,9) R의 사방.",
+   "action": "판 1: s가 E0 사격. 판 2: 적 차례에 R이 s를 사격, s가 반격.",
+   "expect": {
+    "miss_speed": [
+     0,
+     0
+    ],
+    "counter_speed": [
+     0,
+     0
+    ]
+   },
+   "calc": "빗나가면 없음. 반격은 명령한 공격이 아니므로 없음(R·N 그대로).",
+   "doc": "rules-traits.md 1.4 견제사격",
+   "decisions": [
+    "D-134"
+   ],
+   "go": "TestV6D_SuppressShot/D-suppress_shot-2"
+  },
+  {
+   "id": "D-suppress_shot-3",
+   "trait": "suppress_shot",
+   "name": "견제사격",
+   "kind": "combo",
+   "related": [
+    "spell_slowness_2",
+    "strict_order"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "s: 궁병, 견제사격·이동속도 저하 2단계, (2,6). 적 E0 (5,6), 사방 적 N (5,5), 사방 적 O: 엄명 (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "s가 E0 사격.",
+   "expect": {
+    "speed": {
+     "E0": [
+      1,
+      -3
+     ],
+     "N": [
+      1,
+      -2
+     ],
+     "O": [
+      0,
+      0
+     ]
+    }
+   },
+   "calc": "같은 speed 상태: 강한 값·긴 지속(D-134) → 표적 −3, 사방 −2. 엄명은 막음(3절).",
+   "doc": "rules-traits.md 1.4 견제사격·이동속도 저하·3절",
+   "decisions": [
+    "D-134",
+    "D-135"
+   ],
+   "go": "TestV6D_SuppressShot/D-suppress_shot-3"
+  },
+  {
+   "id": "D-snipe_prep-1",
+   "trait": "snipe_prep",
+   "name": "저격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 저격 1단계, (2,6), 병법치 30. 적 E (7,6) 거리 5. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사격 시도 → 준비병법 저격(자신) → 사격 → 다음 자기 차례에 다시 시도.",
+   "expect": {
+    "reach5_before": false,
+    "mp_cost": 18,
+    "reach5_after": true,
+    "k": 1.0,
+    "reach5_next_turn": false
+   },
+   "calc": "1단계 = 준비병법(병법치 18): 이번 차례 사격 사거리 +2(D-140). 3 → 5. 피해 계수 변화 없음 → floor(B). 다음 차례엔 3.",
+   "doc": "rules-traits.md 1.4 저격·4.3 skills.json",
+   "decisions": [
+    "D-140"
+   ],
+   "go": "TestV6D_SnipePrep/D-snipe_prep-1"
+  },
+  {
+   "id": "D-snipe_prep-2",
+   "trait": "snipe_prep",
+   "name": "저격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 궁병, 저격·저격 2단계, (2,6), 병법치 30. 적 E5 (7,6) 거리 5, E6 (2,0) 거리 6.",
+   "action": "목록에 준비병법 저격이 있는지, 사격 시도, 다음 차례에 다시.",
+   "expect": {
+    "prep_listed": [],
+    "reach5": true,
+    "reach6": false,
+    "reach5_next_turn": true
+   },
+   "calc": "2단계 = 상시 원거리 사거리 +2, 준비병법 빠짐 → 5 가능, 6 불가, 매 차례.",
+   "doc": "rules-traits.md 1.4 저격",
+   "decisions": [
+    "D-140"
+   ],
+   "go": "TestV6D_SnipePrep/D-snipe_prep-2"
+  },
+  {
+   "id": "D-snipe_prep-3",
+   "trait": "snipe_prep",
+   "name": "저격",
+   "kind": "combo",
+   "related": [
+    "highland_shot",
+    "emplaced_reach",
+    "physical_ward"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "a: 궁병, 저격 2단계·고지사격·거치, 구릉 u-- (2,6), 이동 안 함. 적 E9: 물리피해감소, (11,6) 거리 9. 적 E10 (12,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = E9 물리피해감소를 뺀 대조.",
+   "action": "사거리 시도, E9 사격.",
+   "expect": {
+    "reach9": true,
+    "reach10": false,
+    "k": 0.9,
+    "at100": 90
+   },
+   "calc": "사거리 겹침: 3 + 저격 2 + 고지사격 2 + 거치 2 = 9. 물리피해감소 −0.1 → K 0.9.",
+   "doc": "rules-traits.md 1.4 저격·거치·고지사격·1.1 물리피해감소",
+   "decisions": [
+    "D-140",
+    "D-147"
+   ],
+   "go": "TestV6D_SnipePrep/D-snipe_prep-3"
+  },
+  {
+   "id": "D-emplaced_reach-1",
+   "trait": "emplaced_reach",
+   "name": "거치",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 거치, (2,6), 이동 안 함. 적 E5 (7,6), E6 (2,0). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 거치를 뺀 대조.",
+   "action": "사거리 시도, E5 사격.",
+   "expect": {
+    "reach5": true,
+    "reach6": false,
+    "k": 1.0
+   },
+   "calc": "이동하지 않은 차례 +2 → 5. 피해 계수 변화 없음.",
+   "doc": "rules-traits.md 1.4 거치",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_EmplacedReach/D-emplaced_reach-1"
+  },
+  {
+   "id": "D-emplaced_reach-2",
+   "trait": "emplaced_reach",
+   "name": "거치",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 거치, (2,6). 적 E (6,7)(처음 거리 5), 적 E3 (5,7).",
+   "action": "이동 전 E 사격 시도, (2,7)로 한 칸 이동 뒤 E(거리 4)·E3(거리 3) 시도.",
+   "expect": {
+    "reach_before_move": true,
+    "reach_after_move": false,
+    "reach3_after_move": true
+   },
+   "calc": "걸은 차례에는 거치 없음 → 3. 거리 4 불가, 3 가능.",
+   "doc": "rules-traits.md 1.4 거치",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_EmplacedReach/D-emplaced_reach-2"
+  },
+  {
+   "id": "D-emplaced_reach-3",
+   "trait": "emplaced_reach",
+   "name": "거치",
+   "kind": "combo",
+   "related": [
+    "highland_shot"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병, 거치·고지사격, 구릉 (2,6). 적 궁병 R: 고지사격, 구릉. 판 1은 R이 거리 5 (7,6), 판 2는 거리 7 (9,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 R을 사격.",
+   "expect": {
+    "at5": {
+     "reach": true,
+     "counter_blows": 1
+    },
+    "at7": {
+     "reach": true,
+     "counter_blows": 0
+    },
+    "k": 1.0,
+    "counter_k": 0.5
+   },
+   "calc": "구릉 제자리 사격 겹침: 3 + 2 + 2 = 7. R의 사거리는 3 + 고지 2 = 5(R은 거치 없음) → 거리 5에서 반격 K 0.5, 7에서는 반격 없음.",
+   "doc": "rules-traits.md 1.4 거치·고지사격 / ver6_concept.md 궁병 확정안",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_EmplacedReach/D-emplaced_reach-3"
+  },
+  {
+   "id": "D-highland_shot-1",
+   "trait": "highland_shot",
+   "name": "고지사격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 고지사격, 구릉 u-- (2,6). 적 E5 (7,6), E6 (2,0). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 고지사격을 뺀 대조.",
+   "action": "사거리 시도, E5 사격.",
+   "expect": {
+    "reach5": true,
+    "reach6": false,
+    "k": 1.0
+   },
+   "calc": "구릉에서 +2 → 5. 피해 보너스 없음(현행 2단계 +10% 삭제) → K 1.",
+   "doc": "rules-traits.md 1.4 고지사격",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_HighlandShot/D-highland_shot-1"
+  },
+  {
+   "id": "D-highland_shot-2",
+   "trait": "highland_shot",
+   "name": "고지사격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "고지사격 궁병 셋: 평지 (2,2), 산길 r-- (2,6), 황무지 구릉 U-- (2,10). 각자의 적 (7,y) 거리 5.",
+   "action": "각자 사격 시도.",
+   "expect": {
+    "reach5": {
+     "plain": false,
+     "mountain_path": true,
+     "waste_hill": true
+    }
+   },
+   "calc": "고지(Highland) 칸 = 구릉 u·황무지 구릉 U·산길 r. 평지는 3 그대로.",
+   "doc": "rules-traits.md 1.4 고지사격 / game.json Grounds",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_HighlandShot/D-highland_shot-2"
+  },
+  {
+   "id": "D-highland_shot-3",
+   "trait": "highland_shot",
+   "name": "고지사격",
+   "kind": "combo",
+   "related": [
+    "snipe_prep_2",
+    "shield_art"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병, 고지사격·저격 2단계, 구릉 (2,6). 적 S: 방패술, (9,6) 거리 7. 적 T (10,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = S 방패술을 뺀 대조, D = S의 전투 방어력.",
+   "action": "사거리 시도, S 사격.",
+   "expect": {
+    "reach7": true,
+    "reach8": false,
+    "shield": 0.1
+   },
+   "calc": "3 + 2 + 2 = 7. 방패술: 원거리 피격 때 방어 계수 +0.1 → 방어 floor(D×1.1). 기본 = B − (floor(1.1D) − D)(0.2절), K 1.",
+   "doc": "rules-traits.md 0.2·0.8·1.1 방패술·1.4 고지사격·저격",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_HighlandShot/D-highland_shot-3"
+  },
+  {
+   "id": "D-range_shot-1",
+   "trait": "range_shot",
+   "name": "범위사격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 범위사격, (2,6), 병법치 30. 적 E0 (5,6), 사방 E1 (5,5)·E2 (6,6)·E3 (5,7)·E4 (4,6), 대각 C1~C4. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 판 1은 준비 없이, 판 2는 사방격 준비 뒤.",
+   "action": "판 1: E0 사격. 판 2: 사방격(자신) → E0 사격.",
+   "expect": {
+    "unprepared_blows": 1,
+    "mp_cost": 24,
+    "center_k": 1.0,
+    "side_share": 0.4,
+    "at100_side": 40,
+    "sides": [
+     "E1",
+     "E2",
+     "E3",
+     "E4"
+    ],
+    "spared": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ]
+   },
+   "calc": "준비하지 않으면 단일 사격(D-141). 사방격(병법치 24): 십자, 중심 1.0·사방 몫 0.4(현행 0.3에서 바뀜). 대각 없음.",
+   "doc": "rules-traits.md 0.2(몫)·1.4 범위사격·4.3",
+   "decisions": [
+    "D-141"
+   ],
+   "go": "TestV6D_RangeShot/D-range_shot-1"
+  },
+  {
+   "id": "D-range_shot-2",
+   "trait": "range_shot",
+   "name": "범위사격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "a: 궁병, 범위사격 2단계, (2,6), 병법치 30, 같은 9명. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 판 1 준비 없음, 판 2 팔방격 준비.",
+   "action": "목록, 판 1 사격, 판 2 팔방격 → 사격.",
+   "expect": {
+    "prep_skills": [
+     "cross_shot",
+     "square_shot"
+    ],
+    "unprepared_blows": 1,
+    "mp_cost": 24,
+    "center_k": 1.0,
+    "side_share": 0.4,
+    "corner_share": 0.3,
+    "sides": [
+     "E1",
+     "E2",
+     "E3",
+     "E4"
+    ],
+    "corners": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ]
+   },
+   "calc": "2단계 = 팔방격 추가, 사방격도 남음(D-141). 상시 범위 없음 → 단일. 팔방격: 사방 0.4·대각 0.3.",
+   "doc": "rules-traits.md 1.4 범위사격·4.3",
+   "decisions": [
+    "D-141"
+   ],
+   "go": "TestV6D_RangeShot/D-range_shot-2"
+  },
+  {
+   "id": "D-range_shot-3",
+   "trait": "range_shot",
+   "name": "범위사격",
+   "kind": "combo",
+   "related": [
+    "physical_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병, 범위사격, (2,6), 병법치 30. 적 E0 (5,6), 사방 적 W: 물리피해감소 (5,5), 사방 적 궁병 R (4,6) 거리 2. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사방격 → E0 사격.",
+   "expect": {
+    "ward_k": 0.9,
+    "side_share": 0.4,
+    "counter_blows": 1,
+    "counter_k": 0.5
+   },
+   "calc": "대상 밖 타격 = B × K × 몫: W는 (1 − 0.1) × 0.4 = 0.36. R은 0.4, 맞은 R은 사거리 안이라 반격 K 0.5(맞은 적 모두 반격, 현행).",
+   "doc": "rules-traits.md 0.2·1.4 범위사격·1.1 물리피해감소",
+   "decisions": [
+    "D-141"
+   ],
+   "go": "TestV6D_RangeShot/D-range_shot-3"
+  },
+  {
+   "id": "D-volley-1",
+   "trait": "volley",
+   "name": "난사",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 난사, (2,6), 병법치 60. 적 E1 (2,5) 거리 1, E2 (4,6) 거리 2, E3 (2,9) 거리 3, E4 (6,6) 거리 4. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 난사(E2 지정).",
+   "expect": {
+    "hit": [
+     "E2",
+     "E3"
+    ],
+    "spared": [
+     "E1",
+     "E4"
+    ],
+    "k": 1.0,
+    "mp_cost": 60
+   },
+   "calc": "공격 범위(궁병 2~3) 안 모든 적, 각 floor(B_i)(Coeff 0.5는 B에 포함). 거리 1·4 제외. 병법치 60 → 0.",
+   "doc": "rules-traits.md 1.4 난사",
+   "decisions": [],
+   "go": "TestV6D_Volley/D-volley-1"
+  },
+  {
+   "id": "D-volley-2",
+   "trait": "volley",
+   "name": "난사",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 난사, (2,6). l: 경보병, 난사, (2,9), 병법치 60. 적 E (4,6), F (3,9).",
+   "action": "a 병법치 59·60으로 시도, l 시도.",
+   "expect": {
+    "mp_short": 59,
+    "short_casts": false,
+    "archer_casts": true,
+    "melee_casts": false
+   },
+   "calc": "비용 60 미만 거부. 원거리 병법이라 근접 병종은 거부(Needs ranged, Mode ranged).",
+   "doc": "rules-traits.md 1.4 난사",
+   "decisions": [],
+   "go": "TestV6D_Volley/D-volley-2"
+  },
+  {
+   "id": "D-volley-3",
+   "trait": "volley",
+   "name": "난사",
+   "kind": "combo",
+   "related": [
+    "snipe_prep_2",
+    "ward_physical"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병, 난사·저격 2단계, (2,6), 병법치 60. 적 E2 (4,6) 거리 2, E5 (7,6) 거리 5, G: 방호 상태 (2,9) 거리 3, E6 (8,6) 거리 6. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 난사.",
+   "expect": {
+    "hit": [
+     "E2",
+     "E5"
+    ],
+    "k": 1.0,
+    "blocked_text": "ward_physical",
+    "ward_after": [
+     0,
+     0
+    ]
+   },
+   "calc": "저격 2단계 +2 → 범위 2~5. G는 방호가 막고 소모(빗나감 Text ward_physical, 현행). E6 밖.",
+   "doc": "rules-traits.md 0.5(막기)·1.4 난사·저격·1.5 방호",
+   "decisions": [],
+   "go": "TestV6D_Volley/D-volley-3"
+  },
+  {
+   "id": "D-horse_archery-1",
+   "trait": "horse_archery",
+   "name": "기사",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경기병, 기사, (3,6). 적 E (5,6) 거리 2, F (3,9) 거리 3. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사거리 시도, E 공격.",
+   "expect": {
+    "reach2": true,
+    "reach3": false,
+    "k": 1.0,
+    "counter_blows": 0
+   },
+   "calc": "기병이면 거리 2 사격(원거리 판정). 3 불가. K 1. 경보병 E는 거리 2에 반격 못 함.",
+   "doc": "rules-traits.md 1.4 기사",
+   "decisions": [],
+   "go": "TestV6D_HorseArchery/D-horse_archery-1"
+  },
+  {
+   "id": "D-horse_archery-2",
+   "trait": "horse_archery",
+   "name": "기사",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "i: 경보병, 기사, (3,2), 적 (5,2). c: 경기병, 특성 없음, (3,6), 적 (5,6).",
+   "action": "각자 거리 2 공격 시도.",
+   "expect": {
+    "foot_reach2": false,
+    "untrained_rider_reach2": false
+   },
+   "calc": "기사 Needs mounted: 보병은 발휘 안 함. 특성 없는 기병은 근접 1뿐.",
+   "doc": "rules-traits.md 1.4 기사",
+   "decisions": [],
+   "go": "TestV6D_HorseArchery/D-horse_archery-2"
+  },
+  {
+   "id": "D-horse_archery-3",
+   "trait": "horse_archery",
+   "name": "기사",
+   "kind": "combo",
+   "related": [
+    "snipe_prep_2",
+    "shield_art"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경기병, 기사·저격 2단계, (3,6). 판 1: 적 E4 (7,6) 거리 4, E5 (3,11) 거리 5. 판 2: 적 S: 방패술, 거리 2. 판 3: 적 S: 방패술, 거리 1. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사거리 시도, 판 2·3에서 S 공격.",
+   "expect": {
+    "reach4": true,
+    "reach5": false,
+    "shield": 0.1,
+    "counter_blows": {
+     "shot": 0,
+     "melee": 1
+    }
+   },
+   "calc": "기사 2 + 저격 2단계 2 → 2~4. 거리 2는 사격 → 방패술 방어 floor(1.1D) → B − (floor(1.1D) − D). 거리 1은 근접 → 방패술 없음 floor(B), S 반격.",
+   "doc": "rules-traits.md 0.2·1.1 방패술·1.4 기사·저격",
+   "decisions": [],
+   "go": "TestV6D_HorseArchery/D-horse_archery-3"
+  },
+  {
+   "id": "D-diagonal-1",
+   "trait": "diagonal",
+   "name": "대각공격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "d: 경보병 Lv20 능력치 전부 50, 대각공격, (5,6). 적 E (6,7) 대각. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "d가 E 공격.",
+   "expect": {
+    "reach_diagonal": true,
+    "k": 1.0,
+    "counter_blows": 0
+   },
+   "calc": "대각 인접도 근접 공격. K 1. E(대각공격 없음)는 대각으로 반격 못 함.",
+   "doc": "rules-traits.md 1.4 대각공격",
+   "decisions": [],
+   "go": "TestV6D_Diagonal/D-diagonal-1"
+  },
+  {
+   "id": "D-diagonal-2",
+   "trait": "diagonal",
+   "name": "대각공격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "n: 경보병 특성 없음 (5,2), 적 (6,3) 대각. d: 대각공격 (5,7), 적 (7,7) 직선 2.",
+   "action": "각자 공격 시도.",
+   "expect": {
+    "untrained_diagonal": false,
+    "straight_2": false
+   },
+   "calc": "대각공격 없으면 대각 불가. 대각공격은 직선 2칸을 주지 않음.",
+   "doc": "rules-traits.md 1.4 대각공격",
+   "decisions": [],
+   "go": "TestV6D_Diagonal/D-diagonal-2"
+  },
+  {
+   "id": "D-diagonal-3",
+   "trait": "diagonal",
+   "name": "대각공격",
+   "kind": "combo",
+   "related": [
+    "long_spear"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "d: 경보병 Lv20 능력치 전부 50, 대각공격·장창, (5,6). 적 E1 (7,6), E2: 대각공격 (6,7), E3 (7,7), E4 (4,4). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사거리 시도, d가 E2 공격.",
+   "expect": {
+    "reach": {
+     "straight_2": true,
+     "diagonal_1": true,
+     "knight_3": false,
+     "diagonal_2_1": false
+    },
+    "counter_k": 0.5
+   },
+   "calc": "대각공격 + 장창 = 거리 2 마름모: (7,6)·(6,7) 가능, 거리 3인 (7,7)·(4,4) 불가. 대각공격을 가진 E2는 대각으로 반격 K 0.5.",
+   "doc": "rules-traits.md 1.4 대각공격·장창",
+   "decisions": [],
+   "go": "TestV6D_Diagonal/D-diagonal-3"
+  },
+  {
+   "id": "D-long_spear-1",
+   "trait": "long_spear",
+   "name": "장창",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "p: 경보병 Lv20 능력치 전부 50, 장창, (5,6). 적 E (7,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "p가 E 공격.",
+   "expect": {
+    "reach_straight_2": true,
+    "k": 1.0,
+    "counter_blows": 0
+   },
+   "calc": "상하좌우 두 칸 근접. K 1. E는 거리 2 반격 불가.",
+   "doc": "rules-traits.md 1.4 장창",
+   "decisions": [],
+   "go": "TestV6D_LongSpear/D-long_spear-1"
+  },
+  {
+   "id": "D-long_spear-2",
+   "trait": "long_spear",
+   "name": "장창",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "p: 장창, (5,6). 적 E3 (8,6), Ed (6,7), E2 (5,8).",
+   "action": "각자 공격 시도.",
+   "expect": {
+    "straight_3": false,
+    "diagonal_1": false,
+    "straight_2": true
+   },
+   "calc": "직선 2까지, 3 불가, 대각 불가(대각공격 없음).",
+   "doc": "rules-traits.md 1.4 장창",
+   "decisions": [],
+   "go": "TestV6D_LongSpear/D-long_spear-2"
+  },
+  {
+   "id": "D-long_spear-3",
+   "trait": "long_spear",
+   "name": "장창",
+   "kind": "combo",
+   "related": [
+    "physical_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "p: 경보병 Lv20 능력치 전부 50, 장창, (5,6). 적 E: 장창·물리피해감소, (7,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = E 물리피해감소를 뺀 대조.",
+   "action": "p가 E 공격.",
+   "expect": {
+    "k": 0.9,
+    "counter_blows": 1,
+    "counter_k": 0.5
+   },
+   "calc": "p의 타격 K 1 − 0.1 = 0.9. 장창을 가진 E는 거리 2에서 반격 K 0.5.",
+   "doc": "rules-traits.md 1.1 물리피해감소·1.4 장창",
+   "decisions": [],
+   "go": "TestV6D_LongSpear/D-long_spear-3"
+  },
+  {
+   "id": "D-pierce-1",
+   "trait": "pierce",
+   "name": "찔러공격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "p: 경보병 Lv20 능력치 전부 50, 찔러공격 1단계, (5,6), 병법치 30. 적 E1 (6,6), 뒤 E2 통솔 49(B가 20의 배수가 되지 않게, P-170) (7,6), 대각 뒤 E3 (7,7). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "찔러공격 준비(자신) → E1 공격.",
+   "expect": {
+    "mp_cost": 24,
+    "aim_k": 1.0,
+    "behind_share": 0.35,
+    "prep_after": [
+     0,
+     0
+    ]
+   },
+   "calc": "준비병법(24): 이번 공격이 대상 뒤 적에게도 몫 0.35. E3 없음. 공격 뒤 준비 상태 사라짐.",
+   "doc": "rules-traits.md 1.4 찔러공격",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_Pierce/D-pierce-1"
+  },
+  {
+   "id": "D-pierce-2",
+   "trait": "pierce",
+   "name": "찔러공격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 3,
+   "opponent": false,
+   "setup": "장창병 p: 찔러공격 1단계를 배우고 장팔사모(2단계) 또는 장팔사모·강(3단계)을 든다, (5,6). 적 E1 (6,6), E2 (7,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "목록, 준비 없이 E1 공격.",
+   "expect": {
+    "serpent_spear": {
+     "prep_listed": [],
+     "behind_share": 0.35
+    },
+    "serpent_spear_2": {
+     "prep_listed": [],
+     "behind_share": 0.6
+    }
+   },
+   "calc": "장비 전용 2·3단계: 상시 뒤 0.35·0.6(상한 0.6), 최고 단계만 남아 준비병법(1단계 정확 요구)은 목록에서 빠짐.",
+   "doc": "rules-traits.md 0.2(상한 0.6)·1.4 찔러공격",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_Pierce/D-pierce-2"
+  },
+  {
+   "id": "D-pierce-3",
+   "trait": "pierce",
+   "name": "찔러공격",
+   "kind": "combo",
+   "related": [
+    "side_strike",
+    "physical_ward"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "장창병 p: 횡격, 장팔사모, (5,6). 적 E1 (6,6), 뒤 적 W: 물리피해감소 (7,6), 옆 적 F (6,5). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "p가 E1 공격.",
+   "expect": {
+    "ward_k": 0.9,
+    "behind_share": 0.35,
+    "flank_share": 0.4
+   },
+   "calc": "W = B × (1 − 0.1) × 0.35 = 0.315. 횡격 옆 F = 0.4.",
+   "doc": "rules-traits.md 0.2·1.3 횡격·1.4 찔러공격",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_Pierce/D-pierce-3"
+  },
+  {
+   "id": "D-siegecraft-1",
+   "trait": "siegecraft",
+   "name": "공성",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 공성, (2,6). 적 E: 성 칸 lo- (5,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B평지 = E를 평지로 옮긴 대조, D = E 전투 방어력. 대조: 공성을 뺀 rawDamage.",
+   "action": "a가 E 사격.",
+   "expect": {
+    "castle_factor": 1.2,
+    "capped_factor": 1.0
+   },
+   "calc": "기본 = A×af − D×tf + (L+10)×20. 성 배율 1.2 → 공성 상한 1.0 → floor(B평지). 대조(공성 없음) = B평지 − 0.2D.",
+   "doc": "rules-traits.md 0.2(tf 상한)·1.4 공성",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_Siegecraft/D-siegecraft-1"
+  },
+  {
+   "id": "D-siegecraft-2",
+   "trait": "siegecraft",
+   "name": "공성",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 공성, (2,6). 적 T: 경기병, 황무지 d-- (5,6)(기병 배율 0.9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B평지 = T를 평지로 옮긴 대조.",
+   "action": "a가 T 사격.",
+   "expect": {
+    "factor": 0.9
+   },
+   "calc": "상한은 낮은 배율을 올리지 않음 → tf 0.9 → floor(B평지 + 0.1D).",
+   "doc": "rules-traits.md 0.2·1.4 공성",
+   "decisions": [
+    "D-147"
+   ],
+   "go": "TestV6D_Siegecraft/D-siegecraft-2"
+  },
+  {
+   "id": "D-siegecraft-3",
+   "trait": "siegecraft",
+   "name": "공성",
+   "kind": "combo",
+   "related": [
+    "terrain_footing",
+    "rough_terrain_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c1 (5,6)·c2 (5,9): 경기병, 청룡극(장비 공성). 적 T1: 전지형보조, 성 칸 (6,6). 적 T2: 경기병·적로(험지이동 2단계), 황무지 (6,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B1 = T1 전지형보조를 빼고 평지로 옮긴 대조, B2 = T2를 평지로 옮긴 대조(적로 하한 1.0).",
+   "action": "c1이 T1, c2가 T2를 공격.",
+   "expect": {
+    "t1_factor": 1.0,
+    "t2_factor": 1.0
+   },
+   "calc": "3절: 대상 배율에 가산·하한을 적용한 뒤 공성 상한. T1: 1.2 + 0.1 = 1.3 → 1.0. T2: 0.9 → 하한 1.0 → 1.0. 둘 다 floor(B평지).",
+   "doc": "rules-traits.md 0.2·3절 공성 vs 지형 보조·1.4 공성·전지형보조·험지이동",
+   "decisions": [
+    "D-147",
+    "D-151"
+   ],
+   "go": "TestV6D_Siegecraft/D-siegecraft-3"
+  },
+  {
+   "id": "D-stone_mark-1",
+   "trait": "stone_mark",
+   "name": "투석",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 투석, (2,6). 적 E (5,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 E 사격, 라운드 4까지 E 칸.",
+   "expect": {
+    "k": 1.0,
+    "cell_by_round": [
+     "l-r",
+     "l-r",
+     "l-r",
+     "l--"
+    ]
+   },
+   "calc": "원거리 물리 명중 칸에 돌무더기, 3라운드(CritMarkTurns 3, 라운드가 바뀔 때 1씩) → 라운드 1~3 l-r, 4에 사라짐. 피해 K 1.",
+   "doc": "rules-traits.md 1.4 투석",
+   "decisions": [],
+   "go": "TestV6D_StoneMark/D-stone_mark-1"
+  },
+  {
+   "id": "D-stone_mark-2",
+   "trait": "stone_mark",
+   "name": "투석",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: 경보병 l 투석 (5,6) → 적 E (6,6) 근접. 판 2: 궁병 투석, 명중 난수 99(빗나감). 판 3: 궁병 투석, 연타 난수 0.",
+   "action": "각 판에서 공격.",
+   "expect": {
+    "melee_cell": "l--",
+    "miss_cell": "l--",
+    "double_k": [
+     1.0,
+     0.5
+    ],
+    "double_cell": "l-r"
+   },
+   "calc": "근접·빗나감은 흔적 없음. 흔적은 모든 타격 뒤 → 자기 둘째 타는 덕 없음(1.0, 0.5).",
+   "doc": "rules-traits.md 1.4 투석",
+   "decisions": [],
+   "go": "TestV6D_StoneMark/D-stone_mark-2"
+  },
+  {
+   "id": "D-stone_mark-3",
+   "trait": "stone_mark",
+   "name": "투석",
+   "kind": "combo",
+   "related": [
+    "range_shot",
+    "ward_physical"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병, 투석·범위사격, (2,6), 병법치 30. 적 E0 (5,6), E1 (5,5), G: 방호 상태 (6,6), E4 (4,6), (5,7) 빈 칸. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "사방격 → E0 사격.",
+   "expect": {
+    "cells": {
+     "center": "l-r",
+     "north_hit": "l-r",
+     "east_warded": "l--",
+     "south_empty": "l--",
+     "west_hit": "l-r"
+    }
+   },
+   "calc": "명중한 모든 칸에만 돌무더기. 방호가 막은 칸·빈 칸 없음.",
+   "doc": "rules-traits.md 1.4 투석·범위사격",
+   "decisions": [],
+   "go": "TestV6D_StoneMark/D-stone_mark-3"
+  },
+  {
+   "id": "D-terrain_mend-1",
+   "trait": "terrain_mend",
+   "name": "지형정비",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "M: 지형정비, (3,6), 병법치 20. 아군 A (6,6). 흔적: 불씨 (6,6), 물웅덩이 (7,6), 돌무더기 (5,5), 돌무더기 (8,6).",
+   "action": "M이 A에 지형정비.",
+   "expect": {
+    "inside_cell": "l--",
+    "outside_cell": "l-r",
+    "mp_cost": 20
+   },
+   "calc": "A 주변 3×3의 흔적 3종 제거, 3×3 밖 (8,6)은 남음. 병법치 20.",
+   "doc": "rules-traits.md 1.4 지형정비",
+   "decisions": [],
+   "go": "TestV6D_TerrainMend/D-terrain_mend-1"
+  },
+  {
+   "id": "D-terrain_mend-2",
+   "trait": "terrain_mend",
+   "name": "지형정비",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "M: 지형정비 (3,6), 병법치 40. 적 E (4,8), 아군 F (7,6) 거리 4, 아군 A (5,6). (6,7)은 전장이 처음부터 가진 불씨 l-e, (4,7) 돌무더기 흔적.",
+   "action": "E·F에 시도, A에 지형정비.",
+   "expect": {
+    "on_enemy": false,
+    "ally_at_4": false,
+    "stage_ember_cell": "l-e",
+    "mark_cell": "l--"
+   },
+   "calc": "아군만(지원 책략), 사거리 3. 전장 원래 상태는 남고(D-121 자연 지형 제외와 같은 원칙) 흔적만 제거.",
+   "doc": "rules-traits.md 1.4 지형정비",
+   "decisions": [
+    "D-121"
+   ],
+   "go": "TestV6D_TerrainMend/D-terrain_mend-2"
+  },
+  {
+   "id": "D-terrain_mend-3",
+   "trait": "terrain_mend",
+   "name": "지형정비",
+   "kind": "combo",
+   "related": [
+    "earth",
+    "earthcraft"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "M: 지형정비 (3,6). 아군 A (5,6). 적 E: 지계·지공, (8,6).",
+   "action": "적 차례: E(병법치 60)가 A에 낙석(확정 치명) → A 칸 돌무더기. 아군 차례: M(병법치 20)이 A에 지형정비.",
+   "expect": {
+    "after_enemy_cell": "l-r",
+    "after_mend_cell": "l--"
+   },
+   "calc": "다른 장수(적)가 만든 흔적도 제거.",
+   "doc": "rules-traits.md 1.1 지공·1.4 지형정비",
+   "decisions": [],
+   "go": "TestV6D_TerrainMend/D-terrain_mend-3"
+  },
+  {
+   "id": "D-terrain_use-1",
+   "trait": "terrain_use",
+   "name": "지리활용",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 지리활용, (5,6). 적 E (6,6), 그 칸에 돌무더기 흔적. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 지리활용을 뺀 대조.",
+   "action": "a가 E 공격.",
+   "expect": {
+    "k": 1.25,
+    "at100": 125
+   },
+   "calc": "타격 직전 흔적 위 대상 +0.25 → K 1.25.",
+   "doc": "rules-traits.md 0.4·1.4 지리활용",
+   "decisions": [
+    "D-157"
+   ],
+   "go": "TestV6D_TerrainUse/D-terrain_use-1"
+  },
+  {
+   "id": "D-terrain_use-2",
+   "trait": "terrain_use",
+   "name": "지리활용",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: a 궁병 지리활용·투석 (2,6), 적 E 매력 100 (5,6) 평지, 연타 난수 0. 판 2: l 경보병 지리활용 (5,6), 적 E (6,6) 돌무더기 위. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "판 1: a가 E 사격(두 타) → 다음 자기 차례 다시 사격. 판 2: 적 차례 E가 l을 공격, l 반격.",
+   "expect": {
+    "first_attack": [
+     1.0,
+     0.5
+    ],
+    "next_turn": [
+     1.25,
+     0.75
+    ],
+    "cell_after": "l-r",
+    "counter_k": 0.5
+   },
+   "calc": "타격 전부터 있던 흔적만(D-157): 자기 투석 흔적은 이번 공격에 없음 → 1.0·0.5. 다음 차례엔 흔적 위 → 첫 타 1.25, 둘째 타 0.5 + 0.25 = 0.75(명령한 공격의 모든 타격). 반격 제외 → 0.5.",
+   "doc": "rules-traits.md 0.4·1.4 지리활용·투석",
+   "decisions": [
+    "D-157"
+   ],
+   "go": "TestV6D_TerrainUse/D-terrain_use-2"
+  },
+  {
+   "id": "D-terrain_use-3",
+   "trait": "terrain_use",
+   "name": "지리활용",
+   "kind": "combo",
+   "related": [
+    "earth",
+    "fire",
+    "adaptable"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 지계·지리활용, (3,6). f: 경보병 Lv20 능력치 전부 50, 화계·지리활용, (3,9). 병법치 60. 적 E: 책략방어 (6,6), 적 G (6,9), 두 칸 모두 돌무더기. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B는 지리활용·책략방어를 빼고 평지로 옮긴 대조.",
+   "action": "c가 E에 낙석, f가 G에 초열.",
+   "expect": {
+    "earth_k": 1.4,
+    "fire_k": 1.25,
+    "at100": {
+     "earth_k": 140,
+     "fire_k": 125
+    }
+   },
+   "calc": "흔적 위 같은 속성 +0.45와 합산: 낙석 1 + 0.45 + 0.25 − 0.3 = 1.40. 초열은 돌무더기와 속성이 달라 +0.45 없음 → 1 + 0.25 = 1.25.",
+   "doc": "rules-traits.md 0.4·1.4 지리활용",
+   "decisions": [
+    "D-157"
+   ],
+   "go": "TestV6D_TerrainUse/D-terrain_use-3"
+  },
+  {
+   "id": "D-swim-1",
+   "trait": "swim",
+   "name": "수영",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: c 경보병 Lv20 능력치 전부 50 수계 (3,6) 병법치 60, 적 S 수영 (6,6), 물 칸 w-- (12,2). 판 2: 아군 A (7,6), 적 S 수영 물 칸 (8,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B평지 = S를 평지로 옮긴 대조, D = S 전투 방어력.",
+   "action": "S의 물 칸 배율, c가 S에 탁류, A가 S 공격.",
+   "expect": {
+    "water_factor": 1.1,
+    "water_spell_k": 0.5
+   },
+   "calc": "물(여울·다리 제외) 배율 +0.1 → 1.0 + 0.1 = 1.1. 수계 피해 −0.5 → K 0.5. 물에 선 S를 칠 때 tf 1.1 → floor(B평지 − 0.1D).",
+   "doc": "rules-traits.md 0.2·0.4·1.4 수영",
+   "decisions": [
+    "D-136"
+   ],
+   "go": "TestV6D_Swim/D-swim-1"
+  },
+  {
+   "id": "D-swim-2",
+   "trait": "swim",
+   "name": "수영",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1(비): S 수영 평지 (5,6), N 특성 없음 (5,8), 적 Z (14,1). 여울 s-- (12,2), 다리 wb- (13,2). 판 2(날씨 없음): S 수영.",
+   "action": "배율, 상태를 지운 뒤 자기 차례를 두 번 맞는다.",
+   "expect": {
+    "shallows_factor": 1.0,
+    "bridge_factor": 1.0,
+    "rain_buff": [
+     3,
+     20
+    ],
+    "none": [
+     0,
+     0
+    ]
+   },
+   "calc": "여울·다리는 물 보정 없음 1.0. 비가 오면 매 자기 차례 시작에 공격력·방어력 강화 3턴, 지형 무관, turn_buff처럼 갱신(D-136). 비가 없거나 수영이 없으면 없음.",
+   "doc": "rules-traits.md 0.13·1.4 수영 / ver6_concept.md §3 수군·도독",
+   "decisions": [
+    "D-136"
+   ],
+   "go": "TestV6D_Swim/D-swim-2"
+  },
+  {
+   "id": "D-swim-3",
+   "trait": "swim",
+   "name": "수영",
+   "kind": "combo",
+   "related": [
+    "flood",
+    "guard_commission"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 수계·수공, (3,6), 병법치 60. 적 S: 수영, 교변 상태(magic_guard 3턴), (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 수공·수영·교변을 뺀 대조.",
+   "action": "c가 S에 탁류.",
+   "expect": {
+    "crit": true,
+    "k": 0.7,
+    "at100": 70,
+    "cell_after": "l-w"
+   },
+   "calc": "K = 1 + 0.5(치명) − 0.3(교변, D-156) − 0.5(수영) = 0.7. 치명 흔적 물웅덩이.",
+   "doc": "rules-traits.md 0.4·1.1 수공·1.2 감군·1.4 수영",
+   "decisions": [
+    "D-136",
+    "D-156"
+   ],
+   "go": "TestV6D_Swim/D-swim-3"
+  },
+  {
+   "id": "D-terrain_footing-1",
+   "trait": "terrain_footing",
+   "name": "전지형보조",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 전지형보조, 평지 (5,6). 적 E (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 전지형보조를 뺀 대조, A = a 전투 공격력.",
+   "action": "a의 배율, a가 E 공격.",
+   "expect": {
+    "factor": 1.1
+   },
+   "calc": "모든 지형 자기 배율 +0.1(현행 0.05에서 바뀜) → 1.1. af 1.1 → floor(B + 0.1A).",
+   "doc": "rules-traits.md 0.2·1.4 전지형보조",
+   "decisions": [
+    "D-151"
+   ],
+   "go": "TestV6D_TerrainFooting/D-terrain_footing-1"
+  },
+  {
+   "id": "D-terrain_footing-2",
+   "trait": "terrain_footing",
+   "name": "전지형보조",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 경보병 Lv20 능력치 전부 50 (5,6). 적 E: 전지형보조 (6,6). 아군 c: 경기병 전지형보조 (1,1), (2,1) 숲. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = E 전지형보조를 뺀 대조, D = E 전투 방어력.",
+   "action": "c의 숲 이동 비용, a가 E 공격.",
+   "expect": {
+    "factor": 1.1,
+    "forest_cost": 2
+   },
+   "calc": "방어 쪽 배율도 1.1 → floor(B − 0.1D). 이동 비용 그대로(기병 숲 2).",
+   "doc": "rules-traits.md 0.2·1.4 전지형보조",
+   "decisions": [
+    "D-151"
+   ],
+   "go": "TestV6D_TerrainFooting/D-terrain_footing-2"
+  },
+  {
+   "id": "D-terrain_footing-3",
+   "trait": "terrain_footing",
+   "name": "전지형보조",
+   "kind": "combo",
+   "related": [
+    "lone_warrior",
+    "physical_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 전지형보조·일기당천, 평지 (5,6), 주변 아군 없음. 적 E: 물리피해감소 (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 세 특성을 뺀 대조, A0 = 일기당천을 뺀 공격력, A1 = 지금 공격력.",
+   "action": "a가 E 공격.",
+   "expect": {
+    "factor": 1.1,
+    "attack_coeff": 1.1,
+    "k": 0.9
+   },
+   "calc": "일기당천 공격 계수 1.1 → A1 = floor(A0×1.1). 배율 1.1과 곱(0.14 '100%×1.1×1.1 = 121%'). 기본 = B − A0 + 1.1×A1, K = 1 − 0.1 = 0.9.",
+   "doc": "rules-traits.md 0.8·0.14·1.1 일기당천·물리피해감소·1.4 전지형보조",
+   "decisions": [
+    "D-151"
+   ],
+   "go": "TestV6D_TerrainFooting/D-terrain_footing-3"
+  },
+  {
+   "id": "D-rough_terrain-1",
+   "trait": "rough_terrain",
+   "name": "험지이동",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판마다 행 3~9를 숲 lt-로 채움. c: 경기병(이동 5), (1,6). 판 1 험지이동, 판 2 없음.",
+   "action": "동쪽으로 걸을 수 있는 칸 수, (2,6) 숲 배율.",
+   "expect": {
+    "farthest": 5,
+    "control_farthest": 2,
+    "forest_factor": 0.8
+   },
+   "calc": "숲 비용 2 → 1(험지이동) → 5칸. 없으면 2칸(2+2). 배율 유지 0.8.",
+   "doc": "rules-traits.md 1.4 험지이동",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_RoughTerrain/D-rough_terrain-1"
+  },
+  {
+   "id": "D-rough_terrain-2",
+   "trait": "rough_terrain",
+   "name": "험지이동",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경기병 험지이동 (1,6). (2,6) 산 n--(기병 진입 불가), (1,7) 돌무더기 흔적, (3,3) 숲.",
+   "action": "각 칸 비용, 산으로 이동 시도.",
+   "expect": {
+    "mountain_cost": 0,
+    "mountain_move": false,
+    "rubble_cost": 1,
+    "forest_cost": 1
+   },
+   "calc": "진입 가능한 지형만 비용 1, 진입 불가(0)는 그대로. 돌무더기도 1(D-121).",
+   "doc": "rules-traits.md 1.4 험지이동",
+   "decisions": [
+    "D-121",
+    "D-148"
+   ],
+   "go": "TestV6D_RoughTerrain/D-rough_terrain-2"
+  },
+  {
+   "id": "D-rough_terrain-3",
+   "trait": "rough_terrain",
+   "name": "험지이동",
+   "kind": "combo",
+   "related": [
+    "erosion"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "경보병 셋: rough_eroded 험지이동 + 침식 상태(값 2) (2,2), eroded 침식 상태(값 2) (2,6), plain (2,10). 각자 동쪽 칸에 돌무더기 흔적.",
+   "action": "각자 돌무더기 칸 비용.",
+   "expect": {
+    "erosion_value": 2,
+    "rubble_cost": {
+     "rough_eroded": 1,
+     "eroded": 3,
+     "plain": 2
+    }
+   },
+   "calc": "돌무더기 기본 비용 2(D-121, 현행 3에서 바뀜). 침식 ×2: 1 + 1×2 = 3. 험지이동은 비용 증가 무시가 먼저 → 1(3절).",
+   "doc": "rules-traits.md 0.14 침식·1.3 침식·1.4 험지이동·3절",
+   "decisions": [
+    "D-121"
+   ],
+   "go": "TestV6D_RoughTerrain/D-rough_terrain-3"
+  },
+  {
+   "id": "D-rough_terrain-4",
+   "trait": "rough_terrain",
+   "name": "험지이동",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "c: 경기병, 장비 적로(험지이동 2단계), 숲 (5,6). 적 E (6,6) 평지. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B공격·B방어 = c를 평지로 옮긴 대조의 rawDamage(c→E)·(E→c).",
+   "action": "c가 E 공격, E 반격.",
+   "expect": {
+    "forest_cost": 1,
+    "k": 1.0,
+    "counter_k": 0.5
+   },
+   "calc": "장비 전용 2단계: 자기 배율 최소 1.0 → 숲 0.8이 공격·방어 모두 1.0 → floor(B공격), 반격 floor(B방어×0.5). 비용 1.",
+   "doc": "rules-traits.md 0.2·1.4 험지이동",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_RoughTerrain/D-rough_terrain-4"
+  },
+  {
+   "id": "D-dash-1",
+   "trait": "dash",
+   "name": "이동력상승",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "d: 경보병(이동 4), 이동력상승, (1,6). n: 경보병, (1,9).",
+   "action": "동쪽으로 걸을 수 있는 칸 수.",
+   "expect": {
+    "farthest": 5,
+    "control_farthest": 4
+   },
+   "calc": "이동력 +1 → 5, 대조 4.",
+   "doc": "rules-traits.md 1.4 이동력상승",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_Dash/D-dash-1"
+  },
+  {
+   "id": "D-dash-2",
+   "trait": "dash",
+   "name": "이동력상승",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "j: 경보병, 장비 절영(이동력상승 2단계), (1,2). jd: 경보병, 이동력상승 + 절영, (1,8).",
+   "action": "걸을 수 있는 칸 수, jd의 특성 목록.",
+   "expect": {
+    "equip_farthest": 6,
+    "learned_and_equip_farthest": 6
+   },
+   "calc": "장비 전용 2단계 +2 → 6. 1단계를 함께 가져도 같은 무리 최고 단계 하나(0.11) → +3이 아니라 6.",
+   "doc": "rules-traits.md 0.11·1.4 이동력상승",
+   "decisions": [
+    "D-148"
+   ],
+   "go": "TestV6D_Dash/D-dash-2"
+  },
+  {
+   "id": "D-dash-3",
+   "trait": "dash",
+   "name": "이동력상승",
+   "kind": "combo",
+   "related": [
+    "spell_slowness"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "d: 경보병, 이동력상승, (1,6). 적 궁병 R: 이동속도 저하, (1,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "적 차례에 R이 d를 사격 → 아군 차례 d의 이동 범위 → 다음 아군 차례 다시.",
+   "expect": {
+    "speed": [
+     1,
+     -2
+    ],
+    "slowed_farthest": 3,
+    "recovered_farthest": 5
+   },
+   "calc": "4 + 1 − 2 = 3. 아군 차례가 끝나면 저하가 사라져 5.",
+   "doc": "rules-traits.md 1.4 이동력상승·이동속도 저하",
+   "decisions": [
+    "D-135"
+   ],
+   "go": "TestV6D_Dash/D-dash-3"
+  },
+  {
+   "id": "D-charge-1",
+   "trait": "charge",
+   "name": "돌격",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병(이동 4), 돌격, (2,6). 적 E (4,5): (4,6)이 E의 견제 칸. 대조는 돌격 없음.",
+   "action": "(6,6) 이동 시도, 동쪽으로 걸을 수 있는 칸 수.",
+   "expect": {
+    "past_zoc": true,
+    "farthest": 4,
+    "control_past_zoc": false,
+    "control_farthest": 2
+   },
+   "calc": "돌격은 견제 무시 → (4,6)을 지나 4칸. 없으면 (4,6)에서 멈춰 2칸.",
+   "doc": "rules-traits.md 1.4 돌격",
+   "decisions": [
+    "D-150"
+   ],
+   "go": "TestV6D_Charge/D-charge-1"
+  },
+  {
+   "id": "D-charge-2",
+   "trait": "charge",
+   "name": "돌격",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "판 1: c 돌격 2단계 (2,6), 적 E (4,5). 판 2: c 돌격 (2,6), 적 E (4,5), 적 B (5,6) 길 위.",
+   "action": "걸을 수 있는 칸 수.",
+   "expect": {
+    "farthest": 6,
+    "blocked_farthest": 2
+   },
+   "calc": "2단계 이동력 +2 → 6. 견제는 무시해도 적이 선 칸은 지나가지 못함 → (4,6)까지 2.",
+   "doc": "rules-traits.md 1.4 돌격",
+   "decisions": [
+    "D-150",
+    "D-154"
+   ],
+   "go": "TestV6D_Charge/D-charge-2"
+  },
+  {
+   "id": "D-charge-3",
+   "trait": "charge",
+   "name": "돌격",
+   "kind": "combo",
+   "related": [
+    "spell_slowness"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "c: 경보병, 돌격 2단계, (2,6). 적 E (4,5). 적 궁병 R: 이동속도 저하, (2,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "적 차례에 R이 c를 사격 → 아군 차례 c의 이동 범위.",
+   "expect": {
+    "speed": [
+     1,
+     -2
+    ],
+    "farthest": 4
+   },
+   "calc": "4 + 2 − 2 = 4, 견제 무시는 그대로.",
+   "doc": "rules-traits.md 1.4 돌격·이동속도 저하",
+   "decisions": [
+    "D-150"
+   ],
+   "go": "TestV6D_Charge/D-charge-3"
+  },
+  {
+   "id": "D-fire_star-1",
+   "trait": "fire_star",
+   "name": "화덕성군",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "c: 경보병 Lv20 능력치 전부 50, 화계, (3,6), 병법치 60. 적 F: 화덕성군, (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "c가 F에 초열.",
+   "expect": {
+    "hit": true,
+    "crit": false,
+    "damage": 0,
+    "cell_after": "l--"
+   },
+   "calc": "화계 공격 책략에 피해·치명·흔적 없음(명중으로 처리, 피해 0).",
+   "doc": "rules-traits.md 1.4 화덕성군",
+   "decisions": [
+    "D-114"
+   ],
+   "go": "TestV6D_FireStar/D-fire_star-1"
+  },
+  {
+   "id": "D-fire_star-2",
+   "trait": "fire_star",
+   "name": "화덕성군",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: 아군 F 화덕성군 (5,6), 아군 U 특성 없음 (8,6), 둘의 칸에 불씨 흔적(3라운드), (5,7) 화염 l-F. 적 Z (14,1). 판 2: a 궁병 화시, 병법치 30, (2,6). 적 F 화덕성군 (5,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "F의 화염 칸 비용, 자기 차례를 한 번 맞는다. 판 2: a가 F에 화시.",
+   "expect": {
+    "flame_cost": 0,
+    "fire_star_loss": 0,
+    "ember_ratio": 0.1,
+    "fire_arrow_k": 1.0
+   },
+   "calc": "D-114: 차례 시작 불씨 손실 면제 → F 0, U는 floor(최대×0.1). 화염(F) 진입 불가는 그대로(비용 0). 화시는 물리 병법이라 막지 않음(D-471) → floor(B).",
+   "doc": "rules-traits.md 0.13·1.4 화덕성군",
+   "decisions": [
+    "D-114",
+    "D-471"
+   ],
+   "go": "TestV6D_FireStar/D-fire_star-2"
+  },
+  {
+   "id": "D-fire_star-3",
+   "trait": "fire_star",
+   "name": "화덕성군",
+   "kind": "combo",
+   "related": [
+    "firecraft",
+    "fire_god",
+    "deep_scheme",
+    "spread"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "c: 경보병 지력 80, 화계·확산·화공·화신·심모·이동속도 저하, (3,6), 병법치 60. 적 F: 화덕성군 지력 50 (6,6) 중심, 적 E 지력 50 (6,5) 사방. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 화신을 뺀 대조(화신 +0.2만 K 항목).",
+   "action": "c가 F에 화진.",
+   "expect": {
+    "star_crit": false,
+    "star_damage": 0,
+    "star_cell": "l--",
+    "star_speed": [
+     0,
+     0
+    ],
+    "plain_crit": true,
+    "plain_k": 1.7,
+    "at100": 170,
+    "plain_cell": "l-e",
+    "plain_speed": [
+     1,
+     -2
+    ]
+   },
+   "calc": "화공·화신·심모 vs 화덕성군: 화덕성군이 먼저(3절, D-114) → 피해 0·치명·흔적 없음, 피해 0 명중이라 저하 없음(D-110). E: 확정 치명 + 화신 위력 → K = 1 + 0.5 + 0.2 = 1.7, 불씨, 이동력 −2.",
+   "doc": "rules-traits.md 3절·1.1 화공·화신·심모·1.4 화덕성군",
+   "decisions": [
+    "D-110",
+    "D-112",
+    "D-114"
+   ],
+   "go": "TestV6D_FireStar/D-fire_star-3"
+  },
+  {
+   "id": "D-guerrilla-1",
+   "trait": "guerrilla",
+   "name": "유격전",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "g: 경보병 Lv20 능력치 전부 50, 유격전, 숲 lt- (5,6). 대조 c: 경보병 Lv20 능력치 전부 50, 숲 (9,2). 적 E (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 유격전을 뺀 대조(숲 배율 포함).",
+   "action": "g가 E 공격, g·c 병법치를 0으로 두고 자기 차례를 맞는다.",
+   "expect": {
+    "k": 1.1,
+    "at100": 110,
+    "mp_bonus": 10
+   },
+   "calc": "산·숲에서 주는 물리 +0.1 → K 1.1. 차례 시작 위치가 숲이면 병법치 회복 +10(기본 회복에 더함).",
+   "doc": "rules-traits.md 0.4·0.13·1.4 유격전",
+   "decisions": [
+    "D-137"
+   ],
+   "go": "TestV6D_Guerrilla/D-guerrilla-1"
+  },
+  {
+   "id": "D-guerrilla-2",
+   "trait": "guerrilla",
+   "name": "유격전",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "in: 유격전, 평지 (4,6) → 숲 (5,6)으로 이동, 적 E (6,6). out: 유격전, 숲 (4,9) → 평지 (5,9)로 이동, 적 F (6,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "둘 다 이동 뒤 공격, 병법치 0으로 두고 자기 차례.",
+   "expect": {
+    "into_forest_k": 1.1,
+    "out_of_forest_k": 1.0,
+    "mp_gap": 10
+   },
+   "calc": "피해는 타격 위치, 회복은 차례 시작 위치(D-137): in 1.1, out 1.0, 다음 차례 회복 차이 10.",
+   "doc": "rules-traits.md 1.4 유격전",
+   "decisions": [
+    "D-137"
+   ],
+   "go": "TestV6D_Guerrilla/D-guerrilla-2"
+  },
+  {
+   "id": "D-guerrilla-3",
+   "trait": "guerrilla",
+   "name": "유격전",
+   "kind": "combo",
+   "related": [
+    "ambush_crit",
+    "physical_ward"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "g: 경보병 Lv20 능력치 전부 50, 유격전·난전, 숲 (5,6). 적 E: 물리피해감소 (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 세 특성을 뺀 대조.",
+   "action": "g가 E 공격.",
+   "expect": {
+    "k": 1.3,
+    "at100": 130
+   },
+   "calc": "난전 +0.3(D-116, 현행 0.15) + 유격전 +0.1 − 0.1 = 1.3(합산).",
+   "doc": "rules-traits.md 0.4·1.1 난전·1.4 유격전",
+   "decisions": [
+    "D-116",
+    "D-137"
+   ],
+   "go": "TestV6D_Guerrilla/D-guerrilla-3"
+  },
+  {
+   "id": "D-guerrilla-4",
+   "trait": "guerrilla",
+   "name": "유격전",
+   "kind": "boundary",
+   "related": [],
+   "stage": 2,
+   "opponent": false,
+   "setup": "유격전 2단계 경보병 셋: g 숲 (5,6) 잃은 병력 500, p 평지 (5,9) 잃은 500, q 숲 (9,2) 잃은 100.",
+   "action": "자기 차례를 맞는다.",
+   "expect": {
+    "lost_big": 500,
+    "lost_small": 100,
+    "regen_ratio": 0.1,
+    "plain_gain": 0
+   },
+   "calc": "숲에서 차례 시작에 floor(최대×0.1) 회복, 잃은 만큼까지(0.12). 평지 0.",
+   "doc": "rules-traits.md 0.12·0.13·1.4 유격전",
+   "decisions": [
+    "D-137"
+   ],
+   "go": "TestV6D_Guerrilla/D-guerrilla-4"
+  },
+  {
+   "id": "D-castle_mind-1",
+   "trait": "castle_mind",
+   "name": "수성",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "k: 경보병(방어 > 정신), 수성, 성내 i-- (5,6). 대조: 수성을 뺀 fork의 방어 D0·정신 M0.",
+   "action": "k의 전투 수치.",
+   "expect": {
+    "higher": "defense"
+   },
+   "calc": "성 칸에서 방어·정신 중 낮은 쪽을 높은 쪽까지(현행 2단계 값을 1단계로, D-160) → 둘 다 max(D0, M0).",
+   "doc": "rules-traits.md 0.8·1.4 수성",
+   "decisions": [
+    "D-160"
+   ],
+   "go": "TestV6D_CastleMind/D-castle_mind-1"
+  },
+  {
+   "id": "D-castle_mind-2",
+   "trait": "castle_mind",
+   "name": "수성",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "수성 보유 넷: 평지, 성 lo-, 열린 성문 m-O, 서생(정신 > 방어) 성내 i--.",
+   "action": "각자 방어·정신.",
+   "expect": {
+    "raised": {
+     "plain": false,
+     "castle": true,
+     "open_gate": true,
+     "scholar_inner": true
+    }
+   },
+   "calc": "성·성내·관문·열린 성문 칸만. 서생은 방어가 정신까지 오른다.",
+   "doc": "rules-traits.md 1.4 수성",
+   "decisions": [
+    "D-160"
+   ],
+   "go": "TestV6D_CastleMind/D-castle_mind-2"
+  },
+  {
+   "id": "D-castle_mind-3",
+   "trait": "castle_mind",
+   "name": "수성",
+   "kind": "combo",
+   "related": [
+    "hold_ground",
+    "spell_lower_defense"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "k: 경보병, 수성·진지고수, 성내 (5,6). 적 E: 방어력 저하, (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). hi = 두 특성을 뺀 대조의 max(방어, 정신).",
+   "action": "k 대기 → 적 차례 수치 → E가 k 공격 → 수치.",
+   "expect": {
+    "defense_coeff_held": 1.2,
+    "defense_debuff": [
+     3,
+     -20
+    ],
+    "defense_coeff_debuffed": 1.0
+   },
+   "calc": "수성으로 기본 방어·정신 = hi, 진지고수 방어 계수 +0.2 → floor(hi×1.2). 방어 약화 −0.2와 합산 → floor(hi×1.0). 정신 hi.",
+   "doc": "rules-traits.md 0.8·1.3 방어력 저하·1.4 수성·진지고수",
+   "decisions": [
+    "D-116",
+    "D-160"
+   ],
+   "go": "TestV6D_CastleMind/D-castle_mind-3"
+  },
+  {
+   "id": "D-hold_ground-1",
+   "trait": "hold_ground",
+   "name": "진지고수",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "H: 경보병, 진지고수, (5,6). 적 E (9,9).",
+   "action": "H 대기 → 적 차례.",
+   "expect": {
+    "status": [
+     1,
+     20
+    ],
+    "defense_coeff": 1.2
+   },
+   "calc": "이동 없이 차례를 마치면 다음 자기 차례까지 방어 +20%(현행 1단계 10%에서 바뀜, D-116) → floor(D0×1.2).",
+   "doc": "rules-traits.md 0.8·1.4 진지고수",
+   "decisions": [
+    "D-116"
+   ],
+   "go": "TestV6D_HoldGround/D-hold_ground-1"
+  },
+  {
+   "id": "D-hold_ground-2",
+   "trait": "hold_ground",
+   "name": "진지고수",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "진지고수 경보병 셋: moved (2,2)→(3,2) 이동 뒤 대기, idle 명령 없음, struck 이동 없이 적 (3,10) 공격. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "차례를 넘기고 적 차례에 상태, 다시 아군 차례 시작에 idle 상태.",
+   "expect": {
+    "enemy_turn": {
+     "moved": [
+      0,
+      0
+     ],
+     "idle": [
+      1,
+      20
+     ],
+     "struck": [
+      1,
+      20
+     ]
+    },
+    "own_turn_start": [
+     0,
+     0
+    ]
+   },
+   "calc": "걸었으면 없음, 명령 없이 끝나도·공격만 해도 있음. 다음 자기 차례 시작에 사라짐.",
+   "doc": "rules-traits.md 1.4 진지고수",
+   "decisions": [
+    "D-116"
+   ],
+   "go": "TestV6D_HoldGround/D-hold_ground-2"
+  },
+  {
+   "id": "D-hold_ground-3",
+   "trait": "hold_ground",
+   "name": "진지고수",
+   "kind": "combo",
+   "related": [
+    "spell_lower_defense"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "H: 경보병, 진지고수, (5,6). 적 E: 방어력 저하, (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure), 적 차례에 연타 0. B평지 = 진지고수 상태를 뺀 대조, D0 = 그때 방어.",
+   "action": "H 대기 → 적 차례에 E가 H 공격(두 타).",
+   "expect": {
+    "held_coeff": 1.2,
+    "k": [
+     1.0,
+     0.5
+    ],
+    "hold_after": [
+     1,
+     20
+    ],
+    "defense_after": [
+     3,
+     -20
+    ]
+   },
+   "calc": "첫 타: 방어 floor(D0×1.2) → 기본 B평지 − (floor(1.2D0) − D0). 첫 타 명중으로 방어 약화 → 1 + 0.2 − 0.2 = 1.0 → 둘째 타 floor(B평지×0.5).",
+   "doc": "rules-traits.md 0.8·1.3 방어력 저하·1.4 진지고수",
+   "decisions": [
+    "D-116"
+   ],
+   "go": "TestV6D_HoldGround/D-hold_ground-3"
+  },
+  {
+   "id": "D-march-1",
+   "trait": "march",
+   "name": "행군",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "m: 경보병 통솔 100(최대 병법치 floor(14 + 8×400/40) = 94), 행군, (1,6).",
+   "action": "병법치 40·0에서 걸을 수 있는 칸 수.",
+   "expect": {
+    "max_mp": 94,
+    "mp": 40,
+    "farthest": 6,
+    "farthest_at_0": 4
+   },
+   "calc": "+floor(40/20) = 2 → 6. 0이면 4.",
+   "doc": "rules-traits.md 1.4 행군 / ver6_concept.md §7",
+   "decisions": [
+    "D-131"
+   ],
+   "go": "TestV6D_March/D-march-1"
+  },
+  {
+   "id": "D-march-2",
+   "trait": "march",
+   "name": "행군",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "m: 통솔 100, 행군, (1,6).",
+   "action": "병법치 19·20·59·60·120(최대 초과)에서 걸을 수 있는 칸 수.",
+   "expect": {
+    "max_mp": 94,
+    "mp": [
+     19,
+     20,
+     59,
+     60,
+     120
+    ],
+    "farthest": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "calc": "19→+0, 20→+1, 59→+2, 60→+3(§7). 최대를 넘은 병법치는 최대로(min(120, 94) = 94 → +4).",
+   "doc": "rules-traits.md 0.8·1.4 행군",
+   "decisions": [
+    "D-131"
+   ],
+   "go": "TestV6D_March/D-march-2"
+  },
+  {
+   "id": "D-march-3",
+   "trait": "march",
+   "name": "행군",
+   "kind": "combo",
+   "related": [
+    "forced_march",
+    "charge_aim"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "m: 통솔 100, 행군·기습, (1,6). 아군 P: 추행진, (1,5). 적 E (7,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). 상태를 지우고 자기 차례 시작 뒤 병법치 60.",
+   "action": "m의 이동 범위 → E를 (7,6)으로 → m이 (6,6)까지 5칸 걸음 → 명중률(같은 칸에 걷지 않고 선 대조와 비교).",
+   "expect": {
+    "mp": 60,
+    "aura_speed": [
+     1,
+     2
+    ],
+    "farthest": 9,
+    "hit_bonus": 15
+   },
+   "calc": "행군 +3과 추행진 +2 합산(하후연 +5) → 9. 걸어도 병법치 그대로. 기습은 실제로 걸은 칸: 3 × 5 = +15(이동력 9가 아님).",
+   "doc": "rules-traits.md 1.1 기습·1.2 추행진·1.4 행군 / ver6_concept.md §7",
+   "decisions": [
+    "D-115",
+    "D-131"
+   ],
+   "go": "TestV6D_March/D-march-3"
+  },
+  {
+   "id": "D-march-4",
+   "trait": "march",
+   "name": "행군",
+   "kind": "combo",
+   "related": [
+    "spell_slowness",
+    "forced_march"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "m: 통솔 100, 행군, (1,6). 적 궁병 R: 이동속도 저하 (1,9). 판 2만 아군 P: 추행진 (1,5). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "적 차례에 R이 m을 사격 → 아군 차례 시작 뒤 병법치 60, 이동 범위.",
+   "expect": {
+    "mp": 60,
+    "slowed": {
+     "speed": [
+      1,
+      -2
+     ],
+     "farthest": 5
+    },
+    "slowed_with_aura": {
+     "speed": [
+      0,
+      0
+     ],
+     "farthest": 7
+    }
+   },
+   "calc": "4 + 3 − 2 = 5. 추행진의 이동력 강화가 차례 시작에 걸리면 저하와 상쇄돼 사라짐(0.10, 현행 applyStatus) → 4 + 3 = 7.",
+   "doc": "rules-traits.md 0.10·1.2 추행진·1.4 행군·이동속도 저하",
+   "decisions": [
+    "D-131",
+    "D-135"
+   ],
+   "go": "TestV6D_March/D-march-4"
+  },
+  {
+   "id": "D-suppressing_shot_xhy-1",
+   "trait": "suppressing_shot_xhy",
+   "name": "저지",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 저지, (2,6). 적 E (4,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 E 사격, 적 차례 E의 이동 범위.",
+   "expect": {
+    "speed": [
+     1,
+     -2
+    ],
+    "slowed_farthest": 2
+   },
+   "calc": "사격 명중 → 이동력 −2, 1턴 → 4 − 2 = 2.",
+   "doc": "rules-traits.md 1.4 저지",
+   "decisions": [
+    "D-135"
+   ],
+   "go": "TestV6D_SuppressingShotXhy/D-suppressing_shot_xhy-1"
+  },
+  {
+   "id": "D-suppressing_shot_xhy-2",
+   "trait": "suppressing_shot_xhy",
+   "name": "저지",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "a: 궁병, 저지·이동속도 저하, (2,6). c: 경보병 Lv20 능력치 전부 50, 화계·저지, (2,9), 병법치 60. 적 E (4,6), E2 (5,9). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 E 사격, c가 E2에 초열.",
+   "expect": {
+    "summed_speed": [
+     1,
+     -4
+    ],
+    "spell_speed": [
+     0,
+     0
+    ]
+   },
+   "calc": "이동속도 저하 2 + 저지 2 = −4(효과 키 합산, D-135). 저지는 사격만 → 책략 없음.",
+   "doc": "rules-traits.md 0.11·1.4 저지·이동속도 저하",
+   "decisions": [
+    "D-135"
+   ],
+   "go": "TestV6D_SuppressingShotXhy/D-suppressing_shot_xhy-2"
+  },
+  {
+   "id": "D-suppressing_shot_xhy-3",
+   "trait": "suppressing_shot_xhy",
+   "name": "저지",
+   "kind": "combo",
+   "related": [
+    "suppress_shot"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "setup": "a: 궁병, 저지·견제사격, (2,6). 적 E0 (5,6), 사방 적 Up: 이동력 강화 상태(speed +2, 3턴) (5,5), 사방 적 Plain (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "a가 E0 사격.",
+   "expect": {
+    "enemy_haste": 2,
+    "speed": {
+     "E0": [
+      1,
+      -2
+     ],
+     "Up": [
+      0,
+      0
+     ],
+     "Plain": [
+      1,
+      -2
+     ]
+    }
+   },
+   "calc": "표적은 같은 speed 상태라 −2(강한 값). 사방 Up은 자기 강화 +2와 저하 −2가 상쇄돼 사라짐(0.10). Plain −2.",
+   "doc": "rules-traits.md 0.10·1.4 저지·견제사격",
+   "decisions": [
+    "D-134"
+   ],
+   "go": "TestV6D_SuppressingShotXhy/D-suppressing_shot_xhy-3"
+  },
+  {
+   "id": "D-suppressing_shot_xhy-4",
+   "trait": "suppressing_shot_xhy",
+   "name": "저지",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "부관(궁병, 능력치 전부 10, 저지)을 둔 주장 둘: m 경보병 (5,2), r 궁병 (2,8). 적 E (6,2) m 옆, 적 F (4,8) r에서 거리 2. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "m이 E를 근접 공격, r이 F를 사격.",
+   "expect": {
+    "melee_leader_speed": [
+     0,
+     0
+    ],
+    "ranged_leader_speed": [
+     1,
+     -2
+    ]
+   },
+   "calc": "저지 Needs ranged. 발동 조건은 주장 부대 기준(0.11), 맞지 않으면 보유해도 발휘하지 않는다(1.0) → 근접 주장 m의 타격에 저하 없음. 궁병 주장 r은 사격 명중 → −2·1턴. (현행 엔진은 Needs를 표시·학습에만 써서 m도 −2를 건다: 명세의 '현행 TraitIdle' 표기와 다름, P-174·D-472.)",
+   "doc": "rules-traits.md 0.11·1.0(Needs)·1.4 저지 / rules-systems.md 8.1",
+   "decisions": [
+    "D-135",
+    "D-472"
+   ],
+   "go": "TestV6D_SuppressingShotXhy/D-suppressing_shot_xhy-4"
+  },
+  {
+   "id": "D-lure-1",
+   "trait": "lure",
+   "name": "유인",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "setup": "A: 경보병 Lv20 능력치 전부 50, 돌파·유인, (5,6). 적 E (6,6). 적 N1 (8,6)·N2 (7,5)·N3 (7,7) = (7,6)의 사방, N4 (8,7) 대각. 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure). B = 두 특성을 뺀 대조.",
+   "action": "A가 E 공격.",
+   "expect": {
+    "k": 1.0,
+    "pushed_to": [
+     7,
+     6
+    ],
+    "speed": {
+     "E": [
+      1,
+      -2
+     ],
+     "N1": [
+      1,
+      -2
+     ],
+     "N2": [
+      1,
+      -2
+     ],
+     "N3": [
+      1,
+      -2
+     ],
+     "N4": [
+      0,
+      0
+     ]
+    }
+   },
+   "calc": "돌파로 E를 (7,6)으로 밂(첫 타 K 1). 유인: 밀린 E와 밀린 칸 사방의 적 이동력 −2, 1턴(D-171). 대각 없음.",
+   "doc": "rules-traits.md 1.3 돌파·1.4 유인",
+   "decisions": [
+    "D-171"
+   ],
+   "go": "TestV6D_Lure/D-lure-1"
+  },
+  {
+   "id": "D-lure-2",
+   "trait": "lure",
+   "name": "유인",
+   "kind": "boundary",
+   "related": [
+    "breakthrough"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "setup": "판 1: A 돌파·유인 (5,6), 적 E (6,6), 적 W (7,6)가 뒤를 막음. 판 2: A 유인만 (5,6), 적 E (6,6). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "각 판에서 A가 E 공격.",
+   "expect": {
+    "blocked_k": 1.25,
+    "at100": 125,
+    "blocked_at": [
+     6,
+     6
+    ],
+    "none": [
+     0,
+     0
+    ]
+   },
+   "calc": "밀 수 없으면 +0.25(K 1.25), 유인 없음(3절). 밀 수단(돌파)이 없으면 발휘 안 함(Needs knockback).",
+   "doc": "rules-traits.md 1.3 돌파·1.4 유인·3절",
+   "decisions": [
+    "D-171"
+   ],
+   "go": "TestV6D_Lure/D-lure-2"
+  },
+  {
+   "id": "D-lure-3",
+   "trait": "lure",
+   "name": "유인",
+   "kind": "combo",
+   "related": [
+    "breakthrough",
+    "spell_slowness_2",
+    "strict_order"
+   ],
+   "stage": 2,
+   "opponent": true,
+   "setup": "A: 경보병 Lv20 능력치 전부 50, 돌파·유인·이동속도 저하 2단계, (5,6). 적 E (6,6), N1 (8,6), N2: 엄명 (7,5). 난수: 명중 0·치명 99·연타 99·지원 책략 0(h.sure).",
+   "action": "A가 E 공격.",
+   "expect": {
+    "pushed_to": [
+     7,
+     6
+    ],
+    "speed": {
+     "E": [
+      1,
+      -3
+     ],
+     "N1": [
+      1,
+      -2
+     ],
+     "N2": [
+      0,
+      0
+     ]
+    }
+   },
+   "calc": "밀린 E는 저하 −3과 유인 −2 중 강한 값 −3(D-171). N1 −2, 엄명 N2는 막음.",
+   "doc": "rules-traits.md 1.4 유인·이동속도 저하·3절",
+   "decisions": [
+    "D-171",
+    "D-135"
+   ],
+   "go": "TestV6D_Lure/D-lure-3"
+  }
+ ]
+}

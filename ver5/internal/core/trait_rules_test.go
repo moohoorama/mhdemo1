@@ -76,13 +76,13 @@ func TestTraitRules(t *testing.T) {
 		assert.Equal(t, 0.4, share[foe.ID])
 	})
 
-	t.Run("the weak point makes the second strike certain on a weakened foe", func(t *testing.T) {
+	t.Run("the weak point no longer makes the second strike certain (ver6 D-124)", func(t *testing.T) {
 		e, u, v := arena(t)
 		learn(e, u, "weak_point")
 		v.Status = map[string]Status{}
 		assert.Less(t, e.doubleChance(u, v, e.basic()), 100.0)
 		e.applyStatus(v, "agility", 3, -20)
-		assert.Equal(t, 100.0, e.doubleChance(u, v, e.basic()))
+		assert.Less(t, e.doubleChance(u, v, e.basic()), 100.0)
 	})
 
 	t.Run("longer debuffs reach the debuffs of physical hits too", func(t *testing.T) {
@@ -102,7 +102,7 @@ func TestTraitRules(t *testing.T) {
 		v.HP = 100000
 		e.applyStatus(v, "mind", 3, 20)
 		e.spell(u, v, s, Command{Kind: "skill"})
-		assert.Equal(t, s.Duration+2, u.Status["attack"].Turns, "longer buffs on the ally side")
+		assert.Equal(t, s.Duration+4, u.Status["attack"].Turns, "longer buffs on the ally side (ver6 강화 연장 +4)")
 		assert.Equal(t, Status{Value: -e.data.Rules.BuffPercent, Turns: s.Duration + 2}, v.Status["attack"], "longer debuffs on the foe side")
 		assert.NotContains(t, v.Status, "mind", "the buff strip reaches the foe")
 	})
@@ -129,10 +129,10 @@ func TestTraitRules(t *testing.T) {
 	})
 
 	t.Run("data: 관평's three, the sweep and move traits, regeneration of the lost troops", func(t *testing.T) {
-		assert.Equal(t, []string{"spell_lower_agility", "weak_point", "side_strike"}, data.Characters["guanping"].Learn)
+		assert.Equal(t, []string{"spell_lower_agility", "weak_point", "side_strike", "march"}, data.Characters["guanping"].Learn)
 		assert.Equal(t, 0.3, data.Traits["qinggang_edge"].Effects[content.FxSweep])
 		assert.Equal(t, 1.0, data.Traits["dash"].Effects[content.FxMove])
-		assert.Equal(t, 0.2, data.Traits["chivalry"].Effects[content.FxWoundRegen])
+		assert.Equal(t, 0.2, data.Traits["first_aid_2"].Effects[content.FxWoundRegen], "의협 → 응급치료 2단계")
 		assert.Equal(t, 0.2, data.Traits["taoism"].Effects[content.FxAuraWoundHeal])
 		for _, id := range []string{"hinder", "stratagem_boost", "disrupt_prep", "press_prep", "slander_prep"} {
 			assert.NotContains(t, data.Traits, id)

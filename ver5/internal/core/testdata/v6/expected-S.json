@@ -1,0 +1,5454 @@
+{
+ "note": "영역 S(시스템 규칙, rules-systems.md 1~12절과 부록 A) 사례. 기대값은 rules-systems.md·기획서 손계산. 실행: go test -tags v6s ./internal/core -run TestV6S_",
+ "cases": [
+  {
+   "id": "S-1-1",
+   "trait": "",
+   "name": "새 게임·첫 합류 1레벨 특성치 100",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 1,
+   "setup": "이야기 데이터(v6StoryData)로 NewGame(시드 1, normal). 유비는 시작 명단, 관우·장비는 c01-o-join-<id> 합류 노드를 once로 실행.",
+   "action": "세 장수의 레벨과 Points를 읽는다.",
+   "expect": {
+    "level": 1,
+    "points": {
+     "liubei": 100,
+     "guanyu": 100,
+     "zhangfei": 100
+    }
+   },
+   "calc": "P = 100. 1절 \"새로 만드는 장수 Points = P × 레벨\": 1레벨 → 100 × 1 = 100(현행 P × (1 − 1) = 0). 예시 표 \"새 게임 유비 1레벨 100\".",
+   "doc": "rules-systems.md 1절 표·예시 / ver6_concept.md 2절 기본 규칙(\"1레벨에 100점\")",
+   "decisions": [
+    "D-200"
+   ],
+   "go": "TestV6S_Points/S-1-1"
+  },
+  {
+   "id": "S-1-2",
+   "trait": "",
+   "name": "합류 레벨 × 100",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 1,
+   "setup": "(이적) NewGame 뒤 c22-join-yiji 노드를 once. (간옹) 노드 사본에 jianyong 합류 노드를 c07-battle 앞에 끼우고 시작 노드로 삼은 New(시드 1).",
+   "action": "합류한 장수의 Level·Points를 읽는다.",
+   "expect": {
+    "yiji": {
+     "level": 39,
+     "points": 3900
+    },
+    "jianyong": {
+     "level": 13,
+     "points": 1300
+    }
+   },
+   "calc": "1절 \"합류: Points = P × 레벨\". 이적 39레벨 → 100 × 39 = 3,900(현행 3,800). 간옹 13레벨 → 1,300(현행 1,200). 레벨 자체(39·13)는 현행 합류 레벨 규칙 그대로(1절 표 예시).",
+   "doc": "rules-systems.md 1절 예시 표(이적 22장 39레벨, 간옹 13레벨)",
+   "decisions": [
+    "D-200"
+   ],
+   "go": "TestV6S_Points/S-1-2"
+  },
+  {
+   "id": "S-1-3",
+   "trait": "",
+   "name": "복귀·재합류·레벨업은 시작 점수를 다시 주지 않는다",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 1,
+   "setup": "(복귀) NewGame 뒤 Away에 jianyong(20레벨, Points 400, Left 5번째 전투)을 넣고 welcome(jianyong, 9번째 전투). (재합류) 유비를 10레벨·250점으로 두고 joinAt 15. (레벨업) 유비 15레벨에서 경험치 10,000(한 칸)을 얻는다.",
+   "action": "각 경우의 Level·Points를 읽는다.",
+   "expect": {
+    "away": {
+     "level": 26,
+     "points": 1000
+    },
+    "joinat": {
+     "level": 15,
+     "points": 750
+    },
+    "levelup": {
+     "level": 16,
+     "gain": 100
+    }
+   },
+   "calc": "복귀: 놓친 기준 레벨 = StageLevel(9) − StageLevel(5) = (1 + round(1.5×8)) − (1 + round(1.5×4)) = 13 − 7 = 6 → 20 + 6 = 26레벨, 400 + 100 × 6 = 1,000(1절 예시와 같은 수). 시작 점수 P × 26을 다시 주지 않는다. 재합류: 모자란 5레벨 × 100 = 500 → 250 + 500 = 750. 레벨업: +P = 100. 모두 현행과 같다(회귀).",
+   "doc": "rules-systems.md 1절 표(raiseTo·welcome·gainXP 현행 유지)·예시",
+   "decisions": [
+    "D-200"
+   ],
+   "go": "TestV6S_Points/S-1-3"
+  },
+  {
+   "id": "S-1-4",
+   "trait": "",
+   "name": "웨이포인트 정확 레벨(ExactLevel) 특성치",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 1,
+   "setup": "NewAtWith(c30r-battle, normal, Start{Level 30, ExactLevel true}).",
+   "action": "살아 있는 플레이어 장수(Temp 아님) 모두의 Level·Points·Learned를 읽는다.",
+   "expect": {
+    "level": 30,
+    "points": 3000,
+    "learned": []
+   },
+   "calc": "1절 \"웨이포인트 정확 레벨: Points = P × 레벨, Learned 비움\" → 100 × 30 = 3,000(현행 P × 29 = 2,900).",
+   "doc": "rules-systems.md 1절 표(waypoint.go arrive)",
+   "decisions": [
+    "D-200"
+   ],
+   "go": "TestV6S_Points/S-1-4"
+  },
+  {
+   "id": "S-1-5",
+   "trait": "",
+   "name": "40레벨 4,000점 = 구매 네 번(정액·학습 창 이월)",
+   "kind": "combo",
+   "related": [
+    "diagonal",
+    "counter_art",
+    "deputy_appoint",
+    "formation_guard"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 1,
+   "setup": "전장. 아군 a = 근위병(guards) 40레벨(배운 것 없음, 합류 Points = P × 40). 학습 창을 연 채로 둔다(KeepLearning, Learning = [a]).",
+   "action": "대각공격 → 반격술 → 부관임명 → 밀집대형을 차례로 배우고, 다섯째로 철갑을 시도한다.",
+   "expect": {
+    "start": 4000,
+    "points_after": [
+     3000,
+     2000,
+     1000,
+     0
+    ],
+    "window_open_after": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "fifth_refused": true
+   },
+   "calc": "1절 \"레벨 L 누적 = P × L\" → 4,000. 2.1절 정액 1,000 → 4,000/1,000 = 4회(2.4절 표 40레벨 4회). 넷째 뒤 0점이라 canLearn 거짓 → 창이 닫히고 다섯째는 거부(2.2절 학습 창 조건 현행). 근위병 경로 풀(4.1절)에 넷 모두 있고 등급 0·0·1·0 ≤ 2.",
+   "doc": "rules-systems.md 1절·2.1·2.2·2.4절 / ver6_concept.md 2절 표(40레벨 4회)",
+   "decisions": [
+    "D-200",
+    "D-201"
+   ],
+   "go": "TestV6S_Points/S-1-5"
+  },
+  {
+   "id": "S-2-1",
+   "trait": "",
+   "name": "학습·강화 정액 1,000, 장비 전용 0, 남은 점수 이월",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 2,
+   "setup": "전장. 아군 a = 근위병 40레벨. 비용은 e.TraitCost(a, 특성). 이월은 Points를 2,350으로 맞추고 학습 창을 연다.",
+   "action": "여러 특성의 TraitCost를 읽고, 대각공격·반격술을 차례로 배운다.",
+   "expect": {
+    "cost": {
+     "fire": 1000,
+     "swim": 1000,
+     "aim_prep_2": 1000,
+     "brace_prep_2": 1000,
+     "counter_art_2": 1000,
+     "weaken_3": 1000,
+     "deputy_appoint": 1000,
+     "extra_sub_slot": 1000
+    },
+    "zero": [
+     "exhort_2",
+     "exhort_3",
+     "dash_2",
+     "pierce_2",
+     "brace_prep_3",
+     "palm_wind_2"
+    ],
+    "carry": {
+     "start": 2350,
+     "after": [
+      1350,
+      350
+     ],
+     "open": [
+      true,
+      false
+     ]
+    }
+   },
+   "calc": "2.1절: 모든 학습 가능 단계 Cost = LC = 1,000(현행 화계 500·수영 1,500·조준 2단계 700 등), Cost 0은 TraitCost 0(장비 전용, 11절). 이월: 2,350 − 1,000 = 1,350(학습 가능 남음 → 창 유지), 1,350 − 1,000 = 350 < 1,000 → 창 닫힘(2.2절 canLearn 현행 식).",
+   "doc": "rules-systems.md 2.1·2.2절 / ver6_concept.md 2절(\"학습과 강화 매번 1,000점, 미사용 점수는 이월\")",
+   "decisions": [
+    "D-201",
+    "D-203"
+   ],
+   "go": "TestV6S_Learning/S-2-1"
+  },
+  {
+   "id": "S-2-2",
+   "trait": "",
+   "name": "첫 구매는 10레벨",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 2,
+   "setup": "전장. 아군 a = 경보병 9레벨(합류 Points = P × 9). 경험치 배율 원래대로(XPPct 0), 학습 창은 테스트가 다룬다(KeepLearning).",
+   "action": "9레벨에서 살 수 있는지 보고, 경험치 10,000(한 레벨)을 준다.",
+   "expect": {
+    "points_at_9": 900,
+    "can_learn_at_9": false,
+    "level_after": 10,
+    "points_at_10": 1000,
+    "window_at_10": true
+   },
+   "calc": "1절 P × 9 = 900 < LC 1,000 → canLearn 거짓(학습 가능한 대각공격·반격술이 있어도). 레벨업 +100 → 1,000 ≥ 1,000 → 레벨업 학습 알림(Learning에 a). ver6_concept 2절 \"첫 구매는 10레벨\". 현행은 800점에 화계(500)를 살 수 있다.",
+   "doc": "rules-systems.md 2.2절(canLearn)·2.4절 표 / ver6_concept.md 2절",
+   "decisions": [
+    "D-200",
+    "D-201"
+   ],
+   "go": "TestV6S_Learning/S-2-2"
+  },
+  {
+   "id": "S-2-3",
+   "trait": "",
+   "name": "강화 단계의 병종 등급(D-202 식)",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 2,
+   "setup": "전장. 변형마다 새 전장: li19 경보병 19레벨 [반격술], hi20 중보병 20레벨 [반격술, 밀집대형], gu40 근위병 40레벨 [밀집대형], or20 세객 20레벨 [약화], di40 종횡가 40레벨 [약화], di40b 종횡가 40레벨 [약화, 약화 2단계].",
+   "action": "각 변형의 e.Learnable(a)를 읽는다.",
+   "expect": {
+    "li19": {
+     "has": [
+      "diagonal"
+     ],
+     "lacks": [
+      "counter_art_2"
+     ]
+    },
+    "hi20": {
+     "has": [
+      "counter_art_2",
+      "iron_armor"
+     ],
+     "lacks": [
+      "formation_guard_2"
+     ]
+    },
+    "gu40": {
+     "has": [
+      "formation_guard_2"
+     ],
+     "lacks": []
+    },
+    "or20": {
+     "has": [
+      "weak_point"
+     ],
+     "lacks": [
+      "weaken_2"
+     ]
+    },
+    "di40": {
+     "has": [
+      "weaken_2"
+     ],
+     "lacks": [
+      "weaken_3"
+     ]
+    },
+    "di40b": {
+     "has": [
+      "weaken_3"
+     ],
+     "lacks": []
+    }
+   },
+   "calc": "2.3절 MinClassTier(k단계) = min(2, T + k − 1). 반격술 T = 0(경보병 풀) → 2단계 1: 경보병(0) 불가, 중보병(1) 가능. 밀집대형 T = 1(중보병) → 2단계 2: 중보병 불가, 근위병 가능. 약화 T = 1(세객) → 2단계 2·3단계 min(2, 3) = 2: 세객 불가, 종횡가 가능, 3단계는 2단계 보유 뒤(같은 무리 아래 단계 선행).",
+   "doc": "rules-systems.md 2.3절 식·예(\"반격술 2단계 = 1\", \"약화 3단계 = 2\")",
+   "decisions": [
+    "D-202"
+   ],
+   "go": "TestV6S_Learning/S-2-3"
+  },
+  {
+   "id": "S-2-4",
+   "trait": "",
+   "name": "특성 데이터 = catalog(비용·등급) 전수 감사",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 2,
+   "setup": "실제 데이터 v6Base의 Traits와 docs/ver6/catalog.json, classes.json(폐기 아닌 병종 Pool).",
+   "action": "모든 catalog 단계를 traits.json과 대조하고, 학습 가능 단계의 MinClassTier를 D-202 식으로 다시 계산한다.",
+   "expect": {
+    "stages_total": 261,
+    "learnable": 232,
+    "equip_only": 29,
+    "mismatches": 0,
+    "formula_mismatches": 0,
+    "examples": {
+     "counter_art_2": 1,
+     "weaken_2": 2,
+     "weaken_3": 2,
+     "swiftness_2": 2,
+     "charge_2": 2,
+     "spell_seal_2": 1,
+     "deputy_appoint": 1,
+     "extra_sub_slot": 2,
+     "brace_prep_2": 1,
+     "spread_2": 2,
+     "accuracy_up_2": 1
+    }
+   },
+   "calc": "catalog summary: 단계 261(학습 가능 232, 장비 전용 29). 학습 가능 = Cost 1,000, 장비 전용 = Cost 0(2.1절). 예: 부관임명 1·보조칸 추가 2(1단계 예외), 속공 2단계 = min(2, 2+1) = 2(노기병 풀 T 2), 돌격 2단계 = 2(수군 T 2), 봉책 2단계 = min(2, 0+1) = 1(폐기 방술사 풀만 → T 0), 공격명중률증가 2단계 = 1(T 0). 식 재계산: T = 그 무리 1단계를 자기 Pool에 둔 비폐기 병종의 최소 Tier, 없으면 0.",
+   "doc": "rules-systems.md 0·2.1·2.3절 / catalog.json summary·minTier",
+   "decisions": [
+    "D-201",
+    "D-202",
+    "D-203"
+   ],
+   "go": "TestV6S_Learning/S-2-4"
+  },
+  {
+   "id": "S-2-5",
+   "trait": "",
+   "name": "괄목상대 삭제와 병법서 재지정",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 2,
+   "setup": "실제 데이터 v6Base.",
+   "action": "traits.json에서 rapid_growth와 효과 trait_discount를 찾고, 아이템 manual_rapid_growth의 Trait·Price를 읽는다.",
+   "expect": {
+    "rapid_growth_exists": false,
+    "trait_discount_users": 0,
+    "manual_rapid_growth_trait": "erudition",
+    "manual_rapid_growth_price": 10000
+   },
+   "calc": "2.5절: 특성과 효과 키 trait_discount 삭제. manual_rapid_growth는 아이템 id·가격(10,000) 그대로, Trait = 박학(erudition)(7.2절, D-216).",
+   "doc": "rules-systems.md 2.5·7.2절 / ver6_concept.md 8절 삭제 후보",
+   "decisions": [
+    "D-201",
+    "D-216"
+   ],
+   "go": "TestV6S_Learning/S-2-5"
+  },
+  {
+   "id": "S-3-1",
+   "trait": "",
+   "name": "무료 특성: 경보병 계통의 대비",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 3,
+   "setup": "전장. 아군 a = 경보병 10레벨, 배운 것 없음.",
+   "action": "traitsOf(a)·skillsOf(a)·캐릭터 Learned를 읽는다.",
+   "expect": {
+    "traits": [
+     "brace_prep"
+    ],
+    "skill": "brace",
+    "learned": []
+   },
+   "calc": "3절 FreeTrait(c) = Classes[ClassLine(경보병)[0]].Free = 대비. traits()가 계산할 때 더하고 저장(Learned)에는 남지 않는다. 대비 1단계는 준비병법 대비(brace)를 연다.",
+   "doc": "rules-systems.md 3절 표·정의·지급 시점",
+   "decisions": [
+    "D-204"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-1"
+  },
+  {
+   "id": "S-3-2",
+   "trait": "",
+   "name": "계통 첫 병종 8개의 Free 데이터",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 3,
+   "setup": "assets/data/classes.json 원본(JSON 키 Free; 새 필드라 구조체가 아닌 원본으로 읽는다).",
+   "action": "병종마다 Free 값을 모은다.",
+   "expect": {
+    "free": {
+     "light_infantry": "brace_prep",
+     "light_cavalry": "accuracy_up",
+     "archer": "aim_prep",
+     "scholar": "fire",
+     "bandit": "plunder",
+     "brawler": "spirit_prep",
+     "dudu": "water",
+     "marine": "swim"
+    }
+   },
+   "calc": "3절 표: 여덟 병종에만 Free, 황건적·민중·방술사·선술사와 중급·상급 병종은 없음(상위 병종은 계통 첫 병종 것을 파생).",
+   "doc": "rules-systems.md 3절 표·검증",
+   "decisions": [
+    "D-204"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-2"
+  },
+  {
+   "id": "S-3-3",
+   "trait": "",
+   "name": "승급해도 계통 첫 병종의 1단계 하나",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 3,
+   "setup": "전장. 병종마다 새 전장에서 아군 a를 40레벨로 놓는다(배운 것·장비·부관 없음).",
+   "action": "traitsOf(a)를 읽는다.",
+   "expect": {
+    "guards": [
+     "brace_prep"
+    ],
+    "pikeman": [
+     "brace_prep"
+    ],
+    "royal_guard": [
+     "accuracy_up"
+    ],
+    "horse_crossbow": [
+     "accuracy_up"
+    ],
+    "repeating_crossbow": [
+     "aim_prep"
+    ],
+    "catapult": [
+     "aim_prep"
+    ],
+    "strategist": [
+     "fire"
+    ],
+    "diplomat": [
+     "fire"
+    ],
+    "minister": [
+     "fire"
+    ],
+    "outlaw": [
+     "plunder"
+    ],
+    "fist_saint": [
+     "spirit_prep"
+    ],
+    "dudu": [
+     "water"
+    ],
+    "marine": [
+     "swim"
+    ],
+    "turban": [],
+    "mystic": []
+   },
+   "calc": "3절: ClassLine(상급)[0]의 Free 1단계 하나뿐(2단계 아님). 장창병 계통 = [경보병, 중보병, 장창병] → 대비. 황건적·선술사는 Free 없음 → 빈 목록.",
+   "doc": "rules-systems.md 3절 표(\"적용 경로\")·정의",
+   "decisions": [
+    "D-204",
+    "D-205"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-3"
+  },
+  {
+   "id": "S-3-4",
+   "trait": "",
+   "name": "무료 특성의 강화는 유료",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 3,
+   "setup": "전장. 아군 a = 중보병 20레벨, Points 1,000, 학습 창 열림.",
+   "action": "Learnable(a)를 읽고 대비 2단계를 배운다.",
+   "expect": {
+    "learnable_lacks": "brace_prep",
+    "learnable_has": "brace_prep_2",
+    "points_after": 0,
+    "traits_has": "brace_prep_2",
+    "traits_lacks": "brace_prep"
+   },
+   "calc": "3절 \"무료 특성은 학습 목록에 나오지 않는다. 그 무리의 2단계는 학습 가능(1,000점, 2.3절 등급)하고 선행은 무료 특성으로 만족\". 대비 2단계 등급 = min(2, 0+1) = 1 ≤ 중보병 1. 1,000 − 1,000 = 0. 같은 무리는 높은 단계 하나(TraitHighest).",
+   "doc": "rules-systems.md 3절 학습·2.3절",
+   "decisions": [
+    "D-204",
+    "D-202"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-4"
+  },
+  {
+   "id": "S-3-5",
+   "trait": "",
+   "name": "상위 병종(장창병)으로 45레벨 합류: 특성치·무료 특성·학습 목록",
+   "kind": "combo",
+   "related": [
+    "brace_prep",
+    "breakthrough",
+    "spell_lower_defense",
+    "armor_pierce",
+    "composure"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 3,
+   "setup": "NewGame(이야기 데이터) 뒤 고순(gaoshun)을 45레벨 새 장수로 들인다(addCharacterAt, 합류와 같은 경로).",
+   "action": "고순의 Class·ClassLine·Points·Learned·traits·Learnable을 읽는다.",
+   "expect": {
+    "class": "pikeman",
+    "line": [
+     "light_infantry",
+     "heavy_infantry",
+     "pikeman"
+    ],
+    "points": 4500,
+    "learned": [],
+    "has_trait": "brace_prep",
+    "learnable_has": [
+     "brace_prep_2",
+     "breakthrough",
+     "spell_lower_defense",
+     "armor_pierce",
+     "composure"
+    ],
+    "learnable_lacks": [
+     "brace_prep"
+    ]
+   },
+   "calc": "1절 P × 45 = 4,500. 4.3절 고순 Class = pikeman(Tier 2), 45 ≥ 40 → 장창병. 3절 예시 \"고순 45레벨 합류: 무료 대비, Learned [], 학습 목록에 대비 2단계(등급 1 ≤ 2)\". 6.2절 고유 후보 네 개가 학습 풀(Learn).",
+   "doc": "rules-systems.md 1·3절 예시·4.3·6.2절",
+   "decisions": [
+    "D-200",
+    "D-204",
+    "D-205",
+    "D-208"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-5"
+  },
+  {
+   "id": "S-3-6",
+   "trait": "",
+   "name": "부관의 무료 특성 공유, NPC는 중복 한 번",
+   "kind": "combo",
+   "related": [
+    "accuracy_up",
+    "plunder",
+    "brace_prep"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 3,
+   "setup": "전장. 아군 a = 친위대 40레벨, 부관(a_dep) = 의적 능력치 전부 10(배운 것 없음). 적 n = 경보병, TraitsOverride [대비](NPC 계획 1레벨 대비와 같음).",
+   "action": "traitsOf(a), traitsOf(n)을 읽는다.",
+   "expect": {
+    "leader_traits": [
+     "accuracy_up",
+     "plunder"
+    ],
+    "npc_traits": [
+     "brace_prep"
+    ]
+   },
+   "calc": "8.1절 traits(c) = TraitHighest(… ∪ {FreeTrait(c)} ∪ [부관] … ∪ {FreeTrait(d)}): 친위대 → 공격명중률증가, 의적 부관 → 탈취(3절 예시 \"주창(의적)을 부관으로 둔 관우\"). NPC: 일반병 계획 1레벨 대비 + 무료 대비 → 한 번(3절 NPC).",
+   "doc": "rules-systems.md 3절 NPC·예시, 8.1절",
+   "decisions": [
+    "D-204",
+    "D-217"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-6"
+  },
+  {
+   "id": "S-4-1",
+   "trait": "",
+   "name": "병종 28개 자기 Pool과 경로 11개 총비용",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 4,
+   "setup": "실제 데이터 v6Base(classes.json Pool, traits.json Cost·Group). 무료는 classes.json 원본의 Free.",
+   "action": "병종마다 자기 Pool(1단계 id 집합)을 대조하고, 경로마다 ClassLine의 Pool 무리 전체에서 Cost 1,000인 단계 비용을 더한 뒤 무료 1단계 1,000을 뺀다.",
+   "expect": {
+    "pools": {
+     "light_infantry": [
+      "brace_prep",
+      "counter_art",
+      "diagonal"
+     ],
+     "heavy_infantry": [
+      "deputy_appoint",
+      "formation_guard",
+      "iron_armor"
+     ],
+     "guards": [
+      "bodyguard",
+      "mp_defense"
+     ],
+     "pikeman": [
+      "assist",
+      "long_spear"
+     ],
+     "light_cavalry": [
+      "accuracy_up",
+      "dash",
+      "magic_ward"
+     ],
+     "heavy_cavalry": [
+      "counter_ward",
+      "deputy_appoint",
+      "physical_ward"
+     ],
+     "royal_guard": [
+      "mp_attack",
+      "physical_power"
+     ],
+     "horse_archer": [
+      "deputy_appoint",
+      "rough_terrain",
+      "spell_slowness"
+     ],
+     "horse_crossbow": [
+      "suppress_shot",
+      "swiftness"
+     ],
+     "archer": [
+      "accuracy_up",
+      "aim_prep",
+      "snipe_prep"
+     ],
+     "crossbow": [
+      "deputy_appoint",
+      "highland_shot",
+      "siegecraft"
+     ],
+     "repeating_crossbow": [
+      "double_power",
+      "physical_power"
+     ],
+     "catapult": [
+      "emplaced_reach",
+      "range_shot"
+     ],
+     "scholar": [
+      "fire",
+      "focus",
+      "relief"
+     ],
+     "staff_officer": [
+      "deputy_appoint",
+      "foresight",
+      "spread"
+     ],
+     "strategist": [
+      "mp_mind",
+      "scheme_support"
+     ],
+     "orator": [
+      "deputy_appoint",
+      "weak_point",
+      "weaken"
+     ],
+     "diplomat": [
+      "break_formation",
+      "spread"
+     ],
+     "clerk": [
+      "deputy_appoint",
+      "exhort",
+      "status_cure"
+     ],
+     "minister": [
+      "ally_support",
+      "momentum"
+     ],
+     "bandit": [
+      "earth",
+      "guerrilla",
+      "plunder"
+     ],
+     "ruffian": [
+      "deputy_appoint",
+      "diagonal",
+      "first_aid"
+     ],
+     "outlaw": [
+      "crit_boost",
+      "mp_morale"
+     ],
+     "brawler": [
+      "counter_art",
+      "fire",
+      "spirit_prep"
+     ],
+     "pugilist": [
+      "deputy_appoint",
+      "drain",
+      "palm_wind"
+     ],
+     "fist_saint": [
+      "fist_art",
+      "mp_agility"
+     ],
+     "dudu": [
+      "deputy_appoint",
+      "exhort",
+      "fire",
+      "iron_lock",
+      "relief",
+      "spread",
+      "swim",
+      "water"
+     ],
+     "marine": [
+      "breakthrough",
+      "charge",
+      "counter_art",
+      "deputy_appoint",
+      "diagonal",
+      "shield_art",
+      "side_strike",
+      "swim"
+     ]
+    },
+    "totals": {
+     "guards": 11000,
+     "pikeman": 12000,
+     "royal_guard": 11000,
+     "horse_crossbow": 11000,
+     "repeating_crossbow": 12000,
+     "catapult": 11000,
+     "strategist": 10000,
+     "diplomat": 12000,
+     "minister": 9000,
+     "outlaw": 11000,
+     "fist_saint": 11000
+    }
+   },
+   "calc": "4.1절 표. 총비용 = 유료 7개 × 1,000 + ★ × 1,000 = (무리 8개의 학습 가능 단계 수 − 무료 1) × 1,000. 근위병 4★ → 11,000, 장창병 5★(협동 포함) → 12,000, 친위대·노기병·발석거·의적·권성 4★ → 11,000, 연노병 5★ → 12,000, 군사 3★ → 10,000, 종횡가 5★(약화 ★★) → 12,000, 상서 2★ → 9,000. catalog 단계 구성으로 다시 셈해도 같다(설계 때 확인).",
+   "doc": "rules-systems.md 4.1절 표·총비용 검산 / ver6_concept.md 3절 표",
+   "decisions": [
+    "D-205",
+    "D-207"
+   ],
+   "go": "TestV6S_ClassPaths/S-4-1"
+  },
+  {
+   "id": "S-4-2",
+   "trait": "",
+   "name": "전차대 폐지·장창병 상급 이동",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 4,
+   "setup": "실제 데이터 v6Base(classes·characters·stage42v·mapeditor.json 원본).",
+   "action": "병종·승급·계통·장수 병종·스테이지 덮어쓰기를 읽는다. PromotedAt(gaoshun, pikeman, 15·30·45).",
+   "expect": {
+    "chariot_exists": false,
+    "heavy_infantry_promotes": [
+     "guards",
+     "pikeman"
+    ],
+    "light_infantry_promotes": [
+     "heavy_infantry"
+    ],
+    "pikeman": {
+     "tier": 2,
+     "promotes": [],
+     "bonus": [
+      15,
+      13,
+      5,
+      9,
+      9,
+      20
+     ],
+     "move": 5,
+     "mp_base": 26
+    },
+    "guards_bonus": [
+     14,
+     14,
+     5,
+     9,
+     10,
+     20
+    ],
+    "pikeman_line": [
+     "light_infantry",
+     "heavy_infantry",
+     "pikeman"
+    ],
+    "promoted_at": {
+     "15": "light_infantry",
+     "30": "heavy_infantry",
+     "45": "pikeman"
+    },
+    "chariot_officers": [],
+    "pikeman_officers": [
+     "dongzhuo",
+     "gaoshun",
+     "gaoshun_lu",
+     "mengda",
+     "quanzong",
+     "wulan",
+     "xuhuang",
+     "xusheng",
+     "yuejin"
+    ],
+    "stage42v_chariot": 0,
+    "mapeditor_chariot": false
+   },
+   "calc": "4.2절 표: chariot 삭제, 중보병 Promotes [근위병, 장창병], 장창병 Tier 1→2·Promotes 없음·Bonus [15,13,5,9,9,20]·Move 5·MPBase 26. 경보병 Promotes에서 장창병을 뺀다(D-511, 3절 예시 ClassLine = [경보병, 중보병, 장창병]이 되려면 필요). 4.3절: 전차대 7명 → pikeman, 서성·전종은 그대로 → 장창병 장수 9명. PromotedAt: 1~19 경보병, 20~39 중보병, 40↑ 장창병. stage42v 전차대 덮어쓰기·mapeditor 전차대 제거.",
+   "doc": "rules-systems.md 4.2·4.3절 / ver6_concept.md 3절 상성과 배치 원칙",
+   "decisions": [
+    "D-205",
+    "D-511"
+   ],
+   "go": "TestV6S_ClassPaths/S-4-2"
+  },
+  {
+   "id": "S-4-3",
+   "trait": "",
+   "name": "노기병·궁기병 공격 보정 14",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 4,
+   "setup": "실제 데이터 classes.json Bonus. 전장에서 궁기병·노기병 a를 각각 40레벨, 같은 능력치(전부 50)로 놓는다.",
+   "action": "Bonus[0]을 읽고, 두 병종의 전투 공격력을 비교한다.",
+   "expect": {
+    "bonus_attack": {
+     "horse_archer": 14,
+     "horse_crossbow": 14,
+     "royal_guard": 17
+    },
+    "attack_equal": true
+   },
+   "calc": "4.2절: 노기병 17→14(시험안 상한), 궁기병 15→14(승급으로 공격 보정이 줄지 않게), 친위대 17 그대로. 같은 레벨·능력치·보정이면 전투 공격력이 같다(floor((레벨+10)×(400/(140−무력)+보정))의 보정이 같음).",
+   "doc": "rules-systems.md 4.2절 표 / ver6_concept.md 3절(노기병 13~14 시험안)",
+   "decisions": [
+    "D-205"
+   ],
+   "go": "TestV6S_ClassPaths/S-4-3"
+  },
+  {
+   "id": "S-4-4",
+   "trait": "",
+   "name": "장창병 경로를 12,000점으로 전부 산다",
+   "kind": "combo",
+   "related": [
+    "brace_prep",
+    "counter_art",
+    "formation_guard",
+    "iron_armor",
+    "assist",
+    "long_spear",
+    "diagonal",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 4,
+   "setup": "전장. 아군 a = 장창병 40레벨, 배운 것 없음, Points 12,000, 학습 창 열림.",
+   "action": "학습 가능 목록이 빌 때까지 목록 맨 앞(id 순) 특성을 산다(최대 20번).",
+   "expect": {
+    "buys": 12,
+    "spent": 12000,
+    "points_after": 0,
+    "learned": [
+     "assist",
+     "assist_2",
+     "brace_prep_2",
+     "counter_art",
+     "counter_art_2",
+     "deputy_appoint",
+     "diagonal",
+     "formation_guard",
+     "formation_guard_2",
+     "iron_armor",
+     "iron_armor_2",
+     "long_spear"
+    ],
+    "left_learnable": []
+   },
+   "calc": "4.1절 장창병 경로: 유료 7(대각공격·반격술·부관임명·밀집대형·철갑·장창·협동) + ★5(대비·반격술·밀집대형·철갑·협동 2단계) = 12개 × 1,000 = 12,000(2.1절 정액). 대비 1단계는 무료(3절)라 사지 않고, 2단계 선행은 무료로 만족. 2단계 등급은 1·1·2·2·2 ≤ 장창병 Tier 2(2.3절). 다 사면 남는 학습 가능 목록이 없다(고유 Learn 없는 시험 장수).",
+   "doc": "rules-systems.md 2.1·2.3·3·4.1절",
+   "decisions": [
+    "D-201",
+    "D-202",
+    "D-204",
+    "D-205"
+   ],
+   "go": "TestV6S_ClassPaths/S-4-4"
+  },
+  {
+   "id": "S-5-1",
+   "trait": "",
+   "name": "일반병 자동 학습표(28개 병종 Plan)",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 5,
+   "setup": "실제 데이터 v6Base의 classes.json Plan.",
+   "action": "병종마다 Plan을 (레벨, 특성) 목록으로 대조한다(같은 레벨 안 순서 무시).",
+   "expect": {
+    "plans": {
+     "light_infantry": [
+      [
+       1,
+       "brace_prep"
+      ],
+      [
+       10,
+       "diagonal"
+      ]
+     ],
+     "heavy_infantry": [
+      [
+       1,
+       "brace_prep"
+      ],
+      [
+       10,
+       "diagonal"
+      ],
+      [
+       20,
+       "formation_guard"
+      ],
+      [
+       30,
+       "counter_art"
+      ]
+     ],
+     "guards": [
+      [
+       1,
+       "brace_prep"
+      ],
+      [
+       10,
+       "diagonal"
+      ],
+      [
+       20,
+       "formation_guard"
+      ],
+      [
+       30,
+       "counter_art"
+      ],
+      [
+       40,
+       "bodyguard"
+      ],
+      [
+       50,
+       "counter_art_2"
+      ],
+      [
+       60,
+       "iron_armor"
+      ]
+     ],
+     "pikeman": [
+      [
+       1,
+       "brace_prep"
+      ],
+      [
+       10,
+       "diagonal"
+      ],
+      [
+       20,
+       "formation_guard"
+      ],
+      [
+       30,
+       "counter_art"
+      ],
+      [
+       40,
+       "long_spear"
+      ],
+      [
+       50,
+       "assist"
+      ],
+      [
+       60,
+       "assist_2"
+      ]
+     ],
+     "light_cavalry": [
+      [
+       1,
+       "accuracy_up"
+      ],
+      [
+       10,
+       "dash"
+      ]
+     ],
+     "heavy_cavalry": [
+      [
+       1,
+       "accuracy_up"
+      ],
+      [
+       10,
+       "dash"
+      ],
+      [
+       20,
+       "counter_ward"
+      ],
+      [
+       30,
+       "physical_ward"
+      ]
+     ],
+     "royal_guard": [
+      [
+       1,
+       "accuracy_up"
+      ],
+      [
+       10,
+       "dash"
+      ],
+      [
+       20,
+       "counter_ward"
+      ],
+      [
+       30,
+       "physical_ward"
+      ],
+      [
+       40,
+       "mp_attack"
+      ],
+      [
+       50,
+       "physical_power"
+      ],
+      [
+       60,
+       "physical_power_2"
+      ]
+     ],
+     "horse_archer": [
+      [
+       1,
+       "accuracy_up"
+      ],
+      [
+       10,
+       "dash"
+      ],
+      [
+       20,
+       "spell_slowness"
+      ],
+      [
+       30,
+       "rough_terrain"
+      ]
+     ],
+     "horse_crossbow": [
+      [
+       1,
+       "accuracy_up"
+      ],
+      [
+       10,
+       "dash"
+      ],
+      [
+       20,
+       "spell_slowness"
+      ],
+      [
+       30,
+       "rough_terrain"
+      ],
+      [
+       40,
+       "suppress_shot"
+      ],
+      [
+       50,
+       "swiftness"
+      ],
+      [
+       60,
+       "accuracy_up_2"
+      ]
+     ],
+     "archer": [
+      [
+       1,
+       "aim_prep"
+      ],
+      [
+       10,
+       "accuracy_up"
+      ]
+     ],
+     "crossbow": [
+      [
+       1,
+       "aim_prep"
+      ],
+      [
+       10,
+       "accuracy_up"
+      ],
+      [
+       20,
+       "highland_shot"
+      ],
+      [
+       30,
+       "siegecraft"
+      ]
+     ],
+     "repeating_crossbow": [
+      [
+       1,
+       "aim_prep"
+      ],
+      [
+       10,
+       "accuracy_up"
+      ],
+      [
+       20,
+       "highland_shot"
+      ],
+      [
+       30,
+       "siegecraft"
+      ],
+      [
+       40,
+       "double_power"
+      ],
+      [
+       50,
+       "physical_power"
+      ],
+      [
+       60,
+       "double_power_2"
+      ]
+     ],
+     "catapult": [
+      [
+       1,
+       "aim_prep"
+      ],
+      [
+       10,
+       "accuracy_up"
+      ],
+      [
+       20,
+       "highland_shot"
+      ],
+      [
+       30,
+       "siegecraft"
+      ],
+      [
+       40,
+       "range_shot"
+      ],
+      [
+       50,
+       "emplaced_reach"
+      ],
+      [
+       60,
+       "range_shot_2"
+      ]
+     ],
+     "scholar": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ]
+     ],
+     "staff_officer": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ],
+      [
+       20,
+       "spread"
+      ],
+      [
+       30,
+       "foresight"
+      ]
+     ],
+     "strategist": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ],
+      [
+       20,
+       "spread"
+      ],
+      [
+       30,
+       "foresight"
+      ],
+      [
+       40,
+       "scheme_support"
+      ],
+      [
+       50,
+       "mp_mind"
+      ],
+      [
+       60,
+       "spread_2"
+      ]
+     ],
+     "orator": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ],
+      [
+       20,
+       "weaken"
+      ],
+      [
+       30,
+       "weak_point"
+      ]
+     ],
+     "diplomat": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ],
+      [
+       20,
+       "weaken"
+      ],
+      [
+       30,
+       "weak_point"
+      ],
+      [
+       40,
+       "break_formation"
+      ],
+      [
+       50,
+       "weaken_2"
+      ],
+      [
+       60,
+       "spread"
+      ]
+     ],
+     "clerk": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ],
+      [
+       20,
+       "exhort"
+      ],
+      [
+       30,
+       "status_cure"
+      ]
+     ],
+     "minister": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       10,
+       "relief"
+      ],
+      [
+       20,
+       "exhort"
+      ],
+      [
+       30,
+       "status_cure"
+      ],
+      [
+       40,
+       "ally_support"
+      ],
+      [
+       50,
+       "status_cure_2"
+      ],
+      [
+       60,
+       "momentum"
+      ]
+     ],
+     "bandit": [
+      [
+       1,
+       "plunder"
+      ],
+      [
+       10,
+       "guerrilla"
+      ]
+     ],
+     "ruffian": [
+      [
+       1,
+       "plunder"
+      ],
+      [
+       10,
+       "guerrilla"
+      ],
+      [
+       20,
+       "diagonal"
+      ],
+      [
+       30,
+       "earth"
+      ]
+     ],
+     "outlaw": [
+      [
+       1,
+       "plunder"
+      ],
+      [
+       10,
+       "guerrilla"
+      ],
+      [
+       20,
+       "diagonal"
+      ],
+      [
+       30,
+       "earth"
+      ],
+      [
+       40,
+       "mp_morale"
+      ],
+      [
+       50,
+       "crit_boost"
+      ],
+      [
+       60,
+       "crit_boost_2"
+      ]
+     ],
+     "brawler": [
+      [
+       1,
+       "spirit_prep"
+      ],
+      [
+       10,
+       "counter_art"
+      ]
+     ],
+     "pugilist": [
+      [
+       1,
+       "spirit_prep"
+      ],
+      [
+       10,
+       "counter_art"
+      ],
+      [
+       20,
+       "palm_wind"
+      ],
+      [
+       30,
+       "drain"
+      ]
+     ],
+     "fist_saint": [
+      [
+       1,
+       "spirit_prep"
+      ],
+      [
+       10,
+       "counter_art"
+      ],
+      [
+       20,
+       "palm_wind"
+      ],
+      [
+       30,
+       "drain"
+      ],
+      [
+       40,
+       "fist_art"
+      ],
+      [
+       50,
+       "counter_art_2"
+      ],
+      [
+       60,
+       "fist_art_2"
+      ]
+     ],
+     "dudu": [
+      [
+       1,
+       "water"
+      ],
+      [
+       10,
+       "swim"
+      ],
+      [
+       20,
+       "fire"
+      ],
+      [
+       30,
+       "spread"
+      ],
+      [
+       40,
+       "iron_lock"
+      ],
+      [
+       50,
+       "relief"
+      ],
+      [
+       60,
+       "spread_2"
+      ]
+     ],
+     "marine": [
+      [
+       1,
+       "swim"
+      ],
+      [
+       10,
+       "diagonal"
+      ],
+      [
+       20,
+       "charge"
+      ],
+      [
+       30,
+       "shield_art"
+      ],
+      [
+       40,
+       "side_strike"
+      ],
+      [
+       50,
+       "counter_art"
+      ],
+      [
+       60,
+       "breakthrough"
+      ]
+     ]
+    }
+   },
+   "calc": "5절 표를 상속까지 펼친 것: 초급 10까지, 중급 30까지, 상급·단일 60까지. 부관임명 없음. 강화는 2단계 id(반격술 2·협동 2·물리피해증가 2·공격명중률증가 2·연속공격지원 2·범위사격 2·확산 2·약화 2·상태이상치료 2·치명타지원 2·권법 2). 종횡가 60 = 확산 1단계.",
+   "doc": "rules-systems.md 5절 표 / ver6_concept.md 3절 일반병 확정안 6개 표",
+   "decisions": [
+    "D-207"
+   ],
+   "go": "TestV6S_TroopPlans/S-5-1"
+  },
+  {
+   "id": "S-5-2",
+   "trait": "",
+   "name": "계획의 레벨 경계·부관임명 건너뜀·보류 병종 현행 유지",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 5,
+   "setup": "이야기 데이터 사본에 고유 계획 없는 일반병 장수 v6s_troop(Template)를 더한다.",
+   "action": "PlannedTraits(v6s_troop, 병종, 레벨)과 그 TraitHighest를 읽는다. 28개 병종 99레벨 계획에서 부관임명을 찾는다. 황건적·선술사·민중 Plan을 읽는다.",
+   "expect": {
+    "guards_49": [
+     "bodyguard",
+     "brace_prep",
+     "counter_art",
+     "diagonal",
+     "formation_guard"
+    ],
+    "guards_50_adds": "counter_art_2",
+    "guards_60_highest": [
+     "bodyguard",
+     "brace_prep",
+     "counter_art_2",
+     "diagonal",
+     "formation_guard",
+     "iron_armor"
+    ],
+    "pikeman_59_lacks": "assist_2",
+    "pikeman_60_has": "assist_2",
+    "deputy_appoint_anywhere": false,
+    "kept_plans": {
+     "turban": [
+      [
+       10,
+       "counter_art"
+      ]
+     ],
+     "mystic": [
+      [
+       1,
+       "fire"
+      ],
+      [
+       1,
+       "spell_seal"
+      ],
+      [
+       10,
+       "spell_root"
+      ],
+      [
+       15,
+       "spell_disarm"
+      ],
+      [
+       18,
+       "spell_lower_agility"
+      ],
+      [
+       20,
+       "spell_lower_morale"
+      ],
+      [
+       24,
+       "spell_lower_attack"
+      ],
+      [
+       28,
+       "spell_lower_defense"
+      ],
+      [
+       32,
+       "spell_lower_mind"
+      ],
+      [
+       36,
+       "status_double"
+      ]
+     ],
+     "commoner": []
+    }
+   },
+   "calc": "5절: 근위병 = 중보병 + 40 호위·50 반격술 2·60 철갑. 49레벨엔 50레벨 항목 없음, 50레벨에 반격술 2단계 추가, TraitHighest는 반격술 1단계를 지운다. 장창병 60 협동 2단계. 일반병은 부관임명을 건너뛴다. 황건적·선술사(·민중)는 현행 Plan 그대로(5절 끝·4.1절 보류, D-221) → 현행 데이터 값.",
+   "doc": "rules-systems.md 5절·4.1절 끝 / ver6_concept.md 3절(\"일반병은 부관임명을 건너뛴다\")",
+   "decisions": [
+    "D-207",
+    "D-221"
+   ],
+   "go": "TestV6S_TroopPlans/S-5-2"
+  },
+  {
+   "id": "S-5-3",
+   "trait": "",
+   "name": "유엽 PlanSkip: 발석거 계획에서 범위사격 강화만 뺀다",
+   "kind": "combo",
+   "related": [
+    "stone_mark",
+    "range_shot",
+    "range_shot_2"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 5,
+   "setup": "실제 데이터 v6StoryData. 유엽(liuye)은 NPC(발석거).",
+   "action": "PlannedTraits(liuye, catapult, 69·45)와 characters 원본의 PlanSkip을 읽는다.",
+   "expect": {
+    "at69": [
+     "accuracy_up",
+     "aim_prep",
+     "emplaced_reach",
+     "highland_shot",
+     "range_shot",
+     "siegecraft",
+     "stone_mark"
+    ],
+    "at45": [
+     "accuracy_up",
+     "aim_prep",
+     "highland_shot",
+     "range_shot",
+     "siegecraft",
+     "stone_mark"
+    ],
+    "plan_skip": [
+     "range_shot_2"
+    ]
+   },
+   "calc": "6.3절 유엽: 고유 계획 투석 하나 + PlanSkip [range_shot_2](D-213), TraitAt 없음(현행 범위사격 3단계 TraitAt 삭제). 발석거 계획(5절): 1 조준·10 명중·20 고지사격·30 공성·40 범위사격·50 거치·60 범위사격 2 → 69레벨에서 60 항목만 빠짐. 45레벨은 거치(50) 전. 부록 A: 가상 42장 69레벨에서 \"범위사격 강화 열림 → PlanSkip\".",
+   "doc": "rules-systems.md 5절 발석거·6.3절 유엽·14절 부록 A",
+   "decisions": [
+    "D-207",
+    "D-213"
+   ],
+   "go": "TestV6S_TroopPlans/S-5-3"
+  },
+  {
+   "id": "S-6-1",
+   "trait": "",
+   "name": "아군 38명 + 맹달·장임 배정(Learn·NPC 계획·TraitAt·병종)",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 6,
+   "setup": "실제 데이터 v6Base의 characters*.json.",
+   "action": "장수마다 Class, Learn(집합), Traits(순서), TraitAt을 대조한다.",
+   "expect": {
+    "officers": {
+     "liubei": {
+      "class": "guards",
+      "traits": [
+       "virtue",
+       "exhort",
+       "deputy_appoint",
+       "benevolence",
+       "ambition"
+      ],
+      "learn": [
+       "ambition",
+       "benevolence",
+       "exhort",
+       "virtue"
+      ],
+      "trait_at": {}
+     },
+     "jianyong": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "weaken",
+       "extra_sub_slot",
+       "supply",
+       "relief"
+      ],
+      "learn": [
+       "extra_sub_slot",
+       "relief",
+       "supply",
+       "weaken"
+      ],
+      "trait_at": {}
+     },
+     "sunqian": {
+      "class": "diplomat",
+      "traits": [
+       "lecture",
+       "erosion",
+       "cunning",
+       "status_double"
+      ],
+      "learn": [
+       "cunning",
+       "erosion",
+       "lecture",
+       "status_double"
+      ],
+      "trait_at": {}
+     },
+     "mizhu": {
+      "class": "minister",
+      "traits": [
+       "generosity",
+       "supply",
+       "fire_star",
+       "encourage"
+      ],
+      "learn": [
+       "encourage",
+       "fire_star",
+       "generosity",
+       "supply"
+      ],
+      "trait_at": {}
+     },
+     "mifang": {
+      "class": "guards",
+      "traits": [
+       "fortune",
+       "first_aid",
+       "rejuvenate",
+       "comeback"
+      ],
+      "learn": [
+       "comeback",
+       "first_aid",
+       "fortune",
+       "rejuvenate"
+      ],
+      "trait_at": {}
+     },
+     "guanyu": {
+      "class": "royal_guard",
+      "traits": [
+       "gallop",
+       "intimidate",
+       "crush",
+       "swiftness"
+      ],
+      "learn": [
+       "crush",
+       "gallop",
+       "intimidate",
+       "swiftness"
+      ],
+      "trait_at": {}
+     },
+     "zhangfei": {
+      "class": "royal_guard",
+      "traits": [
+       "sweep_art",
+       "hundred_foes",
+       "fighting_spirit",
+       "spell_lower_attack"
+      ],
+      "learn": [
+       "fighting_spirit",
+       "hundred_foes",
+       "spell_lower_attack",
+       "sweep_art"
+      ],
+      "trait_at": {}
+     },
+     "zhaoyun": {
+      "class": "royal_guard",
+      "traits": [
+       "terrain_footing",
+       "daring",
+       "insight",
+       "breakthrough"
+      ],
+      "learn": [
+       "breakthrough",
+       "daring",
+       "insight",
+       "terrain_footing",
+       "versatile"
+      ],
+      "trait_at": {}
+     },
+     "machao": {
+      "class": "royal_guard",
+      "traits": [
+       "forced_march",
+       "crescent_formation",
+       "lone_warrior",
+       "reprisal"
+      ],
+      "learn": [
+       "crescent_formation",
+       "forced_march",
+       "lone_warrior",
+       "reprisal"
+      ],
+      "trait_at": {}
+     },
+     "huangzhong": {
+      "class": "horse_crossbow",
+      "traits": [
+       "range_power",
+       "highland_shot",
+       "volley",
+       "pursuit"
+      ],
+      "learn": [
+       "highland_shot",
+       "pursuit",
+       "range_power",
+       "volley"
+      ],
+      "trait_at": {}
+     },
+     "weiyan": {
+      "class": "royal_guard",
+      "traits": [
+       "footwork",
+       "lone_warrior",
+       "arrogance",
+       "spell_lower_attack"
+      ],
+      "learn": [
+       "arrogance",
+       "footwork",
+       "lone_warrior",
+       "spell_lower_attack"
+      ],
+      "trait_at": {}
+     },
+     "gaoshun": {
+      "class": "pikeman",
+      "traits": [
+       "breakthrough",
+       "spell_lower_defense",
+       "armor_pierce",
+       "composure"
+      ],
+      "learn": [
+       "armor_pierce",
+       "breakthrough",
+       "composure",
+       "spell_lower_defense"
+      ],
+      "trait_at": {}
+     },
+     "guanping": {
+      "class": "horse_crossbow",
+      "traits": [
+       "spell_lower_agility",
+       "weak_point",
+       "side_strike",
+       "march"
+      ],
+      "learn": [
+       "march",
+       "side_strike",
+       "spell_lower_agility",
+       "weak_point"
+      ],
+      "trait_at": {}
+     },
+     "zhoucang": {
+      "class": "outlaw",
+      "traits": [
+       "swiftness",
+       "swim",
+       "water",
+       "spirit_prep"
+      ],
+      "learn": [
+       "spirit_prep",
+       "swiftness",
+       "swim",
+       "water"
+      ],
+      "trait_at": {}
+     },
+     "zhugeliang": {
+      "class": "strategist",
+      "traits": [
+       "eight_formation",
+       "spell_mimic",
+       "firecraft",
+       "erudition"
+      ],
+      "learn": [
+       "eight_formation",
+       "erudition",
+       "firecraft",
+       "spell_mimic"
+      ],
+      "trait_at": {}
+     },
+     "pangtong": {
+      "class": "strategist",
+      "traits": [
+       "chain",
+       "tenacity",
+       "spell_slowness",
+       "crush"
+      ],
+      "learn": [
+       "chain",
+       "crush",
+       "spell_slowness",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "fazheng": {
+      "class": "strategist",
+      "traits": [
+       "earth",
+       "terrain_use",
+       "earthcraft",
+       "reprisal"
+      ],
+      "learn": [
+       "earth",
+       "earthcraft",
+       "reprisal",
+       "terrain_use"
+      ],
+      "trait_at": {}
+     },
+     "wuyi": {
+      "class": "catapult",
+      "traits": [
+       "stone_mark",
+       "spell_slowness",
+       "range_power",
+       "terrain_mend"
+      ],
+      "learn": [
+       "range_power",
+       "spell_slowness",
+       "stone_mark",
+       "terrain_mend"
+      ],
+      "trait_at": {}
+     },
+     "chendao": {
+      "class": "guards",
+      "traits": [
+       "composure",
+       "do_or_die",
+       "fortune",
+       "reprisal"
+      ],
+      "learn": [
+       "composure",
+       "do_or_die",
+       "fortune",
+       "reprisal"
+      ],
+      "trait_at": {}
+     },
+     "huojun": {
+      "class": "guards",
+      "traits": [
+       "iron_lock",
+       "castle_mind",
+       "hold_ground",
+       "adaptable"
+      ],
+      "learn": [
+       "adaptable",
+       "castle_mind",
+       "hold_ground",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "wangbao": {
+      "class": "guards",
+      "traits": [
+       "exhort",
+       "lasting_buffs",
+       "lecture",
+       "even_hand"
+      ],
+      "learn": [
+       "even_hand",
+       "exhort",
+       "lasting_buffs",
+       "lecture"
+      ],
+      "trait_at": {}
+     },
+     "yiji": {
+      "class": "guards",
+      "traits": [
+       "water",
+       "spread",
+       "spell_lower_defense",
+       "erosion"
+      ],
+      "learn": [
+       "erosion",
+       "spell_lower_defense",
+       "spread",
+       "water"
+      ],
+      "trait_at": {}
+     },
+     "maliang": {
+      "class": "minister",
+      "traits": [
+       "water",
+       "cheer",
+       "spread",
+       "lasting_buffs"
+      ],
+      "learn": [
+       "cheer",
+       "lasting_buffs",
+       "spread",
+       "water"
+      ],
+      "trait_at": {}
+     },
+     "masu": {
+      "class": "diplomat",
+      "traits": [
+       "half_cost",
+       "earth",
+       "cunning",
+       "tenacity"
+      ],
+      "learn": [
+       "cunning",
+       "earth",
+       "half_cost",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "jiangwan": {
+      "class": "minister",
+      "traits": [
+       "guard_commission",
+       "water",
+       "supply",
+       "flood"
+      ],
+      "learn": [
+       "flood",
+       "guard_commission",
+       "supply",
+       "water"
+      ],
+      "trait_at": {}
+     },
+     "feiyi": {
+      "class": "minister",
+      "traits": [
+       "even_hand",
+       "lecture",
+       "cheer",
+       "lasting_buffs"
+      ],
+      "learn": [
+       "cheer",
+       "even_hand",
+       "lasting_buffs",
+       "lecture"
+      ],
+      "trait_at": {}
+     },
+     "xushu": {
+      "class": "strategist",
+      "traits": [
+       "break_formation",
+       "civil_martial",
+       "composure",
+       "castle_mind"
+      ],
+      "learn": [
+       "break_formation",
+       "castle_mind",
+       "civil_martial",
+       "composure"
+      ],
+      "trait_at": {}
+     },
+     "fangong": {
+      "class": "fist_saint",
+      "traits": [
+       "crush",
+       "magic_ward",
+       "fire",
+       "firecraft",
+       "spread"
+      ],
+      "learn": [
+       "crush",
+       "firecraft",
+       "magic_ward",
+       "spread"
+      ],
+      "trait_at": {}
+     },
+     "chenzhen": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "anti_cavalry",
+       "swiftness",
+       "guard_prep",
+       "pursuit"
+      ],
+      "learn": [
+       "anti_cavalry",
+       "guard_prep",
+       "pursuit",
+       "swiftness"
+      ],
+      "trait_at": {}
+     },
+     "wangping": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "composure",
+       "guard_prep",
+       "hold_ground",
+       "iron_lock"
+      ],
+      "learn": [
+       "composure",
+       "guard_prep",
+       "hold_ground",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "yanyan": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "ambush_crit",
+       "rough_terrain",
+       "hold_ground",
+       "range_power"
+      ],
+      "learn": [
+       "ambush_crit",
+       "hold_ground",
+       "range_power",
+       "rough_terrain"
+      ],
+      "trait_at": {}
+     },
+     "liupi": {
+      "class": "outlaw",
+      "traits": [
+       "do_or_die",
+       "reprisal",
+       "rejuvenate",
+       "fighting_spirit"
+      ],
+      "learn": [
+       "do_or_die",
+       "fighting_spirit",
+       "rejuvenate",
+       "reprisal"
+      ],
+      "trait_at": {}
+     },
+     "madai": {
+      "class": "horse_archer",
+      "traits": [
+       "pursuit",
+       "charge_aim",
+       "crush",
+       "spell_lower_morale"
+      ],
+      "learn": [
+       "charge_aim",
+       "crush",
+       "pursuit",
+       "spell_lower_morale"
+      ],
+      "trait_at": {}
+     },
+     "wulan": {
+      "class": "pikeman",
+      "traits": [
+       "spirit_prep",
+       "do_or_die",
+       "armor_pierce",
+       "reprisal"
+      ],
+      "learn": [
+       "armor_pierce",
+       "do_or_die",
+       "reprisal",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "leitong": {
+      "class": "royal_guard",
+      "traits": [
+       "lone_warrior",
+       "do_or_die",
+       "ambush_crit",
+       "pursuit"
+      ],
+      "learn": [
+       "ambush_crit",
+       "do_or_die",
+       "lone_warrior",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "liyan": {
+      "class": "guards",
+      "traits": [
+       "weak_point",
+       "crush",
+       "vital_strike",
+       "spell_lower_defense"
+      ],
+      "learn": [
+       "crush",
+       "spell_lower_defense",
+       "vital_strike",
+       "weak_point"
+      ],
+      "trait_at": {}
+     },
+     "guanxing": {
+      "class": "royal_guard",
+      "traits": [
+       "pursuit",
+       "march",
+       "crush",
+       "swiftness"
+      ],
+      "learn": [
+       "crush",
+       "march",
+       "pursuit",
+       "swiftness"
+      ],
+      "trait_at": {}
+     },
+     "zhangbao_shu": {
+      "class": "royal_guard",
+      "traits": [
+       "spell_lower_attack",
+       "spirit_prep",
+       "reprisal",
+       "hundred_foes"
+      ],
+      "learn": [
+       "hundred_foes",
+       "reprisal",
+       "spell_lower_attack",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "mengda": {
+      "class": "pikeman",
+      "traits": [
+       "spell_lower_defense",
+       "defect",
+       "charge_aim",
+       "status_double"
+      ],
+      "learn": [
+       "charge_aim",
+       "defect",
+       "spell_lower_defense",
+       "status_double"
+      ],
+      "trait_at": {}
+     },
+     "zhangren": {
+      "class": "horse_crossbow",
+      "traits": [
+       "fallen_phoenix",
+       "spell_lower_mind",
+       "range_power",
+       "charge_aim"
+      ],
+      "learn": [
+       "charge_aim",
+       "fallen_phoenix",
+       "range_power",
+       "spell_lower_mind"
+      ],
+      "trait_at": {}
+     }
+    }
+   },
+   "calc": "6.2·6.3절 표. Learn = 고유 후보 넷(+조운 다재다능, D-210). Traits = 대표 후보 먼저, 나머지 배정 초안 순서, 책략 뿌리 아닌 선행을 바로 앞에 끼움(D-208 4번: 번궁 화계). 유비는 표의 순서(인덕·독려·패기·부관임명·용인술)가 6.1절 2번 규칙과 다르다: 배정 초안 순서 \"독려 · 용인술 · 패기 · 인덕\"에서 대표 인덕을 앞으로, 용인술 앞에 부관임명을 끼우면 인덕·독려·부관임명·용인술·패기(D-510, P-210). 전차대 4명(고순·오란·맹달) → pikeman.",
+   "doc": "rules-systems.md 6.1·6.2·6.3절 / ver6_officer_styles.md 아군 주요 18명·기타 20명·동맹군 표",
+   "decisions": [
+    "D-208",
+    "D-209",
+    "D-210",
+    "D-215",
+    "D-510"
+   ],
+   "go": "TestV6S_Assignments/S-6-1"
+  },
+  {
+   "id": "S-6-2",
+   "trait": "",
+   "name": "적 주요·개별·동맹·기타 87명·같은 인물 자료·배정표 밖 장수",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 6,
+   "setup": "실제 데이터 v6Base의 characters*.json, catalog.json removed.",
+   "action": "장수마다 Class·Learn·Traits·TraitAt을 대조하고, 배정표 밖 장수의 바뀌는 항목과 삭제 id 참조를 본다.",
+   "expect": {
+    "officers": {
+     "lubu": {
+      "class": "royal_guard",
+      "traits": [
+       "horse_archery",
+       "flying_general",
+       "hundred_foes",
+       "sweep_art"
+      ],
+      "learn": [
+       "flying_general",
+       "horse_archery",
+       "hundred_foes",
+       "sweep_art"
+      ],
+      "trait_at": {}
+     },
+     "huaxiong": {
+      "class": "royal_guard",
+      "traits": [
+       "lone_warrior",
+       "opening",
+       "spirit_prep",
+       "spell_lower_morale"
+      ],
+      "learn": [
+       "lone_warrior",
+       "opening",
+       "spell_lower_morale",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "yuanshao": {
+      "class": "royal_guard",
+      "traits": [
+       "noble_house",
+       "formation_guard",
+       "cheer",
+       "lasting_buffs"
+      ],
+      "learn": [
+       "cheer",
+       "formation_guard",
+       "lasting_buffs",
+       "noble_house"
+      ],
+      "trait_at": {}
+     },
+     "quyi": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "anti_cavalry",
+       "assist",
+       "dense_fire",
+       "iron_lock"
+      ],
+      "learn": [
+       "anti_cavalry",
+       "assist",
+       "dense_fire",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "caocao": {
+      "class": "royal_guard",
+      "traits": [
+       "civil_martial",
+       "ambition",
+       "insight",
+       "stratagem",
+       "stratagem_2"
+      ],
+      "learn": [
+       "ambition",
+       "civil_martial",
+       "insight",
+       "stratagem",
+       "versatile"
+      ],
+      "trait_at": {
+       "versatile": 1
+      }
+     },
+     "yuejin": {
+      "class": "pikeman",
+      "traits": [
+       "spirit_prep",
+       "spell_lower_defense",
+       "hundred_foes",
+       "armor_pierce"
+      ],
+      "learn": [
+       "armor_pierce",
+       "hundred_foes",
+       "spell_lower_defense",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "yujin": {
+      "class": "guards",
+      "traits": [
+       "strict_order",
+       "cheer",
+       "guard_prep",
+       "hold_ground"
+      ],
+      "learn": [
+       "cheer",
+       "guard_prep",
+       "hold_ground",
+       "strict_order"
+      ],
+      "trait_at": {}
+     },
+     "pangde": {
+      "class": "horse_archer",
+      "traits": [
+       "range_shot",
+       "do_or_die",
+       "physical_ward",
+       "reprisal"
+      ],
+      "learn": [
+       "do_or_die",
+       "physical_ward",
+       "range_shot",
+       "reprisal"
+      ],
+      "trait_at": {}
+     },
+     "yanliang": {
+      "class": "royal_guard",
+      "traits": [
+       "opening",
+       "armor_pierce",
+       "breakthrough",
+       "do_or_die"
+      ],
+      "learn": [
+       "armor_pierce",
+       "breakthrough",
+       "do_or_die",
+       "opening"
+      ],
+      "trait_at": {}
+     },
+     "wenchou": {
+      "class": "royal_guard",
+      "traits": [
+       "pursuit",
+       "charge",
+       "charge_aim",
+       "crush"
+      ],
+      "learn": [
+       "charge",
+       "charge_aim",
+       "crush",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "zhangliao": {
+      "class": "royal_guard",
+      "traits": [
+       "charge_aim",
+       "liaolai",
+       "morale_increase",
+       "pursuit"
+      ],
+      "learn": [
+       "charge_aim",
+       "liaolai",
+       "morale_increase",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "caoren": {
+      "class": "guards",
+      "traits": [
+       "castle_mind",
+       "iron_lock",
+       "do_or_die",
+       "hold_ground"
+      ],
+      "learn": [
+       "castle_mind",
+       "do_or_die",
+       "hold_ground",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "zhanghe": {
+      "class": "horse_archer",
+      "traits": [
+       "range_shot",
+       "charge_aim",
+       "fallen_phoenix",
+       "ethical_renewal"
+      ],
+      "learn": [
+       "charge_aim",
+       "ethical_renewal",
+       "fallen_phoenix",
+       "range_shot"
+      ],
+      "trait_at": {}
+     },
+     "xiahoudun": {
+      "class": "royal_guard",
+      "traits": [
+       "do_or_die",
+       "charge_aim",
+       "reprisal",
+       "charge"
+      ],
+      "learn": [
+       "charge",
+       "charge_aim",
+       "do_or_die",
+       "reprisal"
+      ],
+      "trait_at": {}
+     },
+     "xiahouyuan": {
+      "class": "horse_crossbow",
+      "traits": [
+       "charge_aim",
+       "suppressing_shot_xhy",
+       "mobile_tactics",
+       "march"
+      ],
+      "learn": [
+       "charge_aim",
+       "march",
+       "mobile_tactics",
+       "suppressing_shot_xhy"
+      ],
+      "trait_at": {}
+     },
+     "xuchu": {
+      "class": "outlaw",
+      "traits": [
+       "drain",
+       "bodyguard",
+       "iron_armor",
+       "fortune"
+      ],
+      "learn": [
+       "bodyguard",
+       "drain",
+       "fortune",
+       "iron_armor"
+      ],
+      "trait_at": {}
+     },
+     "xuhuang": {
+      "class": "pikeman",
+      "traits": [
+       "composure",
+       "breakthrough",
+       "intimidate",
+       "crescent_formation"
+      ],
+      "learn": [
+       "breakthrough",
+       "composure",
+       "crescent_formation",
+       "intimidate"
+      ],
+      "trait_at": {
+       "iron_armor": 20
+      }
+     },
+     "jiaxu": {
+      "class": "diplomat",
+      "traits": [
+       "castle_mind",
+       "insight",
+       "tenacity",
+       "cunning"
+      ],
+      "learn": [
+       "castle_mind",
+       "cunning",
+       "insight",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "simayi": {
+      "class": "strategist",
+      "traits": [
+       "forced_march",
+       "deep_scheme",
+       "cunning",
+       "iron_lock"
+      ],
+      "learn": [
+       "cunning",
+       "deep_scheme",
+       "forced_march",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "sunquan": {
+      "class": "guards",
+      "traits": [
+       "exhort",
+       "even_hand",
+       "fortune",
+       "ambition"
+      ],
+      "learn": [
+       "ambition",
+       "even_hand",
+       "exhort",
+       "fortune"
+      ],
+      "trait_at": {}
+     },
+     "ganning": {
+      "class": "marine",
+      "traits": [
+       "charge_aim",
+       "diamond",
+       "terrain_footing",
+       "crush"
+      ],
+      "learn": [
+       "charge_aim",
+       "crush",
+       "diamond",
+       "terrain_footing"
+      ],
+      "trait_at": {}
+     },
+     "lumeng": {
+      "class": "dudu",
+      "traits": [
+       "civil_martial",
+       "drain",
+       "flood",
+       "crush"
+      ],
+      "learn": [
+       "civil_martial",
+       "crush",
+       "drain",
+       "flood"
+      ],
+      "trait_at": {}
+     },
+     "luxun": {
+      "class": "dudu",
+      "traits": [
+       "still_recovery",
+       "ethical_renewal",
+       "noble_house",
+       "firecraft"
+      ],
+      "learn": [
+       "ethical_renewal",
+       "firecraft",
+       "noble_house",
+       "still_recovery"
+      ],
+      "trait_at": {}
+     },
+     "caoxing": {
+      "class": "horse_crossbow",
+      "traits": [
+       "snipe_prep",
+       "sure_shot"
+      ],
+      "learn": [
+       "snipe_prep",
+       "sure_shot"
+      ],
+      "trait_at": {}
+     },
+     "caohong": {
+      "class": "guards",
+      "traits": [
+       "supply",
+       "generosity"
+      ],
+      "learn": [
+       "generosity",
+       "supply"
+      ],
+      "trait_at": {}
+     },
+     "xunyou": {
+      "class": "strategist",
+      "traits": [
+       "water",
+       "flood",
+       "cunning",
+       "half_cost"
+      ],
+      "learn": [
+       "cunning",
+       "flood",
+       "half_cost",
+       "water"
+      ],
+      "trait_at": {
+       "half_cost": 40
+      }
+     },
+     "liuye": {
+      "class": "catapult",
+      "traits": [
+       "stone_mark"
+      ],
+      "learn": [
+       "stone_mark"
+      ],
+      "trait_at": {}
+     },
+     "chenjiao": {
+      "class": "diplomat",
+      "traits": [
+       "exhort",
+       "tenacity"
+      ],
+      "learn": [
+       "exhort",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "yufan": {
+      "class": "strategist",
+      "traits": [
+       "cunning",
+       "tenacity"
+      ],
+      "learn": [
+       "cunning",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "sunjian": {
+      "class": "royal_guard",
+      "traits": [
+       "spirit_prep",
+       "intimidate",
+       "do_or_die",
+       "hundred_foes"
+      ],
+      "learn": [
+       "do_or_die",
+       "hundred_foes",
+       "intimidate",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "xunyu": {
+      "class": "minister",
+      "traits": [
+       "lecture",
+       "even_hand",
+       "iron_lock",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "even_hand",
+       "iron_lock",
+       "lecture"
+      ],
+      "trait_at": {}
+     },
+     "guojia": {
+      "class": "diplomat",
+      "traits": [
+       "stratagem",
+       "confusion_debate",
+       "tenacity",
+       "cunning"
+      ],
+      "learn": [
+       "confusion_debate",
+       "cunning",
+       "stratagem",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "zhouyu": {
+      "class": "dudu",
+      "traits": [
+       "fire",
+       "fire_god",
+       "half_cost",
+       "break_formation",
+       "mind_aura"
+      ],
+      "learn": [
+       "break_formation",
+       "fire_god",
+       "half_cost",
+       "mind_aura"
+      ],
+      "trait_at": {
+       "break_formation": 24,
+       "mind_aura": 27
+      }
+     },
+     "dengmao": {
+      "class": "outlaw",
+      "traits": [
+       "charge_aim",
+       "do_or_die"
+      ],
+      "learn": [
+       "charge_aim",
+       "do_or_die"
+      ],
+      "trait_at": {}
+     },
+     "chengyuanzhi": {
+      "class": "outlaw",
+      "traits": [
+       "hold_ground",
+       "do_or_die"
+      ],
+      "learn": [
+       "do_or_die",
+       "hold_ground"
+      ],
+      "trait_at": {}
+     },
+     "bocai": {
+      "class": "guards",
+      "traits": [
+       "do_or_die"
+      ],
+      "learn": [
+       "do_or_die"
+      ],
+      "trait_at": {}
+     },
+     "zhangbao": {
+      "class": "mystic",
+      "traits": [
+       "tenacity"
+      ],
+      "learn": [
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "zhangliang": {
+      "class": "mystic",
+      "traits": [
+       "tenacity"
+      ],
+      "learn": [
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "turban_chief": {
+      "class": "outlaw",
+      "traits": [
+       "spell_lower_defense",
+       "do_or_die"
+      ],
+      "learn": [
+       "do_or_die",
+       "spell_lower_defense"
+      ],
+      "trait_at": {}
+     },
+     "zhangchun": {
+      "class": "royal_guard",
+      "traits": [
+       "charge_aim"
+      ],
+      "learn": [
+       "charge_aim"
+      ],
+      "trait_at": {}
+     },
+     "lisu": {
+      "class": "royal_guard",
+      "traits": [
+       "charge",
+       "charge_aim"
+      ],
+      "learn": [
+       "charge",
+       "charge_aim"
+      ],
+      "trait_at": {}
+     },
+     "caocen": {
+      "class": "royal_guard",
+      "traits": [
+       "spirit_prep",
+       "charge_aim"
+      ],
+      "learn": [
+       "charge_aim",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "lijue": {
+      "class": "guards",
+      "traits": [
+       "intimidate",
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind",
+       "intimidate"
+      ],
+      "trait_at": {}
+     },
+     "liru": {
+      "class": "strategist",
+      "traits": [
+       "stratagem",
+       "tenacity"
+      ],
+      "learn": [
+       "stratagem",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "xurong": {
+      "class": "guards",
+      "traits": [
+       "ambush_crit"
+      ],
+      "learn": [
+       "ambush_crit"
+      ],
+      "trait_at": {}
+     },
+     "chunyuqiong": {
+      "class": "guards",
+      "traits": [
+       "supply",
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind",
+       "supply"
+      ],
+      "trait_at": {}
+     },
+     "gaolan": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "assist",
+       "spell_lower_agility"
+      ],
+      "learn": [
+       "assist",
+       "spell_lower_agility"
+      ],
+      "trait_at": {}
+     },
+     "fengji": {
+      "class": "diplomat",
+      "traits": [
+       "tenacity",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "tianfeng": {
+      "class": "strategist",
+      "traits": [
+       "insight",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "insight"
+      ],
+      "trait_at": {}
+     },
+     "guanhai": {
+      "class": "outlaw",
+      "traits": [
+       "do_or_die"
+      ],
+      "learn": [
+       "do_or_die"
+      ],
+      "trait_at": {}
+     },
+     "zangba": {
+      "class": "outlaw",
+      "traits": [
+       "palm_wind",
+       "ambush_crit"
+      ],
+      "learn": [
+       "ambush_crit",
+       "palm_wind"
+      ],
+      "trait_at": {}
+     },
+     "sunguan": {
+      "class": "outlaw",
+      "traits": [
+       "ambush_crit"
+      ],
+      "learn": [
+       "ambush_crit"
+      ],
+      "trait_at": {}
+     },
+     "jiling": {
+      "class": "royal_guard",
+      "traits": [
+       "spirit_prep"
+      ],
+      "learn": [
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "houcheng": {
+      "class": "royal_guard",
+      "traits": [
+       "charge_aim"
+      ],
+      "learn": [
+       "charge_aim"
+      ],
+      "trait_at": {}
+     },
+     "songxian": {
+      "class": "royal_guard",
+      "traits": [
+       "pursuit"
+      ],
+      "learn": [
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "chengong": {
+      "class": "strategist",
+      "traits": [
+       "stratagem",
+       "tenacity"
+      ],
+      "learn": [
+       "stratagem",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "weixu": {
+      "class": "royal_guard",
+      "traits": [
+       "do_or_die",
+       "iron_lock"
+      ],
+      "learn": [
+       "do_or_die",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "caobao": {
+      "class": "guards",
+      "traits": [
+       "shift_blame",
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock",
+       "shift_blame"
+      ],
+      "trait_at": {}
+     },
+     "xusi": {
+      "class": "fist_saint",
+      "traits": [
+       "fire",
+       "firecraft",
+       "ambush_crit"
+      ],
+      "learn": [
+       "ambush_crit",
+       "firecraft"
+      ],
+      "trait_at": {}
+     },
+     "yuanshu": {
+      "class": "guards",
+      "traits": [
+       "plunder",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "plunder"
+      ],
+      "trait_at": {}
+     },
+     "leibo": {
+      "class": "outlaw",
+      "traits": [
+       "spell_lower_defense",
+       "ambush_crit"
+      ],
+      "learn": [
+       "ambush_crit",
+       "spell_lower_defense"
+      ],
+      "trait_at": {}
+     },
+     "chenlan": {
+      "class": "outlaw",
+      "traits": [
+       "ambush_crit"
+      ],
+      "learn": [
+       "ambush_crit"
+      ],
+      "trait_at": {}
+     },
+     "chezhou": {
+      "class": "guards",
+      "traits": [
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind"
+      ],
+      "trait_at": {}
+     },
+     "lidian": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "composure",
+       "spell_lower_agility"
+      ],
+      "learn": [
+       "composure",
+       "spell_lower_agility"
+      ],
+      "trait_at": {}
+     },
+     "guotu": {
+      "class": "diplomat",
+      "traits": [
+       "shift_blame",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "shift_blame"
+      ],
+      "trait_at": {}
+     },
+     "caiyang": {
+      "class": "royal_guard",
+      "traits": [
+       "spirit_prep"
+      ],
+      "learn": [
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "zhangwu": {
+      "class": "royal_guard",
+      "traits": [
+       "breakthrough",
+       "spirit_prep"
+      ],
+      "learn": [
+       "breakthrough",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "chensun": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "fortune",
+       "pursuit"
+      ],
+      "learn": [
+       "fortune",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "caochun": {
+      "class": "royal_guard",
+      "traits": [
+       "charge",
+       "charge_aim"
+      ],
+      "learn": [
+       "charge",
+       "charge_aim"
+      ],
+      "trait_at": {}
+     },
+     "xiahouen": {
+      "class": "royal_guard",
+      "traits": [
+       "guard_prep",
+       "charge_aim"
+      ],
+      "learn": [
+       "charge_aim",
+       "guard_prep"
+      ],
+      "trait_at": {}
+     },
+     "chengyu": {
+      "class": "diplomat",
+      "traits": [
+       "venom",
+       "tenacity"
+      ],
+      "learn": [
+       "tenacity",
+       "venom"
+      ],
+      "trait_at": {}
+     },
+     "hanhao": {
+      "class": "heavy_infantry",
+      "traits": [
+       "composure",
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind",
+       "composure"
+      ],
+      "trait_at": {}
+     },
+     "caoxiu": {
+      "class": "horse_archer",
+      "traits": [
+       "range_shot",
+       "pursuit"
+      ],
+      "learn": [
+       "pursuit",
+       "range_shot"
+      ],
+      "trait_at": {}
+     },
+     "zhuling": {
+      "class": "horse_archer",
+      "traits": [
+       "sure_shot",
+       "spell_lower_agility"
+      ],
+      "learn": [
+       "spell_lower_agility",
+       "sure_shot"
+      ],
+      "trait_at": {}
+     },
+     "wenpin": {
+      "class": "royal_guard",
+      "traits": [
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "zhangyun": {
+      "class": "guards",
+      "traits": [
+       "swim"
+      ],
+      "learn": [
+       "swim"
+      ],
+      "trait_at": {}
+     },
+     "caimao": {
+      "class": "guards",
+      "traits": [
+       "swim"
+      ],
+      "learn": [
+       "swim"
+      ],
+      "trait_at": {}
+     },
+     "caizhong": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "swim"
+      ],
+      "learn": [
+       "swim"
+      ],
+      "trait_at": {}
+     },
+     "caihe": {
+      "class": "guards",
+      "traits": [
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "jinxuan": {
+      "class": "guards",
+      "traits": [
+       "cheer"
+      ],
+      "learn": [
+       "cheer"
+      ],
+      "trait_at": {}
+     },
+     "liudu": {
+      "class": "diplomat",
+      "traits": [
+       "cheer"
+      ],
+      "learn": [
+       "cheer"
+      ],
+      "trait_at": {}
+     },
+     "xingdaorong": {
+      "class": "heavy_infantry",
+      "traits": [
+       "spirit_prep"
+      ],
+      "learn": [
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "zhaofan": {
+      "class": "diplomat",
+      "traits": [
+       "tenacity",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "chenying": {
+      "class": "horse_archer",
+      "traits": [
+       "ambush_crit",
+       "pursuit"
+      ],
+      "learn": [
+       "ambush_crit",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "hanxuan": {
+      "class": "guards",
+      "traits": [
+       "plunder",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "plunder"
+      ],
+      "trait_at": {}
+     },
+     "kuaiqi": {
+      "class": "strategist",
+      "traits": [
+       "tenacity"
+      ],
+      "learn": [
+       "tenacity"
+      ],
+      "trait_at": {}
+     },
+     "shentan": {
+      "class": "guards",
+      "traits": [
+       "guard_prep",
+       "iron_lock"
+      ],
+      "learn": [
+       "guard_prep",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "xiahoushang": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "composure",
+       "spell_lower_agility"
+      ],
+      "learn": [
+       "composure",
+       "spell_lower_agility"
+      ],
+      "trait_at": {}
+     },
+     "liuxun": {
+      "class": "guards",
+      "traits": [
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind"
+      ],
+      "trait_at": {}
+     },
+     "guohuai": {
+      "class": "guards",
+      "traits": [
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind"
+      ],
+      "trait_at": {}
+     },
+     "manchong": {
+      "class": "strategist",
+      "traits": [
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind"
+      ],
+      "trait_at": {}
+     },
+     "xusheng": {
+      "class": "pikeman",
+      "traits": [
+       "iron_lock",
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "panzhang": {
+      "class": "marine",
+      "traits": [
+       "pursuit"
+      ],
+      "learn": [
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "mazhong": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "anti_cavalry",
+       "pursuit"
+      ],
+      "learn": [
+       "anti_cavalry",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "liyi": {
+      "class": "royal_guard",
+      "traits": [
+       "charge_aim"
+      ],
+      "learn": [
+       "charge_aim"
+      ],
+      "trait_at": {}
+     },
+     "xieqing": {
+      "class": "guards",
+      "traits": [
+       "do_or_die",
+       "iron_lock"
+      ],
+      "learn": [
+       "do_or_die",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "sunhuan": {
+      "class": "guards",
+      "traits": [
+       "iron_lock",
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "lufan": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "civil_martial",
+       "swim"
+      ],
+      "learn": [
+       "civil_martial",
+       "swim"
+      ],
+      "trait_at": {}
+     },
+     "zhoutai": {
+      "class": "guards",
+      "traits": [
+       "do_or_die",
+       "iron_lock"
+      ],
+      "learn": [
+       "do_or_die",
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "zhuran": {
+      "class": "dudu",
+      "traits": [
+       "fire",
+       "firecraft",
+       "cunning"
+      ],
+      "learn": [
+       "cunning",
+       "firecraft"
+      ],
+      "trait_at": {}
+     },
+     "zhugejin": {
+      "class": "diplomat",
+      "traits": [
+       "insight",
+       "cunning"
+      ],
+      "learn": [
+       "cunning",
+       "insight"
+      ],
+      "trait_at": {}
+     },
+     "zhangzhao": {
+      "class": "minister",
+      "traits": [
+       "strict_order",
+       "cheer"
+      ],
+      "learn": [
+       "cheer",
+       "strict_order"
+      ],
+      "trait_at": {}
+     },
+     "guyong": {
+      "class": "minister",
+      "traits": [
+       "castle_mind"
+      ],
+      "learn": [
+       "castle_mind"
+      ],
+      "trait_at": {}
+     },
+     "handang": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "range_shot",
+       "swim"
+      ],
+      "learn": [
+       "range_shot",
+       "swim"
+      ],
+      "trait_at": {}
+     },
+     "lingtong": {
+      "class": "royal_guard",
+      "traits": [
+       "spirit_prep"
+      ],
+      "learn": [
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "zhuhuan": {
+      "class": "royal_guard",
+      "traits": [
+       "breakthrough",
+       "spirit_prep"
+      ],
+      "learn": [
+       "breakthrough",
+       "spirit_prep"
+      ],
+      "trait_at": {}
+     },
+     "quanzong": {
+      "class": "pikeman",
+      "traits": [
+       "retaliate",
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock",
+       "retaliate"
+      ],
+      "trait_at": {}
+     },
+     "caopi": {
+      "class": "guards",
+      "traits": [
+       "ambition",
+       "cheer"
+      ],
+      "learn": [
+       "ambition",
+       "cheer"
+      ],
+      "trait_at": {}
+     },
+     "litong": {
+      "class": "guards",
+      "traits": [
+       "pursuit",
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock",
+       "pursuit"
+      ],
+      "trait_at": {}
+     },
+     "gaoshun_lu": {
+      "class": "pikeman",
+      "traits": [
+       "breakthrough",
+       "spell_lower_defense",
+       "armor_pierce",
+       "composure"
+      ],
+      "learn": [
+       "armor_pierce",
+       "breakthrough",
+       "composure",
+       "spell_lower_defense"
+      ],
+      "trait_at": {}
+     },
+     "xushu_youth": {
+      "class": "strategist",
+      "traits": [
+       "break_formation",
+       "civil_martial",
+       "composure",
+       "castle_mind"
+      ],
+      "learn": [
+       "break_formation",
+       "castle_mind",
+       "civil_martial",
+       "composure"
+      ],
+      "trait_at": {}
+     },
+     "xushu_guest": {
+      "class": "strategist",
+      "traits": [
+       "break_formation",
+       "civil_martial",
+       "composure",
+       "castle_mind"
+      ],
+      "learn": [
+       "break_formation",
+       "castle_mind",
+       "civil_martial",
+       "composure"
+      ],
+      "trait_at": {}
+     },
+     "caihe_masked": {
+      "class": "guards",
+      "traits": [
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock"
+      ],
+      "trait_at": {}
+     },
+     "caizhong_masked": {
+      "class": "repeating_crossbow",
+      "traits": [
+       "swim"
+      ],
+      "learn": [
+       "swim"
+      ],
+      "trait_at": {}
+     },
+     "wenpin_foot": {
+      "class": "heavy_infantry",
+      "traits": [
+       "iron_lock"
+      ],
+      "learn": [
+       "iron_lock"
+      ],
+      "trait_at": {}
+     }
+    },
+    "outside": {
+     "huangfusong": {
+      "traits_has": [
+       "physical_ward"
+      ],
+      "traits_lacks": [
+       "melee_ward"
+      ],
+      "learn_has": [
+       "physical_ward",
+       "fire"
+      ],
+      "learn_lacks": [
+       "melee_ward"
+      ]
+     },
+     "zhujun": {
+      "traits_has": [],
+      "traits_lacks": [
+       "melee_ward"
+      ],
+      "learn_has": [],
+      "learn_lacks": [
+       "melee_ward"
+      ]
+     },
+     "zhugexuan": {
+      "traits_has": [
+       "mengde_notes"
+      ],
+      "traits_lacks": [],
+      "learn_has": [],
+      "learn_lacks": [
+       "mengde_notes"
+      ]
+     },
+     "mushun": {
+      "traits_has": [
+       "footwork"
+      ],
+      "traits_lacks": [
+       "evade_up"
+      ],
+      "learn_has": [
+       "footwork"
+      ],
+      "learn_lacks": [
+       "evade_up"
+      ]
+     }
+    },
+    "outside_exact": {
+     "gaopei": {
+      "traits": [],
+      "learn": []
+     },
+     "zhaolei": {
+      "traits": [
+       "do_or_die"
+      ]
+     },
+     "troop_hubao": {
+      "traits": [
+       "dash",
+       "charge_aim_2"
+      ]
+     },
+     "troop_highland_catapult": {
+      "traits": [
+       "emplaced_reach",
+       "highland_shot",
+       "snipe_prep_2",
+       "hundred_paces",
+       "range_shot_2"
+      ]
+     },
+     "dongzhuo": {
+      "class": "pikeman"
+     }
+    },
+    "removed_refs": 0
+   },
+   "calc": "6.3절(적 주요 23·개별 6·동맹/제3군 4), 6.4절(기타 76명: 1레벨 우선 추천·16레벨 역할 후보, Learn은 끼운 화계를 뺀 같은 목록 — 허사·주연), 6.5절(같은 인물 자료는 본 자료와 같은 계획, 문빙(보병)은 중보병), 6.6절(배정표 밖: 근접피해감소→물리피해감소, 황보숭 Learn에 화계, 제갈현 신서는 Cost 0이라 Learn에서 제거, 고패 빈 목록, 조루 [결사], 목순 보법, 동탁 pikeman, 호표기 기습 3단계 삭제, 고지발석병 거치·고지사격 1단계로). 모든 장수의 Traits·Learn·TraitAt에 catalog removed id가 없다(12.1절).",
+   "doc": "rules-systems.md 6.3~6.6·12.1절 / ver6_officer_styles.md 적군 주요 27명·기타 87명·개별 배치",
+   "decisions": [
+    "D-208",
+    "D-211",
+    "D-212",
+    "D-213",
+    "D-214",
+    "D-215"
+   ],
+   "go": "TestV6S_Assignments/S-6-2"
+  },
+  {
+   "id": "S-6-3",
+   "trait": "",
+   "name": "허저 1·16·31·46 레벨표와 부록 A 스테이지 레벨",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 6,
+   "setup": "이야기 데이터 사본에 계획 없는 병종 v6s_noplan을 더해 고유 계획만 본다. 스테이지 레벨은 각 스테이지의 xuchu 출현(Enemies·이벤트 Spawns 첫 것)에 난이도 보정 EnemyShift 0.15를 더한 SpawnLevel.",
+   "action": "PlannedTraits(xuchu, v6s_noplan, 레벨)과 스테이지별 SpawnLevel을 읽는다.",
+   "expect": {
+    "own_at": {
+     "15": [
+      "drain"
+     ],
+     "16": [
+      "drain",
+      "bodyguard"
+     ],
+     "30": [
+      "drain",
+      "bodyguard"
+     ],
+     "31": [
+      "drain",
+      "bodyguard",
+      "iron_armor"
+     ],
+     "45": [
+      "drain",
+      "bodyguard",
+      "iron_armor"
+     ],
+     "46": [
+      "drain",
+      "bodyguard",
+      "iron_armor",
+      "fortune"
+     ]
+    },
+    "stage_levels": {
+     "B15": 29,
+     "B16": 36,
+     "B18": 36,
+     "B21": 40,
+     "B25": 44,
+     "B25V": 45,
+     "B26": 50,
+     "B27R": 52,
+     "B27V": 42,
+     "B36R": 73,
+     "B42V": 80
+    },
+    "own_count_at_stage": {
+     "B15": 2,
+     "B16": 3,
+     "B18": 3,
+     "B21": 3,
+     "B25": 3,
+     "B25V": 3,
+     "B26": 4,
+     "B27R": 4,
+     "B27V": 3,
+     "B36R": 4,
+     "B42V": 4
+    }
+   },
+   "calc": "0절 계획 레벨 k × 15 + 1 = 1·16·31·46(PlannedTraits: (레벨−1)/15 + 1개). 6.3절 허저 = 심공·호위·철갑·호운. 부록 A 레벨(StageLevel(order) = 1 + round(1.5×(order−1)), 적 보정 0.15)에서: 서주성 B18 36 → 3개(철갑까지), 장판파 B26 50 → 4개(호운), 가상 양양 B27V 42 → 3개, 영천 B42V 80 → 4개. 단, 부록 A 표의 B16 31은 AI 동맹 출전(Party, AI)에 0.15를 더하지 않은 값이다: 14절 본문 규칙(적·AI 동맹은 +0.15)대로 하비 B16(16번째 전투, 기준 1 + round(22.5) = 24, commander 0.15 + Shift 0.06 + 0.15 = 0.36 × 34 = 12.24 → 12) = 36(P-212, D-512). 36레벨도 고유 3개라 결론은 같다.",
+   "doc": "rules-systems.md 0·6.3절 허저·14절 부록 A / ver6_officer_styles.md 허저 확정안",
+   "decisions": [
+    "D-208"
+   ],
+   "go": "TestV6S_Assignments/S-6-3"
+  },
+  {
+   "id": "S-6-4",
+   "trait": "",
+   "name": "조조 대혼란 61·순유 백출 40·주유 TraitAt·부록 A 레벨",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 6,
+   "setup": "S-6-3과 같은 준비(v6s_noplan, 스테이지 SpawnLevel). 적벽(B27R) 스테이지의 조조 Spawn.Traits를 읽는다.",
+   "action": "PlannedTraits(장수, v6s_noplan, 레벨)과 TraitHighest, 스테이지 레벨을 읽는다.",
+   "expect": {
+    "own_at": {
+     "caocao": {
+      "59": [
+       "ambition",
+       "civil_martial",
+       "insight",
+       "stratagem",
+       "versatile"
+      ],
+      "61": [
+       "ambition",
+       "civil_martial",
+       "insight",
+       "stratagem",
+       "stratagem_2",
+       "versatile"
+      ],
+      "6": [
+       "civil_martial",
+       "versatile"
+      ]
+     },
+     "xunyou": {
+      "39": [
+       "cunning",
+       "flood",
+       "water"
+      ],
+      "40": [
+       "cunning",
+       "flood",
+       "half_cost",
+       "water"
+      ],
+      "29": [
+       "flood",
+       "water"
+      ]
+     },
+     "zhouyu": {
+      "44": [
+       "break_formation",
+       "fire",
+       "fire_god",
+       "half_cost",
+       "mind_aura"
+      ],
+      "23": [
+       "fire",
+       "fire_god"
+      ]
+     },
+     "yuanshao": {
+      "23": [
+       "formation_guard",
+       "noble_house"
+      ]
+     },
+     "quyi": {
+      "19": [
+       "anti_cavalry",
+       "assist"
+      ]
+     },
+     "sunjian": {
+      "8": [
+       "spirit_prep"
+      ]
+     },
+     "xunyu": {
+      "29": [
+       "even_hand",
+       "lecture"
+      ]
+     },
+     "guojia": {
+      "29": [
+       "confusion_debate",
+       "stratagem"
+      ]
+     },
+     "xuhuang": {
+      "29": [
+       "breakthrough",
+       "composure",
+       "iron_armor"
+      ]
+     }
+    },
+    "caocao_61_highest_lacks": "stratagem",
+    "stage_levels": {
+     "caocao": {
+      "B02": 6,
+      "B07": 15,
+      "B18": 38,
+      "B25V": 51,
+      "B27V": 49,
+      "B27R": 59,
+      "B36R": 78,
+      "B42V": 80
+     },
+     "xunyou": {
+      "B15": 29,
+      "B25V": 45,
+      "B27V": 42
+     },
+     "zhouyu": {
+      "B27R": 55,
+      "B27V": 52,
+      "B28R": 58
+     },
+     "yuanshao": {
+      "B10": 23
+     },
+     "quyi": {
+      "B10": 19
+     },
+     "sunjian": {
+      "B02": 6,
+      "B05": 11
+     },
+     "xunyu": {
+      "B15": 29
+     },
+     "guojia": {
+      "B15": 29
+     },
+     "liuye": {
+      "B25V": 45,
+      "B27V": 42,
+      "B42V": 69
+     },
+     "xuhuang": {
+      "B15": 29,
+      "B18": 36,
+      "B25V": 45,
+      "B42V": 74
+     }
+    },
+    "b27r_caocao_spawn_traits": null
+   },
+   "calc": "6.3절: 조조 1 문무겸비·16 패기·31 간파·46 혼란·61 대혼란(혼란 2단계), TraitAt 다재다능 1 → 59레벨 넷+다재다능, 61레벨 대혼란 추가, TraitHighest는 혼란 1단계를 지운다. 순유 계획 수계·수공·귀모·백출 + TraitAt 백출 40 → 39레벨 셋, 40레벨 넷. 주유 계획 화계(끼움)·화신·백출·파진·학익진 + TraitAt 파진 24·학익진 27 → 23레벨 둘, 44레벨 다섯. 원소 23 둘, 국의 19 둘, 손견 8 하나, 순욱·곽가 29 둘, 서황 29 = 침착·돌파 + TraitAt 철갑 20. 레벨은 14절 부록 A 규칙(StageLevel + 계급 lead, 적·AI 동맹 +0.15)으로 손계산: 표의 AI 동맹 출전 다섯 값은 +0.15가 빠져 있어 고친다(P-212, D-512) — 조조 B07 동맹(7번째, 기준 10, officer 0.08 + 0.15 = 0.23 × 20 = 4.6 → 5) = 15(표 12), 손견 B05(기준 7, 0.23 × 17 = 3.91 → 4) = 11(표 8), 주유 B27R(27번째, 기준 1 + 39 = 40, commander 0.15 + 0.15 = 0.30 × 50 = 15) = 55(표 48), 주유 B27V(기준 40, 0.23 × 50 = 11.5 → 12) = 52(표 44). 고유 개수 결론(조조 B07 하나, 손견 기합, 주유 다섯)은 같다. D-214: B27R 조조 Spawn.Traits 덮어쓰기 삭제 → null.",
+   "doc": "rules-systems.md 6.3절 조조·순유·주유 등·14절 부록 A / ver6_officer_styles.md 후반 조조의 대혼란·순유 개별 배치",
+   "decisions": [
+    "D-208",
+    "D-213",
+    "D-214"
+   ],
+   "go": "TestV6S_Assignments/S-6-4"
+  },
+  {
+   "id": "S-6-5",
+   "trait": "",
+   "name": "고유 후보와 계열 풀 중복 금지·끼운 선행",
+   "kind": "combo",
+   "related": [
+    "deputy_appoint",
+    "fire",
+    "stratagem"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 6,
+   "setup": "실제 데이터 v6Base. 계열 풀 = 장수 병종 계통 첫 병종부터 Promotes(장수, ·)로 닿는 모든 병종의 Pool·Plan 무리 + classes.json 원본 Free.",
+   "action": "S-6-1·S-6-2 표의 장수마다 Learn 무리와 계열 풀 무리의 겹침, Learn에 없는 Traits 항목을 센다.",
+   "expect": {
+    "overlaps": 0,
+    "uncovered": 0,
+    "inserted": {
+     "liubei": [
+      "deputy_appoint"
+     ],
+     "fangong": [
+      "fire"
+     ],
+     "xusi": [
+      "fire"
+     ],
+     "zhuran": [
+      "fire"
+     ],
+     "zhouyu": [
+      "fire"
+     ],
+     "caocao": [
+      "stratagem_2"
+     ]
+    }
+   },
+   "calc": "6.1절 6번: 네 후보는 새 계열 풀(4.1절, 무료 포함)과 무리가 겹치지 않는다. 계열 풀은 현행 감사(TestOfficerTraitsDoNotDuplicateOwnClass)처럼 최종 병종의 AllPool(자기 계통)·Plan + 무료(D-515, P-218: 0절의 \"갈래 포함\"으로 세면 마량 확산·진교 독려가 다른 갈래와 겹친다). 계획에만 있는 항목은 4번으로 끼운 선행(유비 부관임명, 번궁·허사·주연·주유 화계)과 3번 예외(조조 대혼란 = 혼란 2단계, 같은 무리가 Learn에 있음)뿐.",
+   "doc": "rules-systems.md 6.1절 3·4·6번 / ver6_concept.md 1절 배정 원칙",
+   "decisions": [
+    "D-208",
+    "D-204",
+    "D-515"
+   ],
+   "go": "TestV6S_Assignments/S-6-5"
+  },
+  {
+   "id": "S-7-1",
+   "trait": "",
+   "name": "유비가 기사 병법서를 배운다(발동 조건은 그대로)",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 7,
+   "setup": "NewAtWith(c01-battle, normal, Start{Level 10}) — 준비 단계. 재고 manual_horse_archery 1권, 학습 창 비움.",
+   "action": "Command{item, Actor liubei, Target liubei, Item manual_horse_archery}.",
+   "expect": {
+    "learned": true,
+    "stock_after": 0,
+    "idle": true,
+    "event": "learn"
+   },
+   "calc": "7.1절: 장수·병종·선행·학습 풀을 보지 않고, TraitIdle이어도 허용 → Learned ∋ 기사, 재고 1 − 1 = 0, learn 사건. 발동 조건(Needs mounted)은 유지 → 경보병 계통 유비에게 TraitIdle 참(7.3절 예시 첫 행). 현행은 TraitIdle로 거부.",
+   "doc": "rules-systems.md 7.1·7.3절 / ver6_concept.md 2절 병법서 구매와 학습",
+   "decisions": [
+    "D-216"
+   ],
+   "go": "TestV6S_Manuals/S-7-1"
+  },
+  {
+   "id": "S-7-2",
+   "trait": "",
+   "name": "병법서 거부는 \"본인이 같은 무리 같거나 높은 단계 보유\"뿐",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 7,
+   "setup": "전장(아군은 Temp 아님). 데이터 사본에 시험용 병법서 v6s_manual_<특성>(Effect learn_trait)을 더한다. 변형마다 새 전장.",
+   "action": "CanLearnTraitOfficer(병법서, a)를 읽는다.",
+   "expect": {
+    "free_accuracy_up": false,
+    "free_brace": false,
+    "higher_stage_learned": false,
+    "same_stage_learned": false,
+    "equipment_stage_2": true,
+    "owner_chain": true,
+    "own_plan": true
+   },
+   "calc": "7.1절 거부 = 본인 Learned ∪ 무료 특성 ∪ innate에 같은 무리 같거나 높은 단계. free_accuracy_up: 친위대 + 공격명중률증가 서 → 무료로 이미 가짐(7.3절 관우 예). free_brace: 경보병 + 대비 서 → 무료. higher_stage_learned: 궁병 Learned [대비 2단계] + 대비 서 → 거부(7.3절 고순 예). same_stage_learned: 궁병 [반격술] + 반격술 서 → 거부. equipment_stage_2: 궁병이 당예개갑(대비 2단계 장비) + 대비 서 → 허용(장비 것은 세지 않음, 7.3절). owner_chain: 친위대(단일 책략 없음) + pangtong_manual(연환) → 허용(Owner·TraitIdle 제한 없음). own_plan: 고유 계획(Character.Traits)에 속공이 있는 궁병 + manual_focus(속공) → 허용(현행 거부).",
+   "doc": "rules-systems.md 7.1·7.3절",
+   "decisions": [
+    "D-216",
+    "D-204"
+   ],
+   "go": "TestV6S_Manuals/S-7-2"
+  },
+  {
+   "id": "S-7-3",
+   "trait": "",
+   "name": "부관이 병법서로 배운 장수 전용 특성(연환)을 주장이 공유, 발동은 주장 기준",
+   "kind": "combo",
+   "related": [
+    "chain",
+    "fire",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 7,
+   "setup": "전장. m = 경기병(부관 아님, 책략 없음). a = 서생 30레벨 [화계], 부관 = 경기병 능력치 10 [연환](병법서로 배운 상태). b = 경보병 30레벨, 부관 = 경기병 능력치 10 [연환]. 적 d1(6,6)·d2(7,6), d2 병력이 더 적다. 명중 고정(sure), a 병법치 99.",
+   "action": "CanLearnTraitOfficer(pangtong_manual, m); a가 d1에 초열(scorch); TraitIdle(a/b, 연환).",
+   "expect": {
+    "deputy_can_learn": true,
+    "leader_has_chain": true,
+    "leader_idle": false,
+    "chain_victim_hit": true,
+    "no_spell_leader_idle": true
+   },
+   "calc": "7.1절: 연환(Owner 방통)도 누구나 배운다(책략 없는 m도 TraitIdle 무시). 7.1·8.1절: 부관이 배운 병법서 특성은 주장에게 공유, 발동 조건은 주장 부대로 판정 → 단일 책략(초열)이 있는 a는 발휘(가장 약한 이웃 d2에게 추가 타격), 책략 없는 b는 TraitIdle 참.",
+   "doc": "rules-systems.md 7.1·7.3절(주창→관우 예)·8.1절",
+   "decisions": [
+    "D-216",
+    "D-217"
+   ],
+   "go": "TestV6S_Manuals/S-7-3"
+  },
+  {
+   "id": "S-7-4",
+   "trait": "",
+   "name": "신설 5종 병법서 판매(D-300)와 병법서 데이터 규칙",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 7,
+   "setup": "실제 데이터 v6StoryData(Items, Shops, Explores, Chapters Act).",
+   "action": "신설 5종 병법서의 존재·Trait과 판매처(막), 모든 learn_trait 병법서의 Trait Cost·Stage, manual_foresight 이름을 읽는다.",
+   "expect": {
+    "new_manuals": {
+     "manual_battle_will": "battle_will",
+     "manual_reversal": "reversal",
+     "manual_victory_surge": "victory_surge",
+     "manual_exposed_gap": "exposed_gap",
+     "manual_lure": "lure"
+    },
+    "sold_in_act2": true,
+    "sold_in_act1": false,
+    "manual_cost": 1000,
+    "manual_max_stage": 1,
+    "foresight_manual_name": "병법서·군략"
+   },
+   "calc": "부록 A·D-300: 병법서 manual_<id> 5종을 2부(공통 2막) 상점부터 판매 → 2막 걷기 상점 중 하나 이상이 팔고, 1막 상점은 팔지 않는다(D-514 해석). 7.2절: learn_trait의 Trait은 Cost == LC(1,000)이고 1단계. manual_foresight 이름은 군략(선견의 새 이름)으로 자동.",
+   "doc": "rules-systems.md 부록 A(명세 이후 보충)·7.2절 / 결정사항 D-300",
+   "decisions": [
+    "D-300",
+    "D-216",
+    "D-514"
+   ],
+   "go": "TestV6S_Manuals/S-7-4"
+  },
+  {
+   "id": "S-8-1",
+   "trait": "",
+   "name": "부관 공유: 서로 다른 특성 전부, 장비 제외",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 8,
+   "setup": "전장. 주장 a = 친위대 40레벨 [질주, 위압]. 부관 = 군사 능력치 10 [팔진도, 화공], 장비 백우선(백출).",
+   "action": "traitsOf(a)·skillsOf(a)를 읽는다.",
+   "expect": {
+    "traits": [
+     "accuracy_up",
+     "eight_formation",
+     "fire",
+     "firecraft",
+     "gallop",
+     "intimidate"
+    ],
+    "lacks": "half_cost",
+    "skills_has": [
+     "scorch",
+     "eightfold"
+    ]
+   },
+   "calc": "8.4절 공유 예시: 관우 traits = {공격명중률증가(무료), 질주, 위압, 팔진도, 화공, 화계(부관 무료)}. 부관 장비 백우선의 백출은 공유하지 않는다(8.1절). 초열(화계)·팔진도(eightfold) 기술이 생긴다.",
+   "doc": "rules-systems.md 8.1·8.4절 / ver6_concept.md 5절",
+   "decisions": [
+    "D-217",
+    "D-204"
+   ],
+   "go": "TestV6S_Deputy/S-8-1"
+  },
+  {
+   "id": "S-8-2",
+   "trait": "",
+   "name": "능력치 증가 주장·부관 합산 예외 폐지",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 8,
+   "setup": "전장 셋(새로): none = 주장 a 경보병 30레벨 특성 없음 + 부관(능력치 10, 없음), single = 주장 [순발력 증가] + 부관(없음), both = 주장 [순발력 증가] + 부관 [순발력 증가].",
+   "action": "각 전장에서 stats(a).Agility를 읽는다.",
+   "expect": {
+    "both_equals_single": true,
+    "single_above_none": true
+   },
+   "calc": "8.2절: 주장·부관이 같은 능력치 증가 특성을 가지면 한 번만(+10%, 현행 +20%). 부관 능력치를 10으로 두어 능력치 반영이 없다. 8.4절 \"순발력 증가 둘 → +10%\".",
+   "doc": "rules-systems.md 8.2·8.4절 / ver6_concept.md 5절(\"동일 능력치 증가 특성 중복 합산 예외도 이 원칙에 맞춘다\")",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6S_Deputy/S-8-2"
+  },
+  {
+   "id": "S-8-3",
+   "trait": "",
+   "name": "같은 무리는 최고 단계 하나, 다른 무리는 모두",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 8,
+   "setup": "전장. 주장 a = 경보병 30레벨 [순발력 증가](무료 대비). 부관 = 능력치 10 [대비 2단계, 사기 증가].",
+   "action": "traitsOf(a)를 읽는다.",
+   "expect": {
+    "has": [
+     "agility_increase",
+     "brace_prep_2",
+     "morale_increase"
+    ],
+    "lacks": [
+     "brace_prep"
+    ]
+   },
+   "calc": "8.1·8.4절: 주장 무료 대비 1단계 + 부관 대비 2단계 → 대비 2단계 하나(TraitHighest). 순발력 증가·사기 증가는 서로 다른 특성이라 둘 다.",
+   "doc": "rules-systems.md 8.1·8.4절",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6S_Deputy/S-8-3"
+  },
+  {
+   "id": "S-8-4",
+   "trait": "",
+   "name": "군략(부관) + 신서(장비) 회복 +20",
+   "kind": "combo",
+   "related": [
+    "foresight",
+    "foresight_2",
+    "mengde_notes"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 8,
+   "setup": "전장 네 개: none = 군사 a 30레벨(장비·부관 없음), book = a에 맹덕신서, dep = a에 부관(능력치 10, [군략, 군략 2단계]), both = 둘 다. 같은 군략 둘 = a도 [군략, 군략 2단계] + 부관 같음.",
+   "action": "stats(a).Recovery(매 차례 병법치 회복량)를 비교한다.",
+   "expect": {
+    "book_only": 10,
+    "deputy_only": 10,
+    "both": 20,
+    "same_trait_twice": 10
+   },
+   "calc": "8.2절: 군략과 신서는 따로 두고 같은 효과 키(mana_plus)는 합산 → +10 + 10 = +20. 군략(부관)과 군략(주장)은 같은 특성이라 한 번(+10). catalog: 군략 2단계 fx mana_plus 10, 신서 mana_plus 10. 부관 능력치 10이라 지력 반영 없음.",
+   "doc": "rules-systems.md 8.2·8.4절 / ver6_concept.md 5절 군략 표(\"합계 +20\")",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6S_Deputy/S-8-4"
+  },
+  {
+   "id": "S-8-5",
+   "trait": "",
+   "name": "부관 반영률과 용인술(현행 유지)",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 8,
+   "setup": "전장. (반영률) 주장 a 능력치 = 관우 [100,98,79,65,85,92], 부관 = 제갈량 [98,38,100,82,96,95]. (용인술) 주장 b = 유비 [91,76,82,75,87,99] [부관임명, 용인술], 부관 = 관우 [100,98,79,65,85,92].",
+   "action": "DeputyBlend(a, a_dep)의 반영률, DeputyStats로 본 주장의 여섯 능력치를 읽는다.",
+   "expect": {
+    "blend": 0.93,
+    "mind_with_deputy": 98,
+    "lead_with_deputy": 100,
+    "benevolence_attrs": [
+     110,
+     108,
+     89,
+     75,
+     95,
+     102
+    ]
+   },
+   "calc": "8.4절: a = (92 × 2 + 95) / 300 = 0.93, 지력 79 + (100 − 79) × 0.93 = 98.53 → 정수 98, 통솔 100 그대로. 8.3절 용인술: 부관 능력치 +10 = 110/108/89/75/95/102, a = (99 × 2 + 92 + 10) / 300 = 1.0 → 부관+10이 큰 항목은 그 값, 민첩 75 = 75는 주장 값 유지 → 110/108/89/75/95/102.",
+   "doc": "rules-systems.md 8.3·8.4절 / ver6_concept.md 5절 관우와 제갈량",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6S_Deputy/S-8-5"
+  },
+  {
+   "id": "S-9-1",
+   "trait": "",
+   "name": "같은 시드는 같은 결과, 다시 적용해도 그대로",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 9,
+   "setup": "이야기 데이터 v6StoryData(S 사례는 모두 core 패키지, D-518). 시드 \"v6s-결정성\"과 \"v6s-다른 시드\", Enemies true.",
+   "action": "ForRandom을 같은 시드로 두 번, 결과에 같은 옵션으로 한 번 더, 다른 시드로 한 번.",
+   "expect": {
+    "same": true,
+    "reapply_same": true,
+    "different_seed_differs": true
+   },
+   "calc": "9.1절: h = HashSeed(Seed), PCG(h, h ^ 0x9e3779b97f4a7c15) 한 번, 정렬 순회 → 같은 시드 같은 Data(장수 Learn·Traits·TraitAt, 장비 Traits, 병법서 Trait). 이미 적용한 Data에 다시 부르면 그대로 돌려준다. 다른 시드는 어딘가 다르다.",
+   "doc": "rules-systems.md 9.1절",
+   "decisions": [
+    "D-218",
+    "D-518"
+   ],
+   "go": "TestV6S_Random/S-9-1"
+  },
+  {
+   "id": "S-9-2",
+   "trait": "",
+   "name": "무작위 배정 성질(여러 시드)",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 9,
+   "setup": "이야기 데이터. 시드 v6s-0 … v6s-11(12개, D-519), Enemies false. 계열 풀 = 계통 첫 병종부터 Promotes로 닿는 병종의 Pool·Plan 무리 + 원본 Free. standalone 판정은 9.2절 1·3·4번을 테스트가 따로 계산(관대한 판정, 2번 무기 조건은 보지 않음).",
+   "action": "시드마다 ForRandom 결과에서 플레이어 장수·병법서·장비를 세어 성질을 어긴 수를 모은다.",
+   "expect": {
+    "seeds": 12,
+    "count_mismatch": 0,
+    "dup_families": 0,
+    "pool_overlap": 0,
+    "banned": 0,
+    "keep_lost": 0,
+    "no_standalone": 0,
+    "prereq_out_of_order": 0,
+    "traits_neq_picked": 0,
+    "manual_bad": 0,
+    "manual_dup": 0,
+    "owner_manual_bad": 0,
+    "equip_bad": 0,
+    "equip_dup": 0
+   },
+   "calc": "9.2절: len(picked) = n = len(Learn) − len(keep)이고 배정표 40명(6.2·6.3절)은 n = 4(번아처럼 표 밖 플레이어 장수는 자기 n), 무리 중복 없음, 계열 풀과 겹치지 않음, 연전·필살 없음, wield: 특성(다재다능) 보존, standalone 하나 이상, 필수 선행(같은 무리·책략 뿌리 제외)은 같은 목록에서 앞에 있거나 계열 풀, Traits = picked. 9.4절: 병법서 Trait은 Cost == LC·Stage ≤ 1·중복 없음, pangtong_manual은 방통 새 Learn에 연환이 있으면 연환 아니면 picked[0]. 9.3절: 장비 특성 Stage ≤ 1·Requires 없음·보조칸 추가·부관 효과 아님·중복 없음.",
+   "doc": "rules-systems.md 9.2~9.4절 / ver6_concept.md 1절 무작위 배정 표",
+   "decisions": [
+    "D-218",
+    "D-517",
+    "D-519"
+   ],
+   "go": "TestV6S_Random/S-9-2"
+  },
+  {
+   "id": "S-9-3",
+   "trait": "",
+   "name": "연의·가상 경로마다 수계·지계 획득 경로",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 9,
+   "setup": "이야기 데이터. 경로 r의 장 = Act가 \"1막\"·\"2막\" 또는 \"-연의\"/\"-가상\"으로 끝나는 장. 획득 = (a) r에서 합류하는 플레이어 장수(명단·join 노드·전투 join 이벤트·Reserve)의 Learn ∪ 계열 풀 ∪ 무료, (b) r의 상점·전투 보상·grant·시작 창고/재고 장비 Traits, (c) 같은 경로의 learn_trait Trait. 시드 v6s-0 … v6s-11.",
+   "action": "기본 데이터에서 (a)만으로, 무작위 데이터에서 (a)∪(b)∪(c)로 판정한다.",
+   "expect": {
+    "base_via_officers": {
+     "연의": {
+      "water": true,
+      "earth": true
+     },
+     "가상": {
+      "water": true,
+      "earth": true
+     }
+    },
+    "random_all_obtainable": true,
+    "seeds": 12
+   },
+   "calc": "9.6절: 기본 모드는 수계가 이적·마량·주창·장완, 지계가 적병 계통·법정·마속으로 이미 열려 보완이 없다 → (a)만으로 참. 무작위 모드는 보완 뒤 모든 시드·경로·속성이 참. 수계서의 수공은 (b)의 수계가 아니다(수공 ≠ 수계).",
+   "doc": "rules-systems.md 9.6절 / ver6_concept.md 1절(\"회차마다 수계와 지계의 획득 경로를 각각 확인\")",
+   "decisions": [
+    "D-218",
+    "D-513"
+   ],
+   "go": "TestV6S_Random/S-9-3"
+  },
+  {
+   "id": "S-9-4",
+   "trait": "",
+   "name": "수계 경로가 없는 회차에서 상점 병법서 보완",
+   "kind": "combo",
+   "related": [
+    "water",
+    "earth"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 9,
+   "setup": "이야기 데이터 사본에서 수계(water)를 Cost 0·Requires [화계]로 바꿔 장수·병법서·장비 추첨에서 빠지게 한다(플레이어 계열 풀에는 수계가 없다). 시드 v6s-보완-0 … 2.",
+   "action": "ForRandom 뒤 learn_trait 아이템 가운데 Trait이 수계인 것을 찾는다.",
+   "expect": {
+    "water_manuals": 1,
+    "in_first_manual_walk": true,
+    "skipped_before_are_earth": true,
+    "owner_empty": true,
+    "obtainable": {
+     "연의": true,
+     "가상": true
+    }
+   },
+   "calc": "9.6절: 연의에서 수계를 얻을 수 없으므로 이야기 순서 첫 걷기(병법서를 파는 상점이 있는 첫 걷기, D-513)의 병법서를 아이템 id 순으로 보아 Owner 없고 Trait ∉ {수계, 지계}인 첫 권을 수계로 바꾼다. 그 상점은 공통 장이라 가상도 함께 열려 두 번째 보완은 없다 → 수계 병법서 정확히 한 권, 그 앞 순번의 병법서는 지계(건너뛴 것)뿐. 수계는 추첨에서 빠졌으므로 다른 수계 병법서는 없다.",
+   "doc": "rules-systems.md 9.4·9.6절",
+   "decisions": [
+    "D-218",
+    "D-513"
+   ],
+   "go": "TestV6S_Random/S-9-4"
+  },
+  {
+   "id": "S-9-5",
+   "trait": "",
+   "name": "적장 섞기는 개수·TraitAt 유지, 끄면 그대로",
+   "kind": "combo",
+   "related": [
+    "versatile",
+    "half_cost"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 9,
+   "setup": "이야기 데이터. 시드 \"v6s-적장\", Enemies true/false.",
+   "action": "Playable 아닌 이름 있는 장수(템플릿 제외, Traits 있음)의 Traits·Learn·TraitAt을 원본과 비교한다.",
+   "expect": {
+    "enemies_on": {
+     "count_kept": true,
+     "learn_eq_traits": true,
+     "trait_at_kept": true
+    },
+    "enemies_off_unchanged": true
+   },
+   "calc": "9.5절: Traits를 같은 개수로 다시 뽑고 Learn = Traits, TraitAt·PlanSkip 그대로(조조 다재다능, 순유 백출). Enemies가 꺼지면 NPC는 바꾸지 않는다.",
+   "doc": "rules-systems.md 9.5절",
+   "decisions": [
+    "D-218"
+   ],
+   "go": "TestV6S_Random/S-9-5"
+  },
+  {
+   "id": "S-10-1",
+   "trait": "",
+   "name": "범위 책략 경험치 = 최대 단일 + 나머지 합의 30%",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 10,
+   "setup": "전장(hard, XPPct 0 → 배율 0.8). 아군 a = 서생 30레벨 [화계, 확산], 병법치 99. 적 셋 30레벨이 화진(십자) 범위에(중심 d1(7,6), d2(7,5), d3(8,6)). 명중 고정, 치명 없음. 대조로 단일 초열(scorch) 하나를 다른 전장에서.",
+   "action": "a가 d1 칸에 화진(fire_array) / 초열을 쓴다. 결과의 a 경험치(experience 사건 합)를 읽는다.",
+   "expect": {
+    "single": 3840,
+    "area3": 6144
+   },
+   "calc": "10.4절 공통(30 대 30, levelFactor 1, 난이도 XPPct 80): 단일 = 24% × 10,000 × 1 × 0.8 × 2(책략) = 3,840. 화진 3명 = 3,840 + round(0.3 × (3,840 + 3,840)) = 3,840 + 2,304 = 6,144(현행 대상마다 전액 11,520).",
+   "doc": "rules-systems.md 10.2·10.4절 / ver6_concept.md 9절 표(1·2·3명 100·130·160)",
+   "decisions": [
+    "D-219"
+   ],
+   "go": "TestV6S_Experience/S-10-1"
+  },
+  {
+   "id": "S-10-2",
+   "trait": "",
+   "name": "격퇴가 섞인 범위·유효 대상 0·1명",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 10,
+   "setup": "S-10-1과 같은 준비. (defeat) d1 병력 1. (none) 셋 모두 교변(ward_magic) 상태. (one) 범위에 d1 하나만.",
+   "action": "a가 d1 칸에 화진. a 경험치를 읽는다.",
+   "expect": {
+    "area_defeat": 9984,
+    "area_none": 0,
+    "area_one": 3840
+   },
+   "calc": "격퇴 단일 = 3,840 × 2 = 7,680 → 7,680 + round(0.3 × (3,840 + 3,840)) = 9,984(10.4절, 기획서 예 200·100·100 → 260과 같은 비율 × 38.4). 교변은 책략을 막아 유효 대상 0 → 0. 1명이면 M = 3,840.",
+   "doc": "rules-systems.md 10.2·10.4절 / ver6_concept.md 9절(\"유효 대상이 없으면 0\", \"200·100·100이면 260\")",
+   "decisions": [
+    "D-219"
+   ],
+   "go": "TestV6S_Experience/S-10-2"
+  },
+  {
+   "id": "S-10-3",
+   "trait": "",
+   "name": "준비병법 시전 경험치 0, 뒤의 공격은 정상",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 10,
+   "setup": "전장(XPPct 0). 아군 a = 궁병 30레벨 [대비](대비 기술을 쓰기 위해), 적 d 30레벨 경보병이 거리 2(반격 없음). 명중 고정, 치명 없음.",
+   "action": "a가 대비(brace)를 쓰고, 이어서 d를 공격한다. 명령마다 a 경험치를 읽는다.",
+   "expect": {
+    "prep": 0,
+    "attack": 1920
+   },
+   "calc": "10.1절: Prep 기술의 시전 경험치 0(현행 지원 경험치 16% × 10,000 × 0.8 = 1,280). 10.4절 \"대비 뒤 일반 공격 1회(30 대 30, 격퇴 없음) 1,920\" = 24% × 10,000 × 0.8. 거리 2라 반격(방어 경험치)이 없다.",
+   "doc": "rules-systems.md 10.1·10.4절 / ver6_concept.md 9절",
+   "decisions": [
+    "D-219"
+   ],
+   "go": "TestV6S_Experience/S-10-3"
+  },
+  {
+   "id": "S-10-4",
+   "trait": "",
+   "name": "준비병법 13종 Prep 플래그",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 10,
+   "setup": "실제 데이터 v6Base의 skills.json.",
+   "action": "Prep이 참인 기술 id를 모은다.",
+   "expect": {
+    "prep": [
+     "aim",
+     "brace",
+     "counter",
+     "cross_shot",
+     "deadly_prep",
+     "first_aid",
+     "focus",
+     "guard",
+     "penetrate",
+     "relentless_prep",
+     "snipe",
+     "spirit",
+     "square_shot",
+     "swiftness_prep"
+    ],
+    "ambition_prep": false
+   },
+   "calc": "10.1절: 13종(조준·기합·집중·대비·속공·응급치료·경계·반격·찔러공격·사방격·필살·연전·저격). 저격·응급치료는 Prep으로, 패기(ambition)는 Prep을 끈다. 정오표 E-9(D-141·rules-traits.md 1.4·4.3, 10.1절 \"Prep 플래그가 기준\"): 범위사격 2단계의 새 준비병법 팔방격(square_shot)을 더해 14종 — 동결 원본은 13종.",
+   "doc": "rules-systems.md 10.1절 / ver6_concept.md 9절(\"총 13개\", \"패기는 이 목록에서 뺀다\")",
+   "decisions": [
+    "D-219"
+   ],
+   "go": "TestV6S_Experience/S-10-4"
+  },
+  {
+   "id": "S-10-5",
+   "trait": "",
+   "name": "범위 합산은 부관 분배 전, 무료 준비병법도 0",
+   "kind": "combo",
+   "related": [
+    "fire",
+    "spread",
+    "brace_prep",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 10,
+   "setup": "전장(XPPct 0). (범위) 주장 a = 서생 30레벨 [화계, 확산], 부관 30레벨 능력치 10. 적 셋은 S-10-1 배치. (준비) 주장 b = 경보병 30레벨(무료 대비만), 부관 30레벨 능력치 10.",
+   "action": "a가 화진, b가 대비. 주장·부관 경험치(experience 사건)를 읽는다.",
+   "expect": {
+    "leader": 4915,
+    "deputy": 3686,
+    "prep_leader": 0,
+    "prep_deputy": 0
+   },
+   "calc": "10.2절 \"합산은 부관 분배(xp) 전에\": 6,144를 주장 80%·부관 60%로 나눈다(Rules DeputyLeadShare 80·DeputyShare 60, 나머지 이월 0에서 시작) → floor(491,520/100) = 4,915, floor(368,640/100) = 3,686. 무료 대비(3절)도 준비병법이라 0.",
+   "doc": "rules-systems.md 10.1·10.2절·3절",
+   "decisions": [
+    "D-219",
+    "D-204"
+   ],
+   "go": "TestV6S_Experience/S-10-5"
+  },
+  {
+   "id": "S-10-6",
+   "trait": "",
+   "name": "패기는 강화 책략처럼: 인덕 전파 1명 → 1,664",
+   "kind": "combo",
+   "related": [
+    "ambition",
+    "virtue"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 10,
+   "setup": "전장(XPPct 0). 아군 a = 근위병 30레벨, 병법치 99. (alone) [패기]. (virtue) [패기, 인덕] + 인접 아군 y 30레벨. 적은 멀리 하나.",
+   "action": "a가 패기(ambition, 자신)를 쓴다. a 경험치를 읽는다.",
+   "expect": {
+    "ambition_alone": 1280,
+    "with_virtue_one_ally": 1664
+   },
+   "calc": "10.3절: 효과가 있었던 대상(자신, 인덕으로 전파된 아군)마다 supportXP(16% × 10,000 × 0.8 = 1,280), 10.2절 산식 → 혼자 1,280, 전파 1명 1,280 + round(0.3 × 1,280) = 1,664(10.4절 표).",
+   "doc": "rules-systems.md 10.3·10.4절",
+   "decisions": [
+    "D-219"
+   ],
+   "go": "TestV6S_Experience/S-10-6"
+  },
+  {
+   "id": "S-11-1",
+   "trait": "",
+   "name": "장비 57개 → 특성 id(장비 데이터는 그대로)",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 11,
+   "setup": "실제 데이터 v6Base의 equipment.json.",
+   "action": "11.2절 표의 장비마다 Traits를 읽는다.",
+   "expect": {
+    "equipment": {
+     "tactics_primer": [
+      "exhort"
+     ],
+     "tactics_primer_2": [
+      "exhort_2"
+     ],
+     "tactics_primer_3": [
+      "exhort_3"
+     ],
+     "tangni_armor": [
+      "brace_prep_2"
+     ],
+     "tangni_armor_2": [
+      "brace_prep_3"
+     ],
+     "crane_robe": [
+      "focus_2"
+     ],
+     "crane_robe_2": [
+      "focus_3"
+     ],
+     "featherless_arrow": [
+      "palm_wind_2"
+     ],
+     "brocade_bell": [
+      "crush_2"
+     ],
+     "jueying": [
+      "dash_2"
+     ],
+     "baima": [
+      "dash_2"
+     ],
+     "route_map_2": [
+      "rough_terrain_2"
+     ],
+     "dilu": [
+      "rough_terrain_2"
+     ],
+     "mirror_armor": [
+      "ranged_ward_2"
+     ],
+     "jehwang_armor": [
+      "imperial_hp"
+     ],
+     "zhuge_kerchief": [
+      "silk_kerchief"
+     ],
+     "twin_swords": [
+      "relentless"
+     ],
+     "xuanyuan_sword": [
+      "resolve_strike"
+     ],
+     "qinggang_sword": [
+      "qinggang_edge"
+     ],
+     "fangtian_halberd": [
+      "halberd_sweep"
+     ],
+     "imperial_seal": [
+      "heaven_mandate"
+     ],
+     "bean_pouch": [
+      "bean_pouch"
+     ],
+     "bean_pouch_2": [
+      "bean_pouch_2"
+     ],
+     "meteor_hammer": [
+      "meteor_strike"
+     ],
+     "liguang_bow": [
+      "hit_seal"
+     ],
+     "crimson_bow": [
+      "hit_root"
+     ],
+     "sanlue": [
+      "meditate_art"
+     ],
+     "silk_robe": [
+      "silk_grace"
+     ],
+     "yang_youji_bow": [
+      "hundred_paces"
+     ],
+     "mengde_book": [
+      "mengde_notes"
+     ],
+     "gujeong_blade": [
+      "accuracy_up_2"
+     ],
+     "sanjian_blade": [
+      "accuracy_up_2"
+     ],
+     "red_hare": [
+      "charge_2"
+     ],
+     "qinglong_blade": [
+      "armor_pierce"
+     ],
+     "qinglong_blade_2": [
+      "armor_pierce_2"
+     ],
+     "serpent_spear": [
+      "pierce_2"
+     ],
+     "serpent_spear_2": [
+      "pierce_3"
+     ],
+     "yitian_sword": [
+      "evade_up_3"
+     ],
+     "white_feather_fan": [
+      "half_cost"
+     ],
+     "white_feather_fan_2": [
+      "half_cost_2"
+     ],
+     "yujin_tally": [
+      "physical_ward"
+     ],
+     "yujin_tally_2": [
+      "physical_ward_2"
+     ],
+     "black_iron_armor": [
+      "iron_armor_2"
+     ],
+     "golden_breastplate": [
+      "diamond_2"
+     ],
+     "ration_bag": [
+      "supply"
+     ],
+     "medicine_pouch": [
+      "relief"
+     ],
+     "fire_manual": [
+      "fire"
+     ],
+     "route_map": [
+      "rough_terrain"
+     ],
+     "formation_manual": [
+      "iron_lock"
+     ],
+     "golden_chain_armor": [
+      "composure"
+     ],
+     "iron_core_bow": [
+      "sure_shot"
+     ],
+     "silver_armor": [
+      "adaptable"
+     ],
+     "march_banner": [
+      "forced_march"
+     ],
+     "water_manual": [
+      "flood"
+     ],
+     "strategist_talisman": [
+      "spell_root"
+     ],
+     "great_axe": [
+      "spell_lower_defense"
+     ],
+     "azure_halberd": [
+      "siegecraft"
+     ]
+    }
+   },
+   "calc": "11.1절 \"equipment.json은 고치지 않는다\": 11.2절 전수표의 장비·특성 이름을 현행 id로 옮긴 값(설계 때 이름 대조로 57개 모두 일치).",
+   "doc": "rules-systems.md 11.1·11.2절 / ver6_concept.md 8절 장비 유지와 예외 조율",
+   "decisions": [
+    "D-203"
+   ],
+   "go": "TestV6S_Equipment/S-11-1"
+  },
+  {
+   "id": "S-11-2",
+   "trait": "",
+   "name": "병법입문 세 단계가 여는 기술",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 11,
+   "setup": "전장. 아군 a = 궁병 30레벨(책략 없음). 변형마다 장신구 병법입문·강·극 하나.",
+   "action": "skillsOf(a)를 읽는다.",
+   "expect": {
+    "tactics_primer": {
+     "has": [
+      "forced_march",
+      "harden",
+      "rouse",
+      "swift_wit",
+      "uplift"
+     ],
+     "lacks": [
+      "rally",
+      "fortify_line"
+     ]
+    },
+    "tactics_primer_2": {
+     "has": [
+      "forced_march",
+      "harden",
+      "rally",
+      "rouse",
+      "swift_wit",
+      "uplift"
+     ],
+     "lacks": [
+      "fortify_line"
+     ]
+    },
+    "tactics_primer_3": {
+     "has": [
+      "forced_march",
+      "fortify_line",
+      "harden",
+      "rally",
+      "rouse",
+      "swift_wit",
+      "uplift"
+     ],
+     "lacks": []
+    }
+   },
+   "calc": "11.2절: 병법입문(독려 1단계) = 분기·견고·기민·고양·강행 전부(기민·고양·강행 Requires exhort). ·강(독려 2단계) = 다섯 + 분발(rally.Requires exhort_2). ·극(3단계) = 분발 + 강진(fortify_line.Requires exhort_3). 위 단계가 아래 단계를 만족(HasTraitOrHigher).",
+   "doc": "rules-systems.md 11.2절 병법입문 3행·기술 선행 변경",
+   "decisions": [
+    "D-203"
+   ],
+   "go": "TestV6S_Equipment/S-11-2"
+  },
+  {
+   "id": "S-11-3",
+   "trait": "",
+   "name": "장비 전용 단계 Cost 0·효과 다시 적기·선행 정리",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 11,
+   "setup": "실제 데이터 v6Base(traits.json·skills.json), catalog.json(learnable false 29).",
+   "action": "Cost·Effects·Requires를 읽는다.",
+   "expect": {
+    "equip_only": [
+     "armor_pierce_2",
+     "bean_pouch",
+     "bean_pouch_2",
+     "brace_prep_3",
+     "crush_2",
+     "dash_2",
+     "evade_up_3",
+     "exhort_2",
+     "exhort_3",
+     "focus_3",
+     "halberd_sweep",
+     "half_cost_2",
+     "heaven_mandate",
+     "hit_root",
+     "hit_seal",
+     "hundred_paces",
+     "imperial_hp",
+     "meditate_art",
+     "mengde_notes",
+     "meteor_strike",
+     "palm_wind_2",
+     "pierce_2",
+     "pierce_3",
+     "qinggang_edge",
+     "ranged_ward_2",
+     "resolve_strike",
+     "rough_terrain_2",
+     "silk_grace",
+     "silk_kerchief"
+    ],
+    "palm_wind_2": {
+     "palm_range": 2
+    },
+    "crush_2": {
+     "kill_mana_pct": 0.2,
+     "hit_mana_steal": 5
+    },
+    "requires_empty": [
+     "ranged_ward_2",
+     "evade_up_3"
+    ],
+    "skill_requires": {
+     "swift_wit": [
+      "exhort"
+     ],
+     "uplift": [
+      "exhort"
+     ],
+     "forced_march": [
+      "exhort"
+     ],
+     "rally": [
+      "exhort_2"
+     ],
+     "fortify_line": [
+      "exhort_3"
+     ],
+     "terrain_fire": [
+      "fire",
+      "spread_2"
+     ],
+     "terrain_water": [
+      "spread_2",
+      "water"
+     ],
+     "terrain_earth": [
+      "earth",
+      "spread_2"
+     ]
+    }
+   },
+   "calc": "11.1절: 장비 전용 특성 16 + 장비 전용 단계 = learnable false 29개, Cost 0. 몰우전 장풍 2단계는 palm_range 2만(정오표 E-1: D-307 — palm_melee를 다시 적지 않음; 동결 원본은 palm_melee 1), 금범령 격파 2단계 = 새 격파(최대 병법치 20%) + 흡수 5(catalog fx). 원거리피해감소 2단계·회피율보조 3단계의 Requires를 지운다. 기술 선행: 기민·고양·강행 exhort, 분발 exhort_2, 강진 exhort_3, 방화·수몰·낙진 terrain_craft → spread_2.",
+   "doc": "rules-systems.md 11.1·11.2절 / catalog.json",
+   "decisions": [
+    "D-203",
+    "D-222"
+   ],
+   "go": "TestV6S_Equipment/S-11-3"
+  },
+  {
+   "id": "S-11-4",
+   "trait": "",
+   "name": "부관의 장비 특성은 공유하지 않지만 부관이 배운 독려는 공유",
+   "kind": "combo",
+   "related": [
+    "exhort",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 11,
+   "setup": "전장. 주장 a = 궁병 30레벨, 부관 = 능력치 10, 장신구 병법입문(독려). 주장 b = 궁병 30레벨, 부관 = 능력치 10, [독려].",
+   "action": "skillsOf(a), skillsOf(b)를 읽는다.",
+   "expect": {
+    "equip_deputy_lacks": [
+     "rouse",
+     "harden"
+    ],
+    "learned_deputy_has": [
+     "forced_march",
+     "harden",
+     "rouse",
+     "swift_wit",
+     "uplift"
+    ]
+   },
+   "calc": "8.1절 \"부관의 장비 특성은 공유하지 않는다\" → a에 독려 기술 없음. 부관이 배운 독려 1단계는 공유되고(8.1절) 11.2절 기술 선행 변경으로 다섯 책략이 모두 열린다(공유받은 특성이 여는 기술은 주장 기술처럼).",
+   "doc": "rules-systems.md 8.1·11.2절",
+   "decisions": [
+    "D-203",
+    "D-217"
+   ],
+   "go": "TestV6S_Equipment/S-11-4"
+  },
+  {
+   "id": "S-12-1",
+   "trait": "",
+   "name": "ver5 저장의 유비: 무료·장비 전용·통합 이관",
+   "kind": "single",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 12,
+   "setup": "이야기 데이터 NewGame의 Snapshot을 ver5 저장으로 만든다: Rules \"rules-15\", 유비 = 중보병 25레벨, Points 300, Learned [대비, 독려, 독려 2단계, 의협, 부관임명, 용인술]. (12.3절 예시의 근위병 25레벨은 승급 조건상 있을 수 없어 중보병으로 둔다 — D-516, P-214.)",
+   "action": "Restore → ChangedContent면 RestoreChanged(GUI 흐름). 유비의 Learned·Points와 저장 Rules를 읽는다.",
+   "expect": {
+    "learned": [
+     "exhort",
+     "first_aid_2",
+     "deputy_appoint",
+     "benevolence"
+    ],
+    "points": 2400,
+    "rules": "rules-16"
+   },
+   "calc": "12.3절: 대비 = 무료 → 지움 +max(700, 1,000) = 1,000. 독려 2단계 = 장비 전용(Cost 0) → 지움 +max(500, 1,000) = 1,000. 의협 → 응급치료 2단계(없음) → 바꿈. 플레이어 +100. 300 + 1,000 + 1,000 + 100 = 2,400. 순서는 원래 목록 순. RulesVersion rules-16.",
+   "doc": "rules-systems.md 12.2·12.3절 / ver6_concept.md 10절 질문 5",
+   "decisions": [
+    "D-220",
+    "D-516"
+   ],
+   "go": "TestV6S_Migration/S-12-1"
+  },
+  {
+   "id": "S-12-2",
+   "trait": "",
+   "name": "Away 장수 이관, 통합 대상이 무료 특성이면 환급 한 번",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 12,
+   "setup": "S-12-1과 같은 ver5 저장에 Away 둘: 간옹(연노병 45레벨, Points 50, [조준, 조준 2단계, 조준 3단계, 저격]), 감녕(수군 40레벨, 플레이어 아님, Points 0, [물지형보조]).",
+   "action": "저장을 연 뒤 Away의 Learned·Points를 읽는다.",
+   "expect": {
+    "jianyong": {
+     "learned": [
+      "aim_prep_2",
+      "snipe_prep"
+     ],
+     "points": 2650
+    },
+    "ganning": {
+     "learned": [],
+     "points": 1000
+    }
+   },
+   "calc": "간옹: 조준 3단계 → 조준 2단계(이미 가짐) → 지움 +max(1,500, 1,000) = 1,500, 무료 조준(궁병 계통) → 지움 +max(700, 1,000) = 1,000, 플레이어 +100 → 50 + 2,600 = 2,650. 감녕: 물지형보조 → 수영 = 수군 무료 특성 = 이미 가짐 → 지움 +max(500, 1,000) = 1,000 한 번(수영을 Learned에 넣고 다시 무료로 환급하지 않는다), 플레이어 아님 → +100 없음.",
+   "doc": "rules-systems.md 12.2절 4-1·4-2·4-4",
+   "decisions": [
+    "D-220"
+   ],
+   "go": "TestV6S_Migration/S-12-2"
+  },
+  {
+   "id": "S-12-3",
+   "trait": "",
+   "name": "본체·Checkpoint 각각 한 번, 다시 열어도 그대로, 환급은 max(옛 값, 1,000)",
+   "kind": "boundary",
+   "related": [],
+   "stage": 1,
+   "opponent": false,
+   "section": 12,
+   "setup": "S-12-1과 같은 유비를 c01-battle 웨이포인트(NewAtWith, 전투 노드 — 체크포인트를 둘 수 있는 곳)의 저장에 두고, 조운(친위대 40레벨, Points 0, [공격명중률증가, 천명, 이동력상승 2단계, 괄목상대, 부동 공격])을 더한 뒤 같은 내용의 Checkpoint를 둔다.",
+   "action": "연 뒤 본체·Checkpoint의 유비 Points, 조운 Learned·Points를 읽고, 이관된 Snapshot을 다시 연다.",
+   "expect": {
+    "main_liubei": 2400,
+    "checkpoint_liubei": 2400,
+    "reopen_liubei": 2400,
+    "zhaoyun": {
+     "learned": [],
+     "points": 7600
+    }
+   },
+   "calc": "12.2절 3번: 본체와 Checkpoint를 따로 이관(각 2,400, 합쳐서 두 번 주지 않음). 6번: 이관 뒤 rules-16이므로 다시 열면 이관하지 않는다. 조운: 천명 Cost 0 → +3,000, 이동력상승 2단계 Cost 0 → +max(700, 1,000) = 1,000, 괄목상대 삭제 → +1,000, 부동 공격 Cost 0 → +1,500, 무료 공격명중률증가 → +max(500, 1,000) = 1,000, +100 → 7,600.",
+   "doc": "rules-systems.md 12.1·12.2절",
+   "decisions": [
+    "D-220"
+   ],
+   "go": "TestV6S_Migration/S-12-3"
+  },
+  {
+   "id": "S-12-4",
+   "trait": "",
+   "name": "이관의 병종 내림·전차대·병법서로 배운 장수 전용 특성 유지",
+   "kind": "combo",
+   "related": [
+    "chain",
+    "brace_prep"
+   ],
+   "stage": 1,
+   "opponent": false,
+   "section": 12,
+   "setup": "S-12-1 저장에 고순(장창병 30레벨, Points 0), 오란(전차대 45레벨, Points 0), 장비(친위대 40레벨, [연환], Points 0)를 더한다.",
+   "action": "연 뒤 세 장수의 Class·Points·Learned를 읽는다.",
+   "expect": {
+    "gaoshun": {
+     "class": "heavy_infantry",
+     "points": 100
+    },
+    "wulan": {
+     "class": "pikeman",
+     "points": 100
+    },
+    "zhangfei": {
+     "chain_kept": true,
+     "points": 100
+    }
+   },
+   "calc": "12.2절 4-5: 장창병은 이제 Tier 2, 30 < 40 → PromotedAt = 중보병(12.3절 고순 예). 전차대 → def.Class(pikeman), 45 ≥ 40 → 장창병. 둘 다 플레이어 → +100. 12.2절 5번: Owner 제거를 없앤다 → 장비의 연환(Owner 방통) 유지. 장비 무료 공격명중률증가는 Learned에 없어 환급 없음, 연환은 학습 가능(Cost 1,000)이라 그대로 → 0 + 100 = 100.",
+   "doc": "rules-systems.md 4.3·12.2·12.3절, 7.1절(장수 전용 특성 허용)",
+   "decisions": [
+    "D-220",
+    "D-205",
+    "D-216"
+   ],
+   "go": "TestV6S_Migration/S-12-4"
+  },
+  {
+   "id": "S-3-7",
+   "trait": "",
+   "name": "적 수군의 무료 수영이 우리 수계 책략을 반감",
+   "kind": "combo",
+   "related": [
+    "swim",
+    "water"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 3,
+   "setup": "전장. 아군 a = 서생 30레벨 [수계], 병법치 가득. 적 m = 수군(marine) 30레벨, 배운 것 없음, (6,6). 명중 고정·치명 없음. B = 같은 준비의 새 전장에서 수영의 ward:water 효과만 0으로 바꾼 데이터의 rawDamage(a, m, 탁류).",
+   "action": "a가 m에게 탁류(torrent).",
+   "expect": {
+    "k": 0.5,
+    "at100": 50
+   },
+   "calc": "3절: 수군 계통 첫 병종(단일) Free = 수영 → 적 NPC도 traits()에 무료 수영(3절 NPC). rules-traits 0.4 감산 항목 \"수영(수계) 0.5, 받는 수계 책략\" → K = 1 − 0.5 = 0.5 → floor(B × 0.5). 기본 100이면 50.",
+   "doc": "rules-systems.md 3절 표·NPC / rules-traits.md 0.4 감산 항목·수영",
+   "decisions": [
+    "D-204"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-7"
+  },
+  {
+   "id": "S-5-4",
+   "trait": "",
+   "name": "50레벨 적 근위병 일반병의 반격술 2단계",
+   "kind": "combo",
+   "related": [
+    "counter_art",
+    "counter_art_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 5,
+   "setup": "전장. 아군 a = 경보병 50레벨 (5,6). 적 d = 근위병 50레벨 (6,6), 고유 계획 없는 시험 장수이므로 NPC 계획 = PlannedTraits(d, guards, 50)을 TraitsOverride로(엔진이 템플릿 병사를 놓는 방식). 명중 고정·치명·연타 없음. B = d의 반격술(1·2단계)을 뺀 대조의 rawDamage(d, a).",
+   "action": "a가 d를 공격하고 d의 반격 첫 타를 읽는다.",
+   "expect": {
+    "planned_has": "counter_art_2",
+    "counter_k": 1.0,
+    "at100": 100
+   },
+   "calc": "5절 근위병 계획: … 30 반격술 · 50 반격술 2단계 → 50레벨 계획에 반격술 2단계. rules-traits 반격술 2단계 \"항상 반격 피해 계수 +50%p, 가산: 반격 기본 0.5 → 1.0\" → floor(B × 1.0). 기본 100이면 100(현행 계획엔 반격술 2단계가 없어 0.5).",
+   "doc": "rules-systems.md 5절 근위병 계획 / rules-traits.md 반격술·0.4 가산 항목",
+   "decisions": [
+    "D-207",
+    "D-105"
+   ],
+   "go": "TestV6S_TroopPlans/S-5-4"
+  },
+  {
+   "id": "S-8-6",
+   "trait": "",
+   "name": "적 NPC 부관의 무료 수영 공유",
+   "kind": "combo",
+   "related": [
+    "swim",
+    "water",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 8,
+   "setup": "전장. 아군 a = 서생 30레벨 [수계]. 적 e = 경보병 30레벨 (6,6), 부관 = 수군 능력치 10(배운 것 없음). 대조 c = 부관 없는 같은 적. 명중 고정·치명 없음. B는 S-3-7과 같이 수영 ward:water를 0으로 바꾼 데이터에서.",
+   "action": "a가 e에게 탁류. (대조) 부관 없는 적에게 탁류.",
+   "expect": {
+    "k": 0.5,
+    "at100": 50,
+    "control_k": 1.0
+   },
+   "calc": "8.1절 traits(c)에 [부관 d가 살아 있으면] FreeTrait(d) → 수군 부관의 무료 수영을 주장 e가 받는다. NPC 부관은 부관임명 없이도 둔다(현행). 받는 수계 책략 K = 1 − 0.5 = 0.5. 부관 없으면 1.0.",
+   "doc": "rules-systems.md 8.1절 / rules-traits.md 0.4 수영",
+   "decisions": [
+    "D-217",
+    "D-204"
+   ],
+   "go": "TestV6S_Deputy/S-8-6"
+  },
+  {
+   "id": "S-10-7",
+   "trait": "",
+   "name": "상대의 간파로 막힌 대상은 범위 경험치의 유효 대상이 아니다",
+   "kind": "combo",
+   "related": [
+    "insight",
+    "fire",
+    "spread"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 10,
+   "setup": "S-10-1의 화진 배치에서 d2만 [간파](insight)를 배운 적.",
+   "action": "a가 d1 칸에 화진. a 경험치와 d2가 받은 피해를 읽는다.",
+   "expect": {
+    "xp": 4992,
+    "blocked_damage": 0
+   },
+   "calc": "rules-traits 0.5: 간파는 적의 공격 책략을 받지 않는다(0) → d2는 피해 0이라 유효 대상이 아니다(10.2절 \"적에게 피해 > 0\"). n = 2: 3,840 + round(0.3 × 3,840) = 3,840 + 1,152 = 4,992(현행 대상마다 전액 7,680).",
+   "doc": "rules-systems.md 10.2절 / rules-traits.md 0.5 책략 명중·간파",
+   "decisions": [
+    "D-219"
+   ],
+   "go": "TestV6S_Experience/S-10-7"
+  },
+  {
+   "id": "S-3-8",
+   "trait": "",
+   "name": "적 NPC 경보병도 무료 대비로 대비를 쓴다",
+   "kind": "combo",
+   "related": [
+    "brace_prep"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 3,
+   "setup": "전장. 아군 a = 경보병 30레벨 (2,2). 적 e = 경보병 30레벨 (9,6), 배운 것 없음, 병법치 가득. 아군 차례를 끝낸다.",
+   "action": "적 차례에 e가 대비(brace)를 자신에게 쓴다. e의 방어력·정신력 강화 상태를 읽는다.",
+   "expect": {
+    "skill": "brace",
+    "defense": [
+     3,
+     20
+    ],
+    "mind": [
+     3,
+     20
+    ]
+   },
+   "calc": "3절: traits()는 NPC에게도 무료 특성을 더한다 → 경보병 적도 대비 1단계 → 준비병법 대비. 대비 = 방어·정신 3턴 +20(BuffPercent 20, 지속 3; B-brace_prep-1과 같은 수).",
+   "doc": "rules-systems.md 3절 NPC / rules-traits.md 대비",
+   "decisions": [
+    "D-204"
+   ],
+   "go": "TestV6S_FreeTraits/S-3-8"
+  },
+  {
+   "id": "S-8-7",
+   "trait": "",
+   "name": "부관이 공유한 간파가 적의 공격 책략을 막는다",
+   "kind": "combo",
+   "related": [
+    "insight",
+    "fire",
+    "deputy_appoint"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 8,
+   "setup": "전장. 아군 a = 경보병 30레벨 (5,6), 부관 = 능력치 10 [간파]. 대조 b = 같은 경보병, 부관 없음 (5,9). 적 e = 서생 30레벨 [화계] (6,6), f = 같은 적 (6,9), 병법치 가득. 명중 고정. 아군 차례를 끝낸다.",
+   "action": "적 차례에 e가 a에게, f가 b에게 초열.",
+   "expect": {
+    "blocked_damage": 0,
+    "control_hit": true
+   },
+   "calc": "8.1절: 부관의 innate·Learned는 개수 제한 없이 공유, 발동 판정은 주장 부대 → a가 간파를 가진다. rules-traits 0.5 \"적 대상이면 … 간파 → 0\" → a 피해 0. 부관 없는 b는 맞는다(피해 > 0).",
+   "doc": "rules-systems.md 8.1절 / rules-traits.md 0.5·간파",
+   "decisions": [
+    "D-217"
+   ],
+   "go": "TestV6S_Deputy/S-8-7"
+  },
+  {
+   "id": "S-11-5",
+   "trait": "",
+   "name": "적이 입은 거울갑옷(장비 전용 원거리피해감소 2단계)은 효과를 유지한다",
+   "kind": "combo",
+   "related": [
+    "ranged_ward_2"
+   ],
+   "stage": 1,
+   "opponent": true,
+   "section": 11,
+   "setup": "전장. 아군 a = 궁병 30레벨 (5,6), 무력 53(B × 0.7이 정수 경계에 걸리지 않게 — 정수 B면 0.7의 이진 오차로 1 작게 나오는 함정, D-403). 적 d = 경보병 30레벨 (7,6), 장비 거울갑옷. 명중 고정·치명·연타 없음. B = 같은 준비에서 데이터의 ranged_ward_2 효과만 비운 전장의 rawDamage(a, d)(갑옷의 능력치 보정은 그대로).",
+   "action": "a가 d를 사격한다(거리 2).",
+   "expect": {
+    "k": 0.7,
+    "at100": 70
+   },
+   "calc": "11.2절: 거울갑옷 = 원거리피해감소 2단계, 장비 전용 단계(Cost 0)로 남고 효과 그대로 \"원거리 물리 피해 30% 감소\". rules-traits 0.4 감산 \"원거리피해감소(장비) 0.3\" → K = 1 − 0.3 = 0.7 → floor(B × 0.7). 기본 100이면 70.",
+   "doc": "rules-systems.md 11.1·11.2절 / rules-traits.md 0.4 감산 항목",
+   "decisions": [
+    "D-203"
+   ],
+   "go": "TestV6S_Equipment/S-11-5"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 package core
 
 import (
+	"cmp"
 	"slices"
 	"testing"
 
@@ -40,7 +41,7 @@ func TestTraitStageEngineFeatures(t *testing.T) {
 		t.Fatalf("expected only highest stage brace_prep_2 active, got %v", active)
 	}
 
-	// 3. Class tier requirement for upgrades + 괄목상대 self-only discount (min 100)
+	// 3. Class tier requirement for upgrades; every learnable stage costs the flat LearnCost (ver6: 괄목상대 is gone)
 	liubei.Class = "light_infantry" // tier 0
 	if slices.Contains(e.learnable(liubei), "brace_prep_2") {
 		t.Fatalf("tier 0 light_infantry should not learn MinClassTier=1 brace_prep_2")
@@ -50,12 +51,11 @@ func TestTraitStageEngineFeatures(t *testing.T) {
 	if !slices.Contains(e.learnable(liubei), "brace_prep_2") {
 		t.Fatalf("tier 1 heavy_infantry should be able to learn brace_prep_2")
 	}
-	if got := e.TraitCost("liubei", "brace_prep_2"); got != 700 {
-		t.Fatalf("base cost = %d, want 700", got)
+	if got := e.TraitCost("liubei", "brace_prep_2"); got != e.data.Rules.LearnCost {
+		t.Fatalf("cost = %d, want the flat %d", got, e.data.Rules.LearnCost)
 	}
-	liubei.Learned = append(liubei.Learned, "rapid_growth") // 괄목상대 (-200)
-	if got := e.TraitCost("liubei", "brace_prep_2"); got != 500 {
-		t.Fatalf("discounted cost = %d, want 500", got)
+	if _, ok := e.data.Traits["rapid_growth"]; ok {
+		t.Fatalf("괄목상대 should be gone")
 	}
 
 	// 4. Extra accessory slot + duplicate accessory prevention
@@ -302,19 +302,16 @@ func TestReformSupersededStage1SkillsHidden(t *testing.T) {
 		skill  string
 		stage1 string
 		higher []string
+		class  string // a class the trait works in (ver6: an idle trait opens no skill), "" keeps 유비's
 	}{
-		{"penetrate", "pierce", []string{"pierce_2", "pierce_3"}},
-		{"cross_shot", "range_shot", []string{"range_shot_2", "range_shot_3"}},
-		{"deadly_prep", "deadly", []string{"deadly_2"}},
-		{"relentless_prep", "relentless", []string{"relentless_2"}},
-		{"counter", "counter_art", []string{"counter_art_2"}},
-		{"snipe", "snipe_prep", []string{"snipe_prep_2"}},
-		{"brace", "brace_prep", []string{"brace_prep_2", "brace_prep_3"}},
-		{"spirit", "spirit_prep", []string{"spirit_prep_2", "spirit_prep_3"}},
-		{"aim", "aim_prep", []string{"aim_prep_2", "aim_prep_3"}},
-		{"focus", "focus", []string{"focus_2", "focus_3"}},
-		{"ambition", "ambition", []string{"ambition_2"}},
-		{"swiftness_prep", "swiftness", []string{"swiftness_2", "swiftness_3"}},
+		{"penetrate", "pierce", []string{"pierce_2", "pierce_3"}, ""},
+		{"counter", "counter_art", []string{"counter_art_2"}, ""},
+		{"snipe", "snipe_prep", []string{"snipe_prep_2"}, "archer"},
+		{"brace", "brace_prep", []string{"brace_prep_2", "brace_prep_3"}, ""},
+		{"spirit", "spirit_prep", []string{"spirit_prep_2"}, ""},
+		{"aim", "aim_prep", []string{"aim_prep_2"}, ""},
+		{"focus", "focus", []string{"focus_2", "focus_3"}, ""},
+		{"swiftness_prep", "swiftness", []string{"swiftness_2"}, ""},
 	}
 
 	checkSkills := func(ch *Character, skill string, want bool, label string) {
@@ -333,8 +330,10 @@ func TestReformSupersededStage1SkillsHidden(t *testing.T) {
 	ch := e.char("liubei")
 	ch.Equipment = map[string]string{}
 	ch.Deputy = ""
+	class := ch.Class
 
 	for _, tc := range cases {
+		ch.Class = cmp.Or(tc.class, class)
 		ch.Learned = []string{tc.stage1}
 		checkSkills(ch, tc.skill, true, tc.stage1)
 
@@ -346,11 +345,19 @@ func TestReformSupersededStage1SkillsHidden(t *testing.T) {
 	}
 
 	// Equipment providing stage 2 hides learned stage 1 skill; unequipping restores it.
+	ch.Class = class
 	ch.Learned = []string{"brace_prep"}
 	ch.Equipment["armor"] = "tangni_armor" // brace_prep_2
 	checkSkills(ch, "brace", false, "brace_prep + tangni_armor")
 	delete(ch.Equipment, "armor")
 	checkSkills(ch, "brace", true, "brace_prep after unequipping tangni_armor")
+
+	// ver6: 사방격 stays with 범위사격 2단계 (팔방격 joins it), for a unit that shoots.
+	ch.Class = "archer"
+	ch.Learned = []string{"range_shot", "range_shot_2"}
+	checkSkills(ch, "cross_shot", true, "range_shot_2 keeps cross_shot")
+	checkSkills(ch, "square_shot", true, "range_shot_2 opens square_shot")
+	ch.Class = class
 
 	// Non-exact stratagem upgrades keep their cheaper stage 1 skills available.
 	ch.Learned = []string{"stratagem_2"}
@@ -414,7 +421,8 @@ func TestPrepSkillLevelUpDefersLearningUntilTurnEnds(t *testing.T) {
 		}
 	}
 
-	// Cast Prep skill "brace" at 99/100 XP -> levels up, but Learning must be deferred so attack stays legal.
+	// A Prep skill teaches nothing (rules-systems.md 10.1): "brace" at 99/100 XP levels no one up, the attack after
+	// it stays legal, and the attack's experience levels up and opens the learning window once the turn is over.
 	if _, err := e.Apply(Command{Kind: "skill", Actor: u.ID, Target: u.ID, Skill: "brace"}); err != nil {
 		t.Fatalf("brace: %v", err)
 	}
@@ -423,11 +431,9 @@ func TestPrepSkillLevelUpDefersLearningUntilTurnEnds(t *testing.T) {
 	if !u.Prepped || u.Done {
 		t.Fatalf("expected Prepped=true Done=false, got Prepped=%v Done=%v", u.Prepped, u.Done)
 	}
-	if len(e.state.Learning) != 0 {
-		t.Fatalf("expected Learning deferred during Prep, got %v", e.state.Learning)
-	}
-	if len(e.state.PendingLearning) == 0 {
-		t.Fatalf("expected PendingLearning to hold leveled actor (level=%d xp=%d canLearn=%v)", ch.Level, ch.XP, e.canLearn(ch))
+	level := ch.Level
+	if ch.XP != 9999 || len(e.state.Learning) != 0 || len(e.state.PendingLearning) != 0 {
+		t.Fatalf("expected no experience from brace, got xp=%d learning=%v pending=%v", ch.XP, e.state.Learning, e.state.PendingLearning)
 	}
 
 	// Basic attack must still be legal and executable.
@@ -439,10 +445,13 @@ func TestPrepSkillLevelUpDefersLearningUntilTurnEnds(t *testing.T) {
 		}
 	}
 	if !hasAttack {
-		t.Fatalf("expected attack on %s to remain legal after Prep level-up", enemy.ID)
+		t.Fatalf("expected attack on %s to remain legal after Prep", enemy.ID)
 	}
 	if _, err := e.Apply(Command{Kind: "attack", Actor: u.ID, Target: enemy.ID}); err != nil {
-		t.Fatalf("attack after Prep level-up: %v", err)
+		t.Fatalf("attack after Prep: %v", err)
+	}
+	if e.char(u.ID).Level != level+1 {
+		t.Fatalf("expected the attack to level up, level %d -> %d", level, e.char(u.ID).Level)
 	}
 	if !contains(e.state.Learning, u.ID) {
 		t.Fatalf("expected Learning to open after finishing turn, got %v", e.state.Learning)

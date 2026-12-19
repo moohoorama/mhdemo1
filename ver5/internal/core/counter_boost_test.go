@@ -12,13 +12,14 @@ import (
 )
 
 func TestCounterBoostAddsHalfABlowToEveryCounter(t *testing.T) {
-	e, a, _ := arena(t)
+	e, a, b := arena(t)
 	R := e.data.Rules
 	e.data.Traits["counter_boost"] = content.Trait{Effects: map[string]float64{content.FxCounterBoost: .5}}
 	with(e, "hero", "counter_boost")
-	assert.InDelta(t, R.PlainCounterShare+.5, e.counterShare(a), 1e-9, "a plain counter")
+	share := func() float64 { x := e.counterBlow(b, a); return x.rule + x.plus }
+	assert.InDelta(t, R.PlainCounterShare+.5, share(), 1e-9, "a plain counter")
 	a.Status["counter"] = Status{Turns: 1}
-	assert.InDelta(t, R.CounterShare+.5, e.counterShare(a), 1e-9, "in the 반격술 stance")
+	assert.InDelta(t, R.PlainCounterShare+.5, share(), 1e-9, "in the 반격술 stance too: one trait adds once, the stronger (ver6 D-105)")
 }
 
 func TestCounterTellsTheCellsItsPierceReaches(t *testing.T) {

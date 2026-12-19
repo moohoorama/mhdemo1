@@ -106,21 +106,23 @@ func TestNewStockInTheRealStory(t *testing.T) {
 	}
 	sort.Strings(keys)
 	want := map[string][]string{
-		"explore03/luoyang":                        {"manual_foresight", "manual_deputy_appoint", "manual_plunder", "manual_focus"},
-		"explore03/luoyang_tavern":                 {"bean", "liquor"},
-		"explore08/pingyuan_tools":                 {"cure_all"},
-		"explore14/xuzhou":                         {"insu_mid"},
-		"explore17/xudu":                           {"manual_feint", "manual_spell_leech", "manual_cross_shot_art", "manual_liaolai"},
-		"explore17/xudu_tavern":                    {"barley", "dry_ration", "fine_liquor"},
-		"explore18/xiapi":                          {"manual_vanguard", "manual_pursuit", "manual_horse_archery", "manual_missile_immunity"},
-		"explore19_ye/weapons_iron":                {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
-		"explore19_ye/ye":                          {"manual_four_generations", "manual_tenacity", "manual_retaliate", "manual_noble_house"},
-		"explore22_xiangyang/xiangyang":            {"manual_blood_pay", "manual_diamond", "manual_taoism", "manual_mind_aura"},
-		"explore28r_jiangxia/jiangxia":             {"rice", "hubing", "baijiu", "insu_high"},
+		"explore03/luoyang":        {"manual_foresight", "manual_deputy_appoint", "manual_plunder", "manual_focus"},
+		"explore03/luoyang_tavern": {"bean", "liquor"},
+		"explore08/pingyuan_tools": {"cure_all"},
+		"explore14/xuzhou":         {"insu_mid", "manual_relief_support"},
+		"explore17/xudu": {"manual_feint", "manual_spell_leech", "manual_cross_shot_art", "manual_liaolai", "manual_battle_will", "manual_reversal", "manual_victory_surge", "manual_exposed_gap", "manual_lure",
+			"manual_ward_physical", "manual_ward_magic", "manual_xushi", "manual_fire_arrow_art", "manual_extend_prep", "manual_agility_increase", "manual_close_shot", "manual_pierce", "manual_venom", "manual_shift_blame", "manual_spell_disarm", "manual_spell_seal",
+			"manual_charge", "manual_confusion_debate", "manual_deep_scheme", "manual_dense_fire", "manual_ethical_renewal", "manual_fire_god", "manual_flying_general", "manual_mobile_tactics", "manual_morale_increase", "manual_opening", "manual_shield_art", "manual_still_recovery", "manual_stratagem", "manual_strict_order", "manual_suppressing_shot_xhy"},
+		"explore17/xudu_tavern":                      {"barley", "dry_ration", "fine_liquor"},
+		"explore18/xiapi":                            {"manual_vanguard", "manual_pursuit", "manual_horse_archery", "manual_missile_immunity"},
+		"explore19_ye/weapons_iron":                  {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
+		"explore19_ye/ye":                            {"manual_four_generations", "manual_tenacity", "manual_retaliate", "manual_noble_house"},
+		"explore22_xiangyang/xiangyang":              {"manual_blood_pay", "manual_diamond", "manual_taoism", "manual_mind_aura"},
+		"explore28r_jiangxia/jiangxia":               {"rice", "hubing", "baijiu", "insu_high", "manual_inspire_prep", "manual_stance_prep", "manual_spell_reflect", "manual_rapid_growth"},
 		"explore28v_xiangyang/xiangyang_tavern_act3": {"rice", "hubing", "baijiu"},
-		"explore29r_jiangling/weapons_steel":       {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
-		"explore29v_xiangyang/weapons_steel":       {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
-		"explore31v_chengdu/chengdu":               {"manual_inspire_prep", "manual_stance_prep", "manual_spell_reflect", "manual_rapid_growth"},
+		"explore29r_jiangling/weapons_steel":         {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
+		"explore29v_xiangyang/weapons_steel":         {"steel_sword", "steel_spear", "steel_bow", "iron_gloves", "iron_armor", "tiger_skin"},
+		"explore31v_chengdu/chengdu":                 {"manual_inspire_prep", "manual_stance_prep", "manual_spell_reflect", "manual_rapid_growth"},
 	}
 	assert.Equal(t, want, got, "every first sale of the story; keys: %v", keys)
 }

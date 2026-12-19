@@ -27,7 +27,7 @@ func TestUnifiedStatusAndDebuffTraits(t *testing.T) {
 		assert.Equal(t, 20, b.Status["defense"].Value, "buff stays")
 	})
 
-	t.Run("aura_clean_stats lifts stat and speed debuffs but keeps ailments and buffs", func(t *testing.T) {
+	t.Run("aura_clean_stats lifts stat and speed debuffs and ailments but keeps buffs", func(t *testing.T) {
 		e, _, b := arena(t)
 		e.data.Traits["clean_stats_t"] = content.Trait{Effects: map[string]float64{content.FxAuraCleanStats: 1}}
 		with(e, "boss", "clean_stats_t")
@@ -40,7 +40,7 @@ func TestUnifiedStatusAndDebuffTraits(t *testing.T) {
 		e.endFaction()
 		assert.NotContains(t, b.Status, "attack")
 		assert.NotContains(t, b.Status, "speed")
-		assert.Contains(t, b.Status, "poison", "ailment stays for aura_clean_stats")
+		assert.NotContains(t, b.Status, "poison", "교화 lifts ailments too (ver6 D-454)")
 		assert.Equal(t, 20, b.Status["defense"].Value, "buff stays")
 	})
 

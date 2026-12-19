@@ -32,7 +32,7 @@ func TestClassTraitOverhaul(t *testing.T) {
 
 		boss.Status = map[string]Status{"defense": {Turns: 2, Value: 20}}
 		st := e.stats(boss)
-		_, kd := e.coefficients(boss, st.MaxHP)
+		kd := e.coefficients(boss, st.MaxHP, st.MaxMP)[1]
 		require.InDelta(t, 1.2, kd, 1e-9)
 		want := math.Floor(float64(e.baseStats(boss)[1]) * 1.5) // 1 + 20% + 30%, added, not multiplied
 		tf := e.terrain(boss, boss.X, boss.Y).Factor

@@ -462,9 +462,19 @@ func TestPlunderPaysPerLandedBlow(t *testing.T) {
 func TestOfficerSpellSpecialties(t *testing.T) {
 	data, err := content.Load("../../assets/data")
 	require.NoError(t, err)
+	// casts gives u's class the spells these traits ask for (Needs: spell:attack, spell:scheme, single_spell),
+	// without which they work for nothing (ver6 D-301).
+	casts := func(e *Engine, u *Unit) {
+		c := e.char(u.Character)
+		cl := e.data.Classes[c.Class]
+		cl.Skills = append(append([]string{}, cl.Skills...), "scorch", "confuse")
+		e.data.Classes[c.Class] = cl
+		e.data.Skills["scorch"], e.data.Skills["confuse"] = data.Skills["scorch"], data.Skills["confuse"]
+	}
 
 	t.Run("debate and feint have separate accuracy scopes", func(t *testing.T) {
 		e, u, v := arena(t)
+		casts(e, u)
 		e.data.Traits["debate_test"] = data.Traits["confusion_debate"]
 		e.data.Traits["feint_test"] = data.Traits["feint"]
 		e.data.Traits["immunity_test"] = content.Trait{Effects: map[string]float64{content.FxStatusImmune: 1}}
@@ -489,6 +499,7 @@ func TestOfficerSpellSpecialties(t *testing.T) {
 
 	t.Run("fire critical and movement penalty reach the extra enemy through chain", func(t *testing.T) {
 		e, u, v := arena(t)
+		casts(e, u)
 		side := e.unit("troop#1")
 		side.X, side.Y, side.HP = v.X, v.Y+1, 10000
 		v.HP = 10000
@@ -514,7 +525,7 @@ func TestOfficerSpellSpecialties(t *testing.T) {
 			traits    []string
 		}{
 			{"guojia", "diplomat", []string{"stratagem", "confusion_debate", "tenacity", "cunning"}},
-			{"pangtong", "strategist", []string{"chain", "firecraft", "spell_slowness"}},
+			{"pangtong", "strategist", []string{"chain", "tenacity", "spell_slowness", "crush"}}, // ver6 6.2절
 		} {
 			officer := data.Characters[tc.id]
 			assert.Equal(t, tc.class, officer.Class)
@@ -538,8 +549,8 @@ func TestOfficerReformBatch(t *testing.T) {
 			}
 		}
 		assert.Equal(t, .1, contentData.Traits["drain"].Effects[content.FxLifeSteal])
-		assert.Contains(t, contentData.Characters["lumeng"].TraitAt, "drain")
-		assert.Contains(t, contentData.Characters["luxun"].TraitAt, "noble_house")
+		assert.Contains(t, contentData.Characters["lumeng"].Traits, "drain", "ver6: 계획 16레벨, TraitAt은 지움(D-208)")
+		assert.Contains(t, contentData.Characters["luxun"].Traits, "noble_house")
 		assert.Equal(t, "pangtong", contentData.Node("c28v-join-pangtong").Character)
 		assert.Equal(t, []string{"meditate_art"}, contentData.Equipment["sanlue"].Traits)
 	})
@@ -564,8 +575,10 @@ func TestOfficerReformBatch(t *testing.T) {
 		e, u, _ := arena(t)
 		s := contentData.Skills["terrain_fire"]
 		e.data.Skills["terrain_test"] = s
-		e.data.Traits["terrain_craft"] = contentData.Traits["terrain_craft"]
-		with(e, u.ID, "terrain_craft", "fire")
+		for _, id := range []string{"spread", "spread_2"} { // ver6: 지형 조성 → 확산 2단계
+			e.data.Traits[id] = contentData.Traits[id]
+		}
+		with(e, u.ID, "spread", "spread_2", "fire")
 		u.MP = 100
 		var choice Command
 		for _, c := range e.LegalActions(u.ID).Commands {
@@ -619,10 +632,12 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 
 	t.Run("physical critical confuses and each landed strike steals spell points", func(t *testing.T) {
 		e, u, v := arena(t)
-		for _, id := range []string{"liaolai", "deadly_2", "crush_2"} {
+		for _, id := range []string{"liaolai", "crush_2"} {
 			e.data.Traits[id] = data.Traits[id]
 			with(e, u.ID, id)
 		}
+		e.data.Traits["crit_t"] = content.Trait{Effects: map[string]float64{content.FxCritAlways: 1}} // ver6: 필살 2단계 삭제
+		with(e, u.ID, "crit_t")
 		e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
 		u.MP = 0
 		v.HP, v.MP = 10000, 15
@@ -640,12 +655,12 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 		physical, magic := e.basic(), e.data.Skills["flame"]
 		blow, spell := e.damage(u, v, physical), e.damage(u, v, magic)
 		v.Status["physical_guard"] = Status{Value: 1, Turns: 3}
-		assert.InDelta(t, blow*.8, e.damage(u, v, physical), 0.01)
+		assert.InDelta(t, blow*.7, e.damage(u, v, physical), 0.01, "ver6 인내 30%")
 		assert.InDelta(t, spell, e.damage(u, v, magic), 0.01)
 		delete(v.Status, "physical_guard")
 		v.Status["magic_guard"] = Status{Value: 1, Turns: 3}
 		assert.InDelta(t, blow, e.damage(u, v, physical), 0.01)
-		assert.InDelta(t, spell*.5, e.damage(u, v, magic), 0.01)
+		assert.InDelta(t, spell*.7, e.damage(u, v, magic), 0.01, "ver6 교변 30%")
 	})
 
 	t.Run("spread is learnable at any point and Pang Tong can join", func(t *testing.T) {

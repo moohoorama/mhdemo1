@@ -23,6 +23,11 @@ func TestSpellRootsAreLearnableAndTaught(t *testing.T) {
 		for _, c := range d.Classes {
 			taught = taught || !c.Deprecated && slices.Contains(c.Pool, root)
 		}
+		if root == "stratagem" { // ver6: 혼란은 장수 고유 후보로만 배운다(곽가·조조 등, rules-systems.md 4.1·6절)
+			for _, c := range d.Characters {
+				taught = taught || slices.Contains(c.Learn, root)
+			}
+		}
 		if !taught {
 			t.Errorf("no class teaches %s", root)
 		}

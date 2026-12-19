@@ -51,21 +51,24 @@ func TestManualAutoMetaNeedsAndRandomizer(t *testing.T) {
 
 	// Auto-generated name, desc and icon from trait ID
 	m := d.Items["manual_foresight"]
-	assert.Equal(t, "병법서·선견", m.Name)
+	assert.Equal(t, "병법서·군략", m.Name) // ver6: 선견 → 군략
 	assert.Equal(t, "primer", m.Icon)
-	assert.Contains(t, m.Desc, "선견")
+	assert.Contains(t, m.Desc, "군략")
 
-	// Needs enforcement: infantry liubei cannot learn mounted-only horse_archery, mounted guanyu can
+	// Anyone may learn a manual whatever its Needs (rules-systems.md 7.1): infantry liubei learns mounted-only
+	// horse_archery, which stays idle for him, as mounted guanyu does.
 	e, err := NewAtWith(d, 1, "c01-battle", "normal", Start{Level: 10})
 	require.NoError(t, err)
 	e.state.Inventory["manual_horse_archery"] = 1
-	assert.False(t, e.CanLearnTraitOfficer("manual_horse_archery", "liubei"))
-	assert.False(t, e.CanLearnTraitAway("manual_horse_archery", "liubei"))
+	assert.True(t, e.CanLearnTraitOfficer("manual_horse_archery", "liubei"))
+	assert.True(t, e.CanLearnTraitAway("manual_horse_archery", "liubei"))
+	assert.True(t, e.TraitIdle("liubei", "", "horse_archery"))
 	assert.True(t, e.CanLearnTraitOfficer("manual_horse_archery", "guanyu"))
 	assert.True(t, e.CanLearnTraitAway("manual_horse_archery", "guanyu"))
 
-	// Randomizer: manuals get randomized without Requires and without duplicates, named after what they teach;
-	// pangtong_manual teaches 연환 while 방통 still has it, else one of 방통's traits.
+	// Randomizer: manuals get randomized to learnable first stages, prerequisites or not, without duplicates but
+	// for the 수계·지계 a route may be given (9.4·9.6절), named after what they teach; pangtong_manual teaches 연환
+	// while 방통 still has it, else one of 방통's traits.
 	kept, moved := false, false
 	for i := range 40 {
 		rd := d.ForRandom(content.RandomOptions{Seed: fmt.Sprintf("낙양 최강 방통 %d", i)})
@@ -76,8 +79,9 @@ func TestManualAutoMetaNeedsAndRandomizer(t *testing.T) {
 			}
 			tr, ok := rd.Traits[it.Trait]
 			require.True(t, ok, "manual %s trait %s exists", id, it.Trait)
-			assert.Empty(t, tr.Requires, "manual %s must not pick a trait with Requires", id)
-			assert.False(t, seen[it.Trait], "manual %s duplicate trait %s", id, it.Trait)
+			assert.Equal(t, rd.Rules.LearnCost, tr.Cost, "manual %s teaches a learnable trait", id)
+			assert.LessOrEqual(t, tr.Stage, 1, "manual %s teaches a first stage", id)
+			assert.False(t, seen[it.Trait] && it.Trait != "water" && it.Trait != "earth", "manual %s duplicate trait %s", id, it.Trait)
 			seen[it.Trait] = true
 			assert.Equal(t, "병법서·"+tr.Name, it.Name, id)
 			assert.Contains(t, it.Desc, tr.Name, id)

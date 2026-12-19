@@ -72,7 +72,7 @@ func TestMarksChangeTheGroundTheyLieOn(t *testing.T) {
 				assert.Equal(t, bare.Cost, wet.Cost, family)
 			}
 			assert.Equal(t, bare.Factor, rubble.Factor, family)
-			assert.Equal(t, 3, rubble.Cost, family+": rubble costs three steps")
+			assert.Equal(t, 2, rubble.Cost, family+": rubble costs two steps (ver6 D-121)")
 		}
 		forest := content.Cell{Ground: 'g', Structure: 't', State: content.NoLayer}
 		under := d.Move(family, forest, false)

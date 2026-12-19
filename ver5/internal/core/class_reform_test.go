@@ -19,7 +19,7 @@ func TestFormationAndDeputyStatIncrease(t *testing.T) {
 	with(e, "hero", "increase_test")
 	with(e, "archer1", "increase_test")
 	e.char("hero").Deputy = "archer1"
-	assert.InDelta(t, .2, e.fx(hero, content.FxStatIncrease+"defense"), .00001)
+	assert.InDelta(t, .1, e.fx(hero, content.FxStatIncrease+"defense"), .00001, "one trait counts once, the deputy's too (ver6 D-155)")
 }
 
 func TestReprisalAccumulatesOnlyDamageAndExpires(t *testing.T) {
@@ -60,12 +60,12 @@ func TestReprisalBoostsDirectAttackButNotCounter(t *testing.T) {
 	with(e, "hero", "reprisal_test")
 	hero.Status["reprisal"] = Status{Turns: 2}
 	e.reprisalActor, e.reprisalBonus = hero.ID, .10
-	base := e.damage(hero, boss, e.basic())
+	base := e.damageAt(hero, boss, e.basic(), ext{})
 	boss.HP = 99999
 	e.data.Rules.HitFloor, e.data.Rules.HitCeil = 100, 100
 	e.data.Rules.Crit = content.Chance{}
-	n, _, _ := e.strike(hero, boss, e.basic(), blow{share: 1})
-	assert.Equal(t, int(base*1.1), n)
+	n, _, _ := e.strike(hero, boss, e.basic(), blow{share: 1, x: ext{ordered: true}})
+	assert.Equal(t, floorDown(base*1.1), n, "a blow of its ordered attack: K 1 + 0.10")
 	boss.HP = 99999
 	n, _, _ = e.strike(hero, boss, e.basic(), blow{share: 1, derived: true})
 	assert.Equal(t, int(base), n)

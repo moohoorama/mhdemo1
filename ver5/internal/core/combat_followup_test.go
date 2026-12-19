@@ -335,10 +335,10 @@ func TestHeavyBlowRaisesShares(t *testing.T) {
 		}
 	})
 	t.Run("counter", func(t *testing.T) {
-		e, _, b := setup(t)
-		assert.Equal(t, e.data.Rules.PlainCounterShare, e.counterShare(b))
+		e, a, b := setup(t)
+		assert.Equal(t, e.data.Rules.PlainCounterShare, e.counterBlow(a, b).rule)
 		with(e, "boss", "full_share_t")
-		assert.InDelta(t, e.data.Rules.PlainCounterShare+.3, e.counterShare(b), 1e-9)
+		assert.InDelta(t, e.data.Rules.PlainCounterShare+.3, e.counterBlow(a, b).rule, 1e-9)
 	})
 	t.Run("beside the target", func(t *testing.T) {
 		e, a, b := setup(t, "cross_t")
@@ -439,7 +439,7 @@ func TestCrossShot(t *testing.T) {
 
 		_, share, cells := e.victims(u, center, e.basic())
 		assert.Len(t, cells, 4)
-		assert.Equal(t, map[string]float64{center.ID: 1, arm.ID: .3}, share)
+		assert.Equal(t, map[string]float64{center.ID: 1, arm.ID: .4}, share, "ver6 사방격: 사방 40%")
 
 		apply(t, e, Command{Kind: "attack", Actor: u.ID, Target: center.ID})
 		assert.Less(t, e.unit(center.ID).HP, 10000)

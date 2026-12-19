@@ -165,7 +165,12 @@ func TestEquipmentTraitsWorkForEitherFaction(t *testing.T) {
 				}
 			}
 			assert.Equal(t, 1, sweeps)
-			assert.Equal(t, e.unitClass(attacker).Move+2, e.movement(attacker))
+			gear := e.char(attacker.Character).Equipment
+			horse := gear["accessory"]
+			delete(gear, "accessory")
+			bare := e.movement(attacker)
+			gear["accessory"] = horse
+			assert.Equal(t, bare+2, e.movement(attacker), "적토마 +2 (ver6: 기병 계획의 이동력상승은 따로)")
 			// A stronger attacker still provokes a counter without a counter stance.
 			e.char(attacker.Character).Level = 1
 			enemyDef := e.data.Characters[e.char(farther.Character).Def]

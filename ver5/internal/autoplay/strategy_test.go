@@ -31,9 +31,13 @@ func TestStrategy(t *testing.T) {
 		require.NoError(t, err)
 		return e
 	}
-	t.Run("a scholar's class plan puts fire before its own traits", func(t *testing.T) {
+	t.Run("a scholar's class plan puts its spells before its own traits", func(t *testing.T) {
 		g := DefaultGenome()
-		assert.Equal(t, "fire", g.bestTrait(d, start(t), "sunqian"))
+		e := start(t)
+		v, err := e.CharacterView("sunqian")
+		require.NoError(t, err)
+		assert.Contains(t, v.Traits, "fire", "화계 comes free with the scholar's line")
+		assert.Equal(t, "relief", g.bestTrait(d, e, "sunqian"), "구휼 is the plan's next spell")
 	})
 	t.Run("t-debuff buys a debuff first", func(t *testing.T) {
 		g, err := Strategy(DefaultGenome(), "t-debuff")

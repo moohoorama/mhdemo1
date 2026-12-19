@@ -187,7 +187,7 @@ func TestJoiningOfficerCatchesUpWithTheStory(t *testing.T) {
 	o := e.char("jianyong")
 	require.NotNil(t, o)
 	assert.Equal(t, 13, o.Level, "the level of the Dong Zhuo chase, the next battle (with unified hard join shift)")
-	assert.Equal(t, 1200, o.Points, "100 per level above level one")
+	assert.Equal(t, 1300, o.Points, "100 per level")
 }
 
 func TestLeavingOfficerIsHiddenWithHisGear(t *testing.T) {

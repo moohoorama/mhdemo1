@@ -38,13 +38,13 @@ func TestLearningSavesForPreferredTrait(t *testing.T) {
 			require.NoError(t, err)
 			got := g.bestTrait(d, e, "guanyu")
 			if points < 1000 {
-				assert.Empty(t, got, "save rather than buy a cheaper movement trait")
+				assert.Empty(t, got, "every trait costs 1,000: save until then")
 			} else {
-				assert.Equal(t, "opening", got)
+				assert.Equal(t, "gallop", got, "관우's first own candidate, 질주")
 			}
 		})
 	}
-	t.Run("the immediate-buy genome can still learn a cheaper trait", func(t *testing.T) {
+	t.Run("the immediate-buy genome finds nothing cheaper than the flat cost", func(t *testing.T) {
 		g[gReserve] = 0
 		for i := range snap.Characters {
 			if snap.Characters[i].ID == "guanyu" {
@@ -53,9 +53,7 @@ func TestLearningSavesForPreferredTrait(t *testing.T) {
 		}
 		e, err := core.Restore(d, snap)
 		require.NoError(t, err)
-		trait := g.bestTrait(d, e, "guanyu")
-		require.NotEmpty(t, trait)
-		assert.LessOrEqual(t, d.Traits[trait].Cost, 500)
+		assert.Empty(t, g.bestTrait(d, e, "guanyu"))
 	})
 }
 

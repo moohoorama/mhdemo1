@@ -39,11 +39,9 @@ func TestCaoCaoAmbitionAndDeputy(t *testing.T) {
 	u := e.spawn(sp.Character, sp.Character, "enemy", sp.X, sp.Y, sp)
 	c := e.char(u.Character)
 
-	t.Run("패기 buffs every stat each turn", func(t *testing.T) {
+	t.Run("패기 is planned as a skill, not an automatic buff (ver6 D-139)", func(t *testing.T) {
 		assert.Contains(t, innate(c), "ambition", "level %d plan", c.Level)
-		for id := range content.StatStatuses {
-			assert.Equal(t, 20, u.Status[id].Value, id)
-		}
+		assert.Contains(t, e.skills(c), "ambition")
 	})
 	t.Run("순유 rides as deputy and opens attack spells", func(t *testing.T) {
 		q := e.char(c.Deputy)
@@ -53,7 +51,7 @@ func TestCaoCaoAmbitionAndDeputy(t *testing.T) {
 		assert.Equal(t, q.Level, c.Level)
 		assert.Contains(t, d.ClassLine("strategist"), q.Class)
 		skills := e.skills(c)
-		for _, s := range []string{"scorch", "torrent", "rockfall"} {
+		for _, s := range []string{"scorch", "torrent"} { // ver6: 순유는 화계(군사 계획)·수계(고유), 지계 없음
 			assert.True(t, slices.Contains(skills, s), "%s in %v", s, skills)
 		}
 		foe := e.spawn("troop_footman", "troop_footman", "ally", sp.X+1, sp.Y, content.Spawn{})

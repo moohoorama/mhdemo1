@@ -71,6 +71,12 @@ func TestForRandomRules(t *testing.T) {
 	})
 
 	t.Run("officers keep count, bundle prerequisites in order, and respect Enemies flag", func(t *testing.T) {
+		roots := map[string]bool{} // spell roots (9.2절): a drawn trait may build on one the officer gets elsewhere
+		for _, s := range base.Skills {
+			if len(s.Requires) == 1 {
+				roots[s.Requires[0]] = true
+			}
+		}
 		for id, orig := range base.Characters {
 			if orig.Template {
 				continue
@@ -78,9 +84,13 @@ func TestForRandomRules(t *testing.T) {
 			got := r1.Characters[id]
 			if orig.Playable {
 				assert.Equal(t, len(orig.Learn), len(got.Learn), "playable %s learn count", id)
-				// Every prerequisite must either be in officer's class line or earlier in got.Learn,
-				// and randomized unique traits must not duplicate the officer's class pool/plan.
-				pool := map[string]bool{}
+				// Every prerequisite but a spell root must either be of a group the officer's class line teaches or
+				// come earlier in got.Learn, and randomized unique traits must not share a group with the line: every
+				// class reachable from the line's first one, its pool and plan, and its free trait.
+				line := map[string]bool{}
+				if f := base.FreeTrait(orig.Class); f != "" {
+					line[base.TraitGroup(f)] = true
+				}
 				var walkPool func(string)
 				walkPool = func(cid string) {
 					cl, ok := base.Classes[cid]
@@ -88,21 +98,23 @@ func TestForRandomRules(t *testing.T) {
 						return
 					}
 					for _, p := range cl.AllPool() {
-						pool[p] = true
+						line[base.TraitGroup(p)] = true
 					}
 					for _, pl := range cl.Plan {
-						pool[pl.Trait] = true
+						line[base.TraitGroup(pl.Trait)] = true
 					}
 					for _, next := range base.Promotes(id, cid) {
 						walkPool(next)
 					}
 				}
-				walkPool(orig.Class)
+				walkPool(base.ClassLine(orig.Class)[0])
 				for i, tid := range got.Learn {
-					assert.False(t, pool[tid], "officer %s got class-pool/plan trait %s as unique trait", id, tid)
+					g := base.TraitGroup(tid)
+					assert.False(t, line[g], "officer %s got class-line trait %s as unique trait", id, tid)
 					for _, req := range base.Traits[tid].Requires {
-						inEarlier := slices.Contains(got.Learn[:i], req)
-						assert.True(t, inEarlier || pool[req], "officer %s trait %s missing prereq %s", id, tid, req)
+						rg := base.TraitGroup(req)
+						inEarlier := slices.ContainsFunc(got.Learn[:i], func(p string) bool { return base.TraitGroup(p) == rg })
+						assert.True(t, inEarlier || line[rg] || rg == g || roots[req], "officer %s trait %s missing prereq %s", id, tid, req)
 					}
 				}
 			} else {

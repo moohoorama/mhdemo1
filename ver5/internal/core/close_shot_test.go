@@ -25,11 +25,9 @@ func TestCloseShotDataAndPools(t *testing.T) {
 	real, err := content.Load("../../assets/data")
 	require.NoError(t, err)
 	tr := real.Traits["close_shot"]
-	assert.Equal(t, 700, tr.Cost)
+	assert.Equal(t, real.Rules.LearnCost, tr.Cost)
 	assert.Equal(t, 1.0, tr.Effects[content.FxCloseShot])
-	assert.Contains(t, real.Classes["horse_archer"].Pool, "close_shot")
-	assert.NotContains(t, real.Classes["horse_crossbow"].Pool, "close_shot")
-	for _, id := range []string{"archer", "crossbow", "repeating_crossbow", "catapult", "light_infantry", "pikeman"} {
+	for _, id := range []string{"horse_archer", "horse_crossbow", "archer", "crossbow", "repeating_crossbow", "catapult", "light_infantry", "pikeman"} { // ver6: 병법서로만 배운다
 		assert.NotContains(t, real.Classes[id].Pool, "close_shot", id)
 	}
 	for _, id := range []string{"horse_archer", "horse_crossbow"} {
@@ -86,6 +84,7 @@ func TestCloseShotBands(t *testing.T) {
 func TestCloseShotCountedOnceWhenLeaderAndDeputyBothHaveIt(t *testing.T) {
 	e, hero, _ := arena(t)
 	realRangedData(t, e)
+	e.char("hero").Class = "archer" // 근거리 사격 works only for a unit with no melee (Needs, ver6 D-301)
 	e.char("hero").Deputy = "archer1"
 	with(e, "hero", "close_shot")
 	with(e, "archer1", "close_shot")

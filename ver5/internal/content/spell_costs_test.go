@@ -38,7 +38,8 @@ func TestSpellCosts(t *testing.T) {
 	t.Run("분발 is 강진's attack twin", func(t *testing.T) {
 		rally, fortify := d.Skills["rally"], d.Skills["fortify_line"]
 		assert.Equal(t, "attack", rally.Effect)
-		assert.Equal(t, fortify.Requires, rally.Requires)
+		assert.Equal(t, []string{"exhort_2"}, rally.Requires, "ver6: 분발은 독려 2단계, 강진은 3단계(rules-systems.md 11.2절)")
+		assert.Equal(t, []string{"exhort_3"}, fortify.Requires)
 		assert.Equal(t, fortify.Shape, rally.Shape)
 		assert.Equal(t, fortify.Max, rally.Max)
 		assert.Equal(t, fortify.Duration, rally.Duration)

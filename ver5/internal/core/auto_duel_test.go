@@ -73,6 +73,9 @@ func TestADuelHappensOnceAndSurvivesSaveAndRestore(t *testing.T) {
 	moveAndWait(t, e, "hero", 3, 2)
 	r, err := Restore(e.Data(), e.Snapshot())
 	require.NoError(t, err)
+	for _, id := range append([]string(nil), r.Observe().Learning...) { // the duel's level-up may open a learning window
+		applyOK(t, r, Command{Kind: "learn_close", Actor: id})
+	}
 	assert.Empty(t, duelsIn(applyOK(t, r, Command{Kind: "end"})))
 }
 

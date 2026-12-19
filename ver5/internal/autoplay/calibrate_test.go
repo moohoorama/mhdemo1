@@ -41,7 +41,7 @@ func TestNewAtWithExactLevelAndStoryGear(t *testing.T) {
 	for _, c := range e.Observe().Characters {
 		if !c.Temp && !c.Dead && d.Characters[c.Def].Playable {
 			assert.Equal(t, 10, c.Level, "officer %s should be exact level 10", c.ID)
-			assert.Equal(t, 9*d.Rules.PointsPerLevel, c.Points, "officer %s points should match level 10", c.ID)
+			assert.Equal(t, 10*d.Rules.PointsPerLevel, c.Points, "officer %s points should match level 10", c.ID)
 		}
 	}
 

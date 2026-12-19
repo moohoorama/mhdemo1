@@ -19,7 +19,7 @@ func TestOfficerTraitDecisions(t *testing.T) {
 		assert.Equal(t, "clear_marks", m.Effect)
 		assert.Equal(t, ShapeSquare, m.Shape)
 		assert.Equal(t, 20, m.Cost)
-		assert.Contains(t, d.Classes["minister"].Pool, "terrain_mend", "상서 learns 지형정비")
+		assert.Contains(t, d.Characters["wuyi"].Learn, "terrain_mend", "오의 learns 지형정비 (ver6: 상서 풀에서 빠지고 고유 후보로)")
 		assert.NotContains(t, d.Skills, "provoke")
 		assert.NotContains(t, d.Traits, "provoke_prep")
 	})
@@ -79,24 +79,30 @@ func TestOfficerTraitDecisions(t *testing.T) {
 	})
 }
 
-func TestRuffianLineTeachesMountainFooting(t *testing.T) {
+// ver6: 산악지형보조는 난전으로 통합되었고(docs/ver6/rules-traits.md 2절), 흉적 계열은 응급치료를 가르친다(rules-systems.md 4.1절).
+func TestRuffianLineTeachesFirstAid(t *testing.T) {
 	d, err := Load("../../assets/data")
 	require.NoError(t, err)
-	assert.Contains(t, d.Classes["ruffian"].Pool, "mountain_footing")
-	assert.Contains(t, d.Classes["outlaw"].AllPool(), "mountain_footing", "유벽 learns it through his class")
+	assert.NotContains(t, d.Traits, "mountain_footing")
+	assert.Contains(t, d.Classes["ruffian"].Pool, "first_aid")
+	assert.Contains(t, d.Classes["outlaw"].AllPool(), "first_aid", "유벽 learns it through his class")
+	assert.Contains(t, d.Characters["yanyan"].Learn, "ambush_crit", "엄안: 산악지형보조 → 난전")
 }
 
-func TestFazhengLearnsMountainFooting(t *testing.T) {
+// ver6: 법정의 지형 특성은 지리활용(rules-systems.md 6.2절).
+func TestFazhengLearnsTerrainUse(t *testing.T) {
 	d, err := Load("../../assets/data")
 	require.NoError(t, err)
-	assert.Contains(t, d.Characters["fazheng"].Traits, "mountain_footing")
-	assert.Contains(t, d.Characters["fazheng"].Learn, "mountain_footing")
+	assert.Contains(t, d.Characters["fazheng"].Traits, "terrain_use")
+	assert.Contains(t, d.Characters["fazheng"].Learn, "terrain_use")
 }
 
+// ver6: 심공은 권사 풀, 의적 허저의 고유 후보(rules-systems.md 4.1·6.3절).
 func TestLifeStealIsAvailableToPugilistAndOutlaw(t *testing.T) {
 	d, err := Load("../../assets/data")
 	require.NoError(t, err)
 	assert.InDelta(t, .1, d.Traits["drain"].Effects[FxLifeSteal], 1e-9)
 	assert.Contains(t, d.Classes["pugilist"].Pool, "drain")
-	assert.Contains(t, d.Classes["outlaw"].Pool, "drain")
+	assert.Equal(t, "outlaw", d.Characters["xuchu"].Class)
+	assert.Contains(t, d.Characters["xuchu"].Learn, "drain", "의적 허저")
 }
