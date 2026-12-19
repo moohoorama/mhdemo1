@@ -1458,5 +1458,131 @@
     152
    ]
   ]
+ },
+ "item_march_banner": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9058,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_xuanyuan_sword": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9202,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_jehwang_armor": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9346,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_great_axe": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9490,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_heavy_blade": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9634,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_featherless_arrow": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9778,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_azure_halberd": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    9922,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_black_iron_armor": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    10066,
+    144,
+    144
+   ]
+  ]
+ },
+ "item_crimson_bow": {
+  "anchor": [
+   8,
+   8
+  ],
+  "frames": [
+   [
+    0,
+    10210,
+    144,
+    144
+   ]
+  ]
  }
 }

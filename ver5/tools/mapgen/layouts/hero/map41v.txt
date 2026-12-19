@@ -1,0 +1,25 @@
+# 34x24 장안 공략전 (B41V) - 위수(북), 광폭 연계 남·북 진채(x=15..20) -> 해자(x=23) -> 장안성 1칸 성벽+성문 옹성(x=24..25) · 대로/광장/민가구획(x=26..33)
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- g-- g-- g-- w-- w-- w-- w-- w-- w-- w-- g-- g-- g-- g-- g-- g-- g-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gz- gz- gz- gz- gz- g-- g-- w-- c-- c-- c-- c-- c-- c-- c-- c-- c-- c--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- g-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- g-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- g-- gk- g-- g-- l-- g-- w-- c-- i-- i-- iv- iv- i-- iv- iv- i-- iv-
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- g-- g-- g-- g-- l-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- l-- l-- w-- c-- c-- i-- i-- i-- i-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- g-- l-- wb- m-O l-- l-- l-- l-- l-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- u-- u-- g-- g-- g-- gz- gz- gz- gz- gz- gz- g-- g-- w-- c-- c-- i-- i-- i-- l-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- gt- gt- u-- u-- u-- g-- g-- gt- g-- gz- u-- u-- gt- gt- gz- g-- g-- w-- c-- i-- i-- i-- i-- l-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- gt- g-- u-- g-- g-- gt- gt- g-- gz- gt- u-- u-- gt- gz- g-- g-- w-- c-- i-- i-- i-- i-- io- l-- l-- l-- l--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gz- gz- gz- gz- gz- g-- g-- w-- c-- i-- i-- i-- i-- l-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- g-- l-- w-- c-- c-- i-- i-- i-- l-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- l-- l-- wb- m-O l-- l-- l-- l-- l-- i-- i-- i-- i--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- g-- gk- g-- g-- l-- g-- w-- c-- c-- i-- i-- i-- i-- i-- i-- i-- i--
+l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- l-- g-- g-- g-- g-- g-- g-- l-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- g-- g-- w-- c-- i-- i-- iv- iv- i-- iv- iv- i-- iv-
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gz- g-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+u-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gz- gz- gz- gz- gz- g-- g-- w-- c-- i-- i-- iv- iv- i-- iv- iv- i-- iv-
+u-- u-- g-- g-- gt- g-- g-- g-- u-- u-- g-- g-- g-- g-- gt- u-- u-- u-- gt- g-- g-- g-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--
+n-- u-- u-- g-- gt- gt- g-- u-- u-- u-- g-- g-- g-- gt- gt- u-- n-- u-- u-- g-- g-- g-- g-- w-- c-- i-- i-- iv- iv- i-- iv- iv- i-- iv-
+n-- n-- u-- u-- g-- g-- u-- u-- n-- u-- u-- g-- g-- g-- u-- n-- n-- n-- u-- u-- g-- g-- g-- w-- c-- i-- i-- i-- i-- i-- i-- i-- i-- i--

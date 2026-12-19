@@ -1,0 +1,30 @@
+# 36x28 연의 36r 한수 방어전 · 계륵 (B36R) — 자연 곡선 한수·비정형 산세 · 진영 초원화 · 유비 영채 3개 입구 안쪽 주둔지
+# 방위: +x=SE(동), -x=NW(서), +y=SW(남), -y=NE(북)
+n-- n-- n-- u-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- l-- l-- gt- n-- n-- n--
+n-- n-- n-- gt- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- g-- l-- l-- u-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- gt- g-- n-- n-- n-- g-- u-- g-- n-- n-- n-- g-- gt- n-- n-- n-- n-- g-- u-- n-- n-- gt- u-- g-- l-- l-- u-- gt- n-- n--
+n-- n-- u-- gt- u-- U-- g-- g-- u-- gt- U-- g-- g-- g-- g-- U-- u-- g-- g-- g-- U-- gt- g-- g-- g-- U-- g-- g-- g-- l-- l-- l-- g-- gt- n-- n--
+n-- n-- g-- g-- g-- gt- g-- g-- g-- g-- gt- u-- gt- gz- gz- gz- gz- gz- gz- gz- gz- gz- gz- gz- u-- gt- g-- g-- g-- l-- l-- l-- g-- g-- u-- n--
+n-- gt- g-- gz- gz- gz- gz- gz- gz- gz- gz- gt- u-- gz- g-- g-- g-- g-- g-- g-- g-- g-- g-- gz- gt- gz- gz- gz- gz- l-- gz- gz- g-- g-- n-- n--
+n-- u-- g-- gz- g-- g-- g-- g-- g-- g-- gz- g-- g-- gz- g-- g-- g-- g-- lk- g-- g-- g-- g-- gz- g-- gz- g-- g-- g-- g-- g-- gz- g-- gt- n-- n--
+n-- gt- g-- gz- g-- g-- lk- g-- g-- g-- l-- l-- l-- l-- g-- g-- g-- l-- g-- g-- g-- g-- g-- l-- l-- l-- g-- g-- lk- g-- g-- gz- g-- u-- n-- n--
+n-- n-- g-- gz- g-- g-- l-- g-- g-- g-- gz- g-- g-- gz- g-- g-- g-- l-- g-- g-- g-- g-- g-- gz- g-- gz- g-- l-- g-- g-- g-- gz- gt- gt- n-- n--
+n-- n-- u-- gz- g-- g-- l-- g-- g-- g-- gz- gt- g-- gz- g-- g-- g-- l-- g-- g-- g-- g-- g-- gz- gt- gz- g-- l-- g-- g-- g-- gz- g-- g-- g-- n--
+n-- g-- g-- gz- gz- gz- l-- gz- gz- gz- gz- g-- g-- gz- gz- gz- gz- l-- gz- gz- gz- gz- gz- gz- g-- gz- gz- l-- gz- gz- gz- gz- g-- g-- u-- n--
+w-- w-- w-- gt- gt- g-- l-- g-- g-- g-- u-- g-- g-- u-- g-- g-- g-- l-- g-- g-- g-- g-- u-- g-- g-- u-- g-- l-- g-- g-- gt- g-- g-- g-- g-- g--
+w-- w-- w-- w-- w-- w-- s-- s-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- w-- w-- w-- w-- w-- w-- w-- s-- s-- w-- gt- g-- g-- g-- g-- g-- g--
+w-- w-- w-- w-- w-- w-- s-- s-- w-- w-- w-- w-- g-- g-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- s-- s-- w-- w-- w-- w-- g-- g-- g-- g--
+w-- w-- w-- w-- w-- w-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w--
+g-- g-- g-- g-- w-- w-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w--
+n-- g-- g-- g-- g-- g-- l-- s-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- s-- g-- g-- g-- g-- g-- g-- g-- l-- l-- w-- w-- w-- w-- w-- w-- w-- w--
+n-- n-- gt- g-- g-- g-- l-- l-- g-- gt- n-- u-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- u-- n-- gt- g-- l-- l-- g-- g-- g-- g-- g-- w-- w-- w--
+n-- n-- u-- gt- g-- g-- l-- l-- g-- g-- gt- u-- gt- g-- g-- g-- g-- l-- g-- g-- g-- gt- u-- gt- g-- g-- l-- l-- g-- g-- gt- g-- g-- gt- n-- n--
+n-- n-- gt- g-- gt- g-- l-- l-- l-- g-- g-- gz- gz- gz- gz- gz- gz- l-- gz- gz- gz- gz- gz- gz- g-- l-- l-- l-- g-- g-- u-- gt- g-- u-- n-- n--
+n-- n-- g-- g-- gt- g-- g-- l-- l-- l-- l-- gz- g-- g-- g-- g-- g-- lk- g-- g-- g-- g-- g-- gz- l-- l-- l-- g-- g-- g-- g-- g-- gt- n-- n-- n--
+n-- n-- n-- u-- g-- g-- g-- g-- l-- l-- l-- l-- lk- l-- l-- l-- l-- l-- l-- l-- l-- l-- lk- l-- l-- l-- g-- g-- g-- gt- g-- g-- g-- n-- n-- n--
+n-- n-- n-- g-- g-- u-- g-- g-- u-- g-- g-- gz- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- gz- g-- g-- g-- g-- gt- u-- g-- g-- u-- n-- n-- n--
+u-- n-- n-- gt- g-- g-- g-- g-- gt- g-- g-- gz- g-- g-- g-- g-- g-- lk- g-- g-- g-- g-- g-- gz- g-- gt- g-- g-- u-- g-- g-- g-- u-- gt- n-- U--
+n-- n-- n-- gt- u-- U-- g-- g-- g-- gt- g-- gz- gz- gz- gz- gz- gz- l-- gz- gz- gz- gz- gz- gz- g-- g-- g-- g-- u-- g-- U-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- gt- g-- u-- gt- g-- g-- g-- g-- g-- g-- l-- l-- g-- g-- g-- g-- g-- g-- u-- U-- g-- gt- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- U-- g-- u-- g-- g-- g-- l-- l-- g-- g-- u-- gt- g-- g-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- g-- l-- l-- g-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--

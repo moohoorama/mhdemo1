@@ -1127,7 +1127,7 @@
    "Desc": "행군의 속도를 알리는 군기. 추행진: 매 자기 차례 자신과 주변 8칸 아군의 이동력 +2.",
    "Slot": "accessory",
    "Type": "any",
-   "Icon": "talisman",
+   "Icon": "march_banner",
    "Bonus": [
     0,
     0,
@@ -1367,7 +1367,7 @@
    "Desc": "천하를 제패한 패자의 신검. 일반 공격과 공격 책략이 반드시 회심(치명타)으로 적중한다.",
    "Slot": "weapon",
    "Type": "sword",
-   "Icon": "iron_sword",
+   "Icon": "xuanyuan_sword",
    "Bonus": [
     12,
     0,
@@ -1385,7 +1385,7 @@
    "Desc": "황제의 위엄을 상징하는 황금 갑옷. 최대 병력이 2배로 늘어난다.",
    "Slot": "armor",
    "Type": "armor",
-   "Icon": "diamond",
+   "Icon": "jehwang_armor",
    "Bonus": [
     0,
     12,
@@ -1403,7 +1403,7 @@
    "Desc": "서황이 휘두르던 거대한 도끼. 방어력 저하: 물리 공격이 명중하면 대상의 방어력을 낮춘다.",
    "Slot": "weapon",
    "Type": "spear",
-   "Icon": "halberd",
+   "Icon": "great_axe",
    "Bonus": [
     4,
     0,
@@ -1421,7 +1421,7 @@
    "Desc": "허저가 호치의 괴력으로 휘두르는 육중한 큰 칼. 별다른 기교 없이 압도적인 위력으로 내리친다.",
    "Slot": "weapon",
    "Type": "sword",
-   "Icon": "dao",
+   "Icon": "heavy_blade",
    "Bonus": [
     6,
     0,
@@ -1433,10 +1433,10 @@
   },
   "featherless_arrow": {
    "Name": "몰우전",
-   "Desc": "깃 없이 깎아 던지는 암기. 장풍 2단계: 거리 2의 적에게도 원거리 물리 공격을 날린다.",
+   "Desc": "허저가 한 손에 쥐고 던지는 돌덩이. 장풍 2단계: 거리 2의 적에게도 원거리 물리 공격을 날린다.",
    "Slot": "accessory",
    "Type": "any",
-   "Icon": "talisman",
+   "Icon": "featherless_arrow",
    "Bonus": [
     1,
     0,
@@ -1454,7 +1454,7 @@
    "Desc": "성벽을 먼저 오르던 악진의 창극. 공성: 물리 공격 시 대상의 지형 보정이 100을 넘으면 100으로 본다.",
    "Slot": "weapon",
    "Type": "spear",
-   "Icon": "spear",
+   "Icon": "azure_halberd",
    "Bonus": [
     3,
     0,
@@ -1472,7 +1472,7 @@
    "Desc": "검은 무쇠판을 겹겹이 두른 중갑. 철갑 2단계: 한 번의 피해가 최대 병력 10%를 넘으면 초과분을 절반으로 줄인다.",
    "Slot": "armor",
    "Type": "armor",
-   "Icon": "iron_armor",
+   "Icon": "black_iron_armor",
    "Bonus": [
     0,
     4,
@@ -1490,7 +1490,7 @@
    "Desc": "천자가 정벌을 명하며 내리던 붉은 활과 흰 화살. 부동 공격: 물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다.",
    "Slot": "weapon",
    "Type": "bow",
-   "Icon": "steel_bow",
+   "Icon": "crimson_bow",
    "Bonus": [
     4,
     0,

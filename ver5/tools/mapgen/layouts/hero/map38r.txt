@@ -1,0 +1,26 @@
+# 30x22 연의 38r 맥성 탈출전 · 서쪽 성채 (산길형 · 허허실실 복병)
+# 동쪽 맥성 미표시(이미 탈출 상태), 북쪽 산악 능선(v=0..6), 남쪽 저수(v=17..21)
+# 오군 3단계: 1단계 서성(21,9) -> 2단계 하단 반장(14,14) + 상단 길 없는 우회 평지 Area 6(u=10..17,v=7..9) & 숲 복병 마충(v=5..6) -> 3단계 여몽·육손(4,10..12) + 단일 성 타일(1,11 go-)
+
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n-- n--
+n-- n-- n-- n-- u-- u-- n-- n-- u-- u-- u-- u-- u-- n-- n-- n-- u-- u-- n-- n-- n-- n-- n-- u-- u-- n-- n-- n-- n-- n--
+n-- n-- u-- u-- u-- u-- u-- u-- g-- g-- g-- g-- u-- u-- u-- u-- u-- u-- u-- u-- n-- n-- u-- u-- u-- u-- u-- n-- n-- n--
+u-- u-- u-- g-- g-- g-- g-- g-- g-- g-- gt- gt- gt- gt- gt- gt- gt- g-- g-- u-- u-- u-- g-- g-- g-- u-- u-- u-- u-- u--
+u-- g-- g-- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- gt- g-- g-- g-- g-- g-- gt- gt- g-- u-- u-- u--
+g-- g-- gt- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- gt- g-- g-- gt- gt- g-- g-- gt- g-- g-- g--
+g-- g-- g-- g-- g-- g-- d-r g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- d-r gt- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- g-- g-- g-- u-- n-- n-- u-- l-- l-- l-- l-- g-- g-- l-- l-- l-- g-- g-- g-- g--
+g-- go- l-- l-- l-- l-- l-- g-- g-- l-- l-- g-- g-- g-- u-- n-- u-- l-- g-- g-- g-- g-- g-- g-- g-- l-- l-- l-- l-- l--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- g-- l-- g-- g-- g-- g-- g-- d-r g-- g-- g-- g-- g-- g--
+g-- g-- g-- gt- g-- g-- g-- u-- n-- u-- l-- g-- g-- g-- g-- g-- l-- l-- g-- u-- n-- u-- g-- g-- g-- g-- g-- gt- g-- g--
+g-- g-- g-- g-- gt- g-- g-- g-- n-- u-- l-- l-- l-- l-- l-- l-- l-- g-- d-r n-- n-- g-- g-- gt- g-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- gt- gt- g-- g-- g-- g-- gt- g-- g-- g-- g-- g-- gt- gt- g-- g-- gt- gt- g-- gt- g-- gt- g-- g-- g--
+g-- g-- g-- g-w g-- g-- s-- s-- s-- g-- gt- g-- g-- g-- g-- g-- s-- s-- s-- g-- g-- g-w g-- s-- s-- g-w g-- g-- g-- g--
+s-- s-- g-- g-- g-- s-- w-- w-- w-- s-- g-- g-- g-w s-- s-- s-- w-- w-- w-- s-- g-- g-- s-- w-- w-- s-- s-- g-- g-- g--
+w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- s-- s-- w-- w-- w-- w-- w-- s-- s-- s--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
