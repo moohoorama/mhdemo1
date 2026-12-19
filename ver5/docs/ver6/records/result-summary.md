@@ -2,7 +2,7 @@
 
 - 요청: ver6 육성 개편 전부 구현(테스트 설계·구현·독립 검증 분리, 구현 전 예상값 확정·동결, 미확정 설계 자율 결정·기록, 전 회귀 통과, HTML 보고서)
 - 보고서: [report/ver6-report.html](report/ver6-report.html) · 웹 https://claude.ai/artifact/Km6jM658eV2MsyTdavnNtL
-- 작업 공간: git worktree `~/orca/mhdemo1-ver6`, 브랜치 `ver6-growth`(기준 5bf4146d). **커밋·main 병합 전**(사용자 승인 대기)
+- 작업 공간: git worktree `~/orca/mhdemo1-ver6`, 브랜치 `ver6-growth`. 2026-12-20 커밋 후 portrait-mode 작업 트리 전부와 병합해 **main(ba72fa51)에 fast-forward**(push 안 함, portrait-mode는 37b7670c 유지)
 
 ## 결과 요약
 
@@ -10,7 +10,7 @@
 |---|---|
 | 개편 후 특성 | 195종 · 261단계 (유지 106 · 개편 46 · 신설 29 · 재배치 12 · 통합 2), 삭제·통합 단계 42 |
 | ver6 사례 | 730건 모두 통과 (동결 699 + 보충 31), 구현 전 통과 사례의 회귀 0, 동결 해시 일치(정오표 반영) |
-| 전 패키지 회귀 | 기준선(개편 전부터 실패) 밖 새 실패 0 — core·content·scenes·scenemap·scenegraph·ai·autoplay·cli·cloudsave·duel·duelview·mapedit·replay·session·sprite·storage·assetpack·gui, build·vet 통과 |
+| 전 패키지 회귀 | core·content·scenes·scenemap·scenegraph·ai·autoplay·cli·cloudsave·duel·duelview·mapedit·replay·session·sprite·storage·assetpack·build·vet: 기준선 밖 새 실패 0. gui 267개(25개씩 끝까지): 새 실패 1 — TestGlyphAtlasCoversScreenText(새 이름표 격려·침식·반전의 붓글씨 글자 없음, P-500) |
 | 설계 결정 | 246건 (결정사항.md) |
 | 문제 기록 | 95건 (문제와해결.md) |
 | 기존 테스트 변경 | 50건, 전부 기획·명세 근거 확인 (기존테스트변경.md) |
@@ -42,8 +42,7 @@
 
 ## 남은 일 (사용자 결정 필요)
 
-- 워크트리 변경을 커밋하고 portrait-mode에 병합할지
+- 빠진 붓글씨 8자(려·침·식·전·무·적·살·연) 그려 넣기(TestGlyphAtlasCoversScreenText)
 - 1막 난이도 상승(B10 +6 → +8, B15 +3 → +6) 조정 여부
 - 학습형 AI 가중치 재학습(cmd/_aideep)
-- Go 빌드 캐시(15GB) 정리로 디스크 확보
 - 게임 화면 캡처 확인(인덕 범위·재기 표시·새 상태 이름표)
