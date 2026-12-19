@@ -1249,6 +1249,9 @@ func (g *Game) showStrike(attacker *unitVis, events []core.Event) {
 				g.say(t, "막음!")
 			}
 		case "heal":
+			if e.Text != "" { // shown by the event it rides with (recover-hp, item, pouch-heal)
+				break
+			}
 			if t != nil {
 				t.shownHP = min(t.maxHP, t.shownHP+e.Amount)
 			}

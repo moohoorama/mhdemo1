@@ -7,7 +7,7 @@ import (
 func init() { demos["deputy_trait"] = demoDeputyTrait }
 
 // demoDeputyTrait shows the party trait tab when the officer's deputy already holds both a non-stacking trait
-// (siegecraft) and a stacking stat-increase trait (attack_increase): frame 140 picks siegecraft (deputy-blue
+// (siegecraft) and a stat-increase trait (agility_increase): frame 140 picks siegecraft (deputy-blue
 // dashed chip + warning note), frame 180 opens the duplicate-trait confirmation popup over it.
 func demoDeputyTrait(d *Demo) error {
 	d.stage = "exit:주점"
@@ -32,7 +32,7 @@ func demoDeputyTrait(d *Demo) error {
 					core.Character{
 						ID: "gaoshun", Def: "gaoshun", Class: "heavy_infantry", Level: 47,
 						Equipment: map[string]string{},
-						Learned:   []string{"siegecraft", "attack_increase"},
+						Learned:   []string{"siegecraft", "agility_increase"},
 					},
 				)
 			})

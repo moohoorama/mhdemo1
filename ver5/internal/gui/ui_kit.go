@@ -916,6 +916,7 @@ var needLabels = map[string]string{
 	content.NeedSpell: "책략", content.NeedSingleSpell: "단일 대상 책략", content.NeedDebuff: "약화·계략",
 	content.NeedSpellOf + content.SpellAttack: "공격 책략", content.NeedSpellOf + content.SpellScheme: "계략",
 	content.NeedSpellOf + content.SpellHeal: "회복 책략", content.NeedSpellOf + content.SpellBuff: "강화 책략",
+	content.NeedSpellOf + content.SpellSupport: "독려·상태이상치료 책략", content.NeedKnockback: "밀어내기 수단",
 }
 
 // traitNeeds says what trait id needs of its holder's unit, as "기병 · 원거리 사격", "" when nothing.

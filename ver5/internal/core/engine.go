@@ -32,15 +32,41 @@ type Engine struct {
 	castMP           int
 	reprisalActor    string
 	reprisalBonus    float64
-	immortal         string        // who no blow brings below 1 HP (SetImmortal, simulators only)
-	unchecked        bool          // a test fixture that bends the rules: Apply skips the restore check of tests
-	onApply          func(Command) // told every operation done on the engine (OnApply), for tapes
-	history          *History      // where every operation done on the engine is kept (Record)
+	aimAt            string            // the target of the ordered attack under way whose first blow still takes aimShare
+	aimShare         float64           // what 재기 and 격려 add to that blow, taken out as the attack began
+	critLanded       bool              // a critical of the ordered attack under way hurt someone (전의)
+	sweeping         bool              // 요극 is striking: its blows are no first blow of an ordered attack (질주)
+	exposed          map[string]bool   // the foes 허점 already slowed in the ordered attack under way, once each
+	frees            map[string]string // the free trait of each class asked so far (freeTrait)
+	immortal         string            // who no blow brings below 1 HP (SetImmortal, simulators only)
+	unchecked        bool              // a test fixture that bends the rules: Apply skips the restore check of tests
+	onApply          func(Command)     // told every operation done on the engine (OnApply), for tapes
+	history          *History          // where every operation done on the engine is kept (Record)
 	// the experience a command earns, gathered by officer and given at its end in one sum each (Apply)
 	pooling   bool
 	pool      map[string]int
 	pooled    []string
 	readCache *engineReadCache
+	pinned    map[rollKind]int // tests only, never in the state: a roll of a pinned kind takes this value (roll)
+}
+
+// rollKind is a chance roll a test may pin: a blow's hit, critical and double rolls and a support or status
+// spell's hit roll. Every other roll draws from rand.
+type rollKind uint8
+
+const (
+	rollHit rollKind = iota
+	rollCrit
+	rollDouble
+	rollSpellHit
+)
+
+// roll draws a roll of kind k below n, or takes the value a test pinned for k without moving the RNG.
+func (e *Engine) roll(k rollKind, n int) int {
+	if v, ok := e.pinned[k]; ok {
+		return v % n
+	}
+	return e.rand(n)
 }
 
 func copyOf[T any](v T) T { b, _ := json.Marshal(v); var c T; _ = json.Unmarshal(b, &c); return c }
@@ -317,7 +343,7 @@ func (e *Engine) addCharacterAt(id, def string, level int) *Character {
 		return c
 	}
 	d := e.data.Characters[def]
-	c := Character{ID: id, Def: def, Class: e.promotedAt(def, d.Class, level), Level: level, Points: e.data.Rules.PointsPerLevel * (level - 1), Temp: d.Template, Equipment: map[string]string{}, Learned: []string{}}
+	c := Character{ID: id, Def: def, Class: e.promotedAt(def, d.Class, level), Level: level, Points: e.data.Rules.PointsPerLevel * level, Temp: d.Template, Equipment: map[string]string{}, Learned: []string{}}
 	for _, eq := range d.Equipment {
 		c.Equipment[e.data.Equipment[eq].Slot] = eq
 	}
@@ -400,7 +426,7 @@ func (e *Engine) Apply(c Command) (r Result, err error) {
 		}
 	}()
 	t := fromState(e.data, e.Snapshot())
-	t.lastActor, t.immortal, t.unchecked, t.OnLine = c.Actor, e.immortal, e.unchecked, e.OnLine // the hook hears the lines as execute says them
+	t.lastActor, t.immortal, t.unchecked, t.OnLine, t.pinned = c.Actor, e.immortal, e.unchecked, e.OnLine, e.pinned // the hook hears the lines as execute says them
 	t.pooling = true
 	if err = t.execute(c); err != nil {
 		return Result{}, err
@@ -454,7 +480,7 @@ func (e *Engine) checkInMap() error {
 
 // replace makes e the engine t, keeping what lives outside the state (SetImmortal).
 func (e *Engine) replace(t *Engine) {
-	t.immortal, t.unchecked, t.onApply, t.history, t.OnLine = e.immortal, e.unchecked, e.onApply, e.history, e.OnLine
+	t.immortal, t.unchecked, t.onApply, t.history, t.OnLine, t.pinned = e.immortal, e.unchecked, e.onApply, e.history, e.OnLine, e.pinned
 	*e = *t
 }
 
@@ -536,7 +562,9 @@ func innate(c *Character) []string {
 	return *c.TraitsOverride
 }
 
-// traits is every trait the character has: innate (or set by its stage), learned, given by equipment, and the deputy's own.
+// traits is every trait the character has: innate (or set by its stage), learned, its class line's free one, given
+// by equipment, and the deputy's own (innate, learned and free, not its equipment's); of one group only the highest
+// stage counts, wherever it comes from.
 func (e *Engine) traits(c *Character) []string {
 	if e.readCache != nil && c != nil && e.char(c.ID) == c {
 		if cached, ok := e.readCache.traits[c.ID]; ok {
@@ -554,12 +582,14 @@ func (e *Engine) traits(c *Character) []string {
 	}
 	add(innate(c))
 	add(c.Learned)
+	if f := e.freeTrait(c.Class); f != "" {
+		add([]string{f})
+	}
 	for _, eq := range c.Equipment {
 		add(e.data.Equipment[eq].Traits)
 	}
 	if d := e.char(c.Deputy); d != nil && !d.Dead {
-		add(innate(d))
-		add(d.Learned)
+		add(e.DeputyTraits(d.ID))
 	}
 	out = e.data.TraitHighest(out)
 	slices.Sort(out)
@@ -569,6 +599,20 @@ func (e *Engine) traits(c *Character) []string {
 		e.readCache.traits[c.ID] = res
 	}
 	return res
+}
+
+// freeTrait is the trait a character serving in class holds for free (content.Data.FreeTrait), kept by the engine
+// as it is asked for every trait lookup and the class lines do not change while the engine stands.
+func (e *Engine) freeTrait(class string) string {
+	if f, ok := e.frees[class]; ok {
+		return f
+	}
+	if e.frees == nil {
+		e.frees = map[string]string{}
+	}
+	f := e.data.FreeTrait(class)
+	e.frees[class] = f
+	return f
 }
 
 // fx totals one trait effect over the unit's traits and the stances its statuses put on it.
@@ -581,37 +625,64 @@ func (e *Engine) fx(u *Unit, key string) float64 {
 	}
 	return n
 }
+
+// fxOf totals one trait effect over the character's active traits: different traits add up, a group counts once.
 func (e *Engine) fxOf(c *Character, key string) float64 {
 	if e.readCache != nil && c != nil && e.char(c.ID) == c {
 		return e.cachedCharFX(c)[key]
 	}
 	n := 0.0
-	for _, id := range e.traits(c) {
-		if v := e.data.Traits[id].Effects[key]; v != 0 {
-			n += v
-		}
-	}
-	if strings.HasPrefix(key, content.FxStatIncrease) {
-		if d := e.char(c.Deputy); d != nil && !d.Dead {
-			var dupBuf [16]string
-			dup := dupBuf[:0]
-			cInnate := innate(c)
-			addDup := func(s []string) {
-				for _, t := range s {
-					if slices.Contains(dup, t) {
-						continue
-					}
-					if slices.Contains(cInnate, t) || slices.Contains(c.Learned, t) {
-						n += e.data.Traits[t].Effects[key]
-						dup = append(dup, t)
-					}
-				}
-			}
-			addDup(innate(d))
-			addDup(d.Learned)
-		}
+	for _, id := range e.activeTraits(c) {
+		n += e.data.Traits[id].Effects[key]
 	}
 	return n
+}
+
+// activeTraits are the traits whose effects work for the character now: all it has but those idle for want of
+// what their Needs ask of its unit (TraitIdle), a deputy's judged by the unit it rides with. The spells a Need
+// asks for are those the traits working without spells open (skillsFrom), as no trait that needs a spell opens one.
+func (e *Engine) activeTraits(c *Character) []string {
+	all := e.traits(c)
+	var body map[string]bool // what the unit meets without its spells
+	var idle, pending []int  // idle for good, and waiting on spells
+	for i, t := range all {
+		if needs := e.data.Traits[t].Needs; len(needs) > 0 {
+			if body == nil {
+				body = e.abilitiesOf(c, all, nil)
+			}
+			switch {
+			case meetsNeeds(body, needs):
+			case slices.ContainsFunc(needs, spellNeed):
+				pending = append(pending, i)
+			default:
+				idle = append(idle, i)
+			}
+		}
+	}
+	if len(pending) > 0 {
+		base := make([]string, 0, len(all))
+		for i, t := range all {
+			if !slices.Contains(idle, i) && !slices.Contains(pending, i) {
+				base = append(base, t)
+			}
+		}
+		full := e.abilitiesOf(c, all, e.skillsFrom(c, base))
+		for _, i := range pending {
+			if !meetsNeeds(full, e.data.Traits[all[i]].Needs) {
+				idle = append(idle, i)
+			}
+		}
+	}
+	if len(idle) == 0 {
+		return all
+	}
+	out := make([]string, 0, len(all))
+	for i, t := range all {
+		if !slices.Contains(idle, i) {
+			out = append(out, t)
+		}
+	}
+	return out
 }
 func (e *Engine) has(u *Unit, key string) bool { return e.fx(u, key) != 0 }
 
@@ -626,33 +697,24 @@ func (e *Engine) ownFx(c *Character, key string) float64 {
 }
 func (e *Engine) hasTrait(c *Character, t string) bool { return contains(e.traits(c), t) }
 
-// TraitCost returns the points officer id pays to learn trait tid, after own 괄목상대 discount (min 100).
+// TraitCost returns the points officer id pays to learn trait tid.
 func (e *Engine) TraitCost(id, tid string) int {
-	t, ok := e.data.Traits[tid]
-	if !ok {
-		return 0
-	}
-	cost := t.Cost
-	if cost <= 0 {
-		return 0
-	}
-	if o := e.char(id); o != nil {
-		if disc := int(e.ownFx(o, content.FxTraitDiscount)); disc > 0 {
-			cost = max(100, cost-disc)
-		}
-	}
-	return cost
+	return max(e.data.Traits[tid].Cost, 0)
 }
 
 // learnable lists the traits the character may learn now: in the learn pool (including tiered upgrades of pool/learned traits),
-// class tier & class-only requirements met, prerequisites met, not yet held itself.
+// class tier & class-only requirements met, prerequisites met, not yet held itself (its line's free trait included).
 func (e *Engine) learnable(c *Character) []string {
+	free := e.freeTrait(c.Class)
 	self := map[string]bool{}
 	for _, id := range innate(c) {
 		self[id] = true
 	}
 	for _, id := range c.Learned {
 		self[id] = true
+	}
+	if free != "" {
+		self[free] = true
 	}
 	for _, eq := range c.Equipment {
 		for _, id := range e.data.Equipment[eq].Traits {
@@ -669,6 +731,9 @@ func (e *Engine) learnable(c *Character) []string {
 	}
 	for _, t := range e.def(c).Learn {
 		addWithFamily(t)
+	}
+	if free != "" {
+		addWithFamily(free)
 	}
 	for _, t := range e.class(c).AllPool() {
 		addWithFamily(t)
@@ -717,13 +782,24 @@ func attributes(a [6]float64) (out [6]int) {
 	return out
 }
 
-// skills is every skill the character may use: given by class and equipment, or opened by its traits.
+// skills is every skill the character may use: given by class and equipment, or opened by the traits that work for
+// it now (an idle trait opens none, D-308).
 func (e *Engine) skills(c *Character) []string {
 	if e.readCache != nil && c != nil && e.char(c.ID) == c {
 		if cached, ok := e.readCache.skills[c.ID]; ok {
 			return cached
 		}
 	}
+	res := e.skillsFrom(c, e.activeTraits(c))
+	if e.readCache != nil && c != nil && e.char(c.ID) == c {
+		e.readCache.skills[c.ID] = res
+	}
+	return res
+}
+
+// skillsFrom is every skill the character may use holding the traits owned: given by class and equipment, or
+// opened by those traits.
+func (e *Engine) skillsFrom(c *Character, owned []string) []string {
 	var buf [32]string
 	out := buf[:0]
 	add := func(id string) {
@@ -740,7 +816,6 @@ func (e *Engine) skills(c *Character) []string {
 			add(s)
 		}
 	}
-	owned := e.traits(c)
 	hasReq := func(t string, exact bool) bool {
 		if exact {
 			return slices.Contains(owned, t)
@@ -778,12 +853,7 @@ func (e *Engine) skills(c *Character) []string {
 		}
 	}
 	slices.Sort(out)
-	res := make([]string, len(out))
-	copy(res, out)
-	if e.readCache != nil && c != nil && e.char(c.ID) == c {
-		e.readCache.skills[c.ID] = res
-	}
-	return res
+	return slices.Clone(out)
 }
 
 // unitSkills is every skill unit u may use right now: its character's own skills plus,
@@ -1189,9 +1259,7 @@ func (e *Engine) execute(c Command) error {
 	}
 	switch c.Kind {
 	case "wait":
-		for _, pk := range []string{"prep_pierce", "prep_cross_shot", "prep_sure_crit", "prep_sure_double"} {
-			delete(u.Status, pk)
-		}
+		dropPrep(u)
 		delete(u.Status, "reprisal")
 		u.Moved = true
 		u.MovedFrom = nil
@@ -1247,9 +1315,7 @@ func (e *Engine) execute(c Command) error {
 				u.Prepped = true
 				return nil
 			}
-			for _, pk := range []string{"prep_pierce", "prep_cross_shot", "prep_sure_crit", "prep_sure_double"} {
-				delete(u.Status, pk)
-			}
+			dropPrep(u)
 			delete(u.Status, "reprisal")
 			u.Moved, u.Acted, u.Done = true, true, true
 			u.MovedFrom = nil
@@ -1258,6 +1324,16 @@ func (e *Engine) execute(c Command) error {
 		return err
 	}
 	return fail("UnknownCommand")
+}
+
+// dropPrep takes off the unit the states its prep skills left for this turn's action (prep_*, and a buff only a
+// prep put on it: Status.Prep): its action is over.
+func dropPrep(u *Unit) {
+	for k, st := range u.Status {
+		if strings.HasPrefix(k, "prep_") || st.Prep {
+			delete(u.Status, k)
+		}
+	}
 }
 
 func (e *Engine) flushPendingLearning() {
@@ -1647,6 +1723,13 @@ func (e *Engine) turnBuffs(u *Unit) map[string]int {
 	for _, id := range []string{"physical_guard", "magic_guard"} {
 		if e.has(u, content.FxTurnBuff+id) {
 			out[id] = 1
+		}
+	}
+	if e.weather() == "rain" { // 수영
+		for id := range content.StatStatuses {
+			if e.has(u, content.FxRainBuff+id) {
+				out[id] = e.data.Rules.BuffPercent
+			}
 		}
 	}
 	return out

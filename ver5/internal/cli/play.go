@@ -370,7 +370,11 @@ func (p *player) unitScreen(o core.Observation) {
 		p.battleScreen(o)
 		return
 	}
-	p.printf("\n%s Lv%d (%d,%d) HP %d/%d MP %d/%d · 공격 %d 방어 %d 정신 %d 민첩 %d 사기 %d · 특성 %s\n", u.Name, u.Level, u.X, u.Y, u.HP, u.Stats.MaxHP, u.MP, u.Stats.MaxMP, u.Stats.Attack, u.Stats.Defense, u.Stats.Mind, u.Stats.Agility, u.Stats.Morale, p.traitNames(u.Traits))
+	held := ""
+	if n := u.ComebackPercent(); n > 0 {
+		held = fmt.Sprintf(" · 재기 +%d%%", n)
+	}
+	p.printf("\n%s Lv%d (%d,%d) HP %d/%d MP %d/%d · 공격 %d 방어 %d 정신 %d 민첩 %d 사기 %d · 특성 %s%s\n", u.Name, u.Level, u.X, u.Y, u.HP, u.Stats.MaxHP, u.MP, u.Stats.MaxMP, u.Stats.Attack, u.Stats.Defense, u.Stats.Mind, u.Stats.Agility, u.Stats.Morale, p.traitNames(u.Traits), held)
 	count := map[string]int{}
 	for _, c := range p.s.Engine.LegalActions(u.ID).Commands {
 		count[c.Kind]++
@@ -506,7 +510,9 @@ func (p *player) events(evs []core.Event) {
 		case "miss":
 			p.printf("  %s → %s 빗나감\n", name(e.Actor), name(e.Target))
 		case "heal":
-			p.printf("  %s → %s %d 회복\n", name(e.Actor), name(e.Target), e.Amount)
+			if e.Text == "" { // one that rides with another event (recover-hp, item, pouch-heal) is printed by it
+				p.printf("  %s → %s %d 회복\n", name(e.Actor), name(e.Target), e.Amount)
+			}
 		case "pouch-heal":
 			if e.Target != "" {
 				p.printf("  %s %s의 콩 나눠 받아 %d 회복\n", name(e.Actor), name(e.Target), e.Amount)

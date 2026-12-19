@@ -5,7 +5,7 @@
    "Desc": "대각선 인접 칸도 공격한다(4방 → 8방). 장창·장풍과 함께면 공격 범위가 마름모가 된다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "diagonal": 1
    },
@@ -18,7 +18,7 @@
    "Desc": "상하좌우로 2칸까지 찌른다(근접 판정). 공격 범위가 큰 십자가 된다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "long_reach": 1
    },
@@ -31,7 +31,7 @@
    "Desc": "대각공격과 장창(직선 2칸) 범위를 함께 얻는다. 전부 근접 판정.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "palm_melee": 1
    },
@@ -43,7 +43,7 @@
   },
   "relentless": {
    "Name": "연전",
-   "Desc": "연전 준비병법 사용(MP 28). 이번 턴 공격이 연속공격 확정.",
+   "Desc": "연전 준비병법(병법치 28): 이번 차례 물리 공격이 반드시 연속공격한다.",
    "Kind": "tactic",
    "Tone": "attack",
    "Cost": 1000,
@@ -53,7 +53,7 @@
   },
   "deadly": {
    "Name": "필살",
-   "Desc": "필살 준비병법 사용(MP 32). 이번 턴 공격이 물리 치명타 확정.",
+   "Desc": "필살 준비병법(병법치 32): 이번 차례 물리 공격이 반드시 치명타가 된다.",
    "Kind": "tactic",
    "Tone": "attack",
    "Cost": 1000,
@@ -62,13 +62,13 @@
    "Stage": 1
   },
   "crit_boost": {
-   "Name": "치명타강화",
-   "Desc": "치명타 배율 150%→170%.",
+   "Name": "치명타지원",
+   "Desc": "물리 공격과 공격 책략의 치명타율 +20%p.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "crit_boost": 0.2
+    "crit_chance": 20
    },
    "Group": "crit_boost",
    "Stage": 1
@@ -78,7 +78,7 @@
    "Desc": "원거리·인접을 가리지 않고, 사거리와 관계없이 모든 물리 공격에 반격한다. 책략에는 반응하지 않는다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "retaliate": 1
    }
@@ -93,17 +93,16 @@
     "assist": 0.35
    },
    "Group": "assist",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "ambush_crit": {
    "Name": "난전",
-   "Desc": "산·숲에서 주는 물리 피해 +15%.",
+   "Desc": "산·숲에 서서 주는 물리 피해 +30%p.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "dmg_ambush": 0.15
+    "dmg_ambush": 0.3
    },
    "Group": "ambush_crit",
    "Stage": 1
@@ -113,18 +112,17 @@
    "Desc": "찔러공격 준비병법 사용(MP 24). 이번 턴 공격이 대상 뒤 적에게 35% 피해.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "pierce",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "breakthrough": {
    "Name": "돌파",
    "Desc": "물리 공격의 첫 타가 명중하면 대상을 뒤로 1칸 밀어낸다. 밀 수 없으면 그 타격의 피해 +25%.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "knockback": 0.25
    }
@@ -134,22 +132,22 @@
    "Desc": "물리 공격 시 대상 지형 보정 상한 100%.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "terrain_cap": 1.0
    },
    "Group": "siegecraft",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "venom": {
    "Name": "독공",
-   "Desc": "물리 공격 또는 적 대상 책략 명중 시 독 부여(독으로 퇴각 불가).",
+   "Desc": "물리 공격 또는 적 대상 책략이 명중하면 독(3턴)을 건다. 자신이 건 독의 피해 2배(독으로는 퇴각하지 않는다).",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "poison_on_hit": 1
+    "poison_on_hit": 1,
+    "poison_boost": 1
    },
    "Group": "venom",
    "Stage": 1
@@ -164,41 +162,41 @@
     "life_steal": 0.1
    },
    "Group": "drain",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "vital_strike": {
    "Name": "급소",
-   "Desc": "물리 공격이 빗나가도 35% 피해.",
+   "Desc": "물리 타격이 빗나가도 그 피해의 70%를 준다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
-    "miss_half": 0.35
+    "miss_half": 0.7
    },
    "Group": "vital_strike",
    "Stage": 1
   },
   "hundred_foes": {
    "Name": "일당백",
-   "Desc": "주변 8칸 적 1기당 방어력 +3%.",
+   "Desc": "주변 8칸의 적 1명마다 방어력 +4%.",
    "Kind": "talent",
    "Tone": "guard",
    "Cost": 1000,
    "Effects": {
-    "surrounded_defense": 0.03
+    "surrounded_defense": 0.04
    },
    "Group": "hundred_foes",
    "Stage": 1
   },
   "intimidate": {
    "Name": "위압",
-   "Desc": "적 퇴각 시 주변 8칸 적 공격력 저하.",
+   "Desc": "적을 격퇴하면 그 주변 8칸 적의 공격력·사기를 낮춘다.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "rout:attack": 1
+    "rout:attack": 1,
+    "rout:morale": 1
    },
    "Group": "intimidate",
    "Stage": 1
@@ -231,7 +229,7 @@
    "Desc": "이번 차례 이동 1칸당 물리 명중 +3%p.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "charge_accuracy": 3
    },
@@ -240,48 +238,48 @@
   },
   "fallen_phoenix": {
    "Name": "낙봉",
-   "Desc": "문관 대상 물리 피해 +15%.",
+   "Desc": "문관 병종에게 주는 물리 피해 +30%p.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "dmg_vs_scholar": 0.15
+    "dmg_vs_scholar": 0.3
    },
    "Group": "fallen_phoenix",
    "Stage": 1
   },
   "anti_cavalry": {
    "Name": "대기병 전술",
-   "Desc": "기병 대상 물리 피해 +15%.",
+   "Desc": "기병에게 주는 물리 피해 +30%p.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "dmg_vs_mounted": 0.15
+    "dmg_vs_mounted": 0.3
    },
    "Group": "anti_cavalry",
    "Stage": 1
   },
   "pursuit": {
    "Name": "추살",
-   "Desc": "적 병력 50% 이하 대상 물리 피해 +15%.",
+   "Desc": "병력이 절반 이하인 적에게 주는 물리 피해 +30%p.",
    "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "dmg_vs_wounded": 0.15
+    "dmg_vs_wounded": 0.3
    },
    "Group": "pursuit",
    "Stage": 1
   },
   "opening": {
    "Name": "개전",
-   "Desc": "대상 병력 75% 초과분만큼 피해 증가.",
+   "Desc": "공격 직전 대상의 병력이 75% 이상이면 피해 +30%p.",
    "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "opening": 1,
+    "opening_flat": 0.3,
     "opening_threshold": 0.75
    },
    "Group": "opening",
@@ -297,8 +295,7 @@
     "low_hp_attack": 1
    },
    "Group": "do_or_die",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "bodyguard": {
    "Name": "호위",
@@ -315,7 +312,7 @@
    "Desc": "모든 병종 이동력 +1.",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "move": 1
    },
@@ -327,59 +324,36 @@
    "Desc": "물리 공격 명중률 +5%p.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
     "accuracy": 5
    },
    "Group": "accuracy_up",
    "Stage": 1
   },
-  "evade_up": {
-   "Name": "회피율보조",
-   "Desc": "적 물리 공격 명중률 -5%p.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 500,
-   "Effects": {
-    "evade": 5
-   },
-   "Group": "evade_up",
-   "Stage": 1
-  },
   "highland_shot": {
-   "Name": "고지 사격",
+   "Name": "고지사격",
    "Desc": "구릉에서 원거리 사거리 +2.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "highland_reach": 2
    },
-   "Group": "highland_shot",
-   "Stage": 1,
-   "MinClassTier": 1,
    "Needs": [
     "ranged"
-   ]
-  },
-  "grass_footing": {
-   "Name": "초원지형보조",
-   "Desc": "나무·마을·주둔지가 없는 맨 초원에 서면 지형 보정 +5%(공격·방어 모두).",
-   "Kind": "talent",
-   "Tone": "move",
-   "Cost": 500,
-   "Effects": {
-    "grass_factor": 0.05
-   }
+   ],
+   "Group": "highland_shot",
+   "Stage": 1
   },
   "terrain_footing": {
    "Name": "전지형보조",
-   "Desc": "어느 지형에 서든 지형 보정 +5%(공격·방어 모두).",
+   "Desc": "어느 지형에 서든 지형 보정 +10%(공격·방어 모두).",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "terrain_factor": 0.05
+    "terrain_factor": 0.1
    }
   },
   "spell_root": {
@@ -387,7 +361,7 @@
    "Desc": "단일 부동 책략 사용.",
    "Kind": "strategy",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {}
   },
   "rough_terrain": {
@@ -416,10 +390,10 @@
   },
   "swiftness": {
    "Name": "속공",
-   "Desc": "속공 준비병법 사용(MP 28). 자신의 이동력 +2.",
+   "Desc": "속공 준비병법(병법치 28): 자신의 공격력을 3턴 강화하고 이번 차례 이동력 +2.",
    "Kind": "tactic",
    "Tone": "move",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "swiftness",
    "Stage": 1
@@ -429,7 +403,7 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군 이동력 +2(1턴).",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_haste_self": 2
    }
@@ -439,7 +413,7 @@
    "Desc": "기병이면 2칸 거리에 사격할 수 있다(원거리 판정).",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "mounted_range": 2
    },
@@ -457,8 +431,7 @@
     "bulwark": 0.2
    },
    "Group": "iron_armor",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "diamond": {
    "Name": "금강",
@@ -470,21 +443,19 @@
     "double_ward": 1
    },
    "Group": "diamond",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "hold_ground": {
    "Name": "진지고수",
-   "Desc": "이동 없이 턴 종료 시 다음 자기 차례까지 방어력 +10%.",
+   "Desc": "이동하지 않고 차례를 마치면 다음 자기 차례까지 방어력 +20%.",
    "Kind": "talent",
    "Tone": "guard",
    "Cost": 1000,
    "Effects": {
-    "hold_ground": 0.1
+    "hold_ground": 0.2
    },
    "Group": "hold_ground",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "composure": {
    "Name": "침착",
@@ -501,7 +472,7 @@
    "Desc": "전투 중 처음 병력 0이 되면 1로 버티고 다음 자기 차례까지 피해를 받지 않는다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 2000,
+   "Cost": 1000,
    "Effects": {
     "last_stand_invuln": 1
    }
@@ -511,7 +482,7 @@
    "Desc": "공격 책략을 시전자에게 반사.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
     "reflect": 1
    },
@@ -523,7 +494,7 @@
    "Desc": "적의 공격·상태이상·디버프 책략을 받지 않는다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "dispel": 1
    }
@@ -533,7 +504,7 @@
    "Desc": "본인이 상태이상·약화에 걸리지 않는다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "status_immune": 1
    }
@@ -543,7 +514,7 @@
    "Desc": "받는 책략 피해 -30%(상시 패시브).",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "magic_ward_passive": 0.3
    }
@@ -558,8 +529,7 @@
     "cost_reduce": 0.25
    },
    "Group": "half_cost",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "cunning": {
    "Name": "귀모",
@@ -575,11 +545,11 @@
    ]
   },
   "feint": {
-   "Owner": "caocao",
    "Name": "허실",
    "Desc": "공격 책략이 반드시 명중한다.",
    "Kind": "talent",
    "Tone": "craft",
+   "Owner": "caocao",
    "Cost": 1000,
    "Effects": {
     "spell_sure": 1
@@ -589,20 +559,20 @@
    ]
   },
   "confusion_debate": {
-   "Requires": [
-    "stratagem"
-   ],
-   "Owner": "guojia",
    "Name": "논변",
    "Desc": "단일 혼란 책략이 반드시 명중한다.",
    "Kind": "talent",
    "Tone": "craft",
+   "Owner": "guojia",
    "Cost": 1000,
    "Effects": {
     "confusion_sure": 1
    },
    "Needs": [
     "spell:scheme"
+   ],
+   "Requires": [
+    "stratagem"
    ]
   },
   "firecraft": {
@@ -611,44 +581,66 @@
    "Kind": "talent",
    "Tone": "craft",
    "Cost": 1000,
-   "Requires": [
-    "fire"
-   ],
    "Effects": {
     "crit:fire": 1
-   }
+   },
+   "Needs": [
+    "spell:attack"
+   ],
+   "Requires": [
+    "fire"
+   ]
   },
   "spell_slowness": {
    "Name": "이동속도 저하",
    "Desc": "물리 공격 또는 공격 책략 명중 시 이동력 -2.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "ranged_slow": 2,
     "spell_slow": 2
-   }
+   },
+   "Group": "spell_slowness",
+   "Stage": 1
+  },
+  "spell_slowness_2": {
+   "Name": "이동속도 저하",
+   "Desc": "물리 공격 또는 공격 책략 명중 시 이동력 -3.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "ranged_slow": 3,
+    "spell_slow": 3
+   },
+   "Group": "spell_slowness",
+   "Stage": 2,
+   "MinClassTier": 2,
+   "Requires": [
+    "spell_slowness"
+   ]
   },
   "deep_scheme": {
    "Name": "심모",
-   "Desc": "성공한 책략이 반드시 치명타.",
+   "Desc": "지력이 자신보다 낮은 적에게 거는 적대 책략은 반드시 성공하고, 공격 책략은 반드시 치명타가 된다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
-    "spell_crit": 1
+    "scheme_vs_dull": 1
    },
    "Needs": [
-    "spell:attack"
+    "spell:attack|spell:scheme"
    ]
   },
   "chain": {
-   "Owner": "pangtong",
    "Name": "연환",
    "Desc": "단일 대상 책략(공격·상태이상·버프·회복)이 대상 주변 8칸의 같은 편 중 병력이 가장 적은 1기에게도 걸린다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1200,
+   "Owner": "pangtong",
+   "Cost": 1000,
    "Effects": {
     "chain": 1
    },
@@ -661,22 +653,22 @@
    "Desc": "화염계 책략의 위력 +20%, 반드시 성공하고 반드시 치명타.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1500,
-   "Requires": [
-    "fire"
-   ],
+   "Cost": 1000,
    "Effects": {
     "power:fire": 0.2,
     "sure:fire": 1,
     "crit:fire": 1
-   }
+   },
+   "Requires": [
+    "fire"
+   ]
   },
   "blood_pay": {
    "Name": "고육",
    "Desc": "병법치가 모자라면 모자란 양의 10배만큼 병력으로 대신 낸다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "blood_cost": 10
    }
@@ -691,22 +683,12 @@
     "blend_bonus": 1
    }
   },
-  "rapid_growth": {
-   "Name": "괄목상대",
-   "Desc": "습득 후 본인이 다른 특성·강화를 살 때마다 비용 200 할인(최소 100).",
-   "Kind": "talent",
-   "Tone": "craft",
-   "Cost": 1000,
-   "Effects": {
-    "trait_discount": 200
-   }
-  },
   "break_formation": {
    "Name": "파진",
    "Desc": "책략에 맞은 적의 버프를 모두 지운다.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "dispel_buffs": 1
    },
@@ -732,29 +714,19 @@
    "Kind": "talent",
    "Tone": "craft",
    "Cost": 1000,
-   "Requires": [
-    "water"
-   ],
    "Effects": {
     "crit:water": 1
-   }
-  },
-  "chivalry": {
-   "Name": "의협",
-   "Desc": "자기 차례 시작 자신의 잃은 병력의 20% 회복.",
-   "Kind": "talent",
-   "Tone": "heal",
-   "Cost": 1000,
-   "Effects": {
-    "wound_regen": 0.2
-   }
+   },
+   "Requires": [
+    "water"
+   ]
   },
   "taoism": {
    "Name": "도술",
    "Desc": "자기 차례 시작 인접 아군 각자의 잃은 병력 20% 회복.",
    "Kind": "talent",
    "Tone": "heal",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_wound_heal": 0.2
    }
@@ -773,18 +745,18 @@
    ]
   },
   "benevolence": {
-   "Owner": "liubei",
    "Name": "용인술",
    "Desc": "부관 능력치를 섞을 때 부관의 모든 능력치를 +10으로 본다.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 700,
-   "Requires": [
-    "deputy_appoint"
-   ],
+   "Owner": "liubei",
+   "Cost": 1000,
    "Effects": {
     "deputy_plus": 10
-   }
+   },
+   "Requires": [
+    "deputy_appoint"
+   ]
   },
   "medicine": {
    "Name": "의술",
@@ -792,14 +764,14 @@
    "Kind": "talent",
    "Tone": "heal",
    "Cost": 1000,
-   "Requires": [
-    "relief"
-   ],
    "Effects": {
     "heal_bonus": 0.5
    },
    "Needs": [
     "spell:heal"
+   ],
+   "Requires": [
+    "relief"
    ]
   },
   "supply": {
@@ -807,7 +779,7 @@
    "Desc": "쓴 아이템이 대상 주변 8칸의 아군 중 병력이 가장 적은 1기에게도 적용된다.",
    "Kind": "talent",
    "Tone": "heal",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "item_share": 1
    }
@@ -837,7 +809,7 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군 순발력 강화(1턴).",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_buff_self:agility": 1
    }
@@ -847,7 +819,7 @@
    "Desc": "부관을 둘 수 있다. 부관의 능력치와 특성이 주장을 돕는다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
     "deputy_appoint": 1
    },
@@ -858,7 +830,7 @@
    "Desc": "병종의 무기에 더해 검과 창을 모두 장착할 수 있다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "wield:spear": 1,
     "wield:sword": 1
@@ -869,7 +841,7 @@
    "Desc": "자기 차례 시작에 자신에게 걸린 해로운 상태이상·디버프를 인접 적 1기에게 넘긴다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "pass_ailments": 1
    }
@@ -879,19 +851,19 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군 방어력 강화(1턴).",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_buff_self:defense": 1
    }
   },
   "spell_leech": {
    "Name": "유계",
-   "Desc": "공격 책략 실제 피해의 10% 회복.",
+   "Desc": "공격 책략으로 준 실제 피해의 20%만큼 병력을 회복한다.",
    "Kind": "talent",
    "Tone": "heal",
    "Cost": 1000,
    "Effects": {
-    "spell_leech_damage": 0.1
+    "spell_leech_damage": 0.2
    },
    "Group": "spell_leech",
    "Stage": 1
@@ -901,7 +873,7 @@
    "Desc": "근접 공격 때 대상과 함께, 대상 쪽(정면에서 좌우 90° 안) 자기 주변 네 칸의 적에게도 30% 피해.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "sweep": 0.3
    },
@@ -914,7 +886,7 @@
    "Desc": "물리 공격(근접·원거리)이 대상의 양옆 두 칸의 적에게도 40% 피해를 준다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "flank": 0.4
    }
@@ -924,7 +896,7 @@
    "Desc": "적을 퇴각시키면 공격범위 안의 적 1기를 피해 50%로 공격하고, 그 적도 퇴각하면 이어서 공격한다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 0,
    "Effects": {
     "retreat_sweep": 0.5
    }
@@ -934,7 +906,7 @@
    "Desc": "일반 공격과 공격 책략이 반드시 치명타.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "crit_always": 1,
     "spell_crit": 1
@@ -945,7 +917,7 @@
    "Desc": "피격 후 잃은 병력 800 이상이면 콩 1개를 먹어 800 회복.",
    "Kind": "talent",
    "Tone": "heal",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "pouch_heal": 800
    },
@@ -957,7 +929,8 @@
    "Desc": "무쌍 병법 사용 가능. 공격범위 안의 적을 하나씩 차례로 벤다.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
+   "Effects": {},
    "Needs": [
     "melee"
    ]
@@ -967,30 +940,31 @@
    "Desc": "난사 병법 사용 가능. 공격범위 안의 모든 적을 쏜다(원거리 전용).",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
+   "Effects": {},
    "Needs": [
     "ranged"
    ]
   },
   "snipe_prep": {
    "Name": "저격",
-   "Desc": "저격 병법 사용(MP 18). 사거리 +2 원거리 공격.",
+   "Desc": "저격 준비병법(병법치 18): 이번 차례 사거리 +2.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
-   "Group": "snipe_prep",
-   "Stage": 1,
    "Needs": [
     "ranged"
-   ]
+   ],
+   "Group": "snipe_prep",
+   "Stage": 1
   },
   "aim_prep": {
    "Name": "조준",
    "Desc": "조준 준비병법 사용(MP 12). 자신의 순발력·사기 3턴 강화.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "aim_prep",
    "Stage": 1
@@ -1000,7 +974,8 @@
    "Desc": "화시 병법 사용 가능. 물리 70%와 정신력 기반 화염 70% 피해, 맞힌 칸에 불씨.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
+   "Effects": {},
    "Needs": [
     "ranged"
    ]
@@ -1010,7 +985,7 @@
    "Desc": "물리 공격 명중당 50전 누적(승리 시 정산).",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
     "plunder": 50
    },
@@ -1022,7 +997,7 @@
    "Desc": "화염계 기본 책략 사용(단일).",
    "Kind": "strategy",
    "Tone": "attack",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {}
   },
   "water": {
@@ -1030,7 +1005,7 @@
    "Desc": "수계 기본 책략 사용(단일).",
    "Kind": "strategy",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {}
   },
   "earth": {
@@ -1038,26 +1013,25 @@
    "Desc": "토지계 기본 책략 사용(단일).",
    "Kind": "strategy",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {}
   },
   "spread": {
    "Name": "확산",
-   "Desc": "보유한 화·수·지계 속성의 기본 범위 갈래 해금.",
+   "Desc": "보유한 속성(화·수·지계)의 화진·수진·지진(십자 범위)을 쓴다.",
    "Kind": "strategy",
    "Tone": "craft",
    "Cost": 1000,
    "Effects": {},
    "Group": "spread",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "stratagem": {
    "Name": "혼란",
    "Desc": "단일 혼란 책략 사용(MP 32).",
    "Kind": "strategy",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "stratagem",
    "Stage": 1
@@ -1067,7 +1041,7 @@
    "Desc": "단일 봉책 책략 사용.",
    "Kind": "strategy",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "spell_seal",
    "Stage": 1
@@ -1077,54 +1051,51 @@
    "Desc": "단일 봉격 책략 사용.",
    "Kind": "strategy",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {}
   },
   "crush": {
    "Name": "격파",
-   "Desc": "적 퇴각 시 자기 병법치 10 증가.",
+   "Desc": "적을 격퇴할 때마다 자신의 최대 병법치 20%를 회복한다.",
    "Kind": "talent",
    "Tone": "craft",
    "Cost": 1000,
    "Effects": {
-    "kill_mana": 10
+    "kill_mana_pct": 0.2
    },
    "Group": "crush",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "status_double": {
    "Name": "약화 연장",
    "Desc": "물리·책략으로 건 능력치 약화 지속 +2턴(상태이상 제외).",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "debuff_turns_only": 2
    },
    "Group": "status_double",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "weak_point": {
    "Name": "약점공략",
-   "Desc": "상태이상 또는 능력치 약화인 적에게 연속공격 확정.",
+   "Desc": "대상에게 걸린 약화 종류 하나마다 주는 물리·책략 피해 +10%p(최대 5종).",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
-    "double_vs_ailing": 1
+    "weak_point": 0.1
    },
    "Group": "weak_point",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "exhort": {
    "Name": "독려",
-   "Desc": "분기(단일 공), 견고(단일 방) 해금.",
+   "Desc": "분기(아군 한 명 공격력)·견고(아군 한 명 방어력)·기민(십자 순발력)·고양(십자 사기)·강행(아군 한 명 이동력 +2)을 쓴다.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {},
    "Group": "exhort",
    "Stage": 1
@@ -1134,7 +1105,7 @@
    "Desc": "집중 준비병법 사용(MP 18). 자신의 정신력·사기 강화.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "focus",
    "Stage": 1
@@ -1144,14 +1115,15 @@
    "Desc": "경계 준비병법 사용(MP 18). 자신에게 물리 1타 차단 방호 버프.",
    "Kind": "strategy",
    "Tone": "guard",
-   "Cost": 700
+   "Cost": 1000,
+   "Effects": {}
   },
   "brace_prep": {
    "Name": "대비",
    "Desc": "대비 준비병법 사용(MP 18). 자신의 방어력·정신력 3턴 강화.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "brace_prep",
    "Stage": 1
@@ -1161,7 +1133,7 @@
    "Desc": "반격술 준비병법 사용(MP 18). 2턴 반격 피해 비율 +50%p.",
    "Kind": "tactic",
    "Tone": "guard",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "counter_art",
    "Stage": 1
@@ -1171,21 +1143,20 @@
    "Desc": "기합 준비병법 사용(MP 18). 자신의 공격력·순발력 강화.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "spirit_prep",
    "Stage": 1
   },
   "ambition": {
    "Name": "패기",
-   "Desc": "패기 준비병법 사용(MP 36). 자신의 5대 능력치 강화.",
+   "Desc": "패기(병법치 36): 자신의 공격력·방어력·정신력·순발력·사기를 3턴 강화한다. 쓰면 그 차례 행동이 끝난다.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {},
    "Group": "ambition",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "inspire_prep": {
    "Name": "치명타부여",
@@ -1195,15 +1166,15 @@
    "Cost": 1000,
    "Effects": {},
    "Group": "inspire_prep",
-   "Stage": 1,
-   "MinClassTier": 2
+   "Stage": 1
   },
   "extend_prep": {
    "Name": "사거리 확장",
    "Desc": "사거리 확장 책략 사용 가능. 아군 1기의 공격 사거리 +2.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 1000
+   "Cost": 1000,
+   "Effects": {}
   },
   "stance_prep": {
    "Name": "타격범위 변경",
@@ -1220,7 +1191,7 @@
    "Desc": "소보급(24)·헌책(24→24) 회복 책략 사용(단일).",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {}
   },
   "status_cure": {
@@ -1228,17 +1199,17 @@
    "Desc": "단일 각성 책략 사용.",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "status_cure",
    "Stage": 1
   },
   "first_aid": {
-   "Name": "응급처치",
-   "Desc": "자신을 소보급 수준 회복(MP 10).",
+   "Name": "응급치료",
+   "Desc": "응급치료 준비병법(병법치 10): 자신의 잃은 병력 20%를 회복한다.",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {},
    "Group": "first_aid",
    "Stage": 1
@@ -1248,20 +1219,8 @@
    "Desc": "팔진도 사용 가능. 3×3 범위의 아군은 공격·방어 버프, 적은 공격·방어 디버프.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 1200
-  },
-  "ranged_ward": {
-   "Name": "원거리피해감소",
-   "Desc": "원거리 물리 피해 -15%.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1200,
-   "Effects": {
-    "ranged_ward": 0.15
-   },
-   "Group": "ranged_ward",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Cost": 1000,
+   "Effects": {}
   },
   "shield_art": {
    "Name": "방패술",
@@ -1273,84 +1232,49 @@
     "ranged_defense": 0.1
    },
    "Group": "shield_art",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "physical_ward": {
    "Name": "물리피해감소",
    "Desc": "물리 피해 -10%.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "physical_ward": 0.1
    },
    "Group": "physical_ward",
-   "Stage": 1,
-   "MinClassTier": 1
-  },
-  "melee_ward": {
-   "Name": "근접피해감소",
-   "Desc": "근접 물리 피해 -10%.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "melee_ward": 0.1
-   },
-   "Group": "melee_ward",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "range_power": {
    "Name": "원거리 위력",
-   "Desc": "거리 1칸부터 칸당 원거리 피해 +3%(최대 +20%).",
+   "Desc": "원거리 물리 피해가 거리 1칸마다 +5%p(최대 +20%p).",
    "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "range_power_step": 0.03
+    "range_power_step": 0.05
    },
-   "Group": "range_power",
-   "Stage": 1,
    "Needs": [
     "ranged"
-   ]
+   ],
+   "Group": "range_power",
+   "Stage": 1
   },
   "dense_fire": {
    "Name": "밀집사격",
-   "Desc": "주변 아군 1기당 원거리 피해 +3%(최대 +24%).",
+   "Desc": "주변 8칸의 아군 1명마다 원거리 물리 피해 +5%p.",
    "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "dense_fire": 0.03
+    "dense_fire": 0.05
    },
-   "Group": "dense_fire",
-   "Stage": 1,
    "Needs": [
     "ranged"
-   ]
-  },
-  "castle_footing": {
-   "Name": "성내지형보조",
-   "Desc": "성·성내·관문·열린 성문에 서면 지형 보정 +5%(공격·방어 모두).",
-   "Kind": "talent",
-   "Tone": "move",
-   "Cost": 500,
-   "Effects": {
-    "castle_factor": 0.05
-   }
-  },
-  "water_footing": {
-   "Name": "물지형보조",
-   "Desc": "물·여울·다리·물웅덩이에 서면 지형 보정 +5%(공격·방어 모두).",
-   "Kind": "talent",
-   "Tone": "move",
-   "Cost": 500,
-   "Effects": {
-    "wet_factor": 0.05
-   }
+   ],
+   "Group": "dense_fire",
+   "Stage": 1
   },
   "magic_ward": {
    "Name": "책략회피",
@@ -1362,38 +1286,56 @@
     "spell_ward": 15
    },
    "Group": "magic_ward",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "counter_ward": {
    "Name": "반격피해감소",
-   "Desc": "받는 반격 피해 배율 -25%p.",
+   "Desc": "자신이 공격해서 받는 반격·호위 피해 -50%p.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
-    "counter_ward": 0.25
+    "counter_ward": 0.5
    },
    "Group": "counter_ward",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "foresight": {
-   "Name": "선견",
-   "Desc": "전투를 병법치 최대치의 1/4로 시작한다.",
+   "Name": "군략",
+   "Desc": "전투를 병법치 최대치의 절반으로 시작한다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
-    "start_mana": 0.25
-   }
+    "start_mana": 0.5
+   },
+   "Group": "foresight",
+   "Stage": 1
+  },
+  "foresight_2": {
+   "Name": "군략",
+   "Desc": "전투를 병법치 최대치의 절반으로 시작하고, 매 자기 차례 병법치 회복 +10.",
+   "Kind": "talent",
+   "Tone": "craft",
+   "Cost": 1000,
+   "Effects": {
+    "start_mana": 0.5,
+    "mana_plus": 10
+   },
+   "Group": "foresight",
+   "Stage": 2,
+   "MinClassTier": 2,
+   "Requires": [
+    "foresight"
+   ]
   },
   "meditate_art": {
    "Name": "명상",
    "Desc": "명상 책략 사용 가능. 자신의 병력을 최대치의 5% 깎아 병법치를 최대치의 20% 채운다.",
    "Kind": "strategy",
    "Tone": "craft",
-   "Cost": 700
+   "Cost": 0,
+   "Effects": {}
   },
   "arrogance": {
    "Name": "안하무인",
@@ -1409,27 +1351,25 @@
    "Stage": 1
   },
   "daring": {
-   "Owner": "zhaoyun",
    "Name": "일신시담",
    "Desc": "주변 8칸에 아군이 없으면 공격력·방어력 +10%(일기당천과 합쳐 +20%).",
    "Kind": "talent",
    "Tone": "attack",
+   "Owner": "zhaoyun",
    "Cost": 1000,
-   "Requires": [
-    "lone_warrior"
-   ],
    "Effects": {
     "lone": 0.1
    }
   },
   "fire_star": {
    "Name": "화덕성군",
-   "Desc": "화염 책략에 피해를 입지 않고, 치명타도 불씨도 생기지 않는다.",
+   "Desc": "화염 책략에 피해를 입지 않고 치명타도 불씨도 생기지 않는다. 불씨 위에서 차례를 시작해도 병력이 줄지 않는다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
-    "immune:fire": 1
+    "immune:fire": 1,
+    "ember_immune": 1
    }
   },
   "cheer": {
@@ -1437,7 +1377,7 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군 사기 강화(1턴).",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_buff_self:morale": 1
    }
@@ -1447,27 +1387,20 @@
    "Desc": "지형정비 사용 가능. 아군 한 명 주변 3×3의 불씨·물웅덩이·돌무더기를 걷어 낸다.",
    "Kind": "strategy",
    "Tone": "craft",
-   "Cost": 1000
+   "Cost": 1000,
+   "Effects": {}
   },
   "swim": {
    "Name": "수영",
-   "Desc": "물(여울·다리 제외)에서 지형 보정 +10%, 수계 책략 피해 절반.",
+   "Desc": "물(여울·다리 제외)에서 지형 보정 +10%, 수계 책략 피해 절반. 비가 오면 매 자기 차례 시작에 자신의 공격력·방어력이 강화된다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "swim_factor": 0.1,
-    "ward:water": 0.5
-   }
-  },
-  "mountain_footing": {
-   "Name": "산악지형보조",
-   "Desc": "구릉·숲·황무지에 서면 지형 보정 +5%(공격·방어 모두).",
-   "Kind": "talent",
-   "Tone": "move",
-   "Cost": 500,
-   "Effects": {
-    "ambush_factor": 0.05
+    "ward:water": 0.5,
+    "rain_buff:attack": 1,
+    "rain_buff:defense": 1
    }
   },
   "hundred_paces": {
@@ -1475,7 +1408,7 @@
    "Desc": "원거리 공격 사거리 +1(저격 2단과 합산 +3).",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 0,
    "Effects": {
     "ranged_reach": 1
    },
@@ -1488,7 +1421,7 @@
    "Desc": "매력 +10(최대 병력과 부관 보정률이 오른다).",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 0,
    "Effects": {
     "charm": 10
    }
@@ -1498,7 +1431,7 @@
    "Desc": "매 차례 병법치 회복량 +10.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "mana_plus": 10
    }
@@ -1508,7 +1441,7 @@
    "Desc": "물리 공격이 명중하면 대상을 반드시 봉격(2턴, 물리 공격 불가)한다. 상태이상 면역은 막는다.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "hit_status:disarm": 2
    }
@@ -1518,7 +1451,7 @@
    "Desc": "물리 공격이 명중하면 대상을 반드시 봉책(2턴, 책략 사용 불가)한다. 상태이상 면역은 막는다.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "hit_status:seal": 2
    }
@@ -1528,18 +1461,18 @@
    "Desc": "최대 병법치 +30.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "mana_max": 30
    }
   },
   "liaolai": {
-   "Owner": "zhangliao",
    "Name": "료래",
    "Desc": "물리 치명타가 명중하면 혼란을 1턴 건다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1500,
+   "Owner": "zhangliao",
+   "Cost": 1000,
    "Effects": {
     "crit_confusion": 1
    }
@@ -1559,7 +1492,7 @@
    "Desc": "차례 시작 자신과 주변 8칸 아군의 상태이상·약화 해제.",
    "Kind": "talent",
    "Tone": "heal",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_clean_stats": 1,
     "cleanse": 1
@@ -1580,7 +1513,7 @@
    "Desc": "최대 병력 1.5배.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "hp_scale": 0.5
    }
@@ -1590,14 +1523,14 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군 정신력 강화(1턴).",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_buff_self:mind": 1
    }
   },
   "guard_commission": {
    "Name": "감군",
-   "Desc": "단일 인내(물리피해감소)·교변 부여.",
+   "Desc": "인내(아군 한 명이 받는 물리 피해 -30%p, 3턴)·교변(책략 피해 -30%p, 3턴)을 쓴다.",
    "Kind": "strategy",
    "Tone": "guard",
    "Cost": 1000,
@@ -1605,32 +1538,24 @@
    "Group": "guard_commission",
    "Stage": 1
   },
-  "terrain_craft": {
-   "Name": "지형 조성",
-   "Desc": "화계·수계·지계에 맞춰 3×3에 지형 흔적을 만든다.",
-   "Kind": "strategy",
-   "Tone": "craft",
-   "Cost": 1000
-  },
   "lasting_buffs": {
    "Name": "강화 연장",
-   "Desc": "자신이 건 강화(1턴 진형 포함) 지속 +2턴.",
+   "Desc": "자신이 건 강화(1턴 진형 포함)의 지속 +4턴.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
-    "buff_extend_all": 2
+    "buff_extend_all": 4
    },
    "Group": "lasting_buffs",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "spell_lower_agility": {
    "Name": "순발력 저하",
    "Desc": "물리 공격 또는 공격 책략 명중 시 대상 순발력 저하.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "hit_debuff:agility": 1,
     "spell_stat:agility": 1
@@ -1641,7 +1566,7 @@
    "Desc": "물리 공격 또는 공격 책략 명중 시 대상 사기 저하.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "hit_debuff:morale": 1,
     "spell_stat:morale": 1
@@ -1652,7 +1577,7 @@
    "Desc": "물리 공격 또는 공격 책략 명중 시 대상 공격력 저하.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "hit_debuff:attack": 1,
     "spell_stat:attack": 1
@@ -1663,7 +1588,7 @@
    "Desc": "물리 공격 또는 공격 책략 명중 시 대상 방어력 저하.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "hit_debuff:defense": 1,
     "spell_stat:defense": 1
@@ -1674,7 +1599,7 @@
    "Desc": "물리 공격 또는 공격 책략 명중 시 대상 정신력 저하.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "hit_debuff:mind": 1,
     "spell_stat:mind": 1
@@ -1690,21 +1615,19 @@
     "formation_defense": 0.03
    },
    "Group": "formation_guard",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "castle_mind": {
    "Name": "수성",
-   "Desc": "성·성내·성벽 등에서 방어력·정신력 중 낮은 쪽을 평균까지 올림.",
+   "Desc": "성·성내·관문·열린 성문 칸에서 방어력·정신력 중 낮은 쪽을 높은 쪽까지 올린다.",
    "Kind": "talent",
    "Tone": "guard",
    "Cost": 1000,
    "Effects": {
-    "castle_balance_avg": 1
+    "castle_defense_mind": 1
    },
    "Group": "castle_mind",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "reprisal": {
    "Name": "보복",
@@ -1716,8 +1639,7 @@
     "reprisal": 0.05
    },
    "Group": "reprisal",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "earthcraft": {
    "Name": "지공",
@@ -1725,42 +1647,12 @@
    "Kind": "talent",
    "Tone": "guard",
    "Cost": 1000,
-   "Requires": [
-    "earth"
-   ],
    "Effects": {
     "crit:earth": 1
-   }
-  },
-  "attack_increase": {
-   "Name": "공격력 증가",
-   "Desc": "공격력 +10%. 주장과 부관이 모두 배우면 합산된다.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "stat_increase:attack": 0.1
-   }
-  },
-  "defense_increase": {
-   "Name": "방어력 증가",
-   "Desc": "방어력 +10%. 주장과 부관이 모두 배우면 합산된다.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "stat_increase:defense": 0.1
-   }
-  },
-  "mind_increase": {
-   "Name": "정신력 증가",
-   "Desc": "정신력 +10%. 주장과 부관이 모두 배우면 합산된다.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "stat_increase:mind": 0.1
-   }
+   },
+   "Requires": [
+    "earth"
+   ]
   },
   "agility_increase": {
    "Name": "순발력 증가",
@@ -1787,7 +1679,7 @@
    "Desc": "원거리 기본 공격이 거리 1의 적에게도 닿는다. 거리 1에서도 활·노로 쏘며 근접 공격으로 바뀌지 않는다. 부관이 배우면 주장도 쓴다.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "close_shot": 1
    },
@@ -1800,29 +1692,27 @@
    "Desc": "단일 아군 물리 1타 차단 방호(MP 26).",
    "Kind": "strategy",
    "Tone": "guard",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "ward_physical",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "ward_magic": {
    "Name": "방책",
    "Desc": "단일 아군 적대 책략 1회 차단 방책(MP 30).",
    "Kind": "strategy",
    "Tone": "guard",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "ward_magic",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "spell_mimic": {
    "Name": "책략모방",
    "Desc": "자신의 4방에 인접한 아군·적군이 쓸 수 있는 책략을 자신도 사용한다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
     "spell_mimic": 1
    }
@@ -1849,31 +1739,20 @@
    "Effects": {
     "emplaced_reach": 2
    },
-   "Group": "emplaced_reach",
-   "Stage": 1,
-   "MinClassTier": 2,
    "Needs": [
     "ranged"
-   ]
+   ],
+   "Group": "emplaced_reach",
+   "Stage": 1
   },
-  "trample": {
-   "Name": "칼날바퀴",
-   "Desc": "근접 공격 때 바퀴 양옆의 칼날로 자신 기준 좌우 90° 인접 두 칸의 적에게도 40% 피해.",
+  "double_power": {
+   "Name": "연속공격지원",
+   "Desc": "물리 공격의 연속공격률 +20%p.",
    "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "trample": 0.4
-   }
-  },
-  "double_power": {
-   "Name": "연속공격강화",
-   "Desc": "연속공격 2타 피해 비율 +25%p(75%).",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "double_power": 0.25
+    "double_chance": 20
    },
    "Group": "double_power",
    "Stage": 1
@@ -1895,7 +1774,7 @@
    "Desc": "매 자기 차례 자신의 방어력·정신력 자동 강화.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "turn_buff:defense": 1,
     "turn_buff:mind": 1
@@ -1912,14 +1791,13 @@
    "Desc": "매 자기 차례 자신과 사방 4칸 아군 방어력·정신력 자동 강화(3턴).",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "cross_aura_buff:defense": 1,
     "cross_aura_buff:mind": 1
    },
    "Group": "brace_prep",
    "Stage": 3,
-   "MinClassTier": 2,
    "Requires": [
     "brace_prep_2"
    ]
@@ -1929,7 +1807,7 @@
    "Desc": "매 자기 차례 자신의 순발력·사기 자동 강화.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "turn_buff:agility": 1,
     "turn_buff:morale": 1
@@ -1941,29 +1819,12 @@
     "aim_prep"
    ]
   },
-  "aim_prep_3": {
-   "Name": "조준",
-   "Desc": "매 자기 차례 자신과 사방 4칸 아군 순발력·사기 자동 강화(3턴).",
-   "Kind": "tactic",
-   "Tone": "buff",
-   "Cost": 1500,
-   "Effects": {
-    "cross_aura_buff:agility": 1,
-    "cross_aura_buff:morale": 1
-   },
-   "Group": "aim_prep",
-   "Stage": 3,
-   "MinClassTier": 2,
-   "Requires": [
-    "aim_prep_2"
-   ]
-  },
   "focus_2": {
    "Name": "집중",
    "Desc": "매 자기 차례 자신의 정신력·사기 자동 강화.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "turn_buff:mind": 1,
     "turn_buff:morale": 1
@@ -1980,14 +1841,13 @@
    "Desc": "매 자기 차례 자신과 사방 4칸 아군 정신력·사기 자동 강화(3턴).",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "cross_aura_buff:mind": 1,
     "cross_aura_buff:morale": 1
    },
    "Group": "focus",
    "Stage": 3,
-   "MinClassTier": 2,
    "Requires": [
     "focus_2"
    ]
@@ -1997,7 +1857,7 @@
    "Desc": "매 자기 차례 자신의 공격력·순발력 자동 강화.",
    "Kind": "tactic",
    "Tone": "buff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "turn_buff:attack": 1,
     "turn_buff:agility": 1
@@ -2009,73 +1869,21 @@
     "spirit_prep"
    ]
   },
-  "spirit_prep_3": {
-   "Name": "기합",
-   "Desc": "매 자기 차례 자신과 사방 4칸 아군 공격력·순발력 자동 강화(3턴).",
-   "Kind": "tactic",
-   "Tone": "buff",
-   "Cost": 1500,
-   "Effects": {
-    "cross_aura_buff:attack": 1,
-    "cross_aura_buff:agility": 1
-   },
-   "Group": "spirit_prep",
-   "Stage": 3,
-   "MinClassTier": 2,
-   "Requires": [
-    "spirit_prep_2"
-   ]
-  },
   "swiftness_2": {
    "Name": "속공",
-   "Desc": "매 자기 차례 자신의 이동력 +2 자동 강화.",
+   "Desc": "매 자기 차례 시작에 자신의 공격력 강화와 이동력 +2가 자동으로 걸린다.",
    "Kind": "tactic",
    "Tone": "move",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
+    "turn_buff:attack": 1,
     "haste": 2
    },
    "Group": "swiftness",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
    "Requires": [
     "swiftness"
-   ]
-  },
-  "swiftness_3": {
-   "Name": "속공",
-   "Desc": "매 자기 차례 자신과 사방 4칸 아군 이동력 +2 자동 강화(3턴).",
-   "Kind": "tactic",
-   "Tone": "move",
-   "Cost": 1500,
-   "Effects": {
-    "cross_aura_haste": 2
-   },
-   "Group": "swiftness",
-   "Stage": 3,
-   "MinClassTier": 2,
-   "Requires": [
-    "swiftness_2"
-   ]
-  },
-  "ambition_2": {
-   "Name": "패기",
-   "Desc": "매 자기 차례 자신의 5대 능력치 자동 강화.",
-   "Kind": "tactic",
-   "Tone": "buff",
-   "Cost": 1200,
-   "Effects": {
-    "turn_buff:attack": 1,
-    "turn_buff:defense": 1,
-    "turn_buff:mind": 1,
-    "turn_buff:agility": 1,
-    "turn_buff:morale": 1
-   },
-   "Group": "ambition",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "ambition"
    ]
   },
   "crescent_formation": {
@@ -2083,7 +1891,7 @@
    "Desc": "매 자기 차례 자신과 주변 8칸 아군 공격력 강화(1턴).",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "aura_buff_self:attack": 1
    }
@@ -2093,7 +1901,7 @@
    "Desc": "매 차례 인접 아군의 공격·방어·사기를 20% 강화한다.",
    "Kind": "talent",
    "Tone": "buff",
-   "Cost": 3000,
+   "Cost": 0,
    "Effects": {
     "aura_buff:attack": 1,
     "aura_buff:defense": 1,
@@ -2105,13 +1913,12 @@
    "Desc": "상시 찔러공격(대상 뒤 적에게 35% 피해).",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 0,
    "Effects": {
     "pierce": 0.35
    },
    "Group": "pierce",
    "Stage": 2,
-   "MinClassTier": 2,
    "Requires": [
     "pierce"
    ]
@@ -2121,73 +1928,47 @@
    "Desc": "상시 찔러공격(대상 뒤 적에게 60% 피해).",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "pierce": 0.6
    },
    "Group": "pierce",
    "Stage": 3,
-   "MinClassTier": 2,
    "Requires": [
     "pierce_2"
    ]
   },
   "range_shot": {
    "Name": "범위사격",
-   "Desc": "사방격 준비병법 사용(MP 24). 이번 턴 원거리 공격이 십자 범위(주변 30%).",
+   "Desc": "사방격 준비병법(병법치 24): 이번 차례 원거리 일반 공격이 십자 범위(가운데 100%, 사방 40%).",
    "Kind": "tactic",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {},
-   "Group": "range_shot",
-   "Stage": 1,
    "Needs": [
     "ranged"
-   ]
+   ],
+   "Group": "range_shot",
+   "Stage": 1
   },
   "range_shot_2": {
    "Name": "범위사격",
-   "Desc": "원거리 공격이 상시 십자 사방 범위(주변 30%). 발석거 전용 강화.",
+   "Desc": "사방격에 더해 팔방격 준비병법(병법치 24): 이번 차례 원거리 일반 공격이 3×3 범위(십자 40%, 대각 30%).",
    "Kind": "tactic",
    "Tone": "attack",
    "Cost": 1000,
-   "Effects": {
-    "splash_cross_ranged": 0.3
-   },
+   "Effects": {},
+   "Needs": [
+    "ranged"
+   ],
    "Group": "range_shot",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
+   "ClassOnly": [
+    "catapult"
+   ],
    "Requires": [
     "range_shot"
-   ],
-   "Needs": [
-    "ranged"
-   ],
-   "ClassOnly": [
-    "catapult"
-   ]
-  },
-  "range_shot_3": {
-   "Name": "범위사격",
-   "Desc": "원거리 공격이 상시 3×3 팔방 범위(상하좌우 30%, 대각 20%). 발석거 전용 강화.",
-   "Kind": "tactic",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "splash_cross_ranged": 0.3,
-    "splash_square_ranged": 0.2
-   },
-   "Group": "range_shot",
-   "Stage": 3,
-   "MinClassTier": 2,
-   "Requires": [
-    "range_shot_2"
-   ],
-   "Needs": [
-    "ranged"
-   ],
-   "ClassOnly": [
-    "catapult"
    ]
   },
   "stance_prep_2": {
@@ -2209,136 +1990,50 @@
    "Desc": "상시 원거리 사거리 +2.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "ranged_reach": 2
    },
+   "Needs": [
+    "ranged"
+   ],
    "Group": "snipe_prep",
    "Stage": 2,
    "MinClassTier": 1,
    "Requires": [
     "snipe_prep"
-   ],
-   "Needs": [
-    "ranged"
-   ]
-  },
-  "emplaced_reach_2": {
-   "Name": "거치",
-   "Desc": "이동하지 않은 차례 원거리 사거리 +3.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "emplaced_reach": 3
-   },
-   "Group": "emplaced_reach",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "emplaced_reach"
-   ],
-   "Needs": [
-    "ranged"
-   ]
-  },
-  "highland_shot_2": {
-   "Name": "고지 사격",
-   "Desc": "구릉에서 원거리 사거리 +2, 원거리 물리 피해 +10%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "highland_reach": 2,
-    "highland_power": 0.1
-   },
-   "Group": "highland_shot",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "highland_shot"
-   ],
-   "Needs": [
-    "ranged"
-   ]
-  },
-  "weak_point_2": {
-   "Name": "약점공략",
-   "Desc": "상태이상·약화 적에게 연속공격 확정 + 첫 타 치명타 확정.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1200,
-   "Effects": {
-    "double_vs_ailing": 1,
-    "crit_vs_ailing": 1
-   },
-   "Group": "weak_point",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "weak_point"
-   ]
-  },
-  "relentless_2": {
-   "Name": "연전",
-   "Desc": "모든 적에게 연속공격 확정.",
-   "Kind": "tactic",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "double_always": 1
-   },
-   "Group": "relentless",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "relentless"
    ]
   },
   "double_power_2": {
-   "Name": "연속공격강화",
-   "Desc": "연속공격 2타 피해 비율 +50%p(100%).",
+   "Name": "연속공격지원",
+   "Desc": "연속공격률 +20%p. 연속공격 둘째 타의 피해가 50%p 더 커진다(50%→100%).",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
+    "double_chance": 20,
     "double_power": 0.5
    },
    "Group": "double_power",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
    "Requires": [
     "double_power"
    ]
   },
-  "deadly_2": {
-   "Name": "필살",
-   "Desc": "모든 적에게 물리 치명타 확정.",
-   "Kind": "tactic",
+  "crit_boost_2": {
+   "Name": "치명타지원",
+   "Desc": "치명타율 +20%p. 치명타가 난 타격의 피해가 50%p 더 커진다(보통 150%→200%).",
+   "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "crit_always": 1
-   },
-   "Group": "deadly",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "deadly"
-   ]
-  },
-  "crit_boost_2": {
-   "Name": "치명타강화",
-   "Desc": "치명타 배율 150%→190%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "crit_boost": 0.4
+    "crit_chance": 20,
+    "crit_boost": 0.5
    },
    "Group": "crit_boost",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
    "Requires": [
     "crit_boost"
    ]
@@ -2359,116 +2054,19 @@
     "assist"
    ]
   },
-  "vital_strike_2": {
-   "Name": "급소",
-   "Desc": "물리 공격이 빗나가도 70% 피해.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "miss_half": 0.7
-   },
-   "Group": "vital_strike",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "vital_strike"
-   ]
-  },
-  "siegecraft_2": {
-   "Name": "공성",
-   "Desc": "물리 공격 시 대상 지형 보정 상한 90%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1200,
-   "Effects": {
-    "terrain_cap": 0.9
-   },
-   "Group": "siegecraft",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "siegecraft"
-   ]
-  },
   "armor_pierce_2": {
    "Name": "관통",
    "Desc": "물리 공격(반격 포함) 시 대상 방어력 20% 무시.",
    "Kind": "talent",
    "Tone": "attack",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "armor_pierce": 0.2
    },
    "Group": "armor_pierce",
    "Stage": 2,
-   "MinClassTier": 1,
    "Requires": [
     "armor_pierce"
-   ]
-  },
-  "ambush_crit_2": {
-   "Name": "난전",
-   "Desc": "산·숲에서 주는 물리 피해 +30%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "dmg_ambush": 0.3
-   },
-   "Group": "ambush_crit",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "ambush_crit"
-   ]
-  },
-  "fallen_phoenix_2": {
-   "Name": "낙봉",
-   "Desc": "문관 대상 물리 피해 +30%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "dmg_vs_scholar": 0.3
-   },
-   "Group": "fallen_phoenix",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "fallen_phoenix"
-   ]
-  },
-  "anti_cavalry_2": {
-   "Name": "대기병 전술",
-   "Desc": "기병 대상 물리 피해 +30%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 700,
-   "Effects": {
-    "dmg_vs_mounted": 0.3
-   },
-   "Group": "anti_cavalry",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "anti_cavalry"
-   ]
-  },
-  "pursuit_2": {
-   "Name": "추살",
-   "Desc": "적 병력 50% 이하 대상 물리 피해 +30%.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "dmg_vs_wounded": 0.3
-   },
-   "Group": "pursuit",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "pursuit"
    ]
   },
   "charge_aim_2": {
@@ -2488,24 +2086,6 @@
     "charge_aim"
    ]
   },
-  "charge_aim_3": {
-   "Name": "기습",
-   "Desc": "위 효과 + 4칸 이상 이동 후 근접 공격 시 방어력 약화(이동칸-3턴).",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "charge_accuracy": 3,
-    "charge_power": 0.04,
-    "charge_shock": 4
-   },
-   "Group": "charge_aim",
-   "Stage": 3,
-   "MinClassTier": 2,
-   "Requires": [
-    "charge_aim_2"
-   ]
-  },
   "mobile_tactics": {
    "Name": "기동전술",
    "Desc": "자기 차례 이동 시 다음 자기 차례까지 받는 물리 피해 -10%.",
@@ -2516,8 +2096,7 @@
     "mobile_guard": 0.1
    },
    "Group": "mobile_tactics",
-   "Stage": 1,
-   "MinClassTier": 1
+   "Stage": 1
   },
   "mobile_tactics_2": {
    "Name": "기동전술",
@@ -2531,19 +2110,19 @@
    },
    "Group": "mobile_tactics",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "mobile_tactics"
    ]
   },
   "hundred_foes_2": {
    "Name": "일당백",
-   "Desc": "주변 8칸 적 1기당 공격력·방어력 각 +3%.",
+   "Desc": "주변 8칸의 적 1명마다 공격력·방어력 +4%.",
    "Kind": "talent",
    "Tone": "guard",
    "Cost": 1000,
    "Effects": {
-    "outnumbered": 0.03
+    "outnumbered": 0.04
    },
    "Group": "hundred_foes",
    "Stage": 2,
@@ -2568,61 +2147,6 @@
     "formation_guard"
    ]
   },
-  "dense_fire_2": {
-   "Name": "밀집사격",
-   "Desc": "주변 아군 1기당 원거리 피해 +5%(최대 +40%).",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "dense_fire": 0.05
-   },
-   "Group": "dense_fire",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "dense_fire"
-   ],
-   "Needs": [
-    "ranged"
-   ]
-  },
-  "range_power_2": {
-   "Name": "원거리 위력",
-   "Desc": "거리 1칸부터 칸당 원거리 피해 +5%(최대 +20%).",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "range_power_step": 0.05
-   },
-   "Group": "range_power",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "range_power"
-   ],
-   "Needs": [
-    "ranged"
-   ]
-  },
-  "opening_2": {
-   "Name": "개전",
-   "Desc": "대상 병력 50% 초과분만큼 피해 증가.",
-   "Kind": "talent",
-   "Tone": "attack",
-   "Cost": 1000,
-   "Effects": {
-    "opening": 1,
-    "opening_threshold": 0.5
-   },
-   "Group": "opening",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "opening"
-   ]
-  },
   "do_or_die_2": {
    "Name": "결사",
    "Desc": "자기 병력이 50% 아래로 줄어든 비율만큼 공격력·방어력 모두 증가.",
@@ -2635,23 +2159,24 @@
    },
    "Group": "do_or_die",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "do_or_die"
    ]
   },
   "reprisal_2": {
    "Name": "보복",
-   "Desc": "피격마다 중첩, 다음 직접 공격 피해 중첩당 +10%.",
+   "Desc": "피해를 받을 때마다 중첩, 다음 직접 공격 피해 중첩당 +5%p. 주변 8칸 아군이 맞은 타격도 센다.",
    "Kind": "talent",
    "Tone": "attack",
    "Cost": 1000,
    "Effects": {
-    "reprisal": 0.1
+    "reprisal": 0.05,
+    "reprisal_ally": 1
    },
    "Group": "reprisal",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "reprisal"
    ]
@@ -2688,44 +2213,24 @@
     "shield_art"
    ]
   },
-  "melee_ward_2": {
-   "Name": "근접피해감소",
-   "Desc": "근접 물리 피해 -20%.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "melee_ward": 0.2
-   },
-   "Group": "melee_ward",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "melee_ward"
-   ]
-  },
   "ranged_ward_2": {
    "Name": "원거리피해감소",
    "Desc": "원거리 물리 피해 -30%.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1200,
+   "Cost": 0,
    "Effects": {
     "ranged_ward": 0.3
    },
    "Group": "ranged_ward",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "ranged_ward"
-   ]
+   "Stage": 2
   },
   "physical_ward_2": {
    "Name": "물리피해감소",
    "Desc": "물리 피해 -20%.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "physical_ward": 0.2
    },
@@ -2747,7 +2252,7 @@
    },
    "Group": "magic_ward",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "magic_ward"
    ]
@@ -2757,14 +2262,14 @@
    "Desc": "연속공격 2타 및 치명타 공격 모두 차단.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "double_ward": 1,
     "crit_immune": 1
    },
    "Group": "diamond",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "diamond"
    ]
@@ -2774,7 +2279,7 @@
    "Desc": "매 턴 자동 반격 피해 비율 +50%p.",
    "Kind": "tactic",
    "Tone": "guard",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "counter_boost": 0.5
    },
@@ -2783,54 +2288,6 @@
    "MinClassTier": 1,
    "Requires": [
     "counter_art"
-   ]
-  },
-  "counter_ward_2": {
-   "Name": "반격피해감소",
-   "Desc": "받는 반격 피해 배율 -50%p.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 500,
-   "Effects": {
-    "counter_ward": 0.5
-   },
-   "Group": "counter_ward",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "counter_ward"
-   ]
-  },
-  "castle_mind_2": {
-   "Name": "수성",
-   "Desc": "성·성내·성벽 등에서 방어력·정신력 중 낮은 쪽을 높은 쪽까지 올림.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "castle_defense_mind": 1
-   },
-   "Group": "castle_mind",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "castle_mind"
-   ]
-  },
-  "hold_ground_2": {
-   "Name": "진지고수",
-   "Desc": "이동 없이 턴 종료 시 다음 자기 차례까지 방어력 +20%.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 1000,
-   "Effects": {
-    "hold_ground": 0.2
-   },
-   "Group": "hold_ground",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "hold_ground"
    ]
   },
   "arrogance_2": {
@@ -2845,7 +2302,7 @@
    },
    "Group": "arrogance",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "arrogance"
    ]
@@ -2859,7 +2316,7 @@
    "Effects": {},
    "Group": "ward_physical",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "ward_physical"
    ]
@@ -2873,7 +2330,7 @@
    "Effects": {},
    "Group": "ward_magic",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "ward_magic"
    ]
@@ -2883,13 +2340,12 @@
    "Desc": "모든 병종 이동력 +2.",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 700,
+   "Cost": 0,
    "Effects": {
     "move": 2
    },
    "Group": "dash",
    "Stage": 2,
-   "MinClassTier": 1,
    "Requires": [
     "dash"
    ]
@@ -2906,7 +2362,7 @@
    },
    "Group": "charge",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
    "Requires": [
     "charge"
    ]
@@ -2916,32 +2372,15 @@
    "Desc": "이동력 저하 없음 + 지형 보정 최소 100%.",
    "Kind": "talent",
    "Tone": "move",
-   "Cost": 700,
+   "Cost": 0,
    "Effects": {
     "ignore_move_cost": 1,
     "terrain_floor": 1
    },
    "Group": "rough_terrain",
    "Stage": 2,
-   "MinClassTier": 1,
    "Requires": [
     "rough_terrain"
-   ]
-  },
-  "evade_up_2": {
-   "Name": "회피율보조",
-   "Desc": "적 물리 공격 명중률 -10%p.",
-   "Kind": "talent",
-   "Tone": "guard",
-   "Cost": 700,
-   "Effects": {
-    "evade": 10
-   },
-   "Group": "evade_up",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "evade_up"
    ]
   },
   "evade_up_3": {
@@ -2949,16 +2388,12 @@
    "Desc": "적 물리 공격 명중률 -15%p.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "evade": 15
    },
    "Group": "evade_up",
-   "Stage": 3,
-   "MinClassTier": 2,
-   "Requires": [
-    "evade_up_2"
-   ]
+   "Stage": 3
   },
   "accuracy_up_2": {
    "Name": "공격명중률증가",
@@ -2978,13 +2413,13 @@
   },
   "suppressing_shot_xhy": {
    "Name": "저지",
-   "Desc": "하후연 고유: 사격 명중 시 이동력 -2(이동속도 저하와 합산 -4).",
+   "Desc": "하후연 고유: 사격 명중 시 이동력 -2(이동속도 저하와 합산).",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 500,
    "Owner": "xiahouyuan",
+   "Cost": 1000,
    "Effects": {
-    "ranged_slow": 2
+    "shot_slow": 2
    },
    "Needs": [
     "ranged"
@@ -2992,12 +2427,15 @@
   },
   "intimidate_2": {
    "Name": "위압",
-   "Desc": "적 퇴각 시 주변 8칸 적 5대 능력치 저하.",
+   "Desc": "적을 격퇴하면 그 주변 8칸 적의 공격력·사기·방어력·순발력을 낮춘다.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1200,
+   "Cost": 1000,
    "Effects": {
-    "crush": 1
+    "rout:attack": 1,
+    "rout:morale": 1,
+    "rout:defense": 1,
+    "rout:agility": 1
    },
    "Group": "intimidate",
    "Stage": 2,
@@ -3011,7 +2449,7 @@
    "Desc": "능력치 약화 지속 +4턴(상태이상 제외).",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {
     "debuff_turns_only": 4
    },
@@ -3022,28 +2460,12 @@
     "status_double"
    ]
   },
-  "lasting_buffs_2": {
-   "Name": "강화 연장",
-   "Desc": "자신이 건 강화(1턴 진형 포함) 지속 +4턴.",
-   "Kind": "talent",
-   "Tone": "buff",
-   "Cost": 700,
-   "Effects": {
-    "buff_extend_all": 4
-   },
-   "Group": "lasting_buffs",
-   "Stage": 2,
-   "MinClassTier": 2,
-   "Requires": [
-    "lasting_buffs"
-   ]
-  },
   "stratagem_2": {
    "Name": "혼란",
    "Desc": "십자 범위 대혼란 해금(MP 48).",
    "Kind": "strategy",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "stratagem",
    "Stage": 2,
@@ -3057,30 +2479,13 @@
    "Desc": "십자 범위 봉책 해금(MP +8).",
    "Kind": "strategy",
    "Tone": "debuff",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "spell_seal",
    "Stage": 2,
    "MinClassTier": 1,
    "Requires": [
     "spell_seal"
-   ]
-  },
-  "venom_2": {
-   "Name": "독공",
-   "Desc": "독 부여 + 자신이 건 독 피해 2배.",
-   "Kind": "talent",
-   "Tone": "debuff",
-   "Cost": 700,
-   "Effects": {
-    "poison_on_hit": 1,
-    "poison_boost": 1
-   },
-   "Group": "venom",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "venom"
    ]
   },
   "spell_reflect_2": {
@@ -3112,23 +2517,22 @@
    },
    "Group": "break_formation",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
    "Requires": [
     "break_formation"
    ]
   },
   "scheme_support": {
-   "Name": "책략지원",
-   "Desc": "보유한 화·수·지계의 강한 갈래를 연다. 확산 2단과 함께 최상위 책략 해금.",
+   "Name": "비책",
+   "Desc": "보유한 속성의 업화·격류·산사태를 쓴다. 확산 2단계와 함께면 최상위 책략도 쓴다.",
    "Kind": "strategy",
    "Tone": "craft",
-   "Cost": 1200,
-   "MinClassTier": 1,
+   "Cost": 1000,
    "Effects": {}
   },
   "spread_2": {
    "Name": "확산",
-   "Desc": "책략지원과 함께 최상위 속성 책략 해금.",
+   "Desc": "방화·수몰·낙진(3×3에 지형 흔적)도 쓴다. 비책과 함께면 폭염·화룡·해일·수룡·거암·지룡도 쓴다.",
    "Kind": "strategy",
    "Tone": "craft",
    "Cost": 1000,
@@ -3137,8 +2541,7 @@
    "Stage": 2,
    "MinClassTier": 2,
    "Requires": [
-    "spread",
-    "scheme_support"
+    "spread"
    ]
   },
   "relief_support": {
@@ -3150,7 +2553,6 @@
    "Effects": {},
    "Group": "relief_support",
    "Stage": 1,
-   "MinClassTier": 1,
    "Requires": [
     "relief"
    ]
@@ -3160,39 +2562,37 @@
    "Desc": "대원군(72·3×3), 수송(56), 간언(24→48) 해금.",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {},
    "Group": "relief_support",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "relief_support"
    ]
   },
   "exhort_2": {
    "Name": "독려",
-   "Desc": "기민(사방 순·20), 고양(사방 사·20), 강행(단일 이속+2) 해금.",
+   "Desc": "독려의 다섯 책략에 더해 분발(십자 공격력)을 쓴다.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 500,
+   "Cost": 0,
    "Effects": {},
    "Group": "exhort",
    "Stage": 2,
-   "MinClassTier": 1,
    "Requires": [
     "exhort"
    ]
   },
   "exhort_3": {
    "Name": "독려",
-   "Desc": "분발(사방 공·30), 강진(사방 방·30) 해금.",
+   "Desc": "독려의 다섯 책략과 분발에 더해 강진(십자 방어력)을 쓴다.",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 500,
+   "Cost": 0,
    "Effects": {},
    "Group": "exhort",
    "Stage": 3,
-   "MinClassTier": 2,
    "Requires": [
     "exhort_2"
    ]
@@ -3202,18 +2602,18 @@
    "Desc": "십자 대각성 책략 해금.",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 700,
+   "Cost": 1000,
    "Effects": {},
    "Group": "status_cure",
    "Stage": 2,
-   "MinClassTier": 1,
+   "MinClassTier": 2,
    "Requires": [
     "status_cure"
    ]
   },
   "guard_commission_2": {
    "Name": "감군",
-   "Desc": "십자 범위 인내·교변 해금.",
+   "Desc": "인내·교변을 십자 범위로 거는 책략도 쓴다.",
    "Kind": "strategy",
    "Tone": "guard",
    "Cost": 1000,
@@ -3230,22 +2630,24 @@
    "Desc": "사방 아군의 다음 물리 공격 치명타 확정(MP 80).",
    "Kind": "strategy",
    "Tone": "buff",
-   "Cost": 2000,
+   "Cost": 1000,
    "Effects": {},
    "Group": "inspire_prep",
    "Stage": 2,
-   "MinClassTier": 2,
+   "MinClassTier": 1,
    "Requires": [
     "inspire_prep"
    ]
   },
   "first_aid_2": {
-   "Name": "응급처치",
-   "Desc": "자신을 대보급 수준 회복(MP 16).",
+   "Name": "응급치료",
+   "Desc": "매 자기 차례 시작에 잃은 병력 20%를 자동 회복한다. 응급치료 준비병법도 계속 쓴다.",
    "Kind": "strategy",
    "Tone": "heal",
-   "Cost": 500,
-   "Effects": {},
+   "Cost": 1000,
+   "Effects": {
+    "wound_regen": 0.2
+   },
    "Group": "first_aid",
    "Stage": 2,
    "MinClassTier": 2,
@@ -3258,7 +2660,7 @@
    "Desc": "실제 물리 피해의 20% 회복.",
    "Kind": "talent",
    "Tone": "heal",
-   "Cost": 1500,
+   "Cost": 1000,
    "Effects": {
     "life_steal": 0.2
    },
@@ -3269,39 +2671,23 @@
     "drain"
    ]
   },
-  "spell_leech_2": {
-   "Name": "유계",
-   "Desc": "공격 책략 실제 피해의 20% 회복.",
-   "Kind": "talent",
-   "Tone": "heal",
-   "Cost": 1500,
-   "Effects": {
-    "spell_leech_damage": 0.2
-   },
-   "Group": "spell_leech",
-   "Stage": 2,
-   "MinClassTier": 1,
-   "Requires": [
-    "spell_leech"
-   ]
-  },
   "extra_sub_slot": {
    "Name": "보조칸 추가",
    "Desc": "보조장비 슬롯 +1(동일 보조장비 중복 장착 금지).",
    "Kind": "talent",
    "Tone": "craft",
    "Cost": 1000,
-   "MinClassTier": 2,
    "Effects": {
     "extra_sub_slot": 1
-   }
+   },
+   "MinClassTier": 2
   },
   "plunder_2": {
    "Name": "탈취",
    "Desc": "물리 공격 명중당 100전 누적(승리 시 정산).",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 500,
+   "Cost": 1000,
    "Effects": {
     "plunder": 100
    },
@@ -3314,17 +2700,16 @@
   },
   "crush_2": {
    "Name": "격파",
-   "Desc": "적 퇴각 시 MP +10, 물리 명중마다 적 병법치 최대 5 흡수.",
+   "Desc": "적을 격퇴할 때마다 최대 병법치 20%를 회복하고, 물리 공격이 명중할 때마다 적의 병법치를 최대 5 빼앗는다.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
-    "kill_mana": 10,
+    "kill_mana_pct": 0.2,
     "hit_mana_steal": 5
    },
    "Group": "crush",
    "Stage": 2,
-   "MinClassTier": 2,
    "Requires": [
     "crush"
    ]
@@ -3334,13 +2719,12 @@
    "Desc": "병법치 소모 -50%.",
    "Kind": "talent",
    "Tone": "craft",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "cost_reduce": 0.5
    },
    "Group": "half_cost",
    "Stage": 2,
-   "MinClassTier": 2,
    "Requires": [
     "half_cost"
    ]
@@ -3350,14 +2734,13 @@
    "Desc": "콩주머니 회복량 +50%(물심양면과 합산).",
    "Kind": "talent",
    "Tone": "heal",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "pouch_heal": 800,
     "pouch_bonus": 0.5
    },
    "Group": "bean_pouch",
    "Stage": 2,
-   "MinClassTier": 1,
    "Requires": [
     "bean_pouch"
    ]
@@ -3367,7 +2750,7 @@
    "Desc": "최대 병력이 2배(+100%)가 된다.",
    "Kind": "talent",
    "Tone": "guard",
-   "Cost": 3000,
+   "Cost": 0,
    "Effects": {
     "hp_scale": 1.0
    }
@@ -3377,7 +2760,7 @@
    "Desc": "거리 2까지 원거리 물리 공격을 할 수 있다(원거리 판정). 원시·난사 등 원거리 특성과 조합된다.",
    "Kind": "tactic",
    "Tone": "attack",
-   "Cost": 1200,
+   "Cost": 0,
    "Effects": {
     "palm_range": 2
    },
@@ -3395,10 +2778,493 @@
    "Desc": "물리 공격이 명중하면 대상을 반드시 부동(2턴, 이동 불가)시킨다. 상태이상 면역은 막는다.",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1500,
+   "Cost": 0,
    "Effects": {
     "hit_status:root": 2
    }
+  },
+  "fist_art": {
+   "Name": "권법",
+   "Desc": "물리 공격과 반격의 연속공격률 +20%p.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "double_chance": 20
+   },
+   "Group": "fist_art",
+   "Stage": 1
+  },
+  "fist_art_2": {
+   "Name": "권법",
+   "Desc": "물리 공격과 반격의 연속공격률 +40%p.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "double_chance": 40
+   },
+   "Group": "fist_art",
+   "Stage": 2,
+   "MinClassTier": 2,
+   "Requires": [
+    "fist_art"
+   ]
+  },
+  "flying_general": {
+   "Name": "비장",
+   "Desc": "자신보다 무력이 낮은 적에게 물리 타격이 명중하면 반드시 치명타가 된다.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Owner": "lubu",
+   "Cost": 1000,
+   "Effects": {
+    "crit_vs_weaker": 1
+   }
+  },
+  "physical_power": {
+   "Name": "물리피해증가",
+   "Desc": "주는 모든 물리 피해 +10%p.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "physical_power": 0.1
+   },
+   "Group": "physical_power",
+   "Stage": 1
+  },
+  "physical_power_2": {
+   "Name": "물리피해증가",
+   "Desc": "주는 모든 물리 피해 +20%p.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "physical_power": 0.2
+   },
+   "Group": "physical_power",
+   "Stage": 2,
+   "MinClassTier": 2,
+   "Requires": [
+    "physical_power"
+   ]
+  },
+  "momentum": {
+   "Name": "기세",
+   "Desc": "자신에게 걸린 강화 종류 하나마다 주는 물리·책략 피해 +10%p(최대 5종).",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "momentum": 0.1
+   }
+  },
+  "gallop": {
+   "Name": "질주",
+   "Desc": "직접 물리 공격의 첫 타가 이번 차례 걸은 1칸마다 대상 방어력을 3% 무시한다.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "gallop_pierce": 0.03
+   },
+   "Group": "gallop",
+   "Stage": 1
+  },
+  "gallop_2": {
+   "Name": "질주",
+   "Desc": "직접 물리 공격의 첫 타가 이번 차례 걸은 1칸마다 대상 방어력을 5% 무시하고 명중률이 3%p 오른다.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "gallop_pierce": 0.05,
+    "gallop_accuracy": 3
+   },
+   "Group": "gallop",
+   "Stage": 2,
+   "MinClassTier": 1,
+   "Requires": [
+    "gallop"
+   ]
+  },
+  "footwork": {
+   "Name": "보법",
+   "Desc": "적 물리 공격의 명중률 -10%p.",
+   "Kind": "talent",
+   "Tone": "guard",
+   "Cost": 1000,
+   "Effects": {
+    "evade": 10
+   },
+   "Group": "footwork",
+   "Stage": 1
+  },
+  "footwork_2": {
+   "Name": "보법",
+   "Desc": "적 물리 공격의 명중률 -20%p.",
+   "Kind": "talent",
+   "Tone": "guard",
+   "Cost": 1000,
+   "Effects": {
+    "evade": 20
+   },
+   "Group": "footwork",
+   "Stage": 2,
+   "MinClassTier": 1,
+   "Requires": [
+    "footwork"
+   ]
+  },
+  "mp_attack": {
+   "Name": "공격술",
+   "Desc": "지금 병법치 1마다 공격력 +0.25%(병법치 40이면 +10%).",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "mp_stat:attack": 0.0025
+   }
+  },
+  "mp_defense": {
+   "Name": "방어술",
+   "Desc": "지금 병법치 1마다 방어력 +0.25%(병법치 40이면 +10%).",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "mp_stat:defense": 0.0025
+   }
+  },
+  "mp_agility": {
+   "Name": "신법",
+   "Desc": "지금 병법치 1마다 순발력 +0.25%(병법치 40이면 +10%).",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "mp_stat:agility": 0.0025
+   }
+  },
+  "mp_morale": {
+   "Name": "투혼",
+   "Desc": "지금 병법치 1마다 사기 +0.25%(병법치 40이면 +10%).",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "mp_stat:morale": 0.0025
+   }
+  },
+  "mp_mind": {
+   "Name": "심법",
+   "Desc": "지금 병법치 1마다 정신력 +0.25%(병법치 40이면 +10%).",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "mp_stat:mind": 0.0025
+   }
+  },
+  "fighting_spirit": {
+   "Name": "투지",
+   "Desc": "적의 공격으로 피해를 받을 때마다(공격 한 번에 한 번) 병법치 10 회복.",
+   "Kind": "talent",
+   "Tone": "craft",
+   "Cost": 1000,
+   "Effects": {
+    "hurt_mana": 10
+   }
+  },
+  "virtue": {
+   "Name": "인덕",
+   "Desc": "자신이 건 강화가, 원래 대상과 붙어 있는 아군 한 명을 중심으로 같은 효과·범위·지속으로 한 번 더 걸린다.",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Owner": "liubei",
+   "Cost": 1000,
+   "Effects": {
+    "buff_spread": 1
+   },
+   "Group": "virtue",
+   "Stage": 1
+  },
+  "virtue_2": {
+   "Name": "인덕",
+   "Desc": "인덕 1단계에 더해, 강화를 받은 아군은 걸린 강화 종류 하나마다 최대 병력의 5%를 회복한다.",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "buff_spread": 1,
+    "spread_heal": 0.05
+   },
+   "Group": "virtue",
+   "Stage": 2,
+   "MinClassTier": 1,
+   "Requires": [
+    "virtue"
+   ]
+  },
+  "rejuvenate": {
+   "Name": "회춘",
+   "Desc": "자신이 받는 모든 병력 회복량이 2배가 된다.",
+   "Kind": "talent",
+   "Tone": "heal",
+   "Cost": 1000,
+   "Effects": {
+    "heal_taken": 1.0
+   }
+  },
+  "comeback": {
+   "Name": "재기",
+   "Desc": "실제로 회복한 병력의 비율만큼 다음 직접 공격의 첫 타 피해가 커진다(최대 +100%p).",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "comeback": 1
+   }
+  },
+  "encourage": {
+   "Name": "격려",
+   "Desc": "자신이 치료한 아군(자신 포함)은 다음 직접 공격의 첫 타 피해 +20%p.",
+   "Kind": "talent",
+   "Tone": "heal",
+   "Cost": 1000,
+   "Effects": {
+    "encourage": 0.2
+   }
+  },
+  "ally_support": {
+   "Name": "아군지원",
+   "Desc": "독려·상태이상치료의 한 명 대상 책략은 대상과 사방 5칸에, 십자 책략은 3×3 9칸에 걸린다.",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "widen_support": 1
+   },
+   "Needs": [
+    "spell:support"
+   ]
+  },
+  "weaken": {
+   "Name": "약화",
+   "Desc": "물리 공격이나 공격 책략이 명중한 적의 순발력·사기를 낮춘다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "hit_debuff:agility": 1,
+    "hit_debuff:morale": 1,
+    "spell_stat:agility": 1,
+    "spell_stat:morale": 1
+   },
+   "Group": "weaken",
+   "Stage": 1
+  },
+  "weaken_2": {
+   "Name": "약화",
+   "Desc": "물리 공격이나 공격 책략이 명중한 적의 순발력·사기·공격력을 낮춘다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "hit_debuff:agility": 1,
+    "hit_debuff:morale": 1,
+    "hit_debuff:attack": 1,
+    "spell_stat:agility": 1,
+    "spell_stat:morale": 1,
+    "spell_stat:attack": 1
+   },
+   "Group": "weaken",
+   "Stage": 2,
+   "MinClassTier": 2,
+   "Requires": [
+    "weaken"
+   ]
+  },
+  "weaken_3": {
+   "Name": "약화",
+   "Desc": "물리 공격이나 공격 책략이 명중한 적의 순발력·사기·공격력·방어력·정신력을 낮춘다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "hit_debuff:agility": 1,
+    "hit_debuff:morale": 1,
+    "hit_debuff:attack": 1,
+    "hit_debuff:defense": 1,
+    "hit_debuff:mind": 1,
+    "spell_stat:agility": 1,
+    "spell_stat:morale": 1,
+    "spell_stat:attack": 1,
+    "spell_stat:defense": 1,
+    "spell_stat:mind": 1
+   },
+   "Group": "weaken",
+   "Stage": 3,
+   "MinClassTier": 2,
+   "Requires": [
+    "weaken_2"
+   ]
+  },
+  "erosion": {
+   "Name": "침식",
+   "Desc": "공격 책략이 명중한 적은 3턴 동안 지형 흔적(불씨·물웅덩이·돌무더기)의 불이익을 2배로 받는다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "erosion": 2
+   },
+   "Group": "erosion",
+   "Stage": 1
+  },
+  "erosion_2": {
+   "Name": "침식",
+   "Desc": "공격 책략이 명중한 적은 3턴 동안 지형 흔적(불씨·물웅덩이·돌무더기)의 불이익을 3배로 받는다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "erosion": 3
+   },
+   "Group": "erosion",
+   "Stage": 2,
+   "MinClassTier": 1,
+   "Requires": [
+    "erosion"
+   ]
+  },
+  "defect": {
+   "Name": "변절",
+   "Desc": "자기 차례 시작에 주변 8칸 적 1명의 강화를 걷어 같은 종류·남은 턴으로 자신에게 건다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "steal_buffs": 1
+   }
+  },
+  "suppress_shot": {
+   "Name": "견제사격",
+   "Desc": "직접 일반 사격이 명중하면 대상과 그 사방 적의 이동력 -2(다음 적 차례까지).",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "suppress_cross": 2
+   },
+   "Needs": [
+    "ranged"
+   ]
+  },
+  "terrain_use": {
+   "Name": "지리활용",
+   "Desc": "불씨·물웅덩이·돌무더기 위에 선 적에게 직접 공격 피해 +25%p.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "mark_power": 0.25
+   }
+  },
+  "guerrilla": {
+   "Name": "유격전",
+   "Desc": "산·숲에서 매 자기 차례 병법치 회복 +10, 주는 물리 피해 +10%p.",
+   "Kind": "talent",
+   "Tone": "move",
+   "Cost": 1000,
+   "Effects": {
+    "guerrilla_mana": 10,
+    "guerrilla_power": 0.1
+   },
+   "Group": "guerrilla",
+   "Stage": 1
+  },
+  "guerrilla_2": {
+   "Name": "유격전",
+   "Desc": "산·숲에서 매 자기 차례 병법치 회복 +10과 최대 병력 10% 회복, 주는 물리 피해 +10%p.",
+   "Kind": "talent",
+   "Tone": "move",
+   "Cost": 1000,
+   "Effects": {
+    "guerrilla_mana": 10,
+    "guerrilla_power": 0.1,
+    "guerrilla_regen": 0.1
+   },
+   "Group": "guerrilla",
+   "Stage": 2,
+   "MinClassTier": 1,
+   "Requires": [
+    "guerrilla"
+   ]
+  },
+  "march": {
+   "Name": "행군",
+   "Desc": "지금 병법치 20마다 이동력 +1.",
+   "Kind": "talent",
+   "Tone": "move",
+   "Cost": 1000,
+   "Effects": {
+    "march": 20
+   }
+  },
+  "battle_will": {
+   "Name": "전의",
+   "Desc": "직접 공격에서 치명타가 명중하면 최대 병력의 10%를 회복한다(행동마다 한 번).",
+   "Kind": "talent",
+   "Tone": "heal",
+   "Cost": 1000,
+   "Effects": {
+    "crit_heal": 0.1
+   }
+  },
+  "reversal": {
+   "Name": "반전",
+   "Desc": "적의 물리 공격을 피하면, 다음 반격의 첫 타가 반드시 치명타가 된다.",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Cost": 1000,
+   "Effects": {
+    "evade_counter_crit": 1
+   }
+  },
+  "victory_surge": {
+   "Name": "승세",
+   "Desc": "주변 8칸의 다른 아군이 적을 격퇴하면 자신의 공격력이 1턴 강화된다.",
+   "Kind": "talent",
+   "Tone": "buff",
+   "Cost": 1000,
+   "Effects": {
+    "ally_rout_buff:attack": 1
+   }
+  },
+  "exposed_gap": {
+   "Name": "허점",
+   "Desc": "직접 물리 공격이 빗나가면 그 적의 순발력을 낮춘다.",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "miss_debuff:agility": 1
+   }
+  },
+  "lure": {
+   "Name": "유인",
+   "Desc": "대상을 밀어내면 밀린 적과 그 사방의 적 이동력 -2(다음 적 차례까지).",
+   "Kind": "talent",
+   "Tone": "debuff",
+   "Cost": 1000,
+   "Effects": {
+    "push_slow": 2
+   },
+   "Needs": [
+    "knockback"
+   ]
   }
  }
 }

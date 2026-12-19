@@ -1049,7 +1049,6 @@
        "Group": "south-army",
        "Policy": "assault",
        "Rank": "rabble",
-       "Class": "chariot",
        "Shift": -0.08
       },
       {

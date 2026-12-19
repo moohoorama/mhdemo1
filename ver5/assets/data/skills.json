@@ -48,7 +48,7 @@
   },
   "cross_shot": {
    "Name": "사방격",
-   "Desc": "이번 턴 원거리 공격이 십자 사방 범위(주변 30%, 준비병법).",
+   "Desc": "이번 차례 원거리 일반 공격이 십자 범위(사방 40%, 준비병법).",
    "Kind": "buff",
    "Mode": "self",
    "Shape": "single",
@@ -61,8 +61,24 @@
    "Tab": "martial",
    "Requires": [
     "range_shot"
-   ],
-   "RequiresExact": true
+   ]
+  },
+  "square_shot": {
+   "Name": "팔방격",
+   "Desc": "이번 차례 원거리 일반 공격이 3×3 범위(십자 40%, 대각 30%, 준비병법).",
+   "Kind": "buff",
+   "Mode": "self",
+   "Shape": "single",
+   "Cost": 24,
+   "Hit": 100,
+   "Duration": 1,
+   "Effect": "prep_square_shot",
+   "Prep": true,
+   "PrepConsume": true,
+   "Tab": "martial",
+   "Requires": [
+    "range_shot_2"
+   ]
   },
   "eightfold": {
    "Sound": "eightfold",
@@ -406,7 +422,8 @@
    "Max": 3,
    "Requires": [
     "status_cure"
-   ]
+   ],
+   "Support": true
   },
   "great_awaken": {
    "Name": "대각성",
@@ -420,7 +437,8 @@
    "Max": 3,
    "Requires": [
     "status_cure_2"
-   ]
+   ],
+   "Support": true
   },
   "reinforce": {
    "Name": "원군",
@@ -495,8 +513,9 @@
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort_2"
-   ]
+    "exhort"
+   ],
+   "Support": true
   },
   "uplift": {
    "Name": "고양",
@@ -510,8 +529,9 @@
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort_2"
-   ]
+    "exhort"
+   ],
+   "Support": true
   },
   "rouse": {
    "Name": "분기",
@@ -527,7 +547,8 @@
    "Requires": [
     "exhort"
    ],
-   "AcademyBuff": true
+   "AcademyBuff": true,
+   "Support": true
   },
   "harden": {
    "Name": "견고",
@@ -542,7 +563,8 @@
    "Duration": 3,
    "Requires": [
     "exhort"
-   ]
+   ],
+   "Support": true
   },
   "inspire": {
    "Kind": "buff",
@@ -572,7 +594,8 @@
    "Duration": 3,
    "Requires": [
     "exhort_3"
-   ]
+   ],
+   "Support": true
   },
   "rally": {
    "Name": "분발",
@@ -586,8 +609,9 @@
    "Max": 3,
    "Duration": 3,
    "Requires": [
-    "exhort_3"
-   ]
+    "exhort_2"
+   ],
+   "Support": true
   },
   "forced_march": {
    "Name": "강행",
@@ -602,8 +626,9 @@
    "Duration": 3,
    "Coeff": 2,
    "Requires": [
-    "exhort_2"
-   ]
+    "exhort"
+   ],
+   "Support": true
   },
   "seal_spell": {
    "Sound": "scheme",
@@ -708,15 +733,16 @@
    ]
   },
   "first_aid": {
-   "Name": "응급처치",
-   "Desc": "자신의 병력을 회복한다.",
+   "Name": "응급치료",
+   "Desc": "자신의 잃은 병력 20%를 회복한다(준비병법).",
    "Kind": "heal",
    "Mode": "self",
    "Shape": "single",
    "Cost": 10,
    "Hit": 100,
-   "Effect": "heal",
-   "Coeff": 1.5,
+   "Effect": "heal_missing",
+   "Coeff": 0.2,
+   "Prep": true,
    "Requires": [
     "first_aid"
    ]
@@ -774,7 +800,7 @@
   },
   "guard": {
    "Name": "경계",
-   "Desc": "다음 근접 물리 공격 1회를 완전히 피한다.",
+   "Desc": "다음 물리 공격 1회를 완전히 막는다(2턴).",
    "Kind": "buff",
    "Mode": "self",
    "Shape": "single",
@@ -806,15 +832,18 @@
   },
   "snipe": {
    "Name": "저격",
-   "Desc": "사거리가 2 늘어난 원거리 공격을 한다.",
-   "Kind": "physical",
-   "Mode": "ranged",
+   "Desc": "이번 차례 사거리 +2(준비병법). 공격하면 사라진다.",
+   "Kind": "buff",
+   "Mode": "self",
    "Shape": "single",
    "Cost": 18,
-   "Hit": 90,
-   "Min": 1,
-   "Coeff": 1,
-   "Reach": 2,
+   "Hit": 100,
+   "Duration": 1,
+   "Coeff": 2,
+   "Effect": "range",
+   "Prep": true,
+   "PrepConsume": true,
+   "Tab": "martial",
    "Requires": [
     "snipe_prep"
    ],
@@ -860,12 +889,11 @@
    "Hit": 100,
    "Duration": 3,
    "Name": "패기",
-   "Desc": "자신에게 공격·정신·방어·순발·사기 버프.",
+   "Desc": "자신의 공격력·방어력·정신력·순발력·사기를 3턴 강화한다. 쓰면 그 차례 행동이 끝난다.",
    "Effect": "attack+defense+mind+agility+morale",
    "Requires": [
     "ambition"
    ],
-   "Prep": true,
    "RequiresExact": true
   },
   "extend_range": {
@@ -945,7 +973,7 @@
   },
   "commission_physical": {
    "Name": "인내",
-   "Desc": "3턴 동안 받는 물리 피해 −20%.",
+   "Desc": "3턴 동안 받는 물리 피해 −30%.",
    "Kind": "buff",
    "Mode": "any",
    "Shape": "single",
@@ -961,7 +989,7 @@
   },
   "commission_physical_cross": {
    "Name": "인내 확산",
-   "Desc": "3턴 동안 받는 물리 피해 −20%.",
+   "Desc": "3턴 동안 받는 물리 피해 −30%.",
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",
@@ -977,7 +1005,7 @@
   },
   "commission_magic": {
    "Name": "교변",
-   "Desc": "3턴 동안 받는 책략 피해 −50%.",
+   "Desc": "3턴 동안 받는 책략 피해 −30%.",
    "Kind": "buff",
    "Mode": "any",
    "Shape": "single",
@@ -993,7 +1021,7 @@
   },
   "commission_magic_cross": {
    "Name": "교변 확산",
-   "Desc": "3턴 동안 받는 책략 피해 −50%.",
+   "Desc": "3턴 동안 받는 책략 피해 −30%.",
    "Kind": "buff",
    "Mode": "any",
    "Shape": "cross",
@@ -1081,8 +1109,8 @@
    "Coeff": 0.25,
    "TerrainTurns": 2,
    "Requires": [
-    "terrain_craft",
-    "fire"
+    "fire",
+    "spread_2"
    ]
   },
   "terrain_water": {
@@ -1099,8 +1127,8 @@
    "Coeff": 0.25,
    "TerrainTurns": 2,
    "Requires": [
-    "terrain_craft",
-    "water"
+    "water",
+    "spread_2"
    ]
   },
   "terrain_earth": {
@@ -1117,21 +1145,21 @@
    "Coeff": 0.25,
    "TerrainTurns": 2,
    "Requires": [
-    "terrain_craft",
-    "earth"
+    "earth",
+    "spread_2"
    ]
   },
   "swiftness_prep": {
    "Name": "속공",
-   "Desc": "자신의 이동력 +2(준비병법).",
+   "Desc": "자신의 공격력 3턴 강화와 이번 차례 이동력 +2(준비병법).",
    "Kind": "buff",
    "Mode": "self",
    "Shape": "single",
    "Cost": 28,
    "Hit": 100,
-   "Duration": 1,
+   "Duration": 3,
    "Coeff": 2,
-   "Effect": "speed",
+   "Effect": "swift",
    "Prep": true,
    "Tab": "martial",
    "Requires": [
@@ -1188,20 +1216,6 @@
    "Max": 3,
    "Requires": [
     "inspire_prep_2"
-   ]
-  },
-  "first_aid_2": {
-   "Name": "대응급처치",
-   "Desc": "자신의 병력을 대보급 수준으로 회복한다.",
-   "Kind": "heal",
-   "Mode": "self",
-   "Shape": "single",
-   "Cost": 16,
-   "Hit": 100,
-   "Effect": "heal",
-   "Coeff": 2.0,
-   "Requires": [
-    "first_aid_2"
    ]
   },
   "seal_spell_cross": {

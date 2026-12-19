@@ -525,6 +525,9 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 		for _, k := range sorted(u.Status) {
 			status = append(status, statusText(k, u.Status[k]))
 		}
+		if p := u.ComebackPercent(); p > 0 {
+			status = append(status, comebackText(p))
+		}
 		if len(status) == 0 {
 			status = append(status, "상태 이상 없음")
 		}

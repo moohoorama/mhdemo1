@@ -4,7 +4,7 @@ import "srpg/internal/content"
 
 const CoreVersion = "2"
 const AIPolicyVersion = "greedy-12"
-const RulesVersion = "rules-15"
+const RulesVersion = "rules-16"
 
 // Character is a persistent record: a party member, or a troop made for one battle (Temp).
 type Character struct {
@@ -22,6 +22,7 @@ type Character struct {
 type Status struct {
 	Turns, Value int
 	Source       string
+	Prep         bool `json:",omitempty"` // put on its caster by a prep skill that ends with its action (저격's reach), and by nothing since
 }
 type Unit struct {
 	AI, DuelFirst, UseItems              bool           `json:",omitempty"`
@@ -40,6 +41,7 @@ type Unit struct {
 	Steps                                int            `json:",omitempty"` // cells walked this turn (돌진, 충격)
 	MovedFrom                            *content.Point `json:",omitempty"` // pre-move cell kept until Done in fog so uncommitted moves do not reveal fog
 	LastSteps                            int            `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (돌진, 기동공격, 기동방어)
+	Comeback                             int            `json:",omitempty"` // HP recovered since its last ordered attack, up to its full strength: 재기 adds its share of max HP to the next one's first blow
 	Rank                                 string         `json:",omitempty"` // the stage's rank for the spawn
 	Status                               map[string]Status
 	Items                                map[string]int

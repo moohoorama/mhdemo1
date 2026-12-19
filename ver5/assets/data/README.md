@@ -9,10 +9,13 @@ Scenes live in `assets/scenes.json`, not here.
 |---|---|
 | `game.json` | Title, Version, Rules, Campaign, Factions (3 shades: light, mid, dark; optional `OfficerColors`, the same three shades for named officers and commander/boss/officer-rank troops), `Grounds` / `Structures` / `States` legends (one glyph each; `Glyph` is the map-art character) |
 | `terrain.json` | Terrain rules per movement group (`cavalry infantry archer machine scholar bandit`; `machine` = catapult), per layer: `Ground`, `Structure`, `State`. A layer lists `Factor`/`Cost` only where it says one; the topmost layer that does wins |
-| `classes.json` | Classes (Tier/Promotes chain, Grants = given traits, Pool = learnable traits of that tier, Skills = given skills) |
-| `characters.json` | Officers and `Template: true` soldier templates (`troop_*`) |
+| `classes.json` | Classes (Tier/Promotes chain; `Free` = the trait every class of the line holds for free, on the line's first class only; `Pool` = learnable traits of that tier only, inherited upward; `Plan` = NPC trait plan by level; `Skills` = given skills) |
+| `characters.json`, `characters_story.json` | Officers and `Template: true` soldier templates (`troop_*`). `Learn` = an officer's four own candidates (plus a weapon-granting trait), `Traits`/`TraitAt` = NPC plan, `PlanSkip` = class-plan traits an NPC leaves out |
 | `traits.json`, `skills.json` | Trait effects (vocab.go keys) and skills; spells and special moves open through `Requires` traits |
-| `equipment.json`, `items.json` | Equipment (slots weapon/armor/accessory) and items (`hp`/`mp`/`promote`) |
+| `equipment.json`, `items.json` | Equipment (slots weapon/armor/accessory) and items (`hp`/`mp`/`hp_mp`/`cure`/`promote`/`learn_trait`) |
+| `shops.json` | Shops (items sold, `Smith` for upgrades) |
+| `migration.json` | `Migration`: how a save from before the ver6 growth reform (`rules-15`) is carried over — `Removed` (trait dropped → trait it merged into, `""` for none) and `OldCost` (ver5 cost of a trait a save loses, refunded as the larger of it and `Rules.LearnCost`). Kept as written when traits change again (docs/system-save.md) |
+| `random_seeds.json` | `RandomSeeds`: word lists for seed phrases and `ExcludedUniques` (trait groups never drawn as an officer's own candidates in random mode: 연전·필살) |
 | `script.json` | Scenario nodes |
 | `maps/*.json` | Shared editor/game map: cells of three layers (ground, structure, state), exterior, spawns, rewards, duels, `Next` node |
 
@@ -22,7 +25,7 @@ Scenes live in `assets/scenes.json`, not here.
 - Characters use pinyin matching portrait/sprite stems (`liubei`, `lubu`, ...). Soldier templates: `troop_turban`, `troop_footman`, `troop_archer`.
 - Classes: English names (`light_infantry`, `scholar`, `staff_officer`, `sorcerer`, ...). Equipment types: `sword spear bow fan` / `armor robe` / `any`.
 - Skill `Tab` is empty (the command menu tab follows `Kind`) or `martial` (listed with the physical skills).
-- Skills: English (`scorch`, `minor_supply`, `sweep`); traits: English (`valor`, `fire_boost`). Spell family roots (`fire water earth relief exhort hinder stratagem`) are given-only (Cost 0).
+- Skills: English (`scorch`, `minor_supply`, `sweep`); traits: English (`gallop`, `scheme_support`); the second and third stages of a group add `_2`/`_3` (`brace_prep_2`). Spell family roots (`fire water earth relief exhort stratagem spell_seal`) are learnable traits like any other; a class line may hold one for free (`Class.Free`).
 - Promotion items: `insu_mid` (tier 1) and `insu_high` (tier 2); the class is picked when one is used. Scenario events: `join-<id>`, `grant-<id>`.
 
 ## Officer biographies
@@ -31,9 +34,11 @@ Scenes live in `assets/scenes.json`, not here.
 
 ## Trait rules
 
-- Given traits (class Grants, equipment Traits) have Cost 0 and are never learnable. Learnable traits (Cost 300-1500) sit in Class.Pool or Character.Learn.
-- Player characters join with one starting trait in `Traits` and a `Learn` list, and wear no accessory; enemies and NPCs get `Traits` directly.
-- Tiered spell families: root + `<x>_boost` / `<x>_spread`; top spells need all three.
+- With `Rules.LearnCost` set (1000), every trait stage costs either `LearnCost` (learnable: bought with trait points; a first stage may also come from a manual) or 0 (equipment-only or plan-only: never learnable). `Class.Pool`, `Class.Free`, `Character.Learn`, `Equipment.Learn` and `learn_trait` items name learnable traits only, manuals a first stage. `MinClassTier` follows one formula (docs/logic-traits.md 2.3).
+- Player characters join holding no trait but their class line's free one; they buy from `Learn` and the class pools. `Traits`/`TraitAt` are what an NPC appearance holds by level, on top of its class `Plan`.
+- An `Owner` on a trait binds it to that officer's plan and `Learn` only; manuals ignore it.
+- Spell families: an element root (`fire`/`water`/`earth`) + `scheme_support` (비책) for the strong single spells, + `spread` (확산) for the cross spells, + `spread_2` for the 3×3 mark spells, root + `scheme_support` + `spread_2` for the top spells.
+- Rules live in docs/logic-traits.md; numbers stay in the data.
 
 `tools/migrate/gen_data.py` regenerated this bundle from ver4 once; after that, edit the JSON directly.
 
@@ -60,7 +65,7 @@ The GUI saves exactly one map document. The game reads that same file; see
 
 `Stage.Events` defines one-shot events with a stage-local `ID`. `Trigger: "boss-alone"` fires while the boss survives and all other enemies are gone. `Trigger: "duel"` fires after any ID listed in `Duels` resolves. `Spawns` contains allied AI spawns; occupied entry cells use the closest usable free cell. `Dialogue` is an ordered array of groups of `{Actor, Text}` lines. Lines in the same group appear simultaneously in battlefield speech bubbles. Executed events and spawned units survive save/load.
 
-Equipment can grant `retreat_sweep` (after the wearer defeats a foe, one normal attack on every living foe within the wearer’s basic attack range), `counter_always` (a counter against every physical attack in reach), and `turn_defense` (defense percentage renewed at the start of each own phase). The effects follow the wearer’s faction. Additional sweep blows do not cascade.
+Equipment grants traits, some of them equipment-only (Cost 0): `retreat_sweep` (요극: after the wearer fells a foe, a half-strength normal attack on the weakest foe in its basic attack range, again while each such target falls), `sweep` (횡베기), `hit_status:` (sure ailments on a damaging physical blow) and others; see docs/data-item.md 2. The effects follow the wearer’s faction.
 
 `Stage.Reserve` lists playable officers who sortie on top of `Max` but stand on no deployment cell; a `join` event of the stage calls each in with the level, class and gear of the sortie preparation. Event `Targets` may also name `area:N` or `<target>@area:N`, the units standing in area N when the event runs. See `docs/data-scenario-node.md` 6.2 and `docs/logic-battle-event.md` 5.2.
 

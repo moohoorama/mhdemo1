@@ -127,13 +127,18 @@ func (e *Engine) DeputyStats(actor, target string) (Stats, [6]int, error) {
 	return e.stats(&Unit{ID: actor, Character: actor, Faction: "ally", Status: map[string]Status{}}), attributes(e.attributes(o)), nil
 }
 
-// DeputyTraits are the traits an officer brings to the one it serves as deputy.
+// DeputyTraits are the traits an officer brings to the one it serves as deputy: its innate, learned and free
+// ones, not its equipment's.
 func (e *Engine) DeputyTraits(id string) []string {
 	d := e.char(id)
 	if d == nil {
 		return nil
 	}
-	return append(slices.Clone(innate(d)), d.Learned...)
+	out := append(slices.Clone(innate(d)), d.Learned...)
+	if f := e.freeTrait(d.Class); f != "" {
+		out = append(out, f)
+	}
+	return out
 }
 
 // DeputyBlend is how much of deputy's attributes actor takes in where deputy's are higher, the charm of actor
@@ -250,7 +255,9 @@ func (e *Engine) learnTraitAway(c Command, it content.Item) error {
 }
 
 // CanLearnTraitOfficer reports whether officer id is eligible to learn item's trait (ignoring
-// preparation phase and inventory count, so shops can also show who can use a manual).
+// preparation phase and inventory count, so shops can also show who can use a manual). Anyone may learn any
+// manual, its trait idle or not, unless the officer already holds that stage of its group or a higher one
+// itself — learned, free or innate; what equipment or a deputy gives does not count.
 func (e *Engine) CanLearnTraitOfficer(item, id string) bool {
 	it, ok := e.data.Items[item]
 	if !ok || it.Effect != content.ItemLearnTrait {
@@ -260,17 +267,11 @@ func (e *Engine) CanLearnTraitOfficer(item, id string) bool {
 	if !e.playable(o) || o.Dead || o.Temp {
 		return false
 	}
-	if contains(o.Learned, it.Trait) {
-		return false
+	own := append(slices.Clone(innate(o)), o.Learned...)
+	if f := e.freeTrait(o.Class); f != "" {
+		own = append(own, f)
 	}
-	if o.TraitsOverride != nil {
-		if contains(*o.TraitsOverride, it.Trait) {
-			return false
-		}
-	} else if contains(e.data.Characters[o.Def].Traits, it.Trait) {
-		return false
-	}
-	return !e.TraitIdle(o.ID, "", it.Trait)
+	return !e.data.HasTraitOrHigher(own, it.Trait)
 }
 
 // CanLearnTraitAway reports whether the officer can consume a learn_trait item outside a battle.
@@ -491,10 +492,10 @@ func (e *Engine) duel(ally *Unit, fighter string, enemy *Unit, d content.Duel) {
 	outcome(ally, d.AllyResult)
 	outcome(enemy, d.EnemyResult)
 	if ally.HP == 0 && enemy.HP > 0 {
-		e.retreatSweep(enemy, ally, false)
+		e.afterFall(enemy, ally)
 	}
 	if enemy.HP == 0 && ally.HP > 0 {
-		e.retreatSweep(ally, enemy, false)
+		e.afterFall(ally, enemy)
 	}
 	if carrier != nil && carrier.HP > 0 && !carrier.AI {
 		e.gainXP(fighter, XPPerLevel*e.data.Rules.DuelXPPct/100)

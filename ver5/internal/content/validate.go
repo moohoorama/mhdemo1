@@ -52,9 +52,26 @@ func (d *Data) Validate() error {
 			return fmt.Errorf("faction %s needs three colors, and three for its officers if any", id)
 		}
 	}
+	for x, to := range d.Migration.Removed {
+		if _, ok := d.Traits[x]; ok {
+			return fmt.Errorf("migration: removed trait %s is still in the data", x)
+		}
+		if _, ok := d.Traits[to]; to != "" && !ok {
+			return fmt.Errorf("migration: %s merges into unknown trait %s", x, to)
+		}
+	}
+	learnable := func(t string) bool {
+		if r.LearnCost > 0 {
+			return d.Traits[t].Cost == r.LearnCost
+		}
+		return d.Traits[t].Cost >= 1
+	}
 	for id, t := range d.Traits {
 		if t.Name == "" || t.Cost < 0 || t.Owner != "" && !d.Has(t.Owner) {
 			return fmt.Errorf("trait %s", id)
+		}
+		if r.LearnCost > 0 && t.Cost != 0 && t.Cost != r.LearnCost {
+			return fmt.Errorf("trait %s: cost %d is neither 0 nor the learn cost %d", id, t.Cost, r.LearnCost)
 		}
 		if !in(t.Kind, "strategy", "tactic", "talent") || !in(t.Tone, "attack", "heal", "buff", "debuff", "guard", "move", "craft") {
 			return fmt.Errorf("trait %s: kind %q or tone %q", id, t.Kind, t.Tone)
@@ -131,9 +148,12 @@ func (d *Data) Validate() error {
 			}
 		}
 		for _, t := range c.Pool {
-			if d.Traits[t].Cost < 1 {
+			if !learnable(t) {
 				return fmt.Errorf("class %s: pool trait %s is not learnable", id, t)
 			}
+		}
+		if c.Free != "" && (!learnable(c.Free) || d.Traits[c.Free].Stage > 1 || !contains(c.Pool, c.Free) || c.Tier > 0 && d.PromotedFrom(id) != "") {
+			return fmt.Errorf("class %s: free trait %s must be a learnable first stage in its own pool, on the first class of a line", id, c.Free)
 		}
 		if !in(c.Prefer, "", KindMagic, KindStatus, KindHeal) {
 			return fmt.Errorf("class %s: unknown preference %s", id, c.Prefer)
@@ -165,7 +185,7 @@ func (d *Data) Validate() error {
 			}
 		}
 		for _, t := range e.Learn {
-			if d.Traits[t].Cost < 1 {
+			if !learnable(t) {
 				return fmt.Errorf("equipment %s: learn trait %s is not learnable", id, t)
 			}
 		}
@@ -210,7 +230,7 @@ func (d *Data) Validate() error {
 				return fmt.Errorf("item %s: tier %d", id, it.Tier)
 			}
 		case ItemLearnTrait:
-			if _, ok := d.Traits[it.Trait]; !ok {
+			if tr, ok := d.Traits[it.Trait]; !ok || r.LearnCost > 0 && (!learnable(it.Trait) || tr.Stage > 1) {
 				return fmt.Errorf("item %s: trait %q", id, it.Trait)
 			}
 		default:
@@ -238,19 +258,25 @@ func (d *Data) Validate() error {
 			}
 		}
 		for _, t := range c.Learn {
-			if d.Traits[t].Cost < 1 {
+			if !learnable(t) {
 				return fmt.Errorf("character %s: learn trait %s is not learnable", id, t)
 			}
 		}
+		for _, t := range c.PlanSkip {
+			if _, ok := d.Traits[t]; !ok {
+				return fmt.Errorf("character %s: plan skip of unknown trait %s", id, t)
+			}
+		}
+		held := append(append([]string{}, c.Traits...), sortedKeys(c.TraitAt)...)
 		for _, eq := range c.Equipment {
 			e, ok := d.Equipment[eq]
-			if !ok || !d.Carries(cl, c.Traits, e) {
+			if !ok || !d.Carries(cl, held, e) {
 				return fmt.Errorf("equipment %s on %s", eq, id)
 			}
 		}
 		for eq, ch := range c.EquipmentAt {
 			e, ok := d.Equipment[eq]
-			if !ok || ch < 1 || !d.Carries(cl, c.Traits, e) {
+			if !ok || ch < 1 || !d.Carries(cl, held, e) {
 				return fmt.Errorf("equipment %s at chapter %d on %s", eq, ch, id)
 			}
 		}

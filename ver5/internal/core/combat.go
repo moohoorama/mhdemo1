@@ -1,6 +1,7 @@
 package core
 
 import (
+	"maps"
 	"math"
 	"slices"
 	"strings"
@@ -30,11 +31,18 @@ const rangePowerCells = 4
 // walked is the cells the unit walked in its own last turn, which count until its next turn begins.
 func (e *Engine) walked(u *Unit) int { return u.Steps + u.LastSteps }
 
-// ext is what a blow brings to its damage coefficient besides the unit's traits: the rule coefficient it starts
-// from (a counter's, a second strike's, 요극's; zero is 1), shares added to and taken off it, and a critical's.
+// ext is what a blow brings to its damage coefficient K besides the unit's traits: the rule coefficient it starts
+// from (a counter's, an assist's, a guard's; zero is 1), shares added to and taken off it, whether it is critical
+// and the attack's second strike, whether it answers the target's attack (a counter or a guard: 반격피해감소),
+// whether it belongs to the attack its striker was ordered to make (요극 included: 보복), whether it is that
+// attack's first physical blow (요극 not: 질주) and whether it is its first blow on the target it was aimed at (재기,
+// 격려). Besides K: whether it is a counter (반전 is spent on one), a certain critical (반전) and a blow of a basic
+// attack (견제사격).
 type ext struct {
-	rule, plus, minus float64
-	crit              bool
+	rule, plus, minus    float64
+	crit, second, answer bool
+	ordered, lead, aim   bool
+	counter, sure, basic bool
 }
 
 func (x ext) base() float64 {
@@ -44,11 +52,15 @@ func (x ext) base() float64 {
 	return x.rule
 }
 
-// damage is the unrounded damage of one plain blow before its share and armor-like reductions.
-func (e *Engine) damage(u, v *Unit, s content.Skill) float64 { return e.damageAt(u, v, s, ext{}) }
+// damage is the unrounded damage of the first blow of an attack u is ordered to make at v, no critical, before its
+// share and armor-like reductions.
+func (e *Engine) damage(u, v *Unit, s content.Skill) float64 {
+	return e.damageAt(u, v, s, ext{ordered: true, lead: true, aim: true})
+}
 
-// damageAt is damage of a blow that also carries x: its rule coefficient, critical and terrain bonus are summed
-// with every trait's share into the one coefficient applied at the end.
+// damageAt is damage of a blow that also carries x: base × K with K = rule (half of it on a second strike) + every
+// share added − every share taken off, never below 0 (rules-traits.md 0.2~0.4), before the share of a blow beside
+// the target, iron armour and the rounding.
 func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 	R := e.data.Rules
 	a, b := e.stats(u), e.stats(v)
@@ -69,11 +81,15 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		}
 		defense := float64(b.Defense)
 		if k := e.fx(v, content.FxRangedDefense); k > 0 && e.rangedAttack(u, v, s) {
-			_, kd := e.coefficients(v, b.MaxHP)
-			defense = math.Max(1, math.Floor(float64(e.baseStats(v)[1])*(kd+k))) // 방패술 joins the defense coefficient against shots
+			kd := e.coefficients(v, b.MaxHP, b.MaxMP)[1]
+			defense = float64(max(1, floorDown(float64(e.baseStats(v)[1])*(kd+k)))) // 방패술 joins the defense coefficient against shots
 		}
-		if k := e.fx(u, content.FxArmorPierce); k > 0 {
-			defense *= math.Max(0, 1-k)
+		pierce := e.fx(u, content.FxArmorPierce)
+		if x.lead {
+			pierce += e.fx(u, content.FxGallopPierce) * float64(u.Steps)
+		}
+		if pierce > 0 {
+			defense *= 1 - math.Min(1, pierce)
 		}
 		base = math.Max(1, float64(a.Attack)*af-defense*tf+level*R.PhysicalLevelScale)
 	}
@@ -86,8 +102,34 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 	if s.Rule > 0 {
 		rule *= s.Rule
 	}
+	if x.second {
+		rule *= R.DoubleShare
+		plus += e.fx(u, content.FxDoublePower) + e.fx(u, content.FxHeavy)
+	}
 	if x.crit {
 		plus += R.CritMultiplier - 1 + e.fx(u, content.FxCritBoost)
+	}
+	if x.answer {
+		minus += e.fx(v, content.FxCounterWard)
+	}
+	if x.ordered {
+		plus += e.reprisalShare(u)
+		if k := e.fx(u, content.FxMarkPower); k > 0 && !e.sweeping && e.onMark(v) {
+			plus += k // 지리활용: the attack it was ordered to make, not 요극 (D-309)
+		}
+	}
+	if x.aim {
+		plus += e.aimShareOf(u)
+	}
+	plus += e.fx(u, content.FxMomentum)*float64(buffKinds(u, true)) + e.fx(u, content.FxWeakPoint)*float64(buffKinds(v, false))
+	if k := e.fx(u, content.FxOpeningFlat); k > 0 {
+		thr := e.fx(u, content.FxOpeningThreshold)
+		if thr <= 0 {
+			thr = .75
+		}
+		if float64(v.HP)+1e-9 >= thr*float64(b.MaxHP) {
+			plus += k
+		}
 	}
 	if s.Kind == content.KindMagic {
 		plus += float64(e.data.ElementTerrain(e.Cell(v.X, v.Y), s.Element)) / 100
@@ -106,6 +148,7 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		minus += e.fx(v, content.FxMagicWard) + e.fx(v, content.FxMagicWardPassive) + min(e.fx(v, content.FxWard+s.Element), 1) // 수영: water spells
 	} else if s.Kind == content.KindPhysical {
 		ranged := e.rangedAttack(u, v, s)
+		plus += e.fx(u, content.FxPhysicalPower)
 		minus += min(e.fx(v, content.FxPhysicalWard), 1)
 		if ranged {
 			minus += min(e.fx(v, content.FxRangedWard), 1)
@@ -120,8 +163,8 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		} else {
 			minus += e.fx(v, content.FxMeleeWard)
 		}
-		if k := e.fx(u, content.FxDmgAmbush); k > 0 && e.CellProps(u.X, u.Y).Ambush {
-			plus += k
+		if e.CellProps(u.X, u.Y).Ambush {
+			plus += e.fx(u, content.FxDmgAmbush) + e.fx(u, content.FxGuerrillaPower)
 		}
 		if k := e.fx(u, content.FxDmgScholar); k > 0 && contains(e.unitClass(v).Tags, content.TagCivil) {
 			plus += k
@@ -138,12 +181,11 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		if e.walked(v) > 0 {
 			minus += e.fx(v, content.FxMobileGuard)
 		}
-		if gap := int(e.fx(v, content.FxScornGap)); gap > 0 {
-			if e.def(e.char(u.Character)).Stats[1]+gap < e.def(e.char(v.Character)).Stats[1] {
-				minus += e.fx(v, content.FxScorn) // reform 안하무인: strictly more than gap below
+		if k := e.fx(v, content.FxScorn); k > 0 {
+			um, vm := e.might(u), e.might(v)
+			if gap := e.fx(v, content.FxScornGap); gap > 0 && um+gap < vm || gap <= 0 && um+10 <= vm {
+				minus += k // 안하무인: a foe more than gap (legacy: ten or more) below it in 무력
 			}
-		} else if e.def(e.char(u.Character)).Stats[1]+10 <= e.def(e.char(v.Character)).Stats[1] {
-			minus += e.fx(v, content.FxScorn) // legacy 안하무인: a foe ten 무력 below it
 		}
 	}
 	if k := e.fx(u, content.FxOpening); k > 0 {
@@ -172,6 +214,77 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 		out = math.Max(1, out*float64(p)/100)
 	}
 	return out
+}
+
+// might is the unit's effective 무력: its officer's with the deputy's blended in, no level, gear or buff.
+func (e *Engine) might(u *Unit) float64 { return e.attributes(e.char(u.Character))[1] }
+
+// wits is the unit's effective 지력, the deputy's blended in.
+func (e *Engine) wits(u *Unit) float64 { return e.attributes(e.char(u.Character))[2] }
+
+// buffKinds counts the kinds of raise (up) or fall (!up) the unit carries among its five stats, movement and
+// range, five at most (기세, 약점공략). Stances, wards, 진지고수 and ailments are no such kind.
+func buffKinds(u *Unit, up bool) int {
+	n := 0
+	for _, id := range boostKinds {
+		if st := u.Status[id]; st.Turns > 0 && st.Value != 0 && st.Value > 0 == up {
+			n++
+		}
+	}
+	return min(n, 5)
+}
+
+// boostKinds are the seven kinds a buff or debuff raises or lowers (rules-traits.md 0.10).
+var boostKinds = [...]string{"attack", "defense", "mind", "agility", "morale", "speed", "range"}
+
+// boosts are the kinds of buff the unit carries, in the order of boostKinds.
+func boosts(u *Unit) []string {
+	var out []string
+	for _, id := range boostKinds {
+		if st := u.Status[id]; st.Turns > 0 && st.Value > 0 {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+// onMark tells whether the unit stands on an ember, puddle or rubble mark (지리활용).
+func (e *Engine) onMark(v *Unit) bool { return e.markCellState(e.Cell(v.X, v.Y)) }
+
+// reprisalShare is what 보복 adds to every blow of the attack u was ordered to make: its stacks as the action
+// began, or as they stand when no action of u's is under way (a forecast).
+func (e *Engine) reprisalShare(u *Unit) float64 {
+	if u.ID == e.reprisalActor {
+		return e.reprisalBonus
+	}
+	return float64(u.Status["reprisal"].Turns) * e.fx(u, content.FxReprisal)
+}
+
+// aimShareOf is what 재기 and 격려 add to the first blow of the attack u was ordered to make on its target: what
+// was taken out as the action began, or what u holds when no action of u's is under way (a forecast).
+func (e *Engine) aimShareOf(u *Unit) float64 {
+	if u.ID == e.reprisalActor {
+		return e.aimShare
+	}
+	return e.held(u)
+}
+
+// held is what u's next ordered attack takes out for the first blow on its target: the 재기 its recovered HP
+// gathered (its share of max HP, 1 at most) and 격려.
+func (e *Engine) held(u *Unit) float64 {
+	k := 0.0
+	if st := u.Status["encourage"]; st.Turns > 0 {
+		k += float64(st.Value) / 100
+	}
+	if u.Comeback > 0 {
+		k += math.Min(1, float64(u.Comeback)/float64(max(1, e.stats(u).MaxHP)))
+	}
+	return k
+}
+
+// ComebackPercent is the 재기 the unit holds for its next ordered attack's first blow, in whole percent (floored).
+func (v UnitView) ComebackPercent() int {
+	return min(100, v.Comeback*100/max(1, v.Stats.MaxHP))
 }
 
 // wounded tells whether the unit is down to half its HP or less.
@@ -204,7 +317,14 @@ func (e *Engine) hitChance(u, v *Unit, s content.Skill) float64 {
 	return e.hitChanceFor(u, v, s, false)
 }
 
+// hitChanceFor is the chance in percent that a blow of u's lands on v; direct is a blow of u's own attack (not
+// set off by another), which a forecast shows as its first.
 func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 {
+	return e.hitChanceAt(u, v, s, direct, direct)
+}
+
+// hitChanceAt is hitChanceFor of a blow that may be the first of an ordered physical attack (lead: 질주).
+func (e *Engine) hitChanceAt(u, v *Unit, s content.Skill, direct, lead bool) float64 {
 	R := e.data.Rules
 	h := float64(s.Hit)
 	if confused(u) && (s.Kind == content.KindPhysical || s.Kind == content.KindMagic || s.Kind == content.KindStatus) {
@@ -212,21 +332,18 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 	}
 	switch s.Kind {
 	case content.KindPhysical:
-		if v.Status["ward_physical"].Turns > 0 {
+		if e.physicalBlock(u, v, s) {
 			return 0
 		}
 		ranged := e.rangedAttack(u, v, s)
-		if v.Status["guard"].Turns > 0 && !ranged && !confused(v) {
-			return 0
-		}
-		if e.has(v, content.FxRangedImmune) && ranged {
-			return 0
-		}
 		if confused(v) || e.has(u, content.FxRangedSure) && ranged {
 			return 100
 		}
 		h += curve(e.ratio(e.stats(u).Agility, e.stats(v).Agility), R.HitCurve) - float64(R.BasicAttack.Hit) - e.fx(v, content.FxEvade) + e.fx(u, content.FxAccuracy) +
 			e.fx(u, content.FxChargeAccuracy)*float64(u.Steps)
+		if lead {
+			h += e.fx(u, content.FxGallopAccuracy) * float64(u.Steps)
+		}
 		if direct && ranged && u.Steps >= 3 && e.mounted(u) && u.ActsIn(e.state.Turn, e.state.Army) {
 			h += e.fx(u, content.FxMountedShot)
 		}
@@ -251,7 +368,7 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 		}
 		sureAttack := s.Kind == content.KindMagic && e.has(u, content.FxSpellSure)
 		sureConfusion := s.Kind == content.KindStatus && s.Shape == content.ShapeSingle && s.Effect == "confusion" && e.has(u, content.FxConfusionSure)
-		if confused(v) && s.Kind == content.KindMagic || s.Sure || sureAttack || sureConfusion || e.fx(u, content.FxSure+s.Element) > 0 {
+		if confused(v) && s.Kind == content.KindMagic || s.Sure || sureAttack || sureConfusion || e.fx(u, content.FxSure+s.Element) > 0 || e.outwits(u, v) {
 			return 100
 		}
 		if R.MagicHitByMorale {
@@ -274,6 +391,22 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 	return clamp(h, R.SpellFloor, R.SpellCeil)
 }
 
+// physicalBlock tells whether v stops u's physical blow before any roll (rules-traits.md 0.5): 방호, 경계 against a
+// blow at close range, an immunity to shots, or u's own confusion. A blow so stopped is no miss 급소 takes a share of.
+func (e *Engine) physicalBlock(u, v *Unit, s content.Skill) bool {
+	if confused(u) || v.Status["ward_physical"].Turns > 0 {
+		return true
+	}
+	ranged := e.rangedAttack(u, v, s)
+	return !ranged && v.Status["guard"].Turns > 0 && !confused(v) || ranged && e.has(v, content.FxRangedImmune)
+}
+
+// outwits tells whether u's hostile spells always land on v and its attack spells always crit (심모): v is a foe
+// of lower effective 지력.
+func (e *Engine) outwits(u, v *Unit) bool {
+	return u.Faction != v.Faction && e.has(u, content.FxSchemeVsDull) && e.wits(v) < e.wits(u)
+}
+
 // critForced tells whether the blow is a certain critical.
 func (e *Engine) critForced(u, v *Unit, s content.Skill) bool {
 	if e.has(u, content.FxCritWounded) && e.wounded(v) ||
@@ -281,9 +414,10 @@ func (e *Engine) critForced(u, v *Unit, s content.Skill) bool {
 		return true
 	}
 	if s.Kind == content.KindMagic {
-		return e.has(u, content.FxSpellCrit) || e.fx(u, content.FxCritElement+s.Element) > 0
+		return e.has(u, content.FxSpellCrit) || e.fx(u, content.FxCritElement+s.Element) > 0 || e.outwits(u, v)
 	}
 	return e.has(u, content.FxCritAlways) || u.Status["sure_crit"].Turns > 0 ||
+		e.has(u, content.FxCritWeaker) && e.might(v) < e.might(u) ||
 		e.has(u, content.FxCritAmbush) && e.CellProps(u.X, u.Y).Ambush ||
 		e.has(u, content.FxCritScholar) && contains(e.unitClass(v).Tags, content.TagCivil) ||
 		e.has(u, content.FxCritMounted) && e.mounted(v)
@@ -308,20 +442,22 @@ func (e *Engine) around(u *Unit, allies bool) int {
 	return n
 }
 
-// critChance is the chance in percent that a blow lands critically, by the morale of both sides; 100 when forced.
+// critChance is the chance in percent that a blow lands critically: the natural share by the morale of both
+// sides (Rules.Crit, 0~70) plus every trait's points; 100 when forced. 100 or more never needs a roll.
 func (e *Engine) critChance(u, v *Unit, s content.Skill) float64 {
 	if e.critForced(u, v, s) {
 		return 100
 	}
-	return chance(e.data.Rules.Crit, e.ratio(e.stats(u).Morale, e.stats(v).Morale))
+	return chance(e.data.Rules.Crit, e.ratio(e.stats(u).Morale, e.stats(v).Morale)) + e.fx(u, content.FxCritChance)
 }
 
-// doubleChance is the chance in percent that a physical skill strikes the target twice.
+// doubleChance is the chance in percent that a physical attack strikes twice: the natural share by the agility of
+// both sides (Rules.Double, 0~70) plus every trait's points; 100 when forced. 100 or more never needs a roll.
 func (e *Engine) doubleChance(u, v *Unit, s content.Skill) float64 {
 	if e.has(u, content.FxDoubleAlways) || e.has(u, content.FxDoubleVsAiling) && ailing(v) {
 		return 100
 	}
-	return chance(e.data.Rules.Double, e.ratio(e.stats(u).Agility, e.stats(v).Agility))
+	return chance(e.data.Rules.Double, e.ratio(e.stats(u).Agility, e.stats(v).Agility)) + e.fx(u, content.FxDoubleChance)
 }
 
 // extendHarmful adds u's FxDebuffTurns bonus to base turns for any ailment or debuff u applies.
@@ -351,6 +487,17 @@ func (e *Engine) statusImmune(v *Unit) bool {
 // Rules.BuffPercent whatever its source; only the sign of value counts. A buff and a debuff of one stat cancel
 // out, the later one ending the earlier, so a stat steps from down to even to up; one of the same side keeps the
 // stronger value and the longer of the two durations.
+// rangeBuff is the reach a range-buff skill gives (Rules.MaxRangeExtend when set), 0 for any other skill.
+func (e *Engine) rangeBuff(s content.Skill) int {
+	if s.Effect != "range" || s.Coeff <= 0 {
+		return 0
+	}
+	if e.data.Rules.MaxRangeExtend > 0 {
+		return e.data.Rules.MaxRangeExtend
+	}
+	return int(s.Coeff)
+}
+
 func (e *Engine) applyStatus(v *Unit, id string, turns, value int) bool {
 	if content.IsHarmful(id, value) && e.statusImmune(v) {
 		return false
@@ -381,14 +528,7 @@ func (e *Engine) hurt(v *Unit, n int, u *Unit) int {
 	if v.InvulnTurns > 0 {
 		return 0
 	}
-	n = min(v.HP, max(0, n))
-	if n >= v.HP && n > 0 && !v.Spared && (e.has(v, content.FxLastStand) || e.has(v, content.FxLastStandInvuln)) {
-		n = v.HP - 1
-		v.Spared = true
-		if e.has(v, content.FxLastStandInvuln) {
-			v.InvulnTurns = 1
-		}
-	}
+	n = e.spare(v, min(v.HP, max(0, n)))
 	if e.undying(v) {
 		n = min(n, v.HP-1)
 	}
@@ -396,6 +536,19 @@ func (e *Engine) hurt(v *Unit, n int, u *Unit) int {
 	e.emit("damage", u.ID, v.ID, n)
 	if v.HP == 0 && n > 0 {
 		e.emit("retreat", v.ID, "", 0)
+	}
+	return n
+}
+
+// spare is what a loss of n that would fell v leaves of it when v holds 호운 (or a last stand): one HP, once a
+// battle; 호운 then keeps every loss off v until its next own turn begins (rules-traits.md 호운).
+func (e *Engine) spare(v *Unit, n int) int {
+	if n >= v.HP && n > 0 && !v.Spared && (e.has(v, content.FxLastStand) || e.has(v, content.FxLastStandInvuln)) {
+		n = v.HP - 1
+		v.Spared = true
+		if e.has(v, content.FxLastStandInvuln) {
+			v.InvulnTurns = 1
+		}
 	}
 	return n
 }
@@ -434,12 +587,8 @@ func (e *Engine) effectiveHit(u, v *Unit, raw float64) float64 {
 // blowDamage computes the final rounded damage of a blow (before hit/miss), matching strike.
 func (e *Engine) blowDamage(u, v *Unit, s content.Skill, b blow, crit bool) int {
 	x := b.x
-	x.crit = crit
-	d := e.damageAt(u, v, s, x) * b.share
-	if !b.derived && u.ID == e.reprisalActor {
-		d *= 1 + e.reprisalBonus
-	}
-	return int(math.Floor(e.bulwark(v, d)))
+	x.crit, x.second = crit, x.second || b.second
+	return floorDown(e.bulwark(v, e.damageAt(u, v, s, x)*b.share))
 }
 
 // effectiveCrit adjusts a non-0%/100% critical chance when a critical blow would be lethal:
@@ -470,12 +619,11 @@ func (e *Engine) effectiveDouble(u *Unit, vs []*Unit, s content.Skill, share map
 	if lb == "" || rawDouble <= 0 || rawDouble >= 100 {
 		return rawDouble
 	}
-	secondMult := e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
 	for _, v := range vs {
 		if v.HP <= 0 || u.Faction == v.Faction {
 			continue
 		}
-		b := blow{share: share[v.ID] * secondMult, derived: derived, second: true, x: x}
+		b := blow{share: share[v.ID], derived: derived, second: true, x: x}
 		if e.blowDamage(u, v, s, b, false) < v.HP {
 			continue
 		}
@@ -505,43 +653,60 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		e.hurt(v, 0, u) // 화덕성군: the fire does not touch it
 		return 0, true, false
 	}
-	hit := float64(e.rand(100)) < e.effectiveHit(u, v, e.hitChanceFor(u, v, s, !b.derived))
-	crit := false
+	x := b.x
+	x.second = x.second || b.second
+	hit := float64(e.roll(rollHit, 100)) < e.effectiveHit(u, v, e.hitChanceAt(u, v, s, !b.derived, x.lead))
+	crit, blocked := false, phys && !hit && e.physicalBlock(u, v, s)
 	if hit {
-		crit = e.critForced(u, v, s)
+		crit = x.sure || e.critForced(u, v, s)
 		if !crit {
-			rawCrit := e.critChance(u, v, s)
-			crit = float64(e.rand(100)) < e.effectiveCrit(u, v, s, b, rawCrit)
+			if rawCrit := e.critChance(u, v, s); rawCrit >= 100 {
+				crit = true
+			} else {
+				crit = float64(e.roll(rollCrit, 100)) < e.effectiveCrit(u, v, s, b, rawCrit)
+			}
 		}
-		if crit && e.has(v, content.FxCritImmune) || b.second && e.has(v, content.FxDoubleWard) {
-			hit, crit = false, false
+		// 금강 comes before any certain critical: the blow it stops is a miss that 급소 takes nothing from
+		if crit && e.has(v, content.FxCritImmune) || x.second && e.has(v, content.FxDoubleWard) {
+			hit, crit, blocked = false, false, true
 		}
 	}
 	e.defenseXP(v, u, s.Kind == content.KindMagic)
-	x := b.x
 	x.crit = crit
 	d := e.damageAt(u, v, s, x) * b.share
-	if !b.derived && u.ID == e.reprisalActor {
-		d *= 1 + e.reprisalBonus
-	}
+	dodged := phys && !hit && !blocked // lost the hit roll: no 방호, 경계, 금강 or confusion stopped it
 	if !hit {
 		e.emit("miss", u.ID, v.ID, 0)
 		half := e.fx(u, content.FxMissHalf)
-		if !phys || half == 0 {
+		if !dodged || half == 0 {
+			if dodged {
+				e.dodge(u, v, x)
+			}
 			return 0, false, false
 		}
 		d *= half
 	} else if crit {
 		e.emit("critical", u.ID, v.ID, 0)
 	}
-	n := e.hurt(v, int(math.Floor(e.bulwark(v, d))), u)
-	if hit && n > 0 && v.HP > 0 && e.has(v, content.FxReprisal) {
-		if v.Status == nil {
-			v.Status = map[string]Status{}
+	n := e.hurt(v, floorDown(e.bulwark(v, d)), u)
+	if dodged {
+		e.dodge(u, v, x) // 급소 still hurt it, yet the blow missed
+		return n, false, false
+	}
+	if hit && crit && n > 0 && x.ordered && !e.sweeping {
+		e.critLanded = true
+	}
+	if hit && n > 0 {
+		if v.HP > 0 {
+			e.stackReprisal(v)
 		}
-		st := v.Status["reprisal"]
-		st.Turns = min(st.Turns+1, 99)
-		v.Status["reprisal"] = st
+		if u.Faction != v.Faction {
+			for _, p := range ring { // 보복 2단계: a blow on an ally beside it counts too
+				if w := e.occupied(v.X+p.X, v.Y+p.Y); w != nil && w.Faction == v.Faction && e.has(w, content.FxReprisalAlly) {
+					e.stackReprisal(w)
+				}
+			}
+		}
 	}
 	if hit && n > 0 && (phys || s.Kind == content.KindMagic) && u.Faction != v.Faction {
 		e.poisonOnHit(u, v)
@@ -557,7 +722,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		if steal := int(e.fx(u, content.FxHitManaSteal)); steal > 0 && v.MP > 0 {
 			taken := min(steal, v.MP)
 			v.MP -= taken
-			u.MP = min(e.stats(u).MaxMP, u.MP+taken)
+			u.MP = max(u.MP, min(e.stats(u).MaxMP, u.MP+taken))
 			e.emit("effect", u.ID, v.ID, taken)
 		}
 		for id := range content.StatStatuses {
@@ -575,6 +740,57 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		}
 	}
 	return n, hit, crit
+}
+
+// dodge is what v's winning the hit roll against u's physical blow sets off (rules-traits.md 1.3): v's 반전 keeps
+// its next counter's first blow as a certain critical, and u's 허점 lowers v's stat when the blow belongs to the
+// attack u was ordered to make, once a target in the action.
+func (e *Engine) dodge(u, v *Unit, x ext) {
+	if u.Faction == v.Faction {
+		return
+	}
+	if v.Status == nil {
+		v.Status = map[string]Status{}
+	}
+	if e.has(v, content.FxEvadeCounterCrit) {
+		v.Status[reversal] = Status{Turns: 1, Value: 1}
+	}
+	if !x.ordered || e.sweeping || e.exposed[v.ID] {
+		return
+	}
+	for _, id := range statNames {
+		if e.has(u, content.FxMissDebuff+id) {
+			if e.exposed == nil {
+				e.exposed = map[string]bool{}
+			}
+			e.exposed[v.ID] = true
+			e.applyStatus(v, id, e.debuffTurns(u), -e.data.Rules.BuffPercent)
+		}
+	}
+}
+
+// erosion is the ailment 침식 leaves on a foe its attack spell hurt for erosionTurns: the marks on the ground (embers,
+// puddles, rubble) hurt it Value times over.
+const (
+	erosion      = "erosion"
+	erosionTurns = 3
+)
+
+// reversal is the status 반전 leaves on a unit that dodged a foe's blow: its next counter opens with a certain
+// critical. It lasts until the unit's next own turn begins.
+const reversal = "reversal"
+
+// stackReprisal adds a stack of 보복 to a unit that has it, 99 at most.
+func (e *Engine) stackReprisal(v *Unit) {
+	if v.HP <= 0 || !e.has(v, content.FxReprisal) {
+		return
+	}
+	if v.Status == nil {
+		v.Status = map[string]Status{}
+	}
+	st := v.Status["reprisal"]
+	st.Turns = min(st.Turns+1, 99)
+	v.Status["reprisal"] = st
 }
 
 func (e *Engine) poisonOnHit(u, v *Unit) {
@@ -603,7 +819,7 @@ func (e *Engine) standFast(u *Unit) {
 // holding both, the lower share counts.
 func (e *Engine) bulwark(v *Unit, d float64) float64 {
 	k := 0.0
-	for _, t := range e.traits(e.char(v.Character)) {
+	for _, t := range e.activeTraits(e.char(v.Character)) {
 		if s := e.data.Traits[t].Effects[content.FxBulwark]; s > 0 && (k == 0 || s < k) {
 			k = s
 		}
@@ -618,11 +834,52 @@ func (e *Engine) bulwark(v *Unit, d float64) float64 {
 
 // leech is the HP a striker takes back from damage it dealt.
 func (e *Engine) leech(u *Unit, dealt int) {
-	if k := e.fx(u, content.FxLifeSteal); k > 0 && u.HP > 0 && dealt > 0 {
-		if n := min(e.stats(u).MaxHP-u.HP, int(float64(dealt)*k)); n > 0 {
-			u.HP += n
-			e.emit("heal", u.ID, u.ID, n)
-		}
+	if k := e.fx(u, content.FxLifeSteal); k > 0 && dealt > 0 {
+		e.mend(u, u, int(float64(dealt)*k), "")
+	}
+}
+
+// recoverHP is the screen event that shows what a unit recovered at its turn start (heal).
+const recoverHP = "recover-hp"
+
+// heal is the one way HP comes back (rules-traits.md 0.12): n is what u gives v, already raised by u's own traits;
+// v's 회춘 multiplies it, v's full strength caps it and what v got back adds to its 재기. Each is a heal event from
+// u to v of what v got back. shown names the event that already shows it on screen (recover-hp, item,
+// pouch-heal); a heal with none is shown by its own event, even when v had nothing to recover.
+func (e *Engine) heal(u, v *Unit, n int, shown string) int {
+	if v.HP <= 0 {
+		return 0
+	}
+	actual := e.healed(v, n)
+	v.HP += actual
+	if actual > 0 && e.has(v, content.FxComeback) {
+		v.Comeback = min(e.stats(v).MaxHP, v.Comeback+actual)
+	}
+	if actual > 0 || shown == "" {
+		e.events = append(e.events, Event{Kind: "heal", Actor: u.ID, Target: v.ID, Amount: actual, Text: shown})
+	}
+	return actual
+}
+
+// healed is what a heal of n gives v back: n grown by v's 회춘, no more than v has lost.
+func (e *Engine) healed(v *Unit, n int) int {
+	n = floorDown(float64(max(0, n)) * (1 + e.fx(v, content.FxHealTaken)))
+	return min(max(0, e.stats(v).MaxHP-v.HP), n)
+}
+
+// mend is a heal that is not even an event when v has nothing to recover or n is nothing.
+func (e *Engine) mend(u, v *Unit, n int, shown string) int {
+	if n <= 0 || v.HP <= 0 || v.HP >= e.stats(v).MaxHP {
+		return 0
+	}
+	return e.heal(u, v, n, shown)
+}
+
+// encourage is what 격려 does when u's own heal gave v back some HP: v's next ordered attack hits its target
+// harder with its first blow.
+func (e *Engine) encourage(u, v *Unit, actual int) {
+	if k := e.fx(u, content.FxEncourage); k > 0 && actual > 0 && v.HP > 0 {
+		e.applyStatus(v, "encourage", 1, int(math.Round(k*100)))
 	}
 }
 
@@ -633,11 +890,12 @@ func (e *Engine) leech(u *Unit, dealt int) {
 // it cannot be pushed. A marking skill leaves its element's mark under every victim it hit, after all
 // its strikes, so its own second blow does not gain from it.
 func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[string]float64, x ext, derived, knocks, twice bool) map[string]int {
+	x.ordered = !derived && u.ID == e.caster
 	rawDouble := e.doubleChance(u, aim, s)
-	forceSecond := twice || s.Strikes > 1
+	forceSecond := twice || s.Strikes > 1 || rawDouble >= 100
 	doubleRoll := 0.0
 	if !forceSecond {
-		doubleRoll = float64(e.rand(100))
+		doubleRoll = float64(e.roll(rollDouble, 100))
 	}
 	dealt := map[string]int{}
 	var marked []*Unit
@@ -649,33 +907,39 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 		}
 		for _, v := range vs {
 			if u.HP <= 0 {
+				e.spirit(u, dealt)
 				return dealt
 			}
 			if v.HP <= 0 {
 				continue
 			}
 			b := blow{share: share[v.ID], derived: derived, second: i == 1, x: x}
+			b.x.lead = i == 0 && x.ordered && !e.sweeping
+			b.x.aim = b.x.lead && v.ID == e.aimAt
+			if i == 0 && v == aim && x.counter && u.Status[reversal].Turns > 0 {
+				delete(u.Status, reversal) // 반전 is spent on the counter's first blow, landed or not
+				b.x.sure = true
+			}
 			if i == 1 {
 				e.emit("double", u.ID, v.ID, 0)
-				b.share *= e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
 			}
 			push, canPush := content.Point{}, false
 			knock := i == 0 && v == aim && knocks && s.Kind == content.KindPhysical && e.has(u, content.FxKnockback)
 			if knock {
 				if push, canPush = e.pushCell(u, v); !canPush {
-					b.share *= 1 + e.fx(u, content.FxKnockback)
+					b.x.plus += e.fx(u, content.FxKnockback) // 돌파 that cannot push hits harder instead
 				}
 			}
 			n, hit, _ := e.strike(u, v, s, b)
+			if b.x.aim {
+				e.aimAt = ""
+			}
 			dealt[v.ID] += n
 			if !derived && i == 0 && v == aim && hit && n > 0 && s.Kind == content.KindPhysical {
 				if k := e.fx(u, content.FxManaDrain); k > 0 {
 					lost := min(v.MP, int(float64(e.stats(v).MaxMP)*k))
 					v.MP -= lost
 					u.MP += min(max(0, e.stats(u).MaxMP-u.MP), lost/2)
-				}
-				if k := int(e.fx(u, content.FxRangedSlow)); k > 0 && v.HP > 0 {
-					e.applyStatus(v, "speed", e.extendHarmful(u, 1)+int(e.fx(u, content.FxDebuffTurnsOnly)), -k)
 				}
 			}
 			if hit && s.Mark && !slices.Contains(marked, v) {
@@ -684,10 +948,16 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 			if hit && s.Kind == content.KindPhysical && !s.Mark && e.has(u, content.FxStoneMark) && e.rangedAttack(u, aim, s) && !slices.Contains(marked, v) {
 				marked = append(marked, v)
 			}
-			if knock && canPush && hit && v.HP > 0 && !v.MoveLocked {
+			slows := i == 0 && v == aim && hit && n > 0 && s.Kind == content.KindPhysical
+			shot := slows && e.rangedAttack(u, v, s) // as it struck, before a push takes v further off
+			pushed := knock && canPush && hit && n > 0 && v.HP > 0 && !v.MoveLocked
+			if pushed {
 				from := content.Point{X: v.X, Y: v.Y}
 				v.X, v.Y = push.X, push.Y
 				e.events = append(e.events, Event{Kind: "knockback", Actor: u.ID, Target: v.ID, Path: []content.Point{from, push}})
+			}
+			if slows {
+				e.slow(u, v, x, derived, shot, pushed)
 			}
 		}
 	}
@@ -698,8 +968,55 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 		}
 		e.markCell(v.X, v.Y, el)
 	}
+	e.spirit(u, dealt)
 	return dealt
 }
+
+// spirit is what 투지 does once an attack of u's is over: each foe of u it hurt gains spell points, once for the
+// attack however many of its blows landed, up to its max.
+func (e *Engine) spirit(u *Unit, dealt map[string]int) {
+	for _, id := range keys(dealt) {
+		v := e.unit(id)
+		if k := int(e.fx(v, content.FxHurtMana)); k > 0 && dealt[id] > 0 && v.HP > 0 && v.Faction != u.Faction {
+			if n := min(k, e.stats(v).MaxMP-v.MP); n > 0 {
+				v.MP += n
+				e.emit("recover-mp", v.ID, "", n)
+			}
+		}
+	}
+}
+
+// slow puts on each foe u's landed first blow at its aim v slows the one movement debuff that blow gives it
+// (rules-traits.md D-302): v the stronger of u's own 이동속도 저하 (저지 added on a shot; none on a counter or guard)
+// and the slowing of the foes around, the foes beside v that slowing — 견제사격 when a basic attack u was ordered to
+// make shot v, 유인 when the blow pushed v, the stronger of the two.
+func (e *Engine) slow(u, v *Unit, x ext, derived, shot, pushed bool) {
+	own, near := 0.0, 0.0
+	if !derived {
+		own = e.fx(u, content.FxRangedSlow)
+		if shot {
+			own += e.fx(u, content.FxShotSlow)
+		}
+	}
+	if shot && x.ordered && x.basic && !e.sweeping {
+		near = e.fx(u, content.FxSuppressCross)
+	}
+	if pushed {
+		near = math.Max(near, e.fx(u, content.FxPushSlow))
+	}
+	turns := e.extendHarmful(u, 1) + int(e.fx(u, content.FxDebuffTurnsOnly))
+	if k := int(math.Max(own, near)); k > 0 && v.HP > 0 {
+		e.applyStatus(v, "speed", turns, -k)
+	}
+	if k := int(near); k > 0 {
+		for _, p := range [...]content.Point{{Y: -1}, {X: -1}, {X: 1}, {Y: 1}} {
+			if q := e.occupied(v.X+p.X, v.Y+p.Y); q != nil && q.Faction != u.Faction && e.applyStatus(q, "speed", turns, -k) {
+				e.emit("effect", u.ID, q.ID, 0)
+			}
+		}
+	}
+}
+
 func btoi(b bool) int {
 	if b {
 		return 1
@@ -761,14 +1078,14 @@ func (e *Engine) strikeBack(u *Unit, aims []*Unit, x ext, kind answer) map[strin
 	return dealt
 }
 
-// counterShare is the rule coefficient of a normal blow v strikes back with: CounterShare in a counter stance,
-// PlainCounterShare otherwise, either raised by 참격 and 반격강화.
-func (e *Engine) counterShare(v *Unit) float64 {
-	k := e.data.Rules.PlainCounterShare
+// counterArt is what 반격술 adds to every blow of v's counters: its stance (CounterShare over PlainCounterShare)
+// or its second stage, the stronger of the two, as one trait counts once.
+func (e *Engine) counterArt(v *Unit) float64 {
+	k := e.fx(v, content.FxCounterBoost)
 	if v.Status["counter"].Turns > 0 {
-		k = e.data.Rules.CounterShare
+		k = math.Max(k, e.data.Rules.CounterShare-e.data.Rules.PlainCounterShare)
 	}
-	return k + e.fx(v, content.FxHeavy) + e.fx(v, content.FxCounterBoost)
+	return k
 }
 
 // counterBack is the target's counter-attack after it took u's physical action: every unit strikes back
@@ -780,9 +1097,10 @@ func (e *Engine) counterBack(u, v *Unit) {
 	e.strikeBack(v, []*Unit{u}, e.counterBlow(u, v), answerCounter)
 }
 
-// counterBlow is what v's counter at u carries: its share as the rule coefficient, u's 반격피해감소 taken off it.
+// counterBlow is what v's counter at u carries: PlainCounterShare (raised by 참격) as its rule coefficient and 반격술
+// added to each of its blows; whoever of those it strikes holds 반격피해감소 takes that off the blow it receives.
 func (e *Engine) counterBlow(u, v *Unit) ext {
-	return ext{rule: e.counterShare(v), minus: e.fx(u, content.FxCounterWard)}
+	return ext{rule: e.data.Rules.PlainCounterShare + e.fx(v, content.FxHeavy), plus: e.counterArt(v), answer: true, counter: true}
 }
 
 // guard is what 호위 does after u's melee attack on the struck: each ally next to one of them that has
@@ -797,7 +1115,7 @@ func (e *Engine) guard(u *Unit, struck []*Unit) {
 			}
 			if k := e.fx(w, content.FxGuardian); k > 0 && e.inRange(w, u, e.basic()) {
 				done[w.ID] = true
-				e.strikeBack(w, []*Unit{u}, ext{rule: k, minus: e.fx(u, content.FxCounterWard)}, answerGuard)
+				e.strikeBack(w, []*Unit{u}, ext{rule: k, answer: true}, answerGuard)
 			}
 		}
 	}
@@ -982,16 +1300,36 @@ func (e *Engine) useSkill(u *Unit, c Command) error {
 	}
 	start := len(e.events)
 	if s.Kind == content.KindPhysical || s.Kind == content.KindMagic {
+		// an ordered attack fixes its 보복 and takes out its 재기 and 격려, used or missed (rules-traits.md 0.9)
 		e.reprisalActor = u.ID
 		e.reprisalBonus = float64(u.Status["reprisal"].Turns) * e.fx(u, content.FxReprisal)
-		defer func() { e.reprisalActor, e.reprisalBonus = "", 0 }()
+		e.aimAt, e.aimShare, e.critLanded = v.ID, e.held(u), false
+		if q := e.occupied(v.X, v.Y); v.ID == "" && q != nil {
+			e.aimAt = q.ID // a spell cast at a cell: the one standing on it
+		}
+		u.Comeback = 0
+		delete(u.Status, "encourage")
+		e.exposed = nil
+		defer func() {
+			e.reprisalActor, e.reprisalBonus, e.aimAt, e.aimShare, e.critLanded, e.exposed = "", 0, "", 0, false, nil
+		}()
 	}
 	if s.Kind == content.KindPhysical {
 		e.physical(u, v, s, c)
 	} else {
 		e.spell(u, v, s, c)
 	}
-	// Finish the original exchange before resolving followups; followup kills do not chain.
+	if k := e.fx(u, content.FxCritHeal); k > 0 && e.critLanded { // 전의: once the exchange is over, once an action
+		e.mend(u, u, floorDown(float64(e.stats(u).MaxHP)*k), "")
+	}
+	e.afterFalls(start)
+	return nil
+}
+
+// afterFalls is what each foe felled by the events from start on sets off once the exchange is over, fall by fall
+// (afterFall), from the one whose blow felled it. A fall to poison, burn or the ground sets off nothing: it comes
+// at a turn start, not here.
+func (e *Engine) afterFalls(start int) {
 	events := append([]Event(nil), e.events[start:]...)
 	for i, event := range events {
 		if event.Kind != "retreat" {
@@ -999,27 +1337,37 @@ func (e *Engine) useSkill(u *Unit, c Command) error {
 		}
 		for j := i - 1; j >= 0; j-- {
 			if hit := events[j]; hit.Kind == "damage" && hit.Target == event.Actor {
-				e.crush(e.unit(hit.Actor), e.unit(event.Actor))
-				e.rout(e.unit(hit.Actor), e.unit(event.Actor))
-				e.absorbMana(e.unit(hit.Actor), e.unit(event.Actor))
-				e.retreatSweep(e.unit(hit.Actor), e.unit(event.Actor), false)
+				e.afterFall(e.unit(hit.Actor), e.unit(event.Actor))
 				break
 			}
 		}
 	}
-	return nil
 }
 
-// absorbMana is what 격파 does when u defeats v: u takes the spell points v had left (legacy) or gains flat FxKillMana (reform).
+// afterFall is what u's felling v sets off, in a fight or a duel (rules-traits.md 0.9 5): u regains spell points
+// (격파), shakes the foes around (위압, 위진화하) and heartens its allies around (승세), and then sweeps on with 요극
+// unless a sweep is under way.
+func (e *Engine) afterFall(u, v *Unit) {
+	e.absorbMana(u, v)
+	e.rout(u, v)
+	e.crush(u, v)
+	e.surge(u)
+	if !e.sweeping {
+		e.retreatSweep(u, v, false)
+	}
+}
+
+// absorbMana is what 격파 does when u defeats v: u regains a share of its max spell points (up to the max), or
+// takes the spell points v had left (absorb).
 func (e *Engine) absorbMana(u, v *Unit) {
 	if u == nil || v == nil || u.HP <= 0 {
 		return
 	}
-	if flat := int(e.fx(u, content.FxKillMana)); flat > 0 {
-		n := min(e.stats(u).MaxMP-u.MP, flat)
-		if n > 0 {
+	if k := e.fx(u, content.FxKillManaPct); k > 0 {
+		full := e.stats(u).MaxMP
+		if n := min(full-u.MP, floorDown(float64(full)*k)); n > 0 {
 			u.MP += n
-			e.emit("effect", u.ID, u.ID, n)
+			e.emit("recover-mp", u.ID, "", n)
 		}
 	}
 	if !e.has(u, content.FxAbsorbMana) {
@@ -1091,6 +1439,25 @@ func (e *Engine) crush(u, v *Unit) {
 	}
 }
 
+// surge is what 승세 does when u fells a foe: every other ally of u in the eight cells around u that holds it
+// gains its buff until its side's turn ends, no longer by 강화 연장.
+func (e *Engine) surge(u *Unit) {
+	if u == nil || u.HP <= 0 {
+		return
+	}
+	for _, p := range ring {
+		q := e.occupied(u.X+p.X, u.Y+p.Y)
+		if q == nil || q.Faction != u.Faction {
+			continue
+		}
+		for _, id := range statNames {
+			if e.has(q, content.FxAllyRoutBuff+id) && e.applyStatus(q, id, 1, e.data.Rules.BuffPercent) {
+				e.emit("effect", u.ID, q.ID, 0)
+			}
+		}
+	}
+}
+
 // single is the attack an area skill makes on each of its targets, widened by the attacker's area traits
 // like a basic attack.
 func single(s content.Skill) content.Skill {
@@ -1157,7 +1524,7 @@ func (e *Engine) exchange(u, v *Unit, hit []*Unit, share map[string]float64, s c
 	for _, q := range hit {
 		melee[q.ID] = !e.rangedAttack(u, q, s)
 	}
-	dealt, total := e.attackOn(u, v, hit, s, share, ext{}, false, true, false), 0
+	dealt, total := e.attackOn(u, v, hit, s, share, ext{basic: c.Kind == "attack"}, false, true, false), 0
 	attacks := []struck{e.strikes(u, dealt, c.Kind == "skill")}
 	delete(u.Status, "sure_crit")
 	for _, q := range hit {
@@ -1232,16 +1599,12 @@ func (e *Engine) pouchHeal(v *Unit) {
 	}
 	st[item]--
 	n = int(float64(n) * (1 + e.fx(v, content.FxItemPower) + e.fx(v, content.FxPouchBonus)))
-	actual := min(e.stats(v).MaxHP-v.HP, n)
-	v.HP += actual
-	e.emit("pouch-heal", v.ID, "", actual)
+	e.emit("pouch-heal", v.ID, "", e.heal(v, v, n, "pouch-heal"))
 	if !e.has(v, content.FxItemShare) {
 		return
 	}
 	if w := e.weakestAround(v, v.Faction); w != nil {
-		actual := min(e.stats(w).MaxHP-w.HP, n)
-		w.HP += actual
-		e.emit("pouch-heal", w.ID, v.ID, actual) // the target is the one whose pouch it was
+		e.emit("pouch-heal", w.ID, v.ID, e.heal(v, w, n, "pouch-heal")) // the target is the one whose pouch it was
 	}
 }
 
@@ -1255,6 +1618,8 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 	hp := u.HP
 	dealt := map[string]int{}
 	var struck []*Unit
+	taught := map[string]int{} // what each unit the cast reached teaches alone: the more of its damage's and its help's
+	teach := func(q *Unit, n int) { taught[q.ID] = max(taught[q.ID], n) }
 	apply := func(q *Unit, derived bool) {
 		ally := q.Faction == u.Faction // a mixed spell is a buff on the caster's side and a scheme on the other
 		if !ally && (s.Kind == content.KindMagic || s.Kind == content.KindStatus || s.Kind == content.KindMixed) && q.Status["ward_magic"].Turns > 0 {
@@ -1265,7 +1630,12 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		}
 		if s.Kind == content.KindMagic {
 			struck = append(struck, q)
-			n, hit, crit := e.strike(u, q, s, blow{share: 1, derived: reflected})
+			x := ext{ordered: !reflected && u.ID == e.caster}
+			x.aim = x.ordered && q.ID == e.aimAt
+			n, hit, crit := e.strike(u, q, s, blow{share: 1, derived: reflected, x: x})
+			if x.aim {
+				e.aimAt = ""
+			}
 			dealt[q.ID] += n
 			if crit && s.TerrainTurns == 0 {
 				e.markCell(q.X, q.Y, s.Element)
@@ -1285,7 +1655,12 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 				}
 			}
 			if slow := int(e.fx(u, content.FxSpellSlow)); hit && n > 0 && q.HP > 0 && slow > 0 {
-				if e.applyStatus(q, "speed", e.extendHarmful(u, 1), -slow) {
+				if e.applyStatus(q, "speed", e.extendHarmful(u, 1)+int(e.fx(u, content.FxDebuffTurnsOnly)), -slow) {
+					e.emit("effect", u.ID, q.ID, 0)
+				}
+			}
+			if k := int(e.fx(u, content.FxErosion)); hit && n > 0 && q.HP > 0 && k > 1 {
+				if e.applyStatus(q, erosion, e.extendHarmful(u, erosionTurns), k) {
 					e.emit("effect", u.ID, q.ID, 0)
 				}
 			}
@@ -1300,7 +1675,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			}
 			return
 		}
-		if float64(e.rand(100)) >= e.effectiveHit(u, q, e.hitChance(u, q, s)) {
+		if float64(e.roll(rollSpellHit, 100)) >= e.effectiveHit(u, q, e.hitChance(u, q, s)) {
 			e.emit("miss", u.ID, q.ID, 0)
 			return
 		}
@@ -1308,10 +1683,19 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			e.emit("effect", q.ID, u.ID, 0)
 			q = u // 역계: the status turns back on its caster
 		}
+		broke := false // 파진 takes the foe's buffs before the spell's own debuff lands (rules-traits.md 파진)
+		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && q != u {
+			if e.has(u, content.FxSpellInvert) {
+				broke = invertBuffs(q)
+			}
+			if e.has(u, content.FxDispelBuffs) {
+				broke = stripBuffs(q) || broke
+			}
+		}
 		useful := false
 		recovered := 0
 		turns := s.Duration
-		if (s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally) {
+		if s.Kind == content.KindBuff || s.Kind == content.KindMixed && ally {
 			if turns >= 2 {
 				turns += int(e.fx(u, content.FxBuffExtend))
 			}
@@ -1329,11 +1713,16 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		}
 		switch effect {
 		case "heal":
-			n := e.healAmount(u, s.Coeff)
-			actual := min(e.stats(q).MaxHP-q.HP, n)
-			q.HP += actual
+			actual := e.heal(u, q, e.healAmount(u, s.Coeff), "")
+			e.encourage(u, q, actual)
 			useful = actual > 0
-			e.emit("heal", u.ID, q.ID, actual)
+		case "heal_missing": // Coeff is the share of its lost HP it gets back
+			actual := e.heal(u, q, floorDown(float64(e.stats(q).MaxHP-q.HP)*s.Coeff), "")
+			e.encourage(u, q, actual)
+			useful = actual > 0
+		case "swift": // an attack buff for the skill's turns and Coeff more movement this turn
+			useful = e.applyStatus(q, "attack", turns, R.BuffPercent)
+			useful = e.applyStatus(q, "speed", 1, int(s.Coeff)) || useful
 		case "cure":
 			useful = ailing(q)
 			cure(q)
@@ -1349,10 +1738,15 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			useful = invertBuffs(q)
 		case "speed", "range", "physical_guard", "magic_guard":
 			val := int(s.Coeff)
-			if effect == "range" && R.MaxRangeExtend > 0 && val > 0 {
-				val = R.MaxRangeExtend
+			if effect == "range" && val > 0 {
+				val = e.rangeBuff(s)
 			}
+			fresh := q.Status[effect].Turns <= 0
 			useful = e.applyStatus(q, effect, turns, val)
+			if st := q.Status[effect]; s.PrepConsume && q.ID == u.ID && fresh && st.Turns > 0 {
+				st.Prep = true // 저격's reach is for this action only; one merged into a longer buff stays (P-360)
+				q.Status[effect] = st
+			}
 		default:
 			if parts := strings.Split(effect, "+"); content.StatStatuses[parts[0]] {
 				p := R.BuffPercent
@@ -1374,21 +1768,16 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			}
 			e.poisonOnHit(u, q)
 		}
-		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && e.has(u, content.FxSpellInvert) {
-			useful = invertBuffs(q) || useful
-		}
-		if (s.Kind == content.KindStatus || s.Kind == content.KindMixed) && !ally && e.has(u, content.FxDispelBuffs) {
-			useful = stripBuffs(q) || useful
-		}
+		useful = useful || broke
 		if ally && s.Kind != content.KindStatus && e.has(u, content.FxSpellCure) {
 			useful = ailing(q) || useful
 			cure(q)
 		}
 		e.emit("effect", u.ID, q.ID, recovered)
 		// Support spells provide training only when they did something: a heal on a full unit, a buff on one that
-		// already has it as long, a debuff an enemy already carries teach nothing.
-		if u.Faction == "ally" && useful {
-			e.xp(u.Character, e.supportXP(u, q))
+		// already has it as long, a debuff an enemy already carries teach nothing. Readying a stance teaches nothing.
+		if u.Faction == "ally" && useful && !s.Prep {
+			teach(q, e.supportXP(u, q))
 		}
 	}
 	if s.Effect == "clear_marks" { // 지형정비: the embers, wet patches and rubble in the 3x3 round the target go
@@ -1399,9 +1788,13 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 		}
 		return
 	}
+	s = e.widened(u, s)
 	reached := e.targets(u, v, s)
 	for _, q := range reached {
 		apply(q, reflected)
+	}
+	if kinds := spreadKinds(s); len(kinds) > 0 {
+		e.spread(u, v, s, reached, kinds, "", func(q *Unit) { apply(q, reflected) })
 	}
 	if s.TerrainTurns > 0 {
 		st := e.data.Stages[e.state.Stage]
@@ -1419,30 +1812,111 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 	for _, q := range struck {
 		if n := dealt[q.ID]; n > 0 {
 			e.emit("spell-hit", u.ID, q.ID, n)
-			e.actionXP(u, q, true, q.HP == 0)
+			teach(q, e.actionXPAmount(u, q, true, q.HP == 0))
 			e.pouchHeal(q)
 		}
 	}
-	if k := e.fx(u, content.FxSpellLeech); k > 0 && s.Kind == content.KindMagic && u.HP > 0 {
-		n := min(e.stats(u).MaxHP-u.HP, int(float64(e.stats(u).MaxHP)*k))
-		u.HP += n
-		e.emit("heal", u.ID, u.ID, n)
+	if n := areaXP(slices.Collect(maps.Values(taught)), R.ExpAreaShare); n > 0 {
+		e.xp(u.Character, n)
 	}
-	if k := e.fx(u, content.FxSpellLeechDamage); k > 0 && s.Kind == content.KindMagic && u.HP > 0 {
-		totalDmg := 0
-		for _, dmg := range dealt {
-			totalDmg += dmg
+	e.spirit(u, dealt)
+	if k := e.fx(u, content.FxSpellLeech); k > 0 && s.Kind == content.KindMagic {
+		e.heal(u, u, int(float64(e.stats(u).MaxHP)*k), "")
+	}
+	if k := e.fx(u, content.FxSpellLeechDamage); k > 0 && s.Kind == content.KindMagic {
+		total := 0
+		for _, n := range dealt {
+			total += n
 		}
-		if totalDmg > 0 {
-			n := min(e.stats(u).MaxHP-u.HP, int(float64(totalDmg)*k))
-			if n > 0 {
-				u.HP += n
-				e.emit("heal", u.ID, u.ID, n)
-			}
-		}
+		e.mend(u, u, int(float64(total)*k), "")
 	}
 	if u.HP < hp {
 		e.pouchHeal(u) // hurt by a reflected spell
+	}
+}
+
+// widened is s as u casts it: 아군지원 widens a 독려 or 상태이상치료 spell (Skill.Support) one shape, a single
+// target to a cross and a cross to a square.
+func (e *Engine) widened(u *Unit, s content.Skill) content.Skill {
+	if !s.Support || !e.has(u, content.FxWidenSupport) {
+		return s
+	}
+	switch s.Shape {
+	case content.ShapeSingle:
+		s.Shape = content.ShapeCross
+	case content.ShapeCross:
+		s.Shape = content.ShapeSquare
+	}
+	return s
+}
+
+// spreadKinds are the kinds of buff among the seven (five stats, movement, range) a buff skill puts on its
+// targets, none for any other skill: what 인덕 spreads.
+func spreadKinds(s content.Skill) []string {
+	if s.Kind != content.KindBuff {
+		return nil
+	}
+	if s.Effect == "swift" {
+		return []string{"attack", "speed"}
+	}
+	var out []string
+	for _, id := range strings.Split(s.Effect, "+") {
+		if content.StatStatuses[id] || id == "speed" || id == "range" {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+// spread is what 인덕 does after u put a buff of kinds on first, the allies its range around v reached: put puts
+// the same buff once more on the allies in the same range around the ally next to v (u too, never v) who gains the
+// most from it: the most allies not in first, then the most kinds they do not hold yet, then the first id. With the
+// second stage every ally in each range then recovers 5% of its max HP for each kind of buff it holds. A spread
+// buff spreads no further. shown is what shows its heals (heal).
+func (e *Engine) spread(u, v *Unit, s content.Skill, first []*Unit, kinds []string, shown string, put func(q *Unit)) {
+	if !e.has(u, content.FxBuffSpread) {
+		return
+	}
+	e.spreadHeal(u, first, shown)
+	var best *Unit
+	bestNew, bestKinds := -1, -1
+	for _, p := range ring {
+		c := e.occupied(v.X+p.X, v.Y+p.Y)
+		if c == nil || c.Faction != u.Faction {
+			continue
+		}
+		fresh, gain := 0, 0
+		for _, q := range e.targets(u, c, s) {
+			if !slices.ContainsFunc(first, func(f *Unit) bool { return f.ID == q.ID }) {
+				fresh++
+			}
+			for _, k := range kinds {
+				if q.Status[k].Turns <= 0 {
+					gain++
+				}
+			}
+		}
+		if fresh > bestNew || fresh == bestNew && (gain > bestKinds || gain == bestKinds && c.ID < best.ID) {
+			best, bestNew, bestKinds = c, fresh, gain
+		}
+	}
+	if best == nil {
+		return
+	}
+	second := e.targets(u, best, s)
+	for _, q := range second {
+		put(q)
+	}
+	e.spreadHeal(u, second, shown)
+}
+
+// spreadHeal is 인덕's second stage on the allies a buff of u's just reached: each recovers its share of max HP
+// for every kind of buff it holds now (five at most).
+func (e *Engine) spreadHeal(u *Unit, reached []*Unit, shown string) {
+	if k := e.fx(u, content.FxSpreadHeal); k > 0 {
+		for _, q := range reached {
+			e.mend(u, q, floorDown(float64(e.stats(q).MaxHP)*k*float64(buffKinds(q, true))), shown)
+		}
 	}
 }
 
@@ -1488,7 +1962,7 @@ func invertBuffs(q *Unit) bool {
 	any := false
 	for k, st := range q.Status {
 		if (content.StatStatuses[k] || k == "speed" || k == "range") && st.Value > 0 {
-			st.Value = -st.Value
+			st.Value, st.Prep = -st.Value, false
 			q.Status[k] = st
 			any = true
 		}
@@ -1544,16 +2018,16 @@ func (e *Engine) useItem(u *Unit, c Command) error {
 			actual = n
 			w.MP += actual
 		case content.ItemHPMP:
-			actual = min(e.stats(w).MaxHP-w.HP, n)
-			w.HP += actual
+			actual = e.heal(u, w, n, "item")
+			e.encourage(u, w, actual)
 			actualMP = nMP
 			w.MP += actualMP
 		case content.ItemCure:
 			useful = ailing(w)
 			cure(w)
 		default:
-			actual = min(e.stats(w).MaxHP-w.HP, n)
-			w.HP += actual
+			actual = e.heal(u, w, n, "item")
+			e.encourage(u, w, actual)
 		}
 		e.events = append(e.events, Event{Kind: "item", Actor: u.ID, Target: w.ID, Amount: actual, MPAmount: actualMP})
 		if (actual > 0 || actualMP > 0 || useful) && u.Faction == "ally" {
@@ -1631,8 +2105,8 @@ func (e *Engine) endFaction() {
 				continue
 			}
 			s := u.Status[k]
-			if k == "counter" || k == holdGround {
-				continue // counter and 진지고수 end on their own, at the unit's next turn
+			if k == "counter" || k == holdGround || k == reversal || k == "encourage" {
+				continue // counter, 진지고수 and 반전 end on their own, at the unit's next turn; 격려 when it is used
 			}
 			s.Turns--
 			if s.Turns <= 0 {
@@ -1669,8 +2143,7 @@ func (e *Engine) endFaction() {
 	if starting != ending {
 		e.turnStarted = starting // turnstart conditions hold when a side begins, not for each of its armies
 	}
-	// what each unit holds after damage over time, so the regeneration below can be reported
-	hp, mp := map[string]int{}, map[string]int{}
+	// damage over time first; what each unit holds after it, so the recovery below can be reported
 	for _, id := range keys(e.unitIDs) {
 		u := e.unit(id)
 		if u.HP <= 0 || !u.ActsIn(starting, e.state.Army) {
@@ -1682,8 +2155,12 @@ func (e *Engine) endFaction() {
 		if e.has(u, content.FxPassAilments) {
 			e.passAilments(u)
 		}
+		if e.has(u, content.FxStealBuffs) {
+			e.stealBuffs(u)
+		}
 		delete(u.Status, "counter")
 		delete(u.Status, holdGround)
+		delete(u.Status, reversal)
 		u.Steps, u.LastSteps = 0, 0
 		st := e.stats(u)
 		if u.Status["poison"].Turns > 0 {
@@ -1692,35 +2169,62 @@ func (e *Engine) endFaction() {
 		if u.Status["burn"].Turns > 0 {
 			e.dot(u, "burn", st.MaxHP*R.BurnPercent/100)
 		}
-		if t := e.CellProps(u.X, u.Y); t.RestHP < 0 {
-			e.dot(u, "terrain", st.MaxHP*-t.RestHP/100) // the ground itself hurts: standing in fire
+		if n := e.groundToll(u, st.MaxHP); n > 0 {
+			e.dot(u, "terrain", n) // the ground itself hurts: standing in fire
 		}
-		if u.HP <= 0 {
+	}
+	hp, mp := map[string]int{}, map[string]int{}
+	for _, id := range keys(e.unitIDs) {
+		if u := e.unit(id); u.HP > 0 {
+			hp[id], mp[id] = u.HP, u.MP
+		}
+	}
+	for _, id := range keys(e.unitIDs) {
+		u := e.unit(id)
+		if u.HP <= 0 || !u.ActsIn(starting, e.state.Army) {
 			continue
 		}
-		hp[id], mp[id] = u.HP, u.MP
-		lost := st.MaxHP - u.HP
+		st := e.stats(u)
 		recovery := 1 + e.fx(u, content.FxManaRegen)
 		if !u.WalkedLastTurn {
 			recovery += e.fx(u, content.FxStillRecovery)
 		}
-		r := int(float64(st.Recovery) * recovery)
-		heal := func(n int) { u.HP = min(st.MaxHP, u.HP+n) }
 		t := e.CellProps(u.X, u.Y)
+		r := st.Recovery
+		if t.Ambush {
+			r += int(e.fx(u, content.FxGuerrillaMana))
+		}
+		r = int(float64(r) * recovery)
 		if t.RestHP > 0 {
-			heal(st.MaxHP * t.RestHP / 100)
+			e.heal(u, u, st.MaxHP*t.RestHP/100, recoverHP)
 		}
 		if t.RestMP > 0 {
 			r *= t.RestMP
 		}
-		for id, k := range e.turnBuffs(u) {
-			e.applyStatus(u, id, R.BuffTurns, k)
+		// the buffs its traits put on it every turn, and 인덕 spreading them (rules-traits.md 0.13)
+		auto := e.turnBuffs(u)
+		var kinds []string
+		for _, id := range keys(auto) {
+			e.applyStatus(u, id, R.BuffTurns, auto[id])
+			if content.StatStatuses[id] || id == "speed" || id == "range" {
+				kinds = append(kinds, id)
+			}
+		}
+		if len(kinds) > 0 {
+			e.spread(u, u, content.Skill{Kind: content.KindBuff, Shape: content.ShapeSingle}, []*Unit{u}, kinds, recoverHP, func(q *Unit) {
+				for _, id := range kinds {
+					e.applyStatus(q, id, R.BuffTurns, auto[id])
+				}
+			})
 		}
 		if k := e.fx(u, content.FxRegen); k > 0 {
-			heal(int(float64(st.MaxHP) * k))
+			e.heal(u, u, int(float64(st.MaxHP)*k), recoverHP)
 		}
 		if k := e.fx(u, content.FxWoundRegen); k > 0 {
-			heal(int(float64(lost) * k))
+			e.heal(u, u, floorDown(float64(st.MaxHP-u.HP)*k), recoverHP)
+		}
+		if k := e.fx(u, content.FxGuerrillaRegen); k > 0 && t.Ambush {
+			e.heal(u, u, floorDown(float64(st.MaxHP)*k), recoverHP)
 		}
 		u.MP = max(u.MP, min(st.MaxMP, u.MP+r)) // MP over the max from a drink stays
 		if k := int(e.fx(u, content.FxHaste)); k > 0 {
@@ -1732,7 +2236,9 @@ func (e *Engine) endFaction() {
 		u.Prepped = false
 		u.Attacked = false
 		u.Done = false
-		u.InvulnTurns = 0
+		if u.InvulnTurns > 0 {
+			u.InvulnTurns--
+		}
 		// Self-buff stage 3 (4-orthogonal cross aura + self, 3 turns) & 8-way formations (1 turn + FxBuffExtendAll)
 		extAll := int(e.fx(u, content.FxBuffExtendAll))
 		if k := int(e.fx(u, content.FxCrossAuraHaste)); k > 0 {
@@ -1793,10 +2299,10 @@ func (e *Engine) endFaction() {
 			clearStats = clearStats || e.has(u, content.FxAuraCleanStats)
 			st := e.stats(v)
 			if k := once(content.FxAura); k > 0 {
-				v.HP = min(st.MaxHP, v.HP+int(float64(st.MaxHP)*k))
+				e.heal(u, v, int(float64(st.MaxHP)*k), recoverHP)
 			}
 			if k := once(content.FxAuraWoundHeal); k > 0 {
-				v.HP = min(st.MaxHP, v.HP+int(float64(st.MaxHP-v.HP)*k))
+				e.heal(u, v, int(float64(st.MaxHP-v.HP)*k), recoverHP)
 			}
 			if k := once(content.FxAuraMana); k > 0 {
 				v.MP = max(v.MP, min(st.MaxMP, v.MP+int(float64(st.MaxMP)*k)))
@@ -1811,11 +2317,7 @@ func (e *Engine) endFaction() {
 			}
 		}
 		if clearStats {
-			for k, st := range v.Status {
-				if content.IsDebuff(k, st.Value) {
-					delete(v.Status, k)
-				}
-			}
+			cure(v) // 교화: its ailments and debuffs, as 각성 lifts them
 		}
 	}
 	for _, id := range keys(hp) {
@@ -1829,6 +2331,53 @@ func (e *Engine) endFaction() {
 	}
 	e.emit("turn", "", starting, e.state.Round)
 	e.events[len(e.events)-1].Text = e.state.Army
+}
+
+// stealBuffs is what 변절 does at u's turn start (rules-traits.md 변절): of the foes in the eight cells around it, the
+// one with the most kinds of buff among the five stats, movement and range (the first by unit ID on a tie) loses
+// them all to u, each as strong and with as many turns left as it had.
+func (e *Engine) stealBuffs(u *Unit) {
+	var from *Unit
+	most := 0
+	for _, p := range ring {
+		q := e.occupied(u.X+p.X, u.Y+p.Y)
+		if q == nil || q.Faction == u.Faction {
+			continue
+		}
+		if n := len(boosts(q)); n > most || n == most && n > 0 && q.ID < from.ID {
+			from, most = q, n
+		}
+	}
+	if from == nil {
+		return
+	}
+	for _, id := range boosts(from) {
+		st := from.Status[id]
+		delete(from.Status, id)
+		e.applyStatus(u, id, st.Turns, st.Value)
+	}
+	e.emit("effect", u.ID, from.ID, 0)
+}
+
+// groundToll is the HP the cell u stands on takes from it at its turn start (rules-traits.md 0.13 ②): the share of
+// its max a burning cell takes (embers: 10%), as many times over as its 침식 says when a mark takes it, and nothing
+// from embers when it has 화덕성군.
+func (e *Engine) groundToll(u *Unit, maxHP int) int {
+	c := e.Cell(u.X, u.Y)
+	p := e.data.Props(c).RestHP
+	if p >= 0 {
+		return 0
+	}
+	times := 1
+	if e.data.States[string(c.State)].RestHP != nil && e.markCellState(c) {
+		if string(c.State) == e.data.Rules.CritMarks["fire"] && e.has(u, content.FxEmberImmune) {
+			return 0
+		}
+		if k := u.Status[erosion]; k.Turns > 0 && k.Value > 1 {
+			times = k.Value
+		}
+	}
+	return maxHP * -p * times / 100
 }
 
 // passAilments transfers harmful statuses and stat debuffs to one adjacent enemy.
@@ -1861,6 +2410,7 @@ func (e *Engine) dot(v *Unit, id string, n int) {
 	if v.HP <= 0 || v.InvulnTurns > 0 {
 		return
 	}
+	spared := v.Spared
 	if source := e.unit(v.Status[id].Source); source != nil {
 		if id == "poison" {
 			n = int(float64(n) * (1 + e.fx(source, content.FxPoisonBoost)))
@@ -1872,19 +2422,22 @@ func (e *Engine) dot(v *Unit, id string, n int) {
 		if actual > 0 && v.HP == 0 {
 			e.actionXP(source, v, false, true)
 		}
-		return
+	} else {
+		if id == "poison" && e.data.Rules.PoisonNonLethal {
+			n = min(n, max(0, v.HP-1))
+		}
+		n = e.spare(v, min(v.HP, n))
+		if e.undying(v) {
+			n = min(n, v.HP-1)
+		}
+		v.HP -= n
+		e.emit("damage", "", v.ID, n)
+		if v.HP == 0 {
+			e.emit("retreat", v.ID, "", 0)
+		}
 	}
-	if id == "poison" && e.data.Rules.PoisonNonLethal {
-		n = min(n, max(0, v.HP-1))
-	}
-	n = min(v.HP, n)
-	if e.undying(v) {
-		n = min(n, v.HP-1)
-	}
-	v.HP -= n
-	e.emit("damage", "", v.ID, n)
-	if v.HP == 0 {
-		e.emit("retreat", v.ID, "", 0)
+	if !spared && v.InvulnTurns > 0 {
+		v.InvulnTurns = 2 // 호운 at its own turn start: it holds through this turn and the losses of its next start
 	}
 }
 

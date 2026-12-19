@@ -74,47 +74,52 @@ func (e *Engine) baseStats(u *Unit) [6]int {
 		hi := max(v[1], v[2])
 		v[1], v[2] = hi, hi
 	}
-	for i, stat := range []string{"mind", "agility", "morale"} {
-		v[i+2] = int(float64(v[i+2]) * (1 + e.fx(u, content.FxStatIncrease+stat)))
-	}
 	return v
 }
 
-// coefficients are what attack and defense are multiplied by: 1 plus every raise and fall of that stat, added
-// together (traits, who stands around, the walk, low HP, buffs and 진지고수), so that none multiplies another.
-func (e *Engine) coefficients(u *Unit, maxHP int) (ka, kd float64) {
-	ka, kd = 1+e.fx(u, content.FxStatIncrease+"attack"), 1+e.fx(u, content.FxStatIncrease+"defense")
+// statNames are the five battle stats a coefficient multiplies, in the order of Stats.
+var statNames = [5]string{"attack", "defense", "mind", "agility", "morale"}
+
+// floorDown is the last rounding down of a sum of coefficients: a hair of slack keeps a product binary fractions
+// leave just under a whole number (660 × 0.7) on it.
+func floorDown(x float64) int { return int(math.Floor(x + 1e-9)) }
+
+// coefficients are what the five battle stats are multiplied by: 1 plus every raise and fall of that stat, added
+// together (its increase traits, buffs and debuffs, the spell points held, and for attack and defense who stands
+// around, the walk, low HP and 진지고수), so that none multiplies another.
+func (e *Engine) coefficients(u *Unit, maxHP, maxMP int) (k [5]float64) {
+	p := float64(min(max(u.MP, 0), maxMP)) // spell points past the max count as the max
+	for i, stat := range statNames {
+		k[i] = 1 + e.fx(u, content.FxStatIncrease+stat) + float64(u.Status[stat].Value)/100 + e.fx(u, content.FxMPStat+stat)*p
+	}
 	if u.HP > 0 { // standing on the field: who is around, how far it walked
 		foes, allies := e.around(u, false), e.around(u, true)
-		k := e.fx(u, content.FxOutnumbered)*float64(foes) + e.fx(u, content.FxCompanions)*float64(allies)
+		n := e.fx(u, content.FxOutnumbered)*float64(foes) + e.fx(u, content.FxCompanions)*float64(allies)
 		if allies == 0 {
-			k += e.fx(u, content.FxLone)
+			n += e.fx(u, content.FxLone)
 		}
-		ka += k + e.fx(u, content.FxChargePower)*float64(e.walked(u))
-		kd += k + e.fx(u, content.FxFormationDefense)*float64(allies) + e.fx(u, content.FxSurroundedDefense)*float64(foes)
+		k[0] += n + e.fx(u, content.FxChargePower)*float64(e.walked(u))
+		k[1] += n + e.fx(u, content.FxFormationDefense)*float64(allies) + e.fx(u, content.FxSurroundedDefense)*float64(foes)
 	}
-	if k := e.fx(u, content.FxLowHPStats); k > 0 && u.HP > 0 {
+	if n := e.fx(u, content.FxLowHPStats); n > 0 && u.HP > 0 {
 		r := float64(u.HP) / float64(max(1, maxHP))
-		bonus := k * clamp((.5-r)/.49, 0, 1)
-		ka, kd = ka+bonus, kd+bonus
+		bonus := n * clamp((.5-r)/.49, 0, 1)
+		k[0], k[1] = k[0]+bonus, k[1]+bonus
 	}
 	if u.HP > 0 {
 		r := float64(u.HP) / float64(max(1, maxHP))
 		if below := math.Max(0, .5-r); below > 0 {
-			if k := e.fx(u, content.FxLowHPAttack); k > 0 {
-				ka += k * below
-			}
-			if k := e.fx(u, content.FxLowHPDefense); k > 0 {
-				kd += k * below
-			}
+			k[0] += e.fx(u, content.FxLowHPAttack) * below
+			k[1] += e.fx(u, content.FxLowHPDefense) * below
 		}
 	}
-	ka += float64(u.Status["attack"].Value) / 100
-	kd += float64(u.Status["defense"].Value) / 100
 	if s := u.Status[holdGround]; s.Turns > 0 {
-		kd += float64(s.Value) / 100
+		k[1] += float64(s.Value) / 100
 	}
-	return math.Max(0, ka), math.Max(0, kd)
+	for i := range k {
+		k[i] = math.Max(0, k[i])
+	}
+	return k
 }
 
 func (e *Engine) stats(u *Unit) Stats {
@@ -122,14 +127,12 @@ func (e *Engine) stats(u *Unit) Stats {
 	a := e.attributes(e.char(u.Character))
 	c := e.class(e.char(u.Character))
 	v := e.baseStats(u)
-	ka, kd := e.coefficients(u, v[5])
-	v[0] = max(1, int(float64(v[0])*ka))
-	v[1] = max(1, int(float64(v[1])*kd))
-	v[2] = max(1, percent(v[2], u.Status["mind"].Value))
-	v[3] = max(1, percent(v[3], u.Status["agility"].Value))
-	v[4] = max(1, percent(v[4], u.Status["morale"].Value))
 	maxMP := int(float64(c.MPBase)+R.ManaMaxFactor*R.StatNumerator/(R.StatDenominator-a[0])) + int(e.fx(u, content.FxManaMax))
 	maxMP = int(float64(maxMP) * (1 + e.fx(u, content.FxMPScale)))
+	k := e.coefficients(u, v[5], maxMP)
+	for i := range k {
+		v[i] = max(1, floorDown(float64(v[i])*k[i]))
+	}
 	return Stats{v[0], v[1], v[2], v[3], v[4], v[5], maxMP,
 		int(float64(c.RecoveryBase)+R.ManaRecoveryFactor*R.StatNumerator/(R.StatDenominator-a[2])) + int(e.fx(u, content.FxManaPlus))}
 }
@@ -165,18 +168,48 @@ func (e *Engine) moveCost(u *Unit, x, y int, ignoreCost bool) int {
 	if s := e.data.Stages[e.state.Stage]; x < 0 || y < 0 || x >= s.Width || y >= s.Height {
 		return 0
 	}
-	t := e.data.Move(e.unitClass(u).Terrain, e.Cell(x, y), e.Boats())
+	c := e.Cell(x, y)
+	t := e.eroded(u, c, e.data.Move(e.unitClass(u).Terrain, c, e.Boats()))
 	if ignoreCost && t.Cost > 0 {
 		return 1
 	}
 	return t.Cost
 }
+
+// eroded is t, what u pays and gets on cell c, with the mark lying there hurting u as many times over as the 침식
+// on u says (rules-traits.md 침식): rubble's step over the one any cell costs, and the strength a mark takes off
+// (a puddle for riders). What a mark gives, the ground under it and the embers' toll (taken at the turn start)
+// stay as they are.
+func (e *Engine) eroded(u *Unit, c content.Cell, t content.Terrain) content.Terrain {
+	k := u.Status[erosion]
+	if k.Turns <= 0 || k.Value <= 1 || !e.markCellState(c) {
+		return t
+	}
+	if string(c.State) == e.data.Rules.CritMarks["earth"] && t.Cost > 1 {
+		t.Cost = 1 + (t.Cost-1)*k.Value
+	}
+	if shift := e.data.Terrain[e.unitClass(u).Terrain].State[string(c.State)].Shift; shift < 0 {
+		t.Factor += shift * float64(k.Value-1)
+	}
+	return t
+}
+
+// markCellState tells whether the cell's state is a mark critical spells leave: embers, a puddle or rubble.
+func (e *Engine) markCellState(c content.Cell) bool {
+	for _, m := range e.data.Rules.CritMarks {
+		if string(c.State) == m {
+			return true
+		}
+	}
+	return false
+}
+
 func (e *Engine) terrain(u *Unit, x, y int) content.Terrain {
 	if s := e.data.Stages[e.state.Stage]; x < 0 || y < 0 || x >= s.Width || y >= s.Height {
 		return content.Terrain{} // the edge cell is only scenery: nobody enters it, even by boat
 	}
 	c := e.Cell(x, y)
-	t := e.data.Move(e.unitClass(u).Terrain, c, e.Boats())
+	t := e.eroded(u, c, e.data.Move(e.unitClass(u).Terrain, c, e.Boats()))
 	if e.has(u, content.FxIgnoreMoveCost) && t.Cost > 0 {
 		t.Cost = 1
 	}
@@ -248,6 +281,9 @@ func (e *Engine) movement(u *Unit) int {
 	}
 	cl := e.unitClass(u)
 	move := cl.Move + u.Status["speed"].Value + int(e.fx(u, content.FxMove))
+	if per := int(e.fx(u, content.FxMarch)); per > 0 { // 행군: the spell points it holds as it sets out, the max at most
+		move += min(max(u.MP, 0), e.stats(u).MaxMP) / per
+	}
 	if e.mounted(u) {
 		move += int(e.fx(u, content.FxMountMove))
 	}
@@ -520,6 +556,15 @@ func (e *Engine) SkillCost(actor, skill string) int {
 		return 0
 	}
 	return e.cost(u, e.data.Skills[skill])
+}
+
+// SkillShape is the shape the skill covers when the actor uses it (아군지원 widens some).
+func (e *Engine) SkillShape(actor, skill string) string {
+	s := e.data.Skills[skill]
+	if u := e.unit(actor); u != nil {
+		s = e.widened(u, s)
+	}
+	return s.Shape
 }
 
 // HPCost is the HP the skill takes from the actor (명상).

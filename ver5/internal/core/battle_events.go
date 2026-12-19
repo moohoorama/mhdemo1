@@ -252,13 +252,16 @@ func (e *Engine) placeSpawns(stage content.Stage, spawns []content.Spawn) ([]con
 	return placements, true
 }
 
-// retreatSweep is the halberd's answer to a retreat: one more attack at the weakest foe in reach, and
-// another each time that foe retreats too.
+// retreatSweep is the halberd's answer to a retreat (요극): one more attack at the weakest foe in reach (the first
+// by unit ID of the weakest), and another each time that foe falls, whoever felled it. Each fall in a sweep's
+// exchange sets off its feller's 격파, 위압 and 승세, but no sweep of its own: the one under way goes on.
 func (e *Engine) retreatSweep(u, fallen *Unit, derived bool) {
 	if derived || u == nil || fallen == nil || u.HP <= 0 || u.Faction == fallen.Faction || !e.has(u, content.FxRetreatSweep) {
 		return
 	}
 	e.emit("retreat-sweep", u.ID, fallen.ID, 0)
+	e.sweeping = true
+	defer func() { e.sweeping = false }()
 	for u.HP > 0 {
 		var v *Unit
 		for _, id := range keys(e.unitIDs) {
@@ -273,7 +276,9 @@ func (e *Engine) retreatSweep(u, fallen *Unit, derived bool) {
 		e.emit("followup-start", u.ID, v.ID, 0)
 		s := e.basic()
 		s.Rule = e.fx(u, content.FxRetreatSweep)
+		start := len(e.events)
 		e.physical(u, v, s, Command{Kind: "attack", Actor: u.ID, Target: v.ID})
+		e.afterFalls(start)
 		e.emit("followup-end", u.ID, v.ID, 0)
 		if v.HP > 0 {
 			return

@@ -60,13 +60,7 @@
    "Group": "cao-land",
    "Shift": 0,
    "Policy": "hold",
-   "Facing": "NW",
-   "Traits": [
-    "versatile",
-    "civil_martial",
-    "ambition",
-    "feint"
-   ]
+   "Facing": "NW"
   },
   {
    "Character": "caoren",

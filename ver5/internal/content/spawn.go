@@ -68,12 +68,13 @@ func (d *Data) PromotedAt(def, class string, level int) string {
 
 // PromotedFrom is the class whose promotions lead to class, or "" for a first-tier class.
 func (d *Data) PromotedFrom(class string) string {
-	for _, id := range slices.Sorted(maps.Keys(d.Classes)) {
-		if slices.Contains(d.Classes[id].Promotes, class) {
-			return id
+	from := ""
+	for id, c := range d.Classes {
+		if (from == "" || id < from) && slices.Contains(c.Promotes, class) {
+			from = id
 		}
 	}
-	return ""
+	return from
 }
 
 func (d *Data) ClassFamily(id string) string {
@@ -104,17 +105,18 @@ func (d *Data) Carries(cl Class, traits []string, eq Equipment) bool {
 	return true
 }
 
-// SpawnTraits are the traits a spawn may start with: its own list, else its character's whole plan.
+// SpawnTraits are the traits a spawn may start with: its own list, else its character's whole plan (TraitAt too).
 func (d *Data) SpawnTraits(s Spawn) []string {
 	if s.Traits != nil {
 		return *s.Traits
 	}
-	return d.Characters[s.Character].Traits
+	c := d.Characters[s.Character]
+	return append(slices.Clone(c.Traits), slices.Sorted(maps.Keys(c.TraitAt))...)
 }
 
 // PlannedTraits are the traits an NPC officer of the character holds in the class at the level: the first of its
 // own plan, one more every Rules.TraitPlanStep levels, and those of its TraitAt it has the level for (or own in full
-// when the stage sets it), then the class plan's.
+// when the stage sets it), then the class plan's but those its PlanSkip names.
 func (d *Data) PlannedTraits(def, class string, level int, own *[]string) []string {
 	var out []string
 	if own != nil {
@@ -129,8 +131,9 @@ func (d *Data) PlannedTraits(def, class string, level int, own *[]string) []stri
 			}
 		}
 	}
+	skip := d.Characters[def].PlanSkip
 	for _, lt := range d.Classes[class].Plan {
-		if level >= lt.Level && !slices.Contains(out, lt.Trait) {
+		if level >= lt.Level && !slices.Contains(out, lt.Trait) && !slices.Contains(skip, lt.Trait) {
 			out = append(out, lt.Trait)
 		}
 	}

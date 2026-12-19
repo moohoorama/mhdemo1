@@ -70,6 +70,20 @@ func (e *Engine) supportXP(u, q *Unit) int {
 	return max(1, int(math.Round(n)))
 }
 
+// areaXP is the experience one cast of a spell teaches from what each unit it reached to some effect would teach
+// alone: all of the largest and Rules.ExpAreaShare of the rest, or every one in full without a share.
+func areaXP(singles []int, share float64) int {
+	sum, top := 0, 0
+	for _, n := range singles {
+		sum += n
+		top = max(top, n)
+	}
+	if share <= 0 {
+		return sum
+	}
+	return top + int(math.Round(share*float64(sum-top)))
+}
+
 // xp is experience an officer earns in battle. With a deputy beside it the two share it: the officer keeps
 // DeputyLeadShare percent and the deputy gets DeputyShare percent, each carrying its own fraction over.
 func (e *Engine) xp(id string, n int) {

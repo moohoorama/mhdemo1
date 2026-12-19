@@ -128,7 +128,10 @@
    "Faction": "shu",
    "Group": "camp-west",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_archer",
@@ -139,7 +142,10 @@
    "Faction": "shu",
    "Group": "camp-west",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_footman",
@@ -161,7 +167,10 @@
    "Faction": "shu",
    "Group": "camp-north",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_archer",
@@ -172,7 +181,10 @@
    "Faction": "shu",
    "Group": "camp-north",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_footman",
@@ -194,7 +206,10 @@
    "Faction": "shu",
    "Group": "camp-east",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_archer",
@@ -205,7 +220,10 @@
    "Faction": "shu",
    "Group": "camp-east",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_footman",
@@ -227,7 +245,10 @@
    "Faction": "shu",
    "Group": "camp-south",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   },
   {
    "Character": "troop_archer",
@@ -238,7 +259,10 @@
    "Faction": "shu",
    "Group": "camp-south",
    "Policy": "hold",
-   "Rank": "recruit"
+   "Rank": "recruit",
+   "Traits": [
+    "snipe_prep"
+   ]
   }
  ],
  "Victory": [

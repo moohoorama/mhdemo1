@@ -1,11 +1,6 @@
 package core
 
-import (
-	"slices"
-	"strings"
-
-	"srpg/internal/content"
-)
+import "srpg/internal/content"
 
 type skillReq struct {
 	id    string
@@ -62,35 +57,12 @@ func (e *Engine) cachedCharFX(c *Character) map[string]float64 {
 		return m
 	}
 	m := make(map[string]float64, 8)
-	active := e.traits(c)
-	for _, id := range active {
+	for _, id := range e.activeTraits(c) {
 		for k, v := range e.data.Traits[id].Effects {
 			if v != 0 {
 				m[k] += v
 			}
 		}
-	}
-	if d := e.char(c.Deputy); d != nil && !d.Dead {
-		var dupBuf [16]string
-		dup := dupBuf[:0]
-		cInnate := innate(c)
-		addDup := func(s []string) {
-			for _, t := range s {
-				if slices.Contains(dup, t) {
-					continue
-				}
-				if slices.Contains(cInnate, t) || slices.Contains(c.Learned, t) {
-					for k, v := range e.data.Traits[t].Effects {
-						if v != 0 && strings.HasPrefix(k, content.FxStatIncrease) {
-							m[k] += v
-						}
-					}
-					dup = append(dup, t)
-				}
-			}
-		}
-		addDup(innate(d))
-		addDup(d.Learned)
 	}
 	e.readCache.fx[c.ID] = m
 	return m

@@ -51,6 +51,7 @@ type RandomSeedOfficer struct {
 
 // RandomSeedCatalog holds the categorized seed vocabulary loaded from assets/data/.
 type RandomSeedCatalog struct {
+	ExcludedUniques     []string // trait groups never drawn as an officer's own candidates (연전·필살, rules-systems.md 9.2절)
 	PlaceLayers         []RandomSeedGroup
 	PlaceRegions        []RandomSeedGroup
 	Places              []RandomSeedPlace
@@ -89,179 +90,427 @@ func HashSeed(phrase string) uint64 {
 	return h.Sum64()
 }
 
-// costBand returns the allowed cost range (±1 tier) for a trait of cost c.
-// High-cost traits (1500, 2000, 3000) share the top tier band so they can randomize together.
-func costBand(c int) (lo, hi int) {
-	switch {
-	case c <= 600:
-		return 500, 700
-	case c <= 700:
-		return 500, 1000
-	case c <= 1000:
-		return 700, 1200
-	case c <= 1200:
-		return 1000, 3000
-	default:
-		return 1200, 3000
-	}
-}
+// elementRoots are the spell roots every route of a random campaign must give a way to (rules-systems.md 9.6절).
+var elementRoots = []string{"water", "earth"}
 
-// ForRandom returns a shallow copy of d whose equipment and officer traits are deterministically
-// randomized according to opt. When opt is inactive or already applied to d, d is returned unchanged.
+// ForRandom returns a shallow copy of d whose equipment traits, officer traits and manuals are deterministically
+// redrawn according to opt (rules-systems.md 9절): the equipment, then the officers, then the manuals, each in id
+// order, every draw even among candidates sorted by trait id; at last each route is given a way to 수계 and 지계.
+// When opt is inactive or already applied to d, d is returned unchanged.
 func (d *Data) ForRandom(opt RandomOptions) *Data {
 	opt = opt.normalized()
 	if !opt.Active() || d.random == opt {
 		return d
 	}
 	h := HashSeed(opt.Seed)
-	rng := rand.New(rand.NewPCG(h, h^0x9e3779b97f4a7c15))
-
 	out := *d
 	out.random = opt
 	out.Equipment = maps.Clone(d.Equipment)
 	out.Characters = maps.Clone(d.Characters)
 	out.Items = maps.Clone(d.Items)
-
-	allTraitIDs := make([]string, 0, len(d.Traits))
-	for _, id := range slices.Sorted(maps.Keys(d.Traits)) {
-		tr := d.Traits[id]
-		if tr.Stage >= 2 || tr.Effects[FxExtraSubSlot] > 0 {
-			continue
+	r := randomizer{d: d, out: &out, rng: rand.New(rand.NewPCG(h, h^0x9e3779b97f4a7c15)), roots: map[string]bool{}, opens: map[string][]Skill{}}
+	for _, id := range slices.Sorted(maps.Keys(d.Skills)) {
+		s := d.Skills[id]
+		if len(s.Requires) == 1 {
+			r.roots[s.Requires[0]] = true
 		}
-		allTraitIDs = append(allTraitIDs, id)
+		for _, q := range s.Requires {
+			r.opens[d.TraitGroup(q)] = append(r.opens[d.TraitGroup(q)], s)
+		}
 	}
+	r.equipment()
+	r.officers(opt.Enemies)
+	r.manuals()
+	for _, route := range []string{"연의", "가상"} {
+		for _, e := range elementRoots {
+			r.ensureElement(route, e)
+		}
+	}
+	return &out
+}
 
-	// 1. Equipment randomization: no prerequisites allowed, no duplicates across items, tag + cost-band matched.
-	usedEquip := map[string]bool{}
-	for _, eid := range slices.Sorted(maps.Keys(out.Equipment)) {
-		eq := out.Equipment[eid]
+// randomizer draws one random campaign: d is the data it starts from, out the copy it changes.
+type randomizer struct {
+	d, out *Data
+	rng    *rand.Rand
+	roots  map[string]bool    // the spell roots: traits some skill requires alone (화계, 수계, 구휼, 혼란, 독려 …)
+	opens  map[string][]Skill // the skills each trait group helps open
+}
+
+// pick is one of the candidates, drawn evenly; "" when there is none.
+func (r *randomizer) pick(cands []string) string {
+	if len(cands) == 0 {
+		return ""
+	}
+	return cands[r.rng.IntN(len(cands))]
+}
+
+// buyable tells whether trait points buy the trait: a learnable stage costs Rules.LearnCost (without one, any
+// trait with a cost).
+func (d *Data) buyable(tr Trait) bool {
+	if d.Rules.LearnCost > 0 {
+		return tr.Cost == d.Rules.LearnCost
+	}
+	return tr.Cost > 0
+}
+
+// wields tells whether the trait lets its holder take up another kind of weapon (다재다능): an officer keeps it
+// besides his drawn candidates.
+func wields(tr Trait) bool {
+	for k := range tr.Effects {
+		if strings.HasPrefix(k, FxWield) {
+			return true
+		}
+	}
+	return false
+}
+
+// equipment gives every trait a piece carries another of the same tone that fits the piece (no stage above the
+// first, no prerequisite, no extra slot or deputy effect, none another piece took), going down to a near tone and
+// then to any that fits; with none left the piece keeps its own.
+func (r *randomizer) equipment() {
+	d := r.d
+	var all []string
+	for _, id := range slices.Sorted(maps.Keys(d.Traits)) {
+		if tr := d.Traits[id]; tr.Stage <= 1 && len(tr.Requires) == 0 && tr.Effects[FxExtraSubSlot] == 0 {
+			all = append(all, id)
+		}
+	}
+	used := map[string]bool{}
+	for _, eid := range slices.Sorted(maps.Keys(r.out.Equipment)) {
+		eq := r.out.Equipment[eid]
 		if len(eq.Traits) == 0 {
 			continue
 		}
-		newTraits := make([]string, 0, len(eq.Traits))
+		traits := make([]string, 0, len(eq.Traits))
 		for _, orig := range eq.Traits {
-			origCost := d.Traits[orig].Cost
-			lo, hi := costBand(origCost)
-			// Priority 1: exact icon (Kind/Tone) + strict cost band
-			pick := pickEquipTrait(d, rng, allTraitIDs, eq, orig, lo, hi, usedEquip, 0)
-			// Priority 2: subkind/subtone fallback (e.g. move -> terrain/guard) + strict cost band
-			if pick == "" {
-				pick = pickEquipTrait(d, rng, allTraitIDs, eq, orig, lo, hi, usedEquip, 1)
-			}
-			// Priority 3: subkind/subtone fallback + widened cost band
-			if pick == "" {
-				pick = pickEquipTrait(d, rng, allTraitIDs, eq, orig, 1, 9999, usedEquip, 1)
-			}
-			// Priority 4: any tag-compatible trait + widened cost band
-			if pick == "" {
-				pick = pickEquipTrait(d, rng, allTraitIDs, eq, orig, 1, 9999, usedEquip, 2)
+			pick := ""
+			for level := 0; level <= 2 && pick == ""; level++ {
+				var cands []string
+				for _, id := range all {
+					if !used[id] && traitFitsEquipment(d, eq, d.Traits[orig], d.Traits[id]) && toneMatches(d.Traits[orig], d.Traits[id], level) {
+						cands = append(cands, id)
+					}
+				}
+				pick = r.pick(cands)
 			}
 			if pick == "" {
 				pick = orig
 			}
-			usedEquip[pick] = true
-			newTraits = append(newTraits, pick)
+			used[pick] = true
+			traits = append(traits, pick)
 		}
-		eq.Traits = newTraits
-		out.Equipment[eid] = eq
+		eq.Traits = traits
+		r.out.Equipment[eid] = eq
 	}
+}
 
-	// 2. Officer randomization: class-tag matched, no class-pool overlap, prerequisites bundled if slots remain.
-	for _, chid := range slices.Sorted(maps.Keys(out.Characters)) {
-		ch := out.Characters[chid]
-		if ch.Template {
+// officers draws the player officers' own candidates (Learn, and Traits as an NPC) and, with enemies, the other
+// named officers' NPC traits (Learn = Traits); TraitAt and PlanSkip stay.
+func (r *randomizer) officers(enemies bool) {
+	for _, id := range slices.Sorted(maps.Keys(r.out.Characters)) {
+		c := r.out.Characters[id]
+		switch {
+		case c.Template:
+			continue
+		case c.Playable && len(c.Learn) > 0:
+			picked, keep := r.uniques(id, c, c.Learn)
+			c.Learn, c.Traits = append(slices.Clone(picked), keep...), picked
+		case !c.Playable && enemies && len(c.Traits) > 0:
+			picked, keep := r.uniques(id, c, c.Traits)
+			c.Traits = append(picked, keep...)
+			c.Learn = slices.Clone(c.Traits)
+		default:
 			continue
 		}
-		if ch.Playable {
-			if len(ch.Learn) > 0 {
-				ch.Learn = randomizeOfficerList(d, rng, allTraitIDs, chid, ch, ch.Learn)
-				ch.Traits = slices.Clone(ch.Learn)
-				out.Characters[chid] = ch
+		r.out.Characters[id] = c
+	}
+}
+
+// uniques draws an officer's own candidates anew in place of list (9.2절): as many as list holds besides the
+// traits that let him wield a weapon (kept as they are), each of a group no other holds, none of a group his class
+// line teaches or the catalog excludes (연전·필살), and none his class cannot use; the first usable with his line's basics alone
+// (standalone), the others each with the prerequisites it needs drawn just before it.
+func (r *randomizer) uniques(id string, c Character, list []string) (picked, keep []string) {
+	d := r.d
+	taken := map[string]bool{}
+	for _, t := range list {
+		if wields(d.Traits[t]) {
+			keep = append(keep, t)
+			taken[d.TraitGroup(t)] = true
+		}
+	}
+	caps := computeOfficerCaps(d, id, c)
+	cand := map[string]bool{}
+	var all, alone []string
+	for _, t := range slices.Sorted(maps.Keys(d.Traits)) {
+		tr := d.Traits[t]
+		g := d.TraitGroup(t)
+		if !d.buyable(tr) || tr.Stage > 1 || slices.Contains(d.RandomSeeds.ExcludedUniques, g) || caps.line[g] || taken[g] || !traitFitsOfficer(d, caps, tr) {
+			continue
+		}
+		cand[t] = true
+		all = append(all, t)
+		if r.standalone(caps, t) {
+			alone = append(alone, t)
+		}
+	}
+	for n := len(list) - len(keep); len(picked) < n; {
+		var chains [][]string
+		if len(picked) == 0 && len(alone) > 0 {
+			for _, t := range alone {
+				chains = append(chains, []string{t})
 			}
-		} else if opt.Enemies && len(ch.Traits) > 0 {
-			ch.Traits = randomizeOfficerList(d, rng, allTraitIDs, chid, ch, ch.Traits)
-			ch.Learn = slices.Clone(ch.Traits)
-			out.Characters[chid] = ch
-		}
-	}
-
-	// 3. Learn-trait consumable randomization (no Requires allowed, no duplicates across manuals).
-	usedManual := map[string]bool{}
-	ownerBound := map[string]bool{}
-	// First bind owner-specific manuals to their owner: the trait the manual teaches while the owner still has it
-	// (방통's 연환), else the owner's highest-cost trait a manual can teach (one without Requires).
-	for _, iid := range slices.Sorted(maps.Keys(out.Items)) {
-		pm := out.Items[iid]
-		if pm.Effect != ItemLearnTrait || pm.Owner == "" {
-			continue
-		}
-		pick := ""
-		if pt, ok := out.Characters[pm.Owner]; ok {
-			if slices.Contains(pt.Learn, pm.Trait) {
-				pick = pm.Trait
-			} else {
-				bestCost := -1
-				for _, tid := range pt.Learn {
-					if tr := d.Traits[tid]; len(tr.Requires) == 0 && tr.Cost > bestCost {
-						bestCost = tr.Cost
-						pick = tid
-					}
+		} else {
+			for _, t := range all {
+				if ch := r.chain(caps, cand, taken, t); ch != nil && len(ch) <= n-len(picked) {
+					chains = append(chains, ch)
 				}
 			}
 		}
-		if pick == "" {
-			lo, hi := costBand(d.Traits[pm.Trait].Cost)
-			pick = pickManualTrait(d, rng, allTraitIDs, lo, hi, usedManual)
+		if len(chains) == 0 {
+			break
 		}
-		if pick != "" {
-			pm.Trait = pick
-			fillLearnTraitItem(&out, &pm, true)
-			usedManual[pick] = true
-			ownerBound[iid] = true
-			out.Items[iid] = pm
+		for _, t := range chains[r.rng.IntN(len(chains))] {
+			taken[d.TraitGroup(t)] = true
+			picked = append(picked, t)
 		}
 	}
-	for _, iid := range slices.Sorted(maps.Keys(out.Items)) {
-		if ownerBound[iid] {
-			continue
-		}
-		it := out.Items[iid]
-		if it.Effect != ItemLearnTrait {
-			continue
-		}
-		origCost := d.Traits[it.Trait].Cost
-		lo, hi := costBand(origCost)
-		pick := pickManualTrait(d, rng, allTraitIDs, lo, hi, usedManual)
-		if pick == "" {
-			pick = pickManualTrait(d, rng, allTraitIDs, 1, 9999, usedManual)
-		}
-		if pick != "" {
-			it.Trait = pick
-			usedManual[pick] = true
-			fillLearnTraitItem(&out, &it, true)
-			out.Items[iid] = it
-		}
-	}
-
-	return &out
+	return picked, keep
 }
 
-func pickManualTrait(d *Data, rng *rand.Rand, all []string, lo, hi int, used map[string]bool) string {
-	var cands []string
-	for _, tid := range all {
-		if used[tid] {
+// chain is t after the prerequisites it needs (9.2절 필수 선행): those of another group that are no spell root
+// and no group the line teaches or the officer already drew, each a candidate itself with its own before it; nil
+// when t's group is taken or a prerequisite is no candidate.
+func (r *randomizer) chain(caps officerCaps, cand, taken map[string]bool, t string) []string {
+	d := r.d
+	var out []string
+	in := func(g string) bool {
+		return taken[g] || caps.line[g] || slices.ContainsFunc(out, func(o string) bool { return d.TraitGroup(o) == g })
+	}
+	var visit func(id string) bool
+	visit = func(id string) bool {
+		g := d.TraitGroup(id)
+		for _, q := range d.Traits[id].Requires {
+			if qg := d.TraitGroup(q); qg == g || r.roots[q] || in(qg) {
+				continue
+			}
+			if !cand[q] || !visit(q) {
+				return false
+			}
+		}
+		out = append(out, id)
+		return true
+	}
+	if !cand[t] || taken[d.TraitGroup(t)] || !visit(t) {
+		return nil
+	}
+	return out
+}
+
+// standalone tells whether trait t works for the officer with what his class line teaches alone (9.2절): its
+// prerequisites of other groups are on the line, the spells its Needs ask for are opened by the line, and a skill
+// it helps open, if any, needs nothing else off the line.
+func (r *randomizer) standalone(caps officerCaps, t string) bool {
+	d := r.d
+	tr := d.Traits[t]
+	g := d.TraitGroup(t)
+	for _, q := range tr.Requires {
+		if qg := d.TraitGroup(q); qg != g && !caps.line[qg] {
+			return false
+		}
+	}
+	for _, need := range tr.Needs {
+		alts := strings.Split(need, "|")
+		if slices.ContainsFunc(alts, spellToken) && !slices.ContainsFunc(alts, func(a string) bool { return caps.has[a] }) {
+			return false
+		}
+	}
+	skills := r.opens[g]
+	return len(skills) == 0 || slices.ContainsFunc(skills, func(s Skill) bool { return caps.opened(d, s, g) })
+}
+
+// spellToken tells whether a Need token asks for a spell (책략 계열).
+func spellToken(n string) bool {
+	return n == NeedSpell || n == NeedSingleSpell || n == NeedDebuff || strings.HasPrefix(n, NeedSpellOf)
+}
+
+// manuals redraws what each manual teaches (9.4절): one bound to its owner teaches the trait he still draws, else
+// his first; the others each a learnable first stage no other manual teaches, prerequisites or not.
+func (r *randomizer) manuals() {
+	used := map[string]bool{}
+	teach := func(id, trait string) {
+		it := r.out.Items[id]
+		it.Trait = trait
+		fillLearnTraitItem(r.out, &it, true)
+		r.out.Items[id] = it
+		used[trait] = true
+	}
+	ids := slices.Sorted(maps.Keys(r.out.Items))
+	for _, id := range ids {
+		it := r.out.Items[id]
+		if it.Effect != ItemLearnTrait || it.Owner == "" {
 			continue
 		}
-		tr := d.Traits[tid]
-		if len(tr.Requires) > 0 || tr.Cost < lo || tr.Cost > hi {
+		if o := r.out.Characters[it.Owner]; !slices.Contains(o.Learn, it.Trait) && len(o.Traits) > 0 {
+			teach(id, o.Traits[0])
+		} else {
+			teach(id, it.Trait)
+		}
+	}
+	var all []string
+	for _, t := range slices.Sorted(maps.Keys(r.d.Traits)) {
+		if tr := r.d.Traits[t]; r.d.buyable(tr) && tr.Stage <= 1 {
+			all = append(all, t)
+		}
+	}
+	for _, id := range ids {
+		if it := r.out.Items[id]; it.Effect != ItemLearnTrait || it.Owner != "" {
 			continue
 		}
-		cands = append(cands, tid)
+		var cands []string
+		for _, t := range all {
+			if !used[t] {
+				cands = append(cands, t)
+			}
+		}
+		if t := r.pick(cands); t != "" {
+			teach(id, t)
+		}
 	}
-	if len(cands) == 0 {
-		return ""
+}
+
+// ensureElement gives a player of route a way to the element trait e (9.6절). When no officer who joins on the
+// route learns it on his own or his line, and no equipment or manual the route gives teaches it, the first walk of
+// the route whose shops sell a manual bound to no one has the first of those manuals (by id) that teaches neither
+// element teach e.
+func (r *randomizer) ensureElement(route, e string) {
+	d := r.out
+	if d.obtainable(route, e) {
+		return
 	}
-	return cands[rng.IntN(len(cands))]
+	for _, c := range d.Chapters {
+		if t := telling(c.Act); t != "" && t != route {
+			continue
+		}
+		for _, nid := range c.Nodes {
+			n := d.Node(nid)
+			if n.Kind != "explore" {
+				continue
+			}
+			var manuals []string
+			for id := range d.soldIn(n.Explore) {
+				if it, ok := d.Items[id]; ok && it.Effect == ItemLearnTrait && it.Owner == "" {
+					manuals = append(manuals, id)
+				}
+			}
+			slices.Sort(manuals)
+			for _, id := range manuals {
+				if it := d.Items[id]; !slices.Contains(elementRoots, it.Trait) {
+					it.Trait = e
+					fillLearnTraitItem(d, &it, true)
+					d.Items[id] = it
+					return
+				}
+			}
+		}
+	}
+}
+
+// obtainable tells whether a player of route can come by trait e (9.6절): an officer who joins on the route has
+// its group among his own candidates or on his class line, or equipment or a manual the route's start, grants,
+// shops or battle rewards give teaches it.
+func (d *Data) obtainable(route, e string) bool {
+	joiners := slices.Clone(d.Campaign.Roster)
+	items := slices.Collect(maps.Keys(d.Campaign.Inventory))
+	items = append(items, slices.Collect(maps.Keys(d.Campaign.Warehouse))...)
+	for _, c := range d.Chapters {
+		if t := telling(c.Act); t != "" && t != route {
+			continue
+		}
+		for _, id := range append(slices.Clone(c.Nodes), c.Events...) {
+			n := d.Node(id)
+			switch n.Kind {
+			case "join":
+				joiners = append(joiners, n.Character)
+			case "grant":
+				items = append(items, n.Item)
+			case "explore":
+				items = append(items, slices.Collect(maps.Keys(d.soldIn(n.Explore)))...)
+			case "battle":
+				i := d.StageIndex(n.Stage)
+				if i < 0 {
+					continue
+				}
+				st := d.Stages[i]
+				for _, ev := range st.Events {
+					for _, a := range ev.Do {
+						if a.Kind == "join" {
+							for _, sp := range a.Spawns {
+								joiners = append(joiners, sp.Character)
+							}
+						}
+					}
+				}
+				joiners = append(joiners, st.Reserve...)
+				items = append(items, slices.Collect(maps.Keys(st.Reward))...)
+				for _, sub := range st.Sub {
+					items = append(items, slices.Collect(maps.Keys(sub.Reward))...)
+				}
+			}
+		}
+	}
+	g := d.TraitGroup(e)
+	for _, j := range joiners {
+		c, ok := d.Characters[j]
+		if !ok || !c.Playable {
+			continue
+		}
+		if slices.ContainsFunc(c.Learn, func(t string) bool { return d.TraitGroup(t) == g }) || d.lineGroups(j, c)[g] {
+			return true
+		}
+	}
+	for _, id := range items {
+		if eq, ok := d.Equipment[id]; ok && slices.Contains(eq.Traits, e) {
+			return true
+		}
+		if it, ok := d.Items[id]; ok && it.Effect == ItemLearnTrait && it.Trait == e {
+			return true
+		}
+	}
+	return false
+}
+
+// lineGroups are the trait groups an officer meets on his own class line: every class reachable from its first
+// class by his promotions, their pools and plans, and the line's free trait.
+func (d *Data) lineGroups(id string, c Character) map[string]bool {
+	out := map[string]bool{}
+	if _, ok := d.Classes[c.Class]; !ok {
+		return out
+	}
+	if f := d.FreeTrait(c.Class); f != "" {
+		out[d.TraitGroup(f)] = true
+	}
+	seen := map[string]bool{}
+	var walk func(cid string)
+	walk = func(cid string) {
+		cl, ok := d.Classes[cid]
+		if !ok || seen[cid] {
+			return
+		}
+		seen[cid] = true
+		for _, t := range cl.AllPool() {
+			out[d.TraitGroup(t)] = true
+		}
+		for _, p := range cl.Plan {
+			out[d.TraitGroup(p.Trait)] = true
+		}
+		for _, next := range d.Promotes(id, cid) {
+			walk(next)
+		}
+	}
+	walk(d.ClassLine(c.Class)[0])
+	return out
 }
 
 // isTerrainTrait reports whether tr has a terrain-related effect (used as subkind fallback for move).
@@ -318,31 +567,6 @@ func toneMatches(origTr, tr Trait, level int) bool {
 		return true
 	}
 	return slices.Contains(subTones[origTr.Tone], tr.Tone)
-}
-
-func pickEquipTrait(d *Data, rng *rand.Rand, all []string, eq Equipment, orig string, lo, hi int, used map[string]bool, level int) string {
-	origTr := d.Traits[orig]
-	var cands []string
-	for _, tid := range all {
-		if used[tid] {
-			continue
-		}
-		tr := d.Traits[tid]
-		if len(tr.Requires) > 0 || tr.Cost < lo || tr.Cost > hi {
-			continue
-		}
-		if !traitFitsEquipment(d, eq, origTr, tr) {
-			continue
-		}
-		if !toneMatches(origTr, tr, level) {
-			continue
-		}
-		cands = append(cands, tid)
-	}
-	if len(cands) == 0 {
-		return ""
-	}
-	return cands[rng.IntN(len(cands))]
 }
 
 func isManaOrSpellEffect(tr Trait) bool {
@@ -452,42 +676,64 @@ func traitFitsEquipment(d *Data, eq Equipment, origTr, tr Trait) bool {
 	return true
 }
 
+// officerCaps is what a randomized officer can make use of: the way his data class fights, the trait groups his
+// class line teaches and the spell Needs tokens the skills those groups open meet.
 type officerCaps struct {
 	melee, ranged, mounted, caster bool
-	pool                           map[string]bool
+	line                           map[string]bool
+	has                            map[string]bool
 }
 
 func computeOfficerCaps(d *Data, chid string, ch Character) officerCaps {
-	caps := officerCaps{pool: map[string]bool{}}
+	caps := officerCaps{line: d.lineGroups(chid, ch), has: map[string]bool{}}
 	if cl, ok := d.Classes[ch.Class]; ok {
 		caps.melee = cl.Attack == AttackMelee
 		caps.ranged = cl.Attack == AttackRanged
 		caps.mounted = slices.Contains(cl.Tags, TagMounted)
 		caps.caster = cl.Weapon == "fan" || cl.Prefer == "magic" || cl.Prefer == "heal" || cl.Prefer == "status"
 	}
-	visited := map[string]bool{}
-	var walk func(cid string)
-	walk = func(cid string) {
-		if cid == "" || visited[cid] {
-			return
+	for _, id := range slices.Sorted(maps.Keys(d.Skills)) {
+		s := d.Skills[id]
+		if !caps.opened(d, s, "") {
+			continue
 		}
-		cl, ok := d.Classes[cid]
-		if !ok {
-			return
+		for _, k := range s.Categories() {
+			caps.has[NeedSpellOf+k] = true
 		}
-		visited[cid] = true
-		for _, tid := range cl.AllPool() {
-			caps.pool[tid] = true
+		if s.Support {
+			caps.has[NeedSpellOf+SpellSupport] = true
 		}
-		for _, p := range cl.Plan {
-			caps.pool[p.Trait] = true
-		}
-		for _, next := range d.Promotes(chid, cid) {
-			walk(next)
+		if s.Kind != KindPhysical && s.Mode != ModeSelf {
+			caps.has[NeedSpell] = true
+			caps.has[NeedSingleSpell] = caps.has[NeedSingleSpell] || s.Shape == ShapeSingle
 		}
 	}
-	walk(ch.Class)
+	caps.has[NeedDebuff] = caps.has[NeedSpellOf+SpellScheme]
+	for _, id := range slices.Sorted(maps.Keys(d.Traits)) {
+		if !caps.line[d.TraitGroup(id)] {
+			continue
+		}
+		for k := range d.Traits[id].Effects {
+			if strings.HasPrefix(k, FxHitDebuff) || strings.HasPrefix(k, FxRout) || k == FxChargeShock {
+				caps.has[NeedDebuff] = true
+			}
+		}
+	}
 	return caps
+}
+
+// opened tells whether the officer's class line, with group also, opens skill s: it needs traits and every one is
+// of a group the line teaches or of group.
+func (c officerCaps) opened(d *Data, s Skill, group string) bool {
+	if len(s.Requires) == 0 {
+		return false
+	}
+	for _, q := range s.Requires {
+		if g := d.TraitGroup(q); g != group && !c.line[g] {
+			return false
+		}
+	}
+	return true
 }
 
 func traitFitsOfficer(d *Data, caps officerCaps, tr Trait) bool {
@@ -512,83 +758,4 @@ func traitFitsOfficer(d *Data, caps officerCaps, tr Trait) bool {
 		return false
 	}
 	return true
-}
-
-// missingPrereqChain returns the ordered list of traits needed to add tid (prereqs first, tid last),
-// omitting any trait already present in pool or picked.
-func missingPrereqChain(d *Data, tid string, pool map[string]bool, picked []string) []string {
-	var out []string
-	var visit func(id string)
-	visit = func(id string) {
-		if pool[id] || slices.Contains(picked, id) || slices.Contains(out, id) {
-			return
-		}
-		for _, req := range d.Traits[id].Requires {
-			visit(req)
-		}
-		out = append(out, id)
-	}
-	visit(tid)
-	return out
-}
-
-func randomizeOfficerList(d *Data, rng *rand.Rand, all []string, chid string, ch Character, orig []string) []string {
-	caps := computeOfficerCaps(d, chid, ch)
-	n := len(orig)
-	picked := make([]string, 0, n)
-
-	for len(picked) < n {
-		rem := n - len(picked)
-		origCost := d.Traits[orig[len(picked)]].Cost
-		lo, hi := costBand(origCost)
-
-		chain := pickOfficerChain(d, rng, all, caps, picked, rem, lo, hi)
-		if len(chain) == 0 {
-			chain = pickOfficerChain(d, rng, all, caps, picked, rem, 1, 9999)
-		}
-		if len(chain) == 0 {
-			// Fallback: keep original if not already picked.
-			if id := orig[len(picked)]; !slices.Contains(picked, id) {
-				picked = append(picked, id)
-				continue
-			}
-			break
-		}
-		picked = append(picked, chain...)
-	}
-	return picked
-}
-
-func pickOfficerChain(d *Data, rng *rand.Rand, all []string, caps officerCaps, picked []string, rem, lo, hi int) []string {
-	var cands [][]string
-	for _, tid := range all {
-		if caps.pool[tid] || slices.Contains(picked, tid) {
-			continue
-		}
-		tr := d.Traits[tid]
-		if tr.Cost < lo || tr.Cost > hi {
-			continue
-		}
-		if !traitFitsOfficer(d, caps, tr) {
-			continue
-		}
-		chain := missingPrereqChain(d, tid, caps.pool, picked)
-		if len(chain) == 0 || len(chain) > rem {
-			continue
-		}
-		ok := true
-		for _, id := range chain {
-			if !traitFitsOfficer(d, caps, d.Traits[id]) {
-				ok = false
-				break
-			}
-		}
-		if ok {
-			cands = append(cands, chain)
-		}
-	}
-	if len(cands) == 0 {
-		return nil
-	}
-	return cands[rng.IntN(len(cands))]
 }

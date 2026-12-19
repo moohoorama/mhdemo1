@@ -261,7 +261,238 @@
   },
   "manual_rapid_growth": {
    "Effect": "learn_trait",
-   "Trait": "rapid_growth",
+   "Trait": "erudition",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_battle_will": {
+   "Effect": "learn_trait",
+   "Trait": "battle_will",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_reversal": {
+   "Effect": "learn_trait",
+   "Trait": "reversal",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_victory_surge": {
+   "Effect": "learn_trait",
+   "Trait": "victory_surge",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_exposed_gap": {
+   "Effect": "learn_trait",
+   "Trait": "exposed_gap",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_lure": {
+   "Effect": "learn_trait",
+   "Trait": "lure",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_relief_support": {
+   "Effect": "learn_trait",
+   "Trait": "relief_support",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_ward_physical": {
+   "Effect": "learn_trait",
+   "Trait": "ward_physical",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_ward_magic": {
+   "Effect": "learn_trait",
+   "Trait": "ward_magic",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_xushi": {
+   "Effect": "learn_trait",
+   "Trait": "feint",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_fire_arrow_art": {
+   "Effect": "learn_trait",
+   "Trait": "fire_arrow_art",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_extend_prep": {
+   "Effect": "learn_trait",
+   "Trait": "extend_prep",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_agility_increase": {
+   "Effect": "learn_trait",
+   "Trait": "agility_increase",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_close_shot": {
+   "Effect": "learn_trait",
+   "Trait": "close_shot",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_pierce": {
+   "Effect": "learn_trait",
+   "Trait": "pierce",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_venom": {
+   "Effect": "learn_trait",
+   "Trait": "venom",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_shift_blame": {
+   "Effect": "learn_trait",
+   "Trait": "shift_blame",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_spell_disarm": {
+   "Effect": "learn_trait",
+   "Trait": "spell_disarm",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_spell_seal": {
+   "Effect": "learn_trait",
+   "Trait": "spell_seal",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_charge": {
+   "Effect": "learn_trait",
+   "Trait": "charge",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_confusion_debate": {
+   "Effect": "learn_trait",
+   "Trait": "confusion_debate",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_deep_scheme": {
+   "Effect": "learn_trait",
+   "Trait": "deep_scheme",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_dense_fire": {
+   "Effect": "learn_trait",
+   "Trait": "dense_fire",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_ethical_renewal": {
+   "Effect": "learn_trait",
+   "Trait": "ethical_renewal",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_fire_god": {
+   "Effect": "learn_trait",
+   "Trait": "fire_god",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_flying_general": {
+   "Effect": "learn_trait",
+   "Trait": "flying_general",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_mobile_tactics": {
+   "Effect": "learn_trait",
+   "Trait": "mobile_tactics",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_morale_increase": {
+   "Effect": "learn_trait",
+   "Trait": "morale_increase",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_opening": {
+   "Effect": "learn_trait",
+   "Trait": "opening",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_shield_art": {
+   "Effect": "learn_trait",
+   "Trait": "shield_art",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_still_recovery": {
+   "Effect": "learn_trait",
+   "Trait": "still_recovery",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_stratagem": {
+   "Effect": "learn_trait",
+   "Trait": "stratagem",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_strict_order": {
+   "Effect": "learn_trait",
+   "Trait": "strict_order",
+   "Price": 10000,
+   "Name": "",
+   "Desc": ""
+  },
+  "manual_suppressing_shot_xhy": {
+   "Effect": "learn_trait",
+   "Trait": "suppressing_shot_xhy",
    "Price": 10000,
    "Name": "",
    "Desc": ""

@@ -58,7 +58,9 @@ type Rules struct {
 	JoinShiftFixed        float64 `json:",omitempty"` // when non-zero, every difficulty uses this fixed shift for joining officers so mid-game difficulty changes do not alter join levels
 	RejoinFloor           bool    // an officer coming back is raised at least to a newcomer's level; otherwise only by the levels of the battles missed
 	ExpSupportPercent     int
+	ExpAreaShare          float64 `json:",omitempty"` // a spell reaching several units earns its largest single experience plus this share of the rest; 0 pays each in full
 	PointsPerLevel        int
+	LearnCost             int `json:",omitempty"` // every learnable trait stage costs this (others cost 0, given only); 0 leaves each trait its own Cost
 	MaxLevel              int
 	DeputyLeadShare       int   // percent of the experience it earns an officer keeps when it has a deputy
 	DeputyShare           int   // percent of the experience the officer earns that its deputy gets
@@ -190,6 +192,7 @@ type Class struct {
 	Shoot                           string // class whose look a unit takes when FxMountedRange lets it shoot from range
 	Portrait                        string // stands in for officers without a portrait of their own
 	Prefer                          string `json:",omitempty"` // the kind of skill an AI caster of the class reaches for first: magic, status or heal
+	Free                            string `json:",omitempty"` // on the first class of a line: the trait every officer of the line holds for free
 	Deprecated                      bool   `json:",omitempty"` // kept in the data (a class above may inherit its pool) but out of use: no officer serves in it and the design audits skip it
 	pool                            []string
 }
@@ -228,6 +231,7 @@ type Character struct {
 	Lord, Playable, Template bool
 	Traits                   []string       // own trait plan for an NPC appearance, in order, one more every Rules.TraitPlanStep levels; officers in the party start with none
 	TraitAt                  map[string]int `json:",omitempty"` // traits an NPC appearance holds from a level on, besides its plan (조조: 패기 at 15, 패도 at 35)
+	PlanSkip                 []string       `json:",omitempty"` // class plan traits an NPC appearance leaves out (유엽: 범위사격 2단계)
 	Learn, Equipment         []string
 	EquipmentAt              map[string]int `json:",omitempty"` // equipment an NPC appearance wears from a chapter number on (우금: 가절월 at 35)
 	Look                     Look
@@ -301,6 +305,7 @@ type Skill struct {
 	Tab           string  // the command menu tab the skill sits in when it is not chosen by Kind (TabMartial); empty follows Kind
 	Prep          bool    `json:",omitempty"` // prep skill: blocks further skills this turn, leaves move and basic attack available
 	PrepConsume   bool    `json:",omitempty"` // status applied by this prep skill is consumed upon performing an attack/action
+	Support       bool    `json:",omitempty"` // a 독려 or 상태이상치료 spell: 아군지원 (FxWidenSupport) widens it, and it meets NeedSpellOf+SpellSupport
 	Deprecated    bool
 }
 
@@ -800,6 +805,7 @@ type Data struct {
 	Traits         map[string]Trait
 	Maps           map[string]*MapDocument `json:"-"`
 	Shops          map[string]Shop
+	Migration      Migration           `json:",omitempty"`
 	Explores       map[string]*Explore `json:"-"` // explore file name without .json -> its areas
 	Stages         []Stage
 	Nodes          []Node
@@ -807,6 +813,15 @@ type Data struct {
 	difficulty     string         // the difficulty whose Rules this copy took (ForDifficulty)
 	random         RandomOptions  // the randomizer options this copy took (ForRandom)
 	baseDir        string         // directory passed to LoadScenario
+}
+
+// Migration is how a save made under the rules before the ver6 growth reform is carried over (core migrateV6,
+// rules-systems.md 12절): the traits the reform took out of the data, each with the trait it merged into ("" for
+// none), and what traits cost before it, for the refund of one a save loses (the larger of that and LearnCost).
+// It stays as written when the traits change again.
+type Migration struct {
+	Removed map[string]string `json:",omitempty"`
+	OldCost map[string]int    `json:",omitempty"`
 }
 
 // Load reads the bundle with the first scenario of the scenario folder; see LoadScenario.
@@ -954,6 +969,14 @@ func sortedKeys[V any](m map[string]V) []string {
 
 // Pool is every trait the class and the classes below it teach.
 func (c Class) AllPool() []string { return c.pool }
+
+// FreeTrait is the trait an officer serving in class holds for free: the Free of its line's first class.
+func (d *Data) FreeTrait(class string) string {
+	if _, ok := d.Classes[class]; !ok {
+		return ""
+	}
+	return d.Classes[d.ClassLine(class)[0]].Free
+}
 
 // Node is the story node with the given id, or the zero node.
 func (d *Data) Node(id string) Node {

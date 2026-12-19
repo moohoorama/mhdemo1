@@ -720,7 +720,7 @@ func (g *Game) areaMarks(e *core.Engine, o core.Observation, a core.UnitView) []
 		return nil
 	}
 	s := g.S.Data.Skills[c.Skill]
-	shape := s.Shape
+	shape := e.SkillShape(c.Actor, c.Skill)
 	hx, hy := g.hover.x, g.hover.y
 	var cells []content.Point
 	switch shape {

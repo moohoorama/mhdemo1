@@ -105,7 +105,7 @@ const (
 	FxRangedSlow         = "ranged_slow"          // move reduction from its first direct hit, melee or ranged
 	FxManaDrain          = "mana_drain"           // share of target's max MP drained by its first direct hit
 	FxStillRecovery      = "still_recovery"       // extra natural recovery as a share after a turn without movement
-	FxAuraCleanStats     = "aura_clean_stats"     // clears negative stats on self and nearby allies
+	FxAuraCleanStats     = "aura_clean_stats"     // clears ailments and debuffs on self and nearby allies at their turn start
 	FxHPScale            = "hp_scale"             // fraction added to maximum HP
 	FxMPScale            = "mp_scale"             // fraction added to maximum MP
 	FxPhysicalWard       = "physical_ward"        // physical damage this unit ignores
@@ -162,34 +162,69 @@ const (
 	FxArmorPierce        = "armor_pierce"         // physical attacks (including counters) ignore this share of target defense
 	FxSurroundedDefense  = "surrounded_defense"   // defense bonus per adjacent enemy in the 8 surrounding cells
 	// Reform trait effects
-	FxExtraSubSlot       = "extra_sub_slot"       // adds an extra accessory slot (duplicate accessory still disallowed)
-	FxTraitDiscount      = "trait_discount"       // reduces future trait/upgrade costs by this amount (min 100, self only)
-	FxDmgAmbush          = "dmg_ambush"           // extra damage share on ambush tiles (woods, mountains)
-	FxDmgScholar         = "dmg_vs_scholar"       // extra damage share against scholar classes
-	FxDmgMounted         = "dmg_vs_mounted"       // extra damage share against mounted classes
-	FxDmgWounded         = "dmg_vs_wounded"       // extra damage share against foes at half HP or less
-	FxHighlandPower      = "highland_power"       // extra ranged physical damage share when shooting from highlands
-	FxSpellLeechDamage   = "spell_leech_damage"   // heals this share of actual attack spell damage dealt
-	FxAuraWoundHeal      = "aura_wound_heal"      // adjacent allies recover this share of their missing HP at turn start
-	FxLastStandInvuln    = "last_stand_invuln"    // survives first fall with 1 HP and takes no damage until next own turn
-	FxKillMana           = "kill_mana"            // recovers this flat MP on defeating a foe
-	FxHitManaSteal       = "hit_mana_steal"       // steals up to this flat MP per landed physical blow
-	FxOpeningThreshold   = "opening_threshold"    // HP share above which FxOpening starts (0 = legacy 0.5; 0.75 = reform stage 1)
-	FxLowHPAttack        = "low_hp_attack"        // attack grows by missing HP ratio below 50% (value 1 = +1% per 1% below 50%)
-	FxLowHPDefense       = "low_hp_defense"       // defense grows by missing HP ratio below 50%
-	FxCrossAuraBuff      = "cross_aura_buff:"     // + status: own turn auto-buffs self and 4 orthogonal cells for 3 turns
-	FxCrossAuraHaste     = "cross_aura_haste"     // own turn auto-haste on self and 4 orthogonal cells for 3 turns
-	FxRangePowerStep     = "range_power_step"     // ranged physical damage per cell from distance 1, capped at +20%
-	FxPalmMelee          = "palm_melee"           // grants diagonal + straight 2-cell melee reach (all melee judgment)
-	FxCastleBalanceAvg   = "castle_balance_avg"   // on castle cells, raises lower of defense/mind to their average
-	FxScornGap           = "scorn_gap"            // minimum strength gap for FxScorn (0 = legacy >=10; 20 = >20)
-	FxDebuffTurnsOnly    = "debuff_turns_only"    // extra turns on stat debuffs only (excludes ailments)
-	FxBuffExtendAll      = "buff_extend_all"      // extra turns on all buffs cast/applied by this unit including 1-turn auras
-	FxCostReduce         = "cost_reduce"          // fractional MP cost reduction (e.g. 0.25 or 0.50)
-	FxMagicWardPassive   = "magic_ward_passive"   // permanent passive magic damage reduction share (not a turn buff)
-	FxAuraBuffSelf       = "aura_buff_self:"      // + status: 1-turn aura buff on self and 8 surrounding allies
-	FxAuraHasteSelf      = "aura_haste_self"      // 1-turn movement +2 aura on self and 8 surrounding allies
-	FxPouchBonus         = "pouch_bonus"          // extra healing share for ration pouch (additive with item_power)
+	FxExtraSubSlot     = "extra_sub_slot"     // adds an extra accessory slot (duplicate accessory still disallowed)
+	FxDmgAmbush        = "dmg_ambush"         // extra damage share on ambush tiles (woods, mountains)
+	FxDmgScholar       = "dmg_vs_scholar"     // extra damage share against scholar classes
+	FxDmgMounted       = "dmg_vs_mounted"     // extra damage share against mounted classes
+	FxDmgWounded       = "dmg_vs_wounded"     // extra damage share against foes at half HP or less
+	FxHighlandPower    = "highland_power"     // extra ranged physical damage share when shooting from highlands
+	FxSpellLeechDamage = "spell_leech_damage" // heals this share of actual attack spell damage dealt
+	FxAuraWoundHeal    = "aura_wound_heal"    // adjacent allies recover this share of their missing HP at turn start
+	FxLastStandInvuln  = "last_stand_invuln"  // survives first fall with 1 HP and takes no damage until next own turn
+	FxHitManaSteal     = "hit_mana_steal"     // steals up to this flat MP per landed physical blow
+	FxOpeningThreshold = "opening_threshold"  // HP share above which FxOpening starts (0 = legacy 0.5; 0.75 = reform stage 1)
+	FxLowHPAttack      = "low_hp_attack"      // attack grows by missing HP ratio below 50% (value 1 = +1% per 1% below 50%)
+	FxLowHPDefense     = "low_hp_defense"     // defense grows by missing HP ratio below 50%
+	FxCrossAuraBuff    = "cross_aura_buff:"   // + status: own turn auto-buffs self and 4 orthogonal cells for 3 turns
+	FxCrossAuraHaste   = "cross_aura_haste"   // own turn auto-haste on self and 4 orthogonal cells for 3 turns
+	FxRangePowerStep   = "range_power_step"   // ranged physical damage per cell from distance 1, capped at +20%
+	FxPalmMelee        = "palm_melee"         // grants diagonal + straight 2-cell melee reach (all melee judgment)
+	FxCastleBalanceAvg = "castle_balance_avg" // on castle cells, raises lower of defense/mind to their average
+	FxScornGap         = "scorn_gap"          // minimum strength gap for FxScorn (0 = legacy >=10; 20 = >20)
+	FxDebuffTurnsOnly  = "debuff_turns_only"  // extra turns on stat debuffs only (excludes ailments)
+	FxBuffExtendAll    = "buff_extend_all"    // extra turns on all buffs cast/applied by this unit including 1-turn auras
+	FxCostReduce       = "cost_reduce"        // fractional MP cost reduction (e.g. 0.25 or 0.50)
+	FxMagicWardPassive = "magic_ward_passive" // permanent passive magic damage reduction share (not a turn buff)
+	FxAuraBuffSelf     = "aura_buff_self:"    // + status: 1-turn aura buff on self and 8 surrounding allies
+	FxAuraHasteSelf    = "aura_haste_self"    // 1-turn movement +2 aura on self and 8 surrounding allies
+	FxPouchBonus       = "pouch_bonus"        // extra healing share for ration pouch (additive with item_power)
+
+	FxCritChance       = "crit_chance"        // percentage points added to its critical chance (physical blows and attack spells)
+	FxDoubleChance     = "double_chance"      // percentage points added to its second strike chance
+	FxCritWeaker       = "crit_vs_weaker"     // a landed physical blow on a foe of lower 무력 always crits
+	FxSchemeVsDull     = "scheme_vs_dull"     // on a foe of lower 지력: hostile spells always land, attack spells always crit
+	FxPhysicalPower    = "physical_power"     // coefficient added to every physical blow it deals
+	FxMomentum         = "momentum"           // coefficient added to its blows and spells for each kind of buff on it (five at most)
+	FxWeakPoint        = "weak_point"         // coefficient added to its blows and spells for each kind of debuff on the target (five at most)
+	FxOpeningFlat      = "opening_flat"       // coefficient added while the target's HP share is at least FxOpeningThreshold
+	FxGallopPierce     = "gallop_pierce"      // the first blow of an ordered physical attack ignores this share of defense per cell walked this turn
+	FxGallopAccuracy   = "gallop_accuracy"    // that first blow hits this many percentage points more often per cell walked
+	FxMPStat           = "mp_stat:"           // + stat: the stat grows by this share for each spell point it holds
+	FxKillManaPct      = "kill_mana_pct"      // felling a foe restores this share of its max spell points
+	FxHurtMana         = "hurt_mana"          // each attack that hurts it restores this many spell points
+	FxBuffSpread       = "buff_spread"        // a buff it puts on is put once more around an ally next to the first target
+	FxSpreadHeal       = "spread_heal"        // a spread buff heals this share of max HP for each kind of buff the target holds
+	FxHealTaken        = "heal_taken"         // every heal it receives grows by this share
+	FxComeback         = "comeback"           // the share of max HP it recovers is added to the first blow of its next direct attack
+	FxEncourage        = "encourage"          // an ally it heals deals this much more with the first blow of its next direct attack
+	FxWidenSupport     = "widen_support"      // its 독려 and 상태이상치료 spells cover one shape wider
+	FxErosion          = "erosion"            // its attack spells leave erosion: terrain marks hurt the target this many times over
+	FxStealBuffs       = "steal_buffs"        // at its turn start it takes a foe's buffs in the eight cells around for itself
+	FxReprisalAlly     = "reprisal_ally"      // blows on allies in the eight cells around also count for FxReprisal
+	FxSuppressCross    = "suppress_cross"     // a landed direct shot slows the target and the foes beside it by this many movement points
+	FxMarkPower        = "mark_power"         // coefficient added to direct blows on a foe standing on an ember, puddle or rubble mark
+	FxRainBuff         = "rain_buff:"         // + status: in rain, a buff on itself at each own turn start
+	FxEmberImmune      = "ember_immune"       // embers take nothing from it at its turn start
+	FxGuerrillaMana    = "guerrilla_mana"     // spell points more at its turn start on ambush cells
+	FxGuerrillaPower   = "guerrilla_power"    // coefficient added to its physical blows on ambush cells
+	FxGuerrillaRegen   = "guerrilla_regen"    // share of max HP it recovers at its turn start on ambush cells
+	FxMarch            = "march"              // one movement point more for each this many spell points it holds
+	FxCritHeal         = "crit_heal"          // a landed critical of its direct attack heals this share of max HP, once an action
+	FxEvadeCounterCrit = "evade_counter_crit" // dodging a physical blow makes the first blow of its next counter a critical
+	FxAllyRoutBuff     = "ally_rout_buff:"    // + status: another ally felling a foe in the eight cells around buffs it for a turn
+	FxMissDebuff       = "miss_debuff:"       // + status: a missed blow of its direct physical attack lowers that stat of the target
+	FxPushSlow         = "push_slow"          // pushing a foe slows it and the foes beside where it lands by this many movement points
+	FxShotSlow         = "shot_slow"          // a landed first direct shot slows its target this many movement points more (added to FxRangedSlow)
 )
 
 // TraitEffects lists every trait effect key; keys ending in ':' take a status, element or weapon type after it.
@@ -209,11 +244,16 @@ func init() {
 		FxBlendBonus, FxDeputyAppoint, FxWield, FxEvade, FxAccuracy, FxPouchHeal,
 		FxHitStatus, FxDoubleWard, FxCharm, FxManaMax, FxManaPlus, FxSpellMimic,
 		FxStoneMark, FxEmplacedReach, FxTrample, FxDoublePower, FxSpellInvert, FxArmorPierce, FxSurroundedDefense,
-		FxExtraSubSlot, FxTraitDiscount, FxDmgAmbush, FxDmgScholar, FxDmgMounted, FxDmgWounded, FxHighlandPower,
-		FxSpellLeechDamage, FxAuraWoundHeal, FxLastStandInvuln, FxKillMana, FxHitManaSteal, FxOpeningThreshold,
+		FxExtraSubSlot, FxDmgAmbush, FxDmgScholar, FxDmgMounted, FxDmgWounded, FxHighlandPower,
+		FxSpellLeechDamage, FxAuraWoundHeal, FxLastStandInvuln, FxHitManaSteal, FxOpeningThreshold,
 		FxLowHPAttack, FxLowHPDefense, FxCrossAuraBuff, FxCrossAuraHaste, FxRangePowerStep, FxPalmMelee,
 		FxCastleBalanceAvg, FxScornGap, FxDebuffTurnsOnly, FxBuffExtendAll, FxCostReduce, FxMagicWardPassive,
-		FxAuraBuffSelf, FxAuraHasteSelf, FxPouchBonus} {
+		FxAuraBuffSelf, FxAuraHasteSelf, FxPouchBonus,
+		FxCritChance, FxDoubleChance, FxCritWeaker, FxSchemeVsDull, FxPhysicalPower, FxMomentum, FxWeakPoint, FxOpeningFlat,
+		FxGallopPierce, FxGallopAccuracy, FxMPStat, FxKillManaPct, FxHurtMana, FxBuffSpread, FxSpreadHeal, FxHealTaken,
+		FxComeback, FxEncourage, FxWidenSupport, FxErosion, FxStealBuffs, FxReprisalAlly, FxSuppressCross, FxMarkPower,
+		FxRainBuff, FxEmberImmune, FxGuerrillaMana, FxGuerrillaPower, FxGuerrillaRegen, FxMarch, FxCritHeal,
+		FxEvadeCounterCrit, FxAllyRoutBuff, FxMissDebuff, FxPushSlow, FxShotSlow} {
 		TraitEffects[k] = true
 	}
 }
@@ -221,13 +261,14 @@ func init() {
 // StatusEffects are the trait effects a unit holds while it carries the status: the stances a buff puts on it.
 var StatusEffects = map[string]map[string]float64{
 	"stance_pierce":    {FxPierce: .5},
-	"physical_guard":   {FxPhysicalWard: .2},
-	"magic_guard":      {FxMagicWard: .5},
+	"physical_guard":   {FxPhysicalWard: .3},
+	"magic_guard":      {FxMagicWard: .3},
 	"stance_cross":     {FxSplashCross: .5},
 	"stance_cross_30":  {FxSplashCross: .3},
 	"stance_square":    {FxSplashSquare: .5},
 	"prep_pierce":      {FxPierce: .35},
-	"prep_cross_shot":  {FxSplashCrossRanged: .3},
+	"prep_cross_shot":  {FxSplashCrossRanged: .4},
+	"prep_square_shot": {FxSplashCrossRanged: .4, FxSplashSquareRanged: .3},
 	"prep_sure_crit":   {FxCritAlways: 1},
 	"prep_sure_double": {FxDoubleAlways: 1},
 }
@@ -275,6 +316,7 @@ const (
 	NeedSingleSpell = "single_spell" // a spell cast on one other unit
 	NeedDebuff      = "debuff"       // a way to lower a foe's stats or confuse it
 	NeedSpellOf     = "spell:"       // + a SpellAttack, SpellScheme, SpellHeal or SpellBuff spell
+	NeedKnockback   = "knockback"    // a way to push a foe back (FxKnockback)
 )
 
 // The spell categories a trait can name: damage, harm without damage, recovery, and help.
@@ -283,11 +325,14 @@ const (
 	SpellScheme = "scheme"
 	SpellHeal   = "heal"
 	SpellBuff   = "buff"
+	// SpellSupport is no category of its own: a spell 아군지원 widens (Skill.Support) meets it.
+	SpellSupport = "support"
 )
 
 // Needs is every token a trait's Needs may hold.
 var Needs = map[string]bool{NeedMounted: true, NeedMelee: true, NeedNoMelee: true, NeedRanged: true, NeedSpell: true, NeedSingleSpell: true,
-	NeedDebuff: true, NeedSpellOf + SpellAttack: true, NeedSpellOf + SpellScheme: true, NeedSpellOf + SpellHeal: true, NeedSpellOf + SpellBuff: true}
+	NeedDebuff: true, NeedKnockback: true, NeedSpellOf + SpellAttack: true, NeedSpellOf + SpellScheme: true, NeedSpellOf + SpellHeal: true, NeedSpellOf + SpellBuff: true,
+	NeedSpellOf + SpellSupport: true}
 
 // Categories are the spell categories s falls in: a mixed spell is a scheme on foes and a buff on allies, a
 // physical skill none.
@@ -313,17 +358,17 @@ var SkillEffects = map[string]bool{
 	"heal": true, "cure": true, "dispel": true, "counter": true,
 	"mind": true, "attack": true, "defense": true, "morale": true, "agility": true, "speed": true, "range": true,
 	"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "refill": true,
-	"guard": true, "invert": true, "sure_crit": true, "meditate": true,
+	"guard": true, "invert": true, "sure_crit": true, "meditate": true, "heal_missing": true, "swift": true,
 	"stance_pierce": true, "stance_cross": true, "stance_cross_30": true, "stance_square": true, "clear_marks": true, "physical_guard": true, "magic_guard": true,
 	"ward_physical": true, "ward_magic": true,
-	"prep_pierce": true, "prep_cross_shot": true, "prep_sure_crit": true, "prep_sure_double": true,
+	"prep_pierce": true, "prep_cross_shot": true, "prep_square_shot": true, "prep_sure_crit": true, "prep_sure_double": true,
 }
 
 // StatStatuses are the statuses that raise or lower a battle stat by a percentage.
 var StatStatuses = map[string]bool{"attack": true, "defense": true, "mind": true, "morale": true, "agility": true}
 
 // Harmful statuses (ailments: action restrictions and damage over time).
-var Harmful = map[string]bool{"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "weak": true}
+var Harmful = map[string]bool{"poison": true, "burn": true, "confusion": true, "seal": true, "root": true, "disarm": true, "weak": true, "erosion": true}
 
 // IsAilment reports whether status id is a harmful ailment (action restriction or damage over time).
 func IsAilment(id string) bool {
@@ -347,7 +392,8 @@ var Statuses = map[string]bool{
 	"stance_pierce": true, "stance_cross": true, "stance_cross_30": true, "stance_square": true,
 	"attack": true, "defense": true, "mind": true, "morale": true, "agility": true,
 	"guard": true, "hold_ground": true, "physical_guard": true, "magic_guard": true, "ward_physical": true, "ward_magic": true, "reprisal": true,
-	"prep_pierce": true, "prep_cross_shot": true, "prep_sure_crit": true, "prep_sure_double": true,
+	"prep_pierce": true, "prep_cross_shot": true, "prep_square_shot": true, "prep_sure_crit": true, "prep_sure_double": true,
+	"erosion": true, "encourage": true, "reversal": true,
 }
 
 // Class tags the engine reads.

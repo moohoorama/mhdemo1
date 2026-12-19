@@ -171,7 +171,7 @@ func (e *Engine) arrive(node string, start Start) {
 		if start.ExactLevel && !o.Temp && !o.Dead && e.def(o).Playable {
 			o.Level = level
 			o.XP = 0
-			o.Points = e.data.Rules.PointsPerLevel * (level - 1)
+			o.Points = e.data.Rules.PointsPerLevel * level
 			o.Learned = []string{}
 			o.Class = e.promotedAt(o.Def, e.def(o).Class, level)
 			e.refitGear(o)

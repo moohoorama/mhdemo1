@@ -45,6 +45,9 @@ func (g *Game) eventText(e core.Event) (line string, important bool) {
 	case "double":
 		return fmt.Sprintf("%s의 2회 공격!", a), false
 	case "heal":
+		if e.Text != "" { // shown by the event it rides with (recover-hp, item, pouch-heal)
+			return "", false
+		}
 		return fmt.Sprintf("%s → %s: 병력 +%d", a, t, e.Amount), false
 	case "effect":
 		return fmt.Sprintf("%s → %s  효과 적용", a, t), false
@@ -161,7 +164,8 @@ var statusLabels = map[string]string{"speed": "신속", "range": "사거리", "c
 	"mind": "정신", "morale": "사기", "attack": "공격", "defense": "방어", "agility": "순발", "poison": "중독", "burn": "화상",
 	"confusion": "혼란", "seal": "봉책", "root": "속박", "disarm": "봉격", "weak": "약화",
 	"guard": "경계", "hold_ground": "고수", "physical_guard": "물리 피해 감소", "magic_guard": "책략 피해 감소",
-	"ward_physical": "물리 방어막", "ward_magic": "책략 방어막", "reprisal": "보복"}
+	"ward_physical": "물리 방어막", "ward_magic": "책략 방어막", "reprisal": "보복",
+	"prep_square_shot": "팔방격", "encourage": "격려", "reversal": "반전", "erosion": "침식"}
 
 // percentStatus lists the statuses whose value is a signed percent.
 var percentStatus = map[string]bool{"attack": true, "defense": true, "mind": true, "morale": true, "agility": true}
@@ -172,6 +176,8 @@ func statusText(id string, s core.Status) string {
 	switch {
 	case id == "reprisal":
 		return fmt.Sprintf("보복 %d (+%d%%)", s.Turns, s.Turns*5)
+	case id == "encourage": // held until its next ordered attack, so it shows its share and no turns
+		return fmt.Sprintf("%s +%d%%", statusLabels[id], s.Value)
 	case id == "speed" && s.Value < 0:
 		return fmt.Sprintf("이동력 %+d %d", s.Value, s.Turns)
 	case percentStatus[id]:
@@ -181,6 +187,9 @@ func statusText(id string, s core.Status) string {
 	}
 	return fmt.Sprintf("%s %d", statusLabels[id], s.Turns)
 }
+
+// comebackText is the 재기 a unit holds (Unit.Comeback, not a status), shown beside its statuses like 격려.
+func comebackText(percent int) string { return fmt.Sprintf("재기 +%d%%", percent) }
 
 // statusChange is what a battle event's buff shows over a unit: a stat's percent, cells of speed or range, or
 // the ailment alone.

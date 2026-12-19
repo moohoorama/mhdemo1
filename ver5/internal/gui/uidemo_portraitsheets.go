@@ -46,7 +46,7 @@ func sheetStock(d *Demo, node string) {
 			if g.S.Data.Characters[c.Def].Playable && !slices.Contains(c.Learned, "deputy_appoint") {
 				c.Learned = append(c.Learned, "deputy_appoint")
 			}
-			c.Points = 900
+			c.Points = max(900, g.S.Data.Rules.LearnCost) // enough for one trait, so 특성 shows its 배우기 button
 		}
 	})
 }

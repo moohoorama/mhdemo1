@@ -241,7 +241,7 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 					p.MPRecovery = actual
 				}
 			case content.ItemHPMP:
-				actual = min(e.stats(w).MaxHP-w.HP, n)
+				actual = e.healed(w, n)
 				actualMP = nMP
 				if i == 0 {
 					p.Healing = actual
@@ -250,7 +250,7 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 			case content.ItemCure:
 				useful = ailing(w)
 			default:
-				actual = min(e.stats(w).MaxHP-w.HP, n)
+				actual = e.healed(w, n)
 				if i == 0 {
 					p.Healing = actual
 				}
@@ -284,17 +284,30 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 	}
 	phys := s.Kind == content.KindPhysical
 	if v.ID != "" && (phys || s.Kind == content.KindMagic) {
-		p.Crit = e.critChance(u, v, s)
+		p.Crit = math.Min(100, e.critChance(u, v, s))
 	}
 	if phys {
-		p.Double = e.doubleChance(u, v, s)
+		p.Double = math.Min(100, e.doubleChance(u, v, s))
 	}
 	var hit []*Unit
 	share := map[string]float64{}
 	if phys {
 		hit, share, _ = e.victims(u, v, s)
 	} else {
-		hit = e.targets(u, v, s)
+		hit = e.targets(u, v, e.widened(u, s))
+	}
+	var singles, critSingles []int // a spell's experience per unit it reaches, summed as one cast (areaXP)
+	gain := func(normal, crit int) {
+		if phys {
+			p.XP += normal
+			p.CritXP += crit
+			return
+		}
+		singles, critSingles = append(singles, normal), append(critSingles, crit)
+	}
+	aim := v.ID // the one 재기 and 격려 go to, as useSkill picks it: a spell cast at a cell aims at whoever stands there
+	if w := e.occupied(v.X, v.Y); aim == "" && w != nil {
+		aim = w.ID
 	}
 	for _, q := range hit {
 		if v.ID == "" {
@@ -303,7 +316,7 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 		p.Targets = append(p.Targets, q.ID)
 		heal := 0
 		if s.Effect == "heal" {
-			heal = min(e.stats(q).MaxHP-q.HP, e.healAmount(u, s.Coeff))
+			heal = e.healed(q, e.healAmount(u, s.Coeff))
 			p.Healing += heal
 		}
 		if phys || s.Kind == content.KindMagic {
@@ -311,20 +324,22 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 			if phys {
 				k = share[q.ID]
 			}
-			normal := int(math.Floor(e.bulwark(q, e.damageAt(u, q, s, ext{})*k)))
-			crit := int(math.Floor(e.bulwark(q, e.damageAt(u, q, s, ext{crit: true})*k)))
+			x := ext{ordered: true, lead: true, aim: q.ID == aim}
+			normal := floorDown(e.bulwark(q, e.damageAt(u, q, s, x)*k))
+			x.crit = true
+			crit := floorDown(e.bulwark(q, e.damageAt(u, q, s, x)*k))
 			p.MaxDamage += crit
 			if p.Damage == nil {
 				p.Damage, p.CritDamage = map[string]int{}, map[string]int{}
 			}
 			p.Damage[q.ID], p.CritDamage[q.ID] = normal, crit
-			p.XP += e.actionXPAmount(u, q, c.Kind == "skill", normal >= q.HP)
-			p.CritXP += e.actionXPAmount(u, q, c.Kind == "skill", crit >= q.HP)
-		} else if u.Faction == "ally" && (s.Effect != "heal" || heal > 0) {
-			p.XP += e.supportXP(u, q)
-			p.CritXP += e.supportXP(u, q)
+			gain(e.actionXPAmount(u, q, c.Kind == "skill", normal >= q.HP), e.actionXPAmount(u, q, c.Kind == "skill", crit >= q.HP))
+		} else if u.Faction == "ally" && !s.Prep && (s.Effect != "heal" || heal > 0) {
+			gain(e.supportXP(u, q), e.supportXP(u, q))
 		}
 	}
+	p.XP += areaXP(singles, e.data.Rules.ExpAreaShare)
+	p.CritXP += areaXP(critSingles, e.data.Rules.ExpAreaShare)
 	return p, nil
 }
 
@@ -415,8 +430,8 @@ func (e *Engine) SetDifficulty(id string) error {
 	return nil
 }
 
-// Restore rebuilds an engine from a state saved with this data; one saved before the data changed fails
-// with ChangedContent, which RestoreChanged takes anyway.
+// Restore rebuilds an engine from a state saved with this data; one saved before the data changed, or under
+// the rules before the ver6 growth reform, fails with ChangedContent, which RestoreChanged takes anyway.
 func Restore(d *content.Data, s State) (*Engine, error) { return reported(restore(d, cloneState(s), true)) }
 
 func slotMatches(equipSlot, slot string) bool {
@@ -428,10 +443,12 @@ func slotMatches(equipSlot, slot string) bool {
 func RestoreChanged(d *content.Data, s State) (*Engine, error) {
 	s = copyOf(s)
 	s.ContentHash = d.Hash
+	migrateRules(d, &s)
 	adaptCharacters(d, &s)
 	adaptStock(d, &s)
 	if s.Checkpoint != nil {
 		s.Checkpoint.ContentHash = d.Hash
+		migrateRules(d, s.Checkpoint)
 		adaptCharacters(d, s.Checkpoint)
 		adaptStock(d, s.Checkpoint)
 		if n := d.Node(s.Checkpoint.Node); n.Kind == "battle" {
@@ -446,6 +463,14 @@ func RestoreChanged(d *content.Data, s State) (*Engine, error) {
 		s.Stage = d.StageIndex(n.Stage)
 	}
 	return reported(restore(d, s, true))
+}
+
+// migrateRules carries a state saved under the rules before the ver6 growth reform over to the current ones.
+func migrateRules(d *content.Data, s *State) {
+	if s.Rules == rulesV5 {
+		migrateV6(d, s)
+		s.Rules = RulesVersion
+	}
 }
 
 // RestoreWarned, when set, hears the rule mismatches a release build lets a restore pass with (lenientRestore),
@@ -474,10 +499,7 @@ func adaptCharacters(d *content.Data, s *State) {
 		if !ok {
 			continue
 		}
-		unavailable := func(id string) bool {
-			t, ok := d.Traits[id]
-			return !ok || t.Owner != "" && t.Owner != o.Def
-		}
+		unavailable := func(id string) bool { _, ok := d.Traits[id]; return !ok }
 		o.Learned = slices.DeleteFunc(o.Learned, unavailable)
 		if o.TraitsOverride != nil {
 			*o.TraitsOverride = slices.DeleteFunc(*o.TraitsOverride, unavailable)
@@ -529,10 +551,10 @@ func corrupt(code, format string, a ...any) error {
 // fails too, unless lenientRestore: then the engine runs it and the mismatch comes back as a warning.
 func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, error) {
 	R := d.Rules
-	if s.AI != AIPolicyVersion || !knownDifficulty(d, s.Difficulty) || s.Format != 5 || s.Core != CoreVersion || s.Rules != RulesVersion || s.Content != d.Version {
+	if s.AI != AIPolicyVersion || !knownDifficulty(d, s.Difficulty) || s.Format != 5 || s.Core != CoreVersion || s.Rules != RulesVersion && s.Rules != rulesV5 || s.Content != d.Version {
 		return nil, nil, fail("IncompatibleSave")
 	}
-	if s.ContentHash != d.Hash {
+	if s.ContentHash != d.Hash || s.Rules == rulesV5 {
 		return nil, nil, fail("ChangedContent")
 	}
 	var warnings []string
@@ -876,6 +898,9 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 		if u.MP < 0 {
 			errs = append(errs, soft("CorruptSave", "unit %s: MP %d", u.ID, u.MP))
 		}
+		if u.Comeback < 0 || u.Comeback > st.MaxHP {
+			errs = append(errs, soft("CorruptSave", "unit %s: comeback %d of %d", u.ID, u.Comeback, st.MaxHP))
+		}
 		if u.Attacked && !u.Acted || u.Done && (!u.Acted || !u.Moved) {
 			errs = append(errs, soft("CorruptSave", "unit %s: moved %v, acted %v, attacked %v, done %v", u.ID, u.Moved, u.Acted, u.Attacked, u.Done))
 		}
@@ -987,7 +1012,7 @@ func (e *Engine) CounterDamage(c Command) int {
 	}
 	x := e.counterBlow(u, v)
 	x.crit = true
-	return int(math.Floor(e.damageAt(v, u, e.basic(), x)))
+	return floorDown(e.damageAt(v, u, e.basic(), x))
 }
 
 // CounterOdds returns the target's chances when it can counter the action. The counter
@@ -998,7 +1023,11 @@ func (e *Engine) CounterOdds(c Command) (hit, crit, double float64, ok bool) {
 		return 0, 0, 0, false
 	}
 	s := e.basic()
-	return e.hitChance(v, u, s), e.critChance(v, u, s), e.doubleChance(v, u, s), true
+	crit = math.Min(100, e.critChance(v, u, s))
+	if v.Status[reversal].Turns > 0 {
+		crit = 100 // 반전: its next counter opens with a certain critical
+	}
+	return e.hitChance(v, u, s), crit, math.Min(100, e.doubleChance(v, u, s)), true
 }
 
 func (e *Engine) counterUnits(c Command) (*Unit, *Unit) {
@@ -1054,12 +1083,11 @@ func (e *Engine) StrikeAtWorst(a, b string) float64 {
 		return 0
 	}
 	worst := func(s content.Skill) float64 {
-		d := e.damage(u, v, s)
-		if e.critChance(u, v, s) > 0 {
-			d *= e.data.Rules.CritMultiplier + e.fx(u, content.FxCritBoost)
-		}
+		x := ext{crit: e.critChance(u, v, s) > 0, ordered: true, lead: true, aim: true}
+		d := e.damageAt(u, v, s, x)
 		if s.Kind == content.KindPhysical && (s.Strikes > 1 || e.doubleChance(u, v, s) > 0) {
-			d *= 1 + e.data.Rules.DoubleShare + e.fx(u, content.FxHeavy) + e.fx(u, content.FxDoublePower)
+			x.second, x.lead, x.aim = true, false, false
+			d += e.damageAt(u, v, s, x)
 		}
 		return d
 	}
@@ -1398,7 +1426,8 @@ func (e *Engine) Ranges(id string) Ranges {
 }
 
 // FogVisionCells returns every cell that any living ally can reach or affect
-// (current position, move, basic attack, and all non-self skills/stratagems) from a fresh turn.
+// (current position, move, basic attack, and all non-self skills/stratagems) from a fresh turn. A self-cast
+// range buff (저격 준비) counts as the basic attack it lengthens that turn.
 func (e *Engine) FogVisionCells() []content.Point {
 	if e.state.Phase != "battle" && e.state.Phase != "deployment" {
 		return nil
@@ -1426,6 +1455,17 @@ func (e *Engine) FogVisionCells() []content.Point {
 		for _, name := range e.unitSkills(&u) {
 			s := e.data.Skills[name]
 			if s.Mode == content.ModeSelf {
+				if n := e.rangeBuff(s); n > u.Status["range"].Value {
+					w := u
+					w.Status = maps.Clone(u.Status)
+					if w.Status == nil {
+						w.Status = map[string]Status{}
+					}
+					w.Status["range"] = Status{Turns: 1, Value: n}
+					for _, d := range e.offsets(&w, e.basic()) {
+						offsets[d] = true
+					}
+				}
 				continue
 			}
 			for _, d := range e.offsets(&u, s) {
