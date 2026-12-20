@@ -257,26 +257,55 @@ func demoFonts(d *Demo) error {
 // pair moves the first enemy next to the first ally and frames them, like the
 // mockup's 장비 and 황건 도적 pair.
 func (d *Demo) pair() (ally, enemy string, err error) {
+	return d.pairWith(func(core.Unit) bool { return true })
+}
+
+// pairOwn is pair for the first ally the player commands.
+func (d *Demo) pairOwn() (ally, enemy string, err error) {
+	return d.pairWith(func(u core.Unit) bool { return !u.AI })
+}
+
+// pairWith moves the first enemy beside the first ally that pick takes and that has room, east of them
+// first, and frames the two. A cell another unit stands on or the enemy cannot enter is passed over, so
+// the stage's own units keep their cells (B01's merchant 장세평 east of 관우, B10's 관우 east of 진도).
+func (d *Demo) pairWith(pick func(core.Unit) bool) (ally, enemy string, err error) {
 	g := d.g
-	snap := g.S.Engine.Snapshot()
-	var ax, ay int
-	for _, u := range snap.Units {
-		if u.Faction == "ally" && ally == "" {
-			ally, ax, ay = u.ID, u.X, u.Y
-		}
-	}
+	e := g.S.Engine
+	snap := e.Snapshot()
+	ei := -1
 	for i, u := range snap.Units {
-		if u.Faction == "enemy" && enemy == "" {
-			enemy = u.ID
-			snap.Units[i].X, snap.Units[i].Y = ax+1, ay
+		if u.Faction == "enemy" && u.HP > 0 && ei < 0 {
+			enemy, ei = u.ID, i
 		}
 	}
-	if g.S.Engine, err = core.Restore(g.S.Data, snap); err != nil {
-		return
+	if ei < 0 {
+		return "", "", fmt.Errorf("no enemy on the field")
 	}
-	g.sync(g.S.View())
-	g.camX, g.camY = g.field.Center(float64(ax)+.5, float64(ay)+.5)
-	return
+	held := map[content.Point]bool{}
+	for i, u := range snap.Units {
+		if u.HP > 0 && i != ei {
+			held[content.Point{X: u.X, Y: u.Y}] = true
+		}
+	}
+	for _, u := range snap.Units {
+		if u.Faction != "ally" || u.HP <= 0 || !pick(u) {
+			continue
+		}
+		for _, s := range [][2]int{{1, 0}, {0, 1}, {-1, 0}, {0, -1}} {
+			x, y := u.X+s[0], u.Y+s[1]
+			if held[content.Point{X: x, Y: y}] || e.StepCost(enemy, x, y) <= 0 {
+				continue
+			}
+			snap.Units[ei].X, snap.Units[ei].Y = x, y
+			if g.S.Engine, err = core.Restore(g.S.Data, snap); err != nil {
+				return "", "", err
+			}
+			g.sync(g.S.View())
+			g.camX, g.camY = g.field.Center(float64(u.X)+.5, float64(u.Y)+.5)
+			return u.ID, enemy, nil
+		}
+	}
+	return "", "", fmt.Errorf("no ally with a free cell beside them for %s", enemy)
 }
 
 // setHP changes a unit's HP in the engine, so the screen sync keeps it, and returns its max.

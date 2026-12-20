@@ -185,32 +185,3 @@ func demoPortraitBattle(d *Demo) error {
 	}
 	return nil
 }
-
-// pairOwn is pair for the first ally the player commands.
-func (d *Demo) pairOwn() (ally, enemy string, err error) {
-	g := d.g
-	snap := g.S.Engine.Snapshot()
-	var ax, ay int
-	for _, u := range snap.Units {
-		if u.Faction == "ally" && !u.AI && ally == "" {
-			ally, ax, ay = u.ID, u.X, u.Y
-		}
-	}
-	for i, u := range snap.Units {
-		if u.Faction == "enemy" && enemy == "" {
-			enemy = u.ID
-			snap.Units[i].X, snap.Units[i].Y = ax+1, ay
-		}
-	}
-	for i, u := range snap.Units {
-		if u.ID != enemy && u.ID != ally && u.X == ax+1 && u.Y == ay {
-			snap.Units[i].X, snap.Units[i].Y = ax, ay+1
-		}
-	}
-	if g.S.Engine, err = core.Restore(g.S.Data, snap); err != nil {
-		return
-	}
-	g.sync(g.S.View())
-	g.camX, g.camY = g.field.Center(float64(ax)+.5, float64(ay)+.5)
-	return
-}

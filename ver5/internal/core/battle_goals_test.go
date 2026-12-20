@@ -81,6 +81,13 @@ func TestEveryStageRestoresOnceDeployed(t *testing.T) {
 			apply(t, e, Command{Kind: "start"})
 			_, err := Restore(d, e.Snapshot())
 			assert.NoError(t, err, "an NPC stepped back to a lower class carries only what that class can")
+			plan, err := e.DeploymentPlan()
+			require.NoError(t, err)
+			for _, c := range plan {
+				apply(t, e, c)
+			}
+			_, err = Restore(d, e.Snapshot())
+			assert.NoError(t, err, "the sortie placed by plan stands apart from the stage's units")
 		})
 	}
 }
