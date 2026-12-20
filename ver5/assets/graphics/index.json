@@ -1239,6 +1239,19 @@
     ],
     "layer": "object"
    },
+   "dais_cushion": {
+    "rect": [
+     1412,
+     0,
+     53,
+     55
+    ],
+    "pivot": [
+     27,
+     41
+    ],
+    "layer": "object"
+   },
    "dais": {
     "rect": [
      640,
@@ -1629,6 +1642,7 @@
   "maps/S_cliff_coalition.json",
   "maps/S_coalition_camp.json",
   "maps/S_council.json",
+  "maps/S_council_cao.json",
   "maps/S_dangyang_village.json",
   "maps/S_dangyang_village_buried.json",
   "maps/S_danyang_village.json",

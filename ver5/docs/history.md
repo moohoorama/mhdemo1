@@ -1,3 +1,22 @@
+## 2026-12-20 조조 착석과 여남 수문장, 융중 안내와 신야 출진
+
+- ver5/assets/scenes/ch15.json: 첫 대사의 기립 및 선 자세 손짓 제거 — 조조가 군막에서 기존 착석 도트로 방석 위에 앉아 있도록 유지.
+- ver5/assets/scenes/ch21.json: 수문장 왕복 지점을 성 안쪽으로 연장 — 가로·세로 화면 밖에서 보고한 다음 복귀.
+- ver5/assets/scenario/hero/story23.json, ver5/assets/scenes/ch23.json: 적로 B·융중 A·출전 A와 조운 등장, 서서의 동행 및 읍 반영 — 유비가 서서의 실력을 미리 짐작하지 않고 재회의 정을 나누도록 구성.
+- ver5/assets/scenario/hero/explore23.json: 서서의 행선지와 방문 전후 대화, 조운의 수성 대사 수정 — 첫 방문에만 서서가 안내하고 급보 뒤 관청에서 만나도록 배치.
+- ver5/docs/story/fullstory.md, ver5/docs/data-speech-style.md: 적로 반환 경위와 첫 방문·출진 개요 및 대사 예시 갱신 — 확정안과 문서 일치.
+
+## 2026-12-20 박망파 여울 구원과 여남·신야 연출
+
+- ver5/assets/scenario/hero/stage24.json, ver5/tools/mapgen/layouts/hero/stage24gen.py: 추격 때 우금·이전의 역할 분담과 화공 직후 여울 부대 돌격, 하후돈 생존 시 구원 대사를 반영 — 군량 수비와 구원 명령의 시점을 실제 행동에 맞춤.
+- ver5/internal/core/b24_bowang_test.go: 추격과 화공 직후 부대 정책 확인 — 여울 병사의 두 턴 대기 재발 방지.
+- tools/spritetool/assets/dais-cushion/{README.md,dais_cushion.xpm}, ver5/assets/graphics/{index.json,map/props.png,maps/S_council_cao.json}, ver5/assets/scenes/ch15.json: 등받이 없는 붉은 방석 단상 도트와 군막 변형 추가 — 조조의 군막에만 적용.
+- ver5/assets/scenes/ch21.json: 여남 수문장의 자동 퇴장·재등장을 명시적 왕복과 대기로 변경 — 성 밖으로 다시 걸어 나가는 현상 해소.
+- ver5/assets/scenario/hero/story23.json, ver5/assets/scenes/ch23.json: 양양 관청 앞 복귀, 신야 적로 문답 위치와 이적의 진입로, 장터 관우 동선 조정 — 가림과 일행 이탈 해소.
+- ver5/assets/scenes/ch23.json, ch24.json: 신야 관청 전령 세 명의 보고 자리와 진입·퇴장 방향 지정 — 유비와 전령 사이 통로 확보.
+- ver5/assets/scenes/ch24.json, ver5/internal/gui/scene_bamboo.go: 제갈량의 독백을 초가 안에서 먼저 들려주고 햇살 양 가장자리를 투명하게 처리 — 낭송과 등장의 순서 및 햇빛 경계 개선.
+- result/20261220/bowang-xinye-scene-fixes/dialogue.html: 적로 설명 한 줄 축약, 조운 수성·서서 안내, 출전 대화 재제안 — 사용자 선택 전 대사 변경 보류.
+
 ## 2026-12-20 반격 상태이상 1턴 보정
 
 - ver5/internal/core/combat.go: 반격으로 부여한 혼란·독·명중 상태이상에 1턴 추가 — 공격자 턴 종료 직후 료래가 풀리는 제보 #15 해결.

@@ -19,8 +19,9 @@
     ],
     "c21-pass-04": [
      [
-      [{"Actor": "수문장", "Move": [12, 3], "Exit": true, "Face": "NE"}],
-      [{"Actor": "수문장", "Move": [12, -3], "Enter": [12, 3], "Face": "NE"}]
+      [{"Actor": "수문장", "Move": [12, 12], "Speed": 2, "Face": "SW"}],
+      [{"Wait": 0.8}],
+      [{"Actor": "수문장", "Move": [12, -3], "Speed": 2, "Face": "NE"}]
      ]
     ]
    }

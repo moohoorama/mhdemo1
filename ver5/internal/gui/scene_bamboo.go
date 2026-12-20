@@ -68,18 +68,26 @@ func (g *Game) drawSunRays(dst *ebiten.Image, x, y, t float64) {
 			continue
 		}
 		a := r.alpha(t)
-		// a band narrower at the top, brightest there and gone at the bottom
-		var vs []ebiten.Vertex
-		for _, s := range [...]struct{ k, half, a float64 }{{0, .35, 1.6 * a}, {.7, .465, a}, {1, .5, 0}} {
+		// Fade to zero on both sides as well as at the foot of each shaft.
+		var vs [3 * 9]ebiten.Vertex
+		var indices [2 * 8 * 6]uint16
+		n := 0
+		for row, s := range [...]struct{ k, half, a float64 }{{0, .35, 1.2 * a}, {.7, .465, .75 * a}, {1, .5, 0}} {
 			cx := top + (bottom-top)*s.k
 			cy := up + vh*s.k
-			for _, side := range [...]float64{-1, 1} {
+			for col := range 9 {
+				side := float64(col-4) / 4
 				px, py := g.toScreen(cx+side*s.half*r.w, cy)
-				vs = append(vs, ebiten.Vertex{DstX: float32(px), DstY: float32(py), SrcX: 1.5, SrcY: 1.5,
-					ColorR: 1, ColorG: 236.0 / 255, ColorB: 170.0 / 255, ColorA: float32(s.a)}) // straight alpha
+				weight := 1 - side*side
+				i := uint16(row*9 + col)
+				vs[i] = ebiten.Vertex{DstX: float32(px), DstY: float32(py), SrcX: 1.5, SrcY: 1.5,
+					ColorR: 1, ColorG: 236.0 / 255, ColorB: 170.0 / 255, ColorA: float32(s.a * weight * weight)}
+				if row > 0 && col > 0 {
+					n += copy(indices[n:], []uint16{i - 10, i - 9, i - 1, i - 9, i, i - 1})
+				}
 			}
 		}
-		dst.DrawTriangles(vs, []uint16{0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4}, whitePixel(), op)
+		dst.DrawTriangles(vs[:], indices[:], whitePixel(), op)
 	}
 	z := g.zoom
 	for i := range moteCount {

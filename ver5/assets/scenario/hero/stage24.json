@@ -1362,6 +1362,70 @@
      ]
     },
     {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "yujin",
+        "Facing": "NE"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "yujin",
+       "Text": "이 길은 복병을 두기 좋소. 장군께서 너무 깊이 드시는구려.",
+       "Listener": "lidian"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "lidian",
+       "Text": "군량을 실은 수레가 어찌 저 속도를 따르겠소?",
+       "Listener": "yujin"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "yujin",
+       "Text": "내가 쫓아가서 장군을 설득하겠소.",
+       "Listener": "lidian"
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "lidian",
+       "Text": "군량대는 내가 지키겠소.",
+       "Listener": "yujin"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "yujin",
+        "Facing": "SW"
+       }
+      ]
+     ]
+    },
+    {
      "Kind": "ai",
      "Targets": [
       "van",
@@ -2047,23 +2111,13 @@
        "Listener": "all"
       }
      ]
-    },
-    {
-     "Kind": "say",
-     "Lines": [
-      {
-       "Actor": "lidian",
-       "Text": "하후돈 장군을 구하라!",
-       "Listener": "all"
-      }
-     ]
     }
    ]
   },
   {
    "ID": "ford-sorties",
    "If": [
-    "since:fire>=2"
+    "since:fire>=0"
    ],
    "Do": [
     {
@@ -2072,6 +2126,25 @@
       "ford"
      ],
      "Policy": "assault"
+    }
+   ]
+  },
+  {
+   "ID": "ford-rescue",
+   "If": [
+    "since:fire>=0",
+    "!defeated:xiahoudun"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "lidian",
+       "Text": "하후돈 장군이 위험하다! 어서 구원하라!",
+       "Listener": "all"
+      }
+     ]
     }
    ]
   },

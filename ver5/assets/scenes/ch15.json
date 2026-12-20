@@ -348,7 +348,7 @@
    }
   },
   "c15-cao": {
-   "Map": "S_council",
+   "Map": "S_council_cao",
    "Music": "empty-mountain",
    "Nodes": ["c15-cao", "c15-k01", "c15-k02", "c15-k03", "c15-k04", "c15-k05", "c15-k06", "c15-k07", "c15-k08", "c15-k09", "c15-k10", "c15-k11", "c15-k12", "c15-k13", "c15-k14", "c15-k15", "c15-k16", "c15-k17", "c15-k18"],
    "Cast": {
@@ -369,7 +369,7 @@
      [
       [{"Actor": "허저", "Look": "SE"}, {"Actor": "유비", "Move": [3, 3], "Enter": [12, 3]}, {"Actor": "장비", "Move": [4, 3], "Enter": [12, 4], "After": 0.25}, {"Actor": "관우", "Move": [4, 4], "Enter": [12, 3], "After": 0.5}],
       [{"Actor": "허저", "Face": "SW"}, {"Actor": "유비", "Face": "NW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}],
-      [{"Actor": "조조", "Pose": "idle"}, {"Actor": "조조", "Play": "action"}]
+      [{"Actor": "조조", "Face": "SE"}]
      ]
     ],
     "c15-k02": [
@@ -379,7 +379,7 @@
     ],
     "c15-k03": [
      [
-      [{"Actor": "유비", "Pose": "idle"}, {"Actor": "조조", "Play": "action"}]
+      [{"Actor": "유비", "Pose": "idle"}]
      ]
     ],
     "c15-k06": [
@@ -429,7 +429,7 @@
     ],
     "c15-k16": [
      [
-      [{"Actor": "조조", "Look": "SE"}, {"Actor": "조조", "Play": "action"}]
+      [{"Actor": "조조", "Look": "SE"}]
      ]
     ],
     "c15-k17": [
