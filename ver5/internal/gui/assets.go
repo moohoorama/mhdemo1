@@ -58,6 +58,7 @@ type Assets struct {
 	BtnMetal        *ebiten.Image // grayscale hammered metal tile for attack buttons
 	BtnMetalMean    float64
 	BtnRim          *ebiten.Image // grayscale 64x64 9-slice ornate button frame (corner 18px)
+	DrawerTab       *drawerTabArt // pixel-art slim double-gold rail + bookmark ear pieces for sortie drawer
 	Shou            *ebiten.Image // grey shou pattern for central windows
 	VictoryRibbon   *ebiten.Image // ink-wash crimson-gold ribbon for the victory banner
 	VictorySeal     *ebiten.Image // hand-carved vermilion "승전" seal for the victory banner
@@ -312,6 +313,7 @@ func LoadAssets(dir string, font *text.GoTextFaceSource, data *content.Data) (*A
 	if im, err := loadRGBA(filepath.Join(dir, "ui", "btn-rim-9slice.png")); err == nil {
 		a.BtnRim = ebiten.NewImageFromImage(im)
 	}
+	a.DrawerTab = loadDrawerTabArt(filepath.Join(dir, "ui", "drawer-tab"))
 	statusPixels, err := loadRGBA(filepath.Join(dir, "status", "icons.png"))
 	if err != nil {
 		return nil, err

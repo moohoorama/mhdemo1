@@ -27,11 +27,15 @@ const (
 	sortieSlideDur       = 0.34
 	sortieJumpDur        = 0.24
 	sortieShakeDur       = 0.28
-	sortieDrawerLipW     = 36
-	sortieDrawerPeekW    = 68
-	sortieDrawerLipH     = 40
-	sortieDrawerPeekH    = 74
-	sortiePortraitStripH = 112
+	sortieDrawerRailW    = 6  // 6px 1:1 native pixel-art double-gold rail
+	sortieDrawerEarW     = 26 // left-protruding bookmark ear width (landscape)
+	sortieDrawerEarH     = 90
+	sortieDrawerPeekW    = 46 // tucked right slice (6px rail + 40px detail preview)
+	sortieDrawerRailH    = 6  // 6px 1:1 native pixel-art double-gold rail (portrait)
+	sortieDrawerPEarW    = 160
+	sortieDrawerPEarH    = 34 // top-protruding bookmark ear height (34+6 = 40px touch target)
+	sortieDrawerPeekH    = 48 // tucked bottom slice (6px rail + 42px detail header preview)
+	sortiePortraitStripH = 104
 )
 
 var sortieManageTabs = []string{"장비", "특성", "부관", "열전"}
@@ -119,7 +123,7 @@ func (g *Game) openSortieManage(id string, tab int) {
 
 // sortieListWidth returns the left roster column width in landscape management mode.
 func sortieListWidth(vpW int) int {
-	return max(210, min(260, vpW*28/100))
+	return max(200, min(244, vpW*25/100))
 }
 
 // scaleAlpha scales the existing alpha channel of c by a (0..1) for fade-in/fade-out transitions.
@@ -249,9 +253,9 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 // sortieGridBounds splits the left/top area of Page 0 into the deployed grid (top) and waiting grid (bottom).
 func (g *Game) sortieGridBounds(o core.Observation, vp image.Rectangle, narrow bool) (gridPane, depR, waitR image.Rectangle, divY int) {
 	if narrow {
-		gridPane = image.Rect(vp.Min.X, vp.Min.Y, vp.Max.X, vp.Max.Y-sortieDrawerPeekH-6)
+		gridPane = image.Rect(vp.Min.X, vp.Min.Y, vp.Max.X, vp.Max.Y-sortieDrawerPeekH-sortieDrawerPEarH-6)
 	} else {
-		gridPane = image.Rect(vp.Min.X, vp.Min.Y, vp.Max.X-sortieDrawerPeekW-8, vp.Max.Y)
+		gridPane = image.Rect(vp.Min.X, vp.Min.Y, vp.Max.X-sortieDrawerPeekW-sortieDrawerEarW-6, vp.Max.Y)
 	}
 	avail := gridPane.Dx() - tableBarW - 4
 	cols := sortieColumns(avail)
@@ -305,53 +309,68 @@ func (g *Game) drawSortieManageLeft(dst *ebiten.Image, o core.Observation, vp im
 	g.sortieManageRoster(dst, o, listR)
 }
 
-// drawSortieDetailDrawer renders the tucked/peeking detail drawer that slides in via math.Sin(0..90°).
-//   - At pos=0 (편성): the left edge (landscape) or top edge (portrait) peeks into vp so the player sees the
-//     stored detail panel and clicks anywhere on the peeking edge to pull it open.
-//   - At pos=1 (관리): the drawer sits fully open; its attached edge lip flips direction to tuck it back into 편성.
+// drawSortieDetailDrawer renders the tucked/peeking detail drawer with the pixel-art C-style
+// slim double-gold rail and protruding bookmark ear sliding via math.Sin(0..90°).
 func (g *Game) drawSortieDetailDrawer(dst *ebiten.Image, o core.Observation, vp image.Rectangle, narrow bool, pos float64, interactive bool) []action {
 	p := &g.party
 	of := g.officer(o, g.selected)
 	st := g.S.Data.Stages[o.Stage]
 	cnt := fmt.Sprintf("%d/%d", g.sortieCount(o, o.Deployment), st.Max)
 
-	var drawerR, lipR, detailR image.Rectangle
+	var drawerR, detailR, earR image.Rectangle
+	var railX, railY, earY0, earY1, earX0, earX1 int
 	if !narrow {
 		listW := sortieListWidth(vp.Dx())
-		openW := vp.Dx() - listW
+		openX := vp.Min.X + listW + sortieDrawerEarW + 4
+		openW := vp.Max.X - openX
 		closedX := vp.Max.X - sortieDrawerPeekW
-		openX := vp.Min.X + listW
-		dx := int(math.Round(float64(closedX) + float64(openX-closedX)*pos))
-		drawerR = image.Rect(dx, vp.Min.Y, dx+openW, vp.Max.Y)
-		lipR = image.Rect(drawerR.Min.X, drawerR.Min.Y, drawerR.Min.X+sortieDrawerLipW, drawerR.Max.Y)
-		detailR = image.Rect(lipR.Max.X+10, drawerR.Min.Y, drawerR.Max.X-2, drawerR.Max.Y)
+		railX = int(math.Round(float64(closedX) + float64(openX-closedX)*pos))
+		drawerR = image.Rect(railX, vp.Min.Y, railX+openW, vp.Max.Y)
+		detailR = image.Rect(railX+sortieDrawerRailW+10, vp.Min.Y, drawerR.Max.X-2, vp.Max.Y)
+		earY0 = vp.Min.Y + (vp.Dy()-sortieDrawerEarH)/2
+		earY1 = earY0 + sortieDrawerEarH
+		earR = image.Rect(railX-sortieDrawerEarW, earY0, railX+sortieDrawerRailW, earY1)
 	} else {
-		openH := vp.Dy() - sortiePortraitStripH
+		openY := vp.Min.Y + sortiePortraitStripH + sortieDrawerPEarH + 2
+		openH := vp.Max.Y - openY
 		closedY := vp.Max.Y - sortieDrawerPeekH
-		openY := vp.Min.Y + sortiePortraitStripH
-		dy := int(math.Round(float64(closedY) + float64(openY-closedY)*pos))
-		drawerR = image.Rect(vp.Min.X, dy, vp.Max.X, dy+openH)
-		lipR = image.Rect(drawerR.Min.X, drawerR.Min.Y, drawerR.Max.X, drawerR.Min.Y+sortieDrawerLipH)
-		detailR = image.Rect(drawerR.Min.X, lipR.Max.Y+6, drawerR.Max.X, drawerR.Max.Y)
+		railY = int(math.Round(float64(closedY) + float64(openY-closedY)*pos))
+		drawerR = image.Rect(vp.Min.X, railY, vp.Max.X, railY+openH)
+		detailR = image.Rect(vp.Min.X, railY+sortieDrawerRailH+6, vp.Max.X, drawerR.Max.Y)
+		earX0 = vp.Min.X + (vp.Dx()-sortieDrawerPEarW)/2
+		earX1 = earX0 + sortieDrawerPEarW
+		earR = image.Rect(earX0, railY-sortieDrawerPEarH, earX1, railY+sortieDrawerRailH)
 	}
 
 	cdst := clipped(dst, vp)
-	// Subtle drop shadow along the drawer's leading edge so it visibly floats above the grid/roster.
+	// Subtle drop shadow along the drawer's leading edge and around the protruding bookmark ear.
 	if !narrow {
-		for i := 1; i <= 6; i++ {
-			a := uint8(90 * (7 - i) / 6)
-			rect(cdst, float32(drawerR.Min.X-i), float32(drawerR.Min.Y), 1, float32(drawerR.Dy()), color.NRGBA{A: a})
+		for i := 1; i <= 5; i++ {
+			a := uint8(85 * (6 - i) / 5)
+			if earY0 > vp.Min.Y {
+				rect(cdst, float32(railX-i), float32(vp.Min.Y), 1, float32(earY0-vp.Min.Y), color.NRGBA{A: a})
+			}
+			if vp.Max.Y > earY1 {
+				rect(cdst, float32(railX-i), float32(earY1), 1, float32(vp.Max.Y-earY1), color.NRGBA{A: a})
+			}
+			rect(cdst, float32(earR.Min.X-i), float32(earY0+4), 1, float32(earY1-earY0-8), color.NRGBA{A: a})
 		}
+		rect(cdst, float32(railX+sortieDrawerRailW/2), float32(drawerR.Min.Y), float32(drawerR.Dx()-sortieDrawerRailW/2), float32(drawerR.Dy()), uiTheme.WindowBg)
 	} else {
-		for i := 1; i <= 6; i++ {
-			a := uint8(90 * (7 - i) / 6)
-			rect(cdst, float32(drawerR.Min.X), float32(drawerR.Min.Y-i), float32(drawerR.Dx()), 1, color.NRGBA{A: a})
+		for i := 1; i <= 5; i++ {
+			a := uint8(85 * (6 - i) / 5)
+			if earX0 > vp.Min.X {
+				rect(cdst, float32(vp.Min.X), float32(railY-i), float32(earX0-vp.Min.X), 1, color.NRGBA{A: a})
+			}
+			if vp.Max.X > earX1 {
+				rect(cdst, float32(earX1), float32(railY-i), float32(vp.Max.X-earX1), 1, color.NRGBA{A: a})
+			}
+			rect(cdst, float32(earX0+4), float32(earR.Min.Y-i), float32(earX1-earX0-8), 1, color.NRGBA{A: a})
 		}
+		rect(cdst, float32(drawerR.Min.X), float32(railY+sortieDrawerRailH/2), float32(drawerR.Dx()), float32(drawerR.Dy()-sortieDrawerRailH/2), uiTheme.WindowBg)
 	}
-	// Drawer solid background backing
-	rect(cdst, float32(drawerR.Min.X), float32(drawerR.Min.Y), float32(drawerR.Dx()), float32(drawerR.Dy()), uiTheme.WindowBg)
 
-	// Draw actual detail panel inside drawerR (suppressing buttons/wheels when tucked or mid-morph)
+	// Draw actual detail panel inside drawerR (suppressing buttons/wheels when tucked or mid-morph).
 	var acts []action
 	if of != nil {
 		p.sortieManageTab = min(max(p.sortieManageTab, 0), len(sortieManageTabs)-1)
@@ -373,111 +392,127 @@ func (g *Game) drawSortieDetailDrawer(dst *ebiten.Image, o core.Observation, vp 
 		}
 	}
 
-	// Draw the attached drawer lip (grip handle + vector chevron + label)
+	// Draw the pixel-art slim double-gold rail and protruding bookmark ear.
 	isOpen := pos >= 0.5
+	idle := g.overlay() == "" && len(g.modals) == 0 && !touchUI
+	hov := idle && (hovered(earR) || (!isOpen && hovered(drawerR.Intersect(vp))))
 	if !narrow {
-		g.drawSortieDrawerLipVertical(cdst, lipR, isOpen, cnt)
+		g.drawSortieBookmarkVertical(cdst, railX, vp.Min.Y, vp.Max.Y, earY0, earY1, isOpen, cnt, hov)
 	} else {
-		g.drawSortieDrawerLipHorizontal(cdst, lipR, isOpen, cnt)
+		g.drawSortieBookmarkHorizontal(cdst, vp.Min.X, vp.Max.X, railY, earX0, earX1, isOpen, cnt, hov)
 	}
 
-	// Register click target cleanly without overlaps:
-	//   - Page 0 (tucked): entire visible peeking drawer (lip + peeking slice) opens Page 1 ("관리 화면").
-	//   - Page 1 (open):   the attached lip tucks the drawer back to Page 0 ("편성 화면").
+	// Register non-overlapping click targets:
+	//   - Page 0 (tucked): bookmark ear is "관리 화면" + peeking detail slice opens management.
+	//   - Page 1 (open):   bookmark ear is "편성 화면" + rail segments tuck the drawer back.
 	if !interactive && pos <= 0.001 {
-		hit := drawerR.Intersect(vp)
-		if !hit.Empty() {
-			g.addButton(hit, "관리 화면", func() { g.setSortiePage(1) })
+		if !narrow {
+			if hit := image.Rect(earR.Min.X, earY0, railX, earY1).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "관리 화면", func() { g.setSortiePage(1) })
+			}
+			if hit := image.Rect(railX, vp.Min.Y, vp.Max.X, vp.Max.Y).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "", func() { g.setSortiePage(1) })
+			}
+		} else {
+			if hit := earR.Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "관리 화면", func() { g.setSortiePage(1) })
+			}
+			if hit := image.Rect(vp.Min.X, railY+sortieDrawerRailH, vp.Max.X, vp.Max.Y).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "", func() { g.setSortiePage(1) })
+			}
 		}
 	} else if interactive {
-		hit := lipR.Intersect(vp)
-		if !hit.Empty() {
+		if hit := earR.Intersect(vp); !hit.Empty() {
 			g.addButton(hit, "편성 화면", func() { g.setSortiePage(0) })
+		}
+		if !narrow {
+			if hit := image.Rect(railX, vp.Min.Y, railX+sortieDrawerRailW, earY0).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "", func() { g.setSortiePage(0) })
+			}
+			if hit := image.Rect(railX, earY1, railX+sortieDrawerRailW, vp.Max.Y).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "", func() { g.setSortiePage(0) })
+			}
+		} else {
+			if hit := image.Rect(vp.Min.X, railY, earX0, railY+sortieDrawerRailH).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "", func() { g.setSortiePage(0) })
+			}
+			if hit := image.Rect(earX1, railY, vp.Max.X, railY+sortieDrawerRailH).Intersect(vp); !hit.Empty() {
+				g.addButton(hit, "", func() { g.setSortiePage(0) })
+			}
 		}
 	}
 	return acts
 }
 
-// drawSortieDrawerLipVertical draws the vertical grip strip attached to the left edge of the landscape detail drawer.
-//   - Closed (isOpen=false): points left (<) to pull management open ("관리").
-//   - Open   (isOpen=true):  points right (>) to tuck the drawer back ("편성" + count).
-func (g *Game) drawSortieDrawerLipVertical(dst *ebiten.Image, r image.Rectangle, isOpen bool, sub string) {
-	hov := g.overlay() == "" && len(g.modals) == 0 && !touchUI && hovered(r)
-	bg := uiTheme.BtnBg
-	if hov {
-		bg = uiTheme.BtnHover
-	}
-	rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), bg)
-	// Bright gold leading border on the left edge + subtle divider on the right edge
-	rect(dst, float32(r.Min.X), float32(r.Min.Y), 2, float32(r.Dy()), gold)
-	rect(dst, float32(r.Max.X-1), float32(r.Min.Y), 1, float32(r.Dy()), goldDim)
-
-	px := float32(drawPx)
-	cx := float32(r.Min.X+r.Dx()/2)*px + float32(drawOX)
-	midY := float32(r.Min.Y+r.Dy()/2)*px + float32(drawOY)
-	arm := 5 * px
-	// Vector chevron: left when closed (pull left to open), right when open (push right to close)
-	dir := float32(-1)
-	if isOpen {
-		dir = 1
-	}
-	cy := midY - 36*px
-	vector.StrokeLine(dst, cx-dir*arm/2, cy-arm, cx+dir*arm/2, cy, 2.2*px, gold, true)
-	vector.StrokeLine(dst, cx+dir*arm/2, cy, cx-dir*arm/2, cy+arm, 2.2*px, gold, true)
-
-	// Three tactile grip dots
-	for i := -1; i <= 1; i++ {
-		fillCircle(dst, float32(r.Min.X+r.Dx()/2), float32(r.Min.Y+r.Dy()/2-18+i*5), 1.6, goldDim)
+// drawSortieBookmarkVertical draws the pixel-art vertical double-gold rail and left-protruding bookmark ear.
+func (g *Game) drawSortieBookmarkVertical(dst *ebiten.Image, railX, y0, y1, earY0, earY1 int, isOpen bool, sub string, hover bool) {
+	if g.assets != nil && g.assets.DrawerTab != nil {
+		g.assets.DrawerTab.drawVerticalRailAndEar(dst, railX, y0, y1, sortieDrawerEarW, earY0, earY1, hover)
+	} else {
+		rect(dst, float32(railX), float32(y0), float32(sortieDrawerRailW), float32(y1-y0), goldDim)
+		rect(dst, float32(railX-sortieDrawerEarW), float32(earY0), float32(sortieDrawerEarW+sortieDrawerRailW), float32(earY1-earY0), uiTheme.BtnBg)
 	}
 
+	cx := railX - sortieDrawerEarW/2 + 2
+	arrowDir := "left"
 	label := "관리"
 	if isOpen {
+		arrowDir = "right"
 		label = "편성"
 	}
+	if g.assets != nil && g.assets.DrawerTab != nil {
+		g.assets.DrawerTab.drawArrow(dst, arrowDir, cx, earY0+18, hover)
+	} else {
+		px := float32(drawPx)
+		vx := float32(cx)*px + float32(drawOX)
+		vy := float32(earY0+18)*px + float32(drawOY)
+		dir := float32(-1)
+		if isOpen {
+			dir = 1
+		}
+		vector.StrokeLine(dst, vx-dir*3*px, vy-5*px, vx+dir*3*px, vy, 2*px, gold, true)
+		vector.StrokeLine(dst, vx+dir*3*px, vy, vx-dir*3*px, vy+5*px, 2*px, gold, true)
+	}
+
 	runes := []rune(label)
-	startY := float64(r.Min.Y + r.Dy()/2 - 4)
+	startY := float64(earY0 + 31)
+	if !isOpen {
+		startY = float64(earY0 + 35)
+	}
 	for i, ch := range runes {
 		s := string(ch)
-		g.label(dst, s, float64(r.Min.X+r.Dx()/2)-g.width(s, 13)/2, startY+float64(i)*18, 13, gold)
+		g.label(dst, s, float64(cx)-g.width(s, 13)/2, startY+float64(i)*18, 13, gold)
 	}
 	if isOpen && sub != "" {
-		g.label(dst, sub, float64(r.Min.X+r.Dx()/2)-g.width(sub, 11)/2, startY+float64(len(runes))*18+6, 11, muted)
+		g.label(dst, sub, float64(cx)-g.width(sub, 10)/2, startY+float64(len(runes))*18+2, 10, muted)
 	}
 }
 
-// drawSortieDrawerLipHorizontal draws the horizontal grip strip attached to the top edge of the portrait detail drawer.
-//   - Closed (isOpen=false): points up (^) to pull management open ("상세 관리 열기").
-//   - Open   (isOpen=true):  points down (v) to tuck the drawer back ("편성으로 접기").
-func (g *Game) drawSortieDrawerLipHorizontal(dst *ebiten.Image, r image.Rectangle, isOpen bool, sub string) {
-	hov := g.overlay() == "" && len(g.modals) == 0 && !touchUI && hovered(r)
-	bg := uiTheme.BtnBg
-	if hov {
-		bg = uiTheme.BtnHover
+// drawSortieBookmarkHorizontal draws the pixel-art horizontal double-gold rail and top-protruding bookmark ear.
+func (g *Game) drawSortieBookmarkHorizontal(dst *ebiten.Image, x0, x1, railY, earX0, earX1 int, isOpen bool, sub string, hover bool) {
+	if g.assets != nil && g.assets.DrawerTab != nil {
+		g.assets.DrawerTab.drawHorizontalRailAndEar(dst, x0, x1, railY, sortieDrawerPEarH, earX0, earX1, hover)
+	} else {
+		rect(dst, float32(x0), float32(railY), float32(x1-x0), float32(sortieDrawerRailH), goldDim)
+		rect(dst, float32(earX0), float32(railY-sortieDrawerPEarH), float32(earX1-earX0), float32(sortieDrawerPEarH+sortieDrawerRailH), uiTheme.BtnBg)
 	}
-	rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), bg)
-	rect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), 2, gold)
-	rect(dst, float32(r.Min.X), float32(r.Max.Y-1), float32(r.Dx()), 1, goldDim)
 
 	label := "상세 관리 열기"
+	arrowDir := "up"
 	if isOpen {
-		label = fmt.Sprintf("편성으로 접기 (%s)", sub)
+		label = fmt.Sprintf("편성 접기 (%s)", sub)
+		arrowDir = "down"
 	}
-	tw := g.width(label, 13)
-	textX := float64(r.Min.X+r.Dx()/2) - tw/2 + 10
-	textY := float64(r.Min.Y) + (float64(r.Dy())-13*1.45)/2
-	g.label(dst, label, textX, textY, 13, gold)
+	tw := g.width(label, 12.5)
+	midX := float64(earX0+earX1) / 2
+	midY := railY - sortieDrawerPEarH/2 + 2
+	textX := midX - tw/2 + 10
+	textY := float64(midY) - 12.5*1.45/2
+	g.label(dst, label, textX, textY, 12.5, gold)
 
-	// Vector up/down chevron left of the label
-	px := float32(drawPx)
-	cx := float32(textX-14)*px + float32(drawOX)
-	cy := float32(r.Min.Y+r.Dy()/2)*px + float32(drawOY)
-	arm := 5 * px
-	dir := float32(-1) // up
-	if isOpen {
-		dir = 1 // down
+	if g.assets != nil && g.assets.DrawerTab != nil {
+		g.assets.DrawerTab.drawArrow(dst, arrowDir, int(textX)-14, midY, hover)
 	}
-	vector.StrokeLine(dst, cx-arm, cy-dir*arm/2, cx, cy+dir*arm/2, 2.2*px, gold, true)
-	vector.StrokeLine(dst, cx, cy+dir*arm/2, cx+arm, cy-dir*arm/2, 2.2*px, gold, true)
 }
 
 // sortieTabs are the tabs of the picked officer in the sortie preparation: the officers' window's and 부관.

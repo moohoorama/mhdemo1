@@ -1,0 +1,20 @@
+{
+  "name": "drawer-tab",
+  "description": "C-style slim double-gold rail + bookmark ear 1:1 native pixel-art pieces for sortie<->manage morph drawer",
+  "pixel_scale": 1,
+  "rail_thickness": 7,
+  "corner_size": 10,
+  "palette": {
+    "outline": "#120c08",
+    "gold_hi": "#f8dfa0",
+    "gold_mid": "#d7ae5a",
+    "gold_dark": "#8a6530",
+    "groove": "#332316",
+    "wood_hi": "#483422",
+    "wood_mid": "#322418",
+    "wood_lo": "#241911",
+    "wood_deep": "#1b130c",
+    "rivet": "#fff0bc"
+  },
+  "runtime_dir": "ver5/assets/graphics/ui/drawer-tab"
+}
