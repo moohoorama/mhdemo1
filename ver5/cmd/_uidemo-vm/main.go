@@ -58,12 +58,30 @@ var (
 	half   = flag.Bool("half", false, "write the MP4 at half size")
 	size   = flag.String("size", "1280x850", "screen size in device pixels, e.g. 2400x1080 for a phone")
 	uiPct  = flag.Int("uiscale", 0, "UI size setting in percent (80-160); 0 keeps the default")
+	preset = flag.String("preset", "", "integer-uiPx capture preset: desktop2x, phone-land2x, phone-port2x, desktop1x, phone-land1x, phone-port1x")
 	safe   = flag.String("safe", "", "safe-area insets l,t,r,b in device px, e.g. 0,84,0,0 for a top punch hole; a black circle marks each")
 	sheet  = flag.Bool("sheet", false, "capture the -at frames on every reference screen into one sheet each")
 	prof   = flag.String("cpuprofile", "", "write CPU profiles to <this>.guest.pprof (the game) and <this>.host.pprof (the capture)")
 	timing = flag.Bool("timing", false, "print how long each step of the run took")
 	still  = flag.Float64("still", 0, "stop once the screen has not changed for this many seconds; 0 plays every frame")
 )
+
+// capturePresets pair device-pixel dimensions with UI scale percentages whose resulting uiPx
+// (min(long/1280, short/850) * uiScale/100) is an exact integer (1.0 or 2.0), avoiding fractional
+// dot warping on 1px pixel-art borders, icons, and text.
+type capturePreset struct {
+	size    string
+	uiScale int
+}
+
+var capturePresets = map[string]capturePreset{
+	"desktop2x":    {"2560x1700", 100},
+	"phone-land2x": {"2222x1000", 170},
+	"phone-port2x": {"1000x2222", 170},
+	"desktop1x":    {"1280x850", 100},
+	"phone-land1x": {"1111x500", 170},
+	"phone-port1x": {"500x1111", 170},
+}
 
 // screens are the reference screens -sheet plays on.
 var screens = []struct {
@@ -194,6 +212,13 @@ func run() error {
 	}
 	if *out == "" {
 		*out = filepath.Join("reports", "uidemo", *ui)
+	}
+	if *preset != "" {
+		p, ok := capturePresets[*preset]
+		if !ok {
+			return fmt.Errorf("unknown -preset %q (valid: desktop2x, phone-land2x, phone-port2x, desktop1x, phone-land1x, phone-port1x)", *preset)
+		}
+		*size, *uiPct = p.size, p.uiScale
 	}
 	if *sheet {
 		return runSheet()

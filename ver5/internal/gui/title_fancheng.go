@@ -56,6 +56,7 @@ func (g *Game) drawFancheng(dst *ebiten.Image) {
 			op.GeoM.Scale(z, z)
 			op.GeoM.Rotate(a)
 			op.GeoM.Translate(x, y)
+			op.Filter = ebiten.FilterPixelated
 			if shadow {
 				op.ColorScale.ScaleAlpha(.89)
 			} else {

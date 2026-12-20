@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"log"
 	"math"
 	"math/rand/v2"
 	"path/filepath"
@@ -24,6 +25,7 @@ const (
 	titleXuzhou
 	titleBaimen
 	titleLongzhong
+	titleRedCliff
 	titleChase
 	titleFlood
 )
@@ -51,7 +53,10 @@ func (g *Game) titleProgress() titleMode {
 		if w.Chapter >= 38 && strings.HasSuffix(w.Act, "-연의") && r.Flood != nil && g.mapArt(r.Flood.Map) != nil {
 			return titleFlood
 		}
-		if w.Chapter >= 24 {
+		// The fleet burns in the romance route only, after the chapter 27 battle.
+		if strings.HasSuffix(w.Act, "-연의") && (w.Chapter > 27 || w.Chapter == 27 && w.Recap) {
+			mode = max(mode, titleRedCliff)
+		} else if w.Chapter >= 24 {
 			mode = max(mode, titleLongzhong)
 		} else if w.Chapter >= 16 {
 			mode = max(mode, titleBaimen)
@@ -74,8 +79,11 @@ func (g *Game) titleProgress() titleMode {
 type titleReel struct {
 	previewDangyang bool
 	mode            titleMode
-	baked           *bakedLoop
-	bridge          *bakedLoop
+	coalition       *titleCoalitionState
+	xuzhou          *titleXuzhouState
+	baimen          *titleBaimenState
+	redCliff        *redCliffShot
+	changban        *titleChangban
 	hullShadow      Sprite
 	overlap         *ebiten.Image
 	reel            *scenes.Reel
@@ -159,11 +167,39 @@ func (g *Game) onTitle() bool {
 
 // reelPlaying reports whether the stage shows the title reel's shot.
 func (g *Game) reelPlaying() bool {
-	return g.reel != nil && (g.reel.baked != nil || g.reel.scene != nil && g.scene == g.reel.scene)
+	r := g.reel
+	if r == nil {
+		return false
+	}
+	return r.coalition != nil || r.xuzhou != nil || r.baimen != nil ||
+		(r.scene != nil && g.scene == r.scene)
 }
 
 func (r *titleReel) looping() bool {
 	return r.reel.Loop != "" && r.reel.Shots[r.i].ID == r.reel.Loop
+}
+
+func (r *titleReel) disposeLive() {
+	if r.coalition != nil {
+		r.coalition.dispose()
+		r.coalition = nil
+	}
+	if r.xuzhou != nil {
+		r.xuzhou.dispose()
+		r.xuzhou = nil
+	}
+	if r.baimen != nil {
+		r.baimen.dispose()
+		r.baimen = nil
+	}
+	if r.redCliff != nil {
+		r.redCliff.hull.Image.Deallocate()
+		r.redCliff = nil
+	}
+	if r.changban != nil {
+		r.changban.dispose()
+		r.changban = nil
+	}
 }
 
 // updateTitleReel opens, advances and closes the title reel's shots; the scene player itself moves the beats.
@@ -173,14 +209,9 @@ func (g *Game) updateTitleReel(dt float64) {
 		return
 	}
 	if !g.onTitle() {
-		if r.bridge != nil {
-			r.bridge.atlas.Deallocate()
-			r.bridge = nil
-		}
-		if r.baked != nil {
-			r.baked.atlas.Deallocate()
-			r.baked = nil
-		} else if g.reelPlaying() { // the game starts: its first scene opens on a fresh stage
+		hadScene := r.scene != nil && g.scene == r.scene
+		r.disposeLive()
+		if hadScene { // the game starts: its first scene opens on a fresh stage
 			g.scene = nil
 			g.field.dispose()
 			g.field = nil
@@ -200,31 +231,67 @@ func (g *Game) updateTitleReel(dt float64) {
 			r.i = g.nextShot(r.i)
 		}
 		r.mode = g.titleProgress()
-		if spec, ok := bakedSpecs[r.mode]; ok {
-			if loop, err := loadBakedLoop(g.assets.dir, spec); err == nil {
-				r.baked, r.t, r.out = loop, 0, 0
-				return
+		r.t, r.out = 0, 0
+		switch r.mode {
+		case titleCoalition:
+			r.coalition = g.newTitleCoalition()
+			return
+		case titleXuzhou:
+			r.xuzhou = g.newTitleXuzhou()
+			return
+		case titleBaimen:
+			r.baimen = g.newTitleBaimen()
+			return
+		case titleRedCliff:
+			shot, err := g.openRedCliff()
+			if err != nil {
+				log.Printf("title: red cliff: %v", err)
+				r.mode = titleLongzhong
+				g.openLongzhong()
+			} else {
+				r.redCliff = shot
 			}
-			r.mode = titleDefault
+			r.scene = g.scene
+			return
+		case titleLongzhong:
+			g.openLongzhong()
+			r.scene = g.scene
+			return
 		}
 		g.openShot(r.i)
 		if r.mode == titleChase {
-			// A missing bridge leaves the original chase playable.
-			r.bridge, _ = loadBakedLoop(g.assets.dir, changbanSpec)
+			r.changban = g.newTitleChangban()
 		}
 		return
 	}
 	if r.mode != titleDefault {
-		frames := chargeFrames
-		if r.bridge != nil {
-			frames += changbanSpec.frames
-		}
-		if r.mode == titleFlood {
+		var frames int
+		switch r.mode {
+		case titleCoalition:
+			frames = titleCoalitionFrames
+		case titleXuzhou:
+			frames = titleXuzhouFrames
+		case titleBaimen:
+			frames = titleBaimenFrames
+		case titleLongzhong:
+			frames = titleLongzhongFrames
+		case titleRedCliff:
+			frames = redCliffFrames
+		case titleFlood:
 			frames = titleFloodFrames
-		} else if r.baked != nil {
-			frames = r.baked.spec.frames * r.baked.spec.ticks
+		case titleChase:
+			frames = chargeFrames
+			if r.changban != nil {
+				frames += changbanFrames
+			}
 		}
-		r.t = math.Mod(r.t+dt, float64(frames)/60)
+		if frames > 0 {
+			period := float64(frames) / 60
+			r.t = math.Mod(r.t+dt, period)
+			if period-r.t < 1e-9 {
+				r.t = 0
+			}
+		}
 		return
 	}
 	if !r.looping() && mouseJustPressed(ebiten.MouseButtonLeft) && g.overlay() == "" { // a touch on the reel, clear of the menu
@@ -356,24 +423,33 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 	}
 	r.film.Clear()
 	brightness := .82
-	if r.baked != nil {
-		r.baked.draw(r.film, r.t)
-	} else if r.mode == titleFlood {
+	switch {
+	case r.coalition != nil:
+		r.coalition.draw(r.film, g, r.t)
+	case r.xuzhou != nil:
+		r.xuzhou.draw(r.film, g, r.t)
+	case r.baimen != nil:
+		r.baimen.draw(r.film, g, r.t)
+	case r.mode == titleLongzhong:
+		g.drawLongzhong(r.film)
+	case r.redCliff != nil:
+		r.redCliff.draw(g, r.film, int(math.Round(r.t*60)))
+	case r.mode == titleFlood:
 		g.drawFancheng(r.film)
-	} else if r.mode == titleChase {
+	case r.mode == titleChase:
 		tick := int(math.Round(r.t * 60))
-		if r.bridge != nil {
-			tick %= chargeFrames + changbanSpec.frames
+		if r.changban != nil {
+			tick %= chargeFrames + changbanFrames
 			// Fade the background alone for a fifth of a second on either side.
-			distance := min(tick, max(tick-chargeFrames, chargeFrames-tick), chargeFrames+changbanSpec.frames-tick)
+			distance := min(tick, max(tick-chargeFrames, chargeFrames-tick), chargeFrames+changbanFrames-tick)
 			brightness *= min(1, float64(distance)/12)
 		}
-		if r.bridge != nil && tick >= chargeFrames {
-			r.bridge.draw(r.film, float64(tick-chargeFrames)/60)
+		if r.changban != nil && tick >= chargeFrames {
+			r.changban.draw(r.film, g, float64(tick-chargeFrames)/60)
 		} else {
 			g.drawDangyang(r.film)
 		}
-	} else {
+	default:
 		g.drawScene(r.film, nil)
 	}
 	start, span, opacity := float32(.45), float32(.55), float32(.55)

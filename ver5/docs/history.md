@@ -1,3 +1,47 @@
+## 2026-12-21 적벽 군선 전사자와 본편 타이틀 적용
+
+- ver5/tools/title_reel/redcliff.py, ver5/assets/graphics/title/redcliff/shot.json: 전선 16척 중 5척에 위군 경보병 1·4안의 자세와 선체 기준 위치를 지정 — 불길과 깃대를 피해 갑판에 한 명씩 배치한다.
+- ver5/internal/gui/title_redcliff.go, uidemo_titleredcliff.go, title_reel.go: 본편과 데모에서 실시간 적벽 장면을 공유하고 연의 27장 결산부터 연의 번성 해금 전까지 표시 — 선체와 전사자의 움직임을 맞추고 세로 메뉴 위에 갑판 두 곳을 보여준다.
+- ver5/internal/gui/title_redcliff_test.go, title_fancheng_test.go, ver5/internal/sprite/testdata/units/prone_1.png, prone_4.png: 진행 기록, 반복, 게임 복귀 및 전사자 도트 검증 추가 — 가상 단독 기록과 연의 번성의 우선순위를 지킨다.
+- docs/intro_new_concept/README.md: 적벽 승인과 적용 시점, 검토용 캡처 및 재현 방법 기록 — 이전 시안과 본편 상태를 구분한다.
+
+## 2026-12-21 타이틀 배경 전면 실시간 렌더링 전환 및 회맹 계단·백문루 성가퀴 수정
+
+- ver5/internal/gui/title_canvas.go, title_reel.go, title_fancheng.go: 사전 렌더링 타일 아틀라스(`bakedLoop`)를 완전히 제거하고 모든 타이틀 배경이 네이티브 1× 픽셀 아트에서 `ebiten.FilterPixelated`로 균일하게 출력되도록 전환 — 비정수 `FilterNearest` 이중 리샘플링으로 인한 도트 우그러짐을 해소한다.
+- ver5/internal/gui/title_coalition.go: 반동탁연맹 회맹을 게임 원본 `.spr`·소품·실시간 군기·화로 화염으로 실시간 렌더링하고, 단상 계단 우측면(`u=+23`)을 지면(`z=0`)까지 목재 판벽·하단 걸레받이·경사 보·기둥·지면 그림자로 마감했으며, 외곽 프로시저럴 목책을 게임 기존 울타리 스프라이트(`fence_05`, `fence_10`, `fence_09`, `fence_12` + 그림자)로 교체 — 계단 하부 공백과 이질적인 울타리를 게임 본편 자산과 통일한다.
+- ver5/internal/gui/title_baimen.go: 백문루의 비를 게임 실제 `scenemap` 타일(`floor_rampart`, `rwall`, `rrim` 성가퀴, `F` 수몰 타일, `baimen_tower`, `brazier`)과 CPU 조합 여포 35px 방천화극 스프라이트·실시간 빗줄기·안개로 실시간 렌더링 — 폴리곤 임시 성가퀴를 기존 성벽/성가퀴 타일 기반으로 교체한다.
+- ver5/internal/gui/title_xuzhou.go, title_longzhong.go, title_changban.go: 서주 불탄 마을(실시간 하천/파손 목교 `Field` + 실시간 회전 수차 + 불꽃·연기·불씨), 융중의 봄(`S_vil_peace` `drawSceneMap` + 호흡/기울임 + 햇살 + 대잎), 장판교(`map03` 하천·목교 `Field` + 실시간 장수/병사/수목 흔들림)를 전면 실시간 렌더링으로 전환한다.
+- ver5/assets/graphics/effects/{coalition,xuzhou,baimen,longzhong,changban}.{png,idx}: 구운 타일 아틀라스 10개 파일(~38.7 MB) 삭제 — APK 및 저장소 용량을 절감한다.
+- ver5/internal/gui/title_coalition_test.go, title_dangyang_test.go, docs/intro_new_concept/README.md: 실시간 타이틀 전환에 맞춰 단위 테스트와 문서를 갱신한다.
+
+## 2026-12-21 적벽대전 3안 실시간 렌더링 시안
+
+- .agents/skills/title-intro/SKILL.md, docs/intro_new_concept/README.md: 게임 시작과 진행도별 타이틀에 장면 엔진 실시간 렌더링을 명시하고 적벽 시연 경로 기록 — 검토용 영상과 런타임 에셋을 구분한다.
+- ver5/tools/title_reel/redcliff.py, assets/graphics/title/redcliff/{map.json,shot.json,galley.png}: 언덕, 황무지, 흙둑과 잔교, 잔해를 배치하고 육구 전선을 원본 크기로 사용 — 군세가 지나간 나루를 구현한다.
+- ver5/tools/doteditor/units/prone_{1,4}.yaml, assets/sprites/prone_{1,4}.spr: 1안 하체 수정본과 4안을 경보병 진영색 태그로 추가 — 네 방향 전사자를 개별 배우로 배치한다.
+- ver5/internal/gui/uidemo_titleredcliff.go, uidemo_titleredcliff_test.go: 실제 장면 맵과 전장 화염을 쓰는 12초 데모와 배우 고정·갑판 화염 순환 검사 추가 — 본편 해금 변경 없이 검토한다.
+- ver5/internal/gui/field_night.go: 지면 불빛을 기존 셀 정렬 순으로 합성 — 광원이 겹치는 곳에서 순회 순서에 따른 밝기 오차를 줄인다.
+
+## 2026-12-21 타이틀 렌더링 방식 확인
+
+- docs/intro_new_concept/README.md, result/20261221/title-render-audit/summary.md: 실시간 장면 렌더링 필수 조건과 전환 대상 네 배경, 전사자 1안 승인 기록 — 제작용 미리보기와 본편 재생 방식을 구분한다.
+
+## 2026-12-21 전사자 1안 하체 경계
+
+- result/20261221/prone-hip/make.py, docs/intro_new_concept/README.md: 1안만 엉덩이와 다리 사이의 검은 선을 진영색으로 변경 — 하체가 자연스럽게 이어지도록 한다.
+
+## 2026-12-21 적벽 경보병 원화 기반 도트
+
+- result/20261221/prone-blind/{1,4}-{SW,NW}.txt, draw.py, export.py, docs/intro_new_concept/README.md: 원화에서 네 자세를 새로 찍고 흑백 비교 검토와 진영색 검사 결과를 기록 — 서 있는 경보병과의 화풍 일치 여부를 본편 적용 전에 확인한다.
+
+## 2026-12-21 적벽 나루와 경보병 전사자 시안
+
+- result/20261221/redcliff-ridge/make.py, battle.png, docs/intro_new_concept/README.md: 전사자 체격 재작화 및 구형 나무를 낮은 언덕과 황무지로 교체한 원화 기록 — 전사자의 체격과 나루 지형을 본편 적용 전에 검토한다.
+
+## 2026-12-21 정수 배율 UI 캡처 프리셋 및 스킬 추가
+
+- ver5/cmd/_uidemo-vm/main.go, preset_test.go: 정확한 정수 배율(`uiPx = 2.0` 또는 `1.0`)로 캡처하는 `-preset` 플래그(`desktop2x`, `phone-land2x`, `phone-port2x`, `desktop1x`, `phone-land1x`, `phone-port1x`)와 정수 배율 검증 테스트 추가 — 비정수 배율(예: `2400×1080 @ 160%`의 `uiPx=2.033`)로 인한 1px 도트·테두리 우그러짐과 1배 저해상도 한글 뭉개짐을 방지한다.
+
 ## 2026-12-21 출전 준비 모핑 UI 및 수납형 상세 서랍 개편
 
 - ver5/internal/gui/sortie.go, sortie_unified.go, party.go: 출전 편성(위 출전칸/아래 대기칸 얼굴+부관 카드, 클릭 시 출전↔대기 토글 및 고정·정원초과 시 `ui-denied` 취소음+흔들림)과 장수 관리(얼굴 1열 정렬, 부관 1줄 들여쓰기 분리, 이동 완료 후 목록 텍스트 페이드인)를 `math.Sin(0..90°)` 모핑 및 수납형 상세 서랍(Peek Drawer)으로 통합 — 별도 2페이지 전환 대신 하나의 화면에서 직관적으로 편성과 관리를 오간다.

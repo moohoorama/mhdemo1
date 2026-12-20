@@ -91,8 +91,8 @@ func (f *Field) drawNight(clockMS float64, units []*unitVis) {
 	cell := func(p image.Point, radius float64, fire bool) lamp {
 		return at(float64(p.X), float64(p.Y), f.Lift(p.X, p.Y), radius, fire, false)
 	}
-	for p, look := range f.looks {
-		switch look {
+	for _, p := range f.looksInOrder() {
+		switch f.looks[p] {
 		case "flame":
 			lamps = append(lamps, cell(p, flameLight, true))
 		case "ember":

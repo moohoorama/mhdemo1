@@ -45,9 +45,9 @@ func TestTitleDangyang(t *testing.T) {
 				for range chargeFrames {
 					g.advance(1.0 / 60)
 				}
-				require.NotNil(t, g.reel.bridge)
+				require.NotNil(t, g.reel.changban)
 				assert.InDelta(t, before+float64(chargeFrames)/60, g.reel.t, 1e-6)
-				for range changbanSpec.frames {
+				for range changbanFrames {
 					g.advance(1.0 / 60)
 				}
 				assert.InDelta(t, before, g.reel.t, 1e-6)
@@ -60,7 +60,7 @@ func TestTitleDangyang(t *testing.T) {
 				g.advance(1.0 / 60)
 				assert.Equal(t, 8.0, g.speedRate())
 				require.False(t, g.reelPlaying())
-				require.Nil(t, g.reel.bridge)
+				require.Nil(t, g.reel.changban)
 				g.request(session.Request{Op: "title", Discard: true})
 				g.advance(1.0 / 60)
 				require.True(t, g.reel.mode == titleChase)

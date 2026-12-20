@@ -10,10 +10,10 @@ func TestTitleFancheng(t *testing.T) {
 	d, err := NewDemo("../..", DemoOptions{Name: "title", Node: "c37r-battle"})
 	require.NoError(t, err)
 	g := d.g
-	require.Equal(t, titleLongzhong, g.titleProgress())
+	require.Equal(t, titleRedCliff, g.titleProgress())
 	d.node = "c38v-moling"
 	require.NoError(t, seedTitleProgress(d))
-	require.Equal(t, titleLongzhong, g.titleProgress())
+	require.Equal(t, titleRedCliff, g.titleProgress())
 	d.node = "c38r-maicheng"
 	require.NoError(t, seedTitleProgress(d))
 	g.speed = 8

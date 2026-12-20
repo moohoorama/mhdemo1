@@ -1,0 +1,494 @@
+{
+ "Scene": {
+  "Map": "S_redcliff_aftermath",
+  "Time": "dusk",
+  "Cast": {
+   "경보병#1": {
+    "At": [
+     6.828125,
+     19.421875
+    ],
+    "Face": "NE",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#2": {
+    "At": [
+     11.015625,
+     19.546875
+    ],
+    "Face": "NW",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#3": {
+    "At": [
+     13.734375,
+     18.953125
+    ],
+    "Face": "SW",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#4": {
+    "At": [
+     11.59375,
+     15.21875
+    ],
+    "Face": "SE",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#5": {
+    "At": [
+     14.21875,
+     16.90625
+    ],
+    "Face": "SW",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#6": {
+    "At": [
+     14.453125,
+     15.296875
+    ],
+    "Face": "NW",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#7": {
+    "At": [
+     21.453125,
+     19.046875
+    ],
+    "Face": "SE",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#8": {
+    "At": [
+     19.921875,
+     16.953125
+    ],
+    "Face": "NE",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#9": {
+    "At": [
+     15.828125,
+     12.046875
+    ],
+    "Face": "SW",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#10": {
+    "At": [
+     21.421875,
+     17.015625
+    ],
+    "Face": "NW",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#11": {
+    "At": [
+     23.28125,
+     17.40625
+    ],
+    "Face": "SE",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#12": {
+    "At": [
+     21.390625,
+     12.921875
+    ],
+    "Face": "NE",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#13": {
+    "At": [
+     25.921875,
+     19.015625
+    ],
+    "Face": "NW",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#14": {
+    "At": [
+     29.046875,
+     18.953125
+    ],
+    "Face": "SE",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#15": {
+    "At": [
+     22.796875,
+     11.828125
+    ],
+    "Face": "NW",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#16": {
+    "At": [
+     31.671875,
+     17.703125
+    ],
+    "Face": "SW",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#17": {
+    "At": [
+     31.96875,
+     19.53125
+    ],
+    "Face": "SW",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#18": {
+    "At": [
+     27.796875,
+     10.328125
+    ],
+    "Face": "SE",
+    "Sprite": "prone_1",
+    "Faction": "wei",
+    "Hold": true
+   },
+   "경보병#19": {
+    "At": [
+     36.203125,
+     17.421875
+    ],
+    "Face": "NE",
+    "Sprite": "prone_4",
+    "Faction": "wei",
+    "Hold": true
+   }
+  }
+ },
+ "Fires": [
+  {
+   "U": 10,
+   "V": 14,
+   "State": "F"
+  },
+  {
+   "U": 11,
+   "V": 14,
+   "State": "F"
+  },
+  {
+   "U": 13,
+   "V": 14,
+   "State": "e"
+  },
+  {
+   "U": 17,
+   "V": 20,
+   "State": "F"
+  },
+  {
+   "U": 18,
+   "V": 20,
+   "State": "F"
+  },
+  {
+   "U": 20,
+   "V": 20,
+   "State": "e"
+  },
+  {
+   "U": 19,
+   "V": 10,
+   "State": "F"
+  },
+  {
+   "U": 20,
+   "V": 10,
+   "State": "F"
+  },
+  {
+   "U": 22,
+   "V": 10,
+   "State": "e"
+  },
+  {
+   "U": 26,
+   "V": 18,
+   "State": "F"
+  },
+  {
+   "U": 27,
+   "V": 18,
+   "State": "F"
+  },
+  {
+   "U": 30,
+   "V": 18,
+   "State": "e"
+  },
+  {
+   "U": 26,
+   "V": 12,
+   "State": "F"
+  },
+  {
+   "U": 27,
+   "V": 12,
+   "State": "F"
+  },
+  {
+   "U": 28,
+   "V": 12,
+   "State": "e"
+  },
+  {
+   "U": 33,
+   "V": 17,
+   "State": "F"
+  },
+  {
+   "U": 34,
+   "V": 17,
+   "State": "F"
+  },
+  {
+   "U": 35,
+   "V": 17,
+   "State": "e"
+  },
+  {
+   "U": 6,
+   "V": 20,
+   "State": "e"
+  },
+  {
+   "U": 16,
+   "V": 16,
+   "State": "e"
+  },
+  {
+   "U": 24,
+   "V": 19,
+   "State": "e"
+  },
+  {
+   "U": 32,
+   "V": 16,
+   "State": "e"
+  },
+  {
+   "U": 24,
+   "V": 10,
+   "State": "e"
+  },
+  {
+   "U": 16,
+   "V": 9,
+   "State": "e"
+  }
+ ],
+ "Ships": [
+  {
+   "At": [
+    11.6875,
+    27.125
+   ],
+   "Fires": [
+    15
+   ]
+  },
+  {
+   "At": [
+    17.828125,
+    28.796875
+   ],
+   "Fires": [
+    34
+   ],
+   "Fallen": {
+    "Offset": -22,
+    "Sprite": "prone_1",
+    "Face": "NE",
+    "Faction": "wei"
+   }
+  },
+  {
+   "At": [
+    16.9375,
+    33.8125
+   ],
+   "Fires": [
+    -26,
+    16
+   ]
+  },
+  {
+   "At": [
+    21.828125,
+    28.671875
+   ],
+   "Fires": [
+    -27
+   ],
+   "Fallen": {
+    "Offset": 28,
+    "Sprite": "prone_4",
+    "Face": "SW",
+    "Faction": "wei"
+   }
+  },
+  {
+   "At": [
+    22.765625,
+    34.046875
+   ],
+   "Fires": [],
+   "Fallen": {
+    "Offset": -6,
+    "Sprite": "prone_1",
+    "Face": "SW",
+    "Faction": "wei"
+   }
+  },
+  {
+   "At": [
+    25.46875,
+    31.59375
+   ],
+   "Fires": [
+    -36,
+    8
+   ]
+  },
+  {
+   "At": [
+    27.09375,
+    27.40625
+   ],
+   "Fires": [
+    3,
+    38
+   ]
+  },
+  {
+   "At": [
+    30.65625,
+    24.03125
+   ],
+   "Fires": [
+    -20,
+    37
+   ]
+  },
+  {
+   "At": [
+    22.984375,
+    41.015625
+   ],
+   "Fires": [
+    10
+   ]
+  },
+  {
+   "At": [
+    28.828125,
+    37.296875
+   ],
+   "Fires": [
+    31
+   ]
+  },
+  {
+   "At": [
+    31.765625,
+    37.046875
+   ],
+   "Fires": [
+    -20
+   ]
+  },
+  {
+   "At": [
+    32.421875,
+    30.390625
+   ],
+   "Fires": [
+    -32
+   ],
+   "Fallen": {
+    "Offset": 26,
+    "Sprite": "prone_1",
+    "Face": "NE",
+    "Faction": "wei"
+   }
+  },
+  {
+   "At": [
+    35.984375,
+    28.203125
+   ],
+   "Fires": [],
+   "Fallen": {
+    "Offset": 12,
+    "Sprite": "prone_4",
+    "Face": "NW",
+    "Faction": "wei"
+   }
+  },
+  {
+   "At": [
+    40.796875,
+    24.515625
+   ],
+   "Fires": [
+    21
+   ]
+  },
+  {
+   "At": [
+    41.84375,
+    30.21875
+   ],
+   "Fires": [
+    -16
+   ]
+  },
+  {
+   "At": [
+    29.34375,
+    42.84375
+   ],
+   "Fires": []
+  }
+ ]
+}
