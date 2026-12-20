@@ -10,6 +10,7 @@ func demoTitleReel(d *Demo) error {
 	if r == nil {
 		return fmt.Errorf("no title reel")
 	}
+	r.reel.Loop = "" // the original reel, including its unlock rules when no shot is specified
 	if d.node == "" {
 		return nil
 	}

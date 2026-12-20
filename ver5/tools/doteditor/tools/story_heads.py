@@ -10,6 +10,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools/unit3d'))
 import heads as Hd  # noqa: E402
 
 
+def pangtong():
+    """The battle sheet's sloping headwrap, loose knot and pointed beard, without the bamboo fan."""
+    views = {
+        'SW': [
+            '.........####', '......###sstu#', '.....#sstttu##', '....#ssttuu#..###',
+            '...#stuuumn###nuu#', '..#uumnnnhhhi###u#', '..#hggghiiigh#..##',
+            '.##ihhhiddihi#', '.#eddddeheihi#', '.#e#ee#dehihi#', '.#d#ee#efdiih#',
+            '..#eeedegihi##', '..#hhihiihii#', '...#hedhhi#', '..#iihii#', '...#uiih#', '....#ui#',
+        ],
+        'NW': [
+            '........####', '.....###sstu#', '....#sstttu##', '...#ssttuu#..###',
+            '..#stuuumn###nuu#', '.#uumnnnnmm###u#', '.#hhonmmmnuut####',
+            '.#hhiggghhg#tu#', '.#dihiihhhg#uu#', '.#ehihhhihih###', '..##hihhhighhhi#',
+            '...##hhihhhiih##', '....#hhiihhi#', '.....##hii##', '......####',
+        ],
+        'S': [
+            '........####', '.....###sstu#', '....#sstttu##', '...#ssttuuu#.###',
+            '..#stuuuumn##nuu#', '.#uumnnnnnnhi##u#', '.#hggghiiighi#.##', '##ihhhhiddihi##',
+            '#ihdeddddedihih#', '.#he#eee#eehh##', '##he#eee#eehi#', '.#i#eeddeee#ih##',
+            '..#hihiihihh#', '...#hheeehi#', '...#iihhhhi#', '....#uihhi#', '.....#uii#',
+        ],
+        'W': [
+            '.........####', '......###sstu#', '.....#sstttu##', '....#ssttuu#..###',
+            '...#stuuumn###nuu#', '..#uumnnnhhhi###u#', '.#hggghiiigh#..##',
+            '.#ihhhiddihih#', '.#e#dddeehihi#', '#de#eeefehihi#', '.#edeeehhiiih#',
+            '..#hiihhihhi##', '.#hdehiihih#', '.#hihhhii#', '..#iihhi#', '...#ihi#',
+        ],
+        'N': [
+            '........####', '......##sstu#', '.....#sstttu##', '....#ssttuuutu#',
+            '...#ttuuuuuutu#', '..#unnmmnommnuu#', '..#nnnonnnmmno#', '.#hggi#nt#tuih#',
+            '.#hhih#nu#tuih#', '#ihgih#ou#tuii#', '.#ihih#tu#uiih#', '.#ihh#tu#uiih##',
+            '..#h#uu#hii#', '...###hih##', '.....###',
+        ],
+    }
+    keys = dict(zip('#stumnoghidef', '0mlkMLKhgfijN'))
+    head = Hd.heads({d: [row.ljust(18, '.') for row in rows + [''] * (17 - len(rows))]
+                     for d, rows in views.items()}, keys)
+    head['anchor'] = (7, 9)
+    return head
+
+
 def bearded(grids, kind, key):
     """Hd.beard with the beard in a hair key (h light, g mid, f dark), so the sheet's hair tags colour it: in the
     iron keys a palette that gilds iron (노식, 하후돈) would gild the beard too."""

@@ -46,6 +46,29 @@ func TestSpriteFollowsTheClassAndShootsInItsOwnLook(t *testing.T) {
 	assert.Equal(t, "horse_archer", shoot("liaohua"), "officer without unique sprite uses the class shoot sprite")
 }
 
+func TestPangtongLook(t *testing.T) {
+	g, _, _, _, _ := stoneGame(t)
+	for _, class := range []string{"scholar", "staff_officer", "strategist", "orator", "diplomat", "clerk", "minister"} {
+		t.Run(class, func(t *testing.T) {
+			a := g.battleClassArt("pangtong", class, "fan", "", "shu")
+			require.NotNil(t, a)
+			assert.Equal(t, "pangtong", a.ID)
+			assert.ElementsMatch(t, g.S.Data.Classes[class].Promotes, g.S.Data.Promotes("pangtong", class))
+			for _, anim := range []string{"idle", "walk", "attack", "hit", "exhausted", "block"} {
+				assert.Len(t, a.Animations[anim].MS, 4, anim)
+			}
+		})
+	}
+	t.Run("scene", func(t *testing.T) {
+		a := g.actorArt("방통", "", "", "")
+		require.NotNil(t, a)
+		assert.Equal(t, "pangtong_noncombat", a.ID)
+		for _, anim := range []string{"idle", "walk", "action", "bow"} {
+			assert.Contains(t, a.Animations, anim)
+		}
+	})
+}
+
 func TestShootingLookIsUsedBeyondTheMeleeReach(t *testing.T) {
 	g, _, _, _, _ := stoneGame(t)
 	attack := core.Command{Kind: "attack"}

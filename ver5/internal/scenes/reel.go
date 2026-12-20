@@ -11,6 +11,7 @@ import (
 // Reel is the title screen's backdrop: shots of the story played one after another, without a word of dialogue,
 // under the menu (assets/scenes/title/reel.json).
 type Reel struct {
+	Loop  string // shot to repeat full screen on the title; empty plays the original sequence
 	Shots []*Shot
 }
 

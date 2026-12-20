@@ -5,8 +5,8 @@
     python3 tools/title_reel/build.py --force         # write it even when a check fails
     python3 tools/title_reel/build.py --only grain    # check (and write) these shots alone, for a quick capture
 
-The reel is a row of shots the title plays one after another under its menu (internal/gui/title_reel.go), each
-seen at zoom 1 in a remembered circle: a scene stage (map, time of day, cast, ambient effects) and its beat groups,
+The title repeats the Loop shot full screen. The original sequence remains available in the titlereel demo.
+Each shot has a scene stage (map, time of day, cast, ambient effects) and its beat groups,
 in the step format of assets/scenes (docs/presentation-scene.md). Crowds, ranks and fights are laid out here.
 
 Every shot is checked before it is written (Shot.check): people stand and walk only on open ground of the map
@@ -2001,7 +2001,9 @@ def main(args):
     if bad and not force:
         raise SystemExit(f'{bad} problems; nothing written (--force writes anyway)')
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({'Shots': shots}, ensure_ascii=False, indent=1) + '\n')
+    reel = {'Loop': 'oath'} if any(s['ID'] == 'oath' for s in shots) else {}
+    reel['Shots'] = shots
+    OUT.write_text(json.dumps(reel, ensure_ascii=False, indent=1) + '\n')
     print(OUT.relative_to(ROOT), len(shots), 'shots', sum(len(s['Cast']) for s in shots), 'actors')
 
 

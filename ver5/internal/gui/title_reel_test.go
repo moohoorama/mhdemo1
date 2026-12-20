@@ -11,6 +11,33 @@ import (
 	"srpg/internal/scenes"
 )
 
+func TestTitleReelLoop(t *testing.T) {
+	d, err := NewDemo("../..", DemoOptions{Name: "title"})
+	require.NoError(t, err)
+	g := d.g
+	const dt = 1.0 / 60
+	g.updateTitleReel(dt)
+	require.True(t, g.reelPlaying())
+	r, stage := g.reel, g.scene
+	require.True(t, r.looping())
+	require.Equal(t, "oath", r.reel.Shots[r.i].ID)
+	assert.False(t, g.reelShown()[r.i], "the original reel still locks oath for a new player")
+
+	loops := 0
+	for range 60 * 16 {
+		before := stage.gi
+		g.updateTitleReel(dt)
+		g.updateScene(dt)
+		if stage.gi < before {
+			loops++
+		}
+		if g.scene != stage || r.out != 0 {
+			t.Fatal("the title changed stage or faded out between repetitions")
+		}
+	}
+	assert.GreaterOrEqual(t, loops, 2)
+}
+
 // Every shot of the title reel stands on a known map, every cast member has a sprite, every step names a cast
 // member, and every motion it plays is on that member's sheet: a slip would only show as someone missing or
 // standing still on the title.
@@ -19,6 +46,7 @@ func TestTitleReelContent(t *testing.T) {
 	require.NoError(t, err)
 	g := d.g
 	require.NotNil(t, g.reel, "assets/scenes/title/reel.json loads")
+	assert.Empty(t, g.reel.reel.Loop, "the original sequence remains available in titlereel")
 	ids := map[string]bool{}
 	for _, shot := range g.reel.reel.Shots {
 		t.Run(shot.ID, func(t *testing.T) {

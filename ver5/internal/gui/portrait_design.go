@@ -35,7 +35,7 @@ func designBox(w, h, top int) image.Rectangle {
 }
 
 // titleMenuPortrait is the title screen on a phone held upright: the title over the cloud button and the menu, one
-// button to a row across the lower part, the reel's circle above them.
+// button to a row across the lower part, the cast above them.
 func (g *Game) titleMenuPortrait(dst *ebiten.Image) {
 	items := g.titleItems()
 	const rowH = touchH + 8

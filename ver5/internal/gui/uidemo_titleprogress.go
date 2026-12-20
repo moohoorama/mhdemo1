@@ -16,6 +16,9 @@ func init() { demos["titleprogress"] = demoTitleProgress }
 // stderr, so the reel's growth with the story can be read off.
 func demoTitleProgress(d *Demo) error {
 	g := d.g
+	if g.reel != nil {
+		g.reel.reel.Loop = ""
+	}
 	if d.node != "" {
 		e, err := core.NewAt(g.S.Data, 1, d.node, "")
 		if err != nil {
