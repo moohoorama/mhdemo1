@@ -381,8 +381,9 @@ func (f *Field) nativeObjects(items *[]drawItem) {
 	}
 }
 
-// siteSprite names the strongpoint sprite of each one-cell site tile.
-var siteSprite = map[byte]string{'k': "camp", 'v': "village", 'o': "castle", 'B': "beacon", 'G': "granary"}
+// siteSprite names the strongpoint sprite of each one-cell site tile, a picture of sites.png or of the prop
+// sheets (the granary is extra.png's raised storehouse).
+var siteSprite = map[byte]string{'k': "camp", 'v': "village", 'o': "castle", 'B': "beacon", 'G': "granary_raised"}
 
 // burntSite names the picture a site burns down to; the castle does not burn.
 var burntSite = map[byte]string{'k': "burnt_camp", 'v': "burnt_village", 'G': "burnt_granary"}

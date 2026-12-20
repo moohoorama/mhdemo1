@@ -8296,3 +8296,11 @@
 - internal/gui/uidemo_words.go: 데모 words(명조)·words-gothic(비교용 고딕)으로 교체 — 게임과 같은 함수로 모든 종류의 말을 띄워 확인.
 - docs/presentation-ui.md: "머리 위 말" 절 추가.
 - internal/gui/player.go·glyph.go·glyph_test.go·uidemo_words.go, docs/presentation-ui.md: 상태 회복도 글꼴로, 글꼴을 굵은 UI 고딕(NotoSansKR 700)으로, 데모는 words 하나로 — 사용자가 영상을 보고 고딕과 붓글씨 범위를 확정(2026-12-20).
+
+## 2026-12-20 데모 battle 겹침(CorruptSave)·B28V 곳간 그림 없음
+
+- internal/gui/uidemo.go: pair가 첫 적을 첫 아군 동쪽 칸에 그 칸 임자를 가리지 않고 놓던 것을, pairWith(동·남·서·북 순으로 빈 칸이고 그 적이 들어설 수 있는 칸)로 바꾸고 pairOwn도 이것으로 — damage·words·menu·portrait 데모가 B01(정원지가 관우 동쪽 (7,6)의 상인 장세평과 겹침)·B10(국의가 진도 동쪽 (9,15)의 관우와 겹침)에서 `CorruptSave: unit … shares`로 시작도 못 하던 것. 스테이지 데이터·편집기 시험·실제 게임 배치에는 겹침이 없었다.
+- internal/gui/uidemo_portraitbattle.go: 옛 pairOwn(겹친 유닛을 아래 칸으로 밀어 다시 겹칠 수 있던 것) 삭제 — uidemo.go의 pairWith 하나로.
+- internal/gui/field_native.go: 곳간 칸('G')의 그림 이름 "granary"(어느 시트에도 없음)를 extra.png의 높은 곳간 "granary_raised"로 — B28V(남양 보급고 급습) 전투 필드를 만들 때 nil 그림으로 패닉, 실제 게임에서도 그 전투가 열리지 않던 것(5bf4146d에서 'G' 칸을 넣을 때 그림을 잇지 않음).
+- internal/gui/uidemo_battle_test.go: TestDemoBattleKeepsUnitsApart(모든 스테이지를 데모 battle 경로로 열어 복원되고, pair가 적 하나만 아군 옆 칸으로 옮기는지; -short는 B01·B02·B10), TestEverySiteHasAPicture(모든 거점 칸 글자에 그림이 있는지) 추가 — 같은 겹침과 그림 빠짐이 다시 생기지 않게.
+- internal/core/battle_goals_test.go: TestEveryStageRestoresOnceDeployed가 start 뒤에 배치 계획대로 출진시킨 다음에도 복원되는지 보게 — 실제 경로의 배치가 스테이지 유닛과 겹치지 않음을 지키려고.
