@@ -80,3 +80,26 @@ python3 -m zipfile -e docs/intro_new_concept/preview-source.zip "$work"
 5. 적용 전에는 첫 실행, 연의·가상 각각의 진행 기록, 타이틀 복귀, 가로·세로 전환, 두 주기 이상의 꽃잎과 카메라 연속성을 캡처한다. 방통은 [조형 기록](../../ver5/tools/doteditor/profile/pangtong.md)과 `-ui deploy -stage B30R`, `-ui scenenode -stage c30v-a02`로 다시 볼 수 있다.
 
 로컬 결과가 남아 있으면 [본편 도원결의 영상](../../result/20261220/oath-title-pangtong/oath.mp4), [3차 비교 화면](../../result/20261220/title-isometric-v3/index.html), [그림 제작 과정](../../result/20261220/title-isometric-v3/artwork.html), [12편 연속 영상](../../result/20261220/title-isometric-v3-mp4/title-isometric-v3.mp4)을 열면 된다. `result/`는 Git에서 제외된다. 이 문서의 두 이미지와 원본 묶음으로도 위 작업을 재개할 수 있다.
+
+## 12월 20일 추가 검토 · 청홍검 3안과 번성·빈 도원
+
+[3안 연속 영상](../../result/20261220/zhaoyun-sword-motion-2/three.mp4) · [¼배속 동시 비교](../../result/20261220/zhaoyun-sword-motion-2/slow.mp4) · [번성](../../result/20261220/zhaoyun-sword-motion-2/flood.mp4) · [빈 도원](../../result/20261220/zhaoyun-sword-motion-2/empty.mp4)
+
+당양의 정면 공격은 창 대신 고정 길이 청홍검으로 다시 검토 중이다. A는 어깨 위에서 내려베기, B는 수평으로 가로베기, C는 상체를 낮춘 뒤 올려베기다. 백마 속도는 초당 5.25, 보병은 1.72 모델 단위로 맞췄다. 같은 3회 접촉 조건으로 비교한다. 이 영상에서는 정면 보병만 시험했다. 선택 뒤에는 해당 3D 포즈와 기존 조운 도트를 함께 ChatGPT Image에 첨부해 도트 시안을 만든다. 본편과 기존 3차 영상은 유지했다.
+
+[추가 원본](sword-review.zip)을 위에서 복원한 시안 폴더에 겹쳐 풀면 번성의 노와 건물이 빠지고 빈 도원의 무기 조형이 바뀐다. 아래 명령은 그 폴더 안에서 실행한다. 기존 데모의 rush는 여전히 창 시안이며 3D 영상은 별도 렌더다.
+
+```bash
+uv run --with pyyaml python bake.py
+python3 setup.py
+bash check_assets.sh
+for s in flood empty; do
+  bash demo.sh "$s" -frames 480 -at 110 -mp4 "$PWD/$s.mp4"
+done
+uv run --with numpy --with pillow python sword.py
+uv run --with numpy --with pillow python fall.py
+uv run --with numpy --with pillow python gait.py ride 0 1 2
+bash render.sh
+```
+
+선미를 다시 그릴 땐 `uv run --with pyyaml --with pillow python ship.py`를 실행한다. 지도 생성기 실행 뒤에는 `CANONICAL_MAPS=yes bash check_assets.sh`로 저장 형식을 정리한다.

@@ -1,3 +1,8 @@
+## 2026-12-20 당양 조운 청홍검 3D 모션 비교
+
+- ../result/20261220/zhaoyun-sword-motion-2/gait.py, sword.py, fall.py, arc.py, movie.py, render.sh: 고정 길이 청홍검과 백마를 3D로 렌더하고 보병 접근 속도를 낮춰 세 가지 베기를 영상화 — 정면 공격의 자세와 궤적을 선택하기 위한 비교.
+- ../docs/intro_new_concept/README.md, sword-review.zip: 3D 시안 원본과 번성·빈 도원 데모 교정본을 추가 — 배의 노와 배경 건물을 빼고 언월도의 날과 자루 연결 및 무기 윤곽을 정리해 재검토.
+
 ## 2026-12-20 도원결의 타이틀과 방통의 전투·평복 조형
 
 - assets/scenes/title/reel.json, tools/title_reel/build.py, internal/scenes/reel.go: 기존 28컷을 유지하고 첫 화면에서 반복할 `Loop`에 `oath`를 지정 — 처음 실행해도 도원결의 한 편만 재생.
