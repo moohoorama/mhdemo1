@@ -2,19 +2,9 @@
  "id": "S_shu_fork",
  "name": "촉도 갈림길",
  "format": 2,
- "size": [
-  32,
-  30
- ],
- "origin": [
-  0,
-  0
- ],
- "grass": {
-  "hue": 8,
-  "sat": 1.15,
-  "val": 0.84
- },
+ "size": [32,30],
+ "origin": [0,0],
+ "grass": {"hue":8,"sat":1.15,"val":0.84},
  "ground": [
   "................................................................",
   "................................................................",
@@ -78,120 +68,28 @@
   "..............................dddddd............................"
  ],
  "objects": [
-  [
-   "stree_bamboo_0",
-   18,
-   18
-  ],
-  [
-   "stree_bamboo_1",
-   22,
-   20
-  ],
-  [
-   "stree_pine_0",
-   26,
-   18
-  ],
-  [
-   "stree_bamboo_0",
-   20,
-   22
-  ],
-  [
-   "stree_bamboo_1",
-   24,
-   24
-  ],
-  [
-   "stree_bamboo_0",
-   40,
-   22
-  ],
-  [
-   "stree_bamboo_1",
-   42,
-   24
-  ],
-  [
-   "stree_pine_0",
-   30,
-   20
-  ],
-  [
-   "stree_pine_1",
-   36,
-   22
-  ],
-  [
-   "stree_pine_1",
-   34,
-   16
-  ],
-  [
-   "stree_bamboo_0",
-   44,
-   18
-  ],
-  [
-   "stree_pine_0",
-   46,
-   20
-  ],
-  [
-   "stree_bamboo_0",
-   18,
-   36
-  ],
-  [
-   "stree_bamboo_1",
-   22,
-   38
-  ],
-  [
-   "stree_pine_0",
-   20,
-   42
-  ],
-  [
-   "stree_bamboo_0",
-   44,
-   36
-  ],
-  [
-   "stree_pine_1",
-   46,
-   32
-  ],
-  [
-   "stree_bamboo_0",
-   16,
-   26
-  ],
-  [
-   "stree_pine_1",
-   46,
-   26
-  ],
-  [
-   "rock_pile_0",
-   28,
-   26
-  ],
-  [
-   "rock_pile_1",
-   38,
-   34
-  ],
-  [
-   "rock_pile_0",
-   24,
-   34
-  ],
-  [
-   "rock_pile_1",
-   40,
-   26
-  ]
+  ["stree_bamboo_0",18,18],
+  ["stree_bamboo_1",22,20],
+  ["stree_pine_0",26,18],
+  ["stree_bamboo_0",20,22],
+  ["stree_bamboo_1",24,24],
+  ["stree_bamboo_0",40,22],
+  ["stree_bamboo_1",42,24],
+  ["stree_pine_0",30,20],
+  ["stree_pine_1",36,22],
+  ["stree_pine_1",34,16],
+  ["stree_bamboo_0",44,18],
+  ["stree_pine_0",46,20],
+  ["stree_bamboo_0",18,36],
+  ["stree_bamboo_1",22,38],
+  ["stree_pine_0",20,42],
+  ["stree_bamboo_0",44,36],
+  ["stree_pine_1",46,32],
+  ["stree_bamboo_0",16,26],
+  ["stree_pine_1",46,26],
+  ["rock_pile_0",28,26],
+  ["rock_pile_1",38,34],
+  ["rock_pile_0",24,34],
+  ["rock_pile_1",40,26]
  ]
 }

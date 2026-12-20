@@ -1,3 +1,157 @@
+## 2026-12-21 타이틀 인트로 스킬 제작 순서 보완
+
+- .agents/skills/title-intro/SKILL.md: 벡터 구도 다음에 기존 게임 스프라이트를 첨부한 AI 그림 시안 제작과 승인 시안의 도트화 단계 추가 — 반동탁연맹에서 사용한 실제 작업 순서를 재현한다.
+
+## 2026-12-20 백문루의 비 구도 검토
+
+- docs/intro_new_concept/README.md, result/20261220/baimen-rain-2/{design.md,draw.py,index.html,PNG}: 백문루와 여포의 시선 및 화면 크기를 달리한 세 구도와 재현 경로 기록 — 서주 다음 타이틀 구도를 본편 적용 전에 비교한다.
+
+## 2026-12-20 서주 불탄 마을 타이틀 적용
+
+- ver5/internal/gui/title_reel.go, title_coalition.go: 12장부터 서주를 선택하고 회맹과 타일 재생기를 공유 — 당양과 번성의 우선순위를 유지하면서 서주를 10초마다 반복한다.
+- ver5/tools/title_reel/coalition.js, xuzhou.sh, ver5/assets/graphics/effects/xuzhou.png, xuzhou.idx: 승인된 동향 물살 원본 120장을 타일과 인덱스로 패킹 — 원본 도트와 수차 방향을 보존한다.
+- ver5/internal/gui/title_coalition_test.go, result/20261220/xuzhou-title-apply/check.js: 진행도 경계, 배속, 주기와 원본 일치 검사 추가 — 타이틀 전환과 재생을 검증한다.
+- docs/intro_new_concept/README.md: 적용 현황과 재현 명령, 백문루 재개 문구 기록 — 다음 세션에서 후보 검토부터 이어간다.
+
+## 2026-12-20 서주 물살과 인트로 스킬 등록
+
+- .agents/skills/title-intro/{SKILL.md,agents/openai.yaml}: 타이틀 인트로 제작 절차와 바닥 타일 재사용, 색감 조정 기준 등록 — 다음 인트로에서도 본편의 질감을 유지한다.
+- docs/intro_new_concept/{README.md,xuzhou-east-flow.zip}, result/20261220/xuzhou-east-flow-2/{village.js,rotor.js,verify.js,xuzhou.mp4}: 수면 무늬와 수차 회전을 반전하고 연속 프레임 검증 추가 — 서에서 동으로 흐르는 방향을 맞춘다.
+
+## 2026-12-20 서주 인트로 전투맵 타일 시안
+
+- docs/intro_new_concept/README.md, xuzhou-game-tiles.zip: 단양의 풀 설정과 본편 지형, 물결, 목교를 렌더링한 서주 시안 및 재생성 코드 추가 — 본편과 지면 표현을 맞춘다.
+- result/20261220/xuzhou-game-tiles/{native.png,xuzhou.mp4,verify.js}: 1배 도트와 10초 영상 및 반복 검증 추가 — 기존 수차와 마을 연출을 새 지형에서 확인한다.
+
+## 2026-12-20 인트로 스킬 설계 제안
+
+- result/20261220/title-intro-skill-plan/{summary.md,SKILL.md}: 단계별 재개 방법과 검토 기준 초안 — 장면별 선택과 공통 작업을 구분한다.
+
+## 2026-12-20 서주 마을 전체 도트 시안
+
+- docs/intro_new_concept/README.md, xuzhou-village.zip: 승인된 방앗간과 불탄 민가, 쓰러진 주민, 끊어진 다리, 수레 및 짚신 배치 — 1:1 구도와 10초 반복 검토.
+
+## 2026-12-20 서주 방앗간과 수차 단독 도트 시안
+
+- tools/spritetool/assets/xuzhou-mill/{mill.png,mill-sheet.png,settings.json}: 고정축 120프레임과 팔레트 보관 — 게임 원본 크기에서 회전 확인.
+- docs/intro_new_concept/README.md, xuzhou-mill.zip: 3D 투영, 참조 그림, 제작 코드와 영상 기록 — 전체 구도 작업 전에 단독 검토.
+
+## 2026-12-20 서주 물레방아 제작 계획
+
+- result/20261220/xuzhou-wheel-plan/summary.md: 도트 기준과 회전·반복 검토 순서 정리 — 승인 구도를 본편에 옮길 방법 공유.
+
+## 2026-12-20 서주 물레방아 구도 시안
+
+- ../docs/intro_new_concept/README.md, xuzhou-waterwheel.zip: 불탄 마을과 물레방아의 쿼터뷰 벡터 및 10초 반복 영상 원본 보관 — 인적이 끊긴 마을과 계속 흐르는 물의 대비 확인.
+
+## 2026-12-20 서주 인트로 구도 검토
+
+- result/20261220/xuzhou-intro-ideas/summary.md: 서쪽에서 동쪽으로 진입하는 조조군과 피해를 입은 마을을 담은 다섯 구도 정리 — 기병이 호위대로 읽히는 문제를 피한다.
+
+## 2026-12-20 반동탁연맹 회맹 타이틀 적용
+
+- internal/gui/title_reel.go, title_coalition.go, title_coalition_test.go: 5장 전투부터 회맹을 선택하고 전환·반복 및 배속을 검사 — 당양·번성 우선순위와 원형 릴을 유지한다.
+- tools/title_reel/coalition.sh, coalition.js, assets/graphics/effects/coalition.png, coalition.idx: 승인한 12초 애니메이션을 중복 제거한 타일과 프레임 순서로 저장 — 매 프레임 전체 이미지를 메모리에 올리지 않고 재생한다.
+- ../docs/intro_new_concept/README.md, xuzhou-road.svg: 재촬영 방법과 서주 피난길 구도 초안 기록 — 다음 장면 검토.
+
+## 2026-12-20 회맹 오른쪽 군웅 다섯 명 선두 배치
+
+- ../docs/intro_new_concept/README.md, coalition-five-ahead.zip: 조조부터 장비까지 6~10번째로 이동 — 앞에 다섯 명을 둔 구도 확인.
+
+## 2026-12-20 회맹 오른쪽 장수 순서 조정
+
+- ../docs/intro_new_concept/README.md, coalition-right-row.zip: 조조부터 장비까지 다섯 명을 두 자리 뒤로 이동 — 간격을 유지하며 단상에서 조금 떨어진 구도 확인.
+
+## 2026-12-20 회맹 대열 연장
+
+- ../docs/intro_new_concept/README.md, coalition-extended.zip: 군막과 울타리를 정렬하고 좌우 보병 간격 통일, 색상별 군웅 14명 추가 — 화면 밖까지 이어지는 연합군 구도 검토.
+
+## 2026-12-20 회맹 보병 도열 정리
+
+- ../docs/intro_new_concept/README.md, coalition-ranks.zip: 양쪽 보병을 5×5 네 대형으로 재배치하고 군기를 이동 — 가장자리와 깃발 뒤의 빈자리를 없앤 PNG 확인.
+
+## 2026-12-20 회맹 대기 애니메이션 시안
+
+- ../docs/intro_new_concept/README.md, coalition-idle-loop.zip: 화로, 군기, 보병별 무작위 대기 위상과 전환 속도를 적용한 반복 영상 보관 — 도열 동작의 동시성을 줄이고 반복 경계를 확인한다.
+
+## 2026-12-20 회맹 그림자 수정
+
+- ../docs/intro_new_concept/README.md, coalition-shadows.zip: 원소 검 축소, 바위 제거, 군기·장병·막사에 기존 투영 그림자 적용 — 본편과 같은 비례와 접지감을 검토한다.
+
+## 2026-12-20 반동탁연맹 회맹 도열 시안
+
+- ../docs/intro_new_concept/README.md, coalition-muster.zip: 메뉴 없는 벡터와 생성 그림, 게임 조형 기반 도트 시안 보관 — 조조와 하후돈에 이어 선 삼형제와 진영별 보병 배치를 검토한다.
+
+## 2026-12-20 제후들의 회맹 구도 검토
+
+- ../docs/intro_new_concept/README.md, coalition-layout.svg: 단상과 제후, 삼형제를 쿼터뷰로 배치 — 메뉴와 인물이 겹치지 않는지 확인한다.
+
+## 2026-12-20 빈 도원 원본 도트 확정
+
+- ../docs/intro_new_concept/README.md, orchard-original.zip: 연의 엔딩의 무기를 1:1 비교 구판으로 확정하고 재작업본을 비교용으로 구분 — 기존 도원의 화풍을 유지한다.
+
+## 2026-12-20 빈 도원 원본 배율 비교
+
+- ../result/20261220/orchard-native/{prepare.py,capture.sh,native.sh,verify.py}: 구판과 신판의 렌더 배율을 1로 맞추고 동일 픽셀 반복을 제거해 PNG로 기록 — 소수 배율에 의한 픽셀 폭 차이를 배제한다.
+
+## 2026-12-20 빈 도원의 무기 도트 검토본
+
+- ../docs/intro_new_concept/README.md, orchard-weapons.zip: 기존 두 캡처를 참조한 ChatGPT 생성 시안과 새 도트 YAML 4종, 재촬영 방법을 보관 — 무기의 형태와 장식이 타이틀 크기에서도 구별되는지 비교한다.
+
+## 2026-12-20 연의 번성 타이틀과 빈 도원 재촬영
+
+- internal/gui/title_reel.go, title_dangyang.go, title_fancheng.go: 타이틀 선택을 한 곳에 모으고 연의 38장부터 비와 물결, 관우를 태운 선미를 반복 재생 — 장판파와 번성 이후의 기록을 구별한다.
+- assets/scenes/title/reel.json, internal/scenes/reel.go, tools/title_reel/build.py: Flood에 배역과 지도, 시점, 날씨를 기입 — 타이틀 재생성 후에도 번성 구도를 유지한다.
+- assets/graphics/index.json, maps/S_title_fancheng.json, tools/doteditor/units/title_stern.yaml, assets/sprites/title_stern.spr: 건물 없는 수면과 노를 뺀 선미를 등록 — 승인된 조형을 사용한다.
+- internal/gui/title_dangyang_test.go, title_fancheng_test.go: 연의와 가상 기록이 섞인 경우와 1배속 반복을 검증 — 번성 전투 전에는 당양을 유지한다.
+- ../docs/intro_new_concept/README.md: 번성 촬영 방법과 빈 도원 검토용 화면을 연결 — 무기 수정 전 상태를 비교할 수 있게 한다.
+
+## 2026-12-20 당양 이후 타이틀과 고정 배속
+
+- assets/scenes/title/reel.json, tools/title_reel/build.py, internal/scenes/reel.go: 당양 지도와 배역 원형을 Chase 항목으로 추가 — 장수·병종·진영은 타이틀 데이터에서 읽는다.
+- internal/gui/title_reel.go, title_dangyang.go: 연의 27장·가상 26장부터 정상 기록을 확인하고 장판파 길에서 협공과 연속 베기를 반복 — 장판파를 마친 뒤 타이틀에서 조운을 보여 준다.
+- tools/doteditor/units/title_*.yaml, assets/sprites/title_*.spr: 승인된 조운과 경기병 도트 11종을 편집 원본과 게임 파일로 추가 — 손을 거두는 두 컷과 검광을 유지한다.
+- internal/gui/view.go: 타이틀 재생률을 1로 고정 — 게임의 저장 배속은 유지한다.
+- internal/gui/uidemo_title.go, uidemo_titleprogress.go, title_dangyang_test.go: 지난 이야기 기록으로 실제 타이틀을 열고 전환과 배속을 검사 — 두 경로와 원형 릴의 동작을 확인한다.
+- ../docs/intro_new_concept/README.md: 본편 재생 조건과 촬영 명령을 기록 — 이전 후보 영상과 적용본을 구분한다.
+
+## 2026-12-20 당양 협공과 질주 복귀
+
+- ../docs/intro_new_concept/README.md, dangyang-flanks.zip: dots.py에 복귀 두 컷을 추가하고 plan.py와 duel.txt에서 단독·좌우 협공·우측 진입 후 분기와 연속 베기를 구성 — 검격 종료를 명확히 하고 추격 간격과 방향을 다양화.
+
+## 2026-12-20 당양 조운의 검격과 회수 시간 연장
+
+- ../docs/intro_new_concept/README.md, dangyang-hold.zip: duel.txt에서 조운의 검격 8컷을 각 2프레임, 마지막은 총 4프레임 재생하고 verify.py로 확인 — 경기병의 타격 시점을 유지하며 베기와 회수 자세를 더 오래 보여 준다.
+
+## 2026-12-20 당양 검격 강약 강조
+
+- ../docs/intro_new_concept/README.md, dangyang-accent.zip: dots.py의 검끝 간격과 검광을 조정하고 duel.txt에서 준비를 한 프레임 앞당김 — 타격 시점을 지키며 1·2·6·7·3·2로 가속과 감속을 강조.
+
+## 2026-12-20 당양 조운의 검격 속도 조절
+
+- ../docs/intro_new_concept/README.md, dangyang-snap.zip: 좌우 검격 6종의 손목과 검각을 재배치하고 검광을 3~4컷에 집중 — 준비와 관성, 회수가 구분되도록 시안 수정.
+
+## 2026-12-20 당양 경기병의 창과 조운의 선제 베기
+
+- ../docs/intro_new_concept/README.md, dangyang-first-cut.zip: 원본 경기병의 창 준비와 조운의 청홍검 검광을 참고해 선제 베기 시안과 재현 방법을 보관 — 적은 3프레임, 조운은 공격 중 1프레임마다 큰 자세로 교체.
+- ../result/20261220/dangyang-first-cut/clean.mp4, title.mp4, slow.mp4, verify.py: 막기를 뺀 여섯 차례의 교전을 촬영하고 자세별 노출 시간을 검사 — 정속과 확대 화면에서 공격 선후 관계 확인.
+
+## 2026-12-20 당양 조운·기병 도트 수정
+
+- ../docs/intro_new_concept/dangyang-retouch.zip, README.md: 청홍검 조운 질주 4컷과 말·안장에 게임 원본을 쓰고 투구, 팔꿈치, 손목 및 검날을 조정 — 기존 도트와 동작 중 실루엣의 차이를 줄임.
+- ../result/20261220/dangyang-retouch/compare.mp4, clean.mp4, title.mp4, slow.mp4: 같은 교전 순서로 이전과 수정 영상을 나란히 촬영하고 일반·타이틀·확대 영상 기록 — 수정 효과 비교.
+
+## 2026-12-20 당양 청홍검 반격 도트 최종 시안
+
+- ../docs/intro_new_concept/README.md, dangyang-parry.zip: 기존 조운·기병 도트와 3D 자세, 생성 그림, 도트 제작 및 영상 재현 원본 보관 — 기병의 선공과 조운의 막기·반격을 좌우 양쪽에서 확인하고 접근 각도와 시간을 다시 추첨할 수 있게 함.
+- ../result/20261220/dangyang-parry/dots.py, neutral.py, duel.txt, plan.py: 게임의 말 보행에 맞춰 청홍검과 적 기병의 상체를 그리고 24프레임 간격으로 두 검격을 연출 — 적의 검이 막히고 반격을 받는 순서를 구분.
+- ../result/20261220/dangyang-parry/clean.mp4, title.mp4, slow.mp4, verify.py: 60fps 원본과 타이틀 합성, 확대 영상을 촬영하고 시트 11개와 여섯 교전의 타이밍을 대조 — 본편 도원결의를 보존하며 최종 시안 검토.
+
+## 2026-12-20 당양 조운 후방 기병 추격 3안
+
+- ../docs/intro_new_concept/README.md, chase-both-flanks.zip: 좌우 후방 기병을 향해 상체를 돌리는 3D 동작과 낙마 연출 원본을 보관하고 번성·빈 도원 수정본 승인 기록 — 조운 검술 선택과 후속 도트 작업 재개.
+- ../result/20261220/chase-both-flanks/three.mp4, slow.mp4, verify.py: 동일한 네 차례 추격으로 세 가지 베기를 촬영하고 좌우 타격 위치와 검 길이를 대조 — 기수 높이에서의 동작 검토.
+
 ## 2026-12-20 당양 조운 청홍검 3D 모션 비교
 
 - ../result/20261220/zhaoyun-sword-motion-2/gait.py, sword.py, fall.py, arc.py, movie.py, render.sh: 고정 길이 청홍검과 백마를 3D로 렌더하고 보병 접근 속도를 낮춰 세 가지 베기를 영상화 — 정면 공격의 자세와 궤적을 선택하기 위한 비교.
@@ -8402,3 +8556,60 @@
 - internal/gui/field_native.go: 곳간 칸('G')의 그림 이름 "granary"(어느 시트에도 없음)를 extra.png의 높은 곳간 "granary_raised"로 — B28V(남양 보급고 급습) 전투 필드를 만들 때 nil 그림으로 패닉, 실제 게임에서도 그 전투가 열리지 않던 것(5bf4146d에서 'G' 칸을 넣을 때 그림을 잇지 않음).
 - internal/gui/uidemo_battle_test.go: TestDemoBattleKeepsUnitsApart(모든 스테이지를 데모 battle 경로로 열어 복원되고, pair가 적 하나만 아군 옆 칸으로 옮기는지; -short는 B01·B02·B10), TestEverySiteHasAPicture(모든 거점 칸 글자에 그림이 있는지) 추가 — 같은 겹침과 그림 빠짐이 다시 생기지 않게.
 - internal/core/battle_goals_test.go: TestEveryStageRestoresOnceDeployed가 start 뒤에 배치 계획대로 출진시킨 다음에도 복원되는지 보게 — 실제 경로의 배치가 스테이지 유닛과 겹치지 않음을 지키려고.
+
+## 2026-12-21 백문루 1안 쿼터뷰
+
+- docs/intro_new_concept/README.md, result/20261221/baimen-quarter/draw.py, design.md, 1.png, 1@2.png: 성벽 위 여포와 침수된 장터를 한 화면에 배치 — 2대1 쿼터뷰에서 시선과 가림 확인.
+
+- docs/intro_new_concept/README.md, result/20261221/baimen-mist/{design.md,draw.py,index.html,mist.png,mist@2.png}: 백문루 1안의 카메라를 당기고 장터 수면에 안개 추가 — 여포와 성 아래 장터의 높이 차이를 강조한다.
+- docs/intro_new_concept/README.md, result/20261221/baimen-ji, lubu-combat-ref: 별도 월아 시안과 전투 대기 원형 비교 — 무기 중복과 투구 깃 가림 확인.
+- result/20261221/{baimen-upright,baimen-short}/draw.py 및 PNG, docs/intro_new_concept/README.md: 전투 날을 세운 뒤 전체 길이를 53px에서 35px로 조정 — 여포의 키와 비례를 맞춘다.
+
+## 2026-12-21 백문루의 비 타이틀 적용
+
+- ver5/tools/title_reel/baimen.py, ver5/assets/graphics/effects/baimen.png, baimen.idx: 35px 방천화극 시안을 3초 반복 타일로 제작 — 여포를 고정하고 비와 낙숫물, 파문, 깃만 움직인다.
+- ver5/internal/gui/title_reel.go, title_coalition.go, title_coalition_test.go: 16장부터 백문루 재생 및 세로 구도 조정, 프레임 회귀 검사 — 서주와 당양 사이에 넣고 메뉴 위에 여포를 보인다.
+- docs/intro_new_concept/README.md, result/20261221/baimen-apply/: 재생성 경로와 가로·세로 캡처, 24장 삼고초려 두 후보 기록 — 다음 구도 검토를 이어간다.
+- result/20261221/longzhong-wait/{wait.go,render.sh,index.html,game}, docs/intro_new_concept/README.md: 삼고초려 1안의 전경과 근경을 데모로 캡처 — 유비와 두 아우의 거리 및 초가 가림을 비교한다.
+- result/20261221/longzhong-spring/{wait.go,render.sh,check.sh,index.html,spring.mp4}, docs/intro_new_concept/README.md: 삼고초려 2안 전경에서 햇살과 댓잎을 8초 주기로 재생 — 세 사람의 기다리는 자세를 유지하며 봄날의 움직임을 검토한다.
+- result/20261221/longzhong-breeze/{wait.go,render.sh,check.sh,index.html,spring.mp4}, docs/intro_new_concept/README.md: 나무와 세 사람의 움직임을 살리고 잎의 회전과 등속 이동을 교체 — 융중 전경의 도트와 동작 리듬을 맞춘다.
+
+## 2026-12-21 융중 초가와 마당
+
+- ver5/assets/graphics/maps/S_vil_peace.json, ver5/tools/scene_maps/longzhong.py: 두 초가를 한 울타리로 감싸고 길에서 두 집까지 흙길을 연결했다. 현재 수목·밭·출구 배치와 _mapfmt를 생성기에 반영했다 — 세 차례 방문과 재방문에서 같은 마당을 쓰고 재생성해도 유지한다.
+- ver5/assets/scenes/ch24.json, ascii/c23-visit1.txt, c23-visit2.txt, c24-cottage3.txt: 관우와 장비는 길에서 우상을 보고 동자는 옆으로 비키며 제갈량이 문에서 유비 앞으로 나온다 — 울타리와 사람을 통과하지 않고 서로 마주 보게 한다.
+- docs/intro_new_concept/README.md, result/20261221/longzhong-yard/: 2안의 움직임을 유지한 타이틀과 본편의 세 계절을 캡처했다 — 시선과 입구를 확인한다.
+
+## 2026-12-21 융중 타이틀 적용
+
+- S_dingjun_camp.json, S_fushui_camp.json, S_shu_fork.json: 값은 그대로 두고 표준 형식으로 저장했다 — 맵 저장 형식 검사를 통과한다.
+- explore22_xiangyang.json, explore28v_xiangyang.json, explore37r_fancheng.json: 양양 도구점과 주점 점원을 출입구 옆으로 옮기고 번성 병력의 승선 사유를 기록했다 — 상점으로 접근할 수 있게 하고 빈 진영의 설정을 명시한다.
+- title_reel.go, title_coalition.go, longzhong.png, longzhong.idx: 24장부터 당양 해금 전까지 융중 전경 80장을 8초간 반복한다 — 우상을 보는 관우와 장비, 유비와 초가를 가로·세로 구도에 담는다.
+- title_coalition_test.go, docs/intro_new_concept/README.md, longzhong.zip: 해금 순서와 반복 주기, 배속을 검사하고 재생성 원본을 보관했다 — 분기별 타이틀 전환을 검증하고 재현한다.
+
+- docs/intro_new_concept/README.md, result/20261221/changban-options-2/options.go, render.sh, review.sh: 장판교 세 화각을 게임에서 캡처했다 — 조운 다음 장비와 추격군의 대치 구도를 고른다.
+- docs/intro_new_concept/README.md, result/20261221/changban-vector/layout.py, bridge.svg: 1안의 장판교를 2대1 벡터로 구성했다 — 다리를 비워 장비와 선봉의 대치를 보여준다.
+- result/20261221/changban-center/layout.py, bridge.svg, docs/intro_new_concept/README.md: 목교 양끝을 흙길까지 연장하고 장비를 중앙으로 옮겼다 — 양안과 이어진 다리에서 길을 막는 구도다.
+- result/20261221/changban-offset/layout.py, bridge.svg, docs/intro_new_concept/README.md: 장비와 흑마만 좌하단으로 판자 두 칸 옮겼다 — 선봉과의 간격을 조금 넓힌다.
+- result/20261221/changban-army/layout.py, bridge.svg, docs/intro_new_concept/README.md: 장판교 중앙을 화면 좌하단에 두고 우상단에 보병과 기병을 배치했다 — 장비와 대군의 규모 차이를 강조한다.
+- result/20261221/changban-front/layout.py, bridge.svg, docs/intro_new_concept/README.md: 다리 앞 기병 두 줄을 배치하고 인물과 말 크기를 맞췄다 — 선봉과 장비가 같은 축척에서 대치하도록 한다.
+- .agents/skills/title-intro/SKILL.md, docs/intro_new_concept/README.md, result/20261221/changban-bank/layout.py, bridge.svg: AI 그림에 첨부할 벡터와 타일·전투 스프라이트를 명시하고 나무 밑동과 그림자를 둑 위로 옮겼다 — 물 위에 나무가 서는 오류를 막고 시안 제작 순서를 분명히 한다.
+- docs/intro_new_concept/README.md, result/20261221/changban-ai/preview.png, refs.sh, prompt.txt: 수정 벡터와 장판교 게임 화면 및 세 전투 도트를 참조해 AI 시안을 만들었다 — 장비와 기병 선봉의 대치 구도를 검토한다.
+- result/20261221/changban-dot/terrain.js, capture.sh, compose.py, bridge.png, docs/intro_new_concept/README.md: 장판교 지형과 장비·친위대·근위병을 승인 구도에 맞춰 배치했다 — 모션 전에 실제 도트의 비율과 간격을 검토한다.
+- result/20261221/changban-leaders/compose.py, verify.py, docs/intro_new_concept/README.md: 선두 친위대 세 기의 갑옷과 말, 장식에 테마색을 입혔다 — 진영색을 유지하며 적 장수를 구별한다.
+- result/20261221/changban-motion/motion.py, bridge.mp4, docs/intro_new_concept/README.md: 장비의 창 들기와 군세 대기, 수목과 강물의 8초 반복을 제작했다 — 장수 세 명의 테마색과 양군의 거리를 유지하며 대치를 표현한다.
+
+## 2026-12-21 장판교 교대 재생
+
+- title_reel.go, title_coalition.go, changban.png, changban.idx: 당양 768틱과 장판교 480틱을 교대하고 전환 양쪽 12틱씩 배경을 어둡게 했다 — 장판파 이후 두 장면을 모두 보여 주고 세로 메뉴 위로 장비가 보이게 한다.
+- title_dangyang_test.go: 장판교 구간과 전체 주기, 퇴장 시 해제를 검사한다 — 양 경로에서 배속과 재진입을 확인한다.
+- docs/intro_new_concept/README.md, changban.zip, result/20261221/changban-apply/redcliff.py: 재생성 자료와 적벽 벡터 세 안을 기록했다 — 화공의 어느 순간을 보여줄지 비교한다.
+
+- result/20261221/dangyang-2x/render.sh, verify.sh, docs/intro_new_concept/README.md: 당양만 2배로 낮춘 메뉴 영상을 캡처했다 — 본편 5.3배와 화각을 비교한다.
+- result/20261221/dangyang-4x/render.sh, verify.sh, docs/intro_new_concept/README.md: 조운 4배 타이틀을 녹화하고 양쪽 영상을 검증했다 — 2배 및 본편 5.3배와 비교한다.
+
+## 2026-12-21 당양과 장판교 타이틀 보관
+
+- title_reel.go, uidemo_title.go: 당양과 장판교 교대 재생을 titledangyang 데모로 한정했다 — 본편 타이틀에서만 빼고 기존 연출과 자산을 보존한다.
+- title_coalition_test.go, title_fancheng_test.go, title_dangyang_test.go: 기본 타이틀의 융중 유지와 번성 우선순위, 전용 데모의 양 경로 재생을 검사한다 — 이전 연출도 계속 검증한다.
+- docs/intro_new_concept/README.md, result/20261221/title-to-redcliff/contact.py: 적벽 화선 접촉 구도를 추가했다 — 황개의 화공이 시작되는 순간을 검토한다.

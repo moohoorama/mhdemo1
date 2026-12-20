@@ -1,6 +1,64 @@
 # 도원결의 타이틀과 후속 장면 작업 노트
 
-2026-12-20 기준 본편에는 **도원결의 1안만** 적용했다. 첫 실행부터 세 형제가 맹세하는 모습이 반복된다. 진행도에 따른 교체와 아래 열두 편은 시안 단계다. 낙봉파는 후보에서 제외했다. 방통의 전투·평복 조형은 별도로 본편에 적용했다.
+2026-12-21 본편은 **도원결의 → 반동탁연맹 회맹 → 서주 불탄 마을 → 백문루의 비 → 융중의 봄 → 연의 수몰된 번성** 순서로 진행된다. 타이틀은 게임 배속과 관계없이 1배속이다. 당양과 장판교는 본편 타이틀에서 제외하고 전용 데모로 보존했다. 5장 사수관 전투 진입부터 11장까지는 회맹을 보여준다. 12장 첫 기록인 불탄 마을(c12-start)부터 15장까지 서주를 보여준다. 16장 하비성(c16-flood)부터 23장까지는 백문루를 보여준다. 24장(c24-start)부터 번성 해금 전까지는 융중을 보여준다. 연의 번성 전투 이후 38장 맥성부터 정상 기록이 있으면 다른 경로의 기록과 함께 있어도 번성을 우선한다. 가상 기록만으로는 번성이 열리지 않는다. 낙봉파는 후보에서 제외했다. 방통의 전투·평복 조형은 별도로 본편에 적용했다.
+
+## 다음 세션에서 이어가기
+
+융중 다음 작업은 적벽대전이다. 기존 세 안과 [4안 화선 접촉](../../result/20261221/title-to-redcliff/contact.png)을 비교한다. 4안은 결과 폴더에서 python3 contact.py로 재현한다. 선택과 해금 시점은 미정이며 본편에는 아직 적용하지 않았다.
+
+## 보관한 당양과 장판교
+
+이하 과거 기록의 당양·장판교 재생 명령은 -ui title 대신 -ui titledangyang -node c27-start를 사용한다. 본편 26장 전투와 이야기 장면은 유지한다.
+
+장판교 1안 선택. 양안을 잇고 목교 중앙의 장비가 화면 좌하단에 오도록 구도를 옮겼다. 다리 건너 선두에 기병 두 줄을 두고 장비와 병사들의 신체 비율을 맞췄다. [벡터 구도](../../result/20261221/changban-bank/bridge.svg)를 확정했다. 결과 폴더에서 python3 layout.py로 생성한다. 나무를 둑으로 옮겼다. [AI 시안](../../result/20261221/changban-ai/preview.png) 승인. 결과 폴더의 refs.sh로 참조 자료를 준비해 layout.png, units.png, terrain.png 순으로 prompt.txt와 함께 첨부했다. AI 시안 승인 후 [정지 도트](../../result/20261221/changban-dot/bridge.png)를 제작했다. 결과 폴더에서 bash capture.sh 후 uv run --with pillow compose.py로 재현한다. 정지 도트 승인 후 [선두 세 장수의 테마색](../../result/20261221/changban-leaders/bridge.png) 승인. [장판교 8초 모션](../../result/20261221/changban-motion/bridge.mp4)을 승인 후 적용했다. changban-motion에서 uv run --with pillow --with pyyaml python motion.py로 재현한다. changban-leaders에서 uv run --with pillow --with pyyaml compose.py로 재현한다. 군세 전진과 후퇴는 제외한다.
+
+[본편 전환 영상](../../result/20261221/changban-apply/title.mp4) · [가로·세로](../../result/20261221/changban-apply/check.png) · [재현 원본](changban.zip). 원본을 result/YYYYMMDD/에 풀고 changban-apply에서 uv run --with pillow --with pyyaml python bake.py를 실행한다. changban.png와 changban.idx를 ver5/assets/graphics/effects/에 복사한 뒤 sh capture.sh로 확인한다.
+
+다음은 [적벽 벡터 후보](../../result/20261221/changban-apply/choices.png). 왼쪽부터 황개의 화선 접근, 조조의 선단에 번지는 불, 강변 진채로 옮겨붙는 불이다. 구도·해금 시점 미정. python3 redcliff.py로 재현한다.
+
+[융중 본편 영상](../../result/20261221/longzhong-apply/title.mp4) · [세로 화면](../../result/20261221/longzhong-apply/portrait/frame-0006.png) · [재생성 원본](longzhong.zip)
+
+[백문루 적용 화면과 삼고초려 두 후보](../../result/20261221/baimen-apply/index.html) · [영상](../../result/20261221/baimen-apply/title.mp4) · [세로](../../result/20261221/baimen-apply/portrait/frame-0006.png)
+
+35px 방천화극을 세운 백문루를 본편에 적용했다. 816×544, 12fps, 36장으로 3초 반복한다. ver5에서 `uv run tools/title_reel/baimen.py`로 재생성하고 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c16-flood -frames 180 -at 60 -mp4 reports/uidemo/baimen.mp4`로 확인한다. 삼고초려는 [초가 앞에서 기다리는 유비 1안](../../result/20261221/longzhong-wait/index.html)으로 진행한다. 24장 c24-c05에서 동자와 대사를 숨긴 전경과 근경을 비교했다. 결과 폴더에서 sh render.sh로 재현한다. 화각은 2안 전경으로 결정했다. [최신 시안 및 제갈량 등장 영상](../../result/20261221/longzhong-yard/index.html). 두 아우는 길에서 우상(NE)을 보고 기다린다. 융중 공유 맵과 24장 등장은 본편에 적용했다. 24장부터 816×544 융중 타이틀을 10fps로 8초간 반복한다. 재생성 원본을 result/YYYYMMDD/작업명/에 풀고 sh render.sh와 uv run bake.py를 차례로 실행해 longzhong.png와 longzhong.idx를 ver5/assets/graphics/effects/에 복사한다. 결과 폴더에서 sh render.sh, sh story.sh, bash verify.sh로 재현한다. 당양과 번성은 이미 적용했다.
+
+[서주 본편 영상](../../result/20261220/xuzhou-title-apply/title.mp4) · [가로](../../result/20261220/xuzhou-title-apply/game/frame-0120.png) · [세로](../../result/20261220/xuzhou-title-apply/portrait/frame-0006.png) · [승인 원본](xuzhou-east-flow.zip)
+
+서주의 수면과 수차 아래 날개는 좌상에서 우하로 움직인다. 원본 816×544, 12fps, 120장을 게임에서 한 장당 5틱씩 재생한다. 회맹과 같은 타일 재생기를 사용한다. ver5에서 재생성 및 확인한다.
+
+```bash
+bash tools/title_reel/xuzhou.sh
+caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c12-start -frames 600 -at 120 -out reports/uidemo/xuzhou -mp4 reports/uidemo/xuzhou.mp4
+```
+
+## 회맹
+
+[회맹 본편 영상](../../result/20261220/title-coalition/title.mp4) · [본편 캡처](../../result/20261220/title-coalition/game/frame-0120.png) · [서주 피난길 초기 구도](xuzhou-road.svg)
+
+회맹은 [승인한 배치](coalition-five-ahead.zip)의 816×544 배경에 장수 25명과 화면 밖까지 이어지는 보병을 담았다. 보병의 대기 동작, 군기, 화로와 그림자가 12초마다 이어진다. 오른쪽 줄 여섯 번째부터 조조·하후돈·유비·관우·장비다. ver5에서 아래 명령으로 원본을 다시 굽고 게임 화면을 촬영할 수 있다. 재생은 타이틀 진입 때만 중복을 제거한 타일 묶음과 프레임 인덱스를 불러온다.
+
+```bash
+bash tools/title_reel/coalition.sh
+caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c05-battle -frames 720 -at 120 -out reports/uidemo/coalition -mp4 reports/uidemo/coalition.mp4
+```
+
+[번성 본편 영상](../../result/20261220/title-fancheng/fancheng.mp4) · [빈 도원 원본 도트 확정 화면](../../result/20261220/orchard-original/empty.png) · [확정본과 재촬영 자료](orchard-original.zip)
+
+번성은 reel.json의 Flood와 S_title_fancheng 지도, title_stern 선미를 사용한다. 60fps로 480프레임마다 배와 물결이 반복된다. ver5에서 아래 명령으로 확인한다.
+
+```bash
+caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c38r-maicheng -frames 480 -at 110 -out reports/uidemo/fancheng -mp4 reports/uidemo/fancheng.mp4
+```
+
+[당양 본편 영상](../../result/20261220/title-dangyang/dangyang.mp4) · [당양 재생 코드](../../ver5/internal/gui/title_dangyang.go) · [타이틀 회귀 검사](../../ver5/internal/gui/title_dangyang_test.go)
+
+승인본은 장판파 길에서 60fps로 768프레임을 반복한다. 경기병 10기가 일곱 차례 접근한다. 한 번 베고 질주로 돌아갈 때는 검격과 회수 18프레임, 복귀 2프레임이다. 협공은 12프레임 간격으로 이어 벤다. 배역은 reel.json의 Chase 항목에 있고 편집 원본은 ver5/tools/doteditor/units/title_*.yaml에 있다. 재촬영은 ver5에서 다음과 같이 한다.
+
+```bash
+caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c27-start -frames 780 -at 99,314,326,768 -out reports/uidemo/dangyang -mp4 reports/uidemo/dangyang.mp4
+```
+
+가상은 c26v-start, 전투 진입 시점은 c26-battle과 c25v-battle로 확인한다. 아래의 3차 영상과 초기 시안 기록은 제작 당시의 버전이다.
 
 ![본편 가로 화면에서 도원결의와 오른쪽 메뉴](oath.jpg)
 
@@ -9,7 +67,7 @@
 - [타이틀 데이터](../../ver5/assets/scenes/title/reel.json)의 맨 위 `Loop`가 `oath`다. [생성기](../../ver5/tools/title_reel/build.py)도 같은 값을 쓴다. 기존 28컷과 [진행 조건](../../ver5/assets/scenes/title/unlock.json)은 보존했다. 원래 방식으로 계속 재생하려면 `Loop`를 비운다. 한 번 비교할 때는 아래의 `titlereel` 데모로 충분하다.
 - [재생 코드](../../ver5/internal/gui/title_reel.go)는 `S_title_peach_grove`의 (4, 4)를 중심으로 2.65배 확대한다. 세 형제는 처음과 끝에 모두 우상단을 향한다. 마지막 쉼 1.2초 뒤 같은 무대에서 첫 동작만 다시 시작한다. 카메라와 꽃잎은 계속 흐른다. 한 주기는 60fps에서 약 422프레임이다. 화면을 눌러도 다음 컷으로 넘어가지 않는다.
 - 배경 밝기는 82%로 낮추고 메뉴 쪽 48~84% 구간에서 덧씌운 검정의 불투명도를 0에서 67%로 올렸다. 가로에서는 중심이 왼쪽 36%, 위에서 54%에 놓인다. 세로에서는 메뉴를 아래에 두고 가로세로 비율에 맞춰 세 형제를 위로 올린다. 900×1200에서 장비와 로고가 겹치지 않는지, 1080×2400과 2400×1080에서 빈 가장자리가 생기지 않는지 함께 본다.
-- 기존 원형 인트로는 새 게임에서 황건적 관련 컷부터 시작하고 `c01-battle` 이후 도원결의를 연다. `reelShown`은 실패 기록을 제외하고 분기된 막은 같은 막의 기록과 대조한다. 새 시안의 해금 시점과 서로 다른 경로의 세이브가 섞였을 때 적용할 기준은 아직 정하지 않았다.
+- 기존 원형 인트로는 새 게임에서 황건적 관련 컷부터 시작하고 `c01-battle` 이후 도원결의를 연다. `reelShown`은 실패 기록을 제외하고 분기된 막은 같은 막의 기록과 대조한다.
 
 저장소 루트에서 다음 명령으로 각각 본편과 원형 도원결의를 촬영한다.
 
@@ -85,7 +143,7 @@ python3 -m zipfile -e docs/intro_new_concept/preview-source.zip "$work"
 
 [3안 연속 영상](../../result/20261220/zhaoyun-sword-motion-2/three.mp4) · [¼배속 동시 비교](../../result/20261220/zhaoyun-sword-motion-2/slow.mp4) · [번성](../../result/20261220/zhaoyun-sword-motion-2/flood.mp4) · [빈 도원](../../result/20261220/zhaoyun-sword-motion-2/empty.mp4)
 
-당양의 정면 공격은 창 대신 고정 길이 청홍검으로 다시 검토 중이다. A는 어깨 위에서 내려베기, B는 수평으로 가로베기, C는 상체를 낮춘 뒤 올려베기다. 백마 속도는 초당 5.25, 보병은 1.72 모델 단위로 맞췄다. 같은 3회 접촉 조건으로 비교한다. 이 영상에서는 정면 보병만 시험했다. 선택 뒤에는 해당 3D 포즈와 기존 조운 도트를 함께 ChatGPT Image에 첨부해 도트 시안을 만든다. 본편과 기존 3차 영상은 유지했다.
+당양의 정면 공격은 이 단계에서 고정 길이 청홍검으로 검토했다. A는 어깨 위에서 내려베기, B는 수평으로 가로베기, C는 상체를 낮춘 뒤 올려베기다. 백마 속도는 초당 5.25, 보병은 1.72 모델 단위로 맞췄다. 같은 3회 접촉 조건으로 비교한다. 이 영상에서는 정면 보병만 시험했다. 선택 뒤에는 해당 3D 포즈와 기존 조운 도트를 함께 ChatGPT Image에 첨부해 도트 시안을 만든다. 본편과 기존 3차 영상은 유지했다.
 
 [추가 원본](sword-review.zip)을 위에서 복원한 시안 폴더에 겹쳐 풀면 번성의 노와 건물이 빠지고 빈 도원의 무기 조형이 바뀐다. 아래 명령은 그 폴더 안에서 실행한다. 기존 데모의 rush는 여전히 창 시안이며 3D 영상은 별도 렌더다.
 
@@ -103,3 +161,119 @@ bash render.sh
 ```
 
 선미를 다시 그릴 땐 `uv run --with pyyaml --with pillow python ship.py`를 실행한다. 지도 생성기 실행 뒤에는 `CANONICAL_MAPS=yes bash check_assets.sh`로 저장 형식을 정리한다.
+
+## 최신 검토 · 양쪽에서 따라붙는 기병
+
+**수공 관우와 무기만 남은 도원은 위 수정본으로 승인됐다.** 노와 건물이 없는 번성, 날과 자루의 연결을 바로잡은 빈 도원을 유지한다. 수공 관우는 본편에 적용했다. 연의 엔딩 빈 도원은 1:1 비교에서 왼쪽에 놓인 원본 도트로 확정했다.
+
+당양은 위의 정면 보병 시안에서 [후방 기병 3안](../../result/20261220/chase-both-flanks/three.mp4)으로 교체해 비교한다. [느린 화면](../../result/20261220/chase-both-flanks/slow.mp4)에서 왼편과 오른편의 타격을 차례로 본다. 각 편은 60fps, 576프레임이다. 화면 왼쪽 → 오른쪽 → 오른쪽 → 왼쪽으로 따라붙고 조운은 적 기수의 상체를 겨눈다. 검을 쓰는 손은 유지하고 허리와 어깨를 돌린다. A 내려베기, B 가로베기, C 올려베기 중 선택은 보류 중이다.
+
+[후방 기병 3D 소스](chase-both-flanks.zip)를 저장소의 새 `result/YYYYMMDD/작업명/` 폴더에 풀고 그 안에서 `bash make.sh`, `bash render.sh`, `python3 verify.py` 순서로 실행한다. 이 묶음은 앞의 정면 보병 시안과 별도로 실행한다. 도트 작업 시 선택한 좌우 자세와 기존 조운 원본을 함께 참고한다.
+
+## 당양 도트 최종 시안 · 기병 선공과 청홍검 반격
+
+[메뉴 없는 영상](../../result/20261220/dangyang-parry/clean.mp4) · [타이틀 화면](../../result/20261220/dangyang-parry/title.mp4) · [여섯 교전 ¼배속](../../result/20261220/dangyang-parry/slow.mp4)
+
+기존 조운·기병 도트와 3D 자세를 함께 첨부해 얻은 그림을 바탕으로 상체와 검을 다시 찍었다. 청홍검을 세워 적 기병의 선공을 막고, 24프레임 뒤에 반격한다. 세 가지 검술을 좌우에서 한 차례씩 사용했다. 여섯 번의 접근 방향, 시점, 거리와 각도는 영상 생성 단계에서 추첨한다. 본편은 도원결의를 유지한다.
+
+[당양 원본](dangyang-parry.zip)을 저장소의 새로운 `result/YYYYMMDD/작업명/` 폴더에 풀고 그 안에서 `bash replay.sh 1251218664`를 실행하면 제출 영상과 같은 순서로 녹화된다. `bash replay.sh`로 실행하면 다른 조합을 추첨한다. 매번 같은 이름으로 영상을 저장하므로 이전 결과를 보존할 때는 새 폴더를 사용한다. 맥의 Go, uv, ffmpeg가 필요하다.
+
+- `cast.png`, `motion.jpg`, `concept.png`, `review.png`는 각각 게임 원본, 3D 자세, 생성 그림, 도트 확대본이다.
+- `dots.py`와 `neutral.py`가 게임의 말 보행 원본 위에 투구, 팔, 칼과 전포를 올려 YAML과 SPR을 만든다. `duel.txt`는 카메라, 발굽 먼지, 검격과 낙마를 제어한다.
+- `plan.py`가 `arrivals.json`에 시드와 접근표를 저장한다. 각 행은 반격 프레임, 방향(−1은 왼쪽), 동작(0은 내려베기, 1은 가로베기, 2는 올려베기), 접근 프레임 수, 측면 이동 폭이다.
+
+### 당양 도트 수정본
+
+[이전·수정 비교](../../result/20261220/dangyang-retouch/compare.mp4) · [수정 영상](../../result/20261220/dangyang-retouch/clean.mp4) · [타이틀](../../result/20261220/dangyang-retouch/title.mp4)
+
+당양 도트 원본을 새 작업 폴더에 푼 뒤 [수정 파일](dangyang-retouch.zip)을 그 위에 풀고 앞의 재현 명령을 실행한다. 청홍검 조운의 질주 4컷과 두 기병의 말·안장·장화는 게임 원본으로 맞췄다. 팔꿈치와 손목을 나눠 그리고 얼굴이 돌아가는 방향과 칼날의 윤곽을 다듬었다. 이전과 같은 추첨값으로 비교했다. 검토용 영상이며 본편에는 적용하지 않았다.
+
+### 최신 당양 시안 · 창을 내지르기 전 선제 베기
+
+[정속](../../result/20261220/dangyang-first-cut/clean.mp4) · [타이틀](../../result/20261220/dangyang-first-cut/title.mp4) · [⅛배속](../../result/20261220/dangyang-first-cut/slow.mp4)
+
+이 버전에서는 경기병이 창을 당길 때 조운이 먼저 벤다. 이전 검막기 컷은 사용하지 않는다. 경기병은 준비 4컷과 피격 1컷을 각각 3프레임씩 유지한다. 조운은 타격 3프레임 전부터 8컷을 1프레임씩 재생한다. 원본 청홍검의 넓은 3색 검광과 경기병의 창 준비 자세는 `references.png`, 새 동작은 `attack.png`로 비교한다.
+
+[선제 베기 단독 원본](dangyang-first-cut.zip)을 저장소의 새 `result/YYYYMMDD/작업명/`에 풀고 `bash replay.sh 1251218664`를 실행한다. 시드를 생략하면 새 접근표를 뽑는다. 본편은 도원결의를 유지했다.
+
+### 당양 조운 검격 가속 시안
+
+위 선제 베기 원본을 새 작업 폴더에 푼 뒤 [검격 변경분](dangyang-snap.zip)을 그 위에 풀고 같은 시드로 재생한다. 8컷 중 1~2는 준비, 3~4는 검광과 타격, 5~6은 감속, 7~8은 손 회수다. uv run --with pillow --with pyyaml python speed.py 로 검끝 간격을 확인한다. 형제 폴더 dangyang-first-cut에 같은 시드의 slow.mp4가 있으면 bash compare.sh 로 ⅛배속 비교 영상을 만든다.
+
+### 당양 검격 강조 시안
+
+선제 베기 원본 dangyang-first-cut.zip을 새 작업 폴더에 풀고 [강조 변경분](dangyang-accent.zip)을 덮어 쓴다. bash replay.sh 1251218664로 재생한다. 직전 dangyang-snap 폴더가 옆에 있으면 bash compare.sh로 비교한다. 준비를 한 프레임 앞당겨 기준 자세와 6회 이동(1·2·6·7·3·2), 회수까지 8컷이다. speed.py가 검끝 비율을 검사한다.
+
+### 당양 조운 18프레임 시안
+
+새 작업 폴더에 dangyang-first-cut.zip을 풀고 [18프레임 변경분](dangyang-hold.zip)을 덮어 쓴다. bash replay.sh 1251218664로 재생한다. 옆에 dangyang-accent 폴더가 있으면 bash compare.sh로 정속 비교 영상을 만든다. 기존 검격 8컷을 2프레임씩 노출하고 마지막 컷은 2프레임 더 유지한다. 타격은 9번째 프레임에 시작한다.
+
+### 당양 조운 협공과 질주 복귀
+
+새 작업 폴더에 dangyang-first-cut.zip을 풀고 [협공 변경분](dangyang-flanks.zip)을 덮어 쓴다. bash replay.sh 1251218664로 정속, 메뉴, 확대 영상을 재생성한다. 18프레임에 복귀 2컷을 더했다. 두 기가 협공할 때는 12프레임 간격으로 이어 베고 마지막에만 복귀한다. plan.py에서 접근 묶음과 교차 여부를 지정하고 각 묶음의 시점, 검격과 진입 폭을 시드로 변주한다.
+
+### 빈 도원 무기 재작업 (비교용 보관)
+
+[원본 묶음](orchard-weapons.zip) · [이전과 수정 비교](../../result/20261220/orchard-weapons/comparison.png) · [전체 화면](../../result/20261220/orchard-weapons/empty.png)
+
+기존 게임 캡처와 무기 확대본을 ChatGPT 이미지 생성에 첨부했다. 시안에서 언월도의 용 장식, 쌍고검의 다른 손잡이 색과 금빛 가드, 장팔사모의 굽은 날을 살려 도트 4종을 제작했다. 본편은 그대로다. 저장소의 새 result/YYYYMMDD/작업명 폴더에 풀고 bash capture.sh로 촬영한다. dots.py가 YAML을 다시 만든다.
+
+### 반동탁연맹 1안 구도 검토
+
+[제후들의 회맹 쿼터뷰 구도](coalition-layout.svg). 좌하단 삼형제와 우상단 원소 사이에 길을 비우고 양옆에 제후들을 세웠다. 오른쪽은 타이틀 메뉴 자리다. 배치 검토용이며 본편에 적용하지 않았다.
+
+### 2026-12-20 반동탁연맹 회맹 수정 구도
+
+[회맹 시안과 제작 원본](coalition-muster.zip)에는 메뉴와 설명을 제외한 SVG, 게임 조형 참조표, 생성 그림, 660×440 도트가 있다. 단상의 원소를 기준으로 오른쪽에 조조·하후돈·유비·관우·장비를 한 줄로 세웠다. 본편에는 적용하지 않았다. result/날짜/coalition-muster 아래에 풀고 sh rebuild.sh로 재생성한다.
+
+[회맹 그림자 수정본](coalition-shadows.zip)은 원소의 검을 줄이고 바위를 제거했다. 병사·막사·군기에는 게임의 shadows.py를 적용했다. 재생성 방법은 압축 파일의 summary.md에 있다.
+
+[회맹 대기 애니메이션 시안](coalition-idle-loop.zip)은 불꽃과 군기, 보병 76명의 개별 대기 동작을 12초 주기로 재생한다. 압축을 풀고 index.html을 열면 반복된다. 본편 미적용.
+
+[회맹 정렬 PNG와 제작 파일](coalition-ranks.zip)은 양쪽에 5×5 대형을 두 개씩 배치한 시안이다. 기존 영상은 이전 배치다.
+
+[회맹 대열 연장 PNG 및 제작 원본](coalition-extended.zip)은 원소 기준 양쪽 울타리와 군막을 정렬하고 20 간격의 보병 및 32 간격의 군웅 대열을 좌하단 밖까지 늘린 시안이다.
+
+[회맹 오른쪽 장수 순서 조정 PNG와 원본](coalition-right-row.zip)은 무장과 노장 뒤 3~7번째에 조조·하후돈·유비·관우·장비를 세웠다.
+
+[군웅 다섯 명을 앞세운 회맹 PNG와 제작 파일](coalition-five-ahead.zip)에서 조조부터 장비까지는 오른쪽 6~10번째다.
+
+### 서주 4안 · 멈추지 않는 물레방아
+
+[벡터와 재생성 원본](xuzhou-waterwheel.zip) · [반복 영상](../../result/20261220/xuzhou-waterwheel/wheel.mp4)
+
+불탄 방앗간과 끊어진 다리 사이로 물이 좌상단에서 우하단으로 흐른다. 쓰러진 주민과 수레는 움직이지 않고, 물레방아는 10초에 한 바퀴 돈다. 메뉴가 놓이는 오른쪽을 피해 바퀴와 짚신을 왼편에 뒀다. 벡터 구도 검토용으로 본편에는 아직 적용하지 않았다.
+
+[방앗간·수차 단독 시안과 재생성 코드](xuzhou-mill.zip) · [10초 회전 영상](../../result/20261220/xuzhou-mill/mill.mp4). 224×176 셀을 12fps로 재생한다. 개울은 확인용이며 투명 시트에서는 분리했다. 본편 미적용.
+
+[서주 전체 마을 도트 시안 및 제작 원본](xuzhou-village.zip) · [10초 반복 영상](../../result/20261220/xuzhou-village/xuzhou.mp4). 불탄 중원 마을에 기존 주민의 쓰러진 자세를 배치했다. 본편 적용 전 검토용이다.
+
+[서주 전투맵 타일 시안과 재생성 파일](xuzhou-game-tiles.zip) · [10초 영상](../../result/20261220/xuzhou-game-tiles/xuzhou.mp4) · [원본 크기](../../result/20261220/xuzhou-game-tiles/native.png). 단양의 풀 색 설정과 본편 흙길, 강둑, 물결 8장, 끊어진 목교를 게임에서 렌더링했다. 기존 마을 배치와 수차를 유지한 검토용 시안이다.
+
+[서주 동향 물살 영상](../../result/20261220/xuzhou-east-flow-2/xuzhou.mp4) · [재생성 파일](xuzhou-east-flow.zip). 강둑과 마을은 고정하고 수면과 수차 아래 날개가 좌상에서 우하로 움직이게 했다. 이 버전을 본편에 적용했다. [타이틀 인트로 스킬](../../.agents/skills/title-intro/SKILL.md)에 바닥 타일 재사용과 색감 조정 기준을 기록했다.
+
+### 2026-12-20 백문루의 비
+
+[구도 3안 비교](../../result/20261220/baimen-rain-2/index.html) · [설계 및 재현](../../result/20261220/baimen-rain-2/design.md) · [배치 원본](../../result/20261220/baimen-rain-2/draw.py)
+
+서주 불탄 마을 다음 후보. 16장 하비성 심문 전으로 잡아 물에 잠긴 길, 성 안 시가지, 처마 너머의 여포를 비교했다. 1안을 추천하며 아직 선택된 안은 없다. 선택 후 도트와 움직임을 다듬는다. 시작 시점 미정, 본편 미적용.
+
+### 2026-12-21 백문루 1안 쿼터뷰
+
+[수몰 장터 구도](../../result/20261221/baimen-quarter/1@2.png) · [재현 코드](../../result/20261221/baimen-quarter/draw.py). 해당 폴더에서 `uv run draw.py`로 재현한다. 16장 장터와 백문루를 한 화면에 재배치했다. 성벽과 수면, 방천화극은 임시 표현이며 화로에 불빛이 남아 있다. 구도 확정과 반복 연출은 미정, 본편 미적용.
+
+[백문루 1안 확대 및 수면 안개 비교](../../result/20261221/baimen-mist/index.html) · [원본](../../result/20261221/baimen-mist/mist.png) · [재현 코드](../../result/20261221/baimen-mist/draw.py). 1안의 배치와 시선을 유지하고 450×300으로 화면을 좁혔다. 성벽 너머 물에만 안개를 얹었다. 해당 폴더에서 `uv run draw.py`로 재현한다. 확대본 검토 중이며 영상과 본편 적용은 미정이다.
+
+[여포 기마·도보 8방향](../../result/20261221/lubu-combat-ref/grid.png) · [도보 전투 원형 배치](../../result/20261221/baimen-ji/combat@2.png). 도보 NE 대기 첫 프레임을 그대로 쓰면 날이 깃과 겹친다. 별도 월아 시안은 미채택. 두 폴더에서 각각 sh show.sh, uv run combat.py 순으로 재현한다. 본편 미적용.
+
+[방천화극 길이 비교](../../result/20261221/baimen-short/compare.png) · [단축본](../../result/20261221/baimen-short/short@2.png). 기마 전투 날과 손, 접지점을 유지해 53px에서 35px로 줄였다. 20261221의 baimen-upright, baimen-short 순으로 uv run draw.py 실행. 검토 중이며 본편 미적용.
+
+### 2026-12-21 융중의 봄 · 움직임 수정
+
+[전경과 확대 재생](../../result/20261221/longzhong-breeze/index.html) · [8초 영상](../../result/20261221/longzhong-breeze/spring.mp4). 2안 화각 유지. 기존 장면의 수목 8장과 그림자를 다시 재생하고 한 장뿐인 평복 대기에 인물별 호흡과 장비의 고개 움직임을 추가했다. 회전하던 잎 대신 평면 도트 5종을 10Hz로 바꿔 가며 흩날린다. 결과 폴더에서 sh render.sh와 sh check.sh로 재현한다. 동작 검토 중이며 본편 미적용.
+
+## 당양 확대 배율 검토
+
+[조운 2배](../../result/20261221/dangyang-2x/zhaoyun.mp4) · [장판교 전환 포함](../../result/20261221/dangyang-2x/title.mp4). 보관본 5.3배 유지. 결과 폴더에서 sh render.sh 뒤 sh verify.sh로 재현한다.
+
+[조운 4배](../../result/20261221/dangyang-4x/zhaoyun.mp4) · [전환 포함](../../result/20261221/dangyang-4x/title.mp4) · [2배, 4배, 5.3배 비교](../../result/20261221/dangyang-4x/comparison.png). 2배와 같은 방식으로 재현하며 본편 미적용.

@@ -78,6 +78,9 @@ func (g *Game) updateHoldFast(dt float64) {
 
 // speedRate is the replay speed as a factor: 4x current speed (max 16x) while holding an event screen, else the player's setting.
 func (g *Game) speedRate() float64 {
+	if g.reel != nil && g.onTitle() {
+		return 1
+	}
 	if g.holdFast {
 		return g.holdFastSpeed()
 	}

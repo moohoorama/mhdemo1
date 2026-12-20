@@ -1983,6 +1983,24 @@ SHOTS = [grain, rally, raid, oath, rescue, eunuchs1, eunuchs2, eunuchs3, eunuchs
 
 
 
+def chase():
+    # The running scene expands the three pursuer roles once per rider.
+    cast = {}
+    for key, sprite in [('hero', 'zhaoyun'), ('rider', 'light_cavalry'),
+                        ('fallen', 'light_infantry'), ('horse', 'light_cavalry_horse')]:
+        actor = dict(At=[6, 45], Face='SW', Sprite=sprite, Hold=True)
+        if key != 'hero':
+            actor['Faction'] = 'wei'
+        cast[key] = actor
+    return dict(ID='rush', Map='S_changban_road', Time='dawn', Zoom=5.3, Cast=cast)
+
+
+def flood():
+    cast = {'captain': dict(At=[17, 6], Face='NE', Sprite='guanyu_foot', Faction='shu', Hold=True)}
+    return dict(ID='flood', Map='S_title_fancheng', Time='dawn', Weather='rain:3',
+                Zoom=3.26, Cast=cast, Ambient=[dict(CamAt=[17, 6])])
+
+
 def main(args):
     force = '--force' in args
     only = args[args.index('--only') + 1].split(',') if '--only' in args else None
@@ -2002,6 +2020,9 @@ def main(args):
         raise SystemExit(f'{bad} problems; nothing written (--force writes anyway)')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     reel = {'Loop': 'oath'} if any(s['ID'] == 'oath' for s in shots) else {}
+    if 'Loop' in reel:
+        reel['Chase'] = chase()
+        reel['Flood'] = flood()
     reel['Shots'] = shots
     OUT.write_text(json.dumps(reel, ensure_ascii=False, indent=1) + '\n')
     print(OUT.relative_to(ROOT), len(shots), 'shots', sum(len(s['Cast']) for s in shots), 'actors')

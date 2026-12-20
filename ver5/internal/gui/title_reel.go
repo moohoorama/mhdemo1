@@ -16,17 +16,77 @@ import (
 	"srpg/internal/scenes"
 )
 
+type titleMode int
+
+const (
+	titleDefault titleMode = iota
+	titleCoalition
+	titleXuzhou
+	titleBaimen
+	titleLongzhong
+	titleChase
+	titleFlood
+)
+
+// The furthest eligible loop wins across chronicle entries, regardless of file order.
+func (g *Game) titleProgress() titleMode {
+	r := g.reel.reel
+	if r.Loop != "oath" {
+		return titleDefault
+	}
+	reached := map[string]bool{}
+	for _, e := range g.S.Chronicle() {
+		if !e.Bad {
+			reached[e.Node] = true
+		}
+	}
+	if len(reached) == 0 {
+		return titleDefault
+	}
+	var mode titleMode
+	for _, w := range g.S.Data.Waypoints() {
+		if !reached[w.Node] {
+			continue
+		}
+		if w.Chapter >= 38 && strings.HasSuffix(w.Act, "-연의") && r.Flood != nil && g.mapArt(r.Flood.Map) != nil {
+			return titleFlood
+		}
+		if w.Chapter >= 24 {
+			mode = max(mode, titleLongzhong)
+		} else if w.Chapter >= 16 {
+			mode = max(mode, titleBaimen)
+		} else if w.Chapter >= 12 {
+			mode = max(mode, titleXuzhou)
+		} else if w.Chapter > 5 || w.Chapter == 5 && w.Stage != "" {
+			mode = max(mode, titleCoalition)
+		}
+		if g.reel.previewDangyang && (w.Chapter >= 27 || w.Chapter == 26 && strings.HasSuffix(w.Act, "-가상")) {
+			mode = titleChase
+		}
+	}
+	if mode == titleChase && (r.Chase == nil || g.mapArt(r.Chase.Map) == nil) {
+		return titleDefault
+	}
+	return mode
+}
+
 // titleReel repeats a single full-screen shot or cycles through the unlocked shots in the original film style.
 type titleReel struct {
-	reel   *scenes.Reel
-	unlock map[string]string // shot ID → the waypoint the story must have reached for it to be shown (unlock.json)
-	skip   bool              // a click on the reel: the shot darkens now and the next opens
-	i      int
-	scene  *scene  // the shot on the stage; nil until the title opens one
-	hold   float64 // seconds the finished shot has lingered
-	t      float64 // seconds since the shot's last group began
-	out    float64 // 0 → 1: the finished shot darkening before the next
-	round  int     // shots opened so far: picks each circle's place
+	previewDangyang bool
+	mode            titleMode
+	baked           *bakedLoop
+	bridge          *bakedLoop
+	hullShadow      Sprite
+	overlap         *ebiten.Image
+	reel            *scenes.Reel
+	unlock          map[string]string // shot ID → the waypoint the story must have reached for it to be shown (unlock.json)
+	skip            bool              // a click on the reel: the shot darkens now and the next opens
+	i               int
+	scene           *scene  // the shot on the stage; nil until the title opens one
+	hold            float64 // seconds the finished shot has lingered
+	t               float64 // seconds since the shot's last group began
+	out             float64 // 0 → 1: the finished shot darkening before the next
+	round           int     // shots opened so far: picks each circle's place
 	// the remembered circle, in world px of the battle viewport
 	cx, cy, r float64
 	mask      *ebiten.Image
@@ -99,7 +159,7 @@ func (g *Game) onTitle() bool {
 
 // reelPlaying reports whether the stage shows the title reel's shot.
 func (g *Game) reelPlaying() bool {
-	return g.reel != nil && g.reel.scene != nil && g.scene == g.reel.scene
+	return g.reel != nil && (g.reel.baked != nil || g.reel.scene != nil && g.scene == g.reel.scene)
 }
 
 func (r *titleReel) looping() bool {
@@ -113,12 +173,24 @@ func (g *Game) updateTitleReel(dt float64) {
 		return
 	}
 	if !g.onTitle() {
-		if g.reelPlaying() { // the game starts: its first scene opens on a fresh stage
+		if r.bridge != nil {
+			r.bridge.atlas.Deallocate()
+			r.bridge = nil
+		}
+		if r.baked != nil {
+			r.baked.atlas.Deallocate()
+			r.baked = nil
+		} else if g.reelPlaying() { // the game starts: its first scene opens on a fresh stage
 			g.scene = nil
 			g.field.dispose()
 			g.field = nil
 		}
 		r.scene = nil
+		r.mode = titleDefault
+		if r.overlap != nil {
+			r.overlap.Deallocate()
+			r.overlap = nil
+		}
 		return
 	}
 	if !g.reelPlaying() {
@@ -127,7 +199,32 @@ func (g *Game) updateTitleReel(dt float64) {
 		} else if !g.reelShown()[r.i] {
 			r.i = g.nextShot(r.i)
 		}
+		r.mode = g.titleProgress()
+		if spec, ok := bakedSpecs[r.mode]; ok {
+			if loop, err := loadBakedLoop(g.assets.dir, spec); err == nil {
+				r.baked, r.t, r.out = loop, 0, 0
+				return
+			}
+			r.mode = titleDefault
+		}
 		g.openShot(r.i)
+		if r.mode == titleChase {
+			// A missing bridge leaves the original chase playable.
+			r.bridge, _ = loadBakedLoop(g.assets.dir, changbanSpec)
+		}
+		return
+	}
+	if r.mode != titleDefault {
+		frames := chargeFrames
+		if r.bridge != nil {
+			frames += changbanSpec.frames
+		}
+		if r.mode == titleFlood {
+			frames = titleFloodFrames
+		} else if r.baked != nil {
+			frames = r.baked.spec.frames * r.baked.spec.ticks
+		}
+		r.t = math.Mod(r.t+dt, float64(frames)/60)
 		return
 	}
 	if !r.looping() && mouseJustPressed(ebiten.MouseButtonLeft) && g.overlay() == "" { // a touch on the reel, clear of the menu
@@ -162,6 +259,11 @@ func (g *Game) updateTitleReel(dt float64) {
 func (g *Game) openShot(i int) {
 	r := g.reel
 	shot := r.reel.Shots[i]
+	if r.mode == titleFlood {
+		shot = r.reel.Flood
+	} else if r.mode == titleChase {
+		shot = dangyangShot(r.reel.Chase)
+	}
 	def := shot.Def()
 	if g.mapArt(def.Map) == nil {
 		if shot.ID == r.reel.Loop {
@@ -173,7 +275,7 @@ func (g *Game) openShot(i int) {
 	zoom := max(1, shot.Zoom)
 	if shot.ID == r.reel.Loop {
 		zoom = 2.65
-	} else {
+	} else if r.mode == titleDefault {
 		r.round++
 		r.place(shot, g.battleViewport().Dx(), g.battleViewport().Dy())
 	}
@@ -232,6 +334,9 @@ func (g *Game) reelOffset() (float64, float64) {
 	cx, cy := r.cx, r.cy
 	if r.looping() {
 		cx, cy = .36*w, .54*h
+		if r.mode == titleChase {
+			cx, cy = .40*w, .575*h
+		}
 		if portrait {
 			// The logo rises towards the cast on shorter portrait screens.
 			cx, cy = .5*w, max(.14*h, min(.26*h, .4*h-.3*w))
@@ -250,17 +355,39 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 		r.film = ebiten.NewImage(b.Dx(), b.Dy())
 	}
 	r.film.Clear()
-	g.drawScene(r.film, nil)
+	brightness := .82
+	if r.baked != nil {
+		r.baked.draw(r.film, r.t)
+	} else if r.mode == titleFlood {
+		g.drawFancheng(r.film)
+	} else if r.mode == titleChase {
+		tick := int(math.Round(r.t * 60))
+		if r.bridge != nil {
+			tick %= chargeFrames + changbanSpec.frames
+			// Fade the background alone for a fifth of a second on either side.
+			distance := min(tick, max(tick-chargeFrames, chargeFrames-tick), chargeFrames+changbanSpec.frames-tick)
+			brightness *= min(1, float64(distance)/12)
+		}
+		if r.bridge != nil && tick >= chargeFrames {
+			r.bridge.draw(r.film, float64(tick-chargeFrames)/60)
+		} else {
+			g.drawDangyang(r.film)
+		}
+	} else {
+		g.drawScene(r.film, nil)
+	}
 	start, span, opacity := float32(.45), float32(.55), float32(.55)
 	if r.looping() {
 		start, span, opacity = .48, .36, .67
 		op := &ebiten.DrawImageOptions{}
-		op.ColorScale.Scale(.82, .82, .82, 1)
+		v := float32(brightness)
+		op.ColorScale.Scale(v, v, v, 1)
 		dst.DrawImage(r.film, op)
 	} else {
 		g.drawReelCircle(dst)
 	}
-	if k := max(g.scene.fade, r.out); k > 0 {
+	if r.scene != nil && max(r.scene.fade, r.out) > 0 {
+		k := max(r.scene.fade, r.out)
 		inWorld(func() { rect(dst, 0, 0, float32(worldW), float32(worldH), color.NRGBA{A: uint8(255 * min(1, k))}) })
 	}
 	const strips = 64

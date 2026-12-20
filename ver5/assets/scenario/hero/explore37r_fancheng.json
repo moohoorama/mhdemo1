@@ -12,6 +12,7 @@
   "camp": {
    "Map": "S_fancheng_camp",
    "Name": "번성 남쪽 진영",
+   "PopulationNote": "수군의 병사와 노꾼은 이미 승선해 진영에는 출진을 준비하는 장수와 보급관, 경계병만 남았다.",
    "Music": "suno-story",
    "At": [
     22,

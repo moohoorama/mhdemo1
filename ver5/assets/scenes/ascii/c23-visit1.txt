@@ -1,14 +1,17 @@
-# c23-visit1  S_vil_peace  ch23  origin 0 0
-#########......Bsh...
-###...###............
-#########PagLiu...Gua
-TreNtc.........Zha...
-.....................
+# c23-visit1  S_vil_peace  ch23  origin 0 -1
+#####################
+###............Bsh...
+###..................
+###......PagLiu...Gua
+############XusZha###
+......Ntc............
 
 Liu 유비
 Pag 동자  (child_boy_noncombat)
 Gua 관우
+Xus 서서
 Zha 장비
 
 # c23-a01: Gua -> 6 2
 # c23-a01: Zha -> 5 3
+# c23-a01: Xus -> 4 3

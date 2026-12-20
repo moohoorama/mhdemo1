@@ -12,6 +12,8 @@ import (
 // under the menu (assets/scenes/title/reel.json).
 type Reel struct {
 	Loop  string // shot to repeat full screen on the title; empty plays the original sequence
+	Chase *Shot  // full-screen mounted pursuit, with one template per role
+	Flood *Shot  // full-screen storm at the end of the siege
 	Shots []*Shot
 }
 

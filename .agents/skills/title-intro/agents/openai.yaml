@@ -1,0 +1,4 @@
+interface:
+  display_name: "타이틀 인트로"
+  short_description: "삼국지 진행도별 타이틀 배경의 구도, 도트와 반복 영상 제작"
+  default_prompt: "$title-intro로 현재 진행 중인 인트로 시안을 이어서 작업해 줘."

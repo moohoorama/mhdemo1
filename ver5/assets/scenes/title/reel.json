@@ -1,5 +1,79 @@
 {
  "Loop": "oath",
+ "Chase": {
+  "ID": "rush",
+  "Map": "S_changban_road",
+  "Time": "dawn",
+  "Zoom": 5.3,
+  "Cast": {
+   "hero": {
+    "At": [
+     6,
+     45
+    ],
+    "Face": "SW",
+    "Sprite": "zhaoyun",
+    "Hold": true
+   },
+   "rider": {
+    "At": [
+     6,
+     45
+    ],
+    "Face": "SW",
+    "Sprite": "light_cavalry",
+    "Hold": true,
+    "Faction": "wei"
+   },
+   "fallen": {
+    "At": [
+     6,
+     45
+    ],
+    "Face": "SW",
+    "Sprite": "light_infantry",
+    "Hold": true,
+    "Faction": "wei"
+   },
+   "horse": {
+    "At": [
+     6,
+     45
+    ],
+    "Face": "SW",
+    "Sprite": "light_cavalry_horse",
+    "Hold": true,
+    "Faction": "wei"
+   }
+  }
+ },
+ "Flood": {
+  "ID": "flood",
+  "Map": "S_title_fancheng",
+  "Time": "dawn",
+  "Weather": "rain:3",
+  "Zoom": 3.26,
+  "Cast": {
+   "captain": {
+    "At": [
+     17,
+     6
+    ],
+    "Face": "NE",
+    "Sprite": "guanyu_foot",
+    "Faction": "shu",
+    "Hold": true
+   }
+  },
+  "Ambient": [
+   {
+    "CamAt": [
+     17,
+     6
+    ]
+   }
+  ]
+ },
  "Shots": [
   {
    "ID": "grain",
