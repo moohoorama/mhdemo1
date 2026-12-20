@@ -79,8 +79,8 @@ def enemy(ch, x, y, group, **kw):
     return e
 
 
-def say(actor, text):
-    return {'Kind': 'say', 'Lines': [{'Actor': actor, 'Text': text}]}
+def say(actor, text, listener='all'):
+    return {'Kind': 'say', 'Lines': [{'Actor': actor, 'Text': text, 'Listener': listener}]}
 
 
 def wait(sec):
@@ -170,6 +170,12 @@ events = [
     {'ID': 'chase', 'If': ['any:[duel:%s, round>=2]' % DUEL_ID], 'Do': [
         {'Kind': 'cutscene', 'Steps': [[{'Kind': 'move', 'Unit': 'zhaoyun', 'To': P(8, 22), 'Facing': 'SW'}]]},
         say('xiahoudun', '어딜 도망가느냐! 선봉도 중군도 따르라! 쫓아라!'),
+        {'Kind': 'cutscene', 'Steps': [[{'Kind': 'face', 'Unit': 'yujin', 'Facing': 'NE'}]]},
+        say('yujin', '이 길은 복병을 두기 좋소. 장군께서 너무 깊이 드시는구려.', 'lidian'),
+        say('lidian', '군량을 실은 수레가 어찌 저 속도를 따르겠소?', 'yujin'),
+        say('yujin', '내가 쫓아가서 장군을 설득하겠소.', 'lidian'),
+        say('lidian', '군량대는 내가 지키겠소.', 'yujin'),
+        {'Kind': 'cutscene', 'Steps': [[{'Kind': 'face', 'Unit': 'yujin', 'Facing': 'SW'}]]},
         {'Kind': 'ai', 'Targets': ['van', 'main'], 'Policy': 'assault'},
         {'Kind': 'ai', 'Targets': ['rear'], 'Policy': 'march', 'GoalArea': REAR},
     ]},
@@ -187,9 +193,10 @@ events = [
         {'Kind': 'ai', 'Targets': COLUMN, 'Policy': 'assault'},
         {'Kind': 'ai', 'Targets': ['enemy@area:%d' % TRAP], 'Policy': 'flee', 'GoalArea': FLEE},
         say('xiahoudun', '불이다……! 물러나라! 여울 너머까지 물러나라!'),
-        say('lidian', '하후돈 장군을 구하라!'),
     ]},
-    {'ID': 'ford-sorties', 'If': ['since:fire>=2'], 'Do': [{'Kind': 'ai', 'Targets': ['ford'], 'Policy': 'assault'}]},
+    {'ID': 'ford-sorties', 'If': ['since:fire>=0'], 'Do': [{'Kind': 'ai', 'Targets': ['ford'], 'Policy': 'assault'}]},
+    {'ID': 'ford-rescue', 'If': ['since:fire>=0', '!defeated:xiahoudun'], 'Do': [
+        say('lidian', '하후돈 장군이 위험하다! 어서 구원하라!')]},
     {'ID': 'ford-near', 'If': ['at:xiahoudun:%d' % FORD], 'Do': [
         say('xiahoudun', '여울만 건너면 된다! 만백, 뒤를 막아라!'),
         say('lidian', '어서 건너시오! 남은 군사는 내가 거두겠소!')]},

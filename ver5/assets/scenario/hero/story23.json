@@ -29,7 +29,7 @@
    "Kind": "say",
    "Speaker": "yiji",
    "Listener": "liubei",
-   "Text": "방금 양양의 동문에게 전갈을 들었습니다. 장군께서 말을 바치고 나오신 뒤, 괴 공이 형주목께 그 말의 생김새를 들어 아뢰었답니다. 눈 밑에 눈물 자국이 있고 이마에 흰 점이 있는 말은 주인을 해치는 '적로'라면서요."
+   "Text": "양양의 동문에게 들었습니다. 괴 공이 눈 밑의 눈물 자국과 이마의 흰 점을 보고 주인을 해치는 적로라 했답니다."
   },
   {
    "ID": "c23-dt04",
@@ -207,28 +207,42 @@
    "Kind": "say",
    "Speaker": "liubei",
    "Listener": "xushu",
-   "Text": "그대 말이 그러하니 당장 찾아가 보겠소. 원직도 함께 가 주시겠소?"
+   "Text": "그대 말이 그러하니 당장 찾아가 보겠소."
+  },
+  {
+   "ID": "c23-m13a",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "주공, 성은 제가 지키겠습니다."
   },
   {
    "ID": "c23-m14",
    "Kind": "say",
    "Speaker": "xushu",
    "Listener": "liubei",
-   "Text": "주공께서 막 드신 성을 비워 둘 수는 없습니다. 저는 조 장군과 함께 성을 지키겠습니다."
+   "Text": "제가 융중으로 안내하겠습니다."
+  },
+  {
+   "ID": "c23-m14a",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "xushu",
+   "Text": "원직, 고맙소."
   },
   {
    "ID": "c23-m15",
    "Kind": "say",
    "Speaker": "guanyu",
    "Listener": "liubei",
-   "Text": "형님, 융중에는 저와 익덕이 모시겠습니다."
+   "Text": "형님, 이제 떠나시겠습니까?"
   },
   {
    "ID": "c23-m16",
    "Kind": "say",
    "Speaker": "zhangfei",
    "Listener": "liubei",
-   "Text": "산길이면 내가 앞장서유!"
+   "Text": "하하, 이제야 가는구먼!"
   },
   {
    "ID": "c23-walk",
@@ -404,7 +418,7 @@
    "Kind": "say",
    "Speaker": "xushu",
    "Listener": "liubei",
-   "Text": "주공, 저도 함께 가겠습니다."
+   "Text": "주공, 부족하나마 저도 힘을 보태겠습니다."
   },
   {
    "ID": "c23-o03",
@@ -412,6 +426,27 @@
    "Speaker": "liubei",
    "Listener": "xushu",
    "Text": "고맙소, 원직."
+  },
+  {
+   "ID": "c23-o03a",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "xushu",
+   "Text": "오랜만에 만났는데 느긋이 회포도 풀지 못해 미안하오."
+  },
+  {
+   "ID": "c23-o03b",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "xushu",
+   "Text": "허나 사정이 급하니 곧장 출진하겠소."
+  },
+  {
+   "ID": "c23-o04",
+   "Kind": "say",
+   "Speaker": "xushu",
+   "Listener": "liubei",
+   "Text": "알겠습니다, 주공."
   },
   {
    "ID": "c23-alarm-set",
@@ -553,8 +588,8 @@
    "Kind": "back",
    "Area": "town",
    "At": [
-    14,
-    6
+    24,
+    10
    ],
    "Face": "SW"
   },

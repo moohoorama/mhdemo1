@@ -37,12 +37,13 @@ func (e *Engine) walked(u *Unit) int { return u.Steps + u.LastSteps }
 // whether it belongs to the attack its striker was ordered to make (요극 included: 보복), whether it is that
 // attack's first physical blow (요극 not: 질주) and whether it is its first blow on the target it was aimed at (재기,
 // 격려). Besides K: whether it is a counter (반전 is spent on one), a certain critical (반전) and a blow of a basic
-// attack (견제사격).
+// attack (견제사격), and the turns a counter adds to the ailments it lays (the attacker loses one at its turn's end).
 type ext struct {
 	rule, plus, minus    float64
 	crit, second, answer bool
 	ordered, lead, aim   bool
 	counter, sure, basic bool
+	ailmentBonus         int
 }
 
 func (x ext) base() float64 {
@@ -709,7 +710,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 		}
 	}
 	if hit && n > 0 && (phys || s.Kind == content.KindMagic) && u.Faction != v.Faction {
-		e.poisonOnHit(u, v)
+		e.poisonOnHit(u, v, b.x.ailmentBonus)
 	}
 	if hit && n > 0 && phys {
 		if k := e.fx(u, content.FxPlunder); k > 0 && !u.NPC() {
@@ -732,11 +733,11 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 			}
 		}
 		if crit && v.HP > 0 && e.has(u, content.FxCritConfusion) {
-			e.applyStatus(v, "confusion", e.extendHarmful(u, 1), 0)
+			e.applyStatus(v, "confusion", e.extendHarmful(u, 1+b.x.ailmentBonus), 0)
 		}
 		for id := range content.Harmful {
 			if k := int(e.fx(u, content.FxHitStatus+id)); k > 0 {
-				e.applyStatus(v, id, e.extendHarmful(u, k), 0)
+				e.applyStatus(v, id, e.extendHarmful(u, k+b.x.ailmentBonus), 0)
 			}
 		}
 	}
@@ -794,8 +795,8 @@ func (e *Engine) stackReprisal(v *Unit) {
 	v.Status["reprisal"] = st
 }
 
-func (e *Engine) poisonOnHit(u, v *Unit) {
-	if e.has(u, content.FxPoison) && e.applyStatus(v, "poison", e.extendHarmful(u, 3), 0) {
+func (e *Engine) poisonOnHit(u, v *Unit, bonus int) {
+	if e.has(u, content.FxPoison) && e.applyStatus(v, "poison", e.extendHarmful(u, 3+bonus), 0) {
 		status := v.Status["poison"]
 		status.Source = u.ID
 		v.Status["poison"] = status
@@ -1058,6 +1059,9 @@ const (
 // dealt to each victim. It is aimed at the first of aims and also hits the rest, each widened by u's area
 // traits, and strikes twice like any attack of u's. u heals by what it deals.
 func (e *Engine) strikeBack(u *Unit, aims []*Unit, x ext, kind answer) map[string]int {
+	if kind == answerCounter {
+		x.ailmentBonus = 1 // The attacker loses one turn of ailments when its current turn ends.
+	}
 	var vs []*Unit
 	var area []content.Point
 	share := map[string]float64{}
@@ -1767,7 +1771,7 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 					e.emit("effect", u.ID, q.ID, 0)
 				}
 			}
-			e.poisonOnHit(u, q)
+			e.poisonOnHit(u, q, 0)
 		}
 		useful = useful || broke
 		if ally && s.Kind != content.KindStatus && e.has(u, content.FxSpellCure) {

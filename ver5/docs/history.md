@@ -1,3 +1,96 @@
+## 2026-12-20 도원결의 타이틀과 방통의 전투·평복 조형
+
+- assets/scenes/title/reel.json, tools/title_reel/build.py, internal/scenes/reel.go: 기존 28컷을 유지하고 첫 화면에서 반복할 `Loop`에 `oath`를 지정 — 처음 실행해도 도원결의 한 편만 재생.
+- internal/gui/title_reel.go, portrait_design.go, uidemo_title.go, uidemo_titlereel.go, uidemo_titleprogress.go: 도원결의를 전체 화면에 어둡게 띄우고 메뉴에 맞춰 구도를 잡아 세 형제의 동작만 반복하도록 변경 — 꽃잎과 카메라가 끊기지 않게 하고 원형 재생과 진행도 데모를 보존.
+- tools/doteditor/profile/pangtong.md, units/pangtong.yaml, units/pangtong_noncombat.yaml, tools/story_heads.py, tools/civ3d.py: 책사 기반의 매듭 두건·죽선 전투 도트 8방향 6동작과 같은 머리·배색의 평복 보행·포권·절을 제작 — 전장과 이야기에서 같은 인물로 알아보게 함.
+- assets/data/characters.json, assets/sprites/pangtong.spr, assets/sprites/pangtong_noncombat.spr: 방통의 전투 7개 병종과 비전투 조형을 연결 — 병종 승급 경로와 능력을 유지하면서 장면에 맞게 무기를 듦.
+- internal/gui/title_reel_test.go, internal/gui/look_test.go, internal/sprite/testdata/units/pangtong.png, pangtong_noncombat.png: 첫 진입과 두 주기 반복, 기존 원형 재생, 승급별 조형, 평복 동작 및 렌더 기준을 추가 — 타이틀과 방통 조형의 회귀 검출.
+- ../docs/intro_new_concept/README.md, oath.jpg, branches.jpg, preview-source.zip: 본편 적용 범위, 연의·가상 12편의 연출과 별도 실행용 원본을 보관 — 이전 결과 폴더 없이 시안 작업을 재개.
+- ../result/20261220/oath-title-pangtong/index.html, oath.mp4, summary.md: 방통의 두 조형을 동작·방향별로 비교하고 타이틀 반복 영상과 게임 화면을 기록 — 실제 적용 상태 확인.
+
+## 2026-12-20 타이틀 3차 시안 MP4
+
+- result/20261220/title-isometric-v3-mp4/title-isometric-v3.mp4, chapters.txt, clips.txt, preview.jpg, verify.py, summary.md: 3차 시안 12편을 원본 화질로 연결하고 장면별 챕터와 프레임 대조 검사를 추가 — 연의와 가상을 한 파일에서 연속 재생하고 원하는 장면으로 이동.
+
+## 2026-12-20 타이틀 3차 시안
+
+- result/20261220/title-isometric-v3/preview.go.txt, shots.py, maps.py: 당양의 좌하·우상 공격 방향과 정면 창 찌르기, 강릉의 디딤 동작, 군막 조명과 등극 대열을 다시 배치 — 진행 방향과 공격을 일치시키고 발이 미끄러지거나 난간을 뚫어 보이는 문제 해소.
+- result/20261220/title-isometric-v3/reference.py, refs/concept.png, dots.py, ship.py, art/: 게임 원본 도트와 3D 자세를 첨부한 이미지 시안에서 인물을 도트로 옮기고 실제 경보병의 눈과 칼을 강조한 뒤 원본 다리·목책으로 두 배를 제작 — 인물 비율과 선박 재질을 본편에 맞춤.
+- result/20261220/title-isometric-v3/index.html, artwork.html, title-isometric-v3.zip: 여덟 장면의 2·3차 영상을 같은 시점에서 비교하고 타격·발 디딤·칼날에서 멈추는 기능 추가 — 기존 인트로를 보존하며 이동과 그림의 차이를 함께 검토.
+
+## 2026-12-20 타이틀 아이소메트릭 2차 시안
+
+- result/20261220/title-isometric-v2/index.html, preview.go.txt, shots.py: 낙봉파를 빼고 당양의 후방 추격·협공·정면 돌진, 강릉의 사다리 진입, 임저의 바람과 여섯 장면씩 두 경로의 반복 영상 구성 — 1안 메뉴를 유지하면서 바뀐 여덟 장면을 이전 화면과 비교.
+- result/20261220/title-isometric-v2/models.py, bow.py, artwork.html, dots.py, art/*.yaml, art/*.spr: 직교 투영 3D와 ChatGPT Image를 거쳐 누선, 침상의 장비와 유비, 부복한 제갈량, 헌제, 적토마를 도트로 옮기고 도보 관우의 바람 동작 추가 — 실제 게임 크기에서 실루엣과 손발, 무기 위치 확인.
+- result/20261220/title-isometric-v2/maps.py, maps/S_v2_*.json, demo_assets.go.txt: 강릉 성벽과 등극 단상을 재설계하고 검토용 지도 7개와 스프라이트 7개를 게임 엔진으로 대조 — 본편의 기존 인트로와 진행 데이터를 보존하고 데모 안에서 검증.
+
+## 2026-12-20 당양 연속 돌파와 두 갈래 타이틀 시안
+
+- result/20261220/title-dangyang-rush/index.html, summary.md, dangyang.mp4: 1안에 연의·가상 타이틀 영상 5편과 정지 구도 8개 구성 — 조운의 매 프레임 창 동작과 두 엔딩을 기존 인트로 보존 상태에서 검토.
+- result/20261220/title-dangyang-rush/pangtong/idle.html: 책사 기반 방통 외형 네 안과 A안 8방향 대기 32컷 제작 및 윤곽 보강 — 전투용 고유 외형 선정과 낙봉파 구도 검토.
+
+## 2026-12-20 조조 착석과 여남 수문장, 융중 안내와 신야 출진
+
+- ver5/assets/scenes/ch15.json: 첫 대사의 기립 및 선 자세 손짓 제거 — 조조가 군막에서 기존 착석 도트로 방석 위에 앉아 있도록 유지.
+- ver5/assets/scenes/ch21.json: 수문장 왕복 지점을 성 안쪽으로 연장 — 가로·세로 화면 밖에서 보고한 다음 복귀.
+- ver5/assets/scenario/hero/story23.json, ver5/assets/scenes/ch23.json: 적로 B·융중 A·출전 A와 조운 등장, 서서의 동행 및 읍 반영 — 유비가 서서의 실력을 미리 짐작하지 않고 재회의 정을 나누도록 구성.
+- ver5/assets/scenario/hero/explore23.json: 서서의 행선지와 방문 전후 대화, 조운의 수성 대사 수정 — 첫 방문에만 서서가 안내하고 급보 뒤 관청에서 만나도록 배치.
+- ver5/docs/story/fullstory.md, ver5/docs/data-speech-style.md: 적로 반환 경위와 첫 방문·출진 개요 및 대사 예시 갱신 — 확정안과 문서 일치.
+
+## 2026-12-20 박망파 여울 구원과 여남·신야 연출
+
+- ver5/assets/scenario/hero/stage24.json, ver5/tools/mapgen/layouts/hero/stage24gen.py: 추격 때 우금·이전의 역할 분담과 화공 직후 여울 부대 돌격, 하후돈 생존 시 구원 대사를 반영 — 군량 수비와 구원 명령의 시점을 실제 행동에 맞춤.
+- ver5/internal/core/b24_bowang_test.go: 추격과 화공 직후 부대 정책 확인 — 여울 병사의 두 턴 대기 재발 방지.
+- tools/spritetool/assets/dais-cushion/{README.md,dais_cushion.xpm}, ver5/assets/graphics/{index.json,map/props.png,maps/S_council_cao.json}, ver5/assets/scenes/ch15.json: 등받이 없는 붉은 방석 단상 도트와 군막 변형 추가 — 조조의 군막에만 적용.
+- ver5/assets/scenes/ch21.json: 여남 수문장의 자동 퇴장·재등장을 명시적 왕복과 대기로 변경 — 성 밖으로 다시 걸어 나가는 현상 해소.
+- ver5/assets/scenario/hero/story23.json, ver5/assets/scenes/ch23.json: 양양 관청 앞 복귀, 신야 적로 문답 위치와 이적의 진입로, 장터 관우 동선 조정 — 가림과 일행 이탈 해소.
+- ver5/assets/scenes/ch23.json, ch24.json: 신야 관청 전령 세 명의 보고 자리와 진입·퇴장 방향 지정 — 유비와 전령 사이 통로 확보.
+- ver5/assets/scenes/ch24.json, ver5/internal/gui/scene_bamboo.go: 제갈량의 독백을 초가 안에서 먼저 들려주고 햇살 양 가장자리를 투명하게 처리 — 낭송과 등장의 순서 및 햇빛 경계 개선.
+- result/20261220/bowang-xinye-scene-fixes/dialogue.html: 적로 설명 한 줄 축약, 조운 수성·서서 안내, 출전 대화 재제안 — 사용자 선택 전 대사 변경 보류.
+
+## 2026-12-20 연의·가상 타이틀 장면 제안
+
+- result/20261220/title-branch-scenes/summary.md: 한중왕 단상과 모드별 배경 후보 정리 — 각 경로의 사건과 결말을 타이틀에 반영하기 위한 구도 검토.
+
+## 2026-12-20 도원결의 반복 재생 검토
+
+- result/20261220/oath-loop-study/summary.md, oath.mp4: 타이틀 1안 반복 영상과 진행별 배경 후보 정리 — 암전 없는 재생 가능성 확인.
+
+## 2026-12-20 클라우드 제보 11건 화면 검토
+
+- result/20261220/cloud-qa-scenes-bowang/index.html, summary.md: 연출 9건과 박망파 퇴각·진영 장애물을 캡처와 행동 기록으로 대조 — 수정 대상과 연출 제안 구분.
+
+## 2026-12-20 도원결의 타이틀 시안
+
+- result/20261220/title-oath-preview-2/summary.md: 도원결의 전체 화면과 오른쪽 메뉴를 겹친 게임 캡처 비교 — 기존 인트로를 보존하며 구도와 밝기 검토.
+
+## 2026-12-20 반격 상태이상 1턴 보정
+
+- ver5/internal/core/combat.go: 반격으로 부여한 혼란·독·명중 상태이상에 1턴 추가 — 공격자 턴 종료 직후 료래가 풀리는 제보 #15 해결.
+- ver5/internal/core/status_unify_test.go: 반격·호위·협동 직후와 턴 종료 후 지속 시간 비교 — 반격에만 보정되는지 검증.
+- ver5/docs/logic-combat.md: 반격 1턴 보정과 적용 범위 명시 — 기존 턴 차감 규칙과의 관계 설명.
+
+## 2026-12-20 상태이상 지속 시간 설계
+
+- result/20261220/status-timing-design/summary.md: 자기 차례 시작을 기준으로 상태이상 지속 시간을 세는 방안과 재부여 사례 정리 — 반격 직후 만료와 지속 피해 횟수 누락 방지 검토.
+
+## 2026-12-20 료래 지속 시간 확인
+
+- result/20261220/liaolai-duration-review/summary.md: #15 반격 혼란과 다른 상태이상의 턴 차감 규칙 비교 — 발동 직후 해제되는 이유 기록.
+
+## 2026-12-20 클라우드 제보 검토
+
+- result/20261220/cloud-bug-review-1220/summary.md: 제보 13건과 박망파 세이브, 복병 수정 이력을 정리 — 재현이 필요한 항목 구분.
+
+## 2026-12-20 디스크 정리
+
+- result/, ver5/reports/: 생성 후 48시간 지난 파일 17,745개 삭제 — 최근 작업을 보존하며 디스크 공간 확보.
+- result/20261220/cleanup-old-reports-colima/summary.md: Go 캐시와 Colima 이미지 및 빌드 캐시 정리 결과 기록 — 확보 용량과 보존 항목 확인.
+
+## 2026-12-20 디스크 정리 후보 조사
+
+- result/20261220/disk-cleanup-audit/summary.md: 캐시와 프로젝트 산출물의 용량 및 정리 시 주의점 기록 — 삭제 없이 확보 가능한 공간 판단.
+
 ## 2026-12-19 육성 개편 검증 설계
 
 - result/20261219/v6-trait-test-plan/검증설계.md: 구현 지침과 특성별 단일·조합 검증안 작성 — 상대 특성에 따른 판정 차이 확인.

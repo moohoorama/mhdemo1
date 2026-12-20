@@ -39,7 +39,7 @@ import looks as L  # noqa: E402
 import render as R  # noqa: E402
 import units as U  # noqa: E402
 import scene_people as SP  # noqa: E402
-from story_heads import DARK_TOPKNOT, bearded, cap, helmet, loose  # noqa: E402
+from story_heads import DARK_TOPKNOT, bearded, cap, helmet, loose, pangtong  # noqa: E402
 
 W, H = 56, 46
 LEATHER = U.BROWN
@@ -317,6 +317,10 @@ TURBAN_KEYS = {'k': 'D', 'l': 'C', 'm': 'B', 'f': 'A', 'g': 'z', 'h': 'y'}  # go
 
 
 STORY.update({
+    # 방통 uses the battle palette for his dark robe, red lapels and gold trim.
+    'pangtong': ('방통', scene('pangtong', 1, pangtong(), cloth=U.BLACK, robe=U.BLACK, arms=U.BLACK,
+                             shoulder=U.RED, tabard=U.BLUE, guard=U.BLACK, scarf=U.RED, scarf_tail=.3),
+                 'pangtong', []),
     # 제갈량: the teal cap with a gold band, a goatee, the white robe with blue lapels (themeA, the shoes and the fan's
     # handle too), a teal ribbon at the neck (iron), a purple sash (XTRA), the crane-feather fan in a whiter white
     # with grey shading (FAN) so it stands off the robe
@@ -417,6 +421,7 @@ STORY_POSES = {k: ['sit'] for k in ('luzhi', 'huangfusong', 'xiahoudun', 'liuyan
                                      'zhangliao', 'zhouyu', 'luxun', 'lumeng', 'sunquan', 'lubu')}
 STORY_POSES['xiahoudun'] = ['sit', 'fist']
 STORY_POSES['jianyong'] = ['sit']
+STORY_POSES['pangtong'] = ['bow']
 STORY_POSES['taoqian'] = ['sit', 'bed']  # 도겸 on his sickbed (서주 양도, his last words)
 STORY_POSES['liuyan'] = ['sit', 'bed']  # 유표 (who wears 유언's look) on his sickbed (25장, 형주를 맡기려 할 때)
 # 아두 in his 강보 (26장 당양, 2026-12-03; tools/unit3d/scene_people.py baby, carrying): the baby lying on the ground,
@@ -482,11 +487,59 @@ for _key, (_name, _look, _battle, _colors) in STORY.items():
     BATTLE[_key], NAME[_key], EXTRA_COLORS[_key] = _battle, _name, _colors
 # 노식·황보숭: their light infantry helmet is the battle sheet's leather (themeA), not iron
 HEAD_TAGS = {k: {'1': 'o', '2': 'o', '3': 'n', '4': 'm', '5': 'm'} for k in ('luzhi', 'huangfusong')}
+HEAD_TAGS['pangtong'] = {'M': 'm', 'L': 'n', 'K': 'o', 'N': 'f', 'k': 'u', 'l': 't', 'm': 's'}
 KEY_TAGS = {k: EXTRA_KEYS for k in ('zhugeliang', 'simayi', 'luxun', 'zhouyu')}
+KEY_TAGS['pangtong'] = dict(zip('1234bcdfgh', 'uttsonmihg'))
 KEY_TAGS.update({k: TURBAN_KEYS for k in ('zhangjiao', 'zhangliang', 'zhangbao')})
 # hand retouches laid over a rendered pose frame: (unit, pose, direction) -> [(row, first column, pixels)] in grid
 # characters ('.' clears); 도겸's sleeping head (the modelled head is too small for its face to read unaided)
 RETOUCH = {
+    # Thin gold edging and red lining from the battle sheet. The hem follows the leading foot.
+    ('pangtong', 'idle', 'SW'): [
+        (24, 30, 'mpnt'), (25, 29, 'mpntt'), (26, 27, 'mpnuttu'), (27, 27, 'qnuust'),
+        (28, 24, 'kjqjkstt'), (29, 24, 'rrpqr'), (30, 24, 'tnnqt'), (31, 24, 'tonqt'),
+        (32, 25, 'tnnqttu'), (33, 25, 'utnoqtu'), (34, 26, 'uunnoq'), (35, 29, 'uuu')],
+    ('pangtong', 'idle', 'NW'): [
+        (24, 23, 'stmmnnntu'), (25, 23, 'sttnnonntt'), (26, 22, 'sstuunnntt'),
+        (27, 22, 'sttuuttkjk'), (28, 22, 'tuuukjkqr'), (29, 24, 'ttrrqtnst'),
+        (30, 24, 'uttnqont'), (31, 24, 'uttqontt'), (32, 24, 'utqonntt'),
+        (33, 24, 'uuqonttu'), (34, 25, 'uqunttu')],
+    ('pangtong', 'walk', 'SW', 0): [
+        (24, 30, 'mpnt'), (25, 29, 'mpnt'), (26, 27, 'mpnutt'), (27, 26, 'kq'),
+        (28, 24, 'krq'), (29, 24, 'tq'), (30, 23, 'stq'), (31, 23, 'stnq'),
+        (32, 23, 'stnoqttsttu'), (33, 23, 'utnnoqttttu'), (34, 27, 'uunoqtu')],
+    ('pangtong', 'walk', 'SW', 1): [
+        (24, 30, 'mpnt'), (25, 29, 'mpnttu'), (26, 27, 'mpnutsttu'),
+        (27, 27, 'qntuustt#'), (28, 24, 'kjqjkkut'), (29, 24, 'rrpqrut'),
+        (30, 24, 'tnnqttttu'), (31, 25, 'tonqtttu'), (32, 25, 'utnoqtu'),
+        (33, 26, 'utnnot'), (34, 27, 'uuou')],
+    ('pangtong', 'walk', 'NW', 0): [
+        (24, 23, 'stmmnnntu'), (25, 23, 'sttnnonntt'), (26, 22, 'sstuunnntt'),
+        (27, 24, 'uuttkjk'), (28, 25, 'kjkqru'), (29, 24, 'ttrrqtnst'),
+        (30, 24, 'uttnqont'), (31, 24, 'uttqontt'), (32, 25, 'utqontt'),
+        (33, 25, 'uuqntu'), (34, 26, 'uunu')],
+    ('pangtong', 'walk', 'NW', 1): [
+        (24, 23, 'stmmnnntu'), (25, 24, 'tstnonntt'), (26, 24, 'sttnnntt'),
+        (27, 24, 'sttuttkj'), (28, 24, 'tutkjkqru'), (29, 24, 'ttrrqtnst'),
+        (30, 26, 'ttnqontt#'), (31, 23, 'sttttqonttu'), (32, 23, 'uttuquntttu'),
+        (33, 23, 'uuquutttuuu'), (34, 23, 'uquuuuu')],
+    ('pangtong', 'action', 'SW'): [
+        (24, 28, 'mpntt'), (25, 28, 'nntt'), (26, 27, 'utstu'), (27, 23, 'rqtstttu'),
+        (28, 26, 'ssttu'), (29, 24, 'kp'), (30, 24, 'tnnqt'), (31, 24, 'tonqtttu'),
+        (32, 25, 'ttnqttu'), (33, 25, 'utnoqtu'), (34, 26, 'uunnoq')],
+    ('pangtong', 'action', 'NW'): [
+        (23, 20, 'stttmmnnntt'), (24, 20, 'sttuonnntt'), (25, 20, 'uqptuunnntt'),
+        (26, 24, 'usttuttkk'), (27, 24, 'uttkjk'), (28, 24, 'kjkqr'),
+        (29, 24, 'urrqtnst'), (30, 24, 'uttnqont'), (31, 24, 'uttqontt'),
+        (32, 24, 'utqonntt'), (33, 24, 'uuqonttu'), (34, 25, 'uqunttu')],
+    ('pangtong', 'bow', 'SW'): [
+        (28, 26, 'mpnt'), (29, 25, 'mpnstt'), (30, 24, 'ustttstt'),
+        (31, 24, 'qsttttu'), (32, 24, 'rttttu'), (34, 26, 'utonqt')],
+    ('pangtong', 'bow', 'NW'): [
+        (24, 21, 'mnnntttkj'), (25, 21, 'ttnttkjk'), (26, 22, 'ttkkqr'),
+        (27, 22, 'ttuqrstt'), (28, 23, 'ttqontstu'), (29, 23, 'ttqontsttu'),
+        (30, 24, 'ttqonttu'), (31, 24, 'utqonttu'), (32, 24, 'utqonntu'),
+        (33, 24, 'uuqonttu'), (34, 25, 'uqunttu')],
     ('taoqian', 'bed', 'SW'): [
         (9, 29, '......................'),
         (10, 29, '................######..'),
@@ -618,7 +671,7 @@ def make(unit, only_poses=False):
         doc = dots.with_alpha(dots.load(uid))
         doc['tag_colors'] = list(dots.load(BATTLE[unit])['tag_colors'])
         dots.save(doc)
-        if unit in EXTRA_COLORS:
+        if EXTRA_COLORS.get(unit):
             grid('colors', uid, *EXTRA_COLORS[unit])
     if poses:
         grid('poses', uid, *poses)
@@ -666,7 +719,8 @@ def make(unit, only_poses=False):
         if out_anim in poses and unit in SP.POSE_SHEET_HEAD:
             under = to_tags(body, body, dx, dy, colors, unmapped, unit)
             sheet_head(uid, d, out, under)
-        for y, x, run in RETOUCH.get((unit, out_anim, d), []):
+        edits = RETOUCH.get((unit, out_anim, d, out_n), RETOUCH.get((unit, out_anim, d), []))
+        for y, x, run in edits:
             out[y][x:x + len(run)] = run
         path = DE / f'heroes/{uid}/grid/{out_anim}/{d}-{out_n}.txt'
         lines = path.read_text().split('\n')

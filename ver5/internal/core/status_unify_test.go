@@ -166,3 +166,39 @@ func TestUnifiedStatusAndDebuffTraits(t *testing.T) {
 		assert.Less(t, e.doubleChance(a, b, e.basic()), 100.0)
 	})
 }
+
+func TestCounterAilmentDuration(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		kind  answer
+		extra int
+	}{
+		{"counter", answerCounter, 1},
+		{"guard", answerGuard, 0},
+		{"assist", answerAssist, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			e, a, b := arena(t)
+			e.data.Traits["counter_test"] = content.Trait{Effects: map[string]float64{
+				content.FxCritAlways: 1, content.FxCritConfusion: 1,
+				content.FxPoison: 1, content.FxHitStatus + "seal": 2,
+			}}
+			with(e, "boss", "counter_test")
+			e.data.Rules.HitFloor = 100
+			e.state.Turn = "ally"
+			a.HP = 10000
+			if tc.kind == answerCounter {
+				e.counterBack(a, b)
+			} else {
+				e.strikeBack(b, []*Unit{a}, ext{}, tc.kind)
+			}
+			assert.Equal(t, 1+tc.extra, a.Status["confusion"].Turns)
+			assert.Equal(t, 2+tc.extra, a.Status["seal"].Turns)
+			assert.Equal(t, 3+tc.extra, a.Status["poison"].Turns)
+			e.endFaction()
+			assert.Equal(t, tc.extra, a.Status["confusion"].Turns)
+			assert.Equal(t, 1+tc.extra, a.Status["seal"].Turns)
+			assert.Equal(t, 2+tc.extra, a.Status["poison"].Turns)
+		})
+	}
+}

@@ -16,10 +16,7 @@ import (
 	"srpg/internal/scenes"
 )
 
-// titleReel plays the title screen's backdrop (assets/scenes/title/reel.json): its shots one after another on the
-// story-scene player, each lingering when its beats are done, darkening to black and the next opening out of it,
-// round and round while the title is up. A shot is seen as if remembered: bright in a circle, darkening past its
-// rim, the circle somewhere else on the screen each time but never cut by its edge.
+// titleReel repeats a single full-screen shot or cycles through the unlocked shots in the original film style.
 type titleReel struct {
 	reel   *scenes.Reel
 	unlock map[string]string // shot ID → the waypoint the story must have reached for it to be shown (unlock.json)
@@ -105,6 +102,10 @@ func (g *Game) reelPlaying() bool {
 	return g.reel != nil && g.reel.scene != nil && g.scene == g.reel.scene
 }
 
+func (r *titleReel) looping() bool {
+	return r.reel.Loop != "" && r.reel.Shots[r.i].ID == r.reel.Loop
+}
+
 // updateTitleReel opens, advances and closes the title reel's shots; the scene player itself moves the beats.
 func (g *Game) updateTitleReel(dt float64) {
 	r := g.reel
@@ -121,13 +122,15 @@ func (g *Game) updateTitleReel(dt float64) {
 		return
 	}
 	if !g.reelPlaying() {
-		if !g.reelShown()[r.i] {
+		if i := slices.IndexFunc(r.reel.Shots, func(s *scenes.Shot) bool { return s.ID == r.reel.Loop }); i >= 0 {
+			r.i = i
+		} else if !g.reelShown()[r.i] {
 			r.i = g.nextShot(r.i)
 		}
 		g.openShot(r.i)
 		return
 	}
-	if mouseJustPressed(ebiten.MouseButtonLeft) && g.overlay() == "" { // a touch on the reel, clear of the menu
+	if !r.looping() && mouseJustPressed(ebiten.MouseButtonLeft) && g.overlay() == "" { // a touch on the reel, clear of the menu
 		if x, _ := cursorPos(); float64(x) < reelMenuEdge*float64(uiW) {
 			r.skip = true
 		}
@@ -144,6 +147,12 @@ func (g *Game) updateTitleReel(dt float64) {
 		r.hold += dt
 		return
 	}
+	if r.looping() {
+		// Replay only the cast's beats. The camera, petals and other ambient effects keep running.
+		r.t, r.hold = 0, 0
+		g.startLine(0)
+		return
+	}
 	if r.out += dt / reelFade; r.out >= 1 {
 		g.openShot(g.nextShot(r.i))
 	}
@@ -155,13 +164,21 @@ func (g *Game) openShot(i int) {
 	shot := r.reel.Shots[i]
 	def := shot.Def()
 	if g.mapArt(def.Map) == nil {
+		if shot.ID == r.reel.Loop {
+			r.reel.Loop = ""
+		}
 		r.i = (i + 1) % len(r.reel.Shots)
 		return
 	}
-	r.round++
-	r.place(shot, g.battleViewport().Dx(), g.battleViewport().Dy())
+	zoom := max(1, shot.Zoom)
+	if shot.ID == r.reel.Loop {
+		zoom = 2.65
+	} else {
+		r.round++
+		r.place(shot, g.battleViewport().Dx(), g.battleViewport().Dy())
+	}
 	g.openScene(def)
-	g.setZoomImmediate(max(1, shot.Zoom))
+	g.setZoomImmediate(zoom)
 	g.scene.node, g.scene.held = def.Nodes[0], map[string]bool{}
 	g.startLine(0)
 	r.i, r.scene, r.hold, r.out, r.t, r.skip = i, g.scene, 0, 0, 0, false
@@ -208,14 +225,22 @@ func (r *titleReel) place(shot *scenes.Shot, w, h int) {
 	r.cx, r.cy = pick(float64(w), reelMenuEdge*float64(w)), pick(float64(h), float64(h))
 }
 
-// reelOffset is how far the camera looks past the shot's own point, in canvas px, so that point sits in the
-// middle of the circle.
+// reelOffset keeps the shot's focus clear of the menu, including after a screen rotation.
 func (g *Game) reelOffset() (float64, float64) {
 	r, vp := g.reel, g.battleViewport()
-	return (float64(vp.Dx())/2 - r.cx) / g.zoom, (float64(vp.Dy())/2 - r.cy) / g.zoom
+	w, h := float64(vp.Dx()), float64(vp.Dy())
+	cx, cy := r.cx, r.cy
+	if r.looping() {
+		cx, cy = .36*w, .54*h
+		if portrait {
+			// The logo rises towards the cast on shorter portrait screens.
+			cx, cy = .5*w, max(.14*h, min(.26*h, .4*h-.3*w))
+		}
+	}
+	return (w/2 - cx) / g.zoom, (h/2 - cy) / g.zoom
 }
 
-// drawTitleReel draws the playing shot like an old film in its remembered circle, then a veil deepening toward the menu.
+// drawTitleReel shades the scene, then deepens the veil toward the menu.
 func (g *Game) drawTitleReel(dst *ebiten.Image) {
 	r := g.reel
 	if b := dst.Bounds(); r.film == nil || r.film.Bounds() != b {
@@ -226,6 +251,34 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 	}
 	r.film.Clear()
 	g.drawScene(r.film, nil)
+	start, span, opacity := float32(.45), float32(.55), float32(.55)
+	if r.looping() {
+		start, span, opacity = .48, .36, .67
+		op := &ebiten.DrawImageOptions{}
+		op.ColorScale.Scale(.82, .82, .82, 1)
+		dst.DrawImage(r.film, op)
+	} else {
+		g.drawReelCircle(dst)
+	}
+	if k := max(g.scene.fade, r.out); k > 0 {
+		inWorld(func() { rect(dst, 0, 0, float32(worldW), float32(worldH), color.NRGBA{A: uint8(255 * min(1, k))}) })
+	}
+	const strips = 64
+	for i := range strips {
+		x0, x1 := uiW*i/strips, uiW*(i+1)/strips
+		y0, y1 := uiH*i/strips, uiH*(i+1)/strips
+		k := float32(i) / (strips - 1)
+		a := opacity * min(1, max(0, (k-start)/span))
+		if portrait { // the menu is below, not to the right
+			rect(dst, 0, float32(y0), float32(uiW), float32(y1-y0), color.NRGBA{A: uint8(255 * a)})
+			continue
+		}
+		rect(dst, float32(x0), 0, float32(x1-x0), float32(uiH), color.NRGBA{A: uint8(255 * a)})
+	}
+}
+
+func (g *Game) drawReelCircle(dst *ebiten.Image) {
+	r := g.reel
 	g.drawFilm(dst, r.film)
 	if r.mask == nil {
 		r.mask = reelMask()
@@ -243,21 +296,6 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 		rect(dst, 0, y0, x0+3, y1-y0, color.Black)
 		rect(dst, x1-3, y0, w-x1+3, y1-y0, color.Black)
 	})
-	if k := max(g.scene.fade, r.out); k > 0 {
-		inWorld(func() { rect(dst, 0, 0, float32(worldW), float32(worldH), color.NRGBA{A: uint8(255 * min(1, k))}) })
-	}
-	const strips = 64
-	for i := range strips {
-		x0, x1 := uiW*i/strips, uiW*(i+1)/strips
-		y0, y1 := uiH*i/strips, uiH*(i+1)/strips
-		k := float32(i) / (strips - 1)
-		a := .55 * max(0, (k-.45)/.55)
-		if portrait { // the menu is below, not to the right
-			rect(dst, 0, float32(y0), float32(uiW), float32(y1-y0), color.NRGBA{A: uint8(255 * a)})
-			continue
-		}
-		rect(dst, float32(x0), 0, float32(x1-x0), float32(uiH), color.NRGBA{A: uint8(255 * a)})
-	}
 }
 
 // reelMask is the remembered circle's darkness: clear in the middle, deepening past reelInner of the radius to
@@ -281,7 +319,7 @@ func reelMask() *ebiten.Image {
 // shots before and after it a click away.
 func (g *Game) reelPicker(dst *ebiten.Image) {
 	r := g.reel
-	if !g.Debug || r == nil || !g.reelPlaying() {
+	if !g.Debug || r == nil || r.looping() || !g.reelPlaying() {
 		return
 	}
 	n := len(r.reel.Shots)

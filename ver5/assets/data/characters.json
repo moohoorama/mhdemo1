@@ -31,6 +31,17 @@
    ],
    "Look": {
     "Faction": "shu",
+    "Sprite": "pangtong",
+    "Sprites": {
+     "scholar": "pangtong",
+     "staff_officer": "pangtong",
+     "strategist": "pangtong",
+     "orator": "pangtong",
+     "diplomat": "pangtong",
+     "clerk": "pangtong",
+     "minister": "pangtong"
+    },
+    "Scene": "pangtong_noncombat",
     "Portrait": "pangtong",
     "Palette": {
      "themeA": [

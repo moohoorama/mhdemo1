@@ -156,6 +156,8 @@ func TestB24FireTrap(t *testing.T) {
 		assert.Positive(t, z.HP)
 		assert.Positive(t, x.HP)
 		assert.Equal(t, "assault", x.Policy)
+		assert.Equal(t, "assault", b.unit("yujin").Policy)
+		assert.Equal(t, "hold", b.unit("lidian").Policy)
 		assert.Contains(t, x.Traits, "dash_2", "절영 gives 하후돈 the speed")
 	})
 
@@ -164,6 +166,12 @@ func TestB24FireTrap(t *testing.T) {
 			b := newBowang(t, seed)
 			b.run(8)
 			require.True(t, b.executed("fire"), "seed %d", seed)
+			assert.True(t, b.executed("ford-sorties"))
+			for _, u := range b.e.Observe().UnitViews {
+				if u.Group == "ford" && u.HP > 0 {
+					assert.Equal(t, "assault", u.Policy, u.ID)
+				}
+			}
 			assert.Greater(t, b.cells, 15, "a line of woods burns")
 			assert.Positive(t, b.burnt, "the column on the road is hurt")
 			assert.Positive(t, len(b.hpAfter), "the hurt are confused")
