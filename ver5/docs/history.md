@@ -1,3 +1,9 @@
+## 2026-12-21 출전 준비 모핑 UI 및 수납형 상세 서랍 개편
+
+- ver5/internal/gui/sortie.go, sortie_unified.go, party.go: 출전 편성(위 출전칸/아래 대기칸 얼굴+부관 카드, 클릭 시 출전↔대기 토글 및 고정·정원초과 시 `ui-denied` 취소음+흔들림)과 장수 관리(얼굴 1열 정렬, 부관 1줄 들여쓰기 분리, 이동 완료 후 목록 텍스트 페이드인)를 `math.Sin(0..90°)` 모핑 및 수납형 상세 서랍(Peek Drawer)으로 통합 — 별도 2페이지 전환 대신 하나의 화면에서 직관적으로 편성과 관리를 오간다.
+- ver5/internal/gui/officer_window.go: 세로(Portrait) 상단 1줄 가로 장수 스트립에서 부관을 주장 오른쪽에 약간 작고 가깝게 배치하고 주장+부관을 점선 rounded rectangle(`strokeDashedRoundedRect`)로 묶도록 개편 — 세로 관리 모핑 도착점과 시인성을 일치시킨다.
+- ver5/internal/gui/uidemo_sortie.go, sortie_deputy_test.go: 모핑 전환·수납 서랍·출전/대기 토글 및 `ui-denied` 취소음 검증과 데모 스크립트 갱신 — 데스크톱 가로(1280×850) 및 모바일 세로(1080×2400) 캡처와 단위 테스트로 회귀를 방지한다.
+
 ## 2026-12-21 타이틀 인트로 스킬 제작 순서 보완
 
 - .agents/skills/title-intro/SKILL.md: 벡터 구도 다음에 기존 게임 스프라이트를 첨부한 AI 그림 시안 제작과 승인 시안의 도트화 단계 추가 — 반동탁연맹에서 사용한 실제 작업 순서를 재현한다.
@@ -8613,3 +8619,6 @@
 - title_reel.go, uidemo_title.go: 당양과 장판교 교대 재생을 titledangyang 데모로 한정했다 — 본편 타이틀에서만 빼고 기존 연출과 자산을 보존한다.
 - title_coalition_test.go, title_fancheng_test.go, title_dangyang_test.go: 기본 타이틀의 융중 유지와 번성 우선순위, 전용 데모의 양 경로 재생을 검사한다 — 이전 연출도 계속 검증한다.
 - docs/intro_new_concept/README.md, result/20261221/title-to-redcliff/contact.py: 적벽 화선 접촉 구도를 추가했다 — 황개의 화공이 시작되는 순간을 검토한다.
+- result/20261221/redcliff-compare/index.html, refs.sh, 3/preview.png, 4/preview.png, docs/intro_new_concept/README.md: 적벽 진채 화재와 화선 충돌을 별도의 AI 그림으로 제작했다 — 같은 게임 자료로 두 구도를 비교한다.
+- result/20261221/redcliff-ferry/layouts.py, index.html, docs/intro_new_concept/README.md: 실제 맵의 나루와 선단에 맞춰 두 안을 다시 구성했다 — 큰 돛을 빼고 잔교로 육지와 물을 잇는다.
+- result/20261221/redcliff-1x/draw.py, terrain.js, capture.sh, index.html, docs/intro_new_concept/README.md: 육구 안개전 전선과 게임 타일을 1280×850에 1배 배치했다 — 나루 화재와 함대 화공의 규모를 같은 화면에서 비교한다.

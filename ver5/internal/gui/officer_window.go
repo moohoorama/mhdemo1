@@ -4,9 +4,11 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"math"
 	"slices"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/vector"
 	"srpg/internal/content"
 	"srpg/internal/core"
 )
@@ -239,70 +241,266 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 	g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, acts...)
 }
 
-// drawPortraitOfficerStrip draws a horizontal touch-drag-scrollable officer strip where each lead officer
-// is grouped with their deputy (large lead portrait + bottom-right deputy medal, matching the sortie grid).
-func (g *Game) drawPortraitOfficerStrip(dst *ebiten.Image, o core.Observation, roster []core.Character, r image.Rectangle, l *tableList, showAdvice bool, onPickLead func(id string), onPickDeputy func(leadID, depID string)) {
-	// Group lead + deputy into a single card by listing only non-deputy officers on the strip.
-	cards := make([]core.Character, 0, len(roster))
+// portraitStripItem holds the horizontal-strip geometry for one lead officer and optional deputy.
+type portraitStripItem struct {
+	lead   core.Character
+	dep    *core.Character
+	groupR image.Rectangle // dashed rounded box when dep != nil
+	leadR  image.Rectangle // lead portrait rectangle
+	depR   image.Rectangle // deputy portrait rectangle (slightly smaller, shifted close to lead's right)
+	fullW  int             // total horizontal width occupied by this group
+}
+
+// portraitStripLayout computes the horizontal left-to-right 1-row layout for portrait officer management:
+// each lead stands in order; if paired with a deputy, the deputy sits slightly smaller right beside the lead
+// (close inner spacing) and both are enclosed in a dashed rounded rectangle.
+func (g *Game) portraitStripLayout(o core.Observation, roster []core.Character, r image.Rectangle, topIdx int) (items []portraitStripItem, totalGroups, visibleGroups, avgStepW int, cardArea image.Rectangle) {
+	leads := make([]core.Character, 0, len(roster))
 	for _, c := range roster {
 		if g.servedBy(o, c.ID) == "" {
-			cards = append(cards, c)
+			leads = append(leads, c)
 		}
 	}
-	if len(cards) == 0 {
+	totalGroups = len(leads)
+	const barH = 8
+	cardArea = image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-barH-4)
+	if totalGroups == 0 || cardArea.Dy() < 24 {
+		return nil, 0, 0, 72, cardArea
+	}
+
+	const (
+		pairPad      = 5
+		pairInnerGap = 2  // deputy shifted close to lead's right edge
+		groupGap     = 12 // clear separation between distinct units/pairs
+		nameBand     = 18
+	)
+	leadH := min(60, max(36, cardArea.Dy()-nameBand-2*pairPad))
+	leadW := max(32, leadH*70/84)
+	depH := max(30, leadH*78/100)
+	depW := max(26, leadW*78/100)
+	leadY := cardArea.Min.Y + pairPad
+	depY := leadY + (leadH - depH)
+
+	// Measure each group's width first so topIdx can be clamped safely.
+	widths := make([]int, totalGroups)
+	sumW := 0
+	for i, c := range leads {
+		if g.officer(o, c.Deputy) != nil {
+			widths[i] = 2*pairPad + leadW + pairInnerGap + depW
+		} else {
+			widths[i] = leadW + 4
+		}
+		sumW += widths[i] + groupGap
+	}
+	avgStepW = max(56, sumW/totalGroups)
+
+	// Determine how many groups fit from the tail to compute max valid scroll top.
+	fitTail := 0
+	accW := 0
+	for i := totalGroups - 1; i >= 0; i-- {
+		add := widths[i]
+		if fitTail > 0 {
+			add += groupGap
+		}
+		if accW+add > cardArea.Dx() && fitTail > 0 {
+			break
+		}
+		accW += add
+		fitTail++
+	}
+	maxTop := max(0, totalGroups-max(1, fitTail))
+	topIdx = max(0, min(topIdx, maxTop))
+
+	// Lay out all groups starting relative to topIdx (items before topIdx get negative X for smooth morphing).
+	xLeft := cardArea.Min.X + 2
+	xs := make([]int, totalGroups)
+	xs[topIdx] = xLeft
+	for i := topIdx + 1; i < totalGroups; i++ {
+		xs[i] = xs[i-1] + widths[i-1] + groupGap
+	}
+	for i := topIdx - 1; i >= 0; i-- {
+		xs[i] = xs[i+1] - groupGap - widths[i]
+	}
+
+	items = make([]portraitStripItem, totalGroups)
+	for i, c := range leads {
+		dep := g.officer(o, c.Deputy)
+		gx := xs[i]
+		gw := widths[i]
+		it := portraitStripItem{lead: c, dep: dep, fullW: gw}
+		if dep != nil {
+			lx := gx + pairPad
+			dx := lx + leadW + pairInnerGap
+			it.leadR = image.Rect(lx, leadY, lx+leadW, leadY+leadH)
+			it.depR = image.Rect(dx, depY, dx+depW, depY+depH)
+			it.groupR = image.Rect(gx, leadY-pairPad, gx+gw, leadY+leadH+nameBand)
+		} else {
+			lx := gx + 2
+			it.leadR = image.Rect(lx, leadY, lx+leadW, leadY+leadH)
+			it.groupR = image.Rect(gx, leadY-pairPad, gx+gw, leadY+leadH+nameBand)
+		}
+		if i >= topIdx && it.groupR.Max.X <= cardArea.Max.X+2 {
+			visibleGroups++
+		}
+		items[i] = it
+	}
+	visibleGroups = max(1, visibleGroups)
+	return items, totalGroups, visibleGroups, avgStepW, cardArea
+}
+
+// roundedRectPoint maps perimeter distance d along a rounded rectangle to (px, py).
+func roundedRectPoint(x, y, w, h, rad, d float64) (float64, float64) {
+	rad = min(rad, min(w/2, h/2))
+	topL := w - 2*rad
+	sideL := h - 2*rad
+	arcL := math.Pi * rad / 2
+	// Top straight
+	if d <= topL {
+		return x + rad + d, y
+	}
+	d -= topL
+	// Top-right arc (-pi/2 -> 0)
+	if d <= arcL {
+		a := -math.Pi/2 + (d/max(1e-6, arcL))*(math.Pi/2)
+		return x + w - rad + math.Cos(a)*rad, y + rad + math.Sin(a)*rad
+	}
+	d -= arcL
+	// Right straight
+	if d <= sideL {
+		return x + w, y + rad + d
+	}
+	d -= sideL
+	// Bottom-right arc (0 -> pi/2)
+	if d <= arcL {
+		a := (d / max(1e-6, arcL)) * (math.Pi / 2)
+		return x + w - rad + math.Cos(a)*rad, y + h - rad + math.Sin(a)*rad
+	}
+	d -= arcL
+	// Bottom straight
+	if d <= topL {
+		return x + w - rad - d, y + h
+	}
+	d -= topL
+	// Bottom-left arc (pi/2 -> pi)
+	if d <= arcL {
+		a := math.Pi/2 + (d/max(1e-6, arcL))*(math.Pi/2)
+		return x + rad + math.Cos(a)*rad, y + h - rad + math.Sin(a)*rad
+	}
+	d -= arcL
+	// Left straight
+	if d <= sideL {
+		return x, y + h - rad - d
+	}
+	d -= sideL
+	// Top-left arc (pi -> 3pi/2)
+	a := math.Pi + min(1, d/max(1e-6, arcL))*(math.Pi/2)
+	return x + rad + math.Cos(a)*rad, y + rad + math.Sin(a)*rad
+}
+
+// strokeDashedRoundedRect draws a dashed rounded rectangle outline in logical UI coordinates.
+func strokeDashedRoundedRect(dst *ebiten.Image, r image.Rectangle, rad, dash, gap, width float64, c color.Color) {
+	if r.Dx() <= 2 || r.Dy() <= 2 {
 		return
 	}
-	const gap = 8
-	const barH = 8
-	cardArea := image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-barH-4)
-	fit := min(len(cards), max(1, (cardArea.Dx()+gap)/96))
-	cardW := (cardArea.Dx() - (fit-1)*gap) / fit
-	stepW := cardW + gap
-
-	l.top = max(0, min(l.top, len(cards)-fit))
-	l.end = max(0, len(cards)-fit)
-
-	area := g.beginHScroll(r, l, stepW)
-	for i := 0; i < fit && l.top+i < len(cards); i++ {
-		c := cards[l.top+i]
-		cx := cardArea.Min.X + i*stepW
-		cr := image.Rect(cx, cardArea.Min.Y, cx+cardW, cardArea.Max.Y)
-		dep := g.officer(o, c.Deputy)
-		leadSel := c.ID == g.selected
-		depSel := dep != nil && dep.ID == g.selected
-		id := c.ID
-		g.mBtn(dst, cr, "", leadSel || depSel, func() { onPickLead(id) })
-
-		face := min(58, cardW-20)
-		fx := cr.Min.X + (cardW-face)/2
-		fy := cr.Min.Y + 6
-		g.portrait(dst, c.ID, c.Class, float64(fx), float64(fy), float64(face))
-		if dep != nil {
-			const medalSz = 28
-			mx := min(cr.Max.X-4, fx+face+6)
-			my := fy + face + 2
-			medalR := image.Rect(mx-medalSz, my-medalSz, mx, my)
-			g.sortieMedalPlate(dst, medalR, dep, g.sortieLight(c.ID+"/strip-dep", depSel))
-			if depSel {
-				g.sortieRoundRim(dst, medalR, gold)
-			}
-			depID := dep.ID
-			g.addButton(medalR.Inset(-3), g.name(depID), func() { onPickDeputy(id, depID) })
-		}
-		nm := ellipsis(g, g.name(c.ID), 13, cardW-8)
-		g.label(dst, nm, float64(cr.Min.X+cardW/2)-g.width(nm, 13)/2, float64(fy+face+4), 13, ink)
-		lv := fmt.Sprintf("Lv.%d", c.Level)
-		if dep != nil {
-			lv = ellipsis(g, fmt.Sprintf("Lv.%d·%s", c.Level, g.name(dep.ID)), 10, cardW-6)
-		}
-		g.label(dst, lv, float64(cr.Min.X+cardW/2)-g.width(lv, 10)/2, float64(fy+face+21), 10, muted)
-		if showAdvice && len(g.equipmentAdvice(o, c.ID)) > 0 {
-			rect(dst, float32(cr.Max.X-11), float32(cr.Min.Y+5), 7, 7, gold)
+	x, y, w, h := float64(r.Min.X)+.5, float64(r.Min.Y)+.5, float64(r.Dx()-1), float64(r.Dy()-1)
+	rad = min(rad, min(w/2, h/2))
+	perim := 2*(w-2*rad) + 2*(h-2*rad) + 2*math.Pi*rad
+	if perim <= 1 {
+		return
+	}
+	var path vector.Path
+	step := dash + gap
+	for s := 0.0; s < perim; s += step {
+		e := min(perim, s+dash)
+		segs := max(1, int(math.Ceil((e-s)/2.5)))
+		px, py := roundedRectPoint(x, y, w, h, rad, s)
+		path.MoveTo(float32(px), float32(py))
+		for k := 1; k <= segs; k++ {
+			d := s + (e-s)*float64(k)/float64(segs)
+			nx, ny := roundedRectPoint(x, y, w, h, rad, d)
+			path.LineTo(float32(nx), float32(ny))
 		}
 	}
-	if len(cards) > fit {
+	var cs ebiten.ColorScale
+	cs.ScaleWithColor(c)
+	strokePath(dst, &path, vector.StrokeOptions{Width: float32(width), LineCap: vector.LineCapRound}, &vector.DrawPathOptions{AntiAlias: true, ColorScale: cs})
+}
+
+// drawPortraitOfficerStrip draws a horizontal touch-drag-scrollable 1-row officer strip:
+// leads stand left-to-right; each deputy sits slightly smaller right next to their lead (shifted close),
+// and the lead+deputy pair is grouped inside a dashed rounded rectangle.
+func (g *Game) drawPortraitOfficerStrip(dst *ebiten.Image, o core.Observation, roster []core.Character, r image.Rectangle, l *tableList, showAdvice bool, onPickLead func(id string), onPickDeputy func(leadID, depID string)) {
+	items, totalGroups, visibleGroups, avgStepW, cardArea := g.portraitStripLayout(o, roster, r, l.top)
+	if totalGroups == 0 {
+		return
+	}
+	l.top = max(0, min(l.top, max(0, totalGroups-visibleGroups)))
+	l.end = max(0, totalGroups-visibleGroups)
+
+	area := g.beginHScroll(r, l, avgStepW)
+	cdst := clipped(dst, cardArea)
+	for i := l.top; i < len(items); i++ {
+		it := items[i]
+		if it.groupR.Min.X >= cardArea.Max.X {
+			break
+		}
+		if it.groupR.Max.X > cardArea.Max.X+2 && i > l.top {
+			break
+		}
+		c := it.lead
+		dep := it.dep
+		leadSel := c.ID == g.selected
+		depSel := dep != nil && dep.ID == g.selected
+
+		if dep != nil {
+			// Subtle tinted fill + dashed rounded rectangle binding lead and deputy
+			var fillP vector.Path
+			roundedPath(&fillP, float32(it.groupR.Min.X), float32(it.groupR.Min.Y), float32(it.groupR.Dx()), float32(it.groupR.Dy()), 8)
+			var fcs ebiten.ColorScale
+			fcs.ScaleWithColor(color.NRGBA{R: 217, G: 178, B: 95, A: 20})
+			fillPath(cdst, &fillP, &vector.DrawPathOptions{AntiAlias: true, ColorScale: fcs})
+			dashC := color.NRGBA{R: 196, G: 158, B: 84, A: 220}
+			if leadSel || depSel {
+				dashC = gold
+			}
+			strokeDashedRoundedRect(cdst, it.groupR, 8, 5, 3.5, 1.5, dashC)
+		}
+
+		// Lead portrait
+		g.sortieSlot(cdst, it.leadR)
+		g.sortieLeadArt(cdst, &c, it.leadR, g.sortieLight("strip/"+c.ID, leadSel))
+		if leadSel {
+			g.sortieSlotRim(cdst, it.leadR, gold)
+		} else if showAdvice && len(g.equipmentAdvice(o, c.ID)) > 0 {
+			recommendationRim(cdst, it.leadR)
+		}
+		nm := ellipsis(g, g.name(c.ID), 11, it.leadR.Dx()+4)
+		g.label(cdst, nm, float64(it.leadR.Min.X+it.leadR.Dx()/2)-g.width(nm, 11)/2, float64(it.leadR.Max.Y+2), 11, ink)
+		if hit := it.leadR.Intersect(cardArea); !hit.Empty() {
+			id := c.ID
+			g.addButton(hit, g.name(id), func() { onPickLead(id) })
+		}
+
+		// Deputy portrait (slightly smaller, close to lead's right)
+		if dep != nil {
+			g.sortieSlot(cdst, it.depR)
+			g.sortieLeadArt(cdst, dep, it.depR, g.sortieLight("strip/"+dep.ID, depSel))
+			if depSel {
+				g.sortieSlotRim(cdst, it.depR, gold)
+			} else {
+				g.sortieSlotRim(cdst, it.depR, depRim)
+			}
+			dnm := ellipsis(g, g.name(dep.ID), 10, it.depR.Dx()+4)
+			g.label(cdst, dnm, float64(it.depR.Min.X+it.depR.Dx()/2)-g.width(dnm, 10)/2, float64(it.depR.Max.Y+2), 10, dimInk)
+			if hit := it.depR.Intersect(cardArea); !hit.Empty() {
+				leadID, depID := c.ID, dep.ID
+				g.addButton(hit, g.name(depID), func() { onPickDeputy(leadID, depID) })
+			}
+		}
+	}
+	if totalGroups > visibleGroups {
 		track := image.Rect(r.Min.X, cardArea.Max.Y+4, r.Max.X, r.Max.Y)
-		g.tableHBar(dst, l, track, fit, len(cards))
+		g.tableHBar(dst, l, track, visibleGroups, totalGroups)
 	}
 	g.endScroll(area)
 }

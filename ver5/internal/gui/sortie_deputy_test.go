@@ -3,6 +3,9 @@ package gui
 import (
 	"fmt"
 	"image"
+	"io"
+	"math"
+	"os"
 	"slices"
 	"testing"
 
@@ -89,20 +92,45 @@ func TestSortieDeputy(t *testing.T) {
 		g.selected = lead
 	})
 
-	t.Run("clicking the deputy portrait opens Page 1 on the deputy tab", func(t *testing.T) {
+	t.Run("clicking a card or deputy medal toggles deploy and plays ui-denied when locked or full", func(t *testing.T) {
+		o := g.S.View()
 		lead := g.selected
-		deputy := g.officer(g.S.View(), lead).Deputy
-		require.NotEmpty(t, deputy)
-		g.snapSortiePage(0)
-		g.party.sortieView = 0
-		draw(image.Pt(2400, 1080), 207)
-		for g.party.sortieSlots.top = 0; !slices.ContainsFunc(g.buttons, func(b button) bool { return b.label == g.name(deputy) }) && g.party.sortieSlots.top < 20; g.party.sortieSlots.top++ {
-			draw(image.Pt(2400, 1080), 207)
+		var toggleable, lockedID string
+		for _, id := range o.Deployment {
+			if g.sortieLocked(id) {
+				if lockedID == "" {
+					lockedID = id
+				}
+			} else if toggleable == "" {
+				toggleable = id
+			}
 		}
-		g.pressLabel(g.name(deputy))
-		require.Equal(t, lead, g.selected)
-		assert.Equal(t, 1, g.party.sortiePage)
-		assert.Equal(t, 2, g.party.sortieManageTab)
+		require.NotEmpty(t, toggleable)
+		require.NotEmpty(t, lockedID)
+
+		g.snapSortiePage(0)
+		draw(image.Pt(1280, 850), 100)
+
+		// Clicking a non-locked deployed officer calls them back to waiting.
+		g.togglePrep(toggleable)
+		assert.NotContains(t, g.S.View().Deployment, toggleable)
+
+		// Clicking again deploys them back.
+		g.togglePrep(toggleable)
+		assert.Contains(t, g.S.View().Deployment, toggleable)
+
+		// Clicking a locked officer plays ui-denied and keeps them deployed.
+		trace, err := os.CreateTemp(t.TempDir(), "sfx")
+		require.NoError(t, err)
+		oldTrace := sfxTrace
+		sfxTrace = trace
+		t.Cleanup(func() { sfxTrace = oldTrace; trace.Close() })
+		g.togglePrep(lockedID)
+		assert.Contains(t, g.S.View().Deployment, lockedID)
+		_, _ = trace.Seek(0, 0)
+		got, err := io.ReadAll(trace)
+		require.NoError(t, err)
+		assert.Contains(t, string(got), "ui-denied")
 		g.selected = lead
 	})
 
@@ -217,24 +245,44 @@ func TestSortieSlideNavigation(t *testing.T) {
 		assert.NotEqual(t, "▶", b.label)
 	}
 
-	// Clicking right-edge handle triggers slide toward Page 1.
+	// Clicking right-edge peeking drawer triggers math.Sin(0..90°) morph toward Page 1.
 	g.pressLabel("관리 화면")
 	require.Equal(t, 1, g.party.sortiePage)
-	draw(sortieSlideDur / 4)
+	draw(sortieSlideDur / 2)
 	mid := g.sortieSlidePos()
-	assert.Greater(t, mid, 0.1)
-	assert.Less(t, mid, 0.99)
+	assert.InDelta(t, math.Sin(math.Pi/4), mid, 0.05)
 
-	// After slide finishes, Page 1 is settled and left-edge return handle is present.
+	// Mid-morph frames render cleanly in both landscape and portrait.
+	draw(sortieSlideDur / 4)
+
+	// After morph finishes, Page 1 is settled and attached drawer lip returns to 편성.
 	draw(sortieSlideDur)
 	assert.InDelta(t, 1.0, g.sortieSlidePos(), 1e-6)
 	require.True(t, slices.ContainsFunc(g.buttons, func(b button) bool { return b.label == "편성 화면" }))
 
-	// Clicking left-edge handle returns to Page 0.
+	// Clicking drawer lip tucks the detail panel back to Page 0.
 	g.pressLabel("편성 화면")
 	require.Equal(t, 0, g.party.sortiePage)
 	draw(sortieSlideDur + 0.05)
 	assert.InDelta(t, 0.0, g.sortieSlidePos(), 1e-6)
+
+	// Portrait peeking bottom drawer also toggles cleanly between Page 0 and Page 1.
+	g.S.Settings.UIScale = 160
+	g.fit(1080, 2400)
+	dstP := ebiten.NewImage(1080, 2400)
+	defer dstP.Deallocate()
+	g.advance(1.0 / 60)
+	g.Draw(dstP)
+	require.True(t, slices.ContainsFunc(g.buttons, func(b button) bool { return b.label == "관리 화면" }))
+	g.pressLabel("관리 화면")
+	require.Equal(t, 1, g.party.sortiePage)
+	g.advance(sortieSlideDur / 2)
+	g.Draw(dstP)
+	g.advance(sortieSlideDur)
+	g.Draw(dstP)
+	require.True(t, slices.ContainsFunc(g.buttons, func(b button) bool { return b.label == "편성 화면" }))
+	g.pressLabel("편성 화면")
+	require.Equal(t, 0, g.party.sortiePage)
 }
 
 func TestStoryManagementDeputy(t *testing.T) {

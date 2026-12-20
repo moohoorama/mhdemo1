@@ -4,6 +4,12 @@
 
 ## 다음 세션에서 이어가기
 
+최신 [적벽 1배 비교](../../result/20261221/redcliff-1x/index.html). 육구 안개전 galley를 원본 크기로 사용한 3안과 4안이다. 선택 전이며 재현은 결과 폴더 summary.md 참조.
+
+이전 [나루·갑판 수정안](../../result/20261221/redcliff-ferry/index.html). 3안은 강하 나루의 돌바닥과 잔교, 4안은 적벽 선단의 목선과 갑판을 적용했다. 기존 돛단배 안을 대체하며 선택 전이다. 재현은 결과 폴더 summary.md 참조.
+
+[적벽 3안과 4안 AI 그림 비교](../../result/20261221/redcliff-compare/index.html). 두 안은 독립 시안이며 선택 전이다. 결과 폴더에서 sh refs.sh로 참조를 준비하고 각 안의 layout.png, 공통 assets.png와 ground.png를 해당 prompt.txt에 첨부한다. 3안은 수면 반사와 진채 화재, 4안은 화선 접촉과 불씨에 초점을 둔다. 도트와 본편은 미적용.
+
 융중 다음 작업은 적벽대전이다. 기존 세 안과 [4안 화선 접촉](../../result/20261221/title-to-redcliff/contact.png)을 비교한다. 4안은 결과 폴더에서 python3 contact.py로 재현한다. 선택과 해금 시점은 미정이며 본편에는 아직 적용하지 않았다.
 
 ## 보관한 당양과 장판교
