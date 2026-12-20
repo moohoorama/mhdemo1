@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/text/v2"
 )
 
 // glyphEntry is one brush-drawn character in the atlas: its pixels, where they sit in the line box and how far the pen moves.
@@ -115,8 +116,43 @@ func (a *glyphAtlas) text(s string, h float64, fill, rim color.NRGBA) *ebiten.Im
 // fuller than the font's, so the line is a little lower to read at the same size.
 const glyphLine = .8
 
-// sayGlyphs is the line height of the short words over a unit (막음!, EXP +12, a status) in layout pixels.
+// sayGlyphs is the line height of the brush-glyph words over a unit (막음!, EXP +12) in layout pixels.
 const sayGlyphs = 22.0
+
+// wordSize is the size of the other words over a unit (statuses, skills, HP and MP, money) in wordFace,
+// one and a half times the old 16 so they read beside the brush glyphs; wordRow is the step between stacked words.
+const (
+	wordSize = 24.0
+	wordRow  = 27.0
+)
+
+// wordFace is the face of the words over a unit that are not brush glyphs: the UI gothic in bold.
+func (g *Game) wordFace(size float64) *text.GoTextFace {
+	f := &text.GoTextFace{Source: g.font, Size: size}
+	f.SetVariation(text.MustParseTag("wght"), 700)
+	return f
+}
+
+// drawWord writes popup p centred at (x, y) in wordFace with a dark rim, in its own colour or white.
+func (g *Game) drawWord(dst *ebiten.Image, p *popup, x, y float64) {
+	f := g.wordFace(wordSize * drawPx)
+	x -= measure(p.text, f) / drawPx / 2
+	fill := color.Color(color.White)
+	if p.fill.A > 0 {
+		fill = p.fill
+	}
+	for _, d := range [][2]float64{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}} {
+		g.wordAt(dst, p.text, f, x+d[0]*1.5, y+d[1]*1.5, color.NRGBA{A: 230})
+	}
+	g.wordAt(dst, p.text, f, x, y, fill)
+}
+
+func (g *Game) wordAt(dst *ebiten.Image, s string, f *text.GoTextFace, x, y float64, c color.Color) {
+	op := &text.DrawOptions{}
+	op.GeoM.Translate(x*drawPx+drawOX, y*drawPx+drawOY)
+	op.ColorScale.ScaleWithColor(c)
+	text.Draw(dst, s, f, op)
+}
 
 // brushGlyphs is the drawn glyph atlas in force: nil when it did not load, or when the debug settings chose the font.
 func (g *Game) brushGlyphs() *glyphAtlas {

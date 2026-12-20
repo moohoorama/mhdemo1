@@ -718,6 +718,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 			} else {
 				e.state.Money += int(k)
 			}
+			e.emit("plunder", u.ID, v.ID, int(k))
 		}
 		if steal := int(e.fx(u, content.FxHitManaSteal)); steal > 0 && v.MP > 0 {
 			taken := min(steal, v.MP)

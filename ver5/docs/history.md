@@ -8281,3 +8281,18 @@
 ## 2026-12-19 보조도구 보강안
 
 - result/20261219/accessory-ideas/summary.md: 상점 보조장비 6종과 보조목표 보물 3종 제안 — 전장별 장비 선택 폭 확대.
+
+## 2026-12-20 머리 위 글자 비교 데모
+
+- internal/gui/uidemo_words.go: 데모 words-image·words-brushfont·words-bodyfont 추가 — 붓글씨 글자판 그림과 대체 글꼴·대사 글꼴의 글씨 느낌을 같은 장면으로 비교하려고.
+
+## 2026-12-20 머리 위 말: 붓글씨 그림과 대사 글꼴 나누기, 탈취 돈 표시
+
+- internal/gui/player.go: 머리 위 말을 say(대사 글꼴)·sayBrush(붓글씨 그림)·sayMoney(초록 "돈 +N")로 나누고, EXP·상태 회복·막음!만 붓글씨로, 방호!·방책!을 막음!으로 통일, plunder 이벤트를 돈으로 표시 — 붓글씨는 바뀌지 않는 낱말만 써서 통일성을 지키고 새 이름이 생겨도 글자를 그릴 필요가 없게(사용자 결정).
+- internal/gui/glyph.go·game.go: wordFace(대화창 굵은 명조)·drawWord 추가, 대사 글꼴 말 16 → 24(1.5배), 쌓이는 줄 간격 18 → 27 — 붓 말(22)과 나란히 읽히게.
+- internal/core/combat.go: 탈취가 붙은 타격마다 plunder 이벤트(행동자·대상·금액) — 화면이 번 돈을 보여 줄 수 있게.
+- internal/cli/play.go: plunder 이벤트를 "탈취: 돈 +N"으로 출력.
+- internal/gui/glyph_test.go: 글자판 시험을 붓글씨로 남는 낱말(숫자·+·제1턴·치명·막음!·EXP·상태 회복)만 보도록 — 상태 이름표는 이제 대사 글꼴.
+- internal/gui/uidemo_words.go: 데모 words(명조)·words-gothic(비교용 고딕)으로 교체 — 게임과 같은 함수로 모든 종류의 말을 띄워 확인.
+- docs/presentation-ui.md: "머리 위 말" 절 추가.
+- internal/gui/player.go·glyph.go·glyph_test.go·uidemo_words.go, docs/presentation-ui.md: 상태 회복도 글꼴로, 글꼴을 굵은 UI 고딕(NotoSansKR 700)으로, 데모는 words 하나로 — 사용자가 영상을 보고 고딕과 붓글씨 범위를 확정(2026-12-20).

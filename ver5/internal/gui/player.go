@@ -3,6 +3,7 @@ package gui
 import (
 	"fmt"
 	"image"
+	"image/color"
 	"math"
 	"slices"
 
@@ -291,6 +292,9 @@ type popup struct {
 	row  int        // stacked above the unit's other fresh popups
 	kind numberKind // brush-written damage or heal number; zero for plain text
 	bits []spatter  // ink drops or light motes of a number
+	// brush draws a word in the painted brush glyphs (EXP, 막음!); other words use wordFace
+	brush bool
+	fill  color.NRGBA // a word's colour; zero is white
 }
 
 type beat struct {
@@ -1132,7 +1136,18 @@ func (g *Game) walkTo(u *unitVis, tu, tv float64) {
 	}
 }
 
-func (g *Game) say(u *unitVis, text string) {
+// say puts a word over a unit in wordFace: names of statuses, skills and traits, changes of HP or MP, 상태 회복.
+func (g *Game) say(u *unitVis, text string) { g.sayStyled(u, text, false, color.NRGBA{}) }
+
+// sayBrush puts one of the few fixed words of a blow's outcome over a unit in the painted brush glyphs.
+func (g *Game) sayBrush(u *unitVis, text string) { g.sayStyled(u, text, true, color.NRGBA{}) }
+
+// sayMoney shows money a blow earned (탈취) over the unit that struck it.
+func (g *Game) sayMoney(u *unitVis, amount int) {
+	g.sayStyled(u, fmt.Sprintf("돈 +%d", amount), false, healC)
+}
+
+func (g *Game) sayStyled(u *unitVis, text string, brush bool, fill color.NRGBA) {
 	if u == nil {
 		return
 	}
@@ -1142,7 +1157,7 @@ func (g *Game) say(u *unitVis, text string) {
 			row++
 		}
 	}
-	g.popups = append(g.popups, &popup{unit: u, text: text, row: row})
+	g.popups = append(g.popups, &popup{unit: u, text: text, row: row, brush: brush, fill: fill})
 }
 
 // expShown converts raw experience to the 0..100 scale the experience bar uses.
@@ -1240,14 +1255,7 @@ func (g *Game) showStrike(attacker *unitVis, events []core.Event) {
 					t.face(src.u, src.v)
 				}
 			}
-			switch e.Text {
-			case "ward_physical":
-				g.say(t, "방호!")
-			case "ward_magic":
-				g.say(t, "방책!")
-			default:
-				g.say(t, "막음!")
-			}
+			g.sayBrush(t, "막음!")
 		case "heal":
 			if e.Text != "" { // shown by the event it rides with (recover-hp, item, pouch-heal)
 				break
@@ -1267,7 +1275,9 @@ func (g *Game) showStrike(attacker *unitVis, events []core.Event) {
 				g.say(u, fmt.Sprintf("MP +%d", e.Amount))
 			}
 		case "experience":
-			g.say(g.unitAt(e.Actor), fmt.Sprintf("EXP +%d", g.expShown(e.Actor, e.Amount)))
+			g.sayBrush(g.unitAt(e.Actor), fmt.Sprintf("EXP +%d", g.expShown(e.Actor, e.Amount)))
+		case "plunder":
+			g.sayMoney(g.unitAt(e.Actor), e.Amount)
 		case "effect":
 			if t != nil {
 				t.flash = .3

@@ -44,11 +44,9 @@ func TestGlyphLayout(t *testing.T) {
 func TestGlyphAtlasCoversScreenText(t *testing.T) {
 	a, err := loadGlyphAtlas("../../assets/graphics")
 	require.NoError(t, err)
-	for _, s := range []string{"0123456789", "+", "제1턴", "치명", "막음!", "EXP +12", "MP -3", "HP +40", "상태 회복", "학습:", "이동력 -1", "사거리 +1"} {
+	// only the numbers, EXP, 막음! and the turn banner are brush glyphs; the other words use wordFace
+	for _, s := range []string{"0123456789", "+", "제1턴", "치명", "막음!", "EXP +12"} {
 		assert.True(t, a.has(s), s)
-	}
-	for id, label := range statusLabels {
-		assert.True(t, a.has(label), id)
 	}
 	for _, s := range a.Glyphs {
 		assert.Positive(t, s.R[2]*s.R[3])

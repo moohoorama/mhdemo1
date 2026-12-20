@@ -1511,14 +1511,14 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 			g.drawNumber(dst, p, sx, sy)
 			continue
 		}
-		sx, sy := worldToUI(g.toScreen(x+p.unit.shakeOffset(), y-p.unit.lift-p.unit.top-10-p.t*16-float64(p.row)*18/g.zoom))
-		if a := g.brushGlyphs(); a != nil {
+		sx, sy := worldToUI(g.toScreen(x+p.unit.shakeOffset(), y-p.unit.lift-p.unit.top-10-p.t*16-float64(p.row)*wordRow/g.zoom))
+		if a := g.brushGlyphs(); a != nil && p.brush {
 			if im := a.text(p.text, sayGlyphs*drawPx, color.NRGBA{R: 255, G: 250, B: 238, A: 255}, color.NRGBA{R: 20, G: 14, B: 10, A: 255}); im != nil {
 				g.drawNumberImage(dst, im, sx, sy+sayGlyphs*.6, 1, 0, 1)
 				continue
 			}
 		}
-		g.outlined(dst, p.text, sx-g.width(p.text, 16)/2, sy, 16)
+		g.drawWord(dst, p, sx, sy)
 	}
 	g.drawHitFlash(dst)
 	return func() { g.camX, g.camY = g.camX+sx/g.zoom, g.camY+sy/g.zoom }

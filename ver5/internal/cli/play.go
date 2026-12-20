@@ -509,6 +509,8 @@ func (p *player) events(evs []core.Event) {
 			p.printf("  %s → %s %d 피해%s\n", name(e.Actor), name(e.Target), e.Amount, map[bool]string{true: " (치명)"}[e.Kind == "critical"])
 		case "miss":
 			p.printf("  %s → %s 빗나감\n", name(e.Actor), name(e.Target))
+		case "plunder":
+			p.printf("  %s 탈취: 돈 +%d\n", name(e.Actor), e.Amount)
 		case "heal":
 			if e.Text == "" { // one that rides with another event (recover-hp, item, pouch-heal) is printed by it
 				p.printf("  %s → %s %d 회복\n", name(e.Actor), name(e.Target), e.Amount)
