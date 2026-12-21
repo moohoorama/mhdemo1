@@ -22,7 +22,7 @@
  ],
  "Width": 0,
  "Height": 0,
- "Max": 8,
+ "Max": 6,
  "Required": [
   "zhangfei",
   "weiyan"
@@ -247,18 +247,7 @@
    "X": 16,
    "Y": 19,
    "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "vanguard",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 17,
-   "Y": 19,
-   "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.09,
    "Group": "vanguard",
    "Policy": "assault",
    "Facing": "SW"
@@ -268,27 +257,7 @@
    "X": 16,
    "Y": 20,
    "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "vanguard",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 17,
-   "Y": 20,
-   "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "vanguard",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 17,
-   "Y": 18,
-   "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.09,
    "Group": "vanguard",
    "Policy": "assault",
    "Facing": "SW"
@@ -301,7 +270,8 @@
    "Group": "main",
    "Policy": "assault",
    "Facing": "SW",
-   "Faction": "wei"
+   "Faction": "wei",
+   "Shift": 0
   },
   {
    "Character": "troop_cavalry",
@@ -309,28 +279,7 @@
    "X": 15,
    "Y": 12,
    "Rank": "troop",
-   "Shift": -0.05,
-   "Group": "main",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 16,
-   "Y": 12,
-   "Rank": "troop",
-   "Shift": -0.05,
-   "Group": "main",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 15,
-   "Y": 11,
-   "Rank": "troop",
-   "Shift": -0.05,
+   "Shift": -0.09,
    "Group": "main",
    "Policy": "assault",
    "Facing": "SW"
@@ -340,7 +289,7 @@
    "X": 15,
    "Y": 13,
    "Rank": "troop",
-   "Shift": -0.05,
+   "Shift": -0.09,
    "Group": "main",
    "Policy": "assault",
    "Facing": "SW"
@@ -350,7 +299,7 @@
    "X": 16,
    "Y": 10,
    "Rank": "troop",
-   "Shift": -0.05,
+   "Shift": -0.09,
    "Group": "main",
    "Policy": "assault",
    "Facing": "SW"
@@ -360,17 +309,7 @@
    "X": 16,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.1,
-   "Group": "camp",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 17,
-   "Y": 8,
-   "Rank": "troop",
-   "Shift": -0.1,
+   "Shift": -0.09,
    "Group": "camp",
    "Policy": "assault",
    "Facing": "SW"
@@ -380,7 +319,7 @@
    "X": 16,
    "Y": 5,
    "Rank": "troop",
-   "Shift": -0.1,
+   "Shift": -0.09,
    "Group": "camp",
    "Policy": "hold",
    "Facing": "SE"
@@ -390,7 +329,7 @@
    "X": 18,
    "Y": 5,
    "Rank": "troop",
-   "Shift": -0.1,
+   "Shift": -0.09,
    "Group": "camp",
    "Policy": "hold",
    "Facing": "SE"
@@ -400,20 +339,10 @@
    "X": 17,
    "Y": 4,
    "Rank": "troop",
-   "Shift": -0.1,
+   "Shift": -0.09,
    "Group": "camp",
    "Policy": "react",
    "Facing": "SE"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 17,
-   "Y": 6,
-   "Rank": "troop",
-   "Shift": -0.1,
-   "Group": "camp",
-   "Policy": "react",
-   "Facing": "SW"
   }
  ],
  "Events": [

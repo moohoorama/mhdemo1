@@ -16,7 +16,7 @@
  ],
  "Width": 0,
  "Height": 0,
- "Max": 12,
+ "Max": 7,
  "Required": [
   "liubei",
   "guanyu"
@@ -56,7 +56,7 @@
  "Reward": {
   "money": 3000
  },
- "TurnLimit": 25,
+ "TurnLimit": 28,
  "Map": "map29r.json",
  "Allies": [
   {
@@ -183,7 +183,7 @@
    "X": 8,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "wuling",
    "Policy": "react",
    "Facing": "SE"
@@ -193,17 +193,7 @@
    "X": 6,
    "Y": 10,
    "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "wuling",
-   "Policy": "react",
-   "Facing": "SE"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 7,
-   "Y": 8,
-   "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "wuling",
    "Policy": "react",
    "Facing": "SE"
@@ -213,17 +203,7 @@
    "X": 4,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "wuling",
-   "Policy": "hold",
-   "Facing": "SE"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 6,
-   "Y": 11,
-   "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "wuling",
    "Policy": "hold",
    "Facing": "SE"
@@ -252,40 +232,20 @@
    "X": 7,
    "Y": 21,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "lingling",
    "Policy": "react",
    "Facing": "NE"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 9,
-   "Y": 22,
-   "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "lingling",
-   "Policy": "react",
-   "Facing": "SE"
   },
   {
    "Character": "troop_archer",
    "X": 6,
    "Y": 22,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "lingling",
    "Policy": "hold",
    "Facing": "NE"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 8,
-   "Y": 24,
-   "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "lingling",
-   "Policy": "hold",
-   "Facing": "SE"
   },
   {
    "Character": "zhaofan",
@@ -311,37 +271,17 @@
    "X": 31,
    "Y": 21,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "guiyang",
    "Policy": "react",
    "Facing": "NE"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 30,
-   "Y": 22,
-   "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "guiyang",
-   "Policy": "react",
-   "Facing": "NW"
   },
   {
    "Character": "troop_archer",
    "X": 32,
    "Y": 22,
    "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "guiyang",
-   "Policy": "hold",
-   "Facing": "NW"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 30,
-   "Y": 24,
-   "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "guiyang",
    "Policy": "hold",
    "Facing": "NW"
@@ -371,7 +311,7 @@
    "X": 32,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "changsha-troops",
    "Policy": "react",
    "Facing": "NW"
@@ -381,27 +321,17 @@
    "X": 33,
    "Y": 11,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "changsha-troops",
    "Policy": "react",
    "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 32,
-   "Y": 10,
-   "Rank": "troop",
-   "Shift": -0.07,
-   "Group": "changsha-troops",
-   "Policy": "react",
-   "Facing": "NW"
   },
   {
    "Character": "troop_archer",
    "X": 34,
    "Y": 10,
    "Rank": "troop",
-   "Shift": -0.07,
+   "Shift": -0.14,
    "Group": "changsha-troops",
    "Policy": "hold",
    "Facing": "NW"

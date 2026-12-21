@@ -3,15 +3,11 @@
  "Name": "강하 전투",
  "Width": 0,
  "Height": 0,
- "Max": 8,
+ "Max": 6,
  "Required": [
   "liubei",
-  "guanyu",
-  "gaoshun"
+  "guanyu"
  ],
- "StandIns": {
-  "gaoshun": "fangong"
- },
  "Victory": [
   {
    "If": [
@@ -37,32 +33,32 @@
    "Y": 8
   },
   {
-   "X": 6,
-   "Y": 8
-  },
-  {
-   "X": 6,
-   "Y": 7
-  },
-  {
-   "X": 6,
-   "Y": 9
-  },
-  {
-   "X": 5,
-   "Y": 7
-  },
-  {
-   "X": 5,
-   "Y": 9
-  },
-  {
    "X": 3,
    "Y": 19
   },
   {
+   "X": 6,
+   "Y": 8
+  },
+  {
    "X": 4,
    "Y": 19
+  },
+  {
+   "X": 6,
+   "Y": 7
+  },
+  {
+   "X": 6,
+   "Y": 9
+  },
+  {
+   "X": 5,
+   "Y": 7
+  },
+  {
+   "X": 5,
+   "Y": 9
   },
   {
    "X": 4,
@@ -95,8 +91,7 @@
    "Name": "별동대",
    "Area": 2,
    "Required": [
-    "guanyu",
-    "gaoshun"
+    "guanyu"
    ]
   }
  ],
@@ -109,28 +104,18 @@
    "Group": "north",
    "Policy": "hold",
    "Faction": "jing",
-   "Facing": "NW"
-  },
-  {
-   "Character": "troop_bandit",
-   "X": 13,
-   "Y": 5,
-   "Group": "north",
-   "Policy": "assault",
-   "Faction": "jing",
    "Facing": "NW",
-   "Shift": -0.12,
-   "Rank": "troop"
+   "Shift": -0.1
   },
   {
    "Character": "troop_bandit",
    "X": 15,
    "Y": 5,
    "Group": "north",
-   "Policy": "assault",
+   "Policy": "react",
    "Faction": "jing",
    "Facing": "NW",
-   "Shift": -0.12,
+   "Shift": -0.22,
    "Rank": "troop"
   },
   {
@@ -138,10 +123,10 @@
    "X": 13,
    "Y": 7,
    "Group": "north",
-   "Policy": "assault",
+   "Policy": "react",
    "Faction": "jing",
    "Facing": "NW",
-   "Shift": -0.12,
+   "Shift": -0.22,
    "Rank": "troop"
   },
   {
@@ -149,43 +134,10 @@
    "X": 15,
    "Y": 7,
    "Group": "north",
-   "Policy": "assault",
+   "Policy": "react",
    "Faction": "jing",
    "Facing": "NW",
-   "Shift": -0.12,
-   "Rank": "troop"
-  },
-  {
-   "Character": "troop_bandit",
-   "X": 12,
-   "Y": 7,
-   "Group": "north",
-   "Policy": "assault",
-   "Faction": "jing",
-   "Facing": "NW",
-   "Shift": -0.12,
-   "Rank": "troop"
-  },
-  {
-   "Character": "troop_bandit",
-   "X": 16,
-   "Y": 6,
-   "Group": "north",
-   "Policy": "assault",
-   "Faction": "jing",
-   "Facing": "NW",
-   "Shift": -0.12,
-   "Rank": "troop"
-  },
-  {
-   "Character": "troop_bandit",
-   "X": 14,
-   "Y": 8,
-   "Group": "north",
-   "Policy": "assault",
-   "Faction": "jing",
-   "Facing": "NW",
-   "Shift": -0.12,
+   "Shift": -0.22,
    "Rank": "troop"
   },
   {
@@ -196,7 +148,8 @@
    "Group": "south",
    "Policy": "react",
    "Faction": "jing",
-   "Facing": "NW"
+   "Facing": "NW",
+   "Shift": -0.1
   },
   {
    "Character": "troop_bandit",
@@ -206,7 +159,7 @@
    "Policy": "react",
    "Faction": "jing",
    "Facing": "NW",
-   "Shift": -0.12,
+   "Shift": -0.22,
    "Rank": "troop"
   },
   {
@@ -217,18 +170,7 @@
    "Policy": "react",
    "Faction": "jing",
    "Facing": "NW",
-   "Shift": -0.12,
-   "Rank": "troop"
-  },
-  {
-   "Character": "troop_bandit",
-   "X": 11,
-   "Y": 21,
-   "Group": "south",
-   "Policy": "react",
-   "Faction": "jing",
-   "Facing": "NW",
-   "Shift": -0.12,
+   "Shift": -0.22,
    "Rank": "troop"
   }
  ],
@@ -298,7 +240,7 @@
   {
    "ID": "opening",
    "If": [
-    "round\u003e=1"
+    "round>=1"
    ],
    "Do": [
     {
@@ -350,7 +292,7 @@
   {
    "ID": "masked-wake",
    "If": [
-    "round\u003e=2"
+    "round>=2"
    ],
    "Do": [
     {
@@ -361,7 +303,7 @@
        "X": 2,
        "Y": 2,
        "Rank": "officer",
-       "Shift": -0.07,
+       "Shift": -0.14,
        "Group": "masked",
        "Policy": "assault",
        "Faction": "masked",
@@ -373,7 +315,7 @@
        "Character": "caihe_masked",
        "X": 1,
        "Y": 3,
-       "Shift": -0.07,
+       "Shift": -0.14,
        "Group": "masked",
        "Policy": "assault",
        "Faction": "masked",
@@ -389,31 +331,7 @@
        "Policy": "assault",
        "Faction": "masked",
        "Facing": "SW",
-       "Shift": -0.12,
-       "Side": "enemy",
-       "AI": true
-      },
-      {
-       "Character": "troop_footman",
-       "X": 0,
-       "Y": 3,
-       "Group": "masked",
-       "Policy": "assault",
-       "Faction": "masked",
-       "Facing": "SW",
-       "Shift": -0.12,
-       "Side": "enemy",
-       "AI": true
-      },
-      {
-       "Character": "troop_footman",
-       "X": 3,
-       "Y": 0,
-       "Group": "masked",
-       "Policy": "assault",
-       "Faction": "masked",
-       "Facing": "SW",
-       "Shift": -0.12,
+       "Shift": -0.22,
        "Side": "enemy",
        "AI": true
       },
@@ -425,31 +343,7 @@
        "Policy": "assault",
        "Faction": "masked",
        "Facing": "SW",
-       "Shift": -0.12,
-       "Side": "enemy",
-       "AI": true
-      },
-      {
-       "Character": "troop_archer",
-       "X": 1,
-       "Y": 1,
-       "Group": "masked",
-       "Policy": "assault",
-       "Faction": "masked",
-       "Facing": "SW",
-       "Shift": -0.12,
-       "Side": "enemy",
-       "AI": true
-      },
-      {
-       "Character": "troop_archer",
-       "X": 2,
-       "Y": 0,
-       "Group": "masked",
-       "Policy": "assault",
-       "Faction": "masked",
-       "Facing": "SW",
-       "Shift": -0.12,
+       "Shift": -0.22,
        "Side": "enemy",
        "AI": true
       }
@@ -490,9 +384,77 @@
    ]
   },
   {
+   "ID": "zhangwu-charge",
+   "If": [
+    "since:masked-wake>=0",
+    "alive:zhangwu"
+   ],
+   "Do": [
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "face",
+        "Unit": "zhangwu",
+        "By": "caizhong_masked"
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangwu",
+       "Text": "어라? 저들은 누구지? 적의 원군이 아닌가?",
+       "Listener": "self"
+      }
+     ]
+    },
+    {
+     "Kind": "cutscene",
+     "Steps": [
+      [
+       {
+        "Kind": "wait",
+        "Seconds": 0.7
+       }
+      ],
+      [
+       {
+        "Kind": "play",
+        "Unit": "zhangwu",
+        "Motion": "attack",
+        "Seconds": 1.0
+       }
+      ]
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhangwu",
+       "Text": "일단 적의 적과 싸우니 아군이다! 모두 총공격!",
+       "Listener": "all"
+      }
+     ]
+    },
+    {
+     "Kind": "ai",
+     "Targets": [
+      "north",
+      "south"
+     ],
+     "Policy": "assault"
+    }
+   ]
+  },
+  {
    "ID": "guanyu-back",
    "If": [
-    "since:masked-wake\u003e=0",
+    "since:masked-wake>=0",
     "at:guanyu:5",
     "alive:caihe_masked"
    ],

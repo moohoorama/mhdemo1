@@ -1,3 +1,20 @@
+## 2026-12-21 연의 루트 출진 축소 8개 스테이지 밸런스 재조정
+
+- ver5/assets/scenario/hero/stage22.json, stage29r.json, stage30r.json, stage31r.json, stage32r.json, stage34r.json, stage35r.json, stage36r.json: 출진 정원 축소에 맞춰 네임드 장수·전선 구도·기믹은 유지하면서 적 일반병 머릿수와 `Shift`를 재조정하고(B22는 `Allies` 본군/별동대 교차 배치로 6명 출진 시 관우 단독 배치 방지, B29R은 `TurnLimit 25→28`), `rule` AI(`hard · romance`) 기준 B22 `+7`, B29R `+4`, B30R `-2`, B31R `+3`, B32R `+2`, B34R `+5`, B35R `+6`, B36R `+7`로 전 스테이지 목표 난이도 달성 — 줄어든 출진 수에 맞는 전투 난이도와 턴 피로도 균형 확보.
+- result/20261221/romance-sortie-max-reduction/balance-report.md: 12개 스테이지 전후 밸런스 측정·조정 결과 기록.
+
+## 2026-12-21 연의 루트 12개 스테이지 출진 정원(Max) 축소
+
+- ver5/assets/scenario/hero/stage22.json, stage23.json, stage24.json, stage25.json, stage29r.json, stage30r.json, stage31r.json, stage32r.json, stage34r.json, stage35r.json, stage36r.json, stage39r.json: 각 스테이지 `Max`를 B22=6, B23=6, B24=5(+2), B25=6, B29R=7(+1), B30R=6, B31R=6, B32R=6(+2), B34R=6, B35R=6, B36R=8, B39R=10으로 축소 — 중·후반 출진 부대 과다로 인한 조작 피로를 줄이고 후속 밸런스 조정 기준으로 삼기 위함.
+- ver5/assets/scenario/hero/stage25.json, story25.json: B25 전투 명칭을 `신야 전투` → `백하 전투`로 변경 — B23(`신야 전투`)과의 명칭 중복 해소.
+- result/20261221/romance-sortie-max-reduction/report.md: 변경 내역과 B23/B25 명칭 제안 정리.
+
+## 2026-12-21 B22 강하 전투 고순 강제 출전 해제 및 2턴 장무 총공세 이벤트
+
+- ver5/assets/scenario/hero/stage22.json: `Required`·`Groups[1].Required`에서 `gaoshun`을 제거하고 `StandIns`를 삭제했으며, 북측 산적 초기 정책을 `react`로 맞추고 2턴 복면군 등장 직후 장무 대사·공격 모션(`attack`)·총공격 선언과 적군(`north`·`south`) `assault` 전환 이벤트(`zhangwu-charge`) 추가 — 강하 전투 편성 자유도를 높이고 2턴 복면군 등장에 대한 장무의 반응과 적 총공세 연출을 구현.
+- ver5/internal/core/split_sortie_test.go: B22 필수 출전 검증 갱신 및 `TestB22Turn2ZhangWuCharge` 추가 — 고순 강제 해제와 2턴 장무 대사·공격 모션·총공세 AI 전환 회귀 방지.
+- result/20261221/b22-gaoshun-and-zhangwu-event/: B22 출진 화면 캡처, 2턴 장무 이벤트 프레임·MP4 및 검증 리포트 저장.
+
 ## 2026-12-21 적벽 군선 전사자와 본편 타이틀 적용
 
 - ver5/tools/title_reel/redcliff.py, ver5/assets/graphics/title/redcliff/shot.json: 전선 16척 중 5척에 위군 경보병 1·4안의 자세와 선체 기준 위치를 지정 — 불길과 깃대를 피해 갑판에 한 명씩 배치한다.

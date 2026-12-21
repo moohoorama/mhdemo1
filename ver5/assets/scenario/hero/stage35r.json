@@ -23,7 +23,7 @@
  ],
  "Width": 0,
  "Height": 0,
- "Max": 10,
+ "Max": 6,
  "Required": [
   "liubei",
   "huangzhong",
@@ -348,7 +348,8 @@
    "Policy": "react",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "guards"
+   "Class": "guards",
+   "Shift": -0.12
   },
   {
    "Character": "troop_footman",
@@ -359,18 +360,8 @@
    "Policy": "react",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "guards"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 8,
-   "Y": 15,
-   "Rank": "troop",
-   "Group": "zh-camp",
-   "Policy": "react",
-   "Facing": "SW",
-   "Faction": "wei",
-   "Class": "guards"
+   "Class": "guards",
+   "Shift": -0.12
   },
   {
    "Character": "troop_archer",
@@ -381,18 +372,8 @@
    "Policy": "react",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "repeating_crossbow"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 12,
-   "Y": 14,
-   "Rank": "troop",
-   "Group": "zh-camp",
-   "Policy": "react",
-   "Facing": "SW",
-   "Faction": "wei",
-   "Class": "repeating_crossbow"
+   "Class": "repeating_crossbow",
+   "Shift": -0.12
   },
   {
    "Character": "troop_cavalry",
@@ -403,18 +384,8 @@
    "Policy": "react",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "heavy_cavalry"
-  },
-  {
-   "Character": "troop_cavalry",
-   "X": 13,
-   "Y": 17,
-   "Rank": "troop",
-   "Group": "zh-camp",
-   "Policy": "react",
-   "Facing": "SW",
-   "Faction": "wei",
-   "Class": "heavy_cavalry"
+   "Class": "heavy_cavalry",
+   "Shift": -0.12
   },
   {
    "Character": "troop_cavalry",
@@ -425,7 +396,8 @@
    "Policy": "assault",
    "Facing": "NW",
    "Faction": "wei",
-   "Class": "heavy_cavalry"
+   "Class": "heavy_cavalry",
+   "Shift": -0.12
   },
   {
    "Character": "troop_cavalry",
@@ -436,18 +408,8 @@
    "Policy": "assault",
    "Facing": "NW",
    "Faction": "wei",
-   "Class": "heavy_cavalry"
-  },
-  {
-   "Character": "troop_cavalry",
-   "X": 24,
-   "Y": 10,
-   "Rank": "troop",
-   "Group": "xiahou-reinforce",
-   "Policy": "assault",
-   "Facing": "NW",
-   "Faction": "wei",
-   "Class": "heavy_cavalry"
+   "Class": "heavy_cavalry",
+   "Shift": -0.12
   },
   {
    "Character": "troop_footman",
@@ -458,7 +420,8 @@
    "Policy": "assault",
    "Facing": "NW",
    "Faction": "wei",
-   "Class": "guards"
+   "Class": "guards",
+   "Shift": -0.12
   },
   {
    "Character": "troop_footman",
@@ -469,18 +432,8 @@
    "Policy": "assault",
    "Facing": "NW",
    "Faction": "wei",
-   "Class": "guards"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 25,
-   "Y": 10,
-   "Rank": "troop",
-   "Group": "xiahou-reinforce",
-   "Policy": "assault",
-   "Facing": "NW",
-   "Faction": "wei",
-   "Class": "guards"
+   "Class": "guards",
+   "Shift": -0.12
   },
   {
    "Character": "xiahouyuan",
@@ -520,7 +473,8 @@
    "Group": "xiahou-core",
    "Policy": "assault",
    "Facing": "SW",
-   "Faction": "wei"
+   "Faction": "wei",
+   "Shift": -0.12
   },
   {
    "Character": "troop_horse_archer",
@@ -530,17 +484,8 @@
    "Group": "xiahou-core",
    "Policy": "assault",
    "Facing": "SW",
-   "Faction": "wei"
-  },
-  {
-   "Character": "troop_horse_archer",
-   "X": 27,
-   "Y": 7,
-   "Rank": "troop",
-   "Group": "xiahou-core",
-   "Policy": "assault",
-   "Facing": "SW",
-   "Faction": "wei"
+   "Faction": "wei",
+   "Shift": -0.12
   },
   {
    "Character": "troop_cavalry",
@@ -551,18 +496,8 @@
    "Policy": "assault",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "heavy_cavalry"
-  },
-  {
-   "Character": "troop_cavalry",
-   "X": 28,
-   "Y": 10,
-   "Rank": "troop",
-   "Group": "xiahou-core",
-   "Policy": "assault",
-   "Facing": "SW",
-   "Faction": "wei",
-   "Class": "heavy_cavalry"
+   "Class": "heavy_cavalry",
+   "Shift": -0.12
   },
   {
    "Character": "troop_footman",
@@ -573,18 +508,8 @@
    "Policy": "assault",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "guards"
-  },
-  {
-   "Character": "troop_footman",
-   "X": 28,
-   "Y": 11,
-   "Rank": "troop",
-   "Group": "xiahou-core",
-   "Policy": "assault",
-   "Facing": "SW",
-   "Faction": "wei",
-   "Class": "guards"
+   "Class": "guards",
+   "Shift": -0.12
   },
   {
    "Character": "troop_archer",
@@ -595,18 +520,8 @@
    "Policy": "assault",
    "Facing": "SW",
    "Faction": "wei",
-   "Class": "repeating_crossbow"
-  },
-  {
-   "Character": "troop_archer",
-   "X": 29,
-   "Y": 10,
-   "Rank": "troop",
-   "Group": "xiahou-core",
-   "Policy": "assault",
-   "Facing": "SW",
-   "Faction": "wei",
-   "Class": "repeating_crossbow"
+   "Class": "repeating_crossbow",
+   "Shift": -0.12
   },
   {
    "Character": "troop_catapult",
@@ -616,7 +531,8 @@
    "Group": "xiahou-core",
    "Policy": "react",
    "Facing": "SW",
-   "Faction": "wei"
+   "Faction": "wei",
+   "Shift": -0.12
   }
  ],
  "Events": [

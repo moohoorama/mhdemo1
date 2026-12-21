@@ -16,7 +16,7 @@
  ],
  "Width": 0,
  "Height": 0,
- "Max": 10,
+ "Max": 8,
  "Required": [
   "liubei",
   "fazheng",
@@ -201,7 +201,8 @@
    "Group": "wave1-west",
    "Policy": "march",
    "GoalArea": 21,
-   "Facing": "SW"
+   "Facing": "SW",
+   "Shift": -0.05
   },
   {
    "Character": "troop_cavalry",
@@ -209,31 +210,7 @@
    "X": 5,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave1-west",
-   "Policy": "march",
-   "GoalArea": 21,
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "horse_archer",
-   "X": 7,
-   "Y": 9,
-   "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave1-west",
-   "Policy": "march",
-   "GoalArea": 21,
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 6,
-   "Y": 9,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-west",
    "Policy": "march",
    "GoalArea": 21,
@@ -245,7 +222,7 @@
    "X": 8,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-west",
    "Policy": "march",
    "GoalArea": 21,
@@ -258,7 +235,8 @@
    "Rank": "officer",
    "Group": "wave2-west",
    "Policy": "hold",
-   "Facing": "SW"
+   "Facing": "SW",
+   "Shift": -0.05
   },
   {
    "Character": "troop_cavalry",
@@ -266,18 +244,7 @@
    "X": 5,
    "Y": 7,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave2-west",
-   "Policy": "hold",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "royal_guard",
-   "X": 7,
-   "Y": 7,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave2-west",
    "Policy": "hold",
    "Facing": "SW"
@@ -288,7 +255,7 @@
    "X": 5,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave2-west",
    "Policy": "hold",
    "Facing": "SW"
@@ -299,7 +266,7 @@
    "X": 7,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave2-west",
    "Policy": "hold",
    "Facing": "SW"
@@ -319,7 +286,7 @@
    "X": 16,
    "Y": 6,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "caocao-hq",
    "Policy": "react",
    "Facing": "SW"
@@ -330,7 +297,7 @@
    "X": 20,
    "Y": 6,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "caocao-hq",
    "Policy": "react",
    "Facing": "SW"
@@ -342,7 +309,8 @@
    "Rank": "officer",
    "Group": "wave1-center",
    "Policy": "assault",
-   "Facing": "SW"
+   "Facing": "SW",
+   "Shift": -0.05
   },
   {
    "Character": "troop_footman",
@@ -350,29 +318,7 @@
    "X": 16,
    "Y": 11,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave1-center",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "Class": "guards",
-   "X": 18,
-   "Y": 11,
-   "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave1-center",
-   "Policy": "assault",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_footman",
-   "Class": "guards",
-   "X": 15,
-   "Y": 11,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-center",
    "Policy": "assault",
    "Facing": "SW"
@@ -383,7 +329,7 @@
    "X": 17,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-center",
    "Policy": "assault",
    "Facing": "SW"
@@ -394,7 +340,7 @@
    "X": 19,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-center",
    "Policy": "assault",
    "Facing": "SW"
@@ -414,18 +360,7 @@
    "X": 16,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave2-center",
-   "Policy": "hold",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "royal_guard",
-   "X": 18,
-   "Y": 8,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave2-center",
    "Policy": "hold",
    "Facing": "SW"
@@ -436,18 +371,7 @@
    "X": 15,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave2-center",
-   "Policy": "hold",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "Class": "repeating_crossbow",
-   "X": 20,
-   "Y": 8,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave2-center",
    "Policy": "hold",
    "Facing": "SW"
@@ -460,7 +384,8 @@
    "Group": "wave1-east",
    "Policy": "march",
    "GoalArea": 22,
-   "Facing": "SW"
+   "Facing": "SW",
+   "Shift": -0.05
   },
   {
    "Character": "troop_cavalry",
@@ -468,19 +393,7 @@
    "X": 26,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave1-east",
-   "Policy": "march",
-   "GoalArea": 22,
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "heavy_cavalry",
-   "X": 28,
-   "Y": 9,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-east",
    "Policy": "march",
    "GoalArea": 22,
@@ -492,19 +405,7 @@
    "X": 27,
    "Y": 9,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave1-east",
-   "Policy": "march",
-   "GoalArea": 22,
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_archer",
-   "Class": "repeating_crossbow",
-   "X": 29,
-   "Y": 9,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave1-east",
    "Policy": "march",
    "GoalArea": 22,
@@ -517,18 +418,8 @@
    "Rank": "officer",
    "Group": "wave3-east",
    "Policy": "hold",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "royal_guard",
-   "X": 27,
-   "Y": 7,
-   "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave3-east",
-   "Policy": "hold",
-   "Facing": "SW"
+   "Facing": "SW",
+   "Shift": -0.05
   },
   {
    "Character": "troop_cavalry",
@@ -536,7 +427,7 @@
    "X": 29,
    "Y": 7,
    "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave3-east",
    "Policy": "hold",
    "Facing": "SW"
@@ -547,18 +438,7 @@
    "X": 27,
    "Y": 8,
    "Rank": "troop",
-   "Shift": -0.14,
-   "Group": "wave3-east",
-   "Policy": "hold",
-   "Facing": "SW"
-  },
-  {
-   "Character": "troop_cavalry",
-   "Class": "horse_archer",
-   "X": 29,
-   "Y": 8,
-   "Rank": "troop",
-   "Shift": -0.14,
+   "Shift": -0.22,
    "Group": "wave3-east",
    "Policy": "hold",
    "Facing": "SW"
