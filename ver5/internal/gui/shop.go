@@ -259,7 +259,11 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 	if picked != nil && trade != nil {
 		verb = fmt.Sprintf("%d개 %s", v.n, verb)
 	}
-	g.overlayActs = append(g.overlayActs, action{verb, true, trade})
+	shopRole := "item"
+	if v.sell {
+		shopRole = "wait"
+	}
+	g.overlayActs = append(g.overlayActs, action{label: verb, main: true, click: trade, role: shopRole})
 }
 
 // shopGainStrip shows, for equipment on the buy tab, the officers whose stats would rise by wearing it,
@@ -437,7 +441,7 @@ func (g *Game) shopUpgradeBody(dst *ebiten.Image, o core.Observation, v *shopVie
 		}
 		g.label(dst, msg, float64(box.Max.X-16)-g.width(msg, 14), float64(box.Max.Y-40), 14, col)
 	}
-	g.overlayActs = append(g.overlayActs, action{"강화하기", true, doUpgrade})
+	g.overlayActs = append(g.overlayActs, action{label: "강화하기", main: true, click: doUpgrade, role: "item"})
 }
 
 // itemDesc is what a thing does, equipment or item.

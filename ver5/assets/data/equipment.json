@@ -1502,6 +1502,24 @@
    "Traits": [
     "hit_root"
    ]
+  },
+  "fireproof_robe": {
+   "Name": "화완복",
+   "Desc": "불에 던져도 타지 않는다는 전설의 화완포로 지은 옷. 화덕성군: 화염 책략의 피해·치명타·불씨를 막고, 불씨 위에서 차례를 시작해도 병력이 줄지 않는다.",
+   "Slot": "armor",
+   "Type": "any",
+   "Icon": "fireproof_robe",
+   "Bonus": [
+    0,
+    3,
+    2,
+    0,
+    0,
+    1
+   ],
+   "Traits": [
+    "fire_star"
+   ]
   }
  }
 }

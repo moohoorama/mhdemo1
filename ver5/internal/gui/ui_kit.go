@@ -88,8 +88,13 @@ func (g *Game) mBtn(dst *ebiten.Image, r image.Rectangle, label string, main boo
 	g.label(dst, label, tx, ty, sz, fg)
 }
 
-// roleBtn draws a semantic-colored wood-textured 9-slice button ("item" green, "gold" slate-blue, "atk" crimson, etc.).
+// roleBtn draws a semantic-colored wood-textured 9-slice button ("item" green, "gold" slate-blue,
+// "deputy" deputy-blue, "atk" crimson, "wait" amber, "info" neutral slate, "cancel" dark charcoal, "end" warm crimson).
 func (g *Game) roleBtn(dst *ebiten.Image, r image.Rectangle, label, tag, role string, click func()) {
+	g.roleBtnStyled(dst, r, label, tag, role, false, click)
+}
+
+func (g *Game) roleBtnStyled(dst *ebiten.Image, r image.Rectangle, label, tag, role string, goldRim bool, click func()) {
 	if tag == "" {
 		tag = label
 	}
@@ -99,18 +104,29 @@ func (g *Game) roleBtn(dst *ebiten.Image, r image.Rectangle, label, tag, role st
 		baseC, rimC, titleC = uiTheme.ItemBg, uiTheme.ItemRim, uiTheme.ItemTitle
 	case "gold":
 		baseC, rimC, titleC = uiTheme.GoldBg, uiTheme.GoldRim, uiTheme.GoldTitle
+	case "deputy":
+		baseC, rimC, titleC = color.NRGBA{R: 34, G: 62, B: 86, A: 255}, depRim, depInk
 	case "atk":
 		baseC, rimC, titleC = uiTheme.AtkBg, uiTheme.AtkRim, uiTheme.AtkTitle
 	case "wait":
 		baseC, rimC, titleC = uiTheme.WaitBg, uiTheme.WaitRim, uiTheme.WaitTitle
+	case "info":
+		baseC, rimC, titleC = uiTheme.InfoBg, uiTheme.InfoRim, uiTheme.InfoTitle
+	case "cancel":
+		baseC, rimC, titleC = uiTheme.CancelBg, uiTheme.CancelRim, uiTheme.CancelTitle
+	case "end":
+		baseC, rimC, titleC = uiTheme.EndBg, uiTheme.EndRim, uiTheme.EndTitle
 	}
 	if click != nil {
 		g.addButton(r, tag, click)
+		if goldRim {
+			rimC = gold
+		}
 		if hovered(r) {
 			rimC = gold
 		}
 	} else {
-		baseC.A, rimC.A, titleC.A = 135, 130, 145
+		baseC, rimC, titleC = uiTheme.BtnDisabled, uiTheme.WellRim, uiTheme.BtnDisFg
 	}
 	var tex *ebiten.Image
 	var mean float64
@@ -127,7 +143,9 @@ func (g *Game) roleBtn(dst *ebiten.Image, r image.Rectangle, label, tag, role st
 		strokeRect(dst, float32(r.Min.X)+.5, float32(r.Min.Y)+.5, float32(r.Dx()-1), float32(r.Dy()-1), 1, rimC)
 	}
 	sz := 14.0
-	if r.Dy() < 30 {
+	if r.Dy() >= 42 {
+		sz = 15.0
+	} else if r.Dy() < 30 {
 		sz = 12.0
 	}
 	tx := float64(r.Min.X) + (float64(r.Dx())-g.width(label, sz))/2
@@ -141,6 +159,16 @@ type action struct {
 	label string
 	main  bool
 	click func()
+	role  string // optional semantic role for roleBtn ("item", "deputy", "atk", "wait", "info", "cancel", "end")
+}
+
+// actionBtn draws one action button using its semantic role when set, else mBtn.
+func (g *Game) actionBtn(dst *ebiten.Image, r image.Rectangle, label string, a action) {
+	if a.role != "" {
+		g.roleBtnStyled(dst, r, label, a.label, a.role, a.main, a.click)
+		return
+	}
+	g.mBtn(dst, r, label, a.main, a.click)
 }
 
 // actionRow draws the actions in a row touchH high ending at right, y, the last one rightmost, and gives the row's
@@ -150,17 +178,17 @@ func (g *Game) actionRow(dst *ebiten.Image, right, y int, acts ...action) int {
 	for i := len(acts) - 1; i >= 0; i-- {
 		a := acts[i]
 		w := max(96, int(g.width(a.label, 15))+36)
-		g.mBtn(dst, image.Rect(x-w, y, x, y+touchH), a.label, a.main, a.click)
+		g.actionBtn(dst, image.Rect(x-w, y, x, y+touchH), a.label, a)
 		x -= w + 8
 	}
 	return x + 8
 }
 
 // closeGap is the space between 닫기 and the actions to its left.
-const closeGap = 24
+const closeGap = 30
 
-// closeRow is a window's bottom row ending at right, y: 닫기 always at the far right, and left of it, a little
-// apart, the window's actions, the main one nearest 닫기. It gives the row's left edge.
+// closeRow is a window's bottom row ending at right, y: 닫기 always at the far right in dark cancel style, and left
+// of it, across a divider, the window's actions, the main one nearest 닫기. It gives the row's left edge.
 func (g *Game) closeRow(dst *ebiten.Image, right, y int, close func(), acts ...action) int {
 	return g.endRow(dst, right, y, "닫기", close, acts...)
 }
@@ -171,16 +199,18 @@ func (g *Game) endRow(dst *ebiten.Image, right, y int, end string, close func(),
 		labels := actionLabels(end, acts)
 		rects := g.spanRects(right-g.rowSpan, right, y, labels)
 		for i, a := range acts {
-			g.mBtn(dst, rects[i], ellipsis(g, a.label, 15, rects[i].Dx()-12), a.main, a.click)
+			g.actionBtn(dst, rects[i], ellipsis(g, a.label, 15, rects[i].Dx()-12), a)
 		}
 		last := rects[len(rects)-1]
-		g.mBtn(dst, last, end, false, close)
+		g.roleBtn(dst, last, end, end, "cancel", close)
 		return rects[0].Min.X
 	}
-	g.mBtn(dst, image.Rect(right-96, y, right, y+touchH), end, false, close)
+	g.roleBtn(dst, image.Rect(right-96, y, right, y+touchH), end, end, "cancel", close)
 	if len(acts) == 0 {
 		return right - 96
 	}
+	sepX := float32(right - 96 - closeGap/2)
+	rect(dst, sepX, float32(y+8), 1, float32(touchH-16), goldDim)
 	return g.actionRow(dst, right-96-closeGap, y, acts...)
 }
 
@@ -768,6 +798,12 @@ func (g *Game) traitLockReason(of *core.Character, e traitEntry) string {
 		targetID = e.nextID
 	}
 	t := g.S.Data.Traits[targetID]
+	if t.Cost <= 0 {
+		if e.have && e.nextID != "" {
+			return fmt.Sprintf("%d단계는 장비로만 얻을 수 있습니다", e.stage+1)
+		}
+		return "장비로만 얻을 수 있습니다"
+	}
 	if of != nil && t.MinClassTier > 0 {
 		if cl, ok := g.S.Data.Classes[of.Class]; ok && cl.Tier < t.MinClassTier {
 			tierName := "중급"
@@ -950,6 +986,12 @@ func (g *Game) shelvesOf(of *core.Character) []shelf {
 		}
 	}
 	have := slices.Clone(of.Learned)
+	if of.TraitsOverride != nil {
+		have = append(have, *of.TraitsOverride...)
+	}
+	if f := g.S.Data.FreeTrait(of.Class); f != "" {
+		have = append(have, f)
+	}
 	for _, id := range equip {
 		have = append(have, g.S.Data.Equipment[id].Traits...)
 	}
@@ -969,6 +1011,10 @@ func (g *Game) shelvesOf(of *core.Character) []shelf {
 			for _, id := range dep.Learned {
 				depHas[id] = true
 				depGroup[g.S.Data.TraitGroup(id)] = true
+			}
+			if f := g.S.Data.FreeTrait(dep.Class); f != "" {
+				depHas[f] = true
+				depGroup[g.S.Data.TraitGroup(f)] = true
 			}
 		}
 	}

@@ -46,7 +46,7 @@ func main() {
 		roster, _ := sortie(d, st)
 		for _, id := range roster {
 			if _, ok := lv[id]; !ok {
-				lv[id] = float64(max(d.Characters[id].Level, R.JoinLevel(st.Order, shift)))
+				lv[id] = float64(R.FirstJoinLevel(max(d.Characters[id].Level, R.JoinLevel(st.Order, shift))))
 			}
 		}
 		troop := L + int(math.Round((R.RankLead["troop"]+diff.EnemyShift)*float64(L+R.StatLevelBase)))

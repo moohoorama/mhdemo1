@@ -70,9 +70,26 @@ func (e *Engine) fireEvent(stage content.Stage, ev content.BattleEvent) bool {
 
 func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 	var spawns []content.Spawn
-	for _, a := range ev.Do {
+	reservePicks := map[int][]content.Spawn{}
+	picked := map[string]bool{}
+	for idx, a := range ev.Do {
 		if a.Kind == "spawn" || a.Kind == "join" {
 			spawns = append(spawns, a.Spawns...)
+		} else if a.Kind == "join_reserve" && a.To != nil {
+			var list []content.Spawn
+			for _, id := range e.state.Deployment {
+				if a.Count > 0 && len(list) >= a.Count {
+					break
+				}
+				o := e.char(id)
+				if o == nil || o.Dead || e.unit(id) != nil || e.reserved(id) || picked[id] {
+					continue
+				}
+				picked[id] = true
+				list = append(list, content.Spawn{Character: id, X: a.To.X, Y: a.To.Y, Facing: a.Facing})
+			}
+			reservePicks[idx] = list
+			spawns = append(spawns, list...)
 		}
 	}
 	placements, ok := e.placeSpawns(stage, spawns)
@@ -80,7 +97,7 @@ func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 		return false
 	}
 	next := 0
-	for _, a := range ev.Do {
+	for idx, a := range ev.Do {
 		switch a.Kind {
 		case "spawn":
 			for _, sp := range a.Spawns {
@@ -111,6 +128,26 @@ func (e *Engine) runEvent(stage content.Stage, ev content.BattleEvent) bool {
 				e.faceObjective(u, nil)
 				snapshot := copyOf(*u)
 				e.events = append(e.events, Event{Kind: "unit-arrival", Actor: u.ID, Unit: &snapshot})
+			}
+		case "join_reserve":
+			var firstID string
+			for _, sp := range reservePicks[idx] {
+				p := placements[next]
+				next++
+				u := e.spawn(sp.Character, sp.Character, "ally", p.X, p.Y, sp)
+				e.faceObjective(u, nil)
+				snapshot := copyOf(*u)
+				e.events = append(e.events, Event{Kind: "unit-arrival", Actor: u.ID, Unit: &snapshot})
+				if firstID == "" {
+					firstID = u.ID
+				}
+			}
+			if firstID != "" && a.Speech != "" {
+				line := content.Speech{Actor: firstID, Text: a.Speech, Listener: a.Listener}
+				if u := e.unit(firstID); u != nil {
+					e.said(u, line.Text, line.Listener)
+				}
+				e.events = append(e.events, Event{Kind: "speech", Speech: []content.Speech{line}})
 			}
 		case "buff":
 			turns := a.Turns

@@ -262,6 +262,16 @@ func (d *Data) Validate() error {
 				return fmt.Errorf("character %s: learn trait %s is not learnable", id, t)
 			}
 		}
+		for _, cond := range c.JoinLearnIf {
+			if err := d.validateCond(cond, nil); err != nil {
+				return fmt.Errorf("character %s: join learning: %w", id, err)
+			}
+		}
+		for i, t := range c.JoinLearn {
+			if !c.Playable || r.LearnCost <= 0 || !learnable(t) || contains(c.JoinLearn[:i], t) {
+				return fmt.Errorf("character %s: invalid join trait %q", id, t)
+			}
+		}
 		for _, t := range c.PlanSkip {
 			if _, ok := d.Traits[t]; !ok {
 				return fmt.Errorf("character %s: plan skip of unknown trait %s", id, t)
@@ -427,6 +437,13 @@ func (d *Data) Validate() error {
 			}
 		case "end":
 		case "join", "leave":
+			if n.InheritOn != "" {
+				from := nodes[n.InheritOn]
+				if n.Kind != "join" || from.Kind != "leave" || from.Event == "" || from.Character == n.Character ||
+					d.Characters[from.Character].Class != d.Characters[n.Character].Class {
+					return fmt.Errorf("node %s: invalid inheritance from %q", n.ID, n.InheritOn)
+				}
+			}
 			if !d.Characters[n.Character].Playable {
 				return fmt.Errorf("node %s joins %s", n.ID, n.Character)
 			}

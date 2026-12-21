@@ -37,7 +37,7 @@ func TestV6S_Points(t *testing.T) {
 		yi := e.char("yiji")
 		require.NotNil(t, yi)
 		assert.Equal(t, x.Sub("yiji").Int("level"), yi.Level)
-		assert.Equal(t, x.Sub("yiji").Int("points"), yi.Points, "39 × 100")
+		assert.Equal(t, x.Sub("yiji").Int("points"), yi.Points, "40 × 100 − 2 × 1000")
 
 		d := v6StoryData(t)
 		d.Nodes = append(slices.Clone(d.Nodes), content.Node{ID: "v6s-join-jianyong", Kind: "join", Character: "jianyong", Next: "c07-battle"})

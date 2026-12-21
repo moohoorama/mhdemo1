@@ -24,10 +24,14 @@ const (
 	titleCoalition
 	titleXuzhou
 	titleBaimen
+	titleGuandu
 	titleLongzhong
+	titleXiangyang
 	titleRedCliff
+	titleJiameng
 	titleChase
 	titleFlood
+	titleYiling
 )
 
 // The furthest eligible loop wins across chronicle entries, regardless of file order.
@@ -50,14 +54,24 @@ func (g *Game) titleProgress() titleMode {
 		if !reached[w.Node] {
 			continue
 		}
-		if w.Chapter >= 38 && strings.HasSuffix(w.Act, "-연의") && r.Flood != nil && g.mapArt(r.Flood.Map) != nil {
-			return titleFlood
+		romance := strings.HasSuffix(w.Act, "-연의")
+		if romance && (w.Chapter > 40 || w.Chapter == 40 && w.Stage != "") {
+			return titleYiling
 		}
-		// The fleet burns in the romance route only, after the chapter 27 battle.
-		if strings.HasSuffix(w.Act, "-연의") && (w.Chapter > 27 || w.Chapter == 27 && w.Recap) {
+		if romance && w.Chapter >= 38 && r.Flood != nil && g.mapArt(r.Flood.Map) != nil {
+			mode = titleFlood
+			continue
+		}
+		if strings.HasSuffix(w.Act, "-가상") && (w.Chapter > 27 || w.Chapter == 27 && (w.Stage != "" || w.Recap)) {
+			mode = max(mode, titleXiangyang)
+		} else if romance && (w.Chapter > 33 || w.Chapter == 33 && (w.Stage != "" || w.Recap)) {
+			mode = max(mode, titleJiameng)
+		} else if romance && (w.Chapter > 27 || w.Chapter == 27 && w.Recap) {
 			mode = max(mode, titleRedCliff)
 		} else if w.Chapter >= 24 {
 			mode = max(mode, titleLongzhong)
+		} else if w.Chapter >= 19 {
+			mode = max(mode, titleGuandu)
 		} else if w.Chapter >= 16 {
 			mode = max(mode, titleBaimen)
 		} else if w.Chapter >= 12 {
@@ -66,7 +80,7 @@ func (g *Game) titleProgress() titleMode {
 			mode = max(mode, titleCoalition)
 		}
 		if g.reel.previewDangyang && (w.Chapter >= 27 || w.Chapter == 26 && strings.HasSuffix(w.Act, "-가상")) {
-			mode = titleChase
+			mode = max(mode, titleChase)
 		}
 	}
 	if mode == titleChase && (r.Chase == nil || g.mapArt(r.Chase.Map) == nil) {
@@ -82,6 +96,10 @@ type titleReel struct {
 	coalition       *titleCoalitionState
 	xuzhou          *titleXuzhouState
 	baimen          *titleBaimenState
+	guandu          *guanduShot
+	jiameng         *jiamengShot
+	yiling          *yilingShot
+	xiangyang       *xiangyangShot
 	redCliff        *redCliffShot
 	changban        *titleChangban
 	hullShadow      Sprite
@@ -180,6 +198,11 @@ func (r *titleReel) looping() bool {
 }
 
 func (r *titleReel) disposeLive() {
+	r.yiling = nil
+	if r.xiangyang != nil {
+		r.xiangyang.dispose()
+		r.xiangyang = nil
+	}
 	if r.coalition != nil {
 		r.coalition.dispose()
 		r.coalition = nil
@@ -191,6 +214,14 @@ func (r *titleReel) disposeLive() {
 	if r.baimen != nil {
 		r.baimen.dispose()
 		r.baimen = nil
+	}
+	if r.guandu != nil {
+		r.guandu.dispose()
+		r.guandu = nil
+	}
+	if r.jiameng != nil {
+		r.jiameng.dispose()
+		r.jiameng = nil
 	}
 	if r.redCliff != nil {
 		r.redCliff.hull.Image.Deallocate()
@@ -242,6 +273,39 @@ func (g *Game) updateTitleReel(dt float64) {
 		case titleBaimen:
 			r.baimen = g.newTitleBaimen()
 			return
+		case titleGuandu:
+			shot, err := g.openGuandu()
+			if err != nil {
+				log.Printf("title: Guandu: %v", err)
+				r.mode = titleBaimen
+				r.baimen = g.newTitleBaimen()
+			} else {
+				r.guandu = shot
+				r.scene = g.scene
+			}
+			return
+		case titleYiling:
+			shot := &yilingShot{}
+			if err := shot.load(g); err == nil {
+				r.yiling, r.scene = shot, g.scene
+				return
+			} else {
+				log.Printf("title: Yiling: %v", err)
+			}
+			r.mode = titleDefault
+			if r.reel.Flood != nil && g.mapArt(r.reel.Flood.Map) != nil {
+				r.mode = titleFlood
+			}
+		case titleJiameng:
+			shot, err := g.openJiameng()
+			if err == nil {
+				r.jiameng = shot
+				r.scene = g.scene
+				return
+			}
+			log.Printf("title: Jiameng: %v", err)
+			r.mode = titleRedCliff
+			fallthrough
 		case titleRedCliff:
 			shot, err := g.openRedCliff()
 			if err != nil {
@@ -253,6 +317,17 @@ func (g *Game) updateTitleReel(dt float64) {
 			}
 			r.scene = g.scene
 			return
+		case titleXiangyang:
+			shot := &xiangyangShot{}
+			if err := shot.load(g); err == nil {
+				r.xiangyang, r.scene = shot, g.scene
+				return
+			} else {
+				log.Printf("title: Xiangyang: %v", err)
+			}
+			shot.dispose()
+			r.mode = titleLongzhong
+			fallthrough
 		case titleLongzhong:
 			g.openLongzhong()
 			r.scene = g.scene
@@ -273,10 +348,18 @@ func (g *Game) updateTitleReel(dt float64) {
 			frames = titleXuzhouFrames
 		case titleBaimen:
 			frames = titleBaimenFrames
+		case titleGuandu:
+			frames = guanduFrames
 		case titleLongzhong:
 			frames = titleLongzhongFrames
+		case titleJiameng:
+			frames = jiamengFrames
 		case titleRedCliff:
 			frames = redCliffFrames
+		case titleXiangyang:
+			frames = xiangyangFrames
+		case titleYiling:
+			frames = yilingFrames
 		case titleFlood:
 			frames = titleFloodFrames
 		case titleChase:
@@ -430,10 +513,18 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 		r.xuzhou.draw(r.film, g, r.t)
 	case r.baimen != nil:
 		r.baimen.draw(r.film, g, r.t)
+	case r.guandu != nil:
+		r.guandu.draw(g, r.film, int(math.Round(r.t*60)))
 	case r.mode == titleLongzhong:
 		g.drawLongzhong(r.film)
+	case r.jiameng != nil:
+		r.jiameng.draw(g, r.film, int(math.Round(r.t*60)))
 	case r.redCliff != nil:
 		r.redCliff.draw(g, r.film, int(math.Round(r.t*60)))
+	case r.xiangyang != nil:
+		r.xiangyang.draw(g, r.film, int(math.Round(r.t*60))%xiangyangFrames)
+	case r.yiling != nil:
+		r.yiling.draw(g, r.film, int(math.Round(r.t*60))%yilingFrames)
 	case r.mode == titleFlood:
 		g.drawFancheng(r.film)
 	case r.mode == titleChase:

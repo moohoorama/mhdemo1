@@ -1,0 +1,173 @@
+{
+ "Scenes": {
+  "c40r-chengdu": {
+   "Map": "S_hall",
+   "Music": "mystical-china",
+   "Nodes": ["c40r-chengdu", "c40r-a01", "c40r-a02", "c40r-a03", "c40r-a04", "c40r-a05", "c40r-a06"],
+   "Cast": {
+    "제갈량": {"At": [3, 2], "Face": "SW"},
+    "마량": {"At": [3, 6], "Face": "NE", "Off": true}
+   },
+   "Beats": {
+    "c40r-a01": [
+     [
+      [{"Actor": "마량", "Move": [3, 4], "Enter": [3, 7], "Speed": 2.2}],
+      [{"Actor": "마량", "Face": "NE", "Play": "action"}]
+     ]
+    ],
+    "c40r-a02": [
+     [
+      [{"Actor": "제갈량", "Move": [3, 3], "Face": "SW", "Speed": 2.0}],
+      [{"Actor": "제갈량", "Emote": "!"}]
+     ]
+    ],
+    "c40r-a04": [
+     [
+      [{"Actor": "제갈량", "Face": "SE", "Emote": "…"}]
+     ]
+    ],
+    "c40r-a05": [
+     [
+      [{"Actor": "제갈량", "Face": "SW", "Play": "action"}]
+     ]
+    ],
+    "c40r-a06": [
+     [
+      [{"Actor": "마량", "Face": "NE", "Play": "action"}],
+      [{"Actor": "마량", "Move": [3, 7], "Exit": true, "Speed": 2.6}]
+     ]
+    ]
+   }
+  },
+  "c40r-tent": {
+   "Map": "S_tent_mid",
+   "Music": "mystical-china",
+   "Time": "night",
+   "Nodes": ["c40r-tent", "c40r-t01", "c40r-t02"],
+   "Cast": {
+    "유비": {"At": [3, 2], "Face": "SW"},
+    "황충": {"At": [1.75, 2.25], "Face": "SE"},
+    "전령": {"At": [3, 4.75], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true}
+   },
+   "Beats": {
+    "c40r-t01": [
+     [
+      [{"Actor": "전령", "Move": [3, 3.5], "Enter": [3, 4.75], "Speed": 2.8}],
+      [{"Actor": "전령", "Face": "NE", "Emote": "!"}, {"Actor": "유비", "Emote": "!"}, {"Actor": "황충", "Look": "전령"}]
+     ]
+    ],
+    "c40r-t02": [
+     [
+      [{"Actor": "유비", "Face": "SW", "Play": "action"}],
+      [{"Actor": "유비", "Move": [3, 4.75], "Exit": true, "Speed": 2.6}, {"Actor": "황충", "Move": [2.5, 4.75], "Exit": true, "Speed": 2.6, "After": 0.2}]
+     ]
+    ]
+   }
+  },
+  "c40r-fire": {
+   "Map": "S_yiling_forest_camp",
+   "Music": "mystical-china",
+   "Time": "night",
+   "Nodes": ["c40r-fire", "c40r-f01", "c40r-f02", "c40r-f03", "c40r-f04", "c40r-f05"],
+   "Ambient": [
+    {"CamAt": [13, 11]},
+    {"Effect": "fire", "At": [9.5, 8]},
+    {"Effect": "smoke", "At": [9.8, 7.5]},
+    {"Effect": "fire", "At": [16.5, 8]},
+    {"Effect": "smoke", "At": [16.8, 7.5]},
+    {"Effect": "smallfire", "At": [8.5, 12]},
+    {"Effect": "smoke", "At": [8.8, 11.5]},
+    {"Effect": "fire", "At": [17, 12.5]},
+    {"Effect": "smoke", "At": [17.2, 12]},
+    {"Effect": "smallfire", "At": [11, 14.5]},
+    {"Effect": "smallfire", "At": [15, 14.5]}
+   ],
+   "Cast": {
+    "유비": {"At": [13, 10], "Face": "SW"},
+    "황충": {"At": [12, 11], "Face": "SE"},
+    "촉병#1": {"At": [10.5, 12], "Face": "NE", "Faction": "shu", "Sprite": "guards"},
+    "촉병#2": {"At": [15, 12], "Face": "NW", "Faction": "shu", "Sprite": "light_infantry"}
+   },
+   "Beats": {
+    "c40r-f01": [
+     [
+      [{"Actor": "유비", "Move": [13, 11], "Face": "SW", "Speed": 2.2}],
+      [{"Actor": "유비", "Play": "action", "Emote": "!"}, {"Actor": "촉병#1", "Say": "화공이다! 오군이 덮쳤다!"}, {"Actor": "촉병#2", "Say": "진채가 불탄다!"}]
+     ]
+    ],
+    "c40r-f02": [
+     [
+      [{"Actor": "황충", "Move": [12.5, 11.25], "Face": "NE", "Speed": 2.2}, {"Actor": "유비", "Look": "황충"}]
+     ]
+    ],
+    "c40r-f03": [
+     [
+      [{"Actor": "유비", "Look": "황충", "Play": "action"}]
+     ]
+    ],
+    "c40r-f04": [
+     [
+      [{"Actor": "황충", "Look": "유비", "Play": "action"}]
+     ]
+    ],
+    "c40r-f05": [
+     [
+      [{"Actor": "유비", "Face": "NW", "Emote": "…"}],
+      [{"Actor": "유비", "Move": [8.5, 11], "Face": "NW", "Speed": 2.4}, {"Actor": "황충", "Move": [9.5, 11.25], "Face": "NW", "Speed": 2.4, "After": 0.15}]
+     ]
+    ]
+   }
+  },
+  "c40r-baidi": {
+   "Map": "S_baidi_room",
+   "Music": "suno-farewell",
+   "Time": "night",
+   "Nodes": ["c40r-baidi", "c40r-e01", "c40r-e02", "c40r-e03", "c40r-e04", "c40r-e05", "c40r-e06", "c40r-e07", "c40r-e08", "c40r-e09", "c40r-e10", "c40r-e11", "c40r-e12", "c40r-end"],
+   "Ambient": [{"CamAt": [3, 2]}],
+   "Cast": {
+    "유비": {"At": [2, 1], "Face": "SE", "Hold": true, "Pose": "sit"},
+    "제갈량": {"At": [2, 2.25], "Face": "NE", "Off": true},
+    "조운": {"At": [3.25, 2.25], "Face": "NW", "Off": true}
+   },
+   "Beats": {
+    "c40r-e01": [
+     [
+      [{"Actor": "제갈량", "Move": [2, 2.25], "Via": [[3, 4]], "Enter": [3, 7], "Speed": 1.6}, {"Actor": "조운", "Move": [3.25, 2.25], "Via": [[3.5, 4]], "Enter": [3.5, 7], "Speed": 1.6, "After": 0.35}],
+      [{"Actor": "제갈량", "Face": "NE"}, {"Actor": "조운", "Face": "NW"}]
+     ]
+    ],
+    "c40r-e03": [
+     [
+      [{"Actor": "제갈량", "Emote": "…"}, {"Actor": "조운", "Emote": "…"}]
+     ]
+    ],
+    "c40r-e05": [
+     [
+      [{"Actor": "제갈량", "Play": "action"}]
+     ]
+    ],
+    "c40r-e06": [
+     [
+      [{"Actor": "제갈량", "Face": "SE"}],
+      [{"Actor": "제갈량", "Face": "NE"}]
+     ]
+    ],
+    "c40r-e09": [
+     [
+      [{"Actor": "제갈량", "Pose": "prostrate"}]
+     ]
+    ],
+    "c40r-e10": [
+     [
+      [{"Actor": "조운", "Face": "NW", "Play": "action"}]
+     ]
+    ],
+    "c40r-e12": [
+     [
+      [{"Actor": "제갈량", "Emote": "…"}, {"Actor": "조운", "Emote": "…"}]
+     ]
+    ]
+   }
+  }
+ }
+}

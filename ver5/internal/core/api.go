@@ -432,7 +432,9 @@ func (e *Engine) SetDifficulty(id string) error {
 
 // Restore rebuilds an engine from a state saved with this data; one saved before the data changed, or under
 // the rules before the ver6 growth reform, fails with ChangedContent, which RestoreChanged takes anyway.
-func Restore(d *content.Data, s State) (*Engine, error) { return reported(restore(d, cloneState(s), true)) }
+func Restore(d *content.Data, s State) (*Engine, error) {
+	return reported(restore(d, cloneState(s), true))
+}
 
 func slotMatches(equipSlot, slot string) bool {
 	return equipSlot == slot || (equipSlot == "accessory" && slot == "accessory2")
@@ -613,6 +615,8 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 		switch _, cl := d.Classes[o.Class]; {
 		case !ok:
 			return bad("character %s: unknown def %q", o.ID, o.Def)
+		case o.TraitSource != "" && (!d.Characters[o.TraitSource].Playable || d.Characters[o.TraitSource].Class != def.Class):
+			return bad("character %s: invalid trait source %q", o.ID, o.TraitSource)
 		case !cl:
 			return bad("character %s: unknown class %q", o.ID, o.Class)
 		case o.Temp != (def.Template || o.Placement):
@@ -686,7 +690,8 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 		}
 	}
 	deploy := map[string]bool{}
-	if len(s.Deployment) < 1 {
+	// A whole detachment can leave between battles. The next battle fills its required slots.
+	if len(s.Deployment) < 1 && (s.Phase != "scenario" || d.Node(s.Node).Kind == "battle") {
 		return bad("no one deployed")
 	}
 	reserve := d.Stages[s.Stage].Reserve // they sortie on top of Max and stand on no cell until a join event calls them in
@@ -926,8 +931,10 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 			}
 		}
 		var errs []error
+		startOnField := d.Stages[s.Stage].StartOnField
 		for id := range deploy {
-			if !ids[id] && s.Phase != "deployment" && !contains(reserve, id) {
+			held := contains(reserve, id) || len(startOnField) > 0 && !contains(startOnField, id)
+			if !ids[id] && s.Phase != "deployment" && !held {
 				errs = append(errs, soft("CorruptSave", "deployed %s has no unit", id))
 			}
 		}
@@ -1341,7 +1348,7 @@ func (e *Engine) Ranges(id string) Ranges {
 		}
 	}
 	const (
-		bitMove   uint8 = 1 << iota
+		bitMove uint8 = 1 << iota
 		bitAttack
 		bitSpell
 		bitStrike

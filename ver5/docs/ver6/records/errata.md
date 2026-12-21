@@ -91,3 +91,14 @@
 - 바이트 확인: expected-X.json에서 바뀐 사례는 X-reprisal-1 하나(JSON 대조: 다른 30사례·머리 필드 동일, 텍스트 diff 4곳 모두 이 사례 안). 변경 전 사본 `verify-final/before-errata/expected-X.before-E11.json`(= frozen/supplement2/expected-X.json과 같은 내용).
 - 확인: `V6_COVERAGE=1 go test ./internal/core -run 'TestV6X_ReprisalScope|TestV6X_SweepLead|TestV6C_|TestV6Coverage'` PASS — X-reprisal-1·2·3, C-reprisal-5, X-terrain_use-1, TestV6Coverage. 엔진 변경 없음(D-761로 D-316 패치는 되돌려져 있음).
 - SHA256-after: 89f736260c49e4e9bc7cc8a1b1133f727df72f41658e1983e2d754c1fb36b89a  expected-X.json
+
+## 2026-12-21 개편 이후 사용자 결정 · 궁기병 근접사격
+
+- 기존 동결 설계의 오류 수정과 별개로, 사용자 요청에 따라 현재 학습 규칙이 바뀌었다. 동결 사본은 유지한다.
+- S-4-1 궁기병 Pool과 S-5-1 궁기병·노기병 30레벨 일반병 계획의 rough_terrain을 close_shot으로 바꾼다. 양쪽 모두 1,000점 단일 학습이므로 합계는 같다.
+- SHA256-after: 3af7de4c2f6262d1af733a394dabaca02eea3e334003e71829f1a87b5b2ef4b0  expected-S.json
+
+## 2026-12-21 최종 배정 · 궁기병 화시와 노기병 근접사격
+
+- 사용자가 앞선 배정을 변경했다. S-4-1 및 S-5-1에서 궁기병 학습과 두 병종의 30레벨은 fire_arrow_art, 노기병 학습과 40레벨은 close_shot이다. 기존 rough_terrain과 suppress_shot을 각각 교체하고 동결 사본은 유지한다.
+- SHA256-after: 86552f25d363c33095df52d507cb0163382f64eb582f339e1f0a21827e3766b3  expected-S.json

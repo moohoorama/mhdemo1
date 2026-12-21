@@ -88,6 +88,7 @@ const (
 	FxMove               = "move"                 // movement points
 	FxMountMove          = "mount_move"           // movement points while the unit is mounted
 	FxIgnoreMoveCost     = "ignore_move_cost"     // terrain never slows
+	FxIgnoreTileState    = "ignore_tile_state"    // ignores harmful tile state penalties (embers, puddles, rubble)
 	FxIgnoreZOC          = "ignore_zoc"           // zone of control never stops
 	FxHaste              = "haste"                // each turn, a movement buff of this many points
 	FxAuraHaste          = "aura_haste"           // each turn, a movement buff of this many points on the allies around it
@@ -237,7 +238,7 @@ func init() {
 		FxMissHalf, FxOutnumbered, FxCompanions, FxFormationDefense, FxRangedDefense, FxMeleeWard, FxMobileAttack, FxMobileGuard, FxRangePower, FxDenseFire, FxCastleDefenseMind, FxReprisal, FxStatIncrease, FxLone, FxChargePower, FxChargeShock, FxChargeAccuracy, FxMountedShot, FxOpening,
 		FxDesperate, FxGrit, FxHoldGround, FxRangedSure, FxRout,
 		FxHitDebuff, FxTurnBuff, FxCrush, FxScorn, FxImmune, FxAuraBuff, FxBulwark, FxCritImmune, FxRangedImmune, FxRangedWard, FxMagicWard, FxCounterWard, FxStartMana, FxReflect, FxReflectStatus,
-		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxPalmRange, FxCloseShot, FxSpellRange,
+		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreTileState, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxPalmRange, FxCloseShot, FxSpellRange,
 		FxSpellSure, FxConfusionSure, FxSpellSlow, FxSpellRoot, FxSpellStat, FxDebuffTurns, FxCritConfusion, FxRangedSlow, FxManaDrain, FxStillRecovery, FxAuraCleanStats, FxHPScale, FxMPScale, FxPhysicalWard, FxLowHPStats, FxSpellWard, FxChain, FxSure, FxCritElement, FxPower, FxPatience, FxFinisher, FxDispelBuffs, FxSpellLeech, FxDispel,
 		FxStatusImmune, FxStatusWard, FxHealBonus, FxAura, FxAuraMana, FxItemShare, FxItemPower, FxManaRegen,
 		FxBloodCost, FxRegen, FxWoundRegen, FxBuffExtend, FxDefenseMindBalance, FxLastStand, FxCostHalf, FxCleanse, FxSpellCure, FxAbsorbMana, FxCritAiling, FxPassAilments,

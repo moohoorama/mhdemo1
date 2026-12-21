@@ -71,7 +71,7 @@
    "Map": "S_fushui_camp",
    "Time": "dusk",
    "Music": "suno-story",
-   "Nodes": ["c31r-after", "c31r-z01", "c31r-z02", "c31r-z03", "c31r-z04", "c31r-z05", "c31r-z06"],
+   "Nodes": ["c31r-after", "c31r-z01", "c31r-z02", "c31r-z03", "c31r-z04", "c31r-z05", "c31r-z05b", "c31r-z06"],
    "Ambient": [{"CamAt": [17, 16]}],
    "Cast": {
     "유비": {"At": [17, 15.5], "Face": "SW"},
@@ -91,6 +91,7 @@
      ]
     ],
     "c31r-z06": [
+     [],
      [
       [{"Actor": "관평", "Move": [17, 22], "Exit": true, "Face": "SW"}]
      ]

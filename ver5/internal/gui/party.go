@@ -44,6 +44,7 @@ type partyView struct {
 	sortieWaitList   tableList // waiting grid vertical scroll state (sortie)
 	depLead          string    // the lead the 부관 tab last showed, so another lead starts on their own deputy
 	depAll           bool      // the traits the candidate picked brings are all shown, past the lines they get
+	depTraitPick     string    // the candidate trait currently inspected inline in the 부관 preview card
 	shelves          tableList // the 특성 tab's shelves scrolled, in steps of shelfStep
 	hideUnlearned    bool      // the 특성 tab lists only the traits held
 	showDeputy       bool      // the 특성 tab cuts 고유 and 병종 in half to show the deputy's traits beside them

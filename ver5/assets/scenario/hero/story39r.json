@@ -3,6 +3,7 @@
   {
    "ID": "c39r-leave-fazheng",
    "Kind": "leave",
+   "Event": "c39r-leave-fazheng",
    "Character": "fazheng"
   },
   {
@@ -62,12 +63,16 @@
   {
    "ID": "c39r-join-guanxing",
    "Kind": "join",
-   "Character": "guanxing"
+   "Event": "c39r-join-guanxing",
+   "Character": "guanxing",
+   "InheritOn": "c38r-leave-guanyu"
   },
   {
    "ID": "c39r-join-zhangbao",
    "Kind": "join",
-   "Character": "zhangbao_shu"
+   "Event": "c39r-join-zhangbao",
+   "Character": "zhangbao_shu",
+   "InheritOn": "c38r-leave-zhangfei"
   },
   {
    "ID": "c39r-a08",
@@ -206,11 +211,8 @@
    "Kind": "say",
    "Speaker": "maliang",
    "Listener": "liubei",
-   "Text": "승상께서 이 그림을 보시면, 통곡하실 터인데."
-  },
-  {
-   "ID": "c39r-end",
-   "Kind": "end"
+   "Text": "승상께서 이 그림을 보시면, 통곡하실 터인데.",
+   "Next": "c40r-chengdu"
   }
  ],
  "Events": []

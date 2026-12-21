@@ -88,7 +88,7 @@ func TestTitleLongzhong(t *testing.T) {
 	d, err := NewDemo("../..", DemoOptions{Name: "title", Node: "c23-battle"})
 	require.NoError(t, err)
 	g := d.g
-	require.Equal(t, titleBaimen, g.titleProgress())
+	require.Equal(t, titleGuandu, g.titleProgress())
 	d.node = "c24-start"
 	require.NoError(t, seedTitleProgress(d))
 	g.speed = 8

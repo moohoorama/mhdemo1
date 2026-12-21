@@ -1,0 +1,215 @@
+{
+ "Nodes": [
+  {
+   "ID": "c40r-chengdu",
+   "Kind": "scene",
+   "Place": "성도 · 궁궐 대청"
+  },
+  {
+   "ID": "c40r-a01",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "zhugeliang",
+   "Text": "승상, 폐하께서 서릉 앞 진영을 그려 보내라 하시어 서둘러 왔습니다. 부디 이 그림을 살펴보소서."
+  },
+  {
+   "ID": "c40r-a02",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "maliang",
+   "Text": "……이게 무엇이오, 계상! 한여름 마른 숲속에 영채를 칠백 리나 길게 이어 놓았단 말이오!"
+  },
+  {
+   "ID": "c40r-a03",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "zhugeliang",
+   "Text": "신과 왕평이 거듭 아뢰었으나, 폐하께서 끝내 듣지 않으셨습니다."
+  },
+  {
+   "ID": "c40r-a04",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "maliang",
+   "Text": "동풍이 불어 육손이 불을 지르면 칠백 리 영채가 한꺼번에 재가 되오! 어찌 이리 어리석은 진을 치셨단 말인가……."
+  },
+  {
+   "ID": "c40r-a05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "maliang",
+   "Text": "계상, 내 급보를 가지고 지금 당장 강주의 자룡에게 달려가시오. 자룡과 함께 군사를 몰아 이릉 서쪽으로 내려가 폐하의 퇴로를 열어야 하오!"
+  },
+  {
+   "ID": "c40r-a06",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "zhugeliang",
+   "Text": "명을 받들겠습니다, 승상! 밤낮없이 달려가겠습니다!"
+  },
+  {
+   "ID": "c40r-explore",
+   "Kind": "explore",
+   "Explore": "explore40r_yiling"
+  },
+  {
+   "ID": "c40r-tent",
+   "Kind": "scene",
+   "Place": "효정 · 황제 군막"
+  },
+  {
+   "ID": "c40r-t01",
+   "Kind": "say",
+   "Speaker": "messenger",
+   "Listener": "liubei",
+   "Text": "폐하! 큰일 났습니다! 화공입니다! 오군이 사방에서 불을 지르며 덮쳐 옵니다!"
+  },
+  {
+   "ID": "c40r-t02",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "messenger",
+   "Text": "뭐라! 육손 그 놈이 감히 밤중에 불을 질러?! 당장 밖으로 나가 보자!"
+  },
+  {
+   "ID": "c40r-fire",
+   "Kind": "scene",
+   "Place": "불타는 효정 연영"
+  },
+  {
+   "ID": "c40r-f01",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "이 교활한 오놈들! 전군 진열을 세워라! 내가 직접 저놈들을 베어 버리겠다!"
+  },
+  {
+   "ID": "c40r-f02",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "폐하, 아니 됩니다! 동풍이 거세어 외곽 진채가 죄다 불길에 휩싸였습니다! 여기서 맞서다간 빠져나가지 못합니다!"
+  },
+  {
+   "ID": "c40r-f03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong",
+   "Text": "한승, 내 군사들이 불길 속에서 싸우고 있는데 어찌 등만 보이고 물러서란 말인가!"
+  },
+  {
+   "ID": "c40r-f04",
+   "Kind": "say",
+   "Speaker": "huangzhong",
+   "Listener": "liubei",
+   "Text": "폐하께서 무너지시면 촉한이 끝장입니다! 우선 서쪽으로 대피하소서! 이 늙은이가 곁에서 길을 열겠습니다!"
+  },
+  {
+   "ID": "c40r-f05",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "huangzhong",
+   "Text": "……알겠네, 한승. 서쪽으로 빠져나가세!"
+  },
+  {
+   "ID": "c40r-battle",
+   "Kind": "battle",
+   "Stage": "B40R"
+  },
+  {
+   "ID": "c40r-baidi",
+   "Kind": "scene",
+   "Place": "백제성 · 영안궁 침소"
+  },
+  {
+   "ID": "c40r-e01",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "폐하, 신 제갈량이 성도에서 달려왔습니다. 용안이 이토록 수척하시다니……."
+  },
+  {
+   "ID": "c40r-e02",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "폐하, 마음을 굳게 가지소서. 백성과 군사들 모두 폐하께서 쾌차하시길 기다리고 있습니다."
+  },
+  {
+   "ID": "c40r-e03",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "공명…… 자룡……. 먼 길 오느라 고생했네. 내 고집으로 수많은 장수와 군사를 잃었어. 모두에게 참으로 미안하구먼."
+  },
+  {
+   "ID": "c40r-e04",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "약이 들 병이 아닐세. 내 목숨은 여기까지인 듯하네."
+  },
+  {
+   "ID": "c40r-e05",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "폐하, 어찌 그런 말씀을 하십니까! 아직 나라가 온전치 못합니다!"
+  },
+  {
+   "ID": "c40r-e06",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "공명, 저 책상 위에 내가 미리 친서를 써 두었네. 이 친서를 바탕으로 오나라와 화친하게."
+  },
+  {
+   "ID": "c40r-e07",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "그리고 그대에게 태자를 맡기네. 자네는 조비보다 열 배는 똑똑하니 능히 나라를 이끌 수 있을 걸세."
+  },
+  {
+   "ID": "c40r-e08",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "zhugeliang",
+   "Text": "태자가 도울 만하면 돕고, 부족하다면 그대가 황제가 되시오."
+  },
+  {
+   "ID": "c40r-e09",
+   "Kind": "say",
+   "Speaker": "zhugeliang",
+   "Listener": "liubei",
+   "Text": "폐하! 신이 어찌 감히 그런 뜻을 품겠습니까! 목숨이 다하는 날까지 충절을 바쳐 태자를 보필하겠습니다!"
+  },
+  {
+   "ID": "c40r-e10",
+   "Kind": "say",
+   "Speaker": "zhaoyun",
+   "Listener": "liubei",
+   "Text": "폐하, 신 조운도 승상과 함께 목숨을 다해 태자 전하와 나라를 지키겠습니다."
+  },
+  {
+   "ID": "c40r-e11",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "all",
+   "Text": "고맙네…… 미안하오."
+  },
+  {
+   "ID": "c40r-e12",
+   "Kind": "say",
+   "Speaker": "liubei",
+   "Listener": "self",
+   "Text": "……운장과 익덕이 오래 기다렸구려."
+  },
+  {
+   "ID": "c40r-end",
+   "Kind": "end",
+   "Text": "연의 루트 완결 — 백제성의 유언"
+  }
+ ],
+ "Events": []
+}

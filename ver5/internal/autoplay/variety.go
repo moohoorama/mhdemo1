@@ -168,7 +168,7 @@ func (v *Variety) gear(e *core.Engine, apply func(core.Command) bool) {
 func (v *Variety) next(e *core.Engine, id string) string {
 	o := charOf(e, id)
 	owned := func(t string) bool {
-		if slices.Contains(o.Learned, t) || o.TraitsOverride != nil && slices.Contains(*o.TraitsOverride, t) {
+		if slices.Contains(o.Learned, t) || o.TraitsOverride != nil && slices.Contains(*o.TraitsOverride, t) || v.D.FreeTrait(o.Class) == t {
 			return true
 		}
 		for _, item := range o.Equipment {
@@ -178,7 +178,7 @@ func (v *Variety) next(e *core.Engine, id string) string {
 		}
 		for _, deputy := range e.Observe().Characters {
 			if deputy.ID == o.Deputy && !deputy.Dead {
-				return slices.Contains(deputy.Learned, t) || deputy.TraitsOverride != nil && slices.Contains(*deputy.TraitsOverride, t)
+				return slices.Contains(deputy.Learned, t) || deputy.TraitsOverride != nil && slices.Contains(*deputy.TraitsOverride, t) || v.D.FreeTrait(deputy.Class) == t
 			}
 		}
 		return false
@@ -220,7 +220,7 @@ func (v *Variety) next(e *core.Engine, id string) string {
 // pool is every trait the officer may learn some day: its own and its class line's, with no cost-free gifts.
 func (v *Variety) pool(o core.Character) []string {
 	var out []string
-	for _, t := range append(slices.Clone(v.D.Characters[o.Def].Learn), v.D.Classes[o.Class].AllPool()...) {
+	for _, t := range append(slices.Clone(v.D.Characters[o.TraitDef()].Learn), v.D.Classes[o.Class].AllPool()...) {
 		if v.D.Traits[t].Cost > 0 && !slices.Contains(out, t) {
 			out = append(out, t)
 		}

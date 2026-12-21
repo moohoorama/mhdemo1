@@ -106,3 +106,46 @@ func TestReserveOfficerWhoIsGoneIsSkipped(t *testing.T) {
 	}
 	assert.Nil(t, e.unit("archer1"), "the fallen do not come")
 }
+
+func TestStartOnFieldAndJoinReserve(t *testing.T) {
+	d := data(t)
+	s := &d.Stages[0]
+	s.Max = 2
+	s.Forced = true
+	s.StartOnField = []string{"hero"}
+	s.Victory = []content.Goal{{If: []string{"round>=99"}, Text: "never"}}
+	s.Events = []content.BattleEvent{{
+		ID: "call-one",
+		If: []string{"round>=2", "turnstart:ally"},
+		Do: []content.Action{{
+			Kind:     "join_reserve",
+			Count:    1,
+			To:       &content.Point{X: 2, Y: 6},
+			Facing:   "NE",
+			Speech:   "여기는 제가 막겠습니다!",
+			Listener: "hero",
+		}},
+	}}
+	for _, n := range d.Nodes {
+		if n.Kind == "battle" && n.Stage == "S1" {
+			d.Campaign.Start = n.ID
+		}
+	}
+	e := New(d, 1)
+	apply(t, e, Command{Kind: "deploy", Deployment: []string{"hero", "archer1"}})
+	apply(t, e, Command{Kind: "start"})
+	require.Equal(t, "battle", e.Observe().Phase, "Forced skips deployment screen")
+	require.NotNil(t, e.unit("hero"))
+	require.Nil(t, e.unit("archer1"), "held back dynamically by StartOnField")
+
+	r, err := Restore(e.Data(), e.Snapshot())
+	require.NoError(t, err, "save/load valid while held-back officer is off-field")
+	require.Nil(t, r.unit("archer1"))
+
+	for r.state.Round < 2 {
+		applyOK(t, r, Command{Kind: "end"})
+	}
+	require.NotNil(t, r.unit("archer1"), "join_reserve calls in the held-back officer")
+	assert.Equal(t, "ally", r.unit("archer1").Faction)
+	assert.False(t, r.unit("archer1").AI)
+}

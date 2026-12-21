@@ -729,7 +729,7 @@ func (e *Engine) learnable(c *Character) []string {
 			pool[fam] = true
 		}
 	}
-	for _, t := range e.def(c).Learn {
+	for _, t := range e.data.Characters[c.TraitDef()].Learn {
 		addWithFamily(t)
 	}
 	if free != "" {
@@ -1046,7 +1046,10 @@ func (e *Engine) once(n content.Node) {
 		if slices.ContainsFunc(e.state.Away, func(c Character) bool { return c.ID == n.Character }) {
 			kind = "return" // back from a leave: shown again without the newcomer's welcome
 		}
-		e.welcome(n.Character, e.joinOrder(n))
+		o := e.welcome(n.Character, e.joinOrder(n))
+		if kind == "join" && n.InheritOn != "" {
+			e.inheritGrowth(o, e.data.Node(n.InheritOn))
+		}
 		if !contains(e.state.Deployment, n.Character) {
 			e.state.Deployment = append(e.state.Deployment, n.Character)
 		}
@@ -1121,7 +1124,10 @@ func (e *Engine) dismiss(id string, order int) {
 			c.Deputy = ""
 		}
 	}
-	e.state.Deployment = slices.DeleteFunc(slices.Clone(e.state.Deployment), func(d string) bool { return d == id })
+	leaving := func(d string) bool { return d == id }
+	e.state.Deployment = slices.DeleteFunc(slices.Clone(e.state.Deployment), leaving)
+	e.state.Learning = slices.DeleteFunc(slices.Clone(e.state.Learning), leaving)
+	e.state.PendingLearning = slices.DeleteFunc(slices.Clone(e.state.PendingLearning), leaving)
 	e.world.RemoveEntity(e.charIDs[id])
 	delete(e.charIDs, id)
 }
@@ -1594,6 +1600,9 @@ func (e *Engine) spawn(id, def, side string, x, y int, sp content.Spawn) *Unit {
 	if sp.Equipment == nil && c.Temp {
 		e.data.ApplyEquipmentAt(def, e.stageChapter(), c.Equipment)
 		e.tierGear(c, e.stageGearTier())
+	}
+	for _, id := range sp.ExtraEquipment {
+		c.Equipment[e.data.Equipment[id].Slot] = id
 	}
 	if c.Temp {
 		e.refitGear(c)

@@ -232,6 +232,8 @@ type Character struct {
 	Traits                   []string       // own trait plan for an NPC appearance, in order, one more every Rules.TraitPlanStep levels; officers in the party start with none
 	TraitAt                  map[string]int `json:",omitempty"` // traits an NPC appearance holds from a level on, besides its plan (조조: 패기 at 15, 패도 at 35)
 	PlanSkip                 []string       `json:",omitempty"` // class plan traits an NPC appearance leaves out (유엽: 범위사격 2단계)
+	JoinLearn                []string       `json:",omitempty"` // ordered purchases on first recruitment
+	JoinLearnIf              []string       `json:",omitempty"` // story conditions for those purchases
 	Learn, Equipment         []string
 	EquipmentAt              map[string]int `json:",omitempty"` // equipment an NPC appearance wears from a chapter number on (우금: 가절월 at 35)
 	Look                     Look
@@ -261,11 +263,11 @@ type Item struct {
 	Price      int    `json:",omitempty"` // what a shop asks in money; it buys it back for half
 }
 type Trait struct {
-	Name, Desc string
-	Kind       string // strategy (책략), tactic (전법) or talent (특기): the icon's shape
-	Tone       string // attack, heal, buff, debuff, guard, move or craft: the icon's colour
-	Owner      string // officer who may keep this trait in their personal list
-	Cost       int    // learning cost; 0 = given only
+	Name, Desc   string
+	Kind         string // strategy (책략), tactic (전법) or talent (특기): the icon's shape
+	Tone         string // attack, heal, buff, debuff, guard, move or craft: the icon's colour
+	Owner        string // officer who may keep this trait in their personal list
+	Cost         int    // learning cost; 0 = given only
 	Requires     []string
 	Effects      map[string]float64
 	Needs        []string `json:",omitempty"` // what the holder's unit must have for it to do anything: every entry, each by one of its "|"-joined Need tokens
@@ -346,6 +348,7 @@ type Spawn struct {
 	HP, MP            *int      `json:",omitempty"`
 	HPPct             int       `json:",omitempty"` // instead of HP: the share of its full strength the unit starts with, 1-99
 	Traits, Equipment *[]string `json:",omitempty"`
+	ExtraEquipment    []string  `json:",omitempty"` // equipment added into its slots on top of default/tier gear without replacing other slots
 	Deputy            string    `json:",omitempty"` // an NPC officer's deputy: a named officer who rides with it, lending its traits and higher attributes
 	Character         string
 	X, Y              int
@@ -456,6 +459,11 @@ type Action struct {
 	Policy   string         `json:",omitempty"` // ai: the new policy of the Targets
 	Goal     *Point         `json:",omitempty"` // ai: its goal cell, for march and flee
 	GoalArea int            `json:",omitempty"` // ai: instead of Goal, any cell of this area
+	To       *Point         `json:",omitempty"` // join_reserve: target cell around which held-back sortie officers enter
+	Count    int            `json:",omitempty"` // join_reserve: how many held-back sortie officers to call in (0 = all remaining)
+	Facing   string         `json:",omitempty"` // join_reserve: facing of the entering officers
+	Speech   string         `json:",omitempty"` // join_reserve: optional line spoken by the first entering officer
+	Listener string         `json:",omitempty"` // join_reserve: listener of Speech
 	Victory  []Goal         `json:",omitempty"` // goals: the win goals from now on; left out, they stay
 	Defeat   []Goal         `json:",omitempty"` // goals: the loss goals from now on; left out, they stay ([] clears them)
 	Sub      []Objective    `json:",omitempty"` // goals: the bonus objectives from now on; left out, they stay
@@ -648,6 +656,7 @@ type Stage struct {
 	AutoSortie         []string          `json:",omitempty"` // officers the autoplay AI sends out next after the required, for a stage its own picks cannot solve (only the balance tools read it)
 	Excluded           []string          `json:",omitempty"` // officers absent from this battle, including as deputies
 	Reserve            []string          `json:",omitempty"` // officers who sortie without a starting cell and come in by a join event; they do not count against Max
+	StartOnField       []string          `json:",omitempty"` // when set, only these deployed officers start on the field; the rest of the sortie wait off-field for join_reserve events
 	Victory            []Goal            // the battle is won when any goal holds
 	StrictVictory      bool              `json:",omitempty"` // enemy elimination alone does not win
 	Defeat             []Goal            `json:",omitempty"` // extra ways to lose; the fall of the lord or of every ally always loses
@@ -664,6 +673,7 @@ type Stage struct {
 	Faction            string  `json:",omitempty"` // color of this stage's enemies without a faction of their own
 	Forced             bool    `json:",omitempty"` // the officers sortie straight onto the Allies cells in order: no deployment screen
 	Night              bool    `json:",omitempty"` // the battle is drawn at night, lit only round fires and Lights
+	Time               string  `json:",omitempty"` // battlefield time-of-day tint: "", "night", "dusk", "crimson", "dawn" (Night: true acts as "night")
 	Weather            string  `json:",omitempty"` // battlefield weather: "", "rain", "wind", "fog", "snow"
 	WindDir            string  `json:",omitempty"` // wind direction when Weather == "wind": "E"(동풍:우하→좌상), "S"(남풍:좌하→우상), "W"(서풍:좌상→우하), "N"(북풍:우상→좌하); "" defaults to "E"
 	FogVision          int     `json:",omitempty"` // ally vision radius in cells when Weather == "fog" (0 defaults to 3)
@@ -750,6 +760,7 @@ type NodeCase struct {
 }
 type Node struct {
 	ID, Kind, Text, Next, Event, Character, Item, Stage string
+	InheritOn                                           string         `json:",omitempty"` // join: inherit growth only after this leave node ran
 	Speaker                                             string         `json:",omitempty"` // say: character ids joined by ·
 	Listener                                            string         `json:",omitempty"` // say: who the line is said to (Listeners)
 	Place                                               string         `json:",omitempty"` // scene: where the story is now

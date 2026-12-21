@@ -1,3 +1,133 @@
+## 2026-12-21 연의 26장 양양 성문 앞 연출 원복
+
+- assets/scenes/ch26.json, tools/scene_beats/xiangyang_gate.py, tools/scene_beats/xiangyang_plan/sim.js: 아래 피란과 엄호 수정 전의 장면, 밝기와 생성기를 복원 — 병력의 잦은 정지와 급격한 방향 전환, 조운과 장비의 부자연스러운 기마 동선을 되돌린다.
+
+## 2026-12-21 연의 26장 양양 성문 앞 피란과 엄호
+
+- tools/scene_beats/xiangyang_plan/sim.js: 백성 44명을 네 명씩 나눠 세 갈래로 피신시키고 유비의 합류, 조운의 선행 엄호, 장비의 후위 이탈을 분리 — 대오 전체가 동시에 움직이고 두 장수가 한곳에 묶이는 현상을 줄인다.
+- tools/scene_beats/xiangyang_gate.py: 이동 선분의 교차와 출발 칸을 예약하고 정체 시 근거리 A*로 우회한다. 유비는 백성을 쫓는 기병을 막고, 근접 공격자가 닿지 않으면 강제로 쓰러뜨리지 않는다. 퇴각 시차와 걸음 검사 추가 — 생성한 장면에서도 엄호 관계와 이동 연속성을 지킨다.
+- assets/scenes/ch26.json: c26-start의 동선과 시선, 교전·피란 타이밍을 재생성하고 해 질 녘으로 변경 — 밝은 들판의 색을 낮추고 퇴로와 인물을 구분한다.
+
+## 2026-12-21 이릉대전 타이틀 본편 및 단체 병사 이동 스킬
+
+- internal/gui/title_reel.go, title_yiling.go, title_yiling_melee.go, uidemo_titleyiling.go: 연의 40장 전투 진입부터 승인된 204초 실시간 연출을 재생하고 세로 카메라를 조정했다. uidemo_titleyiling_melee.go의 로직을 본편과 공유 — 기존 해금 순서와 1배속을 유지하고 좁은 화면에서도 접전을 보인다.
+- tools/title_reel/yiling.py, assets/graphics/title/yiling/shot.json: 창병과 중보병 스프라이트 지정값을 연출 데이터로 이동 — 게임 코드에서 병종 이름을 분리한다.
+- internal/gui/title_yiling_test.go: 가상·연의·손상 기록, 반복, 배속, 타이틀 복귀 검사 — 해금 및 재진입 회귀 방지.
+- .agents/skills/troop-motion/SKILL.md, agents/openai.yaml, references/yiling.md, .agents/skills/title-intro/SKILL.md: 단체 병사 이동 절차와 이릉 예시를 분리하고 타이틀 작업에서 참조 — 다른 전장에 동선과 검증 방법을 재사용한다.
+- docs/intro_new_concept/README.md: 본편 해금 순서와 캡처 명령 갱신 — 승인 상태를 기록한다.
+
+## 2026-12-21 이릉 퇴각과 추격 시차
+
+- internal/gui/uidemo_titleyiling_melee.go: 병사별 이탈 시각과 추격 시차를 정하고 기존 교전 상대와 근거리 위협에 우선 대응 — 일제 이동과 교전 중 등을 보이는 행동을 줄인다.
+- internal/gui/uidemo_titleyiling_grid_test.go, assets/graphics/title/yiling/tracks.json, contacts.json: 촉군은 퇴로 쪽, 오군은 진입 쪽에 서도록 경로와 접전을 재생성하고 매복군의 합류 후 위치를 바꿨다 — 적을 지나쳐 뒤에 자리 잡지 않도록 한다.
+- internal/gui/uidemo_titleyiling_test.go: 주력의 양측 도착 위치, 추격 시차와 출발 분산 검사 — 양군이 한꺼번에 섞여 움직이는 문제의 재발 방지.
+- docs/intro_new_concept/README.md: 이릉 검토 구간과 재현 절차 갱신 — 같은 구간의 배치를 확인할 수 있게 한다.
+
+## 2026-12-21 이릉 타이틀 근접전 배치
+
+- internal/gui/uidemo_titleyiling.go, internal/gui/uidemo_titleyiling_melee.go: 활과 엄호 사격을 제거하고 전진 후 제자리에서 근접 공격과 방어를 재생 — 후열도 적 가까이 붙어 싸우게 한다.
+- internal/gui/uidemo_titleyiling_contacts_test.go, assets/graphics/title/yiling/contacts.json: 이동과 교전 중 주변 병사와의 간격을 확인해 접근 위치와 공격 시각을 미리 계산 — 길이 막힌 병사가 옆의 빈자리에서 싸울 수 있게 한다.
+- internal/gui/uidemo_titleyiling_test.go: 전 주기의 사격 0건, 정지 공격과 교전 간격 검사 — 근접전 회귀 방지.
+- docs/intro_new_concept/README.md: 이릉 근접전 배치 재생성 및 영상 구간 기록 — 같은 시안을 재현할 수 있게 한다.
+
+## 2026-12-21 이릉 교전 공백과 군막 우회 수정
+
+- internal/gui/uidemo_titleyiling_grid_test.go, assets/graphics/title/yiling/tracks.json: 적과 맞닿도록 교전 위치를 재배치하고 군막 아래로 미리 우회하며 한 걸음의 최대 이동량을 제한 — 장애물을 돌아나오면서 갑자기 질주하는 현상을 줄인다.
+- internal/gui/uidemo_titleyiling_melee.go, uidemo_titleyiling.go: 반복 경계를 넘은 행렬과 증원군의 교전 시각을 일치시키고 오래 기다린 병사에게 우선권을 줬다. 후열에는 창과 정지 엄호 사격을 배정 — 앞줄에 가려 장시간 전투에 참여하지 못하는 병사를 줄인다.
+- internal/gui/uidemo_titleyiling_test.go, docs/intro_new_concept/README.md: 군막 부근 최고 속도, 최대 교전 공백과 사격 중 발 고정을 검사하고 검토 지점 기록 — 재발을 감지하고 시안 비교에 활용한다.
+
+## 2026-12-21 이릉 타이틀 병사 충돌 회피와 숲 화재
+
+- internal/gui/uidemo_titleyiling_grid_test.go, assets/graphics/title/yiling/tracks.json: 6×4픽셀 공간과 6프레임 단위 시간에 이동·대기 구간을 예약하는 A*로 268명의 경로를 사전 생성 — 교차 중 자리 바꿈을 막고 재생 시 경로 탐색 비용을 없앤다.
+- internal/gui/uidemo_titleyiling.go, uidemo_titleyiling_melee.go: 저장한 좌표를 따라 이동하고 교전 중 발을 고정했다. 나무 사이 불꽃과 동풍에 낮게 퍼지는 연기를 추가 — 병사가 땅에서 미끄러져 보이는 문제를 줄이고 연영을 덮은 화재를 강조한다.
+- tools/title_reel/yiling.py, assets/graphics/title/yiling/shot.json: 숲 안쪽 36곳에 불과 주변 잔불 배치 — 화염이 목책 너머까지 번지도록 한다.
+- internal/gui/uidemo_titleyiling_test.go, docs/intro_new_concept/README.md: 반복 경계의 교차 충돌과 전 구간 최소 발 간격 검증, 경로 재생성 절차 기록 — 실제 동선과 재현성을 확인한다.
+
+## 2026-12-21 이릉 타이틀 제자리 공격과 뜀걸음
+
+- internal/gui/uidemo_titleyiling.go: 경로 진행률에 주던 주기적 가감속 제거 — 전진 속도가 걸음마다 출렁이는 문제를 해결한다.
+- internal/gui/uidemo_titleyiling_melee.go: 걸음마다 배우 높이를 최대 2픽셀 조정하고 공격 전후 정지 시간을 확보해 공격 중 발을 고정했다. 피격 시 전투용 slash를 0.55초 표시한다 — 달리는 동작과 베는 동작을 구분하고 피격 순간을 보여준다.
+- internal/gui/uidemo_titleyiling_test.go: 전체 공격의 정지 좌표와 피격 시 플래시 부재, 등속 직선 이동과 걸음 높이 검증 — 이동 공격과 속도 진동의 재발을 막는다.
+- docs/intro_new_concept/README.md: 최신 이릉 시안 재현 방법과 검토 상태 기록 — 이전 시안과 구분한다.
+
+## 2026-12-21 이릉 타이틀 난전과 불붙은 보급로 시안
+
+- internal/gui/uidemo_titleyiling.go, internal/gui/uidemo_titleyiling_melee.go: 204초 동선을 주기 경계에서 잇고 보폭, 무기, 표적 선택, 방어와 후방 피격, 넘어짐과 39초간의 시신 잔류를 구현 — 패주하는 병력의 감소와 교전별 시차가 읽히도록 한다.
+- tools/title_reel/yiling.py, assets/graphics/title/yiling/map.json, shot.json: 고정 시신을 걷고 통로 사이에 군량 수레, 방책, 잔해와 기존 화염 및 잔불을 배치 — 이동로를 유지하면서 빈 길에 화공의 흔적을 남긴다.
+- internal/gui/uidemo_titleyiling_test.go: 실제 교전 변위까지 포함해 한 주기 동안 전장 점유와 장애물 간격, 후방 피격과 전사 검증 — 연출 변경으로 합의한 동선이 깨지는 것을 감지한다.
+- docs/intro_new_concept/README.md: 이릉 실시간 난전 시안과 재현 방법 기록 — 본편 연결 전 검토 범위를 구분한다.
+
+## 2026-12-21 이적 첫 영입 시 확산 학습
+
+- assets/data/characters_story.json: 이적의 첫 영입 학습 순서에서 대비 2단계 다음에 확산 추가 — 40레벨에 플레이어가 두 번 선택할 수 있게 한다.
+- internal/core/campaign_content_test.go, recruit_learning_test.go, v6_s_growth_test.go, internal/core/testdata/v6/expected-S.json, docs/logic-traits.md: 학습 순서와 잔여 2,000점 검증 및 설명 갱신 — 실제 영입 결과와 일치시킨다.
+
+## 2026-12-21 첫 영입 시 승급까지 한 레벨 보정
+
+- internal/content/spawn.go, internal/core/growth.go, cmd/_chain/main.go: 첫 영입 레벨이 승급 직전이면 1을 더해 병종과 포인트를 산정하고 성장 측정에도 반영 — 조운과 이적을 각각 20레벨 중기병과 40레벨 근위병으로 영입한다.
+- internal/content/first_join_test.go, internal/core/campaign_content_test.go, recruit_learning_test.go, away_test.go, inheritance_test.go: 1~99레벨 경계, 난이도별 합류, 잔여 포인트, 복귀 및 39레벨 사망 승계를 검증 — 첫 합류 이외의 성장은 바꾸지 않는다.
+- internal/core/v6_s_growth_test.go, internal/core/testdata/v6/expected-S.json, docs/logic-growth.md: 이적의 승급 후 포인트와 첫 영입 학습 비용을 기록 — 실제 지급량을 검증한다.
+
+## 2026-12-21 장수 19명의 첫 영입 특성 학습
+
+- assets/data/characters.json, characters_story.json: 장수별 확정 순서와 마대·왕평의 경로 조건 추가 — 고유·병종 특성을 함께 배정하고 미확정 후보는 남겨 둔다.
+- internal/content/content.go, validate.go: JoinLearn과 JoinLearnIf를 읽고 유료 특성, 중복, 이야기 조건을 검증 — NPC 계획과 첫 영입 계획을 독립적으로 관리한다.
+- internal/core/growth.go: 첫 생성 때만 순서와 실제 비용을 확인해 두 번의 선택분을 보존 — 29레벨 이하, 재영입, 무작위 모드와 승계 장수의 육성을 보호한다.
+- internal/core/recruit_learning_test.go, campaign_content_test.go: 19명 순서·잔여 점수, 레벨 경계, 망탕산 전투, 복귀, 경로, 이적의 대비 2단계 비용 검증 — 학습 누락과 중복 차감을 잡는다.
+- docs/logic-growth.md, logic-traits.md: 영입 시점의 점수와 학습 예외 기록 — 실제 합류 규칙을 설명한다.
+
+## 2026-12-21 연의 관흥·장포의 사망 이벤트별 육성 승계
+
+- assets/data/shops.json, explore37r_fancheng.json: 번성 보급관에게 기존 장비 7종·강화 기능과 보급품 6종을 함께 제공 — 다른 대장간의 판매 시점을 유지하면서 번성의 보급품 누락을 해소한다.
+- internal/gui/waypoints_test.go: 장 선택 탭의 이름과 순서를 양쪽 3막을 포함한 6개로 검증 — 가상 36장과 연의 39장이 속한 탭의 선택 동작도 확인한다.
+- story35v.json, story36v.json, ch35v.json, ch36v.json: 번성 회군 장면을 36장 첫 부분으로 옮기고 강릉 도착 장소를 지정 — 대사와 노드 ID를 유지하며 연대기가 장 시작과 전투 진입을 따로 기록하게 한다.
+- internal/core/api.go: 전투 준비 전 이야기 진행 중에만 출전 명단이 비어 있는 상태를 허용 — 맥성 출전 장수가 전원 이탈한 뒤 서릉 영입 직전에 저장 검증이 중단되지 않게 한다.
+- internal/core/campaign_content_test.go, internal/autoplay/calibrate_test.go: 전체 진행 순서와 연의 마지막 전투 기대값을 연의 40전·가상 42전까지 확장 — 서릉·이릉을 포함한 현재 분량을 검증한다.
+
+- story39r.json, internal/content/content.go, validate.go, docs/data-scenario-node.md: 첫 합류 시 참조하는 InheritOn 필드와 검증 추가 — 관우·장비의 사망 기록이 각각 있을 때만 해당 아들이 계승한다.
+- internal/core/engine.go, growth.go, types.go, api.go: 이탈 기록에서 레벨·경험치·잔여 포인트·병종·학습 내역을 복사하고 고유 특성 출처를 보존 — 장수별 능력치와 원본 데이터를 유지하며 저장 후에도 부모의 특성을 배울 수 있게 한다.
+- internal/core/engine.go: 이탈한 장수를 학습 대기 목록에서도 제거 — 서릉 시작점에서 법정 이탈 후 명단 조회가 중단되는 오류를 방지한다.
+- internal/gui/acquire.go, trait_catalog.go, internal/autoplay/variety.go: 합류 카드와 상세 특성 목록, 자동 육성의 고유 특성 출처를 통일 — 계승한 목록과 실제 학습 선택지를 맞춘다.
+- internal/core/inheritance_test.go: 두 부자, 임시 이탈, 한쪽 사망, 미학습, 재합류, 저장 복원과 서릉 진입을 검증 — 두 영입의 독립성과 기존 육성을 보호한다.
+
+## 2026-12-21 연의 입촉 동행과 형주 복귀, 후반 선택 출전
+
+- story30r.json, story31r.json, ch30r.json, ch31r.json: 제갈량의 군량·문서 분담 제안과 유비가 관평에게 내리는 세 사람의 귀환 명령을 A안으로 반영하고 관평이 대답한 뒤 퇴장하도록 조정 — 입촉과 형주 복귀를 앞뒤 대사에 잇는다.
+- stage30r.json, stage31r.json, explore30r_jiangling.json, explore31r_camp.json: 마량과 장완의 출전 제한을 풀고 명부와 군량을 챙기는 행적 반영 — 두 사람이 입촉에 동행한다.
+- stage35r.json, stage36r.json, stage39r.json, stage40r.json: 이엄의 정군산·한수·이릉과 마초·마대의 서릉·이릉 편성 허용 — 파서부터 이릉까지 익주군 전투 다섯 곳에서 각각 선택할 수 있게 한다.
+- explore34r_camp.json, explore35r_camp.json, explore36r_yangping.json, explore39r_zigui.json, explore40r_yiling.json: 파서·정군산·양평관·자귀·효정의 대기 장소와 임무 정리 — 출전 가능한 장수가 후방에 남은 것으로 보이는 모순을 없앤다.
+- story38r.json, story39r.json: 이탈 6건과 합류 2건에 고유 Event 지정 — 빈 키 중복으로 맥성 이후 관평 등이 남고 관흥·장포가 누락되던 문제를 고친다.
+
+## 2026-12-21 가상 영입 제외 결정과 연의 영입 재검토
+
+- result/20261221/romance-roster-review/report.md: 가상 마초·마대·장임·왕평 정식 영입 제외를 기록하고 연의 최초 영입과 3막 편성 기회를 대조 — 영입 유지와 동맹군 전환 논의에 활용한다.
+
+## 2026-12-21 가상 3막 영입 순서와 6차 선택
+
+- result/20261221/virtual-act3-joins/report.md: 28V~42V 첫 영입과 맹달 출전 흐름, 왕보 동맹군 전환 및 관흥·장포 특성 결정 기록 — 기존 게임 상태와 후속 적용안을 구분한다.
+
+## 2026-12-21 영입 특성 5차 선택과 6차 검토
+
+- result/20261221/first-join-group06/report.md: 이엄·마대와 왕평의 4순위까지 기록하고 왕보·관흥·장포·맹달의 학습 후보를 정리 — 마초와 가상 왕평의 마지막 선택은 미확정으로 구분한다.
+
+## 2026-12-21 영입 특성 4조 확정 및 5조 제안
+
+- result/20261221/first-join-group05/report.md: 방통·법정·엄안·오의의 선학습 순서를 확정하고 마초·마대·이엄·왕평의 후보를 정리 — 궁기병 화시 변경과 경로별 첫 영입 레벨을 반영한다.
+
+## 2026-12-21 궁기병 화시·노기병 근접사격 최종 결정
+
+- ver5/assets/data/classes.json: 궁기병은 험지이동 대신 화시, 노기병은 견제사격 대신 근접사격으로 최종 배정하고 일반병의 30·40레벨 계획도 일치시켰다 — 앞선 궁기병 근접사격 안을 대체한다.
+- ver5/internal/core/close_shot_test.go, ver5/internal/core/testdata/v6/expected-S.json, ver5/docs/ver6/records/errata.md: 화시 상속과 근접사격의 상급 배정, 일반병 계획 검증 기준 갱신 — 병종별 학습 시점 확인.
+- ver5/docs/logic-traits.md, ver5/docs/data-item.md: 병종 학습과 병법서 출처를 함께 표기 — 두 특성의 획득 경로 안내.
+- result/20261221/horse-archer-fire-crossbow-close/report.md, result/20261221/horse-archer-close-shot/report.md: 최종 표와 중간안의 대체 안내 기록 — 두 결정 구분.
+
+## 2026-12-21 궁기병 근접사격 학습
+
+- ver5/assets/data/classes.json: 궁기병 학습 목록 및 궁기병·노기병 일반병 30레벨 계획의 험지이동을 근접사격으로 교체 — 인접 사격을 선택할 수 있게 한다.
+- ver5/internal/core/close_shot_test.go, ver5/internal/core/testdata/v6/expected-S.json, ver5/docs/ver6/records/errata.md: 학습과 상속, 일반병 계획의 변경 기준과 근거 기록 — 궁기병부터 한 번만 배정하는지 확인한다.
+- ver5/docs/logic-traits.md, ver5/docs/data-item.md: 근접사격을 병법서 전용 목록에서 분리 — 획득 경로 안내를 맞춘다.
+- result/20261221/horse-archer-close-shot/report.md: 개편 전후 학습 목록 및 견제사격 대안 비교 — 후속 병종 선택을 지원한다.
+
 ## 2026-12-21 연의 루트 출진 축소 8개 스테이지 밸런스 재조정
 
 - ver5/assets/scenario/hero/stage22.json, stage29r.json, stage30r.json, stage31r.json, stage32r.json, stage34r.json, stage35r.json, stage36r.json: 출진 정원 축소에 맞춰 네임드 장수·전선 구도·기믹은 유지하면서 적 일반병 머릿수와 `Shift`를 재조정하고(B22는 `Allies` 본군/별동대 교차 배치로 6명 출진 시 관우 단독 배치 방지, B29R은 `TurnLimit 25→28`), `rule` AI(`hard · romance`) 기준 B22 `+7`, B29R `+4`, B30R `-2`, B31R `+3`, B32R `+2`, B34R `+5`, B35R `+6`, B36R `+7`로 전 스테이지 목표 난이도 달성 — 줄어든 출진 수에 맞는 전투 난이도와 턴 피로도 균형 확보.
@@ -14,6 +144,44 @@
 - ver5/assets/scenario/hero/stage22.json: `Required`·`Groups[1].Required`에서 `gaoshun`을 제거하고 `StandIns`를 삭제했으며, 북측 산적 초기 정책을 `react`로 맞추고 2턴 복면군 등장 직후 장무 대사·공격 모션(`attack`)·총공격 선언과 적군(`north`·`south`) `assault` 전환 이벤트(`zhangwu-charge`) 추가 — 강하 전투 편성 자유도를 높이고 2턴 복면군 등장에 대한 장무의 반응과 적 총공세 연출을 구현.
 - ver5/internal/core/split_sortie_test.go: B22 필수 출전 검증 갱신 및 `TestB22Turn2ZhangWuCharge` 추가 — 고순 강제 해제와 2턴 장무 대사·공격 모션·총공세 AI 전환 회귀 방지.
 - result/20261221/b22-gaoshun-and-zhangwu-event/: B22 출진 화면 캡처, 2턴 장무 이벤트 프레임·MP4 및 검증 리포트 저장.
+
+## 2026-12-21 난사 각 대상의 사격 효과 수정
+
+- ver5/internal/core/combat.go: 원거리 전체 공격의 각 피격자를 직접 사격 대상으로 판정하고 이동력 저하를 적별 최댓값으로 한 번 적용 — 주 대상 외 누락과 견제 범위 중복 상쇄 방지.
+- ver5/internal/core/barrage_hit_test.go: 다중 명중, 견제 범위 중첩, 피해 0, 엄명 면역 검사 — 난사의 이동력·공격력 저하 회귀 방지.
+- ver5/assets/data/traits.json, ver5/docs/logic-combat.md, ver5/docs/logic-traits.md: 견제사격의 난사 발동과 명중 조건 명시 — 설명과 전투 규칙 일치.
+- result/20261221/barrage-hit-effects/report.md: 견제사격 도입 배경과 교체안 기록 — 노기병의 역할 검토.
+
+## 2026-12-21 영입 특성 3조 확정과 4조 검토
+
+- result/20261221/first-join-group04/report.md: 마속·위연·황충·장완의 선택을 기록하고 4조 후보 정리 — 두 경로의 첫 영입 레벨 차이를 반영한다.
+- result/20261221/first-join-group04/barrage_test.go: 난사 시 이동력 저하 대상 확인 — 견제사격과 이동속도 저하의 차이를 검증한다.
+
+## 2026-12-21 영입 특성 2조 확정과 3조 검토
+
+- result/20261221/first-join-group03/report.md: 서서·제갈량·곽준·마량의 선학습을 두 경로에 확정하고 마속·위연·황충·장완의 고유 및 병종 특성을 정리 — 첫 영입 레벨에 맞게 직접 선택 두 번을 보장한다.
+
+## 2026-12-21 영입 학습 병종 후보 검토
+
+- result/20261221/first-join-group02-class/report.md: 이적을 대비 2단계로 확정하고 서서·제갈량·곽준·마량의 병종별 학습과 강화 후보를 추가 — 영입 당시 가능한 조합을 비교한다.
+
+## 2026-12-21 첫 영입 특성 1조 확정
+
+- result/20261221/first-join-group01/report.md: 연의·가상 공통으로 관평 횡격, 주창 수영, 진진 경계, 이적 수계 확정 — 향후 구현에 사용할 사용자 선택을 기록한다.
+
+## 2026-12-21 첫 영입 장수별 선학습 검토
+
+- result/20261221/first-join-by-stage/report.md: 연의·가상 경로의 첫 영입 레벨과 예상 학습을 네 명씩 정리 — 복귀 장수의 미사용 특성치를 보호하고 실제 영입 시점별 차이를 확인한다. 게임 동작은 유지했다.
+
+## 2026-12-21 아군 장수 영입 특성 순서 제안
+
+- result/20261221/ally-learn-order/order.html: 플레이 가능 장수 41명의 영입 레벨별 선학습 7순위와 근거 정리 — 두 번의 직접 선택을 남기면서 영입 직후의 학습 부담을 줄이는 안을 검토한다. 게임 데이터는 유지했다.
+
+## 2026-12-21 병종별 기본(무료) 특성 UI·자동탐색 반영 수정
+
+- ver5/internal/gui/ui_kit.go: `shelvesOf`의 보유 특성(`have`)에 `of.TraitsOverride`와 `Data.FreeTrait(of.Class)`를, 부관 보유 특성(`depHas`·`depGroup`)에 `Data.FreeTrait(dep.Class)`를 추가하고, `traitLockReason`에 장비 전용 단계(`Cost <= 0`) 안내 문구 추가 — 관리·출진·부대·레벨업 창의 특성 목록에서 병종 무료 특성(유비의 대비, 관우·장비의 공격명중률증가 등)이 1단계 미획득으로 잘못 표시되던 문제를 해결한다.
+- ver5/internal/autoplay/variety.go: `Variety.next`의 `owned` 판정에 본인·부관의 `Data.FreeTrait` 추가 — 자동탐색이 이미 가진 병종 무료 특성을 미보유 목표로 잡지 않도록 맞춘다.
+- ver5/internal/gui/trait_stage_ui_test.go: `TestShelvesOfIncludesClassFreeTraitAndDeputyFreeTrait` 추가 — 초급 장수(유비·관우·장비·간옹·손건)의 병종 무료 특성 보유 표시, 중급 승급 후 2단계 강화 가능 판정, 부관 무료 특성 표시, 장비 전용 3단계 잠금 문구를 검증한다.
 
 ## 2026-12-21 적벽 군선 전사자와 본편 타이틀 적용
 
@@ -58,12 +226,28 @@
 ## 2026-12-21 정수 배율 UI 캡처 프리셋 및 스킬 추가
 
 - ver5/cmd/_uidemo-vm/main.go, preset_test.go: 정확한 정수 배율(`uiPx = 2.0` 또는 `1.0`)로 캡처하는 `-preset` 플래그(`desktop2x`, `phone-land2x`, `phone-port2x`, `desktop1x`, `phone-land1x`, `phone-port1x`)와 정수 배율 검증 테스트 추가 — 비정수 배율(예: `2400×1080 @ 160%`의 `uiPx=2.033`)로 인한 1px 도트·테두리 우그러짐과 1배 저해상도 한글 뭉개짐을 방지한다.
+- AGENTS.md, .agents/skills/ui-capture/SKILL.md: UI 변경 전 방향 합의 규칙과 정수 2×2 배율 Before/After 1:1 캡처 워크플로우 등록 — 이후 UI 작업에서도 일관되게 선명한 비교 스크린샷을 생성한다.
+
+## 2026-12-21 부관 선택 UI 및 버튼 구분 개선
+
+- ver5/internal/gui/officer_cards.go, deputy_window.go, party.go: 부관 후보 미리보기 카드에 `부관 임명/교체/해임` 버튼을 카드 우측 상단 내부로 이동해 하단 전역 바(`소지품`/`출진`/`닫기`)와 물리적으로 분리하고, 전투 능력치 4×2 증감표(`+보정`)·기본 능력 보정·현재 부관 대비 증감(`+녹색/-적색`)을 추가 — 부관을 골랐을 때 능력치 이익을 한눈에 파악하고 인접 버튼 오인을 방지한다.
+- ver5/internal/gui/deputy_window.go: 부관 특성을 `TraitHighest`로 단계 중복 제거하고 주장 보유 여부·`TraitIdle` 기준으로 `신규` / `강화` / `중복` / `미발휘`로 분류·정렬하며, 후보 표의 `효과 특성` 열에 유효 특성 수(`+N` 또는 `+N/M`)를 표시하고 카드 하단에 클릭 즉시 전환되는 인라인 특성 설명창을 추가 — 팝업을 일일이 열지 않고도 부관이 주는 실제 특성 이익을 즉시 확인한다.
+- ver5/internal/gui/ui_kit.go, sortie.go, chronicle.go, deployment.go, equipment_window.go, insu.go, levelup.go, officer_window.go, save_window.go, shop.go, unit_window.go, windows.go: `roleBtn`·`action`에 의미별 색상 체계(`deputy` 부관 청색, `item` 녹색, `wait` 호박색, `atk` 적색, `info` 중립 회청, `cancel` 짙은 차콜)와 구분선·여백(`closeGap` 30px, `출진` 분리선, 상단 `편성|관리` 세그먼트 토글)을 적용 — 인접한 실행·보조·취소/출진 버튼 간의 오인 클릭을 줄인다.
+- ver5/internal/gui/sortie_deputy_test.go: 부관 특성 단계 중복 제거·분류 정렬, 부관 실행 버튼의 하단 전역 바 분리 배치, 모바일 가로 `160%`/`180%` 버튼 겹침 검사를 단위 테스트에 추가 — 전 해상도·배율 회귀를 방지한다.
+
+## 2026-12-21 모바일 가로 UI 배율·레이아웃 및 모달 거부 버그 수정
+
+- ver5/internal/gui/windows.go, ver5/mobile/mobile.go: 설정 `UI 크기`에 `180%` 단계를 추가하고 안드로이드 기본 UI 크기(`DefaultUIScale`)를 `130% → 160%`로 상향 — 모바일 가로 화면에서 버튼과 글씨를 비율 그대로 크게 확보한다.
+- ver5/internal/gui/sortie_unified.go: 출전 관리 상세 헤더(`sortieManageDetail`)를 가로 화면(`!portrait && r.Dx() >= 480`)에서 `이름 + 4탭 + 제외` 1줄 배치로 변경 — `160~180%` 고배율에서 특성·장비·부관 탭에 세로 `+54px` 여유를 확보한다.
+- ver5/internal/gui/hud.go: 전투 우측 장수 상세(`detail`)의 `compact` 조건을 가로 저높이(`h < 360`)에도 적용하고 육각형 상하 여백을 보정 — `180%`에서도 능력 육각형과 상태 이상 줄이 잘리지 않게 한다.
+- ver5/internal/gui/windows.go, game.go, windows_modal_fit_test.go: `전투 목표` 모달과 `확인(턴 넘기기 등)` 오버레이가 80% 컷·고정 시작 폭 때문에 화면이 좁을 때 출력을 거부하던 문제를 제거하고, 단계적 폰트/여백 축소·버튼 폭 자동 조정·내부 스크롤 폴백으로 전환 — 어떤 스테이지와 배율에서도 모달이 열리지 않거나 토스트로 거절되는 현상을 막는다.
 
 ## 2026-12-21 출전 준비 모핑 UI 및 수납형 상세 서랍 개편
 
 - ver5/internal/gui/sortie.go, sortie_unified.go, party.go: 출전 편성(위 출전칸/아래 대기칸 얼굴+부관 카드, 클릭 시 출전↔대기 토글 및 고정·정원초과 시 `ui-denied` 취소음+흔들림)과 장수 관리(얼굴 1열 정렬, 부관 1줄 들여쓰기 분리, 이동 완료 후 목록 텍스트 페이드인)를 `math.Sin(0..90°)` 모핑 및 수납형 상세 서랍(Peek Drawer)으로 통합 — 별도 2페이지 전환 대신 하나의 화면에서 직관적으로 편성과 관리를 오간다.
 - ver5/internal/gui/officer_window.go: 세로(Portrait) 상단 1줄 가로 장수 스트립에서 부관을 주장 오른쪽에 약간 작고 가깝게 배치하고 주장+부관을 점선 rounded rectangle(`strokeDashedRoundedRect`)로 묶도록 개편 — 세로 관리 모핑 도착점과 시인성을 일치시킨다.
 - ver5/internal/gui/uidemo_sortie.go, sortie_deputy_test.go: 모핑 전환·수납 서랍·출전/대기 토글 및 `ui-denied` 취소음 검증과 데모 스크립트 갱신 — 데스크톱 가로(1280×850) 및 모바일 세로(1080×2400) 캡처와 단위 테스트로 회귀를 방지한다.
+- tools/spritetool/assets/drawer-tab/{build.py,settings.json,preview_6x.png}, ver5/assets/graphics/ui/drawer-tab/*.png, ver5/internal/gui/{drawer_tab.go,assets.go,sortie.go}: 수납형 상세 서랍 경계를 C안 1:1 네이티브 픽셀 아트(6px 연속 이중 금선 레일, 8×8 대칭 둥근 모서리, 필렛 이음새, 4방향 도트 화살표 등 28개 파츠, 단일 오프스크린 캐시 + `FilterNearest`)의 슬림 레일과 중앙 돌출 책갈피 귀로 교체 — 단순 버튼 바 대신 게임의 1px 금테 UI와 픽셀 밀도가 일치하는 선명한 서랍 손잡이로 완성하고 상세 패널 가용 폭을 넓혔다.
 
 ## 2026-12-21 타이틀 인트로 스킬 제작 순서 보완
 
@@ -8683,3 +8867,269 @@
 - result/20261221/redcliff-compare/index.html, refs.sh, 3/preview.png, 4/preview.png, docs/intro_new_concept/README.md: 적벽 진채 화재와 화선 충돌을 별도의 AI 그림으로 제작했다 — 같은 게임 자료로 두 구도를 비교한다.
 - result/20261221/redcliff-ferry/layouts.py, index.html, docs/intro_new_concept/README.md: 실제 맵의 나루와 선단에 맞춰 두 안을 다시 구성했다 — 큰 돛을 빼고 잔교로 육지와 물을 잇는다.
 - result/20261221/redcliff-1x/draw.py, terrain.js, capture.sh, index.html, docs/intro_new_concept/README.md: 육구 안개전 전선과 게임 타일을 1280×850에 1배 배치했다 — 나루 화재와 함대 화공의 규모를 같은 화면에서 비교한다.
+- result/20261221/redcliff-natural/terrain.js, draw.py, check.py, index.html, docs/intro_new_concept/README.md: 나루와 진채, 선단의 간격을 달리하고 선체 겹침을 검사했다 — 같은 배율로 밀집된 곳과 빈 물길을 구분한다.
+- result/20261221/redcliff-aftermath/draw.py, verify.py, docs/intro_new_concept/README.md: 3안에서 병사와 화선의 항적을 제거하고 전사자와 잔해, 불길을 배치했다 — 군세가 지나간 직후의 나루를 보여준다.
+
+- docs/intro_new_concept/README.md, result/20261221/redcliff-paint/art.png: 적벽 원화 재작성 및 시체 도트 제외 기록 — 전투 흔적과 자연 나루 표현
+- docs/intro_new_concept/README.md, result/20261221/redcliff-tiles/art.png: 게임 지형과 강하 나루를 첨부해 적벽 원화 재생성 — 쿼터뷰 지형 일치도 개선
+- docs/intro_new_concept/README.md, result/20261221/redcliff-prone/{battle.png,poses.png,ref.py,dots.py}: 적벽 타일 구도와 엎드린 경보병 4안 제작 — 재사용할 전사자 자세 비교
+- result/20261221/prone-four/make.py, docs/intro_new_concept/README.md: 전사자 1·4안에 현 경보병 투구 반영 및 좌상 추가와 좌우 반전 검증 — 네 방향 재사용
+- docs/intro_new_concept/README.md, result/20261221/prone-redraw/art.png: 경보병 도트 기반 1·4안 좌하·좌상 원화 재작성 — 도트 제작 전 외형 검토
+- result/20261221/prone-art-dot/make.py, docs/intro_new_concept/README.md: 새 원화 기준으로 경보병 1·4안 네 방향 도트 제작 — 전사자 자세와 복식 검토
+- result/20261221/prone-elbows/make.py, docs/intro_new_concept/README.md: 전사자 투구 테와 뺨 분리, 팔꿈치와 손목 수정 — 착용 위치와 관절 명확화
+
+- `result/20261221/40r-yiling-plan/{plan.md,map_overview.svg,40r_tactical_anim.mp4}`: 연의모드 최종장 `40r` 이릉 전투(`B40R`) 및 백제성 3장면 엔딩 기획서·`44×20` 직교 전술 맵 개략도 SVG·36초 턴별 전술 얼개 애니메이션 MP4 제작 및 구글 드라이브 공유 — 구현(`scenario-impl`) 전 전투 기믹·난이도(상)·서사 복선 회수 합의용
+- `result/20261221/40r-yiling-plan/{plan.md,map_overview.svg,40r_tactical_anim.mp4}`: 사용자 피드백 반영해 `40r` 이릉 전투 및 백제성 엔딩 기획 전면 개정 — `44×22` 북쪽 장강·남쪽 언덕/산·7개 사각 진채 외곽 화염+동풍+잔해 외통수, 부상 동맹 보병·사마가 동맹, 출진 후 군막 화공 습격/황충 설득 컷신, 배치 없이 유비·황충 2인 시작→1·2차 외곽 길 복병+예비 출진 아군①② 구원+복병지 지속 증원→서쪽 끝 조운·마량·잔여군 합류, 일기토·보상·어복포·강제출전 제거, 백제성 영안궁 3인(유비·조운·제갈량) 친서 화친·태자 탁고 단일 침소 엔딩으로 확정안 정리
+- `result/20261221/40r-yiling-plan/{plan.md,map_overview.svg,40r_tactical_anim.mp4}`: `40r` 이릉 전투 복병·협공 구도 v3 개정 — 유비 서진 본 길(v=10~11)을 막지 않도록 1차 북서 측면 복병(예비① 북상 차단)·2차 남서 측면 복병(예비② 남하 차단) 대칭 배치 및 최종 구역(`Area 14`) 도달 시 육손 오군 대군 봉쇄 + 서쪽 조운·마량·잔여 출진군 양면 협공 구도로 SVG·MP4·기획서 갱신
+- `ver5/internal/content/{content,battle_events}.go`, `ver5/internal/core/{deployment,api,battle_events,reserve_test}.go`: `Stage.StartOnField` 및 `Action.Kind == "join_reserve"` 동적 예비 합류 기능 구현 — `40r` 이릉 전투에서 자유 출진 편성 후 배치 화면 없이 유비·황충 2인으로 시작하고, 1·2차 복병 시 예비 출진 장수 1명씩 및 최종 협공 시 잔여 장수 전원 합류를 지원
+- `ver5/tools/mapgen/layouts/hero/map40r.txt`, `ver5/assets/scenario/hero/maps/map40r.json`, `ver5/tools/scene_maps/yiling_scenes.py`, `ver5/assets/graphics/maps/{S_yiling_forest_camp,S_baidi_room}.json`, `ver5/assets/graphics/index.json`, `ver5/assets/scenario/hero/{story39r,story40r,explore40r_yiling,stage40r,scenario,chronicle}.json`, `ver5/assets/scenes/ch40r.json`: 연의(사실)모드 종막 `40r` 이릉 전투(`B40R`) 및 백제성 영안궁 엔딩 전체 구현 — `44×22` 북쪽 장강·남쪽 언덕/산·7개 사각 진채 외곽 화염+동풍 전장, 사마가·부상 동맹군, 군막 화공 습격·황충 대피 설득 컷신, 북서·남서 측면 복병 차단(예비 아군①②+동맹 보병 2기·복병지 지속 증원), 서쪽 육손 대군 vs 조운·마량·잔여군 양면 협공, 백제성 영안궁 3인(유비·조운·제갈량) 친서 화친·태자 탁고 단일 침소 엔딩 완성, `rule` AI(`hard`) 기준 **`+9` (Lv69, 4/5승, 평균 8.4턴, 목표 상)** 캘리브레이션 달성 (`result/20261221/40r-impl/report.md`)
+
+## 2026-12-21 관도대전 타이틀 후보
+
+- docs/intro_new_concept/README.md, result/20261221/guandu-title-ideas-2/ideas.md: 업 도착부터 융중 직전까지의 네 가지 연출안 기록 — 관도 대치와 패전 소식의 순서에 맞춰 선택하기 위함.
+
+## 2026-12-21 이릉 전투(`B40R`) 검붉은 황혼 톤 및 서북 퇴각로 비주얼 보강
+
+- ver5/internal/content/content.go: `Stage.Time` 필드 추가 — 전투 스테이지에서도 야간 외 황혼/검붉은 화공 조명(`dusk`, `crimson`, `dawn`)을 지정하기 위함.
+- ver5/internal/gui/field_night.go, ver5/internal/gui/game.go, ver5/internal/gui/uidemo_battlecanvas.go: `setBattleTime` 및 `crimson` 황혼 워시(`RGBA(72,15,10,122)`)·깊은 주홍 발광(`crimsonGlow`, alpha `0.065`) 구현 — 이릉 화공 전장에 유비의 황혼을 상징하는 검붉은 색감을 입히고 밀집 화염의 백화 현상을 방지하기 위함.
+- ver5/assets/scenario/hero/stage40r.json: `"Time": "crimson"` 적용 — 이릉 전투 전장 전체에 검붉은 황혼 분위기를 부여하기 위함.
+- ver5/tools/mapgen/layouts/hero/map40r.txt, ver5/assets/scenario/hero/maps/map40r.json: `Grass` 검붉은 갈색 틴트(`hue: -82, sat: 0.76, val: 0.62`), 남쪽 황무지 산·언덕(`N--`/`U--`), 전소 진채(`lks`), 서북쪽 퇴각로의 황무지(`d--`)·산재 수목(`dt-`/`dts`/`dtF`)·잔해(`d-r`) 및 버려진 수레(`grain_cart`)·군량 자루(`grain_sack`)·부러진 창·쓰러진 깃발·그을음 등 28개 프롭 배치 — 깔끔하던 전장을 화공으로 초토화된 어지러운 퇴각로로 표현하기 위함 (`result/20261221/40r-impl/battlemap_before_after.png`).
+
+## 2026-12-21 `험지이동` 칸 상태 무시 확장, 육손 `화완복` 방어구 및 이릉 전투(`B40R`) 화공 밸런스·연출 보강
+
+- ver5/internal/content/{vocab,randomize,content,spawn,battle_events}.go, ver5/internal/core/{engine,rules,combat,recovery,gear_ch22_test,tile_state_immune_test}.go, ver5/internal/ai/{tactics,enemy_eval}.go: 칸 상태 불이익(불씨 화상·물웅덩이·돌무더기·손상 다리)을 무시하는 `FxIgnoreTileState`(`ignore_tile_state`), 기본/티어 장비를 유지한 채 슬롯을 추가 장착하는 `Spawn.ExtraEquipment`, 방어구 슬롯의 `Type: "any"` 착용 호환 구현 — `험지이동`의 칸 상태 면역 및 육손 전용 특수 방어구 장착·AI 화상 판정을 정확히 지원하기 위함.
+- ver5/assets/data/{traits,equipment}.json, tools/spritetool/assets/ver5-ui/{settings,pixels}.json, tools/spritetool/assets/ver5-ui/sources/item_fireproof_robe.png, ver5/assets/graphics/ui/{ui.png,ui.json}: `rough_terrain`·`rough_terrain_2`(험지이동 1·2단계)에 `ignore_tile_state` 통합, 전설의 화완포로 지은 **`화완복`(`fireproof_robe`, `화덕성군` 특성)**과 전용 32×32 도트 아이콘(`item_fireproof_robe`) 추가 — 일반 병사용 신발 보조구는 과도한 성능을 피하기 위해 제외하고 화공의 주역 육손에게만 상징적 방화 의복을 부여하기 위함.
+- ver5/tools/mapgen/layouts/hero/map40r.txt, ver5/assets/scenario/hero/maps/map40r.json, ver5/assets/scenario/hero/stage40r.json: 서진 본 길(`v=10..11`) 중간 교차 대화염(`F`) 7곳·불씨(`e`) 추가, `B40R` 육손에게 `ExtraEquipment: ["fireproof_robe"]` 착용, 초기 촉군 동맹 보병 및 1·2차 복병 구원 동맹 근위병 체력 40%(`HPPct: 40`)·각 5기 배치 및 동맹 근위병 선등장→예비 아군 장수 합류·대사 순으로 연출 순서 개선 — 화공으로 만신창이가 된 아군 구원 연출을 강조하고 난이도 `상`(`+11`, Lv71, 4/5승, 평균 8.6턴) 유지.
+
+## 2026-12-21 관도 벽력거 반복 검토
+
+- docs/intro_new_concept/README.md, result/20261221/guandu-loop-plan/loop.md: 1배율 교대 사격과 주기 경계 설계 — 여러 대의 움직임을 끊김 없이 잇기 위함.
+
+## 2026-12-21 관도 1배 구도 시안
+
+- result/20261221/guandu-layout/layout.py, rhythm.py, index.html, docs/intro_new_concept/README.md: 6대 배치와 12초 사격 궤적을 시각화 — 발사가 한 방향으로 이어지지 않도록 위치와 간격을 교차한다.
+
+## 2026-12-21 관도 토산 구도 재설계
+
+- result/20261221/guandu-earthworks/{draw.py,1.svg,2.svg,3.svg,index.html,design.md,verify.sh}, docs/intro_new_concept/README.md: 토산과 영벽 안의 2배 발석차를 세 구도로 비교 — 조조군의 수세와 긴 사거리를 살린다.
+
+## 2026-12-21 관도 야간 벡터
+
+- result/20261221/guandu-night/{draw.py,night.svg,design.md}, docs/intro_new_concept/README.md: 세 토산과 강, 일자 목책, 숲과 언덕, 두 진영의 호위병을 야간 구도로 배치 — 불화살을 맞는 영채와 발석거의 응사를 구분한다.
+
+## 2026-12-21 관도 원소군 진채
+
+- result/20261221/guandu-yuan-camp/{draw.py,night.svg,design.md}, docs/intro_new_concept/README.md: 후방 숲을 일곱 대열과 군막·목책으로 교체 — 토산 뒤 원소군 본대가 보이도록 구성했다.
+
+## 2026-12-21 관도 야간 AI 시안
+
+- result/20261221/guandu-night-art/{draw.py,refs.sh,night.svg,prompt.txt,preview.png,design.md}, docs/intro_new_concept/README.md: 원소군 진채를 걷고 조조군 영벽 안에 군막을 배치한 그림 제작 — 공격받는 조조군 숙영지를 명확히 보여준다.
+
+## 2026-12-21 관도 야간 실시간 데모
+
+- ver5/tools/title_reel/guandu.py, tools/spritetool/assets/guandu/, ver5/assets/graphics/title/guandu/: 토산·고루·방패·목책·군기 도트와 장면 지도 및 배치 생성 — 승인한 그림의 수비 구도를 게임 좌표에 맞춘다.
+- ver5/internal/gui/uidemo_titleguandu.go: titleguandu 데모에 2배 발석거 6대, 불화살과 돌, 화염과 반사광을 720틱 주기로 배치 — 본편 연결 전에 교대 사격과 반복 경계를 검토한다.
+- docs/intro_new_concept/README.md, result/20261221/guandu-live/: 실시간 캡처, 검증 자료, 재현 절차 기록 — AI 그림과 게임 결과를 비교한다.
+
+- ver5/internal/gui/uidemo_titleguandu_test.go: 첫 프레임, 주기 끝, 다음 주기의 소품 수와 조명, 배우 좌표 검증 — 반복 시 누적과 위치 이탈을 방지한다.
+
+## 2026-12-21 관도 야간전 동작 수정
+
+- ver5/internal/gui/uidemo_titleguandu.go: 장면 불화살과 궁병별 발사표, 병사별 대기 주기, 착탄 뒤 관성 낙하 구현 — 동시 사격과 정지 자세, 돌의 갑작스러운 소멸을 없앤다.
+- ver5/tools/title_reel/guandu.py, tools/spritetool/assets/guandu/README.md, 양쪽 guandu/shield.png: 머리 위 방패의 제작과 배치를 제거하고 원본을 결과 폴더로 옮김 — 병사 머리 위 마름모를 없앤다.
+- ver5/internal/gui/uidemo_titleguandu_test.go, result/20261221/guandu-motion/, docs/intro_new_concept/README.md: 발사 시점, 파편 이동과 투명도, 반복 영상 확인 — 한 주기 동작을 재현한다.
+
+## 2026-12-21 관도 투석 그래픽 진단
+
+- result/20261221/guandu-stone-review/{summary.md,detail.png,game.png}: 데모와 게임 투사체 명암·회전·렌더 순서 비교 — 돌과 파편이 튀는 이유를 확인한다.
+
+## 2026-12-21 관도 투석과 원소군 후열
+
+- ver5/internal/gui/uidemo_titleguandu.go: 게임 투석 4프레임을 2배로 재사용하고 파편과 함께 필드에서 렌더링 — 야간 명암을 맞추고 점선 잔상을 제거한다.
+- ver5/tools/title_reel/guandu.py, ver5/assets/graphics/title/guandu/shot.json: 원소군 후열에 169명 및 군기와 횃불 7쌍 추가 — 기병·궁병·보병 대열이 화면 밖까지 이어지게 한다.
+- ver5/internal/gui/uidemo_titleguandu_test.go, docs/intro_new_concept/README.md, result/20261221/guandu-army/: 병종·방향·투석 검증과 비교 영상 기록 — 기존 배치와 12초 주기 보존을 확인한다.
+
+### 2026-12-21 관도대전 본편 타이틀
+- ver5/internal/gui/title_reel.go: 19~23장 기록에 관도대전을 연결하고 로드 실패 시 백문루로 복귀 — 업 도착부터 융중 직전까지 야전을 보여준다.
+- ver5/internal/gui/title_guandu.go, ver5/internal/gui/uidemo_titleguandu.go: 본편과 데모가 720프레임 렌더러를 공유하고 세로 화면 카메라와 종료 시 자원 해제를 처리 — 승인된 구도와 반복 동작을 유지한다.
+- ver5/tools/title_reel/guandu.py, ver5/assets/graphics/title/guandu/shot.json: 발석거와 궁수의 스프라이트 및 진영을 배치 데이터로 이동 — 본편 코드에서 병종과 진영 지정 분리.
+- ver5/internal/gui/title_guandu_test.go, ver5/internal/gui/title_coalition_test.go: 진행도 경계와 손상 기록, 배속, 반복 및 복귀 검사 — 타이틀 전환 오류 방지.
+- docs/intro_new_concept/README.md, result/20261221/guandu-apply/: 전환 기준과 본편 영상 및 캡처 기록 — 가로와 세로 구도 재확인.
+- result/20261221/title-next-scene-2/summary.md: 가맹관·파서·정군산의 구도와 움직임 제안 — 적벽과 번성 사이의 연의 타이틀 후보 비교.
+- result/20261221/jiameng-duel-layout/layout.py, layout.svg, layout.png, summary.md, docs/intro_new_concept/README.md: 가맹관 북문 횃불 결투 벡터 구도와 제작 단계 기록 — 양군의 대치 방향과 두 장수의 동선을 검토한다.
+- result/20261221/jiameng-scale/layout.py, layout.svg, layout.png, summary.md, docs/intro_new_concept/README.md: 장수와 서량 기병의 말 배율 통일 — 쿼터뷰에서 두 장수만 커 보이는 문제 수정.
+- result/20261221/jiameng-art/preview.png, refs.sh, prompt.txt, summary.md, docs/intro_new_concept/README.md: 동일 배율 벡터와 게임 도트를 참조한 가맹관 AI 그림 시안 기록 — 야간 결투의 시인성 확인.
+
+### 2026-12-21 가맹관 북문 실시간 결투 시안
+- ver5/tools/title_reel/jiameng.py, ver5/assets/graphics/title/jiameng/map.json, shot.json: 야간 지도와 양군, 횃불, 군기 배치 — 승인된 동일 배율 구도를 게임 도트로 확인한다.
+- ver5/internal/gui/uidemo_titlejiameng.go: 독립 데모에서 두 기마 장수의 교차와 회전, 무기 충돌, 먼지와 조명 연출 — 본편을 유지하면서 8초 주기로 결투를 반복한다.
+- ver5/internal/gui/uidemo_titlejiameng_test.go: 이동 연속성 및 두 번의 공격 자세 검사 — 겹침과 타격 시점 오류 방지.
+- docs/intro_new_concept/README.md, result/20261221/jiameng-live/: 반복 시연과 확대 영상 기록 — 전장 전체와 두 장수의 움직임을 비교한다.
+
+## 2026-12-21 가상 양양 공방전 타이틀 구도
+
+- docs/intro_new_concept/README.md, result/20261221/xiangyang-vector/layout.py: 27v 지도와 부대 배치를 읽어 원본 배치도와 1안 벡터 시안 제작 — 서쪽 목책과 한수 전선이 동시에 보이는 규모 검토.
+
+### 2026-12-21 가맹관 28합
+- ver5/tools/title_reel/jiameng.py, ver5/assets/graphics/title/jiameng/map.json, shot.json: 높이 120의 성벽과 여장에 수비병, 화로, 문루를 배치하고 33장 일기토 ID 지정 — 북문의 위용과 야전 구도를 살린다.
+- ver5/internal/gui/uidemo_titlejiameng.go: 기존 일기토의 이동과 자세, 충격 효과를 1배율 야간 전장에 투영 — 두 장수가 마주 보고 28합을 주고받는 24초 반복 시안으로 교체한다.
+- ver5/internal/gui/uidemo_titlejiameng_test.go: 성벽 높이, 공격과 방어, 회피, 강공, 이동 연속성 검사 — 회피 때 충격이 발생하거나 장수 위치가 튀는 문제를 방지한다.
+- docs/intro_new_concept/README.md, result/20261221/jiameng-clash/: 성벽 비교와 전체 및 확대 영상 기록 — 수정 시안 검토.
+
+## 2026-12-21 양양 1배 조망 재구성
+
+- docs/intro_new_concept/README.md, result/20261221/xiangyang-panorama/panorama.py, index.html: 지형 관계만 참고해 전경 성벽과 육전·수전을 새로 배치하고 원본 크기 보기 제공 — 게임판 형태를 벗어나 1배에서 전장을 조망한다.
+
+### 2026-12-21 가맹관 연속 공방
+- ver5/internal/gui/uidemo_titlejiameng.go: 근접 28합을 12초에 재생하고 창 회수와 반격을 겹치며 회피 시 옆으로 이동 — 시작과 끝에 거리를 벌리거나 합 사이에 멈추는 문제 해소.
+- ver5/internal/gui/uidemo_titlejiameng_test.go: 모든 프레임의 공격 상태, 거리, 공격 간격과 회피 자세 검사 — 반복 경계에서도 공방이 이어지는지 검증.
+- docs/intro_new_concept/README.md, result/20261221/jiameng-press/: 전장 전체, 결투 확대 및 전후 비교 영상 기록 — 박진감과 반복 확인.
+
+## 2026-12-21 양양 공방전 그림 시안
+
+- result/20261221/xiangyang-art/layout.py, refs.sh, preview.png, docs/intro_new_concept/README.md: 성내 골목과 마당을 구분하고 실제 병종·건축·지형 자료로 그림 시안 제작 — 승인한 조망 구도에서 반복된 지붕을 개선한다.
+
+### 2026-12-21 가맹관 2배 구도
+- ver5/internal/gui/uidemo_titlejiameng.go: 전장 카메라를 2배로 확대하고 시점과 횃불의 조명 반경을 조정 — 결투와 양군 선두가 한눈에 들어오게 한다.
+- ver5/tools/title_reel/jiameng.py, ver5/assets/graphics/title/jiameng/map.json, shot.json: 전열과 북문, 횃불을 안쪽으로 옮기고 양옆에 보병 배치 — 결투장 여백을 줄인다.
+- ver5/internal/gui/uidemo_titlejiameng_test.go: 확대 배율과 광원 검사 갱신 — 변경 구도와 기존 공방 유지 검증.
+- docs/intro_new_concept/README.md, result/20261221/jiameng-dense/: 2배 시연과 동시 비교 기록 — 화면 밀도와 반복 확인.
+
+## 2026-12-21 가상 양양 공방전 1배 실시간 데모
+
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/map.json, shot.json: 한수와 진채, 성벽과 민가, 249명 및 전선 15척 배치 — 승인된 육전과 수전을 한 화면에 담는다.
+- internal/gui/uidemo_titlexiangyang.go, uidemo_titlexiangyang_test.go: 타이틀 독립 데모와 720프레임 단위 기병·화살·물결·군기 모션 및 검증 추가 — 본편 진행을 유지하며 반복 시 화살 누적을 방지한다.
+- docs/intro_new_concept/README.md: 1배 영상과 2배 캡처, 재현 기록 연결 — 검토 상태를 남긴다.
+
+### 2026-12-21 가맹관 공방 변주
+- ver5/internal/gui/uidemo_titlejiameng.go: 회피에 따른 대치 방향 전환, 창 맞대기와 불꽃, 연속 찌르기, 밀어내기와 발굽 먼지 추가 — 2배 28합을 끊지 않고 공방의 변화가 보이게 한다.
+- ver5/internal/gui/uidemo_titlejiameng_test.go: 양쪽 방향과 이동 연속성, 세 번의 맞대기와 두 번의 예비 찌르기 검사 — 방향을 바꿔도 상대와 창 거리를 유지하는지 확인한다.
+- docs/intro_new_concept/README.md, result/20261221/jiameng-mix/: 구간별 재생과 전후 비교 기록 — 동작 검토.
+
+## 2026-12-21 양양 공방전 수군과 근위병 동작
+
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json: 전선 두 쌍과 궁병선 11척을 구분하고 목책 입구의 근위병과 후열 기병 배치 — 교전 거리에 맞게 역할을 나눈다.
+- internal/gui/uidemo_titlexiangyang.go, uidemo_titlexiangyang_test.go: 접현한 전선의 부유 동기화, 수군 공방과 궁병 발사, 목책 돌파와 기병 대기 구현 및 회귀 검사 — 허공을 향한 칼질과 기병 왕복을 없앤다.
+- docs/intro_new_concept/README.md: 전체·수상·육상 검토 영상 연결 — 수정 구도와 승인 상태를 기록한다.
+
+### 2026-12-21 가맹관 장수별 공방
+- ver5/internal/gui/uidemo_titlejiameng.go: 회전과 상시 이동을 없애고 합마다 발 디딜 위치를 정했다. 마초의 빠른 찌르기와 장비의 섬광 강공, 밀려난 자리의 흙먼지를 추가했다 — 가까이 맞붙은 두 장수의 속도와 힘을 구분한다.
+- ver5/internal/gui/uidemo_titlejiameng_test.go: 전 구간 방향, 접촉 거리, 두 차례 강공과 반격 및 흙먼지 재현 검사 — 반복 시 회전과 위치 점프를 방지한다.
+- docs/intro_new_concept/README.md, result/20261221/jiameng-power/: 구간별 영상과 전후 비교 기록 — 힘을 모으는 동작과 충격 후 밀어내기를 확인한다.
+
+### 2026-12-21 가맹관 북문 본편 타이틀
+- internal/gui/title_jiameng.go, internal/gui/uidemo_titlejiameng.go: 승인된 2배 결투를 공용 렌더러로 옮기고 세로 구도와 전용 이미지 해제를 추가 — 본편과 데모의 28합 연출을 일치시킨다.
+- internal/gui/title_reel.go: 연의 33장 전투 기록부터 번성 직전까지 가맹관을 재생하고 로드 실패 시 적벽으로 복귀 — 진척에 맞춰 12초 단위로 반복한다.
+- internal/gui/title_jiameng_test.go, internal/gui/title_fancheng_test.go: 진척 경계와 혼합 경로, 배속, 타이틀 복귀를 검사 — 가상 기록과 손상된 기록이 장면을 잘못 바꾸지 않게 한다.
+- docs/intro_new_concept/README.md: 본편 순서와 전환 조건 갱신 — 승인된 가맹관의 적용 범위를 기록한다.
+
+## 2026-12-21 양양성 이중포위 구도 검토
+- result/20261221/xiangyang-double-siege/layout.py, docs/intro_new_concept/README.md: 성 전체와 원군을 같은 화면에 두고 유비군을 두 방향으로 배치한 벡터 시안 제작 — 공성과 외곽 방어가 동시에 읽히게 한다.
+
+## 2026-12-21 양양성 서문 확대
+- result/20261221/xiangyang-west-gate/layout.py, docs/intro_new_concept/README.md: 서벽을 확대하고 기와 문루를 서문 위로 옮겼다 — 성의 규모와 서문의 공방을 보여 주고 모서리의 누각을 없앤다.
+
+## 2026-12-21 서문 밖 전선 확대
+- result/20261221/xiangyang-front/focus.py, docs/intro_new_concept/README.md: 좌상단을 1.6배로 확대하고 접현 위치 조정 — 성 내부를 제외하고 목책 싸움과 공성대를 강조한다.
+
+## 2026-12-21 양양 서문 사다리
+- result/20261221/xiangyang-ladders/layout.py, docs/intro_new_concept/README.md: 충차를 제거하고 강릉 미방 시안의 사다리로 운반조와 등성 병사 배치 — 기존 가상 모드 연출을 양양의 성 안쪽 시점에 맞춘다.
+- docs/intro_new_concept/README.md, result/20261221/yiling-vector/layout.py: 이릉 연영 벡터 시안과 재현 방법 기록 — 산길에 몰린 촉군과 양쪽 복병의 구도를 확인한다.
+- docs/intro_new_concept/README.md, result/20261221/yiling-palisade/layout.py, props.svgfrag: 목책과 창걸이·방패를 추가 — 기존 퇴로와 복병 진입로를 유지하면서 진채의 경계를 드러낸다.
+- docs/intro_new_concept/README.md, result/20261221/yiling-perimeter/layout.py: 외곽 목책을 연속 배치하고 오군을 두 입구에 정렬 — 진영 방어선과 침입 경로가 보이게 한다.
+
+## 2026-12-21 양양성 서문 등성 데모
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/map.json, shot.json: 서문 중심으로 성벽과 목책, 한수, 공성대와 원군, 고정 사다리 세 곳 배치 — 충차와 운반조 없이 공성과 방어를 함께 보여 준다.
+- internal/gui/uidemo_titlexiangyang.go, uidemo_titlexiangyang_test.go: 1.6배 카메라와 강릉 등성 동작, 성가퀴 뒤 가림과 수비병 반격 구현 및 회귀 검사 — 사다리는 고정하고 병사만 움직인다.
+- docs/intro_new_concept/README.md: 서문 데모 반복 영상과 검증 기록 연결 — 최신 검토본을 구분한다.
+
+## 2026-12-21 이릉대전 타이틀 그림 검토
+
+- result/20261221/yiling-art-2/art.png, refs.sh, prompt.txt, summary.md: 최신 벡터와 게임 도트로 메뉴 없는 시안 한 장 제작 — 두 입구의 오군과 촉군 퇴로가 불길 속에서 구분되는지 확인한다.
+- docs/intro_new_concept/README.md: 그림 검토 단계와 남은 방향 확인 기록 — 실시간 데모와 본편 반영은 보류한다.
+
+## 2026-12-21 이릉 난전 수정안
+
+- result/20261221/yiling-chaos/art.png, prompt.txt, summary.md, docs/intro_new_concept/README.md: 진영 내부의 포위전과 무너진 군막, 전복된 수레를 그림 시안에 반영 — 복병 진입 후 대열이 무너진 순간을 보여준다.
+
+## 2026-12-21 이릉 난전 원화 승인
+
+- docs/intro_new_concept/README.md, result/20261221/yiling-art-approval/summary.md: 난전 수정안을 승인 원화로 지정 — 이후 실시간 데모의 구도와 전투 시점을 고정한다.
+
+## 2026-12-21 이릉대전 실시간 타이틀 데모
+
+- tools/title_reel/yiling.py, assets/graphics/title/yiling/map.json, shot.json: 군막과 목책, 배우 140명, 혼합림과 화염·불씨 배치 생성 — 두 입구가 뚫린 뒤의 난전을 재현한다.
+- internal/gui/uidemo_titleyiling.go: 독립 데모 titleyiling에서 교전·패주·돌입과 연기·불티 갱신, 확대 불꽃을 영천·이릉의 전투 화염으로 교체 — 동풍을 따라 숲과 목책이 타도록 한다.
+- internal/gui/uidemo_titleyiling_test.go, docs/intro_new_concept/README.md: 화염 상태와 방향, 전사자 고정 및 반복 검사와 검토 경로 추가 — 본편 적용 전 독립적으로 확인한다.
+
+## 2026-12-21 이릉 7개 전장 동선 검토
+
+- result/20261221/yiling-graph-demo/sim.js, draw.js, page.html.in, build.js, render.sh, index.html: 비대칭 전장과 병사별 이동, 시차를 둔 분산과 복병 합류를 벡터로 시뮬레이션 — 타이틀에 옮기기 전에 패주 동선을 검토한다.
+- result/20261221/yiling-graph-demo/check.js, browser-check.js, summary.md, docs/intro_new_concept/README.md: 점유 수, 다른 전장과 목책 통과, 재생 제어 검증과 재현 방법 기록 — 이동 중에도 빈 전장이 2~3곳인지 확인한다.
+
+## 2026-12-21 이릉 동시 이동과 추격전 분리
+
+- result/20261221/yiling-overlap/sim.js, draw.js, page.html.in, build.js, render.sh, index.html: ①에서 두 교전조를 따로 배치하고 선두와 후미의 경계 통과 시각으로 여러 곳의 이동을 겹침 — 패주가 순번대로 보이거나 아군을 두고 가는 인상을 줄인다.
+- result/20261221/yiling-overlap/check.js, browser-check.js, summary.md, docs/intro_new_concept/README.md: 동시 이동 비율, 점유 수와 두 무리 구성을 검사하고 확대 영상 연결 — 기존 동선과 비교한다.
+
+## 2026-12-21 이릉 · 승인한 동시 이동을 실시간 데모에 적용
+
+- tools/title_reel/yiling_routes.js, yiling.py, assets/graphics/title/yiling/map.json, shot.json: 비대칭 7개 전장의 이동 시각과 배치 생성, B40R 지형과 색상 반영 — 화면 안에서 병력이 끊기지 않도록 선두와 후미의 통과 시각을 맞춘다.
+- internal/gui/uidemo_titleyiling.go: 12초 페이드 이동을 204초 경로별 이동과 교전으로 교체하고 기본 목책과 전투 조명 사용 — ①의 두 무리가 따로 밀리는 모습과 여러 전장의 동시 이동을 보여준다.
+- internal/gui/uidemo_titleyiling_test.go: 전 프레임 점유, 10회 분산 전 양측 인원, 목책 통과와 반복 경계 검사 — 이동이 겹쳐도 2~3곳은 비워 둔다.
+- docs/intro_new_concept/README.md, result/20261221/yiling-overlap-live/index.html, summary.md, clips.sh: 검토 페이지와 재현 방법 기록 — 본편 적용 전 확대와 반복을 확인한다.
+
+## 2026-12-21 타이틀 결과 전달 방식
+
+- .agents/skills/title-intro/SKILL.md: 정지 시안은 PNG 한 장, 움직임은 MP4 한 편만 전달하도록 변경 — 별도 문서를 열지 않고 바로 검토할 수 있게 한다.
+
+## 2026-12-21 양양 서문 색조 검토
+
+- docs/intro_new_concept/README.md, result/20261221/xiangyang-cold-siege-art/preview.png: 먹구름 아래 세 곳의 화재와 교전 동작 시안 기록 — 실시간 적용 전 진영 식별과 전장의 긴장감을 확인한다.
+
+## 2026-12-21 양양 서문 먹구름 데모
+
+- internal/gui/uidemo_titlexiangyang.go: 지면 잔해와 진흙, 청회색 조명, 화재 세 곳과 연기, 교전과 낙하·투석·일제사격·물보라를 720프레임에 배치 — 서문 이중포위의 긴장감을 높이고 본편과 분리해 검토한다.
+- ../docs/intro_new_concept/README.md: 실시간 시연 경로 기록 — 검토본과 본편 적용을 구분한다.
+
+## 2026-12-21 양양 서문 양면 전선
+
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json: 목책 방향 32명과 성벽 방향 21명 추가 — 양쪽을 동시에 상대하는 유비군의 대열을 보강한다.
+- internal/gui/uidemo_titlexiangyang.go: 착탄 후 방패 반응과 화살 잔류, 갑판 추적, 영천 flame_t와 spell_scorch 적용 — 사격 결과가 보이고 화재가 전장과 어울리도록 한다.
+- internal/gui/uidemo_titlexiangyang_test.go: 양면 배치와 착탄 상태 검사 추가 — 화살 소실을 방지한다.
+- ../docs/intro_new_concept/README.md: 시연 경로 갱신 — 본편 연결 전 검토용으로 남긴다.
+
+## 2026-12-21 양양 서문 양면 전선 재배치
+
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/map.json, assets/graphics/title/xiangyang/shot.json: 목책과 돌파구를 조조군 쪽으로 옮기고 양군 대열과 길을 재배치 — 유비군 목책 방어대와 공성대 사이의 통로를 확보한다.
+- internal/gui/uidemo_titlexiangyang.go: 카메라 1.4배와 새 목책 기준의 화점·사격·진흙 범위 적용 — 전선과 서문을 한 화면에 담는다.
+- internal/gui/uidemo_titlexiangyang_test.go: 두 전선 사이 배치 검사 추가 — 통로에 병사가 끼는 회귀를 막는다.
+- ../docs/intro_new_concept/README.md: 1.4배 시연 경로 기록 — 기존 1.6배 검토본과 구분한다.
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json, internal/gui/uidemo_titlexiangyang.go: 돌파조와 성벽 궁병의 교전 시작 시점을 분리 — 반복 경계에 방패 효과가 겹치지 않게 한다.
+
+## 2026-12-21 양양성 개별 사격과 회맹 깃발
+
+- internal/gui/uidemo_titlexiangyang.go: 병사별 사격 위상과 144·180·240프레임 주기, 선상 사격에 연결된 물보라, 반동탁연맹의 불투명 깃발 적용 — 일제사격을 없애고 12초마다 같은 동작을 반복한다.
+- internal/gui/uidemo_titlexiangyang_test.go: 개별 사격 시계와 동시 발사 수, 방패 반응 확인 — 사격 분산과 반복 경계를 검사한다.
+- ../docs/intro_new_concept/README.md: 개별 사격 시연 경로 기록 — 본편 미연결 검토본으로 남긴다.
+
+## 2026-12-21 양양성 깃발 색과 투영
+
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json: 관청 위 깃발 한 개 삭제 — 지붕 위 표식을 없앤다.
+- internal/gui/title_coalition.go, internal/gui/uidemo_titlexiangyang.go: 회맹 깃발의 원본 픽셀을 공유하고 양양에서만 전장 색 보정과 지면·갑판 그림자 적용 — 깃발이 주변보다 밝게 뜨지 않고 우하단에 그림자를 드리운다.
+- ../docs/intro_new_concept/README.md: 검토 영상 경로 기록 — 이전 사격 시안과 구분한다.
+
+## 2026-12-21 양양성 목책 힘겨루기와 수군 진영색
+
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json: 목책 틈마다 양군 한 명씩 마주 세우고 나머지는 대기 — 후열과 사격 순서를 유지한다.
+- internal/gui/uidemo_titlexiangyang.go: 두 쌍의 4픽셀 밀기와 회복을 엇갈리게 하고 돌격 먼지를 없앴다. 수군 깃발은 각 함대 진영의 중간색을 사용한다 — 교전을 약하게 보이고 병사와 깃발색을 맞춘다.
+- internal/gui/uidemo_titlexiangyang_test.go: 양측 인원과 방향, 간격, 밀기 폭과 대기 상태 검사 — 다수의 왕복을 방지한다.
+- ../docs/intro_new_concept/README.md: 수정본 경로 추가 — 본편 전 검토를 이어간다.
+
+## 2026-12-21 가상 27장 양양성 본편 타이틀
+
+- internal/gui/title_reel.go: 가상 27장 전투와 이후 기록에 양양을 연결하고 종료 때 전용 이미지를 해제 — 적벽 이후 연의 기록과 당양 미리보기 우선순위를 유지한다.
+- internal/gui/title_xiangyang.go, internal/gui/uidemo_titlexiangyang.go: 승인한 720프레임 렌더러와 로더를 본편과 데모가 공유하고 세로 화면만 목책 쪽으로 조정 — 메뉴 위에 교전이 보이게 한다.
+- tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json: 전사자의 병종과 진영을 배치 데이터로 이동 — 본편 코드에서 데이터 이름을 직접 참조하지 않는다.
+- internal/gui/title_xiangyang_test.go, internal/gui/title_redcliff_test.go, internal/gui/title_yiling_test.go: 해금 전후와 손상 기록, 경로 혼합, 1배속 반복과 복귀 검사 — 타이틀 전환 회귀를 방지한다.
+- ../docs/intro_new_concept/README.md: 본편 적용과 재현 명령 기록 — 이전 시안과 현재 해금 기준을 구분한다.

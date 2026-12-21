@@ -72,7 +72,7 @@ func TestWaypointActTabs(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			g, draw := waypointScreen(t, c.sc)
 			acts := g.S.Data.WaypointActs()
-			require.Len(t, acts, 4)
+			require.Equal(t, []string{"1막", "2막", "2막-연의", "3막-연의", "2막-가상", "3막-가상"}, acts)
 			for _, act := range acts {
 				var want []string
 				for _, w := range g.S.Data.Waypoints() {

@@ -766,6 +766,9 @@
     "guard_prep",
     "pursuit"
    ],
+   "JoinLearn": [
+    "guard_prep"
+   ],
    "Learn": [
     "anti_cavalry",
     "swiftness",
@@ -1529,6 +1532,10 @@
     "firecraft",
     "erudition"
    ],
+   "JoinLearn": [
+    "eight_formation",
+    "firecraft"
+   ],
    "Learn": [
     "eight_formation",
     "spell_mimic",
@@ -1699,6 +1706,11 @@
     "volley",
     "pursuit"
    ],
+   "JoinLearn": [
+    "volley",
+    "pursuit",
+    "swiftness"
+   ],
    "Learn": [
     "range_power",
     "highland_shot",
@@ -1779,6 +1791,9 @@
     "weak_point",
     "side_strike",
     "march"
+   ],
+   "JoinLearn": [
+    "side_strike"
    ],
    "Learn": [
     "spell_lower_agility",
@@ -2054,6 +2069,10 @@
     "civil_martial",
     "composure",
     "castle_mind"
+   ],
+   "JoinLearn": [
+    "break_formation",
+    "spread"
    ],
    "Learn": [
     "break_formation",
@@ -3434,6 +3453,9 @@
     "water",
     "spirit_prep"
    ],
+   "JoinLearn": [
+    "swim"
+   ],
    "Learn": [
     "swiftness",
     "swim",
@@ -3687,6 +3709,10 @@
     "spell_lower_defense",
     "erosion"
    ],
+   "JoinLearn": [
+    "brace_prep_2",
+    "spread"
+   ],
    "Learn": [
     "water",
     "spread",
@@ -3735,6 +3761,10 @@
     "hold_ground",
     "adaptable"
    ],
+   "JoinLearn": [
+    "iron_lock",
+    "castle_mind"
+   ],
    "Learn": [
     "iron_lock",
     "castle_mind",
@@ -3781,6 +3811,11 @@
     "lone_warrior",
     "arrogance",
     "spell_lower_attack"
+   ],
+   "JoinLearn": [
+    "lone_warrior",
+    "arrogance",
+    "footwork"
    ],
    "Learn": [
     "footwork",
@@ -5468,6 +5503,15 @@
     "crush",
     "spell_lower_morale"
    ],
+   "JoinLearn": [
+    "charge_aim",
+    "pursuit",
+    "crush",
+    "fire_arrow_art"
+   ],
+   "JoinLearnIf": [
+    "!flag:flag-mode-virtual"
+   ],
    "Learn": [
     "pursuit",
     "charge_aim",
@@ -5525,6 +5569,11 @@
     "spread",
     "lasting_buffs"
    ],
+   "JoinLearn": [
+    "relief",
+    "exhort",
+    "ally_support"
+   ],
    "Learn": [
     "water",
     "cheer",
@@ -5580,6 +5629,11 @@
     "earth",
     "cunning",
     "tenacity"
+   ],
+   "JoinLearn": [
+    "half_cost",
+    "weaken",
+    "weak_point"
    ],
    "Learn": [
     "half_cost",
@@ -5640,6 +5694,11 @@
     "spell_slowness",
     "range_power",
     "terrain_mend"
+   ],
+   "JoinLearn": [
+    "stone_mark",
+    "emplaced_reach",
+    "range_shot"
    ],
    "Learn": [
     "stone_mark",
@@ -5772,6 +5831,12 @@
     "vital_strike",
     "spell_lower_defense"
    ],
+   "JoinLearn": [
+    "spell_lower_defense",
+    "weak_point",
+    "diagonal",
+    "vital_strike"
+   ],
    "Learn": [
     "weak_point",
     "crush",
@@ -5818,6 +5883,11 @@
     "terrain_use",
     "earthcraft",
     "reprisal"
+   ],
+   "JoinLearn": [
+    "earth",
+    "earthcraft",
+    "spread"
    ],
    "Learn": [
     "earth",
@@ -5869,6 +5939,11 @@
     "water",
     "supply",
     "flood"
+   ],
+   "JoinLearn": [
+    "guard_commission",
+    "guard_commission_2",
+    "relief"
    ],
    "Learn": [
     "guard_commission",
@@ -6109,6 +6184,15 @@
     "guard_prep",
     "hold_ground",
     "iron_lock"
+   ],
+   "JoinLearn": [
+    "iron_lock",
+    "hold_ground",
+    "physical_power",
+    "physical_power_2"
+   ],
+   "JoinLearnIf": [
+    "!flag:flag-mode-virtual"
    ],
    "Learn": [
     "composure",
@@ -6421,6 +6505,11 @@
     "rough_terrain",
     "hold_ground",
     "range_power"
+   ],
+   "JoinLearn": [
+    "ambush_crit",
+    "range_power",
+    "physical_power"
    ],
    "Learn": [
     "ambush_crit",

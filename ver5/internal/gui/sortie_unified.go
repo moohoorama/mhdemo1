@@ -864,7 +864,7 @@ func (g *Game) sortieManageDetail(dst *ebiten.Image, o core.Observation, of *cor
 	nm := g.name(of.ID)
 	p.sortieManageTab = min(max(p.sortieManageTab, 0), len(sortieManageTabs)-1)
 	var body image.Rectangle
-	if sheetNarrow(r.Dx()) {
+	if portrait || r.Dx() < 480 {
 		g.label(dst, nm, float64(r.Min.X+4), float64(r.Min.Y+8), 18, nameInk)
 		cls := fmt.Sprintf("%s · Lv.%d", g.className(of.Class), of.Level)
 		g.label(dst, cls, float64(r.Min.X+4)+g.width(nm, 18)+10, float64(r.Min.Y+12), 13, muted)
@@ -895,27 +895,40 @@ func (g *Game) sortieManageDetail(dst *ebiten.Image, o core.Observation, of *cor
 		rect(dst, float32(r.Min.X), float32(tabY+touchH+6), float32(r.Dx()), 1, goldDim)
 		body = image.Rect(r.Min.X, tabY+touchH+12, r.Max.X, r.Max.Y)
 	} else {
+		// Landscape 1-row header: name + 4 full-height wood tabs + quick deploy toggle so 특성/장비/부관 get +54px vertical room.
+		const (
+			hdrH  = 44
+			tabGp = 6
+			bw    = 72
+		)
 		g.label(dst, nm, float64(r.Min.X+4), float64(r.Min.Y+10), 17, nameInk)
-		tx := r.Min.X + int(g.width(nm, 17)) + 18
-		g.tabRow(dst, tx, r.Min.Y, sortieManageTabs, p.sortieManageTab, func(i int) {
-			p.sortieManageTab = i
-			p.tip = ""
-		})
-		if g.overlay() == "" && p.sortieManageTab != 0 && lead == "" && len(g.equipmentAdvice(o, of.ID)) > 0 {
-			recommendationRim(dst, g.tabRect(tx, r.Min.Y, sortieManageTabs, 0).Inset(4))
-		}
-		// Quick deploy toggle on the top right for non-locked, non-deputy officers.
+		tabLeft := r.Min.X + max(56, int(g.width(nm, 17))+14)
+		tabRight := r.Max.X
 		if !g.sortieLocked(of.ID) && lead == "" {
-			const bw, bh = 68, 32
-			br := image.Rect(r.Max.X-bw, r.Min.Y+6, r.Max.X, r.Min.Y+6+bh)
+			br := image.Rect(r.Max.X-bw, r.Min.Y+2, r.Max.X, r.Min.Y+2+hdrH-4)
 			if slices.Contains(o.Deployment, of.ID) {
 				g.roleBtn(dst, br, "제외", "제외", "atk", func() { g.togglePrep(of.ID) })
 			} else {
 				g.roleBtn(dst, br, "출전", "출전", "item", func() { g.togglePrep(of.ID) })
 			}
+			tabRight = br.Min.X - 8
 		}
-		rect(dst, float32(r.Min.X), float32(r.Min.Y+48), float32(r.Dx()), 1, goldDim)
-		body = image.Rect(r.Min.X, r.Min.Y+56, r.Max.X, r.Max.Y)
+		tw := (tabRight - tabLeft - (len(sortieManageTabs)-1)*tabGp) / len(sortieManageTabs)
+		for i, tname := range sortieManageTabs {
+			idx := i
+			tr := image.Rect(tabLeft+i*(tw+tabGp), r.Min.Y, tabLeft+i*(tw+tabGp)+tw, r.Min.Y+hdrH)
+			g.mBtn(dst, tr, tname, p.sortieManageTab == idx, func() {
+				p.sortieManageTab = idx
+				p.tip = ""
+			})
+			if p.sortieManageTab == idx {
+				rect(dst, float32(tr.Min.X+4), float32(tr.Max.Y-4), float32(tr.Dx()-8), 3, gold)
+			} else if g.overlay() == "" && i == 0 && lead == "" && len(g.equipmentAdvice(o, of.ID)) > 0 {
+				rect(dst, float32(tr.Max.X-13), float32(tr.Min.Y+7), 7, 7, gold)
+			}
+		}
+		rect(dst, float32(r.Min.X), float32(r.Min.Y+hdrH+5), float32(r.Dx()), 1, goldDim)
+		body = image.Rect(r.Min.X, r.Min.Y+hdrH+10, r.Max.X, r.Max.Y)
 	}
 	var acts []action
 	switch p.sortieManageTab {

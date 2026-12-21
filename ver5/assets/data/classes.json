@@ -368,7 +368,7 @@
    "Pool": [
     "deputy_appoint",
     "spell_slowness",
-    "rough_terrain"
+    "fire_arrow_art"
    ],
    "Plan": [
     {
@@ -385,7 +385,7 @@
     },
     {
      "Level": 30,
-     "Trait": "rough_terrain"
+     "Trait": "fire_arrow_art"
     }
    ],
    "Tags": [
@@ -421,7 +421,7 @@
    "Portrait": "horse_crossbow",
    "MinRange": 2,
    "Pool": [
-    "suppress_shot",
+    "close_shot",
     "swiftness"
    ],
    "Plan": [
@@ -439,11 +439,11 @@
     },
     {
      "Level": 30,
-     "Trait": "rough_terrain"
+     "Trait": "fire_arrow_art"
     },
     {
      "Level": 40,
-     "Trait": "suppress_shot"
+     "Trait": "close_shot"
     },
     {
      "Level": 50,

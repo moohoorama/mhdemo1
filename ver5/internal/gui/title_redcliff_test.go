@@ -19,7 +19,7 @@ func TestTitleRedCliffProgress(t *testing.T) {
 	require.NoError(t, seedTitleProgress(d))
 	path := filepath.Join(g.S.Store.Dir, "chronicle", "c37r-battle.json")
 	require.NoError(t, os.WriteFile(path, []byte("{"), 0600))
-	require.Equal(t, titleLongzhong, g.titleProgress())
+	require.Equal(t, titleXiangyang, g.titleProgress())
 
 	d.node = "c27-summary"
 	require.NoError(t, seedTitleProgress(d))

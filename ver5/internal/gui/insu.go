@@ -175,25 +175,25 @@ func (g *Game) insuActs() []action {
 	s := &g.party.insu
 	if it := g.S.Data.Items[s.item]; it.Effect == content.ItemLearnTrait {
 		if !g.S.Engine.CanLearnTraitAway(s.item, s.pick) {
-			return []action{{"습득하기", true, nil}}
+			return []action{{label: "습득하기", main: true, role: "item"}}
 		}
 		cmd := core.Command{Kind: "item", Actor: s.pick, Target: s.pick, Item: s.item}
-		return []action{{"습득하기", true, func() { g.useInsu(cmd) }}}
+		return []action{{label: "습득하기", main: true, click: func() { g.useInsu(cmd) }, role: "item"}}
 	}
 	classes := g.insuClasses(s.item, s.pick)
 	if len(classes) == 0 {
-		return []action{{insuPreviewLabel, true, nil}}
+		return []action{{label: insuPreviewLabel, main: true, role: "wait"}}
 	}
 	cmds := make([]core.Command, len(classes))
 	for i, c := range classes {
 		cmds[i] = core.Command{Kind: "item", Actor: s.pick, Target: s.pick, Item: s.item, Option: c}
 	}
-	return []action{{insuPreviewLabel, true, func() {
+	return []action{{label: insuPreviewLabel, main: true, click: func() {
 		s.preview, s.at = g.branches(cmds), 0
 		if len(s.preview) > 1 {
 			s.at = -1 // with a choice to make, none is picked for the player
 		}
-	}}}
+	}, role: "wait"}}
 }
 
 const insuPreviewLabel = "미리 보기"
@@ -235,11 +235,11 @@ func (g *Game) drawInsuPreview(dst *ebiten.Image) {
 			g.promoteRim(dst, image.Rect(r.Min.X+40, r.Min.Y+28, tabsRight, r.Min.Y+28+touchH))
 			msg := "승급할 병종을 하나 고르세요."
 			g.label(dst, msg, float64(r.Min.X)+(float64(r.Dx())-g.width(msg, 16))/2, float64(r.Min.Y+head+r.Dy()/3), 16, ink)
-			g.endRow(dst, r.Max.X-16, r.Max.Y-touchH-12, "취소", back, action{"승급하기", true, nil})
+			g.endRow(dst, r.Max.X-16, r.Max.Y-touchH-12, "취소", back, action{label: "승급하기", main: true, role: "item"})
 			return
 		}
 		g.promotionBody(dst, p, 1, r, float64(r.Min.Y+head))
-		act := action{"승급하기", true, func() { g.useInsu(p.cmd) }}
+		act := action{label: "승급하기", main: true, click: func() { g.useInsu(p.cmd) }, role: "item"}
 		g.endRow(dst, r.Max.X-16, r.Max.Y-touchH-12, "취소", back, act)
 		if seal, ok := g.promoteGuide(); ok && seal == p.cmd.Item {
 			g.promoteRim(dst, g.actionRect(r.Max.X-16, r.Max.Y-touchH-12, act.label, act))

@@ -221,6 +221,7 @@ type Game struct {
 	sandboxView               core.ObservationCache
 	mini                      miniGround
 	modals                    []*modal
+	confirmScroll             tableList
 	scenes                    *scenes.Book
 	names                     map[string]string // display name -> character id
 	learn                     []core.Learner    // learning windows open now, in order
@@ -1454,7 +1455,7 @@ func (g *Game) battleMap(dst *ebiten.Image, o core.Observation) func() {
 	} else {
 		g.field.SetLooks(LooksOf(g.S.Data, o))
 	}
-	g.field.setNight(o.Map.Night, lightCells(o.Map.Lights))
+	g.field.setBattleTime(o.Map.Night, o.Map.Time, lightCells(o.Map.Lights))
 	weather := o.Weather
 	if weather == "" {
 		weather = o.Map.Weather

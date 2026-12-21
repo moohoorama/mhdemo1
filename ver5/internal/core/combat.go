@@ -901,6 +901,14 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 	}
 	dealt := map[string]int{}
 	var marked []*Unit
+	// Each target of a full-range volley receives a direct shot. Adjacent
+	// suppression areas must cancel a movement buff at most once.
+	volley := s.Kind == content.KindPhysical && s.Mode == content.ModeRanged && s.Shape == content.ShapeAll
+	var pending map[string]int
+	if volley {
+		x.basic = true
+		pending = make(map[string]int)
+	}
 	for i := 0; i < 2; i++ {
 		if i == 1 {
 			if !forceSecond && doubleRoll >= e.effectiveDouble(u, vs, s, share, x, derived, rawDouble) {
@@ -926,7 +934,8 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 				e.emit("double", u.ID, v.ID, 0)
 			}
 			push, canPush := content.Point{}, false
-			knock := i == 0 && v == aim && knocks && s.Kind == content.KindPhysical && e.has(u, content.FxKnockback)
+			direct := i == 0 && (v == aim || volley) && s.Kind == content.KindPhysical
+			knock := direct && knocks && e.has(u, content.FxKnockback)
 			if knock {
 				if push, canPush = e.pushCell(u, v); !canPush {
 					b.x.plus += e.fx(u, content.FxKnockback) // 돌파 that cannot push hits harder instead
@@ -937,7 +946,8 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 				e.aimAt = ""
 			}
 			dealt[v.ID] += n
-			if !derived && i == 0 && v == aim && hit && n > 0 && s.Kind == content.KindPhysical {
+			landed := direct && hit && n > 0
+			if !derived && landed {
 				if k := e.fx(u, content.FxManaDrain); k > 0 {
 					lost := min(v.MP, int(float64(e.stats(v).MaxMP)*k))
 					v.MP -= lost
@@ -950,16 +960,23 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 			if hit && s.Kind == content.KindPhysical && !s.Mark && e.has(u, content.FxStoneMark) && e.rangedAttack(u, aim, s) && !slices.Contains(marked, v) {
 				marked = append(marked, v)
 			}
-			slows := i == 0 && v == aim && hit && n > 0 && s.Kind == content.KindPhysical
-			shot := slows && e.rangedAttack(u, v, s) // as it struck, before a push takes v further off
+			shot := landed && e.rangedAttack(u, v, s) // as it struck, before a push takes v further off
 			pushed := knock && canPush && hit && n > 0 && v.HP > 0 && !v.MoveLocked
 			if pushed {
 				from := content.Point{X: v.X, Y: v.Y}
 				v.X, v.Y = push.X, push.Y
 				e.events = append(e.events, Event{Kind: "knockback", Actor: u.ID, Target: v.ID, Path: []content.Point{from, push}})
 			}
-			if slows {
-				e.slow(u, v, x, derived, shot, pushed)
+			if landed {
+				e.slow(u, v, x, derived, shot, pushed, pending)
+			}
+		}
+		if i == 0 && len(pending) > 0 {
+			turns := e.extendHarmful(u, 1) + int(e.fx(u, content.FxDebuffTurnsOnly))
+			for _, id := range keys(pending) {
+				if q := e.unit(id); q.HP > 0 && e.applyStatus(q, "speed", turns, -pending[id]) {
+					e.emit("effect", u.ID, id, 0)
+				}
 			}
 		}
 	}
@@ -988,11 +1005,11 @@ func (e *Engine) spirit(u *Unit, dealt map[string]int) {
 	}
 }
 
-// slow puts on each foe u's landed first blow at its aim v slows the one movement debuff that blow gives it
-// (rules-traits.md D-302): v the stronger of u's own 이동속도 저하 (저지 added on a shot; none on a counter or guard)
-// and the slowing of the foes around, the foes beside v that slowing — 견제사격 when a basic attack u was ordered to
-// make shot v, 유인 when the blow pushed v, the stronger of the two.
-func (e *Engine) slow(u, v *Unit, x ext, derived, shot, pushed bool) {
+// slow combines the movement penalties of one direct hit. A volley collects overlapping hits in pending
+// before applying them once per foe (D-302). v takes the stronger of u's own 이동속도 저하 (저지 added on a shot; none on a counter or guard)
+// and the slowing of the foes around — 견제사격 when an ordered shot or volley hit v,
+// 유인 when the blow pushed v, the stronger of the two.
+func (e *Engine) slow(u, v *Unit, x ext, derived, shot, pushed bool, pending map[string]int) {
 	own, near := 0.0, 0.0
 	if !derived {
 		own = e.fx(u, content.FxRangedSlow)
@@ -1007,12 +1024,19 @@ func (e *Engine) slow(u, v *Unit, x ext, derived, shot, pushed bool) {
 		near = math.Max(near, e.fx(u, content.FxPushSlow))
 	}
 	turns := e.extendHarmful(u, 1) + int(e.fx(u, content.FxDebuffTurnsOnly))
+	apply := func(q *Unit, k int) bool {
+		if pending != nil {
+			pending[q.ID] = max(pending[q.ID], k)
+			return false
+		}
+		return e.applyStatus(q, "speed", turns, -k)
+	}
 	if k := int(math.Max(own, near)); k > 0 && v.HP > 0 {
-		e.applyStatus(v, "speed", turns, -k)
+		apply(v, k)
 	}
 	if k := int(near); k > 0 {
 		for _, p := range [...]content.Point{{Y: -1}, {X: -1}, {X: 1}, {Y: 1}} {
-			if q := e.occupied(v.X+p.X, v.Y+p.Y); q != nil && q.Faction != u.Faction && e.applyStatus(q, "speed", turns, -k) {
+			if q := e.occupied(v.X+p.X, v.Y+p.Y); q != nil && q.Faction != u.Faction && apply(q, k) {
 				e.emit("effect", u.ID, q.ID, 0)
 			}
 		}
@@ -2366,15 +2390,23 @@ func (e *Engine) stealBuffs(u *Unit) {
 
 // groundToll is the HP the cell u stands on takes from it at its turn start (rules-traits.md 0.13 ②): the share of
 // its max a burning cell takes (embers: 10%), as many times over as its 침식 says when a mark takes it, and nothing
-// from embers when it has 화덕성군.
+// from embers when it has 화덕성군 or ignore_tile_state.
 func (e *Engine) groundToll(u *Unit, maxHP int) int {
-	c := e.Cell(u.X, u.Y)
+	return e.groundTollAt(u, u.X, u.Y, maxHP)
+}
+
+func (e *Engine) groundTollAt(u *Unit, x, y, maxHP int) int {
+	c := e.Cell(x, y)
 	p := e.data.Props(c).RestHP
 	if p >= 0 {
 		return 0
 	}
+	stRest := e.data.States[string(c.State)].RestHP
+	if stRest != nil && *stRest < 0 && e.has(u, content.FxIgnoreTileState) {
+		return 0
+	}
 	times := 1
-	if e.data.States[string(c.State)].RestHP != nil && e.markCellState(c) {
+	if stRest != nil && e.markCellState(c) {
 		if string(c.State) == e.data.Rules.CritMarks["fire"] && e.has(u, content.FxEmberImmune) {
 			return 0
 		}
@@ -2383,6 +2415,15 @@ func (e *Engine) groundToll(u *Unit, maxHP int) int {
 		}
 	}
 	return maxHP * -p * times / 100
+}
+
+// GroundTollAt reports the turn-start HP loss id would take standing on (x, y).
+func (e *Engine) GroundTollAt(id string, x, y int) int {
+	u := e.unit(id)
+	if u == nil {
+		return 0
+	}
+	return e.groundTollAt(u, x, y, e.stats(u).MaxHP)
 }
 
 // passAilments transfers harmful statuses and stat debuffs to one adjacent enemy.

@@ -1,5 +1,37 @@
 {
  "Scenes": {
+  "c35v-after": {
+   "Map": "S_fancheng_camp",
+   "Music": "suno-story",
+   "Nodes": ["c35v-after", "c35v-c01", "c35v-c02", "c35v-c03", "c35v-c04", "c35v-c05", "c35v-c06", "c35v-c07", "c35v-c08", "c35v-c09", "c35v-c10"],
+   "Cast": {
+    "관우": {"At": [10.75, 8.25], "Face": "SW"},
+    "관평": {"At": [9.75, 10.25], "Face": "NE"},
+    "마량": {"At": [11.75, 10.25], "Face": "NE"}
+   },
+   "Beats": {
+    "c35v-c01": [
+     [
+      [{"Actor": "관평", "Play": "action"}]
+     ]
+    ],
+    "c35v-c04": [
+     [
+      [{"Actor": "마량", "Move": [11.5, 9.5], "Face": "NW"}, {"Actor": "관우", "Face": "SE"}]
+     ]
+    ],
+    "c35v-c07": [
+     [
+      [{"Actor": "관우", "Play": "action"}]
+     ]
+    ],
+    "c35v-c10": [
+     [
+      [{"Actor": "관우", "Face": "SW"}, {"Actor": "관우", "Play": "action"}]
+     ]
+    ]
+   }
+  },
   "c36v-after": {
    "Map": "S_xuzhou_gate",
    "Music": "suno-story",

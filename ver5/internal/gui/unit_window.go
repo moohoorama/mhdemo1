@@ -89,7 +89,11 @@ func (g *Game) unitWindow(dst *ebiten.Image, x, y, w, h int) {
 		id := of.ID
 		dismiss = func() { g.command(core.Command{Kind: "undeputy", Actor: id}) }
 	}
-	all := append([]action{{"장비 변경", false, func() { g.openOverlay("equipment") }}, {"부관 바꾸기", false, swap}, {"부관 해임", false, dismiss}}, acts...)
+	all := append([]action{
+		{label: "장비 변경", click: func() { g.openOverlay("equipment") }, role: "info"},
+		{label: "부관 바꾸기", click: swap, role: "deputy"},
+		{label: "부관 해임", click: dismiss, role: "atk"},
+	}, acts...)
 	g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, all...)
 }
 
@@ -303,7 +307,7 @@ func (g *Game) unitTraits(dst *ebiten.Image, o core.Observation, of *core.Charac
 	} else if u.side == 1 {
 		label = fmt.Sprintf("%s이 배우기 · %d", g.name(owner.ID), picked.cost)
 	}
-	return []action{{label, true, learn}}
+	return []action{{label: label, main: true, click: learn, role: "item"}}
 }
 
 // unitBio is the 열전 tab: the deputy's weight, the attributes of the lead, the deputy and the unit (raised ones

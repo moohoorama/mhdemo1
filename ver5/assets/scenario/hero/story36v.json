@@ -1,6 +1,86 @@
 {
  "Nodes": [
   {
+   "ID": "c35v-after",
+   "Kind": "scene",
+   "Place": "번성 북쪽 · 수몰 진영"
+  },
+  {
+   "ID": "c35v-c01",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "아버지, 채모와 장윤의 수군은 흩어졌고, 우금과 항복한 포로들은 모두 강릉으로 압송했습니다."
+  },
+  {
+   "ID": "c35v-c02",
+   "Kind": "say",
+   "Speaker": "guanping",
+   "Listener": "guanyu",
+   "Text": "번성 안의 조인도 완전히 고립되었습니다. 며칠만 더 몰아붙이면 성문이 열릴 것입니다."
+  },
+  {
+   "ID": "c35v-c03",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "guanping",
+   "Text": "잘했다. 다만 포로가 늘었으니 강릉에서 올라올 군량이 제때 닿아야 한다."
+  },
+  {
+   "ID": "c35v-c04",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "장군, 바로 그 일로 말씀드릴 것이 있습니다. 강릉에서 올라오기로 한 군량 배가 사흘째 끊겼습니다."
+  },
+  {
+   "ID": "c35v-c05",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang",
+   "Text": "사흘째라 했소? 비 때문에 늦어지는 것 아니오?"
+  },
+  {
+   "ID": "c35v-c06",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "어제 아침에 띄운 파발마마저 돌아오지 않았습니다. 강릉 쪽 기별이 뚝 끊겼습니다."
+  },
+  {
+   "ID": "c35v-c07",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang·guanping",
+   "Text": "자방은 평생을 형님을 모셨고, 군량과 보급을 담당하며 항상 충실함을 보였던 이다. 그가 연락도 없이 군량을 늦게 보낸다는 것은 무언가 방해되는 것이 있다는 것."
+  },
+  {
+   "ID": "c35v-c08",
+   "Kind": "say",
+   "Speaker": "maliang",
+   "Listener": "guanyu",
+   "Text": "장군 말씀이 맞습니다. 후방이 흔들리면 여기 번성 앞의 대승도 물거품이 됩니다."
+  },
+  {
+   "ID": "c35v-c09",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "maliang·guanping",
+   "Text": "번성은 나중에 쳐도 된다. 강릉을 잃으면 형주 전체가 무너진다."
+  },
+  {
+   "ID": "c35v-c10",
+   "Kind": "say",
+   "Speaker": "guanyu",
+   "Listener": "guanping",
+   "Text": "평아, 회군을 준비하거라. 그리고 당장 움직일 수 있는 날랜 병사들을 모아 강릉으로 가야겠구나."
+  },
+  {
+   "ID": "c36v-start",
+   "Kind": "scene",
+   "Place": "강릉 · 성문 앞"
+  },
+  {
    "ID": "c36v-battle",
    "Kind": "battle",
    "Stage": "B36V",

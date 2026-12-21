@@ -13,12 +13,22 @@ type Character struct {
 	XPShareRemainder       int
 	Level, XP, Points      int
 	Learned                []string
+	TraitSource            string    `json:",omitempty"` // inherited personal trait pool; identity and stats still use Def
 	TraitsOverride         *[]string `json:",omitempty"`
 	Placement              bool      `json:",omitempty"`
 	Equipment              map[string]string
 	Gifts                  []string `json:",omitempty"` // pieces the story put on them that they cannot carry yet: worn until taken off
 	Left                   int      `json:",omitempty"` // away from the party: the order of the battle they were to fight next
 }
+
+// TraitDef identifies the officer whose personal traits this character can learn.
+func (c Character) TraitDef() string {
+	if c.TraitSource != "" {
+		return c.TraitSource
+	}
+	return c.Def
+}
+
 type Status struct {
 	Turns, Value int
 	Source       string

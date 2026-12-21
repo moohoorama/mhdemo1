@@ -521,7 +521,7 @@ func isTerrainTrait(tr Trait) bool {
 	for k := range tr.Effects {
 		switch k {
 		case FxTerrainCap, FxTerrainFloor, FxGrassFactor, FxTerrainFactor, FxWetFactor, FxSwimFactor,
-			FxCastleFactor, FxAmbushFactor, FxCastleDefenseMind, FxCritAmbush, FxIgnoreMoveCost, FxHighlandReach:
+			FxCastleFactor, FxAmbushFactor, FxCastleDefenseMind, FxCritAmbush, FxIgnoreMoveCost, FxIgnoreTileState, FxHighlandReach:
 			return true
 		}
 	}

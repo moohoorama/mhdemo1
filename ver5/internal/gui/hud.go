@@ -434,7 +434,7 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 	}
 	r := g.detailRect()
 	x, y, w, h := r.Min.X, r.Min.Y, r.Dx(), r.Dy()
-	compact := portrait && h < 420
+	compact := (portrait && h < 420) || h < 360
 	faceSz := 56.0
 	nameX := x + 82
 	if compact {
@@ -537,10 +537,14 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 			cols = 3
 		}
 		rows := (len(status) + cols - 1) / cols
-		radius := max(32, min(48, float64(body.Dy()-rows*statusRowH-96)/2))
-		top := body.Min.Y + int(radius) + 40
+		minRad, topPad, botPad := 32.0, 40, 42
+		if compact {
+			minRad, topPad, botPad = 26.0, 34, 34
+		}
+		radius := max(minRad, min(48, float64(body.Dy()-rows*statusRowH-topPad-botPad-14)/2))
+		top := body.Min.Y + int(radius) + topPad
 		g.statHexagon(dst, o, u, float64(x+w/2), float64(top), radius)
-		sy := top + int(radius) + 42
+		sy := top + int(radius) + botPad
 		for i, s := range status {
 			ry := sy + i/cols*statusRowH
 			if ry+statusRowH > body.Max.Y+4 {

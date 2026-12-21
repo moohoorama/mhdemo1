@@ -102,7 +102,8 @@
     "item_featherless_arrow",
     "item_azure_halberd",
     "item_black_iron_armor",
-    "item_crimson_bow"
+    "item_crimson_bow",
+    "item_fireproof_robe"
   ],
   "outline": "#000000",
   "sprites": {
@@ -3007,6 +3008,39 @@
             "l": "#f8d458",
             "m": "#fff2b0",
             "n": "#ffffff"
+          }
+        }
+      }
+    },
+    "item_fireproof_robe": {
+      "cell": [
+        144,
+        144
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "dot": 4,
+      "source": "sources/item_fireproof_robe.png",
+      "solid": 0.45,
+      "frames": 1,
+      "timing": "an equipment icon, 36x36 dot art at 4 art px per dot (a 32 UI px picture inside a 2-dot clear margin), drawn in colour",
+      "layers": {
+        "icon": {
+          "palette": {
+            "k": "#0c0d10",
+            "a": "#4a535e",
+            "b": "#84909c",
+            "c": "#bdc5cb",
+            "d": "#e6e6de",
+            "e": "#f8f7f0",
+            "f": "#681814",
+            "g": "#a62a22",
+            "h": "#d64232",
+            "i": "#b87a1e",
+            "j": "#edb63e",
+            "l": "#ffe88a"
           }
         }
       }

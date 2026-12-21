@@ -409,26 +409,31 @@
   {
    "ID": "c38r-leave-guanyu",
    "Kind": "leave",
+   "Event": "c38r-leave-guanyu",
    "Character": "guanyu"
   },
   {
    "ID": "c38r-leave-guanping",
    "Kind": "leave",
+   "Event": "c38r-leave-guanping",
    "Character": "guanping"
   },
   {
    "ID": "c38r-leave-zhoucang",
    "Kind": "leave",
+   "Event": "c38r-leave-zhoucang",
    "Character": "zhoucang"
   },
   {
    "ID": "c38r-leave-zhangfei",
    "Kind": "leave",
+   "Event": "c38r-leave-zhangfei",
    "Character": "zhangfei"
   },
   {
    "ID": "c38r-leave-wangbao",
    "Kind": "leave",
+   "Event": "c38r-leave-wangbao",
    "Character": "wangbao",
    "Next": "c39r-leave-fazheng"
   }

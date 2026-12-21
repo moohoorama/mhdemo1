@@ -1,0 +1,4 @@
+interface:
+  display_name: "단체 병사 움직임"
+  short_description: "병사들의 분산 이동, 근접 교전, 패주와 추격 동선을 설계하고 검증"
+  default_prompt: "$troop-motion으로 패잔병 일부가 먼저 빠지고 뒤에 남은 병사들이 버티다 흩어지는 추격 장면을 만들어 줘."

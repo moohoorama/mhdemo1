@@ -253,8 +253,9 @@ func (e *Engine) welcome(id string, order int) *Character {
 		if level == 0 {
 			level = e.data.Characters[id].Level
 		}
-		o := e.addCharacterAt(id, id, level)
+		o := e.addCharacterAt(id, id, e.data.Rules.FirstJoinLevel(level))
 		e.tierGear(o, 1)
+		e.learnOnRecruit(o)
 		return o
 	}
 	c := e.state.Away[i]
@@ -268,6 +269,41 @@ func (e *Engine) welcome(id string, order int) *Character {
 	}
 	e.raiseTo(o, max(o.Level+max(missed, 0), level))
 	return o
+}
+
+// learnOnRecruit runs only when welcome creates a new party member, never on a return.
+func (e *Engine) learnOnRecruit(o *Character) {
+	plan := e.def(o)
+	if o.Level < 30 || len(plan.JoinLearn) == 0 || e.state.Random.Active() || !e.holdsAll(plan.JoinLearnIf) {
+		return
+	}
+	reserve := 2 * e.data.Rules.LearnCost
+	for _, id := range plan.JoinLearn {
+		cost := e.TraitCost(o.ID, id)
+		if o.Points-cost < reserve || !slices.Contains(e.learnable(o), id) {
+			break
+		}
+		o.Points -= cost
+		o.Learned = append(o.Learned, id)
+	}
+}
+
+// inheritGrowth uses the officer as they left, without the usual new recruit level floor.
+func (e *Engine) inheritGrowth(o *Character, leave content.Node) {
+	if !e.state.Executed[leave.Event] {
+		return
+	}
+	for _, from := range e.state.Away {
+		if from.ID != leave.Character {
+			continue
+		}
+		o.Level, o.XP, o.Points = from.Level, from.XP, from.Points
+		o.Class, o.TraitSource = from.Class, from.TraitDef()
+		o.Learned = slices.Clone(from.Learned)
+		o.TraitsOverride = copyOf(from.TraitsOverride)
+		e.refitGear(o)
+		return
+	}
 }
 
 // joinLevel is the level an officer who joins before the order-th battle comes in at, at the game's difficulty.

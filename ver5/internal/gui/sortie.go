@@ -173,8 +173,8 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 		g.label(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(st.Weather)), float64(x+padX+2), float64(y+34), 12, gold)
 	}
 
-	// Fixed top-right page switcher: 편성 / 관리 (touch-sized & edge-inset in portrait)
-	swW, swH, swGap := 68, 32, 6
+	// Fixed top-right segmented page switcher: 편성 / 관리 (recessed pill style distinct from wood detail tabs below)
+	swW, swH, swPad := 68, 32, 3
 	hdrBot := y + 52
 	if narrow {
 		swW, swH, hdrBot = 74, 40, y+58
@@ -183,15 +183,34 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 	if !narrow {
 		swRight = x + w - 14
 	}
-	g.mBtn(dst, image.Rect(swRight-swW, y+10, swRight, y+10+swH), "관리", p.sortiePage == 1, func() { g.setSortiePage(1) })
-	g.mBtn(dst, image.Rect(swRight-2*swW-swGap, y+10, swRight-swW-swGap, y+10+swH), "편성", p.sortiePage == 0, func() { g.setSortiePage(0) })
+	segW := 2*swW + 2*swPad + 4
+	segR := image.Rect(swRight-segW, y+10, swRight, y+10+swH)
+	rect(dst, float32(segR.Min.X), float32(segR.Min.Y), float32(segR.Dx()), float32(segR.Dy()), uiTheme.WellBg)
+	strokeRect(dst, float32(segR.Min.X)+.5, float32(segR.Min.Y)+.5, float32(segR.Dx()-1), float32(segR.Dy()-1), 1, uiTheme.WellRim)
+	drawSeg := func(sr image.Rectangle, label string, active bool, click func()) {
+		if active {
+			rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), uiTheme.WaitBg)
+			strokeRect(dst, float32(sr.Min.X)+.5, float32(sr.Min.Y)+.5, float32(sr.Dx()-1), float32(sr.Dy()-1), 1.5, gold)
+		} else if hovered(sr) {
+			rect(dst, float32(sr.Min.X), float32(sr.Min.Y), float32(sr.Dx()), float32(sr.Dy()), uiTheme.WellHover)
+		}
+		fg := color.Color(muted)
+		if active {
+			fg = gold
+		}
+		sz := 14.0
+		g.label(dst, label, float64(sr.Min.X)+(float64(sr.Dx())-g.width(label, sz))/2, float64(sr.Min.Y)+(float64(sr.Dy())-sz*1.45)/2, sz, fg)
+		g.addButton(sr, label, click)
+	}
+	drawSeg(image.Rect(segR.Min.X+swPad, segR.Min.Y+swPad, segR.Min.X+swPad+swW, segR.Max.Y-swPad), "편성", p.sortiePage == 0, func() { g.setSortiePage(0) })
+	drawSeg(image.Rect(segR.Max.X-swPad-swW, segR.Min.Y+swPad, segR.Max.X-swPad, segR.Max.Y-swPad), "관리", p.sortiePage == 1, func() { g.setSortiePage(1) })
 	rect(dst, float32(x+padX), float32(hdrBot), float32(w-2*padX), 1, goldDim)
 
 	foot := y + h - 60
-	vpBot := foot - 6
+	vpBot := foot - 10
 	actY := foot
-	if narrow && p.sortiePage == 1 && (p.sortieManageTab == 1 || p.sortieManageTab == 2) {
-		actY = foot - touchH - 6
+	if narrow && p.sortiePage == 1 && p.sortieManageTab == 1 {
+		actY = foot - touchH - 12
 		vpBot = actY - 6
 	}
 	vp := image.Rect(x+padX, hdrBot+4, x+w-padX, vpBot)
@@ -216,34 +235,46 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 		g.wheelAreas = g.wheelAreas[:savedWheels]
 	}
 
-	// Fixed bottom footer (shared across 편성 and 관리)
+	// Horizontal divider separating page content from the global footer bar
+	rect(dst, float32(x+padX), float32(foot-6), float32(w-2*padX), 1, goldDim)
+
+	// Fixed bottom footer (shared across 편성 and 관리) with semantic color roles so neighboring buttons cannot be confused.
 	btnW := 88
 	startLabel := "출진 ›"
 	if narrow {
 		btnW = 74
 		startLabel = "출진"
 	}
-	g.mBtn(dst, image.Rect(x+padX, foot, x+padX+btnW, foot+touchH), "목표", false, g.openObjective)
-	g.mBtn(dst, image.Rect(x+padX+btnW+8, foot, x+padX+2*btnW+8, foot+touchH), "메뉴", false, func() { g.openOverlay("menu") })
+	g.roleBtn(dst, image.Rect(x+padX, foot, x+padX+btnW, foot+touchH), "목표", "목표", "info", g.openObjective)
+	g.roleBtn(dst, image.Rect(x+padX+btnW+8, foot, x+padX+2*btnW+8, foot+touchH), "메뉴", "메뉴", "cancel", func() { g.openOverlay("menu") })
 	right := x + w - padX
 	if !narrow {
 		right = x + w - 16
 	}
-	belongings := action{"소지품", false, func() { // the seals can be used before the battle too
+	startW := max(96, int(g.width(startLabel, 15))+36)
+	startR := image.Rect(right-startW, foot, right, foot+touchH)
+	g.roleBtnStyled(dst, startR, startLabel, startLabel, "atk", true, g.startSortie)
+
+	const launchGap = 20
+	rect(dst, float32(startR.Min.X-launchGap/2), float32(foot+8), 1, float32(touchH-16), goldDim)
+
+	belongingsW := max(96, int(g.width("소지품", 15))+36)
+	belongingsR := image.Rect(startR.Min.X-launchGap-belongingsW, foot, startR.Min.X-launchGap, foot+touchH)
+	g.roleBtn(dst, belongingsR, "소지품", "소지품", "info", func() { // the seals can be used before the battle too
 		p.items, p.table, p.insu = true, false, insuState{}
 		g.openOverlay("party")
-	}}
-	row := []action{belongings, {startLabel, true, g.startSortie}}
-	left := g.actionRow(dst, right, foot, row...)
+	})
+
 	if len(acts) > 0 {
 		if actY != foot {
 			g.actionRow(dst, right, actY, acts...)
 		} else {
-			g.actionRow(dst, left-closeGap, foot, acts...)
+			rect(dst, float32(belongingsR.Min.X-closeGap/2), float32(foot+8), 1, float32(touchH-16), goldDim)
+			g.actionRow(dst, belongingsR.Min.X-closeGap, foot, acts...)
 		}
 	}
 	if _, ok := g.promoteGuide(); ok && g.overlay() == "" {
-		g.promoteRim(dst, g.rowActionRect(right, foot, belongings.label, row...))
+		g.promoteRim(dst, belongingsR)
 	}
 	if g.overlay() == "" && g.deputyInfo.id != "" {
 		g.chipWindow(dst, "sortie:deputy-info", g.deputyInfo, func() { g.deputyInfo = equipChip{} })

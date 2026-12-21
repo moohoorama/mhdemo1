@@ -66,7 +66,7 @@ func demoBattleCanvas(d *Demo) error {
 		g.field.DrawBounds = image.Rectangle{}
 		g.field.setDeployment(false, nil)
 		g.field.SetLooks(LooksOf(g.S.Data, o))
-		g.field.setNight(o.Map.Night, lightCells(o.Map.Lights))
+		g.field.setBattleTime(o.Map.Night, o.Map.Time, lightCells(o.Map.Lights))
 		g.field.setGoals(g.goalShapes(o))
 		g.field.RangeBorder = nil
 		g.field.SetWeatherClock(g.uiSeconds)

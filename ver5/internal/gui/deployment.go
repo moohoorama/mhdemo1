@@ -295,7 +295,10 @@ func (g *Game) drawDeployment(dst *ebiten.Image, o core.Observation) {
 	if len(g.S.Engine.LegalActions("").Commands) > 0 {
 		finish = g.finishDeployment
 	}
-	g.actionRow(dst, bar.Max.X-8, bar.Min.Y+8, action{"메뉴", false, func() { g.openOverlay("menu") }}, action{"전투 시작", true, finish})
+	g.actionRow(dst, bar.Max.X-8, bar.Min.Y+8,
+		action{label: "메뉴", click: func() { g.openOverlay("menu") }, role: "cancel"},
+		action{label: "전투 시작", main: true, click: finish, role: "atk"},
+	)
 
 	r := g.deploymentListRect(o)
 	g.window(dst, r)

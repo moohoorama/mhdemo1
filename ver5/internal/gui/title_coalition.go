@@ -102,7 +102,7 @@ func (g *Game) newTitleCoalition() *titleCoalitionState {
 			key := f + ":" + string(rune('0'+h))
 			frames := make([]*ebiten.Image, 16)
 			for k := range 16 {
-				frames[k] = buildCoalitionBannerFrame(col, float64(h), k)
+				frames[k] = ebiten.NewImageFromImage(buildCoalitionBannerFrame(col, float64(h), k))
 			}
 			c.banners[key] = frames
 		}
@@ -756,7 +756,7 @@ func paintCoalitionDais(img *image.RGBA) {
 	}
 }
 
-func buildCoalitionBannerFrame(col color.RGBA, h float64, frame int) *ebiten.Image {
+func buildCoalitionBannerFrame(col color.RGBA, h float64, frame int) *image.RGBA {
 	hPx := int(math.Round(h * coalitionScale))
 	iw, ih := 48, hPx+16
 	img := image.NewRGBA(image.Rect(0, 0, iw, ih))
@@ -792,7 +792,7 @@ func buildCoalitionBannerFrame(col color.RGBA, h float64, frame int) *ebiten.Ima
 	cc.oval(px, top-1, 3, 3, kCol, 1)
 	cc.oval(px, top-1, 2, 2, hexColor("#db8b2a"), 1)
 	cc.pix(px-1, top-2, lCol, 1)
-	return ebiten.NewImageFromImage(img)
+	return img
 }
 
 func buildYuanShaoSword() *ebiten.Image {

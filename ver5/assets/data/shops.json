@@ -39,6 +39,25 @@
    ],
    "Smith": true
   },
+  "fancheng_depot": {
+   "Name": "번성 보급소",
+   "Items": [
+    "steel_sword",
+    "steel_spear",
+    "steel_bow",
+    "bamboo_fan",
+    "iron_gloves",
+    "iron_armor",
+    "tiger_skin",
+    "ration_bag",
+    "route_map",
+    "war_horse",
+    "cure_all",
+    "insu_mid",
+    "insu_high"
+   ],
+   "Smith": true
+  },
   "luoyang": {
    "Name": "도구점",
    "Items": [

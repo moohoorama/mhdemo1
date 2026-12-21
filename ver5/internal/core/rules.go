@@ -164,11 +164,34 @@ func (e *Engine) Boats() bool { return e.data.Stages[e.state.Stage].Boats }
 
 // CellProps is what the cell at (x, y) does besides costing steps: recovery, water, ambush, castle.
 func (e *Engine) CellProps(x, y int) content.CellProps { return e.data.Props(e.Cell(x, y)) }
+// effectiveCell strips harmful passable tile state penalties (embers, puddles, rubble, damaged bridge) when u
+// ignores tile state effects, while keeping impassable states (flame, broken bridge) and beneficial states intact.
+func (e *Engine) effectiveCell(u *Unit, c content.Cell) content.Cell {
+	if c.State == content.NoLayer || !e.has(u, content.FxIgnoreTileState) {
+		return c
+	}
+	rule, hasRule := e.data.Terrain[e.unitClass(u).Terrain].State[string(c.State)]
+	if hasRule && rule.Cost != nil && *rule.Cost == 0 {
+		return c // impassable states (flame, broken bridge) remain impassable
+	}
+	harmful := false
+	if st, ok := e.data.States[string(c.State)]; ok && st.RestHP != nil && *st.RestHP < 0 {
+		harmful = true
+	}
+	if hasRule && ((rule.Cost != nil && *rule.Cost > 1) || rule.Shift < 0) {
+		harmful = true
+	}
+	if harmful {
+		c.State = content.NoLayer
+	}
+	return c
+}
+
 func (e *Engine) moveCost(u *Unit, x, y int, ignoreCost bool) int {
 	if s := e.data.Stages[e.state.Stage]; x < 0 || y < 0 || x >= s.Width || y >= s.Height {
 		return 0
 	}
-	c := e.Cell(x, y)
+	c := e.effectiveCell(u, e.Cell(x, y))
 	t := e.eroded(u, c, e.data.Move(e.unitClass(u).Terrain, c, e.Boats()))
 	if ignoreCost && t.Cost > 0 {
 		return 1
@@ -208,7 +231,7 @@ func (e *Engine) terrain(u *Unit, x, y int) content.Terrain {
 	if s := e.data.Stages[e.state.Stage]; x < 0 || y < 0 || x >= s.Width || y >= s.Height {
 		return content.Terrain{} // the edge cell is only scenery: nobody enters it, even by boat
 	}
-	c := e.Cell(x, y)
+	c := e.effectiveCell(u, e.Cell(x, y))
 	t := e.eroded(u, c, e.data.Move(e.unitClass(u).Terrain, c, e.Boats()))
 	if e.has(u, content.FxIgnoreMoveCost) && t.Cost > 0 {
 		t.Cost = 1

@@ -126,7 +126,7 @@ func TestChapter22GearData(t *testing.T) {
 		item, slot, kind string
 		effects          map[string]float64
 	}{
-		{"dilu", "accessory", "any", map[string]float64{content.FxIgnoreMoveCost: 1, content.FxTerrainFloor: 1}},
+		{"dilu", "accessory", "any", map[string]float64{content.FxIgnoreMoveCost: 1, content.FxIgnoreTileState: 1, content.FxTerrainFloor: 1}},
 		{"yang_youji_bow", "weapon", "bow", map[string]float64{content.FxRangedReach: 1}},
 		{"formation_manual", "accessory", "any", map[string]float64{content.FxAuraBuffSelf + "defense": 1}},
 		{"silk_robe", "armor", "robe", map[string]float64{content.FxCharm: 10}},

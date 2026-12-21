@@ -100,7 +100,7 @@ func (d *Data) Carries(cl Class, traits []string, eq Equipment) bool {
 		}
 		return false
 	case "armor":
-		return eq.Type == cl.Armor
+		return eq.Type == cl.Armor || eq.Type == "any"
 	}
 	return true
 }
@@ -224,6 +224,14 @@ func (r Rules) JoinLevel(order int, shift float64) int {
 	return min(max(base+int(math.Round(lead)), 1), r.MaxLevel)
 }
 
+// FirstJoinLevel lets a new recruit one level short of promotion arrive already promoted.
+func (r Rules) FirstJoinLevel(level int) int {
+	if level > 0 && level < r.MaxLevel && slices.Contains(r.PromoteLevels, level+1) {
+		return level + 1
+	}
+	return level
+}
+
 // SpawnLevel is the level a spawn enters the order-th battle at: the stage level plus its rank's
 // lead, or its own Level or its character's where the rules set no stage level.
 func (d *Data) SpawnLevel(order int, s Spawn) int {
@@ -306,6 +314,17 @@ func (d *Data) ValidateSpawn(s Spawn) error {
 	}
 	for _, id := range equipment {
 		for _, t := range d.Equipment[id].Traits {
+			effective[t] = true
+		}
+	}
+	extraSlots := map[string]bool{}
+	for _, id := range s.ExtraEquipment {
+		eq, ok := d.Equipment[id]
+		if !ok || extraSlots[eq.Slot] || !d.Carries(d.Classes[class], d.SpawnTraits(s), eq) {
+			return fmt.Errorf("추가 장비 호환/슬롯 오류 %s", id)
+		}
+		extraSlots[eq.Slot] = true
+		for _, t := range eq.Traits {
 			effective[t] = true
 		}
 	}

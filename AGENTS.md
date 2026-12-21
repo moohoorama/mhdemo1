@@ -23,12 +23,20 @@ For new officer portraits, use the README's current full-body-to-upper-body work
 give each character a pose and expression suited to their story and role, preserve the
 full-body original, crop the upper body for the 256×256 game portrait, and check a game capture.
 
-To check UI or on-screen output, capture it instead of guessing from code. `ver5/cmd/_uidemo-vm`
+To check UI or on-screen output, capture it instead of guessing from code. Before implementing UI
+layout or visual changes, discuss and align on the design direction with the user first (showing current
+captures when helpful) rather than jumping straight into edits. `ver5/cmd/_uidemo-vm`
 plays a named UI demo (`ver5/internal/gui/uidemo_*.go`) headlessly and saves PNG frames and/or a
 60 fps MP4; run it from `ver5/` wrapped in `caffeinate -d -i`, e.g.
 `go run ./cmd/_uidemo-vm -ui dialogue -frames 300 -at 30,96 -mp4 reports/uidemo/dialogue.mp4`.
-`-size 2400x1080 -uiscale 160` plays it on a phone-sized screen, and `-sheet -at 260,380,720` puts the
-same frames from the four reference screens (docs_old/plans/PLAN_ui-scale-ppi.md) on one image. Demos that
+For crisp PNG captures without fractional dot distortion (avoiding blurry 1x `1280x850` or fractional
+`2400x1080 -uiscale 160` where `uiPx = 2.033`), prefer the exact integer `uiPx = 2.0` presets:
+`-preset desktop2x` (`2560x1700 @ 100%`), `-preset phone-land2x` (`2222x1000 @ 170%`), and
+`-preset phone-port2x` (`1000x2222 @ 170%`) — and stitch Before/After PNGs 1:1 without rescaling
+(see `.agents/skills/ui-capture/SKILL.md`).
+`-size 2400x1080 -uiscale 160` still reproduces a real phone's exact device pixels when testing real-device
+fit, and `-sheet -at 260,380,720` puts the same frames from the four reference screens
+(docs_old/plans/PLAN_ui-scale-ppi.md) on one image. Demos that
 cover whole screens: `uiscale` (story, battle HUD), `popups` (title, windows, modals, preparation),
 `deploy`, `duel`, `editor`.
 Add a new demo file there when no existing demo shows the screen. `cmd/_uidemo` is the windowed version.

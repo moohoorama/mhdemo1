@@ -1,16 +1,26 @@
 # 도원결의 타이틀과 후속 장면 작업 노트
 
+## 가상 27장 양양성 본편 적용 · 2026-12-21
+
+[메뉴 포함 12초 영상](../../result/20261221/xiangyang-title/title.mp4). 가상 27장 양양으로 이동할 때까지 융중, 양양 공방전 진입부터 양양성이다. 가상 27장 요약과 이후 가상 기록도 양양성을 연다. 연의 적벽 요약 이후 기록이 함께 있으면 기존 연의 타이틀이 우선한다. 손상된 기록은 세지 않는다.
+
+양양성 검토본 중 목책 한 쌍씩과 형주·오 깃발을 쓴 1.4배 구도를 적용했다. 세로 화면은 목책을 중심으로 한다. ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c27v-battle -preset desktop1x -frames 720 -mp4 reports/xiangyang-title.mp4`로 재현한다. 단독 데모는 `-ui titlexiangyang`이다.
+
+[관도대전 본편 적용](../../result/20261221/guandu-apply/summary.md) · [12초 영상](../../result/20261221/guandu-apply/title.mp4)
+
+본편과 단독 데모가 `title_guandu.go`에서 같은 전장을 그린다. 세로 화면은 첫 토산과 강을 중심으로 잡는다. ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c19-ye -preset desktop1x -frames 720 -at 18`로 메뉴를 포함해 확인한다. 메뉴를 숨기려면 `-ui titleguandu`를 쓴다.
+
 [적벽대전 3안 본편 적용](../../result/20261221/redcliff-apply/summary.md) · [타이틀 1배](../../result/20261221/redcliff-apply/title/frame-0096.png) · [12초 영상](../../result/20261221/redcliff-apply/title.mp4) · [갑판 확대](../../result/20261221/redcliff-apply/decks.png)
 
 승인된 적벽 3안에서 전선 16척 중 5척의 갑판에 위군 전사자를 한 명씩 추가했다. 흙둑과 잔교 주변의 19명은 그대로 두었다. 배와 전사자, 화염은 같은 위치를 기준으로 움직인다. 본편과 단독 데모가 `title_redcliff.go`에서 장면을 실시간으로 그린다. ver5에서 `python3 tools/title_reel/redcliff.py`로 배치를 재생성한다. `caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c27-summary -preset desktop1x -frames 97 -at 96`로 메뉴를 포함해 확인한다. 메뉴를 숨기려면 `-ui titleredcliff`를 쓴다.
 
 **본편 필수 조건** 게임 시작 인트로와 진행도별 타이틀은 모두 실시간 렌더링한다. 완성 화면을 미리 그린 프레임은 검토용으로만 쓴다. 2026-12-21 [전면 실시간 렌더 전환](../../result/20261221/title-realtime-render/summary.md)으로 회맹·서주·백문루·융중 및 보관용 장판교의 구운 타일 아틀라스(`bakedLoop`, `.png`/`.idx` ~38.7MB)를 모두 제거하고 실시간 렌더링(`ebiten.FilterPixelated`)으로 전환했다. 회맹은 단상 계단 우측 하부를 지면까지 목재 벽·보·기둥으로 마감했고, 백문루는 임시 폴리곤 성가퀴 대신 게임 기존 `floor_rampart`·`rwall`·`rrim` 성가퀴 타일과 `scenemap` 수몰 타일을 사용한다.
 
-2026-12-21 본편은 **도원결의 → 반동탁연맹 회맹 → 서주 불탄 마을 → 백문루의 비 → 융중의 봄 → 연의 적벽대전 → 연의 수몰된 번성** 순서로 진행된다. 타이틀은 게임 배속과 관계없이 1배속이다. 당양과 장판교는 본편 타이틀에서 제외하고 전용 데모로 보존했다. 5장 사수관 전투 진입부터 11장까지는 회맹을 보여준다. 12장 첫 기록인 불탄 마을(c12-start)부터 15장까지 서주를 보여준다. 16장 하비성(c16-flood)부터 23장까지는 백문루를 보여준다. 24장(c24-start)부터 연의 적벽 전투 진입까지는 융중을 보여준다. 연의 27장 결산(c27-summary) 또는 그 이후 연의 기록이 있으면 적벽을 보여준다. 연의 번성 전투 이후 38장 맥성부터 정상 기록이 있으면 다른 경로의 기록과 함께 있어도 번성을 우선한다. 가상 기록만 있으면 융중을 유지한다. 낙봉파는 후보에서 제외했다. 방통의 전투·평복 조형은 별도로 본편에 적용했다.
+2026-12-21 본편은 **도원결의 → 반동탁연맹 회맹 → 서주 불탄 마을 → 백문루의 비 → 관도대전 → 융중의 봄 → 연의 적벽대전 → 연의 가맹관 → 연의 수몰된 번성 → 연의 이릉대전** 순서로 진행된다. 타이틀은 게임 배속과 관계없이 1배속이다. 당양과 장판교는 본편 타이틀에서 제외하고 전용 데모로 보존했다. 5장 사수관 전투 진입부터 11장까지는 회맹을 보여준다. 12장 첫 기록인 불탄 마을(c12-start)부터 15장까지 서주를 보여준다. 16장 하비성(c16-flood)부터 18장까지는 백문루를 보여준다. 19장 업(c19-ye)부터 23장까지는 관도대전을 보여준다. 24장(c24-start)부터 연의 적벽 전투 진입까지는 융중을 보여준다. 연의 27장 결산(c27-summary)부터 33장 도입(c33r-start)까지 적벽을 보여준다. 연의 33장 전투(c33r-battle)부터 37장까지는 가맹관 북문의 장비와 마초가 12초 동안 28합을 겨루며 반복한다. 연의 38장 맥성부터 40장 도입까지 번성을 보여준다. 연의 40장 이릉 전투(c40r-battle) 진입 정상 기록부터 이릉을 우선한다. 가상 기록만 있으면 융중을 유지한다. 낙봉파는 후보에서 제외했다. 방통의 전투·평복 조형은 별도로 본편에 적용했다.
 
 ## 다음 세션에서 이어가기
 
-적벽까지 본편 적용 완료. 후속 장면은 미정이다. 아래는 제작 당시의 검토 기록이다.
+이릉까지 본편 적용 완료. 후속 장면은 미정이다. 아래는 제작 당시의 검토 기록이다.
 
 ## 적벽대전 제작 이력
 
@@ -314,3 +324,172 @@ bash render.sh
 [조운 2배](../../result/20261221/dangyang-2x/zhaoyun.mp4) · [장판교 전환 포함](../../result/20261221/dangyang-2x/title.mp4). 보관본 5.3배 유지. 결과 폴더에서 sh render.sh 뒤 sh verify.sh로 재현한다.
 
 [조운 4배](../../result/20261221/dangyang-4x/zhaoyun.mp4) · [전환 포함](../../result/20261221/dangyang-4x/title.mp4) · [2배, 4배, 5.3배 비교](../../result/20261221/dangyang-4x/comparison.png). 2배와 같은 방식으로 재현하며 본편 미적용.
+
+## 관도대전 후보 검토
+
+[네 가지 구상](../../result/20261221/guandu-title-ideas-2/ideas.md)을 제안했다. 업 도착부터 융중 직전까지의 후보로 선택과 적용은 미정이다.
+
+[관도 벽력거 1배 반복 구상](../../result/20261221/guandu-loop-plan/loop.md)에서 1안의 다수 배치와 교대 사격을 검토했다. 수량과 구도는 미확정이며 본편 적용 전이다.
+
+[관도 1배 구도와 사격 간격 시안](../../result/20261221/guandu-layout/index.html)에서 6대의 사격 순서를 섞었다. 구도 검토 중이며 승인 후 그림 시안으로 진행한다. 실시간 본편은 미적용이다.
+
+[관도 토산과 영채 벡터 3안](../../result/20261221/guandu-earthworks/index.html)으로 기존 평지 배치를 대체해 검토한다. 병사 1배, 발석차 2배, 영벽 내 응사와 불규칙한 발사 순서를 유지한다. 선택 전이며 본편 미적용이다.
+
+[관도 야간 벡터](../../result/20261221/guandu-night/night.svg)로 갱신했다. 토산 세 곳과 영벽 사이에 강을 두고 불화살과 바위를 교차시킨다. 구도 검토 중이며 본편 미적용이다.
+
+[원소군 진채 수정안](../../result/20261221/guandu-yuan-camp/night.svg)에서 후방 숲을 창병 대열과 군막으로 바꿨다. 구도 승인 후 게임 타일과 스프라이트를 참조해 AI 그림 시안을 만든다. 본편 미적용.
+
+[관도 야간 AI 그림 시안](../../result/20261221/guandu-night-art/preview.png) · [수정 벡터](../../result/20261221/guandu-night-art/night.svg). 군막을 조조군 목책 안으로 옮겼다. 그림 승인 전이며 본편 미적용이다.
+
+## 관도 야간 실시간 데모
+[승인한 AI 그림](../../result/20261221/guandu-night-art/preview.png)에서 토산 3곳, 원소군 후방 대열, 강과 일자 목책, 조조군 군막과 발석거 6대를 옮겼다. [12초 반복](../../result/20261221/guandu-live/index.html) · [게임 1배](../../result/20261221/guandu-live/live/frame-0018.png) · [게임 2배](../../result/20261221/guandu-live/double/frame-0018.png). 원소군 병사는 게임 진영색을 쓴다. 실시간 구도와 동작은 검토 중이다. 본편 해금은 아직 연결하지 않았다. 다음은 승인 후 업 도착(c19-ye)부터 융중의 봄(c24-start) 직전까지 연결하고 가로·세로 메뉴를 확인하는 작업이다.
+
+ver5에서 `uv run --with pillow python tools/title_reel/guandu.py`로 소품과 지도를 만들고 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titleguandu -preset desktop1x -frames 720 -at 18 -out reports/guandu -mp4 reports/guandu.mp4`로 녹화한다.
+
+[관도 개별 사격 수정본](../../result/20261221/guandu-motion/index.html) · [중앙 고루 확대](../../result/20261221/guandu-motion/close.mp4). 기존 장면 불화살을 활 놓는 프레임에 맞춰 한 발씩 쏘고 돌은 진행 방향으로 흩어지며 떨어진다. 전열 방패를 없애고 병사마다 대기 주기와 시작 지점을 달리했다. 이전과 같은 titleguandu 데모로 확인한다. 본편 연결 전이다.
+
+[관도 원소군 증원과 투석 수정본](../../result/20261221/guandu-army/index.html) · [2배 전후 비교](../../result/20261221/guandu-army/compare.png). 후군에 169명을 추가해 기병·궁병·보병을 대열로 놓았다. 장면 필드 안에서 기존 투석 회전 프레임과 파편에 야간 조명을 적용했다. titleguandu 데모와 19~23장 본편 타이틀에서 확인한다.
+
+## 가맹관 북문 · 1안
+[장비와 마초의 결투 구도](../../result/20261221/jiameng-duel-layout/summary.md). 연의 33장 북문 밖 횃불 결투를 선택했다. 벡터 구도 검토 중이며 배율과 해금 시점은 미정이다. 승인 후 게임 스프라이트를 참조해 그림 시안을 만든다. 본편 미적용.
+가맹관 [기병과 동일 배율 수정안](../../result/20261221/jiameng-scale/summary.md)에서 장수의 말도 서량 기병과 동일한 크기로 맞췄다. 구도 검토 중.
+동일 배율 구도 승인 후 [가맹관 AI 시안](../../result/20261221/jiameng-art/summary.md) 제작. 그림 검토 중이며 실시간 도트 및 본편 미적용.
+
+### 가맹관 실시간 시안
+[반복 데모](../../result/20261221/jiameng-live/index.html) · [영상과 재현 방법](../../result/20261221/jiameng-live/summary.md). 동일 배율 기병이 480프레임에 두 번 맞붙는다. 기존 성루와 담장을 사용했다. ver5의 `-ui titlejiameng`으로 시연하며 본편 적용 및 해금 시점은 미정이다.
+
+## 가상 27v 양양 공방전 · 1안
+
+[실제 맵과 벡터 대전경 비교](../../result/20261221/xiangyang-vector/compare.png) · [재현 방법](../../result/20261221/xiangyang-vector/summary.md). 장판교를 대신할 첫 후보로 서쪽 진채 방어와 한수 수전을 함께 보여준다. 구도 검토 단계이며 해금 시점 미정, 본편 미적용. 구도 승인 후 게임 에셋을 참조해 그림 시안을 만든다.
+
+### 가맹관 28합 수정 시안
+[반복 재생](../../result/20261221/jiameng-clash/index.html) · [검증과 재현](../../result/20261221/jiameng-clash/summary.md). 이전 타원형 교차 시안 대신 33장 일기토의 28합을 같은 배율에서 재생한다. 높이 120의 성벽과 수비병을 배치했다. 현재 titlejiameng은 1440프레임이며 본편 미적용이다.
+
+### 양양 공방전 1배 조망 수정안
+
+전투맵을 그대로 옮긴 첫 배치는 보류. [1280×850 전장 조망](../../result/20261221/xiangyang-panorama/index.html)은 강·평야·성의 관계만 참고해 새로 구성했다. 성벽 전경과 서쪽 목책, 한수의 두 함대를 한 화면에 담았다. [재현 방법](../../result/20261221/xiangyang-panorama/summary.md). 구도 검토 중이며 본편 미적용.
+
+### 가맹관 연속 공방
+[반복 영상](../../result/20261221/jiameng-press/index.html) · [전후 비교](../../result/20261221/jiameng-press/compare.mp4). 현재 titlejiameng은 720프레임 동안 근접한 채 28합을 이어간다. 이전 1440프레임의 대치와 후퇴를 빼고 회수와 다음 공격을 겹쳤다. 본편 미적용.
+
+### 양양 공방전 성내 주택과 그림 시안
+
+1배 조망 구도 승인. 성내 지붕 반복을 골목과 마당, 기와집과 초가로 교체한 [수정 구도](../../result/20261221/xiangyang-art/layout.png)에 실제 게임 스프라이트를 첨부해 [그림 시안](../../result/20261221/xiangyang-art/preview.png)을 만들었다. [참조 및 재현](../../result/20261221/xiangyang-art/summary.md). 그림 검토 중이며 승인 후 실시간 도트 데모 제작. 본편 미적용.
+
+### 가맹관 2배 구도
+[반복 시안](../../result/20261221/jiameng-dense/index.html) · [이전과 비교](../../result/20261221/jiameng-dense/compare.mp4). 현재 titlejiameng은 2배 카메라로 양군 선두와 횃불을 가깝게 배치한다. 12초 28합 유지. 본편 미적용.
+
+### 양양 공방전 1배 실시간 데모
+그림 시안 승인 후 [12초 반복 데모](../../result/20261221/xiangyang-live/index.html) 제작. [1배](../../result/20261221/xiangyang-live/loop/frame-0080.png) · [2배](../../result/20261221/xiangyang-live/double/frame-0080.png) · [재현 및 검증](../../result/20261221/xiangyang-live/summary.md). titlexiangyang에서 목책 돌격과 수군 교전, 물결과 군기를 실시간으로 그린다. 기존 적벽 선체 사용. 검토 중이며 본편 미적용, 해금 시점 미정.
+
+### 가맹관 공방 변주
+[구간별 시안](../../result/20261221/jiameng-mix/index.html) · [전후 비교](../../result/20261221/jiameng-mix/compare.mp4). 2배 12초 28합을 유지하며 회피 중 방향을 바꾸고, 창 맞대기와 짧은 연속 찌르기, 밀어내기를 추가했다. titlejiameng 데모 검토 중이며 본편 미연결이다.
+
+### 양양 공방전 · 백병전과 근위병 수정본
+[전체와 교전 확대](../../result/20261221/xiangyang-boarding/index.html) · [검증·재현](../../result/20261221/xiangyang-boarding/summary.md). 두 쌍은 선체를 붙인 채 수군끼리 공격과 방어를 주고받고 나머지 11척은 궁병이 사격한다. 목책 입구 두 곳에서 근위병이 진입을 시도하고 기병은 후열 대기. 기존 기병 왕복 데모를 대체한다. 검토 중, 본편 미적용.
+
+### 가맹관 장비의 힘과 마초의 속도
+[구간별 시연](../../result/20261221/jiameng-power/index.html) · [비교 영상](../../result/20261221/jiameng-power/compare.mp4). titlejiameng에서 회전을 빼고 28합별로 발 디딜 자리를 지정했다. 장비는 창 맞대기와 두 번의 축력 강공, 마초는 예비 찌르기와 빠른 회수, 회피 후 역습을 쓴다. 2배 12초 독립 시안이며 본편 미연결이다.
+
+### 양양성 이중포위 · 구도 재검토
+[1배 벡터 시안](../../result/20261221/xiangyang-double-siege/siege.png) · [재현](../../result/20261221/xiangyang-double-siege/summary.md). 성내 조조군과 외곽 원군 사이에서 유비군이 공성과 목책 방어를 동시에 수행한다. 사다리 연출은 제안 단계다. 기존 데모 유지, 구도 검토 후 그림 시안으로 진행한다.
+
+### 양양성 서쪽 확대안
+[서문 중심 1배 구도](../../result/20261221/xiangyang-west-gate/west.png) · [재현](../../result/20261221/xiangyang-west-gate/summary.md). 성벽 모서리에 누각을 두지 않는다. 기와 문루는 해당 성벽 중앙의 성문 위에만 놓는다. 서벽을 크게 잡아 서문 한 곳이 보이는 구도다. 충차는 제안 단계이며 기존 데모 유지.
+
+### 양양 서문 밖 전선 확대
+[좌상단 1.6배 시안](../../result/20261221/xiangyang-front/focus.png) · [재현](../../result/20261221/xiangyang-front/summary.md). 원군과 목책을 중심에 두고 우하단에 문루와 성벽 일부만 남겼다. 양쪽 수군이 보이도록 위치를 조정했다. 구도 검토 중이며 데모 미변경.
+
+### 양양 서문 사다리 시안
+충차 제외. [강릉의 미방 15단 사다리를 반영한 확대 구도](../../result/20261221/xiangyang-ladders/ladders.png) · [원본과 재현](../../result/20261221/xiangyang-ladders/summary.md). 두 조가 사다리를 나르고 서문 양옆에 올라선다. 정지 구도 검토 중이며 실시간 데모 미변경.
+
+### 이릉 1안 · 칠백 리 연영
+
+[벡터 구도와 재현 방법](../../result/20261221/yiling-vector/summary.md). 1배 대전경을 선택했다. 서쪽 퇴로와 두 갈래 복병 구도는 검토 중이다. 승인 후 게임 스프라이트를 참고해 AI 그림 시안을 만든다. 본편 미적용.
+
+[이릉 목책과 병장기 수정안](../../result/20261221/yiling-palisade/summary.md). 군막 외곽에 목책을 두고 창걸이와 버려진 병장기를 추가했다. 구도 검토 단계이며 본편 미적용.
+
+[이릉 외곽 목책 수정안](../../result/20261221/yiling-perimeter/summary.md). 양쪽 외곽을 잇고 출입구 두 곳을 안으로 꺾었다. 구도 검토 중이며 본편 미적용.
+
+[이릉 AI 그림 시안](../../result/20261221/yiling-art-2/summary.md). 1배 대전경과 외곽 목책을 유지했다. 그림 검토 후 실시간 데모에서 병력 방향을 확인한다. 본편 미적용.
+
+[이릉 난전 원화 승인](../../result/20261221/yiling-art-approval/summary.md). [승인 원화](../../result/20261221/yiling-chaos/art.png)의 1배 대전경과 목책 돌파 후 진영 내부의 난전을 기준으로 삼는다. 다음 단계는 장면 엔진 실시간 데모이며 본편 미적용.
+
+[이릉 실시간 데모](../../result/20261221/yiling-live/index.html) · [검증과 재현](../../result/20261221/yiling-live/summary.md). titleyiling에서 영천 울타리와 이릉 전투의 불, 동풍과 혼합림을 적용했다. 원화 승인 후 데모 검토 단계이며 본편 미적용.
+
+### 양양 서문 고정 사다리 · 실시간 검토본
+[전체·사다리 반복 재생](../../result/20261221/xiangyang-west-live/index.html) · [검증과 재현](../../result/20261221/xiangyang-west-live/summary.md). 충차와 사다리 운반조를 제외했다. 서문 양옆의 고정 사다리 세 곳에 강릉의 11프레임 보폭을 적용하고, 성가퀴를 사이에 둔 공격·방어와 반격을 넣었다. 기존 titlexiangyang 데모를 교체했으며 본편 해금은 미연결이다.
+
+### 이릉 · 비대칭 7개 전장 동선 검토
+[시뮬레이션](../../result/20261221/yiling-graph-demo/index.html) · [검증과 재현](../../result/20261221/yiling-graph-demo/summary.md). 승인 구도에서 분산과 패주, 두 복병의 시차를 점으로 검토한다. 4~5곳 점유를 유지하는 한 가지 일정을 검증했다. 동선 승인 후 실제 타일과 배우로 옮기는 단계가 남았다. 기존 실시간 데모와 본편은 변경하지 않았다.
+
+[이릉 동시 이동 수정안](../../result/20261221/yiling-overlap/index.html) · [① 확대](../../result/20261221/yiling-overlap/split.mp4) · [비교 및 검증](../../result/20261221/yiling-overlap/summary.md). ① 두 교전조의 분리와 여러 전장의 동시 이동을 검토한다. 4~5곳 점유 유지. 게임 데모와 본편은 미변경.
+
+### 이릉 · 비대칭 7개 전장 실시간 데모
+[재생과 구간별 검토](../../result/20261221/yiling-overlap-live/index.html) · [재현 및 검사](../../result/20261221/yiling-overlap-live/summary.md). 승인한 동시 이동과 ①의 두 교전조를 titleyiling에 옮겼다. B40R의 길, 풀 색상, 동풍과 조명을 활용하고 한 주기 204초 동안 10회 분산한다. 기존 12초 데모를 교체했다. 실시간 검토 후 본편 연결 여부를 결정한다.
+
+### 이릉 · 패주와 난전
+
+[48초 캡처](../../result/20261221/yiling-melee/yiling-melee.mp4). 승인한 7개 전장과 비동기 분기를 유지한다. 204초 동안 촉군 120명이 들어와 60명이 빠져나간다. 조별로 손실이 가능한 시점을 정하고 무기 거리, 방향, 방어에 따라 전사자가 결정된다. 쓰러진 병사는 7초 뒤부터 흙색 디더링으로 32초간 사라진다. 갈림길과 보급로에 불붙은 수레와 방책을 놓았다. 전투 밀도와 배치 검토 후 본편 연결을 결정한다. 본편에는 아직 반영하지 않았다.
+
+재현은 ver5에서 `python3 tools/title_reel/yiling.py` 실행 후 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titleyiling -preset desktop1x -frames 2880 -mp4 ../result/20261221/yiling-melee/yiling-melee.mp4 -crf 16`. 전체 주기는 12240프레임이다.
+
+### 이릉 · 제자리 공격과 뜀걸음
+
+[30초 캡처](../../result/20261221/yiling-footwork/yiling-footwork.mp4). 7개 전장과 장애물을 유지하고 공격할 때 발을 고정했다. 피격은 전투용 베기 효과로 표시하고 달리기는 발을 내딛는 박자에 맞춰 몸을 0~2픽셀 올린다. 204초 동안 촉군 120명 중 62명이 탈출한다. 타이틀 데모 검토 단계이며 본편 연결은 보류 중이다. ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titleyiling -preset desktop1x -frames 1800 -mp4 ../result/20261221/yiling-footwork/yiling-footwork.mp4 -crf 16`으로 재현한다.
+
+### 양양 서문 · 먹구름과 화재
+
+[색조와 교전 시안](../../result/20261221/xiangyang-cold-siege-art/preview.png) · [생성 기록](../../result/20261221/xiangyang-cold-siege-art/summary.md). 1.6배 구도에 목책과 함선, 처마의 불빛을 더했다. 검토 후 기존 사다리와 배우 좌표를 기준으로 실시간 연출을 작업한다. 데모와 본편 미변경.
+
+### 이릉 · 병사 충돌 회피와 숲 화재
+
+[30초 캡처](../../result/20261221/yiling-grid/yiling-grid.mp4). 승인한 베기와 뜀걸음에 6×4픽셀 충돌 격자를 더했다. 204초 동안 268명의 경로를 6프레임 단위로 예약하고, 두 시점 사이에도 지나가는 발이 겹치지 않는지 확인한다. 7곳 중 4~5곳 점유, 촉군 120명 중 61명 탈출. 숲 안쪽까지 번진 불길과 자욱한 연기, 병력 간격을 검토할 단계다. 타이틀 데모에만 적용했다.
+
+ver5에서 지도·연출 데이터는 `python3 tools/title_reel/yiling.py`, 이동 경로는 `YILING_BUILD=1 go test -count=1 ./internal/gui -run '^TestBuildYilingTracks$'`로 순서대로 생성한다. `go test -count=1 ./internal/gui -run '^Test(TitleYiling.*|YilingSweptCells)$'`로 검증하고 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titleyiling -preset desktop1x -frames 1800 -mp4 ../result/20261221/yiling-grid/yiling-grid.mp4 -crf 16`으로 캡처한다. tracks.json에는 지면 좌표만 담고 화면은 장면 엔진에서 실시간 렌더링한다.
+
+### 양양 서문 · 먹구름 실시간 시연
+
+[12초 검토본](../../result/20261221/xiangyang-storm-2/siege.mp4). 기존 1.6배 구도와 세 사다리를 유지했다. ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titlexiangyang -preset desktop1x -frames 720 -mp4 reports/siege.mp4 -crf 14`로 재현한다. 색조와 교전 연출 검토 대기 중이며 본편과 해금은 미연결이다.
+
+### 이릉 · 교전 참여와 좌상단 군막 우회
+
+[30초 캡처](../../result/20261221/yiling-engage/yiling-engage.mp4). 군막 통과는 9~14초, 좌측 증원 합류는 17초 이후에 확인한다. 204초 전체의 최대 교전 행동 간격은 2.97초, 군막 근처의 최고 이동 속도는 125.8px/s다. 밀집한 전열 뒤에서 교전에 참여하지 못하던 병사에게 활을 이용한 엄호를 추가했다. 사격 연출과 속도 검토 대기, 본편 미연결. 위 격자 생성 및 검사 절차를 따른 후 ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titleyiling -preset desktop1x -frames 1800 -mp4 ../result/20261221/yiling-engage/yiling-engage.mp4 -crf 16`으로 재현한다.
+
+### 양양성 양면 전선과 착탄
+
+[실시간 검토본](../../result/20261221/xiangyang-lines/lines.mp4). 영천 전투의 화염, 유비군 양면 증원과 방패 반응을 확인한다. ver5에서 `python3 tools/title_reel/xiangyang.py` 후 위 titlexiangyang 명령으로 재현한다. 본편과 해금 미연결.
+
+### 이릉 · 근접전 배치
+
+[30초 캡처](../../result/20261221/yiling-close/yiling-close.mp4)는 204초 주기 중 64~94초 구간이다. 앞 시안의 활과 사격을 제거했다. 교전이 뜸한 병사는 주변 병사와 간격을 유지할 수 있는 위치로 접근하고 멈춘 뒤 칼과 창으로 싸운다. 좌상단 군막 우회와 기존 무기별 사거리는 유지했다. 근접전 배치 검토 대기 중이며 본편 미연결이다.
+
+기존 tracks.json 생성 후 ver5에서 `YILING_BUILD=1 go test -count=1 ./internal/gui -run '^TestBuildYilingContacts$'`로 contacts.json을 만든다. 검사는 `go test -count=1 ./internal/gui -run '^Test(TitleYiling.*|YilingSweptCells)$'`로 한다. 캡처할 때만 Go overlay로 uidemo_titleyiling.go의 `d.frame%yilingFrames`를 `(d.frame+3840)%yilingFrames`로 바꾸고 위 1800프레임 명령의 출력 경로를 yiling-close/yiling-close.mp4로 지정한다.
+
+### 양양성 서문 1.4배 · 두 전선 사이 통로
+
+[재배치 시연](../../result/20261221/xiangyang-layout/xiangyang.mp4). 1.4배와 목책 이동 방향 확정. 조조군 쪽으로 당긴 목책과 성벽 사이 두 부대의 간격 검토 대기. 본편과 해금은 미연결. ver5에서 `python3 tools/title_reel/xiangyang.py` 후 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titlexiangyang -preset desktop1x -frames 720 -mp4 reports/xiangyang.mp4 -crf 14`로 재현한다.
+
+### 이릉 · 퇴각과 추격 시차
+
+[30초 시연](../../result/20261221/yiling-pursuit-2/pursuit.mp4)은 이전 근접전 시안과 같은 64~94초다. 촉군이 퇴로 쪽에 서고 오군은 진입한 쪽에서 맞붙는다. 매복군은 처음에 측면에서 접근한 뒤 다음 전장부터 추격에 합류한다. 서로 싸우던 상대를 우선하고 다음 위협을 향해 몸을 돌린다. 주력의 예정 동선 기준으로 한 무리의 출발은 평균 1.33초에 걸쳐 이어지고 오군은 대응하는 촉군보다 평균 0.76초 늦게 출발한다. 퇴각과 포위 중에는 뒤를 맞을 수 있다. 추격 시차와 배치 검토 대기 중이며 본편에는 연결하지 않았다.
+
+ver5에서 `YILING_BUILD=1 go test -count=1 ./internal/gui -run '^TestBuildYilingTracks$'` 후 `YILING_BUILD=1 go test -count=1 ./internal/gui -run '^TestBuildYilingContacts$'`로 순서대로 재생성한다. 위 근접전 시안과 같은 검사와 3840프레임 오프셋으로 캡처한다. 영상 경로는 `../result/20261221/yiling-pursuit-2/pursuit.mp4`다.
+
+### 양양성 서문 · 개별 사격과 회맹 깃발
+
+[검토 영상](../../result/20261221/xiangyang-cadence/xiangyang.mp4). 1.4배 배치를 유지했다. 사격 시차와 회맹 깃발 검토 대기. 본편 미연결. ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui titlexiangyang -preset desktop1x -frames 1441 -at 720,1440 -mp4 reports/cadence.mp4 -crf 13`으로 두 주기를 재현한다.
+
+### 이릉대전 본편 적용 완료
+
+[메뉴 포함 15초 영상](../../result/20261221/yiling-live-2/yiling.mp4). 승인된 204초 난전과 시차를 유지했다. 본편과 단독 시연은 title_yiling.go와 title_yiling_melee.go를 공유한다. 세로에서는 중앙 두 전장이 메뉴 위에 오도록 카메라를 왼쪽으로 166픽셀 옮긴다. 단체 이동 연출은 [troop-motion](../../.agents/skills/troop-motion/SKILL.md)에 정리했다. 가로·세로와 타이틀 복귀를 확인했다. 다른 타이틀의 콘텐츠 이름 직접 사용 검사 실패는 남아 있다.
+
+ver5에서 `caffeinate -d -i go run ./cmd/_uidemo-vm -ui title -node c40r-battle -preset desktop1x -frames 900 -mp4 reports/yiling.mp4 -crf 16`으로 재현한다.
+
+### 양양 서문 · 깃발 그림자
+
+[실시간 검토본](../../result/20261221/xiangyang-flag-shadow/xiangyang.mp4). 관청 위 깃발을 제외하고 나머지는 전장 색 보정과 우하단 투영을 적용했다. 위 개별 사격 시연과 같은 명령으로 재현한다. 본편과 해금은 미연결이다.
+
+### 양양 서문 · 목책 두 쌍과 수군 진영색
+
+[검토 영상](../../result/20261221/xiangyang-push/xiangyang.mp4). 두 틈에서 각 한 쌍이 약하게 밀고 당긴다. 채모와 손권의 함대 깃발은 형주와 오의 진영색을 따른다. 본편과 해금은 미연결. 배치 생성 후 위 개별 사격 명령으로 재현한다.

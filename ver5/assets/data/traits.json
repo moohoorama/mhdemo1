@@ -366,12 +366,13 @@
   },
   "rough_terrain": {
    "Name": "험지이동",
-   "Desc": "지형에 따른 이동력 저하 없음.",
+   "Desc": "지형에 따른 이동력 저하와 불씨·물웅덩이·돌무더기 등 칸 상태의 불이익을 무시한다.",
    "Kind": "talent",
    "Tone": "move",
    "Cost": 1000,
    "Effects": {
-    "ignore_move_cost": 1
+    "ignore_move_cost": 1,
+    "ignore_tile_state": 1
    },
    "Group": "rough_terrain",
    "Stage": 1
@@ -2369,12 +2370,13 @@
   },
   "rough_terrain_2": {
    "Name": "험지이동",
-   "Desc": "이동력 저하 없음 + 지형 보정 최소 100%.",
+   "Desc": "이동력 저하·칸 상태 불이익 무시 + 지형 보정 최소 100%.",
    "Kind": "talent",
    "Tone": "move",
    "Cost": 0,
    "Effects": {
     "ignore_move_cost": 1,
+    "ignore_tile_state": 1,
     "terrain_floor": 1
    },
    "Group": "rough_terrain",
@@ -3151,7 +3153,7 @@
   },
   "suppress_shot": {
    "Name": "견제사격",
-   "Desc": "직접 일반 사격이 명중하면 대상과 그 사방 적의 이동력 -2(다음 적 차례까지).",
+   "Desc": "일반 사격이나 난사로 첫 타에 피해를 준 대상과 그 사방 적의 이동력 -2(다음 적 차례까지).",
    "Kind": "talent",
    "Tone": "debuff",
    "Cost": 1000,

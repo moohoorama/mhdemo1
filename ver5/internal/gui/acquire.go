@@ -210,7 +210,7 @@ func (g *Game) acqCardHeight(m *modal, cw int) int {
 		lines, step := 0, 28
 		switch {
 		case gn.officer:
-			lines = len(g.S.Data.Characters[gn.id].Learn)
+			lines = len(g.officerLearn(gn.id))
 		case gn.id == content.Money:
 		default:
 			if eq, ok := g.S.Data.Equipment[gn.id]; ok {
@@ -327,7 +327,7 @@ func (g *Game) officerCard(dst *ebiten.Image, id string, cx, y, a float64) {
 	g.centered(dst, g.officerRank(id), cx, y+150, 15, fade(gold, a))
 	g.centered(dst, "장수", cx, y+174, 12, fade(muted, a))
 	ty := y + 200
-	for _, t := range c.Learn { // a joining officer holds none yet: what he can learn
+	for _, t := range g.officerLearn(id) {
 		name := g.traitName(t)
 		cw := traitIconSize*.8 + 6 + g.width(name, 13)
 		kind, tone := g.chipLook(equipChip{"trait", t})
@@ -392,13 +392,14 @@ func (g *Game) officerWindow(dst *ebiten.Image, m *modal, r image.Rectangle) {
 	}
 	section("익힐 수 있는 특성", x, y)
 	y += 36
-	for _, t := range c.Learn {
+	learn := g.officerLearn(m.piece)
+	for _, t := range learn {
 		ch := equipChip{"trait", t}
 		g.chip(dst, ch, x, y, func() { m.chip = ch })
 		g.label(dst, g.traitRowDesc(t, r.Dx()), x+180, y, 14, ink)
 		y += float64(g.traitRowHeight(t, r.Dx()))
 	}
-	if len(c.Learn) == 0 {
+	if len(learn) == 0 {
 		g.label(dst, "없음", x, y, 15, ink)
 	}
 	g.centered(dst, "창 밖을 누르면 닫힙니다", float64(r.Min.X+r.Dx()/2), float64(r.Max.Y-34), 13, muted)
@@ -467,7 +468,7 @@ func (g *Game) pieceHeight(id string, w int) int {
 		if officerStacked(w) {
 			h += 36 + len(deputyViews[2].stats)*26 + 12
 		}
-		for _, t := range g.S.Data.Characters[id].Learn {
+		for _, t := range g.officerLearn(id) {
 			h += g.traitRowHeight(t, w)
 		}
 		return max(560, h)

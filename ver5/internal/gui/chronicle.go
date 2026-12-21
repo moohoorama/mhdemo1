@@ -440,7 +440,7 @@ func (g *Game) chronicleWindow(dst *ebiten.Image, x, y, w, h int) {
 		g.label(dst, g.chronicleTitle(n.w), float64(r.Min.X), float64(r.Min.Y+4), 26, gold)
 		g.label(dst, g.chronicleWhere(n.w), float64(r.Min.X), float64(r.Min.Y+44), 15, muted)
 		g.waypointSetup(dst, image.Rect(r.Min.X, r.Min.Y+80, r.Max.X, r.Max.Y))
-		g.overlayActs = append(g.overlayActs, action{"여기서 시작", true, func() { g.pickWaypoint(n.w.Node) }})
+		g.overlayActs = append(g.overlayActs, action{label: "여기서 시작", main: true, click: func() { g.pickWaypoint(n.w.Node) }, role: "item"})
 		return
 	}
 	if v.sel >= 0 && !narrow {
@@ -449,13 +449,13 @@ func (g *Game) chronicleWindow(dst *ebiten.Image, x, y, w, h int) {
 	g.chronicleDetail(dst, side)
 	if v.sel >= 0 && v.nodes[v.sel].w.Recap && g.chronicleSeen(v.sel) {
 		node := v.nodes[v.sel].w.Node
-		g.overlayActs = append(g.overlayActs, action{"다시 보기", !v.nodes[v.sel].reached(), func() { g.playRecap(node) }})
+		g.overlayActs = append(g.overlayActs, action{label: "다시 보기", main: !v.nodes[v.sel].reached(), click: func() { g.playRecap(node) }, role: "info"})
 	}
 	if v.sel >= 0 && v.nodes[v.sel].reached() {
 		n := v.nodes[v.sel]
-		g.overlayActs = append(g.overlayActs, action{"여기서 시작", true, func() {
+		g.overlayActs = append(g.overlayActs, action{label: "여기서 시작", main: true, click: func() {
 			g.request(session.Request{Op: "chronicle_load", Node: n.w.Node, Route: n.route})
-		}})
+		}, role: "item"})
 	}
 }
 

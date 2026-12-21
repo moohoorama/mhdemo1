@@ -4069,5 +4069,47 @@
     "...................................."
    ]
   }
+ ],
+ "item_fireproof_robe": [
+  {
+   "icon": [
+    "....................................",
+    "....................................",
+    "...............kkkkk................",
+    "..............kccccck...............",
+    ".............kicbcbcik..............",
+    "............kfgfabafggk.............",
+    "...........kedgfeaejgddk............",
+    "..........keeddhfafhhdeck...........",
+    "..........kddddhhfhhddddak..........",
+    ".........kedbdecgfhcedbdck..........",
+    ".........kedbdedfhheedbddk..........",
+    ".........kddcddfhfddddceddk.........",
+    "........kddbbcbhhdddddccdck.........",
+    "........kcbdbbfgbdbdbbcebck.........",
+    ".......kcccdbbfjffffffbcccck........",
+    ".......kcedcbggfffffggbcdeck........",
+    "......kgeddcbfffffffffbcddegk.......",
+    ".....kghhdccbbfhfffhfbbccdhhgk......",
+    ".....kffhfcbbbbffcffbbbbcdhffk......",
+    "......kgfhcbbcbcfcfcbcbbchfgk.......",
+    "......kfgggbbcdchchcddbbggffk.......",
+    ".......kffgbcddfhcffddcbgffk........",
+    ".......kffgfcddffcdhddcfgfgk........",
+    "........kfibdddcfcdjddcbifk.........",
+    ".........kkcdddddcffdddckk..........",
+    "..........kcbddddcdddcdbk...........",
+    "..........kcbebddcdddccbk...........",
+    "..........kcddbddcdddeccck..........",
+    ".........kbbedbdecccdecbck..........",
+    ".........kbbedbdedcccdbbck..........",
+    ".........kbbddbdedcccebbbk..........",
+    "..........kddcbdedcccedkk...........",
+    "...........kkkkddecckkk.............",
+    "...............kkkkk................",
+    "....................................",
+    "...................................."
+   ]
+  }
  ]
 }

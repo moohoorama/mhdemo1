@@ -1,0 +1,999 @@
+{
+ "ID": "B40R",
+ "Name": "이릉 전투",
+ "Faction": "wu",
+ "Armies": [
+  {
+   "Faction": "shu",
+   "Name": "촉한군",
+   "Ally": true
+  },
+  {
+   "Faction": "barbarian",
+   "Name": "무릉 만군",
+   "Ally": true
+  },
+  {
+   "Faction": "wu",
+   "Name": "손권군"
+  }
+ ],
+ "Width": 0,
+ "Height": 0,
+ "Max": 8,
+ "Forced": true,
+ "StrictVictory": true,
+ "Time": "crimson",
+ "Weather": "wind",
+ "WindDir": "E",
+ "Required": [
+  "liubei"
+ ],
+ "Reserve": [
+  "zhaoyun",
+  "maliang"
+ ],
+ "StartOnField": [
+  "liubei",
+  "huangzhong"
+ ],
+ "Excluded": [
+  "zhugeliang",
+  "weiyan",
+  "fazheng",
+  "guanyu",
+  "guanping",
+  "zhoucang",
+  "zhangfei",
+  "wangbao",
+  "pangtong",
+  "mifang",
+  "xushu",
+  "mengda",
+  "fanya",
+  "jianyong",
+  "sunqian",
+  "mizhu",
+  "chendao",
+  "gaoshun",
+  "chenzhen"
+ ],
+ "Victory": [
+  {
+   "If": [
+    "at:liubei:10"
+   ],
+   "Text": "유비가 서쪽 끝으로 퇴각한다"
+  }
+ ],
+ "Defeat": [
+  {
+   "If": [
+    "defeated:liubei"
+   ],
+   "Text": "유비 퇴각"
+  }
+ ],
+ "TurnLimit": 18,
+ "Map": "map40r.json",
+ "Allies": [
+  {
+   "X": 37,
+   "Y": 10
+  },
+  {
+   "X": 38,
+   "Y": 9
+  },
+  {
+   "X": 37,
+   "Y": 11
+  },
+  {
+   "X": 38,
+   "Y": 11
+  },
+  {
+   "X": 37,
+   "Y": 9
+  },
+  {
+   "X": 39,
+   "Y": 10
+  },
+  {
+   "X": 39,
+   "Y": 11
+  },
+  {
+   "X": 38,
+   "Y": 12
+  }
+ ],
+ "Recommend": {
+  "liubei": {
+   "X": 37,
+   "Y": 10
+  },
+  "huangzhong": {
+   "X": 38,
+   "Y": 9
+  }
+ },
+ "Areas": [
+  {
+   "ID": 10,
+   "Rect": {
+    "X": 0,
+    "Y": 8,
+    "W": 2,
+    "H": 6
+   },
+   "Name": "서쪽 퇴각 구역"
+  },
+  {
+   "ID": 11,
+   "Rect": {
+    "X": 26,
+    "Y": 9,
+    "W": 3,
+    "H": 4
+   },
+   "Name": "1차 북서 복병 트리거"
+  },
+  {
+   "ID": 12,
+   "Rect": {
+    "X": 17,
+    "Y": 9,
+    "W": 3,
+    "H": 4
+   },
+   "Name": "2차 남서 복병 트리거"
+  },
+  {
+   "ID": 14,
+   "Rect": {
+    "X": 11,
+    "Y": 9,
+    "W": 3,
+    "H": 4
+   },
+   "Name": "서쪽 육손·조운 협공 트리거"
+  }
+ ],
+ "Party": [
+  {
+   "Character": "troop_footman",
+   "X": 31,
+   "Y": 6,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NE",
+   "Faction": "shu",
+   "AI": true,
+   "HPPct": 40,
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 32,
+   "Y": 7,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NE",
+   "Faction": "shu",
+   "AI": true,
+   "HPPct": 40,
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 29,
+   "Y": 10,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "shu",
+   "AI": true,
+   "HPPct": 40,
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 23,
+   "Y": 15,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "shu",
+   "AI": true,
+   "HPPct": 40,
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 22,
+   "Y": 14,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "shu",
+   "AI": true,
+   "HPPct": 40,
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 19,
+   "Y": 6,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "shu",
+   "AI": true,
+   "HPPct": 40,
+   "Shift": -0.07
+  },
+  {
+   "Character": "shamoke",
+   "X": 31,
+   "Y": 15,
+   "Rank": "officer",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "barbarian",
+   "AI": true,
+   "HPPct": 80
+  },
+  {
+   "Character": "troop_bandit",
+   "X": 32,
+   "Y": 14,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "barbarian",
+   "AI": true,
+   "HPPct": 65,
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_bandit",
+   "X": 32,
+   "Y": 15,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SE",
+   "Faction": "barbarian",
+   "AI": true,
+   "HPPct": 65,
+   "Shift": -0.07
+  }
+ ],
+ "Enemies": [
+  {
+   "Character": "zhuran",
+   "X": 42,
+   "Y": 10,
+   "Rank": "officer",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-east"
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 41,
+   "Y": 10,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-east",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 41,
+   "Y": 11,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-east",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_archer",
+   "X": 42,
+   "Y": 9,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-east",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 43,
+   "Y": 10,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-east",
+   "Shift": -0.07
+  },
+  {
+   "Character": "handang",
+   "X": 34,
+   "Y": 3,
+   "Rank": "officer",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wu",
+   "Group": "wu-north"
+  },
+  {
+   "Character": "troop_marine",
+   "X": 33,
+   "Y": 3,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wu",
+   "Group": "wu-north",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_marine",
+   "X": 35,
+   "Y": 3,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wu",
+   "Group": "wu-north",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_archer",
+   "X": 34,
+   "Y": 2,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "SW",
+   "Faction": "wu",
+   "Group": "wu-north",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 35,
+   "Y": 14,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-south",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_footman",
+   "X": 35,
+   "Y": 15,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-south",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_archer",
+   "X": 36,
+   "Y": 15,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-south",
+   "Shift": -0.07
+  },
+  {
+   "Character": "troop_cavalry",
+   "X": 34,
+   "Y": 12,
+   "Rank": "troop",
+   "Policy": "assault",
+   "Facing": "NW",
+   "Faction": "wu",
+   "Group": "wu-south",
+   "Shift": -0.07
+  }
+ ],
+ "Events": [
+  {
+   "ID": "b40r-ensure-huangzhong",
+   "If": [
+    "round>=1",
+    "!alive:huangzhong"
+   ],
+   "Do": [
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "huangzhong",
+       "X": 38,
+       "Y": 9,
+       "Facing": "NW"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b40r-opening",
+   "If": [
+    "round>=1"
+   ],
+   "Do": [
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "huangzhong",
+       "Text": "폐하! 외곽 진채가 죄다 불타고 오군이 밀려옵니다! 서쪽 길로 빠져나가셔야 합니다!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "liubei",
+       "Text": "알겠네, 한승! 동맹 군사들이 버텨 주는 틈에 서쪽 끝까지 뚫고 나가세!",
+       "Listener": "huangzhong"
+      },
+      {
+       "Actor": "shamoke",
+       "Text": "남쪽 언덕은 무릉 전사들이 막는다! 오군 놈들, 덤벼라!",
+       "Listener": "foe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b40r-ambush1",
+   "If": [
+    "at:liubei:11"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "xusheng",
+       "X": 24,
+       "Y": 5,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush1"
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 25,
+       "Y": 5,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush1",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 24,
+       "Y": 6,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush1",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_archer",
+       "X": 25,
+       "Y": 6,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush1",
+       "Shift": -0.07
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_footman",
+       "X": 24,
+       "Y": 7,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 25,
+       "Y": 7,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 24,
+       "Y": 8,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 24,
+       "Y": 9,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 25,
+       "Y": 9,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      }
+     ]
+    },
+    {
+     "Kind": "join_reserve",
+     "Count": 1,
+     "To": {
+      "X": 25,
+      "Y": 8
+     },
+     "Facing": "NE",
+     "Speech": "폐하! 북쪽 복병은 제가 막아 세우겠습니다! 어서 서쪽으로 후퇴하십시오!",
+     "Listener": "liubei"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "xusheng",
+       "Text": "길을 막는 놈들을 짓밟아라! 촉황제가 바로 앞이다, 놓치지 마라!",
+       "Listener": "foe"
+      }
+     ]
+    },
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b40r-ambush1": 1
+     }
+    }
+   ]
+  },
+  {
+   "ID": "b40r-ambush1-wave",
+   "Every": 3,
+   "If": [
+    "flag:flag-b40r-ambush1",
+    "since:b40r-ambush1>=2"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_cavalry",
+       "X": 24,
+       "Y": 4,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush1-wave",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 25,
+       "Y": 4,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush1-wave",
+       "Shift": -0.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b40r-ambush2",
+   "If": [
+    "at:liubei:12"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "panzhang",
+       "X": 15,
+       "Y": 16,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush2"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 16,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush2",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 15,
+       "Y": 15,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush2",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_archer",
+       "X": 16,
+       "Y": 15,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush2",
+       "Shift": -0.07
+      }
+     ]
+    },
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 14,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 14,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 13,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 12,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 16,
+       "Y": 12,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SW",
+       "Faction": "shu",
+       "Side": "ally",
+       "AI": true,
+       "HPPct": 40,
+       "Shift": -0.07
+      }
+     ]
+    },
+    {
+     "Kind": "join_reserve",
+     "Count": 1,
+     "To": {
+      "X": 16,
+      "Y": 13
+     },
+     "Facing": "SW",
+     "Speech": "폐하! 남쪽에서 치고 올라오는 오군은 제가 막겠습니다! 뒤돌아보지 말고 서쪽으로 가십시오!",
+     "Listener": "liubei"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "panzhang",
+       "Text": "또 앞을 가로막느냐! 오군 증원이 끝없이 온다, 버텨 봐야 소용없다!",
+       "Listener": "foe"
+      }
+     ]
+    },
+    {
+     "Kind": "flag",
+     "Flags": {
+      "flag-b40r-ambush2": 1
+     }
+    }
+   ]
+  },
+  {
+   "ID": "b40r-ambush2-wave",
+   "Every": 3,
+   "If": [
+    "flag:flag-b40r-ambush2",
+    "since:b40r-ambush2>=2"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "troop_footman",
+       "X": 15,
+       "Y": 17,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush2-wave",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_archer",
+       "X": 16,
+       "Y": 17,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "NE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-ambush2-wave",
+       "Shift": -0.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ID": "b40r-finale-pincer",
+   "If": [
+    "at:liubei:14"
+   ],
+   "Do": [
+    {
+     "Kind": "spawn",
+     "Spawns": [
+      {
+       "Character": "luxun",
+       "X": 6,
+       "Y": 10,
+       "Rank": "commander",
+       "Policy": "assault",
+       "Facing": "SE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-luxun",
+       "Shift": 0.06,
+       "ExtraEquipment": [
+        "fireproof_robe"
+       ]
+      },
+      {
+       "Character": "sunhuan",
+       "X": 6,
+       "Y": 12,
+       "Rank": "officer",
+       "Policy": "assault",
+       "Facing": "SE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-luxun"
+      },
+      {
+       "Character": "troop_footman",
+       "X": 7,
+       "Y": 10,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-luxun",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_footman",
+       "X": 7,
+       "Y": 11,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-luxun",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_cavalry",
+       "X": 6,
+       "Y": 11,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-luxun",
+       "Shift": -0.07
+      },
+      {
+       "Character": "troop_archer",
+       "X": 6,
+       "Y": 9,
+       "Rank": "troop",
+       "Policy": "assault",
+       "Facing": "SE",
+       "Faction": "wu",
+       "Side": "enemy",
+       "Group": "wu-luxun",
+       "Shift": -0.07
+      }
+     ]
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "luxun",
+       "Text": "촉황제, 여기까지요! 칠백 리 연영은 이미 재가 되었소. 더 이상 서쪽으로 갈 길은 없소!",
+       "Listener": "liubei"
+      }
+     ]
+    },
+    {
+     "Kind": "join",
+     "Spawns": [
+      {
+       "Character": "zhaoyun",
+       "X": 4,
+       "Y": 10,
+       "Facing": "SE"
+      },
+      {
+       "Character": "maliang",
+       "X": 3,
+       "Y": 11,
+       "Facing": "SE"
+      }
+     ]
+    },
+    {
+     "Kind": "join_reserve",
+     "Count": 0,
+     "To": {
+      "X": 4,
+      "Y": 11
+     },
+     "Facing": "SE"
+    },
+    {
+     "Kind": "say",
+     "Lines": [
+      {
+       "Actor": "zhaoyun",
+       "Text": "폐하! 조자룡이 마량 공과 군세를 이끌고 달려왔습니다! 육손의 등 뒤를 치겠습니다!",
+       "Listener": "liubei"
+      },
+      {
+       "Actor": "maliang",
+       "Text": "폐하, 오군이 앞뒤로 흔들리고 있습니다! 지금 서쪽으로 뚫고 나오셔야 합니다!",
+       "Listener": "liubei"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Duels": [],
+ "Reward": {}
+}

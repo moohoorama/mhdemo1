@@ -1,0 +1,4104 @@
+{
+ "Engine": {
+  "Sprite": "catapult",
+  "Faction": "wei"
+ },
+ "Bowman": {
+  "Sprite": "archer",
+  "Faction": "yuan"
+ },
+ "Scene": {
+  "Map": "S_guandu_night",
+  "Time": "night",
+  "Cast": {
+   "guard#0": {
+    "At": [
+     12.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#1": {
+    "At": [
+     13.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#2": {
+    "At": [
+     14.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#3": {
+    "At": [
+     15.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#4": {
+    "At": [
+     16.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#5": {
+    "At": [
+     17.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#6": {
+    "At": [
+     18.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#7": {
+    "At": [
+     19.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#8": {
+    "At": [
+     20.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#9": {
+    "At": [
+     21.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#10": {
+    "At": [
+     22.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#11": {
+    "At": [
+     23.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#12": {
+    "At": [
+     24.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#13": {
+    "At": [
+     25.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#14": {
+    "At": [
+     26.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#15": {
+    "At": [
+     27.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#16": {
+    "At": [
+     28.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#17": {
+    "At": [
+     29.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#18": {
+    "At": [
+     30.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#19": {
+    "At": [
+     31.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#20": {
+    "At": [
+     32.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#21": {
+    "At": [
+     33.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#22": {
+    "At": [
+     34.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#23": {
+    "At": [
+     35.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#24": {
+    "At": [
+     36.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#25": {
+    "At": [
+     37.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#26": {
+    "At": [
+     38.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#27": {
+    "At": [
+     39.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#28": {
+    "At": [
+     40.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#29": {
+    "At": [
+     41.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#30": {
+    "At": [
+     42.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#31": {
+    "At": [
+     43.6875,
+     32.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#32": {
+    "At": [
+     2.1875,
+     21.875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#33": {
+    "At": [
+     2.203125,
+     21.171875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#34": {
+    "At": [
+     2.21875,
+     20.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#35": {
+    "At": [
+     2.890625,
+     21.859375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#36": {
+    "At": [
+     2.90625,
+     21.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#37": {
+    "At": [
+     2.921875,
+     20.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#38": {
+    "At": [
+     3.59375,
+     21.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#39": {
+    "At": [
+     3.609375,
+     21.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#40": {
+    "At": [
+     3.625,
+     20.4375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#41": {
+    "At": [
+     4.296875,
+     21.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#42": {
+    "At": [
+     4.3125,
+     21.125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#43": {
+    "At": [
+     4.328125,
+     20.421875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#44": {
+    "At": [
+     5.0,
+     21.8125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#45": {
+    "At": [
+     5.015625,
+     21.109375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#46": {
+    "At": [
+     5.03125,
+     20.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#47": {
+    "At": [
+     5.703125,
+     21.796875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#48": {
+    "At": [
+     5.71875,
+     21.09375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#49": {
+    "At": [
+     5.734375,
+     20.390625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#50": {
+    "At": [
+     6.0625,
+     20.6875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#51": {
+    "At": [
+     6.078125,
+     19.984375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#52": {
+    "At": [
+     6.09375,
+     19.28125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#53": {
+    "At": [
+     6.765625,
+     20.671875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#54": {
+    "At": [
+     6.78125,
+     19.96875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#55": {
+    "At": [
+     6.796875,
+     19.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#56": {
+    "At": [
+     7.46875,
+     20.65625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#57": {
+    "At": [
+     7.484375,
+     19.953125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#58": {
+    "At": [
+     7.5,
+     19.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#59": {
+    "At": [
+     8.171875,
+     20.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#60": {
+    "At": [
+     8.1875,
+     19.9375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#61": {
+    "At": [
+     8.203125,
+     19.234375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#62": {
+    "At": [
+     9.859375,
+     17.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#63": {
+    "At": [
+     9.875,
+     16.875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#64": {
+    "At": [
+     9.890625,
+     16.171875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#65": {
+    "At": [
+     10.5625,
+     17.5625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#66": {
+    "At": [
+     10.578125,
+     16.859375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#67": {
+    "At": [
+     10.59375,
+     16.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#68": {
+    "At": [
+     11.265625,
+     17.546875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#69": {
+    "At": [
+     11.28125,
+     16.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#70": {
+    "At": [
+     11.296875,
+     16.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#71": {
+    "At": [
+     11.96875,
+     17.53125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#72": {
+    "At": [
+     11.984375,
+     16.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#73": {
+    "At": [
+     12.0,
+     16.125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#74": {
+    "At": [
+     12.671875,
+     17.515625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#75": {
+    "At": [
+     12.6875,
+     16.8125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#76": {
+    "At": [
+     12.703125,
+     16.109375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#77": {
+    "At": [
+     14.640625,
+     13.671875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#78": {
+    "At": [
+     14.65625,
+     12.96875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#79": {
+    "At": [
+     14.671875,
+     12.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#80": {
+    "At": [
+     15.34375,
+     13.65625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#81": {
+    "At": [
+     15.359375,
+     12.953125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#82": {
+    "At": [
+     15.375,
+     12.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#83": {
+    "At": [
+     16.046875,
+     13.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#84": {
+    "At": [
+     16.0625,
+     12.9375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#85": {
+    "At": [
+     16.078125,
+     12.234375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#86": {
+    "At": [
+     16.75,
+     13.625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#87": {
+    "At": [
+     16.765625,
+     12.921875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#88": {
+    "At": [
+     16.78125,
+     12.21875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#89": {
+    "At": [
+     17.453125,
+     13.609375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#90": {
+    "At": [
+     17.46875,
+     12.90625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#91": {
+    "At": [
+     17.484375,
+     12.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#92": {
+    "At": [
+     18.15625,
+     13.59375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#93": {
+    "At": [
+     18.171875,
+     12.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#94": {
+    "At": [
+     18.1875,
+     12.1875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#95": {
+    "At": [
+     18.25,
+     12.125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#96": {
+    "At": [
+     18.265625,
+     11.421875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#97": {
+    "At": [
+     18.28125,
+     10.71875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#98": {
+    "At": [
+     18.953125,
+     12.109375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#99": {
+    "At": [
+     18.96875,
+     11.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#100": {
+    "At": [
+     18.984375,
+     10.703125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#101": {
+    "At": [
+     19.65625,
+     12.09375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#102": {
+    "At": [
+     19.671875,
+     11.390625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#103": {
+    "At": [
+     19.6875,
+     10.6875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#104": {
+    "At": [
+     20.359375,
+     12.078125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#105": {
+    "At": [
+     20.375,
+     11.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#106": {
+    "At": [
+     20.390625,
+     10.671875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#107": {
+    "At": [
+     21.0625,
+     12.0625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#108": {
+    "At": [
+     21.078125,
+     11.359375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#109": {
+    "At": [
+     21.09375,
+     10.65625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#110": {
+    "At": [
+     25.8125,
+     13.9375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#111": {
+    "At": [
+     25.828125,
+     13.234375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#112": {
+    "At": [
+     25.84375,
+     12.53125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#113": {
+    "At": [
+     26.515625,
+     13.921875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#114": {
+    "At": [
+     26.53125,
+     13.21875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#115": {
+    "At": [
+     26.546875,
+     12.515625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#116": {
+    "At": [
+     27.21875,
+     13.90625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#117": {
+    "At": [
+     27.234375,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#118": {
+    "At": [
+     27.25,
+     12.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#119": {
+    "At": [
+     27.921875,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#120": {
+    "At": [
+     27.9375,
+     13.1875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#121": {
+    "At": [
+     27.953125,
+     12.484375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#122": {
+    "At": [
+     28.625,
+     13.875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#123": {
+    "At": [
+     28.640625,
+     13.171875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#124": {
+    "At": [
+     28.65625,
+     12.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#125": {
+    "At": [
+     29.328125,
+     13.859375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#126": {
+    "At": [
+     29.34375,
+     13.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#127": {
+    "At": [
+     29.359375,
+     12.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#128": {
+    "At": [
+     30.03125,
+     13.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#129": {
+    "At": [
+     30.046875,
+     13.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#130": {
+    "At": [
+     30.0625,
+     12.4375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#131": {
+    "At": [
+     30.109375,
+     14.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#132": {
+    "At": [
+     30.125,
+     13.75
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#133": {
+    "At": [
+     30.140625,
+     13.046875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#134": {
+    "At": [
+     30.8125,
+     14.4375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#135": {
+    "At": [
+     30.828125,
+     13.734375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#136": {
+    "At": [
+     30.84375,
+     13.03125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#137": {
+    "At": [
+     31.515625,
+     14.421875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#138": {
+    "At": [
+     31.53125,
+     13.71875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#139": {
+    "At": [
+     31.546875,
+     13.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#140": {
+    "At": [
+     32.21875,
+     14.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#141": {
+    "At": [
+     32.234375,
+     13.703125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#142": {
+    "At": [
+     32.25,
+     13.0
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#143": {
+    "At": [
+     32.921875,
+     14.390625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#144": {
+    "At": [
+     32.9375,
+     13.6875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#145": {
+    "At": [
+     32.953125,
+     12.984375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#146": {
+    "At": [
+     12.84375,
+     25.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#147": {
+    "At": [
+     13.3125,
+     24.9375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#148": {
+    "At": [
+     13.78125,
+     24.71875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#149": {
+    "At": [
+     14.28125,
+     24.53125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#150": {
+    "At": [
+     15.109375,
+     23.703125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#151": {
+    "At": [
+     15.328125,
+     23.234375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#152": {
+    "At": [
+     15.546875,
+     22.765625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#153": {
+    "At": [
+     15.734375,
+     22.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#154": {
+    "At": [
+     18.21875,
+     22.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#155": {
+    "At": [
+     18.6875,
+     21.9375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#156": {
+    "At": [
+     19.15625,
+     21.71875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#157": {
+    "At": [
+     19.65625,
+     21.53125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#158": {
+    "At": [
+     20.484375,
+     20.703125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#159": {
+    "At": [
+     20.703125,
+     20.234375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#160": {
+    "At": [
+     20.921875,
+     19.765625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#161": {
+    "At": [
+     21.109375,
+     19.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#162": {
+    "At": [
+     26.609375,
+     20.765625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#163": {
+    "At": [
+     27.078125,
+     20.546875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#164": {
+    "At": [
+     27.546875,
+     20.328125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#165": {
+    "At": [
+     28.046875,
+     20.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#166": {
+    "At": [
+     28.875,
+     19.3125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#167": {
+    "At": [
+     29.09375,
+     18.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#168": {
+    "At": [
+     29.3125,
+     18.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#169": {
+    "At": [
+     29.5,
+     17.875
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#170": {
+    "At": [
+     18.21875,
+     36.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#171": {
+    "At": [
+     19.25,
+     34.875
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#172": {
+    "At": [
+     20.109375,
+     35.390625
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#173": {
+    "At": [
+     19.6875,
+     37.5
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#174": {
+    "At": [
+     20.421875,
+     37.265625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#175": {
+    "At": [
+     20.96875,
+     36.84375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#176": {
+    "At": [
+     24.46875,
+     36.03125
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#177": {
+    "At": [
+     25.5,
+     34.75
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#178": {
+    "At": [
+     26.359375,
+     35.265625
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#179": {
+    "At": [
+     25.9375,
+     37.375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#180": {
+    "At": [
+     26.671875,
+     37.140625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#181": {
+    "At": [
+     27.21875,
+     36.71875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#182": {
+    "At": [
+     31.09375,
+     36.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#183": {
+    "At": [
+     32.125,
+     35.0625
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#184": {
+    "At": [
+     32.984375,
+     35.578125
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#185": {
+    "At": [
+     32.5625,
+     37.6875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#186": {
+    "At": [
+     33.296875,
+     37.453125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#187": {
+    "At": [
+     33.84375,
+     37.03125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#188": {
+    "At": [
+     23.21875,
+     41.78125
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#189": {
+    "At": [
+     24.25,
+     40.5
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#190": {
+    "At": [
+     25.109375,
+     41.015625
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#191": {
+    "At": [
+     24.6875,
+     43.125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#192": {
+    "At": [
+     25.421875,
+     42.890625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#193": {
+    "At": [
+     25.96875,
+     42.46875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#194": {
+    "At": [
+     29.171875,
+     41.703125
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#195": {
+    "At": [
+     30.203125,
+     40.421875
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#196": {
+    "At": [
+     31.0625,
+     40.9375
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#197": {
+    "At": [
+     30.640625,
+     43.046875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#198": {
+    "At": [
+     31.375,
+     42.8125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#199": {
+    "At": [
+     31.921875,
+     42.390625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#200": {
+    "At": [
+     36.171875,
+     36.015625
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#201": {
+    "At": [
+     37.203125,
+     34.734375
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#202": {
+    "At": [
+     38.0625,
+     35.25
+    ],
+    "Faction": "wei",
+    "Sprite": "light_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#203": {
+    "At": [
+     37.640625,
+     37.359375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#204": {
+    "At": [
+     38.375,
+     37.125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#205": {
+    "At": [
+     38.921875,
+     36.703125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "reserve#206": {
+    "At": [
+     2.234375,
+     19.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#207": {
+    "At": [
+     2.921875,
+     19.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#208": {
+    "At": [
+     2.921875,
+     19.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#209": {
+    "At": [
+     3.609375,
+     19.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#210": {
+    "At": [
+     3.609375,
+     19.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#211": {
+    "At": [
+     3.609375,
+     18.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#212": {
+    "At": [
+     4.296875,
+     19.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#213": {
+    "At": [
+     4.296875,
+     18.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#214": {
+    "At": [
+     4.984375,
+     19.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#215": {
+    "At": [
+     4.984375,
+     18.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#216": {
+    "At": [
+     5.75,
+     17.5625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#217": {
+    "At": [
+     5.75,
+     16.8125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#218": {
+    "At": [
+     5.75,
+     16.0625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#219": {
+    "At": [
+     6.5,
+     17.5625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#220": {
+    "At": [
+     6.5,
+     16.8125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#221": {
+    "At": [
+     6.5,
+     16.0625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#222": {
+    "At": [
+     7.25,
+     17.5625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#223": {
+    "At": [
+     7.25,
+     16.8125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#224": {
+    "At": [
+     7.25,
+     16.0625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#225": {
+    "At": [
+     8.0,
+     17.5625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#226": {
+    "At": [
+     8.0,
+     16.8125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#227": {
+    "At": [
+     8.0,
+     16.0625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#228": {
+    "At": [
+     9.109375,
+     15.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#229": {
+    "At": [
+     9.109375,
+     14.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#230": {
+    "At": [
+     9.109375,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#231": {
+    "At": [
+     9.109375,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#232": {
+    "At": [
+     9.796875,
+     15.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#233": {
+    "At": [
+     9.796875,
+     14.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#234": {
+    "At": [
+     9.796875,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#235": {
+    "At": [
+     9.796875,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#236": {
+    "At": [
+     10.484375,
+     15.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#237": {
+    "At": [
+     10.484375,
+     14.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#238": {
+    "At": [
+     10.484375,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#239": {
+    "At": [
+     10.484375,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#240": {
+    "At": [
+     11.171875,
+     15.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#241": {
+    "At": [
+     11.171875,
+     14.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#242": {
+    "At": [
+     11.171875,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#243": {
+    "At": [
+     11.171875,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#244": {
+    "At": [
+     11.859375,
+     15.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#245": {
+    "At": [
+     11.859375,
+     14.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#246": {
+    "At": [
+     11.859375,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#247": {
+    "At": [
+     11.859375,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#248": {
+    "At": [
+     12.546875,
+     15.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#249": {
+    "At": [
+     12.546875,
+     14.578125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#250": {
+    "At": [
+     12.546875,
+     13.890625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#251": {
+    "At": [
+     12.546875,
+     13.203125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#252": {
+    "At": [
+     11.09375,
+     12.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#253": {
+    "At": [
+     11.09375,
+     11.28125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#254": {
+    "At": [
+     12.21875,
+     12.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#255": {
+    "At": [
+     12.21875,
+     11.28125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#256": {
+    "At": [
+     12.21875,
+     10.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#257": {
+    "At": [
+     13.34375,
+     12.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#258": {
+    "At": [
+     13.34375,
+     11.28125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#259": {
+    "At": [
+     13.34375,
+     10.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#260": {
+    "At": [
+     14.46875,
+     11.28125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#261": {
+    "At": [
+     14.46875,
+     10.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#262": {
+    "At": [
+     14.21875,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#263": {
+    "At": [
+     14.21875,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#264": {
+    "At": [
+     14.90625,
+     9.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#265": {
+    "At": [
+     14.90625,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#266": {
+    "At": [
+     14.90625,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#267": {
+    "At": [
+     15.59375,
+     9.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#268": {
+    "At": [
+     15.59375,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#269": {
+    "At": [
+     15.59375,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#270": {
+    "At": [
+     16.28125,
+     9.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#271": {
+    "At": [
+     16.28125,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#272": {
+    "At": [
+     16.28125,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#273": {
+    "At": [
+     16.96875,
+     9.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#274": {
+    "At": [
+     16.96875,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#275": {
+    "At": [
+     16.96875,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#276": {
+    "At": [
+     17.65625,
+     9.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#277": {
+    "At": [
+     17.65625,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#278": {
+    "At": [
+     17.65625,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#279": {
+    "At": [
+     18.34375,
+     9.84375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#280": {
+    "At": [
+     18.34375,
+     9.15625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#281": {
+    "At": [
+     18.34375,
+     8.46875
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#282": {
+    "At": [
+     20.671875,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#283": {
+    "At": [
+     20.671875,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#284": {
+    "At": [
+     20.671875,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#285": {
+    "At": [
+     20.671875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#286": {
+    "At": [
+     21.859375,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#287": {
+    "At": [
+     21.859375,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#288": {
+    "At": [
+     21.859375,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#289": {
+    "At": [
+     21.859375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#290": {
+    "At": [
+     23.046875,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#291": {
+    "At": [
+     23.046875,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#292": {
+    "At": [
+     23.046875,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#293": {
+    "At": [
+     23.046875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#294": {
+    "At": [
+     24.234375,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#295": {
+    "At": [
+     24.234375,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#296": {
+    "At": [
+     24.234375,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#297": {
+    "At": [
+     24.234375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#298": {
+    "At": [
+     25.421875,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#299": {
+    "At": [
+     25.421875,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#300": {
+    "At": [
+     25.421875,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#301": {
+    "At": [
+     25.421875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#302": {
+    "At": [
+     26.609375,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#303": {
+    "At": [
+     26.609375,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#304": {
+    "At": [
+     26.609375,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#305": {
+    "At": [
+     26.609375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#306": {
+    "At": [
+     27.796875,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#307": {
+    "At": [
+     27.796875,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#308": {
+    "At": [
+     27.796875,
+     7.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#309": {
+    "At": [
+     28.984375,
+     10.015625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#310": {
+    "At": [
+     28.984375,
+     8.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#311": {
+    "At": [
+     24.84375,
+     12.03125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#312": {
+    "At": [
+     24.84375,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#313": {
+    "At": [
+     25.53125,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#314": {
+    "At": [
+     26.21875,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#315": {
+    "At": [
+     26.90625,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#316": {
+    "At": [
+     27.59375,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#317": {
+    "At": [
+     28.28125,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#318": {
+    "At": [
+     28.96875,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#319": {
+    "At": [
+     29.65625,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#320": {
+    "At": [
+     30.34375,
+     12.03125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#321": {
+    "At": [
+     30.34375,
+     11.34375
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#322": {
+    "At": [
+     30.90625,
+     10.71875
+    ],
+    "Faction": "yuan",
+    "Sprite": "light_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#323": {
+    "At": [
+     31.59375,
+     11.40625
+    ],
+    "Faction": "yuan",
+    "Sprite": "light_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#324": {
+    "At": [
+     15.234375,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#325": {
+    "At": [
+     15.234375,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#326": {
+    "At": [
+     15.234375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#327": {
+    "At": [
+     15.921875,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#328": {
+    "At": [
+     15.921875,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#329": {
+    "At": [
+     15.921875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#330": {
+    "At": [
+     16.609375,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#331": {
+    "At": [
+     16.609375,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#332": {
+    "At": [
+     16.609375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#333": {
+    "At": [
+     17.296875,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#334": {
+    "At": [
+     17.296875,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#335": {
+    "At": [
+     17.296875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#336": {
+    "At": [
+     17.984375,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#337": {
+    "At": [
+     17.984375,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#338": {
+    "At": [
+     17.984375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#339": {
+    "At": [
+     18.671875,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#340": {
+    "At": [
+     18.671875,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#341": {
+    "At": [
+     18.671875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#342": {
+    "At": [
+     19.359375,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#343": {
+    "At": [
+     19.359375,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#344": {
+    "At": [
+     19.359375,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#345": {
+    "At": [
+     20.046875,
+     7.828125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#346": {
+    "At": [
+     20.046875,
+     7.140625
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#347": {
+    "At": [
+     20.046875,
+     6.453125
+    ],
+    "Faction": "yuan",
+    "Sprite": "heavy_infantry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#348": {
+    "At": [
+     17.3125,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#349": {
+    "At": [
+     17.3125,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#350": {
+    "At": [
+     18.4375,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#351": {
+    "At": [
+     18.4375,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#352": {
+    "At": [
+     18.4375,
+     3.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#353": {
+    "At": [
+     19.5625,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#354": {
+    "At": [
+     19.5625,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#355": {
+    "At": [
+     19.5625,
+     3.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#356": {
+    "At": [
+     19.5625,
+     2.125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#357": {
+    "At": [
+     20.6875,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#358": {
+    "At": [
+     20.6875,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#359": {
+    "At": [
+     20.6875,
+     3.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#360": {
+    "At": [
+     20.6875,
+     2.125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#361": {
+    "At": [
+     21.8125,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#362": {
+    "At": [
+     21.8125,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#363": {
+    "At": [
+     21.8125,
+     3.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#364": {
+    "At": [
+     21.8125,
+     2.125
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#365": {
+    "At": [
+     22.9375,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#366": {
+    "At": [
+     22.9375,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#367": {
+    "At": [
+     22.9375,
+     3.25
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#368": {
+    "At": [
+     24.0625,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#369": {
+    "At": [
+     24.0625,
+     4.375
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#370": {
+    "At": [
+     25.1875,
+     5.5
+    ],
+    "Faction": "yuan",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#371": {
+    "At": [
+     21.046875,
+     1.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#372": {
+    "At": [
+     21.734375,
+     1.265625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#373": {
+    "At": [
+     22.421875,
+     2.640625
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   },
+   "reserve#374": {
+    "At": [
+     22.421875,
+     1.953125
+    ],
+    "Faction": "yuan",
+    "Sprite": "archer",
+    "Face": "SW",
+    "Hold": true
+   }
+  }
+ },
+ "Hills": [
+  [
+   340,
+   163
+  ],
+  [
+   608,
+   201
+  ],
+  [
+   921,
+   313
+  ]
+ ],
+ "Guns": [
+  [
+   101,
+   539,
+   413,
+   0
+  ],
+  [
+   305,
+   637,
+   0,
+   1
+  ],
+  [
+   507,
+   748,
+   209,
+   2
+  ],
+  [
+   81,
+   709,
+   63,
+   0
+  ],
+  [
+   274,
+   803,
+   668,
+   1
+  ],
+  [
+   680,
+   824,
+   450,
+   2
+  ]
+ ],
+ "Tents": [
+  [
+   14,
+   625
+  ],
+  [
+   185,
+   681
+  ],
+  [
+   399,
+   810
+  ],
+  [
+   108,
+   845
+  ],
+  [
+   211,
+   880
+  ]
+ ],
+ "Reeds": [
+  [
+   7,
+   51
+  ],
+  [
+   8,
+   50
+  ],
+  [
+   10,
+   51
+  ],
+  [
+   11,
+   50
+  ],
+  [
+   13,
+   50
+  ],
+  [
+   14,
+   49
+  ],
+  [
+   16,
+   49
+  ],
+  [
+   17,
+   48
+  ],
+  [
+   19,
+   48
+  ],
+  [
+   20,
+   49
+  ],
+  [
+   22,
+   50
+  ],
+  [
+   23,
+   51
+  ],
+  [
+   25,
+   52
+  ],
+  [
+   26,
+   52
+  ],
+  [
+   28,
+   51
+  ],
+  [
+   29,
+   51
+  ],
+  [
+   31,
+   50
+  ],
+  [
+   32,
+   50
+  ],
+  [
+   34,
+   49
+  ],
+  [
+   35,
+   49
+  ],
+  [
+   37,
+   49
+  ],
+  [
+   38,
+   49
+  ],
+  [
+   40,
+   49
+  ],
+  [
+   41,
+   49
+  ],
+  [
+   43,
+   49
+  ],
+  [
+   44,
+   50
+  ],
+  [
+   46,
+   51
+  ],
+  [
+   47,
+   51
+  ],
+  [
+   49,
+   52
+  ],
+  [
+   50,
+   52
+  ],
+  [
+   52,
+   51
+  ],
+  [
+   53,
+   51
+  ],
+  [
+   55,
+   49
+  ],
+  [
+   56,
+   49
+  ],
+  [
+   58,
+   48
+  ],
+  [
+   59,
+   48
+  ],
+  [
+   61,
+   49
+  ],
+  [
+   62,
+   50
+  ],
+  [
+   64,
+   50
+  ],
+  [
+   65,
+   50
+  ],
+  [
+   67,
+   50
+  ],
+  [
+   68,
+   50
+  ],
+  [
+   70,
+   51
+  ],
+  [
+   71,
+   51
+  ],
+  [
+   73,
+   51
+  ],
+  [
+   74,
+   51
+  ],
+  [
+   76,
+   51
+  ],
+  [
+   77,
+   50
+  ],
+  [
+   79,
+   49
+  ],
+  [
+   80,
+   48
+  ],
+  [
+   82,
+   48
+  ],
+  [
+   83,
+   48
+  ],
+  [
+   85,
+   49
+  ],
+  [
+   86,
+   50
+  ],
+  [
+   88,
+   51
+  ],
+  [
+   89,
+   51
+  ],
+  [
+   91,
+   51
+  ],
+  [
+   92,
+   51
+  ]
+ ],
+ "Standards": [
+  [
+   189,
+   49
+  ],
+  [
+   504,
+   61
+  ],
+  [
+   721,
+   66
+  ],
+  [
+   956,
+   82
+  ],
+  [
+   1095,
+   185
+  ],
+  [
+   1228,
+   107
+  ],
+  [
+   1246,
+   281
+  ]
+ ]
+}

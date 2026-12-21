@@ -1,0 +1,3132 @@
+{
+ "Scene": {
+  "Map": "S_jiameng_night",
+  "Time": "night",
+  "Cast": {
+   "rider#0": {
+    "At": [
+     7.8125,
+     21.625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#1": {
+    "At": [
+     8.90625,
+     21.65625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#2": {
+    "At": [
+     10.015625,
+     21.609375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#3": {
+    "At": [
+     11.03125,
+     21.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#4": {
+    "At": [
+     12.25,
+     21.625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#5": {
+    "At": [
+     13.40625,
+     21.65625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#6": {
+    "At": [
+     14.421875,
+     21.515625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#7": {
+    "At": [
+     15.65625,
+     21.59375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#8": {
+    "At": [
+     16.71875,
+     21.59375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#9": {
+    "At": [
+     17.84375,
+     21.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#10": {
+    "At": [
+     18.875,
+     21.5625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#11": {
+    "At": [
+     20.09375,
+     21.59375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#12": {
+    "At": [
+     21.140625,
+     21.546875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#13": {
+    "At": [
+     22.28125,
+     21.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#14": {
+    "At": [
+     23.4375,
+     21.5625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#15": {
+    "At": [
+     24.625,
+     21.5625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#16": {
+    "At": [
+     25.65625,
+     21.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#17": {
+    "At": [
+     26.90625,
+     21.65625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#18": {
+    "At": [
+     28.03125,
+     21.65625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#19": {
+    "At": [
+     29.140625,
+     21.609375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#20": {
+    "At": [
+     30.140625,
+     21.546875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#21": {
+    "At": [
+     31.3125,
+     21.625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#22": {
+    "At": [
+     32.4375,
+     21.5
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#23": {
+    "At": [
+     8.890625,
+     20.796875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#24": {
+    "At": [
+     9.984375,
+     20.765625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#25": {
+    "At": [
+     11.03125,
+     20.78125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#26": {
+    "At": [
+     12.25,
+     20.875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#27": {
+    "At": [
+     13.359375,
+     20.765625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#28": {
+    "At": [
+     14.484375,
+     20.828125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#29": {
+    "At": [
+     15.65625,
+     20.78125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#30": {
+    "At": [
+     16.625,
+     20.75
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#31": {
+    "At": [
+     17.875,
+     20.75
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#32": {
+    "At": [
+     18.984375,
+     20.765625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#33": {
+    "At": [
+     20.171875,
+     20.828125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#34": {
+    "At": [
+     21.234375,
+     20.765625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#35": {
+    "At": [
+     22.421875,
+     20.828125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#36": {
+    "At": [
+     23.515625,
+     20.796875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#37": {
+    "At": [
+     24.59375,
+     20.84375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#38": {
+    "At": [
+     25.71875,
+     20.78125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#39": {
+    "At": [
+     26.765625,
+     20.734375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#40": {
+    "At": [
+     27.953125,
+     20.796875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#41": {
+    "At": [
+     29.125,
+     20.75
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#42": {
+    "At": [
+     30.21875,
+     20.71875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#43": {
+    "At": [
+     31.375,
+     20.8125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#44": {
+    "At": [
+     9.921875,
+     19.890625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#45": {
+    "At": [
+     11.03125,
+     19.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#46": {
+    "At": [
+     12.171875,
+     19.890625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#47": {
+    "At": [
+     13.375,
+     20.0625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#48": {
+    "At": [
+     14.515625,
+     20.046875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#49": {
+    "At": [
+     15.515625,
+     19.921875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#50": {
+    "At": [
+     16.71875,
+     19.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#51": {
+    "At": [
+     17.84375,
+     20.03125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#52": {
+    "At": [
+     18.90625,
+     19.90625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#53": {
+    "At": [
+     20.0,
+     19.9375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#54": {
+    "At": [
+     21.234375,
+     19.953125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#55": {
+    "At": [
+     22.375,
+     19.9375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#56": {
+    "At": [
+     23.53125,
+     20.03125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#57": {
+    "At": [
+     24.578125,
+     19.984375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#58": {
+    "At": [
+     25.6875,
+     20.0
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#59": {
+    "At": [
+     26.890625,
+     19.984375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#60": {
+    "At": [
+     27.984375,
+     19.953125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#61": {
+    "At": [
+     29.015625,
+     19.921875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#62": {
+    "At": [
+     30.21875,
+     19.90625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#63": {
+    "At": [
+     31.328125,
+     19.984375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#64": {
+    "At": [
+     10.046875,
+     19.203125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#65": {
+    "At": [
+     11.09375,
+     19.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#66": {
+    "At": [
+     12.140625,
+     19.109375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#67": {
+    "At": [
+     13.3125,
+     19.125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#68": {
+    "At": [
+     14.421875,
+     19.078125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#69": {
+    "At": [
+     15.53125,
+     19.09375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#70": {
+    "At": [
+     16.65625,
+     19.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#71": {
+    "At": [
+     17.859375,
+     19.140625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#72": {
+    "At": [
+     18.984375,
+     19.203125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#73": {
+    "At": [
+     20.03125,
+     19.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#74": {
+    "At": [
+     21.265625,
+     19.234375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#75": {
+    "At": [
+     22.359375,
+     19.203125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#76": {
+    "At": [
+     23.4375,
+     19.0625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#77": {
+    "At": [
+     24.65625,
+     19.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#78": {
+    "At": [
+     25.671875,
+     19.140625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#79": {
+    "At": [
+     26.859375,
+     19.140625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#80": {
+    "At": [
+     28.0,
+     19.1875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#81": {
+    "At": [
+     29.125,
+     19.1875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#82": {
+    "At": [
+     30.265625,
+     19.234375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#83": {
+    "At": [
+     11.15625,
+     18.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#84": {
+    "At": [
+     12.171875,
+     18.265625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#85": {
+    "At": [
+     13.3125,
+     18.25
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#86": {
+    "At": [
+     14.515625,
+     18.359375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#87": {
+    "At": [
+     15.640625,
+     18.421875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#88": {
+    "At": [
+     16.6875,
+     18.3125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#89": {
+    "At": [
+     17.9375,
+     18.375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#90": {
+    "At": [
+     18.984375,
+     18.328125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#91": {
+    "At": [
+     20.15625,
+     18.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#92": {
+    "At": [
+     21.234375,
+     18.390625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#93": {
+    "At": [
+     22.28125,
+     18.28125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#94": {
+    "At": [
+     23.4375,
+     18.3125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#95": {
+    "At": [
+     24.609375,
+     18.328125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#96": {
+    "At": [
+     25.6875,
+     18.375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#97": {
+    "At": [
+     26.8125,
+     18.3125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#98": {
+    "At": [
+     28.0,
+     18.375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#99": {
+    "At": [
+     29.03125,
+     18.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#100": {
+    "At": [
+     12.21875,
+     17.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#101": {
+    "At": [
+     13.265625,
+     17.484375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#102": {
+    "At": [
+     14.4375,
+     17.4375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#103": {
+    "At": [
+     15.6875,
+     17.5625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#104": {
+    "At": [
+     16.671875,
+     17.453125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#105": {
+    "At": [
+     17.875,
+     17.5625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#106": {
+    "At": [
+     18.90625,
+     17.46875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#107": {
+    "At": [
+     20.125,
+     17.5625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#108": {
+    "At": [
+     21.25,
+     17.5
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#109": {
+    "At": [
+     22.359375,
+     17.578125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#110": {
+    "At": [
+     23.453125,
+     17.546875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#111": {
+    "At": [
+     24.546875,
+     17.515625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#112": {
+    "At": [
+     25.734375,
+     17.515625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#113": {
+    "At": [
+     26.84375,
+     17.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#114": {
+    "At": [
+     27.96875,
+     17.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#115": {
+    "At": [
+     29.15625,
+     17.59375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#116": {
+    "At": [
+     13.265625,
+     16.671875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#117": {
+    "At": [
+     14.5,
+     16.8125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#118": {
+    "At": [
+     15.5,
+     16.6875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#119": {
+    "At": [
+     16.671875,
+     16.703125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#120": {
+    "At": [
+     17.90625,
+     16.71875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#121": {
+    "At": [
+     18.9375,
+     16.625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#122": {
+    "At": [
+     20.171875,
+     16.765625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#123": {
+    "At": [
+     21.140625,
+     16.671875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#124": {
+    "At": [
+     22.4375,
+     16.75
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#125": {
+    "At": [
+     23.53125,
+     16.71875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#126": {
+    "At": [
+     24.546875,
+     16.640625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#127": {
+    "At": [
+     25.75,
+     16.6875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#128": {
+    "At": [
+     26.84375,
+     16.78125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#129": {
+    "At": [
+     27.90625,
+     16.71875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#130": {
+    "At": [
+     14.375,
+     15.875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#131": {
+    "At": [
+     15.625,
+     15.9375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#132": {
+    "At": [
+     16.765625,
+     15.984375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#133": {
+    "At": [
+     17.875,
+     16.0
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#134": {
+    "At": [
+     18.9375,
+     15.8125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#135": {
+    "At": [
+     20.09375,
+     15.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#136": {
+    "At": [
+     21.28125,
+     15.90625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#137": {
+    "At": [
+     22.34375,
+     15.90625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#138": {
+    "At": [
+     23.5,
+     15.9375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#139": {
+    "At": [
+     24.5625,
+     15.875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#140": {
+    "At": [
+     25.6875,
+     15.8125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#141": {
+    "At": [
+     26.875,
+     15.875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#142": {
+    "At": [
+     14.46875,
+     15.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#143": {
+    "At": [
+     15.59375,
+     15.03125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#144": {
+    "At": [
+     16.765625,
+     15.171875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#145": {
+    "At": [
+     17.8125,
+     15.0
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#146": {
+    "At": [
+     19.015625,
+     15.171875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#147": {
+    "At": [
+     20.140625,
+     15.171875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#148": {
+    "At": [
+     21.3125,
+     15.125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#149": {
+    "At": [
+     22.34375,
+     15.09375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#150": {
+    "At": [
+     23.46875,
+     15.03125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#151": {
+    "At": [
+     24.515625,
+     15.046875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#152": {
+    "At": [
+     25.796875,
+     15.140625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#153": {
+    "At": [
+     15.5,
+     14.25
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#154": {
+    "At": [
+     16.671875,
+     14.203125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#155": {
+    "At": [
+     17.8125,
+     14.25
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#156": {
+    "At": [
+     18.90625,
+     14.21875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#157": {
+    "At": [
+     20.078125,
+     14.234375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#158": {
+    "At": [
+     21.296875,
+     14.328125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#159": {
+    "At": [
+     22.25,
+     14.25
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#160": {
+    "At": [
+     23.515625,
+     14.359375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#161": {
+    "At": [
+     24.640625,
+     14.359375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#162": {
+    "At": [
+     25.796875,
+     14.328125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#163": {
+    "At": [
+     16.65625,
+     13.40625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#164": {
+    "At": [
+     17.78125,
+     13.40625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#165": {
+    "At": [
+     18.984375,
+     13.515625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#166": {
+    "At": [
+     20.125,
+     13.5
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#167": {
+    "At": [
+     21.21875,
+     13.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#168": {
+    "At": [
+     22.3125,
+     13.5
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#169": {
+    "At": [
+     23.40625,
+     13.40625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#170": {
+    "At": [
+     24.625,
+     13.5
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#171": {
+    "At": [
+     16.71875,
+     12.71875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#172": {
+    "At": [
+     17.8125,
+     12.6875
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#173": {
+    "At": [
+     18.90625,
+     12.65625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#174": {
+    "At": [
+     20.15625,
+     12.65625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#175": {
+    "At": [
+     21.25,
+     12.75
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#176": {
+    "At": [
+     22.296875,
+     12.640625
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "rider#177": {
+    "At": [
+     23.40625,
+     12.59375
+    ],
+    "Faction": "wei",
+    "Sprite": "cavalry",
+    "Face": "SW",
+    "Hold": true
+   },
+   "guard#178": {
+    "At": [
+     16.1875,
+     28.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#179": {
+    "At": [
+     16.84375,
+     28.90625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#180": {
+    "At": [
+     17.65625,
+     28.90625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#181": {
+    "At": [
+     18.34375,
+     28.90625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#182": {
+    "At": [
+     19.1875,
+     29.0
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#183": {
+    "At": [
+     19.875,
+     28.875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#184": {
+    "At": [
+     20.609375,
+     28.890625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#185": {
+    "At": [
+     22.3125,
+     29.875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#186": {
+    "At": [
+     23.109375,
+     29.828125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#187": {
+    "At": [
+     23.90625,
+     29.84375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#188": {
+    "At": [
+     24.640625,
+     29.859375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#189": {
+    "At": [
+     25.40625,
+     29.84375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#190": {
+    "At": [
+     26.15625,
+     29.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#191": {
+    "At": [
+     26.921875,
+     29.953125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#192": {
+    "At": [
+     27.65625,
+     29.84375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#193": {
+    "At": [
+     28.421875,
+     29.890625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#194": {
+    "At": [
+     29.0625,
+     29.875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#195": {
+    "At": [
+     29.890625,
+     29.859375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#196": {
+    "At": [
+     30.640625,
+     29.859375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#197": {
+    "At": [
+     31.390625,
+     29.921875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#198": {
+    "At": [
+     32.1875,
+     29.875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#199": {
+    "At": [
+     32.875,
+     29.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#200": {
+    "At": [
+     33.65625,
+     29.90625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#201": {
+    "At": [
+     34.4375,
+     29.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#202": {
+    "At": [
+     35.09375,
+     29.90625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#203": {
+    "At": [
+     35.875,
+     29.875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#204": {
+    "At": [
+     22.453125,
+     30.421875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#205": {
+    "At": [
+     23.234375,
+     30.515625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#206": {
+    "At": [
+     23.84375,
+     30.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#207": {
+    "At": [
+     24.734375,
+     30.453125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#208": {
+    "At": [
+     25.484375,
+     30.453125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#209": {
+    "At": [
+     26.078125,
+     30.421875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#210": {
+    "At": [
+     26.90625,
+     30.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#211": {
+    "At": [
+     27.6875,
+     30.4375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#212": {
+    "At": [
+     28.453125,
+     30.484375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#213": {
+    "At": [
+     29.234375,
+     30.515625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#214": {
+    "At": [
+     29.96875,
+     30.46875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#215": {
+    "At": [
+     30.765625,
+     30.484375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#216": {
+    "At": [
+     31.453125,
+     30.546875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#217": {
+    "At": [
+     32.1875,
+     30.4375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#218": {
+    "At": [
+     32.9375,
+     30.5
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#219": {
+    "At": [
+     33.6875,
+     30.4375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#220": {
+    "At": [
+     34.375,
+     30.375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#221": {
+    "At": [
+     35.21875,
+     30.53125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#222": {
+    "At": [
+     23.140625,
+     30.984375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#223": {
+    "At": [
+     24.0,
+     31.0625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#224": {
+    "At": [
+     24.71875,
+     31.03125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#225": {
+    "At": [
+     25.453125,
+     30.984375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#226": {
+    "At": [
+     26.125,
+     30.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#227": {
+    "At": [
+     26.9375,
+     31.0625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#228": {
+    "At": [
+     27.671875,
+     30.953125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#229": {
+    "At": [
+     28.40625,
+     31.03125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#230": {
+    "At": [
+     29.1875,
+     30.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#231": {
+    "At": [
+     29.96875,
+     31.09375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#232": {
+    "At": [
+     30.75,
+     31.0625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#233": {
+    "At": [
+     31.46875,
+     30.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#234": {
+    "At": [
+     32.171875,
+     31.015625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#235": {
+    "At": [
+     32.875,
+     30.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#236": {
+    "At": [
+     33.625,
+     31.0
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#237": {
+    "At": [
+     34.46875,
+     31.09375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "guard#238": {
+    "At": [
+     35.125,
+     30.9375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "wing#239": {
+    "At": [
+     15.90625,
+     25.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#240": {
+    "At": [
+     15.90625,
+     26.78125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#241": {
+    "At": [
+     15.90625,
+     27.59375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#242": {
+    "At": [
+     15.90625,
+     28.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#243": {
+    "At": [
+     15.15625,
+     25.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#244": {
+    "At": [
+     15.15625,
+     26.78125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#245": {
+    "At": [
+     15.15625,
+     27.59375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#246": {
+    "At": [
+     15.15625,
+     28.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#247": {
+    "At": [
+     14.40625,
+     25.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#248": {
+    "At": [
+     14.40625,
+     26.78125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#249": {
+    "At": [
+     14.40625,
+     27.59375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#250": {
+    "At": [
+     14.40625,
+     28.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#251": {
+    "At": [
+     13.65625,
+     25.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#252": {
+    "At": [
+     13.65625,
+     26.78125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#253": {
+    "At": [
+     13.65625,
+     27.59375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#254": {
+    "At": [
+     13.65625,
+     28.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#255": {
+    "At": [
+     12.90625,
+     25.96875
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#256": {
+    "At": [
+     12.90625,
+     26.78125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#257": {
+    "At": [
+     12.90625,
+     27.59375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#258": {
+    "At": [
+     12.90625,
+     28.40625
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "SE",
+    "Hold": true
+   },
+   "wing#259": {
+    "At": [
+     29.28125,
+     25.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#260": {
+    "At": [
+     29.28125,
+     25.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#261": {
+    "At": [
+     29.28125,
+     24.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#262": {
+    "At": [
+     29.28125,
+     23.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#263": {
+    "At": [
+     30.03125,
+     25.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#264": {
+    "At": [
+     30.03125,
+     25.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#265": {
+    "At": [
+     30.03125,
+     24.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#266": {
+    "At": [
+     30.03125,
+     23.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#267": {
+    "At": [
+     30.78125,
+     25.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#268": {
+    "At": [
+     30.78125,
+     25.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#269": {
+    "At": [
+     30.78125,
+     24.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#270": {
+    "At": [
+     30.78125,
+     23.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#271": {
+    "At": [
+     31.53125,
+     25.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#272": {
+    "At": [
+     31.53125,
+     25.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#273": {
+    "At": [
+     31.53125,
+     24.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#274": {
+    "At": [
+     31.53125,
+     23.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#275": {
+    "At": [
+     32.28125,
+     25.96875
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#276": {
+    "At": [
+     32.28125,
+     25.15625
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#277": {
+    "At": [
+     32.28125,
+     24.34375
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "wing#278": {
+    "At": [
+     32.28125,
+     23.53125
+    ],
+    "Faction": "wei",
+    "Sprite": "heavy_infantry",
+    "Face": "NW",
+    "Hold": true
+   },
+   "rampart#440": {
+    "At": [
+     31.09375,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#465": {
+    "At": [
+     31.859375,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#490": {
+    "At": [
+     32.65625,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#515": {
+    "At": [
+     33.421875,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#540": {
+    "At": [
+     34.21875,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#565": {
+    "At": [
+     34.984375,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#590": {
+    "At": [
+     35.78125,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#615": {
+    "At": [
+     36.546875,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#640": {
+    "At": [
+     37.34375,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#665": {
+    "At": [
+     38.109375,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#690": {
+    "At": [
+     38.90625,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#715": {
+    "At": [
+     39.671875,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#740": {
+    "At": [
+     40.46875,
+     37.34375
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "rampart#765": {
+    "At": [
+     41.234375,
+     37.328125
+    ],
+    "Faction": "shu",
+    "Sprite": "heavy_infantry",
+    "Face": "NE",
+    "Hold": true
+   },
+   "zhangfei": {
+    "At": [
+     22.59375,
+     26.53125
+    ],
+    "Faction": "shu",
+    "Sprite": "zhangfei",
+    "Face": "NE",
+    "Hold": true
+   },
+   "machao": {
+    "At": [
+     22.5625,
+     25.3125
+    ],
+    "Faction": "wei",
+    "Sprite": "machao",
+    "Face": "SW",
+    "Hold": true
+   }
+  }
+ },
+ "Duel": "b33r-zhangfei-machao",
+ "Riders": [
+  "zhangfei",
+  "machao"
+ ],
+ "Torches": [
+  [
+   373,
+   254
+  ],
+  [
+   447,
+   291
+  ],
+  [
+   247,
+   359
+  ],
+  [
+   521,
+   328
+  ],
+  [
+   321,
+   396
+  ],
+  [
+   595,
+   365
+  ],
+  [
+   395,
+   465
+  ],
+  [
+   669,
+   402
+  ],
+  [
+   469,
+   502
+  ],
+  [
+   743,
+   439
+  ],
+  [
+   543,
+   539
+  ],
+  [
+   817,
+   476
+  ],
+  [
+   617,
+   576
+  ],
+  [
+   891,
+   513
+  ],
+  [
+   691,
+   613
+  ],
+  [
+   765,
+   650
+  ],
+  [
+   352,
+   378
+  ],
+  [
+   420,
+   344
+  ],
+  [
+   644,
+   524
+  ],
+  [
+   712,
+   490
+  ]
+ ],
+ "Flags": [
+  [
+   307,
+   149,
+   0
+  ],
+  [
+   449,
+   222,
+   0
+  ],
+  [
+   595,
+   293,
+   0
+  ],
+  [
+   739,
+   366,
+   0
+  ],
+  [
+   881,
+   437,
+   0
+  ],
+  [
+   529,
+   183,
+   0
+  ],
+  [
+   673,
+   254,
+   0
+  ],
+  [
+   816,
+   325,
+   0
+  ],
+  [
+   960,
+   399,
+   0
+  ],
+  [
+   604,
+   141,
+   0
+  ],
+  [
+   752,
+   213,
+   0
+  ],
+  [
+   894,
+   288,
+   0
+  ],
+  [
+   827,
+   177,
+   0
+  ],
+  [
+   972,
+   246,
+   0
+  ],
+  [
+   449,
+   540,
+   1
+  ],
+  [
+   567,
+   600,
+   1
+  ],
+  [
+   688,
+   659,
+   1
+  ]
+ ]
+}

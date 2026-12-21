@@ -374,8 +374,9 @@ func (ev *enemyEvaluator) terrainScore(pt content.Point) float64 {
 	score := (tf - 1.0) * 60.0 * ev.wt.TerrainDefWeight
 	props := ev.e.CellProps(pt.X, pt.Y)
 	if props.RestHP < 0 {
-		burnDmg := float64(max(1, ev.me.Stats.MaxHP*(-props.RestHP)/100))
-		score -= burnDmg * (0.6 + ev.wt.TerrainDefWeight)
+		if burnDmg := float64(ev.e.GroundTollAt(ev.me.ID, pt.X, pt.Y)); burnDmg > 0 {
+			score -= burnDmg * (0.6 + ev.wt.TerrainDefWeight)
+		}
 	} else if props.RestHP > 0 && ev.me.HP < ev.me.Stats.MaxHP {
 		heal := float64(min(ev.me.Stats.MaxHP-ev.me.HP, ev.me.Stats.MaxHP*props.RestHP/100))
 		score += heal * 0.4 * ev.wt.TerrainDefWeight

@@ -40,16 +40,16 @@
    "action": "합류한 장수의 Level·Points를 읽는다.",
    "expect": {
     "yiji": {
-     "level": 39,
-     "points": 3900
+     "level": 40,
+     "points": 2000
     },
     "jianyong": {
      "level": 13,
      "points": 1300
     }
    },
-   "calc": "1절 \"합류: Points = P × 레벨\". 이적 39레벨 → 100 × 39 = 3,900(현행 3,800). 간옹 13레벨 → 1,300(현행 1,200). 레벨 자체(39·13)는 현행 합류 레벨 규칙 그대로(1절 표 예시).",
-   "doc": "rules-systems.md 1절 예시 표(이적 22장 39레벨, 간옹 13레벨)",
+   "calc": "이적은 39에서 40으로 승급하고 대비 2단계와 확산을 배워 4,000 − 2,000 = 2,000점. 간옹은 13레벨에 1,300점.",
+   "doc": "logic-growth.md 2절, logic-traits.md 3.3절",
    "decisions": [
     "D-200"
    ],
@@ -626,11 +626,11 @@
      ],
      "horse_archer": [
       "deputy_appoint",
-      "rough_terrain",
+      "fire_arrow_art",
       "spell_slowness"
      ],
      "horse_crossbow": [
-      "suppress_shot",
+      "close_shot",
       "swiftness"
      ],
      "archer": [
@@ -1079,7 +1079,7 @@
       ],
       [
        30,
-       "rough_terrain"
+       "fire_arrow_art"
       ]
      ],
      "horse_crossbow": [
@@ -1097,11 +1097,11 @@
       ],
       [
        30,
-       "rough_terrain"
+       "fire_arrow_art"
       ],
       [
        40,
-       "suppress_shot"
+       "close_shot"
       ],
       [
        50,

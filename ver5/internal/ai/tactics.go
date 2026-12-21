@@ -97,8 +97,9 @@ func (x *evaluator) positionBonus(p content.Point) float64 {
 		}
 		props := x.e.CellProps(p.X, p.Y)
 		if props.RestHP < 0 {
-			burnDmg := max(1, me.Stats.MaxHP*(-props.RestHP)/100)
-			bonus -= x.worth(me, min(me.HP, burnDmg))
+			if burnDmg := x.e.GroundTollAt(me.ID, p.X, p.Y); burnDmg > 0 {
+				bonus -= x.worth(me, min(me.HP, burnDmg))
+			}
 		}
 		if blaze := x.e.Data().States[string(cell.State)].Blaze; blaze > 0 {
 			bonus -= 0.04 * w * blaze

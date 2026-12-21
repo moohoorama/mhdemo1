@@ -1756,7 +1756,9 @@
   "maps/S_dingjun_camp.json",
   "maps/S_maicheng.json",
   "maps/S_linju_river.json",
-  "maps/S_zigui_camp.json"
+  "maps/S_zigui_camp.json",
+  "maps/S_yiling_forest_camp.json",
+  "maps/S_baidi_room.json"
  ],
  "extra": {
   "version": 1,

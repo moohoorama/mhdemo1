@@ -87,7 +87,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			if eff == content.ItemLearnTrait {
 				lbl = "사용하기"
 			}
-			acts = append(acts, action{lbl, true, open})
+			acts = append(acts, action{label: lbl, main: true, click: open, role: "item"})
 		}
 		g.closeRow(dst, x+w-16, y+h-60, g.closeOverlay, acts...)
 		if promote && cur == seal {
@@ -120,7 +120,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			}
 		}
 		if of == nil {
-			g.mBtn(dst, image.Rect(x+w-padX-148, y+h-60, x+w-padX, y+h-60+touchH), "닫기", false, g.closeOverlay)
+			g.roleBtn(dst, image.Rect(x+w-padX-148, y+h-60, x+w-padX, y+h-60+touchH), "닫기", "닫기", "cancel", g.closeOverlay)
 			return
 		}
 		dy := stripY + stripH + 6
@@ -168,7 +168,7 @@ func (g *Game) partyWindow(dst *ebiten.Image, x, y, w, h int) {
 			acts = g.officerDeputy(dst, o, of, body)
 		}
 		if len(acts) == 0 {
-			g.mBtn(dst, image.Rect(x+w-padX-148, y+h-60, x+w-padX, y+h-60+touchH), "닫기", false, g.closeOverlay)
+			g.roleBtn(dst, image.Rect(x+w-padX-148, y+h-60, x+w-padX, y+h-60+touchH), "닫기", "닫기", "cancel", g.closeOverlay)
 		} else {
 			g.closeRow(dst, x+w-padX, y+h-60, g.closeOverlay, acts...)
 		}

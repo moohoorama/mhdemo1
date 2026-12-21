@@ -1,0 +1,26 @@
+# 44x22 연의 40r 이릉 전투 · 불타는 칠백 리 연영 (검붉은 황혼 & 화염 장애물 퇴각로)
+# 북쪽(v=0..3) 장강·여울, 남쪽(v=18..21) 황무지 언덕·산, 7개 사각 진채 외곽 화염(F)+동풍(E)
+# 길 중간 교차 화염(F)·불씨(e)로 촉군 압박(오군 철저군화 면역) + 서북 황무지·산재 수목·버려진 수레 퇴각로(u=0..15)
+
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- w-- s-- s-- s-- w-- w-- g-- g-- g-- w-- w-- w-- w-- s-- s-- s-- w-- g-- g-w g-w w-- w-- w-- s-- s-- s-- w-- w-- w-- w-- w-- w-- w-- w--
+w-- w-- w-- w-- w-- w-- g-w g-w g-w g-- g-w g-- s-- g-w g-- g-w g-- g-- g-- g-w g-- g-w g-- g-- s-- g-w g-w g-- g-- g-- g-w g-w g-- g-- s-- g-- g-- w-- w-- w-- w-- w-- w-- w--
+g-- d-- d-- d-- d-- d-r g-- d-r d-- g-- gzF gzF gzF gzF gzF gzF gzF gzF gzF gzF gzF gzF gzF gts l-- l-- g-- g-- gzF gzF gzF gzF gzF gzF gzF g-- gts gt- g-- d-- d-- d-- d-- d--
+d-- dt- dts d-- dts d-- dt- d-- dt- d-- gzF g-F g-F g-F gzF dx- gzF g-F g-F g-F g-F g-F gzF g-- l-- l-- g-- g-- gzF g-F g-F g-F g-F g-F gzF g-- g-- g-- g-- d-- dts d-- dts d--
+d-- d-- d-- dt- d-- dtF d-- d-- d-- dts gzF g-F lks g-F gzF gzF gz- g-- g-- lk- g-- g-- l-- gts l-- l-- g-- g-- l-- g-s g-s lks g-s g-s gz- g-- g-F g-F g-F d-F d-F dtF d-F d--
+d-- d-- dt- d-r dts d-- d-e dts dt- dt- gz- g-s g-s g-s gz- dx- gz- g-- g-- g-- g-- g-- gz- g-- l-- l-- gts gtF gz- g-s g-s g-s g-s g-s gz- g-- gzF gzF gzF gzF gzF gzF g-F gts
+d-- d-- d-- g-- g-- g-- g-- g-- g-- g-- gz- gz- l-- gz- gz- gzF gz- gzF gzF l-- gz- gz- gzF g-F l-- l-- gt- g-F gz- gz- gz- l-- gz- gz- gz- gtF gz- g-e g-- g-- g-F gzF g-F g--
+g-- g-- g-- g-- g-- g-- g-- l-- l-- g-- gts gts g-- g-- g-e gt- gts g-- g-- g-- g-- g-e g-- g-- l-- l-- l-- g-- g-- g-- gts g-- g-- l-- l-F gts gz- g-- g-- g-e g-- g-- g-- g--
+l-- l-- l-- l-- l-- l-e l-- l-- l-- l-F l-e l-- l-- l-- l-e l-- l-- l-F l-- l-- l-e l-- l-- l-e l-- l-- l-F l-- l-e l-- l-- l-e l-- l-- l-F l-- l-- l-- lk- g-- g-- l-- l-- l--
+g-- l-- g-- l-- l-- l-- l-- l-- l-e l-- l-- l-- l-F l-e l-- l-- l-- l-- l-e l-- l-- l-F l-e l-- l-- l-- l-- l-e l-- l-- l-F l-- l-- l-e l-- l-e l-- l-- l-- g-- g-- g-- g-- g--
+g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- g-- l-e l-- g-- l-- l-- g-- gts l-e l-- g-F g-F g-- g-- g-- g-- g-- gt- l-e l-- g-- gts g-- g-- g-- gz- g-- g-- g-e g-F gzF gtF g--
+d-- d-- g-- d-- d-- g-- g-- g-- g-- g-- l-- gz- gzF gzF g-- l-- l-- g-- gt- gt- gz- gz- gz- l-- gz- gz- gz- gz- gts gz- gz- l-- gz- gz- gz- g-- gzF gzF gzF gzF gzF gzF g-F g--
+g-- d-- dt- d-r d-r dt- d-- dt- gz- g-- g-- g-- g-- gz- g-- l-- l-- g-- gts g-- gz- g-s g-s g-s g-s g-s g-s gz- gzF gz- g-- g-- g-- g-- gz- d-- d-F dtF d-F g-F g-F g-F gtF g--
+d-- dt- d-- dts d-- d-- dts d-- gz- g-- lk- g-- g-- gz- g-- l-- l-- g-- dx- gzF l-- g-s g-s lks g-s g-s g-s gz- dx- l-- g-- lk- g-- g-- gz- d-- d-- d-- d-- d-- g-- g-- g-- g--
+d-- dts d-- d-- dts d-- d-- d-r gzF g-F g-F g-F g-F gzF g-- l-- l-- g-- dx- gzF gzF g-F g-F g-F g-F g-F g-F gzF gzF gzF g-F g-F g-F g-F gzF dts d-- d-- d-- d-- g-- g-- gts g--
+U-- U-- U-- U-- d-- g-- U-- U-- gzF gzF gzF gzF gzF gzF g-- l-- l-- g-- dx- gzF gzF gzF gzF gzF gzF gzF gzF gzF dx- gzF gzF gzF gzF gzF gzF d-- U-- U-- d-- gts U-- U-- U-- U--
+U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U-- U--
+N-- N-- N-- N-- N-- N-- N-- N-- N-- U-- U-- U-- N-- U-- U-- U-- U-- U-- U-- N-- N-- N-- N-- N-- U-- U-- U-- U-- U-- N-- N-- U-- U-- U-- U-- U-- N-- N-- N-- N-- N-- N-- N-- N--
+N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N--
+N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N-- N--

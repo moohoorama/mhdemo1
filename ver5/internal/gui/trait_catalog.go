@@ -35,6 +35,13 @@ func traitStacksWithDeputy(t content.Trait) bool {
 
 var traitGroups = []string{"고유", "병종", "장비"}
 
+func (g *Game) officerLearn(id string) []string {
+	if c := g.officer(g.S.View(), id); c != nil {
+		id = c.TraitDef()
+	}
+	return g.S.Data.Characters[id].Learn
+}
+
 // traitCatalog is every trait the officer def in class holds or may learn: their own, their class's and what their
 // equipment teaches, the ones in have first. Tiered traits sharing a Group are collapsed into one entry showing the
 // highest held stage (or stage 1 when unlearned) and the next upgrade stage.
@@ -50,7 +57,7 @@ func (g *Game) traitCatalog(def, class string, equip, have []string) []traitEntr
 			}
 		}
 	}
-	add(g.S.Data.Characters[def].Learn, "고유")
+	add(g.officerLearn(def), "고유")
 	add(g.S.Data.Classes[class].AllPool(), "병종")
 	for _, eq := range equip {
 		add(g.S.Data.Equipment[eq].Learn, "장비")

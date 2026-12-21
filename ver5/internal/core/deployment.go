@@ -10,6 +10,19 @@ func (e *Engine) reserved(id string) bool {
 	return e.state.Stage >= 0 && e.state.Stage < len(e.data.Stages) && contains(e.data.Stages[e.state.Stage].Reserve, id)
 }
 
+// heldBack reports whether a deployed officer waits off-field at the start of the battle: either fixed in
+// Stage.Reserve or held back dynamically by Stage.StartOnField until a join_reserve event calls them in.
+func (e *Engine) heldBack(id string) bool {
+	if e.reserved(id) {
+		return true
+	}
+	if e.state.Stage >= 0 && e.state.Stage < len(e.data.Stages) {
+		start := e.data.Stages[e.state.Stage].StartOnField
+		return len(start) > 0 && !contains(start, id)
+	}
+	return false
+}
+
 // sortieSize is how many of the officers count against the stage's Max: all but the reserve.
 func (e *Engine) sortieSize(ids []string) int {
 	n := 0
@@ -29,7 +42,7 @@ func (e *Engine) deploymentCell(id string, p content.Point) bool {
 func (e *Engine) deploymentGround(id string, p content.Point) bool {
 	c := e.char(id)
 	st := e.stage()
-	if c == nil || c.Dead || e.reserved(id) || !contains(e.state.Deployment, id) || p.X < 0 || p.Y < 0 || p.X >= st.Width || p.Y >= st.Height || !containsPoint(st.Allies, p) {
+	if c == nil || c.Dead || e.heldBack(id) || !contains(e.state.Deployment, id) || p.X < 0 || p.Y < 0 || p.X >= st.Width || p.Y >= st.Height || !containsPoint(st.Allies, p) {
 		return false
 	}
 	if g, ok := st.GroupOf(id); ok && !st.InArea(p, g.Area) { // a split sortie keeps each group's leader on its cells
@@ -51,7 +64,7 @@ func (e *Engine) canReposition(id string, p content.Point) bool {
 
 func (e *Engine) deploymentReady() bool {
 	for _, id := range e.state.Deployment {
-		if u := e.unit(id); !e.reserved(id) && (u == nil || u.HP <= 0 || u.Faction != "ally") {
+		if u := e.unit(id); !e.heldBack(id) && (u == nil || u.HP <= 0 || u.Faction != "ally") {
 			return false
 		}
 	}
@@ -240,13 +253,13 @@ func (e *Engine) placements() ([]Command, error) {
 		placed[id] = true
 	}
 	for _, id := range e.state.Deployment {
-		if e.unit(id) == nil && !e.reserved(id) && !placed[id] && !assign(id, map[int]bool{}) {
+		if e.unit(id) == nil && !e.heldBack(id) && !placed[id] && !assign(id, map[int]bool{}) {
 			return nil, fail("NoDeploymentSpace")
 		}
 	}
 	out := []Command{}
 	for _, id := range e.state.Deployment {
-		if e.unit(id) != nil || e.reserved(id) {
+		if e.unit(id) != nil || e.heldBack(id) {
 			continue
 		}
 		for i, p := range cells {

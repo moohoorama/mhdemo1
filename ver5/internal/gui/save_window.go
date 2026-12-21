@@ -236,7 +236,7 @@ func (g *Game) saveWindow(dst *ebiten.Image, op string, x, y, w, h int) {
 		if cloudSyncing.Load() {
 			syncLabel = "동기화 중..."
 		}
-		g.overlayActs = append(g.overlayActs, action{syncLabel, false, func() { g.syncCloudSaves() }})
+		g.overlayActs = append(g.overlayActs, action{label: syncLabel, click: func() { g.syncCloudSaves() }, role: "info"})
 	}
-	g.overlayActs = append(g.overlayActs, action{label, true, ok})
+	g.overlayActs = append(g.overlayActs, action{label: label, main: true, click: ok, role: "item"})
 }

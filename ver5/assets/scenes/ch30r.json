@@ -3,7 +3,7 @@
   "c30r-start": {
    "Map": "S_xuzhou_hall",
    "Music": "mystical-china",
-   "Nodes": ["c30r-start", "c30r-a01", "c30r-a02", "c30r-a03", "c30r-a04", "c30r-a05", "c30r-a06", "c30r-a07", "c30r-a08", "c30r-a09", "c30r-a10", "c30r-a11"],
+   "Nodes": ["c30r-start", "c30r-a01", "c30r-a02", "c30r-a03", "c30r-a04", "c30r-a05", "c30r-a06", "c30r-a07", "c30r-a08", "c30r-a08b", "c30r-a09", "c30r-a10", "c30r-a11"],
    "Cast": {
     "유비": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
     "관우": {"At": [2, 2], "Face": "SE"},
@@ -23,9 +23,14 @@
       [{"Actor": "법정", "Move": [5, 5], "Enter": [5, 8], "Speed": 1.3, "Face": "NE"}]
      ]
     ],
+    "c30r-a08": [
+     [
+      [{"Actor": "유비", "Face": "SE"}]
+     ]
+    ],
     "c30r-a09": [
      [
-      [{"Actor": "장비", "Face": "SE"}, {"Actor": "제갈량", "Face": "SW"}]
+      [{"Actor": "유비", "Face": "SW"}, {"Actor": "장비", "Face": "SE"}, {"Actor": "제갈량", "Face": "SW"}]
      ]
     ],
     "c30r-a11": [

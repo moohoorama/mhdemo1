@@ -202,7 +202,7 @@ func executed(e *Engine, key string) bool { return e.state.Executed[key] }
 
 func TestCampaignPlaysThroughWithEveryBonusObjective(t *testing.T) {
 	e, fought := playCampaign(t, true, "빠른 길")
-	assert.Equal(t, []string{"B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "B20", "B21", "B22", "B23", "B24", "B25", "B26", "B27R", "B28R", "B29R", "B30R", "B31R", "B32R", "B33R", "B34R"}, fought)
+	assert.Equal(t, []string{"B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "B20", "B21", "B22", "B23", "B24", "B25", "B26", "B27R", "B28R", "B29R", "B30R", "B31R", "B32R", "B33R", "B34R", "B35R", "B36R", "B37R", "B38R", "B39R", "B40R"}, fought)
 	assert.Equal(t, 1, e.state.Flags["flag-mode-yanyi"], "the fast road at Longzhong is the romance")
 	assert.Zero(t, e.state.Flags["flag-mode-virtual"])
 	assert.Nil(t, e.char("xushu"), "Xu Shu is taken after Changban")
@@ -235,7 +235,7 @@ func TestCampaignPlaysThroughWithEveryBonusObjective(t *testing.T) {
 
 func TestCampaignPlaysThroughWithNoBonusObjective(t *testing.T) {
 	e, fought := playCampaign(t, false, "느린 길")
-	assert.Equal(t, []string{"B22", "B23", "B24", "B25V", "B26V", "B27V", "B28V", "B29V", "B30V", "B31V", "B32V", "B33V", "B34V", "B35V", "B36V", "B37V", "B38V", "B39V"}, fought[21:])
+	assert.Equal(t, []string{"B22", "B23", "B24", "B25V", "B26V", "B27V", "B28V", "B29V", "B30V", "B31V", "B32V", "B33V", "B34V", "B35V", "B36V", "B37V", "B38V", "B39V", "B40V", "B41V", "B42V"}, fought[21:])
 	assert.Equal(t, 1, e.state.Flags["flag-mode-virtual"], "Gao Shun, the Zhuge Xuan flag and the Guan Yu–Mi Fang peace open the slow road")
 	assert.Zero(t, e.state.Flags["flag-mode-yanyi"])
 	assert.NotNil(t, e.char("xushu"), "Xu Shu stays in the other telling")
@@ -462,15 +462,16 @@ func TestSwornBrothersJoinWhenTheOathEnds(t *testing.T) {
 func TestOfficersJoinInTheClassTheirLevelReaches(t *testing.T) {
 	d, err := content.Load("../../assets/data")
 	require.NoError(t, err)
-	t.Run("Zhao Yun joins Jiejiao at its level, still light cavalry: short of the first promotion", func(t *testing.T) {
+	t.Run("Zhao Yun joins Jiejiao promoted to heavy cavalry", func(t *testing.T) {
 		dd := *d
 		dd.Campaign.Start = "c10-battle"
 		e := New(&dd, 1)
 		zy := e.char("zhaoyun")
 		require.NotNil(t, zy)
-		assert.Equal(t, d.Rules.JoinLevel(d.StageOrder("B10"), d.Rules.JoinShiftFixed), zy.Level)
-		require.Less(t, zy.Level, d.Rules.PromoteLevels[0])
-		assert.Equal(t, "light_cavalry", zy.Class)
+		assert.Equal(t, 19, d.Rules.JoinLevel(d.StageOrder("B10"), d.Rules.JoinShiftFixed))
+		assert.Equal(t, 20, zy.Level)
+		assert.Equal(t, 2000, zy.Points)
+		assert.Equal(t, "heavy_cavalry", zy.Class)
 	})
 	t.Run("all difficulties share the hard join level shift so mid-game difficulty changes cannot skew recruitment", func(t *testing.T) {
 		dd := *d
@@ -478,7 +479,7 @@ func TestOfficersJoinInTheClassTheirLevelReaches(t *testing.T) {
 		for _, difficulty := range []string{"casual", "easy", "normal", "hard"} {
 			e, err := NewGame(&dd, 1, difficulty)
 			require.NoError(t, err)
-			assert.Equal(t, 19, e.char("zhaoyun").Level, difficulty)
+			assert.Equal(t, 20, e.char("zhaoyun").Level, difficulty)
 		}
 	})
 	t.Run("Yi Ji joins at the unified hard join level across all difficulties", func(t *testing.T) {
@@ -489,9 +490,10 @@ func TestOfficersJoinInTheClassTheirLevelReaches(t *testing.T) {
 				e.once(d.Node("c22-join-yiji"))
 				o := e.char("yiji")
 				require.NotNil(t, o)
-				assert.Equal(t, 39, o.Level)
-				assert.Equal(t, e.data.Rules.PointsPerLevel*39, o.Points)
-				assert.Equal(t, "heavy_infantry", o.Class)
+				assert.Equal(t, 40, o.Level)
+				assert.Equal(t, []string{"brace_prep_2", "spread"}, o.Learned)
+				assert.Equal(t, 2000, o.Points)
+				assert.Equal(t, "guards", o.Class)
 			})
 		}
 	})

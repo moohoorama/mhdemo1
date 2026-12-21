@@ -93,5 +93,5 @@ func (g *Game) levelUpWindow(dst *ebiten.Image, m *modal) {
 		g.closeModal()
 		g.command(core.Command{Kind: "learn_close", Actor: id})
 	}
-	g.closeRow(dst, r.Max.X-16, r.Max.Y-touchH-12, later, action{"특성 배우기 ›", true, g.closeModal})
+	g.closeRow(dst, r.Max.X-16, r.Max.Y-touchH-12, later, action{label: "특성 배우기 ›", main: true, click: g.closeModal, role: "item"})
 }

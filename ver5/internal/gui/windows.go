@@ -102,15 +102,10 @@ func (g *Game) ask(message string, ok func()) { g.askWith(message, "확인", "�
 
 // askWith is ask with its own button labels; ok runs on yes.
 func (g *Game) askWith(message, yes, no string, ok func()) bool {
-	if g.font != nil {
-		if _, _, fits := g.confirmLayout(message, uiW, uiH); !fits {
-			g.toast("확인 문구가 화면에 들어가지 않습니다", bad)
-			return false
-		}
-	}
 	if !g.openOverlay("confirm") {
 		return false
 	}
+	g.confirmScroll = tableList{}
 	g.question, g.yes, g.no, g.answer, g.confirmTitle = message, yes, no, ok, "확인"
 	return true
 }
@@ -140,6 +135,7 @@ type modal struct {
 	chip         equipChip // acquire: the trait open over that window
 	heard        bool      // acquire: its sound has played, with the first card
 	t            float64
+	scroll       tableList // objective: vertical scroll when rows exceed tight screen height
 }
 
 type levelUp struct {
@@ -177,7 +173,7 @@ func (g *Game) drawWindow(dst *ebiten.Image, name string) {
 	w, h := 560, 440
 	switch name {
 	case "confirm":
-		w, h, _ = g.confirmLayout(g.question, uiW, uiH)
+		w, h, _, _, _ = g.confirmRenderLayout(g.question, uiW, safeHeight())
 	case "learn_confirm":
 		w, h = min(540, uiW-32), 296
 	case "save":
@@ -307,9 +303,32 @@ func (g *Game) overlayWindow(dst *ebiten.Image, name string, w, h, strip int) {
 	left := x + 32
 	switch name {
 	case "confirm":
-		g.label(dst, wrapWidth(g.question, g.face(18), float64(w-64)), float64(left), float64(y+44), 18, ink)
-		g.btn(dst, image.Rect(left, y+h-62, left+190, y+h-28), g.yes, g.acceptConfirmation)
-		g.btn(dst, image.Rect(x+w-222, y+h-62, x+w-32, y+h-28), g.no, g.closeOverlay)
+		fontSz, scrollable, contentH := g.confirmTextFit(g.question, w, h)
+		textW := float64(w - 64)
+		if scrollable {
+			textW -= tableBarW + 8
+		}
+		wrapped := wrapWidth(g.question, g.face(fontSz), max(80, textW))
+		if scrollable {
+			vp := image.Rect(left, y+40, x+w-32, y+h-70)
+			const step = 22
+			steps := max(0, int(math.Ceil(float64(contentH-vp.Dy())/step)))
+			g.confirmScroll.top = max(0, min(g.confirmScroll.top, steps))
+			g.confirmScroll.end = steps
+			area := g.beginScroll(vp, &g.confirmScroll, step)
+			clip := clipped(dst, vp)
+			g.label(clip, wrapped, float64(left), float64(vp.Min.Y-g.confirmScroll.top*step), fontSz, ink)
+			g.endScroll(area)
+			if steps > 0 {
+				fit := max(1, vp.Dy()/step)
+				g.tableBar(dst, &g.confirmScroll, image.Rect(vp.Max.X-tableBarW, vp.Min.Y, vp.Max.X, vp.Max.Y), fit, fit+steps)
+			}
+		} else {
+			g.label(dst, wrapped, float64(left), float64(y+44), fontSz, ink)
+		}
+		bw := min(190, max(96, (w-64-16)/2))
+		g.btn(dst, image.Rect(left, y+h-62, left+bw, y+h-28), g.yes, g.acceptConfirmation)
+		g.btn(dst, image.Rect(x+w-32-bw, y+h-62, x+w-32, y+h-28), g.no, g.closeOverlay)
 	case "notice":
 		lines := g.noticeLines(w - 64)
 		ly := float64(y + 42)
@@ -434,9 +453,12 @@ func (g *Game) drawModal(dst *ebiten.Image) {
 		return
 	}
 	if m.kind == "objective" {
-
-		box := g.objectiveBox(uiW)
-		g.popup(dst, fmt.Sprintf("modal:%p", m), 110, uiW, uiH, box.Inset(-24), func(dst *ebiten.Image) { g.modalWindow(dst, m) })
+		o := g.S.View()
+		rows := g.objectiveRows(o, g.objective(o))
+		spec := g.objectiveRenderSpec(rows, uiW, uiH)
+		g.popup(dst, fmt.Sprintf("modal:%p", m), 110, uiW, uiH, spec.box.Inset(-24), func(dst *ebiten.Image) {
+			g.drawObjectiveModal(dst, m, o, rows, spec)
+		})
 		return
 	}
 	if m.kind != "levelup" || !g.levelUpChoice(m) {
@@ -456,48 +478,8 @@ func (g *Game) modalWindow(dst *ebiten.Image, m *modal) {
 	switch m.kind {
 	case "objective":
 		o := g.S.View()
-		st := g.S.Data.Stages[o.Stage]
-		brief := g.objective(o)
-		r := g.objectiveBox(uiW)
-		if _, fits := g.objectiveLayout(g.objectiveRows(o, brief), uiW, uiH); !fits {
-			g.titledPattern(dst, r, "전투 목표")
-			g.label(dst, "표시 공간이 부족합니다. UI 크기를 줄이세요.", float64(r.Min.X+32), float64(r.Min.Y+56), 18, ink)
-			g.objectiveButtons(dst, r)
-			return
-		}
-		g.titledPattern(dst, r, "전투 목표")
-		g.centered(dst, st.Name, float64(uiW/2), float64(r.Min.Y+32), 30, gold)
-		w, wd := o.Weather, o.WindDir
-		if w == "" {
-			w = st.Weather
-		}
-		if wd == "" {
-			wd = st.WindDir
-		}
-		if name := core.WeatherDisplayName(w, wd); name != "" {
-			g.centered(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(w)), float64(uiW/2), float64(r.Min.Y+68), 14, ink)
-		}
-		y := float64(r.Min.Y + 96)
-		for _, row := range g.objectiveRows(o, brief) {
-			tw := float64(r.Dx() - 208)
-			if row.state != "" {
-				tw -= subChipW
-			}
-			wrapped := wrapWidth(row.text, g.face(19), tw)
-			g.label(dst, row.name, float64(r.Min.X+48), y+2, 16, muted)
-			tx := float64(r.Min.X + 160)
-			if row.duel > 0 {
-				duelSwatch(dst, tx+12, y+14, duelColor(row.duel-1))
-				tx += 32
-			}
-			if row.state != "" {
-				g.subChip(dst, tx, y, row.state, row.lit)
-				tx += subChipW
-			}
-			g.label(dst, wrapped, tx, y, 19, ink)
-			y += max(36, float64(strings.Count(wrapped, "\n")+1)*19*1.45+9)
-		}
-		g.objectiveButtons(dst, r)
+		rows := g.objectiveRows(o, g.objective(o))
+		g.drawObjectiveModal(dst, m, o, rows, g.objectiveRenderSpec(rows, uiW, uiH))
 	case "levelup":
 		g.levelUpWindow(dst, m)
 	case "promotion":
@@ -505,6 +487,95 @@ func (g *Game) modalWindow(dst *ebiten.Image, m *modal) {
 	case "trait":
 		g.drawTraitModal(dst, m)
 	}
+}
+
+// drawObjectiveModal renders the battle objective modal using a precomputed objectiveSpec.
+func (g *Game) drawObjectiveModal(dst *ebiten.Image, m *modal, o core.Observation, rows []objectiveRow, spec objectiveSpec) {
+	st := g.S.Data.Stages[o.Stage]
+	r := spec.box
+	stl := spec.style
+	g.titledPattern(dst, r, "전투 목표")
+	g.centered(dst, st.Name, float64(r.Min.X+r.Dx()/2), float64(r.Min.Y+stl.titleY), stl.titleSz, gold)
+	w, wd := o.Weather, o.WindDir
+	if w == "" {
+		w = st.Weather
+	}
+	if wd == "" {
+		wd = st.WindDir
+	}
+	if name := core.WeatherDisplayName(w, wd); name != "" {
+		g.centered(dst, fmt.Sprintf("기상: %s — %s", name, core.WeatherDesc(w)), float64(r.Min.X+r.Dx()/2), float64(r.Min.Y+stl.weatherY), stl.weatherSz, ink)
+	}
+	vp := image.Rect(r.Min.X+8, r.Min.Y+stl.startY, r.Max.X-8, r.Max.Y-stl.botH)
+	rowRight := r.Max.X - stl.sidePad
+	yOff := 0
+	area := -1
+	steps := 0
+	const objStep = 24
+	if spec.scrollable {
+		rowRight = vp.Max.X - tableBarW - 12
+		steps = max(0, int(math.Ceil(float64(spec.contentH-vp.Dy())/objStep)))
+		m.scroll.top = max(0, min(m.scroll.top, steps))
+		m.scroll.end = steps
+		if steps > 0 {
+			area = g.beginScroll(vp, &m.scroll, objStep)
+			yOff = m.scroll.top * objStep
+		}
+	} else {
+		m.scroll = tableList{}
+	}
+	rowDst := dst
+	if steps > 0 {
+		rowDst = clipped(dst, vp)
+	}
+	y := float64(r.Min.Y + stl.startY - yOff)
+	for _, row := range rows {
+		tx := float64(r.Min.X + stl.colX)
+		if row.duel > 0 {
+			tx += 32
+		}
+		if row.state != "" {
+			tx += subChipW
+		}
+		tw := max(80.0, float64(rowRight)-tx)
+		wrapped := wrapWidth(row.text, g.face(stl.fontSz), tw)
+		g.label(rowDst, row.name, float64(r.Min.X+stl.sidePad), y+2, stl.labelSz, muted)
+		drawX := float64(r.Min.X + stl.colX)
+		if row.duel > 0 {
+			duelSwatch(rowDst, drawX+12, y+stl.fontSz*0.72, duelColor(row.duel-1))
+			drawX += 32
+		}
+		if row.state != "" {
+			g.subChip(rowDst, drawX, y, row.state, row.lit)
+			drawX += subChipW
+		}
+		g.label(rowDst, wrapped, drawX, y, stl.fontSz, ink)
+		y += max(stl.minRow, float64(strings.Count(wrapped, "\n")+1)*stl.fontSz*1.45+stl.pad)
+	}
+	if area >= 0 {
+		g.endScroll(area)
+		fit := max(1, vp.Dy()/objStep)
+		g.tableBar(dst, &m.scroll, image.Rect(vp.Max.X-tableBarW, vp.Min.Y, vp.Max.X, vp.Max.Y), fit, fit+steps)
+	}
+	g.objectiveButtons(dst, r)
+}
+
+// confirmTextFit picks the largest font (18 -> 16 -> 15) that fits message inside a confirm window of size w×h,
+// falling back to scrolling at 15pt if the text is still taller.
+func (g *Game) confirmTextFit(message string, w, h int) (fontSz float64, scrollable bool, contentH int) {
+	for _, sz := range []float64{18, 16, 15} {
+		lineH := int(math.Ceil(sz * 1.5))
+		wrapped := wrapWidth(message, g.face(sz), max(80.0, float64(w-64)))
+		ch := (strings.Count(wrapped, "\n") + 1) * lineH
+		if 44+ch+86 <= h {
+			return sz, false, ch
+		}
+	}
+	sz := 15.0
+	lineH := int(math.Ceil(sz * 1.5))
+	wrapped := wrapWidth(message, g.face(sz), max(80.0, float64(w-64-tableBarW-8)))
+	ch := (strings.Count(wrapped, "\n") + 1) * lineH
+	return sz, true, ch
 }
 
 // drawTraitModal shows one trait's current stage cleanly with native GUI metadata pills and a hoverable
@@ -659,14 +730,15 @@ func traitBox() image.Rectangle {
 // while the guide shows, and 확인, which closes it.
 func (g *Game) objectiveButtons(dst *ebiten.Image, r image.Rectangle) {
 	y := r.Max.Y - 58
+	pad := min(48, max(16, (r.Dx()-270)/2))
 	on := !g.S.Settings.NoGoalGuide
 	toggle := func() {
 		v := g.S.Settings
 		v.NoGoalGuide = on
 		g.request(session.Request{Op: "settings", Settings: &v})
 	}
-	g.toggleBtn(dst, image.Rect(r.Min.X+48, y, r.Min.X+48+150, y+36), "목표 안내", on, toggle)
-	g.mBtn(dst, image.Rect(r.Max.X-48-96, y-6, r.Max.X-48, y-6+touchH), "닫기", false, g.closeModal)
+	g.toggleBtn(dst, image.Rect(r.Min.X+pad, y, r.Min.X+pad+150, y+36), "목표 안내", on, toggle)
+	g.mBtn(dst, image.Rect(r.Max.X-pad-96, y-6, r.Max.X-pad, y-6+touchH), "닫기", false, g.closeModal)
 }
 
 // subChip is a bonus goal's state before its line, drawn like the guide's switch: pressed in and gold while
@@ -823,7 +895,7 @@ func resultUnits(o core.Observation) []core.UnitView {
 }
 
 // uiScales are the UI size steps the settings window offers.
-var uiScales = []int{80, 100, 115, 130, 145, 160}
+var uiScales = []int{80, 100, 115, 130, 145, 160, 180}
 
 // choice is one button of a choiceRow; the one that is on stays pressed.
 type choice struct {
@@ -1065,10 +1137,91 @@ func (g *Game) objectiveRows(o core.Observation, brief briefing) []objectiveRow 
 	return rows
 }
 
+type objectiveStyle struct {
+	titleY, weatherY, startY, botH, sidePad, colX int
+	titleSz, weatherSz, fontSz, labelSz           float64
+	minRow, pad                                   float64
+}
+
+var objectiveStyles = []objectiveStyle{
+	{titleY: 32, weatherY: 68, startY: 96, botH: 80, sidePad: 48, colX: 160, titleSz: 30, weatherSz: 14, fontSz: 19, labelSz: 16, minRow: 36, pad: 9},
+	{titleY: 24, weatherY: 54, startY: 78, botH: 70, sidePad: 32, colX: 132, titleSz: 24, weatherSz: 13, fontSz: 16, labelSz: 14, minRow: 28, pad: 5},
+	{titleY: 20, weatherY: 46, startY: 68, botH: 66, sidePad: 24, colX: 116, titleSz: 20, weatherSz: 12, fontSz: 14, labelSz: 13, minRow: 24, pad: 4},
+}
+
+type objectiveSpec struct {
+	box        image.Rectangle
+	style      objectiveStyle
+	scrollable bool
+	contentH   int
+}
+
+func (g *Game) measureObjectiveRows(rows []objectiveRow, w int, stl objectiveStyle, scroll bool) (totalH, longest int) {
+	right := w - stl.sidePad
+	if scroll {
+		right = w - 8 - tableBarW - 12
+	}
+	for _, row := range rows {
+		tx := stl.colX
+		if row.duel > 0 {
+			tx += 32
+		}
+		if row.state != "" {
+			tx += subChipW
+		}
+		tw := max(80.0, float64(right-tx))
+		wrapped := wrapWidth(row.text, g.face(stl.fontSz), tw)
+		lines := strings.Count(wrapped, "\n") + 1
+		longest = max(longest, lines)
+		totalH += int(max(stl.minRow, float64(lines)*stl.fontSz*1.45+stl.pad))
+	}
+	return totalH, longest
+}
+
+// objectiveRenderSpec lays out the runtime battle-objective modal so it always fits the screen:
+// stepping down from normal -> compact -> tight typography, and falling back to an internal scroll
+// area if a stage still has too many rows, never refusing to display.
+func (g *Game) objectiveRenderSpec(rows []objectiveRow, width, height int) objectiveSpec {
+	maxW := max(320, min(width-48, max(width*4/5, min(720, width-48))))
+	if width-48 < 320 {
+		maxW = max(240, width-24)
+	}
+	maxH := max(220, height-48)
+	if height == uiH && !safe.Empty() {
+		maxH = max(220, min(maxH, safe.Dy()-48))
+	}
+	startW := min(520, maxW)
+	for _, stl := range objectiveStyles {
+		var fallback objectiveSpec
+		for w := startW; w <= maxW; w += 16 {
+			ch, longest := g.measureObjectiveRows(rows, w, stl, false)
+			h := stl.startY + ch + stl.botH
+			if h <= maxH {
+				r := image.Rect(width/2-w/2, height/2-h/2, width/2+w/2, height/2+h/2)
+				spec := objectiveSpec{box: r, style: stl, contentH: ch}
+				if fallback.box.Empty() {
+					fallback = spec
+				}
+				if longest <= 2 {
+					return spec
+				}
+			}
+		}
+		if !fallback.box.Empty() {
+			return fallback
+		}
+	}
+	stl := objectiveStyles[len(objectiveStyles)-1]
+	ch, _ := g.measureObjectiveRows(rows, maxW, stl, true)
+	r := image.Rect(width/2-maxW/2, height/2-maxH/2, width/2+maxW/2, height/2+maxH/2)
+	return objectiveSpec{box: r, style: stl, scrollable: true, contentH: ch}
+}
+
 func (g *Game) objectiveLayout(rows []objectiveRow, width, height int) (image.Rectangle, bool) {
 	maxW, maxH := width*4/5, height*4/5
+	startW := min(520, maxW)
 	fallback := image.Rectangle{}
-	for w := 520; w <= maxW; w += 16 {
+	for w := startW; w <= maxW; w += 16 {
 		h := 96 + 80 // title above, the buttons below
 		longest := 0
 		minRow, pad := 36.0, 9.0
@@ -1076,9 +1229,9 @@ func (g *Game) objectiveLayout(rows []objectiveRow, width, height int) (image.Re
 			minRow, pad = 28.0, 3.0
 		}
 		for _, row := range rows {
-			tw := float64(w - 208)
+			tw := max(80.0, float64(w-208))
 			if row.state != "" {
-				tw -= subChipW
+				tw = max(80.0, tw-subChipW)
 			}
 			wrapped := wrapWidth(row.text, g.face(19), tw)
 			lines := strings.Count(wrapped, "\n") + 1
@@ -1099,12 +1252,14 @@ func (g *Game) objectiveLayout(rows []objectiveRow, width, height int) (image.Re
 }
 
 func (g *Game) confirmLayout(message string, width, height int) (int, int, bool) {
+	maxW, maxH := width*4/5, height*4/5
+	startW := min(480, maxW)
 	fallbackW, fallbackH := 0, 0
-	for w := 480; w <= width*4/5; w += 16 {
-		wrapped := wrapWidth(message, g.face(18), float64(w-64))
+	for w := startW; w <= maxW; w += 16 {
+		wrapped := wrapWidth(message, g.face(18), max(80.0, float64(w-64)))
 		lines := strings.Count(wrapped, "\n") + 1
 		h := max(210, 44+lines*27+90)
-		if h <= height*4/5 {
+		if h <= maxH {
 			if fallbackW == 0 {
 				fallbackW, fallbackH = w, h
 			}
@@ -1116,17 +1271,50 @@ func (g *Game) confirmLayout(message string, width, height int) (int, int, bool)
 	return fallbackW, fallbackH, fallbackW > 0
 }
 
-// objectiveBox fits the complete rendered briefing within 80% of the UI canvas.
+// confirmRenderLayout sizes the runtime confirmation overlay so it always opens cleanly even on narrow or
+// high-scale mobile screens, stepping the font down from 18 -> 16 -> 15 and scrolling if still taller.
+func (g *Game) confirmRenderLayout(message string, width, height int) (w, h int, fontSz float64, scrollable bool, contentH int) {
+	maxW := max(260, min(width-48, max(560, width*4/5)))
+	if width-48 < 260 {
+		maxW = max(240, width-24)
+	}
+	maxH := max(180, height-48)
+	startW := min(480, maxW)
+	for _, sz := range []float64{18, 16, 15} {
+		lineH := int(math.Ceil(sz * 1.5))
+		fbW, fbH, fbCH := 0, 0, 0
+		for cw := startW; cw <= maxW; cw += 16 {
+			wrapped := wrapWidth(message, g.face(sz), max(80.0, float64(cw-64)))
+			lines := strings.Count(wrapped, "\n") + 1
+			ch := lines * lineH
+			needH := max(190, 44+ch+86)
+			if needH <= maxH {
+				if fbW == 0 {
+					fbW, fbH, fbCH = cw, needH, ch
+				}
+				if lines <= 3 {
+					return cw, needH, sz, false, ch
+				}
+			}
+		}
+		if fbW > 0 {
+			return fbW, fbH, sz, false, fbCH
+		}
+	}
+	sz := 15.0
+	lineH := int(math.Ceil(sz * 1.5))
+	wrapped := wrapWidth(message, g.face(sz), max(80.0, float64(maxW-64-tableBarW-8)))
+	ch := (strings.Count(wrapped, "\n") + 1) * lineH
+	return maxW, maxH, sz, true, ch
+}
+
+// objectiveBox returns the runtime battle-objective modal bounds.
 func (g *Game) objectiveBox(w int) image.Rectangle {
 	if g.S.Engine == nil {
 		return image.Rect(w/2-260, 190, w/2+260, 510)
 	}
 	o := g.S.View()
-	r, ok := g.objectiveLayout(g.objectiveRows(o, g.objective(o)), w, uiH)
-	if !ok {
-		return image.Rect(w/10, uiH/2-100, w*9/10, uiH/2+100)
-	}
-	return r
+	return g.objectiveRenderSpec(g.objectiveRows(o, g.objective(o)), w, uiH).box
 }
 
 // promotionW is the promotion window's width.
@@ -1434,10 +1622,10 @@ func (g *Game) drawLearnConfirm(dst *ebiten.Image, x, y, w, h int) {
 
 	by := y + h - touchH - 18
 	g.actionRow(dst, x+w-24, by,
-		action{fmt.Sprintf("그래도 배우기 · %d", a.cost), true, func() {
+		action{label: fmt.Sprintf("그래도 배우기 · %d", a.cost), main: true, click: func() {
 			g.closeOverlay()
 			g.command(core.Command{Kind: "learn", Actor: a.actor, Trait: a.trait})
-		}},
-		action{"취소", false, g.closeOverlay},
+		}, role: "wait"},
+		action{label: "취소", click: g.closeOverlay, role: "cancel"},
 	)
 }

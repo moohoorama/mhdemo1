@@ -137,8 +137,8 @@
   },
   "machao": {
    "Where": "elsewhere",
-   "Place": "한중 · 양주 방면",
-   "Reason": "북서 변경과 한중 서쪽을 지키고 있다"
+   "Place": "자귀 · 군영",
+   "Reason": "한중 수비를 넘겨주고 서량 기병을 이끌고 자귀에 도착했다"
   },
   "weiyan": {
    "Where": "elsewhere",
@@ -147,8 +147,8 @@
   },
   "madai": {
    "Where": "elsewhere",
-   "Place": "한중 · 양주 방면",
-   "Reason": "마초와 함께 변경을 지키고 있다"
+   "Place": "자귀 · 군영",
+   "Reason": "마초와 함께 와서 기병이 지날 길을 살피고 있다"
   },
   "zhaoyun": {
    "Where": "elsewhere",
@@ -172,13 +172,13 @@
   },
   "jiangwan": {
    "Where": "elsewhere",
-   "Place": "성도 · 관아",
-   "Reason": "형주에서 돌아와 성도 군량 보급을 돕고 있다"
+   "Place": "자귀 · 군영",
+   "Reason": "성도에서 보내온 군량을 확인하고 있다"
   },
   "liyan": {
    "Where": "elsewhere",
-   "Place": "영안 · 방면",
-   "Reason": "촉한 동쪽 요충지 수비를 맡고 있다"
+   "Place": "자귀 · 군영",
+   "Reason": "영안에서 온 군사를 점검하고 있다"
   },
   "yiji": {
    "Where": "elsewhere",

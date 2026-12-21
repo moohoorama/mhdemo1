@@ -134,6 +134,41 @@ func TestSortieDeputy(t *testing.T) {
 		g.selected = lead
 	})
 
+	t.Run("deputy traits are deduplicated and classified with action button above footer", func(t *testing.T) {
+		g.snapSortiePage(1)
+		g.party.sortieManageTab = 2
+		g.deputyFresh()
+		draw(image.Pt(1280, 850), 100)
+		o := g.S.View()
+		rows := g.deputyRows(o)
+		require.NotEmpty(t, rows)
+		for _, r := range rows {
+			seenGrp := map[string]bool{}
+			for i, it := range r.traitItems {
+				grp := g.S.Data.TraitGroup(it.id)
+				assert.False(t, seenGrp[grp], "%s has duplicate trait group %s", r.name, grp)
+				seenGrp[grp] = true
+				if i > 0 {
+					assert.LessOrEqual(t, int(r.traitItems[i-1].status), int(it.status), "%s traits should be ordered effective-first", r.name)
+				}
+			}
+			assert.Equal(t, r.newTraits+r.upgradeTraits, r.effectiveTraits)
+			assert.Equal(t, len(r.traitItems), r.newTraits+r.upgradeTraits+r.dupTraits+r.idleTraits)
+		}
+		var depBtn, startBtn image.Rectangle
+		for _, b := range g.buttons {
+			if b.label == "부관 해임" || b.label == "부관 임명" {
+				depBtn = b.rect
+			}
+			if b.label == "출진 ›" {
+				startBtn = b.rect
+			}
+		}
+		require.False(t, depBtn.Empty(), "expected deputy action button inside preview card")
+		require.False(t, startBtn.Empty(), "expected launch button in footer")
+		assert.Less(t, depBtn.Max.Y, startBtn.Min.Y, "deputy action button must sit strictly above the global footer")
+	})
+
 	t.Run("the wheel scrolls candidates beneath the pinned deputy", func(t *testing.T) {
 		lead := g.selected
 		deputy := g.officer(g.S.View(), lead).Deputy
@@ -164,7 +199,7 @@ func TestSortieDeputy(t *testing.T) {
 	screens := []struct {
 		size  image.Point
 		scale int
-	}{{image.Pt(2400, 1080), 130}, {image.Pt(2400, 1080), 207}, {image.Pt(1280, 850), 100}, {image.Pt(1080, 2400), 160}}
+	}{{image.Pt(2400, 1080), 130}, {image.Pt(2400, 1080), 160}, {image.Pt(2400, 1080), 180}, {image.Pt(2400, 1080), 207}, {image.Pt(1280, 850), 100}, {image.Pt(1080, 2400), 160}}
 	checkButtons := func(t *testing.T) {
 		t.Helper()
 		screen := image.Rect(0, 0, uiW, uiH)

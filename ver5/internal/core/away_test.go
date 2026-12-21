@@ -33,6 +33,13 @@ func TestAwayOfficerComesBack(t *testing.T) {
 		assert.Empty(t, e.state.Away)
 	})
 
+	t.Run("the first recruitment promotion bonus does not apply on return", func(t *testing.T) {
+		for _, level := range []int{19, 39} {
+			e := leave(level)
+			assert.Equal(t, level, e.welcome("zhangfei", 19).Level)
+		}
+	})
+
 	t.Run("comes back wearing what they wore", func(t *testing.T) {
 		e := leave(30)
 		assert.Zero(t, e.state.Warehouse["qinglong_blade"])

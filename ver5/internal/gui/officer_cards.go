@@ -312,7 +312,7 @@ func (g *Game) officerTraits(dst *ebiten.Image, of *core.Character, r image.Rect
 	if upgrading {
 		label = fmt.Sprintf("%s %d단계 강화 · %d", g.traitName(picked.id), picked.stage+1, picked.cost)
 	}
-	return []action{{label, true, learn}}
+	return []action{{label: label, main: true, click: learn, role: "item"}}
 }
 
 // shelfShown is the entries sorted for the shelves, the ones not held left out when hide is set.
@@ -692,10 +692,10 @@ func gearLines(pieces []gearPiece, x0, y0 int, right func(y0, y1 int) int) ([]im
 	return at, top + h, fits
 }
 
-// officerDeputy is the 부관 tab: the candidates in a table (deputyTable), sorted by
-// the weight they would get, and under it a card of the one picked — class, level and weight, what naming it does
-// or why it cannot be, and every trait it would bring as a small chip ("+n" when they need more lines than the
-// card gets). It gives the actions that dismiss the deputy and appoint the one picked.
+// officerDeputy is the 부관 tab: the candidates in a table (deputyTable), sorted by the weight they would get,
+// and under it a rich preview card of the one picked — header with the inline 부관 임명/교체/해임 button (kept out
+// of the global footer so it can never be mistaken for 소지품/출진/닫기), battle & attribute stat gains (plus
+// comparison against the current deputy), and classified traits (신규/강화/중복/미발휘) with inline explanation.
 func (g *Game) officerDeputy(dst *ebiten.Image, o core.Observation, of *core.Character, r image.Rectangle) []action {
 	note := ""
 	switch lead := g.servedBy(o, of.ID); {
@@ -714,32 +714,40 @@ func (g *Game) officerDeputy(dst *ebiten.Image, o core.Observation, of *core.Cha
 	}
 	p := &g.party
 	if p.depLead != of.ID {
-		p.depLead, p.depAll = of.ID, false
+		p.depLead, p.depAll, p.depTraitPick = of.ID, false, ""
 		g.deputyFresh()
 	}
 	rows := g.deputyRows(o)
-	// the card of the one picked takes what the table leaves, its chips on the lines that fit in half of r unless
-	// all are asked for; the pick comes from the table, so the card is first sized for the pick of the last frame
 	var last *deputyRow
 	if i := slices.IndexFunc(rows, func(d deputyRow) bool { return d.id == g.deputyShown(of) }); i >= 0 {
 		last = &rows[i]
 	}
-	lines := func(d *deputyRow) int {
-		return max(1, (r.Dy()/2-deputyCardTop(d)-8+smallChipPitch-smallChipH)/smallChipPitch)
-	}
-	cardH := g.deputyCardHeight(last, r.Dx(), lines(last), p.depAll)
-	pick := g.deputyTable(dst, &p.deputies, of, rows, image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH-6))
+	ultraCompact := r.Dy() < 250
+	medCompact := !ultraCompact && r.Dy() < 370
+	shortCard := r.Dy() < 460
+	cardH := g.deputyPreviewHeight(last, r.Dx(), r.Dy(), ultraCompact, medCompact, shortCard, p.depAll)
+	tableR := image.Rect(r.Min.X, r.Min.Y, r.Max.X, r.Max.Y-cardH-6)
+	pick := g.deputyTable(dst, &p.deputies, of, rows, tableR)
 	at := slices.IndexFunc(rows, func(d deputyRow) bool { return d.id == pick })
 	if at < 0 {
 		return nil
 	}
 	picked := &rows[at]
 	if picked != last {
-		cardH = g.deputyCardHeight(picked, r.Dx(), lines(picked), p.depAll)
+		cardH = g.deputyPreviewHeight(picked, r.Dx(), r.Dy(), ultraCompact, medCompact, shortCard, p.depAll)
 	}
-	g.deputyCard(dst, o, picked, image.Rect(r.Min.X, r.Max.Y-cardH, r.Max.X, r.Max.Y), lines(picked), p.depAll)
-
-	return []action{g.deputyAction(of.ID, picked)}
+	cardR := image.Rect(r.Min.X, r.Max.Y-cardH, r.Max.X, r.Max.Y)
+	act := g.deputyAction(of.ID, picked)
+	switch {
+	case ultraCompact:
+		g.deputyCardCompact(dst, o, picked, cardR, act)
+	case medCompact:
+		g.deputyCardMedium(dst, o, picked, cardR, act)
+	default:
+		g.deputyCard(dst, o, picked, cardR, shortCard, p.depAll, act)
+	}
+	// Action button lives inside the preview card, never in the global footer beside 소지품 / 출진 / 닫기.
+	return nil
 }
 
 // deputyShown is the candidate the table showed picked: the one previewed, else the deputy now.
@@ -750,59 +758,315 @@ func (g *Game) deputyShown(of *core.Character) string {
 	return of.Deputy
 }
 
-// deputyCardTop is the height of the picked candidate's card above its chips: the name line and, when there is
-// one, the line of what naming it does or why it cannot be.
-func deputyCardTop(d *deputyRow) int {
-	if d != nil && (d.reason != "" || d.note != "") {
-		return 8 + 24 + 20 + 4
+// deputyPreviewHeight computes the height of the candidate preview card while guaranteeing enough room for the table.
+func (g *Game) deputyPreviewHeight(d *deputyRow, w, totalH int, ultraCompact, medCompact, shortCard, all bool) int {
+	if ultraCompact {
+		return min(86, max(78, totalH-134))
 	}
-	return 8 + 24 + 4
+	if medCompact {
+		// Phone landscape 160% (~325px) & 180% (~280px): keep header + 2 rows (134px) for table, use the rest cleanly.
+		if totalH >= 312 {
+			return min(184, totalH-134)
+		}
+		return min(142, totalH-134)
+	}
+	statBoxH := 70
+	if d != nil && d.hasCurDep && !d.current {
+		statBoxH = 88
+	}
+	detailH := 60
+	if shortCard {
+		detailH = 34
+	}
+	if d == nil || len(d.traitItems) == 0 {
+		detailH = 0
+	}
+	chipLines := 1
+	if d != nil && len(d.traitItems) > 0 {
+		maxLines := 1
+		if totalH >= 600 {
+			maxLines = 2
+		}
+		_, used := g.layoutDeputyChips(d.traitItems, 14, w-14, maxLines, all, true)
+		chipLines = used
+	}
+	chipsH := 20
+	if d != nil && len(d.traitItems) > 0 {
+		chipsH = chipLines*smallChipPitch - (smallChipPitch - smallChipH)
+	}
+	// 8 top + 46 header + 6 gap + statBoxH + 6 gap + 20 traitHdr + chipsH + (6+detailH) + 8 bottom
+	h := 8 + 46 + 6 + statBoxH + 6 + 20 + chipsH + 8
+	if detailH > 0 {
+		h += 6 + detailH
+	}
+	// Always keep at least header + 2 rows (138px) for the candidate table above unless expanding all chips.
+	minTable := 138
+	if totalH >= 520 {
+		minTable = 190
+	}
+	if !all && h > totalH-minTable-6 {
+		h = max(172, totalH-minTable-6)
+	}
+	return min(h, totalH-134)
 }
 
-// deputyCardHeight is how tall deputyCard is at width w for d, its chips on at most lines lines unless all.
-func (g *Game) deputyCardHeight(d *deputyRow, w, lines int, all bool) int {
-	if d == nil || len(d.traits) == 0 {
-		return deputyCardTop(d) + 20 + 8
-	}
-	_, used := g.layoutSmallChips(d.traits, 16, w-16, lines, all, true)
-	return deputyCardTop(d) + used*smallChipPitch - (smallChipPitch - smallChipH) + 8
-}
-
-// deputyCard is the candidate picked in the 부관 tab: name, class and level, the weight in gold, the traits it would
-// bring counted on the right; what naming it does or why it cannot be; then the traits as small chips, each opening
-// its description, "+n" showing the rest.
-func (g *Game) deputyCard(dst *ebiten.Image, o core.Observation, d *deputyRow, r image.Rectangle, lines int, all bool) {
+// deputyCardMedium draws a rich medium-compact preview card for phone landscape 160% (~184px) and 180% (~142px):
+// header with inline action button, stat gains box (4×2 grid at 160%, 1-line bar at 180%), classified trait chips,
+// and an inline 1-line trait description bar so every benefit is visible without opening a modal.
+func (g *Game) deputyCardMedium(dst *ebiten.Image, o core.Observation, d *deputyRow, r image.Rectangle, act action) {
 	p := &g.party
 	g.card(dst, r)
-	x, y := float64(r.Min.X+16), float64(r.Min.Y+8)
-	g.label(dst, d.name, x, y, 16, ink)
-	lx := x + g.width(d.name, 16) + 10
-	if c := g.officer(o, d.id); c != nil {
-		lx += g.classRank(dst, c.Def, c.Class, c.Level, fmt.Sprintf(" · Lv%d", c.Level), lx, y+4, 12, muted)
-	}
-	if d.reason == "" {
-		ws := fmt.Sprintf("가중치 %.0f%%", d.weight*100)
-		g.label(dst, ws, lx+12, y+3, 13, gold)
-	}
-	count := fmt.Sprintf("더해지는 특성 %d", len(d.traits))
-	g.label(dst, count, float64(r.Max.X-16)-g.width(count, 12), y+4, 12, muted)
-	y += 24
-	switch {
-	case d.reason != "":
-		g.label(dst, ellipsis(g, d.reason, 12, r.Dx()-32), x, y, 12, faintInk)
-		y += 20
-	case d.note != "":
-		g.label(dst, ellipsis(g, d.note, 12, r.Dx()-32), x, y, 12, color.NRGBA{R: 224, G: 160, B: 112, A: 255})
-		y += 20
-	}
-	y += 4
-	if len(d.traits) == 0 {
-		g.label(dst, "더해지는 특성이 없습니다", x, y, 12, faintInk)
+
+	btnW := max(102, int(g.width(act.label, 14))+26)
+	btnH := 36
+	btnR := image.Rect(r.Max.X-10-btnW, r.Min.Y+6, r.Max.X-10, r.Min.Y+6+btnH)
+	g.actionBtn(dst, btnR, act.label, act)
+
+	x := float64(r.Min.X + 12)
+	y := float64(r.Min.Y + 6)
+	hdrRight := btnR.Min.X - 8
+	if r.Dy() >= 165 {
+		if c := g.officer(o, d.id); c != nil {
+			g.portrait(dst, c.ID, c.Class, x, y+1, 32)
+		}
+		tx := x + 38
+		g.label(dst, d.name, tx, y-1, 15, gold)
+		lx := tx + g.width(d.name, 15) + 8
+		if c := g.officer(o, d.id); c != nil && int(lx)+40 < hdrRight {
+			lx += g.classRank(dst, c.Def, c.Class, c.Level, fmt.Sprintf(" · Lv%d", c.Level), lx, y+2, 11.5, muted)
+		}
+		if d.reason == "" && int(lx)+52 < hdrRight {
+			g.label(dst, fmt.Sprintf("가중치 %.0f%%", d.weight*100), lx+8, y+1, 12, gold)
+		}
+		subW := max(20, hdrRight-int(tx))
+		switch {
+		case d.reason != "":
+			g.label(dst, ellipsis(g, d.reason, 11.5, subW), tx, y+18, 11.5, bad)
+		case d.note != "":
+			g.label(dst, ellipsis(g, d.note, 11.5, subW), tx, y+18, 11.5, color.NRGBA{R: 224, G: 160, B: 112, A: 255})
+		case d.current:
+			g.label(dst, "현재 임명 중인 부관입니다.", tx, y+18, 11.5, depInk)
+		default:
+			g.label(dst, ellipsis(g, fmt.Sprintf("%s · 매력 %d", d.where, d.charm), 11.5, subW), tx, y+18, 11.5, muted)
+		}
+		// Compact 2×4 battle stat grid + 1-line attribute / vs-current summary
+		statBoxR := image.Rect(r.Min.X+10, r.Min.Y+45, r.Max.X-10, r.Min.Y+105)
+		rect(dst, float32(statBoxR.Min.X), float32(statBoxR.Min.Y), float32(statBoxR.Dx()), float32(statBoxR.Dy()), uiTheme.WellBg)
+		strokeRect(dst, float32(statBoxR.Min.X)+.5, float32(statBoxR.Min.Y)+.5, float32(statBoxR.Dx()-1), float32(statBoxR.Dy()-1), 1, uiTheme.WellRim)
+		colW := max(72, (statBoxR.Dx()-16)/4)
+		for i, s := range deputyGridStats {
+			col, row := i%4, i/4
+			cx := float64(statBoxR.Min.X + 8 + col*colW)
+			cy := float64(statBoxR.Min.Y + 4 + row*17)
+			val, delta := s.get(d.stats), s.get(d.statGains)
+			g.label(dst, s.label, cx, cy, 11.5, muted)
+			vx := cx + g.width(s.label, 11.5) + 4
+			if delta > 0 {
+				vs, ds := fmt.Sprint(val), fmt.Sprintf("+%d", delta)
+				g.label(dst, vs, vx, cy, 11.5, gold)
+				g.label(dst, ds, vx+g.width(vs, 11.5)+4, cy, 11.5, good)
+			} else {
+				g.label(dst, fmt.Sprint(val), vx, cy, 11.5, faintInk)
+			}
+		}
+		if d.hasCurDep && !d.current {
+			g.drawDeputyVsCurLine(dst, d, float64(statBoxR.Min.X+8), float64(statBoxR.Min.Y+40), statBoxR.Max.X-8)
+		} else if attrTxt := deputyAttrGainText(d); attrTxt != "" {
+			head := "기본 능력 보정: "
+			g.label(dst, head, float64(statBoxR.Min.X+8), float64(statBoxR.Min.Y+40), 11.5, muted)
+			ax := float64(statBoxR.Min.X+8) + g.width(head, 11.5)
+			g.label(dst, ellipsis(g, attrTxt, 11.5, statBoxR.Max.X-8-int(ax)), ax, float64(statBoxR.Min.Y+40), 11.5, good)
+		} else {
+			g.label(dst, "기본 능력 보정 없음 (특성 효과만 적용)", float64(statBoxR.Min.X+8), float64(statBoxR.Min.Y+40), 11.5, faintInk)
+		}
+		ty := statBoxR.Max.Y + 5
+		if len(d.traitItems) == 0 {
+			g.label(dst, "더해지는 특성이 없습니다", float64(r.Min.X+12), float64(ty+4), 12, faintInk)
+			return
+		}
+		focused := g.deputyFocusedTrait(d)
+		focusedID := ""
+		if focused != nil {
+			focusedID = focused.id
+		}
+		g.drawDeputyTraitChips(dst, d.traitItems, image.Rect(r.Min.X+10, ty, r.Max.X-10, ty+smallChipH), 1, false, focusedID, nil,
+			func(id string) { p.depTraitPick = id })
+		dy := ty + smallChipH + 4
+		if dy+28 <= r.Max.Y-4 && focused != nil {
+			g.drawDeputyTraitDetail(dst, focused, image.Rect(r.Min.X+10, dy, r.Max.X-10, r.Max.Y-5))
+		}
 		return
 	}
-	lead := p.depLead
-	g.smallChips(dst, d.traits, image.Rect(r.Min.X+16, int(y), r.Max.X-16, r.Max.Y), lines, all,
-		func(id string) bool { return g.S.Engine != nil && g.S.Engine.TraitIdle(lead, d.id, id) },
-		func() { p.depAll = !p.depAll },
+	// ~140px mode (phone landscape 180%): single-row header + stat strip + chips + 1-line inline trait description
+	g.label(dst, d.name, x, y+1, 15, gold)
+	lx := x + g.width(d.name, 15) + 8
+	if c := g.officer(o, d.id); c != nil && int(lx)+40 < hdrRight {
+		lx += g.classRank(dst, c.Def, c.Class, c.Level, fmt.Sprintf(" · Lv%d", c.Level), lx, y+3, 11.5, muted)
+	}
+	if d.reason == "" && int(lx)+52 < hdrRight {
+		ws := fmt.Sprintf("가중치 %.0f%%", d.weight*100)
+		g.label(dst, ws, lx+8, y+2, 12, gold)
+		lx += g.width(ws, 12) + 16
+	}
+	if room := hdrRight - int(lx); room > 40 {
+		switch {
+		case d.reason != "":
+			g.label(dst, ellipsis(g, d.reason, 11.5, room), lx, y+3, 11.5, bad)
+		case d.note != "":
+			g.label(dst, ellipsis(g, d.note, 11.5, room), lx, y+3, 11.5, color.NRGBA{R: 224, G: 160, B: 112, A: 255})
+		case d.current:
+			g.label(dst, "현재 부관", lx, y+3, 11.5, depInk)
+		}
+	}
+	// Stat gains recessed strip
+	statR := image.Rect(r.Min.X+10, r.Min.Y+44, r.Max.X-10, r.Min.Y+66)
+	rect(dst, float32(statR.Min.X), float32(statR.Min.Y), float32(statR.Dx()), float32(statR.Dy()), uiTheme.WellBg)
+	strokeRect(dst, float32(statR.Min.X)+.5, float32(statR.Min.Y)+.5, float32(statR.Dx()-1), float32(statR.Dy()-1), 1, uiTheme.WellRim)
+	if sum := deputyStatGainSummary(d); sum != "" {
+		head := "전투 보정: "
+		g.label(dst, head, float64(statR.Min.X+8), float64(statR.Min.Y+3), 11.5, muted)
+		sx := float64(statR.Min.X+8) + g.width(head, 11.5)
+		g.label(dst, ellipsis(g, sum, 11.5, statR.Max.X-8-int(sx)), sx, float64(statR.Min.Y+3), 11.5, good)
+	} else {
+		g.label(dst, "전투 능력치 보정 없음 (특성 효과만 적용)", float64(statR.Min.X+8), float64(statR.Min.Y+3), 11.5, faintInk)
+	}
+	ty := statR.Max.Y + 4
+	if len(d.traitItems) == 0 {
+		g.label(dst, "더해지는 특성이 없습니다", float64(r.Min.X+12), float64(ty+4), 12, faintInk)
+		return
+	}
+	focused := g.deputyFocusedTrait(d)
+	focusedID := ""
+	if focused != nil {
+		focusedID = focused.id
+	}
+	g.drawDeputyTraitChips(dst, d.traitItems, image.Rect(r.Min.X+10, ty, r.Max.X-10, ty+smallChipH), 1, false, focusedID, nil,
+		func(id string) { p.depTraitPick = id })
+	dy := ty + smallChipH + 4
+	if dy+26 <= r.Max.Y-3 && focused != nil {
+		g.drawDeputyTraitDetail(dst, focused, image.Rect(r.Min.X+10, dy, r.Max.X-10, r.Max.Y-4))
+	}
+}
+
+// deputyCardCompact draws an ultra-compact preview card for very short screens (e.g. 914×411 at 207%).
+func (g *Game) deputyCardCompact(dst *ebiten.Image, o core.Observation, d *deputyRow, r image.Rectangle, act action) {
+	g.card(dst, r)
+	btnW := max(96, int(g.width(act.label, 14))+26)
+	btnR := image.Rect(r.Max.X-10-btnW, r.Min.Y+6, r.Max.X-10, r.Min.Y+40)
+	g.actionBtn(dst, btnR, act.label, act)
+
+	x, y := float64(r.Min.X+12), float64(r.Min.Y+6)
+	g.label(dst, d.name, x, y, 15, gold)
+	lx := x + g.width(d.name, 15) + 8
+	if d.reason == "" {
+		ws := fmt.Sprintf("가중치 %.0f%%", d.weight*100)
+		g.label(dst, ws, lx, y+2, 12, gold)
+		lx += g.width(ws, 12) + 8
+	}
+	statRoom := btnR.Min.X - 8 - int(lx)
+	if statRoom > 30 {
+		switch {
+		case d.reason != "":
+			g.label(dst, ellipsis(g, d.reason, 11.5, statRoom), lx, y+2, 11.5, faintInk)
+		default:
+			if sum := deputyStatGainSummary(d); sum != "" {
+				g.label(dst, ellipsis(g, sum, 11.5, statRoom), lx, y+2, 11.5, good)
+			} else if d.note != "" {
+				g.label(dst, ellipsis(g, d.note, 11.5, statRoom), lx, y+2, 11.5, color.NRGBA{R: 224, G: 160, B: 112, A: 255})
+			}
+		}
+	}
+	cy := r.Min.Y + 44
+	if len(d.traitItems) == 0 {
+		g.label(dst, "더해지는 특성이 없습니다", x, float64(cy+4), 12, faintInk)
+		return
+	}
+	g.drawDeputyTraitChips(dst, d.traitItems, image.Rect(r.Min.X+12, cy, r.Max.X-12, r.Max.Y-4), 1, false, "", nil,
 		func(id string) { g.deputyInfo = equipChip{"deputy", id} })
+}
+
+// deputyCard draws the full candidate preview card in the 부관 tab:
+//   - Header: portrait, name, class/Lv, weight, note/reason, and the semantic-colored 부관 임명/교체/해임 button
+//   - Stat benefit box: 4×2 battle stat grid with green +deltas, attribute gains, and vs-current-deputy comparison
+//   - Trait benefit section: summary counts, classified chips (신규/강화/중복/미발휘), and inline effect description.
+func (g *Game) deputyCard(dst *ebiten.Image, o core.Observation, d *deputyRow, r image.Rectangle, shortCard, all bool, act action) {
+	p := &g.party
+	g.card(dst, r)
+
+	// 1. Header with inline action button on the right
+	btnW := max(108, int(g.width(act.label, 14.5))+28)
+	btnR := image.Rect(r.Max.X-12-btnW, r.Min.Y+8, r.Max.X-12, r.Min.Y+48)
+	g.actionBtn(dst, btnR, act.label, act)
+
+	px, py := float64(r.Min.X+12), float64(r.Min.Y+10)
+	if c := g.officer(o, d.id); c != nil {
+		g.portrait(dst, c.ID, c.Class, px, py, 36)
+	}
+	tx := px + 44
+	hdrRight := btnR.Min.X - 10
+	g.label(dst, d.name, tx, py-2, 16, gold)
+	lx := tx + g.width(d.name, 16) + 8
+	if c := g.officer(o, d.id); c != nil && int(lx)+40 < hdrRight {
+		lx += g.classRank(dst, c.Def, c.Class, c.Level, fmt.Sprintf(" · Lv%d", c.Level), lx, py+2, 12, muted)
+	}
+	if d.reason == "" && int(lx)+56 < hdrRight {
+		ws := fmt.Sprintf("가중치 %.0f%%", d.weight*100)
+		g.label(dst, ws, lx+10, py+1, 13, gold)
+	}
+	subY := py + 21
+	subW := max(20, hdrRight-int(tx))
+	switch {
+	case d.reason != "":
+		g.label(dst, ellipsis(g, d.reason, 12, subW), tx, subY, 12, bad)
+	case d.note != "":
+		g.label(dst, ellipsis(g, d.note, 12, subW), tx, subY, 12, color.NRGBA{R: 224, G: 160, B: 112, A: 255})
+	case d.current:
+		g.label(dst, "현재 임명 중인 부관입니다.", tx, subY, 12, depInk)
+	default:
+		g.label(dst, ellipsis(g, fmt.Sprintf("%s · 매력 %d", d.where, d.charm), 12, subW), tx, subY, 12, muted)
+	}
+
+	// 2. Stat benefit panel (4×2 battle stats + attribute gains + vs current deputy)
+	statTop := r.Min.Y + 54
+	statBoxH := 70
+	if d.hasCurDep && !d.current {
+		statBoxH = 88
+	}
+	statBoxR := image.Rect(r.Min.X+12, statTop, r.Max.X-12, statTop+statBoxH)
+	g.drawDeputyStatBox(dst, d, statBoxR)
+
+	// 3. Trait benefit section: header + classified chips + inline effect description
+	ty := statBoxR.Max.Y + 6
+	g.label(dst, "특성 이익", float64(r.Min.X+14), float64(ty), 12, gold)
+	g.drawDeputyTraitSummary(dst, d, float64(r.Min.X+14)+g.width("특성 이익", 12)+8, float64(ty))
+	ty += 20
+	if len(d.traitItems) == 0 {
+		g.label(dst, "더해지는 특성이 없습니다", float64(r.Min.X+14), float64(ty+2), 12, faintInk)
+		return
+	}
+	focused := g.deputyFocusedTrait(d)
+	focusedID := ""
+	if focused != nil {
+		focusedID = focused.id
+	}
+	detailH := 60
+	if shortCard {
+		detailH = 34
+	}
+	bottom := r.Max.Y - 8
+	chipMaxY := bottom - detailH - 6
+	if chipMaxY-ty < smallChipH {
+		detailH = 0
+		chipMaxY = bottom
+	}
+	lines := max(1, (chipMaxY-ty+smallChipPitch-smallChipH)/smallChipPitch)
+	usedH := g.drawDeputyTraitChips(dst, d.traitItems, image.Rect(r.Min.X+12, ty, r.Max.X-12, chipMaxY), lines, all, focusedID,
+		func() { p.depAll = !p.depAll },
+		func(id string) { p.depTraitPick = id })
+	if detailH > 0 && focused != nil {
+		dy := ty + usedH + 6
+		if dy+30 <= bottom {
+			g.drawDeputyTraitDetail(dst, focused, image.Rect(r.Min.X+12, dy, r.Max.X-12, bottom))
+		}
+	}
 }

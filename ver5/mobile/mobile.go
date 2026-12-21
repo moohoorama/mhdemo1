@@ -105,7 +105,7 @@ func StartWithProgress(root, zone string, cb BootProgress) error {
 			startErr = err
 			return
 		}
-		gui.DefaultUIScale = 130 // phone screens: larger menus and windows by default
+		gui.DefaultUIScale = 160 // phone screens: larger menus, text, and windows by default
 		g, err := gui.NewWithProgress(s, filepath.Join(assetsDir, "fonts", "NotoSansKR.ttf"), 1, "", bt.Step)
 		if err != nil {
 			startErr = err

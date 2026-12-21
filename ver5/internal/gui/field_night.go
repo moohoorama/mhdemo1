@@ -22,18 +22,28 @@ const (
 )
 
 var (
-	nightColor = color.NRGBA{R: 8, G: 14, B: 38, A: 165}
-	fireGlow   = color.NRGBA{R: 255, G: 150, B: 60, A: 255}
+	nightColor  = color.NRGBA{R: 8, G: 14, B: 38, A: 165}
+	fireGlow    = color.NRGBA{R: 255, G: 150, B: 60, A: 255}
+	crimsonGlow = color.NRGBA{R: 255, G: 95, B: 28, A: 255}
+
+	battleTimeColors = map[string]color.NRGBA{
+		"night":   nightColor,
+		"dusk":    {R: 70, G: 28, B: 12, A: 95},
+		"crimson": {R: 72, G: 15, B: 10, A: 122},
+		"dawn":    {R: 30, G: 40, B: 80, A: 85},
+	}
 )
 
 // nightLayers holds what a night needs between frames.
 type nightLayers struct {
-	on     bool
-	lights []image.Point
-	fires  []nightFire      // a scene's fires
-	props  []scenemap.Light // the lights the map's objects carry (scenemap.Attachment), canvas points
-	color  color.NRGBA      // the dark's colour; nightColor when unset (a scene's dusk or dawn is lighter)
-	flat   bool             // an even wash with no lights cut out (a scene remembered)
+	on        bool
+	lights    []image.Point
+	fires     []nightFire      // a scene's fires
+	props     []scenemap.Light // the lights the map's objects carry (scenemap.Attachment), canvas points
+	color     color.NRGBA      // the dark's colour; nightColor when unset (a scene's dusk or dawn is lighter)
+	glowColor color.NRGBA      // fire glow colour; fireGlow when unset
+	glowAlpha float32          // fire glow alpha for normal flames; 0.22 when <= 0
+	flat      bool             // an even wash with no lights cut out (a scene remembered)
 	// torchless: the units carry no light of their own; extra lights the frame's own (burning arrows), canvas points
 	torchless bool
 	extra     []scenemap.Light
@@ -58,6 +68,23 @@ func lightCells(ps []content.Point) []image.Point {
 
 func (f *Field) setNight(on bool, lights []image.Point) {
 	f.night.on, f.night.lights = on, lights
+}
+
+func (f *Field) setBattleTime(night bool, tod string, lights []image.Point) {
+	if tod == "" && night {
+		tod = "night"
+	}
+	f.night.on = tod != ""
+	f.night.lights = lights
+	f.night.color = battleTimeColors[tod]
+	f.night.glowColor = color.NRGBA{}
+	f.night.glowAlpha = 0
+	if tod == "crimson" {
+		f.night.glowColor = crimsonGlow
+		f.night.glowAlpha = 0.065
+	}
+	f.night.flat = false
+	f.night.torchless = false
 }
 
 // drawNight lays the dark over the canvas and lights it round fires, torches and units.
@@ -158,17 +185,25 @@ func (f *Field) drawNight(clockMS float64, units []*unitVis) {
 		darkOp = &ebiten.DrawImageOptions{Blend: ebiten.BlendSourceAtop}
 	}
 	c.DrawImage(n.dark, darkOp)
+	glow := n.glowColor
+	if glow.A == 0 {
+		glow = fireGlow
+	}
+	baseGlowAlpha := n.glowAlpha
+	if baseGlowAlpha <= 0 {
+		baseGlowAlpha = .22
+	}
 	for _, l := range lamps {
 		if !l.fire {
 			continue
 		}
 		op := place(l, .8)
 		op.Blend = ebiten.BlendLighter
-		op.ColorScale.ScaleWithColor(fireGlow)
+		op.ColorScale.ScaleWithColor(glow)
 		if l.big {
 			op.ColorScale.ScaleAlpha(.34)
 		} else {
-			op.ColorScale.ScaleAlpha(.22)
+			op.ColorScale.ScaleAlpha(baseGlowAlpha)
 		}
 		c.DrawImage(n.light, op)
 	}

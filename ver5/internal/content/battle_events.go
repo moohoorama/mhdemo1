@@ -78,7 +78,7 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 					}
 					allies[sp.Character] = true
 					joins[sp.Character] = true
-					if contains(s.Reserve, sp.Character) && (sp.Class != "" || sp.Level != 0 || sp.Equipment != nil || sp.Traits != nil) {
+					if contains(s.Reserve, sp.Character) && (sp.Class != "" || sp.Level != 0 || sp.Equipment != nil || len(sp.ExtraEquipment) > 0 || sp.Traits != nil) {
 						return nil, nil, fmt.Errorf("battle event %s: join %s keeps the class, level, gear and traits of the preparation", event.ID, sp.Character)
 					}
 					if err := note(sp); err != nil {
@@ -156,6 +156,16 @@ func (d *Data) validateBattleEvents(s Stage) (map[string]bool, map[string]bool, 
 			case "cutscene":
 				if len(a.Steps) == 0 {
 					return nil, nil, fmt.Errorf("battle event %s: empty cutscene", event.ID)
+				}
+			case "join_reserve":
+				if event.Every > 0 || event.Repeat {
+					return nil, nil, fmt.Errorf("battle event %s: join_reserve cannot repeat", event.ID)
+				}
+				if a.To == nil || a.To.X < 0 || a.To.Y < 0 || a.To.X >= s.Width || a.To.Y >= s.Height || a.Count < 0 {
+					return nil, nil, fmt.Errorf("battle event %s: join_reserve target", event.ID)
+				}
+				if a.Facing != "" && !in(a.Facing, "NE", "SE", "SW", "NW") {
+					return nil, nil, fmt.Errorf("battle event %s: join_reserve facing %q", event.ID, a.Facing)
 				}
 			case "duel":
 				if !duels[a.Duel] {
@@ -263,6 +273,11 @@ func (d *Data) validateReserve(s Stage, joins map[string]bool) error {
 			return fmt.Errorf("stage %s: reserve officer %s is called in by no join action", s.ID, id)
 		}
 		seen[id] = true
+	}
+	for _, id := range s.StartOnField {
+		if !d.Characters[id].Playable {
+			return fmt.Errorf("stage %s: start-on-field officer %s", s.ID, id)
+		}
 	}
 	return nil
 }

@@ -327,7 +327,11 @@ func (g *Game) equipmentWindow(dst *ebiten.Image, x, y, w, h int) {
 			g.equip.pick = equipCurrent
 		}
 	}
-	act := action{label, true, confirm}
+	role := "item"
+	if g.equip.pick == pickNothing {
+		role = "wait"
+	}
+	act := action{label: label, main: true, click: confirm, role: role}
 	g.closeRow(dst, right, y+h-60, g.closeOverlay, act)
 	if confirm != nil && advice[slot][g.equip.pick] != "" {
 		recommendationRim(dst, g.actionRect(right, y+h-60, act.label, act).Inset(3))

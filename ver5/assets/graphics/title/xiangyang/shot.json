@@ -1,0 +1,3570 @@
+{
+ "Scene": {
+  "Map": "S_xiangyang_day",
+  "Time": "",
+  "Cast": {
+   "guard#0": {
+    "At": [
+     11.1875,
+     32.625
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#1": {
+    "At": [
+     11.109375,
+     31.703125
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#2": {
+    "At": [
+     11.1875,
+     30.9375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#3": {
+    "At": [
+     11.109375,
+     30.015625
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#4": {
+    "At": [
+     11.1875,
+     29.25
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#5": {
+    "At": [
+     11.140625,
+     28.359375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#6": {
+    "At": [
+     11.15625,
+     27.53125
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#7": {
+    "At": [
+     11.140625,
+     26.671875
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#8": {
+    "At": [
+     11.125,
+     25.8125
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#9": {
+    "At": [
+     11.203125,
+     25.046875
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#10": {
+    "At": [
+     11.09375,
+     24.09375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#11": {
+    "At": [
+     11.234375,
+     23.390625
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#12": {
+    "At": [
+     11.125,
+     22.4375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#13": {
+    "At": [
+     11.140625,
+     21.609375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#14": {
+    "At": [
+     10.390625,
+     31.421875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#15": {
+    "At": [
+     10.28125,
+     30.46875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#16": {
+    "At": [
+     10.265625,
+     29.609375
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#17": {
+    "At": [
+     10.28125,
+     28.78125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#18": {
+    "At": [
+     10.390625,
+     28.046875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#19": {
+    "At": [
+     10.359375,
+     26.328125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#20": {
+    "At": [
+     10.3125,
+     25.4375
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#21": {
+    "At": [
+     10.359375,
+     24.640625
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#22": {
+    "At": [
+     10.25,
+     23.6875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#23": {
+    "At": [
+     10.296875,
+     22.890625
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#24": {
+    "At": [
+     10.28125,
+     22.03125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#25": {
+    "At": [
+     10.328125,
+     21.234375
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#26": {
+    "At": [
+     9.40625,
+     30.84375
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#27": {
+    "At": [
+     9.453125,
+     30.046875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#28": {
+    "At": [
+     9.4375,
+     29.1875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#29": {
+    "At": [
+     9.546875,
+     28.453125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#30": {
+    "At": [
+     9.46875,
+     27.53125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#31": {
+    "At": [
+     9.40625,
+     25.78125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#32": {
+    "At": [
+     9.484375,
+     25.015625
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#33": {
+    "At": [
+     9.40625,
+     24.09375
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#34": {
+    "At": [
+     9.484375,
+     23.328125
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#35": {
+    "At": [
+     9.40625,
+     22.40625
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#36": {
+    "At": [
+     9.515625,
+     21.671875
+    ],
+    "Sprite": "heavy_infantry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#37": {
+    "At": [
+     8.296875,
+     29.328125
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#38": {
+    "At": [
+     8.21875,
+     28.09375
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#39": {
+    "At": [
+     8.234375,
+     26.953125
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#40": {
+    "At": [
+     8.25,
+     25.8125
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#41": {
+    "At": [
+     8.359375,
+     24.765625
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#42": {
+    "At": [
+     8.21875,
+     23.46875
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#43": {
+    "At": [
+     8.359375,
+     22.453125
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#44": {
+    "At": [
+     8.28125,
+     21.21875
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#45": {
+    "At": [
+     7.3125,
+     28.75
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#46": {
+    "At": [
+     7.390625,
+     27.671875
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#47": {
+    "At": [
+     7.25,
+     26.375
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#48": {
+    "At": [
+     7.359375,
+     25.328125
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#49": {
+    "At": [
+     7.34375,
+     24.15625
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#50": {
+    "At": [
+     7.28125,
+     21.78125
+    ],
+    "Sprite": "cavalry",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#51": {
+    "At": [
+     5.796875,
+     26.828125
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#52": {
+    "At": [
+     5.8125,
+     26.0
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#53": {
+    "At": [
+     5.890625,
+     25.234375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#54": {
+    "At": [
+     5.84375,
+     24.34375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#55": {
+    "At": [
+     5.796875,
+     23.453125
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#56": {
+    "At": [
+     5.78125,
+     22.59375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#57": {
+    "At": [
+     5.796875,
+     21.765625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#58": {
+    "At": [
+     5.03125,
+     26.46875
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#59": {
+    "At": [
+     5.015625,
+     25.609375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#60": {
+    "At": [
+     5.09375,
+     24.84375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#61": {
+    "At": [
+     4.984375,
+     23.890625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#62": {
+    "At": [
+     5.09375,
+     23.15625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#63": {
+    "At": [
+     5.046875,
+     22.265625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#64": {
+    "At": [
+     5.0625,
+     21.4375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#65": {
+    "At": [
+     4.234375,
+     25.265625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#66": {
+    "At": [
+     4.25,
+     24.4375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#67": {
+    "At": [
+     4.265625,
+     23.609375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#68": {
+    "At": [
+     4.1875,
+     22.6875
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#69": {
+    "At": [
+     4.203125,
+     21.859375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#70": {
+    "At": [
+     13.34375,
+     30.40625
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#71": {
+    "At": [
+     13.96875,
+     30.40625
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#72": {
+    "At": [
+     12.890625,
+     30.859375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#73": {
+    "At": [
+     14.3125,
+     31.625
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#74": {
+    "At": [
+     12.15625,
+     31.21875
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#75": {
+    "At": [
+     12.140625,
+     30.421875
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#76": {
+    "At": [
+     12.15625,
+     29.65625
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#77": {
+    "At": [
+     13.34375,
+     24.28125
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#78": {
+    "At": [
+     13.96875,
+     24.28125
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#79": {
+    "At": [
+     12.890625,
+     24.734375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#80": {
+    "At": [
+     14.3125,
+     25.5
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#81": {
+    "At": [
+     12.15625,
+     25.09375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#82": {
+    "At": [
+     12.140625,
+     24.296875
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#83": {
+    "At": [
+     12.15625,
+     23.53125
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#84": {
+    "At": [
+     14.34375,
+     35.15625
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#85": {
+    "At": [
+     14.34375,
+     34.34375
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#86": {
+    "At": [
+     14.34375,
+     33.53125
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#87": {
+    "At": [
+     14.34375,
+     32.71875
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#88": {
+    "At": [
+     14.34375,
+     29.46875
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#89": {
+    "At": [
+     14.34375,
+     28.65625
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#90": {
+    "At": [
+     14.34375,
+     27.84375
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#91": {
+    "At": [
+     14.34375,
+     27.03125
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#92": {
+    "At": [
+     14.34375,
+     26.21875
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#93": {
+    "At": [
+     14.34375,
+     22.96875
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#94": {
+    "At": [
+     14.34375,
+     22.15625
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#95": {
+    "At": [
+     14.34375,
+     21.34375
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#96": {
+    "At": [
+     15.1875,
+     34.8125
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#97": {
+    "At": [
+     15.1875,
+     34.0
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#98": {
+    "At": [
+     15.1875,
+     33.1875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#99": {
+    "At": [
+     15.1875,
+     32.375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#100": {
+    "At": [
+     15.1875,
+     31.5625
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#101": {
+    "At": [
+     15.1875,
+     30.75
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#102": {
+    "At": [
+     15.1875,
+     29.9375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#103": {
+    "At": [
+     15.1875,
+     29.125
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#104": {
+    "At": [
+     15.1875,
+     28.3125
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#105": {
+    "At": [
+     15.1875,
+     27.5
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#106": {
+    "At": [
+     15.1875,
+     26.6875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#107": {
+    "At": [
+     15.1875,
+     25.875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#108": {
+    "At": [
+     15.1875,
+     25.0625
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#109": {
+    "At": [
+     15.1875,
+     24.25
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#110": {
+    "At": [
+     15.1875,
+     23.4375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#111": {
+    "At": [
+     15.1875,
+     22.625
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#112": {
+    "At": [
+     15.1875,
+     21.8125
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#113": {
+    "At": [
+     16.09375,
+     35.34375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#114": {
+    "At": [
+     16.09375,
+     34.53125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#115": {
+    "At": [
+     16.09375,
+     33.71875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#116": {
+    "At": [
+     16.09375,
+     32.90625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#117": {
+    "At": [
+     16.09375,
+     32.09375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#118": {
+    "At": [
+     16.09375,
+     31.28125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#119": {
+    "At": [
+     16.09375,
+     30.46875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#120": {
+    "At": [
+     16.09375,
+     29.65625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#121": {
+    "At": [
+     16.09375,
+     28.84375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#122": {
+    "At": [
+     16.09375,
+     28.03125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#123": {
+    "At": [
+     16.09375,
+     27.21875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#124": {
+    "At": [
+     16.09375,
+     26.40625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#125": {
+    "At": [
+     16.09375,
+     25.59375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#126": {
+    "At": [
+     16.09375,
+     24.78125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#127": {
+    "At": [
+     16.09375,
+     23.96875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#128": {
+    "At": [
+     16.09375,
+     23.15625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#129": {
+    "At": [
+     16.09375,
+     22.34375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#130": {
+    "At": [
+     16.09375,
+     21.53125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#131": {
+    "At": [
+     22.78125,
+     36.84375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#132": {
+    "At": [
+     22.78125,
+     36.03125
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#133": {
+    "At": [
+     22.78125,
+     35.21875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#134": {
+    "At": [
+     22.78125,
+     34.40625
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#135": {
+    "At": [
+     22.78125,
+     33.59375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#136": {
+    "At": [
+     22.78125,
+     31.96875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#137": {
+    "At": [
+     22.78125,
+     31.15625
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#138": {
+    "At": [
+     22.78125,
+     30.34375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#139": {
+    "At": [
+     22.78125,
+     29.53125
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#140": {
+    "At": [
+     22.78125,
+     28.71875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#141": {
+    "At": [
+     22.78125,
+     27.90625
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#142": {
+    "At": [
+     22.78125,
+     27.09375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#143": {
+    "At": [
+     21.953125,
+     38.046875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#144": {
+    "At": [
+     21.953125,
+     37.234375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#145": {
+    "At": [
+     21.953125,
+     36.421875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#146": {
+    "At": [
+     21.953125,
+     35.609375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#147": {
+    "At": [
+     21.953125,
+     34.796875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#148": {
+    "At": [
+     21.953125,
+     33.984375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#149": {
+    "At": [
+     21.953125,
+     33.171875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#150": {
+    "At": [
+     21.953125,
+     30.734375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#151": {
+    "At": [
+     21.953125,
+     29.921875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#152": {
+    "At": [
+     21.953125,
+     29.109375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#153": {
+    "At": [
+     21.953125,
+     28.296875
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#154": {
+    "At": [
+     21.953125,
+     27.484375
+    ],
+    "Sprite": "guards",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#155": {
+    "At": [
+     21.09375,
+     38.40625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#156": {
+    "At": [
+     21.09375,
+     37.59375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#157": {
+    "At": [
+     21.09375,
+     36.78125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#158": {
+    "At": [
+     21.09375,
+     35.96875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#159": {
+    "At": [
+     21.09375,
+     35.15625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#160": {
+    "At": [
+     21.09375,
+     34.34375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#161": {
+    "At": [
+     21.09375,
+     33.53125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#162": {
+    "At": [
+     21.09375,
+     32.71875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#163": {
+    "At": [
+     21.09375,
+     31.90625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#164": {
+    "At": [
+     21.09375,
+     30.28125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#165": {
+    "At": [
+     21.09375,
+     29.46875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#166": {
+    "At": [
+     21.09375,
+     28.65625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#167": {
+    "At": [
+     21.09375,
+     27.84375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#168": {
+    "At": [
+     21.09375,
+     27.03125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#169": {
+    "At": [
+     21.09375,
+     23.78125
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#170": {
+    "At": [
+     21.09375,
+     22.96875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#171": {
+    "At": [
+     21.09375,
+     22.15625
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#172": {
+    "At": [
+     21.09375,
+     21.34375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#173": {
+    "At": [
+     20.265625,
+     37.984375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#174": {
+    "At": [
+     20.265625,
+     37.171875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#175": {
+    "At": [
+     20.265625,
+     36.359375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#176": {
+    "At": [
+     20.265625,
+     35.546875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#177": {
+    "At": [
+     20.265625,
+     34.734375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#178": {
+    "At": [
+     20.265625,
+     33.921875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#179": {
+    "At": [
+     20.265625,
+     33.109375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#180": {
+    "At": [
+     20.265625,
+     32.296875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#181": {
+    "At": [
+     20.265625,
+     31.484375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#182": {
+    "At": [
+     20.265625,
+     29.046875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#183": {
+    "At": [
+     20.265625,
+     28.234375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#184": {
+    "At": [
+     20.265625,
+     27.421875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#185": {
+    "At": [
+     20.265625,
+     24.171875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#186": {
+    "At": [
+     20.265625,
+     23.359375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#187": {
+    "At": [
+     20.265625,
+     22.546875
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#188": {
+    "At": [
+     20.265625,
+     21.734375
+    ],
+    "Sprite": "archer",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#189": {
+    "At": [
+     29.71875,
+     38.65625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#190": {
+    "At": [
+     29.71875,
+     37.84375
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#191": {
+    "At": [
+     29.71875,
+     37.03125
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#192": {
+    "At": [
+     29.71875,
+     36.21875
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#193": {
+    "At": [
+     29.71875,
+     35.40625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#194": {
+    "At": [
+     29.71875,
+     24.03125
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#195": {
+    "At": [
+     29.71875,
+     23.21875
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#196": {
+    "At": [
+     29.71875,
+     22.40625
+    ],
+    "Sprite": "archer",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#197": {
+    "At": [
+     29.125,
+     33.625
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#198": {
+    "At": [
+     27.0625,
+     33.0625
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#199": {
+    "At": [
+     29.140625,
+     32.296875
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#200": {
+    "At": [
+     27.078125,
+     31.734375
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   },
+   "guard#201": {
+    "At": [
+     29.140625,
+     24.359375
+    ],
+    "Sprite": "guards",
+    "Faction": "wei",
+    "Face": "NW",
+    "Hold": true
+   },
+   "guard#202": {
+    "At": [
+     27.078125,
+     23.796875
+    ],
+    "Sprite": "light_infantry",
+    "Faction": "shu",
+    "Face": "SE",
+    "Hold": true
+   }
+  }
+ },
+ "Troops": [
+  {
+   "Name": "guard#0",
+   "X": -46,
+   "Y": 358,
+   "Role": "",
+   "Delay": 106
+  },
+  {
+   "Name": "guard#1",
+   "X": -19,
+   "Y": 342,
+   "Role": "",
+   "Delay": 168
+  },
+  {
+   "Name": "guard#2",
+   "X": 8,
+   "Y": 331,
+   "Role": "",
+   "Delay": 89
+  },
+  {
+   "Name": "guard#3",
+   "X": 35,
+   "Y": 315,
+   "Role": "",
+   "Delay": 164
+  },
+  {
+   "Name": "guard#4",
+   "X": 62,
+   "Y": 304,
+   "Role": "",
+   "Delay": 64
+  },
+  {
+   "Name": "guard#5",
+   "X": 89,
+   "Y": 289,
+   "Role": "",
+   "Delay": 156
+  },
+  {
+   "Name": "guard#6",
+   "X": 116,
+   "Y": 276,
+   "Role": "",
+   "Delay": 156
+  },
+  {
+   "Name": "guard#7",
+   "X": 143,
+   "Y": 262,
+   "Role": "",
+   "Delay": 134
+  },
+  {
+   "Name": "guard#8",
+   "X": 170,
+   "Y": 248,
+   "Role": "",
+   "Delay": 25
+  },
+  {
+   "Name": "guard#9",
+   "X": 197,
+   "Y": 237,
+   "Role": "",
+   "Delay": 77
+  },
+  {
+   "Name": "guard#10",
+   "X": 224,
+   "Y": 220,
+   "Role": "",
+   "Delay": 174
+  },
+  {
+   "Name": "guard#11",
+   "X": 251,
+   "Y": 211,
+   "Role": "",
+   "Delay": 21
+  },
+  {
+   "Name": "guard#12",
+   "X": 278,
+   "Y": 194,
+   "Role": "",
+   "Delay": 117
+  },
+  {
+   "Name": "guard#13",
+   "X": 305,
+   "Y": 181,
+   "Role": "",
+   "Delay": 67
+  },
+  {
+   "Name": "guard#14",
+   "X": -33,
+   "Y": 326,
+   "Role": "",
+   "Delay": 13
+  },
+  {
+   "Name": "guard#15",
+   "X": -6,
+   "Y": 309,
+   "Role": "",
+   "Delay": 166
+  },
+  {
+   "Name": "guard#16",
+   "X": 21,
+   "Y": 295,
+   "Role": "",
+   "Delay": 115
+  },
+  {
+   "Name": "guard#17",
+   "X": 48,
+   "Y": 282,
+   "Role": "",
+   "Delay": 88
+  },
+  {
+   "Name": "guard#18",
+   "X": 75,
+   "Y": 272,
+   "Role": "",
+   "Delay": 147
+  },
+  {
+   "Name": "guard#19",
+   "X": 129,
+   "Y": 244,
+   "Role": "",
+   "Delay": 16
+  },
+  {
+   "Name": "guard#20",
+   "X": 156,
+   "Y": 229,
+   "Role": "",
+   "Delay": 112
+  },
+  {
+   "Name": "guard#21",
+   "X": 183,
+   "Y": 217,
+   "Role": "",
+   "Delay": 90
+  },
+  {
+   "Name": "guard#22",
+   "X": 210,
+   "Y": 200,
+   "Role": "",
+   "Delay": 92
+  },
+  {
+   "Name": "guard#23",
+   "X": 237,
+   "Y": 188,
+   "Role": "",
+   "Delay": 67
+  },
+  {
+   "Name": "guard#24",
+   "X": 264,
+   "Y": 174,
+   "Role": "",
+   "Delay": 123
+  },
+  {
+   "Name": "guard#25",
+   "X": 291,
+   "Y": 162,
+   "Role": "",
+   "Delay": 132
+  },
+  {
+   "Name": "guard#26",
+   "X": -46,
+   "Y": 301,
+   "Role": "",
+   "Delay": 132
+  },
+  {
+   "Name": "guard#27",
+   "X": -19,
+   "Y": 289,
+   "Role": "",
+   "Delay": 43
+  },
+  {
+   "Name": "guard#28",
+   "X": 8,
+   "Y": 275,
+   "Role": "",
+   "Delay": 125
+  },
+  {
+   "Name": "guard#29",
+   "X": 35,
+   "Y": 265,
+   "Role": "",
+   "Delay": 23
+  },
+  {
+   "Name": "guard#30",
+   "X": 62,
+   "Y": 249,
+   "Role": "",
+   "Delay": 86
+  },
+  {
+   "Name": "guard#31",
+   "X": 116,
+   "Y": 220,
+   "Role": "",
+   "Delay": 100
+  },
+  {
+   "Name": "guard#32",
+   "X": 143,
+   "Y": 209,
+   "Role": "",
+   "Delay": 162
+  },
+  {
+   "Name": "guard#33",
+   "X": 170,
+   "Y": 193,
+   "Role": "",
+   "Delay": 77
+  },
+  {
+   "Name": "guard#34",
+   "X": 197,
+   "Y": 182,
+   "Role": "",
+   "Delay": 142
+  },
+  {
+   "Name": "guard#35",
+   "X": 224,
+   "Y": 166,
+   "Role": "",
+   "Delay": 76
+  },
+  {
+   "Name": "guard#36",
+   "X": 251,
+   "Y": 156,
+   "Role": "",
+   "Delay": 118
+  },
+  {
+   "Name": "guard#37",
+   "X": -33,
+   "Y": 259,
+   "Role": "reserve",
+   "Delay": 131
+  },
+  {
+   "Name": "guard#38",
+   "X": 4,
+   "Y": 238,
+   "Role": "reserve",
+   "Delay": 149
+  },
+  {
+   "Name": "guard#39",
+   "X": 41,
+   "Y": 220,
+   "Role": "reserve",
+   "Delay": 72
+  },
+  {
+   "Name": "guard#40",
+   "X": 78,
+   "Y": 202,
+   "Role": "reserve",
+   "Delay": 122
+  },
+  {
+   "Name": "guard#41",
+   "X": 115,
+   "Y": 187,
+   "Role": "reserve",
+   "Delay": 138
+  },
+  {
+   "Name": "guard#42",
+   "X": 152,
+   "Y": 164,
+   "Role": "reserve",
+   "Delay": 0
+  },
+  {
+   "Name": "guard#43",
+   "X": 189,
+   "Y": 150,
+   "Role": "reserve",
+   "Delay": 14
+  },
+  {
+   "Name": "guard#44",
+   "X": 226,
+   "Y": 129,
+   "Role": "reserve",
+   "Delay": 48
+  },
+  {
+   "Name": "guard#45",
+   "X": -46,
+   "Y": 234,
+   "Role": "reserve",
+   "Delay": 179
+  },
+  {
+   "Name": "guard#46",
+   "X": -9,
+   "Y": 218,
+   "Role": "reserve",
+   "Delay": 24
+  },
+  {
+   "Name": "guard#47",
+   "X": 28,
+   "Y": 195,
+   "Role": "reserve",
+   "Delay": 143
+  },
+  {
+   "Name": "guard#48",
+   "X": 65,
+   "Y": 180,
+   "Role": "reserve",
+   "Delay": 105
+  },
+  {
+   "Name": "guard#49",
+   "X": 102,
+   "Y": 161,
+   "Role": "reserve",
+   "Delay": 0
+  },
+  {
+   "Name": "guard#50",
+   "X": 176,
+   "Y": 122,
+   "Role": "reserve",
+   "Delay": 90
+  },
+  {
+   "Name": "guard#51",
+   "X": -33,
+   "Y": 179,
+   "Role": "bow",
+   "Delay": 158
+  },
+  {
+   "Name": "guard#52",
+   "X": -6,
+   "Y": 166,
+   "Role": "bow",
+   "Delay": 58
+  },
+  {
+   "Name": "guard#53",
+   "X": 21,
+   "Y": 155,
+   "Role": "bow",
+   "Delay": 49
+  },
+  {
+   "Name": "guard#54",
+   "X": 48,
+   "Y": 140,
+   "Role": "bow",
+   "Delay": 98
+  },
+  {
+   "Name": "guard#55",
+   "X": 75,
+   "Y": 125,
+   "Role": "bow",
+   "Delay": 88
+  },
+  {
+   "Name": "guard#56",
+   "X": 102,
+   "Y": 111,
+   "Role": "bow",
+   "Delay": 46
+  },
+  {
+   "Name": "guard#57",
+   "X": 129,
+   "Y": 98,
+   "Role": "bow",
+   "Delay": 20
+  },
+  {
+   "Name": "guard#58",
+   "X": -46,
+   "Y": 161,
+   "Role": "bow",
+   "Delay": 59
+  },
+  {
+   "Name": "guard#59",
+   "X": -19,
+   "Y": 147,
+   "Role": "bow",
+   "Delay": 118
+  },
+  {
+   "Name": "guard#60",
+   "X": 8,
+   "Y": 136,
+   "Role": "bow",
+   "Delay": 122
+  },
+  {
+   "Name": "guard#61",
+   "X": 35,
+   "Y": 119,
+   "Role": "bow",
+   "Delay": 59
+  },
+  {
+   "Name": "guard#62",
+   "X": 62,
+   "Y": 109,
+   "Role": "bow",
+   "Delay": 94
+  },
+  {
+   "Name": "guard#63",
+   "X": 89,
+   "Y": 94,
+   "Role": "bow",
+   "Delay": 7
+  },
+  {
+   "Name": "guard#64",
+   "X": 116,
+   "Y": 81,
+   "Role": "bow",
+   "Delay": 41
+  },
+  {
+   "Name": "guard#65",
+   "X": -33,
+   "Y": 129,
+   "Role": "bow",
+   "Delay": 136
+  },
+  {
+   "Name": "guard#66",
+   "X": -6,
+   "Y": 116,
+   "Role": "bow",
+   "Delay": 54
+  },
+  {
+   "Name": "guard#67",
+   "X": 21,
+   "Y": 103,
+   "Role": "bow",
+   "Delay": 77
+  },
+  {
+   "Name": "guard#68",
+   "X": 48,
+   "Y": 87,
+   "Role": "bow",
+   "Delay": 130
+  },
+  {
+   "Name": "guard#69",
+   "X": 75,
+   "Y": 74,
+   "Role": "bow",
+   "Delay": 85
+  },
+  {
+   "Name": "guard#70",
+   "X": 94,
+   "Y": 357,
+   "Role": "breach",
+   "Delay": 0
+  },
+  {
+   "Name": "guard#71",
+   "X": 114,
+   "Y": 367,
+   "Role": "hold",
+   "Delay": 0
+  },
+  {
+   "Name": "guard#72",
+   "X": 65,
+   "Y": 357,
+   "Role": "support",
+   "Delay": 14
+  },
+  {
+   "Name": "guard#73",
+   "X": 86,
+   "Y": 392,
+   "Role": "support",
+   "Delay": 58
+  },
+  {
+   "Name": "guard#74",
+   "X": 30,
+   "Y": 351,
+   "Role": "support",
+   "Delay": 31
+  },
+  {
+   "Name": "guard#75",
+   "X": 55,
+   "Y": 338,
+   "Role": "support",
+   "Delay": 120
+  },
+  {
+   "Name": "guard#76",
+   "X": 80,
+   "Y": 326,
+   "Role": "support",
+   "Delay": 155
+  },
+  {
+   "Name": "guard#77",
+   "X": 290,
+   "Y": 259,
+   "Role": "breach",
+   "Delay": 120
+  },
+  {
+   "Name": "guard#78",
+   "X": 310,
+   "Y": 269,
+   "Role": "hold",
+   "Delay": 120
+  },
+  {
+   "Name": "guard#79",
+   "X": 261,
+   "Y": 259,
+   "Role": "support",
+   "Delay": 179
+  },
+  {
+   "Name": "guard#80",
+   "X": 282,
+   "Y": 294,
+   "Role": "support",
+   "Delay": 20
+  },
+  {
+   "Name": "guard#81",
+   "X": 226,
+   "Y": 253,
+   "Role": "support",
+   "Delay": 62
+  },
+  {
+   "Name": "guard#82",
+   "X": 251,
+   "Y": 240,
+   "Role": "support",
+   "Delay": 111
+  },
+  {
+   "Name": "guard#83",
+   "X": 276,
+   "Y": 228,
+   "Role": "support",
+   "Delay": 81
+  },
+  {
+   "Name": "guard#84",
+   "X": -26,
+   "Y": 449,
+   "Role": "",
+   "Delay": 78
+  },
+  {
+   "Name": "guard#85",
+   "X": 0,
+   "Y": 436,
+   "Role": "",
+   "Delay": 11
+  },
+  {
+   "Name": "guard#86",
+   "X": 26,
+   "Y": 423,
+   "Role": "",
+   "Delay": 32
+  },
+  {
+   "Name": "guard#87",
+   "X": 52,
+   "Y": 410,
+   "Role": "",
+   "Delay": 26
+  },
+  {
+   "Name": "guard#88",
+   "X": 156,
+   "Y": 358,
+   "Role": "",
+   "Delay": 102
+  },
+  {
+   "Name": "guard#89",
+   "X": 182,
+   "Y": 345,
+   "Role": "",
+   "Delay": 22
+  },
+  {
+   "Name": "guard#90",
+   "X": 208,
+   "Y": 332,
+   "Role": "",
+   "Delay": 95
+  },
+  {
+   "Name": "guard#91",
+   "X": 234,
+   "Y": 319,
+   "Role": "",
+   "Delay": 52
+  },
+  {
+   "Name": "guard#92",
+   "X": 260,
+   "Y": 306,
+   "Role": "",
+   "Delay": 42
+  },
+  {
+   "Name": "guard#93",
+   "X": 364,
+   "Y": 254,
+   "Role": "",
+   "Delay": 139
+  },
+  {
+   "Name": "guard#94",
+   "X": 390,
+   "Y": 241,
+   "Role": "",
+   "Delay": 5
+  },
+  {
+   "Name": "guard#95",
+   "X": 416,
+   "Y": 228,
+   "Role": "",
+   "Delay": 47
+  },
+  {
+   "Name": "guard#96",
+   "X": 12,
+   "Y": 457,
+   "Role": "shield",
+   "Delay": 113
+  },
+  {
+   "Name": "guard#97",
+   "X": 38,
+   "Y": 444,
+   "Role": "shield",
+   "Delay": 12
+  },
+  {
+   "Name": "guard#98",
+   "X": 64,
+   "Y": 431,
+   "Role": "shield",
+   "Delay": 148
+  },
+  {
+   "Name": "guard#99",
+   "X": 90,
+   "Y": 418,
+   "Role": "shield",
+   "Delay": 152
+  },
+  {
+   "Name": "guard#100",
+   "X": 116,
+   "Y": 405,
+   "Role": "shield",
+   "Delay": 133
+  },
+  {
+   "Name": "guard#101",
+   "X": 142,
+   "Y": 392,
+   "Role": "shield",
+   "Delay": 113
+  },
+  {
+   "Name": "guard#102",
+   "X": 168,
+   "Y": 379,
+   "Role": "shield",
+   "Delay": 154
+  },
+  {
+   "Name": "guard#103",
+   "X": 194,
+   "Y": 366,
+   "Role": "shield",
+   "Delay": 12
+  },
+  {
+   "Name": "guard#104",
+   "X": 220,
+   "Y": 353,
+   "Role": "shield",
+   "Delay": 56
+  },
+  {
+   "Name": "guard#105",
+   "X": 246,
+   "Y": 340,
+   "Role": "shield",
+   "Delay": 71
+  },
+  {
+   "Name": "guard#106",
+   "X": 272,
+   "Y": 327,
+   "Role": "shield",
+   "Delay": 138
+  },
+  {
+   "Name": "guard#107",
+   "X": 298,
+   "Y": 314,
+   "Role": "shield",
+   "Delay": 51
+  },
+  {
+   "Name": "guard#108",
+   "X": 324,
+   "Y": 301,
+   "Role": "shield",
+   "Delay": 24
+  },
+  {
+   "Name": "guard#109",
+   "X": 350,
+   "Y": 288,
+   "Role": "shield",
+   "Delay": 142
+  },
+  {
+   "Name": "guard#110",
+   "X": 376,
+   "Y": 275,
+   "Role": "shield",
+   "Delay": 153
+  },
+  {
+   "Name": "guard#111",
+   "X": 402,
+   "Y": 262,
+   "Role": "shield",
+   "Delay": 139
+  },
+  {
+   "Name": "guard#112",
+   "X": 428,
+   "Y": 249,
+   "Role": "shield",
+   "Delay": 113
+  },
+  {
+   "Name": "guard#113",
+   "X": 24,
+   "Y": 480,
+   "Role": "bow",
+   "Delay": 93
+  },
+  {
+   "Name": "guard#114",
+   "X": 50,
+   "Y": 467,
+   "Role": "bow",
+   "Delay": 84
+  },
+  {
+   "Name": "guard#115",
+   "X": 76,
+   "Y": 454,
+   "Role": "bow",
+   "Delay": 162
+  },
+  {
+   "Name": "guard#116",
+   "X": 102,
+   "Y": 441,
+   "Role": "bow",
+   "Delay": 128
+  },
+  {
+   "Name": "guard#117",
+   "X": 128,
+   "Y": 428,
+   "Role": "bow",
+   "Delay": 53
+  },
+  {
+   "Name": "guard#118",
+   "X": 154,
+   "Y": 415,
+   "Role": "bow",
+   "Delay": 100
+  },
+  {
+   "Name": "guard#119",
+   "X": 180,
+   "Y": 402,
+   "Role": "bow",
+   "Delay": 178
+  },
+  {
+   "Name": "guard#120",
+   "X": 206,
+   "Y": 389,
+   "Role": "bow",
+   "Delay": 48
+  },
+  {
+   "Name": "guard#121",
+   "X": 232,
+   "Y": 376,
+   "Role": "bow",
+   "Delay": 41
+  },
+  {
+   "Name": "guard#122",
+   "X": 258,
+   "Y": 363,
+   "Role": "bow",
+   "Delay": 2
+  },
+  {
+   "Name": "guard#123",
+   "X": 284,
+   "Y": 350,
+   "Role": "bow",
+   "Delay": 89
+  },
+  {
+   "Name": "guard#124",
+   "X": 310,
+   "Y": 337,
+   "Role": "bow",
+   "Delay": 61
+  },
+  {
+   "Name": "guard#125",
+   "X": 336,
+   "Y": 324,
+   "Role": "bow",
+   "Delay": 133
+  },
+  {
+   "Name": "guard#126",
+   "X": 362,
+   "Y": 311,
+   "Role": "bow",
+   "Delay": 51
+  },
+  {
+   "Name": "guard#127",
+   "X": 388,
+   "Y": 298,
+   "Role": "bow",
+   "Delay": 82
+  },
+  {
+   "Name": "guard#128",
+   "X": 414,
+   "Y": 285,
+   "Role": "bow",
+   "Delay": 97
+  },
+  {
+   "Name": "guard#129",
+   "X": 440,
+   "Y": 272,
+   "Role": "bow",
+   "Delay": 120
+  },
+  {
+   "Name": "guard#130",
+   "X": 466,
+   "Y": 259,
+   "Role": "bow",
+   "Delay": 86
+  },
+  {
+   "Name": "guard#131",
+   "X": 190,
+   "Y": 611,
+   "Role": "shield",
+   "Delay": 16
+  },
+  {
+   "Name": "guard#132",
+   "X": 216,
+   "Y": 598,
+   "Role": "shield",
+   "Delay": 62
+  },
+  {
+   "Name": "guard#133",
+   "X": 242,
+   "Y": 585,
+   "Role": "shield",
+   "Delay": 152
+  },
+  {
+   "Name": "guard#134",
+   "X": 268,
+   "Y": 572,
+   "Role": "shield",
+   "Delay": 18
+  },
+  {
+   "Name": "guard#135",
+   "X": 294,
+   "Y": 559,
+   "Role": "shield",
+   "Delay": 149
+  },
+  {
+   "Name": "guard#136",
+   "X": 346,
+   "Y": 533,
+   "Role": "shield",
+   "Delay": 12
+  },
+  {
+   "Name": "guard#137",
+   "X": 372,
+   "Y": 520,
+   "Role": "shield",
+   "Delay": 178
+  },
+  {
+   "Name": "guard#138",
+   "X": 398,
+   "Y": 507,
+   "Role": "shield",
+   "Delay": 161
+  },
+  {
+   "Name": "guard#139",
+   "X": 424,
+   "Y": 494,
+   "Role": "shield",
+   "Delay": 33
+  },
+  {
+   "Name": "guard#140",
+   "X": 450,
+   "Y": 481,
+   "Role": "shield",
+   "Delay": 12
+  },
+  {
+   "Name": "guard#141",
+   "X": 476,
+   "Y": 468,
+   "Role": "shield",
+   "Delay": 154
+  },
+  {
+   "Name": "guard#142",
+   "X": 502,
+   "Y": 455,
+   "Role": "shield",
+   "Delay": 125
+  },
+  {
+   "Name": "guard#143",
+   "X": 125,
+   "Y": 617,
+   "Role": "shield",
+   "Delay": 139
+  },
+  {
+   "Name": "guard#144",
+   "X": 151,
+   "Y": 604,
+   "Role": "shield",
+   "Delay": 23
+  },
+  {
+   "Name": "guard#145",
+   "X": 177,
+   "Y": 591,
+   "Role": "shield",
+   "Delay": 114
+  },
+  {
+   "Name": "guard#146",
+   "X": 203,
+   "Y": 578,
+   "Role": "shield",
+   "Delay": 26
+  },
+  {
+   "Name": "guard#147",
+   "X": 229,
+   "Y": 565,
+   "Role": "shield",
+   "Delay": 168
+  },
+  {
+   "Name": "guard#148",
+   "X": 255,
+   "Y": 552,
+   "Role": "shield",
+   "Delay": 34
+  },
+  {
+   "Name": "guard#149",
+   "X": 281,
+   "Y": 539,
+   "Role": "shield",
+   "Delay": 78
+  },
+  {
+   "Name": "guard#150",
+   "X": 359,
+   "Y": 500,
+   "Role": "shield",
+   "Delay": 168
+  },
+  {
+   "Name": "guard#151",
+   "X": 385,
+   "Y": 487,
+   "Role": "shield",
+   "Delay": 146
+  },
+  {
+   "Name": "guard#152",
+   "X": 411,
+   "Y": 474,
+   "Role": "shield",
+   "Delay": 124
+  },
+  {
+   "Name": "guard#153",
+   "X": 437,
+   "Y": 461,
+   "Role": "shield",
+   "Delay": 179
+  },
+  {
+   "Name": "guard#154",
+   "X": 463,
+   "Y": 448,
+   "Role": "shield",
+   "Delay": 84
+  },
+  {
+   "Name": "guard#155",
+   "X": 86,
+   "Y": 609,
+   "Role": "siege",
+   "Delay": 135
+  },
+  {
+   "Name": "guard#156",
+   "X": 112,
+   "Y": 596,
+   "Role": "siege",
+   "Delay": 138
+  },
+  {
+   "Name": "guard#157",
+   "X": 138,
+   "Y": 583,
+   "Role": "siege",
+   "Delay": 97
+  },
+  {
+   "Name": "guard#158",
+   "X": 164,
+   "Y": 570,
+   "Role": "siege",
+   "Delay": 86
+  },
+  {
+   "Name": "guard#159",
+   "X": 190,
+   "Y": 557,
+   "Role": "siege",
+   "Delay": 159
+  },
+  {
+   "Name": "guard#160",
+   "X": 216,
+   "Y": 544,
+   "Role": "siege",
+   "Delay": 16
+  },
+  {
+   "Name": "guard#161",
+   "X": 242,
+   "Y": 531,
+   "Role": "siege",
+   "Delay": 127
+  },
+  {
+   "Name": "guard#162",
+   "X": 268,
+   "Y": 518,
+   "Role": "siege",
+   "Delay": 88
+  },
+  {
+   "Name": "guard#163",
+   "X": 294,
+   "Y": 505,
+   "Role": "siege",
+   "Delay": 92
+  },
+  {
+   "Name": "guard#164",
+   "X": 346,
+   "Y": 479,
+   "Role": "siege",
+   "Delay": 123
+  },
+  {
+   "Name": "guard#165",
+   "X": 372,
+   "Y": 466,
+   "Role": "siege",
+   "Delay": 77
+  },
+  {
+   "Name": "guard#166",
+   "X": 398,
+   "Y": 453,
+   "Role": "siege",
+   "Delay": 124
+  },
+  {
+   "Name": "guard#167",
+   "X": 424,
+   "Y": 440,
+   "Role": "siege",
+   "Delay": 48
+  },
+  {
+   "Name": "guard#168",
+   "X": 450,
+   "Y": 427,
+   "Role": "siege",
+   "Delay": 157
+  },
+  {
+   "Name": "guard#169",
+   "X": 554,
+   "Y": 375,
+   "Role": "siege",
+   "Delay": 167
+  },
+  {
+   "Name": "guard#170",
+   "X": 580,
+   "Y": 362,
+   "Role": "siege",
+   "Delay": 56
+  },
+  {
+   "Name": "guard#171",
+   "X": 606,
+   "Y": 349,
+   "Role": "siege",
+   "Delay": 135
+  },
+  {
+   "Name": "guard#172",
+   "X": 632,
+   "Y": 336,
+   "Role": "siege",
+   "Delay": 157
+  },
+  {
+   "Name": "guard#173",
+   "X": 73,
+   "Y": 589,
+   "Role": "siege",
+   "Delay": 142
+  },
+  {
+   "Name": "guard#174",
+   "X": 99,
+   "Y": 576,
+   "Role": "siege",
+   "Delay": 61
+  },
+  {
+   "Name": "guard#175",
+   "X": 125,
+   "Y": 563,
+   "Role": "siege",
+   "Delay": 57
+  },
+  {
+   "Name": "guard#176",
+   "X": 151,
+   "Y": 550,
+   "Role": "siege",
+   "Delay": 89
+  },
+  {
+   "Name": "guard#177",
+   "X": 177,
+   "Y": 537,
+   "Role": "siege",
+   "Delay": 27
+  },
+  {
+   "Name": "guard#178",
+   "X": 203,
+   "Y": 524,
+   "Role": "siege",
+   "Delay": 78
+  },
+  {
+   "Name": "guard#179",
+   "X": 229,
+   "Y": 511,
+   "Role": "siege",
+   "Delay": 177
+  },
+  {
+   "Name": "guard#180",
+   "X": 255,
+   "Y": 498,
+   "Role": "siege",
+   "Delay": 75
+  },
+  {
+   "Name": "guard#181",
+   "X": 281,
+   "Y": 485,
+   "Role": "siege",
+   "Delay": 164
+  },
+  {
+   "Name": "guard#182",
+   "X": 359,
+   "Y": 446,
+   "Role": "siege",
+   "Delay": 42
+  },
+  {
+   "Name": "guard#183",
+   "X": 385,
+   "Y": 433,
+   "Role": "siege",
+   "Delay": 103
+  },
+  {
+   "Name": "guard#184",
+   "X": 411,
+   "Y": 420,
+   "Role": "siege",
+   "Delay": 125
+  },
+  {
+   "Name": "guard#185",
+   "X": 515,
+   "Y": 368,
+   "Role": "siege",
+   "Delay": 68
+  },
+  {
+   "Name": "guard#186",
+   "X": 541,
+   "Y": 355,
+   "Role": "siege",
+   "Delay": 107
+  },
+  {
+   "Name": "guard#187",
+   "X": 567,
+   "Y": 342,
+   "Role": "siege",
+   "Delay": 67
+  },
+  {
+   "Name": "guard#188",
+   "X": 593,
+   "Y": 329,
+   "Role": "siege",
+   "Delay": 7
+  },
+  {
+   "Name": "guard#189",
+   "X": 354,
+   "Y": 751,
+   "Role": "wall",
+   "Delay": 46
+  },
+  {
+   "Name": "guard#190",
+   "X": 380,
+   "Y": 738,
+   "Role": "wall",
+   "Delay": 28
+  },
+  {
+   "Name": "guard#191",
+   "X": 406,
+   "Y": 725,
+   "Role": "wall",
+   "Delay": 134
+  },
+  {
+   "Name": "guard#192",
+   "X": 432,
+   "Y": 712,
+   "Role": "wall",
+   "Delay": 118
+  },
+  {
+   "Name": "guard#193",
+   "X": 458,
+   "Y": 699,
+   "Role": "wall",
+   "Delay": 136
+  },
+  {
+   "Name": "guard#194",
+   "X": 822,
+   "Y": 517,
+   "Role": "wall",
+   "Delay": 10
+  },
+  {
+   "Name": "guard#195",
+   "X": 848,
+   "Y": 504,
+   "Role": "wall",
+   "Delay": 14
+  },
+  {
+   "Name": "guard#196",
+   "X": 874,
+   "Y": 491,
+   "Role": "wall",
+   "Delay": 114
+  },
+  {
+   "Name": "guard#197",
+   "X": 496,
+   "Y": 661,
+   "Role": "repel",
+   "Delay": 0
+  },
+  {
+   "Name": "guard#198",
+   "X": 448,
+   "Y": 619,
+   "Role": "climb",
+   "Delay": 0
+  },
+  {
+   "Name": "guard#199",
+   "X": 539,
+   "Y": 640,
+   "Role": "repel",
+   "Delay": 74
+  },
+  {
+   "Name": "guard#200",
+   "X": 491,
+   "Y": 598,
+   "Role": "climb",
+   "Delay": 74
+  },
+  {
+   "Name": "guard#201",
+   "X": 793,
+   "Y": 513,
+   "Role": "repel",
+   "Delay": 148
+  },
+  {
+   "Name": "guard#202",
+   "X": 745,
+   "Y": 471,
+   "Role": "climb",
+   "Delay": 148
+  }
+ ],
+ "Flags": [
+  [
+   70,
+   272,
+   0
+  ],
+  [
+   232,
+   188,
+   0
+  ],
+  [
+   70,
+   125,
+   0
+  ],
+  [
+   142,
+   392,
+   1
+  ],
+  [
+   350,
+   288,
+   1
+  ],
+  [
+   242,
+   531,
+   1
+  ],
+  [
+   398,
+   453,
+   1
+  ],
+  [
+   580,
+   362,
+   1
+  ]
+ ],
+ "Ladders": [
+  [
+   482,
+   494,
+   0
+  ],
+  [
+   525,
+   473,
+   74
+  ],
+  [
+   779,
+   346,
+   148
+  ]
+ ],
+ "Marine": "marine",
+ "Archer": "archer",
+ "Fallen": "light_infantry",
+ "LandSides": [
+  "wei",
+  "shu"
+ ],
+ "Sides": [
+  "jing",
+  "wu"
+ ],
+ "Pairs": 2,
+ "Fleets": [
+  [
+   [
+    618,
+    135
+   ],
+   [
+    861,
+    94
+   ],
+   [
+    383,
+    40
+   ],
+   [
+    538,
+    16
+   ]
+  ],
+  [
+   [
+    658,
+    115
+   ],
+   [
+    901,
+    74
+   ],
+   [
+    711,
+    42
+   ],
+   [
+    790,
+    220
+   ]
+  ]
+ ]
+}
