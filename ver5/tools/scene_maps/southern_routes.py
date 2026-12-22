@@ -14,10 +14,12 @@ from gen_pixel_changban_bridge import objects as changban_bridge  # noqa: E402
 
 
 class SceneMap:
-    def __init__(self, name, label, size, origin, extent, grass=None):
+    def __init__(self, name, label, size, origin, extent, grass=None, bank=None):
         self.meta = {'id': name, 'name': label, 'format': 2, 'size': size, 'origin': origin}
         if grass is not None:
             self.meta['grass'] = grass
+        if bank:
+            self.meta['bank'] = bank
         self.origin = origin
         self.width, self.depth = extent
         self.ground = [['.'] * self.width for _ in range(self.depth)]
@@ -58,7 +60,7 @@ class SceneMap:
 def changban(broken=False):
     map_id = 'S_changban_broken' if broken else 'S_changban'
     scene = SceneMap(map_id, '장판교 · 동쪽 둑', [20, 15], [-12, -34], [65, 92],
-                     {'hue': 22, 'sat': 0.75, 'val': 0.87})
+                     {'hue': 22, 'sat': 0.75, 'val': 0.87}, 'earth')
 
     def terrain(u, v):
         center = math.floor(1.6 * math.sin((u - 16) / 11))

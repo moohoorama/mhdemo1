@@ -30,8 +30,6 @@ SCENES_DIR = wt.SCENES_DIR
 
 DEFAULT_MAPS = [
     "S_beihai",
-    "S_dangyang_village",
-    "S_dangyang_village_buried",
     "S_danyang_village",
     "S_moling_manor_raid",
     "S_road_town",
@@ -66,8 +64,6 @@ MAP_PALETTE = {
     "S_xuzhou_gate": (["huainan_field_paddy"], True),
     "S_xuzhou_town": (["huainan_field_paddy", "huainan_field_dry"], True),
     "S_moling_manor_raid": (["jiangnan_field_paddy"], False),
-    "S_dangyang_village": (["field_sprout", "field_ripe"], False),
-    "S_dangyang_village_buried": (["field_sprout", "field_ripe"], False),
     "S_danyang_village": (["field_trampled", "field_bare"], False),
     "S_vil_peace": (["field_sprout", "field_bare"], False),
     "S_xiaopei": (["field_ripe", "field_sprout"], False),

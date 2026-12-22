@@ -137,6 +137,17 @@ func ashenColor() colorm.ColorM {
 	return m
 }
 
+// sceneSurround is the colour past the edge of a scene map. The storm recolours the canvas alone, which is clear out
+// there, so the surround takes the storm's light here; the washes of the other lights cover it on the canvas.
+func (f *Field) sceneSurround() color.Color {
+	brown := color.RGBA{68, 27, 13, 255}
+	if !f.night.on || !f.night.storm {
+		return brown
+	}
+	m := stormColor()
+	return m.Apply(brown)
+}
+
 // recolor puts the canvas through a colour matrix.
 func (f *Field) recolor(m colorm.ColorM) {
 	n, c := &f.night, f.Canvas

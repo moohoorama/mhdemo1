@@ -1253,11 +1253,38 @@ func (w *view) decoration() []Draw {
 		}, 0)
 	var flat []Stamp
 	for _, st := range stamps {
-		if !st.Top && !(w.m.Bank != "" && strings.Contains(st.Name, "foam")) { // a sunk shore's pictures bring their own
+		if !st.Top && !w.onBank(st) {
 			flat = append(flat, st)
 		}
 	}
 	return w.stampDraws(flat, 0)
+}
+
+// onBank reports whether water stamp st would lie on a sunk shore: its foam and reeds, whose places are those of a
+// level one, and the tone patches near a face.
+func (w *view) onBank(st Stamp) bool {
+	if w.m.Bank == "" {
+		return false
+	}
+	u, v := int(math.Floor(st.X/32+st.Y/16)), int(math.Floor(st.Y/16-st.X/32))
+	wet := func(u, v int) bool {
+		g := w.m.Glyph(u, v)
+		return (g == '~' || g == 'b') && w.m.Step(u, v) == 0
+	}
+	if !wet(u, v) {
+		return false
+	}
+	if strings.Contains(st.Name, "foam") || strings.Contains(st.Name, "reed") {
+		return true
+	}
+	for d := range 3 {
+		for e := range 3 {
+			if !wet(u-d, v-e) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // topStamps scatters the ground decoration of a raised tile's own ground (cracks and pebbles on a soil cliff top)

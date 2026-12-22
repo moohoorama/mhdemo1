@@ -25,6 +25,7 @@ import (
 type scene struct {
 	music     string // the theme a step has called for in place of the scene's own (Step.Music), "-" for silence
 	def       *scenes.Scene
+	mapID     string // the map the scene stands on now (Step.Map changes it)
 	node      string
 	actors    map[string]*unitVis
 	extra     map[string]bool // cast keys with "#": no bubble when a name matches, never turned toward a speaker
@@ -169,7 +170,7 @@ func (g *Game) enterScene(o core.Observation) bool {
 	if g.scene != nil && g.scene.node == o.Node {
 		return true
 	}
-	if (g.scene == nil || g.scene.def != def || g.field == nil || g.field.Map.ID != def.Map) && !g.adoptScene(def, at) && !(g.layOutWalkFor(def) && g.adoptScene(def, at)) {
+	if (g.scene == nil || g.scene.def != def || g.field == nil || g.field.Map.ID != g.scene.mapID) && !g.adoptScene(def, at) && !(g.layOutWalkFor(def) && g.adoptScene(def, at)) {
 		g.openScene(def)
 		for _, n := range def.Nodes[:at] {
 			g.settleNode(n)
@@ -190,21 +191,13 @@ func (g *Game) openScene(def *scenes.Scene) {
 	if g.field != nil {
 		g.field.dispose()
 	}
-	art := g.mapArt(def.Map)
-	if def.Grass != nil || def.Snow > 0 {
-		c := *art
-		if def.Grass != nil {
-			c.Grass = def.Grass
-		}
-		c.Snow = def.Snow
-		art = &c
-	}
+	art := g.sceneArtOf(def, def.Map)
 	g.field = NewField(g.assets, art)
 	s := &scene{def: def, actors: map[string]*unitVis{}, extra: map[string]bool{}, hold: map[string]bool{}, held: map[string]bool{},
 		paths: map[string][][2]float64{}, speed: map[string]float64{}, even: map[string]bool{}, exits: map[string]bool{}, plays: map[string]string{},
 		emotes: map[string]*emote{}, looks: map[string]*look{}, fade: 1, patrol: map[string]*patrol{}, chatter: map[string]*chatterLine{},
 		free: map[string]bool{}, stride: map[string]float64{}, back: map[string]string{}, swing: map[string]string{}}
-	s.base = def
+	s.base, s.mapID = def, def.Map
 	s.ground = newExitGround(art, g.assets.SceneRules)
 	g.scene = s
 	for key, a := range def.Cast {
@@ -226,6 +219,35 @@ func (g *Game) openScene(def *scenes.Scene) {
 	g.setZoomImmediate(sceneZoom)
 	g.endGlide()
 	g.camX, g.camY = g.sceneCam()
+}
+
+// sceneArtOf is map id under the scene's own grass and snow.
+func (g *Game) sceneArtOf(def *scenes.Scene, id string) *MapArt {
+	art := g.mapArt(id)
+	if art == nil || def.Grass == nil && def.Snow <= 0 {
+		return art
+	}
+	c := *art
+	if def.Grass != nil {
+		c.Grass = def.Grass
+	}
+	c.Snow = def.Snow
+	return &c
+}
+
+// changeSceneMap lays map id under the scene as it stands, its light and weather going on.
+func (g *Game) changeSceneMap(id string) {
+	s, old := g.scene, g.field
+	art := g.sceneArtOf(s.def, id)
+	if art == nil || old == nil || old.Map.ID == id {
+		return
+	}
+	g.field = NewField(g.assets, art)
+	g.field.weather, g.field.night.fires = old.weather, old.night.fires
+	old.weather = weatherLayers{} // its pictures went on with it
+	old.dispose()
+	g.setSceneTime(s.tod)
+	s.mapID, s.ground = id, newExitGround(art, g.assets.SceneRules)
 }
 
 // castActor is a cast member standing where the cast puts it; nil without a place or a sprite.
@@ -782,6 +804,9 @@ func (g *Game) startStep(st scenes.Step) {
 	if st.Shoot != nil {
 		g.startShot(v, st)
 	}
+	if st.Sound != "" {
+		g.sfx(st.Sound)
+	}
 	if st.Shake > 0 {
 		s.shake = math.Max(s.shake, st.Shake)
 	}
@@ -935,6 +960,9 @@ func (g *Game) stageStep(st scenes.Step) {
 	}
 	if v != nil && st.Hide {
 		s.paths[st.Actor], v.walk, v.gone = nil, nil, true
+	}
+	if st.Map != "" {
+		g.changeSceneMap(st.Map)
 	}
 	if st.Time != "" {
 		t := st.Time
@@ -1463,7 +1491,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 	}
 	op.Filter = ebiten.FilterPixelated
 	inWorld(func() {
-		rect(dst, 0, 0, float32(worldW), float32(worldH), color.RGBA{68, 27, 13, 255})
+		rect(dst, 0, 0, float32(worldW), float32(worldH), g.field.sceneSurround())
 		drawScaled(dst, g.field.Canvas, op)
 		for _, p := range s.props {
 			if pr, ok := g.assets.Props[p.art()]; ok {

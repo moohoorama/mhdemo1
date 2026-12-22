@@ -102,7 +102,7 @@ def strike(by, at, motion, land, tempo=1., **kw):
 cast = {
     ZY: dict(At=[ZY_U, ZY_V0], Face='SW', Sprite='zhaoyun', Off=True, Hold=True),
     EN: dict(At=[5, 19], Face='NE', Sprite='royal_guard', Faction='wei', Hold=True),
-    '낙마#하후은': dict(At=[0, 0], Face='SW', Sprite='fallen_royal_guard', Faction='wei', Off=True),
+    '낙마#하후은': dict(At=[0, 0], Face='SW', Sprite='light_infantry', Faction='wei', Off=True),
 }
 # the riders behind 하후은, in six lanes clear of the road (u 2-4, 8-10), two cells apart along each
 RIDERS = {0: (4, 21), 1: (8, 21), 2: (3, 23), 3: (9, 23), 4: (4, 25), 5: (8, 25), 6: (3, 27), 7: (9, 27),
@@ -266,7 +266,7 @@ def main():
     path = ROOT / 'assets/scenes/ch26.json'
     doc = json.loads(path.read_text())
     scene = {
-        'Map': 'S_changban_road', 'Time': 'dawn', 'Steps': .33,
+        'Map': 'S_changban_road', 'Time': 'storm', 'Weather': 'rain:2', 'Steps': .33, 'Music': 'emerald-peaks',
         'Nodes': [SCENE, LINE],
         'NoSkip': [LINE],
         'Ambient': [{'CamAt': [ZY_U, 14]}],
@@ -279,7 +279,7 @@ def main():
         if k == SCENE:
             continue
         out[k] = v
-        if k == 'c26-village':
+        if k == 'c26-well':
             out[SCENE] = scene
     write(path, out)
     print('wrote', SCENE, len(steps), 'steps; the last cut at', r2(zy_v(STOP_T)))

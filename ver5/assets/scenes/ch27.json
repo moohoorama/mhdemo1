@@ -1,7 +1,7 @@
 {
  "Scenes": {
   "c27-detour": {
-   "Map": "S_changban",
+   "Map": "S_changban_broken",
    "Time": "dusk",
    "Weather": "rain:2",
    "Music": "suno-story",

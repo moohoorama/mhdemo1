@@ -152,7 +152,7 @@
 
 Zha 조운  (zhaoyun, off stage, enters later (cell 6 10))
 Xia 하후은  (royal_guard)
-fa1 낙마#하후은  (fallen_royal_guard, off stage, enters later (cell 0 0))
+fa1 낙마#하후은  (light_infantry, off stage, enters later (cell 0 0))
 cv1 기병#0  (light_cavalry)
 in1 낙마#0  (light_infantry, off stage, enters later (cell 0 0))
 cv2 기병#1  (light_cavalry)

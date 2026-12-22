@@ -10,7 +10,7 @@
  },
  "Areas": {
   "camp": {
-   "Map": "S_changban",
+   "Map": "S_changban_broken",
    "Name": "장판교 · 동쪽 진영",
    "Music": "mountains-rivers",
    "At": [
@@ -63,7 +63,7 @@
      "Talk": [
       [
        "zhangfei",
-       "형, 하후돈이 다리 앞에서 한참 노려보다 돌아갔슈. 숲에 뭐가 숨은 줄 알았나 봐유."
+       "형, 하후돈이 다리에서 안 되겠던지, 강릉이 급하다며 군사를 돌렸슈. 다리는 내가 끊어 놨으니 걱정 마유."
       ]
      ]
     },
@@ -146,8 +146,7 @@
    },
    "Time": "dusk",
    "Weather": "rain:2",
-   "Density": "sparse",
-   "PopulationNote": "적벽 결전 직전 본영 정찰 구간으로 인원을 간소화함."
+   "Density": "sparse"
   }
  }
 }

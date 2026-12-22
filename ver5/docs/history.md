@@ -1,3 +1,25 @@
+## 2026-12-23 당양 마을 맵 넓히기, 하후은 시신 교체
+
+- tools/scene_maps/dangyang_village.py(새로 씀), assets/graphics/maps/S_dangyang_village.json, S_dangyang_village_buried.json: 사방 20칸 확장, 두 맵의 밭·길 통일 — 마을 장면 네 귀퉁이에 맵 끝과 절벽 단면이 보여서.
+- tools/scene_maps/tidy_fields.py: 위 두 맵을 대상에서 뺌 — 밭 자리를 생성기 하나가 정하게.
+- assets/scenes/ch26.json(`c26-b01`, `c26-run`, `c26-break`), tools/scene_beats/changban_break.py: 조운이 화면 밖에서 달려 들어오고 화면 밖으로 나감, 하후은도 다른 기병들처럼 `light_infantry`로 떨어져 쓰러짐(적벽 인트로의 `prone_1`은 혼자 달라 어색해서 거둠), 생성기에 빠졌던 음악 추가.
+- `fallen_royal_guard` 삭제(assets/sprites, tools/doteditor/units·heroes·tools/mounted_kits/royal_guard_fallen.py, internal/sprite/testdata/units) — 사용자가 여러 번 쓰지 말자고 한 시신. 원본이 남아 되살아났다.
+- internal/sprite/retired_test.go(새): 버린 도트가 다시 생기면 실패.
+- 결과 폴더 result/20261223/dangyang-edges-and-corpse/, xiahouen-same-corpse-commit/.
+
+## 2026-12-23 당양·장판 장면을 먹구름 색감으로 통일
+
+- assets/scenes/ch26.json(`c26-hill`, `c26-village`, `c26-well`, `c26-break`): `Time` dawn → storm — 성문부터 다리까지 같은 비 오는 색감으로. 전투맵과 전투 뒤 해질녘 장면은 사용자 뜻대로 그대로.
+- internal/gui/field_night.go(`sceneSurround`), internal/gui/scene.go: 먹구름일 때 맵 바깥 배경도 먹구름 색을 받음 — 고정 적갈색이 마을 장면 모서리에 그대로 드러나서.
+- tools/scene_beats/changban_break.py: storm과 비를 넣음 — 다시 만들어도 색감과 비가 유지되게. 결과 폴더 result/20261223/changban-storm-tone/.
+
+## 2026-12-23 장판교: 강보다 높은 둑, 번쩍하며 끊어지는 다리
+
+- internal/scenemap/{format,plan}.go(`bank`, `view.banks`), ../assets_candidate/tools/gen_pixel_shore.py(새, `bank_earth_*`), assets/graphics/map/extra.png, index.json, maps/S_changban.json, S_changban_broken.json, tools/scene_maps/southern_routes.py: 물가에 흙 둑의 면을 그려 땅이 물보다 14px 높아 보이게 — 사용자: 다리는 높은데 땅은 높다는 느낌이 없고 우상단 이음새가 어색함.
+- ../assets_candidate/tools/gen_pixel_changban_bridge.py: 교각 길이 17→14px — 둑과 같은 물 높이로.
+- internal/scenes/scenes.go(`Step.Map`·`Step.Sound`), internal/gui/scene.go(`changeSceneMap`), scene_maps_test.go, scene_map_change_test.go(새), docs/presentation-scene.md: 장면 중에 맵을 바꾸고 소리를 내는 단계 — 무너지는 그림 없이 번쩍하는 사이에 바꾸려고.
+- assets/scenes/ch26.json(`c26-br05`, `c26-camp`), ch27.json(`c27-detour`), assets/scenario/hero/explore27_changban.json: 장비가 다리를 끊고, 그 뒤로는 끊어진 다리. 조운은 이쪽 다리 끝에서 걸어온다. 탐험의 장비 대사를 "숲에 뭐가 숨은 줄" 대신 강릉으로 — 앞서 바꾼 줄거리와 맞추려고. 건너편에 못 가게 되어 사람 밀도가 기준에 들어 `PopulationNote`를 지움. 결과 폴더 result/20261223/changban-shore-and-cut/.
+
 ## 2026-12-23 출전 준비 창이 화면을 다 쓰게 (폴드·PC)
 
 - internal/gui/ui_kit.go: `sheetNarrow`가 세로 화면이면 폭과 상관없이 참, `sortieRect` 추가 — 펼친 폴드(폭 827)가 세로인데 가로 배치로 나오고 높이도 720에 막히던 문제.

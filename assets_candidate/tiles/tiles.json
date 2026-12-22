@@ -25421,7 +25421,7 @@
    "file": "tiles/changban_bridge.png",
    "size": [
     262,
-    134
+    133
    ],
    "pivot": [
     139,
@@ -25646,7 +25646,7 @@
    "file": "tiles/changban_bridge_near_01.png",
    "size": [
     18,
-    39
+    36
    ],
    "pivot": [
     8,
@@ -25661,7 +25661,7 @@
    "file": "tiles/changban_bridge_near_02.png",
    "size": [
     22,
-    35
+    32
    ],
    "pivot": [
     11,
@@ -25691,7 +25691,7 @@
    "file": "tiles/changban_bridge_near_04.png",
    "size": [
     20,
-    35
+    32
    ],
    "pivot": [
     11,
@@ -25721,7 +25721,7 @@
    "file": "tiles/changban_bridge_near_06.png",
    "size": [
     20,
-    37
+    34
    ],
    "pivot": [
     11,
@@ -25751,7 +25751,7 @@
    "file": "tiles/changban_bridge_near_08.png",
    "size": [
     20,
-    39
+    36
    ],
    "pivot": [
     11,
@@ -25781,7 +25781,7 @@
    "file": "tiles/changban_bridge_near_10.png",
    "size": [
     20,
-    39
+    37
    ],
    "pivot": [
     11,
@@ -25796,7 +25796,7 @@
    "file": "tiles/changban_bridge_near_11.png",
    "size": [
     23,
-    30
+    29
    ],
    "pivot": [
     12,
@@ -25826,7 +25826,7 @@
    "file": "tiles/changban_bridge_broken.png",
    "size": [
     262,
-    134
+    133
    ],
    "pivot": [
     139,
@@ -25976,7 +25976,7 @@
    "file": "tiles/changban_bridge_broken_near_01.png",
    "size": [
     18,
-    39
+    36
    ],
    "pivot": [
     8,
@@ -25991,7 +25991,7 @@
    "file": "tiles/changban_bridge_broken_near_02.png",
    "size": [
     22,
-    35
+    32
    ],
    "pivot": [
     11,
@@ -26021,7 +26021,7 @@
    "file": "tiles/changban_bridge_broken_near_04.png",
    "size": [
     11,
-    22
+    19
    ],
    "pivot": [
     3,
@@ -26036,7 +26036,7 @@
    "file": "tiles/changban_bridge_broken_near_06.png",
    "size": [
     9,
-    18
+    15
    ],
    "pivot": [
     6,
@@ -26051,7 +26051,7 @@
    "file": "tiles/changban_bridge_broken_near_08.png",
    "size": [
     10,
-    18
+    15
    ],
    "pivot": [
     10,
@@ -26081,7 +26081,7 @@
    "file": "tiles/changban_bridge_broken_near_10.png",
    "size": [
     20,
-    39
+    37
    ],
    "pivot": [
     11,
@@ -26096,7 +26096,7 @@
    "file": "tiles/changban_bridge_broken_near_11.png",
    "size": [
     23,
-    30
+    29
    ],
    "pivot": [
     12,
@@ -26271,6 +26271,456 @@
      13
     ]
    }
+  },
+  "bank_earth_1_0": {
+   "file": "tiles/bank_earth_1_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_1_1": {
+   "file": "tiles/bank_earth_1_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_1_2": {
+   "file": "tiles/bank_earth_1_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_1_3": {
+   "file": "tiles/bank_earth_1_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_2_0": {
+   "file": "tiles/bank_earth_2_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_2_1": {
+   "file": "tiles/bank_earth_2_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_2_2": {
+   "file": "tiles/bank_earth_2_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_2_3": {
+   "file": "tiles/bank_earth_2_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_3_0": {
+   "file": "tiles/bank_earth_3_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_3_1": {
+   "file": "tiles/bank_earth_3_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_3_2": {
+   "file": "tiles/bank_earth_3_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_3_3": {
+   "file": "tiles/bank_earth_3_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_4_0": {
+   "file": "tiles/bank_earth_4_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_4_1": {
+   "file": "tiles/bank_earth_4_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_4_2": {
+   "file": "tiles/bank_earth_4_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_4_3": {
+   "file": "tiles/bank_earth_4_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_5_0": {
+   "file": "tiles/bank_earth_5_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_5_1": {
+   "file": "tiles/bank_earth_5_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_5_2": {
+   "file": "tiles/bank_earth_5_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_5_3": {
+   "file": "tiles/bank_earth_5_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_6_0": {
+   "file": "tiles/bank_earth_6_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_6_1": {
+   "file": "tiles/bank_earth_6_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_6_2": {
+   "file": "tiles/bank_earth_6_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_6_3": {
+   "file": "tiles/bank_earth_6_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_7_0": {
+   "file": "tiles/bank_earth_7_0.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_7_1": {
+   "file": "tiles/bank_earth_7_1.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_7_2": {
+   "file": "tiles/bank_earth_7_2.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_7_3": {
+   "file": "tiles/bank_earth_7_3.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_lip_pu": {
+   "file": "tiles/bank_earth_lip_pu.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
+  },
+  "bank_earth_lip_pv": {
+   "file": "tiles/bank_earth_lip_pv.png",
+   "size": [
+    32,
+    16
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_shore.py)"
   }
  }
 }

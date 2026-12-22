@@ -46,6 +46,7 @@ type Step struct {
 	Effect      string // petals, fire, bonfire (a brazier fire lighting far), smallfire, smoke, steam, birds, glint, flash, halberd, halberd_throw, sword_throw (from the actor to At), sword_take, none
 	At          []float64
 	Shake       float64 // seconds of screen shake
+	Sound       string  `json:",omitempty"` // a sound cue (assets/sounds, no extension) played as the step starts
 	Cam         string  // look at this actor
 	CamAt       []float64
 	Zoom        float64 // camera zoom, whole numbers only (pixel art); in a story scene only with ZoomTime

@@ -2,6 +2,7 @@ package gui
 
 import (
 	"image"
+	"os"
 	"slices"
 	"strings"
 	"testing"
@@ -162,6 +163,18 @@ func TestScenarioNodesAreStaged(t *testing.T) {
 	for id, def := range scenes.Scenes {
 		if d.g.assets.Maps[def.Map] == nil {
 			t.Errorf("%s: no map %q", id, def.Map)
+		}
+		for node, lines := range def.Beats {
+			for _, groups := range lines {
+				for _, st := range slices.Concat(groups...) {
+					if st.Map != "" && d.g.assets.Maps[st.Map] == nil {
+						t.Errorf("%s: %s: no map %q", id, node, st.Map)
+					}
+					if _, err := os.Stat("../../assets/sounds/" + st.Sound + ".ogg"); st.Sound != "" && err != nil {
+						t.Errorf("%s: %s: no sound %q", id, node, st.Sound)
+					}
+				}
+			}
 		}
 	}
 	placed := false
