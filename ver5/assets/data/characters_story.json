@@ -4203,7 +4203,7 @@
    "Look": {
     "Faction": "jing",
     "Portrait": "liuqi",
-    "Scene": "official_purple_noncombat",
+    "Scene": "liuqi_noncombat",
     "Later": [
      {
       "If": [
@@ -4324,6 +4324,7 @@
    ],
    "Look": {
     "Faction": "jing",
+    "Scene": "military_officer_blue_noncombat",
     "Portrait": "wenpin"
    }
   },
@@ -4856,6 +4857,7 @@
    ],
    "Look": {
     "Faction": "jing",
+    "Scene": "military_officer_blue_noncombat",
     "Portrait": "wenpin"
    }
   },
@@ -5137,6 +5139,7 @@
    ],
    "Look": {
     "Faction": "shu",
+    "Scene": "liuzhang_noncombat",
     "Portrait": "liuzhang"
    }
   },
@@ -5586,28 +5589,13 @@
    ],
    "Look": {
     "Faction": "shu",
+    "Scene": "maliang_noncombat",
     "Portrait": "maliang",
-    "Palette": {
-     "hair": [
-      "#f7f7fa",
-      "#d8dae0",
-      "#90949e"
-     ],
-     "saddle": [
-      "#f5f1e6",
-      "#d6cebc",
-      "#857d6c"
-     ],
-     "themeC": [
-      "#f0cc6e",
-      "#c49831",
-      "#6b4f12"
-     ],
-     "iron": [
-      "#fae28c",
-      "#cfa23a",
-      "#705114"
-     ]
+    "Sprite": "maliang",
+    "Sprites": {
+     "scholar": "maliang",
+     "clerk": "maliang",
+     "minister": "maliang"
     }
    }
   },
@@ -5674,6 +5662,7 @@
    ],
    "Look": {
     "Faction": "shu",
+    "Scene": "military_officer_purple_noncombat",
     "NoPortrait": true
    }
   },
@@ -5957,6 +5946,7 @@
    ],
    "Look": {
     "Faction": "shu",
+    "Scene": "jiangwan_noncombat",
     "Portrait": "jiangwan",
     "Palette": {
      "saddle": [

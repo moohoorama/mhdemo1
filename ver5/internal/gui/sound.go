@@ -456,7 +456,14 @@ func (g *Game) musicFor() string {
 			}
 			return byMap(area.Map, m.Explore)
 		}
-		if def, _ := g.scenes.For(o.Node); def != nil {
+		node := o.Node
+		if g.demoNode != "" {
+			node = g.demoNode
+		}
+		if def, _ := g.scenes.For(node); def != nil {
+			if g.scene != nil && g.scene.def == def && g.scene.music != "" {
+				return strings.TrimPrefix(g.scene.music, "-")
+			}
 			if def.Music != "" {
 				return def.Music
 			}

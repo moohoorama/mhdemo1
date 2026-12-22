@@ -40,6 +40,7 @@ type Game struct {
 	sound           *soundBank
 	soundReady      chan *soundBank // receives asynchronously decoded soundBank on main thread   // nil: silent (EnableSound)
 	tracedTheme     string       // the theme last written to sfxTrace
+	demoNode string // the story node a scene demo shows, whose music plays in place of the campaign's
 	show            *suigongShow // the flood a battle's cutscene is playing over its field
 	unitsHeld       bool         // a demo moves the units itself: they are not put back on their rules-state cells each frame
 	sfxCalls        int          // cues asked for so far: a plain click sounds only when what it did made none
@@ -222,6 +223,10 @@ type Game struct {
 	mini                      miniGround
 	modals                    []*modal
 	confirmScroll             tableList
+	titleIntroScroll          tableList
+	titlePreviewOnly          bool
+	titlePreviewHintT         float64
+	perf                      perfMonitor
 	scenes                    *scenes.Book
 	names                     map[string]string // display name -> character id
 	learn                     []core.Learner    // learning windows open now, in order
@@ -810,6 +815,8 @@ func (g *Game) Update() error {
 	g.ticks++
 	g.syncOrientation()
 	g.pollBugReport()
+	g.updateBuildStampLongPress(1.0 / 60)
+	g.updatePerfMetrics()
 	if g.fb.open { // the comment window holds the game still while the player writes
 		g.updateFeedback()
 		return nil
@@ -995,6 +1002,8 @@ func (g *Game) keys() {
 		before := g.sfxCalls
 		defer g.sfxUnless(before, "ui-back")
 		switch {
+		case g.titlePreviewOnly:
+			g.titlePreviewOnly = false
 		case g.equip.info.id != "":
 			g.equip.info = equipChip{}
 		case g.overlay() == "shop" && g.shopView.info.id != "":
@@ -1067,6 +1076,10 @@ func (g *Game) keys() {
 // leftClick presses a button at once; on the battlefield it waits for the release, since
 // holding the button and dragging scrolls the map instead (camera).
 func (g *Game) leftClick() {
+	if g.titlePreviewOnly {
+		g.titlePreviewOnly = false
+		return
+	}
 	if g.skipVictory() {
 		return
 	}
@@ -1229,6 +1242,7 @@ func (g *Game) drawScreen(dst *ebiten.Image) {
 		rect(dst, 0, float32(uiH-40), float32(uiW), 40, color.NRGBA{A: 220})
 		g.label(dst, "> "+g.entry+"_", 16, float64(uiH-34), 18, gold)
 	}
+	g.drawPerfOverlay(dst)
 	if g.capture {
 		g.capture = false
 		g.screenshot(dst)
@@ -1272,11 +1286,16 @@ func (g *Game) title(dst *ebiten.Image) {
 			rect(dst, float32(uiW)-t, 0, t, float32(uiH), shade)
 		}
 	}
+	if g.titlePreviewOnly {
+		g.drawTitlePreviewHint(dst)
+		return
+	}
 	if portrait { // the menu under the title on the phone's own canvas, clear of its safe area
 		g.titleMenuPortrait(dst)
 	} else {
 		g.inFrame(dst, Width, Height, image.Rect(0, 0, Width, Height), 0, g.titleMenu)
 	}
+	g.drawTitleIntroChip(dst)
 	g.drawBuildStamp(dst)
 }
 

@@ -72,7 +72,7 @@
     ],
     "c29r-b09": [
      [
-      [{"Actor": "위연", "Move": [4, 10], "Exit": true, "Face": "SW"}, {"Actor": "관우", "Move": [2, 10], "Exit": true, "Face": "SW"}, {"Actor": "장비", "Move": [2, 10], "Exit": true, "Face": "SW"}]
+      [{"Actor": "위연", "Move": [4, 7], "Exit": true, "Face": "SW"}, {"Actor": "관우", "Move": [2, 7], "Exit": true, "Face": "SW"}, {"Actor": "장비", "Move": [2, 7], "Exit": true, "Face": "SW"}]
      ]
     ]
    }
@@ -138,7 +138,7 @@
    "Beats": {
     "c29r-l05": [
      [
-      [{"Actor": "노숙", "Move": [4, 10], "Exit": true, "Face": "SW"}]
+      [{"Actor": "노숙", "Move": [4, 7], "Exit": true, "Face": "SW"}]
      ]
     ]
    }

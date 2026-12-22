@@ -59,8 +59,24 @@ func (w *walkGrid) nearestOpen(t smallTile) smallTile {
 	return best
 }
 
+// besideCost is how many steps longer a way may be, for each small tile right beside somebody it would brush past.
+const besideCost = 2
+
+// beside reports whether somebody stands on a small tile next to t, corners included, other than on from (the walker).
+func (w *walkGrid) beside(t, from smallTile) bool {
+	for dv := -1; dv <= 1; dv++ {
+		for du := -1; du <= 1; du++ {
+			if n := (smallTile{t[0] + du, t[1] + dv}); n != from && w.blocked[n] {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // path is the small tiles from from to the nearest open one of goals, stepping along u or v only, by A* (the
-// distance to the nearest goal guides it); nil when none can be reached.
+// distance to the nearest goal guides it) and keeping a small tile off other people where that is no great way
+// round; nil when none can be reached.
 func (w *walkGrid) path(from smallTile, goals ...smallTile) []smallTile {
 	var ends []smallTile
 	for _, t := range goals {
@@ -96,8 +112,12 @@ func (w *walkGrid) path(from smallTile, goals ...smallTile) []smallTile {
 			if !w.open(n) {
 				continue
 			}
-			if c, seen := cost[n]; !seen || cost[cur.t]+1 < c {
-				cost[n], prev[n] = cost[cur.t]+1, cur.t
+			next := cost[cur.t] + 1
+			if w.beside(n, from) {
+				next += besideCost
+			}
+			if c, seen := cost[n]; !seen || next < c {
+				cost[n], prev[n] = next, cur.t
 				heap.Push(q, walkNode{n, cost[n] + guess(n)})
 			}
 		}

@@ -101,8 +101,8 @@
     },
     "성문 병사": {
      "At": [
-      36,
-      10
+      33,
+      13
      ],
      "Face": "NW",
      "Sprite": "light_infantry",
@@ -114,7 +114,7 @@
       ]
      ],
      "Post": [
-      30,
+      38,
       11
      ]
     },
@@ -398,20 +398,20 @@
     "성문 병사#1": {
      "At": [
       1,
-      26
+      30
      ],
      "Face": "SE",
      "Sprite": "guards",
      "Faction": "neutral",
      "Post": [
       -1,
-      22
+      28
      ]
     },
     "장터 상인#1": {
      "At": [
-      22,
-      25
+      25,
+      22
      ],
      "Face": "SW",
      "Sprite": "commoner_man",

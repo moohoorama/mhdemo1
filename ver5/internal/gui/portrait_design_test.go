@@ -23,7 +23,7 @@ func TestDesignBoxLandscapeKeepsTheDesign(t *testing.T) {
 	designLayout(t, 1454, 654, func() {
 		assert.Equal(t, image.Rect(Width/2-330, 130, Width/2+330, 760), designBox(660, 630, 130))
 		assert.Equal(t, image.Rect(Width/2-320, 250, Width/2+320, 600), levelUpBox())
-		assert.Equal(t, image.Rect(Width/2-300, 220, Width/2+300, 560), traitBox())
+		assert.Equal(t, image.Rect(Width/2-310, 206, Width/2+310, 574), traitBox())
 		assert.Equal(t, image.Rect(Width/2-320, 180, Width/2+320, 620), completeBox())
 	})
 }

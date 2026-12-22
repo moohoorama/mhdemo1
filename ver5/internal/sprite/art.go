@@ -219,3 +219,6 @@ func Tint(src *image.RGBA, c color.RGBA) *image.RGBA {
 	}
 	return im
 }
+
+// Recolor is the art with a palette laid over the one it is drawn in.
+func (l *Library) Recolor(a *Art, p Palette) *Art { return l.Art(a.ID, a.pal.Merge(p)) }

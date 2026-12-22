@@ -82,9 +82,9 @@
      [
      ],
      [
-      [{"Actor": "유기", "Move": [3, 7], "Exit": true}],
+      [{"Actor": "유기", "Move": [3, 5], "Exit": true}],
       [{"Actor": "채모", "Look": "SW"}, {"Actor": "괴월", "Look": "NW"}],
-      [{"Actor": "채모", "Move": [7, 7], "Via": [[7, 2]], "Exit": true}, {"Actor": "괴월", "Move": [7, 7], "Via": [[7, 4]], "Exit": true, "After": 0.5}, {"Actor": "하인#1", "Move": [1, 8], "Via": [[1, 7]], "Exit": true, "After": 0.2}, {"Actor": "하인#2", "Move": [7, 8], "Exit": true, "After": 0.8}]
+      [{"Actor": "채모", "Move": [7, 5], "Via": [[7, 2]], "Exit": true}, {"Actor": "괴월", "Move": [7, 5], "Via": [[7, 4]], "Exit": true, "After": 0.5}, {"Actor": "하인#1", "Move": [1, 5], "Via": [[1, 4]], "Exit": true, "After": 0.2}, {"Actor": "하인#2", "Move": [7, 5], "Exit": true, "After": 0.8}]
      ]
     ],
     "c24-q11": [

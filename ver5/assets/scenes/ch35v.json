@@ -43,7 +43,7 @@
    "Nodes": ["c35v-start", "c35v-b01", "c35v-b02", "c35v-b03", "c35v-b04", "c35v-b05", "c35v-b06", "c35v-b07", "c35v-b08", "c35v-b09", "c35v-b10", "c35v-b11"],
    "Cast": {
     "관우": {"At": [4, 1], "Face": "SW", "Pose": "sit"},
-    "전령": {"At": [4, 5], "Face": "NE", "Faction": "shu", "Sprite": "messenger"},
+    "전령": {"At": [4, 5], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"},
     "관평": {"At": [3, 4], "Face": "NE"},
     "마량": {"At": [6, 3], "Face": "NW"},
     "서서": {"At": [2, 3], "Face": "SE"}

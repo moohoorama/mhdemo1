@@ -10,12 +10,37 @@
     "방통": {"At": [8.25, 10.25], "Face": "NE"},
     "서서": {"At": [12.25, 10.25], "Face": "NW"},
     "조운": {"At": [12.75, 9], "Face": "NW"},
-    "전령": {"At": [10.75, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "messenger"}
+    "전령": {"At": [10.75, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c42v-m01": [
      [
       [{"Actor": "전령", "Move": [10.75, 10], "Face": "NE"}]
+     ]
+    ]
+   }
+  },
+  "c42v-m11": {
+   "Map": "S_castle_out_open_zy",
+   "Time": "night",
+   "Music": "suno-story",
+   "Nodes": ["c42v-m11"],
+   "NarrationBelow": ["c42v-m11"],
+   "Ambient": [{"CamAt": [3, 5]}, {"Gate": "closed"}],
+   "Cast": {
+    "유비": {"At": [3, 15], "Face": "NE", "Sprite": "liubei_mounted", "Off": true},
+    "조운": {"At": [3, 16], "Face": "NE", "Faction": "shu", "Sprite": "zhaoyun", "Off": true},
+    "기병#1": {"At": [3, 17], "Face": "NE", "Faction": "shu", "Sprite": "light_cavalry", "Off": true},
+    "기병#2": {"At": [3, 18], "Face": "NE", "Faction": "shu", "Sprite": "light_cavalry", "Off": true},
+    "기병#3": {"At": [3, 19], "Face": "NE", "Faction": "shu", "Sprite": "light_cavalry", "Off": true},
+    "병사#1": {"At": [3, 20], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry", "Off": true},
+    "병사#2": {"At": [3, 21], "Face": "NE", "Faction": "shu", "Sprite": "pikeman", "Off": true}
+   },
+   "Beats": {
+    "c42v-m11": [
+     [
+      [{"Actor": "유비", "Move": [3, 3], "Enter": [3, 15], "Speed": 2}, {"Actor": "조운", "Move": [6, 4], "Via": [[3, 4]], "Enter": [3, 16], "Speed": 2, "Face": "NE"}, {"Actor": "기병#1", "Move": [1, 5], "Via": [[3, 5]], "Enter": [3, 17], "Speed": 2, "Face": "NE"}, {"Actor": "기병#2", "Move": [5, 5], "Via": [[3, 5]], "Enter": [3, 18], "Speed": 2, "Face": "NE"}, {"Actor": "기병#3", "Move": [0, 6], "Via": [[3, 6]], "Enter": [3, 19], "Speed": 2, "Face": "NE"}, {"Actor": "병사#1", "Move": [8, 4], "Via": [[3, 5], [8, 5]], "Enter": [3, 20], "Speed": 2, "Face": "NE"}, {"Actor": "병사#2", "Move": [-1, 6], "Via": [[3, 6]], "Enter": [3, 21], "Speed": 2, "Face": "NE"}, {"After": 2.2, "Gate": "open"}],
+      [{"Weather": "wind", "WeatherFade": 1.5}, {"Actor": "조운", "After": 0.3, "Face": "SE"}, {"Actor": "병사#1", "After": 0.5, "Face": "SE"}, {"Actor": "유비", "After": 0.6, "Face": "SE"}, {"Actor": "기병#2", "After": 0.8, "Face": "SE"}]
      ]
     ]
    }

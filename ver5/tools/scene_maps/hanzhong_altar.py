@@ -4,8 +4,11 @@
   python3 ver5/tools/scene_maps/hanzhong_altar.py
 
 Format 2 (internal/scenemap): 33 x 56 game cells (u = 0..32, central spine u = 16; v = 0..55), with generous
-padding (MU = 8, MV = 12 north / 6 south -> origin [-16, -24]) so mountains, pines and flag forests clear the
+padding (MU = 8 west / 11 east, MV = 15 north / 5 south -> origin [-16, -30]) so the flag forests and tents clear the
 4-tier concentric altar cleanly from all four viewer turns (TestLevelsCoverOnlyWhatStandsBehind).
+
+The whole ground is paved: brick (Q) to the board's edges, the grey stone plazas (i) and the red carpet (C) laid on
+it. No grass, mountains or trees: the altar stands in a built court.
 """
 import json
 import math
@@ -16,13 +19,13 @@ GFX = Path(__file__).resolve().parents[2] / 'assets/graphics'
 ID = 'S_hanzhong_altar'
 
 W, H = 33, 56
-MU_W, MU_E = 8, 8
-MV_N, MV_S = 11, 5
+MU_W, MU_E = 8, 11
+MV_N, MV_S = 15, 5
 ou, ov = -2 * MU_W, -2 * MV_N
 cols = 2 * (W + MU_W + MU_E)
 rows = 2 * (H + MV_N + MV_S)
 
-ground = [['.'] * cols for _ in range(rows)]
+ground = [['Q'] * cols for _ in range(rows)]
 height = [['0'] * cols for _ in range(rows)]
 
 
@@ -40,13 +43,11 @@ def set_h(u0, u1, v0, v1, ch):
                 height[V - ov][U - ou] = ch
 
 
-# 1. South military assembly ground (v = 27..55)
-set_g(-4, 69, 54, 115, 'd')
+# 1. South military assembly ground (v = 27..55), brick like the rest of the court
 # 7-cell stone-paved avenue (u = 13..19 -> U = 26..39) running to the south board edge
 set_g(26, 39, 54, rows + ov - 1, 'i')
 
 # 2. Mid officials stone plaza (u = 2..30, v = 14..26)
-set_g(0, 65, 26, 54, 'd')
 set_g(4, 61, 28, 53, 'i')
 
 # 3. Concentric 4-Tier Imperial Stone Altar (0 -> 8 -> 16 -> 24 -> 32px, every step = 8px!)
@@ -155,30 +156,6 @@ for v in (22, 27, 32, 37, 42, 47, 52):
 for v in (15, 19):
     put('command_tent', -4.5, v)
     put('command_tent', 36.5, v)
-
-# North Hanzhong Great Mountain Range backdrop (set well north at v <= -7 to clear altar from all 4 turns!)
-for name, u, v in (
-    ('sc_mtn_cliff_0', -5.0, -7.0),
-    ('sc_mtn_peak_0', 0.5, -8.5),
-    ('sc_mtn_ridge_0', 6.5, -9.0),
-    ('sc_mtn_peak_1', 11.5, -8.5),
-    ('sc_mtn_huge_0', 16.0, -9.5),
-    ('sc_mtn_peak_2', 21.0, -8.5),
-    ('sc_mtn_ridge_0', 26.5, -9.0),
-    ('sc_mtn_peak_0', 31.5, -8.5),
-    ('sc_mtn_cliff_1', 37.0, -7.0),
-):
-    put(name, u, v)
-
-# Pines & broad trees framing north mountain foot & outer flanks (all clear of altar)
-pines = [
-    (-5.5, 4), (-5.5, 10), (-3.5, -2.0), (0.0, -5.0), (5.0, -6.2), (10.5, -6.5),
-    (21.5, -6.5), (27.0, -6.2), (32.0, -5.0), (35.5, -2.0), (37.5, 4), (37.5, 10),
-    (-3.0, 57.5), (2.0, 58), (7.0, 58.5), (25.0, 58.5), (30.0, 58), (35.0, 57.5),
-]
-for i, (u, v) in enumerate(pines):
-    name = 'stree_pine_0' if i % 3 == 0 else ('stree_pine_1' if i % 3 == 1 else 'stree_broad_0')
-    put(name, u, v)
 
 art = {
     'id': ID,

@@ -2,6 +2,7 @@ package gui
 
 import (
 	"fmt"
+	"maps"
 	"math"
 	"slices"
 	"strconv"
@@ -20,10 +21,7 @@ func TestSceneWalksStayOnOpenGround(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
-	if err != nil {
-		t.Fatal(err)
-	}
+	d := sceneDemo(t)
 	a := d.g.assets
 	ids := make([]string, 0, len(book.Scenes))
 	for id := range book.Scenes {
@@ -141,4 +139,101 @@ func sceneWalkProblems(def *scenes.Scene, m *scenemap.Map, walk *scenemap.Walk, 
 		}
 	}
 	return out
+}
+
+// TestSceneWalksGoRoundPeople walks every scene's moves the way the scene screen does (roundPeople) and fails one that
+// still leads through somebody who stands there: they stand in the only way, so the place of one or the other has to
+// change. An event that opens on a walk's stage is walked among the people of the walk too, who stay on it.
+func TestSceneWalksGoRoundPeople(t *testing.T) {
+	book, err := scenes.Load("../../assets/scenes")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := sceneDemo(t).g
+	total, round := 0, 0
+	walk := func(where string, def *scenes.Scene, first int, pos map[string][2]float64) {
+		if art := g.assets.Maps[def.Map]; art != nil {
+			n, r, bad := movesThroughPeople(newExitGround(art, g.assets.SceneRules), def, first, pos)
+			total, round = total+n, round+r
+			for _, b := range bad {
+				t.Errorf("%s %s", where, b)
+			}
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(book.Scenes)) {
+		def, pos := book.Scenes[id], map[string][2]float64{}
+		for key, c := range def.Cast {
+			if !c.Off && len(c.At) == 2 {
+				pos[key] = [2]float64{c.At[0], c.At[1]}
+			}
+		}
+		walk(id, def, 0, pos)
+	}
+	for _, e := range adoptedEdges(t) {
+		if starts, plan := eventWalks(g, e); len(starts) > 0 {
+			walks, pos := plan(starts[0])
+			for _, w := range walks {
+				pos[w.key] = w.to
+			}
+			walk(e.desc, e.def, e.at, pos)
+		}
+	}
+	t.Logf("%d of %d walks go round somebody", round, total)
+}
+
+// movesThroughPeople plays the moves of the scene's nodes from first on, with the people standing at pos: how many
+// there are, how many go round somebody, and those that lead through somebody all the same. A stroke (Ease) goes
+// straight by intent, and those who move in the same beats are left out.
+func movesThroughPeople(gr *exitGround, def *scenes.Scene, first int, pos map[string][2]float64) (total, round int, out []string) {
+	for _, node := range def.Nodes[first:] {
+		for li, line := range def.Beats[node] {
+			for _, group := range line {
+				moved := map[string]bool{}
+				for _, st := range group {
+					for _, p := range [][]float64{st.Enter, st.Place} {
+						if len(p) == 2 {
+							pos[st.Actor] = [2]float64{p[0], p[1]}
+						}
+					}
+					if len(st.Move) == 2 || len(st.Patrol) == 2 {
+						moved[st.Actor] = true
+					}
+				}
+				still, at := map[string][2]float64{}, [][2]float64{}
+				for k, p := range pos {
+					if !moved[k] {
+						still[k], at = p, append(at, p)
+					}
+				}
+				for _, st := range group {
+					from, on := pos[st.Actor]
+					if len(st.Move) != 2 || !on {
+						continue
+					}
+					pos[st.Actor] = [2]float64{st.Move[0], st.Move[1]}
+					if st.Ease != "" {
+						continue
+					}
+					w := &placeWalk{key: st.Actor, from: from, to: from}
+					for _, c := range append(slices.Clone(st.Via), st.Move) {
+						w.path = append(w.path, scenePath(w.to[0], w.to[1], c[0], c[1])...)
+						w.to = [2]float64{c[0], c[1]}
+					}
+					total++
+					if way := gr.roundPeople(from, w.path, at); way != nil {
+						round, w.path = round+1, way
+					}
+					if b := brushes(w, nil, still); len(b) > 0 {
+						out = append(out, fmt.Sprintf("%s line %d: %s, walking from %v to %v, walks through %v", node, li, st.Actor, from, w.to, b))
+					}
+				}
+				for _, st := range group {
+					if st.Exit {
+						delete(pos, st.Actor)
+					}
+				}
+			}
+		}
+	}
+	return total, round, out
 }

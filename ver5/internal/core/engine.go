@@ -1889,10 +1889,9 @@ func (e *Engine) clearBattle() {
 
 // SpawnPreview uses the battle initialization path for editor stat previews.
 func SpawnPreview(d *content.Data, stage string, sp content.Spawn) UnitView {
-	e := fromState(d, State{Difficulty: "normal", Stage: -1})
+	e := fromState(d, State{Difficulty: "normal", Stage: d.StageIndex(stage)})
 	u := e.spawn(sp.Character, sp.Character, "enemy", sp.X, sp.Y, sp)
 	c := e.char(u.Character)
-	c.Level = d.SpawnLevel(d.StageOrder(stage), sp)
 	return UnitView{Unit: *u, Name: e.name(c), Class: c.Class, Def: c.Def, Shoot: e.shootClass(u), Weapon: e.weaponType(u), Mount: e.mount(u), Level: c.Level, Stats: e.stats(u), Traits: e.traits(c), Skills: e.unitSkills(u)}
 }
 

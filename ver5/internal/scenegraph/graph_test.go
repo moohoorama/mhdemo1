@@ -470,6 +470,23 @@ func TestAShopWithNewStockIsAnnouncedNearItsDoor(t *testing.T) {
 		assert.Empty(t, before)
 		assert.Empty(t, shopIssues(d, "w", "w/street", x.Areas["street"], x))
 	})
+	t.Run("a door in the building's right-hand side opens to the SE", func(t *testing.T) {
+		at := func(at [2]int, face string) []Issue {
+			d, x := shopWalk(good(), "iron")
+			street := x.Areas["street"]
+			street.Exits[0].Object, street.Exits[0].Face = &[2]int{8, 10}, "NW"
+			street.People["외치는 사람"].At, street.People["외치는 사람"].Face = at, face
+			return shopIssues(d, "w", "w/street", street, x)
+		}
+		assert.Empty(t, at([2]int{10, 8}, "SE"), "beside the door, turned to the street")
+		assert.Empty(t, at([2]int{11, 11}, "SW"), "in front of it, turned down the street")
+		issues := at([2]int{6, 10}, "SE")
+		require.Len(t, issues, 1)
+		assert.Contains(t, issues[0].Msg, "건물 뒤")
+		issues = at([2]int{10, 8}, "NE")
+		require.Len(t, issues, 1)
+		assert.Contains(t, issues[0].Msg, "길(SE·SW)")
+	})
 	t.Run("a crier standing inside the shop", func(t *testing.T) {
 		d, x := shopWalk(nil, "iron")
 		x.Areas["smithy"].People["점원#1"] = good()

@@ -172,8 +172,8 @@ func (b *titleBaimenState) dispose() {
 // Sky Piercer halberd (and a wind-fluttered plume frame) directly from the loaded
 // lubu_foot_halberd and lubu sheets in CPU memory.
 func (g *Game) buildBaimenLubuSprites() (Sprite, Sprite) {
-	footSheet := g.assets.Lib.Sheet("lubu_foot_halberd")
-	mountSheet := g.assets.Lib.Sheet("lubu")
+	footSheet := g.assets.Lib.Sheet(g.reel.reel.Baimen.Foot)
+	mountSheet := g.assets.Lib.Sheet(g.reel.reel.Baimen.Mount)
 	if footSheet == nil {
 		return Sprite{}, Sprite{}
 	}
@@ -326,7 +326,7 @@ func (b *titleBaimenState) draw(dst *ebiten.Image, g *Game, sec float64) {
 		sy := rainRng.IntN(baimenCanvasH)
 		length := 3 + rainRng.IntN(11)
 		age := (step + rainRng.IntN(18)) % 18
-		rx := ((sx - 5*age) % baimenCanvasW + baimenCanvasW) % baimenCanvasW
+		rx := ((sx-5*age)%baimenCanvasW + baimenCanvasW) % baimenCanvasW
 		ry := (sy + 17*age) % baimenCanvasH
 		alpha := (24 + rainRng.IntN(80)) * min(3, min(age, 18-age)) / 3
 		drawNativeSlantLine(b.canvas, float64(rx), float64(ry), -float64(length/3), float64(length), color.NRGBA{207, 234, 255, uint8(alpha)})

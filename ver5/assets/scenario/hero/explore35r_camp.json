@@ -21,7 +21,7 @@
     "유비": {
      "At": [
       24,
-      14
+      18
      ],
      "Face": "SW",
      "Sortie": {
@@ -118,7 +118,7 @@
       27
      ],
      "Face": "NE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "dingjun_depot"
     },

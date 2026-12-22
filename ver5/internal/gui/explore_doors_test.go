@@ -17,9 +17,7 @@ import (
 // faces in town, and it and the two small tiles inside it are open ground. Arriving, the hero faces into the room,
 // and back in town out of the door.
 func TestExploreDoorsMatchInside(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
-	require.NoError(t, err)
-	g := d.g
+	g := sceneDemo(t).g
 	opposite := map[string]string{"NE": "SW", "SW": "NE", "NW": "SE", "SE": "NW"}
 	doors := 0
 	for _, name := range slices.Sorted(maps.Keys(g.S.Data.Explores)) {
@@ -78,9 +76,7 @@ func TestExploreDoorsMatchInside(t *testing.T) {
 // leaving actor walks straight through, are open ground of one level where they lie on the map (a building's door:
 // its own tile).
 func TestMapExitsOpen(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
-	require.NoError(t, err)
-	g := d.g
+	g := sceneDemo(t).g
 	n := 0
 	for _, id := range slices.Sorted(maps.Keys(g.assets.Maps)) {
 		art := g.assets.Maps[id]

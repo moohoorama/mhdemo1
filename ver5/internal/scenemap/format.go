@@ -36,6 +36,9 @@ type Map struct {
 	Exits []Exit `json:"exits,omitempty"`
 	// Grass turns the map's grass toward its climate (content.GrassTint); nil keeps the tileset's.
 	Grass *content.GrassTint `json:"grass,omitempty"`
+	// Bank sinks the water below the land: the land's faces over it are drawn with the pictures bank_<Bank>_*
+	// (../assets_candidate/tools/gen_pixel_shore.py). Empty leaves water and land level.
+	Bank string `json:"bank,omitempty"`
 }
 
 // Object stands with its anchor DX, DY canvas pixels from the centre of small tile (U, V), its pictures multiplied by
@@ -198,6 +201,9 @@ func (m *Map) Encode() ([]byte, error) {
 			return nil, err
 		}
 		b.WriteString(",\n")
+	}
+	if m.Bank != "" {
+		fmt.Fprintf(&b, " \"bank\": %q,\n", m.Bank)
 	}
 	rows := func(r []string) func(int) any { return func(i int) any { return r[i] } }
 	if err := list("ground", len(m.Ground), rows(m.Ground), false); err != nil {

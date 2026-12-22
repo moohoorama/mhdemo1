@@ -43,6 +43,7 @@ def main():
     ap.add_argument('--sounds', action='append', default=[])
     ap.add_argument('--no-music', action='store_true')
     ap.add_argument('--crop', help='w:h:x:y of the capture to keep, before scaling to 960 wide')
+    ap.add_argument('--keep-video', action='store_true', help='leave the picture as captured: full size, not encoded again')
     a = ap.parse_args()
     dirs = [Path(d) for d in a.sounds] + [ROOT / 'assets/sounds']
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.video], capture_output=True, text=True).stdout)
@@ -88,8 +89,9 @@ def main():
         mix *= .98 / peak
     wav = Path(a.out).with_suffix('.wav')
     wavfile.write(wav, SR, (mix * 32767).astype(np.int16))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.video, '-i', str(wav), '-map', '0:v', '-map', '1:a',
-                    '-c:v', 'libx264', '-crf', '30', '-preset', 'slow', '-vf', (f'crop={a.crop},' if a.crop else '') + 'scale=960:-2', '-pix_fmt', 'yuv420p',
+    picture = ['-c:v', 'copy'] if a.keep_video else [
+        '-c:v', 'libx264', '-crf', '30', '-preset', 'slow', '-vf', (f'crop={a.crop},' if a.crop else '') + 'scale=960:-2', '-pix_fmt', 'yuv420p']
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.video, '-i', str(wav), '-map', '0:v', '-map', '1:a', *picture,
                     '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', a.out], check=True)
     wav.unlink()
     print(a.out)

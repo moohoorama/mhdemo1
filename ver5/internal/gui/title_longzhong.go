@@ -16,21 +16,21 @@ const titleLongzhongFrames = 480
 // longzhongSceneDef builds the real-time Longzhong (융중의 봄) title scene:
 // Liu Bei waiting at the cottage yard while Guan Yu and Zhang Fei wait on the road,
 // matching c24-c05 on S_vil_peace with spring grass tint.
-func longzhongSceneDef() *scenes.Scene {
+func longzhongSceneDef(names [3]string) *scenes.Scene {
 	return &scenes.Scene{
 		Map:   "S_vil_peace",
 		Nodes: []string{"title-longzhong"},
 		Grass: &content.GrassTint{Sat: 1.1, Val: 1},
 		Cast: map[string]scenes.Actor{
-			"유비": {At: []float64{4, 2}, Face: "NE", Hold: true},
-			"관우": {At: []float64{5, 4}, Face: "NE", Hold: true},
-			"장비": {At: []float64{4, 4}, Face: "NE", Hold: true},
+			names[0]: {At: []float64{4, 2}, Face: "NE", Hold: true},
+			names[1]: {At: []float64{5, 4}, Face: "NE", Hold: true},
+			names[2]: {At: []float64{4, 4}, Face: "NE", Hold: true},
 		},
 	}
 }
 
 func (g *Game) openLongzhong() {
-	def := longzhongSceneDef()
+	def := longzhongSceneDef(g.reel.reel.Longzhong)
 	g.openScene(def)
 	g.scene.node, g.scene.held = def.Nodes[0], map[string]bool{}
 	g.scene.fade = 0
@@ -43,7 +43,8 @@ func (g *Game) drawLongzhong(dst *ebiten.Image) {
 	if s == nil || g.field == nil {
 		return
 	}
-	yu := s.actors["유비"]
+	names := g.reel.reel.Longzhong
+	yu := s.actors[names[0]]
 	if yu == nil {
 		return
 	}
@@ -70,7 +71,7 @@ func (g *Game) drawLongzhong(dst *ebiten.Image) {
 	phase := float64(f) / titleLongzhongFrames
 
 	var original [3]*sprite.Art
-	names := [...]string{"유비", "관우", "장비"}
+
 	for i, name := range names {
 		v := s.actors[name]
 		if v == nil || v.art == nil {

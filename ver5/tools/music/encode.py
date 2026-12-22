@@ -51,7 +51,7 @@ def played():
     out = set(names(json.loads((ROOT / 'assets/music/music.json').read_text())))
     for f in (ROOT / 'assets/scenes').glob('*.json'):
         out |= set(scene_music(json.loads(f.read_text())))
-    return sorted(t for t in out if t)
+    return sorted(t for t in out if t.strip('-'))
 
 
 def main():

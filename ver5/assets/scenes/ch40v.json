@@ -11,7 +11,7 @@
     "관우": {"At": [8.25, 8.25], "Face": "NW"},
     "방통": {"At": [3.75, 9.75], "Face": "NE"},
     "서서": {"At": [8.25, 9.75], "Face": "NW"},
-    "전령": {"At": [6.25, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "messenger"}
+    "전령": {"At": [6.25, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c40v-a03": [
@@ -41,9 +41,9 @@
    "Music": "quiet-water",
    "Nodes": ["c40v-out", "c40v-o01", "c40v-o02", "c40v-o03", "c40v-o04"],
    "Cast": {
-    "조운": {"At": [9.75, 9.75], "Face": "NW"},
-    "관우": {"At": [8.25, 9.75], "Face": "SE"},
-    "관평": {"At": [7.25, 10.75], "Face": "NE"}
+    "조운": {"At": [10, 9], "Face": "NW"},
+    "관우": {"At": [8, 9], "Face": "SE"},
+    "관평": {"At": [7, 10], "Face": "NE"}
    },
    "Beats": {
     "c40v-o03": [
@@ -61,7 +61,7 @@
     "유비": {"At": [10.75, 8.25], "Face": "SW"},
     "제갈량": {"At": [9.25, 9.75], "Face": "NE"},
     "조운": {"At": [12.25, 9.75], "Face": "NW"},
-    "전령": {"At": [10.75, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "messenger"}
+    "전령": {"At": [10.75, 11.75], "Face": "NE", "Faction": "shu", "Sprite": "light_infantry"}
    },
    "Beats": {
     "c40v-r01": [
@@ -76,20 +76,20 @@
    "Music": "quiet-water",
    "Nodes": ["c40v-after", "c40v-b01", "c40v-b02", "c40v-b03", "c40v-b04", "c40v-b05", "c40v-b06", "c40v-b07"],
    "Cast": {
-    "유비": {"At": [4.75, 3.75], "Face": "SW"},
-    "조운": {"At": [6.25, 4.25], "Face": "NW"},
-    "제갈량": {"At": [3.25, 4.25], "Face": "SE"},
-    "방통": {"At": [4.75, 5.25], "Face": "NE"}
+    "유비": {"At": [4, 3], "Face": "SW"},
+    "조운": {"At": [6, 4], "Face": "NW"},
+    "제갈량": {"At": [2, 4], "Face": "SE"},
+    "방통": {"At": [4, 5], "Face": "NE"}
    },
    "Beats": {
     "c40v-b02": [
      [
-      [{"Actor": "제갈량", "Move": [3.75, 4.25], "Face": "SE"}]
+      [{"Actor": "제갈량", "Move": [3, 4], "Face": "SE"}]
      ]
     ],
     "c40v-b06": [
      [
-      [{"Actor": "유비", "Face": "SW", "Emote": "exclaim"}]
+      [{"Actor": "유비", "Face": "SW", "Emote": "!"}]
      ]
     ]
    }

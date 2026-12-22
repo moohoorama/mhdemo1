@@ -63,9 +63,9 @@
    "Music": "suno-intrigue",
    "Nodes": ["c28r-wall-stealth", "c28r-w01", "c28r-w02", "c28r-w03", "c28r-w04"],
    "Cast": {
-    "조운": {"At": [3, 0], "Face": "SW"},
-    "유비군#1": {"At": [1, 0], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
-    "유비군#2": {"At": [6, 0], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
+    "조운": {"At": [3, 2], "Face": "SW"},
+    "유비군#1": {"At": [1, 3], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
+    "유비군#2": {"At": [5, 3], "Face": "SW", "Faction": "shu", "Sprite": "archer"},
     "주유": {"At": [3, 5], "Face": "NE"},
     "정보": {"At": [2, 5], "Face": "NE"},
     "여몽": {"At": [4, 5], "Face": "NE"}
@@ -132,7 +132,7 @@
     ],
     "c28r-b06": [
      [
-      [{"Actor": "노숙", "Move": [4, 10], "Exit": true, "Face": "SW"}]
+      [{"Actor": "노숙", "Move": [4, 7], "Exit": true, "Face": "SW"}]
      ]
     ],
     "c28r-b07": [

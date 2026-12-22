@@ -79,7 +79,7 @@
       21
      ],
      "Face": "SE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "dingjun_depot"
     },

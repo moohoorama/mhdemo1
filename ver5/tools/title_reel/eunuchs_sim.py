@@ -6,7 +6,8 @@
                                         prone corpse (Pose='lie') -> surrounding eunuchs also pop '!' in shock ->
                                         non-combat Yuan Shao (yuanshao_noncombat) & Yuan Shu command soldiers storming
                                         in from SW -> ongoing melee with hit effects (no white block ovals, no unit
-                                        pass-through/vanish) while one eunuch stutter-backs then bolts NE into palace.
+                                        pass-through/vanish) while one eunuch stutter-backs, bolts NE to the shut
+                                        palace gate, then flees SE along the palace front out of the circle.
   3. eunuchs3 (S_title_eunuchs_hall)  : Y-shaped palace interior with solid 3D imperial indoor walls (iwall height 8)
                                         occluding the upper corridor -> talk during constant scroll -> detour SE -> exit NE.
   4. eunuchs4 (S_title_eunuchs_escape): Towering height-4 Luoyang city wall with SW city gate visible -> royal party
@@ -176,9 +177,14 @@ def build_eunuchs2(Shot, ROOT):
     for ts, pos in ((5.30, [6, 17]), (6.10, [6, 16]), (6.90, [6, 15]), (7.65, [6, 14])):
         g.append(dict(Actor='환관#1', Move=pos, Ease='line', Speed=.55, Face='SW', After=r2(ts), Free=True))
 
-    # 8.25s+: Near screen center, 환관#1 pops '!!' and bolts rapidly NE straight into the grand palace_gate!
+    # 8.25s+: Near screen center, 환관#1 pops '!!' and bolts rapidly NE up to the grand palace_gate (10.0s)
     g.append(dict(Actor='환관#1', Emote='!!', After=8.25))
-    g.append(dict(Actor='환관#1', Move=[6, 4], Ease='line', Speed=1.70, After=8.35, Exit=True, Free=True))
+    g.append(dict(Actor='환관#1', Move=[6, 4], Ease='line', Speed=1.70, After=8.35, Free=True))
+    # 10.05s+: the gate is shut — he looks back at the melee, then runs out of the pillared forecourt and SE along
+    #          the palace front, past the circle's rim (nobody fades out in the middle of the shot)
+    g.append(dict(Actor='환관#1', Emote='!', After=10.05))
+    g.append(dict(Actor='환관#1', Face='SW', After=10.2))
+    g.append(dict(Actor='환관#1', Via=[[6, 8]], Move=[22, 8], Speed=1.80, After=10.45, Free=True))
 
     g.append(dict(Wait=12.8))
     s.extra['End'] = 12.1

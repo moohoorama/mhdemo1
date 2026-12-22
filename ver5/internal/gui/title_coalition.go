@@ -40,6 +40,7 @@ type titleCoalitionState struct {
 	back      []coalitionActor
 	front     []coalitionActor
 	banners   map[string][]*ebiten.Image // faction + h -> 16 waving frames
+	leader    string
 	swordImg  *ebiten.Image
 	braziers  [2][2]float64
 	tents     [2][2]float64
@@ -88,15 +89,9 @@ func (g *Game) newTitleCoalition() *titleCoalitionState {
 	c.swordImg = buildYuanShaoSword()
 
 	// Pre-render 16 waving frames per faction+height for crisp, zero-GC banner playback.
-	factionHex := map[string]string{
-		"yuan":    "#e1a03b",
-		"han":     "#9d8a74",
-		"wu":      "#cd5042",
-		"gongsun": "#e3e7ec",
-		"wei":     "#246dc2",
-		"shu":     "#71a442",
-	}
-	for f, hx := range factionHex {
+	cast := &g.reel.reel.Coalition
+	c.leader = cast.Leader.ID
+	for f, hx := range cast.Banners {
 		col := hexColor(hx)
 		for _, h := range []int{30, 44} {
 			key := f + ":" + string(rune('0'+h))
@@ -114,7 +109,7 @@ func (g *Game) newTitleCoalition() *titleCoalitionState {
 		px, py := coalProj(u, v, z)
 		var art *sprite.Art
 		if id == faction {
-			art = g.assets.Lib.Art("light_infantry", g.palette(faction, content.Look{}))
+			art = g.assets.Lib.Art(cast.Infantry, g.palette(faction, content.Look{}))
 		} else {
 			var look content.Look
 			if ch, ok := g.S.Data.Characters[id]; ok {
@@ -135,64 +130,41 @@ func (g *Game) newTitleCoalition() *titleCoalitionState {
 		})
 	}
 
-	left := []string{"yuanshu", "sunjian", "kongrong", "taoqian", "gongsunzan"}
-	leftFac := []string{"yuan", "wu", "han", "han", "gongsun"}
-	right := []string{"caocao", "xiahoudun", "liubei", "guanyu", "zhangfei"}
-	for i := range 5 {
-		v := 78.0 + 32*float64(i)
-		addPerson(-64, v, 0, left[i], leftFac[i], "SE")
-		fac := "shu"
-		if i < 2 {
-			fac = "wei"
+	for i, l := range cast.Left {
+		r := cast.Right[i]
+		v := 78. + 32*float64(i)
+		addPerson(-64, v, 0, l.ID, l.Faction, "SE")
+		addPerson(64, v+160, 0, r.ID, r.Faction, "NW")
+	}
+	addPerson(0, 14, 38, cast.Leader.ID, cast.Leader.Faction, "SW")
+	for i, r := range cast.ExtraRight {
+		if i < len(cast.ExtraLeft) {
+			l := cast.ExtraLeft[i]
+			addPerson(-64, 238+32*float64(i), 0, l.ID, l.Faction, "SE")
 		}
-		addPerson(64, v+160, 0, right[i], fac, "NW")
-	}
-	addPerson(0, 14, 38, "yuanshao", "yuan", "SW")
-
-	extraLeft := []string{"official_purple", "military_officer_gold", "veteran_officer_crimson", "official_green", "military_officer_white", "official_blue"}
-	extraLeftFac := []string{"han", "yuan", "wu", "shu", "gongsun", "wei"}
-	extraRight := []string{"military_officer_purple", "veteran_officer_dark", "official_crimson", "military_officer_green", "veteran_officer_gold", "official_black"}
-	extraRightFac := []string{"han", "wei", "wu", "shu", "yuan", "han"}
-	for i := range 6 {
-		addPerson(-64, 238+32*float64(i), 0, extraLeft[i], extraLeftFac[i], "SE")
-		base := 78.0
-		if i >= 5 {
-			base = 238.0
+		base := 78.
+		if i >= len(cast.Right) {
+			base = 238
 		}
-		addPerson(64, base+32*float64(i), 0, extraRight[i], extraRightFac[i], "NW")
-	}
-	addPerson(64, 430, 0, "military_officer_white", "gongsun", "NW")
-	addPerson(64, 462, 0, "official_purple", "han", "NW")
-
-	leftRankFac := []string{
-		"yuan", "yuan", "yuan", "wu", "wu", "han", "han", "han", "gongsun", "gongsun",
-		"yuan", "yuan", "yuan", "yuan", "yuan", "wu", "wu", "wu", "wu", "wu",
-		"wei", "wei", "wei", "wei", "wei",
-	}
-	rightRankFac := []string{
-		"wei", "wei", "wei", "wei", "wei", "shu", "shu", "shu", "shu", "shu",
-		"han", "han", "han", "han", "han", "wu", "wu", "wu", "wu", "wu",
-		"han", "han", "han", "han", "han",
+		addPerson(64, base+32*float64(i), 0, r.ID, r.Faction, "NW")
 	}
 	for j := range 5 {
 		for i := range 25 {
 			u := 104.0 + 20*float64(j)
 			v := 40.0 + 20*float64(i)
-			addPerson(-u, v, 0, leftRankFac[i], leftRankFac[i], "SE")
-			addPerson(u, v, 0, rightRankFac[i], rightRankFac[i], "NW")
+			addPerson(-u, v, 0, cast.LeftRanks[i], cast.LeftRanks[i], "SE")
+			addPerson(u, v, 0, cast.RightRanks[i], cast.RightRanks[i], "NW")
 		}
 	}
 	for u := -60.0; u <= 60; u += 30 {
-		addPerson(u, -110, 0, "yuan", "yuan", "SW")
+		addPerson(u, -110, 0, cast.Leader.Faction, cast.Leader.Faction, "SW")
 	}
-	leftFlags := []string{"yuan", "wu", "han", "gongsun", "yuan", "wu"}
-	rightFlags := []string{"wei", "wei", "shu", "han", "wei", "wu"}
 	for i := range 6 {
-		addFlag(-226, 76+60*float64(i), 0, 30, leftFlags[i])
-		addFlag(226, 76+60*float64(i), 0, 30, rightFlags[i])
+		addFlag(-226, 76+60*float64(i), 0, 30, cast.LeftFlags[i])
+		addFlag(226, 76+60*float64(i), 0, 30, cast.RightFlags[i])
 	}
-	addFlag(-59, -35, 38, 44, "yuan")
-	addFlag(59, -35, 38, 44, "yuan")
+	addFlag(-59, -35, 38, 44, cast.Leader.Faction)
+	addFlag(59, -35, 38, 44, cast.Leader.Faction)
 
 	// Deterministic animation phase/cadence per soldier and banner.
 	rng := newCoalRNG(478)
@@ -406,7 +378,7 @@ func (c *titleCoalitionState) drawActorList(list []coalitionActor, t float64) {
 			img := a.art.Frame(a.face, "idle", frame)
 			drawNativeSprite(c.canvas, Sprite{img, a.art.Pivot[0], a.art.Pivot[1]}, a.px, a.py, 1)
 		}
-		if a.id == "yuanshao" && c.swordImg != nil {
+		if a.id == c.leader && c.swordImg != nil {
 			drawNativeSprite(c.canvas, Sprite{c.swordImg, 20, 32}, a.px, a.py, 1)
 		}
 	}

@@ -39,7 +39,7 @@
      ],
      [
       [{"Actor": "유비", "Face": "SW"}, {"Actor": "관우", "Face": "SW"}, {"Actor": "장비", "Face": "SW"}, {"Actor": "손건", "Face": "SW"}],
-      [{"Actor": "유비", "Move": [6, 12], "Exit": true, "Speed": 0.8}, {"Actor": "관우", "Move": [5, 12], "Exit": true, "Speed": 0.8, "After": 0.2}, {"Actor": "장비", "Move": [7, 12], "Exit": true, "Speed": 0.8, "After": 0.2}, {"Actor": "손건", "Move": [6, 13], "Exit": true, "Speed": 0.8, "After": 0.4}],
+      [{"Actor": "유비", "Move": [6, 11], "Exit": true, "Speed": 0.8}, {"Actor": "관우", "Move": [5, 11], "Exit": true, "Speed": 0.8, "After": 0.2}, {"Actor": "장비", "Move": [7, 11], "Exit": true, "Speed": 0.8, "After": 0.2}, {"Actor": "손건", "Move": [6, 11], "Exit": true, "Speed": 0.8, "After": 0.4}],
       [{"Actor": "채모", "Look": "SW"}, {"Actor": "괴월", "Look": "SW"}]
      ]
     ]
@@ -396,7 +396,7 @@
      ],
      [
       [{"Actor": "채모", "Look": "NW"}],
-      [{"Actor": "채모", "Move": [6, 12], "Exit": true}]
+      [{"Actor": "채모", "Move": [6, 11], "Exit": true}]
      ]
     ]
    }

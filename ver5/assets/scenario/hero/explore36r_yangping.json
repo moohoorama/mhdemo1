@@ -118,7 +118,7 @@
       26
      ],
      "Face": "SW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "dingjun_depot"
     },

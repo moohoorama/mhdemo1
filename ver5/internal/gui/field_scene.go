@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/colorm"
 	"github.com/hajimehoshi/ebiten/v2/vector"
 	"srpg/internal/scenemap"
 )
@@ -56,7 +57,7 @@ func (f *Field) makeScenePlan() error {
 		if img == nil {
 			continue
 		}
-		fl := sceneFlat{sheet: sheetFor(img), src: img.Bounds(), rect: f.planRect(d, ox, oy), color: noTint, water: isWater}
+		fl := sceneFlat{sheet: sheetFor(img), src: img.Bounds(), rect: f.planRect(d, ox, oy), color: noTint, water: isWater, puddle: strings.HasPrefix(d.Name, "puddle")}
 		if d.Kind == scenemap.DrawFlood {
 			fl.sheet, fl.flood = f.A.floodAtlas(), d.Tile+1
 		}
@@ -265,6 +266,7 @@ type sceneFlat struct {
 	color  [4]float32
 	clip   []image.Point
 	water  bool              // a water tile: the water frame of the moment instead of src
+	puddle bool              // holds the sky's light: not darkened with the ground under black clouds
 	flood  int               // a flood tile + 1 (scenemap.DrawFlood): its frame of the moment on floodAtlas; 0 for none
 	frames []image.Rectangle // ground put together with water (makeSceneGround): its src at each water frame
 }
@@ -283,6 +285,10 @@ func (f *Field) drawSceneFlat(dst *ebiten.Image, frame int) {
 	geo.Translate(1.0/512, 1.0/512)
 	b := &f.batch
 	b.begin(dst, ebiten.BlendSourceOver)
+	dim := [3]float32{1, 1, 1}
+	if f.night.storm {
+		dim = stormGround
+	}
 	for i := range f.sceneFlat {
 		fl := &f.sceneFlat[i]
 		if !f.DrawBounds.Empty() && !fl.rect.Overlaps(f.DrawBounds) {
@@ -297,17 +303,21 @@ func (f *Field) drawSceneFlat(dst *ebiten.Image, frame int) {
 			src = fl.frames[frame%len(fl.frames)]
 		}
 		b.use(sheet)
+		tint := fl.color
+		if !fl.puddle {
+			tint = [4]float32{tint[0] * dim[0], tint[1] * dim[1], tint[2] * dim[2], tint[3]}
+		}
 		if fl.clip == nil {
 			x0, y0 := geo.Apply(float64(fl.rect.Min.X), float64(fl.rect.Min.Y))
 			x1, y1 := geo.Apply(float64(fl.rect.Max.X), float64(fl.rect.Max.Y))
-			b.quad(x0, y0, x1, y1, src, fl.color)
+			b.quad(x0, y0, x1, y1, src, tint)
 			continue
 		}
 		n := uint32(len(b.vs))
 		for _, p := range fl.clip {
 			x, y := geo.Apply(float64(fl.rect.Min.X+p.X), float64(fl.rect.Min.Y+p.Y))
 			b.vs = append(b.vs, ebiten.Vertex{DstX: float32(x), DstY: float32(y), SrcX: float32(src.Min.X + p.X), SrcY: float32(src.Min.Y + p.Y),
-				ColorR: fl.color[0], ColorG: fl.color[1], ColorB: fl.color[2], ColorA: fl.color[3]})
+				ColorR: tint[0], ColorG: tint[1], ColorB: tint[2], ColorA: tint[3]})
 		}
 		for j := 2; j < len(fl.clip); j++ { // a fan from the first corner: the clip is convex
 			b.is = append(b.is, n, n+uint32(j-1), n+uint32(j))
@@ -583,7 +593,11 @@ func (f *Field) drawSceneLevels(items []drawItem) []drawItem {
 			l := &f.levels[i-1]
 			op := &ebiten.DrawImageOptions{}
 			f.renderOp(f.Canvas, op)
-			f.Canvas.DrawImage(l.top, op)
+			if f.night.storm {
+				colorm.DrawImage(f.Canvas, l.top, stormBackdrop(), &colorm.DrawImageOptions{GeoM: op.GeoM, Filter: op.Filter})
+			} else {
+				f.Canvas.DrawImage(l.top, op)
+			}
 			clipOp := &ebiten.DrawImageOptions{Blend: ebiten.BlendDestinationIn}
 			f.renderOp(l.shadows, clipOp)
 			l.shadows.DrawImage(l.top, clipOp)

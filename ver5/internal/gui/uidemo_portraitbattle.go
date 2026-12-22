@@ -108,7 +108,10 @@ func demoPortraitBattle(d *Demo) error {
 		switch f {
 		case 25:
 			g.camY -= 520 // the officer would stand behind the sheet: selecting brings the camera up
+		case 20:
+			g.layers.tileCell = hoverCell{x: 4, y: 13, ok: true}
 		case 30:
+			g.layers.tileCell = hoverCell{}
 			u := g.unitView(g.S.View(), actor)
 			g.mapClick(u.X, u.Y)
 		case 70:

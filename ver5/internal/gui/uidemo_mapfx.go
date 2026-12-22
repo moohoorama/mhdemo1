@@ -83,14 +83,14 @@ func demoMapFX(d *Demo) error {
 		}
 		paint(2, 4, state, 'F') // fire on the wall
 		paint(5, 4, state, 'e')
-		for _, y := range []int{2, 8, 11} { // three bridges over a river dug for them
+		for _, y := range []int{2, 5, 11} { // three bridges over a river dug for them
 			paint(17, y, ground, 'w')
 			paint(18, y, ground, 'w')
 			paint(17, y, structure, 'b')
 			paint(18, y, structure, 'b')
 		}
-		paint(17, 8, state, 'd')
-		paint(18, 8, state, 'd')
+		paint(17, 5, state, 'd')
+		paint(18, 5, state, 'd')
 		paint(17, 11, state, 'x')
 		paint(18, 11, state, 'x')
 	})

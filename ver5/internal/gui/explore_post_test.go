@@ -16,15 +16,17 @@ import (
 // postReach is how far, in small tiles, a person may stand from the footprint of the object they keep (Post).
 const postReach = 3
 
+// frontGateReach is the same for someone inside a gate of a front wall: standing any closer, the wall hides them
+// (TestExplorePeopleAreSeen).
+const frontGateReach = 5
+
 // postNames are the words of a shown name that say the person keeps a gate or a door: they must name it by Post.
 var postNames = []string{"문지기", "궁문", "성문"}
 
 // A person who belongs to a building names it by Post, and stands beside it: within postReach small tiles of its
-// footprint. Gate guards and doorkeepers on a street (a map with buildings' doors) must have one.
+// footprint (frontGateReach inside a front gate). Gate guards and doorkeepers on a street (a map with buildings' doors) must have one.
 func TestExplorePeopleStandByTheirPost(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
-	require.NoError(t, err)
-	g := d.g
+	g := sceneDemo(t).g
 	for _, name := range slices.Sorted(maps.Keys(g.S.Data.Explores)) {
 		x := g.S.Data.Explores[name]
 		for _, aid := range slices.Sorted(maps.Keys(x.Areas)) {
@@ -51,8 +53,13 @@ func TestExplorePeopleStandByTheirPost(t *testing.T) {
 				}
 				u, v := float64(p.At[0])+.5, float64(p.At[1])+.5
 				gap := math.Max(math.Max(box[0]-u, u-box[2]), math.Max(box[1]-v, v-box[3]))
-				assert.LessOrEqual(t, gap, float64(postReach), "%s/%s: %s at %v stands %.1f small tiles from the %s it keeps at %v",
-					name, aid, key, p.At, gap, art.SceneMap.Objects[int(box[4])].Name, *p.Post)
+				post := art.SceneMap.Objects[int(box[4])].Name
+				reach := postReach
+				if strings.HasPrefix(post, "sgate") && (u < box[0] || v < box[1]) {
+					reach = frontGateReach
+				}
+				assert.LessOrEqual(t, gap, float64(reach), "%s/%s: %s at %v stands %.1f small tiles from the %s it keeps at %v",
+					name, aid, key, p.At, gap, post, *p.Post)
 			}
 		}
 	}

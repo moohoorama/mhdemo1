@@ -178,7 +178,7 @@ func TestV6S_Learning(t *testing.T) {
 		x := v6Expect(t, "S-2-4")
 		d := v6Base(t)
 		cat := v6sCatalog(t)
-		total, learnable, equipOnly, mismatches := 0, 0, 0, 0
+		total, learnable, nonLearnable, mismatches := 0, 0, 0, 0
 		seen := map[string]bool{}
 		for _, tr := range cat.Traits {
 			for _, st := range tr.Stages {
@@ -187,7 +187,7 @@ func TestV6S_Learning(t *testing.T) {
 				if st.Learnable {
 					learnable++
 				} else {
-					equipOnly++
+					nonLearnable++
 				}
 				dt, ok := d.Traits[st.ID]
 				switch {
@@ -211,7 +211,7 @@ func TestV6S_Learning(t *testing.T) {
 		}
 		assert.Equal(t, x.Int("stages_total"), total, "catalog stages")
 		assert.Equal(t, x.Int("learnable"), learnable)
-		assert.Equal(t, x.Int("equip_only"), equipOnly)
+		assert.Equal(t, x.Int("non_learnable"), nonLearnable)
 		assert.Equal(t, x.Int("mismatches"), mismatches, "traits.json against catalog (see log)")
 
 		// D-202 식을 데이터 병종 Pool로 다시 계산한다.

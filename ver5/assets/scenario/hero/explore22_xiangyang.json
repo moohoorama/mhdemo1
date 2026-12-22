@@ -76,20 +76,20 @@
     "성문 병사#1": {
      "At": [
       1,
-      26
+      30
      ],
      "Face": "SE",
      "Sprite": "guards",
      "Faction": "neutral",
      "Post": [
       -1,
-      22
+      28
      ]
     },
     "장터 상인#1": {
      "At": [
-      22,
-      25
+      25,
+      22
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
@@ -162,8 +162,8 @@
     },
     "관청 문지기": {
      "At": [
-      26,
-      14
+      25,
+      12
      ],
      "Face": "SW",
      "Sprite": "guards",
@@ -175,7 +175,7 @@
       ]
      ],
      "Post": [
-      19,
+      24,
       8
      ]
     },
@@ -297,9 +297,9 @@
     "도구점 점원": {
      "At": [
       40,
-      32
+      29
      ],
-     "Face": "SW",
+     "Face": "SE",
      "Sprite": "commoner_man",
      "Faction": "merchant",
      "Chatter": "형주 명사들의 병법서요!|새로운 상품이오!",

@@ -45,8 +45,9 @@ var sheetWindows = map[string]bool{"party": true, "unit": true, "deputy": true, 
 // one above the other: a phone held upright.
 const sheetNarrowW = 760
 
-// sheetNarrow tells whether a sheet window w wide is narrow.
-func sheetNarrow(w int) bool { return w < sheetNarrowW }
+// sheetNarrow tells whether a sheet window w wide is laid out for a screen held upright: any portrait screen, however
+// wide (an unfolded foldable), and a window too narrow for two columns.
+func sheetNarrow(w int) bool { return portrait || w < sheetNarrowW }
 
 // sheetSize is the sheet windows' size: up to sheetMax×sheetMaxH, and a narrow one as tall as the screen allows.
 func sheetSize() (int, int) {
@@ -56,6 +57,15 @@ func sheetSize() (int, int) {
 		h = room
 	}
 	return w, h
+}
+
+// sortieRect is the sortie preparation's window: the whole safe area less a thin margin, since no map lies behind it.
+func sortieRect() image.Rectangle {
+	r := safe
+	if r.Empty() {
+		r = image.Rect(0, 0, uiW, uiH)
+	}
+	return r.Inset(8)
 }
 
 // safeHeight is the height of the safe area, the screen's when none is set.

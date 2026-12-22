@@ -6,6 +6,7 @@ import (
 	"math"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/colorm"
 	"srpg/internal/content"
 	"srpg/internal/scenemap"
 )
@@ -46,6 +47,7 @@ type nightLayers struct {
 	flat      bool             // an even wash with no lights cut out (a scene remembered)
 	// torchless: the units carry no light of their own; extra lights the frame's own (burning arrows), canvas points
 	torchless bool
+	storm     bool // under black clouds: the land greyed and blued instead of a wash (stormColor), the people less (stormPeople)
 	extra     []scenemap.Light
 	dark      *ebiten.Image // canvas-size scratch
 	light     *ebiten.Image // a soft disc: opaque at the centre, clear at the rim
@@ -85,6 +87,49 @@ func (f *Field) setBattleTime(night bool, tod string, lights []image.Point) {
 	}
 	f.night.flat = false
 	f.night.torchless = false
+	f.night.storm = false
+}
+
+// stormGround darkens the ground under black clouds, so the people stand out on it.
+var stormGround = [3]float32{.66, .60, .68}
+
+// stormColor is the light under black clouds: most of the colour gone, darker and bluer. The Xiangyang title shares it.
+func stormColor() colorm.ColorM {
+	var m colorm.ColorM
+	m.ChangeHSV(0, .61, 1)
+	m.Scale(.72, .79, .90, 1)
+	m.Translate(-.045, -.031, .012, 0)
+	return m
+}
+
+// stormPeople is the storm's light on the people alone: a little darker with their colours whole, so that armies
+// tell apart in green, teal and blue. The ground and the scenery take the rest of stormColor before them.
+var stormPeople = [3]float64{.92, .94, .97}
+
+// stormBackdrop is what the ground needs so that it comes out in stormColor once stormPeople has gone over it too.
+func stormBackdrop() colorm.ColorM {
+	m := stormColor()
+	m.Scale(1/stormPeople[0], 1/stormPeople[1], 1/stormPeople[2], 1)
+	return m
+}
+
+// recolor puts the canvas through a colour matrix.
+func (f *Field) recolor(m colorm.ColorM) {
+	n, c := &f.night, f.Canvas
+	n.scratch(c.Bounds())
+	n.dark.DrawImage(c, &ebiten.DrawImageOptions{Blend: ebiten.BlendCopy})
+	colorm.DrawImage(c, n.dark, m, &colorm.DrawImageOptions{Blend: ebiten.BlendCopy})
+}
+
+// scratch readies the canvas-size layer.
+func (n *nightLayers) scratch(b image.Rectangle) {
+	if n.dark != nil && n.dark.Bounds() == b {
+		return
+	}
+	if n.dark != nil {
+		n.dark.Deallocate()
+	}
+	n.dark = newLayer(b.Dx(), b.Dy())
 }
 
 // drawNight lays the dark over the canvas and lights it round fires, torches and units.
@@ -94,13 +139,13 @@ func (f *Field) drawNight(clockMS float64, units []*unitVis) {
 		return
 	}
 	c := f.Canvas
-	b := c.Bounds()
-	if n.dark == nil || n.dark.Bounds() != b {
-		if n.dark != nil {
-			n.dark.Deallocate()
-		}
-		n.dark = newLayer(b.Dx(), b.Dy())
+	if n.storm {
+		var m colorm.ColorM
+		m.Scale(stormPeople[0], stormPeople[1], stormPeople[2], 1)
+		f.recolor(m)
+		return
 	}
+	n.scratch(c.Bounds())
 	if n.light == nil {
 		n.light = softDisc()
 	}

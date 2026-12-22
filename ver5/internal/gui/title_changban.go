@@ -95,16 +95,17 @@ func (g *Game) newTitleChangban() *titleChangban {
 		paintAlphaEllipse(shRGBA, a.x+1, a.y, radii[a.kind]+1, 4, color.NRGBA{16, 17, 27, 99})
 	}
 
+	cast := g.reel.reel.Changban
 	c := &titleChangban{
 		field:   f,
 		canvas:  ebiten.NewImage(changbanW, changbanH),
 		shade:   ebiten.NewImageFromImage(shRGBA),
 		ox:      110 - cx,
 		oy:      202 - cy,
-		guards:  g.assets.Lib.Art("guards", nil),
-		riders:  g.assets.Lib.Art("royal_guard", nil),
+		guards:  g.assets.Lib.Art(cast.Guard, nil),
+		riders:  g.assets.Lib.Art(cast.Rider, nil),
 		leaders: map[[2]int]*sprite.Art{},
-		hero:    g.assets.Lib.Art("zhangfei_heavy_cavalry", g.palette("shu", content.Look{})),
+		hero:    g.assets.Lib.Art(cast.Hero, g.palette(cast.Faction, content.Look{})),
 	}
 
 	// Three leading Wei commanders opposite the bridge with distinct armour, mount, and trim.
@@ -142,7 +143,7 @@ func (g *Game) newTitleChangban() *titleChangban {
 			"themeC":    {ls.trim, ls.trim, ls.trim},
 			"saddle":    {ls.trim, ls.trim, ls.trim},
 		}
-		c.leaders[ls.pos] = g.assets.Lib.Art("royal_guard", pal)
+		c.leaders[ls.pos] = g.assets.Lib.Art(cast.Rider, pal)
 	}
 	return c
 }

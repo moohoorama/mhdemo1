@@ -40,7 +40,7 @@
     "관우": {"At": [3, 4], "Face": "SE"},
     "장비": {"At": [3, 5], "Face": "SE"},
     "조운": {"At": [4, 4], "Face": "SE"},
-    "손건": {"At": [1, 5], "Face": "SE"},
+    "손건": {"At": [2, 6], "Face": "SE"},
     "주검#1": {"At": [6, 4], "Face": "SE", "Sprite": "commoner_man", "Pose": "prone"},
     "주검#2": {"At": [8, 7], "Face": "NE", "Sprite": "commoner_woman", "Pose": "prone"},
     "주검#3": {"At": [10, 3], "Face": "SW", "Sprite": "commoner_elder", "Pose": "prone"},
@@ -69,14 +69,14 @@
     ],
     "c12-v4": [
      [
-      [{"Actor": "유비", "Move": [7, 4]}, {"Actor": "유비", "Face": "SE"}, {"Actor": "노인", "Emote": "!"}],
+      [{"Actor": "유비", "Move": [7, 4], "Face": "SE"}, {"Actor": "노인", "Emote": "!"}],
       [{"Actor": "노인", "Move": [9, 4], "Back": true, "Face": "NW"}],
       [{"Actor": "노인", "Face": "NW", "Pose": "sitground"}]
      ]
     ],
     "c12-v5": [
      [
-      [{"Actor": "손건", "Move": [4, 5]}, {"Actor": "손건", "Face": "SE"}]
+      [{"Actor": "손건", "Move": [4, 5], "Face": "SE"}]
      ]
     ],
     "c12-v7": [

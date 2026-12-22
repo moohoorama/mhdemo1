@@ -96,6 +96,10 @@ for u, v in ((4.2, 37), (8.3, 39.4), (2.4, 40.6)):
     put('broken_spear', u, v)
 put('fallen_flag', 9.2, 37.6)
 
+# willows that hid people of the scene (TestScenePeopleAreSeen)
+MOVED = {(22, 91): (22, 97), (22, 122): (22, 124)}
+obj = [[name, *MOVED.get((u, v), (u, v))] for name, u, v in obj]
+
 art = {'id': ID, 'name': '연진 강가', 'format': 2, 'size': [W, H], 'origin': [-2 * MU, -2 * MV],
        'height': [''.join(r) for r in height],
        'ground': [''.join(r) for r in ground], 'objects': obj}

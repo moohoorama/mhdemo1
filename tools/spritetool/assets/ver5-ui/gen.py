@@ -1,4 +1,6 @@
 """Soft UI layers the builder draws by code (straight alpha), one function per layer name."""
+from pathlib import Path
+
 from PIL import Image
 
 
@@ -50,3 +52,9 @@ def select_rim(i, n, w, h):
                 a = 0
             im.putpixel((x, y), (255, 255, 255, a))
     return im
+
+
+def pair_hook(i: int, n: int, w: int, h: int) -> Image.Image:
+    """Deputy row connectors for the 48 and 56 pixel layouts."""
+    with Image.open(Path(__file__).parent / "sources" / f"pair_hook_{i}.png") as frame:
+        return frame.convert("RGBA")

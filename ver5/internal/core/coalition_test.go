@@ -48,7 +48,8 @@ func TestCoalitionArrivalAndControl(t *testing.T) {
 		if u.AI {
 			aiCount++
 			assert.Equal(t, "ally", u.Faction)
-			assert.Equal(t, map[bool]int{true: 11, false: 9}[!e.data.Characters[u.Def].Template], u.Level, "allied officers receive their rank lead over the B06 level, their soldiers match it")
+			sp := content.Spawn{Character: u.Def, Shift: e.difficulty().EnemyShift}
+			assert.Equal(t, e.data.SpawnLevel(e.stageOrder(), sp), u.Level, "allied reinforcements use rank and difficulty")
 		}
 	}
 	assert.Equal(t, 8, aiCount)

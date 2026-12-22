@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "ver6 특성 목록(명세 역할, 2026-12-19). 규칙은 rules-traits.md. fx 키는 제안이며 의미는 바꾸지 않는다. learnable=false 단계는 장비 전용(cost 0, 학습·병법서 불가). minTier는 rules-systems D-202 식(1단계 0, 예외 부관임명 1·보조칸 추가 2, k단계 min(2, T+k−1)). traits[].id는 무리 id(1단계 id)이고 removed[].id는 사라지는 단계 id다. sources의 random은 무작위 모드 장비·병법서 추첨 풀(D-166).",
+ "note": "ver6 특성 목록(명세 역할, 2026-12-19). 규칙은 rules-traits.md. fx 키는 제안이며 의미는 바꾸지 않는다. learnable=false 단계는 장비 전용 또는 획득처 없는 보존 특성(cost 0, 학습·병법서 불가). minTier는 rules-systems D-202 식(1단계 0, 예외 부관임명 1·보조칸 추가 2, k단계 min(2, T+k−1)). traits[].id는 무리 id(1단계 id)이고 removed[].id는 사라지는 단계 id다. sources의 random은 무작위 모드 장비·병법서 추첨 풀(D-166).",
  "traits": [
   {
    "id": "crit_boost",
@@ -4402,19 +4402,16 @@
     {
      "id": "suppress_shot",
      "stage": 1,
-     "cost": 1000,
+     "cost": 0,
      "minTier": 0,
      "summary": "직접 일반 사격이 명중하면 표적과 그 사방의 적 이동력 −2(다음 적 차례까지)",
      "fx": {
       "suppress_cross": 2
      },
-     "learnable": true
+     "learnable": false
     }
    ],
-   "sources": [
-    "class:노기병(상급)",
-    "manual"
-   ],
+   "sources": [],
    "domain": "D",
    "bundle": 4,
    "doc": "ver6_concept.md 부록 기병",
@@ -6685,7 +6682,7 @@
    "id": "ranged_ward",
    "name": "원거리피해감소(1단계)",
    "to": "shield_art",
-   "reason": "학습 경로는 방패술로 통합, 거울갑옷의 2단계는 장비 전용으로 남김"
+   "reason": "학습 경로는 방패술로 통합, 거울갑옷의 2단계는 장비 전용 또는 획득처 없는 보존 특성으로 남김"
   },
   {
    "id": "mountain_footing",
@@ -6907,7 +6904,8 @@
  "summary": {
   "traits": 195,
   "stages": 259,
-  "learnableStages": 230,
+  "learnableStages": 229,
+  "reservedStages": 1,
   "equipOnlyStages": 29,
   "equipOnlyTraits": 16,
   "removedStageIds": 42,

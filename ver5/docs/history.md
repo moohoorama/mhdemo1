@@ -1,9 +1,102 @@
+## 2026-12-23 출전 준비 창이 화면을 다 쓰게 (폴드·PC)
+
+- internal/gui/ui_kit.go: `sheetNarrow`가 세로 화면이면 폭과 상관없이 참, `sortieRect` 추가 — 펼친 폴드(폭 827)가 세로인데 가로 배치로 나오고 높이도 720에 막히던 문제.
+- internal/gui/sortie.go: 창 크기를 `sheetSize`(최대 960×720) 대신 `sortieRect`(안전 영역 전체)로 — 폴드 가로·PC에서 양옆과 위아래를 버리지 않게. 얼굴 카드는 사용자 뜻대로 키우지 않음.
+- internal/gui/scenario.go: 출전 준비 뒤에는 장 제목·장소를 그리지 않음 — 창 가장자리로 잘린 글자가 삐져나와서.
+- internal/gui/ui_anim.go: `wrapWidth`가 실제로 그리는 배율에서 폭을 잼 — 1배로 재서 폰에서 열전·특성 설명이 카드 밖으로 넘치던 문제.
+- internal/gui/portrait_sheets_test.go: 펼친 폴드 크기, `TestSortieFillsSafeArea`, `TestWrapWidthHoldsWhenDrawnLarger`.
+- docs/presentation-ui.md: 위 규칙. 결과 폴더 result/20261223/fold-sortie/.
+
+## 2026-12-23 장판교를 입체 다리로
+
+- ../assets_candidate/tools/gen_pixel_changban_bridge.py(새), ../assets_candidate/tiles(`changban_bridge*`), assets/graphics/map/extra.png, index.json: 두께·난간·옆들보·교각·돌 축대가 있는 다리와 끊어진 다리 — 사용자: "다리보다는 판자 늘어선 느낌". 바닥 무늬를 줄인 `sbridge_v`라 옆면이 없었다. 상판만 바닥 층이고 난간·들보·교각은 물체라 사람 앞뒤로 서고 밤빛도 같이 받는다.
+- assets/graphics/maps/S_changban.json, S_changban_broken.json, tools/scene_maps/southern_routes.py: 새 다리를 놓음(걷는 칸은 그대로, 다리 끝을 v 7에서 6으로). 결과 폴더 result/20261223/changban-bridge-art-2/.
+
+## 2026-12-23 Portrait 전투맵 UI 개선 (우드 텍스처 rounded-rect 오버레이 버튼 · landscape 스타일 병법 패널)
+
+- internal/gui/portrait_battle.go:
+  - 하단 독을 100% 순수 정보 전용으로 전환하고(`active` 시 전폭 4탭 + 상단 1줄 지형 띠, `idle` 시 하단 독 제거, 빈 타일 탭 시 1줄 초슬림 지형 바), 모든 명령 버튼을 맵 위 `rounded-rectangle` 우드 텍스처 그라데이션 오버레이 필(`drawPortraitRoundedBtn`, `buildPillSprite`)로 배치.
+  - 비활성 버튼 구분 강화: 채도 0 무채색 차콜 + 점선 회색 테두리 + 그림자 제거 + 흐린 글씨로 활성/비활성 즉시 구분.
+  - 오버레이 버튼 톤 통일(안 3 · 목판 음각 이중 테두리): `병법` 패널과 같은 흑갈색 라커 그라데이션(`#2b1d14→#1b120d`) + 이중 금선 음각 테두리 + 은은한 역할별 글자 색조.
+  - `병법`/`도구` 서브 메뉴를 하단 독 내부 작은 `명령` 버튼 대신, landscape와 같은 라커 패널(`drawPortraitFloatingSubPanel`)로 오버레이 필 바로 위에 띄우고 활성 필에 `닫기` 강조 표시.
+  - 아군 선택 `정보`/`취소`, 행동완료·적 선택 `상세 정보`/`취소` 제거(전투 예측 `target`의 `실행`/`취소`는 실수 방지용 유지).
+- internal/gui/hud.go: 좁은 높이(`compact && body.Dy() < 120`)에서 능력치 육각 그래프를 좌측에 두고 6개 능력치를 우측 2×3 그리드로 배치해 잘림 제거.
+- internal/gui/portrait_layout_audit_test.go, uidemo_portraitbattle.go: 오버레이 필 행 배치·비중복·빈 타일 슬림 바 검증 테스트 및 데모 프레임 추가.
+- 결과 폴더 result/20261223/portrait-battle-ui-redesign/.
+
+## 2026-12-23 연의 40장 백제성: 누워서 숨을 거두는 유비
+
+- ../tools/unit3d/scene_people.py(`bed_shut` 자세, 유비 `size`, 조운 `prostrate`), tools/doteditor/tools/civ3d.py(유비 `bed`·`bed_shut` 리터칭, 다홍 이불 `BED_QUILT`), tools/doteditor/tools/grid.py: 침상에 누운 유비(눈 뜬 것과 감은 것)와 엎드린 조운 — 유언 장면에서 유비가 내내 멀쩡히 앉아 있었고, 조운만 절할 자세가 없어 서 있어서. 얼굴은 선 모습 23도트에 맞춰 27도트.
+- tools/doteditor/units/{liubei,zhaoyun}_noncombat.yaml, assets/sprites/ 같은 이름 .spr, internal/sprite/testdata/units/ 같은 이름 .png: 새 자세만 붙음. 유비 시트는 침상이 들어가도록 56×46 → 64×50(기존 동작의 도트와 발밑 기준은 그대로).
+- assets/scenes/ch40r.json(`c40r-baidi`): 유비를 눕히고 제갈량 (1, 2)·조운 (4, 2)로 옮김, 유비를 가리던 `…` 말풍선을 뺌, 조운도 엎드려 맹세함, 마지막 말 뒤에 눈을 감고 방이 어두워지며 두 사람이 엎드린 다음 완결 글 — 마지막 말에서 유비가 말풍선에 덮였고 숨을 거두는 순간이 없어서. 대사는 그대로. `scenefmt`로 파일 줄 배치도 맞춤.
+- assets/graphics/maps/S_baidi_room.json, tools/scene_maps/yiling_scenes.py: 빈 침상 소품을 뺌 — 누운 자세가 침상까지 한 그림이라 겹쳐서.
+- internal/gui/scene.go, internal/gui/scene_edit_side.go, internal/scenes/check.go: 시간대 `vigil`(`deepnight`만큼 어둡되 사람 둘레는 보임) 추가 — `deepnight`에서는 엎드린 두 사람이 안 보여서.
+- internal/gui/uidemo_scenenode.go: 마지막 줄 뒤 비트가 끝나면 게임처럼 바로 다음 노드로 — 캡처에서만 2초 동안 말풍선이 다시 떠서.
+- internal/maplight/hidden_test.go(누운 자세에 `bed_shut`), docs/presentation-scene.md: 새 자세와 시간대. 결과 폴더 result/20261223/liubei-baidi-deathbed/.
+- 남음: 병상 초상(`liubei_deathbed`)은 Codex 계정 사용 한도에 걸려 그리지 못함. 프롬프트는 결과 폴더의 `portrait_drafts/prompts.md`.
+
+## 2026-12-23 장판교: 비 오는 먹구름, 하후돈이 앞장서 강릉으로 길을 돌린다
+
+- assets/scenes/ch26.json(`c26-bridge`): `Time` storm을 넣고 숲의 먼지·새·"복병 아닙니까?" 말풍선을 뺌. 병사들이 길을 터 주면 하후돈이 맨 앞으로 달려 나가고 앞줄부터 따라간다 — 사용자: 다리 막을 때도 비 오게, 먼지 때문이 아니라 강릉이 급해서, 하후돈이 이끄는 식으로. 이 장면만 낮처럼 밝아 비가 잘 안 보였고, 전에는 하후돈이 군의 맨 뒤에서 떠났다.
+- assets/scenario/hero/story26.json(`c26-br04`): 하후돈의 대사를 "강릉이 급하다"로 — 비 오는 날의 먼지가 어색하고 이유를 하나로 모으려고.
+- docs/story/fullstory.md: 26장 장판파 끝을 같은 내용으로. 결과 폴더 result/20261223/changban-bridge-rain-gangneung/.
+
+## 2026-12-22 극한 적 AI: 병법치·버프 가중치를 학습 가능하게, 학습 모델은 채택하지 않음
+
+- internal/ai/enemy_weights.go: `EnemyWeights`에 `BuffMPBase`·`BuffMPAbundance`·`BuffMPReserveMult`·`BuffThreatBonus`·`MPCostPenalty` 추가, `EnemyWeightNet` 출력 20→25(945개) — 버프에 병법치를 얼마나 쓸지 학습으로 조절할 수 있게.
+- internal/ai/enemy_eval.go: `scoreBuff`·`scoreStatus`·`scoreHeal`·`scoreCombat`의 고정 상수를 새 가중치로 바꿈. 기본값의 행동은 전과 같다.
+- internal/ai/enemy_deep_weights.json: `{}` 유지 — 학습 모델이 최종 288전에서 기본 가중치보다 낫지 않아서(−0.34 ± 1.76점).
+- internal/ai/caster_test.go: `TestBuffScoreFollowsMPWeights`, `TestSmartCasterSpendsMPOnceFightIsMet` — 예비 병법치·위협 예외·먼 버프 차단과 책사의 공격·회복·치유 시전을 지키게.
+- cmd/_aideep/{enemy.go,main.go}: 비교표에 짝비교 차이와 표준오차, 버프·비위협 버프·책사 책략 횟수, 병법치 고갈률을 넣고 `-mode enemy-eval`(저장한 가중치끼리 비교) 추가 — 시드 운을 실력으로 착각하지 않게.
+- internal/core/recruit_learning_test.go: 위연의 선학습 기대값을 무쌍에서 약점공략으로 — #28에서 바뀐 특성을 테스트가 따라가지 못해서.
+- cmd/_mpcheck/main.go(새): 세이브를 불러 적의 책략·버프를 나열 — `#30` 확인용.
+- docs/tools-ai-enemy-deep-weights.md, docs/plan-enemy-ai-mp-buff-deep.md: 3차 학습 기록. 결과 폴더 result/20261222/enemy-ai-mp-deep/.
+
+## 2026-12-22 한중왕 타이틀의 인물 이름을 데이터로 (테스트 실패 수정)
+
+- internal/gui/title_hanzhong.go, title_reel.go, internal/scenes/reel.go(`HanzhongCast`), assets/scenes/title/reel.json(`Hanzhong`), tools/title_reel/build.py: 즉위 장면 ID, 왕, 환호하는 사람과 박자를 코드에서 릴 데이터로 옮김 — 엔진 코드에 게임 내용의 이름이 있으면 안 된다는 시험(`TestEngineSourceNamesNoGameContent`)이 실패해서. 연출은 그대로.
+- internal/content/purity_test.go: `???`를 허용 낱말에 — 잠긴 타이틀의 표시가 복면 장수 이름과 우연히 같아서.
+- internal/scenes/gob_test.go, internal/gui/uidemo_titlehanzhong.go, uidemo_titlehanzhong_test.go: 새 데이터에 맞춤. 결과 폴더 result/20261222/test-failure-fixes/.
+
+## 2026-12-22 유기 임종 도트의 얼굴 크기
+
+- ../tools/unit3d/scene_people.py(`sleeper`의 `size`, 유기 .72), tools/doteditor/tools/civ3d.py(유기 `bed` 리터칭 둘), tools/doteditor/units/liuqi_noncombat.yaml, assets/sprites/liuqi_noncombat.spr, internal/sprite/testdata/units/liuqi_noncombat.png: 침상에 누운 머리를 줄여 맨살을 54도트에서 27도트로(서 있을 때 23) — 사용자: "얼굴이 다른 사람 2배, 괴물 같다". 도겸·유표는 수염과 두건이 덮지만 유기는 다 드러나 커 보였다. 다른 동작은 그대로.
+- ../tools/spritetool/assets/UNIT_ART_GUIDE.md: 누운 얼굴도 선 얼굴과 같은 넓이로 그린다는 규칙 추가. 결과 폴더 result/20261222/liuqi-bed-face/.
+
+## 2026-12-22 탐험 맵의 문과 사람 사이 간격 (todo E9·E10)
+
+- assets/graphics/maps/S_chengdu.json(주점·도구점 문), S_xiangyang.json(서쪽 성문), assets/scenario/hero/explore31v_chengdu.json(가맹관으로·주점·도구점): 출구를 건물의 실제 문과 성문 앞으로 — 맵을 다시 깔면서 도구점 입구가 가게 뒤에, 성문 표시가 성벽에 남아 있어서.
+- explore33v_camp·35v_xiangyang·38v_xiangyang.json(도구점 출구 [13,5]→[11,5], SE), explore28v_xiangyang·29v_xiangyang·31v_chengdu.json(유비의 저택 출구 [12,22]→[12,23]): 방의 앞 끝에 맞춤 — 바닥 밖이라 문 빛이 허공에 비치고 안팎 문 방향이 어긋나서.
+- explore01 장꾼#1, explore22_xiangyang·28v_xiangyang·31v_chengdu 점원, explore23 서서@after, explore29v_xiangyang 제갈량, explore31v_chengdu 성문 병사#1: 자리 옮김 — 옆 사람·간판과 겹치거나 잡담을 한 번도 못 해서.
+- internal/scenegraph/rules.go(`shopIssues`), graph_test.go: 새 물건을 알리는 점원의 "건물 앞"과 "길 쪽"을 문 방향(`Face`)에 따라 판정 — 남동쪽으로 난 가게(`NW`로 들어감)의 문 옆 점원을 건물 뒤로 잘못 봐서.
+- internal/gui/explore_doors_test.go·explore_layout_test.go(게임을 한 번만 불러 함께 씀), Makefile(`test-design`에 문 시험 둘·간격 시험 셋), docs/presentation-explore.md, ../AGENTS.md: 맵이나 탐험을 고치면 바로 걸리게. 결과 폴더 result/20261222/critical-e9-e10/.
+
+## 2026-12-22 장면에서 사람을 뚫고 걷던 43걸음, 탐험 문지기·점원 20명의 자리 (todo E11·E8)
+
+- internal/gui/walk_round.go(`roundPeople`·`standing`·`endFacing`), scene.go(`walkStep`): 장면의 `Move`가 서 있는 사람을 지나가면 그 걸음만 돌아서 감. 끝에서 보는 방향과 나가는 쪽은 적힌 대로 — 5·13·25장 셋을 고치려고 전체를 재니 모두 43걸음(1,130 가운데)이 같은 까닭이라, 장면마다 길을 고치지 않고 엔진에서.
+- internal/gui/scene_walk_test.go: `TestSceneWalksGoRoundPeople` 추가 — 모든 장면과, 탐험에서 이어 열리는 이벤트(탐험 사람들이 남아 있는 무대)를 함께 잰다.
+- assets/scenario/hero/explore17·19_ye·22·22_xiangyang·23·23_xiangyang·24·27v_travel·31v_chengdu·36v_jiangling.json: `Post` 20개를 지금 맵의 같은 건물 칸으로(허도 대장간·궁문·저택 문·비단 노점, 업 관청 문, 양양 관청, 신야·강릉·성도 성문) — 맵을 다시 깔면서 건물이 옮겨졌는데 옛 칸을 가리키고 있어서.
+- explore17 상인#1 [45,25]→[44,23], explore22·22_xiangyang·23_xiangyang·24 관청 문지기 [26,14]→[25,12]: 지키는 곳에서 네 칸 넘게 떨어져 있어서.
+- internal/gui/explore_post_test.go(함께 쓰는 게임으로), Makefile(`test-design`에 위 두 시험), docs/presentation-scene.md·presentation-explore.md, ../AGENTS.md: 맵이나 장면을 고치면 바로 걸리게. 결과 폴더 result/20261222/critical-e11-e8/.
+
 ## 2026-12-22 융중 댓잎: 끊김과 스크롤 어긋남만 고침
 
 - internal/gui/scene_bamboo.go: 잎을 맵 도트 단위가 아니라 화면 픽셀 단위로 옮김, 카메라를 잎의 배율로 맞춤(`leafCam`) — 천천히 떨어지는 잎이 한 칸씩 튀고, 폰(UI 160%)에서 땅과 다른 속도로 밀려서. 크기·양·대화창 앞에 그리는 것은 그대로(타원 잎·절반 양 안은 사용자가 거절).
 - internal/gui/title_longzhong.go: 인트로 댓잎의 위치·투명도를 초당 10번에서 매 프레임 계산으로 — 끊겨 보여서. 모양과 길은 그대로.
 - ../tools/spritetool/assets/ver5-fx/bamboo_leaf.py, pixels.json, settings.json, README.md, assets/graphics/effects/fx.*: 같은 잎의 회전을 12장에서 24장으로 — 도는 것이 뚝뚝 끊겨서.
 - internal/gui/scene_bamboo_test.go(새), uidemo_bamboo.go(새): 스크롤 고정·매 프레임 이동 시험, 카메라를 미는 데모. 결과 폴더 result/20261222/bamboo-leaves/.
+
+## 2026-12-22 탐험에서 유비가 사람을 피해 걸음 (todo E5)
+
+- internal/gui/walk_round.go(새): 이벤트가 시작될 때 배역이 자리로 걷는 길을 짠다 — 서 있는 사람, 함께 걷는 사람, 물건을 돌아서 간다. 전에는 u·v로 곧장 걸어, 유비가 말을 걸 수 있는 자리 100곳 가운데 37곳(이벤트 26개)에서 사람을 뚫고 지나갔다.
+- internal/gui/explore.go: `walkToPlace`→`walkToPlaces`(배역의 길을 함께 짜고 유비를 마지막에), `makeWay`(돌아다니는 사람이 유비 앞길로 들어오면 유비는 비켜 가고 그 사람은 멈춰 섬) — 길에서 마주친 행인과 겹치지 않게.
+- internal/gui/walkmap.go: 보통 걸음도 다른 길이 있으면 사람 바로 옆 작은 칸을 피함(`besideCost`).
+- internal/gui/scene.go: 한 칸이 안 되는 걸음은 그만큼만 시간을 씀(`even`) — 비스듬히 돌아갈 때 느려졌다 빨라지지 않게.
+- internal/gui/walk_round_test.go(새): `TestEventWalksGoRoundPeople`, `TestHeroAndPassersbyGiveWay`, `TestHeroStartsClearOfPeople`. Makefile: 앞뒤 둘을 `test-design`에 — 탐험·장면의 자리를 고치면 바로 걸리게.
+- assets/scenes/ch25.json: `c25-road` 유비의 `Stay` 삭제 — 제자리에 남았다가 첫 걸음에 사람을 지나가서, 규칙대로 정한 자리로 걸어가게.
+- assets/scenario/hero/explore14.json: 시작 자리 [30,3]→[29,5] — 수비병#2와 같은 칸에 겹쳐 서서 시작해서.
+- assets/scenario/hero/explore32r_camp.json: 위연 [29,25]→[26,28] — E7에서 옮긴 자리가 유비의 시작 자리에 너무 가까워서.
+- docs/presentation-explore.md, ../AGENTS.md: 규칙 추가. 결과 폴더 result/20261222/critical-e5/.
 
 ## 2026-12-22 이릉대전 인트로: 칼자국·막기 불꽃이 싸우는 자리에서 어긋나던 것 고침
 
@@ -18,6 +111,25 @@
 - internal/content/vocab.go, internal/core/combat.go, rules.go: `charge_damage`·`charge_pierce` 추가, `charge_power`·`gallop_*` 삭제. 기습은 명령한 공격의 모든 타격에 붙고 반격·협동·요극에는 붙지 않음.
 - internal/core·autoplay 시험, testdata/v6, docs/logic-*.md, docs/data-item.md, docs/ver6: 위에 맞춤. 결과 폴더 result/20261222/cavalry-tactics-ambush-traits/.
 
+## 2026-12-22 탐험 맵에서 가린 사람 68명과 나오지 않던 26명, 39장 마량 읍 (todo E4·E7)
+
+- internal/maplight/hidden_test.go: `TestExplorePeopleAreSeen` 추가 — 탐험 맵에 선 사람도 장면과 같은 기준으로 재고, 없는 그림 이름도 실패로 본다. `make test-design`에 들어 있어 탐험을 고칠 때마다 걸리게.
+- assets/scenario/hero/explore*.json: 나무·성벽·노점·막사·집 뒤에 서 있던 68명을 가까운 보이는 칸으로, 대사는 그대로 — 68명이 0명. 양양은 성문 병사#1 [1,26]→[1,30](12개 파일, `Post`도 지금 성문 자리로), 장터 상인#1 [22,25]→[25,22](11개 파일). 33·35·38장(가상) 도구점 주인은 다른 장처럼 계산대 옆 [9,3]에.
+- explore28r·29r·30r·30v·31r·31v·32r·32v·33r·34r·34v·35r·36r·36v·37r·37v·38r·39r·40r·42v, 33v·35v·38v: 없는 그림 `merchant_noncombat`·`citizen_a`·`supply_officer`를 있는 그림으로(보급관·진영 상인 commoner_man, 가게 주인 innkeeper_noncombat, 대장장이 blacksmith_noncombat, 보급장교 light_infantry) — 26명이 화면에 나오지 않아 그 가운데 24명의 상점을 열 수 없던 것을 고치려고.
+- assets/graphics/maps/S_luoyang.json 매화나무 [34,10]→[8,10], S_xinye.json 고목 [33,13]→[40,19]: 여럿을 가리고 궁문·성문 앞길에 서 있어서.
+- internal/gui/explore_post_test.go: 화면 앞쪽 성문 안쪽의 문지기는 문에서 다섯 칸까지(`frontGateReach`) — 바짝 서면 성벽에 가려서.
+- assets/scenes/ch39r.json: `c39r-c09` 마량 `exhausted`→`bow` — 새 그림에 없는 자세라 손짓으로 나오던 것(E4).
+- docs/presentation-explore.md·presentation-scene.md, ../AGENTS.md: 규칙 추가. 결과 폴더 result/20261222/critical-e4-e7/.
+
+## 2026-12-22 물건 뒤에 가린 사람을 찾는 시험, 장면 26곳 고침, 출구 시험을 test-design으로 (todo E6)
+
+- internal/maplight/hidden_test.go(새): `TestScenePeopleAreSeen` — 대사 줄마다 사람이 선 자리를 게임의 그리기 순서로 재서, 몸이 이름 있는 사람은 35%, 병사·백성은 50% 넘게 덮이거나 얼굴이 절반 넘게 덮이면 실패하고 가까운 빈 칸을 알려 준다. 일부러 숨긴 사람만 `meantHidden`에 이유와 함께 적는다(지금은 없음). 화면을 눈으로 다 보지 않고도 잡으려고.
+- internal/gui/scene_exit_test.go·scene_exit_pace_test.go·scene_walk_test.go: 게임을 한 번만 띄워 함께 쓴다(`sceneDemo`) — 출구·동선 시험 8개가 33초에서 10초로.
+- Makefile, ../AGENTS.md: `test-design`에 maplight와 위 8개(`DESIGN_GUI_RE`)를 넣고 `test-bug`에서 뺌 — 장면이나 맵을 고친 뒤 반드시 돌리는 묶음에서 가려짐과 출구를 함께 보려고.
+- docs/presentation-scene.md: "가려짐" 규칙 추가.
+- assets/scenes/ch02·ch05·ch13·ch14·ch16·ch23·ch25v·ch26·ch26v·ch28r·ch30v·ch36v·ch39v·ch40v.json: 나무·성벽·막사·기둥·노점 뒤에 서 있던 사람을 가까운 정수 칸으로 옮기고 걷는 길도 맞춤, 대사는 그대로 — 63곳이 0곳. 28장(연의) 조운은 성벽 뒤에 있던 것을 도개교 위로(이 맵에는 올라설 성벽 위가 없음). 2장 `c02-dawn` 백성#2 [2,6]→[2,7]은 새로 만든 불탄 마을 맵의 소나무에 가려서.
+- assets/graphics/maps/S_castle_out·S_castle_out_open·S_castle_out_open_zy·S_coalition_camp·S_long_field·S_yanjin·S_linju_river·S_changban·S_changban_broken.json: 여럿을 가리던 나무만 옆으로 옮김. tools/scene_maps/southern_routes.py·long_field.py·yanjin.py: 다시 만들어도 같은 자리에 나오게. 결과 폴더 result/20261222/scene-hidden-people/.
+
 ## 2026-12-22 필살 특성 폐기
 
 - internal/content/content.go: `Trait.Deprecated` 추가 — 옛 저장에서는 동작하되 새로 얻을 수 없는 특성을 표시하려고.
@@ -26,6 +138,173 @@
 - internal/content/randomize.go, assets/data/random_seeds.json: 폐기 특성을 장수·장비·병법서 추첨에서 모두 제외, `ExcludedUniques`에서 필살 삭제 — 장비와 병법서로는 여전히 나오던 것을 막는다. 후보가 줄어 같은 시드라도 장비·병법서 결과가 전과 달라진다.
 - internal/content/deprecated_trait_test.go: 새 시험(기본 데이터·무작위 시드 100개). stock_test.go, internal/core/shop_advert_test.go: 하비 판매 목록 갱신. internal/core/equipment_advice_test.go: 사모에 연전이 나오는 시드로 교체(추첨 결과가 바뀌어서). internal/core/v6_x_sources_test.go: 획득처 점검에서 폐기 특성 제외.
 - docs/logic-traits.md, docs/ver6/rules-systems.md, docs/ver6/rules-traits.md: 위 내용 반영. 결과 폴더 result/20261222/deprecate-deadly-trait/.
+
+## 2026-12-22 양양 성문 장면 b안: 줌이 끝날 때 화면이 튀던 것 고침
+
+- internal/gui/scene.go: zoomGlide에 tx·ty 추가. 배율이 바뀌는 도중 CamAt이 바뀌면 한 프레임에 건너뛰지 않고 부드럽게 따라감 — 줌이 끝나기 직전 화면이 54px 튀던 것을 고친다. 배율 이동을 쓰는 이야기 장면 모두에 적용.
+- internal/gui/scene_zoom_test.go: 배율 이동 중 목표가 바뀔 때 화면이 튀지 않는지 검사 추가.
+- tools/scene_beats/xiangyang_rules/cuts.py, scene.py: 다가가는 동안 카메라 목표를 고정하고, 배율이 바뀌기 시작한 뒤 2.5초(calm) 동안 장수가 기병을 베어도 번쩍이지 않음 — 줌 직후 흰 번쩍임이 겹쳐 튀어 보여서. 결과 폴더 result/20261222/xiangyang-gate-b-zoom-jump/.
+
+## 2026-12-22 성도 광장에서 매화나무에 가리던 사람들 (todo E3)
+
+- assets/scenes/ch34r.json: `c34r-after` 유파 [23.5,13.5]→[24,12], 돌아서는 자리 [26,13.5]→[26,12], 유비 [22,12], 제갈량 [20,13](다가선 뒤 [21,13]). `c34r-start` 법정 [23.5,13]→[24,12], 유비 [22,12], 제갈량 [20,13], 장비 [22,15] — 유파가 말하는 내내 매화나무 뒤에 있고 법정은 발치가 꽃에 묻히던 것을 고치고, 반 칸 자리를 정수 칸으로.
+- assets/scenes/ch35r.json: `c35r-start` 황충 [24,13.5]→[25,13], 앞으로 나오는 두 걸음 [24,12]([25,12]를 거쳐)·[22,12], 제갈량 [20,12], 법정 [24,11], 장비 [21,15]→[21,14] — 이름이 불릴 때 황충이 같은 나무 뒤에 있던 것을 고친다.
+- assets/scenes/ch36r.json: `c36r-after-chengdu` 유파 [24,13.5]→[25,13], 제갈량 [20,12]→[21,12], 법정 [24,11], 장비 [21,14] — 같은 자리의 유파를 나무 밖으로. 결과 폴더 result/20261222/critical-e3-liuba/.
+
+## 2026-12-22 양양 성문 장면 b안: "조조군이다!" 줌아웃, 이동하면서 공격하지 않기
+
+- tools/scene_beats/xiangyang_rules/cuts.py: b안(tidy)도 "조조군이다!"에 ×1로 물러났다가 첫 교전에 ×2로 돌아옴, 조운·장비의 대답을 늦춤 — 조조군과 유비군의 구도를 한 화면에 보이고, 조조군이 보인 뒤에 대답하게.
+- tools/scene_beats/xiangyang_rules/scene.py: swing·walks_in. 기병·궁병까지 모두 멈춰서 치고, 걷는 사람은 막기·맞기 동작을 하지 않음. 기수 잃은 말은 맵 북쪽 끝(NORTH)을 넘지 않음 — 모션이 하나라 이동과 공격이 섞이면 미끄러져 보인다는 지적. ch26.json은 그대로. 결과 폴더 result/20261222/xiangyang-gate-b-zoom-still/.
+
+## 2026-12-22 38장 총돌격 살리기, 방에서 허공으로 나가던 출구 40곳, 마량 전투 조형 (todo E1·E2)
+
+- assets/scenario/hero/story38r.json: `c38r-l08`의 `Next: c38r-chengdu`를 지움 — 관우의 독백 뒤 반장의 명령과 총돌격(`c38r-l07`)을 건너뛰고 성도로 넘어가던 것을 고친다.
+- assets/scenes/ch05·ch07·ch08·ch13·ch14·ch16·ch22·ch23·ch24·ch27v·ch28r·ch29r·ch29v·ch30r·ch32r.json: 실내 퇴장 38곳의 `Move` 끝을 바닥의 마지막 칸으로. 13장 조표·허탐은 기둥 앞 병사를 비켜 5행으로, 14장 조정 사자와 24장 하인#1은 마지막 걸음이 앞쪽을 보도록 Via를 맞춤 — 노숙처럼 바닥이 끝난 뒤에도 허공을 걷던 사람들을 없앤다.
+- assets/scenes/ch25v.json: `c25v-o09` 관우의 퇴장을 [1,5]로 — 일행과 달리 혼자 방을 가로질러 오른쪽 끝으로 나가던 것을 고친다.
+- internal/scenemap/plan.go: `Indoor`(바닥이 모두 실내인 맵) 공개. internal/gui/scene_exit.go: `exitGround.room`, `floorFade`, `offFloor`. internal/gui/player.go: `unitVis.offFloor`. internal/gui/scene.go: 방에서는 퇴장이 문턱에서 0.65칸 안에 끝나고, 바닥 밖 `Enter`는 문턱을 넘으며 나타남 — 방 바깥에 사람이 떠 보이지 않게.
+- internal/gui/scene.go: 걸음을 떼거나 나갈 때 남은 `Look`을 끝냄 — 고개 돌리기가 걷는 도중에 풀리며 몸 방향을 되돌려, 24장 채모·괴월이 문 앞에서 돌아서 방을 가로지르던 것을 고친다.
+- internal/gui/scene_exit_test.go, scene_exit_pace_test.go: `TestRoomWalksStayOnTheFloor`(데이터), `TestRoomLeavesAtTheFloorEdge`, `TestRoomExitsPlayOut`(방의 퇴장 95건을 실제로 재생) 추가 — 같은 문제가 다시 들어오면 실패하게.
+- tools/doteditor/tools/mounted_kits/story_cast.py, story_heads.py, units/maliang.yaml, assets/sprites/maliang.spr, internal/sprite/testdata/units/maliang.png: 마량 전투 시트 새로(상서의 자세·박자에 쑥색 도포, 검은 관, 흰 눈썹, 비녀. 허리띠와 바지는 진영 색) — 금관을 쓴 백발 상서로 싸우던 것을 초상에 맞춘다. 상서 공용 시트는 그대로.
+- tools/doteditor/tools/cast_robes.py, units/maliang_noncombat.yaml, assets/sprites/maliang_noncombat.spr, internal/sprite/testdata/units/maliang_noncombat.png: 장면 시트 14프레임에 비녀 한 점 — 전투 시트·초상과 같게.
+- assets/data/characters_story.json: 마량 Look에 `Sprite`·`Sprites`(서생·종사·상서 모두 maliang), `Palette` 삭제 — 색은 두 시트가 스스로 지닌다.
+- docs/presentation-scene.md: `Exit`의 실내 규칙과 `Look`이 끝나는 때. 결과 폴더 result/20261222/critical-e1-e2-maliang/.
+
+## 2026-12-22 양양 성문 장면 b안의 게걸음·칼질 끊김·추격 중 되돌아감 고침
+
+- tools/scene_beats/xiangyang_rules/scene.py: 물러날 때 모두 가는 쪽을 보고 걷고 조조군이 보이면 돌아섬, 보병만 교전 중 한 칸 뒷걸음, 휘두르는 중에 막기·맞기·걸음이 끼지 않음(clash, halt_to_kill, hand_over), 세 장수는 멈춰서 침 — 말이 게처럼 옆으로 걷고 유비의 칼질이 끊겨 보인다는 지적.
+- tools/scene_beats/xiangyang_rules/walk.cpp: `stands` 줄에 걸음 벌점(weight) 추가 — 장수가 칼질 중에 걷지 않게.
+- tools/scene_beats/xiangyang_rules/sim.cpp, scenario-game.txt: `hunt`의 셋째 값(후퇴 뒤 추격 범위, 없으면 예전과 같음) 추가, chase 12→60 — 조조군과 형주군이 추격하다 돌아가지 않게.
+- tools/scene_beats/xiangyang_rules/cuts.py: "방패를 세우고, 한 줄씩 물러나라!" → "한 줄씩 물러나라!" — 등을 돌리고 물러나는 모습에 맞게. ch26.json은 그대로. 결과 폴더 result/20261222/xiangyang-gate-b-motion/.
+
+## 2026-12-22 양양 성문 앞 장면(26장 c26-start)을 안 1 시뮬레이션으로 다시 만든 세 안(기존과 비슷하게·가다듬은 안·확대 축소)
+
+- tools/scene_beats/xiangyang_rules/scene.py, cuts.py, walk.cpp: 새 파일. walk.cpp가 시뮬레이션 궤적을 한 칸 단위·8방향 걸음으로 옮기고, scene.py가 걸음·칼질·쓰러짐·화살을 장면 단계로, cuts.py가 세 안의 대사와 카메라를 쓴다(`--cut near|tidy|zoom`, `--apply`로 ch26.json에) — 사용자가 고른 안 1을 게임 장면으로 옮기려고. ch26.json은 고를 때까지 그대로.
+- tools/scene_beats/xiangyang_rules/scenario-game.txt, gen.py(`--bridge`), sim.cpp·path.hpp(`bridge 서쪽 동쪽` 줄): 게임 맵의 두 칸 폭 다리에 맞춘 시나리오(시드 11). 기본값의 출력은 예전과 같음 — 채모군이 물 위로 나오지 않게.
+- internal/scenes/scenes.go: Step에 `ZoomTime`(초) 추가 — 이야기 장면에서도 배율을 바꿀 수 있게. `ZoomTime` 없는 예전 `Zoom`은 계속 무시.
+- internal/gui/scene.go: zoomGlide·glideZoom·endGlide. 배율과 카메라가 함께 움직여 함께 멈추고, 넘기기·장면 열기에서는 바로 끝 배율이 됨 — 형주군이 공격할 때 ×1로 물러나는 안을 위해.
+- internal/gui/scene_strike.go: feltOnScreen. 이름 있는 장수의 타격이 화면 밖이거나 ×1로 물러난 화면이면 번쩍임·흔들림을 하지 않음(타이틀은 그대로) — 성벽을 비추는 동안 까닭 없이 번쩍이던 것을 막으려고.
+- internal/gui/scene_edit_side.go: 장면 편집기에 `ZoomTime` 칸 이름 추가.
+- internal/gui/scene_zoom_test.go: 새 테스트(배율 이동, 번쩍임 조건).
+- docs/presentation-scene.md, presentation-scene-action.md: `ZoomTime`과 번쩍임 규칙 설명. 결과 폴더 result/20261222/xiangyang-gate-scene/.
+
+## 2026-12-22 양양 성문 앞 시안: 백성이 비켜설 자리 두 안(성문 오른쪽 둑·군 오른쪽 옆) 영상
+
+- tools/scene_beats/xiangyang_rules/sim.cpp: `path 초 x y …` 줄(바로 위 유닛이 경로점을 차례로 지나고 마지막 점까지 대본대로 움직임, 걷는 동안 성벽을 보지 않음)과 `layout 이름` 줄 추가, trace에 layout 기록 — 물러나는 유비군 자리와 겹치는 백성을 오른쪽 멀리 보냈다 되돌리지 않고, 정한 길로 곧장 비켜 세우려고.
+- tools/scene_beats/xiangyang_rules/gen.py: `--layout return|bank|flank`(기본 return = 지금 판, 출력 같음), `--pace 8`, routes()로 뒷열이 닿기 전에 군 동쪽으로 갈 수 있는 백성 24명은 곧장, 나머지 20명은 군 뒤 줄로 돌려 경로점을 만듦. bank의 hunt 기본값만 14칸 — 둑 안에서 채모군이 유비대와 붙으며 백성도 칼에 걸리게.
+- tools/scene_beats/xiangyang_rules/scenario-bank.txt, scenario-flank.txt: 새 파일. 안 1(성문 오른쪽 둑)·안 2(군 오른쪽 옆에 머묾) 시나리오. scenario.txt는 그대로 — 사용자가 고를 때까지.
+- tools/scene_beats/xiangyang_rules/check.py: 백성이 화면에서 오른쪽으로 갔다 되돌아온 거리를 재고(flank는 90%가 60px 이하), 성문 앞 대기·유비대와 거리·유비군 곁 타격 비율·"후퇴 명령 전 동쪽 3칸" 검사를 배치에 맞춤 — 안마다 요청한 구도를 확인한다.
+- tools/scene_beats/xiangyang_rules/render.py: 백성이 빠지는 방향·웅크리는 곳·채모군과 백성 자막을 배치별로 — 영상 설명이 실제 움직임과 맞게. 결과 폴더 result/20261222/xiangyang-folk-stay/.
+
+## 2026-12-22 장면 문제 32건 고침 (todo/critical.md), 문제마다 before/after
+
+- assets/scenes/ch28v.json: 양양 탐험의 첫 보고(c28v-open)·방통 합류(c28v-e-pangtong)·마량 형제 합류(c28v-e-ma) 장면 추가. 노숙 퇴장 [4,10]→[4,7], 유비가 책상을 도는 Via [3,3]. 유기 임종에서 침상을 돌리던 Face 삭제, 제갈량도 읍, 읍 뒤 1.4초 멈춤 — 검은 화면에 대사만 뜨거나 책상을 뚫고 허공을 걷던 것을 없앤다.
+- assets/scenario/hero/explore28v_xiangyang.json: 방통 [13,22]→[13,23], 마량 [27,29]→[30,29], 마속 [30,29]→[32,28] — 주점 점원과 겹쳐 서거나 유비가 걸어오며 형제를 뚫지 않게.
+- assets/scenes/ch42v.json: "그날 밤, 장사성 남문" 내레이션(c42v-m11)에 남문에 닿는 유비군의 밤 장면 추가, 전령 그림 messenger→light_infantry — 빈 바탕에 글만 뜨던 것과 보이지 않던 전령을 고친다.
+- assets/scenes/ch34v·ch35v·ch38r·ch40v·ch41v.json: 전령에게 있는 그림(light_infantry, 38장은 엎드릴 수 있는 infantry_noncombat)을 줌. 34장은 침상 뒤에 끼던 자리를 하후연 앞으로. 말풍선 `exclaim`·`question`을 `!`·`?`로 — 화면에 없는 사람이 급보를 읽고 말풍선에 영어가 뜨던 것을 고친다.
+- assets/scenes/ch30v.json: 마을 노인 그림 commoner_elder. 가맹관 성벽 장면 둘(c30v-wall, c30v-after2)의 카메라와 사람·주검·부러진 창 자리를 옮김 — 사람이 위쪽 끝에 잘리지 않게.
+- assets/scenes/ch01·ch02·ch04·ch08·ch12·ch29v·ch34r·ch38r·ch39v·ch40r·ch41v.json: 나무·깃대·울타리·대장간·물동이·책상·바위·지도 탁자를 뚫던 걸음을 빈 칸으로 돌림. 38장 임저 총돌격은 77명의 걸음을 다시 짜 바위를 뚫거나 한자리에 겹치는 사람이 없게, 40장 화공 급보는 유비가 말한 뒤에 뛰쳐나가게, 12장 유비는 주저앉은 노인을 마주 보게 — 막힌 땅 걸음 검사 24건을 0건으로.
+- assets/data/characters_story.json: Look.Scene을 유장 liuzhang_noncombat, 유순 military_officer_purple_noncombat, 마량 maliang_noncombat, 유기 liuqi_noncombat, 장완 jiangwan_noncombat, 문빙(둘 다) military_officer_blue_noncombat으로 — 비전투 그림이 없어 병사 차림이거나 앉기·읍·엎드리기를 못 하던 사람들에게 초상에 맞는 평복을 준다.
+- tools/doteditor/tools/cast_robes.py, civ3d.py, mounted_kits/commoners.py, units/*.yaml, assets/sprites/*.spr, internal/sprite/testdata/units/*.png: 유장·마량·유기(침상)·장완 시트 새로, 조운·황충·제갈량에 bow, commoner_elder·commoner_man에 sitground 추가 — 위 장면들의 자세.
+- internal/scenes/check.go: 배역의 `lie`는 시트에 없어도 통과(게임이 넘어뜨려 주검으로 그린다), Emote에 영문자가 있으면 실패 — 검사를 게임과 맞추고 D1이 다시 생기지 않게.
+- internal/gui/scene.go: 장면 소품과 그 그림자를 선 자리의 땅 높이만큼 올려 그림 — 성벽 위에 둔 부러진 창이 벽면에 떠 보이던 것을 고친다.
+- internal/gui/look.go: 이름이 같은 인물(서서·고순·괴기·마충 등)을 늘 같은 순서로 골라 첫 사람을 씀 — 켤 때마다 서서의 옷이 초록과 회색으로 바뀌던 것을 고친다.
+- docs/presentation-scene.md: 눕기·침상·주저앉기 자세, 말풍선 글자, 소품 높이 규칙을 적음.
+- internal/gui/uidemo_zz_tmp_scenewalkbare.go: 글상자를 뺀 scenewalk 임시 데모 — 글상자에 가리는 걸음을 영상으로 확인하려고. 결과 폴더 result/20261222/scene-critical-fixes/.
+
+## 2026-12-22 양양 성문 앞 시안: 장비는 조운 곁, 백성은 성문 근처에 느리게, 유비군은 백성 뒤에서 쫓기며 후퇴
+
+- tools/scene_beats/xiangyang_rules/sim.cpp: 백성 속도를 보병의 0.8배로 낮추고, 두 단계 이동(drift)을 없애 백성이 초반 자리에서 유비대 뒤 빈터로 곧장 내려오게 함. 후퇴하는 유비군의 목표를 동쪽 끝과 "백성 꼬리(살아 있는 백성 x의 하위 25%) − 6칸" 중 작은 쪽으로 둠(watch()에서 매 틱 꼬리 계산) — 백성이 동쪽 멀리 갔다 되돌아오지 않고, 유비군이 백성을 앞지르지 못한 채 백성 걸음에 묶여 쫓기며 손실을 입게 한다.
+- tools/scene_beats/xiangyang_rules/gen.py, scenario.txt: 장비 목표 (70,4)→(36,8), 기병 2파 우회 (46,4), 백성 빈터 (48,62), 백성 출발 17초, 추격 15→12초를 기본값으로 둠. crawl·hollow·huddle 옵션 삭제 — 장비가 조운의 화면 오른쪽~오른쪽 위에서 조조 기병과 맞붙게 하고, 묶인 후퇴에서 유비군이 절반 넘게 죽는 시드를 줄인다.
+- tools/scene_beats/xiangyang_rules/check.py: "장비 북쪽" 검사를 "장비가 화면에서 조운의 오른쪽, 같은 높이 이상, 40칸 안" 검사로 바꾸고, 백성이 후퇴 명령 전 동쪽으로 3칸 넘게 가지 않음·백성 달리기 속도가 보병의 85% 이하·후퇴 15초 동안 유비군 90% 이상이 백성 꼬리 뒤·후퇴 명령 뒤 3명 이상 전사 검사를 더함 — 요청한 구도를 시드마다 확인한다.
+- tools/scene_beats/xiangyang_rules/render.py: "백성들이 유비군 뒤로 내려와 몸을 웅크린다", "백성보다 앞서 갈 수 없는 유비군이 백성 걸음에 묶여 쫓기며 쓰러진다" 자막. 시드마다 시각이 바뀌는 자막은 다른 자막과 2.5초 넘게 떨어질 때만 띄움 — 묶인 후퇴의 인과를 영상에서 읽히게 하고 자막이 겹쳐 깜빡이지 않게 한다. 결과 폴더 result/20261222/xiangyang-retreat-behind/.
+
+## 2026-12-22 장면 문제 목록을 todo/critical.md에 적음
+
+- todo/critical.md (저장소 루트): 새 파일. 남은 장면 검사 실패와 함께 본 화면 문제를 체크박스 32줄(A 장면 없음 2, B 그림·자세 15, C 막힌 땅 걸음 13, D 검사가 못 잡은 것 2)로 장면 ID·증상·고칠 방향과 체크박스로 적음 — 사용자가 "전부 문제"라 하여 모두 고칠 목록으로 남긴다. 영상은 result/20261222/scene-test-failures/.
+
+## 2026-12-22 남은 장면 검사 실패를 장면별로 찍어 파악
+
+- internal/gui/uidemo_zz_tmp_scenewalk.go: 임시 데모 `scenewalk` 추가. scenenode 데모와 같이 노드를 차례로 틀면서, `-duel "u:v;u:v"`로 준 칸(TestSceneWalksStayOnOpenGround가 알린 칸)을 노랗게, 그 둘레 6칸 안의 막힌 칸(scenemap.Footing)을 붉게 덧그림 — 반 칸 스치는 걸음이 영상에서 어디를 지나는지 보이게 하고, 걸음을 고친 뒤 같은 영상으로 다시 확인하려고. 결과 폴더 result/20261222/scene-test-failures/ 의 capture-grid.sh가 쓴다.
+
+## 2026-12-22 양양 성문 앞 시안: 백성을 유비대 뒤로, 채모군은 유비군을 향해
+
+- tools/scene_beats/xiangyang_rules/sim.cpp: 백성이 동쪽으로 계속 걸어가던 crawl을 없애고 drift(시작 시각·이동량·걸리는 시간)로 바꿈. 백성은 군 동쪽에 섰다가 장비대가 북쪽으로 빠져나간 뒤 유비대 뒤 빈터로 몰려옴. 채모군은 110칸 안의 백성을 쫓던 규칙 대신 성문 range칸 안의 가장 가까운 유비군에게 가고, hunt칸 안에 든 백성만 침. 백성 도망 거리 flee를 시나리오 값으로 뺌. huddle·cut 사건 기록 — 중반에 백성이 멀리 떨어져 있지 않게 하고, 채모군이 유비군을 향해 가다가 곁의 백성까지 치는 구도로 만든다.
+- tools/scene_beats/xiangyang_rules/gen.py, scenario.txt: 첫 자리 (110,40), 빈터 (48,62), 19초부터 5초 동안 이동, hunt 8·range 60, flee 10을 기본값으로 둠 — 백성 위치와 채모군의 공격 범위를 매개변수로 다시 만든다.
+- tools/scene_beats/xiangyang_rules/check.py: "채모군이 백성에 닿기 전에 유비군과 맞붙음" 검사를 빼고, 백성이 유비대 40칸·성문 45칸 안, 채모군 이동이 가장 가까운 유비군 쪽, 후퇴 전 채모군의 백성 타격 2번 이상과 그 80% 이상이 유비군 20칸 안에서 일어남을 검사. 기병과 백성 사이를 막는 검사는 유비대가 돌아서기 전까지만 셈 — 요청한 구도를 시드마다 다시 확인한다.
+- tools/scene_beats/xiangyang_rules/render.py: "백성들이 유비군 뒤로 몰려와 몸을 웅크린다", "채모군을 막아라! 뒤에 백성들이 있다!", "채모군이 유비군에게 달려들고, 그 뒤에 몰린 백성들까지 칼날에 걸린다" 자막으로 바꿈 — 바뀐 인과를 영상에서 읽히게 한다.
+
+## 2026-12-22 양양 성문 앞 시안: 세 갈래 출격과 채모군 요격
+
+- tools/scene_beats/xiangyang_rules/sim.cpp: ㄷ자 호위선(escort·column·closeRanks·around·follow)을 없애고 band 규칙으로 바꿈. 출격 시각에 유비군을 장비대·조운대·유비대로 나누고, 병사는 가까운 적을 골라 몰려든 적은 피하며 달려드는(질럿식) 교전, 장수는 자기 목표 지점 둘레의 적만 맡음. 유비대는 성문이 열린 뒤 2.5초에 채모군 중 백성에 가장 가까운 쪽의 앞길(백성 쪽 10칸)로 달려가 막고, 달려가는 동안은 등을 보임. 퇴각 명령 뒤 병사는 한 번 걸러 휘두르며 동쪽으로 물러나고 기병을 탄 장수가 12초까지 뒤를 막음. 기병은 chase 시각 뒤 추격을 멈추고 서쪽으로 돌아가며, 채모군도 성문으로 돌아감. out·intercept_liubei·rear 사건을 기록 — 요청한 세 갈래 출격, 채모군 요격, 서쪽 공세가 세지는 인과, 후퇴하며 싸우기를 규칙으로 만든다.
+- tools/scene_beats/xiangyang_rules/gen.py, scenario.txt: 초반 뒤 위치로 병사 42명을 세 장수에게 14명씩 최소 거리로 배정(band 줄과 오프셋), 장비 목표 (70,4) 북쪽·조운 (26,34) 북서쪽·유비 (38,72) 서쪽(1초 늦게), 기병 1파는 자기 줄을 따라 동쪽으로·2파는 북쪽으로 돌아 들어오게 목표를 줌. 유비군 막기 76, 추격 15초 — 초반(xiangyang-opening-2)은 그대로 두고 그 뒤만 바꾼다.
+- tools/scene_beats/xiangyang_rules/check.py: 세 무리 인원·각 무리가 자기 장수 곁에서 시작, 장비·조운이 유비보다 0.5초 이상 먼저 나감, 5초 뒤 방향(장비 북·조운 북서·유비 서), 유비대가 성문에 가장 가까움, 채모군이 백성 12칸 안에 들기 전에 유비군과 맞붙음, 유비대의 채모군 타격 5회 이상, 장비·조운 왼편과 유비대 등을 치는 기병 타격이 요격 전보다 늘고 등 뒤 타격 4회 이상, 적 곁에서 노는 병사 12% 이하, 퇴각 10초에 30칸 이상 동쪽으로 가며 10회 이상 싸움 검사 추가. 호위선 검사는 빼고 기병 연속 대기 한도는 4초로 늘림 — 요청한 흐름을 시드마다 다시 확인한다.
+- tools/scene_beats/xiangyang_rules/render.py: 출격(장비·조운 → 유비), 성문 열림, 유비 "채모군을 막아라!", 요격, 서쪽 공세, "싸우면서 동쪽으로 물러나라!", 추격 멈춤 자막으로 바꿈 — 영상에서 인과가 읽히게 한다.
+
+## 2026-12-22 타이틀 배경 선택 UI(1안) 및 빌드정보 길게 누르기 성능 HUD·전체 해금
+
+- internal/storage/storage.go: `Settings.TitleIntro` 필드 추가 — 선택한 타이틀 배경 ID를 설정에 영구 저장(빈 값은 최신 진행도 자동 추적).
+- internal/gui/title_intro_ui.go: 타이틀 인트로 12종(공통 6 · 연의 4 · 가상 2) 독립 진행 해금(`titleUnlockedModes`), 가로 좌하단·세로 좌상단 단일 칩(`drawTitleIntroChip`), 선택 창(`titleIntroWindow`, 자동/선택 고정 반복·미해금 잠금·스크롤·UI 숨기고 감상 모드) 추가 — 사용자가 해금한 타이틀 인트로를 직접 골라 반복 감상하고 연의 진행 후에도 가상 타이틀을 볼 수 있게 한다.
+- internal/gui/title_reel.go: `openTitleMode`·`resetLive`로 분리하고 `desiredTitleMode()` 변경 시 실시간 배경을 안전하게 전환, `titlePreviewOnly` 시 밝기 100%·우측 어두운 막 생략 — 선택 즉시 배경 미리보기 및 풀스크린 감상을 지원한다.
+- internal/gui/perf_overlay.go, perf_cpu_unix.go, perf_cpu_windows.go, perf_cpu_other.go, build_info.go: 우하단 빌드정보 0.8초 길게 누르기(진행 바 피드백)로 전체 타이틀 배경 해금 및 좌상단 FPS·CPU%(`Getrusage`/`GetProcessTimes`)·메모리(`runtime.ReadMemStats`)·고루틴·GC 표시 토글 추가 — 릴리즈/모바일 빌드에서도 간편히 성능과 모든 타이틀 배경을 확인할 수 있게 한다.
+- internal/gui/game.go, windows.go, uidemo_title.go, title_intro_ui_test.go: `"title_intro"` 오버레이·입력·성능 HUD 연결, `titleintro`/`titleperf` 데모 및 12종 전환·독립 해금·길게 누르기 단위 테스트 추가 — 회귀 및 플랫폼 빌드 안정성을 검증한다.
+
+## 2026-12-22 타이틀 영상 원 안 등장·퇴장 고침, 장안 대전 단상
+
+- tools/title_reel/build.py: 추격 틀을 만드는 chase()를 chase_template()으로 바꿈. 같은 이름의 추격 도우미 chase(s, killer, …)를 덮어써 raid 컷에서 생성기가 멈추고 있었음 — 생성기를 다시 돌릴 수 있게 한다(바꾸기 전 출력과 reel.json이 바이트까지 같음을 확인).
+- tools/title_reel/eunuchs_sim.py: 환관2에서 달아나는 환관#1이 궁문 앞에서 사라지던(Exit) 것을, 닫힌 궁문에 닿아 놀라 돌아본 뒤 기둥 앞마당을 빠져나가 궁 앞을 따라 남동쪽 원 밖으로 달아나게 함 — 원 한가운데서 사라지지 않게.
+- tools/title_reel/dongzhuo_sim.py: 동탁2의 여포를 원 안 (6,27) 대신 원 밖 (6,31)에서 걸어 들어오게 하고(도착 4.1초), 동탁3의 이각 보병 12명을 성문 앞 칸에서 생기는 대신 서북쪽 원 밖에서 성벽 밑을 따라 한 줄로 달려와 6.6초에 여포군 뒷줄 뒤에 함께 서게 함(성벽 불길 신호는 5.0초→3.0초) — 원 안에서 갑자기 생기지 않게.
+- assets/scenes/title/reel.json: 위 생성기로 다시 씀. 바뀐 컷은 eunuchs2·dongzhuo2·dongzhuo3뿐 — TestTitleReelNoPopIn 통과.
+- assets/scenes/ch41v.json: c41v-after의 장비를 황제 단상 위 (6,1)에서 단상 앞 (6,2)로 내림 — 단상에 서는 사람이 없게(TestSceneSeats), 빈 옥좌를 등진 구도.
+- docs/presentation-scene-action.md: 손으로 쓴 Enter·Exit는 Shot.check가 원 밖인지 보지 않는다는 함정 기록.
+
+## 2026-12-22 양양 성문 앞 시안: 초반을 원본 구도·흐름으로
+
+- tools/scene_beats/xiangyang_rules/sim.cpp, path.hpp: 시나리오에 group·beat·event·release·column·hunt 줄 추가. 호위 명령(또는 무리의 release 시각) 전까지 유비군·백성은 무리별 beat(원본 sim.js의 상대 이동, 사람마다 흔들림·시작 지연)를 시간축 A*로 따라가고, 성벽을 본 채(남쪽) 물러남. 백성은 동쪽 명령 뒤 호위선 기준점이 움직인 만큼만 앞서 걸어 행렬과 호위가 같은 속도로 가고, 채모군은 70칸 안의 백성을 노리며 막아서는 유비군과 싸움. 걸을 수 있는 땅을 북쪽 y −40까지 넓힘 — 성문 앞 낙오 백성을 없애고, 원본처럼 백성이 먼저 북동쪽으로 빠질 자리를 만든다.
+- tools/scene_beats/xiangyang_rules/gen.py, scenario.txt: 원본 배치(1칸=4px, 성문 x 600·해자 657 기준)로 앞줄 14·둘째 줄 13·뒷줄 11·궁수 4, 조운·유비·장비를 한 줄에, 백성 44명을 군 뒤에 둠. 원본 시각−2.5초로 화살·백성 움찔·장비 한 걸음·물러나라(백성 북동쪽, 뒷줄→궁수→장수→둘째→앞줄)를 beat로, ㄷ자를 후퇴한 군의 테두리(서 30·북 36·남 76, 길이 84)로, 백성 자리를 그 동쪽으로, 서쪽 면 2초 대기(장비·조운이 먼저 빠져나감)로 바꿈. 성문 앞 백성 6명 삭제 — 초반 구도와 물러나는 흐름을 원본과 같게 하고 그 뒤를 규칙으로 잇는다.
+- tools/scene_beats/xiangyang_rules/check.py, render.py, run.py: 초반 검사(조운·유비·장비 한 줄·장비 동쪽·조운 서쪽, 백성이 군 뒤, 성문 앞 백성 없음, 호위 명령까지 열 순서 유지·성벽 바라보기, 열마다 20칸 이상 후퇴, 백성 북동쪽 이동) 추가, 유비는 접전이 없어도 통과. 원본 궁수 10명의 일제 사격·앞줄 방패·초반 자막, 숲 경계 북쪽 이동, 카메라를 유비군·백성 전체 범위 중심으로, 기본 시드 7 — 원본과 같은 순서로 보이는지 매번 검증한다.
+
+## 2026-12-22 가상 한중왕 즉위 타이틀 본편 적용
+
+- internal/gui/title_reel.go: titleHanzhong 추가. 가상 35장 첫 기록(c35v-wei)부터 한중왕 즉위를 열고, 열지 못하면 양양성으로 돌아감. 연의 적벽 요약 이후 기록이 함께 있으면 기존 연의 타이틀이 우선(열거 순서 양양성 < 한중왕 < 적벽) — 34장 끝의 즉위를 본 뒤에만 보이게 한다.
+- internal/gui/title_hanzhong.go: 깃발 펄럭임 프레임을 장면이 소유하고 타이틀을 떠날 때 해제, 카메라를 60px 옮겨 단상 오른쪽 깃발이 로고와 겹치지 않게 함 — 본편 메뉴와 함께 쓴다.
+- internal/gui/uidemo_titlehanzhong_test.go, title_redcliff_test.go, title_yiling_test.go: 한중왕 진행 검사(34장 전투까지 양양성, 35장부터 한중왕, 1배속, 반복, 새 게임 시 해제) 추가, 가상 38장 기록의 기대 타이틀을 한중왕으로 갱신 — 해금 경계를 검증한다.
+
+## 2026-12-22 면양 한중왕 즉위 대단장 바닥 포장
+
+- tools/scene_maps/hanzhong_altar.py, assets/graphics/maps/S_hanzhong_altar.json: 풀밭과 흙길을 벽돌 포장(Q, floor_rampart)으로 바꾸고 북쪽 산맥 9개와 나무 18그루를 뺌. 산이 가리던 지도 끝이 1배 화면에 드러나지 않게 북쪽 여백을 11→15칸, 동쪽을 8→11칸으로 넓힘. 회색 돌 광장·붉은 길·단상·깃발·화로·군막은 그대로 — 가상 34장·연의 36장 즉위 장면과 한중왕 타이틀 데모의 대단장을 성 안처럼 포장된 의례 공간으로 보이게 한다.
+
+## 2026-12-22 양양 성문 앞 시안: 기병 전원 교전과 ㄷ자 호위선
+
+- tools/scene_beats/xiangyang_rules/sim.cpp: 유비군 병사 40명이 백성의 서·북·남을 감싸는 ㄷ자 호위선을 이루고, 전사자가 나면 서쪽 면 가운데로 좁혀 간격을 메우며, 퇴각 명령 뒤에는 호위선 기준점이 백성 행렬의 꼬리를 따라 동쪽으로 이동. 조조 기병은 호위선 병사를 한 명씩 맡아 바깥 자리에 붙고, 맡은 사람이 있는 병사·남쪽 면(채모군 몫)·백성은 피하며, 모서리는 돌아서 가고 막히면 옆으로 비켜 가게 함. 첫 일격은 돌격 충격으로 피해 2, 퇴각 중 뒤처진 병사는 포위되었을 때만 싸움. 장면은 유비 쪽 인원이 모두 빠지고 2초 뒤 종료. 교전 비율·호위선 차단 비율 집계 추가 — 기병이 뭉쳐 놀지 않고 모두 싸우게 하고, 유비군이 늘 기병과 백성 사이에 서게 한다.
+- tools/scene_beats/xiangyang_rules/gen.py, scenario.txt: ㄷ자 호위선·성문 앞에 남은 백성 6명·기병 두 파(서쪽 정면, 북쪽 우회)·전투 수치·시각을 생성하는 배치 스크립트 추가, scenario.txt를 그 출력으로 교체 — 대형을 손으로 고치지 않고 매개변수로 다시 만든다.
+- tools/scene_beats/xiangyang_rules/check.py, run.py, render.py: 기병 32명 전원 유비군 공격·백성 공격 없음·8칸 안 교전 65% 이상·멈춰 노는 시간 5% 이하(연속 2초 이하)·호위선 차단 93% 이상 검사 추가, 기본 시드 11, 퇴각 자막 수정 — 요청한 두 조건을 매번 재검증한다.
+
+## 2026-12-22 가상 34장 한중왕 즉위 타이틀 1배 데모
+
+- internal/gui/title_hanzhong.go: 이야기 장면 c34v-altar의 배역에 첫 비트(유비의 단상 오르기, 방향 전환, 읍)를 적용한 상태로 열고 1배 카메라로 단상을 메뉴 왼쪽에 둠. 조정이 일어나 한중왕을 맞고 다시 읍하는 21.3초 반복, 장비·조운·황충 만세 뜀, 깃발 세 종류의 펄럭임 프레임을 이 장면의 필드에만 추가 — 기존 장면 데이터를 그대로 쓰면서 타이틀 배경으로 실시간 재생한다.
+- internal/gui/uidemo_titlehanzhong.go, uidemo_titlehanzhong_test.go: titlehanzhong 데모와 단상 위 유비·공유 자원 보존·반복 경계·조정 물결 검사 추가 — 본편 연동 전에 데모를 검증한다.
+
+## 2026-12-21 양양 성문 앞 규칙 기반 이동 시안
+
+- tools/scene_beats/xiangyang_rules/sim.cpp, path.hpp: A·B·C·D 행동과 시간축 A*의 위치·이동 구간 예약, 피해 판정 추가 — 대형과 명령에서 전투 결과를 계산한다.
+- tools/scene_beats/xiangyang_rules/scenario.txt, tune.py: 관우를 제외한 139명의 대형 기준점과 오프셋, 출격·퇴각 시각 조합 탐색 추가 — 피해 수를 지정하지 않고 단계별 목표를 비교한다.
+- tools/scene_beats/xiangyang_rules/render.py, check.py, run.py: 지면에 고정한 발과 말발굽, 리플레이 렌더링, 간격·타격·탈출 검증과 실행 명령 추가 — 본편과 독립적으로 시안을 반복 확인한다.
+
+## 2026-12-21 전투 미리보기와 회귀 검사 복구
+
+- assets/data/traits.json: 견제사격의 학습 비용을 0으로 설정 — 병종 구성과 효과를 유지하고 비학습 특성으로 보존한다.
+- internal/core/engine.go: SpawnPreview에 실제 스테이지 인덱스를 전달 — 레벨과 능력치를 전투 초기화와 같은 조건으로 계산한다.
+- internal/core/coalition_test.go, excluded_level_test.go: B06의 등급과 난이도 보정 반영, B28V 비교 장수를 간옹으로 변경 — 현재 출전 조건을 검증한다.
+- internal/core/difficulty_test.go, equipment_advice_test.go: 치명상 여부를 먼저 확인하고 장비의 준비 병법과 추천 결과를 비교 — HP 변화와 무작위 장비 효과를 정확히 구분한다.
+- internal/gui/battle_zoom_test.go: 공통 자원을 공유하고 전투마다 시험 세션 초기화 — 전 스테이지 확대 검사 시간 초과를 해결한다.
+- internal/sprite/testdata/units/title*.png: 누락된 기준 이미지 20개를 원본 YAML로 생성 — 도트 비교 검사를 복구한다.
+- docs/ver6/catalog.json, rules-traits.md, tests-S.md, internal/core/testdata/v6/expected-S.json, v6_s_growth_test.go: 학습 231단계와 비학습 30단계를 구분 — 장비 전용 29단계와 보존 1단계를 혼동하지 않는다.
+- internal/gui/uidemo_explore.go: 출구와 점원이 겹칠 때 실제 출구로 판정되는 지점을 클릭 — 탐색 배치를 유지하고 도구점 전환을 검증한다.
+- internal/gui/portrait_design_test.go: 가로 특성 창 기대 크기를 기존 개편 사양 620×368로 갱신 — 화면 디자인과 일치시킨다.
+- tools/spritetool/assets/ver5-ui/{settings.json,gen.py,sources/pair_hook_0.png,sources/pair_hook_1.png}, assets/graphics/ui/{ui.png,ui.json}: 원본 부관 연결선 두 프레임을 복구하고 생성 과정에 등록 — 부관 임명 직후 관리 화면에서 발생하는 인덱스 오류를 막는다.
+- Makefile: test-bug의 GUI 검사를 20개씩 새 프로세스로 실행하고 실패를 합산 — 시간 초과나 프로세스 종료로 나머지 검사가 누락되지 않게 한다.
+- internal/gui/sortie.go: 좁은 출전 화면의 편성·관리 탭 높이에 상하 여백을 더하고 구분선을 내림 — 실제 터치 영역 40 확보.
+- internal/gui/uidemo_mapfx.go: 손상 다리의 행을 8에서 5로 이동 — B42V 개전 화재에 덮이지 않게 한다.
 
 ## 2026-12-21 연의 26장 양양 성문 앞 연출 원복
 
@@ -9241,3 +9520,19 @@
 - internal/core/types.go, internal/core/engine.go, internal/core/formation.go, internal/core/api.go: `State.DataRev`와 `Character.ManualLearned`를 추가하고, `RestoreChanged`에서 미적용 리비전을 순차 1회 실행해 비-병법서 특성만 환불(`applyRevisions`) — 구 세이브 호환, 병법서 보호, 중복 환불 방지를 보장한다.
 - internal/content/migration_guard_test.go, internal/content/testdata/roster_traits_baseline.json, Makefile: `TestRosterTraitChangesRecordedInMigration`을 `DESIGN_CONTENT_RE`(`make test-design`)에 등록 — 플레이어블 장수에서 특성을 빼고 `migration.json` 리비전을 빠뜨리면 테스트가 즉시 실패하도록 보호한다.
 - internal/core/migration_revisions_test.go: `DataRev 0` 환불·재로드 멱등성·`ManualLearned` 보호·`Checkpoint` 이관 회귀 테스트 추가.
+
+## 2026-12-22 양양 성문 b안: 비명과 함께 백성 일제히 피난
+
+- tools/scene_beats/xiangyang_rules/scenario-game.txt, sim.cpp: 동쪽 피난 35.5→33.2초(첫 비명 직후), 후퇴 37.5→36초, 백성 출발 지연 상한 12→3, 후퇴하는 조운이 유비 바로 뒤를 막음 — "꺄악" 소리부터 백성이 한꺼번에 빠지게 한다.
+- tools/scene_beats/xiangyang_rules/cuts.py: 비명은 처음 칼을 맞은 백성이 지르고, 유비의 피난·후퇴 명령을 약 1초 앞당김, 후퇴 카메라 비중 조정 — 피난과 명령이 이어지고 유비·조운·백성이 한 화면에 남게 한다.
+- tools/scene_beats/xiangyang_rules/scene.py: 후퇴 중 장수의 처치에는 화면 번쩍임을 쓰지 않음(retreat) — 화면이 튀어 보이지 않게 한다. ch26.json은 그대로. 결과 폴더 result/20261222/xiangyang-gate-b-flee-at-scream/.
+
+## 2026-12-22 양양 성문 b안 게임 적용·조조군 증원·유비의 버티기, 강하까지 비
+
+- assets/scenes/ch26.json, assets/graphics/maps/S_xiangyang_wall.json: b안 성문 장면과 웅덩이 맵을 게임에 적용 — 승낙된 판에 아래 보강을 더했다. 보강 전 판과 적용 전 원본은 result/20261222/xiangyang-gate-b-flee-at-scream/saved-builder/에 둔다.
+- tools/scene_beats/xiangyang_rules/scenario-game.txt: 조조군 기병 32→108명, 1진 바로 뒤 2진과 끝까지 이어지는 증원 — 조조군이 계속 온다는 인상을 준다.
+- tools/scene_beats/xiangyang_rules/sim.cpp: `rescue`(첫 백성이 베인 뒤에야 형주군에게 돌아섬), `stand`(후퇴 명령 뒤 유비대가 기병을 막고 버팀) 추가, 버티는 동안 조운이 유비 곁으로 옴, 기병은 서쪽에서만 붙음, 걸음 느린 백성 — 비명 뒤에 알아차리고, 유비가 그냥 달아나지 않게 한다.
+- tools/scene_beats/xiangyang_rules/cuts.py: 유비군 대사는 장수만, "백성들을 보호하라!", "중과부족입니다! 주군!", "후퇴하십시오! 주군!" 추가, 버티기 전에 한 번 멀리 잡아 증원을 보임, 채택되지 않은 near·zoom 안 삭제 — 요청한 흐름에 맞춘다.
+- tools/scene_beats/xiangyang_rules/scene.py: 첫 백성을 베는 칼질은 항상 보이고, 후퇴 중에는 보병을 베어도 화면이 번쩍이지 않음 — 비명의 까닭이 보이고 화면이 튀지 않게 한다.
+- docs/story/fullstory.md: 26장 양양 성문 앞의 지문과 말풍선을 새 장면대로 고침 — 줄거리 기준 문서와 게임을 맞춘다.
+- assets/scenes/ch26.json(성문 뒤 여섯 장면), assets/scenes/ch27.json(c27-detour), assets/scenario/hero/explore27_changban.json, explore27_ferry.json, stage26.json: 비 — 양양에서 강하에 닿기 전까지 비가 이어지게 한다. 장판파 전투에는 비 규칙(화계 −30%, 수계 +30%)도 적용된다.

@@ -43,10 +43,29 @@ func (g *Game) drawBuildStamp(dst *ebiten.Image) {
 		return
 	}
 	const size = 14
-	x := float64(uiW) - g.width(stamp, size) - 20
-	y := float64(uiH) - size*1.45 - 12
+	tw := g.width(stamp, size)
+	right := float64(uiW) - 20
+	bottom := float64(uiH) - 12
+	if !safe.Empty() {
+		right = min(right, float64(safe.Max.X)-16)
+		bottom = min(bottom, float64(safe.Max.Y)-10)
+	}
+	x := right - tw
+	y := bottom - size*1.45
+	col := color.NRGBA{R: muted.R, G: muted.G, B: muted.B, A: 220}
+	if g.perf.enabled {
+		col = color.NRGBA{R: gold.R, G: gold.G, B: gold.B, A: 235}
+		rect(dst, float32(x-10), float32(y+size*0.55), 5, 5, col)
+	}
 	g.label(dst, stamp, x+1, y+1, size, color.NRGBA{A: 180})
-	g.label(dst, stamp, x, y, size, color.NRGBA{R: muted.R, G: muted.G, B: muted.B, A: 220})
+	g.label(dst, stamp, x, y, size, col)
+
+	if g.perf.holdT > 0.08 && !g.perf.fired {
+		frac := float32(min(1, g.perf.holdT/buildStampHoldSeconds))
+		barY := float32(bottom + 2)
+		rect(dst, float32(x), barY, float32(tw), 3, color.NRGBA{R: 30, G: 24, B: 18, A: 200})
+		rect(dst, float32(x), barY, float32(tw)*frac, 3, gold)
+	}
 }
 
 func resolveBuildStamp(built, ref string) string {

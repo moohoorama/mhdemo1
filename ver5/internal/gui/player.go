@@ -76,6 +76,7 @@ type unitVis struct {
 	fogFadeInit  bool       // snaps initial fogFade on first observation
 	arriving     float64    // a scene actor walking on: seconds left of fading in, from arrivingDur (or leaveTime)
 	arrivingDur  float64    // total fade-in seconds for arriving (0 means leaveTime)
+	offFloor     float64    // 0..1: how far a scene actor has gone from sight past a room's floor (exitGround.offFloor)
 	gone, greyed bool
 	ranged       bool
 	shoot        *sprite.Art // the look it shoots from range in (mounted_range), nil when it has none
@@ -264,16 +265,16 @@ func (u *unitVis) update(dt float64) {
 }
 
 // leaving is how far u has walked off the battle area, 0..1, or how much of its walk on a scene
-// actor still has to fade in; 0 when it is neither leaving nor arriving.
+// actor still has to fade in, or how far past a room's floor it is, whichever hides it more; 0 when it is neither.
 func (u *unitVis) leaving() float64 {
 	if u.leave == nil {
 		dur := u.arrivingDur
 		if dur <= 0 {
 			dur = leaveTime
 		}
-		return u.arriving / dur
+		return math.Max(u.offFloor, u.arriving/dur)
 	}
-	return u.leave.t / u.leave.leaveDur()
+	return math.Max(u.offFloor, u.leave.t/u.leave.leaveDur())
 }
 
 // leaveDur is how long a walk off takes: its own dur (a scene actor walks off at its walking pace), else leaveTime.

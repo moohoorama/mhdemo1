@@ -81,7 +81,7 @@
     ],
     "c32r-surrender-01": [
      [
-      [{"Actor": "장임", "Move": [5, 8.5], "Exit": true, "Face": "SW"}, {"Actor": "오의", "Move": [4.5, 5.5], "Face": "NE"}]
+      [{"Actor": "장임", "Move": [5, 8], "Exit": true, "Face": "SW"}, {"Actor": "오의", "Move": [4.5, 5.5], "Face": "NE"}]
      ]
     ],
     "c32r-next-01": [

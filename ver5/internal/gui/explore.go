@@ -238,6 +238,7 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 		}
 	}
 	placed := settledCast(def, at)
+	walks := map[string]scenes.Actor{}
 	for key, a := range def.Cast {
 		v := s.actors[key]
 		if a.Stay {
@@ -251,7 +252,10 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 			}
 			s.actors[key] = v
 		} else if len(a.At) == 2 && !v.gone && !a.Off {
-			walking = g.walkToPlace(key, v, a)
+			v.walk, s.paths[key] = nil, nil
+			if walking = math.Hypot(a.At[0]-v.u, a.At[1]-v.v) > adoptSame; walking {
+				walks[key] = a
+			}
 		} else if len(a.At) == 2 {
 			v.u, v.v, v.walk, s.paths[key] = a.At[0], a.At[1], nil, nil
 			v.lift = g.field.Lift(int(v.u), int(v.v))
@@ -266,6 +270,7 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 		v.gone = a.Off
 		s.extra[key], s.hold[key] = scenes.Extra(key), a.Hold
 	}
+	g.walkToPlaces(walks)
 	if def.Time != "" {
 		g.setSceneTime(def.Time)
 	}
@@ -276,23 +281,42 @@ func (g *Game) adoptScene(def *scenes.Scene, at int) bool {
 	return true
 }
 
-// walkToPlace sends somebody standing on the stage to the place a cast puts them at: nowhere when they stand there
-// already, else along a walk that turns them to the cast's facing on arrival. It reports whether they walk.
-func (g *Game) walkToPlace(key string, v *unitVis, a scenes.Actor) bool {
+// walkToPlaces sends people standing on the stage to the places a cast puts them at, each turning to the cast's
+// facing on arrival. They go round everybody else on the stage and round each other; the hero's way is found last,
+// so that it is he who gives way.
+func (g *Game) walkToPlaces(to map[string]scenes.Actor) {
 	s := g.scene
-	v.walk, s.paths[key] = nil, nil
-	if math.Hypot(a.At[0]-v.u, a.At[1]-v.v) <= adoptSame {
-		return false
-	}
-	s.paths[key] = scenePath(v.u, v.v, a.At[0], a.At[1])
-	s.held[key], s.settle = true, true
-	if a.Face != "" {
-		if s.arrive == nil {
-			s.arrive = map[string]string{}
+	var standing [][2]float64
+	for key, v := range s.actors {
+		if _, walks := to[key]; walks || v.gone {
+			continue
 		}
-		s.arrive[key] = a.Face
+		if v.walk != nil { // finishing the step it was on
+			standing = append(standing, [2]float64{v.walk.tu, v.walk.tv})
+		} else {
+			standing = append(standing, [2]float64{v.u, v.v})
+		}
 	}
-	return true
+	var walks []*placeWalk
+	for _, key := range slices.Sorted(maps.Keys(to)) {
+		v, a := s.actors[key], to[key]
+		walks = append(walks, &placeWalk{key: key, from: [2]float64{v.u, v.v}, to: [2]float64{a.At[0], a.At[1]}})
+	}
+	if i := slices.IndexFunc(walks, func(w *placeWalk) bool { return w.key == g.explore.hero }); i >= 0 {
+		hero := walks[i]
+		walks = append(slices.Delete(walks, i, i+1), hero)
+	}
+	s.ground.planWalks(walks, standing)
+	for _, w := range walks {
+		s.paths[w.key], s.even[w.key] = w.path, true
+		s.held[w.key], s.settle = true, true
+		if face := to[w.key].Face; face != "" {
+			if s.arrive == nil {
+				s.arrive = map[string]string{}
+			}
+			s.arrive[w.key] = face
+		}
+	}
 }
 
 // settledCast is the scene's cast as it stands when its node at index at opens: each actor's place and facing from
@@ -369,7 +393,9 @@ func (g *Game) updateExplore() {
 		}
 		return
 	}
+	g.makeWay()
 	g.moveWalkers(dt)
+	g.blockPeople() // without the hero's own next steps
 	if hero.walk != nil || len(s.paths[w.hero]) > 0 {
 		w.walked = true
 		return
@@ -399,6 +425,43 @@ func (g *Game) blockPeople() {
 	for key, v := range g.scene.actors {
 		if !v.gone {
 			w.grid.blocked[g.actorTile(key)] = true
+		}
+	}
+}
+
+// lookAhead is how many small tiles ahead a walker sees somebody in the way.
+const lookAhead = 3
+
+// makeWay keeps people from walking through each other on the way: the hero turns off round somebody who came to
+// stand on it after he set out, and the people who walk about stop short of anybody in front of them, the hero's
+// next steps included, and set out again a moment later.
+func (g *Game) makeWay() {
+	w := g.explore
+	s := g.scene
+	met := func(key string) bool {
+		self, ahead := g.actorTile(key), s.paths[key]
+		return slices.ContainsFunc(ahead[:min(lookAhead, len(ahead))], func(p [2]float64) bool {
+			t := smallTileAt(p[0], p[1])
+			return t != self && w.grid.blocked[t]
+		})
+	}
+	if way := s.paths[w.hero]; met(w.hero) {
+		from, end := g.actorTile(w.hero), smallTileAt(way[len(way)-1][0], way[len(way)-1][1])
+		// as near as he gets to where he was going; where no way round leads there, on past them
+		if to, ok := w.grid.nearestReachable(from, end); ok && abs(to[0]-end[0])+abs(to[1]-end[1]) <= 2 {
+			g.walkActor(w.hero, w.grid.path(from, to), heroStep)
+		}
+	}
+	ahead := s.paths[w.hero]
+	for _, p := range ahead[:min(lookAhead, len(ahead))] {
+		w.grid.blocked[smallTileAt(p[0], p[1])] = true
+	}
+	for key := range w.people {
+		if v := s.actors[key]; v != nil && met(key) {
+			s.paths[key], w.rest[key] = nil, .8
+			if n := len(g.S.Engine.ExploreFile().Areas[w.area].People[w.people[key]].Move.Patrol); n > 0 {
+				w.leg[key] = (w.leg[key] + 2*n - 1) % (2 * n) // the same leg again
+			}
 		}
 	}
 }

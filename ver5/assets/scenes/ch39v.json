@@ -40,7 +40,7 @@
    "Beats": {
     "c39v-pre5": [
      [
-      [{"Actor": "위연", "Move": [10.5, 11.3], "Enter": [10.5, 16], "Speed": 2}, {"Actor": "촉군 기병#1", "Move": [11.7, 11.8], "Enter": [11.7, 16.5], "Speed": 2}, {"Actor": "촉군 기병#2", "Move": [9.4, 12.1], "Enter": [9.4, 16.8], "Speed": 2}, {"Actor": "촉군 기병#3", "Move": [10.8, 12.7], "Enter": [10.8, 17.4], "Speed": 2}, {"Actor": "촉군 기병#4", "Move": [11.9, 13.2], "Enter": [11.9, 17.9], "Speed": 2}, {"Actor": "촉군 기병#5", "Move": [9.6, 13.4], "Enter": [9.6, 18.1], "Speed": 2}],
+      [{"Actor": "위연", "Move": [10.5, 11.3], "Enter": [10, 19], "Speed": 2, "Ease": "line"}, {"Actor": "촉군 기병#1", "Move": [11.7, 11.8], "Enter": [11, 19.5], "Speed": 2, "Ease": "line"}, {"Actor": "촉군 기병#2", "Move": [9.4, 12.1], "Enter": [9, 19.8], "Speed": 2, "Ease": "line"}, {"Actor": "촉군 기병#3", "Move": [10.8, 12.7], "Enter": [10.2, 20.5], "Speed": 2, "Ease": "line"}, {"Actor": "촉군 기병#4", "Move": [11.5, 13.5], "Enter": [10.8, 21.7], "Speed": 2, "Ease": "line"}, {"Actor": "촉군 기병#5", "Move": [9.6, 13.4], "Enter": [9, 21.2], "Speed": 2, "Ease": "line"}],
       [{"Actor": "위연", "Face": "NE"}, {"Actor": "촉군 기병#1", "Face": "NE"}, {"Actor": "촉군 기병#2", "Face": "NE"}, {"Actor": "촉군 기병#3", "Face": "NE"}, {"Actor": "촉군 기병#4", "Face": "NE"}, {"Actor": "촉군 기병#5", "Face": "NE"}]
      ]
     ]
@@ -153,9 +153,9 @@
    "Grass": {"hue": 14, "sat": 1.3, "val": 0.86},
    "Nodes": ["c39v-end", "c39v-d01", "c39v-d02"],
    "Cast": {
-    "유비": {"At": [13.5, 20], "Face": "SW"},
-    "제갈량": {"At": [12.5, 20], "Face": "NE"},
-    "관우": {"At": [14.5, 20], "Face": "NW"}
+    "유비": {"At": [15, 19], "Face": "SW"},
+    "제갈량": {"At": [15, 20], "Face": "NE"},
+    "관우": {"At": [16, 19], "Face": "NW"}
    },
    "Beats": {
    }

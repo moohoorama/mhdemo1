@@ -103,7 +103,8 @@
     "item_azure_halberd",
     "item_black_iron_armor",
     "item_crimson_bow",
-    "item_fireproof_robe"
+    "item_fireproof_robe",
+    "pair_hook"
   ],
   "outline": "#000000",
   "sprites": {
@@ -3042,6 +3043,22 @@
             "j": "#edb63e",
             "l": "#ffe88a"
           }
+        }
+      }
+    },
+    "pair_hook": {
+      "cell": [
+        88,
+        152
+      ],
+      "anchor": [
+        12,
+        0
+      ],
+      "frames": 2,
+      "layers": {
+        "hook": {
+          "gen": "pair_hook"
         }
       }
     }

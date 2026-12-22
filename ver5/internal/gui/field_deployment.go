@@ -20,6 +20,9 @@ func (f *Field) shadeScenery(dst *ebiten.Image, op *ebiten.DrawImageOptions, x, 
 	if !f.sceneryLayer || dst != f.Canvas {
 		return
 	}
+	if f.night.storm {
+		op.ColorScale.Scale(.74, .81, .93, 1) // stormBackdrop without the greying, for the few standing pieces
+	}
 	if f.deployment && !f.deploymentBright(x, y) {
 		op.ColorScale.Scale(.45, .45, .45, 1)
 	}

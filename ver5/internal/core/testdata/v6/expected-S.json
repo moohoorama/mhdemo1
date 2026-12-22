@@ -304,8 +304,8 @@
    "action": "모든 catalog 단계를 traits.json과 대조하고, 학습 가능 단계의 MinClassTier를 D-202 식으로 다시 계산한다.",
    "expect": {
     "stages_total": 260,
-    "learnable": 231,
-    "equip_only": 29,
+    "learnable": 230,
+    "non_learnable": 30,
     "mismatches": 0,
     "formula_mismatches": 0,
     "examples": {
@@ -322,7 +322,7 @@
      "accuracy_up_2": 1
     }
    },
-   "calc": "catalog summary: 단계 259(학습 가능 230, 장비 전용 29). 학습 가능 = Cost 1,000, 장비 전용 = Cost 0(2.1절). 예: 부관임명 1·보조칸 추가 2(1단계 예외), 속공 2단계 = min(2, 2+1) = 2(노기병 풀 T 2), 돌격 2단계 = 2(수군 T 2), 봉책 2단계 = min(2, 0+1) = 1(폐기 방술사 풀만 → T 0), 공격명중률증가 2단계 = 1(T 0). 식 재계산: T = 그 무리 1단계를 자기 Pool에 둔 비폐기 병종의 최소 Tier, 없으면 0.",
+   "calc": "catalog summary: 단계 259(학습 가능 229, 장비 전용 29, 비학습 보존 1). 학습 가능 = Cost 1,000, 비학습 = Cost 0(2.1절). 예: 부관임명 1·보조칸 추가 2(1단계 예외), 속공 2단계 = min(2, 2+1) = 2(노기병 풀 T 2), 돌격 2단계 = 2(수군 T 2), 봉책 2단계 = min(2, 0+1) = 1(폐기 방술사 풀만 → T 0), 공격명중률증가 2단계 = 1(T 0). 식 재계산: T = 그 무리 1단계를 자기 Pool에 둔 비폐기 병종의 최소 Tier, 없으면 0.",
    "doc": "rules-systems.md 0·2.1·2.3절 / catalog.json summary·minTier",
    "decisions": [
     "D-201",

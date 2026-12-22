@@ -21,7 +21,7 @@
     "장비": {
      "At": [
       22,
-      14
+      17
      ],
      "Face": "SW",
      "Sortie": {
@@ -94,7 +94,7 @@
       26
      ],
      "Face": "NE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "waguan_depot"
     }

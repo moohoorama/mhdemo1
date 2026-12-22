@@ -140,36 +140,41 @@ func TestHiddenDifficultyCombatBiases(t *testing.T) {
 	t.Run("effectiveCrit averages lethal rolls with 100%/0% by LuckBias mode", func(t *testing.T) {
 		basic := e.data.Rules.BasicAttack
 		b := blow{share: 1}
-		allyCritDmg := e.blowDamage(ally, enemy, basic, b, true)
-		enemyCritDmg := e.blowDamage(enemy, ally, basic, b, true)
-		require.Greater(t, allyCritDmg, 0)
-		require.Greater(t, enemyCritDmg, 0)
-
-		e.state.Difficulty = "easy" // LuckBias "both"
-		enemy.HP = allyCritDmg
+		// HP-dependent modifiers can change damage as soon as the target is wounded.
+		allyHP, enemyHP := ally.HP, enemy.HP
+		defer func() { ally.HP, enemy.HP = allyHP, enemyHP }()
+		lethal := func(attacker, target *Unit) {
+			ally.HP, enemy.HP = allyHP, enemyHP
+			target.HP = 1
+			require.GreaterOrEqual(t, e.blowDamage(attacker, target, basic, b, true), target.HP)
+		}
+		e.state.Difficulty = "easy"
+		lethal(ally, enemy)
 		assert.InDelta(t, 60.0, e.effectiveCrit(ally, enemy, basic, b, 20), 1e-9)
 		assert.Equal(t, 0.0, e.effectiveCrit(ally, enemy, basic, b, 0), "0% never triggers")
-		enemy.HP = allyCritDmg + 10
+		enemy.HP = enemyHP
+		require.Less(t, e.blowDamage(ally, enemy, basic, b, true), enemy.HP)
 		assert.Equal(t, 20.0, e.effectiveCrit(ally, enemy, basic, b, 20), "non-lethal untouched")
 
-		ally.HP = enemyCritDmg
+		lethal(enemy, ally)
 		assert.InDelta(t, 25.0, e.effectiveCrit(enemy, ally, basic, b, 50), 1e-9)
 		assert.Equal(t, 100.0, e.effectiveCrit(enemy, ally, basic, b, 100), "100% still triggers")
-		ally.HP = enemyCritDmg + 10
+		ally.HP = allyHP
+		require.Less(t, e.blowDamage(enemy, ally, basic, b, true), ally.HP)
 		assert.Equal(t, 50.0, e.effectiveCrit(enemy, ally, basic, b, 50), "non-lethal untouched")
 
 		// Normal has LuckBias "defense" -> only enemy lethal crit is halved; ally offense untouched
 		e.state.Difficulty = "normal"
-		enemy.HP = allyCritDmg
+		lethal(ally, enemy)
 		assert.Equal(t, 20.0, e.effectiveCrit(ally, enemy, basic, b, 20))
-		ally.HP = enemyCritDmg
+		lethal(enemy, ally)
 		assert.InDelta(t, 25.0, e.effectiveCrit(enemy, ally, basic, b, 50), 1e-9)
 
 		// Hard has LuckBias "" -> untouched
 		e.state.Difficulty = "hard"
-		enemy.HP = allyCritDmg
+		lethal(ally, enemy)
 		assert.Equal(t, 20.0, e.effectiveCrit(ally, enemy, basic, b, 20))
-		ally.HP = enemyCritDmg
+		lethal(enemy, ally)
 		assert.Equal(t, 50.0, e.effectiveCrit(enemy, ally, basic, b, 50))
 	})
 

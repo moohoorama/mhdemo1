@@ -1983,7 +1983,7 @@ SHOTS = [grain, rally, raid, oath, rescue, eunuchs1, eunuchs2, eunuchs3, eunuchs
 
 
 
-def chase():
+def chase_template():
     # The running scene expands the three pursuer roles once per rider.
     cast = {}
     for key, sprite in [('hero', 'zhaoyun'), ('rider', 'light_cavalry'),
@@ -1999,6 +1999,42 @@ def flood():
     cast = {'captain': dict(At=[17, 6], Face='NE', Sprite='guanyu_foot', Faction='shu', Hold=True)}
     return dict(ID='flood', Map='S_title_fancheng', Time='dawn', Weather='rain:3',
                 Zoom=3.26, Cast=cast, Ambient=[dict(CamAt=[17, 6])])
+
+
+def title_cast():
+    def officer(name, faction):
+        return dict(ID=name, Faction=faction)
+
+    coalition = dict(
+        Banners=dict(yuan='#e1a03b', han='#9d8a74', wu='#cd5042', gongsun='#e3e7ec',
+                     wei='#246dc2', shu='#71a442'),
+        Infantry='light_infantry',
+        Leader=officer('yuanshao', 'yuan'),
+        Left=[officer('yuanshu', 'yuan'), officer('sunjian', 'wu'), officer('kongrong', 'han'),
+              officer('taoqian', 'han'), officer('gongsunzan', 'gongsun')],
+        Right=[officer('caocao', 'wei'), officer('xiahoudun', 'wei'), officer('liubei', 'shu'),
+               officer('guanyu', 'shu'), officer('zhangfei', 'shu')],
+        ExtraLeft=[officer('official_purple', 'han'), officer('military_officer_gold', 'yuan'),
+                   officer('veteran_officer_crimson', 'wu'), officer('official_green', 'shu'),
+                   officer('military_officer_white', 'gongsun'), officer('official_blue', 'wei')],
+        ExtraRight=[officer('military_officer_purple', 'han'), officer('veteran_officer_dark', 'wei'),
+                    officer('official_crimson', 'wu'), officer('military_officer_green', 'shu'),
+                    officer('veteran_officer_gold', 'yuan'), officer('official_black', 'han'),
+                    officer('military_officer_white', 'gongsun'), officer('official_purple', 'han')],
+        LeftRanks=['yuan']*3 + ['wu']*2 + ['han']*3 + ['gongsun']*2 + ['yuan']*5 + ['wu']*5 + ['wei']*5,
+        RightRanks=['wei']*5 + ['shu']*5 + ['han']*5 + ['wu']*5 + ['han']*5,
+        LeftFlags=['yuan', 'wu', 'han', 'gongsun', 'yuan', 'wu'],
+        RightFlags=['wei', 'wei', 'shu', 'han', 'wei', 'wu'],
+    )
+    # who hails the king: the frame his hand goes up, counted from the hail, and how many times he jumps
+    cheers = {name: dict(At=at, Hops=hops) for name, at, hops in [
+        ('장비', 0, 2), ('조운', 9, 1), ('황충', 15, 1), ('제갈량', 12, 0), ('방통', 16, 0),
+        ('법정', 20, 0), ('미축', 24, 0), ('간옹', 18, 0), ('손건', 28, 0), ('마속', 30, 0)]}
+    return dict(Coalition=coalition, Longzhong=['유비', '관우', '장비'],
+                Hanzhong=dict(Node='c34v-altar', King='유비', Cheers=cheers),
+                Baimen=dict(Foot='lubu_foot_halberd', Mount='lubu'),
+                Changban=dict(Guard='guards', Rider='royal_guard',
+                              Hero='zhangfei_heavy_cavalry', Faction='shu'))
 
 
 def main(args):
@@ -2021,7 +2057,8 @@ def main(args):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     reel = {'Loop': 'oath'} if any(s['ID'] == 'oath' for s in shots) else {}
     if 'Loop' in reel:
-        reel['Chase'] = chase()
+        reel.update(title_cast())
+        reel['Chase'] = chase_template()
         reel['Flood'] = flood()
     reel['Shots'] = shots
     OUT.write_text(json.dumps(reel, ensure_ascii=False, indent=1) + '\n')

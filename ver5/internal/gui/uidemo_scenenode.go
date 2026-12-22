@@ -25,15 +25,16 @@ func demoSceneNode(d *Demo) error {
 	ni, shown := 0, 0
 	g.S.Settings.InstantText = true
 	d.replace = true
+	g.demoNode = nodes[0]
 	d.step = func(f int) {
 		if g.sceneBusy() || g.intro != nil {
 			shown = f
 		}
-		if f-shown < 120 {
+		lines := g.nodeLines(g.S.Data.Node(nodes[ni]))
+		if closed := len(lines) > 0 && g.lineIndex >= len(lines); f-shown < 120 && !(closed && f > shown) {
 			return
 		}
 		shown = f
-		lines := g.nodeLines(g.S.Data.Node(nodes[ni]))
 		switch {
 		case g.lineIndex+1 < len(lines):
 			g.lineIndex++
@@ -43,6 +44,7 @@ func demoSceneNode(d *Demo) error {
 			g.startLine(g.lineIndex)
 		case ni+1 < len(nodes):
 			ni++
+			g.demoNode = nodes[ni]
 		}
 	}
 	d.overlay = func(dst *ebiten.Image) {

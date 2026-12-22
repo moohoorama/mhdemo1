@@ -48,6 +48,11 @@
   {
    "Faction": "wei",
    "Name": "조조군"
+  },
+  {
+   "Faction": "jing",
+   "Name": "형주·양양 수비군",
+   "Ally": true
   }
  ],
  "Lights": [

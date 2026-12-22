@@ -3149,7 +3149,7 @@
    "Desc": "일반 사격이나 난사로 첫 타에 피해를 준 대상과 그 사방 적의 이동력 -2(다음 적 차례까지).",
    "Kind": "talent",
    "Tone": "debuff",
-   "Cost": 1000,
+   "Cost": 0,
    "Effects": {
     "suppress_cross": 2
    },

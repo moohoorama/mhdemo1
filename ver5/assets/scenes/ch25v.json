@@ -56,7 +56,7 @@
      [
      ],
      [
-      [{"Actor": "관우", "Move": [2, 5], "Via": [[1, 5]], "Exit": true}, {"Actor": "주창", "Move": [2, 5], "Exit": true, "After": 0.3}, {"Actor": "관평", "Move": [2, 5], "Exit": true, "After": 0.7}, {"Actor": "제갈량", "Move": [2, 5], "Exit": true, "After": 1.2}]
+      [{"Actor": "관우", "Move": [1, 5], "Exit": true}, {"Actor": "주창", "Move": [2, 5], "Exit": true, "After": 0.3}, {"Actor": "관평", "Move": [2, 5], "Exit": true, "After": 0.7}, {"Actor": "제갈량", "Move": [2, 5], "Exit": true, "After": 1.2}]
      ]
     ]
    }
@@ -74,9 +74,9 @@
     "서서": {"At": [6, 9], "Face": "NW"},
     "간옹": {"At": [3, 8], "Face": "SE"},
     "백성#1": {"At": [9, 8], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_man"},
-    "백성#2": {"At": [9, 9], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_woman"},
+    "백성#2": {"At": [9, 10], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_woman"},
     "백성#3": {"At": [8, 9], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_elder"},
-    "백성#4": {"At": [10, 9], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_woman"}
+    "백성#4": {"At": [10, 10], "Face": "NW", "Faction": "merchant", "Sprite": "commoner_woman"}
    },
    "Beats": {
     "c25v-c01": [

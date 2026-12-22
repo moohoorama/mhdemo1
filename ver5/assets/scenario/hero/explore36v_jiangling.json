@@ -64,7 +64,7 @@
      ],
      "Post": [
       -1,
-      16
+      17
      ]
     },
     "성문 근위병#2": {
@@ -83,7 +83,7 @@
      ],
      "Post": [
       -1,
-      16
+      17
      ]
     },
     "강릉 백성": {
@@ -118,7 +118,7 @@
       24
      ],
      "Face": "SW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
      "Shop": "jiangling_tools"
     }

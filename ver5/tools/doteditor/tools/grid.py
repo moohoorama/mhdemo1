@@ -64,7 +64,7 @@ def cmd_new(a):
     print('wrote', dots.save(doc))
 
 
-LOOPING = {'sit', 'throne', 'lie', 'bed', 'sitground', 'prostrate', 'prone'}  # poses held while the scene goes on
+LOOPING = {'sit', 'throne', 'lie', 'bed', 'bed_shut', 'sitground', 'prostrate', 'prone'}  # poses held while the scene goes on
 
 
 def add_poses(doc, poses):

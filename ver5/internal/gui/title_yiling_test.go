@@ -14,7 +14,7 @@ func TestTitleYilingProgress(t *testing.T) {
 	d, err := NewDemo("../..", DemoOptions{Name: "title", Node: "c38v-moling"})
 	require.NoError(t, err)
 	g := d.g
-	require.Equal(t, titleXiangyang, g.titleProgress())
+	require.Equal(t, titleHanzhong, g.titleProgress())
 	d.node = "c40r-chengdu"
 	require.NoError(t, seedTitleProgress(d))
 	require.Equal(t, titleFlood, g.titleProgress())

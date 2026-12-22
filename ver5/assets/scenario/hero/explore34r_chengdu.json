@@ -93,7 +93,7 @@
       35
      ],
      "Face": "NW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
      "Shop": "chengdu_depot"
     }

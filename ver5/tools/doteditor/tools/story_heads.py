@@ -110,6 +110,23 @@ def helmet(dome, plume):
             for d, rows in PLUMED.items()}
 
 
+def white_browed(hair, cap, brow, pin):
+    """마량 (백미): the officials' tall narrow black cap (Hd.gwanmo style 2, as on his scene sheet; two rows of crest) in
+    the key cap over his hair (keys dark, light), with white brows in the key brow: the row over the eyes, on each eye
+    and the pixel outward of it. The knob of his jade hairpin (key pin) shows at the foot of the cap."""
+    brows = {'SW': (2, 3, 6, 7), 'S': (3, 4, 8, 9), 'W': (2, 3, 4)}
+    knobs = {'SW': 10, 'S': 9, 'W': 11, 'NW': 4, 'N': 3}
+    out = {}
+    for d, rows in Hd.HAIR.items():
+        g = [list(r) for r in Hd.recolor(Hd.gwanmo(rows, 2), {'2': cap, '3': cap, 'f': hair[0], 'g': hair[1]})]
+        eyes = Hd.find_eyes(g, 'ij')
+        for x in brows.get(d, ()):
+            g[eyes[0][0] - 1][x] = brow
+        g[4][knobs[d]] = pin
+        out[d] = [''.join(r) for r in g]
+    return out
+
+
 DARK_TOPKNOT = {d: Hd.recolor(rows, {'k': 'h', 'l': 'g', 'm': 'f'}) for d, rows in Hd.TOPKNOT.items()}  # band in hair
 
 

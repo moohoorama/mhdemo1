@@ -182,7 +182,8 @@ func (g *Game) updateStrike(k *sceneStrike, dt float64) {
 		g.spawn("block", by, at, .5, spark)
 	}
 	g.sfxAtCell(cue, at.u, at.v)
-	if !strings.Contains(k.by, "#") { // an extra's blow (a rider in the melee round the duel) neither flashes nor shakes the screen
+	// an extra's blow (a rider in the melee round the duel) neither flashes nor shakes the screen
+	if !strings.Contains(k.by, "#") && g.feltOnScreen(at) {
 		s.effects = append(s.effects, sceneEffect{kind: flash, u: at.u, v: at.v, hit: -1})
 		s.shake = math.Max(s.shake, shake)
 	}
@@ -206,6 +207,17 @@ func (g *Game) updateStrike(k *sceneStrike, dt float64) {
 		at.walk = &walkState{fu: at.u, fv: at.v, tu: tu, tv: tv, fl: at.lift, tl: g.field.Lift(int(math.Round(tu)), int(math.Round(tv))),
 			dur: slideTime(k.push), ease: true}
 	}
+}
+
+// feltOnScreen reports whether a blow landing on v flashes and shakes the screen. The title's always do; a story
+// scene's do when it is seen near by, not off the shot nor from afar with the camera drawn back.
+func (g *Game) feltOnScreen(v *unitVis) bool {
+	if g.reelPlaying() {
+		return true
+	}
+	x, y := g.field.Center(v.u, v.v)
+	vp := g.battleViewport()
+	return g.zoom >= sceneZoom && math.Abs(x-g.camX) <= float64(vp.Dx())/2/g.zoom && math.Abs(y-g.camY) <= float64(vp.Dy())/2/g.zoom
 }
 
 // drawDust draws the dust puffs kicked up by targets driven back.

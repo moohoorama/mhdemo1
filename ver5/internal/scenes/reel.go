@@ -11,11 +11,40 @@ import (
 // Reel is the title screen's backdrop: shots of the story played one after another, without a word of dialogue,
 // under the menu (assets/scenes/title/reel.json).
 type Reel struct {
-	Loop  string // shot to repeat full screen on the title; empty plays the original sequence
-	Chase *Shot  // full-screen mounted pursuit, with one template per role
-	Flood *Shot  // full-screen storm at the end of the siege
-	Shots []*Shot
+	Loop      string // shot to repeat full screen on the title; empty plays the original sequence
+	Chase     *Shot  // full-screen mounted pursuit, with one template per role
+	Flood     *Shot  // full-screen storm at the end of the siege
+	Shots     []*Shot
+	Coalition CoalitionCast
+	Baimen    struct{ Foot, Mount string }
+	Changban  struct{ Guard, Rider, Hero, Faction string }
+	Longzhong [3]string
+	Hanzhong  HanzhongCast
 }
+
+// HanzhongCast is the enthronement: the story node whose scene it replays, the king, and who hails him by name.
+type HanzhongCast struct {
+	Node, King string
+	Cheers     map[string]HanzhongCheer
+}
+
+// HanzhongCheer is a general or counsellor hailing the king: his hand goes up At frames into the hail, and he
+// jumps Hops times.
+type HanzhongCheer struct{ At, Hops int }
+
+// CoalitionCast lists the two files of officers, their ranks and their standards.
+type CoalitionCast struct {
+	Banners               map[string]string
+	Infantry              string
+	Leader                CoalitionOfficer
+	Left, Right           [5]CoalitionOfficer
+	ExtraLeft             [6]CoalitionOfficer
+	ExtraRight            [8]CoalitionOfficer
+	LeftRanks, RightRanks [25]string
+	LeftFlags, RightFlags [6]string
+}
+
+type CoalitionOfficer struct{ ID, Faction string }
 
 // Shot is one stretch of the reel: a scene's stage (map, time of day, cast, ambient effects) and the beats it
 // plays, group after group, before it lingers for Hold seconds and fades to the next shot.

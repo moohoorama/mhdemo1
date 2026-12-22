@@ -38,14 +38,23 @@ R.COLOR.update({'«': (40, 48, 74), '»': (78, 90, 126), '¬': (112, 126, 164)})
 R.add_ramps({BLANKET: '«»¬¬'})
 SLEEP_HAIR, SLEEP_CAP, SLEEP_EYE = '#d4d8d8', '#1e2832', '#15191b'
 R.add_ramps({SLEEP_HAIR: '3456', SLEEP_CAP: '0112'})
+# a young sleeper's own hair and pale skin, in keys of their own like the quilt (civ3d: hair tags, horse coat tags)
+SLEEP_DARK, SLEEP_PALE = '#2c221f', '#d9b07c'
+SLEEP_DARK_KEYS, SLEEP_PALE_KEYS = '‹›¦', '¡¢£'
+R.COLOR.update({'‹': (28, 22, 20), '›': (53, 41, 32), '¦': (90, 70, 56), '¡': (154, 112, 72), '¢': (212, 166, 112), '£': (240, 208, 160)})
+R.add_ramps({SLEEP_DARK: '‹›¦¦', SLEEP_PALE: '¡¢££'})
 # the sleeper's own look by kit (default: dark hair, bare head, no beard)
 SLEEPERS = {'taoqian_civ1': dict(hair=SLEEP_HAIR, cap=True, beard=True),
-            'liuyan_civ1': dict(hair=SLEEP_HAIR, cap=True, beard=True)}  # 유표 on his sickbed (25장) wears 유언's look
+            'liuyan_civ1': dict(hair=SLEEP_HAIR, cap=True, beard=True),  # 유표 on his sickbed (25장) wears 유언's look
+            # 유기, young and ill (his sick portrait): a loose topknot bound with white cloth, no beard, a pale face
+            # no cap or beard covers his face, so the whole head is smaller: the face shows as large as on his feet
+            'liuqi_civ1': dict(hair=SLEEP_DARK, skin=SLEEP_PALE, knot=CLOTH, size=.72),
+            'liubei_civ2_pose': dict(size=.72)}  # 유비 at 백제성 (40장): his topknot, gold crown and beard are retouched on
 
-POSES = ['sit', 'throne', 'bow', 'prostrate', 'lie', 'sitground', 'fist', 'point', 'draw', 'bed']
+POSES = ['sit', 'throne', 'bow', 'prostrate', 'lie', 'sitground', 'fist', 'point', 'draw', 'bed', 'bed_shut']
 ROWS = C.ANIMATIONS + [p for p in POSES if p not in C.ANIMATIONS]  # scene sheet rows: civilian's, then these
 TURNED_HEAD = {'lie'}  # the 2D head turned on its side (crown toward the head end)
-MODELLED_HEAD = {'bed'}  # no 2D head: the head is modelled with the pose (sleeper)
+MODELLED_HEAD = {'bed', 'bed_shut'}  # no 2D head: the head is modelled with the pose (sleeper)
 
 
 def turned(head_set):
@@ -165,17 +174,22 @@ def sickbed(lift):
 
 def sleeper(look, c):
     """A big (2D-head sized) head lying face up (+z) with its crown toward +y, centred on c: face, hair round the
-    back and crown, shut eyes, brows, and the look's court cap and beard."""
-    hair = look.get('hair', '#2a2220')
+    back and crown, shut eyes, brows, and the look's court cap and beard. size (1) scales it, sunk into the pillow."""
+    hair, first = look.get('hair', '#2a2220'), len(m.meshes)
     m.ell(c + V([0, .2, -.12]), [.6, .56, .42], hair)  # back of the head and crown on the pillow
-    m.ell(c, [.54, .5, .44], U.SKIN)  # face
+    m.ell(c, [.54, .5, .44], look.get('skin', U.SKIN))  # face
     for sx in (-1, 1):
         m.box(c + V([sx*.22, .1, .43]), [.2, .07, .06], SLEEP_EYE)  # shut eyes
         m.box(c + V([sx*.22, .25, .4]), [.22, .08, .06], hair)  # brows
     if look.get('cap'):  # 진현관 lying flat toward the head board
         m.box(c + V([0, .72, 0]), [.62, .36, .62], SLEEP_CAP)
+    if look.get('knot'):  # a topknot bound with cloth, lying toward the head board
+        m.ell(c + V([0, .68, .02]), [.24, .1, .24], look['knot'])
+        m.ell(c + V([0, .86, .06]), [.26, .2, .26], hair)
     if look.get('beard'):  # a long beard laid on the chest
         m.ell(c + V([0, -.55, .22]), [.42, .5, .2], hair)
+    if (size := look.get('size', 1)) != 1:
+        m.meshes[first:] = [((verts - c)*size + c - V([0, 0, .1]), color) for verts, color in m.meshes[first:]]
 
 
 # ---- sheet builders ---------------------------------------------------------------------------------------------
@@ -245,7 +259,8 @@ def posed(walk_build, kit, held=False, extra=None):
             lying = rotate(faces, -math.pi/2, .3, shift)
             h = turn_point(head, -math.pi/2, .3, shift)
             return U.result(lying, h, 0, f)
-        if name == 'bed':  # the body is all under the quilt: a modelled head lies face up on the pillow
+        # the body is all under the quilt: a modelled head lies face up on the pillow (bed_shut: retouched eyes, shut)
+        if name in ('bed', 'bed_shut'):
             k, lift = BED_SIZE, .45*BED_SIZE
             kit_ = U.KITS[kit]
             m.meshes = []
@@ -394,8 +409,8 @@ POSE_KEY_TAGS = {'xiandi': {'K': 'x', 'L': 'w', 'M': 'v'}}
 POSE_COLORS = {'xiandi': ['horseSkin1=#c44a3a', 'horseSkin2=#902c28', 'horseSkin3=#5c1a1e']}
 POSE_SHEET_HEAD = {'guanyu', 'xiandi'}  # their sheets' heads differ from the civilian pick: pose frames take the sheet's
 # poses added to existing officers' sheets (their other rows are not redrawn)
-OFFICER_POSES = {'liubei': ['sit'], 'guanyu': ['sit'], 'zhangfei': ['sit', 'point'], 'caocao': ['sit', 'bow'], 'sunjian': ['sit'],
-                 'yuanshao': ['sit'], 'zhaoyun': ['sit'], 'dongzhuo': ['sit', 'lie'], 'yuanshu': ['sit'], 'gongsunzan': ['sit', 'draw'],
+OFFICER_POSES = {'liubei': ['sit', 'bed', 'bed_shut'], 'guanyu': ['sit'], 'zhangfei': ['sit', 'point'], 'caocao': ['sit', 'bow'], 'sunjian': ['sit'],
+                 'yuanshao': ['sit'], 'zhaoyun': ['sit', 'bow', 'prostrate'], 'dongzhuo': ['sit', 'lie'], 'yuanshu': ['sit'], 'gongsunzan': ['sit', 'draw'],
                  'infantry': ['sit', 'sitground', 'prostrate'], 'xiandi': ['throne']}
 
 

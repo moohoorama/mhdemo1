@@ -1,6 +1,7 @@
 """The later story cast in their battle classes (2026-10-30): 제갈량·사마의·주유·육손 (서생 -> 참모 -> 군사),
-황충 (궁병 -> 노병 -> 연노병, and since 2026-11-30 경기병 line 궁기병 -> 노기병 on horseback), 여몽 (경보병 -> 중보병 -> 근위병). Sheet ids: <hero> for the first class,
-<hero>_<class> for the others (Look.Sprites), so a hero only promotes along the line it has sheets for.
+황충 (궁병 -> 노병 -> 연노병, and since 2026-11-30 경기병 line 궁기병 -> 노기병 on horseback), 여몽 (경보병 -> 중보병 -> 근위병),
+마량 (상서, his one sheet for the whole line, 2026-12-22). Sheet ids: <hero> for the first class, <hero>_<class> for the
+others (Look.Sprites), so a hero only promotes along the line it has sheets for.
 
 Each sheet is the class kit with the hero's head (story_heads.py, the same heads as their scene sheets) in the hero's
 colours: the 서생 body's materials swapped (SWAP); the bodies built by units.soldier (참모, 군사, 궁병, 노병, 연노병,
@@ -10,18 +11,23 @@ the horse tags, unused on a sheet without a horse: XTRA renders in N O P (-> hor
 battle (the 서생's trousers, the tunic under the robe). Colours are set per tag with grid.py colors after the
 conversion (COLORS).
 """
+import numpy as np
+
 import grid3d_mounted as M
 from mounted_kits import grand_strategist as GS, heroes as HE, horse_archer as HA, horse_crossbow as HX, repeating_crossbow as RC
-from mounted_kits import scholar as SC, staff_officer as SO
-from story_heads import DARK_TOPKNOT, bearded, cap, helmet
+from mounted_kits import minister as MN, scholar as SC, staff_officer as SO
+from story_heads import DARK_TOPKNOT, bearded, cap, helmet, white_browed
 
 G, U, A, B, Bl, Hd, R = M.G, M.U, M.A, M.B, M.Bl, M.Hd, M.R
-m = U.m
+m, V = U.m, U.V
 
 XTRA, MANE, SADDLE = '#5a3a7a', '#a0382a', '#4ab0b0'
 FAN, FAN_BACK = '#e8e8f0', '#e8e8f1'  # white feathers; FAN_BACK is not a weapon colour (behind the head)
 BLADE, BLADE_BACK = '#bacbd6', '#bacbd7'  # a weapon colour (drawn over the head) and the same steel behind it
-EXTRA_RAMPS = {XTRA: 'NOPP', MANE: 'KLMM', SADDLE: 'QRSS', FAN: 'KLMM', FAN_BACK: 'KLMM', BLADE_BACK: '4556'}
+IVORY, IVORY_BACK = '#eef4f2', '#eef4f3'  # a court tablet, and behind the head
+LINEN = '#efe8d6'  # a cream collar
+EXTRA_RAMPS = {XTRA: 'NOPP', MANE: 'KLMM', SADDLE: 'QRSS', FAN: 'KLMM', FAN_BACK: 'KLMM', BLADE_BACK: '4556',
+               IVORY: 'PPPP', IVORY_BACK: 'PPPP', LINEN: 'RRSS'}
 EXTRA_KEYS = {'N': 'x', 'O': 'w', 'P': 'v', 'K': 'A', 'L': 'z', 'M': 'y', 'Q': 'D', 'R': 'C', 'S': 'B'}
 HAIR_KEYS = {'f': '9', 'g': '8', 'h': '7'}  # the scene heads' hair keys -> the battle kits' hair keys
 LEATHER, STEEL, TEAM, CLOTH, GOLD = U.BROWN, U.STEEL, U.LIGHT_BLUE, U.RED, U.GOLD
@@ -33,6 +39,7 @@ HEADS = {
     'zhouyu': helmet('KLM', 'QRS'),
     'huangzhong': bearded(Hd.HAIR, 'long', 'h'),
     'lumeng': bearded(DARK_TOPKNOT, 'bristle', 'g'),
+    'maliang': white_browed('KL', 'N', '7', 'P'),
 }
 
 # 서생: body material -> the hero's
@@ -52,6 +59,7 @@ KITS = {
     'zhouyu': dict(ROBED, cloth=TEAM, robe=CLOTH, arms=CLOTH, shoulder=GOLD, guard=STEEL, tabard=LEATHER, scarf=XTRA),
     'luxun': dict(ROBED, cloth=TEAM, robe=CLOTH, arms=LEATHER, shoulder=STEEL, guard=STEEL, tabard=CLOTH, scarf=XTRA),
     'huangzhong': dict(U.KITS['archer'], guard=STEEL, shoulder=STEEL, tabard=XTRA),
+    'maliang': dict(ROBED, cloth=CLOTH, robe=CLOTH, arms=CLOTH, shoulder=CLOTH, guard=CLOTH, tabard=TEAM, scarf=LINEN),
     'lumeng': dict(G.LIGHT_KIT, guard=LEATHER, shoulder=LEATHER),
 }
 # the hero's kit on horseback: the horse takes the horse tags XTRA renders in, so the sash goes to the saddle red
@@ -92,6 +100,11 @@ COLORS = {
     'huangzhong_rider': tags('hair', ['#f0eee8', '#c2c0ba', '#7c7a76'])
     + tags('saddle', ['#c8604a', '#963a2c', '#5e221c']),
     'lumeng': HAIR + tags('themeA', ['#9a6a42', '#6c4528', '#442a18']),
+    # 마량: the scene sheet's colours (cast_robes.maliang); the hair tags hold his white brows, the hair is in horseMane
+    'maliang': tags('hair', ['#f7f7fa', '#d8dae0', '#90949e']) + tags('themeB', ['#c9d8bd', '#a9c0a0', '#86a383'])
+    + tags('horseMane', ['#5a4638', '#352920', '#1c1614']) + tags('horseSkin', ['#f1f6f5', '#93a3af', '#3f4a56'])
+    + tags('saddle', ['#f5f1e6', '#d6cebc', '#857d6c']) + tags('themeA', ['#b98552', '#8a5a30', '#5a3720'])
+    + tags('themeC', ['#f5f1e6', '#d6cebc', '#857d6c']),
 }
 
 
@@ -175,6 +188,41 @@ def strategist(hero):
     return make
 
 
+def minister(hero):
+    """상서: the class's motions, tablet and blessing rings (minister.build) in the hero's own long robe: wide sleeves,
+    an open collar, a team sash over it and the team trousers under its hem; the tablet is plain, no gold seal.
+    마량's sheet was retouched after the conversion: tablet dots touching the collar are greyed (horseSkin2) and the one
+    raised under the chin (attack SE 0) got a black edge, or the white tablet reads as a beard."""
+    def dress(p):
+        _, head = U.soldier(p, hero, weapon=False)
+        T = U.transform(p)
+        robe, trim = KITS[hero]['robe'], KITS[hero]['scarf']
+        for knee, foot in zip(p['knees'], p['feet']):
+            m.rod(knee, foot, .145, TEAM)
+        m.ell(T([0, 0, 1.24]), [.49, .36, .35], robe)
+        m.ell(T([0, 0, .95]), [.50, .35, .24], robe)
+        m.ell(T([0, -.01, .68]), [.50, .36, .34], robe)
+        m.poly([T(v) for v in ([-.24, -.36, 1.5], [.24, -.36, 1.5], [0, -.41, 1.06])], trim)
+        ring = [(.53*np.cos(a), .39*np.sin(a)) for a in np.linspace(0, 2*np.pi, 17)]
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):  # the sash round the waist
+            m.poly([T([x0, y0, .93]), T([x1, y1, .93]), T([x1, y1, 1.05]), T([x0, y0, 1.05])], TEAM)
+        for el, ha in zip(p['elbows'], p['hands']):
+            el, ha = V(T(el)), V(T(ha))
+            m.ell(ha + (el - ha)*.32 - [0, 0, .05], [.17, .17, .2], robe)
+        return T, head
+
+    def make():
+        MN.make_minister()
+        U.KITS[hero] = KITS[hero]
+        heads = setup(hero)
+        heads = Hd.heads(heads['grids'], crest=2)
+        U.WEAPON_COLORS.add(IVORY)
+        M.KEY2TAG[M.MOUTH] = 'o'
+        build = MN.build(dress, MN.tablet_at(.68, .23, gold_trim=True), [(.02, .32), (.24, .54), (.46, .70)])
+        return swapped(build, {MN.TABLET: IVORY, MN.TABLET_BACK: IVORY_BACK}), heads
+    return make
+
+
 def archer(hero):
     """궁병: units.archer (bow, quiver, shots) and blocks.bowman in the hero's kit."""
     def make():
@@ -253,6 +301,7 @@ for _hero in SWAP:
     M.register(_hero, scholar(_hero))
     M.register(f'{_hero}_staff_officer', staff_officer(_hero))
     M.register(f'{_hero}_strategist', strategist(_hero))
+M.register('maliang', minister('maliang'))
 M.register('huangzhong', archer('huangzhong'))
 M.register('huangzhong_crossbow', crossbow('huangzhong', 'crossbow'))
 M.register('huangzhong_repeating_crossbow', crossbow('huangzhong', RC.KIT))

@@ -83,6 +83,10 @@ put('stree_old', 1, END + 5)
 put('rock_pile_1', 11, END - 3)
 put('stree_willow', -2, END - 4)
 
+# a pine that hid three soldiers of 원술's rows (TestScenePeopleAreSeen)
+MOVED = {(33, 33): (37, 33)}
+obj = [[name, *MOVED.get((u, v), (u, v))] for name, u, v in obj]
+
 art = {'id': ID, 'name': '광릉 들판', 'format': 2, 'size': [W, H], 'origin': [-2 * MU, -2 * MV],
        'height': ['0' * cols for _ in range(rows)],
        'ground': [''.join(r) for r in ground], 'objects': obj}

@@ -92,7 +92,7 @@
       24
      ],
      "Face": "NE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "jiameng_depot"
     },

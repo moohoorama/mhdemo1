@@ -85,7 +85,7 @@
     ],
     "c29v-c10": [
      [
-      [{"Actor": "유비", "Move": [4, 3], "Face": "SW"}]
+      [{"Actor": "유비", "Move": [4, 3], "Via": [[3, 3]], "Face": "SW"}]
      ]
     ],
     "c29v-c12": [
@@ -118,7 +118,7 @@
    "Beats": {
     "c29v-d03": [
      [
-      [{"Actor": "신탐", "Move": [2, 6], "Exit": true}],
+      [{"Actor": "신탐", "Move": [2, 5], "Exit": true}],
       [{"Actor": "제갈량", "Move": [3, 4], "Enter": [2, 6], "Speed": 1.6, "Face": "NW"}, {"Actor": "조운", "Face": "SE"}, {"Actor": "위연", "Face": "SE"}]
      ]
     ]

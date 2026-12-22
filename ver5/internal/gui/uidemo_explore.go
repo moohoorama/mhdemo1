@@ -108,11 +108,11 @@ func (g *Game) demoExploreAct(act string) error {
 	w := g.explore
 	a := g.S.Engine.ExploreFile().Areas[w.area]
 	kind, arg, _ := strings.Cut(act, ":")
-	click := func(u, v float64) {
+	point := func(u, v float64) (float64, float64) {
 		x, y := g.field.Center(u, v)
 		sx, sy := worldToUI(g.toScreen(x, y))
 		cursorPos = func() (int, int) { return int(sx), int(sy) }
-		g.exploreClick(g.toCanvas(cursorWorld()))
+		return g.toCanvas(cursorWorld())
 	}
 	switch kind {
 	case "grid":
@@ -131,14 +131,22 @@ func (g *Game) demoExploreAct(act string) error {
 	case "exit":
 		for i := range a.Exits {
 			if e := &a.Exits[i]; e.Name == arg || g.exitName(a, e) == arg {
-				click(smallTile(e.At).cell())
-				return nil
+				// A person can cover the doorway. Pick a clickable point within the exit.
+				for _, offset := range [...]smallTile{{0, 0}, {1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}} {
+					u, v := smallTile{e.At[0] + offset[0], e.At[1] + offset[1]}.cell()
+					cx, cy := point(u, v)
+					if _, target := g.exploreTargetAt(cx, cy); target == e {
+						g.exploreClick(cx, cy)
+						return nil
+					}
+				}
+				return fmt.Errorf("explore demo: exit %q obscured in area %s", arg, w.area)
 			}
 		}
 	case "sign":
 		for _, s := range a.Signs {
 			if s.Name == arg {
-				click(smallTile(s.At).cell())
+				g.exploreClick(point(smallTile(s.At).cell()))
 				return nil
 			}
 		}
@@ -147,7 +155,7 @@ func (g *Game) demoExploreAct(act string) error {
 		u, err1 := strconv.Atoi(su)
 		v, err2 := strconv.Atoi(sv)
 		if err1 == nil && err2 == nil {
-			click(smallTile{u, v}.cell())
+			g.exploreClick(point(smallTile{u, v}.cell()))
 			return nil
 		}
 	case "buy":

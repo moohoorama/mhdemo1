@@ -72,7 +72,7 @@ func (g *Game) updateArrows(dt float64) {
 }
 
 // arrowLands is an arrow coming down on a cast member (Step.ArrowAt): they take it on the shield, with the sparks of a
-// blocked blow, or are hit and reel. Someone already down, or gone, takes no notice.
+// blocked blow, or are hit and reel; with React "none" it only sparks on them. Someone already down, or gone, takes no notice.
 func (g *Game) arrowLands(a *sceneArrow) {
 	s := g.scene
 	at := s.actors[a.at]
@@ -83,7 +83,7 @@ func (g *Game) arrowLands(a *sceneArrow) {
 	if a.react == "hit" {
 		react, cue = "hit", "hit"
 	}
-	if m := motion(at.art, react); m != "" && at.walk == nil && len(s.paths[a.at]) == 0 {
+	if m := motion(at.art, react); m != "" && a.react != "none" && at.walk == nil && len(s.paths[a.at]) == 0 {
 		at.playQuick(m, 1)
 	}
 	at.flash = .2

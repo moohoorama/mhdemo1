@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/vector"
 	"srpg/internal/content"
 	"srpg/internal/core"
 )
@@ -24,12 +25,239 @@ import (
 const (
 	// Width-percentage layout ratios (100% = safe portrait width / inner dock width)
 	// so every phone resolution keeps consistent proportions without hardcoded pixel bloat.
-	portraitDockHRatio  = 0.58 // dock height = 58% of safe width (~380 UI px on 1080x2400 @ 130%)
-	portraitInfoWRatio  = 0.70 // left unified info card = 70% of inner width (right 1-col command stack = 28%, gap = 2%)
-	portraitDockGapRate = 0.02 // gap between left info card and right command column
-	portraitBtnHRatio   = 0.13 // max command button height = 13% of inner width (~80 UI px, ~132 physical px < 140px)
-	portraitEdgeInset   = 18   // keep touch targets clear of phone cases / curved screen edges (~30 physical px)
+	portraitDockHRatio  = 0.56 // dock height = 56% of safe width (pure info panel!)
+	portraitInfoWRatio  = 1.00 // bottom dock is 100% pure info card; buttons float above on the map
+	portraitDockGapRate = 0.02
+	portraitBtnHRatio   = 0.13
+	portraitEdgeInset   = 18 // keep touch targets clear of phone cases / curved screen edges
+	portraitOverlayBarH = touchH
+	portraitOverlayGap  = 8
 )
+
+type pillMaskKey struct {
+	w, h, r int
+}
+
+var (
+	pillMaskCache = map[pillMaskKey]*ebiten.Image{}
+	pillTexCache  = map[pillTexKey]*ebiten.Image{}
+)
+
+type pillTexKey struct {
+	w, h, r int
+	role    string
+	active  bool
+	off     bool
+}
+
+func roundedRectPath(x, y, w, h, r float32) *vector.Path {
+	var p vector.Path
+	if r > w/2 {
+		r = w / 2
+	}
+	if r > h/2 {
+		r = h / 2
+	}
+	p.MoveTo(x+r, y)
+	p.LineTo(x+w-r, y)
+	p.ArcTo(x+w, y, x+w, y+r, r)
+	p.LineTo(x+w, y+h-r)
+	p.ArcTo(x+w, y+h, x+w-r, y+h, r)
+	p.LineTo(x+r, y+h)
+	p.ArcTo(x, y+h, x, y+h-r, r)
+	p.LineTo(x, y+r)
+	p.ArcTo(x, y, x+r, y, r)
+	p.Close()
+	return &p
+}
+
+func roundedMaskImage(w, h, r int) *ebiten.Image {
+	k := pillMaskKey{w: w, h: h, r: r}
+	if im := pillMaskCache[k]; im != nil {
+		return im
+	}
+	im := ebiten.NewImage(w, h)
+	op := &vector.DrawPathOptions{AntiAlias: true}
+	op.ColorScale.ScaleWithColor(color.White)
+	fillPath(im, roundedRectPath(0, 0, float32(w), float32(h), float32(r)), op)
+	pillMaskCache[k] = im
+	return im
+}
+
+// pillRoleColors returns (topColor, bottomColor, rimColor, titleColor) matching the lacquered 병법 panel
+// (Style 3: carved dark-lacquer woodblock with double engraved gold border and tinted role text).
+func pillRoleColors(role string, active, disabled bool) (top, bot, rim, title color.NRGBA) {
+	if disabled {
+		// Instant visual distinction: desaturated charcoal, no hue bleed, faint gray rim & muted text.
+		return color.NRGBA{40, 39, 37, 222},
+			color.NRGBA{28, 27, 26, 222},
+			color.NRGBA{122, 117, 108, 138},
+			color.NRGBA{142, 137, 128, 195}
+	}
+	// Unified lacquered wood base matching menu_panel.go (panelTop/panelBottom).
+	top = color.NRGBA{43, 29, 20, 248}
+	bot = color.NRGBA{27, 18, 13, 248}
+	rim = color.NRGBA{150, 118, 59, 255}
+	switch role {
+	case "atk":
+		title = color.NRGBA{240, 178, 168, 255}
+	case "gold":
+		title = color.NRGBA{173, 210, 235, 255}
+	case "item":
+		title = color.NRGBA{180, 223, 192, 255}
+	case "wait":
+		title = color.NRGBA{236, 211, 150, 255}
+	case "next":
+		title = color.NRGBA{245, 220, 146, 255}
+	case "end":
+		title = color.NRGBA{232, 190, 144, 255}
+	case "cancel":
+		title = color.NRGBA{226, 216, 198, 255}
+	default: // "info"
+		title = color.NRGBA{242, 228, 196, 255}
+	}
+	if active {
+		top = color.NRGBA{58, 39, 26, 250}
+		bot = color.NRGBA{36, 23, 15, 250}
+		rim = color.NRGBA{228, 193, 107, 255}
+		title = color.NRGBA{255, 244, 210, 255}
+	}
+	return top, bot, rim, title
+}
+
+// buildPillSprite renders a cached rounded-rect lacquered wood pill combining vertical gradient sheen
+// with g.assets.BtnWood grain texture (no per-frame allocations).
+func (g *Game) buildPillSprite(w, h, rad int, role string, active, disabled bool) *ebiten.Image {
+	k := pillTexKey{w: w, h: h, r: rad, role: role, active: active, off: disabled}
+	if im := pillTexCache[k]; im != nil {
+		return im
+	}
+	top, bot, rim, _ := pillRoleColors(role, active, disabled)
+	buf := ebiten.NewImage(w, h)
+	// Base vertical gradient (2 bands blended smoothly row-by-row for crisp sheen).
+	for py := 0; py < h; py++ {
+		t := float64(py) / float64(max(1, h-1))
+		c := color.NRGBA{
+			R: uint8(float64(top.R)*(1-t) + float64(bot.R)*t),
+			G: uint8(float64(top.G)*(1-t) + float64(bot.G)*t),
+			B: uint8(float64(top.B)*(1-t) + float64(bot.B)*t),
+			A: uint8(float64(top.A)*(1-t) + float64(bot.A)*t),
+		}
+		rect(buf, 0, float32(py), float32(w), 1, c)
+	}
+	// Blend lacquered BtnWood texture gently into the gradient pill.
+	if g.assets != nil && g.assets.BtnWood != nil && g.assets.BtnWoodMean > 0 {
+		tex := g.assets.BtnWood
+		b := tex.Bounds()
+		op := &ebiten.DrawImageOptions{}
+		op.GeoM.Scale(float64(w)/float64(b.Dx()), float64(h)/float64(b.Dy()))
+		op.Blend = ebiten.BlendSourceAtop
+		alpha := float32(0.32)
+		if disabled {
+			alpha = 0.16
+		}
+		// Keep wood grain multiplier <= 1.0 so colored pills retain rich lacquered depth instead of blowing out.
+		op.ColorScale.Scale(float32(top.R)/255, float32(top.G)/255, float32(top.B)/255, alpha)
+		buf.DrawImage(tex, op)
+	}
+	// Subtle inner top specular bevel when enabled.
+	if !disabled {
+		rect(buf, float32(rad), 1, float32(max(0, w-rad*2)), 1.5, color.NRGBA{255, 252, 240, 56})
+	}
+	// Clip cleanly to the anti-aliased rounded rectangle mask.
+	out := ebiten.NewImage(w, h)
+	mask := roundedMaskImage(w, h, rad)
+	out.DrawImage(mask, nil)
+	comp := &ebiten.DrawImageOptions{}
+	comp.Blend = ebiten.BlendSourceIn
+	out.DrawImage(buf, comp)
+	buf.Deallocate()
+
+	// Outer anti-aliased border (dashed when disabled for instant non-interactive recognition).
+	if disabled {
+		dash := float32(6)
+		gap := float32(4)
+		// Top & bottom dashed edges
+		for x := float32(rad); x < float32(w-rad); x += dash + gap {
+			x2 := min(x+dash, float32(w-rad))
+			strokeLine(out, x, 1, x2, 1, 1.3, rim)
+			strokeLine(out, x, float32(h-1), x2, float32(h-1), 1.3, rim)
+		}
+		// Subtle continuous rounded outline beneath for clean corners
+		op := &vector.DrawPathOptions{AntiAlias: true}
+		op.ColorScale.ScaleWithColor(color.NRGBA{rim.R, rim.G, rim.B, 70})
+		strokePath(out, roundedRectPath(0.75, 0.75, float32(w)-1.5, float32(h)-1.5, float32(rad)), vector.StrokeOptions{Width: 1.2}, op)
+	} else {
+		// Style 3: double engraved gold border matching the carved woodblock 병법 panel.
+		innerC := color.NRGBA{178, 144, 74, 105}
+		strokeW := float32(1.4)
+		if active {
+			innerC = color.NRGBA{230, 194, 106, 165}
+			strokeW = 1.9
+		}
+		iop := &vector.DrawPathOptions{AntiAlias: true}
+		iop.ColorScale.ScaleWithColor(innerC)
+		innerRad := max(float32(2), float32(rad)-3)
+		strokePath(out, roundedRectPath(3.6, 3.6, float32(w)-7.2, float32(h)-7.2, innerRad), vector.StrokeOptions{Width: 1.0}, iop)
+
+		op := &vector.DrawPathOptions{AntiAlias: true}
+		op.ColorScale.ScaleWithColor(rim)
+		strokePath(out, roundedRectPath(0.9, 0.9, float32(w)-1.8, float32(h)-1.8, float32(rad)), vector.StrokeOptions{Width: strokeW}, op)
+	}
+	if len(pillTexCache) < 128 {
+		pillTexCache[k] = out
+	}
+	return out
+}
+
+// drawPortraitRoundedBtn draws a wood-textured rounded-rectangle overlay pill button on the map.
+func (g *Game) drawPortraitRoundedBtn(dst *ebiten.Image, r image.Rectangle, label, note, role string, active bool, click func()) {
+	if click != nil {
+		g.addButton(r, label, click)
+	}
+	g.block(r)
+	disabled := click == nil
+	w, h := r.Dx(), r.Dy()
+	if w <= 0 || h <= 0 {
+		return
+	}
+	rad := min(11, h/3)
+	// Elevation drop shadow only for enabled buttons.
+	if !disabled {
+		sh := &vector.DrawPathOptions{AntiAlias: true}
+		sh.ColorScale.ScaleWithColor(color.NRGBA{0, 0, 0, 120})
+		fillPath(dst, roundedRectPath(float32(r.Min.X+1), float32(r.Min.Y+3), float32(w), float32(h), float32(rad)), sh)
+	}
+	sp := g.buildPillSprite(w, h, rad, role, active, disabled)
+	op := &ebiten.DrawImageOptions{}
+	op.GeoM.Translate(float64(r.Min.X), float64(r.Min.Y))
+	dst.DrawImage(sp, op)
+
+	_, _, _, titleC := pillRoleColors(role, active, disabled)
+	cx := float64(r.Min.X + w/2)
+	if note == "" {
+		sz := 15.5
+		tx := cx - g.width(label, sz)/2
+		ty := float64(r.Min.Y) + (float64(h)-sz*1.32)/2 - 1
+		if !disabled {
+			g.label(dst, label, tx, ty+1, sz, color.NRGBA{0, 0, 0, 145})
+		}
+		g.label(dst, label, tx, ty, sz, titleC)
+		return
+	}
+	const tsz, nsz, gap = 14.5, 10.5, 1.5
+	bh := tsz*1.25 + gap + nsz*1.25
+	y0 := float64(r.Min.Y) + (float64(h)-bh)/2 - 1
+	tx := cx - g.width(label, tsz)/2
+	nx := cx - g.width(note, nsz)/2
+	if !disabled {
+		g.label(dst, label, tx, y0+1, tsz, color.NRGBA{0, 0, 0, 145})
+	}
+	g.label(dst, label, tx, y0, tsz, titleC)
+	nc := titleC
+	nc.A = uint8(float64(nc.A) * 0.85)
+	g.label(dst, note, nx, y0+tsz*1.25+gap, nsz, nc)
+}
 
 // battleLayers holds portrait battle layout state.
 type battleLayers struct {
@@ -289,58 +517,81 @@ func (g *Game) portraitDockCompact(o core.Observation) bool {
 	if g.ord.actor != "" || g.selected != "" {
 		return false
 	}
-	if g.layers.tileCell.ok {
-		return false
-	}
 	return true
 }
 
-// drawPortraitBattleDock draws the bottom dock for portrait battles: compact 1-row bar when idle or on AI turns
-// to maximize battlefield space, expanding to the full split dock when a unit, tile brief, forecast, log, or list is active.
+// drawPortraitBattleDock draws the pure-info bottom dock with floating rounded-rectangle wood-textured
+// overlay buttons directly above it on the map:
+//   - Idle (ally turn, no selection, no tile): NO bottom dock at all, only floating action pills!
+//   - Empty tile tapped / AI turn: ultra-slim 1-line bottom bar + floating pills right above.
+//   - Unit selected / forecast / skill sub-mode: 100% full-width pure info dock + floating pills right above.
+//   - Skill / item sub-mode: landscape-style floating drawPanel right above the pills!
 func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	// Automatically follow turn state (returning to split/compact on turn transitions without forcing log open on AI turns).
 	g.hudFollowTurn(o)
 
-	if g.portraitDockCompact(o) {
-		top := safe.Max.Y - 12 - portraitIdleDockH
+	dockTop := safe.Max.Y - 12
+	switch {
+	case g.layers.dockMode == "log":
+		top := portraitDockTop()
 		dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
 		full := image.Rect(0, top, uiW, uiH)
+		dockTop = top
 		g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, top, top
-		g.hudRect = full
-		g.hudInfo = dock
+		g.hudRect, g.hudInfo = full, dock
+		g.window(dst, sheetWindow(full))
+		g.block(full)
+		g.drawPortraitLogDock(dst, o, dock)
+
+	case g.layers.dockMode == "units":
+		top := portraitDockTop()
+		dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
+		full := image.Rect(0, top, uiW, uiH)
+		dockTop = top
+		g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, top, top
+		g.hudRect, g.hudInfo = full, dock
+		g.window(dst, sheetWindow(full))
+		g.block(full)
+		g.drawPortraitUnitsDock(dst, o, dock)
+
+	case g.portraitDockCompact(o):
+		g.hudShown = ""
+		// Empty tile tapped or AI turn: ultra-slim 1-line bar. Idle ally turn: zero bottom dock!
+		showSlim := g.layers.tileCell.ok && !g.fogHiddenCell(o, g.layers.tileCell.x, g.layers.tileCell.y)
+		if !showSlim && o.Turn != "ally" {
+			showSlim = true
+		}
+		if showSlim {
+			top := safe.Max.Y - 12 - portraitIdleDockH
+			dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
+			full := image.Rect(0, top, uiW, uiH)
+			dockTop = top
+			g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, top, top
+			g.hudRect, g.hudInfo = full, dock
+			g.window(dst, sheetWindow(full))
+			g.block(full)
+			g.drawPortraitCompactBar(dst, o, dock)
+		} else {
+			g.hudRect, g.hudInfo = image.Rectangle{}, image.Rectangle{}
+			g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, safe.Max.Y-12, safe.Max.Y-12
+		}
+		g.drawPortraitOverlayBar(dst, o, dockTop)
+
+	default:
+		top := portraitDockTop()
+		dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
+		full := image.Rect(0, top, uiW, uiH)
+		dockTop = top
+		g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, top, top
+		g.hudRect, g.hudInfo = full, dock
 		g.hudShown = ""
 		g.window(dst, sheetWindow(full))
 		g.block(full)
-		g.drawPortraitCompactBar(dst, o, dock)
-		if g.layers.miniShow {
-			g.drawMiniOverlay(dst, o)
-		}
-		if g.layers.infoUnit != "" {
-			g.drawPortraitUnitOverlay(dst, o)
-		}
-		return
-	}
-
-	top := portraitDockTop()
-	dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
-	full := image.Rect(0, top, uiW, uiH)
-	g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, top, top
-	g.hudRect = full
-	g.hudInfo = dock
-	g.window(dst, sheetWindow(full))
-	g.block(full)
-
-	switch {
-	case g.ord.stage == "sub" && g.ord.actor != "" && !g.busy():
-		g.hudShown = ""
-		g.drawPortraitSubDock(dst, o, dock)
-	case g.layers.dockMode == "log":
-		g.drawPortraitLogDock(dst, o, dock)
-	case g.layers.dockMode == "units":
-		g.drawPortraitUnitsDock(dst, o, dock)
-	default:
-		g.hudShown = ""
 		g.drawPortraitSplitDock(dst, o, dock)
+		pillTop := g.drawPortraitOverlayBar(dst, o, dockTop)
+		if g.ord.stage == "sub" && g.ord.actor != "" && !g.busy() {
+			g.drawPortraitFloatingSubPanel(dst, o, pillTop-8)
+		}
 	}
 
 	if g.layers.miniShow {
@@ -351,19 +602,224 @@ func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	}
 }
 
-// drawPortraitCompactBar renders the slim single-row bottom action bar for portrait idle & AI turns.
+// drawPortraitOverlayBar draws floating rounded-rectangle wood-textured action pills right above dockTop.
+// Returns the top Y edge of the pill row (or dockTop if no pills were drawn).
+func (g *Game) drawPortraitOverlayBar(dst *ebiten.Image, o core.Observation, dockTop int) int {
+	x0 := safe.Min.X + portraitEdgeInset
+	x1 := safe.Max.X - portraitEdgeInset
+	y1 := dockTop - portraitOverlayGap
+	y0 := y1 - portraitOverlayBarH
+	gap := 8
+	slot := func(i, n int) image.Rectangle {
+		avail := (x1 - x0) - (n-1)*gap
+		sx := x0 + (avail*i)/n + i*gap
+		ex := x0 + (avail*(i+1))/n + i*gap
+		return image.Rect(sx, y0, ex, y1)
+	}
+
+	// Case 1: Target forecast -> 실행 / 취소 floating pills (취소 kept to prevent mis-taps).
+	if g.ord.stage == "target" && g.ord.actor != "" && !g.busy() {
+		var confirmFn func()
+		note := "대상 선택"
+		if g.ord.armed.ok {
+			for _, opt := range g.options(g.ord.pick) {
+				if t := g.targetView(g.view(), opt); t != nil && t.X == g.ord.armed.x && t.Y == g.ord.armed.y {
+					cmd := opt
+					confirmFn = func() { g.confirm(cmd) }
+					note = "확정"
+					break
+				}
+			}
+		}
+		g.drawPortraitRoundedBtn(dst, slot(0, 2), "실행", note, "atk", false, confirmFn)
+		g.drawPortraitRoundedBtn(dst, slot(1, 2), "취소", "이전으로", "cancel", false, func() { g.cancel() })
+		g.layers.bottom, g.layers.target = y0, y0
+		return y0
+	}
+
+	// Case 2: Active ally selected (menu or sub) -> 4 floating pills (공격 / 병법 / 도구 / 대기).
+	if g.ord.actor != "" && !g.busy() {
+		items := g.menuItems()
+		find := func(lbl string) func() {
+			for _, it := range items {
+				if it.label == lbl {
+					return it.click
+				}
+			}
+			return nil
+		}
+		atkFn := find("공격")
+		sklFn := find("병법")
+		itmFn := find("도구")
+		waitFn := find("대기")
+		sklOpen := g.ord.stage == "sub" && g.ord.sub == "skill"
+		itmOpen := g.ord.stage == "sub" && g.ord.sub == "item"
+		sklNote, itmNote := "", ""
+		if sklOpen {
+			sklNote = "닫기"
+			sklFn = func() { g.ord.stage, g.ord.sub = "menu", "" }
+		}
+		if itmOpen {
+			itmNote = "닫기"
+			itmFn = func() { g.ord.stage, g.ord.sub = "menu", "" }
+		}
+		g.drawPortraitRoundedBtn(dst, slot(0, 4), "공격", "", "atk", false, atkFn)
+		g.drawPortraitRoundedBtn(dst, slot(1, 4), "병법", sklNote, "gold", sklOpen, sklFn)
+		g.drawPortraitRoundedBtn(dst, slot(2, 4), "도구", itmNote, "item", itmOpen, itmFn)
+		g.drawPortraitRoundedBtn(dst, slot(3, 4), "대기", "", "wait", false, waitFn)
+		g.layers.bottom, g.layers.target = y0, y0
+		return y0
+	}
+
+	// Case 3: Enemy or acted ally selected -> NO floating buttons (100% full-width info dock).
+	if g.selected != "" {
+		return dockTop
+	}
+
+	// Case 4: AI turn -> 2 compact floating pills on the right (기록 / 일람).
+	if o.Turn != "ally" {
+		const bw = 82
+		unitsR := image.Rect(x1-bw, y0, x1, y1)
+		logR := image.Rect(unitsR.Min.X-gap-bw, y0, unitsR.Min.X-gap, y1)
+		g.drawPortraitRoundedBtn(dst, logR, "기록", "", "info", false, func() { g.layers.dockMode = "log" })
+		g.drawPortraitRoundedBtn(dst, unitsR, "일람", "", "info", false, func() { g.layers.dockMode = "units" })
+		g.layers.bottom, g.layers.target = y0, y0
+		return y0
+	}
+
+	// Case 5: Idle ally turn / empty tile tapped -> 4 floating pills (다음 아군 / 기록 / 일람 / 진영 종료).
+	var nextAlly *core.UnitView
+	for i := range o.UnitViews {
+		u := &o.UnitViews[i]
+		if u.HP > 0 && u.Faction == "ally" && !u.AI && !u.Done {
+			nextAlly = u
+			break
+		}
+	}
+	var nextFn func()
+	if nextAlly != nil && !g.busy() {
+		u := *nextAlly
+		nextFn = func() {
+			g.layers.tileCell = hoverCell{}
+			g.mapClick(u.X, u.Y)
+			g.focus(u.X, u.Y)
+		}
+	}
+	var endFn func()
+	if !g.busy() && o.Phase == "battle" && o.Turn == "ally" {
+		endFn = g.endPhase
+	}
+	g.drawPortraitRoundedBtn(dst, slot(0, 4), "다음 아군", "", "next", false, nextFn)
+	g.drawPortraitRoundedBtn(dst, slot(1, 4), "기록", "", "info", false, func() { g.layers.dockMode = "log" })
+	g.drawPortraitRoundedBtn(dst, slot(2, 4), "일람", "", "info", false, func() { g.layers.dockMode = "units" })
+	g.drawPortraitRoundedBtn(dst, slot(3, 4), "진영 종료", "", "end", false, endFn)
+	g.layers.bottom, g.layers.target = y0, y0
+	return y0
+}
+
+// drawPortraitFloatingSubPanel opens the landscape-style lacquered 병법/도구 command panel
+// directly above the floating rounded-rect button row, keeping the unit info dock fully visible below.
+func (g *Game) drawPortraitFloatingSubPanel(dst *ebiten.Image, o core.Observation, anchorBottom int) {
+	key := g.ord.actor + "/" + g.ord.stage
+	g.subAnim.touch(key+"/"+g.ord.sub, g.uiSeconds)
+	tabWidth := 0
+	var tabs []entry
+	if g.ord.sub == "skill" {
+		present := map[string]bool{}
+		if u := g.unitView(g.view(), g.ord.actor); u != nil {
+			for _, id := range u.Skills {
+				present[skillCategory(g.S.Data.Skills[id])] = true
+			}
+		}
+		if !present[g.ord.skillTab] {
+			g.ord.skillTab = ""
+		}
+		for _, name := range []string{"무예", "공격", "계략", "회복", "강화", "진법"} {
+			if !present[name] {
+				continue
+			}
+			if g.ord.skillTab == "" {
+				g.ord.skillTab = name
+			}
+			category := name
+			tabs = append(tabs, entry{menuItem: menuItem{name, func() { g.ord.skillTab = category }}, icon: "skill"})
+		}
+		if len(tabs) > 0 {
+			tabWidth = 78
+		}
+	}
+	left := safe.Min.X + portraitEdgeInset
+	right := safe.Max.X - portraitEdgeInset
+	totalW := right - left
+	spec := panelSpec{
+		items:     g.subItems(),
+		x:         left + tabWidth,
+		w:         totalW - tabWidth,
+		gauge:     -1,
+		descLines: 2,
+		anim:      &g.subAnim,
+		held:      -1,
+	}
+	if tabWidth > 0 {
+		spec.minRows = len(tabs)
+	}
+	if u := g.unitView(g.view(), g.ord.actor); u != nil && g.ord.sub == "skill" {
+		spec.header = fmt.Sprintf("병법치 %d / %d", u.MP, u.Stats.MaxMP)
+		spec.gauge = float64(u.MP) / float64(max(1, u.Stats.MaxMP))
+	} else {
+		spec.header = "도구"
+	}
+	h := g.panelHeight(spec)
+	var tabSpec panelSpec
+	if tabWidth > 0 {
+		tabSpec = panelSpec{
+			items:   tabs,
+			x:       left,
+			w:       tabWidth,
+			gauge:   -1,
+			anim:    &g.subAnim,
+			held:    -1,
+			minRows: max(len(tabs), len(spec.items)),
+		}
+		for i, tab := range tabs {
+			if tab.label == g.ord.skillTab {
+				tabSpec.held = i
+			}
+		}
+		h = max(h, g.panelHeight(tabSpec))
+	}
+	y := max(g.leftBottom+8, anchorBottom-h)
+	spec.y = y
+	if tabWidth > 0 {
+		tabSpec.y = y
+		tr := g.drawPanel(dst, tabSpec)
+		g.block(tr)
+	}
+	sr := g.drawPanel(dst, spec)
+	g.block(sr)
+}
+
+// drawPortraitCompactBar renders the slim single-row bottom bar for portrait idle, AI turns, and tapped empty tiles.
 func (g *Game) drawPortraitCompactBar(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
 	inner := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-10)
 	gap := 8
+	viewO := o
+	if g.ord.sandbox != nil {
+		viewO = g.view()
+	}
+	// Empty tile tapped: ultra-slim 1-line terrain bar matching idle bar height.
+	if g.layers.tileCell.ok && !g.fogHiddenCell(viewO, g.layers.tileCell.x, g.layers.tileCell.y) {
+		closeW := 60
+		closeR := image.Rect(inner.Max.X-closeW, inner.Min.Y, inner.Max.X, inner.Max.Y)
+		stripR := image.Rect(inner.Min.X, inner.Min.Y, closeR.Min.X-gap, inner.Max.Y)
+		g.drawPortraitTerrainStrip(dst, viewO, g.infoUnit(viewO), g.layers.tileCell.x, g.layers.tileCell.y, "지형", stripR)
+		g.drawPortraitStyledTile(dst, closeR, "닫기", "", "info", func() { g.layers.tileCell = hoverCell{} })
+		return
+	}
 	if o.Turn != "ally" {
-		// AI turn: army status on the left, optional 기록 / 일람 buttons on the right.
-		btnW := 82
-		unitsR := image.Rect(inner.Max.X-btnW, inner.Min.Y, inner.Max.X, inner.Max.Y)
-		logR := image.Rect(unitsR.Min.X-gap-btnW, inner.Min.Y, unitsR.Min.X-gap, inner.Max.Y)
+		// AI turn: army status on the slim bottom strip (기록 / 일람 float above!).
 		side := g.armyName(o.Turn, o.Army) + " 차례"
-		g.label(dst, ellipsis(g, side, 15, max(60, logR.Min.X-inner.Min.X-8)), float64(inner.Min.X+4), float64(inner.Min.Y)+(float64(inner.Dy())-15*1.45)/2, 15, g.armyColor(o.Turn, o.Army))
-		g.drawPortraitStyledTile(dst, logR, "기록", "", "info", func() { g.layers.dockMode = "log" })
-		g.drawPortraitStyledTile(dst, unitsR, "일람", "", "info", func() { g.layers.dockMode = "units" })
+		g.label(dst, ellipsis(g, side, 15, inner.Dx()-8), float64(inner.Min.X+4), float64(inner.Min.Y)+(float64(inner.Dy())-15*1.45)/2, 15, g.armyColor(o.Turn, o.Army))
 		return
 	}
 
@@ -403,18 +859,16 @@ func (g *Game) drawPortraitCompactBar(dst *ebiten.Image, o core.Observation, doc
 	g.drawPortraitStyledTile(dst, slot(3, 4), "진영 종료", "", "end", endFn)
 }
 
-// drawPortraitSplitDock draws the fixed bottom dock:
-//   - Unit selected / move / menu: 50% 4-tab unit detail | 21% always-on tile info (move target or current) | 26% 1-col commands
-//   - Target forecast / idle / empty tile: 70% full forecast or summary+objectives+weather | 28% 1-col commands
+// drawPortraitSplitDock draws the 100% pure-info bottom dock (buttons float above on the map):
+//   - Unit selected (not target forecast): full-width 1-line terrain strip on top + 100% full-width 4-tab unit detail
+//   - Target forecast / idle: 100% full-width forecast or summary+objectives+weather
 func (g *Game) drawPortraitSplitDock(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
 	inner := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-10)
-	innerW := inner.Dx()
 	viewO := o
 	if g.ord.sandbox != nil {
 		viewO = g.view()
 	}
 
-	// Unit selected (and not in target forecast mode) -> 3-column 50% / 21% / 26% split!
 	var activeUnit *core.UnitView
 	if g.ord.stage != "target" {
 		if g.ord.actor != "" {
@@ -428,33 +882,22 @@ func (g *Game) drawPortraitSplitDock(dst *ebiten.Image, o core.Observation, dock
 	}
 
 	if activeUnit != nil {
-		gap := 8
-		unitW := int(math.Round(float64(innerW) * 0.50))
-		tileW := int(math.Round(float64(innerW) * 0.21))
-		unitR := image.Rect(inner.Min.X, inner.Min.Y, inner.Min.X+unitW, inner.Max.Y)
-		tileR := image.Rect(unitR.Max.X+gap, inner.Min.Y, unitR.Max.X+gap+tileW, inner.Max.Y)
-		rightR := image.Rect(tileR.Max.X+gap, inner.Min.Y, inner.Max.X, inner.Max.Y)
-
-		g.card(dst, unitR)
-		g.drawPortraitUnitBrief(dst, viewO, activeUnit, unitR)
-
-		// Middle 21% card: move destination tile while moving (armed), else current tile under unit!
+		const stripH, vGap = 28, 5
+		stripR := image.Rect(inner.Min.X, inner.Min.Y, inner.Max.X, inner.Min.Y+stripH)
 		tx, ty, tag := activeUnit.X, activeUnit.Y, "현재 지형"
 		if g.ord.stage == "move" && g.ord.armed.ok && !g.fogHiddenCell(viewO, g.ord.armed.x, g.ord.armed.y) {
 			tx, ty, tag = g.ord.armed.x, g.ord.armed.y, "이동 대상"
 		}
-		g.drawPortraitSideTileCard(dst, viewO, activeUnit, tx, ty, tag, tileR)
-		g.drawPortraitCommandPad(dst, o, rightR, innerW)
+		g.drawPortraitTerrainStrip(dst, viewO, activeUnit, tx, ty, tag, stripR)
+
+		bodyTop := stripR.Max.Y + vGap
+		unitR := image.Rect(inner.Min.X, bodyTop, inner.Max.X, inner.Max.Y)
+		g.card(dst, unitR)
+		g.drawPortraitUnitBrief(dst, viewO, activeUnit, unitR)
 		return
 	}
 
-	gap := max(8, int(math.Round(float64(innerW)*portraitDockGapRate)))
-	leftW := int(math.Round(float64(innerW) * portraitInfoWRatio))
-	leftR := image.Rect(inner.Min.X, inner.Min.Y, inner.Min.X+leftW, inner.Max.Y)
-	rightR := image.Rect(leftR.Max.X+gap, inner.Min.Y, inner.Max.X, inner.Max.Y)
-
-	g.drawPortraitInfoCard(dst, o, leftR)
-	g.drawPortraitCommandPad(dst, o, rightR, innerW)
+	g.drawPortraitInfoCard(dst, o, inner)
 }
 
 // drawPortraitInfoCard renders all 3 battle info types inside the fixed bottom-left slot:
@@ -685,6 +1128,73 @@ func (g *Game) drawPortraitUnitBrief(dst *ebiten.Image, o core.Observation, u *c
 	g.selected, g.hudBody = oldSel, oldBody
 }
 
+// drawPortraitTerrainStrip renders a single-line horizontal terrain summary bar inside r.
+func (g *Game) drawPortraitTerrainStrip(dst *ebiten.Image, o core.Observation, u *core.UnitView, cx, cy int, tag string, r image.Rectangle) {
+	g.card(dst, r)
+	cell := g.engine().Cell(cx, cy)
+	d := g.S.Data.Props(cell)
+	tagC := color.Color(gold)
+	if tag == "이동 대상" || tag == "지형" {
+		tagC = good
+	}
+	cyText := func(sz float64) float64 {
+		return float64(r.Min.Y) + (float64(r.Dy())-sz*1.32)/2 - 1
+	}
+	x := float64(r.Min.X + 10)
+	const tagSz, nameSz, coordSz, statSz = 11.0, 13.0, 10.5, 11.0
+	g.label(dst, tag, x, cyText(tagSz), tagSz, tagC)
+	x += g.width(tag, tagSz) + 6
+
+	tName := g.S.Data.CellName(cell)
+	g.label(dst, tName, x, cyText(nameSz), nameSz, ink)
+	x += g.width(tName, nameSz) + 5
+
+	coord := fmt.Sprintf("(%d,%d)", cx+1, cy+1)
+	g.label(dst, coord, x, cyText(coordSz), coordSz, muted)
+	x += g.width(coord, coordSz) + 10
+
+	var parts []string
+	if u != nil {
+		if t, ok := g.engine().Terrain(u.ID, cx, cy); ok {
+			parts = append(parts, fmt.Sprintf("보정 %.0f%%", t.Factor*100))
+			if t.Cost > 0 {
+				parts = append(parts, fmt.Sprintf("이동 %d", t.Cost))
+			} else {
+				parts = append(parts, "이동 불가")
+			}
+		}
+	}
+	if d.RestHP > 0 {
+		parts = append(parts, fmt.Sprintf("회복 +%d%%", d.RestHP))
+	} else if d.RestHP < 0 {
+		parts = append(parts, fmt.Sprintf("피해 %d%%", d.RestHP))
+	} else if d.RestMP > 1 {
+		parts = append(parts, fmt.Sprintf("MP×%d", d.RestMP))
+	}
+	w := o.Weather
+	if w == "" && o.Map != nil {
+		w = o.Map.Weather
+	}
+	for _, el := range elementNames {
+		tMod := g.S.Data.ElementTerrain(cell, el.key)
+		wMod := core.WeatherSpellModPct(w, el.key)
+		if total := tMod + wMod; total != 0 {
+			parts = append(parts, fmt.Sprintf("%s %+d%%", el.name, total))
+		}
+	}
+	if len(parts) == 0 {
+		if wn := core.WeatherName(w); wn != "" {
+			parts = append(parts, wn)
+		}
+	}
+	avail := r.Max.X - 10 - int(x)
+	if len(parts) > 0 && avail > 30 {
+		summary := ellipsis(g, strings.Join(parts, " · "), statSz, avail)
+		sx := float64(r.Max.X-10) - g.width(summary, statSz)
+		g.label(dst, summary, sx, cyText(statSz), statSz, gold)
+	}
+}
+
 // drawPortraitSideTileCard draws the always-on 21% middle tile info column beside the 50% unit card:
 // shows move-target terrain while moving (armed) or the unit's current tile otherwise, including weather & element modifiers.
 func (g *Game) drawPortraitSideTileCard(dst *ebiten.Image, o core.Observation, u *core.UnitView, cx, cy int, tag string, r image.Rectangle) {
@@ -827,7 +1337,7 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 		return
 	}
 
-	// Case 2: Active Ally Selected -> 6 commands stacked vertically top-to-bottom
+	// Case 2: Active Ally Selected -> 4 commands stacked vertically (정보/취소 removed)
 	if g.ord.actor != "" && !g.busy() {
 		items := g.menuItems()
 		find := func(lbl string) (string, func()) {
@@ -842,21 +1352,15 @@ func (g *Game) drawPortraitCommandPad(dst *ebiten.Image, o core.Observation, r i
 		_, sklFn := find("병법")
 		_, itmFn := find("도구")
 		_, waitFn := find("대기")
-		actorID := g.ord.actor
-		g.drawSquareCmdBtn(dst, stackRect(0, 6), "공격", "", atkFn != nil, atkFn)
-		g.drawSquareCmdBtn(dst, stackRect(1, 6), "병법", "", sklFn != nil, sklFn)
-		g.drawSquareCmdBtn(dst, stackRect(2, 6), "도구", "", itmFn != nil, itmFn)
-		g.drawSquareCmdBtn(dst, stackRect(3, 6), "대기", "", waitFn != nil, waitFn)
-		g.drawSquareCmdBtn(dst, stackRect(4, 6), "정보", "", false, func() { g.layers.infoUnit = actorID })
-		g.drawSquareCmdBtn(dst, stackRect(5, 6), "취소", "", false, func() { g.cancel() })
+		g.drawSquareCmdBtn(dst, stackRect(0, 4), "공격", "", atkFn != nil, atkFn)
+		g.drawSquareCmdBtn(dst, stackRect(1, 4), "병법", "", sklFn != nil, sklFn)
+		g.drawSquareCmdBtn(dst, stackRect(2, 4), "도구", "", itmFn != nil, itmFn)
+		g.drawSquareCmdBtn(dst, stackRect(3, 4), "대기", "", waitFn != nil, waitFn)
 		return
 	}
 
-	// Case 3: Enemy or Acted Ally Selected -> 상세 정보 / 취소 stacked vertically
+	// Case 3: Enemy or Acted Ally Selected -> no redundant buttons (unit card spans full width)
 	if g.selected != "" {
-		selID := g.selected
-		g.drawSquareCmdBtn(dst, stackRect(0, 2), "상세 정보", "전체 화면", true, func() { g.layers.infoUnit = selID })
-		g.drawSquareCmdBtn(dst, stackRect(1, 2), "취소", "선택 해제", false, func() { g.selected = "" })
 		return
 	}
 

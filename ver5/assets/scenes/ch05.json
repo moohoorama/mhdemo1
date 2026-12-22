@@ -183,7 +183,7 @@
    "Cast": {
     "관리": {"At": [9, 3], "Face": "SE", "Faction": "han", "Sprite": "official_noncombat"},
     "관문 병사#1": {"At": [10, 6], "Face": "SE", "Faction": "han", "Sprite": "light_infantry"},
-    "관문 병사#2": {"At": [7, 3], "Face": "SE", "Faction": "han", "Sprite": "light_infantry"},
+    "관문 병사#2": {"At": [9, 2], "Face": "SE", "Faction": "han", "Sprite": "light_infantry"},
     "유비": {"At": [13, 4], "Face": "NW", "Off": true},
     "조조": {"At": [13, 4], "Face": "NW", "Sprite": "caocao_hat_noncombat", "Off": true},
     "관우": {"At": [13, 4], "Face": "NW", "Off": true},
@@ -204,16 +204,16 @@
     ],
     "c05-d2": [
      [
-      [{"Actor": "유비", "Say": "범양 장날엔 국밥집 앞에 줄이 섰지요!"}, {"Actor": "조조", "Move": [5, 3], "Speed": 0.8}],
+      [{"Actor": "유비", "Say": "범양 장날엔 국밥집 앞에 줄이 섰지요!"}, {"Actor": "조조", "Move": [3, 3], "Speed": 0.8}],
       [{"Actor": "관리", "Say": "하하, 그 국밥집! 아직도 있소?"}],
       [{"Actor": "유비", "Say": "있다마다요!"}, {"Actor": "조조", "Face": "SE"}]
      ]
     ],
     "c05-d3": [
      [
-      [{"CamAt": [6, 4]}, {"Actor": "유비", "Move": [10, 4]}],
-      [{"Actor": "유비", "Move": [5, 4]}, {"Actor": "관우", "Move": [6, 4], "After": 0.6}, {"Actor": "장비", "Move": [11, 4], "After": 1.6}],
-      [{"Actor": "장비", "Move": [7, 4]}, {"Actor": "관리", "Face": "NW"}],
+      [{"CamAt": [5, 4]}, {"Actor": "유비", "Move": [10, 4]}],
+      [{"Actor": "유비", "Move": [3, 4]}, {"Actor": "관우", "Move": [4, 4], "After": 0.6}, {"Actor": "장비", "Move": [11, 4], "After": 1.6}],
+      [{"Actor": "장비", "Move": [4, 5], "Via": [[5, 4], [5, 5]]}, {"Actor": "관리", "Face": "NW"}],
       [{"Actor": "유비", "Face": "NE"}, {"Actor": "조조", "Face": "SW"}, {"Actor": "관우", "Face": "NW"}, {"Actor": "장비", "Face": "NW"}]
      ]
     ],
@@ -352,7 +352,7 @@
      [
       [{"Actor": "손견", "Pose": "idle"}],
       [{"Actor": "손견", "Move": [4, 6]}],
-      [{"Actor": "손견", "Move": [12, 6], "Exit": true}]
+      [{"Actor": "손견", "Move": [11, 6], "Exit": true}]
      ]
     ]
    }

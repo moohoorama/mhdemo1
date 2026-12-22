@@ -281,8 +281,8 @@
   {"id":"성문 서쪽","at":[-1,46],"dir":"NW"},
   {"id":"성문 남쪽","at":[47,91],"dir":"SW"},
   {"id":"유비의 저택 문","at":[18,20],"dir":"NE","door":true},
-  {"id":"주점 문","at":[36,33],"dir":"NE","door":true},
-  {"id":"도구점 문","at":[64,33],"dir":"SE","door":true},
+  {"id":"주점 문","at":[37,33],"dir":"NW","door":true},
+  {"id":"도구점 문","at":[69,33],"dir":"NW","door":true},
   {"id":"관청 문","at":[47,20],"dir":"NE","door":true}
  ]
 }

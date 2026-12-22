@@ -561,6 +561,31 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 	body := image.Rect(x+16, tabY+tabH+10, x+w-16, y+h-10)
 	switch g.detailTab {
 	case 0:
+		// Short compact dock (portrait battle with top terrain strip): hexagon on the left, 2x3 stat grid on the right.
+		if compact && body.Dy() < 120 {
+			rad := max(22.0, min(32.0, float64(body.Dy()-8)/2))
+			hcx := float64(body.Min.X) + rad + 4
+			hcy := float64(body.Min.Y+body.Max.Y) / 2
+			g.statHexagonCore(dst, o, u, hcx, hcy, rad, false)
+			gx0 := int(hcx + rad + 12)
+			gw := body.Max.X - gx0
+			colW := gw / 2
+			rowH := min(24, max(19, (body.Dy()-2)/3))
+			gy0 := body.Min.Y + max(0, (body.Dy()-rowH*3)/2)
+			for i, a := range hexAxes {
+				col, row := i%2, i/2
+				lx := float64(gx0 + col*colW)
+				ly := float64(gy0 + row*rowH)
+				top := fmt.Sprintf("%s %d", a.stat, a.get(u.Stats))
+				sub := fmt.Sprintf("%s %d", a.attr, u.Attributes[a.attrIdx])
+				g.label(dst, top, lx, ly, 12, ink)
+				subX := lx + g.width(top, 12) + 5
+				if subX+g.width(sub, 10.5) <= lx+float64(colW-4) {
+					g.label(dst, sub, subX, ly+1, 10.5, muted)
+				}
+			}
+			break
+		}
 		// the statuses stand two (three when many) to a row under the hexagon, which shrinks to leave them room
 		status := []string{}
 		for _, k := range sorted(u.Status) {
@@ -752,6 +777,10 @@ func (g *Game) originalStats(u *core.UnitView) core.Stats {
 }
 
 func (g *Game) statHexagon(dst *ebiten.Image, o core.Observation, u *core.UnitView, cx, cy, radius float64) {
+	g.statHexagonCore(dst, o, u, cx, cy, radius, true)
+}
+
+func (g *Game) statHexagonCore(dst *ebiten.Image, o core.Observation, u *core.UnitView, cx, cy, radius float64, showLabels bool) {
 	base := g.originalStats(u)
 	changed := false
 	for _, a := range hexAxes {
@@ -820,25 +849,31 @@ func (g *Game) statHexagon(dst *ebiten.Image, o core.Observation, u *core.UnitVi
 	if changed {
 		tip = append(tip, "회색: 상태 효과 적용 전 능력치")
 	}
-	for i, a := range hexAxes {
-		top := fmt.Sprintf("%s %d", a.stat, a.get(u.Stats))
-		sub := fmt.Sprintf("%s %d", a.attr, u.Attributes[a.attrIdx])
-		ex, ey := corner(i, 1)
-		lx, ly := float64(ex), float64(ey)
-		tw := max(g.width(top, 12), g.width(sub, 11))
-		switch i {
-		case 0:
-			lx, ly = lx-tw/2, ly-36
-		case 3:
-			lx, ly = lx-tw/2, ly+3
-		case 1, 2:
-			lx, ly = lx+8, ly-16
-		default:
-			lx, ly = lx-8-tw, ly-16
+	if showLabels {
+		for i, a := range hexAxes {
+			top := fmt.Sprintf("%s %d", a.stat, a.get(u.Stats))
+			sub := fmt.Sprintf("%s %d", a.attr, u.Attributes[a.attrIdx])
+			ex, ey := corner(i, 1)
+			lx, ly := float64(ex), float64(ey)
+			tw := max(g.width(top, 12), g.width(sub, 11))
+			switch i {
+			case 0:
+				lx, ly = lx-tw/2, ly-36
+			case 3:
+				lx, ly = lx-tw/2, ly+3
+			case 1, 2:
+				lx, ly = lx+8, ly-16
+			default:
+				lx, ly = lx-8-tw, ly-16
+			}
+			g.label(dst, top, lx, ly, 12, ink)
+			g.label(dst, sub, lx, ly+16, 11, muted)
+			tip = append(tip, fmt.Sprintf("%s %d (원래 %d) / 최고 %d", a.stat, a.get(u.Stats), a.get(base), best[i]))
 		}
-		g.label(dst, top, lx, ly, 12, ink)
-		g.label(dst, sub, lx, ly+16, 11, muted)
-		tip = append(tip, fmt.Sprintf("%s %d (원래 %d) / 최고 %d", a.stat, a.get(u.Stats), a.get(base), best[i]))
+	} else {
+		for i, a := range hexAxes {
+			tip = append(tip, fmt.Sprintf("%s %d (원래 %d) / 최고 %d", a.stat, a.get(u.Stats), a.get(base), best[i]))
+		}
 	}
 	area := image.Rect(int(cx-radius), int(cy-radius), int(cx+radius), int(cy+radius))
 	if hovered(area) {

@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"srpg/internal/content"
 )
@@ -23,7 +24,7 @@ type Env struct {
 
 var (
 	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
-	times    = map[string]bool{"": true, "day": true, "dusk": true, "night": true, "dawn": true, "memory": true}
+	times    = map[string]bool{"": true, "day": true, "dusk": true, "sunset": true, "storm": true, "night": true, "vigil": true, "dawn": true, "memory": true}
 	weathers = map[string]bool{"rain": true, "wind": true, "fog": true, "snow": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true, "dustcloud": true,
 		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true,
@@ -84,10 +85,14 @@ func Check(def *Scene, env Env) []string {
 		if !names[Base(key)] && a.Sprite == "" && !a.Stay { // a walk's person brings its own
 			fail("%s: not a character name and no sprite given", key)
 		}
+		if _, ok := def.Palettes[a.Palette]; a.Palette != "" && !ok {
+			fail("%s: unknown palette %q", key, a.Palette)
+		}
 		if a.Bound && a.Pose != "" {
 			fail("%s: a bound prisoner stands, no pose %q", key, a.Pose)
 		}
-		if a.Pose != "" && a.Pose != "idle" && !env.Motion(key, a.Sprite, a.Pose) {
+		// "lie" needs no motion here: a sheet without one opens toppled over and grey (gui's castActor)
+		if a.Pose != "" && a.Pose != "idle" && a.Pose != "lie" && !env.Motion(key, a.Sprite, a.Pose) {
 			fail("%s: pose %q is not a motion of its sprite", key, a.Pose)
 		}
 		for _, c := range a.If {
@@ -146,6 +151,9 @@ func Check(def *Scene, env Env) []string {
 		}
 		if st.Ink != "" && (len(f) < 2 || len(f) > 3 || !inkVerbs[f[1]] || inkOne[f[1]] != (len(f) == 2)) {
 			fail("%s: ink cue %q is not \"<show> open|marks|close\" or \"<show> wash|fade|stroke|mark|unmark|clash|unclash <id>\"", where, st.Ink)
+		}
+		if strings.ContainsFunc(st.Emote, func(r rune) bool { return r < 128 && unicode.IsLetter(r) }) {
+			fail("%s: %s: emote %q is shown as it is written: use ! ? … ♪ or Korean", where, st.Actor, st.Emote)
 		}
 		if !effects[st.Effect] || !times[st.Time] {
 			fail("%s: %s: effect %q or time %q", where, st.Actor, st.Effect, st.Time)

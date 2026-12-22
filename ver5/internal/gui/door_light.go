@@ -17,7 +17,7 @@ func (g *Game) doorLight(a *content.ExploreArea) {
 	if art := g.mapArt(a.Map); art == nil || art.SceneMap == nil || len(art.SceneMap.Exits) > 0 {
 		return
 	}
-	tone := map[string]string{"": "day", "dawn": "day", "dusk": "dusk"}[s.tod]
+	tone := map[string]string{"": "day", "dawn": "day", "dusk": "dusk", "sunset": "dusk"}[s.tod]
 	if tone == "" {
 		return
 	}

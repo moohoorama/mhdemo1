@@ -485,7 +485,9 @@ func (f *Field) drawRain(c *ebiten.Image, cam weatherCam, t float64, style int, 
 	splashS := sh["rain_splash"]
 	splashB := sh["rain_splash_big"]
 
-	f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
+	if !f.night.storm { // black clouds have darkened it already
+		f.tintCanvas(c, cam.bw, cam.bh, scaleTint(pr.tint, intensity))
+	}
 	aMul := pr.alphaMul * particleAlphaMul(intensity)
 	count := scaleCount(pr.count, intensity)
 

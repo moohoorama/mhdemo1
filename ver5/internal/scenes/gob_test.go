@@ -43,3 +43,22 @@ func TestStepBoundFalseSurvivesGob(t *testing.T) {
 	assert.True(t, *steps[1].Bound)
 	assert.Nil(t, steps[2].Bound)
 }
+
+func TestTitleCastSurvivesGob(t *testing.T) {
+	reel, err := LoadReel("../../assets/scenes/title/reel.json")
+	require.NoError(t, err)
+	require.NotEmpty(t, reel.Coalition.Leader.ID)
+	require.NotEmpty(t, reel.Baimen.Mount)
+	require.NotEmpty(t, reel.Changban.Rider)
+	require.NotEmpty(t, reel.Longzhong[0])
+	require.NotEmpty(t, reel.Hanzhong.Cheers)
+	var buf bytes.Buffer
+	require.NoError(t, reel.EncodeGob(&buf))
+	packed, err := DecodeReelGobBytes(buf.Bytes())
+	require.NoError(t, err)
+	assert.Equal(t, reel.Coalition, packed.Coalition)
+	assert.Equal(t, reel.Baimen, packed.Baimen)
+	assert.Equal(t, reel.Changban, packed.Changban)
+	assert.Equal(t, reel.Longzhong, packed.Longzhong)
+	assert.Equal(t, reel.Hanzhong, packed.Hanzhong)
+}

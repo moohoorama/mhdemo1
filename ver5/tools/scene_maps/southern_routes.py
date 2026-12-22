@@ -4,9 +4,13 @@
 import json
 import math
 import subprocess
+import sys
 from pathlib import Path
 
 GRAPHICS = Path(__file__).resolve().parents[2] / 'assets/graphics'
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'assets_candidate/tools'))
+
+from gen_pixel_changban_bridge import objects as changban_bridge  # noqa: E402
 
 
 class SceneMap:
@@ -70,14 +74,15 @@ def changban(broken=False):
 
     scene.terrain(terrain)
     if broken:
-        scene.deck(16, -6, 17, -3, 'v')
-        scene.deck(16, 3, 17, 7, 'v')
+        scene.patch(16, -6, 17, -3, 'b')
+        scene.patch(16, 3, 17, 6, 'b')
         scene.props(('broken_spear', 17, 4), ('rubble_1', 18, 4))
     else:
-        scene.deck(16, -6, 17, 7, 'v')
+        scene.patch(16, -6, 17, 6, 'b')
+    scene.props(*changban_bridge(broken))
     scene.props(
-        ('stree_pine_1', 10, -8), ('stree_old', 23, -9), ('stree_broad_0', 3, -6),
-        ('stree_pine_0', 2, -22), ('stree_broad_1', 28, -20), ('stree_pine_1', 34, -14),
+        ('stree_pine_1', 10, -8), ('stree_old', 25, -6), ('stree_broad_0', 3, -6),
+        ('stree_pine_0', 2, -22), ('stree_broad_1', 32, -24), ('stree_pine_1', 37, -13),
         ('stree_willow', 28, 6), ('stree_bush_0', 22, 8), ('stree_bush_1', -1, 7),
         ('stree_pine_0', 34, 3), ('stree_pine_1', 41, 5), ('stree_broad_1', -5, 15),
         ('stree_broad_0', 8, 25), ('stree_bush_1', 1, 18), ('stree_bush_0', 38, 18),

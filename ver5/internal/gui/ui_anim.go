@@ -106,8 +106,13 @@ func spacedWidth(s string, f *text.GoTextFace, spacing float64) float64 {
 	return measure(s, f) + spacing*f.Size*float64(max(0, n-1))
 }
 
-// wrapWidth breaks s into lines no wider than w in face f, at spaces where it can.
+// wrapWidth breaks s into lines no wider than w UI px in face tf, at spaces where it can. It measures at the size the
+// text is drawn at: hinted advances do not scale evenly, so a line measured at 1x can overrun when drawn larger.
 func wrapWidth(s string, tf *text.GoTextFace, w float64) string {
+	size := tf.Size
+	tf.Size *= drawPx
+	defer func() { tf.Size = size }()
+	w *= drawPx
 	out := []string{}
 	for _, para := range strings.Split(s, "\n") {
 		line := ""

@@ -19,11 +19,11 @@ func TestExcludedOfficersGainOneLevelOnVictory(t *testing.T) {
 
 	e := New(d, 1)
 	gy := e.addCharacterAt("guanyu", "guanyu", 40)
-	gp := e.addCharacterAt("guanping", "guanping", 40)
+	bench := e.addCharacterAt("jianyong", "jianyong", 40)
 	zy := e.addCharacterAt("zhaoyun", "zhaoyun", 40)
 	hz := e.addCharacterAt("huangzhong", "huangzhong", 40)
 	require.True(t, slices.Contains(d.Stages[stageIdx].Excluded, "guanyu"))
-	require.False(t, slices.Contains(d.Stages[stageIdx].Excluded, "guanping"))
+	require.False(t, slices.Contains(d.Stages[stageIdx].Excluded, "jianyong"))
 
 	e.state.Phase = "battle"
 	e.state.Stage = stageIdx
@@ -33,13 +33,13 @@ func TestExcludedOfficersGainOneLevelOnVictory(t *testing.T) {
 	e.unitIDs["foe"] = e.units.NewEntity(&Unit{ID: "foe", Character: "caohong", Faction: "enemy", X: 18, Y: 16, HP: 0})
 
 	gyPtsBefore := gy.Points
-	gpPtsBefore := gp.Points
+	benchPtsBefore := bench.Points
 
 	e.settle()
 	require.Equal(t, "victory", e.state.Result)
 
 	assert.Equal(t, 41, e.char("guanyu").Level, "excluded officer should gain +1 level on victory")
 	assert.Equal(t, gyPtsBefore+d.Rules.PointsPerLevel, e.char("guanyu").Points, "excluded officer should gain trait points")
-	assert.Equal(t, 40, e.char("guanping").Level, "non-excluded benched officer should not gain free excluded level")
-	assert.Equal(t, gpPtsBefore, e.char("guanping").Points)
+	assert.Equal(t, 40, e.char("jianyong").Level, "non-excluded benched officer should not gain free excluded level")
+	assert.Equal(t, benchPtsBefore, e.char("jianyong").Points)
 }

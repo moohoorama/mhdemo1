@@ -42,6 +42,7 @@ func TestEngineSourceNamesNoGameContent(t *testing.T) {
 	for _, w := range []string{"연전", "찔러공격", "필살", "사방격", "팔방격", "격려", "반전", "침식", "지도", "정보"} {
 		engine[w] = true
 	}
+	engine["???"] = true // the label of a title backdrop still locked, also the name shown for a masked officer
 	banned := map[string]string{}
 	add := func(kind, s string) {
 		if s != "" && !engine[s] && len(s) > 1 {

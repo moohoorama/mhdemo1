@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"image/color"
 	"maps"
+	"slices"
 	"strings"
 
 	"srpg/internal/content"
@@ -60,11 +61,13 @@ func (g *Game) character(ref string) (string, content.Character, bool) {
 	return "", content.Character{}, false
 }
 
-// nameIndex maps display names to the characters they belong to (troop templates excluded).
+// nameIndex maps display names to the characters they belong to (troop templates excluded). Of several characters
+// under one name (서서 as a guest and as Shu's strategist) the first id in order has it, so that a scene shows the
+// same colours in every run.
 func nameIndex(d *content.Data) map[string]string {
 	out := map[string]string{}
-	for id, c := range d.Characters {
-		if !c.Template {
+	for _, id := range slices.Sorted(maps.Keys(d.Characters)) {
+		if c := d.Characters[id]; !c.Template && out[c.Name] == "" {
 			out[c.Name] = id
 		}
 	}

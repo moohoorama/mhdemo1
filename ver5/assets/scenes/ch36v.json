@@ -42,8 +42,8 @@
     "관평": {"At": [6, 5], "Face": "SE"},
     "미방": {"At": [9, 6], "Face": "NW"},
     "마량": {"At": [9, 7], "Face": "NW"},
-    "강릉병#1": {"At": [12, 5], "Face": "NW", "Faction": "shu", "Sprite": "guards"},
-    "강릉병#2": {"At": [12, 7], "Face": "NW", "Faction": "shu", "Sprite": "guards"}
+    "강릉병#1": {"At": [10, 5], "Face": "NW", "Faction": "shu", "Sprite": "guards"},
+    "강릉병#2": {"At": [10, 7], "Face": "NW", "Faction": "shu", "Sprite": "guards"}
    },
    "Beats": {
     "c36v-c02": [

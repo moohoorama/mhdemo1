@@ -16,6 +16,7 @@ const stepLift = 8
 // which small tiles can be stood on and how high each step is.
 type exitGround struct {
 	w, h int
+	room bool // an indoor floor with nothing beyond it (scenemap.Indoor)
 	m    *scenemap.Map
 	walk *scenemap.Walk
 	lift func(int) int
@@ -24,7 +25,7 @@ type exitGround struct {
 func newExitGround(art *MapArt, rules *scenemap.Catalog) *exitGround {
 	gr := &exitGround{w: art.W, h: art.H}
 	if art.SceneMap != nil && rules != nil {
-		gr.m, gr.walk = art.SceneMap, scenemap.Footing(art.SceneMap, rules)
+		gr.m, gr.walk, gr.room = art.SceneMap, scenemap.Footing(art.SceneMap, rules), scenemap.Indoor(art.SceneMap, rules)
 		gr.lift = func(step int) int { return rules.Rules.Heights[strconv.Itoa(step)].Lift }
 	}
 	return gr
@@ -54,6 +55,19 @@ func (gr *exitGround) stepOpen(a, b [2]float64, start smallTile) bool {
 		}
 	}
 	return true
+}
+
+// floorFade is how many cells past a room's floor an actor takes to fade out of sight.
+const floorFade = .4
+
+// offFloor is how far an actor at (u, v) has gone from sight past the front edges of a room's floor, 0..1: there is
+// nothing to walk on out there, so nobody is seen on it, leaving or entering. Always 0 on a map that is no room.
+func (gr *exitGround) offFloor(u, v float64) float64 {
+	if gr == nil || !gr.room {
+		return 0
+	}
+	past := math.Max(u-float64(gr.w)+.5, v-float64(gr.h)+.5)
+	return math.Min(1, math.Max(0, past/floorFade))
 }
 
 // facesOut reports whether an actor at p, walking on toward dir, goes out over the front edge of the map: its

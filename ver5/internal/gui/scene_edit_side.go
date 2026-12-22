@@ -55,7 +55,7 @@ var stepFields = map[string]struct {
 	"Fall": {"쓰러짐", kBool, 0}, "Dead": {"죽음", kBool, 0}, "Hop": {"뛰기(번)", kInt, 1}, "Brawl": {"계속 싸움(대상)", kCast, 0},
 	"Drop": {"낙마(대상)", kCast, 0}, "Tempo": {"동작 빠르기", kNum, .1}, "Intro": {"첫 등장 소개", kText, 0},
 	"Effect": {"효과", kEffect, 0}, "At": {"효과 칸", kCell, 0}, "Shake": {"흔들림(초)", kNum, .1}, "Cam": {"카메라(사람)", kCast, 0},
-	"CamAt": {"카메라(칸)", kCell, 0}, "Zoom": {"확대", kInt, 1}, "Time": {"시간대", kTime, 0}, "Sprite": {"모습", kText, 0},
+	"CamAt": {"카메라(칸)", kCell, 0}, "Zoom": {"확대", kInt, 1}, "ZoomTime": {"확대 시간(초)", kNum, .1}, "Time": {"시간대", kTime, 0}, "Music": {"음악", kText, 0}, "Sprite": {"모습", kText, 0},
 	"Follow": {"카메라 따라가기", kCast, 0}, "Patrol": {"오가기 칸", kCell, 0}, "Chatter": {"웅성거림", kText, 0}, "Lag": {"첫 웅성 대기(초)", kNum, .1},
 	"Arrow": {"화살 떨어질 칸", kCell, 0}, "FireArrow": {"불화살", kBool, 0}, "Shout": {"외침", kText, 0}, "ShoutSize": {"외침 크기", kNum, 2},
 	"IfWalking": {"걷는 중일 때만", kBool, 0},
@@ -70,7 +70,7 @@ var koNames = map[string]string{
 	"fire": "모닥불", "smallfire": "화톳불", "bigfire": "큰불", "smoke": "연기", "dustcloud": "흙먼지", "steam": "김", "petals": "꽃잎",
 	"birds": "새 떼", "glint": "반짝임", "flash": "번쩍", "lightning": "번개", "none": "효과 모두 지움",
 	"halberd": "화극", "halberd_throw": "화극 던짐", "sunrays": "햇살 줄기", "bambooleaves": "대나무 잎",
-	"day": "낮", "dusk": "해질녘", "night": "밤", "deepnight": "깊은 밤", "dawn": "새벽", "memory": "회상",
+	"day": "낮", "dusk": "해질녘", "sunset": "붉은 노을", "storm": "먹구름", "night": "밤", "deepnight": "깊은 밤", "vigil": "깊은 밤(사람은 보임)", "dawn": "새벽", "memory": "회상",
 	"line": "고르게", "in": "점점 빠르게", "out": "점점 느리게",
 }
 
@@ -435,7 +435,7 @@ func (g *Game) editStartField(at editStepAt, name string) {
 	case kEffect:
 		g.editAsk(f.label, scenes.Effects(), func(m string) { g.editSetStep(at, name, m) })
 	case kTime:
-		g.editAsk(f.label, []string{"day", "dusk", "night", "deepnight", "dawn", "memory"}, func(m string) { g.editSetStep(at, name, m) })
+		g.editAsk(f.label, []string{"day", "dusk", "sunset", "storm", "night", "deepnight", "vigil", "dawn", "memory"}, func(m string) { g.editSetStep(at, name, m) })
 	case kEase:
 		g.editAsk(f.label, []string{"line", "in", "out"}, func(m string) { g.editSetStep(at, name, m) })
 	case kText:
@@ -503,7 +503,7 @@ func (g *Game) drawEditField(p *editPanel, at editStepAt, name string, f reflect
 	case kEffect, kTime, kEase:
 		opts := scenes.Effects()
 		if meta.kind == kTime {
-			opts = []string{"day", "dusk", "night", "deepnight", "dawn", "memory"}
+			opts = []string{"day", "dusk", "sunset", "storm", "night", "deepnight", "vigil", "dawn", "memory"}
 		} else if meta.kind == kEase {
 			opts = []string{"line", "in", "out"}
 		}

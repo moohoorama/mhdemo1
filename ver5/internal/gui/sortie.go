@@ -139,12 +139,12 @@ func scaleAlpha(c color.Color, a float64) color.NRGBA {
 	return n
 }
 
-// drawSortie draws the preparation over the battle node, filling the screen up to sheetMax.
+// drawSortie draws the preparation over the battle node, filling the safe area.
 func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
-	w, h := sheetSize()
-	x, y := (uiW-w)/2, (uiH-h)/2
-	g.window(dst, image.Rect(x, y, x+w, y+h))
-	g.block(image.Rect(x, y, x+w, y+h))
+	win := sortieRect()
+	x, y, w, h := win.Min.X, win.Min.Y, win.Dx(), win.Dy()
+	g.window(dst, win)
+	g.block(win)
 
 	p := &g.party
 	if o.Node != p.sortieNode {

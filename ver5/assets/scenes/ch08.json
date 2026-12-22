@@ -162,7 +162,7 @@
    "Map": "S_pingyuan",
    "Music": "painted-pavilion",
    "Nodes": ["c08-p1", "c08-p2", "c08-p3", "c08-p4"],
-   "Ambient": [{"Actor": "행인#1", "Patrol": [12, 13]}, {"Actor": "행인#2", "Patrol": [16, 8]}, {"Actor": "행인#3", "Patrol": [12, 1]}, {"Actor": "상인", "Chatter": "싸오, 싸!|기주 쌀 들어왔소"}],
+   "Ambient": [{"Actor": "행인#1", "Patrol": [12, 13]}, {"Actor": "행인#2", "Patrol": [14, 11]}, {"Actor": "행인#3", "Patrol": [12, 1]}, {"Actor": "상인", "Chatter": "싸오, 싸!|기주 쌀 들어왔소"}],
    "Cast": {
     "행인#1": {"At": [13.5, 3.5], "Face": "SW", "Faction": "merchant", "Sprite": "commoner_man"},
     "행인#2": {"At": [2, 10], "Face": "SE", "Faction": "merchant", "Sprite": "commoner_woman"},
@@ -222,7 +222,7 @@
      ],
      [
       [{"Actor": "전령", "Pose": "idle"}, {"Wait": 0.4}],
-      [{"Actor": "전령", "Move": [7, 4], "Exit": true, "Speed": 1.2}, {"Actor": "관우", "After": 0.6, "Face": "SE"}, {"Actor": "장비", "Move": [7, 4], "Via": [[5, 4]], "Exit": true, "Speed": 1, "After": 1.2}, {"Actor": "간옹", "Move": [7, 4], "Exit": true, "Speed": 1, "After": 1.8}],
+      [{"Actor": "전령", "Move": [6, 4], "Exit": true, "Speed": 1.2}, {"Actor": "관우", "After": 0.6, "Face": "SE"}, {"Actor": "장비", "Move": [6, 4], "Via": [[5, 4]], "Exit": true, "Speed": 1, "After": 1.2}, {"Actor": "간옹", "Move": [6, 4], "Exit": true, "Speed": 1, "After": 1.8}],
       [{"Wait": 0.5}]
      ]
     ]

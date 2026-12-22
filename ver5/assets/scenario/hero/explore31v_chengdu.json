@@ -21,8 +21,8 @@
     {
      "Name": "가맹관으로",
      "At": [
-      -2,
-      25
+      -1,
+      46
      ],
      "Node": "c31v-chengdu-leave"
     },
@@ -37,12 +37,12 @@
       33
      ],
      "To": "tavern",
-     "Face": "NE"
+     "Face": "NW"
     },
     {
      "Name": "도구점",
      "At": [
-      63,
+      68,
       33
      ],
      "Object": [
@@ -50,7 +50,7 @@
       33
      ],
      "To": "tools",
-     "Face": "SE"
+     "Face": "NW"
     },
     {
      "Name": "유비의 저택",
@@ -71,14 +71,14 @@
     "성문 병사#1": {
      "At": [
       1,
-      45
+      48
      ],
      "Face": "NW",
      "Sprite": "guards",
      "Faction": "shu",
      "Post": [
       -1,
-      39
+      46
      ],
      "Talk": [
       [
@@ -155,7 +155,7 @@
     "장터 상인#1": {
      "At": [
       57,
-      58
+      60
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
@@ -244,10 +244,10 @@
     },
     "도구점 점원": {
      "At": [
-      61,
-      33
+      68,
+      31
      ],
-     "Face": "SW",
+     "Face": "SE",
      "Sprite": "commoner_man",
      "Faction": "merchant",
      "Chatter": "촉의 비전 병법서가 들어왔소!|새로운 상품이오!",
@@ -362,7 +362,7 @@
      "Name": "거리로",
      "At": [
       12,
-      22
+      23
      ],
      "To": "town",
      "Face": "SW"

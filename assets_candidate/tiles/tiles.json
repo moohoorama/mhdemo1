@@ -25416,6 +25416,711 @@
      8
     ]
    }
+  },
+  "changban_bridge": {
+   "file": "tiles/changban_bridge.png",
+   "size": [
+    262,
+    134
+   ],
+   "pivot": [
+    139,
+    70
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_00": {
+   "file": "tiles/changban_bridge_far_00.png",
+   "size": [
+    18,
+    24
+   ],
+   "pivot": [
+    7,
+    23
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_01": {
+   "file": "tiles/changban_bridge_far_01.png",
+   "size": [
+    16,
+    18
+   ],
+   "pivot": [
+    6,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_02": {
+   "file": "tiles/changban_bridge_far_02.png",
+   "size": [
+    18,
+    20
+   ],
+   "pivot": [
+    7,
+    19
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_03": {
+   "file": "tiles/changban_bridge_far_03.png",
+   "size": [
+    17,
+    19
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_04": {
+   "file": "tiles/changban_bridge_far_04.png",
+   "size": [
+    17,
+    19
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_05": {
+   "file": "tiles/changban_bridge_far_05.png",
+   "size": [
+    17,
+    19
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_06": {
+   "file": "tiles/changban_bridge_far_06.png",
+   "size": [
+    17,
+    21
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_07": {
+   "file": "tiles/changban_bridge_far_07.png",
+   "size": [
+    17,
+    19
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_08": {
+   "file": "tiles/changban_bridge_far_08.png",
+   "size": [
+    17,
+    22
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_09": {
+   "file": "tiles/changban_bridge_far_09.png",
+   "size": [
+    17,
+    19
+   ],
+   "pivot": [
+    7,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_10": {
+   "file": "tiles/changban_bridge_far_10.png",
+   "size": [
+    19,
+    24
+   ],
+   "pivot": [
+    9,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_11": {
+   "file": "tiles/changban_bridge_far_11.png",
+   "size": [
+    17,
+    18
+   ],
+   "pivot": [
+    7,
+    17
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_far_12": {
+   "file": "tiles/changban_bridge_far_12.png",
+   "size": [
+    19,
+    24
+   ],
+   "pivot": [
+    9,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_00": {
+   "file": "tiles/changban_bridge_near_00.png",
+   "size": [
+    18,
+    24
+   ],
+   "pivot": [
+    8,
+    23
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_01": {
+   "file": "tiles/changban_bridge_near_01.png",
+   "size": [
+    18,
+    39
+   ],
+   "pivot": [
+    8,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_02": {
+   "file": "tiles/changban_bridge_near_02.png",
+   "size": [
+    22,
+    35
+   ],
+   "pivot": [
+    11,
+    19
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_03": {
+   "file": "tiles/changban_bridge_near_03.png",
+   "size": [
+    18,
+    28
+   ],
+   "pivot": [
+    9,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_04": {
+   "file": "tiles/changban_bridge_near_04.png",
+   "size": [
+    20,
+    35
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_05": {
+   "file": "tiles/changban_bridge_near_05.png",
+   "size": [
+    20,
+    28
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_06": {
+   "file": "tiles/changban_bridge_near_06.png",
+   "size": [
+    20,
+    37
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_07": {
+   "file": "tiles/changban_bridge_near_07.png",
+   "size": [
+    20,
+    28
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_08": {
+   "file": "tiles/changban_bridge_near_08.png",
+   "size": [
+    20,
+    39
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_09": {
+   "file": "tiles/changban_bridge_near_09.png",
+   "size": [
+    20,
+    28
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_10": {
+   "file": "tiles/changban_bridge_near_10.png",
+   "size": [
+    20,
+    39
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_11": {
+   "file": "tiles/changban_bridge_near_11.png",
+   "size": [
+    23,
+    30
+   ],
+   "pivot": [
+    12,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_near_12": {
+   "file": "tiles/changban_bridge_near_12.png",
+   "size": [
+    19,
+    24
+   ],
+   "pivot": [
+    10,
+    19
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken": {
+   "file": "tiles/changban_bridge_broken.png",
+   "size": [
+    262,
+    134
+   ],
+   "pivot": [
+    139,
+    70
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_00": {
+   "file": "tiles/changban_bridge_broken_far_00.png",
+   "size": [
+    18,
+    24
+   ],
+   "pivot": [
+    7,
+    23
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_01": {
+   "file": "tiles/changban_bridge_broken_far_01.png",
+   "size": [
+    16,
+    18
+   ],
+   "pivot": [
+    6,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_02": {
+   "file": "tiles/changban_bridge_broken_far_02.png",
+   "size": [
+    18,
+    20
+   ],
+   "pivot": [
+    7,
+    19
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_03": {
+   "file": "tiles/changban_bridge_broken_far_03.png",
+   "size": [
+    14,
+    16
+   ],
+   "pivot": [
+    4,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_09": {
+   "file": "tiles/changban_bridge_broken_far_09.png",
+   "size": [
+    13,
+    12
+   ],
+   "pivot": [
+    7,
+    11
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_10": {
+   "file": "tiles/changban_bridge_broken_far_10.png",
+   "size": [
+    19,
+    24
+   ],
+   "pivot": [
+    9,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_11": {
+   "file": "tiles/changban_bridge_broken_far_11.png",
+   "size": [
+    17,
+    18
+   ],
+   "pivot": [
+    7,
+    17
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_far_12": {
+   "file": "tiles/changban_bridge_broken_far_12.png",
+   "size": [
+    19,
+    24
+   ],
+   "pivot": [
+    9,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_00": {
+   "file": "tiles/changban_bridge_broken_near_00.png",
+   "size": [
+    18,
+    24
+   ],
+   "pivot": [
+    8,
+    23
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_01": {
+   "file": "tiles/changban_bridge_broken_near_01.png",
+   "size": [
+    18,
+    39
+   ],
+   "pivot": [
+    8,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_02": {
+   "file": "tiles/changban_bridge_broken_near_02.png",
+   "size": [
+    22,
+    35
+   ],
+   "pivot": [
+    11,
+    19
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_03": {
+   "file": "tiles/changban_bridge_broken_near_03.png",
+   "size": [
+    21,
+    28
+   ],
+   "pivot": [
+    12,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_04": {
+   "file": "tiles/changban_bridge_broken_near_04.png",
+   "size": [
+    11,
+    22
+   ],
+   "pivot": [
+    3,
+    5
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_06": {
+   "file": "tiles/changban_bridge_broken_near_06.png",
+   "size": [
+    9,
+    18
+   ],
+   "pivot": [
+    6,
+    -1
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_08": {
+   "file": "tiles/changban_bridge_broken_near_08.png",
+   "size": [
+    10,
+    18
+   ],
+   "pivot": [
+    10,
+    -3
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_09": {
+   "file": "tiles/changban_bridge_broken_near_09.png",
+   "size": [
+    20,
+    22
+   ],
+   "pivot": [
+    11,
+    12
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_10": {
+   "file": "tiles/changban_bridge_broken_near_10.png",
+   "size": [
+    20,
+    39
+   ],
+   "pivot": [
+    11,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_11": {
+   "file": "tiles/changban_bridge_broken_near_11.png",
+   "size": [
+    23,
+    30
+   ],
+   "pivot": [
+    12,
+    18
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "changban_bridge_broken_near_12": {
+   "file": "tiles/changban_bridge_broken_near_12.png",
+   "size": [
+    19,
+    24
+   ],
+   "pivot": [
+    10,
+    19
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "shadow": false,
+   "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
   }
  }
 }

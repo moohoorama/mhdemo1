@@ -152,7 +152,6 @@ def build_baidi_room() -> dict:
         ["pillar_red", 14, 0, 0, -8],
         ["pillar_red", 0, 12, 0, -8],
         ["screen_gold", 5, 1, -8, -4],
-        ["bed", 4, 2, 0, -4],
         ["candle_stand", 2, 1, -10, 0],
         ["incense", 8, 2, 0, -5],
         ["candle_stand", 8, 1, 3, 3],

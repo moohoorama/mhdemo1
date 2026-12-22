@@ -11,6 +11,8 @@ cane, a deep stoop and a hand on the small of her back).
 - prone (2026-11-01): a scene pose, dead face down on the ground (`grid.py poses <id> prone`, export, then
   `grid3d_mounted.py <id> --unit <id> --base scholar --anims prone --dirs N,S,W,NW,SW --mirror`). The finished meshes tip forward onto the ground and the back-of-head grid is
   stamped turned on its side, crown away from the body (prone_heads), as scene_people's 'lie' does.
+- sitground (2026-12-22): a scene pose, sunk to the ground with the knees up; the elder props a hand behind and has
+  dropped the cane beside them. All 8 directions, added like prone.
 """
 import math
 
@@ -258,9 +260,34 @@ def make(skirt, bundle, stoop=0.0, cane=False, behind=False, hunch=0.0, **head):
         head = tip_forward([(V([T(U.HEAD)]), None)], pivot, dy, yaw)[0][0][0]
         return U.result(faces, head, 0, f)
 
+    def sitground(f):
+        """Down on the ground, eyes open, no breathing. With a cane: fallen back in fright, one hand propped on the
+        ground behind (the arm on the screen's right in either view, clear of the body), the other on the raised
+        knee, the cane dropped on the near side; without a cane: hands on the knees."""
+        p = U.pose(B.ANIMATIONS.index('exhausted'), 0)
+        p['knees'] = [[-.28, -.48, .34], [.3, -.36, .44]]
+        p['feet'] = [[-.3, -.86, .13], [.3, -.62, .13]]
+        if cane:
+            p['lean'] = .1
+            prop = 0 if U.VIEW['t'][1] > 0 else 1
+            for i in range(2):
+                hand, elbow = ([.62, .42, .68], [.66, .2, 1.06]) if i == prop else ([.34, -.52, 1.08], [.58, -.18, 1.14])
+                p['hands'][i], p['elbows'][i] = ([x if i else -x, y, z] for x, y, z in (hand, elbow))
+        else:
+            p['hands'] = [[-.28, -.5, 1.02], [.3, -.42, 1.1]]
+            p['elbows'] = [[-.52, -.16, 1.1], [.54, -.12, 1.14]]
+        T = body(p, skirt)
+        if bundle:
+            pack(T, *bundle)
+        if cane:
+            m.rod(V([.88, -.95, .05]), V([.8, .3, .05]), .045, BROWN)
+        return U.result(m.meshes, T(U.HEAD), 0, f)
+
     def build(row, f, style=None):
         if row == 'prone':
             return prone(f)
+        if row == 'sitground':
+            return sitground(f)
         if row == B.BLOCK:
             k = Bl.SWORD[Bl.SELECTED]['frames'][f]
             T = figure(Bl.foot_pose(k))

@@ -78,7 +78,7 @@
     "c04-c1": [
      [
       [{"Prop": ["grain_cart_v", 6, 14]}],
-      [{"Prop": ["grain_cart_v", "마부#1"]}, {"Actor": "마부#1", "Move": [6, 6], "Enter": [6, 13], "Speed": 1.1}, {"Actor": "간옹", "Move": [5, 5], "Enter": [6, 13], "Speed": 1.2, "After": 0.4}, {"Actor": "마부#2", "Move": [7, 6], "Enter": [7, 13], "Speed": 1.1, "After": 1.2}],
+      [{"Prop": ["grain_cart_v", "마부#1"]}, {"Actor": "간옹", "Move": [5, 5], "Via": [[6, 7]], "Enter": [6, 13], "Speed": 1.2}, {"Actor": "마부#1", "Move": [6, 6], "Enter": [6, 13], "Speed": 1.1, "After": 0.5}, {"Actor": "마부#2", "Move": [7, 6], "Enter": [7, 13], "Speed": 1.1, "After": 1.2}],
       [{"Actor": "간옹", "Face": "NE"}, {"Actor": "유비", "Face": "SW"}, {"Actor": "장비", "Face": "SW"}, {"Actor": "관우", "Face": "SW"}]
      ]
     ],

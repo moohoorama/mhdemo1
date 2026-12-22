@@ -130,7 +130,7 @@
       16
      ],
      "Face": "SW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "blacksmith_noncombat",
      "Faction": "merchant",
      "Shop": "weapons_steel"
     },
@@ -140,7 +140,7 @@
       12
      ],
      "Face": "SW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "jiangling_depot"
     },
@@ -150,7 +150,7 @@
       14
      ],
      "Face": "SE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
      "Talk": [
       [
@@ -165,7 +165,7 @@
       26
      ],
      "Face": "NE",
-     "Sprite": "citizen_a",
+     "Sprite": "commoner_man",
      "Faction": "citizen",
      "Talk": [
       [

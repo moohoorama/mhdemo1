@@ -104,7 +104,7 @@
       12
      ],
      "Face": "SW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "jiangxia"
     },

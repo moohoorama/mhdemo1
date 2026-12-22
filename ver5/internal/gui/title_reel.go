@@ -27,6 +27,7 @@ const (
 	titleGuandu
 	titleLongzhong
 	titleXiangyang
+	titleHanzhong
 	titleRedCliff
 	titleJiameng
 	titleChase
@@ -62,7 +63,10 @@ func (g *Game) titleProgress() titleMode {
 			mode = titleFlood
 			continue
 		}
-		if strings.HasSuffix(w.Act, "-가상") && (w.Chapter > 27 || w.Chapter == 27 && (w.Stage != "" || w.Recap)) {
+		virtual := strings.HasSuffix(w.Act, "-가상")
+		if virtual && w.Chapter >= 35 { // the first record after the enthronement that closes chapter 34
+			mode = max(mode, titleHanzhong)
+		} else if virtual && (w.Chapter > 27 || w.Chapter == 27 && (w.Stage != "" || w.Recap)) {
 			mode = max(mode, titleXiangyang)
 		} else if romance && (w.Chapter > 33 || w.Chapter == 33 && (w.Stage != "" || w.Recap)) {
 			mode = max(mode, titleJiameng)
@@ -100,6 +104,7 @@ type titleReel struct {
 	jiameng         *jiamengShot
 	yiling          *yilingShot
 	xiangyang       *xiangyangShot
+	hanzhong        *hanzhongShot
 	redCliff        *redCliffShot
 	changban        *titleChangban
 	hullShadow      Sprite
@@ -203,6 +208,10 @@ func (r *titleReel) disposeLive() {
 		r.xiangyang.dispose()
 		r.xiangyang = nil
 	}
+	if r.hanzhong != nil {
+		r.hanzhong.dispose()
+		r.hanzhong = nil
+	}
 	if r.coalition != nil {
 		r.coalition.dispose()
 		r.coalition = nil
@@ -233,6 +242,118 @@ func (r *titleReel) disposeLive() {
 	}
 }
 
+func (r *titleReel) resetLive(g *Game) {
+	hadScene := r.scene != nil && g.scene == r.scene
+	r.disposeLive()
+	if hadScene { // the game starts or the title switches scenes: open on a fresh stage
+		g.scene = nil
+		if g.field != nil {
+			g.field.dispose()
+			g.field = nil
+		}
+	}
+	r.scene = nil
+	r.mode = titleDefault
+	if r.overlap != nil {
+		r.overlap.Deallocate()
+		r.overlap = nil
+	}
+}
+
+func (g *Game) openTitleMode(mode titleMode) {
+	r := g.reel
+	if i := slices.IndexFunc(r.reel.Shots, func(s *scenes.Shot) bool { return s.ID == r.reel.Loop }); i >= 0 {
+		r.i = i
+	} else if !g.reelShown()[r.i] {
+		r.i = g.nextShot(r.i)
+	}
+	r.mode = mode
+	r.t, r.out, r.hold = 0, 0, 0
+	switch r.mode {
+	case titleCoalition:
+		r.coalition = g.newTitleCoalition()
+		return
+	case titleXuzhou:
+		r.xuzhou = g.newTitleXuzhou()
+		return
+	case titleBaimen:
+		r.baimen = g.newTitleBaimen()
+		return
+	case titleGuandu:
+		shot, err := g.openGuandu()
+		if err != nil {
+			log.Printf("title: Guandu: %v", err)
+			r.mode = titleBaimen
+			r.baimen = g.newTitleBaimen()
+		} else {
+			r.guandu = shot
+			r.scene = g.scene
+		}
+		return
+	case titleYiling:
+		shot := &yilingShot{}
+		if err := shot.load(g); err == nil {
+			r.yiling, r.scene = shot, g.scene
+			return
+		} else {
+			log.Printf("title: Yiling: %v", err)
+		}
+		r.mode = titleDefault
+		if r.reel.Flood != nil && g.mapArt(r.reel.Flood.Map) != nil {
+			r.mode = titleFlood
+		}
+	case titleJiameng:
+		shot, err := g.openJiameng()
+		if err == nil {
+			r.jiameng = shot
+			r.scene = g.scene
+			return
+		}
+		log.Printf("title: Jiameng: %v", err)
+		r.mode = titleRedCliff
+		fallthrough
+	case titleRedCliff:
+		shot, err := g.openRedCliff()
+		if err != nil {
+			log.Printf("title: red cliff: %v", err)
+			r.mode = titleLongzhong
+			g.openLongzhong()
+		} else {
+			r.redCliff = shot
+		}
+		r.scene = g.scene
+		return
+	case titleHanzhong:
+		if shot, err := g.openHanzhong(r.reel.Hanzhong); err == nil {
+			r.hanzhong, r.scene = shot, g.scene
+			return
+		} else {
+			log.Printf("title: Hanzhong: %v", err)
+		}
+		r.mode = titleXiangyang
+		fallthrough
+	case titleXiangyang:
+		shot := &xiangyangShot{}
+		if err := shot.load(g); err == nil {
+			r.xiangyang, r.scene = shot, g.scene
+			return
+		} else {
+			log.Printf("title: Xiangyang: %v", err)
+		}
+		shot.dispose()
+		r.mode = titleLongzhong
+		fallthrough
+	case titleLongzhong:
+		g.openLongzhong()
+		r.scene = g.scene
+		return
+	}
+	g.openShot(r.i)
+	if r.mode == titleChase {
+		r.changban = g.newTitleChangban()
+	}
+}
+
 // updateTitleReel opens, advances and closes the title reel's shots; the scene player itself moves the beats.
 func (g *Game) updateTitleReel(dt float64) {
 	r := g.reel
@@ -240,103 +361,21 @@ func (g *Game) updateTitleReel(dt float64) {
 		return
 	}
 	if !g.onTitle() {
-		hadScene := r.scene != nil && g.scene == r.scene
-		r.disposeLive()
-		if hadScene { // the game starts: its first scene opens on a fresh stage
-			g.scene = nil
-			g.field.dispose()
-			g.field = nil
-		}
-		r.scene = nil
-		r.mode = titleDefault
-		if r.overlap != nil {
-			r.overlap.Deallocate()
-			r.overlap = nil
-		}
+		g.titlePreviewOnly = false
+		r.resetLive(g)
 		return
 	}
+	if g.titlePreviewOnly && g.titlePreviewHintT > 0 {
+		g.titlePreviewHintT = max(0, g.titlePreviewHintT-dt)
+	}
+	want := g.desiredTitleMode()
 	if !g.reelPlaying() {
-		if i := slices.IndexFunc(r.reel.Shots, func(s *scenes.Shot) bool { return s.ID == r.reel.Loop }); i >= 0 {
-			r.i = i
-		} else if !g.reelShown()[r.i] {
-			r.i = g.nextShot(r.i)
-		}
-		r.mode = g.titleProgress()
-		r.t, r.out = 0, 0
-		switch r.mode {
-		case titleCoalition:
-			r.coalition = g.newTitleCoalition()
-			return
-		case titleXuzhou:
-			r.xuzhou = g.newTitleXuzhou()
-			return
-		case titleBaimen:
-			r.baimen = g.newTitleBaimen()
-			return
-		case titleGuandu:
-			shot, err := g.openGuandu()
-			if err != nil {
-				log.Printf("title: Guandu: %v", err)
-				r.mode = titleBaimen
-				r.baimen = g.newTitleBaimen()
-			} else {
-				r.guandu = shot
-				r.scene = g.scene
-			}
-			return
-		case titleYiling:
-			shot := &yilingShot{}
-			if err := shot.load(g); err == nil {
-				r.yiling, r.scene = shot, g.scene
-				return
-			} else {
-				log.Printf("title: Yiling: %v", err)
-			}
-			r.mode = titleDefault
-			if r.reel.Flood != nil && g.mapArt(r.reel.Flood.Map) != nil {
-				r.mode = titleFlood
-			}
-		case titleJiameng:
-			shot, err := g.openJiameng()
-			if err == nil {
-				r.jiameng = shot
-				r.scene = g.scene
-				return
-			}
-			log.Printf("title: Jiameng: %v", err)
-			r.mode = titleRedCliff
-			fallthrough
-		case titleRedCliff:
-			shot, err := g.openRedCliff()
-			if err != nil {
-				log.Printf("title: red cliff: %v", err)
-				r.mode = titleLongzhong
-				g.openLongzhong()
-			} else {
-				r.redCliff = shot
-			}
-			r.scene = g.scene
-			return
-		case titleXiangyang:
-			shot := &xiangyangShot{}
-			if err := shot.load(g); err == nil {
-				r.xiangyang, r.scene = shot, g.scene
-				return
-			} else {
-				log.Printf("title: Xiangyang: %v", err)
-			}
-			shot.dispose()
-			r.mode = titleLongzhong
-			fallthrough
-		case titleLongzhong:
-			g.openLongzhong()
-			r.scene = g.scene
-			return
-		}
-		g.openShot(r.i)
-		if r.mode == titleChase {
-			r.changban = g.newTitleChangban()
-		}
+		g.openTitleMode(want)
+		return
+	}
+	if r.reel.Loop == "oath" && want != r.mode {
+		r.resetLive(g)
+		g.openTitleMode(want)
 		return
 	}
 	if r.mode != titleDefault {
@@ -358,6 +397,8 @@ func (g *Game) updateTitleReel(dt float64) {
 			frames = redCliffFrames
 		case titleXiangyang:
 			frames = xiangyangFrames
+		case titleHanzhong:
+			frames = hanzhongFrames
 		case titleYiling:
 			frames = yilingFrames
 		case titleFlood:
@@ -523,6 +564,8 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 		r.redCliff.draw(g, r.film, int(math.Round(r.t*60)))
 	case r.xiangyang != nil:
 		r.xiangyang.draw(g, r.film, int(math.Round(r.t*60))%xiangyangFrames)
+	case r.hanzhong != nil:
+		r.hanzhong.draw(g, r.film, int(math.Round(r.t*60))%hanzhongFrames)
 	case r.yiling != nil:
 		r.yiling.draw(g, r.film, int(math.Round(r.t*60))%yilingFrames)
 	case r.mode == titleFlood:
@@ -546,6 +589,9 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 	start, span, opacity := float32(.45), float32(.55), float32(.55)
 	if r.looping() {
 		start, span, opacity = .48, .36, .67
+		if g.titlePreviewOnly {
+			brightness = 1
+		}
 		op := &ebiten.DrawImageOptions{}
 		v := float32(brightness)
 		op.ColorScale.Scale(v, v, v, 1)
@@ -556,6 +602,9 @@ func (g *Game) drawTitleReel(dst *ebiten.Image) {
 	if r.scene != nil && max(r.scene.fade, r.out) > 0 {
 		k := max(r.scene.fade, r.out)
 		inWorld(func() { rect(dst, 0, 0, float32(worldW), float32(worldH), color.NRGBA{A: uint8(255 * min(1, k))}) })
+	}
+	if g.titlePreviewOnly {
+		return
 	}
 	const strips = 64
 	for i := range strips {

@@ -112,7 +112,11 @@ func DiamondRow(x, k int) (int, int) {
 func Build(m *Map, c *Catalog, o Options) (*Plan, error) {
 	w := newView(m, c, o.Turn)
 	p := &Plan{Bounds: m.Bounds(), Tall: m.Tall()}
-	p.Flat = append(append(w.ground(), w.floors()...), w.flood()...)
+	banks, err := w.banks()
+	if err != nil {
+		return nil, err
+	}
+	p.Flat = append(append(append(w.ground(), banks...), w.floors()...), w.flood()...)
 	if o.Decor {
 		w.tops = w.topStamps()
 	}
@@ -374,6 +378,56 @@ func (w *view) ground() []Draw {
 	}
 	sort.SliceStable(out, func(a, b int) bool { return out[a].Y < out[b].Y })
 	return append(out, beds...)
+}
+
+// BankVariants is how many small tiles a bank's pattern runs before it repeats.
+const BankVariants = 4
+
+// wet reports whether small tile (u, v) of the view is open water, or the water under a bridge.
+func (w *view) wet(u, v int) bool {
+	g := w.glyph(u, v)
+	return (g == '~' || g == 'b') && w.step(u, v) == 0
+}
+
+// banks are the land's faces over the sunk water of a map with a Bank, each drawn on the water tile it is seen
+// against: by which tiles behind it are land (1 -u, 2 -v, 4 the one behind both), and a lip where land lies in front.
+func (w *view) banks() ([]Draw, error) {
+	if w.m.Bank == "" {
+		return nil, nil
+	}
+	var out []Draw
+	for v := w.v0; v < w.v1; v++ {
+		for u := w.u0; u < w.u1; u++ {
+			if !w.wet(u, v) {
+				continue
+			}
+			mask := 0
+			for bit, d := range [][2]int{{-1, 0}, {0, -1}, {-1, -1}} {
+				if !w.wet(u+d[0], v+d[1]) {
+					mask |= 1 << bit
+				}
+			}
+			var names []string
+			if mask != 0 {
+				names = append(names, fmt.Sprintf("bank_%s_%d_%d", w.m.Bank, mask, ((u-v)%BankVariants+BankVariants)%BankVariants))
+			}
+			if !w.wet(u+1, v) {
+				names = append(names, "bank_"+w.m.Bank+"_lip_pu")
+			}
+			if !w.wet(u, v+1) {
+				names = append(names, "bank_"+w.m.Bank+"_lip_pv")
+			}
+			x, y := center(u, v)
+			for _, name := range names {
+				s, ok := w.c.Sprites[name]
+				if !ok {
+					return nil, fmt.Errorf("%s: no picture %s", w.m.ID, name)
+				}
+				out = append(out, Draw{Kind: DrawSprite, Name: name, X: x - s.Pivot[0], Y: y - s.Pivot[1]})
+			}
+		}
+	}
+	return out, nil
 }
 
 // flood is the water over each flooded small tile at height 0, in screen order.
@@ -998,7 +1052,9 @@ func (w *view) section() []Draw {
 	return out
 }
 
-// indoor reports whether every tile of the board is an indoor floor (Board.Indoor).
+// Indoor reports whether m is a room: every tile of its board is an indoor floor (Board.Indoor), with nothing beyond it.
+func Indoor(m *Map, c *Catalog) bool { return newView(m, c, 0).indoor() }
+
 func (w *view) indoor() bool {
 	in := w.c.Rules.Board.Indoor
 	if in == "" {
@@ -1197,7 +1253,7 @@ func (w *view) decoration() []Draw {
 		}, 0)
 	var flat []Stamp
 	for _, st := range stamps {
-		if !st.Top {
+		if !st.Top && !(w.m.Bank != "" && strings.Contains(st.Name, "foam")) { // a sunk shore's pictures bring their own
 			flat = append(flat, st)
 		}
 	}

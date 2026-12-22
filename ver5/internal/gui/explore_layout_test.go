@@ -6,6 +6,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -14,16 +15,29 @@ import (
 	"srpg/internal/scenes"
 )
 
+// phoneDemo is the game on a phone's screen, shared by the tests that lay out the people of the explore areas.
+func phoneDemo(t *testing.T) *Demo {
+	t.Helper()
+	d, err := loadPhoneDemo()
+	require.NoError(t, err)
+	return d
+}
+
+var loadPhoneDemo = sync.OnceValues(func() (*Demo, error) {
+	d, err := NewDemo("../..", DemoOptions{Name: "hudpanel"})
+	if err == nil {
+		d.g.fit(2400, 1080)
+		d.g.S.Settings.UIScale = 160
+	}
+	return d, err
+})
+
 // TestExplorePeopleApart lays out every area of every walk with all its people at their places and fails where two
 // who can stand there at once are hard to tell apart for a finger: the figure behind is mostly hidden by the one in
 // front, their name plates cover each other, or one covers an exit's plate. People whose conditions cannot hold
 // together (flag:x and !flag:x, or the same person's other stand) are not compared.
 func TestExplorePeopleApart(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "hudpanel"})
-	require.NoError(t, err)
-	g := d.g
-	g.fit(2400, 1080)
-	g.S.Settings.UIScale = 160
+	g := phoneDemo(t).g
 	for _, name := range slices.Sorted(maps.Keys(g.S.Data.Explores)) {
 		x := g.S.Data.Explores[name]
 		for _, aid := range slices.Sorted(maps.Keys(x.Areas)) {
@@ -44,8 +58,7 @@ func TestExplorePeopleApart(t *testing.T) {
 // to each other (a side or a corner): every pair keeps at least one small tile between them, so that neither the
 // figures nor the name plates pile up when the area opens. They may come close later, walking about.
 func TestExplorePeopleSpaced(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "hudpanel"})
-	require.NoError(t, err)
+	d := phoneDemo(t)
 	for _, name := range slices.Sorted(maps.Keys(d.g.S.Data.Explores)) {
 		x := d.g.S.Data.Explores[name]
 		for _, aid := range slices.Sorted(maps.Keys(x.Areas)) {
@@ -255,11 +268,7 @@ const chatterTick = 1.0 / 30
 // can stand there at once have balloons up together that cover each other, or when someone is kept from speaking by
 // the others.
 func TestExploreChatterBubblesDoNotOverlap(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "hudpanel"})
-	require.NoError(t, err)
-	g := d.g
-	g.fit(2400, 1080)
-	g.S.Settings.UIScale = 160
+	g := phoneDemo(t).g
 	for _, name := range slices.Sorted(maps.Keys(g.S.Data.Explores)) {
 		x := g.S.Data.Explores[name]
 		for _, aid := range slices.Sorted(maps.Keys(x.Areas)) {

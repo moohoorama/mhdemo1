@@ -102,7 +102,7 @@
     ],
     "c30r-fs04": [
      [
-      [{"Actor": "양회", "Move": [3.5, 9], "Exit": true, "Face": "SW"}, {"Actor": "고패", "Move": [4.5, 9], "Exit": true, "Face": "SW"}]
+      [{"Actor": "양회", "Move": [3.5, 7], "Exit": true, "Face": "SW"}, {"Actor": "고패", "Move": [4.5, 7], "Exit": true, "Face": "SW"}]
      ]
     ]
    }

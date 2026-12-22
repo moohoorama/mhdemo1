@@ -89,8 +89,8 @@
     },
     "위연": {
      "At": [
-      31,
-      24
+      26,
+      28
      ],
      "Face": "SW",
      "Talk": [
@@ -106,7 +106,7 @@
       31
      ],
      "Face": "NE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "fushui_depot"
     },

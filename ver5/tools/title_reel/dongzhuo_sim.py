@@ -9,8 +9,9 @@
                                            (lubu_foot_halberd) shouting '!!!' for help -> screen FLASH + Lu Bu cuts
                                            Dong Zhuo down into prone corpse (Pose='lie', 3s hold).
   3. dongzhuo3 (S_title_dongzhuo_changan): Large-scale 50+ unit Chang'an battle (20 Li Jue cavalry + 30 Lu Bu infantry
-                                           + 12 Chang'an gate ambush infantry) with smooth crowd-sim choreography:
-                                           continuous Lu Bu vs Li Jue duel -> fire on wall + gate infantry hit rear ->
+                                           + 12 Chang'an ambush infantry) with smooth crowd-sim choreography:
+                                           continuous Lu Bu vs Li Jue duel -> fire on wall + ambush infantry run in
+                                           along the wall foot from past the NW rim and hit the rear ->
                                            rear-most Lu Bu troops killed from behind, remaining pop simultaneous '!'
                                            and fight -> Lu Bu blasts Li Jue far back with a massive critical blow
                                            (Gather + Crit + Push=3) -> Lu Bu retreats SE -> surviving Lu Bu troops
@@ -75,8 +76,8 @@ def build_dongzhuo2(Shot, ROOT):
     s.actor('동탁', (6, 24), 'NE', 'dongzhuo_noncombat', 'dong')
     # Wang Yun watching from NE
     s.actor('왕윤', (6, 14), 'SW', 'official_black_noncombat', 'han', Hold=True)
-    # ON-FOOT HALBERD LU BU waiting in SW (6, 25) — enters once Dong Zhuo passes, waiting to betray him!
-    s.actor('여포', (6, 27), 'NE', 'lubu_foot_halberd', 'han', Off=True)
+    # ON-FOOT HALBERD LU BU walks in from past the SW rim to (6, 25), waiting to betray him!
+    s.actor('여포', (6, 31), 'NE', 'lubu_foot_halberd', 'han', Off=True)
 
     # 4 Han ambushers closing in from 4 cardinal/diagonal sides around (6, 19):
     #   #1 from NW (u=3 -> u=5, v=19)  -> pushed back NW to (3, 19)!
@@ -111,7 +112,8 @@ def build_dongzhuo2(Shot, ROOT):
         g.append(dict(Actor='동탁', Strike=k, Motion='action', React='block', Push=2, Tempo=1.6, After=r2(3.15 + i * .07)))
 
     # 3.9s: On-foot halberd Lu Bu steps up in SW at (6, 25) facing NE; camera tracks SW with fleeing Dong Zhuo!
-    g.append(dict(Actor='여포', Enter=[6, 27], Move=[6, 25], Ease='line', Speed=1.1, After=3.7, Free=True))
+    # (enters past the circle's rim at v=31 and reaches (6, 25) at ~4.1s, before Dong Zhuo turns to him)
+    g.append(dict(Actor='여포', Enter=[6, 31], Move=[6, 25], Ease='line', Speed=1.3, After=2.8, Free=True))
     g.append(dict(Actor='동탁', Emote='!!!', After=4.4))
     g.append(dict(Actor='동탁', Move=[6, 24], Ease='line', Speed=1.15, After=4.45, Free=True))
     g.append(dict(Actor='cam#1', Move=[6, 23], Ease='line', Speed=.75, After=4.5, Free=True))
@@ -168,16 +170,16 @@ def build_dongzhuo3(Shot, ROOT):
             s.actor(k, (u, v), 'NE', 'light_cavalry', 'dong')
             xj_cav.append((k, u, v))
 
-    # 12 Chang'an gate ambush infantry pouring out from Chang'an gate (v=9 -> v=10) behind Lu Bu's 30 troops!
+    # 12 Chang'an ambush infantry running in single file along the foot of the wall from past the NW rim
+    # (the gate is shut: nobody comes out of it in the middle of the shot) and halting together behind Lu Bu's
+    # back rank: #1..#10 on v=10 (u=6..15), #11..#12 on v=9 (u=9, 13)
+    g_dsts = [(6 + i, 10) for i in range(10)] + [(9, 9), (13, 9)]
+    lane_in = {10: -3, 9: -4}  # first cell past the rim on each lane while the camera holds (12, 14.5)
     gate_inf = []
-    for i in range(12):
+    for i, (du, dv) in enumerate(g_dsts):
         k = f'이각보병#{i + 1}'
-        eu = 10 + (i % 4)
-        tu = 6 + i  # spread u=6..17 along v=10 directly behind Lu Bu's back rank (v=11)!
-        if tu > 16:
-            tu = 6 + (i % 10)
-        s.actor(k, (eu, 9), 'SW', 'pikeman' if i % 2 == 0 else 'light_infantry', 'dong', Off=True)
-        gate_inf.append((k, eu, tu))
+        s.actor(k, (lane_in[dv], dv), 'SE', 'pikeman' if i % 2 == 0 else 'light_infantry', 'dong', Off=True)
+        gate_inf.append((k, lane_in[dv], dv))
 
     g = [
         # 0.3..8.4s: Continuous fierce 1v1 duel — Lu Bu keeps fighting Li Jue the whole time until the big Crit knockback!
@@ -189,22 +191,22 @@ def build_dongzhuo3(Shot, ROOT):
         dict(Actor='여포', Strike='이각', React='hit', Tempo=1.45, After=4.7),
         dict(Actor='이각', Strike='여포', React='block', Tempo=1.45, After=5.6),
         dict(Actor='여포', Strike='이각', React='hit', Tempo=1.45, After=6.5),
-        # 5.0..5.8s: Fires & smoke blaze along Chang'an's wall crest!
-        dict(Effect='bonfire', At=[8, 4], After=5.0),
-        dict(Effect='bonfire', At=[11, 4], After=5.2),
-        dict(Effect='bonfire', At=[15, 4], After=5.4),
-        dict(Effect='fire', At=[9, 5], After=5.1),
-        dict(Effect='fire', At=[14, 5], After=5.3),
-        dict(Effect='smoke', At=[10, 4], After=5.3),
-        dict(Effect='smoke', At=[13, 4], After=5.5),
+        # 3.0..3.5s: Fires & smoke blaze along Chang'an's wall crest — the signal for the ambush column
+        dict(Effect='bonfire', At=[8, 4], After=3.0),
+        dict(Effect='bonfire', At=[11, 4], After=3.2),
+        dict(Effect='bonfire', At=[15, 4], After=3.4),
+        dict(Effect='fire', At=[9, 5], After=3.1),
+        dict(Effect='fire', At=[14, 5], After=3.3),
+        dict(Effect='smoke', At=[10, 4], After=3.3),
+        dict(Effect='smoke', At=[13, 4], After=3.5),
     ]
 
-    # 5.5s+: 12 Chang'an gate infantry pour out along v=10 right behind Lu Bu's back rank (v=11)!
-    # Use distinct target cells u=6..15 on v=10 (first 10) + (9, 9), (13, 9) for #11, #12
-    g_dsts = [(6 + i, 10) for i in range(10)] + [(9, 9), (13, 9)]
-    for i, ((k, eu, _), dst) in enumerate(zip(gate_inf, g_dsts)):
-        t_in = r2(5.5 + (i % 4) * .18 + (i // 4) * .28)
-        g.append(dict(Actor=k, Enter=[eu, 9], Move=list(dst), Ease='line', Speed=1.55, After=t_in, Free=True))
+    # 3.3s+: the ambush column runs in along the wall, a cell apart, the farthest-bound first, so that all twelve
+    # halt behind Lu Bu's back rank (v=11) together at HALT, just before the first blows from behind
+    HALT, RUN = 6.6, 1.55
+    for (k, eu, ev), dst in zip(gate_inf, g_dsts):
+        t_in = r2(HALT - (dst[0] - eu) * STEP / RUN)
+        g.append(dict(Actor=k, Enter=[eu, ev], Move=list(dst), Ease='line', Speed=RUN, After=t_in, Free=True))
 
     # 6.8..7.5s: Rear-most Lu Bu troops (6 on v=11: #1, #3, #5, #7, #9, #10) are ambushed & killed from behind!
     killed_rear = {0, 2, 4, 6, 8, 9}

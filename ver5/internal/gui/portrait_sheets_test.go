@@ -2,6 +2,7 @@ package gui
 
 import (
 	"image"
+	"strings"
 	"testing"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -10,8 +11,8 @@ import (
 )
 
 func TestSheetSizeNarrow(t *testing.T) {
-	oldW, oldH, oldSafe := uiW, uiH, safe
-	defer func() { uiW, uiH, safe = oldW, oldH, oldSafe }()
+	oldW, oldH, oldSafe, oldPortrait := uiW, uiH, safe, portrait
+	defer func() { uiW, uiH, safe, portrait = oldW, oldH, oldSafe, oldPortrait }()
 	for _, c := range []struct {
 		name         string
 		uiW, uiH     int
@@ -20,18 +21,43 @@ func TestSheetSizeNarrow(t *testing.T) {
 		{"desktop", 1280, 850, 960, 720},
 		{"phone landscape", 1454, 654, 960, 638},
 		{"portrait", 654, 1454, 638, 1438},
-		{"wide and tall keeps the cap", 1000, 1500, 960, 720},
+		{"wide and tall keeps the width cap", 1000, 1500, 960, 1484},
 		{"just narrow", 775, 1200, 759, 1184},
-		{"just wide", 776, 1200, 760, 720},
+		{"unfolded foldable", 843, 1117, 827, 1101},
+		{"narrow window on its side", 775, 700, 759, 684},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			uiW, uiH = c.uiW, c.uiH
-			safe = image.Rect(0, 0, uiW, uiH)
+			safe, portrait = image.Rect(0, 0, uiW, uiH), uiH > uiW
 			w, h := sheetSize()
 			assert.Equal(t, c.wantW, w)
 			assert.Equal(t, c.wantH, h)
-			assert.Equal(t, c.wantW < sheetNarrowW, sheetNarrow(w))
+			assert.Equal(t, portrait || c.wantW < sheetNarrowW, sheetNarrow(w))
 		})
+	}
+}
+
+// The sortie preparation takes the whole safe area on every screen, and never lies under a cutout.
+func TestSortieFillsSafeArea(t *testing.T) {
+	oldW, oldH, oldSafe := uiW, uiH, safe
+	defer func() { uiW, uiH, safe = oldW, oldH, oldSafe }()
+	uiW, uiH = 1171, 741
+	safe = image.Rect(0, 27, 1171, 715)
+	assert.Equal(t, image.Rect(8, 35, 1163, 707), sortieRect())
+	safe = image.Rectangle{}
+	assert.Equal(t, image.Rect(8, 8, 1163, 733), sortieRect())
+}
+
+func TestWrapWidthHoldsWhenDrawnLarger(t *testing.T) {
+	g, _ := portraitSheetGame(t)
+	const w = 420
+	s := g.S.Data.Characters["zhaoyun"].Biography
+	require.NotEmpty(t, s)
+	for _, px := range []float64{1, 1.27, 1.65, 1.79, 2} {
+		drawPx = px
+		for _, line := range strings.Split(wrapWidth(s, g.face(15), w), "\n") {
+			assert.LessOrEqual(t, g.width(line, 15), float64(w)+.01, "at %v: %s", px, line)
+		}
 	}
 }
 

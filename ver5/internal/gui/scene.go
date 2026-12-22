@@ -23,6 +23,7 @@ import (
 // the beats took them from node to node; a node entered in the middle of a stretch (a loaded game) first settles
 // the beats of the nodes before it.
 type scene struct {
+	music     string // the theme a step has called for in place of the scene's own (Step.Music), "-" for silence
 	def       *scenes.Scene
 	node      string
 	actors    map[string]*unitVis
@@ -37,6 +38,7 @@ type scene struct {
 	wait      float64
 	paths     map[string][][2]float64
 	speed     map[string]float64
+	even      map[string]bool // walks round people: a step of part of a cell takes its part of the time
 	exits     map[string]bool
 	exitOut   map[string]string // the map exit an actor leaves by (Step.Out), "" for the nearest
 	exiting   map[string]bool   // its way to a map exit has been sought
@@ -54,6 +56,7 @@ type scene struct {
 	shake     float64
 	camU      float64
 	camV      float64
+	glide     *zoomGlide              // the camera on its way to another zoom
 	fade      float64                 // 1 → 0: the scene opening out of black; 0 → 1 while leaving
 	leaving   bool                    // darkening to black before the next node opens another scene
 	nightfall bool                    // darkening to black before a beat changes the time of day
@@ -75,6 +78,8 @@ type scene struct {
 	stuck     []stuckArrow           // arrows that came down and stand in the ground
 	swing     map[string]string      // riders dealing a blow on the move: the motion the walk must not cut short
 	dust      []dustPuff             // dust kicked up by targets driven back by a blow
+	trail     []dustPuff             // dust behind riders (scenes.Actor.Dust)
+	kick      map[string]float64     // seconds to the next of each rider's
 	arrows    []*sceneArrow          // arrows loosed by Play steps with an Arrow
 	shouts    []*shout               // words cried out over actors' heads (scene_shout.go)
 	tied      map[string]*sprite.Art // bound prisoners, with the art they stand in once untied
@@ -196,7 +201,7 @@ func (g *Game) openScene(def *scenes.Scene) {
 	}
 	g.field = NewField(g.assets, art)
 	s := &scene{def: def, actors: map[string]*unitVis{}, extra: map[string]bool{}, hold: map[string]bool{}, held: map[string]bool{},
-		paths: map[string][][2]float64{}, speed: map[string]float64{}, exits: map[string]bool{}, plays: map[string]string{},
+		paths: map[string][][2]float64{}, speed: map[string]float64{}, even: map[string]bool{}, exits: map[string]bool{}, plays: map[string]string{},
 		emotes: map[string]*emote{}, looks: map[string]*look{}, fade: 1, patrol: map[string]*patrol{}, chatter: map[string]*chatterLine{},
 		free: map[string]bool{}, stride: map[string]float64{}, back: map[string]string{}, swing: map[string]string{}}
 	s.base = def
@@ -219,12 +224,13 @@ func (g *Game) openScene(def *scenes.Scene) {
 		}
 	}
 	g.setZoomImmediate(sceneZoom)
+	g.endGlide()
 	g.camX, g.camY = g.sceneCam()
 }
 
 // castActor is a cast member standing where the cast puts it; nil without a place or a sprite.
 func (g *Game) castActor(key string, a scenes.Actor) *unitVis {
-	art := g.actorArt(key, a.Sprite, a.Faction, a.Mount)
+	art := g.wear(g.actorArt(key, a.Sprite, a.Faction, a.Mount), a.Palette)
 	if art == nil || len(a.At) != 2 {
 		return nil
 	}
@@ -273,17 +279,18 @@ func (g *Game) sceneCam() (float64, float64) {
 
 // setSceneTime darkens or tints the scene: night is the battle maps' night, dusk and dawn a lighter wash,
 // memory an even faded brown for a scene remembered, deepnight a darker night where nobody carries a torch and only
-// the fires show the people.
+// the fires show the people, vigil that same dark with the people still seen (a deathbed).
 func (g *Game) setSceneTime(t string) {
 	if g.scene != nil {
 		g.scene.tod = t
 	}
 	f := g.field
 	f.setNight(t != "", nil)
-	f.night.color = map[string]color.NRGBA{"night": nightColor, "dusk": {R: 70, G: 28, B: 12, A: 95}, "dawn": {R: 30, G: 40, B: 80, A: 85},
-		"memory": {R: 112, G: 100, B: 84, A: 165}, "deepnight": {R: 5, G: 8, B: 24, A: 222}}[t]
+	f.night.color = map[string]color.NRGBA{"night": nightColor, "dusk": {R: 70, G: 28, B: 12, A: 95}, "sunset": {R: 128, G: 36, B: 14, A: 110}, "dawn": {R: 30, G: 40, B: 80, A: 85},
+		"memory": {R: 112, G: 100, B: 84, A: 165}, "deepnight": {R: 5, G: 8, B: 24, A: 222}, "vigil": {R: 5, G: 8, B: 24, A: 222}}[t]
 	f.night.flat = t == "memory"
-	f.night.torchless = t == "deepnight"
+	f.night.torchless = t == "deepnight" || t == "sunset"
+	f.night.storm = t == "storm"
 }
 
 func (g *Game) setSceneWeather(spec string, fadeSec float64) {
@@ -307,6 +314,18 @@ func (g *Game) actorArt(key, pick, faction, mount string) *sprite.Art {
 	return g.sceneArt(def, pick, faction, mount)
 }
 
+// wear lays a palette of the scene's over an actor's art.
+func (g *Game) wear(art *sprite.Art, name string) *sprite.Art {
+	if art == nil || name == "" || g.scene == nil {
+		return art
+	}
+	p := sprite.Palette{}
+	for group, c := range g.scene.def.Palettes[name] {
+		p[group] = colorsOf(c)
+	}
+	return g.assets.Lib.Recolor(art, p)
+}
+
 // startLine queues the beats that come before speaker line i of the current node.
 func (g *Game) startLine(i int) {
 	s := g.scene
@@ -328,6 +347,7 @@ func (g *Game) updateScene(dt float64) {
 	if s.ink != nil {
 		s.ink.tick += dt * 60
 	}
+	s.ageTrail(dt)
 	for key, v := range s.actors {
 		k := 1.0
 		if v.walk != nil && s.speed[key] > 0 {
@@ -343,6 +363,8 @@ func (g *Game) updateScene(dt float64) {
 		} else {
 			v.update(dt * k)
 		}
+		v.offFloor = s.ground.offFloor(v.u, v.v)
+		s.kickDust(key, v, dt)
 		if v.fallen() { // struck down: the rest of its way is not walked
 			s.paths[key] = nil
 		}
@@ -358,11 +380,14 @@ func (g *Game) updateScene(dt float64) {
 			g.sceneFootfall(key, v, p[0])
 			anim, at, quick := v.anim, v.animT, v.quick
 			g.walkTo(v, p[0][0], p[0][1])
+			delete(s.looks, key) // facing the way it goes from here on: a glance ending now would turn it back
 			if swinging = s.swing[key] != "" && anim == s.swing[key]; swinging {
 				v.anim, v.animT, v.quick = anim, at, quick
 			}
 			if s.swing[key] != "" {
 				v.walk.dur = stepTime / math.Max(1, s.speed[key])
+			} else if s.even[key] {
+				v.walk.dur = stepTime * math.Hypot(p[0][0]-v.u, p[0][1]-v.v)
 			}
 			if dir, ok := s.back[key]; ok {
 				v.dir = dir
@@ -390,6 +415,10 @@ func (g *Game) updateScene(dt float64) {
 					s.exiting, s.exitVia, s.exitDir = map[string]bool{}, map[string]bool{}, map[string]string{}
 				}
 				s.exiting[key] = true
+				if l := s.looks[key]; l != nil { // leaves the way it walked, not the way it glances
+					v.dir = l.back
+					delete(s.looks, key)
+				}
 				from := [2]float64{v.u, v.v}
 				straight := s.exitMoved[key] && s.exitOut[key] == ""
 				if straight { // the scene walked it its own way: straight on, never turning, unless a cliff or a wall cuts that short
@@ -424,11 +453,12 @@ func (g *Game) updateScene(dt float64) {
 					}
 					d := sceneStep[v.dir]
 					v.play(v.walking())
-					// on at the walk's own pace, Speed and all, fading as it goes; into a building door it
-					// fades within the doorway (doorLeaveCells) rather than walking on through the wall;
+					// on at the walk's own pace, Speed and all, fading as it goes; into a building door and over
+					// the edge of a room's floor it fades within the doorway (doorLeaveCells) rather than walking
+					// on through the wall or the air;
 					// never on over a cliff's rim: there it fades where it stands
 					dist := leaveCells
-					if s.ground.atDoor([2]float64{v.u, v.v}, v.dir) {
+					if s.ground.room || s.ground.atDoor([2]float64{v.u, v.v}, v.dir) {
 						dist = doorLeaveCells
 					}
 					tu, tv := v.u+d[0]*dist, v.v+d[1]*dist
@@ -439,6 +469,7 @@ func (g *Game) updateScene(dt float64) {
 						dur: dist * stepTime / math.Max(.1, s.walkSpeed(key))}
 				}
 				delete(s.speed, key)
+				delete(s.even, key)
 				delete(s.stride, key)
 				delete(s.back, key)
 			}
@@ -519,7 +550,11 @@ func (g *Game) updateScene(dt float64) {
 			if len(s.def.Nodes) > 0 { // a story scene, not a walk the hero leads
 				tx, ty = g.keepInView(tx, ty)
 			}
-			g.panCamera(tx, ty, dt, len(s.def.Nodes) > 0)
+			if s.glide != nil {
+				g.glideZoom(tx, ty, dt)
+			} else {
+				g.panCamera(tx, ty, dt, len(s.def.Nodes) > 0)
+			}
 		}
 	}
 	g.updateShot(dt)
@@ -670,6 +705,43 @@ func (g *Game) panCamera(tx, ty, dt float64, story bool) {
 		dx, dy = dx*most/d, dy*most/d
 	}
 	g.camX, g.camY = g.camX+dx, g.camY+dy
+}
+
+// zoomGlide is a story scene's camera drawing back from (fx, fy) or closing in, to stand at its shot as the zoom
+// gets to `to`.
+type zoomGlide struct {
+	fx, fy, from, to, t, dur float64
+	tx, ty                   float64 // the shot it makes for, easing after the camera's cell when that moves on
+}
+
+// glideZoom moves the camera along its glide toward the shot (tx, ty), wherever that has got to meanwhile. The zoom
+// changes by equal shares, so drawing back and closing in look equally fast.
+func (g *Game) glideZoom(tx, ty, dt float64) {
+	z := g.scene.glide
+	if z.t == 0 || g.scene.fade > .9 {
+		z.tx, z.ty = tx, ty
+	}
+	// A shot that moves on during the glide draws it along rather than throwing the picture over.
+	ease := math.Min(1, dt*camEase)
+	z.tx, z.ty = z.tx+(tx-z.tx)*ease, z.ty+(ty-z.ty)*ease
+	z.t += dt
+	if z.t >= z.dur || g.scene.fade > .9 {
+		g.endGlide()
+		g.camX, g.camY = z.tx, z.ty
+		return
+	}
+	u := z.t / z.dur
+	k := u * u * u * (u*(6*u-15) + 10)
+	g.setZoomImmediate(z.from * math.Pow(z.to/z.from, k))
+	g.camX, g.camY = z.fx+(z.tx-z.fx)*k, z.fy+(z.ty-z.fy)*k
+}
+
+// endGlide brings the camera to the zoom it was gliding to, at once.
+func (g *Game) endGlide() {
+	if z := g.scene.glide; z != nil {
+		g.setZoomImmediate(z.to)
+		g.scene.glide = nil
+	}
 }
 
 // changesTime reports whether a group of steps turns the time of day: the scene goes dark first and opens on it.
@@ -873,6 +945,9 @@ func (g *Game) stageStep(st scenes.Step) {
 	if st.Weather != "" {
 		g.setSceneWeather(st.Weather, st.WeatherFade)
 	}
+	if st.Music != "" {
+		s.music = st.Music
+	}
 	switch st.Fade {
 	case "out":
 		s.fadeOut = true
@@ -895,15 +970,19 @@ func (g *Game) stageStep(st scenes.Step) {
 		s.camU, s.camV = st.CamAt[0], st.CamAt[1]
 		s.zoneHeld = false
 	}
-	if st.Zoom >= 1 && g.exploring() { // a story scene keeps its fixed zoom
+	switch {
+	case st.Zoom < 1:
+	case g.exploring():
 		g.setZoomImmediate(math.Round(st.Zoom))
+	case st.ZoomTime > 0: // without it a story scene keeps its zoom
+		s.glide = &zoomGlide{fx: g.camX, fy: g.camY, from: g.zoom, to: math.Round(st.Zoom), dur: st.ZoomTime}
 	}
 	if st.Bound != nil {
 		g.tie(st.Actor, *st.Bound)
 	}
 	if v != nil && st.Sprite != "" {
 		a := s.def.Cast[st.Actor]
-		if art := g.actorArt(st.Actor, st.Sprite, a.Faction, a.Mount); art != nil {
+		if art := g.wear(g.actorArt(st.Actor, st.Sprite, a.Faction, a.Mount), a.Palette); art != nil {
 			if s.tied[st.Actor] != nil {
 				s.tied[st.Actor], art = art, boundArt(art)
 			}
@@ -980,6 +1059,9 @@ func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 			}
 			arrive = doorLeaveCells * stepTime / math.Max(.1, sp)
 		}
+		if v.offFloor = s.ground.offFloor(st.Enter[0], st.Enter[1]); v.offFloor > 0 { // comes into sight as it steps onto the floor
+			arrive = 0
+		}
 		v.u, v.v, v.gone, v.walk, v.leave, v.arriving, v.arrivingDur = st.Enter[0], st.Enter[1], false, nil, nil, arrive, arrive
 		v.lift = g.field.Lift(int(v.u), int(v.v))
 	}
@@ -995,6 +1077,7 @@ func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 		g.sceneFootfall(v.id, v, [2]float64{tu, tv})
 		anim, at, quick := v.anim, v.animT, v.quick
 		g.walkTo(v, tu, tv)
+		delete(s.looks, v.id)
 		if s.swing[v.id] != "" && anim == s.swing[v.id] { // a blow under way plays on and keeps facing its target
 			v.anim, v.animT, v.quick, v.dir = anim, at, quick, facing
 		}
@@ -1015,6 +1098,18 @@ func (g *Game) walkStep(v *unitVis, st scenes.Step) {
 			u, w = c[0], c[1]
 		}
 		s.paths[v.id] = path
+		delete(s.even, v.id)
+		if !g.reelPlaying() { // the title's shots are laid out step by step
+			if way := s.ground.roundPeople([2]float64{v.u, v.v}, path, s.standing(v.id)); way != nil {
+				s.paths[v.id], s.even[v.id] = way, true
+				if !st.Back { // it ends, or leaves by an Exit, facing the way it is written
+					if s.arrive == nil {
+						s.arrive = map[string]string{}
+					}
+					s.arrive[v.id] = endFacing([2]float64{v.u, v.v}, path)
+				}
+			}
+		}
 		s.held[v.id] = true
 	}
 	if st.Speed > 0 && st.Ease == "" {
@@ -1079,6 +1174,7 @@ func (g *Game) settleNode(node string) {
 			}
 		}
 	}
+	g.endGlide()
 	if g.field != nil {
 		g.field.SnapWeatherFade()
 	}
@@ -1169,6 +1265,7 @@ func (g *Game) skipBeats() {
 		}
 		s.paths, s.plays, s.exits, s.speed, s.pending, s.wait = map[string][][2]float64{}, map[string]string{}, map[string]bool{}, map[string]float64{}, nil, 0
 		g.skipShot()
+		g.endGlide()
 		s.gi++
 		s.begun = false
 	}
@@ -1342,7 +1439,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 		if u, v, ok := p.at(s); ok && g.assets.Props[p.art()].Shadow.Image != nil {
 			sh := g.assets.Props[p.art()].Shadow
 			x, y := g.field.Center(u, v)
-			g.field.beatShadows = append(g.field.beatShadows, beatShadow{x, y, sh})
+			g.field.beatShadows = append(g.field.beatShadows, beatShadow{x, y - g.field.groundLift(u, v), sh})
 		}
 	}
 	g.field.setGoals(nil)
@@ -1374,7 +1471,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 					continue
 				}
 				x, y := g.field.Center(u, v)
-				g.drawCanvasSprite(dst, pr.Sprite, x, y, 1)
+				g.drawCanvasSprite(dst, pr.Sprite, x, y-g.field.groundLift(u, v), 1)
 				if a := s.actors[p.follow]; a != nil && !a.gone { // whoever rides in it stands in it, not under it
 					anim, frame := g.field.pose(a)
 					ax, ay := g.field.Center(a.u, a.v)
@@ -1384,6 +1481,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 			}
 		}
 		g.drawSceneEffects(dst)
+		g.drawTrail(dst)
 		g.drawDust(dst)
 		g.drawArrows(dst)
 		g.drawEffects(dst)

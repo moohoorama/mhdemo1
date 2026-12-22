@@ -360,6 +360,7 @@ func shopIssues(d *content.Data, file, where string, a *content.ExploreArea, x *
 		name, shop string
 		at         [2]int
 		object     *[2]int
+		face       string // the way walked in: a NW door opens to the SE, any other to the SW
 	}
 	var shops []door
 	here := ""
@@ -379,14 +380,14 @@ func shopIssues(d *content.Data, file, where string, a *content.ExploreArea, x *
 		}
 		for _, k := range sortedPeople(room) {
 			if shop := room.People[k].Shop; shop != "" {
-				shops = append(shops, door{e.Name, shop, e.At, e.Object})
+				shops = append(shops, door{e.Name, shop, e.At, e.Object, e.Face})
 			}
 		}
 	}
 	if len(a.Exits) == 0 || !isRoom(a, a.Exits[0].To) {
 		for _, k := range sortedPeople(a) {
 			if shop := a.People[k].Shop; shop != "" {
-				shops = append(shops, door{k, shop, a.People[k].At, nil})
+				shops = append(shops, door{k, shop, a.People[k].At, nil, ""})
 			}
 		}
 	}
@@ -426,16 +427,20 @@ func shopIssues(d *content.Data, file, where string, a *content.ExploreArea, x *
 		if miss := missingNames(names, strings.Split(chatter, "|")...); len(miss) > 0 {
 			warn(shop, fmt.Sprintf("%s 앞의 말풍선에 새 물건 %s 이(가) 없습니다", e.name, strings.Join(miss, ", ")))
 		}
-		front := e.at[1] - 2
+		axis, street := 1, []string{"SW"}
+		if e.face == "NW" {
+			axis, street = 0, []string{"SE", "SW"}
+		}
+		front := e.at[axis] - 2
 		if e.object != nil {
-			front = e.object[1]
+			front = e.object[axis]
 		}
 		toDoor := content.Toward(content.Point{X: crier.At[0], Y: crier.At[1]}, content.Point{X: e.at[0], Y: e.at[1]})
 		switch {
-		case crier.At == e.at || crier.At[1] < front:
+		case crier.At == e.at || crier.At[axis] < front:
 			warn(shop, fmt.Sprintf("%s 앞의 알리는 사람(%v)이 문 자리이거나 건물 뒤에 서 있습니다. 건물 앞 길에 세웁니다", e.name, crier.At))
-		case crier.Face != toDoor && crier.Face != "SW":
-			warn(shop, fmt.Sprintf("%s 앞의 알리는 사람이 %s 를 봅니다. 문(%s)이나 길(SW) 쪽을 봐야 합니다", e.name, crier.Face, toDoor))
+		case crier.Face != toDoor && !slices.Contains(street, crier.Face):
+			warn(shop, fmt.Sprintf("%s 앞의 알리는 사람이 %s 를 봅니다. 문(%s)이나 길(%s) 쪽을 봐야 합니다", e.name, crier.Face, toDoor, strings.Join(street, "·")))
 		}
 	}
 	for _, k := range sortedPeople(a) {

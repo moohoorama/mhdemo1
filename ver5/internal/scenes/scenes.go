@@ -19,48 +19,51 @@ import (
 // Step is one thing a beat does. Steps of a group start together; the group ends when every walk, motion, bubble
 // and wait of it has ended.
 type Step struct {
-	Actor   string
-	Move    []float64   // walk to [u, v], along u first, then v
-	Via     [][]float64 // corners [u, v] the walk to Move passes first, in order, each reached along u first
-	Enter   []float64   // appear at [u, v] first (an actor that starts off the stage), then walk to Move
-	Exit    bool        // leave the stage when the walk ends
-	Out     string      // with Exit: the map exit to leave by (the map's "exits"); the nearest one when empty
-	Back    bool        // the walk keeps the way the actor faces: giving ground to a blow, backing away
-	Strike  string      // the actor strikes this cast member: its motion, then the target's React, sparks, a flash and a shake as the blow lands
-	Motion  string      // the striker's motion for a Strike ("attack" when empty or not on the sheet)
-	React   string      // the target's motion as a Strike lands ("block" when empty): block, hit or a sheet's own
-	Push    float64     // cells a Strike drives its target back along the blow, still bracing
-	Crit    bool        // a Strike is a critical blow: a burst of sparks and a double flash as it lands
-	Gather  float64     // seconds a Strike's striker gathers itself, whitening, before the motion
-	Through    float64     // a Strike dealt dashing through: the striker comes out this many cells beyond the target as it lands
-	FaceTarget bool        // with Strike: turn to face the target even while walking/riding (crowd-sim melee)
-	Speed   float64     // walking speed, 1 when 0 (2 runs, .6 drags)
-	After   float64     // seconds after the group starts
-	Face    string // turn this way for good: a diagonal (NE, SE, SW, NW), or a cast member to turn toward wherever they stand then; with Move, once the walk is done
-	Look    string // turn this way, or toward this cast member, for a moment, then back
-	Play    string
-	Emote   string
-	Say     string // a speech bubble on the map, without the dialogue scroll
-	Wait    float64
-	Intro   string // an officer's first appearance
-	Effect  string // petals, fire, bonfire (a brazier fire lighting far), smallfire, smoke, steam, birds, glint, flash, halberd, halberd_throw, sword_throw (from the actor to At), sword_take, none
-	At      []float64
-	Shake   float64 // seconds of screen shake
-	Cam     string  // look at this actor
-	CamAt   []float64
-	Zoom        float64 // camera zoom, whole numbers only (pixel art)
+	Actor       string
+	Move        []float64   // walk to [u, v], along u first, then v
+	Via         [][]float64 // corners [u, v] the walk to Move passes first, in order, each reached along u first
+	Enter       []float64   // appear at [u, v] first (an actor that starts off the stage), then walk to Move
+	Exit        bool        // leave the stage when the walk ends
+	Out         string      // with Exit: the map exit to leave by (the map's "exits"); the nearest one when empty
+	Back        bool        // the walk keeps the way the actor faces: giving ground to a blow, backing away
+	Strike      string      // the actor strikes this cast member: its motion, then the target's React, sparks, a flash and a shake as the blow lands
+	Motion      string      // the striker's motion for a Strike ("attack" when empty or not on the sheet)
+	React       string      // the target's motion as a Strike lands ("block" when empty): block, hit or a sheet's own
+	Push        float64     // cells a Strike drives its target back along the blow, still bracing
+	Crit        bool        // a Strike is a critical blow: a burst of sparks and a double flash as it lands
+	Gather      float64     // seconds a Strike's striker gathers itself, whitening, before the motion
+	Through     float64     // a Strike dealt dashing through: the striker comes out this many cells beyond the target as it lands
+	FaceTarget  bool        // with Strike: turn to face the target even while walking/riding (crowd-sim melee)
+	Speed       float64     // walking speed, 1 when 0 (2 runs, .6 drags)
+	After       float64     // seconds after the group starts
+	Face        string      // turn this way for good: a diagonal (NE, SE, SW, NW), or a cast member to turn toward wherever they stand then; with Move, once the walk is done
+	Look        string      // turn this way, or toward this cast member, for a moment, then back
+	Play        string
+	Emote       string
+	Say         string // a speech bubble on the map, without the dialogue scroll
+	Wait        float64
+	Intro       string // an officer's first appearance
+	Effect      string // petals, fire, bonfire (a brazier fire lighting far), smallfire, smoke, steam, birds, glint, flash, halberd, halberd_throw, sword_throw (from the actor to At), sword_take, none
+	At          []float64
+	Shake       float64 // seconds of screen shake
+	Cam         string  // look at this actor
+	CamAt       []float64
+	Zoom        float64 // camera zoom, whole numbers only (pixel art); in a story scene only with ZoomTime
+	ZoomTime    float64 `json:",omitempty"` // seconds a story scene's camera takes to draw back or close in to Zoom, going to its shot meanwhile
 	Time        string  // day (""), dusk, night or dawn from now on
+	Map         string  `json:",omitempty"` // the ground is this map from now on, the cast staying where it is (a bridge cut down behind a flash)
 	Weather     string  `json:",omitempty"` // "rain", "wind", "fog", "snow" (optional ":1"..":3"), or "none"/"clear" to stop
 	WeatherFade float64 `json:",omitempty"` // seconds to ramp weather intensity smoothly (0 = immediate)
-	Sprite  string  // the actor stands as this sprite from now on
-	Prop    []any   // [name, u, v] puts a map prop down, [name] takes it away, [name, actor] makes it move with that actor; "name#2" is one more of that prop
-	Gate    string  // "open" or "closed": the scene map's gates that have a picture of both (sgate_open, sgate_closed) swing that way
-	Hide    bool    // the actor is off the stage at once, where it is: taken up into someone's arms (whose Sprite now carries it)
-	Pose    string  // the motion the actor rests in from now on (sit, lie, kneel …); "idle" stands again
-	Gait    string  // the motion the actor walks or rides in from now on, one of its sheet's looping rows; "walk" again when "-"
-	Ease    string  // with Move: one stroke straight to the end at Speed on average, "line" even, "in" checked then gathering speed (a rider closing for the next blow), "out" fast then slowing to a stop
-	Dead    bool    // the actor is killed where it is: its colours drain to grey and stay so
-	Patrol  []float64
+	Music       string  `json:",omitempty"` // the theme from now to the scene's end, in place of its own (assets/music/themes, no extension); "-" is silence
+	Sprite      string  // the actor stands as this sprite from now on
+	Prop        []any   // [name, u, v] puts a map prop down, [name] takes it away, [name, actor] makes it move with that actor; "name#2" is one more of that prop
+	Gate        string  // "open" or "closed": the scene map's gates that have a picture of both (sgate_open, sgate_closed) swing that way
+	Hide        bool    // the actor is off the stage at once, where it is: taken up into someone's arms (whose Sprite now carries it)
+	Pose        string  // the motion the actor rests in from now on (sit, lie, kneel …); "idle" stands again
+	Gait        string  // the motion the actor walks or rides in from now on, one of its sheet's looping rows; "walk" again when "-"
+	Ease        string  // with Move: one stroke straight to the end at Speed on average, "line" even, "in" checked then gathering speed (a rider closing for the next blow), "out" fast then slowing to a stop
+	Dead        bool    // the actor is killed where it is: its colours drain to grey and stay so
+	Patrol      []float64
 	// walk to [u, v] and back, over and over, without holding up the beats (a sentry); a Move ends it
 	Chatter   string    // short bubbles the actor keeps saying now and then, "|" between them; "-" stops
 	Lag       float64   // with Chatter: seconds before its first bubble (staggers a murmur across a crowd); an empty entry between the "|" is a turn of silence
@@ -112,6 +115,8 @@ type Actor struct {
 	Pose    string   // the motion it rests in (sit, lie, kneel …) instead of standing idle
 	Stay    bool     // on an explore walk's own stage: stands where the walk left it, whatever its At and Face (those are for the scene opened off the walk)
 	If      []string // stands only when these story conditions hold (an officer who lived through an earlier battle)
+	Palette string   `json:",omitempty"` // a palette of the scene's (Scene.Palettes) worn over the sprite's own colours
+	Dust    bool     `json:",omitempty"` // a horseman whose ride kicks up dust
 	Bound   bool     // a prisoner with a rope round his arms: walks and turns, but never gestures, bows or plays a motion
 }
 
@@ -124,9 +129,9 @@ type CheckIgnore struct {
 
 // Scene is one stretch of story nodes staged on one map.
 type Scene struct {
-	ID             string        `json:"-"`
-	File           string        `json:"-"` // the file it was read from
-	CastOrder      []string      `json:"-"` // the cast keys in the order the file lists them
+	ID             string   `json:"-"`
+	File           string   `json:"-"` // the file it was read from
+	CastOrder      []string `json:"-"` // the cast keys in the order the file lists them
 	Map            string
 	Time           string
 	Weather        string             `json:",omitempty"` // initial weather: "", "rain", "wind", "fog", "snow" (optional ":1"..":3")
@@ -138,12 +143,13 @@ type Scene struct {
 	Snow           float64            `json:",omitempty"` // 0..1: snow lies on the scene; its trees and bushes are the snow pictures and the grass white unless Grass says otherwise
 	Steps          float64            `json:",omitempty"` // the walkers' footsteps and hoof beats at this share of their volume; 0 keeps them whole
 	Nodes          []string
-	NoSkip         []string      `json:",omitempty"` // nodes whose beats play out whole: a click waits for them (a duel whose blows and pushes land in turn)
-	Mute           []string      `json:",omitempty"` // nodes whose speakers get no talking bubble on the map: the dialogue scroll alone carries the line
-	Focus          []string      `json:",omitempty"` // nodes whose beats and lines bring their actors into view
-	NarrationBelow []string      `json:",omitempty"` // narration nodes that leave the centre of the map visible
-	CheckIgnore    []CheckIgnore `json:",omitempty"` // intentional prop overlaps ignored by check_scenes.py, each with a reason
-	Ambient        []Step        // run once as the scene opens (fires, braziers, smoke, sentries, chatter)
+	NoSkip         []string                             `json:",omitempty"` // nodes whose beats play out whole: a click waits for them (a duel whose blows and pushes land in turn)
+	Mute           []string                             `json:",omitempty"` // nodes whose speakers get no talking bubble on the map: the dialogue scroll alone carries the line
+	Focus          []string                             `json:",omitempty"` // nodes whose beats and lines bring their actors into view
+	NarrationBelow []string                             `json:",omitempty"` // narration nodes that leave the centre of the map visible
+	CheckIgnore    []CheckIgnore                        `json:",omitempty"` // intentional prop overlaps ignored by check_scenes.py, each with a reason
+	Ambient        []Step                               // run once as the scene opens (fires, braziers, smoke, sentries, chatter)
+	Palettes       map[string]map[string]content.Colors `json:",omitempty"` // colours by name, tag group -> shades, for the cast to wear (Actor.Palette)
 	Cast           map[string]Actor
 	Beats          map[string][][][]Step // node -> per speaker line -> groups of steps
 }

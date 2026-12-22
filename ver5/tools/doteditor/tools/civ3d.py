@@ -422,6 +422,7 @@ STORY_POSES = {k: ['sit'] for k in ('luzhi', 'huangfusong', 'xiahoudun', 'liuyan
 STORY_POSES['xiahoudun'] = ['sit', 'fist']
 STORY_POSES['jianyong'] = ['sit']
 STORY_POSES['pangtong'] = ['bow']
+STORY_POSES['huangzhong'] = STORY_POSES['zhugeliang'] = ['sit', 'bow']
 STORY_POSES['taoqian'] = ['sit', 'bed']  # 도겸 on his sickbed (서주 양도, his last words)
 STORY_POSES['liuyan'] = ['sit', 'bed']  # 유표 (who wears 유언's look) on his sickbed (25장, 형주를 맡기려 할 때)
 # 아두 in his 강보 (26장 당양, 2026-12-03; tools/unit3d/scene_people.py baby, carrying): the baby lying on the ground,
@@ -466,6 +467,11 @@ STORY.update({
                  + tags('themeA', ['#b8445c', '#882c40', '#561828'])),
 })
 STORY_POSES.update(child_boy=['bow'], child_girl=['bow'], hejin=['sit', 'lie'], empress_he=['sit'], liuxie=['sit'])
+# 유기 (28장 가상, his last words): the 구경 official as he stood so far (official_purple_noncombat, the same rows) on a
+# sheet of his own, for the sickbed; his pale sickbed face in the horse coat tags
+STORY['liuqi'] = ('유기', SP.official('liuqi', 1, U.BLUE, U.BLACK, SP.LOOKS['official'][1]), 'light_infantry',
+                  HAIR + tags('themeB', ['#b08cd0', '#8c64aa', '#6a4486']) + tags('horseSkin', ['#f0d0a0', '#d4a670', '#9a7048']))
+STORY_POSES['liuqi'] = SP.SHEET_POSES['official'] + ['bed']
 STORY_POSES['zhaoyun_adou'] = ['kneel', 'stoop']
 STORY_POSES['lady_mi'] = ['lean', 'lean_baby', 'rise']
 ACTION = {'zhangjiao': ('preach', 0), 'jianyong': ('toast', 2), 'jailer': ('talk', 1), 'innkeeper': ('serve', 0), 'blacksmith': ('hammer', 0),
@@ -489,6 +495,7 @@ for _key, (_name, _look, _battle, _colors) in STORY.items():
 HEAD_TAGS = {k: {'1': 'o', '2': 'o', '3': 'n', '4': 'm', '5': 'm'} for k in ('luzhi', 'huangfusong')}
 HEAD_TAGS['pangtong'] = {'M': 'm', 'L': 'n', 'K': 'o', 'N': 'f', 'k': 'u', 'l': 't', 'm': 's'}
 KEY_TAGS = {k: EXTRA_KEYS for k in ('zhugeliang', 'simayi', 'luxun', 'zhouyu')}
+KEY_TAGS['liuqi'] = dict(zip('WXYZ', 'rrqp'))  # the robe (team keys) in themeB, as robe_colors.py
 KEY_TAGS['pangtong'] = dict(zip('1234bcdfgh', 'uttsonmihg'))
 KEY_TAGS.update({k: TURBAN_KEYS for k in ('zhangjiao', 'zhangliang', 'zhangbao')})
 # hand retouches laid over a rendered pose frame: (unit, pose, direction) -> [(row, first column, pixels)] in grid
@@ -580,10 +587,40 @@ RETOUCH = {
         (26, 37, 'eeeedd'),
         (27, 37, 'e#eedd'),
         (28, 37, 'ee#ed')],
+    # 유기's sleeping head: hair in a loose knot bound with white cloth, a pale beardless face, the white inner collar
+    # and the purple robe at the quilt's edge; the face is as large as on his standing frame (about 25 skin dots)
+    ('liuqi', 'bed', 'SW'): [
+        (13, 41, '#oooooo####'), (14, 40, '####ooo#ghh#o##'), (15, 39, '#vghhhh#ahhi#ooo##'),
+        (16, 36, '##vvvvghhhh#ai##ooooo#'), (17, 36, 'avvvw#whhhhi##'), (18, 35, 'qavvw#wghhhii#b#'),
+        (19, 34, 'Brqavwwwwwxhi#ab#'), (20, 34, 'DDrqaawww#xii#aab#'), (21, 34, 'BBBrrqaw#xi##aabo#'),
+        (22, 38, 'DB#######')],
+    ('liuqi', 'bed', 'NW'): [
+        (21, 40, '####'), (22, 38, '##vvg##'), (23, 37, 'qavvvghh#'), (24, 36, 'qqav#wghhh#'),
+        (25, 36, 'rqavw#wghhi#'), (26, 36, '#avvwwwghhi##'), (27, 36, '#vv#wwwghhi#ah#'),
+        (28, 36, 'D#vv#wwghhiiahhi#'), (29, 36, 'DD#wwwgghhii#ai#'), (30, 36, 'oo##xxgghii#####'),
+        (31, 36, 'ooo##ghhi##'), (32, 40, '####')],
 }
 # 유표's sleeping head: the same cap, beard and face as 도겸's
 RETOUCH[('liuyan', 'bed', 'SW')] = RETOUCH[('taoqian', 'bed', 'SW')]
 RETOUCH[('liuyan', 'bed', 'NW')] = RETOUCH[('taoqian', 'bed', 'NW')]
+# 유비 on his deathbed (40장 백제성): the black topknot in its small gold crown, a greying beard on the white collar and
+# the quilt, the face as large as on his standing frame (27 skin dots against 23)
+RETOUCH[('liubei', 'bed', 'SW')] = [
+    (17, 29, 'BB'), (18, 26, 'BBBBBBB'), (19, 24, 'BBBBBBBB'), (20, 23, 'BBBBBBB'), (21, 22, 'BBBBB'),
+    (13, 41, '#oooooo####'), (14, 40, '####ooo#sst#o##'), (15, 39, '#dghhhhhsttu#ooo##'),
+    (16, 36, '##ddddghhhhhiu##ooooo#'), (17, 36, 'gddde#ehhhhi##'), (18, 34, 'hggdde#eghhhii#b#'),
+    (19, 33, 'hhggadeeeeefhi#ab#'), (20, 33, 'Bhhgqaaeee#fii#aab#'), (21, 31, 'BBBBBBpqqae#fi##aabo#'),
+    (22, 38, 'DB#######')]
+RETOUCH[('liubei', 'bed', 'NW')] = [
+    (13, 23, 'BBBBBBB'), (14, 23, 'BBBBBBBBB'), (15, 24, 'BBBBBBBBBC'), (16, 27, 'BBBBBBBB'), (17, 29, 'BB'),
+    (21, 40, '####'), (22, 38, '##ddg##'), (23, 37, 'qadddghh#'), (24, 36, 'qhad#eghhh#'), (25, 35, 'hhgade#eghhi#'),
+    (26, 35, 'ggggdeeeghhi##'), (27, 36, '#gd#eeeghhi#sh#'), (28, 36, 'D#dd#eeghhiisthi#'),
+    (29, 36, 'DD#eeefghhii#ti#'), (30, 36, 'oo##ffghhii#####'), (31, 36, 'ooo##ghhi##'), (32, 40, '####')]
+# his eyes shut once he is gone
+RETOUCH[('liubei', 'bed_shut', 'SW')] = RETOUCH[('liubei', 'bed', 'SW')] + [
+    (17, 41, 'f'), (18, 40, 'f'), (20, 43, 'f'), (21, 42, 'f')]
+RETOUCH[('liubei', 'bed_shut', 'NW')] = RETOUCH[('liubei', 'bed', 'NW')] + [
+    (24, 40, 'f'), (25, 41, 'f'), (27, 39, 'f'), (28, 40, 'f')]
 
 
 # a head of its own for a pose: 조조 seated pulls the 삿갓 down and forward over his eyes
@@ -595,9 +632,11 @@ FRAMES = [('idle', 'NW', 0, 'idle', 0), ('idle', 'SW', 0, 'idle', 0),
 BODY = {'0': '#', '1': 'c', '2': 'c', '3': 'b', '4': 'b', '5': 'a', '6': 'a', 'i': 'd', 'j': 'e', 'f': 'o', 'g': 'n', 'h': 'm',
         'k': 'u', 'l': 't', 'm': 's', 'W': 'l', 'X': 'l', 'Y': 'k', 'Z': 'j', 'A': 'r', 'B': 'q', 'C': 'p', 'b': 'r', 'c': 'q', 'd': 'p'}
 BODY.update(zip(SP.BLANKET_KEYS, 'DCB'))  # the sickbed quilt (scene_people.sickbed) dark/mid/light -> saddle3/2/1
+BODY.update(zip(SP.SLEEP_DARK_KEYS + SP.SLEEP_PALE_KEYS, 'ihgxwv'))  # a young sleeper's hair and pale face (유기)
 BODY.update(zip(SP.SWADDLE_KEYS, 'xwv'))  # the baby's swaddling cloth (scene_people.bundle) dark/mid/light -> horseSkin3/2/1
 HEADMAP = dict(BODY, f='i', g='h', h='g')  # head hair dark/mid/light -> hair3/2/1
 BED_COLORS = tags('saddle', ['#707ea4', '#4e5a7e', '#28304a'])  # the quilt, set on a sheet that gets the bed pose
+BED_QUILT = {'liubei': tags('saddle', ['#ab3a4a', '#7e2238', '#4c1226'])}  # a quilt of its own: the emperor's crimson
 BED_CELL = (64, 50, 32, 36)  # w, h, pivot x, y: a sheet with the bed pose is widened to hold the bed
 LETTERS = 'abcdefghijklmnopqrstuvwxyzABCD#EFG'  # tag order of tag_colors
 
@@ -679,7 +718,7 @@ def make(unit, only_poses=False):
         grid('colors', uid, *SP.POSE_COLORS[unit])
     resized = False
     if 'bed' in poses:
-        grid('colors', uid, *BED_COLORS)
+        grid('colors', uid, *BED_QUILT.get(unit, BED_COLORS))
         if dots.load(uid)['unit']['cell'] != list(BED_CELL[:2]):
             grid('cell', uid, *map(str, BED_CELL))
             resized = True

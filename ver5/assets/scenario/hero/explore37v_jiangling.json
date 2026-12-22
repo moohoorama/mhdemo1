@@ -118,7 +118,7 @@
       24
      ],
      "Face": "SW",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
      "Shop": "jiangling_tools"
     }

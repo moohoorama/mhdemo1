@@ -136,7 +136,7 @@
     ],
     "c39r-c09": [
      [
-      [{"Actor": "유비", "Move": [10.75, 6.25], "Face": "NE"}, {"Actor": "마량", "Face": "NE", "Play": "exhausted"}]
+      [{"Actor": "유비", "Move": [10.75, 6.25], "Face": "NE"}, {"Actor": "마량", "Face": "NE", "Play": "bow"}]
      ]
     ]
    }

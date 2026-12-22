@@ -49,14 +49,14 @@
     "성문 병사#1": {
      "At": [
       1,
-      26
+      30
      ],
      "Face": "SE",
      "Sprite": "guards",
      "Faction": "shu",
      "Post": [
       -1,
-      22
+      28
      ],
      "Talk": [
       [
@@ -175,8 +175,8 @@
     },
     "장터 상인#1": {
      "At": [
-      22,
-      25
+      25,
+      22
      ],
      "Face": "SW",
      "Sprite": "commoner_man",
@@ -258,21 +258,21 @@
     {
      "Name": "거리로",
      "At": [
-      13,
+      11,
       5
      ],
      "To": "town",
-     "Face": "SW"
+     "Face": "SE"
     }
    ],
    "People": {
     "주인": {
      "At": [
-      5,
+      9,
       3
      ],
-     "Face": "SE",
-     "Sprite": "merchant_noncombat",
+     "Face": "SW",
+     "Sprite": "innkeeper_noncombat",
      "Faction": "merchant",
      "Shop": "xiangyang"
     }

@@ -89,10 +89,10 @@
     "군량 보급관": {
      "At": [
       19,
-      16
+      20
      ],
      "Face": "SE",
-     "Sprite": "merchant_noncombat",
+     "Sprite": "commoner_man",
      "Faction": "merchant",
      "Shop": "wudu_depot"
     },

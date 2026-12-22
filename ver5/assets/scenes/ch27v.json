@@ -84,7 +84,7 @@
     ],
     "c27v-b09": [
      [
-      [{"Actor": "주유", "Move": [4, 10], "Exit": true}, {"Actor": "노숙", "Move": [4, 10], "Exit": true, "After": 0.35}],
+      [{"Actor": "주유", "Move": [4, 7], "Exit": true}, {"Actor": "노숙", "Move": [4, 7], "Exit": true, "After": 0.35}],
       [{"Actor": "유기", "Face": "NW"}, {"Actor": "유비", "Face": "SE"}]
      ]
     ],
@@ -95,7 +95,7 @@
     ],
     "c27v-b14": [
      [
-      [{"Actor": "유기", "Move": [4, 10], "Exit": true}],
+      [{"Actor": "유기", "Move": [4, 7], "Exit": true}],
       [{"Actor": "유비", "Face": "SW"}, {"Actor": "제갈량", "Face": "NE"}]
      ]
     ],
@@ -111,7 +111,7 @@
     ],
     "c27v-b23": [
      [
-      [{"Actor": "제갈량", "Move": [4, 10], "Exit": true}],
+      [{"Actor": "제갈량", "Move": [4, 7], "Exit": true}],
       [{"Actor": "유비", "Face": "SE"}]
      ]
     ]

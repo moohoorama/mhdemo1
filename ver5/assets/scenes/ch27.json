@@ -3,6 +3,7 @@
   "c27-detour": {
    "Map": "S_changban",
    "Time": "dusk",
+   "Weather": "rain:2",
    "Music": "suno-story",
    "Nodes": ["c27-detour", "c27-detour-line"],
    "Ambient": [{"CamAt": [7, 4]}],

@@ -34,11 +34,12 @@
 ```
 "Scenes": { "<장면 ID>": {
   "Map":     장면 맵 ID,
-  "Time":    "" | "dusk" | "night" | "deepnight" | "dawn" | "memory",
+  "Time":    "" | "dusk" | "sunset" | "storm" | "night" | "deepnight" | "vigil" | "dawn" | "memory",
   "Steps":   걸음·말발굽 소리 음량 배율 (생략 = 1, 기병이 떼로 걷는 장면은 0.33),
   "Nodes":   [이 장면에서 보이는 노드 ID, 차례대로],
   "Ambient": [장면이 열릴 때 한 번 하는 단계 (불·연기)],
-  "Cast":    { "<키>": {"At": [u, v], "Face": "SE", "Faction"?, "Sprite"?, "Off"?, "Hold"?, "Pose"?, "Stay"?, "If"?, "Bound"?} },
+  "Cast":    { "<키>": {"At": [u, v], "Face": "SE", "Faction"?, "Sprite"?, "Off"?, "Hold"?, "Pose"?, "Stay"?, "If"?, "Bound"?, "Palette"?, "Dust"?} },
+  "Palettes"?: { "<이름>": {"iron": ["#밝음", "#중간", "#어두움"], "themeA": […] } },
   "Beats":   { "<노드 ID>": [ 첫 줄 앞의 그룹들, 둘째 줄 앞의 그룹들, ... ] }
 }}
 그룹 = 단계의 배열
@@ -54,8 +55,9 @@
   `Off`는 무대 밖에서 시작해 `Enter`로 들어온다. `Hold`는 화자 쪽으로 저절로 돌아보지 않는다(성 밖을 보는 장수, 옥좌의 황제).
   `If`는 조건 문자열 목록(`branch`와 같다)이고, 맞지 않으면 그 배우는 장면에 서지 않는다(앞 전투에서 살아남았을 때만 서는 고순).
   `Stay`는 탐험 지역 맵에서 여는 이벤트에서만 쓴다: 탐험에서 서 있던 자리·방향 그대로 선다. `Stay`에도 `At`·`Face`를 늘 함께 적어 둔다(탐험 파일의 그 사람 자리를 칸으로 바꾼 값): 탐험 없이 열 때(장면 편집기, 13장 소패 관아처럼 탐험 앞뒤로 이어지는 장면)만 쓰고 이어받을 땐 무시한다. 주인공(유비)에게는 `Stay`를 쓰지 않는다: 말을 건 사람 앞 정수 칸을 `At`·`Face`(그 사람 쪽)로 주면 어디서 말을 걸었든 그 자리로 걸어가 이벤트가 시작되므로 시작 화면이 하나로 정해진다. 탐험에 서 있는 사람에게 `Off`+`Enter`를 쓰지 않는다([presentation-explore.md](presentation-explore.md)).
-  `Pose`는 서 있는 대신 쉬는 동작이다(`pant` 무릎 꿇고 헐떡이며 숨 쉬는 탈진 반복(전투 시트), `sit` 의자에 앉음, `throne` 옥좌, `bow` 읍, `prostrate` 부복, `lie` 누움, `prone` 엎드림(죽은 백성, 민중 시트만), `sitground` 땅에 기대 앉음, `fist` 주먹을 치켜듦(하후돈), `point` 삿대질(장비), `draw` 칼을 뽑아 경보병 대기처럼 세워 듦(공손찬, 무기 없는 비전투 시트용), `kneel`·`stoop` 아두를 안고 한쪽 무릎을 꿇음·깊이 숙여 땅에서 안아 듦(`zhaoyun_adou_noncombat`)). 땅에 누운 갓난아기는 `adou_baby_noncombat`.
+  `Pose`는 서 있는 대신 쉬는 동작이다(`pant` 무릎 꿇고 헐떡이며 숨 쉬는 탈진 반복(전투 시트), `sit` 의자에 앉음, `throne` 옥좌, `bow` 읍, `prostrate` 부복, `lie` 누움(시트에 없으면 옆으로 넘어뜨려 회색 주검으로 그린다), `prone` 엎드림(죽은 백성, 민중 시트만), `sitground` 땅에 기대 앉음(노인 시트는 지팡이를 떨구고 손을 짚으며 주저앉음), `bed` 침상에 누움(도겸·유언·유기·유비, 침상까지 한 그림이라 이 자세 뒤에는 `Face`를 주지 않는다), `bed_shut` 같은 침상에서 눈을 감음(숨을 거둔 유비), `fist` 주먹을 치켜듦(하후돈), `point` 삿대질(장비), `draw` 칼을 뽑아 경보병 대기처럼 세워 듦(공손찬, 무기 없는 비전투 시트용), `kneel`·`stoop` 아두를 안고 한쪽 무릎을 꿇음·깊이 숙여 땅에서 안아 듦(`zhaoyun_adou_noncombat`)). 땅에 누운 갓난아기는 `adou_baby_noncombat`.
   동작(`Play`)이나 걷기가 끝나면 이 자세로 돌아간다. 그 배우의 시트에 있는 동작만 쓴다(시험이 확인한다).
+  `Palette`는 장면의 `Palettes`에 적은 색(스프라이트 색 묶음 → 세 단계)을 그 배우에게 덧입힌다(26장 양양 성문의 적군 `흑철`). `Dust`는 말이 달리는 동안 뒤로 흙먼지를 일으킨다.
   `Bound`는 밧줄에 묶인 포로다(16장 백문루의 고순·진궁·여포·장료). 걷기와 방향 바꾸기(`Face`·`Look`, 화자 쪽 돌아보기)만 하고, 화자 줄의 저절로 하는 `action`,
   비트의 `Play`·`Pose`는 받지 않고 서 있다(배역에 `Pose`를 함께 적으면 시험이 실패한다). 밧줄은 `internal/gui/scene_rope.go`의 아스키 도트 한 벌로,
   팔부터 허리까지 두 겹 두른 고리다. 비전투 시트는 몸 틀이 같아 피벗 기준 같은 자리에 찍으면 누구에게나 맞고, 시트의 모든 칸에 구워 넣으므로
@@ -73,8 +75,9 @@
 | `Actor` | 받을 배우(`Cast` 키). 무대 효과·카메라·`Wait`는 없어도 된다 |
 | `Move: [u, v]` | 걷는다. u축 먼저, 다음 v축으로 한 칸씩 곧게. 소수 가능 |
 | `Via: [[u, v], …]` | `Move` 전에 차례로 거치는 모퉁이. 모퉁이마다 u축 먼저 걷는다. 좁은 길로 일행이 한꺼번에 들어올 때 저마다 다른 길로 걷게 한다(`After`로 한 줄로 붙여 걷기) |
+| `Move`의 길 위에 사람이 서 있으면 | 적힌 길이 서 있는 사람을 지나가면 엔진이 그 걸음만 통째로 다시 잡아 돌아간다(`roundPeople`, 이때 `Via`는 쓰지 않는다). 끝에서 보는 방향과 나가는 쪽은 적힌 대로다. 아무도 막지 않으면 적힌 길 그대로 걷는다. 곧게 달리는 `Ease`와 같은 비트에서 함께 움직이는 사람, 타이틀 장면은 뺀다. 돌아갈 길이 없으면 `TestSceneWalksGoRoundPeople`(`make test-design`)이 실패하니 자리를 바꾼다 |
 | `Enter: [u, v]` | 그 자리에서 서서히 나타나며(전투 퇴각의 반대, 1초) `Move`로 걷는다(`Off` 배우의 등장). 화면 밖에서 들어오게 둔다 |
-| `Exit` | 걷기가 끝나면 맵의 정면 가장자리(남동 `u≥W-1` 또는 남서 `v≥H-1`)까지 카메라 쪽(SE·SW)으로 걸어가, 전투에서 퇴각하는 유닛처럼 1.5칸 더 걸으며 1초에 걸쳐 흐려져 사라진다. 이미 가장자리에서 정면을 향하면 그대로 나가고, 아니면 엔진이 열린 땅으로 정면 걸음 경로를 이어 붙인다(`scene_exit.go`). `Move`를 뒤쪽(u·v<0) 바깥에 두지 말고 `Exit`만 두면 된다. 걸어 내려갈 길이 없는 곳(연진 언덕)은 `scene_exit_test.go`의 `exitsWithoutFrontWay` |
+| `Exit` | 걷기가 끝나면 맵의 정면 가장자리(남동 `u≥W-1` 또는 남서 `v≥H-1`)까지 카메라 쪽(SE·SW)으로 걸어가, 전투에서 퇴각하는 유닛처럼 1.5칸 더 걸으며 1초에 걸쳐 흐려져 사라진다. 이미 가장자리에서 정면을 향하면 그대로 나가고, 아니면 엔진이 열린 땅으로 정면 걸음 경로를 이어 붙인다(`scene_exit.go`). `Move`를 뒤쪽(u·v<0) 바깥에 두지 말고 `Exit`만 두면 된다. 걸어 내려갈 길이 없는 곳(연진 언덕)은 `scene_exit_test.go`의 `exitsWithoutFrontWay`. 실내(바닥이 모두 실내 글자인 맵, `scenemap.Indoor`)에서는 바닥 밖에 디딜 곳이 없으므로 `Move`를 바닥의 마지막 칸(남서쪽 `v=H-1`, 남동쪽 `u=W-1`)에서 앞쪽을 향해 끝낸다. 거기서 0.65칸을 더 걸으며 문턱에서 사라지고, 바닥 밖 `Enter`(2칸까지)로 들어오는 사람도 문턱을 넘으며 나타난다(`exitGround.offFloor`). `TestRoomWalksStayOnTheFloor`가 바닥 밖으로 나가는 걸음을, `TestRoomExitsPlayOut`이 실제로 재생했을 때 끝 칸에서 곧장 앞쪽 가장자리로 나가지 않는 사람을 실패로 센다. 걸음을 떼면 남은 `Look`(고개 돌리기)은 그 자리에서 끝난다 |
 | `Back` | `Move`를 걷는 동안 지금 바라보는 쪽을 지킨다: 칼을 막고 밀려남, 뒷걸음(19장 연진의 문추) |
 | `Strike` (+`Motion`, `React`, `Push`, `Crit`, `Gather`) | 배우가 그 배역을 친다: `Motion`(기본 `attack`; 관우 `cleave`) 절반 프레임에 칼이 닿으면 대상이 `React`(기본 `block`; 친위대 `brace`, `hit`)를 하고, 전투의 막기 불꽃(크리티컬이면 불꽃 터짐)·옅은 번쩍임(크리티컬이면 두 번 번쩍)·흔들림, `Push`칸만큼 대상이 바라보는 쪽을 지킨 채 밀려난다. `Gather`초 동안 먼저 하얗게 기를 모은다. 달리는 중에 치면 걸음을 멈추지 않고 같은 속도로 달리며 휘두른다(달려오는 길 하나의 `Move`에 `After`로 칼마다 닿는 때를 맞춘다). 밀리는 동안 발밑에 흙먼지가 인다. `Through`칸이면 칼이 닿는 순간 친 쪽이 대상 너머로 옮겨 간다. 이름에 `#`이 붙은 엑스트라가 친 칼은 화면을 번쩍이거나 흔들지 않는다(주인공 싸움 옆의 난전). 그룹은 칼이 닿고 밀림이 끝날 때까지 기다린다(`internal/gui/scene_strike.go`) |
 | `Speed` | 걷는 빠르기 배수(2 달림, .6 지친 걸음). 동작도 같이 빨라진다 |
@@ -93,7 +96,7 @@
 | `Drop` + `Sprite` | 말에서 떨어짐: `Drop`에 적은 무대 밖 배역이 지금 말 탄 배역의 자리에 나타나 쓰러지고, 말 탄 배역은 `Sprite`(빈 말 `light_cavalry_horse`)로 바뀌어 하던 걸음을 계속 달린다 |
 | `Move` + `End` | 걸음이 끝나면 그 방향을 본다(비켜선 뒤 길을 보는 병사) |
 | `Pose: exhausted` | 전투 스프라이트 배역이 지친 자세의 첫 프레임에 멈춰 있는다(숨 쉬는 반복 없이; 베인 장수, 쓰러진 병사) |
-| `Emote` | 머리 위 풍선 글자(`!`, `…`, `?`, `♪`) 1.4초 |
+| `Emote` | 머리 위 풍선 글자(`!`, `…`, `?`, `♪`) 1.4초. 적은 글자가 그대로 뜨므로 `question`·`exclaim` 같은 이름을 쓰지 않는다(`scenes.Check`가 영문자를 실패로 센다) |
 | `Say` | 맵 위 말풍선 한마디(대화창 없이). 그룹이 기다린다. 엑스트라의 함성·웅성거림, 멀리서 외치는 말. 말하는 사람이 화면 밖이면 그쪽 화면 가장자리에 붙어 뜨고 꼬리가 그쪽을 가리킨다(목소리만 들리는 사람은 화면 밖에 `Off`로 두었다가 `Enter`로 세운다). 대화창 위로는 내려가지 않는다 |
 | `Wait` | 초 단위로 그룹을 붙잡는다 |
 | `Intro` | 장수 첫 등장(아래) |
@@ -102,8 +105,9 @@
 | `Cam` / `CamAt: [u, v]` | 카메라가 그 배우·칸으로 부드럽게 옮긴다. 장면이 열릴 때는 이름 있는 배우들의 가운데를 보고, `Ambient`의 `CamAt`이 있으면 그 칸에서 연다. 이 지시는 연출 의도라 허용 영역과 상관없이 그대로 따른다(`Follow`도 마찬가지) |
 | `Focus` | 자동 포커스를 쓸 노드 목록. 기본은 현재 구도를 유지한다. 지정한 노드에서는 비트·대사의 배우가 화면 중앙 허용 영역(`Settings.CamZone`)을 벗어날 때 배우가 빠져나간 축을 따라간다. `Cam`·`CamAt`·`Follow`는 구도를 다시 잡는다. 지정하지 않은 노드에서도 대사가 뜰 때 말하는 사람이 화면 밖(옆·위, 또는 몸 절반이 대화창 아래)에 서 있으면 그 사람으로 포커스를 옮긴다(`outOfShot`). 그 줄의 비트가 카메라를 직접 잡았거나(`Cam`·`CamAt`·`Follow`) `Mute` 노드(화면 밖 목소리)면 옮기지 않는다. 탐험에서 이어지는 장면은 카메라가 걷던 자리에 남아 있어 이 규칙이 특히 필요하다. 검사: `TestSceneSpeakersInView`(모든 장면을 줄마다 돌려 화면 밖 화자를 찾음), `SRPG_E2E_VIEW=1 make e2e`(실제 진행 중 화면 밖 화자를 `VIEW` 줄로 기록) |
 | `NarrationBelow` | 지정한 해설 노드의 글 상자를 화면 아래에 띄운다. 도원결의에서는 세 사람이 선 화면 가운데를 가리지 않도록 쓴다. |
-| `Zoom` | 카메라 배율(정수만: 도트가 고르게 보이게). 기본 2 |
-| `Time` | `day`·`dusk`·`night`·`deepnight`(더 어둡고 사람이 횃불을 들지 않음)·`dawn`·`memory`(회상: 고르게 바랜 갈색)로 바꾼다 |
+| `Zoom` (+`ZoomTime`) | 카메라 배율(정수만: 도트가 고르게 보이게). 기본 2. 이야기 장면에서는 `ZoomTime`(초)과 함께 쓸 때만 듣는다: 그 시간 동안 배율이 바뀌면서 카메라도 그때의 구도(`CamAt`·`Follow`)로 옮겨 가 함께 멈춘다. 다음 `Zoom`까지 그 배율에 머물고, 다음 장면은 다시 2로 열린다. `Ambient`에 `CamAt`과 함께 적으면 처음부터 그 배율로 연다. 까만 화면(`fade`)에서는 곧바로 바뀌므로, 여는 화면을 보여 준 뒤 다가가려면 `Wait`만 있는 묶음을 앞에 하나 둔다. ×1은 말풍선 말고는 얼굴이 안 보이니 누가 어디로 가는지 보일 때, ×3은 한 사람에게 다가갈 때 짧게 쓴다 |
+| `Time` | `day`·`dusk`·`sunset`(붉은 노을: 온 들판이 고르게 붉고 사람 둘레가 따로 밝지 않음)·`storm`(먹구름: 색이 빠지고 푸르며 땅이 더 어두움, 양양 타이틀과 같은 빛)·`night`·`deepnight`(더 어둡고 사람이 횃불을 들지 않음)·`vigil`(`deepnight`만큼 어둡되 사람 둘레는 보임: 임종 뒤의 방)·`dawn`·`memory`(회상: 고르게 바랜 갈색)로 바꾼다 |
+| `Music` | 이 단계부터 장면이 끝날 때까지 장면의 `Music` 대신 트는 곡(`assets/music/themes`의 이름, 확장자 없이). `"-"`이면 음악을 끊는다(효과음은 그대로). 바뀔 때 앞 곡은 0.8초에 사라지고 새 곡은 1.5초에 커진다 |
 | `Sprite` | 배우의 모습을 바꾼다(말에서 내림: `caocao` → `caocao_noncombat`) |
 | `Prop: [이름, u, v]` / `[이름]` / `[이름, 배우]` | 맵 소품을 놓는다 / 치운다(배우 위에 그려지므로 바닥 소품은 맵에 둔다) / 놓인 소품이 그때의 간격 그대로 그 배우를 따라 움직인다(배우가 퇴장하면 함께 사라진다). 같은 소품을 여러 곳에 두려면 `straw_mat#2`처럼 `#` 뒤를 달리한다 |
 | `Pose` | 쉬는 자세를 바꾼다. `idle`이면 다시 선다 |
@@ -172,6 +176,7 @@
 - 나무는 모두 장면용 나무(`stree_*`·`peach_bloom_*`, 사람 키의 2~3.5배: 소나무·활엽수·버드나무·고목·불탄 나무·덤불, 복숭아·매화)다. 대나무(`stree_bamboo_0`·`1` 대숲 한 무더기, `stree_bamboo_thin` 가는 두 줄기, `stree_sasa` 조릿대 덤불)는 위 그림 변환을 거치지 않고 `scene_props3d.py` 모델의 렌더를 그대로 도트로 쓴다(줄기 노란 초록 `PQ` 계열·잎 푸른 초록 `HIJ` 계열, 마디 광택 몇 점만 `node_glints`로 손질, 그림자는 `cast_shadow`). 줄기와 잎이 색으로 갈려 `build_tree_sway.py`의 흔들림도 받는다(줄기 고정, 잎만, 진폭 1.7배). 모양은 3D 모델(`scene_props3d.py`)로 잡고, 그 렌더를 참고로 codex가 손도트처럼 다시 그린 그림을 `tools/pixelize_tree.py`가 렌더와 같은 캔버스·피벗·팔레트의 도트로 바꾼다(원본 그림·팔레트·변환 값은 `assets_candidate/tiles/sources/trees.json`). 옛 빌드(지운 `trees.py`)는 큰 나무끼리 1.5칸 띄우고, 그 맵을 쓰는 장면의 배우 자리(배역·등장·걷기 끝·보초)에서 1.2칸 안이거나 그 자리 앞을 가리는 나무는 덤불로 바꾸거나 뺀다. 아직 연출하지 않은 맵은 사람이 설 곳(`build.py`의 `OPEN`, 새 맵은 맵 전체)을 같은 방법으로 비운다. 장면을 새로 연출해 배우를 숲 쪽에 세웠다면 두 스크립트를 다시 돌려 나무를 비킨다.
 - 잎 흔들림: `tools/build_tree_sway.py`가 잎이 있는 나무 13종마다 원래 도트에서 8프레임(160ms)을 만든다. 5px 이하로 나눈 밝은 잎·꽃 조각이 제 박자로 1px씩 움직이고, 수관 테두리 3px 안의 잎이 들썩인다. 줄기·가지 색과 테두리 규칙 밖의 어두운 선은 고정, 원래 색만 쓴다. 결과는 `assets/graphics/map/sway.png`와 `index.json`의 `"anims"`(나무별 0번 프레임 rect·피벗, 좌우 3px·위 2px 여유, 프레임마다 땅 그림자를 새로 떠 `"shadows": true`). 방식 비교는 `docs/tree-sway-variants.html`.
 - 움직이는 그림(`index.json`의 `"anims"`)은 한 형식이다: 이름마다 `image`, 0번 프레임 `rect`(i번 프레임은 폭의 i배 오른쪽), `frames`, `ms`(한 프레임 시간; 0은 시계가 아니라 코드가 고르는 줄, 연기 덩이의 나이), `pivot`, 선택 `shadows`. 게임은 `Assets.Anims`로 읽는다. 장면 맵(형식 2)에 같은 이름의 소품이 놓이면 맵과 상관없이 그 줄을 재생하고, 소품마다 위치로 정한 시작 프레임·시간에서 돈다(`field_scene.go` `drawAnim`). `shadows`가 없으면 소품의 정지 그림 그림자를 그대로 쓴다(향 연기에 그림자가 생기지 않게). 불꽃·연기 덩이는 같은 표에 있지만 자리는 따로 정한다(소품의 불꽃은 `scene.json`의 `"attachments"`, 효과 불 `scene.go` `flames`, 불탄 칸 `field_state.go`). 나무는 `tools/build_tree_sway.py`, 불·연기는 `../assets_candidate/effects`, 향로 연기처럼 정지 그림 위에 아스키 프레임을 얹는 줄은 `../assets_candidate/anims/anims.json`(`base` 소품 이름, `lift` 위로 늘릴 줄 수, 팔레트·글자별 알파)이고, 셋 다 자기 줄만 바꿔 쓴다(`build_extra.py`가 `effects/`, `build_tree_sway.py`가 `map/sway.png` 줄). 전장 장식(`map/scenery.json`)의 `"anim"`도 같은 생각으로 이름마다 `frames`(그림 이름)와 `ms`를 갖고, 물 반짝임·물결, 진영 깃발, 마을 연기, 소나무 흔들림이 그 표를 가리킨다(`../assets_candidate/tools/gen_scenery.py`).
+- 가려짐: 대사가 나오는 동안 나무·성벽·천막 뒤에 서 있는 사람이 없어야 한다. `TestScenePeopleAreSeen`(`internal/maplight`, `make test-design`)이 줄마다 선 자리를 게임의 그리기 순서로 재서, 몸(머리~무릎)이 이름 있는 사람은 35%, 병사·백성은 50% 넘게 덮이거나 얼굴이 절반 넘게 덮이면 실패하고 가까운 빈 칸을 알려 준다. 한 나무가 여럿을 가리면 나무를 옮긴다(맵을 만드는 스크립트에도 적는다). 일부러 숨긴 사람만 `meantHidden`에 이유와 함께 적는다. 걷는 도중은 보지 않는다. 탐험 맵에 선 사람은 `TestExplorePeopleAreSeen`이 같은 기준으로 본다([presentation-explore.md](presentation-explore.md)). 성벽은 안쪽(화면 위쪽)에 선 사람을 가리므로 `S_xuzhou_gate`의 문지기는 u 10, `S_castle_out_open`은 해자 앞 v 3에 세운다.
 - 상석과 방향(대각선만 있으므로 `SE` +u, `SW` +v, `NW` −u, `NE` −v): 뒷벽(v=−0.5) 옥좌·상석의 `S_office` 유언 (1.5, 0.45)·`S_palace` 헌제 (2.0, 0.15)·`S_hall` 황제 (3, 0.75)는 `SW`, 그 앞의 신하·손님은 `NE`. `S_council` 상석(0.75, 3.5)은 `SE`, 좌석 줄 v=1.5는 `SW`, v=5.5는 `NE`. `S_tavern` 구석 탁자(0.9, 1.0)는 (1.7, 1.0) `NW`와 (0.9, 1.8) `NE`가 마주 앉는다. `S_inn` 구석의 조조 (1.6, 0.9) `SE` ↔ 다가오는 유비 `NW`. `S_peach_grove`은 술상을 둘러 (4.6, 4.6) `NE`·(5.6, 3.7) `NW`·(3.6, 3.8) `SE`, 결의는 향로(3.6, 2.9) 쪽. `S_castle_town` 관아 앞(4.6, 2.5) `SW` ↔ 거리의 사람 `NE`. `S_jail_street` 옥문 앞(4.1, 1.3)은 `SW`로 거리를 본다. `S_market` 노점 뒤 상인은 `SW`, 손님은 `NE`. `S_checkpoint` 관리는 문 앞(9.3, 4.5) `SE`, 동쪽에서 오는 사람은 `NW`(성벽 서쪽에 선 사람은 성벽에 가려진다). 마주 보는 두 사람은 u가 큰 쪽이 `NW`, 작은 쪽이 `SE`(또는 v로 `NE`/`SW`)다.
 - 장면용 성벽·성문은 형식 2의 성벽 줄(`walls`)과 성문 물체다(아래 "성벽·성문"). 옛 반 칸 기둥(`swall_u`·`swall_v`, `sgate_*`)은 쓰지 않는다.
 - 높은 절벽(`tcliff_<mask>_<variant>`): 전투 맵 절벽 칸(`h`, 26px)의 그림을 그대로 쓰되 바위 면 행(윗면 아래, 밑단 위)을 열두 단 더 쌓아 약 146px 높이로 만든 것이다(`tools/scene_maps/tall_cliff.py`, 단마다 같은 모양의 다음 변형에서 행을 가져와 이음이 덜 보인다). 형식 2의 높이 2가 이 면을 쓴다. 높이 7(`lift` 26, `ccliff_<mask>_<variant>`)은 같은 전투 절벽 칸을 쌓지 않고 그대로 쓴 낮은 언덕으로, 전투맵의 언덕과 같은 높이·모양이어야 하는 장소(`S_baihe_dike`가 수공 땅과 같은 곳)에 쓴다.
@@ -185,7 +190,7 @@
 형식 2 맵(`"format": 2`)은 사람이 정한 것만 적고, 나머지는 규칙이 그린다. 규칙은 `internal/scenemap` 한 곳에 있고 게임(`internal/gui`)과 뷰어(`go run ./cmd/_scene`)가 같은 그리기 목록을 쓴다. 규칙 데이터는 `assets/graphics/scene.json`이다.
 
 - 맵: `size`(게임 칸), `origin`(격자 첫 칸의 작은 칸 좌표), `ground`(작은 칸마다 글자: `.` 풀, `d` 흙, `~` 물, `i` 포석(흙 위에 작은 칸마다 돌바닥 `floor`), 실내 바닥 `T` 군막 마루·`W` 나무 마루·`P` 궁궐 바닥·`C` 붉은 깔개(게임 칸마다, 바닥 대신)), `height`(작은 칸마다 높이 단계, `2` = 높은 절벽), `objects`(`[이름, U, V]` 또는 `[이름, U, V, dx, dy]`: 작은 칸 (U, V) 중심에서 캔버스 dx, dy 픽셀에 기준점, 둘 다 끝에 색 객체를 붙일 수 있음), `walls`(`["swall", [U, V], [U, V]]`: u 또는 v를 따라 한 줄, 끝에 색 객체를 붙일 수 있음). `grass`(선택)는 맵의 풀색이다([data-map.md](data-map.md)의 `Grass`). 눈 오는 장면·탐험 지역은 `Snow`를 두면 나무·덤불이 눈 그림으로 바뀐다([data-map.md](data-map.md)의 `Snow`). 성문은 성벽 줄 위의 한 점에 놓은 물체(`sgate_open`·`sgate_closed`)다. 그림 범위(여백)는 `ground` 격자 그대로다.
-- 물체 정보는 맵에 적지 않는다: 그림·기준점·층(`ground`면 바닥에 눕는다)·그림자 여부는 `index.json`, 여러 칸을 차지하는 물체의 footprint(`[du, dv, 폭, 깊이]`, 기준점에서 작은 칸 단위)는 `scene.json`의 `footprints`다. 적지 않은 물체는 기준점 둘레 1×1이다.
+- 물체 정보는 맵에 적지 않는다: 그림·기준점·층(`ground`면 바닥에 눕는다)·그림자 여부는 `index.json`, 여러 칸을 차지하는 물체의 footprint(`[du, dv, 폭, 깊이]`, 기준점에서 작은 칸 단위)는 `scene.json`의 `footprints`다. 적지 않은 물체는 기준점 둘레 1×1이다. 장면이 더하는 소품(`Props`)도 사람처럼 선 자리의 땅 높이만큼 올려 그려, 성벽 위에 두면 성벽 위에 놓인다.
 - 색 곱하기(`tint`): 물체·성벽 줄 끝의 `{"body": "#rrggbb", "roof": "#rrggbb", "wood": "#rrggbb"}`(빠진 키는 그림 그대로)는 그 그림에 색을 곱해 그린다(ebiten `ColorScale`, 계산해 그리는 것 없음). 회색으로만 그린 그림이 그 색을 그대로 띤다. 그림은 `scene.json` `"layers"`(`wood`, `roof`)의 층 그림 `<이름>_wood`·`<이름>_roof`를 데리고 다닐 수 있고, 겹치지 않는 각 층이 제 색을 받는다(`body`는 그림 자체). 성문 칸은 성문 물체의 색, 성벽 칸은 그 줄의 색을 받는다. 예: 조조 저택 대문 `["cgate_open", 12, 20, {"wood": "#8c5a40"}]`, 흙담 `["cwall", [2, 10], [21, 10], {"body": "#d6a86c", "roof": "#c8baa0"}]`, 붉은 담 `{"body": "#c8503e"}`, 관청 청회색 `{"body": "#a4b2c4", "roof": "#96a0b0"}`. 규칙은 `scenemap.Catalog.layered`(그림 목록 `Draw.Tint`), 게임은 `drawPlan`에서 곱한다. 뷰어(`cmd/_scene`)는 아직 색을 곱하지 않는다.
 - 담장·솟을대문(`scene.json` `walls`의 `cwall`: `piece`, `gates`의 `cgate_open`·`cgate_closed`): 사람 키만 한(기와까지 약 31px) 흰 회벽·검은 기와 담. 성벽처럼 줄의 작은 칸마다 한 조각이지만 성가퀴 대신 이웃으로 고른 그림 하나(`cwall_<마스크>`, 보기 기준으로 다른 담·성문 칸이 막은 변: 1 −u, 2 −v, 4 +u, 8 +v; 05 u 직선, 10 v 직선, 12·09·06·03 모서리, 01·04·02·08 끝, 나머지 갈림길·기둥)를 놓는다. 담은 칸 가운데 줄에 0.3칸 두께로 서고, 끝 칸은 트인 변에 맞춰 끝나며 기와가 끝면으로 내려앉는다. 솟을대문은 작은 칸 4개(`cgate_<state>_<u|v>_<k>`, `gate_offset` (k−2)/2): 가운데 2칸이 통로(성벽 성문과 같은 `gate_passage`), 양옆 칸은 낮은 행랑 날개, 통로 위에 높은 지붕. 문짝은 앞(+v, v 방향 줄은 +u)에 달려 안쪽으로 열린다. 그림은 모두 회색(몸체·기와·나무 층)이라 위의 색으로 칠한다. 그림은 `../assets_candidate/tools/gen_pixel_compound.py --write`. 처음 쓴 맵: `S_xudu` 조조의 저택.
 - 그리는 순서는 세 층이다. ① 평면층: 높이 0의 바닥 타일 → 실내 바닥(게임 칸마다 마름모를 테두리 색으로 칠하고 바닥 그림)·포석 → 바닥 물체(큰길, 디딤돌, 거적) → 장식(`map/scenery.png`의 풀·꽃·돌·금, 전투 맵과 같은 `scenemap.Scenery.Decorate`) → 바닥 그림자(절벽 밑동 띠). 게임은 이 층을 한 번 구워 두고, 물체 그림자(`propShadow`, `index.json`의 `"shadow": false`면 없음)는 사람 그림자와 같은 층에 깐다. 정렬하지 않고 이 순서로 전부 먼저 그린다. ② 입체층: 높이 0에 선 것(절벽 옆면, 성벽·성문 조각, 물체, 사람)을 정렬해 그린다. ③ 높은 땅마다(낮은 높이부터): 윗면층(윗면 바닥·윗면 장식·옆면 입술, 한 번 구워 둠) → 그 높이에 떨어진 그림자(윗면 모양으로 잘라 한 번에) → 그 높이에 선 물체·사람을 정렬해 그림. ④ 덧그림층: 가려진 사람의 반투명 표시, 효과, 커서. 바닥은 입체층의 어떤 것도 덮지 않는다. 윗면층은 낮은 땅에 선 모든 것 위에 깔리므로, 낮은 땅의 물체가 자기 뒤가 아닌 윗면까지 솟으면 안 된다(`TestLevelsCoverOnlyWhatStandsBehind`).
@@ -272,7 +277,7 @@
   유비·관우·장비·조조·손견·원소·조운·동탁은 `Look.Scene`이 `<id>_noncombat`이다.
 - 장면 사람(비전투 시트, `tools/doteditor/tools/civ3d.py` + `tools/unit3d/scene_people.py`의 3D 모델을 변환): `official_noncombat`(문관, 조복이 진영색: 제후의 문관), 품계별 조복 `official_crimson`(삼공)·`official_purple`(구경)·`official_blue`(대부)·`official_green`(낭관)`_noncombat`(`tools/doteditor/tools/robe_colors.py`가 진영색 칸을 theme B로 옮겨 만든다; 궁궐에서는 옥좌에 가까울수록 높은 품계), `official_black_noncombat`(검은 조복의 원로), `eunuch_noncombat`(환관), `wounded_noncombat`(부상병: 대기·걷기·`lie`·`sitground`), `stretcher_noncombat`(들것과 두 사람), `yuanshu_noncombat`·`gongsunzan_noncombat`(원술·공손찬 평복), `light_cavalry_white`(백마 기병, 경기병의 말만 흰색).
   민중 시트(`commoner_man`·`commoner_woman`·`commoner_elder`·`commoner_oldwoman`, 8방향 전투 형식)의 `prone`은 `mounted_kits/commoners.py`를 `grid3d_mounted.py <id> --unit <id> --base scholar --anims prone --dirs N,S,W,NW,SW --mirror`로 변환한 것이다(먼저 `grid.py poses <id> prone`·`grid.py export <id> --anim prone`).
-  장수 시트에 덧붙인 자세: 조조·손견·원소·조운·동탁·유비·관우·장비·원술·공손찬·일반 보병 `sit`, 일반 보병 `sitground`, 헌제 `throne`. 문관·중신 `bow`·`prostrate`·`sit`, 환관 `bow`·`prostrate`.
+  장수 시트에 덧붙인 자세: 조조·손견·원소·조운·동탁·유비·관우·장비·원술·공손찬·일반 보병 `sit`, 일반 보병 `sitground`, 민중 남자·노인 `sitground`(8방향), 조운·황충·제갈량 `bow`, 도겸·유언·유기 `bed`, 헌제 `throne`. 문관·중신 `bow`·`prostrate`·`sit`, 환관 `bow`·`prostrate`.
 - 비전투 스프라이트는 NW·SW 두 방향만 그린다. NE·SE는 `.spr`를 만들 때 NW·SW를 좌우 반전한 행으로 이미 들어 있고 런타임은 반전하지 않는다.
   동작은 `idle`·`walk`(대기·왼발·대기·오른발)·`action` 하나와, 시트에 따라 한 프레임짜리 자세(`sit`·`throne`·`bow`·`prostrate`·`lie`·`sitground`)다(민중 시트의 `prone`은 위 참고). 자세 칸은 `grid.py poses <id> <자세…>`가 덧붙인다. 형식과 빌드는 [presentation-sprite.md](presentation-sprite.md)에 있다.
 - 방향이 대각선이 아니면 가까운 행을 쓴다: `N`→`NW`, `E`→`SE`, `S`→`SW`, `W`→`SW`.

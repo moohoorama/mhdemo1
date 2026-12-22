@@ -125,8 +125,8 @@
     },
     "군사#1": {
      "At": [
-      13,
-      23
+      11,
+      21
      ],
      "Face": "NE",
      "Sprite": "light_infantry",
@@ -145,6 +145,7 @@
     }
    },
    "Time": "dusk",
+   "Weather": "rain:2",
    "Density": "sparse",
    "PopulationNote": "적벽 결전 직전 본영 정찰 구간으로 인원을 간소화함."
   }

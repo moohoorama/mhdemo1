@@ -32,7 +32,7 @@
      ],
      [
       [{"Actor": "유비", "Face": "SW"}],
-      [{"Actor": "유비", "Move": [6, 12], "Exit": true, "Speed": 0.8}]
+      [{"Actor": "유비", "Move": [6, 11], "Exit": true, "Speed": 0.8}]
      ]
     ]
    }
@@ -48,14 +48,14 @@
     "유표": {"At": [13, 6], "Face": "NW", "Off": true},
     "괴월": {"At": [13, 6], "Face": "NW", "Off": true, "Hold": true},
     "적로#1": {"At": [13, 6], "Face": "NW", "Faction": "jing", "Sprite": "light_cavalry_horse", "Off": true},
-    "형주병#1": {"At": [12, 5], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"},
-    "형주병#2": {"At": [12, 7], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"},
+    "형주병#1": {"At": [10, 4], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"},
+    "형주병#2": {"At": [10, 8], "Face": "NW", "Faction": "jing", "Sprite": "light_infantry"},
     "이적": {"At": [7, 6], "Face": "SE"}
    },
    "Beats": {
     "c23-g01": [
      [
-      [{"Actor": "유표", "Move": [10, 6], "Enter": [13, 6], "Speed": 0.8}, {"Actor": "적로#1", "Move": [10, 7], "Enter": [13, 6], "Speed": 0.8, "After": 0.4}, {"Actor": "괴월", "Move": [12, 4], "Enter": [13, 6], "After": 1.2}],
+      [{"Actor": "유표", "Move": [10, 6], "Enter": [13, 6], "Speed": 0.8}, {"Actor": "적로#1", "Move": [10, 7], "Via": [[11, 6], [11, 7]], "Enter": [13, 6], "Speed": 0.8, "After": 0.4}, {"Actor": "괴월", "Move": [10, 5], "Via": [[11, 6], [11, 5]], "Enter": [13, 6], "After": 1.2}],
       [{"Actor": "유표", "Face": "NW"}, {"Actor": "적로#1", "Face": "NW"}, {"Actor": "괴월", "Face": "NW"}]
      ]
     ],
@@ -75,7 +75,7 @@
      ],
      [
       [{"Actor": "유비", "Move": [4, 7], "Speed": 0.8}, {"Actor": "적로#1", "Move": [5, 7], "Speed": 0.8, "After": 0.4}, {"Actor": "조운", "Move": [3, 6], "Speed": 0.8, "After": 0.3}, {"Actor": "이적", "Move": [4, 6], "Speed": 0.8, "After": 0.5}],
-      [{"Actor": "괴월", "Move": [13, 6], "Via": [[12, 6]], "Exit": true}, {"Actor": "유표", "Move": [13, 6], "Exit": true, "After": 0.5}]
+      [{"Actor": "괴월", "Move": [13, 6], "Via": [[11, 5], [11, 6]], "Exit": true}, {"Actor": "유표", "Move": [13, 6], "Exit": true, "After": 0.5}]
      ]
     ]
    }
@@ -353,7 +353,7 @@
     ],
     "c23-o04": [
      [
-      [{"Actor": "서서", "Pose": "bow", "Face": "NE"}]
+      [{"Actor": "서서", "Face": "NE", "Pose": "bow"}]
      ]
     ]
    }

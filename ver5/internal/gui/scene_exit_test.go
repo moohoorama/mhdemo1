@@ -2,16 +2,30 @@ package gui
 
 import (
 	"fmt"
+	"maps"
 	"math"
 	"slices"
+	"sync"
 	"testing"
 
+	"github.com/stretchr/testify/require"
 	"srpg/internal/scenemap"
 	"srpg/internal/scenes"
 )
 
 // maxBackSteps is how many steps toward the back an exit route may take to get round an obstacle.
 const maxBackSteps = 2
+
+var loadSceneDemo = sync.OnceValues(func() (*Demo, error) { return NewDemo("../..", DemoOptions{Name: "mapfx"}) })
+
+// sceneDemo is the game the walking and leaving tests play scenes in. Reading its assets takes most of such a test's
+// time, so they share one; each test opens the scenes it needs.
+func sceneDemo(t *testing.T) *Demo {
+	t.Helper()
+	d, err := loadSceneDemo()
+	require.NoError(t, err)
+	return d
+}
 
 // TestSceneExitsWalkToFrontEdge plays the exits of every scene the way the scene screen does and fails an actor that
 // does not walk off over the front edge of its map (south-east or south-west, facing the camera): the route the
@@ -22,10 +36,7 @@ func TestSceneExitsWalkToFrontEdge(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
-	if err != nil {
-		t.Fatal(err)
-	}
+	d := sceneDemo(t)
 	ids := make([]string, 0, len(book.Scenes))
 	for id := range book.Scenes {
 		ids = append(ids, id)
@@ -231,19 +242,113 @@ func straightOutProblem(gr *exitGround, at [2]float64, dir string) string {
 	return ""
 }
 
+// innerRoom are the exits where an actor means to walk to an inner room rather than out the street door.
+var innerRoom = map[string]bool{
+	"c05-inn/c05-c18/조조": true, // "안쪽 방이오, 손님."
+}
+
+// maxEnterOff is how far off a room's floor an actor may be put to walk in: unseen until it steps onto the floor
+// (exitGround.offFloor), so farther out it only keeps the scene waiting.
+const maxEnterOff = 2
+
+// TestRoomWalksStayOnTheFloor fails a scene in a room (scenemap.Indoor) whose actor walks, stands or patrols past the
+// floor, where there is nothing to walk on: an Exit ends its Move on the floor, facing a front edge, and the scene
+// screen lets it out over the sill from there.
+func TestRoomWalksStayOnTheFloor(t *testing.T) {
+	book, err := scenes.Load("../../assets/scenes")
+	require.NoError(t, err)
+	d := sceneDemo(t)
+	rooms := 0
+	for _, id := range slices.Sorted(maps.Keys(book.Scenes)) {
+		def := book.Scenes[id]
+		art := d.g.assets.Maps[def.Map]
+		if art == nil {
+			continue
+		}
+		gr := newExitGround(art, d.g.assets.SceneRules)
+		if !gr.room {
+			continue
+		}
+		rooms++
+		for _, p := range roomWalkProblems(def, gr) {
+			t.Errorf("%s (%s, %dx%d) %s", id, def.Map, gr.w, gr.h, p)
+		}
+	}
+	require.Positive(t, rooms)
+	t.Logf("%d scenes in rooms", rooms)
+}
+
+func roomWalkProblems(def *scenes.Scene, gr *exitGround) (out []string) {
+	off := func(p []float64) float64 {
+		return max(-p[0]-.5, -p[1]-.5, p[0]-float64(gr.w)+.5, p[1]-float64(gr.h)+.5)
+	}
+	at := map[string][2]float64{}
+	for key, c := range def.Cast {
+		if len(c.At) == 2 {
+			at[key] = [2]float64{c.At[0], c.At[1]}
+			if !c.Off && off(c.At) > 0 {
+				out = append(out, fmt.Sprintf("cast: %s stands off the floor at %v", key, c.At))
+			}
+		}
+	}
+	play := func(node string, li int, st scenes.Step) {
+		where := fmt.Sprintf("%s line %d", node, li)
+		if len(st.Enter) == 2 {
+			at[st.Actor] = [2]float64{st.Enter[0], st.Enter[1]}
+			if off(st.Enter) > maxEnterOff {
+				out = append(out, fmt.Sprintf("%s: %s enters %g cells off the floor at %v", where, st.Actor, off(st.Enter), st.Enter))
+			}
+		}
+		for _, p := range append(slices.Clone(st.Via), st.Move, st.Place, st.Patrol) {
+			if len(p) == 2 && off(p) > 0 {
+				out = append(out, fmt.Sprintf("%s: %s goes off the floor to %v", where, st.Actor, p))
+			}
+		}
+		if len(st.Place) == 2 {
+			at[st.Actor] = [2]float64{st.Place[0], st.Place[1]}
+		}
+		if len(st.Move) != 2 {
+			return
+		}
+		pos, dir := at[st.Actor], ""
+		for _, c := range append(slices.Clone(st.Via), st.Move) {
+			for _, p := range scenePath(pos[0], pos[1], c[0], c[1]) {
+				dir, pos = facing(p[0]-pos[0], p[1]-pos[1]), p
+			}
+		}
+		at[st.Actor] = pos
+		if !st.Exit || st.Out != "" || st.Ease != "" || innerRoom[def.ID+"/"+node+"/"+st.Actor] {
+			return
+		}
+		end := pos
+		if r := gr.straightOut(pos, dir); len(r) > 0 {
+			end = r[len(r)-1]
+		}
+		if d := sceneStep[dir]; dir != "SE" && dir != "SW" || off([]float64{end[0] + d[0], end[1] + d[1]}) <= 0 {
+			out = append(out, fmt.Sprintf("%s: %s leaves at %v going %s, not over a front edge", where, st.Actor, end, dir))
+		}
+	}
+	for _, st := range def.Ambient {
+		play("ambient", 0, st)
+	}
+	for _, node := range def.Nodes {
+		for li, line := range def.Beats[node] {
+			for _, group := range line {
+				for _, st := range group {
+					play(node, li, st)
+				}
+			}
+		}
+	}
+	return out
+}
+
 // TestRoomSceneEntersAndExitsUseDoors checks every scene adopted from an explore room (a map without its own named
 // exits whose explore area carries a front-wall door with Face SW or SE): every Enter and Exit must go through one of
 // the room's doors (within one cell of smallTileCenter(exit.At) and, on Exit, facing the door's Face), so moving a
 // building's door in an explore file cannot silently leave a scene walking through the wrong wall.
 func TestRoomSceneEntersAndExitsUseDoors(t *testing.T) {
-	d, err := NewDemo("../..", DemoOptions{Name: "mapfx"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	// Documented exceptions where an actor intentionally walks to an inner room rather than out the street door.
-	innerRoom := map[string]bool{
-		"c05-inn/c05-c18/조조": true, // "안쪽 방이오, 손님."
-	}
+	d := sceneDemo(t)
 	type door struct {
 		name string
 		u, v float64

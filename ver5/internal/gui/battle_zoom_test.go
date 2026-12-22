@@ -12,11 +12,13 @@ import (
 func TestBattleZoomOutToCanvas(t *testing.T) {
 	d0, err := NewDemo("../..", DemoOptions{Name: "turn"})
 	require.NoError(t, err)
-	for _, st := range d0.g.S.Data.Stages {
+	// Each battle gets a fresh trial session, but the art and source data are shared.
+	source := d0.g.editorSession
+	for _, st := range source.Data.Stages {
 		t.Run(st.ID, func(t *testing.T) {
-			d, err := NewDemo("../..", DemoOptions{Name: "turn", Stage: st.ID})
-			require.NoError(t, err)
-			g := d.g
+			g := d0.g
+			g.S = source
+			require.NoError(t, d0.battle(st.ID))
 			g.S.Settings.UIScale = 100
 			g.fit(1280, 850)
 			vp, size := g.battleViewport(), g.field.Size()

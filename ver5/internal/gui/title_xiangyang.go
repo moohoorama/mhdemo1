@@ -313,11 +313,7 @@ func (s *xiangyangShot) draw(g *Game, dst *ebiten.Image, t int) {
 			}
 		}
 	})
-	var storm colorm.ColorM
-	storm.ChangeHSV(0, .61, 1)
-	storm.Scale(.72, .79, .90, 1)
-	storm.Translate(-.045, -.031, .012, 0)
-	colorm.DrawImage(dst, s.layer, storm, nil)
+	colorm.DrawImage(dst, s.layer, stormColor(), nil)
 	inWorld(func() {
 		drawPx *= g.zoom
 		x0, y0 := g.toScreen(ox, oy)
