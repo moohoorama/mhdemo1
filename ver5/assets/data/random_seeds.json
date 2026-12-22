@@ -1,6 +1,6 @@
 {
  "RandomSeeds": {
-  "ExcludedUniques": ["relentless", "deadly"],
+  "ExcludedUniques": ["relentless"],
   "PlaceLayers": [
    {"ID": "macro", "Name": "광역·천하"},
    {"ID": "province", "Name": "주(14)"},

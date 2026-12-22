@@ -303,8 +303,8 @@
    "setup": "실제 데이터 v6Base의 Traits와 docs/ver6/catalog.json, classes.json(폐기 아닌 병종 Pool).",
    "action": "모든 catalog 단계를 traits.json과 대조하고, 학습 가능 단계의 MinClassTier를 D-202 식으로 다시 계산한다.",
    "expect": {
-    "stages_total": 261,
-    "learnable": 232,
+    "stages_total": 259,
+    "learnable": 230,
     "equip_only": 29,
     "mismatches": 0,
     "formula_mismatches": 0,
@@ -322,7 +322,7 @@
      "accuracy_up_2": 1
     }
    },
-   "calc": "catalog summary: 단계 261(학습 가능 232, 장비 전용 29). 학습 가능 = Cost 1,000, 장비 전용 = Cost 0(2.1절). 예: 부관임명 1·보조칸 추가 2(1단계 예외), 속공 2단계 = min(2, 2+1) = 2(노기병 풀 T 2), 돌격 2단계 = 2(수군 T 2), 봉책 2단계 = min(2, 0+1) = 1(폐기 방술사 풀만 → T 0), 공격명중률증가 2단계 = 1(T 0). 식 재계산: T = 그 무리 1단계를 자기 Pool에 둔 비폐기 병종의 최소 Tier, 없으면 0.",
+   "calc": "catalog summary: 단계 259(학습 가능 230, 장비 전용 29). 학습 가능 = Cost 1,000, 장비 전용 = Cost 0(2.1절). 예: 부관임명 1·보조칸 추가 2(1단계 예외), 속공 2단계 = min(2, 2+1) = 2(노기병 풀 T 2), 돌격 2단계 = 2(수군 T 2), 봉책 2단계 = min(2, 0+1) = 1(폐기 방술사 풀만 → T 0), 공격명중률증가 2단계 = 1(T 0). 식 재계산: T = 그 무리 1단계를 자기 Pool에 둔 비폐기 병종의 최소 Tier, 없으면 0.",
    "doc": "rules-systems.md 0·2.1·2.3절 / catalog.json summary·minTier",
    "decisions": [
     "D-201",
@@ -613,12 +613,12 @@
      "light_cavalry": [
       "accuracy_up",
       "dash",
-      "magic_ward"
+      "physical_ward"
      ],
      "heavy_cavalry": [
       "counter_ward",
       "deputy_appoint",
-      "physical_ward"
+      "diagonal"
      ],
      "royal_guard": [
       "mp_attack",
@@ -735,7 +735,7 @@
     "totals": {
      "guards": 11000,
      "pikeman": 12000,
-     "royal_guard": 11000,
+     "royal_guard": 10000,
      "horse_crossbow": 11000,
      "repeating_crossbow": 12000,
      "catapult": 11000,
@@ -746,7 +746,7 @@
      "fist_saint": 11000
     }
    },
-   "calc": "4.1절 표. 총비용 = 유료 7개 × 1,000 + ★ × 1,000 = (무리 8개의 학습 가능 단계 수 − 무료 1) × 1,000. 근위병 4★ → 11,000, 장창병 5★(협동 포함) → 12,000, 친위대·노기병·발석거·의적·권성 4★ → 11,000, 연노병 5★ → 12,000, 군사 3★ → 10,000, 종횡가 5★(약화 ★★) → 12,000, 상서 2★ → 9,000. catalog 단계 구성으로 다시 셈해도 같다(설계 때 확인).",
+   "calc": "4.1절 표. 총비용 = 유료 7개 × 1,000 + ★ × 1,000 = (무리 8개의 학습 가능 단계 수 − 무료 1) × 1,000. 근위병 4★ → 11,000, 장창병 5★(협동 포함) → 12,000, 친위대 3★ → 10,000, 노기병·발석거·의적·권성 4★ → 11,000, 연노병 5★ → 12,000, 군사 3★ → 10,000, 종횡가 5★(약화 ★★) → 12,000, 상서 2★ → 9,000. catalog 단계 구성으로 다시 셈해도 같다(설계 때 확인).",
    "doc": "rules-systems.md 4.1절 표·총비용 검산 / ver6_concept.md 3절 표",
    "decisions": [
     "D-205",
@@ -1772,14 +1772,14 @@
      "guanyu": {
       "class": "royal_guard",
       "traits": [
-       "gallop",
+       "charge_aim",
        "intimidate",
        "crush",
        "swiftness"
       ],
       "learn": [
        "crush",
-       "gallop",
+       "charge_aim",
        "intimidate",
        "swiftness"
       ],
@@ -2207,12 +2207,12 @@
       "class": "horse_archer",
       "traits": [
        "pursuit",
-       "charge_aim",
+       "vital_strike",
        "crush",
        "spell_lower_morale"
       ],
       "learn": [
-       "charge_aim",
+       "vital_strike",
        "crush",
        "pursuit",
        "spell_lower_morale"
@@ -2304,11 +2304,11 @@
       "traits": [
        "spell_lower_defense",
        "defect",
-       "charge_aim",
+       "reversal",
        "status_double"
       ],
       "learn": [
-       "charge_aim",
+       "reversal",
        "defect",
        "spell_lower_defense",
        "status_double"
@@ -2321,10 +2321,10 @@
        "fallen_phoenix",
        "spell_lower_mind",
        "range_power",
-       "charge_aim"
+       "ambush_crit"
       ],
       "learn": [
-       "charge_aim",
+       "ambush_crit",
        "fallen_phoenix",
        "range_power",
        "spell_lower_mind"
@@ -2478,12 +2478,12 @@
       "traits": [
        "range_shot",
        "do_or_die",
-       "physical_ward",
+       "range_power",
        "reprisal"
       ],
       "learn": [
        "do_or_die",
-       "physical_ward",
+       "range_power",
        "range_shot",
        "reprisal"
       ],
@@ -2510,12 +2510,12 @@
       "traits": [
        "pursuit",
        "charge",
-       "charge_aim",
+       "lone_warrior",
        "crush"
       ],
       "learn": [
        "charge",
-       "charge_aim",
+       "lone_warrior",
        "crush",
        "pursuit"
       ],
@@ -2557,12 +2557,12 @@
       "class": "horse_archer",
       "traits": [
        "range_shot",
-       "charge_aim",
+       "terrain_use",
        "fallen_phoenix",
        "ethical_renewal"
       ],
       "learn": [
-       "charge_aim",
+       "terrain_use",
        "ethical_renewal",
        "fallen_phoenix",
        "range_shot"
@@ -2573,13 +2573,13 @@
       "class": "royal_guard",
       "traits": [
        "do_or_die",
-       "charge_aim",
+       "battle_will",
        "reprisal",
        "charge"
       ],
       "learn": [
        "charge",
-       "charge_aim",
+       "battle_will",
        "do_or_die",
        "reprisal"
       ],
@@ -2588,13 +2588,13 @@
      "xiahouyuan": {
       "class": "horse_crossbow",
       "traits": [
-       "charge_aim",
+       "opening",
        "suppressing_shot_xhy",
        "mobile_tactics",
        "march"
       ],
       "learn": [
-       "charge_aim",
+       "opening",
        "march",
        "mobile_tactics",
        "suppressing_shot_xhy"
@@ -2878,11 +2878,11 @@
      "dengmao": {
       "class": "outlaw",
       "traits": [
-       "charge_aim",
+       "ambush_crit",
        "do_or_die"
       ],
       "learn": [
-       "charge_aim",
+       "ambush_crit",
        "do_or_die"
       ],
       "trait_at": {}
@@ -2944,10 +2944,10 @@
      "zhangchun": {
       "class": "royal_guard",
       "traits": [
-       "charge_aim"
+       "pursuit"
       ],
       "learn": [
-       "charge_aim"
+       "pursuit"
       ],
       "trait_at": {}
      },
@@ -2955,11 +2955,11 @@
       "class": "royal_guard",
       "traits": [
        "charge",
-       "charge_aim"
+       "exposed_gap"
       ],
       "learn": [
        "charge",
-       "charge_aim"
+       "exposed_gap"
       ],
       "trait_at": {}
      },
@@ -2967,10 +2967,10 @@
       "class": "royal_guard",
       "traits": [
        "spirit_prep",
-       "charge_aim"
+       "opening"
       ],
       "learn": [
-       "charge_aim",
+       "opening",
        "spirit_prep"
       ],
       "trait_at": {}
@@ -3102,10 +3102,10 @@
      "houcheng": {
       "class": "royal_guard",
       "traits": [
-       "charge_aim"
+       "opening"
       ],
       "learn": [
-       "charge_aim"
+       "opening"
       ],
       "trait_at": {}
      },
@@ -3274,11 +3274,11 @@
       "class": "royal_guard",
       "traits": [
        "charge",
-       "charge_aim"
+       "breakthrough"
       ],
       "learn": [
        "charge",
-       "charge_aim"
+       "breakthrough"
       ],
       "trait_at": {}
      },
@@ -3286,10 +3286,10 @@
       "class": "royal_guard",
       "traits": [
        "guard_prep",
-       "charge_aim"
+       "opening"
       ],
       "learn": [
-       "charge_aim",
+       "opening",
        "guard_prep"
       ],
       "trait_at": {}
@@ -3559,10 +3559,10 @@
      "liyi": {
       "class": "royal_guard",
       "traits": [
-       "charge_aim"
+       "opening"
       ],
       "learn": [
-       "charge_aim"
+       "opening"
       ],
       "trait_at": {}
      },
@@ -3874,7 +3874,7 @@
      "troop_hubao": {
       "traits": [
        "dash",
-       "charge_aim_2"
+       "charge_2"
       ]
      },
      "troop_highland_catapult": {
@@ -4314,15 +4314,15 @@
    "stage": 1,
    "opponent": false,
    "section": 8,
-   "setup": "전장. 주장 a = 친위대 40레벨 [질주, 위압]. 부관 = 군사 능력치 10 [팔진도, 화공], 장비 백우선(백출).",
+   "setup": "전장. 주장 a = 친위대 40레벨 [기습, 위압]. 부관 = 군사 능력치 10 [팔진도, 화공], 장비 백우선(백출).",
    "action": "traitsOf(a)·skillsOf(a)를 읽는다.",
    "expect": {
     "traits": [
      "accuracy_up",
+     "charge_aim",
      "eight_formation",
      "fire",
      "firecraft",
-     "gallop",
      "intimidate"
     ],
     "lacks": "half_cost",
@@ -4331,7 +4331,7 @@
      "eightfold"
     ]
    },
-   "calc": "8.4절 공유 예시: 관우 traits = {공격명중률증가(무료), 질주, 위압, 팔진도, 화공, 화계(부관 무료)}. 부관 장비 백우선의 백출은 공유하지 않는다(8.1절). 초열(화계)·팔진도(eightfold) 기술이 생긴다.",
+   "calc": "8.4절 공유 예시: 관우 traits = {공격명중률증가(무료), 기습, 위압, 팔진도, 화공, 화계(부관 무료)}. 부관 장비 백우선의 백출은 공유하지 않는다(8.1절). 초열(화계)·팔진도(eightfold) 기술이 생긴다.",
    "doc": "rules-systems.md 8.1·8.4절 / ver6_concept.md 5절",
    "decisions": [
     "D-217",

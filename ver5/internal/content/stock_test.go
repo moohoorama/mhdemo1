@@ -114,7 +114,7 @@ func TestNewStockInTheRealStory(t *testing.T) {
 			"manual_ward_physical", "manual_ward_magic", "manual_xushi", "manual_fire_arrow_art", "manual_extend_prep", "manual_agility_increase", "manual_close_shot", "manual_pierce", "manual_venom", "manual_shift_blame", "manual_spell_disarm", "manual_spell_seal",
 			"manual_charge", "manual_confusion_debate", "manual_deep_scheme", "manual_dense_fire", "manual_ethical_renewal", "manual_fire_god", "manual_flying_general", "manual_mobile_tactics", "manual_morale_increase", "manual_opening", "manual_shield_art", "manual_still_recovery", "manual_stratagem", "manual_strict_order", "manual_suppressing_shot_xhy"},
 		"explore17/xudu_tavern":                      {"barley", "dry_ration", "fine_liquor"},
-		"explore18/xiapi":                            {"manual_vanguard", "manual_pursuit", "manual_horse_archery", "manual_missile_immunity"},
+		"explore18/xiapi":                            {"manual_vanguard", "manual_pursuit", "manual_horse_archery"},
 		"explore19_ye/weapons_iron":                  {"iron_sword", "iron_spear", "long_bow", "leather_gloves", "bronze_armor", "leather_clothes"},
 		"explore19_ye/ye":                            {"manual_four_generations", "manual_tenacity", "manual_retaliate", "manual_noble_house"},
 		"explore22_xiangyang/xiangyang":              {"manual_blood_pay", "manual_diamond", "manual_taoism", "manual_mind_aura"},

@@ -275,6 +275,7 @@ type Trait struct {
 	Stage        int      `json:",omitempty"` // enhancement stage (1, 2, 3); 0 for single-tier traits
 	MinClassTier int      `json:",omitempty"` // minimum class tier required to learn (0=초급, 1=중급, 2=고급)
 	ClassOnly    []string `json:",omitempty"` // optional class ids allowed to learn this stage (e.g. siege_engine for ranged splash upgrades)
+	Deprecated   bool     `json:",omitempty"` // still works for whoever has it (old saves), but no officer, class, gear or shop gives it and random mode never draws it
 }
 type Skill struct {
 	Name, Desc    string
@@ -829,7 +830,7 @@ type Data struct {
 // Migration is how a save made under the rules before the ver6 growth reform is carried over (core migrateV6,
 // rules-systems.md 12절): the traits the reform took out of the data, each with the trait it merged into ("" for
 // none), and what traits cost before it, for the refund of one a save loses (the larger of that and LearnCost).
-// It stays as written when the traits change again.
+// A trait dropped later is added too: a save of the current rules turns it the same way (core currentTraits).
 type Migration struct {
 	Removed map[string]string `json:",omitempty"`
 	OldCost map[string]int    `json:",omitempty"`

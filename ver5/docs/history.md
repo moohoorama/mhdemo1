@@ -1,3 +1,21 @@
+## 2026-12-22 기병 특성·전술 이름·새 기습·장수 고유 특성 재배정
+
+- assets/data/classes.json: 경기병 책략회피→물리피해감소, 중기병 물리피해감소→대각공격 — 기병에게 대각공격을 주고, 궁기병도 이어받아 쓸모 있는 특성으로 채우려고. 친위대는 그대로.
+- assets/data/traits.json: 공격술·방어술·심법·신법·투혼을 공격전술·방어전술·책략전술·기동전술·지휘전술로, 옛 기동전술은 기동전, 대기병 전술은 대기병으로 — 병법치 비례 다섯을 "전술" 한 묶음으로. 물리피해감소 2단계는 중급부터(초급이 1단계를 가르치므로). 기습은 걸은 칸당 피해 +3%p·명중 +3%p, 2단계는 칸당 방어력 6% 무시 추가. 질주 삭제 — 관우가 약해서.
+- assets/data/characters.json, characters_story.json: 기습은 관우·장료·감녕만. 하후돈 전의, 하후연·후성·양회·조잠·하후은·이이 개전, 문추 일기당천, 장합 지리활용, 조순 돌파, 마대 급소, 장임·마충·등무 난전, 맹달 반전, 이숙 허점, 장순·뇌정 추살, 호표기 돌격 2단계. 방덕 물리피해감소→원거리 위력(경기병 학습 목록과 겹쳐서).
+- assets/data/migration.json, internal/core/api.go(`currentTraits`): 옛 저장의 질주는 같은 단계의 기습이 됨 — 배운 특성을 잃지 않게.
+- internal/content/vocab.go, internal/core/combat.go, rules.go: `charge_damage`·`charge_pierce` 추가, `charge_power`·`gallop_*` 삭제. 기습은 명령한 공격의 모든 타격에 붙고 반격·협동·요극에는 붙지 않음.
+- internal/core·autoplay 시험, testdata/v6, docs/logic-*.md, docs/data-item.md, docs/ver6: 위에 맞춤. 결과 폴더 result/20261222/cavalry-tactics-ambush-traits/.
+
+## 2026-12-22 필살 특성 폐기
+
+- internal/content/content.go: `Trait.Deprecated` 추가 — 옛 저장에서는 동작하되 새로 얻을 수 없는 특성을 표시하려고.
+- assets/data/traits.json: 필살에 `Deprecated` — 사용자가 폐기하기로 한 특성.
+- assets/data/shops.json: 하비 도구점에서 필살 병법서를 뺌 — 유일한 획득처. 아이템 자체는 옛 저장을 위해 남김.
+- internal/content/randomize.go, assets/data/random_seeds.json: 폐기 특성을 장수·장비·병법서 추첨에서 모두 제외, `ExcludedUniques`에서 필살 삭제 — 장비와 병법서로는 여전히 나오던 것을 막는다. 후보가 줄어 같은 시드라도 장비·병법서 결과가 전과 달라진다.
+- internal/content/deprecated_trait_test.go: 새 시험(기본 데이터·무작위 시드 100개). stock_test.go, internal/core/shop_advert_test.go: 하비 판매 목록 갱신. internal/core/equipment_advice_test.go: 사모에 연전이 나오는 시드로 교체(추첨 결과가 바뀌어서). internal/core/v6_x_sources_test.go: 획득처 점검에서 폐기 특성 제외.
+- docs/logic-traits.md, docs/ver6/rules-systems.md, docs/ver6/rules-traits.md: 위 내용 반영. 결과 폴더 result/20261222/deprecate-deadly-trait/.
+
 ## 2026-12-21 연의 26장 양양 성문 앞 연출 원복
 
 - assets/scenes/ch26.json, tools/scene_beats/xiangyang_gate.py, tools/scene_beats/xiangyang_plan/sim.js: 아래 피란과 엄호 수정 전의 장면, 밝기와 생성기를 복원 — 병력의 잦은 정지와 급격한 방향 전환, 조운과 장비의 부자연스러운 기마 동선을 되돌린다.

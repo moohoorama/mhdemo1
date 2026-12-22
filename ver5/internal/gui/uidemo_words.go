@@ -38,7 +38,7 @@ func demoWords(d *Demo) error {
 			d.g.say(e(), "침식")
 		case 480:
 			d.g.sayMoney(a(), 50)
-			d.g.say(a(), "학습: 공격술")
+			d.g.say(a(), "학습: 공격전술")
 		case 550:
 			d.g.say(a(), "상태 회복")
 			d.g.say(a(), "HP +40")

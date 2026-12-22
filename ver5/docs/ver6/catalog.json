@@ -445,7 +445,7 @@
      "id": "physical_ward_2",
      "stage": 2,
      "cost": 1000,
-     "minTier": 2,
+     "minTier": 1,
      "summary": "−20%p",
      "fx": {
       "physical_ward": 0.2
@@ -552,7 +552,13 @@
    "sources": [
     "officer:화웅",
     "officer:안량",
-    "manual"
+    "manual",
+    "officer:하후연",
+    "officer:후성",
+    "officer:양회",
+    "officer:조잠",
+    "officer:하후은",
+    "officer:이이"
    ],
    "domain": "A",
    "bundle": 2,
@@ -588,7 +594,9 @@
     "officer:문추",
     "officer:장료",
     "npc:추격조",
-    "manual"
+    "manual",
+    "officer:장순",
+    "officer:뇌정"
    ],
    "domain": "A",
    "bundle": 2,
@@ -630,7 +638,7 @@
   },
   {
    "id": "anti_cavalry",
-   "name": "대기병 전술",
+   "name": "대기병",
    "status": "개편",
    "group": "조건부 피해",
    "stages": [
@@ -680,7 +688,10 @@
     "officer:엄안",
     "officer:뇌동",
     "npc:험지 길막기 조",
-    "manual"
+    "manual",
+    "officer:장임",
+    "officer:마충",
+    "officer:등무"
    ],
    "domain": "A",
    "bundle": 2,
@@ -737,47 +748,6 @@
    ]
   },
   {
-   "id": "gallop",
-   "name": "질주",
-   "status": "신설",
-   "group": "피해 증감",
-   "stages": [
-    {
-     "id": "gallop",
-     "stage": 1,
-     "cost": 1000,
-     "minTier": 0,
-     "summary": "명령한 물리 공격의 첫 타에서 이번 차례 걸은 칸당 대상 방어력 3% 관통",
-     "fx": {
-      "gallop_pierce": 0.03
-     },
-     "learnable": true
-    },
-    {
-     "id": "gallop_2",
-     "stage": 2,
-     "cost": 1000,
-     "minTier": 1,
-     "summary": "칸당 관통 5%, 첫 타 명중률 칸당 +3%p",
-     "fx": {
-      "gallop_pierce": 0.05,
-      "gallop_accuracy": 3
-     },
-     "learnable": true
-    }
-   ],
-   "sources": [
-    "officer:관우",
-    "manual"
-   ],
-   "domain": "A",
-   "bundle": 2,
-   "doc": "ver6_concept.md §7 관우의 위압·질주·격파·속공",
-   "decisions": [
-    "D-130"
-   ]
-  },
-  {
    "id": "vital_strike",
    "name": "급소",
    "status": "개편",
@@ -797,7 +767,8 @@
    ],
    "sources": [
     "officer:이엄",
-    "manual"
+    "manual",
+    "officer:마대"
    ],
    "domain": "A",
    "bundle": 2,
@@ -924,7 +895,8 @@
     "officer:위연",
     "officer:뇌동",
     "officer:화웅",
-    "manual"
+    "manual",
+    "officer:문추"
    ],
    "domain": "A",
    "bundle": 1,
@@ -1150,9 +1122,10 @@
      "stage": 1,
      "cost": 1000,
      "minTier": 0,
-     "summary": "이번 차례 이동한 칸당 물리 명중 +3%p",
+     "summary": "명령한 직접 물리 공격: 이번 차례 걸은 칸당 피해 +3%p, 명중 +3%p",
      "fx": {
-      "charge_accuracy": 3
+      "charge_accuracy": 3,
+      "charge_damage": 0.03
      },
      "learnable": true
     },
@@ -1161,25 +1134,19 @@
      "stage": 2,
      "cost": 1000,
      "minTier": 1,
-     "summary": "1단계 + 걸은 칸당 공격력 +4%(다음 자기 차례 시작까지, 반격 포함)",
+     "summary": "1단계 + 걸은 칸당 대상 방어력 6% 무시",
      "fx": {
       "charge_accuracy": 3,
-      "charge_power": 0.04
+      "charge_damage": 0.03,
+      "charge_pierce": 0.06
      },
      "learnable": true
     }
    ],
    "sources": [
-    "officer:마대",
-    "officer:맹달",
-    "officer:장임",
+    "officer:관우",
     "officer:장료",
-    "officer:장합",
-    "officer:하후돈",
-    "officer:하후연",
-    "officer:문추",
     "officer:감녕",
-    "npc:측면 조",
     "manual"
    ],
    "domain": "A",
@@ -1345,7 +1312,7 @@
   },
   {
    "id": "mobile_tactics",
-   "name": "기동전술",
+   "name": "기동전",
    "status": "유지",
    "group": "피해 증감",
    "stages": [
@@ -1416,7 +1383,7 @@
   },
   {
    "id": "mp_attack",
-   "name": "공격술",
+   "name": "공격전술",
    "status": "신설",
    "group": "병법치",
    "stages": [
@@ -1445,7 +1412,7 @@
   },
   {
    "id": "mp_defense",
-   "name": "방어술",
+   "name": "방어전술",
    "status": "신설",
    "group": "병법치",
    "stages": [
@@ -1474,7 +1441,7 @@
   },
   {
    "id": "mp_agility",
-   "name": "신법",
+   "name": "기동전술",
    "status": "신설",
    "group": "병법치",
    "stages": [
@@ -1503,7 +1470,7 @@
   },
   {
    "id": "mp_morale",
-   "name": "투혼",
+   "name": "지휘전술",
    "status": "신설",
    "group": "병법치",
    "stages": [
@@ -1532,7 +1499,7 @@
   },
   {
    "id": "mp_mind",
-   "name": "심법",
+   "name": "책략전술",
    "status": "신설",
    "group": "병법치",
    "stages": [
@@ -3871,7 +3838,8 @@
     "officer:고순",
     "officer:안량",
     "officer:서황",
-    "manual"
+    "manual",
+    "officer:조순"
    ],
    "domain": "C",
    "bundle": 1,
@@ -4819,7 +4787,8 @@
    ],
    "sources": [
     "officer:법정",
-    "manual"
+    "manual",
+    "officer:장합"
    ],
    "domain": "D",
    "bundle": 2,
@@ -6515,7 +6484,8 @@
    ],
    "sources": [
     "manual",
-    "random"
+    "random",
+    "officer:하후돈"
    ],
    "domain": "B",
    "bundle": 3,
@@ -6546,7 +6516,8 @@
    ],
    "sources": [
     "manual",
-    "random"
+    "random",
+    "officer:맹달"
    ],
    "domain": "C",
    "bundle": 4,
@@ -6608,7 +6579,8 @@
    ],
    "sources": [
     "manual",
-    "random"
+    "random",
+    "officer:이숙"
    ],
    "domain": "C",
    "bundle": 4,
@@ -6843,7 +6815,7 @@
   },
   {
    "id": "anti_cavalry_2",
-   "name": "대기병 전술 2단계",
+   "name": "대기병 2단계",
    "to": "anti_cavalry",
    "reason": "S2"
   },
@@ -6906,12 +6878,24 @@
    "name": "유계 2단계",
    "to": "spell_leech",
    "reason": "S2"
+  },
+  {
+   "id": "gallop",
+   "name": "질주",
+   "to": "charge_aim",
+   "reason": "기습 하나로 합침(2026-12-22)"
+  },
+  {
+   "id": "gallop_2",
+   "name": "질주 2단계",
+   "to": "charge_aim_2",
+   "reason": "기습 하나로 합침(2026-12-22)"
   }
  ],
  "summary": {
   "traits": 195,
-  "stages": 261,
-  "learnableStages": 232,
+  "stages": 259,
+  "learnableStages": 230,
   "equipOnlyStages": 29,
   "equipOnlyTraits": 16,
   "removedStageIds": 42,

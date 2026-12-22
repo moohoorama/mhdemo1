@@ -86,19 +86,19 @@ func floorDown(x float64) int { return int(math.Floor(x + 1e-9)) }
 
 // coefficients are what the five battle stats are multiplied by: 1 plus every raise and fall of that stat, added
 // together (its increase traits, buffs and debuffs, the spell points held, and for attack and defense who stands
-// around, the walk, low HP and 진지고수), so that none multiplies another.
+// around, low HP and 진지고수), so that none multiplies another.
 func (e *Engine) coefficients(u *Unit, maxHP, maxMP int) (k [5]float64) {
 	p := float64(min(max(u.MP, 0), maxMP)) // spell points past the max count as the max
 	for i, stat := range statNames {
 		k[i] = 1 + e.fx(u, content.FxStatIncrease+stat) + float64(u.Status[stat].Value)/100 + e.fx(u, content.FxMPStat+stat)*p
 	}
-	if u.HP > 0 { // standing on the field: who is around, how far it walked
+	if u.HP > 0 { // standing on the field: who is around
 		foes, allies := e.around(u, false), e.around(u, true)
 		n := e.fx(u, content.FxOutnumbered)*float64(foes) + e.fx(u, content.FxCompanions)*float64(allies)
 		if allies == 0 {
 			n += e.fx(u, content.FxLone)
 		}
-		k[0] += n + e.fx(u, content.FxChargePower)*float64(e.walked(u))
+		k[0] += n
 		k[1] += n + e.fx(u, content.FxFormationDefense)*float64(allies) + e.fx(u, content.FxSurroundedDefense)*float64(foes)
 	}
 	if n := e.fx(u, content.FxLowHPStats); n > 0 && u.HP > 0 {

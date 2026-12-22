@@ -1,7 +1,7 @@
 
 package core
 
-// 영역 A — 방어력 관통(관통·질주)과 빗나간 타격의 피해(급소).
+// 영역 A — 방어력 관통(관통·기습)과 빗나간 타격의 피해(급소).
 // 관통 p는 K가 아니라 D에 걸린다(rules-traits.md 0.2: D = D0 × (1 − p)). 평지·지형 배율 1이면
 // base = A − D0 × (1 − p) + (레벨 + 10) × 20 = B0 + p × D0 이므로 기대 피해 = floor((B0 + p × D0) × K).
 // B0은 관통을 뺀 대조의 기본 피해, D0은 대상의 전투 방어력(h.stats)이다. 장비가 주는 관통은 대조에서
@@ -65,29 +65,29 @@ func TestV6A_Pierce(t *testing.T) {
 		v6aPierced(t, x, "counter", B0, h.stats("E").Defense, b.Damage)
 	})
 
-	// 질주 1단계: 명령한 물리 공격의 첫 타에 이번 차례 걸은 칸당 3%. 4칸.
-	t.Run("A-gallop-1", func(t *testing.T) {
-		x := v6Expect(t, "A-gallop-1")
-		h := v6aDuel(t, v6Unit{X: 1, Y: 6, Traits: []string{"gallop"}}, v6Unit{X: 6, Y: 6})
+	// 기습 1단계: 명령한 물리 공격에 이번 차례 걸은 칸당 피해 +3%p. 4칸, 관통 없음.
+	t.Run("A-charge_aim-4", func(t *testing.T) {
+		x := v6Expect(t, "A-charge_aim-4")
+		h := v6aDuel(t, v6Unit{X: 1, Y: 6, Traits: []string{"charge_aim"}}, v6Unit{X: 6, Y: 6})
 		h.move("a", 5, 6)
 		require.Equal(t, x.Int("steps"), h.unit("a").Steps)
-		B0 := h.baseWithout("a", "d", "", func(f *v6H) { f.forget("a", "gallop") })
+		B0 := h.baseWithout("a", "d", "", func(f *v6H) { f.forget("a", "charge_aim") })
 		v6aPierced(t, x, "first", B0, h.stats("d").Defense, v6aFirst(t, h).Damage)
 	})
 
-	// 2단계: 칸당 5%와 첫 타 명중 칸당 +3%p. 둘째 타는 관통·명중 가산 없음.
-	// 같은 경보병끼리라 기본 명중 80, 4칸이면 첫 타 92: 명중 난수 91은 첫 타만, 92는 둘 다 빗나간다.
-	t.Run("A-gallop-2", func(t *testing.T) {
-		x := v6Expect(t, "A-gallop-2")
+	// 2단계: 칸당 관통 6%를 더하고, 피해·명중·관통이 연속공격의 두 타 모두에 붙는다.
+	// 같은 경보병끼리라 기본 명중 80, 4칸이면 92: 명중 난수 91은 둘 다 맞고, 92는 둘 다 빗나간다.
+	t.Run("A-charge_aim-5", func(t *testing.T) {
+		x := v6Expect(t, "A-charge_aim-5")
 		setup := func(hit int) *v6H {
-			h := v6aDuel(t, v6Unit{X: 1, Y: 6, Traits: []string{"gallop_2"}}, v6Unit{X: 6, Y: 6})
+			h := v6aDuel(t, v6Unit{X: 1, Y: 6, Traits: []string{"charge_aim_2"}}, v6Unit{X: 6, Y: 6})
 			h.pin(rollDouble, 0)
 			h.pin(rollHit, hit)
 			h.move("a", 5, 6)
 			return h
 		}
 		h := setup(0)
-		B0 := h.baseWithout("a", "d", "", func(f *v6H) { f.forget("a", "gallop_2") })
+		B0 := h.baseWithout("a", "d", "", func(f *v6H) { f.forget("a", "charge_aim_2") })
 		D0 := h.stats("d").Defense
 		bs := v6aLanded(t, h, h.attack("a", "d"), "a", "d")
 		require.Len(t, bs, 2)
@@ -104,14 +104,14 @@ func TestV6A_Pierce(t *testing.T) {
 		}
 	})
 
-	// 검증설계 추가 사례: 6칸, 질주 2단계, 청룡언월도(관통 10%) — 첫 타 관통 0.05×6 + 0.1 = 0.4, 명중 +18%p,
-	// 둘째 타는 무기 관통 0.1만. 대상은 물리피해감소 1단계(−0.1). 장창병끼리라 기본 명중 80 → 첫 타 98.
-	t.Run("A-gallop-3", func(t *testing.T) {
-		x := v6Expect(t, "A-gallop-3")
+	// 검증설계 추가 사례: 6칸, 기습 2단계, 청룡언월도(관통 10%) — 두 타 모두 관통 0.06×6 + 0.1 = 0.46, 명중 +18%p,
+	// 피해 +0.18. 대상은 물리피해감소 1단계(−0.1). 장창병끼리라 기본 명중 80 → 98.
+	t.Run("A-charge_aim-6", func(t *testing.T) {
+		x := v6Expect(t, "A-charge_aim-6")
 		setup := func(hit int) *v6H {
 			// 검증 역할(P-321): 청룡언월도의 순발 +1로 순발비가 1을 넘어 자연 명중이 80이 아니었다. 대상에게 같은
 			// 순발 +1(군마, 특성 없음)을 주어 순발비 1·자연 명중 80으로 맞춘다. 예상값은 그대로.
-			h := v6aDuel(t, v6Unit{Class: "pikeman", X: 1, Y: 6, Traits: []string{"gallop_2"}, Equip: []string{"qinglong_blade"}},
+			h := v6aDuel(t, v6Unit{Class: "pikeman", X: 1, Y: 6, Traits: []string{"charge_aim_2"}, Equip: []string{"qinglong_blade"}},
 				v6Unit{Class: "pikeman", X: 8, Y: 6, Traits: []string{"physical_ward"}, Equip: []string{"war_horse"}})
 			h.status("a", "speed", 3, 2)
 			h.pin(rollDouble, 0)
@@ -123,7 +123,7 @@ func TestV6A_Pierce(t *testing.T) {
 		require.Equal(t, x.Int("steps"), h.unit("a").Steps)
 		D0 := h.stats("d").Defense
 		Bw := h.baseWithout("a", "d", "", func(f *v6H) {
-			f.forget("a", "gallop_2")
+			f.forget("a", "charge_aim_2")
 			f.forget("d", "physical_ward")
 		})
 		B0 := Bw - x.Float("blade_pierce")*float64(D0)

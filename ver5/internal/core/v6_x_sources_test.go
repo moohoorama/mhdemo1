@@ -154,7 +154,7 @@ func TestV6X_ManualSources(t *testing.T) {
 		}
 		var none []string
 		for g := range learnable {
-			if !sourced[g] {
+			if !sourced[g] && !d.Traits[g].Deprecated {
 				none = append(none, g)
 			}
 		}

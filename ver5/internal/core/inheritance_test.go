@@ -17,7 +17,7 @@ func TestStoryInheritance(t *testing.T) {
 		level               int
 		learned             []string
 	}{
-		{"guanyu", "guanxing", "c39r-join-guanxing", 39, []string{"gallop", "crush"}},
+		{"guanyu", "guanxing", "c39r-join-guanxing", 39, []string{"charge_aim", "crush"}},
 		{"zhangfei", "zhangbao_shu", "c39r-join-zhangbao", 65, []string{"hundred_foes"}},
 	} {
 		t.Run(tc.child, func(t *testing.T) {

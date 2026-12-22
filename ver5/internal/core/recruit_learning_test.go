@@ -34,7 +34,7 @@ func TestRecruitLearning(t *testing.T) {
 		{"fazheng", 30, "earth earthcraft spread"},
 		{"yanyan", 32, "ambush_crit range_power physical_power"},
 		{"wuyi", 33, "stone_mark emplaced_reach range_shot"},
-		{"madai", 34, "charge_aim pursuit crush fire_arrow_art"},
+		{"madai", 34, "vital_strike pursuit crush fire_arrow_art"},
 		{"liyan", 34, "spell_lower_defense weak_point diagonal vital_strike"},
 		{"wangping", 36, "iron_lock hold_ground physical_power physical_power_2"},
 	} {

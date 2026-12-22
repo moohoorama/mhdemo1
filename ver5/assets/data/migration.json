@@ -42,7 +42,9 @@
    "castle_mind_2": "castle_mind",
    "lasting_buffs_2": "lasting_buffs",
    "venom_2": "venom",
-   "spell_leech_2": "spell_leech"
+   "spell_leech_2": "spell_leech",
+   "gallop": "charge_aim",
+   "gallop_2": "charge_aim_2"
   },
   "OldCost": {
    "accuracy_up": 500,

@@ -1152,6 +1152,6 @@ func TestV6B_CivilMartial(t *testing.T) {
 		h.setMP("u", x.Int("mp"))
 		z := h.stats("z")
 		assert.Equal(t, v6bScaled(blend(z.Attack, z.Mind, x.Float("share")), x.Float("attack_k")), h.stats("u").Attack, "평균 뒤 약화 −0.2")
-		assert.Equal(t, v6bScaled(z.Mind, x.Float("mind_k")), h.stats("u").Mind, "심법은 계수에, 평균은 기본 수치로")
+		assert.Equal(t, v6bScaled(z.Mind, x.Float("mind_k")), h.stats("u").Mind, "책략전술은 계수에, 평균은 기본 수치로")
 	})
 }

@@ -2,7 +2,7 @@
 package core
 
 // 영역 A — 피해 계수 K의 가산·감산 항목(rules-traits.md 0.4): 물리피해증가·물리피해감소·기세·약점공략과
-// 조건부 가산(개전·추살·낙봉·대기병 전술·난전·원거리 위력·밀집사격·기동전술)·안하무인.
+// 조건부 가산(개전·추살·낙봉·대기병·난전·원거리 위력·밀집사격·기동전)·안하무인.
 // 물리피해증가 1~3은 시범(v6_p_pilot_test.go)에서 옮긴 것이다(같은 사례·같은 기대값).
 
 import (
@@ -404,7 +404,7 @@ func TestV6A_Condition(t *testing.T) {
 		v6aK(t, x, "first", B, v6aFirst(t, h).Damage)
 	})
 
-	// 대기병 전술: 기병(mounted) 대상 물리 +0.3, 반격에도.
+	// 대기병: 기병(mounted) 대상 물리 +0.3, 반격에도.
 	t.Run("A-anti_cavalry-1", func(t *testing.T) {
 		x := v6Expect(t, "A-anti_cavalry-1")
 		h := v6aDuel(t, v6Unit{X: 5, Y: 6, Traits: []string{"anti_cavalry"}}, v6Unit{Class: "light_cavalry", X: 6, Y: 6})
@@ -425,7 +425,7 @@ func TestV6A_Condition(t *testing.T) {
 		}
 	})
 
-	// 걸어 온 기병(기동전술 −0.1)과 물리피해감소 2단계 −0.2에 대기병 전술 +0.3·물리피해증가 +0.1.
+	// 걸어 온 기병(기동전 −0.1)과 물리피해감소 2단계 −0.2에 대기병 +0.3·물리피해증가 +0.1.
 	t.Run("A-anti_cavalry-3", func(t *testing.T) {
 		x := v6Expect(t, "A-anti_cavalry-3")
 		h := v6Arena(t)
@@ -604,7 +604,7 @@ func TestV6A_Condition(t *testing.T) {
 		v6aK(t, x, "first", B, b.Damage)
 	})
 
-	// 기동전술: 걸은 뒤 다음 자기 차례까지 받는 물리 −0.1, 2단계는 주는 물리 +0.1.
+	// 기동전: 걸은 뒤 다음 자기 차례까지 받는 물리 −0.1, 2단계는 주는 물리 +0.1.
 	t.Run("A-mobile_tactics-1", func(t *testing.T) {
 		x := v6Expect(t, "A-mobile_tactics-1")
 		h := v6Arena(t)

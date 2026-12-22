@@ -35,13 +35,12 @@ func (e *Engine) walked(u *Unit) int { return u.Steps + u.LastSteps }
 // from (a counter's, an assist's, a guard's; zero is 1), shares added to and taken off it, whether it is critical
 // and the attack's second strike, whether it answers the target's attack (a counter or a guard: 반격피해감소),
 // whether it belongs to the attack its striker was ordered to make (요극 included: 보복), whether it is that
-// attack's first physical blow (요극 not: 질주) and whether it is its first blow on the target it was aimed at (재기,
-// 격려). Besides K: whether it is a counter (반전 is spent on one), a certain critical (반전) and a blow of a basic
+// attack's first blow on the target it was aimed at (재기, 격려). Besides K: whether it is a counter (반전 is spent on one), a certain critical (반전) and a blow of a basic
 // attack (견제사격), and the turns a counter adds to the ailments it lays (the attacker loses one at its turn's end).
 type ext struct {
 	rule, plus, minus    float64
 	crit, second, answer bool
-	ordered, lead, aim   bool
+	ordered, aim         bool
 	counter, sure, basic bool
 	ailmentBonus         int
 }
@@ -56,7 +55,7 @@ func (x ext) base() float64 {
 // damage is the unrounded damage of the first blow of an attack u is ordered to make at v, no critical, before its
 // share and armor-like reductions.
 func (e *Engine) damage(u, v *Unit, s content.Skill) float64 {
-	return e.damageAt(u, v, s, ext{ordered: true, lead: true, aim: true})
+	return e.damageAt(u, v, s, ext{ordered: true, aim: true})
 }
 
 // damageAt is damage of a blow that also carries x: base × K with K = rule (half of it on a second strike) + every
@@ -86,8 +85,8 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 			defense = float64(max(1, floorDown(float64(e.baseStats(v)[1])*(kd+k)))) // 방패술 joins the defense coefficient against shots
 		}
 		pierce := e.fx(u, content.FxArmorPierce)
-		if x.lead {
-			pierce += e.fx(u, content.FxGallopPierce) * float64(u.Steps)
+		if x.ordered && !e.sweeping {
+			pierce += e.fx(u, content.FxChargePierce) * float64(u.Steps)
 		}
 		if pierce > 0 {
 			defense *= 1 - math.Min(1, pierce)
@@ -150,6 +149,9 @@ func (e *Engine) damageAt(u, v *Unit, s content.Skill, x ext) float64 {
 	} else if s.Kind == content.KindPhysical {
 		ranged := e.rangedAttack(u, v, s)
 		plus += e.fx(u, content.FxPhysicalPower)
+		if x.ordered && !e.sweeping {
+			plus += e.fx(u, content.FxChargeDamage) * float64(u.Steps)
+		}
 		minus += min(e.fx(v, content.FxPhysicalWard), 1)
 		if ranged {
 			minus += min(e.fx(v, content.FxRangedWard), 1)
@@ -324,8 +326,8 @@ func (e *Engine) hitChanceFor(u, v *Unit, s content.Skill, direct bool) float64 
 	return e.hitChanceAt(u, v, s, direct, direct)
 }
 
-// hitChanceAt is hitChanceFor of a blow that may be the first of an ordered physical attack (lead: 질주).
-func (e *Engine) hitChanceAt(u, v *Unit, s content.Skill, direct, lead bool) float64 {
+// hitChanceAt is hitChanceFor of a blow that may belong to the attack u was ordered to make (ordered: 기습).
+func (e *Engine) hitChanceAt(u, v *Unit, s content.Skill, direct, ordered bool) float64 {
 	R := e.data.Rules
 	h := float64(s.Hit)
 	if confused(u) && (s.Kind == content.KindPhysical || s.Kind == content.KindMagic || s.Kind == content.KindStatus) {
@@ -340,10 +342,9 @@ func (e *Engine) hitChanceAt(u, v *Unit, s content.Skill, direct, lead bool) flo
 		if confused(v) || e.has(u, content.FxRangedSure) && ranged {
 			return 100
 		}
-		h += curve(e.ratio(e.stats(u).Agility, e.stats(v).Agility), R.HitCurve) - float64(R.BasicAttack.Hit) - e.fx(v, content.FxEvade) + e.fx(u, content.FxAccuracy) +
-			e.fx(u, content.FxChargeAccuracy)*float64(u.Steps)
-		if lead {
-			h += e.fx(u, content.FxGallopAccuracy) * float64(u.Steps)
+		h += curve(e.ratio(e.stats(u).Agility, e.stats(v).Agility), R.HitCurve) - float64(R.BasicAttack.Hit) - e.fx(v, content.FxEvade) + e.fx(u, content.FxAccuracy)
+		if ordered {
+			h += e.fx(u, content.FxChargeAccuracy) * float64(u.Steps)
 		}
 		if direct && ranged && u.Steps >= 3 && e.mounted(u) && u.ActsIn(e.state.Turn, e.state.Army) {
 			h += e.fx(u, content.FxMountedShot)
@@ -656,7 +657,7 @@ func (e *Engine) strike(u, v *Unit, s content.Skill, b blow) (int, bool, bool) {
 	}
 	x := b.x
 	x.second = x.second || b.second
-	hit := float64(e.roll(rollHit, 100)) < e.effectiveHit(u, v, e.hitChanceAt(u, v, s, !b.derived, x.lead))
+	hit := float64(e.roll(rollHit, 100)) < e.effectiveHit(u, v, e.hitChanceAt(u, v, s, !b.derived, x.ordered && !e.sweeping))
 	crit, blocked := false, phys && !hit && e.physicalBlock(u, v, s)
 	if hit {
 		crit = x.sure || e.critForced(u, v, s)
@@ -924,8 +925,7 @@ func (e *Engine) attackOn(u, aim *Unit, vs []*Unit, s content.Skill, share map[s
 				continue
 			}
 			b := blow{share: share[v.ID], derived: derived, second: i == 1, x: x}
-			b.x.lead = i == 0 && x.ordered && !e.sweeping
-			b.x.aim = b.x.lead && v.ID == e.aimAt
+			b.x.aim = i == 0 && x.ordered && !e.sweeping && v.ID == e.aimAt
 			if i == 0 && v == aim && x.counter && u.Status[reversal].Turns > 0 {
 				delete(u.Status, reversal) // 반전 is spent on the counter's first blow, landed or not
 				b.x.sure = true
@@ -2127,7 +2127,7 @@ func (e *Engine) endFaction() {
 			e.standFast(u) // a unit left standing when its side ends the turn holds its ground too
 		}
 		u.WalkedLastTurn = u.Steps > 0
-		u.LastSteps, u.Steps = u.Steps, 0 // 돌진 and 기동 keep the walk through the other side's turn; 기습 counts only the unit's own
+		u.LastSteps, u.Steps = u.Steps, 0 // 기동전 keeps the walk through the other side's turn; 기습 counts only the unit's own
 		for _, k := range keys(u.Status) {
 			if k == "reprisal" {
 				delete(u.Status, k)

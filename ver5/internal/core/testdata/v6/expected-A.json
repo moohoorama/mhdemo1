@@ -1767,7 +1767,7 @@
    ],
    "stage": 1,
    "opponent": true,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 추살·대기병 전술 (5,6). E(적): 경기병 [50,50,50,50,50,120] 물리피해감소 1단계, 병력 = 최대/2 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). counter는 적 차례.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 추살·대기병 (5,6). E(적): 경기병 [50,50,50,50,50,120] 물리피해감소 1단계, 병력 = 최대/2 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). counter는 적 차례.",
    "action": "direct: a가 E를 일반 공격. counter: E가 a를 공격, a의 반격 첫 타.",
    "expect": {
     "direct": {
@@ -1780,7 +1780,7 @@
     }
    },
    "calc": "direct: 1 + 추살 0.3 + 대기병 0.3 − 0.1 = 1.5. counter: 0.5 + 0.6 − 0.1 = 1.0(추살은 모든 물리 타격).",
-   "doc": "rules-traits.md 0.4·1.1 추살·대기병 전술",
+   "doc": "rules-traits.md 0.4·1.1 추살·대기병",
    "decisions": [
     "D-115",
     "D-116"
@@ -1863,19 +1863,19 @@
   {
    "id": "A-anti_cavalry-1",
    "trait": "anti_cavalry",
-   "name": "대기병 전술",
+   "name": "대기병",
    "kind": "single",
    "related": [],
    "stage": 1,
    "opponent": false,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 대기병 전술 (5,6). d: 경기병 Lv20 [50…](mounted) (6,6). 난수: 명중 0, 치명 99, 연타 99(sure).",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 대기병 (5,6). d: 경기병 Lv20 [50…](mounted) (6,6). 난수: 명중 0, 치명 99, 연타 99(sure).",
    "action": "a가 d를 일반 공격한다.",
    "expect": {
     "first_k": 1.3,
     "first_at100": 130
    },
    "calc": "기병 대상 물리 +0.3 → 1.3(현행 1단계 0.15).",
-   "doc": "rules-traits.md 0.4·1.1 대기병 전술",
+   "doc": "rules-traits.md 0.4·1.1 대기병",
    "decisions": [
     "D-116"
    ],
@@ -1884,12 +1884,12 @@
   {
    "id": "A-anti_cavalry-2",
    "trait": "anti_cavalry",
-   "name": "대기병 전술",
+   "name": "대기병",
    "kind": "boundary",
    "related": [],
    "stage": 1,
    "opponent": false,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 대기병 전술 (5,6). E(적) (6,6): counter_mounted 경기병, counter_foot 경보병. 난수: 명중 0, 치명 99, 연타 99(sure). 적 차례.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 대기병 (5,6). E(적) (6,6): counter_mounted 경기병, counter_foot 경보병. 난수: 명중 0, 치명 99, 연타 99(sure). 적 차례.",
    "action": "E가 a를 일반 공격, a의 반격 첫 타.",
    "expect": {
     "counter_mounted": {
@@ -1901,8 +1901,8 @@
      "counter_at100": 50
     }
    },
-   "calc": "대기병 전술은 모든 물리 타격(반격 포함): 기병이면 0.5 + 0.3 = 0.8, 아니면 0.5.",
-   "doc": "rules-traits.md 1.1 대기병 전술(모든 물리 타격)",
+   "calc": "대기병은 모든 물리 타격(반격 포함): 기병이면 0.5 + 0.3 = 0.8, 아니면 0.5.",
+   "doc": "rules-traits.md 1.1 대기병(모든 물리 타격)",
    "decisions": [
     "D-116"
    ],
@@ -1911,7 +1911,7 @@
   {
    "id": "A-anti_cavalry-3",
    "trait": "anti_cavalry",
-   "name": "대기병 전술",
+   "name": "대기병",
    "kind": "combo",
    "related": [
     "physical_power",
@@ -1920,14 +1920,14 @@
    ],
    "stage": 1,
    "opponent": true,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 대기병 전술·물리피해증가 1단계 (3,6). E(적): 경기병 물리피해감소 2단계·기동전술 (8,6). 난수: 명중 0, 치명 99, 연타 99(sure). 아군 차례를 넘기고 적 차례에 E가 (4,6)으로 4칸 걷고 차례를 넘긴다.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 대기병·물리피해증가 1단계 (3,6). E(적): 경기병 물리피해감소 2단계·기동전 (8,6). 난수: 명중 0, 치명 99, 연타 99(sure). 아군 차례를 넘기고 적 차례에 E가 (4,6)으로 4칸 걷고 차례를 넘긴다.",
    "action": "아군 차례에 a가 E를 일반 공격한다.",
    "expect": {
     "first_k": 1.1,
     "first_at100": 110
    },
-   "calc": "E는 걸었으므로 다음 자기 차례까지 기동전술 −0.1. K = 1 + 0.3 + 0.1 − 0.2 − 0.1 = 1.1.",
-   "doc": "rules-traits.md 0.4 감산(기동전술)·1.1 대기병 전술·기동전술",
+   "calc": "E는 걸었으므로 다음 자기 차례까지 기동전 −0.1. K = 1 + 0.3 + 0.1 − 0.2 − 0.1 = 1.1.",
+   "doc": "rules-traits.md 0.4 감산(기동전)·1.1 대기병·기동전",
    "decisions": [
     "D-116"
    ],
@@ -2167,19 +2167,19 @@
   {
    "id": "A-mobile_tactics-1",
    "trait": "mobile_tactics",
-   "name": "기동전술",
+   "name": "기동전",
    "kind": "single",
    "related": [],
    "stage": 1,
    "opponent": false,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 기동전술 (3,6). E(적): 경보병 Lv20 능력치 전부 50 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). a가 (5,6)으로 2칸 걷고 아군 차례를 넘긴다.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 기동전 (3,6). E(적): 경보병 Lv20 능력치 전부 50 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). a가 (5,6)으로 2칸 걷고 아군 차례를 넘긴다.",
    "action": "적 차례에 E가 a를 일반 공격한다.",
    "expect": {
     "first_k": 0.9,
     "first_at100": 90
    },
    "calc": "a는 걸었으므로(Steps+LastSteps > 0) 다음 자기 차례까지 받는 물리 −0.1 → 0.9.",
-   "doc": "rules-traits.md 0.4 감산·1.1 기동전술",
+   "doc": "rules-traits.md 0.4 감산·1.1 기동전",
    "decisions": [
     "D-154"
    ],
@@ -2188,12 +2188,12 @@
   {
    "id": "A-mobile_tactics-2",
    "trait": "mobile_tactics",
-   "name": "기동전술",
+   "name": "기동전",
    "kind": "boundary",
    "related": [],
    "stage": 2,
    "opponent": false,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 기동전술 2단계 (3,6). d: 경보병 Lv20 능력치 전부 50 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure).",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 기동전 2단계 (3,6). d: 경보병 Lv20 능력치 전부 50 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure).",
    "action": "a가 (5,6)으로 걸어 d를 공격(walked). 다음 아군 차례에 걷지 않고 다시 공격(next_turn).",
    "expect": {
     "walked": {
@@ -2206,7 +2206,7 @@
     }
    },
    "calc": "2단계: 걸은 뒤 주는 물리 +0.1 → 1.1. 자기 차례 시작에 걸은 칸 초기화 → 걷지 않은 다음 공격 1.0.",
-   "doc": "rules-traits.md 1.1 기동전술(자기 차례 시작에 초기화)",
+   "doc": "rules-traits.md 1.1 기동전(자기 차례 시작에 초기화)",
    "decisions": [
     "D-154"
    ],
@@ -2215,7 +2215,7 @@
   {
    "id": "A-mobile_tactics-3",
    "trait": "mobile_tactics",
-   "name": "기동전술",
+   "name": "기동전",
    "kind": "combo",
    "related": [
     "physical_power",
@@ -2223,7 +2223,7 @@
    ],
    "stage": 2,
    "opponent": true,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 기동전술 2단계, 인내 상태 (3,6). E(적): 경보병 Lv20 능력치 전부 50 물리피해증가 1단계 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). a가 (5,6)으로 걷고 아군 차례를 넘긴다. 대조: 물리피해증가·기동전술·인내를 뺀 E→a, a→E B.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 기동전 2단계, 인내 상태 (3,6). E(적): 경보병 Lv20 능력치 전부 50 물리피해증가 1단계 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). a가 (5,6)으로 걷고 아군 차례를 넘긴다. 대조: 물리피해증가·기동전·인내를 뺀 E→a, a→E B.",
    "action": "적 차례에 E가 a를 일반 공격, a의 반격.",
    "expect": {
     "enemy_k": 0.7,
@@ -2231,8 +2231,8 @@
     "counter_k": 0.6,
     "counter_at100": 60
    },
-   "calc": "E→a: 1 + 0.1 − 기동전술 0.1 − 인내 0.3 = 0.7. a의 반격: 걸은 뒤라 0.5 + 0.1 = 0.6.",
-   "doc": "rules-traits.md 0.4·1.1 기동전술(다음 자기 차례 전까지 반격 포함)",
+   "calc": "E→a: 1 + 0.1 − 기동전 0.1 − 인내 0.3 = 0.7. a의 반격: 걸은 뒤라 0.5 + 0.1 = 0.6.",
+   "doc": "rules-traits.md 0.4·1.1 기동전(다음 자기 차례 전까지 반격 포함)",
    "decisions": [
     "D-154",
     "D-156"
@@ -2401,66 +2401,65 @@
    "go": "TestV6A_Pierce/A-armor_pierce-3"
   },
   {
-   "id": "A-gallop-1",
-   "trait": "gallop",
-   "name": "질주",
+   "id": "A-charge_aim-4",
+   "trait": "charge_aim",
+   "name": "기습",
    "kind": "single",
    "related": [],
    "stage": 1,
    "opponent": false,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 질주 1단계 (1,6). d: 경보병 Lv20 능력치 전부 50 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). a가 (5,6)으로 4칸 걷는다.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 기습 1단계 (1,6). d: 경보병 Lv20 능력치 전부 50 (6,6). 난수: 명중 0, 치명 99, 연타 99(sure). a가 (5,6)으로 4칸 걷는다.",
    "action": "a가 d를 일반 공격한다.",
    "expect": {
     "steps": 4,
-    "first_pierce": 0.12,
-    "first_k": 1.0,
-    "first_at100": 100
+    "first_pierce": 0.0,
+    "first_k": 1.12,
+    "first_at100": 112
    },
-   "calc": "명령한 공격 첫 타: 걸은 칸 4 × 0.03 = 0.12 → floor(B0 + 0.12×D0). 관통은 D에: base = A − D0×(1−p) + (레벨+10)×20 = B0 + p×D0. 기대 = floor((B0 + p×D0)×K), B0 = 관통을 뺀 대조, D0 = 대상 전투 방어력.",
-   "doc": "rules-traits.md 0.2·1.1 질주 / ver6_concept.md §7 관우",
+   "calc": "1단계 4칸: K 1 + 0.03×4 = 1.12, 관통 없음. 관통은 D에: base = B0 + p×D0. 기대 = floor((B0 + p×D0)×K).",
+   "doc": "rules-traits.md 1.1 기습",
    "decisions": [
-    "D-130"
+    "D-115"
    ],
-   "go": "TestV6A_Pierce/A-gallop-1"
+   "go": "TestV6A_Pierce/A-charge_aim-4"
   },
   {
-   "id": "A-gallop-2",
-   "trait": "gallop",
-   "name": "질주",
+   "id": "A-charge_aim-5",
+   "trait": "charge_aim",
+   "name": "기습",
    "kind": "boundary",
    "related": [],
    "stage": 2,
    "opponent": false,
-   "setup": "a: 경보병 Lv20 능력치 전부 50, 질주 2단계 (1,6). d: 경보병 Lv20 능력치 전부 50 (6,6). 연타 0(자연 10), 치명 99. a가 (5,6)으로 4칸 걷는다. damage: 명중 0. hits: 명중 난수 91·92를 각각 새 전장에서.",
+   "setup": "a: 경보병 Lv20 능력치 전부 50, 기습 2단계 (1,6). d: 경보병 Lv20 능력치 전부 50 (6,6). 연타 0(자연 10), 치명 99. a가 (5,6)으로 4칸 걷는다. damage: 명중 0. hits: 명중 난수 91·92를 각각 새 전장에서.",
    "action": "a가 d를 일반 공격한다(두 타).",
    "expect": {
-    "first_pierce": 0.2,
-    "second_pierce": 0.0,
+    "first_pierce": 0.24,
+    "second_pierce": 0.24,
     "hits_at_91": [
      "hit",
-     "miss"
+     "hit"
     ],
     "hits_at_92": [
      "miss",
      "miss"
     ],
-    "first_k": 1.0,
-    "first_at100": 100,
-    "second_k": 0.5,
-    "second_at100": 50
+    "first_k": 1.12,
+    "first_at100": 112,
+    "second_k": 0.62,
+    "second_at100": 62
    },
-   "calc": "2단계: 첫 타 관통 0.05×4 = 0.2, 명중 80 + 3×4 = 92. 둘째 타는 관통·명중 가산 없음 → B0×0.5, 명중 80. 난수 91: 첫 타 명중(91 < 92), 둘째 타 빗나감(91 ≥ 80). 92: 둘 다 빗나감. 관통은 D에: base = A − D0×(1−p) + (레벨+10)×20 = B0 + p×D0. 기대 = floor((B0 + p×D0)×K), B0 = 관통을 뺀 대조, D0 = 대상 전투 방어력.",
-   "doc": "rules-traits.md 0.5(질주 2단계 첫 타만)·1.1 질주·3절 질주 vs 둘째 타",
+   "calc": "2단계 4칸, 연속공격의 두 타 모두: 관통 0.24, 명중 92, K 1.12·0.62. 관통은 D에: base = B0 + p×D0. 기대 = floor((B0 + p×D0)×K).",
+   "doc": "rules-traits.md 1.1 기습",
    "decisions": [
-    "D-130",
-    "D-412"
+    "D-115"
    ],
-   "go": "TestV6A_Pierce/A-gallop-2"
+   "go": "TestV6A_Pierce/A-charge_aim-5"
   },
   {
-   "id": "A-gallop-3",
-   "trait": "gallop",
-   "name": "질주",
+   "id": "A-charge_aim-6",
+   "trait": "charge_aim",
+   "name": "기습",
    "kind": "combo",
    "related": [
     "armor_pierce",
@@ -2468,34 +2467,32 @@
    ],
    "stage": 2,
    "opponent": true,
-   "setup": "검증설계 추가 사례. a: 장창병 Lv20 [50…] 질주 2단계 + 청룡언월도, 이동력 +2 상태 (1,6). d(적): 장창병 Lv20 [50…] 물리피해감소 1단계 (8,6). 연타 0, 치명 99. a가 (7,6)으로 6칸 걷는다. damage: 명중 0. hits: 명중 97·98. 대조: 질주·물리피해감소를 뺀 Bw(검 관통 0.1 포함) → B0 = Bw − 0.1×D0.",
+   "setup": "검증설계 추가 사례. a: 장창병 Lv20 [50…] 기습 2단계 + 청룡언월도, 이동력 +2 상태 (1,6). d(적): 장창병 Lv20 [50…] 물리피해감소 1단계 (8,6). 연타 0, 치명 99. a가 (7,6)으로 6칸 걷는다. damage: 명중 0. hits: 명중 97·98. 대조: 기습·물리피해감소를 뺀 Bw(검 관통 0.1 포함) → B0 = Bw − 0.1×D0.",
    "action": "a가 d를 일반 공격한다(두 타).",
    "expect": {
     "steps": 6,
     "blade_pierce": 0.1,
-    "first_pierce": 0.4,
-    "second_pierce": 0.1,
+    "first_pierce": 0.46,
+    "second_pierce": 0.46,
     "hits_at_97": [
      "hit",
-     "miss"
+     "hit"
     ],
     "hits_at_98": [
      "miss",
      "miss"
     ],
-    "first_k": 0.9,
-    "first_at100": 90,
-    "second_k": 0.4,
-    "second_at100": 40
+    "first_k": 1.08,
+    "first_at100": 108,
+    "second_k": 0.58,
+    "second_at100": 58
    },
-   "calc": "첫 타 관통 0.05×6 + 0.1 = 0.4(합산), 명중 80 + 18 = 98. 둘째 타 무기 관통 0.1만, 명중 80. 첫 타 K = 1 − 0.1 = 0.9, 둘째 타 0.5 − 0.1 = 0.4. 난수 97: 첫 타만 명중, 98: 둘 다 빗나감. 관통은 D에: base = A − D0×(1−p) + (레벨+10)×20 = B0 + p×D0. 기대 = floor((B0 + p×D0)×K), B0 = 관통을 뺀 대조, D0 = 대상 전투 방어력.",
-   "doc": "rules-traits.md 0.14 질주 검산·1.1 질주·관통 / 검증설계.md 추가 사례 질주 강화",
+   "calc": "6칸: 관통 0.36 + 무기 0.1 = 0.46, 명중 98, K 1 + 0.18 − 0.1 = 1.08, 0.5 + 0.18 − 0.1 = 0.58. 관통은 D에: base = B0 + p×D0. 기대 = floor((B0 + p×D0)×K).",
+   "doc": "rules-traits.md 1.1 기습",
    "decisions": [
-    "D-130",
-    "D-411",
-    "D-412"
+    "D-115"
    ],
-   "go": "TestV6A_Pierce/A-gallop-3"
+   "go": "TestV6A_Pierce/A-charge_aim-6"
   },
   {
    "id": "A-vital_strike-1",
@@ -3198,13 +3195,13 @@
    "expect": {
     "own_turn": {
      "hit_chance": 89,
-     "attack_coeff": 1.12,
-     "attack_at100": 112
+     "attack_coeff": 1.0,
+     "attack_at100": 100
     },
     "enemy_turn": {
      "hit_chance": 80,
-     "attack_coeff": 1.12,
-     "attack_at100": 112
+     "attack_coeff": 1.0,
+     "attack_at100": 100
     },
     "next_turn": {
      "hit_chance": 80,
@@ -3212,7 +3209,7 @@
      "attack_at100": 100
     }
    },
-   "calc": "공격력 +0.04×3 = 0.12는 Steps+LastSteps로 다음 자기 차례 시작까지(적 차례 반격 포함). 명중 가산은 이번 차례 Steps만 → 적 차례 80. 자기 차례 시작에 초기화.",
+   "calc": "공격력은 걸은 칸과 무관하다. 명중 가산은 이번 차례 Steps만 → 적 차례와 다음 차례 80.",
    "doc": "rules-traits.md 0.8(기습 2단계)·1.1 기습(명중은 Steps, 공격력은 Steps+LastSteps)",
    "decisions": [
     "D-115"

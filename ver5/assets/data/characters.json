@@ -147,13 +147,13 @@
    "Level": 3,
    "Playable": true,
    "Traits": [
-    "gallop",
+    "charge_aim",
     "intimidate",
     "crush",
     "swiftness"
    ],
    "Learn": [
-    "gallop",
+    "charge_aim",
     "intimidate",
     "crush",
     "swiftness"
@@ -333,11 +333,11 @@
    ],
    "Level": 2,
    "Traits": [
-    "charge_aim",
+    "ambush_crit",
     "do_or_die"
    ],
    "Learn": [
-    "charge_aim",
+    "ambush_crit",
     "do_or_die"
    ],
    "Equipment": [
@@ -822,13 +822,13 @@
    "Traits": [
     "pursuit",
     "charge",
-    "charge_aim",
+    "lone_warrior",
     "crush"
    ],
    "Learn": [
     "pursuit",
     "charge",
-    "charge_aim",
+    "lone_warrior",
     "crush"
    ],
    "Equipment": [
@@ -899,13 +899,13 @@
    "Level": 11,
    "Traits": [
     "range_shot",
-    "charge_aim",
+    "terrain_use",
     "fallen_phoenix",
     "ethical_renewal"
    ],
    "Learn": [
     "range_shot",
-    "charge_aim",
+    "terrain_use",
     "fallen_phoenix",
     "ethical_renewal"
    ],

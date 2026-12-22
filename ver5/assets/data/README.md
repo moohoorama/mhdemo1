@@ -25,7 +25,7 @@ Scenes live in `assets/scenes.json`, not here.
 - Characters use pinyin matching portrait/sprite stems (`liubei`, `lubu`, ...). Soldier templates: `troop_turban`, `troop_footman`, `troop_archer`.
 - Classes: English names (`light_infantry`, `scholar`, `staff_officer`, `sorcerer`, ...). Equipment types: `sword spear bow fan` / `armor robe` / `any`.
 - Skill `Tab` is empty (the command menu tab follows `Kind`) or `martial` (listed with the physical skills).
-- Skills: English (`scorch`, `minor_supply`, `sweep`); traits: English (`gallop`, `scheme_support`); the second and third stages of a group add `_2`/`_3` (`brace_prep_2`). Spell family roots (`fire water earth relief exhort stratagem spell_seal`) are learnable traits like any other; a class line may hold one for free (`Class.Free`).
+- Skills: English (`scorch`, `minor_supply`, `sweep`); traits: English (`charge_aim`, `scheme_support`); the second and third stages of a group add `_2`/`_3` (`brace_prep_2`). Spell family roots (`fire water earth relief exhort stratagem spell_seal`) are learnable traits like any other; a class line may hold one for free (`Class.Free`).
 - Promotion items: `insu_mid` (tier 1) and `insu_high` (tier 2); the class is picked when one is used. Scenario events: `join-<id>`, `grant-<id>`.
 
 ## Officer biographies

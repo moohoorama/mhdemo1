@@ -35,7 +35,7 @@ type Engine struct {
 	aimAt            string            // the target of the ordered attack under way whose first blow still takes aimShare
 	aimShare         float64           // what 재기 and 격려 add to that blow, taken out as the attack began
 	critLanded       bool              // a critical of the ordered attack under way hurt someone (전의)
-	sweeping         bool              // 요극 is striking: its blows are no first blow of an ordered attack (질주)
+	sweeping         bool              // 요극 is striking: its blows are not the ordered attack itself (기습)
 	exposed          map[string]bool   // the foes 허점 already slowed in the ordered attack under way, once each
 	frees            map[string]string // the free trait of each class asked so far (freeTrait)
 	immortal         string            // who no blow brings below 1 HP (SetImmortal, simulators only)

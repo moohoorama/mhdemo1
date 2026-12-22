@@ -50,7 +50,7 @@ type Unit struct {
 	WalkedLastTurn                       bool           `json:",omitempty"`
 	Steps                                int            `json:",omitempty"` // cells walked this turn (돌진, 충격)
 	MovedFrom                            *content.Point `json:",omitempty"` // pre-move cell kept until Done in fog so uncommitted moves do not reveal fog
-	LastSteps                            int            `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (돌진, 기동공격, 기동방어)
+	LastSteps                            int            `json:",omitempty"` // cells walked in its own last turn, kept through the other side's turn until its own begins (기동공격, 기동방어)
 	Comeback                             int            `json:",omitempty"` // HP recovered since its last ordered attack, up to its full strength: 재기 adds its share of max HP to the next one's first blow
 	Rank                                 string         `json:",omitempty"` // the stage's rank for the spawn
 	Status                               map[string]Status

@@ -60,9 +60,10 @@ const (
 	FxReprisal           = "reprisal"             // positive damage accumulates a damage bonus
 	FxStatIncrease       = "stat_increase:"       // stackable officer and deputy battle-stat increase
 	FxLone               = "lone"                 // attack and defense grow by this share with no ally in the eight cells around
-	FxChargePower        = "charge_power"         // attack grows by this share for each cell walked, until its next turn
+	FxChargeDamage       = "charge_damage"        // coefficient added to the blows of its ordered physical attack for each cell walked this turn
+	FxChargePierce       = "charge_pierce"        // those blows ignore this share of defense for each cell walked this turn
 	FxChargeShock        = "charge_shock"         // a melee attack after walking this many cells lowers the target's defense
-	FxChargeAccuracy     = "charge_accuracy"      // physical hit chance grows by this many percentage points for each cell walked this turn
+	FxChargeAccuracy     = "charge_accuracy"      // those blows hit this many percentage points more often for each cell walked this turn
 	FxMountedShot        = "mounted_shot"         // direct ranged accuracy after moving at least three cells
 	FxOpening            = "opening"              // its blows deal this share more of the target's HP share above half
 	FxDesperate          = "desperate"            // at half HP or less its blows deal this share more
@@ -198,8 +199,6 @@ const (
 	FxMomentum         = "momentum"           // coefficient added to its blows and spells for each kind of buff on it (five at most)
 	FxWeakPoint        = "weak_point"         // coefficient added to its blows and spells for each kind of debuff on the target (five at most)
 	FxOpeningFlat      = "opening_flat"       // coefficient added while the target's HP share is at least FxOpeningThreshold
-	FxGallopPierce     = "gallop_pierce"      // the first blow of an ordered physical attack ignores this share of defense per cell walked this turn
-	FxGallopAccuracy   = "gallop_accuracy"    // that first blow hits this many percentage points more often per cell walked
 	FxMPStat           = "mp_stat:"           // + stat: the stat grows by this share for each spell point it holds
 	FxKillManaPct      = "kill_mana_pct"      // felling a foe restores this share of its max spell points
 	FxHurtMana         = "hurt_mana"          // each attack that hurts it restores this many spell points
@@ -235,7 +234,7 @@ func init() {
 	for _, k := range []string{FxDiagonal, FxLongReach, FxRetreatSweep, FxCritAlways, FxCritBoost, FxSpellCrit, FxCritAmbush, FxCritScholar,
 		FxCritMounted, FxCritWounded, FxDoubleAlways, FxDoubleVsAiling, FxAssist, FxRetaliate, FxGuardian, FxSplashCross, FxSplashCrossRanged, FxSplashSquare, FxSplashSquareRanged,
 		FxPierce, FxFlank, FxSweep, FxHeavy, FxCounterBoost, FxKnockback, FxTerrainCap, FxTerrainFloor, FxGrassFactor, FxTerrainFactor, FxWetFactor, FxSwimFactor, FxCastleFactor, FxAmbushFactor, FxWard, FxDeputyPlus, FxPoison, FxPoisonBoost, FxLifeSteal, FxPlunder,
-		FxMissHalf, FxOutnumbered, FxCompanions, FxFormationDefense, FxRangedDefense, FxMeleeWard, FxMobileAttack, FxMobileGuard, FxRangePower, FxDenseFire, FxCastleDefenseMind, FxReprisal, FxStatIncrease, FxLone, FxChargePower, FxChargeShock, FxChargeAccuracy, FxMountedShot, FxOpening,
+		FxMissHalf, FxOutnumbered, FxCompanions, FxFormationDefense, FxRangedDefense, FxMeleeWard, FxMobileAttack, FxMobileGuard, FxRangePower, FxDenseFire, FxCastleDefenseMind, FxReprisal, FxStatIncrease, FxLone, FxChargeDamage, FxChargePierce, FxChargeShock, FxChargeAccuracy, FxMountedShot, FxOpening,
 		FxDesperate, FxGrit, FxHoldGround, FxRangedSure, FxRout,
 		FxHitDebuff, FxTurnBuff, FxCrush, FxScorn, FxImmune, FxAuraBuff, FxBulwark, FxCritImmune, FxRangedImmune, FxRangedWard, FxMagicWard, FxCounterWard, FxStartMana, FxReflect, FxReflectStatus,
 		FxMove, FxMountMove, FxIgnoreMoveCost, FxIgnoreTileState, FxIgnoreZOC, FxHaste, FxAuraHaste, FxRangedReach, FxHighlandReach, FxMountedRange, FxPalmRange, FxCloseShot, FxSpellRange,
@@ -251,7 +250,7 @@ func init() {
 		FxCastleBalanceAvg, FxScornGap, FxDebuffTurnsOnly, FxBuffExtendAll, FxCostReduce, FxMagicWardPassive,
 		FxAuraBuffSelf, FxAuraHasteSelf, FxPouchBonus,
 		FxCritChance, FxDoubleChance, FxCritWeaker, FxSchemeVsDull, FxPhysicalPower, FxMomentum, FxWeakPoint, FxOpeningFlat,
-		FxGallopPierce, FxGallopAccuracy, FxMPStat, FxKillManaPct, FxHurtMana, FxBuffSpread, FxSpreadHeal, FxHealTaken,
+		FxMPStat, FxKillManaPct, FxHurtMana, FxBuffSpread, FxSpreadHeal, FxHealTaken,
 		FxComeback, FxEncourage, FxWidenSupport, FxErosion, FxStealBuffs, FxReprisalAlly, FxSuppressCross, FxMarkPower,
 		FxRainBuff, FxEmberImmune, FxGuerrillaMana, FxGuerrillaPower, FxGuerrillaRegen, FxMarch, FxCritHeal,
 		FxEvadeCounterCrit, FxAllyRoutBuff, FxMissDebuff, FxPushSlow, FxShotSlow} {
@@ -399,7 +398,7 @@ var Statuses = map[string]bool{
 
 // Class tags the engine reads.
 const (
-	TagMounted = "mounted" // rides: gains ranged attacks from FxMountedRange, and 대기병 전술 crits it
+	TagMounted = "mounted" // rides: gains ranged attacks from FxMountedRange, and 대기병 crits it
 	TagSiege   = "siege"   // a siege engine: the screens show its attacks as stones lobbed along an arc
 	TagCivil   = "civil"   // a civil officer's class: 낙봉 crits it
 )

@@ -324,7 +324,7 @@ func (e *Engine) Preview(c Command) (Preview, error) {
 			if phys {
 				k = share[q.ID]
 			}
-			x := ext{ordered: true, lead: true, aim: q.ID == aim}
+			x := ext{ordered: true, aim: q.ID == aim}
 			normal := floorDown(e.bulwark(q, e.damageAt(u, q, s, x)*k))
 			x.crit = true
 			crit := floorDown(e.bulwark(q, e.damageAt(u, q, s, x)*k))
@@ -492,7 +492,8 @@ func adaptStock(d *content.Data, s *State) {
 	maps.DeleteFunc(s.Warehouse, func(id string, _ int) bool { _, ok := d.Equipment[id]; return !ok })
 }
 
-// adaptCharacters fits the party of a save to edited data: a learned trait the data dropped is forgotten, an
+// adaptCharacters fits the party of a save to edited data: a learned trait the data dropped turns
+// into the one it merged into or is forgotten, an
 // officer whose class the data moved out of his old line takes the class his level reaches on the new one, and
 // a piece of equipment the officer can no longer wear goes back to the warehouse.
 func adaptCharacters(d *content.Data, s *State) {
@@ -501,10 +502,9 @@ func adaptCharacters(d *content.Data, s *State) {
 		if !ok {
 			continue
 		}
-		unavailable := func(id string) bool { _, ok := d.Traits[id]; return !ok }
-		o.Learned = slices.DeleteFunc(o.Learned, unavailable)
+		o.Learned = currentTraits(d, o.Learned)
 		if o.TraitsOverride != nil {
-			*o.TraitsOverride = slices.DeleteFunc(*o.TraitsOverride, unavailable)
+			*o.TraitsOverride = currentTraits(d, *o.TraitsOverride)
 		}
 		if o.Temp || o.Placement {
 			continue
@@ -527,6 +527,21 @@ func adaptCharacters(d *content.Data, s *State) {
 			}
 		}
 	}
+}
+
+// currentTraits is ids without the traits the data no longer has, each turned into what it merged into (Migration)
+// where that is not already held.
+func currentTraits(d *content.Data, ids []string) []string {
+	out := ids[:0:0]
+	for _, id := range ids {
+		if _, ok := d.Traits[id]; !ok {
+			id = d.Migration.Removed[id]
+		}
+		if id != "" && !slices.Contains(out, id) {
+			out = append(out, id)
+		}
+	}
+	return out
 }
 
 func pointers[T any](s []T) []*T {
@@ -1090,10 +1105,10 @@ func (e *Engine) StrikeAtWorst(a, b string) float64 {
 		return 0
 	}
 	worst := func(s content.Skill) float64 {
-		x := ext{crit: e.critChance(u, v, s) > 0, ordered: true, lead: true, aim: true}
+		x := ext{crit: e.critChance(u, v, s) > 0, ordered: true, aim: true}
 		d := e.damageAt(u, v, s, x)
 		if s.Kind == content.KindPhysical && (s.Strikes > 1 || e.doubleChance(u, v, s) > 0) {
-			x.second, x.lead, x.aim = true, false, false
+			x.second, x.aim = true, false
 			d += e.damageAt(u, v, s, x)
 		}
 		return d

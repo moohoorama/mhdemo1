@@ -307,12 +307,12 @@ func TestChargeAccuracyGrowsWithTheCellsWalked(t *testing.T) {
 	e, a, b := arena(t)
 	e.data.Rules.HitFloor, e.data.Rules.HitCeil = 0, 100
 	e.data.Traits["ambush_t"] = content.Trait{Name: "기습", Kind: "talent", Tone: "attack", Effects: map[string]float64{content.FxChargeAccuracy: 3}}
-	still := e.hitChance(a, b, e.basic())
+	still := e.hitChanceFor(a, b, e.basic(), true)
 	with(e, "hero", "ambush_t")
 	hero := e.unit("hero")
-	assert.Equal(t, still, e.hitChance(hero, b, e.basic()), "no walk, no bonus")
+	assert.Equal(t, still, e.hitChanceFor(hero, b, e.basic(), true), "no walk, no bonus")
 	hero.Steps = 4
-	assert.InDelta(t, still+12, e.hitChance(hero, b, e.basic()), 1e-9, "four cells walked: +12%p")
+	assert.InDelta(t, still+12, e.hitChanceFor(hero, b, e.basic(), true), 1e-9, "four cells walked: +12%p")
 }
 
 func TestOpeningDealsMoreOnAFreshTarget(t *testing.T) {
@@ -417,24 +417,6 @@ func TestDeputyFightsItsDuel(t *testing.T) {
 	assert.Equal(t, "archer1", duel.Fighter)
 	assert.Equal(t, deputyLevel+1, e.char("archer1").Level, "the deputy who fought earns the duel's level")
 	assert.Equal(t, heroLevel, e.char("hero").Level, "his officer earns nothing from it")
-}
-
-func TestChargeLastsThroughTheOtherSidesTurn(t *testing.T) {
-	e, _, _ := arena(t)
-	e.data.Traits["rush_t"] = content.Trait{Name: "돌진", Kind: "talent", Tone: "attack", Effects: map[string]float64{content.FxChargePower: .05}}
-	with(e, "hero", "rush_t")
-	hero := e.unit("hero")
-	still := e.stats(hero).Attack
-	hero.Steps = 6
-	charged := e.stats(hero).Attack
-	require.Greater(t, charged, still, "six cells walked charge the attack")
-	e.endFaction()
-	assert.Zero(t, hero.Steps)
-	assert.Equal(t, charged, e.stats(hero).Attack, "the enemy's turn meets the walker still charged")
-	for e.state.Turn != "ally" {
-		e.endFaction()
-	}
-	assert.Equal(t, still, e.stats(hero).Attack, "its own next turn starts uncharged")
 }
 
 func TestPlunderPaysPerLandedBlow(t *testing.T) {
@@ -671,4 +653,25 @@ func TestOfficerReformTraitsInBattle(t *testing.T) {
 		require.NotNil(t, e.char("pangtong"))
 		assert.Contains(t, e.def(e.char("pangtong")).Learn, "chain")
 	})
+}
+
+// 기습 reaches only the attack its holder was ordered to make: a counter keeps none of the walk.
+func TestChargeStaysOutOfCounters(t *testing.T) {
+	e, _, _ := arena(t)
+	hero, boss := e.unit("hero"), e.unit("boss")
+	counter := ext{rule: .5, answer: true, counter: true}
+	ordered, answered := e.damage(hero, boss, e.basic()), e.damageAt(hero, boss, e.basic(), counter)
+	e.data.Traits["charge_t"] = content.Trait{Name: "기습", Kind: "talent", Tone: "attack", Effects: map[string]float64{content.FxChargeDamage: .03, content.FxChargePierce: .03}}
+	with(e, "hero", "charge_t")
+	hero.Steps = 5
+	assert.Greater(t, e.damage(hero, boss, e.basic()), ordered)
+	assert.Equal(t, answered, e.damageAt(hero, boss, e.basic(), counter))
+}
+
+// A save that learned a trait since merged into another holds the other after the data changed.
+func TestADroppedTraitTurnsIntoWhatItMergedInto(t *testing.T) {
+	d, err := content.Load("../../assets/data")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"crush", "charge_aim", "charge_aim_2"},
+		currentTraits(d, []string{"crush", "gallop", "charge_aim", "gallop_2", "no_such_trait"}))
 }

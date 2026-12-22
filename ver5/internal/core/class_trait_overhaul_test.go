@@ -85,31 +85,28 @@ func TestClassTraitOverhaul(t *testing.T) {
 		assert.InDelta(t, base*1.04, e.damage(arch, boss, e.basic()), 1e-6)
 	})
 
-	t.Run("a walk lasts through the other side's turn for 돌진, 기동공격 and 기동방어", func(t *testing.T) {
+	t.Run("a walk lasts through the other side's turn for 기동공격 and 기동방어", func(t *testing.T) {
 		e, hero, boss := arena(t)
-		trait(e, "charge_t", map[string]float64{content.FxChargePower: .05, content.FxMobileAttack: .1})
+		trait(e, "charge_t", map[string]float64{content.FxMobileAttack: .1})
 		trait(e, "guard_t", map[string]float64{content.FxMobileGuard: .1})
 		with(e, "hero", "charge_t")
 		with(e, "boss", "guard_t")
-		plain, atk := e.damage(hero, boss, e.basic()), e.stats(hero).Attack
+		plain := e.damage(hero, boss, e.basic())
 
 		require.NoError(t, e.execute(Command{Kind: "move", Actor: hero.ID, X: 5, Y: 7}))
 		require.Equal(t, 1, hero.Steps)
 		walkedBlow := e.damage(hero, boss, e.basic())
 		assert.Greater(t, walkedBlow, plain)
-		assert.Equal(t, int(float64(atk)*1.05), e.stats(hero).Attack, "5% for each cell walked")
 
 		e.endFaction()
 		require.NotEqual(t, "ally", e.state.Turn)
 		assert.Zero(t, hero.Steps)
 		assert.Equal(t, 1, hero.LastSteps, "kept for the counters of the other side's turn")
-		assert.Equal(t, int(float64(atk)*1.05), e.stats(hero).Attack)
 
 		for e.state.Turn != "ally" {
 			e.endFaction()
 		}
 		assert.Zero(t, hero.LastSteps)
-		assert.Equal(t, atk, e.stats(hero).Attack)
 
 		boss.LastSteps = 1
 		assert.Less(t, e.damage(hero, boss, e.basic()), plain, "a foe that walked takes 10% less")

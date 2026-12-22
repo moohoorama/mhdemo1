@@ -264,7 +264,7 @@
    "Pool": [
     "accuracy_up",
     "dash",
-    "magic_ward"
+    "physical_ward"
    ],
    "Free": "accuracy_up",
    "Plan": [
@@ -312,8 +312,8 @@
    "Portrait": "heavy_cavalry",
    "Pool": [
     "deputy_appoint",
-    "physical_ward",
-    "counter_ward"
+    "counter_ward",
+    "diagonal"
    ],
    "Plan": [
     {

@@ -359,7 +359,7 @@ func TestV6A_Hit(t *testing.T) {
 		hitCase(t, x, setup)
 	})
 
-	// 2단계 공격력 +0.04/칸은 다음 자기 차례 시작까지(적 차례의 반격 포함), 명중 가산은 이번 차례만.
+	// 공격력은 걸어도 그대로이고(피해 가산은 K에), 명중 가산은 이번 차례만.
 	t.Run("A-charge_aim-2", func(t *testing.T) {
 		x := v6Expect(t, "A-charge_aim-2")
 		h := v6aDuel(t, v6Unit{X: 2, Y: 6, Traits: []string{"charge_aim_2"}}, v6Unit{X: 6, Y: 6})

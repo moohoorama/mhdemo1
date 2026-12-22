@@ -323,11 +323,11 @@
    "Level": 5,
    "Traits": [
     "spirit_prep",
-    "charge_aim"
+    "opening"
    ],
    "Learn": [
     "spirit_prep",
-    "charge_aim"
+    "opening"
    ],
    "Equipment": [
     "copper_spear",
@@ -358,11 +358,11 @@
    "Level": 5,
    "Traits": [
     "charge",
-    "charge_aim"
+    "exposed_gap"
    ],
    "Learn": [
     "charge",
-    "charge_aim"
+    "exposed_gap"
    ],
    "Equipment": [
     "copper_spear",
@@ -432,13 +432,13 @@
    "Level": 9,
    "Traits": [
     "do_or_die",
-    "charge_aim",
+    "battle_will",
     "reprisal",
     "charge"
    ],
    "Learn": [
     "do_or_die",
-    "charge_aim",
+    "battle_will",
     "reprisal",
     "charge"
    ],
@@ -481,13 +481,13 @@
    ],
    "Level": 8,
    "Traits": [
-    "charge_aim",
+    "opening",
     "suppressing_shot_xhy",
     "mobile_tactics",
     "march"
    ],
    "Learn": [
-    "charge_aim",
+    "opening",
     "suppressing_shot_xhy",
     "mobile_tactics",
     "march"
@@ -1181,10 +1181,10 @@
    ],
    "Level": 7,
    "Traits": [
-    "charge_aim"
+    "pursuit"
    ],
    "Learn": [
-    "charge_aim"
+    "pursuit"
    ],
    "Equipment": [
     "copper_spear",
@@ -2686,10 +2686,10 @@
    ],
    "Level": 20,
    "Traits": [
-    "charge_aim"
+    "opening"
    ],
    "Learn": [
-    "charge_aim"
+    "opening"
    ],
    "Equipment": [
     "copper_spear",
@@ -4370,11 +4370,11 @@
    "Level": 30,
    "Traits": [
     "charge",
-    "charge_aim"
+    "breakthrough"
    ],
    "Learn": [
     "charge",
-    "charge_aim"
+    "breakthrough"
    ],
    "Equipment": [
     "copper_spear",
@@ -4400,11 +4400,11 @@
    "Level": 30,
    "Traits": [
     "guard_prep",
-    "charge_aim"
+    "opening"
    ],
    "Learn": [
     "guard_prep",
-    "charge_aim"
+    "opening"
    ],
    "Equipment": [
     "copper_spear",
@@ -4917,13 +4917,13 @@
     "fallen_phoenix",
     "spell_lower_mind",
     "range_power",
-    "charge_aim"
+    "ambush_crit"
    ],
    "Learn": [
     "fallen_phoenix",
     "spell_lower_mind",
     "range_power",
-    "charge_aim"
+    "ambush_crit"
    ],
    "Equipment": [
     "short_bow",
@@ -4967,13 +4967,13 @@
    "Traits": [
     "range_shot",
     "do_or_die",
-    "physical_ward",
+    "range_power",
     "reprisal"
    ],
    "Learn": [
     "range_shot",
     "do_or_die",
-    "physical_ward",
+    "range_power",
     "reprisal"
    ],
    "Equipment": [
@@ -5230,11 +5230,11 @@
    ],
    "Level": 30,
    "Traits": [
-    "charge_aim",
+    "opening",
     "physical_ward"
    ],
    "Learn": [
-    "charge_aim",
+    "opening",
     "physical_ward"
    ],
    "Equipment": [
@@ -5372,10 +5372,10 @@
    ],
    "Level": 30,
    "Traits": [
-    "charge_aim"
+    "ambush_crit"
    ],
    "Learn": [
-    "charge_aim"
+    "ambush_crit"
    ],
    "Equipment": [
     "short_bow",
@@ -5499,12 +5499,12 @@
    "Level": 30,
    "Traits": [
     "pursuit",
-    "charge_aim",
+    "vital_strike",
     "crush",
     "spell_lower_morale"
    ],
    "JoinLearn": [
-    "charge_aim",
+    "vital_strike",
     "pursuit",
     "crush",
     "fire_arrow_art"
@@ -5514,7 +5514,7 @@
    ],
    "Learn": [
     "pursuit",
-    "charge_aim",
+    "vital_strike",
     "crush",
     "spell_lower_morale"
    ],
@@ -6101,7 +6101,7 @@
    "Template": true,
    "Traits": [
     "dash",
-    "charge_aim_2"
+    "charge_2"
    ],
    "Learn": [],
    "Equipment": [
@@ -6135,13 +6135,13 @@
    "Traits": [
     "spell_lower_defense",
     "defect",
-    "charge_aim",
+    "reversal",
     "status_double"
    ],
    "Learn": [
     "spell_lower_defense",
     "defect",
-    "charge_aim",
+    "reversal",
     "status_double"
    ],
    "Equipment": [
@@ -6264,11 +6264,11 @@
    "Level": 32,
    "Traits": [
     "ambush_crit",
-    "charge_aim"
+    "pursuit"
    ],
    "Learn": [
     "ambush_crit",
-    "charge_aim"
+    "pursuit"
    ],
    "Equipment": [
     "short_bow",
@@ -7421,10 +7421,10 @@
    ],
    "Level": 42,
    "Traits": [
-    "charge_aim"
+    "opening"
    ],
    "Learn": [
-    "charge_aim"
+    "opening"
    ],
    "Equipment": [
     "steel_spear",

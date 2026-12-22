@@ -187,23 +187,23 @@ func TestV6X_Preview(t *testing.T) {
 		}
 	})
 
-	t.Run("X-gallop-1", func(t *testing.T) {
-		x := v6Expect(t, "X-gallop-1")
+	t.Run("X-charge_aim-1", func(t *testing.T) {
+		x := v6Expect(t, "X-charge_aim-1")
 		setup := func() *v6H {
 			h := v6Arena(t)
-			h.place("a", v6Unit{X: 1, Y: 6, Traits: []string{"gallop", "gallop_2"}})
-			h.place("d", v6Unit{Side: "enemy", X: 6, Y: 6})
+			h.place("a", v6Unit{X: 1, Y: 6, Traits: []string{"charge_aim", "charge_aim_2"}})
+			h.place("d", v6Unit{Side: "enemy", X: 6, Y: 6, Stats: [6]int{50, 50, 50, 50, 50, 100}}) // 매력 100: 치명 두 타를 버틸 병력
 			h.move("a", 5, 6)
 			return h
 		}
 		h := setup()
 		require.Equal(t, x.Int("steps"), h.unit("a").Steps)
-		B0 := h.baseWithout("a", "d", "", func(f *v6H) { f.forget("a", "gallop", "gallop_2") })
-		Bp := B0 + x.Float("first_pierce")*float64(h.stats("d").Defense) // 0.2절: D × (1 − 관통)
+		B0 := h.baseWithout("a", "d", "", func(f *v6H) { f.forget("a", "charge_aim", "charge_aim_2") })
+		Bp := B0 + x.Float("pierce")*float64(h.stats("d").Defense) // 0.2절: D × (1 − 관통)
 		pv := x.Sub("preview")
 		p := v6xPreview(h, "a", "d")
 		v6xChances(t, pv, p.Hit, p.Crit, p.Double, "preview")
-		assert.Equal(t, v6Floor(Bp, pv.Float("damage_k")), p.Damage["d"], "예측 피해(질주 관통)")
+		assert.Equal(t, v6Floor(Bp, pv.Float("damage_k")), p.Damage["d"], "예측 피해(기습 관통)")
 		assert.Equal(t, v6Floor(Bp, pv.Float("crit_k")), p.CritDamage["d"], "예측 치명 피해")
 		for _, name := range []string{"plain", "critical"} {
 			w := x.Sub(name)
@@ -215,8 +215,8 @@ func TestV6X_Preview(t *testing.T) {
 			}
 			bs := h.blows(h.attack("a", "d"), "a", "d")
 			require.Len(t, bs, 2, "%s: 두 타", name)
-			assert.Equal(t, v6Floor(Bp, w.Float("first_k")), bs[0].Damage, "%s 첫 타(관통)", name)
-			assert.Equal(t, v6Floor(B0, w.Float("second_k")), bs[1].Damage, "%s 둘째 타(관통 없음)", name)
+			assert.Equal(t, v6Floor(Bp, w.Float("first_k")), bs[0].Damage, "%s 첫 타", name)
+			assert.Equal(t, v6Floor(Bp, w.Float("second_k")), bs[1].Damage, "%s 둘째 타", name)
 			want := p.Damage["d"]
 			if name == "critical" {
 				want = p.CritDamage["d"]

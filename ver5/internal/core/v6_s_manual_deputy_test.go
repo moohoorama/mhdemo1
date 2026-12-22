@@ -177,7 +177,7 @@ func TestV6S_Deputy(t *testing.T) {
 	t.Run("S-8-1", func(t *testing.T) {
 		x := v6Expect(t, "S-8-1")
 		h := v6Arena(t)
-		h.place("a", v6Unit{Class: "royal_guard", Level: 40, X: 5, Y: 6, Traits: []string{"gallop", "intimidate"},
+		h.place("a", v6Unit{Class: "royal_guard", Level: 40, X: 5, Y: 6, Traits: []string{"charge_aim", "intimidate"},
 			Deputy: &v6Unit{Class: "strategist", Level: 40, Stats: weak, Traits: []string{"eight_formation", "firecraft"}, Equip: []string{"white_feather_fan"}}})
 		assert.Equal(t, x.Strs("traits"), h.traitsOf("a"))
 		assert.NotContains(t, h.traitsOf("a"), x.Str("lacks"), "부관 장비는 공유하지 않는다")

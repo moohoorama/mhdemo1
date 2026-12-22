@@ -115,7 +115,7 @@ func TestEquipmentUpgradesFor(t *testing.T) {
 func TestEquipmentUpgradesRandomModeDoesNotRerollTraits(t *testing.T) {
 	base, err := content.Load("../../assets/data")
 	require.NoError(t, err)
-	opt := content.RandomOptions{Seed: "팽성 오합지졸 태사자", Enemies: true}
+	opt := content.RandomOptions{Seed: "중원 용맹한 장비", Enemies: true}
 	e, err := NewAtWith(base, 1, "c01-battle", "normal", Start{Random: opt})
 	require.NoError(t, err)
 
@@ -130,7 +130,9 @@ func TestEquipmentUpgradesRandomModeDoesNotRerollTraits(t *testing.T) {
 		return up.Actor == "zhangfei" && up.Item == "serpent_spear"
 	})
 	require.GreaterOrEqual(t, i, 0, "zhangfei should be advised to equip serpent_spear")
-	assert.Equal(t, expected, ups[i].Traits)
+	// A preparation tactic grants a skill rather than a passive stat modifier.
+	require.Equal(t, []string{"relentless"}, expected)
+	assert.Contains(t, ups[i].Skills, "relentless_prep")
 
 	apply(t, e, Command{Kind: "equip", Actor: "zhangfei", Item: "serpent_spear"})
 	assert.Equal(t, expected, e.Data().Equipment["serpent_spear"].Traits)
@@ -142,5 +144,5 @@ func TestEquipmentUpgradesRandomModeDoesNotRerollTraits(t *testing.T) {
 		return up.Actor == "zhangfei" && up.Item == "serpent_spear"
 	})
 	require.GreaterOrEqual(t, j, 0)
-	assert.Equal(t, expected, upsAfter[j].Traits)
+	assert.Equal(t, ups[i], upsAfter[j])
 }

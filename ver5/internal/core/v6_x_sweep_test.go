@@ -1,6 +1,6 @@
 package core
 
-// 보충 영역 X: 질주·지리활용은 명령한 직접 공격에만(요극·협동 제외, D-130·D-627·D-309), 급소는 막힌 타격에 피해가
+// 보충 영역 X: 기습·지리활용은 명령한 직접 공격에만(요극·협동 제외, D-130·D-627·D-309), 급소는 막힌 타격에 피해가
 // 없다(경계 상태, D-410·P-401). 기대값은 expected-X.json에서만 읽는다.
 
 import (
@@ -15,7 +15,7 @@ func TestV6X_SweepLead(t *testing.T) {
 		x := v6Expect(t, "X-halberd_sweep-1")
 		setup := func(roll int) *v6H {
 			h := v6Arena(t)
-			h.place("p", v6Unit{Class: "pikeman", X: 1, Y: 6, Equip: []string{"fangtian_halberd"}, Traits: []string{"gallop", "gallop_2"}})
+			h.place("p", v6Unit{Class: "pikeman", X: 1, Y: 6, Equip: []string{"fangtian_halberd"}, Traits: []string{"charge_aim", "charge_aim_2"}})
 			h.place("d1", v6Unit{Side: "enemy", Class: "pikeman", X: 6, Y: 6})
 			h.setHP("d1", 1)
 			h.place("d3", v6Unit{Side: "enemy", Class: "pikeman", X: 5, Y: 7})
@@ -28,8 +28,8 @@ func TestV6X_SweepLead(t *testing.T) {
 		require.Equal(t, x.Int("steps"), h.unit("p").Steps)
 		assert.Equal(t, x.Float("first_hit"), h.hitChance("p", "d1", ""), "명령한 공격 첫 타: 80 + 3×4")
 		plain := h.fork()
-		plain.forget("p", "gallop", "gallop_2")
-		require.Equal(t, x.Float("sweep_hit"), plain.hitChance("p", "d3", ""), "준비: 질주 없는 자연 명중 80(순발비 1)")
+		plain.forget("p", "charge_aim", "charge_aim_2")
+		require.Equal(t, x.Float("sweep_hit"), plain.hitChance("p", "d3", ""), "준비: 기습 없는 자연 명중 80(순발비 1)")
 
 		at80 := x.Sub("at_80")
 		r := h.attack("p", "d1")
@@ -38,17 +38,17 @@ func TestV6X_SweepLead(t *testing.T) {
 		assert.Equal(t, at80.Bool("d1_hit"), d1[0].Hit, "첫 타는 92%라 난수 80에서 명중")
 		sw := h.blows(r, "p", "d3")
 		require.Len(t, sw, 1, "요극 한 타: %+v", sw)
-		assert.Equal(t, at80.Bool("sweep_hit"), sw[0].Hit, "요극 타격에는 질주 명중 가산이 없다")
+		assert.Equal(t, at80.Bool("sweep_hit"), sw[0].Hit, "요극 타격에는 기습 명중 가산이 없다")
 
 		at79 := x.Sub("at_79")
 		v6xAt100(t, at79.Float("sweep_k"), at79.Int("at100"))
 		h = setup(79)
-		B0 := h.baseWithout("p", "d3", "", func(f *v6H) { f.forget("p", "gallop", "gallop_2") })
-		require.Greater(t, h.rawDamage("p", "d3", ""), B0, "준비: 질주 관통이 첫 타 B를 바꾼다(요극에 붙으면 드러남)")
+		B0 := h.baseWithout("p", "d3", "", func(f *v6H) { f.forget("p", "charge_aim", "charge_aim_2") })
+		require.Greater(t, h.rawDamage("p", "d3", ""), B0, "준비: 기습 관통이 첫 타 B를 바꾼다(요극에 붙으면 드러남)")
 		sw = h.blows(h.attack("p", "d1"), "p", "d3")
 		require.Len(t, sw, 1, "요극 한 타: %+v", sw)
 		assert.Equal(t, at79.Bool("sweep_hit"), sw[0].Hit)
-		assert.Equal(t, v6Floor(B0, at79.Float("sweep_k")), sw[0].Damage, "요극 피해에 질주 관통 없음")
+		assert.Equal(t, v6Floor(B0, at79.Float("sweep_k")), sw[0].Damage, "요극 피해에 기습 관통 없음")
 	})
 
 	t.Run("X-terrain_use-1", func(t *testing.T) {
@@ -72,11 +72,11 @@ func TestV6X_SweepLead(t *testing.T) {
 		v6xKs(t, sw, B, []float64{x.Float("sweep_k")})
 	})
 
-	t.Run("X-gallop-2", func(t *testing.T) {
-		x := v6Expect(t, "X-gallop-2")
+	t.Run("X-charge_aim-2", func(t *testing.T) {
+		x := v6Expect(t, "X-charge_aim-2")
 		setup := func(roll int) *v6H {
 			h := v6Arena(t)
-			h.place("p", v6Unit{X: 1, Y: 6, Traits: []string{"gallop", "gallop_2", "assist"}})
+			h.place("p", v6Unit{X: 1, Y: 6, Traits: []string{"charge_aim", "charge_aim_2", "assist"}})
 			h.place("w", v6Unit{X: 6, Y: 5})
 			h.place("d", v6Unit{Side: "enemy", X: 6, Y: 6})
 			h.move("p", 5, 6)
@@ -87,21 +87,21 @@ func TestV6X_SweepLead(t *testing.T) {
 		h := setup(80)
 		require.Equal(t, x.Int("steps"), h.unit("p").Steps)
 		plain := h.fork()
-		plain.forget("p", "gallop", "gallop_2")
-		require.Equal(t, x.Float("assist_hit"), plain.hitChance("p", "d", ""), "준비: 질주 없는 자연 명중 80")
+		plain.forget("p", "charge_aim", "charge_aim_2")
+		require.Equal(t, x.Float("assist_hit"), plain.hitChance("p", "d", ""), "준비: 기습 없는 자연 명중 80")
 		as := h.blows(h.attack("w", "d"), "p", "d")
 		require.Len(t, as, 1, "협동 한 타: %+v", as)
-		assert.Equal(t, x.Sub("at_80").Bool("assist_hit"), as[0].Hit, "협동 타격에는 질주 명중 가산이 없다")
+		assert.Equal(t, x.Sub("at_80").Bool("assist_hit"), as[0].Hit, "협동 타격에는 기습 명중 가산이 없다")
 
 		at79 := x.Sub("at_79")
 		v6xAt100(t, at79.Float("assist_k"), at79.Int("at100"))
 		h = setup(79)
-		B0 := h.baseWithout("p", "d", "", func(f *v6H) { f.forget("p", "gallop", "gallop_2") })
-		require.Greater(t, h.rawDamage("p", "d", ""), B0, "준비: 질주 관통이 첫 타 B를 바꾼다")
+		B0 := h.baseWithout("p", "d", "", func(f *v6H) { f.forget("p", "charge_aim", "charge_aim_2") })
+		require.Greater(t, h.rawDamage("p", "d", ""), B0, "준비: 기습 관통이 첫 타 B를 바꾼다")
 		as = h.blows(h.attack("w", "d"), "p", "d")
 		require.Len(t, as, 1, "협동 한 타: %+v", as)
 		assert.Equal(t, at79.Bool("assist_hit"), as[0].Hit)
-		assert.Equal(t, v6Floor(B0, at79.Float("assist_k")), as[0].Damage, "협동 피해에 질주 관통 없음")
+		assert.Equal(t, v6Floor(B0, at79.Float("assist_k")), as[0].Damage, "협동 피해에 기습 관통 없음")
 	})
 }
 

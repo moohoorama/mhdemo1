@@ -81,7 +81,7 @@ MinClassTier(k단계, k ≥ 2) = min(2, T + k − 1)
 
 | T | 2단계 이상이 있는 무리 (catalog.json, 1단계 id) | 2단계 등급 | 3단계 등급 |
 |---:|---|---:|---:|
-| 0 | 질주(gallop) · 결사(do_or_die) · 일당백(hundred_foes) · 안하무인(arrogance) · 기습(charge_aim) · 공격명중률증가(accuracy_up) · 보법(footwork) · 기동전술(mobile_tactics) · 인덕(virtue) · 대비(brace_prep) · 조준(aim_prep) · 기합(spirit_prep) · 집중(focus) · 감군(guard_commission) · 반격술(counter_art) · 위압(intimidate) · 침식(erosion) · 혼란(stratagem) · 반계(spell_reflect) · 보복(reprisal) · 금강(diamond) · 책략회피(magic_ward) · 저격(snipe_prep) · 유격전(guerrilla) · 탈취(plunder) · 봉책(spell_seal) · 방호(ward_physical) · 방책(ward_magic) · 구휼지원(relief_support) · 치명타부여(inspire_prep) · 타격범위 변경(stance_prep) | 1 | — |
+| 0 | 결사(do_or_die) · 일당백(hundred_foes) · 안하무인(arrogance) · 기습(charge_aim) · 공격명중률증가(accuracy_up) · 보법(footwork) · 기동전(mobile_tactics) · 인덕(virtue) · 대비(brace_prep) · 조준(aim_prep) · 기합(spirit_prep) · 집중(focus) · 감군(guard_commission) · 반격술(counter_art) · 위압(intimidate) · 침식(erosion) · 혼란(stratagem) · 반계(spell_reflect) · 보복(reprisal) · 금강(diamond) · 책략회피(magic_ward) · 저격(snipe_prep) · 유격전(guerrilla) · 탈취(plunder) · 봉책(spell_seal) · 방호(ward_physical) · 방책(ward_magic) · 구휼지원(relief_support) · 치명타부여(inspire_prep) · 타격범위 변경(stance_prep) | 1 | — |
 | 1 | 물리피해감소(physical_ward) · 밀집대형(formation_guard) · 군략(foresight) · 응급치료(first_aid) · 심공(drain) · 약화(weaken, 3단계) · 상태이상치료(status_cure) · 철갑(iron_armor) · 확산(spread) · 이동속도 저하(spell_slowness) | 2 | 2 |
 | 2 | 치명타지원(crit_boost) · 연속공격지원(double_power) · 권법(fist_art) · 물리피해증가(physical_power) · 방패술(shield_art) · 속공(swiftness) · 협동(assist) · 파진(break_formation) · 범위사격(range_shot) · 돌격(charge) · 약화 연장(status_double, 선술사 풀) | 2 | — |
 
@@ -141,17 +141,17 @@ MinClassTier(k단계, k ≥ 2) = min(2, T + k − 1)
 
 | 경로 | 초급 Pool | 중급 Pool | 상급 Pool | 강화(시점) | 유료 7 + 강화 = 총비용 |
 |---|---|---|---|---|---:|
-| 경보병 → 중보병 → 근위병 | **대비**★, 대각공격, 반격술★ | 부관임명, 밀집대형★, 철갑★ | 방어술(mp_defense), 호위 | 대비·반격술(중급), 밀집대형·철갑(상급) | 7,000 + 4,000 = 11,000 |
+| 경보병 → 중보병 → 근위병 | **대비**★, 대각공격, 반격술★ | 부관임명, 밀집대형★, 철갑★ | 방어전술(mp_defense), 호위 | 대비·반격술(중급), 밀집대형·철갑(상급) | 7,000 + 4,000 = 11,000 |
 | 경보병 → 중보병 → 장창병 | 위와 같음 | 위와 같음 | 장창, 협동★ | 위 넷 + 협동(상급) | 7,000 + 5,000 = 12,000 |
-| 경기병 → 중기병 → 친위대 | **공격명중률증가**★, 이동력상승, 책략회피★ | 부관임명, 물리피해감소★, 반격피해감소 | 공격술(mp_attack), 물리피해증가(physical_power)★ | 명중·책략회피(중급), 물리피해감소·물리피해증가(상급) | 7,000 + 4,000 = 11,000 |
-| 경기병 → 궁기병 → 노기병 | 위와 같음 | 부관임명, 이동속도 저하★, 험지이동 | 견제사격(suppress_shot), 속공★ | 명중·책략회피(중급), 이동속도 저하·속공(상급) | 7,000 + 4,000 = 11,000 |
+| 경기병 → 중기병 → 친위대 | **공격명중률증가**★, 이동력상승, 물리피해감소★ | 부관임명, 반격피해감소, 대각공격 | 공격전술(mp_attack), 물리피해증가(physical_power)★ | 명중·물리피해감소(중급), 물리피해증가(상급) | 7,000 + 3,000 = 10,000 |
+| 경기병 → 궁기병 → 노기병 | 위와 같음 | 부관임명, 이동속도 저하★, 험지이동 | 견제사격(suppress_shot), 속공★ | 명중·물리피해감소(중급), 이동속도 저하·속공(상급) | 7,000 + 4,000 = 11,000 |
 | 궁병 → 노병 → 연노병 | **조준**★, 저격★, 공격명중률증가★ | 부관임명, 고지사격, 공성 | 물리피해증가(physical_power)★, 연속공격지원★ | 조준·저격·명중(중급), 물리피해증가·연속공격지원(상급) | 7,000 + 5,000 = 12,000 |
 | 궁병 → 노병 → 발석거 | 위와 같음 | 위와 같음 | 거치, 범위사격★ | 조준·저격·명중(중급), 범위사격(상급) | 7,000 + 4,000 = 11,000 |
-| 서생 → 책사 → 군사 | **화계**, 구휼, 집중★ | 부관임명, 군략★, 확산★ | 심법(mp_mind), 비책 | 집중(중급), 군략·확산(상급) | 7,000 + 3,000 = 10,000 |
+| 서생 → 책사 → 군사 | **화계**, 구휼, 집중★ | 부관임명, 군략★, 확산★ | 책략전술(mp_mind), 비책 | 집중(중급), 군략·확산(상급) | 7,000 + 3,000 = 10,000 |
 | 서생 → 세객 → 종횡가 | 위와 같음 | 부관임명, 약화(weaken)★★, 약점공략 | 파진★, 확산★ | 집중(중급), 약화 2·3·파진·확산(상급) | 7,000 + 5,000 = 12,000 |
 | 서생 → 종사 → 상서 | 위와 같음 | 부관임명, 독려, 상태이상치료★ | 아군지원(ally_support), 기세(momentum) | 집중(중급), 상태이상치료(상급) | 7,000 + 2,000 = 9,000 |
-| 적병 → 흉적 → 의적 | **탈취**★, 지계, 유격전(guerrilla)★ | 부관임명, 응급치료★, 대각공격 | 투혼(mp_morale), 치명타지원★ | 탈취·유격전(중급), 응급치료·치명타지원(상급) | 7,000 + 4,000 = 11,000 |
-| 무도가 → 권사 → 권성 | **기합**★, 화계, 반격술★ | 부관임명, 장풍, 심공★ | 신법(mp_agility), 권법(fist_art)★ | 기합·반격술(중급), 심공·권법(상급) | 7,000 + 4,000 = 11,000 |
+| 적병 → 흉적 → 의적 | **탈취**★, 지계, 유격전(guerrilla)★ | 부관임명, 응급치료★, 대각공격 | 지휘전술(mp_morale), 치명타지원★ | 탈취·유격전(중급), 응급치료·치명타지원(상급) | 7,000 + 4,000 = 11,000 |
+| 무도가 → 권사 → 권성 | **기합**★, 화계, 반격술★ | 부관임명, 장풍, 심공★ | 기동전술(mp_agility), 권법(fist_art)★ | 기합·반격술(중급), 심공·권법(상급) | 7,000 + 4,000 = 11,000 |
 
 - 현행 id: 대비 brace_prep, 대각공격 diagonal, 반격술 counter_art, 부관임명 deputy_appoint, 밀집대형 formation_guard, 철갑 iron_armor, 호위 bodyguard, 장창 long_spear, 협동 assist, 공격명중률증가 accuracy_up, 이동력상승 dash, 책략회피 magic_ward, 물리피해감소 physical_ward, 반격피해감소 counter_ward, 이동속도 저하 spell_slowness, 험지이동 rough_terrain, 속공 swiftness, 조준 aim_prep, 저격 snipe_prep, 고지사격 highland_shot, 공성 siegecraft, 연속공격지원 double_power, 거치 emplaced_reach, 범위사격 range_shot, 화계 fire, 구휼 relief, 집중 focus, 군략 foresight, 확산 spread, 비책 scheme_support, 약점공략 weak_point, 파진 break_formation, 독려 exhort, 상태이상치료 status_cure, 탈취 plunder, 지계 earth, 응급치료 first_aid, 치명타지원 crit_boost, 기합 spirit_prep, 장풍 palm_wind, 심공 drain.
 - 총비용 검산: 유료 7개 × 1,000 + ★ 개수 × 1,000. 무료 1단계는 0이다. 기획서 표의 11,000·12,000·11,000·11,000·12,000·11,000·10,000·12,000·9,000·11,000·11,000과 일치한다.
@@ -256,7 +256,7 @@ turban·mystic·sorcerer  현행 그대로
 | 손건 (sunqian) | 종횡가 | 화계 | 강론(lecture) · 침식(erosion) · 귀모(cunning) · 약화 연장(status_double) | 1 강론(lecture) · 16 침식(erosion) · 31 귀모(cunning) · 46 약화 연장(status_double) | — |  |
 | 미축 (mizhu) | 상서 | 화계 | 물심양면(generosity) · 보급(supply) · 화덕성군(fire_star) · 격려(encourage) | 1 물심양면(generosity) · 16 보급(supply) · 31 화덕성군(fire_star) · 46 격려(encourage) | — |  |
 | 미방 (mifang) | 근위병 | 대비 | 호운(fortune) · 응급치료(first_aid) · 회춘(rejuvenate) · 재기(comeback) | 1 호운(fortune) · 16 응급치료(first_aid) · 31 회춘(rejuvenate) · 46 재기(comeback) | — |  |
-| 관우 (guanyu) | 친위대 | 공격명중률증가 | 질주(gallop) · 위압(intimidate) · 격파(crush) · 속공(swiftness) | 1 질주(gallop) · 16 위압(intimidate) · 31 격파(crush) · 46 속공(swiftness) | — | 대표 질주(표 2번째) 앞으로 |
+| 관우 (guanyu) | 친위대 | 공격명중률증가 | 기습(charge_aim) · 위압(intimidate) · 격파(crush) · 속공(swiftness) | 1 기습(charge_aim) · 16 위압(intimidate) · 31 격파(crush) · 46 속공(swiftness) | — | 대표 기습(표 2번째) 앞으로 |
 | 장비 (zhangfei) | 친위대 | 공격명중률증가 | 무쌍술(sweep_art) · 일당백(hundred_foes) · 투지(fighting_spirit) · 공격력 저하(spell_lower_attack) | 1 무쌍술(sweep_art) · 16 일당백(hundred_foes) · 31 투지(fighting_spirit) · 46 공격력 저하(spell_lower_attack) | — |  |
 | 조운 (zhaoyun) | 친위대 | 공격명중률증가 | 전지형보조(terrain_footing) · 일신시담(daring) · 간파(insight) · 돌파(breakthrough) · 다재다능(versatile) | 1 전지형보조(terrain_footing) · 16 일신시담(daring) · 31 간파(insight) · 46 돌파(breakthrough) | — | 다재다능은 청홍검용 장비 조건 특성(네 자리 밖) |
 | 마초 (machao) | 친위대 | 공격명중률증가 | 추행진(forced_march) · 언월진(crescent_formation) · 일기당천(lone_warrior) · 보복(reprisal) | 1 추행진(forced_march) · 16 언월진(crescent_formation) · 31 일기당천(lone_warrior) · 46 보복(reprisal) | — | 적 주요와 겸임 |
@@ -279,11 +279,11 @@ turban·mystic·sorcerer  현행 그대로
 | 비위 (feiyi) | 상서 | 화계 | 장사진(even_hand) · 강론(lecture) · 금쇄진(cheer) · 강화 연장(lasting_buffs) | 1 장사진(even_hand) · 16 강론(lecture) · 31 금쇄진(cheer) · 46 강화 연장(lasting_buffs) | — | 감화 자리 → 강화 연장(D-209) |
 | 서서 (xushu) | 군사 | 화계 | 파진(break_formation) · 문무겸비(civil_martial) · 침착(composure) · 수성(castle_mind) | 1 파진(break_formation) · 16 문무겸비(civil_martial) · 31 침착(composure) · 46 수성(castle_mind) | — | xushu_youth·xushu_guest 동일 |
 | 번궁 (fangong) | 권성 | 기합 | 격파(crush) · 책략회피(magic_ward) · 화공(firecraft) · 확산(spread) | 1 격파(crush) · 16 책략회피(magic_ward) · 31 화계(fire) · 46 화공(firecraft) · 61 확산(spread) | — | 화공 선행 화계를 계획에 더함 |
-| 진진 (chenzhen) | 연노병 | 조준 | 대기병 전술(anti_cavalry) · 속공(swiftness) · 경계(guard_prep) · 추살(pursuit) | 1 대기병 전술(anti_cavalry) · 16 속공(swiftness) · 31 경계(guard_prep) · 46 추살(pursuit) | — |  |
+| 진진 (chenzhen) | 연노병 | 조준 | 대기병(anti_cavalry) · 속공(swiftness) · 경계(guard_prep) · 추살(pursuit) | 1 대기병(anti_cavalry) · 16 속공(swiftness) · 31 경계(guard_prep) · 46 추살(pursuit) | — |  |
 | 왕평 (wangping) | 연노병 | 조준 | 침착(composure) · 경계(guard_prep) · 진지고수(hold_ground) · 방진(iron_lock) | 1 침착(composure) · 16 경계(guard_prep) · 31 진지고수(hold_ground) · 46 방진(iron_lock) | — | 겸임: 적일 때 침착 먼저 |
 | 엄안 (yanyan) | 연노병 | 조준 | 난전(ambush_crit) · 험지이동(rough_terrain) · 진지고수(hold_ground) · 원거리 위력(range_power) | 1 난전(ambush_crit) · 16 험지이동(rough_terrain) · 31 진지고수(hold_ground) · 46 원거리 위력(range_power) | — |  |
 | 유벽 (liupi) | 의적 | 탈취 | 결사(do_or_die) · 보복(reprisal) · 회춘(rejuvenate) · 투지(fighting_spirit) | 1 결사(do_or_die) · 16 보복(reprisal) · 31 회춘(rejuvenate) · 46 투지(fighting_spirit) | — |  |
-| 마대 (madai) | 궁기병 | 공격명중률증가 | 추살(pursuit) · 기습(charge_aim) · 격파(crush) · 사기 저하(spell_lower_morale) | 1 추살(pursuit) · 16 기습(charge_aim) · 31 격파(crush) · 46 사기 저하(spell_lower_morale) | — | 겸임 |
+| 마대 (madai) | 궁기병 | 공격명중률증가 | 추살(pursuit) · 급소(vital_strike) · 격파(crush) · 사기 저하(spell_lower_morale) | 1 추살(pursuit) · 16 급소(vital_strike) · 31 격파(crush) · 46 사기 저하(spell_lower_morale) | — | 겸임 |
 | 오란 (wulan) | 장창병 ← 전차대 | 대비 | 기합(spirit_prep) · 결사(do_or_die) · 관통(armor_pierce) · 보복(reprisal) | 1 기합(spirit_prep) · 16 결사(do_or_die) · 31 관통(armor_pierce) · 46 보복(reprisal) | — | 전차대→장창병, 겸임 |
 | 뇌동 (leitong) | 친위대 | 공격명중률증가 | 일기당천(lone_warrior) · 결사(do_or_die) · 난전(ambush_crit) · 추살(pursuit) | 1 일기당천(lone_warrior) · 16 결사(do_or_die) · 31 난전(ambush_crit) · 46 추살(pursuit) | — | 겸임 |
 | 이엄 (liyan) | 근위병 | 대비 | 약점공략(weak_point) · 격파(crush) · 급소(vital_strike) · 방어력 저하(spell_lower_defense) | 1 약점공략(weak_point) · 16 격파(crush) · 31 급소(vital_strike) · 46 방어력 저하(spell_lower_defense) | — |  |
@@ -300,23 +300,23 @@ turban·mystic·sorcerer  현행 그대로
 
 | 장수 (id) | 병종 | 무료 | 고유 후보 = `Learn` | NPC 계획 `Traits` (레벨 이름) | `TraitAt` | 비고 |
 |---|---|---|---|---|---|---|
-| 맹달 (mengda) | 장창병 ← 전차대 | 대비 | 방어력 저하(spell_lower_defense) · 변절(defect) · 기습(charge_aim) · 약화 연장(status_double) | 1 방어력 저하(spell_lower_defense) · 16 변절(defect) · 31 기습(charge_aim) · 46 약화 연장(status_double) | — | 동맹(직접 육성 밖). 전차대→장창병 |
-| 장임 (zhangren) | 노기병 | 공격명중률증가 | 낙봉(fallen_phoenix) · 정신력 저하(spell_lower_mind) · 원거리 위력(range_power) · 기습(charge_aim) | 1 낙봉(fallen_phoenix) · 16 정신력 저하(spell_lower_mind) · 31 원거리 위력(range_power) · 46 기습(charge_aim) | — | 동맹(적일 때도 같은 넷), 적 주요와 겸임 |
+| 맹달 (mengda) | 장창병 ← 전차대 | 대비 | 방어력 저하(spell_lower_defense) · 변절(defect) · 반전(reversal) · 약화 연장(status_double) | 1 방어력 저하(spell_lower_defense) · 16 변절(defect) · 31 반전(reversal) · 46 약화 연장(status_double) | — | 동맹(직접 육성 밖). 전차대→장창병 |
+| 장임 (zhangren) | 노기병 | 공격명중률증가 | 낙봉(fallen_phoenix) · 정신력 저하(spell_lower_mind) · 원거리 위력(range_power) · 난전(ambush_crit) | 1 낙봉(fallen_phoenix) · 16 정신력 저하(spell_lower_mind) · 31 원거리 위력(range_power) · 46 난전(ambush_crit) | — | 동맹(적일 때도 같은 넷), 적 주요와 겸임 |
 | 여포 (lubu) | 친위대 | 공격명중률증가 | 기사(horse_archery) · 비장(flying_general) · 일당백(hundred_foes) · 무쌍술(sweep_art) | 1 기사(horse_archery) · 16 비장(flying_general) · 31 일당백(hundred_foes) · 46 무쌍술(sweep_art) | — |  |
 | 화웅 (huaxiong) | 친위대 | 공격명중률증가 | 일기당천(lone_warrior) · 개전(opening) · 기합(spirit_prep) · 사기 저하(spell_lower_morale) | 1 일기당천(lone_warrior) · 16 개전(opening) · 31 기합(spirit_prep) · 46 사기 저하(spell_lower_morale) | — |  |
 | 원소 (yuanshao) | 친위대 | 공격명중률증가 | 명가(noble_house) · 밀집대형(formation_guard) · 금쇄진(cheer) · 강화 연장(lasting_buffs) | 1 명가(noble_house) · 16 밀집대형(formation_guard) · 31 금쇄진(cheer) · 46 강화 연장(lasting_buffs) | — |  |
-| 국의 (quyi) | 연노병 | 조준 | 대기병 전술(anti_cavalry) · 협동(assist) · 밀집사격(dense_fire) · 방진(iron_lock) | 1 대기병 전술(anti_cavalry) · 16 협동(assist) · 31 밀집사격(dense_fire) · 46 방진(iron_lock) | — |  |
+| 국의 (quyi) | 연노병 | 조준 | 대기병(anti_cavalry) · 협동(assist) · 밀집사격(dense_fire) · 방진(iron_lock) | 1 대기병(anti_cavalry) · 16 협동(assist) · 31 밀집사격(dense_fire) · 46 방진(iron_lock) | — |  |
 | 조조 (caocao) | 친위대 | 공격명중률증가 | 문무겸비(civil_martial) · 패기(ambition) · 간파(insight) · 혼란(stratagem) · 다재다능(versatile) | 1 문무겸비(civil_martial) · 16 패기(ambition) · 31 간파(insight) · 46 혼란(stratagem) · 61 대혼란(stratagem_2) | 다재다능(versatile) 1 | 대혼란=혼란 2단계(61), 다재다능은 의천검 장비 조건 |
 | 악진 (yuejin) | 장창병 ← 전차대 | 대비 | 기합(spirit_prep) · 방어력 저하(spell_lower_defense) · 일당백(hundred_foes) · 관통(armor_pierce) | 1 기합(spirit_prep) · 16 방어력 저하(spell_lower_defense) · 31 일당백(hundred_foes) · 46 관통(armor_pierce) | — | 전차대→장창병 |
 | 우금 (yujin) | 근위병 | 대비 | 엄명(strict_order) · 금쇄진(cheer) · 경계(guard_prep) · 진지고수(hold_ground) | 1 엄명(strict_order) · 16 금쇄진(cheer) · 31 경계(guard_prep) · 46 진지고수(hold_ground) | — |  |
-| 방덕 (pangde) | 궁기병 | 공격명중률증가 | 범위사격(range_shot) · 결사(do_or_die) · 물리피해감소(physical_ward) · 보복(reprisal) | 1 범위사격(range_shot) · 16 결사(do_or_die) · 31 물리피해감소(physical_ward) · 46 보복(reprisal) | — |  |
+| 방덕 (pangde) | 궁기병 | 공격명중률증가 | 범위사격(range_shot) · 결사(do_or_die) · 원거리 위력(range_power) · 보복(reprisal) | 1 범위사격(range_shot) · 16 결사(do_or_die) · 31 원거리 위력(range_power) · 46 보복(reprisal) | — |  |
 | 안량 (yanliang) | 친위대 | 공격명중률증가 | 개전(opening) · 관통(armor_pierce) · 돌파(breakthrough) · 결사(do_or_die) | 1 개전(opening) · 16 관통(armor_pierce) · 31 돌파(breakthrough) · 46 결사(do_or_die) | — |  |
-| 문추 (wenchou) | 친위대 | 공격명중률증가 | 추살(pursuit) · 돌격(charge) · 기습(charge_aim) · 격파(crush) | 1 추살(pursuit) · 16 돌격(charge) · 31 기습(charge_aim) · 46 격파(crush) | — |  |
+| 문추 (wenchou) | 친위대 | 공격명중률증가 | 추살(pursuit) · 돌격(charge) · 일기당천(lone_warrior) · 격파(crush) | 1 추살(pursuit) · 16 돌격(charge) · 31 일기당천(lone_warrior) · 46 격파(crush) | — |  |
 | 장료 (zhangliao) | 친위대 | 공격명중률증가 | 기습(charge_aim) · 료래(liaolai) · 사기 증가(morale_increase) · 추살(pursuit) | 1 기습(charge_aim) · 16 료래(liaolai) · 31 사기 증가(morale_increase) · 46 추살(pursuit) | — |  |
 | 조인 (caoren) | 근위병 | 대비 | 수성(castle_mind) · 방진(iron_lock) · 결사(do_or_die) · 진지고수(hold_ground) | 1 수성(castle_mind) · 16 방진(iron_lock) · 31 결사(do_or_die) · 46 진지고수(hold_ground) | — |  |
-| 장합 (zhanghe) | 궁기병 | 공격명중률증가 | 범위사격(range_shot) · 기습(charge_aim) · 낙봉(fallen_phoenix) · 교화(ethical_renewal) | 1 범위사격(range_shot) · 16 기습(charge_aim) · 31 낙봉(fallen_phoenix) · 46 교화(ethical_renewal) | — |  |
-| 하후돈 (xiahoudun) | 친위대 | 공격명중률증가 | 결사(do_or_die) · 기습(charge_aim) · 보복(reprisal) · 돌격(charge) | 1 결사(do_or_die) · 16 기습(charge_aim) · 31 보복(reprisal) · 46 돌격(charge) | — |  |
-| 하후연 (xiahouyuan) | 노기병 | 공격명중률증가 | 기습(charge_aim) · 저지(suppressing_shot_xhy) · 기동전술(mobile_tactics) · 행군(march) | 1 기습(charge_aim) · 16 저지(suppressing_shot_xhy) · 31 기동전술(mobile_tactics) · 46 행군(march) | — | 속공은 노기병 계획(50) |
+| 장합 (zhanghe) | 궁기병 | 공격명중률증가 | 범위사격(range_shot) · 지리활용(terrain_use) · 낙봉(fallen_phoenix) · 교화(ethical_renewal) | 1 범위사격(range_shot) · 16 지리활용(terrain_use) · 31 낙봉(fallen_phoenix) · 46 교화(ethical_renewal) | — |  |
+| 하후돈 (xiahoudun) | 친위대 | 공격명중률증가 | 결사(do_or_die) · 전의(battle_will) · 보복(reprisal) · 돌격(charge) | 1 결사(do_or_die) · 16 전의(battle_will) · 31 보복(reprisal) · 46 돌격(charge) | — |  |
+| 하후연 (xiahouyuan) | 노기병 | 공격명중률증가 | 개전(opening) · 저지(suppressing_shot_xhy) · 기동전(mobile_tactics) · 행군(march) | 1 개전(opening) · 16 저지(suppressing_shot_xhy) · 31 기동전(mobile_tactics) · 46 행군(march) | — | 속공은 노기병 계획(50) |
 | 허저 (xuchu) | 의적 | 탈취 | 심공(drain) · 호위(bodyguard) · 철갑(iron_armor) · 호운(fortune) | 1 심공(drain) · 16 호위(bodyguard) · 31 철갑(iron_armor) · 46 호운(fortune) | — | 1·16·31·46 |
 | 서황 (xuhuang) | 장창병 ← 전차대 | 대비 | 침착(composure) · 돌파(breakthrough) · 위압(intimidate) · 언월진(crescent_formation) | 1 침착(composure) · 16 돌파(breakthrough) · 31 위압(intimidate) · 46 언월진(crescent_formation) | 철갑(iron_armor) 20 | 전차대→장창병, 철갑은 병종(중보병) 몫을 TraitAt 20 |
 | 가후 (jiaxu) | 종횡가 | 화계 | 수성(castle_mind) · 간파(insight) · 집요(tenacity) · 귀모(cunning) | 1 수성(castle_mind) · 16 간파(insight) · 31 집요(tenacity) · 46 귀모(cunning) | — |  |
@@ -341,7 +341,7 @@ turban·mystic·sorcerer  현행 그대로
 - 조조: 1 문무겸비·16 패기·31 간파·46 혼란·61 대혼란, TraitAt 다재다능 1(의천검). 연의 36장 한수 78레벨·가상 42장 영천 80레벨에서 대혼란, 연의 27장 적벽 59레벨은 혼란까지.
 - 순유: 가상 25장 45레벨·27장 42레벨에서 백출(TraitAt 40)까지 넷.
 - 유엽: 계획 투석 하나 + `PlanSkip` [range_shot_2](D-213). 발석거 계획에서 범위사격 강화만 빠진다. 비책·귀모는 주지 않는다.
-- 원소: 계교 23레벨에서 명가·밀집대형. 국의: 계교 19레벨에서 대기병 전술·협동. 손견: 영천 6·사수관 8레벨에서 기합. 순욱·곽가: 소패 29레벨에서 둘째까지(강론·장사진 / 혼란·논변). 모두 레벨표와 맞는다.
+- 원소: 계교 23레벨에서 명가·밀집대형. 국의: 계교 19레벨에서 대기병·협동. 손견: 영천 6·사수관 8레벨에서 기합. 순욱·곽가: 소패 29레벨에서 둘째까지(강론·장사진 / 혼란·논변). 모두 레벨표와 맞는다.
 - 주유: 계획 = 화계(끼움)·화신·백출·파진·학익진, TraitAt 파진 24·학익진 27. 적벽 48·양양 44·강릉 58레벨에서 다섯 모두.
 - 진교의 정신부 부동 효과 검토, 우번의 심모 제외는 배정 초안대로다(진교에게 정신부를 입히지 않는다).
 
@@ -351,15 +351,15 @@ turban·mystic·sorcerer  현행 그대로
 
 | 장수 (id) | 병종 | 우선 추천 → 계획 1레벨 | 역할 후보 → 계획 16레벨 | NPC 계획 `Traits` (`Learn`은 끼운 선행을 뺀 같은 목록) |
 |---|---|---|---|---|
-| 등무 (dengmao) | 의적 | 기습(charge_aim) | 결사(do_or_die) | 1 기습(charge_aim) · 16 결사(do_or_die) |
+| 등무 (dengmao) | 의적 | 난전(ambush_crit) | 결사(do_or_die) | 1 난전(ambush_crit) · 16 결사(do_or_die) |
 | 정원지 (chengyuanzhi) | 의적 | 진지고수(hold_ground) | 결사(do_or_die) | 1 진지고수(hold_ground) · 16 결사(do_or_die) |
 | 파재 (bocai) | 근위병 | 결사(do_or_die) | (같음) | 1 결사(do_or_die) |
 | 장보 (zhangbao) | 선술사 | 집요(tenacity) | (같음) | 1 집요(tenacity) |
 | 장량 (zhangliang) | 선술사 | 집요(tenacity) | (같음) | 1 집요(tenacity) |
 | 황건 두목 (turban_chief) | 의적 | 방어력 저하(spell_lower_defense) | 결사(do_or_die) | 1 방어력 저하(spell_lower_defense) · 16 결사(do_or_die) |
-| 장순 (zhangchun) | 친위대 | 기습(charge_aim) | (같음) | 1 기습(charge_aim) |
-| 이숙 (lisu) | 친위대 | 돌격(charge) | 기습(charge_aim) | 1 돌격(charge) · 16 기습(charge_aim) |
-| 조잠 (caocen) | 친위대 | 기합(spirit_prep) | 기습(charge_aim) | 1 기합(spirit_prep) · 16 기습(charge_aim) |
+| 장순 (zhangchun) | 친위대 | 추살(pursuit) | (같음) | 1 추살(pursuit) |
+| 이숙 (lisu) | 친위대 | 돌격(charge) | 허점(exposed_gap) | 1 돌격(charge) · 16 허점(exposed_gap) |
+| 조잠 (caocen) | 친위대 | 기합(spirit_prep) | 개전(opening) | 1 기합(spirit_prep) · 16 개전(opening) |
 | 이각 (lijue) | 근위병 | 위압(intimidate) | 수성(castle_mind) | 1 위압(intimidate) · 16 수성(castle_mind) |
 | 이유 (liru) | 군사 | 혼란(stratagem) | 집요(tenacity) | 1 혼란(stratagem) · 16 집요(tenacity) |
 | 서영 (xurong) | 근위병 | 난전(ambush_crit) | (같음) | 1 난전(ambush_crit) |
@@ -371,7 +371,7 @@ turban·mystic·sorcerer  현행 그대로
 | 장패 (zangba) | 의적 | 장풍(palm_wind) | 난전(ambush_crit) | 1 장풍(palm_wind) · 16 난전(ambush_crit) |
 | 손관 (sunguan) | 의적 | 난전(ambush_crit) | (같음) | 1 난전(ambush_crit) |
 | 기령 (jiling) | 친위대 | 기합(spirit_prep) | (같음) | 1 기합(spirit_prep) |
-| 후성 (houcheng) | 친위대 | 기습(charge_aim) | (같음) | 1 기습(charge_aim) |
+| 후성 (houcheng) | 친위대 | 개전(opening) | (같음) | 1 개전(opening) |
 | 송헌 (songxian) | 친위대 | 추살(pursuit) | (같음) | 1 추살(pursuit) |
 | 진궁 (chengong) | 군사 | 혼란(stratagem) | 집요(tenacity) | 1 혼란(stratagem) · 16 집요(tenacity) |
 | 위속 (weixu) | 친위대 | 결사(do_or_die) | 방진(iron_lock) | 1 결사(do_or_die) · 16 방진(iron_lock) |
@@ -386,8 +386,8 @@ turban·mystic·sorcerer  현행 그대로
 | 채양 (caiyang) | 친위대 | 기합(spirit_prep) | (같음) | 1 기합(spirit_prep) |
 | 장무 (zhangwu) | 친위대 | 돌파(breakthrough) | 기합(spirit_prep) | 1 돌파(breakthrough) · 16 기합(spirit_prep) |
 | 진손 (chensun) | 연노병 | 호운(fortune) | 추살(pursuit) | 1 호운(fortune) · 16 추살(pursuit) |
-| 조순 (caochun) | 친위대 | 돌격(charge) | 기습(charge_aim) | 1 돌격(charge) · 16 기습(charge_aim) |
-| 하후은 (xiahouen) | 친위대 | 경계(guard_prep) | 기습(charge_aim) | 1 경계(guard_prep) · 16 기습(charge_aim) |
+| 조순 (caochun) | 친위대 | 돌격(charge) | 돌파(breakthrough) | 1 돌격(charge) · 16 돌파(breakthrough) |
+| 하후은 (xiahouen) | 친위대 | 경계(guard_prep) | 개전(opening) | 1 경계(guard_prep) · 16 개전(opening) |
 | 정욱 (chengyu) | 종횡가 | 독공(venom) | 집요(tenacity) | 1 독공(venom) · 16 집요(tenacity) |
 | 한호 (hanhao) | 중보병 | 침착(composure) | 수성(castle_mind) | 1 침착(composure) · 16 수성(castle_mind) |
 | 조휴 (caoxiu) | 궁기병 | 범위사격(range_shot) | 추살(pursuit) | 1 범위사격(range_shot) · 16 추살(pursuit) |
@@ -411,8 +411,8 @@ turban·mystic·sorcerer  현행 그대로
 | 만총 (manchong) | 군사 | 수성(castle_mind) | (같음) | 1 수성(castle_mind) |
 | 서성 (xusheng) | 장창병 | 방진(iron_lock) | 수성(castle_mind) | 1 방진(iron_lock) · 16 수성(castle_mind) |
 | 반장 (panzhang) | 수군 | 추살(pursuit) | (같음) | 1 추살(pursuit) |
-| 마충 (mazhong) | 연노병 | 대기병 전술(anti_cavalry) | 추살(pursuit) | 1 대기병 전술(anti_cavalry) · 16 추살(pursuit) |
-| 이이 (liyi) | 친위대 | 기습(charge_aim) | (같음) | 1 기습(charge_aim) |
+| 마충 (mazhong) | 연노병 | 대기병(anti_cavalry) | 추살(pursuit) | 1 대기병(anti_cavalry) · 16 추살(pursuit) |
+| 이이 (liyi) | 친위대 | 개전(opening) | (같음) | 1 개전(opening) |
 | 사정 (xieqing) | 근위병 | 결사(do_or_die) | 방진(iron_lock) | 1 결사(do_or_die) · 16 방진(iron_lock) |
 | 손환 (sunhuan) | 근위병 | 방진(iron_lock) | 수성(castle_mind) | 1 방진(iron_lock) · 16 수성(castle_mind) |
 | 여범 (lufan) | 연노병 | 문무겸비(civil_martial) | 수영(swim) | 1 문무겸비(civil_martial) · 16 수영(swim) |
@@ -458,7 +458,7 @@ turban·mystic·sorcerer  현행 그대로
 | 조루 zhaolei | 호위 제거 → [결사] |
 | 목순 mushun | 회피율보조(evade_up) → 보법(footwork, catalog 통합) |
 | 동탁 dongzhuo | Class chariot → pikeman(특성 없음) |
-| 템플릿 호표기 troop_hubao | [dash, charge_aim_2, charge_aim_3] → [dash, charge_aim_2] (기습 3단계 삭제). 템플릿은 계열 풀 중복 규칙 대상이 아니다 |
+| 템플릿 호표기 troop_hubao | [dash, charge_aim_2, charge_aim_3] → [dash, charge_2] (기습 대신 돌격 2단계, 2026-12-22). 템플릿은 계열 풀 중복 규칙 대상이 아니다 |
 | 템플릿 고지발석병 troop_highland_catapult | [emplaced_reach_2, highland_shot_2, snipe_prep_2, hundred_paces, range_shot_2] → [emplaced_reach, highland_shot, snipe_prep_2, hundred_paces, range_shot_2] |
 
 나머지 40명은 바뀌는 것이 없다(삭제 id를 쓰지 않고 새 계열 풀과도 겹치지 않는다). 배정표 밖 장수에게 남는 2단계(사마가 결사 2단계 등)는 catalog.json에서 학습 가능 단계라 그대로 둔다.
@@ -483,7 +483,7 @@ turban·mystic·sorcerer  현행 그대로
 - 부관임명도 병법서라면 중급 전에 배운다. 특성치로 살 때만 `MinClassTier 1`을 본다.
 - 발동 조건(`Needs`)은 그대로다. 예: 비장은 무력이 낮은 상대에게만, 화공은 화계 책략이 있어야 한다. 화면은 현행대로 회색 칩·"지금은 발휘되지 않습니다"를 보인다(UI 변경 없음).
 - 부관이 배운 병법서 특성도 주장에게 공유된다(8절).
-- 연전·필살·치명타부여도 병법서로 가르칠 수 있다(현행 데이터: 필살 manual_missile_immunity, 치명타부여 manual_inspire_prep).
+- 연전·치명타부여도 병법서로 가르칠 수 있다(현행 데이터: 치명타부여 manual_inspire_prep). 필살은 폐기했다(`Trait.Deprecated`, 2026-12-22): manual_missile_immunity는 옛 저장을 위해 데이터에만 남고 어느 상점도 팔지 않는다.
 
 ### 7.2 데이터 규칙
 
@@ -513,7 +513,7 @@ traits(c) = TraitHighest( innate(c) ∪ c.Learned ∪ 장비Traits(c) ∪ {FreeT
 ```
 
 - 서로 다른 특성은 개수 제한 없이 전부 공유한다. 병종으로 산 것·고유·병법서·무료 모두다.
-- 같은 무리는 가장 높은 단계 하나만 남긴다(현행 `TraitHighest`). 공격술 둘은 하나, 공격술과 방어술은 둘 다.
+- 같은 무리는 가장 높은 단계 하나만 남긴다(현행 `TraitHighest`). 공격전술 둘은 하나, 공격전술과 방어전술은 둘 다.
 - 부관의 장비 특성은 공유하지 않는다(현행).
 - 발동 조건은 주장 부대로 판정한다(현행 `TraitIdle`·`abilities`).
 - 부관을 두는 쪽(주장)이 부관임명을 가져야 한다(현행 `CanDeputize`). NPC 부관(`Spawn.Deputy`)은 요구하지 않는다(현행).
@@ -521,7 +521,7 @@ traits(c) = TraitHighest( innate(c) ∪ c.Learned ∪ 장비Traits(c) ∪ {FreeT
 
 ### 8.2 효과 합산
 
-- 서로 다른 특성이 같은 효과 키를 가지면 값을 더한다(현행 logic-traits 2.2절). 예: 권법 + 연속공격지원(연타율 %p), 질주 + 청룡언월도 관통, 행군 + 추행진(이동력), 물리피해감소 + 인내.
+- 서로 다른 특성이 같은 효과 키를 가지면 값을 더한다(현행 logic-traits 2.2절). 예: 권법 + 연속공격지원(연타율 %p), 기습 2단계 + 청룡언월도 관통, 행군 + 추행진(이동력), 물리피해감소 + 인내.
 - **`stat_increase:` 예외 폐지**: 주장과 부관이 같은 능력치 증가 특성을 가지면 한 번만 센다. `engine.go fxOf`의 중복 합산 분기와 `read_cache.go`의 같은 분기를 지운다. 남는 능력치 증가는 순발력 증가·사기 증가뿐이다.
 - **군략과 신서**: 이름·특성을 따로 둔다. 매 차례 병법치 회복 효과 키가 같으면 합산한다(+10 + 10 = +20). 군략(부관)과 군략(주장)은 같은 특성이라 한 번이다.
 - 윤건(제갈건)과 박학은 따로 둔다(통합 보류, D-221).
@@ -533,7 +533,7 @@ traits(c) = TraitHighest( innate(c) ∪ c.Learned ∪ 장비Traits(c) ∪ {FreeT
 
 ### 8.4 예시 계산
 
-- **공유**: 주장 관우 `Learned` [질주, 위압], 무료 공격명중률증가. 부관 제갈량 `Learned` [팔진도, 화공], 무료 화계, 장비 백우선(백출). → 관우 traits = {공격명중률증가, 질주, 위압, 팔진도, 화공, 화계}. 백출은 없다. 관우 기술에 초열(화계)·팔진도가 생긴다.
+- **공유**: 주장 관우 `Learned` [기습, 위압], 무료 공격명중률증가. 부관 제갈량 `Learned` [팔진도, 화공], 무료 화계, 장비 백우선(백출). → 관우 traits = {공격명중률증가, 기습, 위압, 팔진도, 화공, 화계}. 백출은 없다. 관우 기술에 초열(화계)·팔진도가 생긴다.
 - **같은 무리**: 주장 무료 대비(1단계) + 부관이 배운 대비 2단계 → 대비 2단계 하나.
 - **stat_increase**: 주장·부관 모두 순발력 증가(+10%) → +10%(현행 +20%). `class_reform_test`의 0.2 → 0.1.
 - **반영률(기획서 5절)**: 관우(매력 92) 주장, 제갈량(매력 95) 부관 → a = (92 × 2 + 95) / 300 = 0.93. 관우 지력 79 → 79 + (100 − 79) × 0.93 = 98.53. 통솔은 관우 100이라 그대로.
@@ -554,7 +554,7 @@ traits(c) = TraitHighest( innate(c) ∪ c.Learned ∪ 장비Traits(c) ∪ {FreeT
 ```text
 keep  = Learn 가운데 효과 키가 "wield:"로 시작하는 특성(다재다능). 네 자리 밖으로 그대로 둔다
 n     = len(Learn) − len(keep)                 (배정표대로면 4)
-U     = { t | Cost == LC, Stage ≤ 1, 무리(t) ∉ RandomSeeds.ExcludedUniques(= 연전 relentless, 필살 deadly; random_seeds.json, D-681),
+U     = { t | Cost == LC, Stage ≤ 1, 폐기(Deprecated) 아님, 무리(t) ∉ RandomSeeds.ExcludedUniques(= 연전 relentless; random_seeds.json, D-681),
               무리(t) ∉ 계열 풀 무리(무료 포함), traitFitsOfficer(caps, t) }
 S     = { t ∈ U | standalone(o, t) }
 picked[0] = 균등(S)   (S가 비면 균등(U))
@@ -564,7 +564,7 @@ Learn  = picked + keep,   Traits = picked
 ```
 
 - **필수 선행**: `Requires`에서 같은 무리 아래 단계와 **책략 뿌리**를 뺀 것. 책략 뿌리 = `Requires`가 그 특성 하나뿐인 기술이 있는 특성(화계·수계·지계·구휼·혼란·독려·봉책·준비병법 1단계 등). 예: 용인술의 부관임명(중급 풀에 있어 보통 이미 계열 풀), 일신시담의 일기당천(명세(특성)가 선행을 남길 때). 책략 뿌리는 묶지 않는다: "수계가 없는 장수에게 수공이 나와도 된다"(기획서 1절). 이 장수는 부관이나 병법서로 수계를 얻어야 수공을 살 수 있다(선행 판정에 부관 특성도 센다).
-- **제외 목록 위치**(D-681): 연전·필살을 빼는 목록은 엔진·content 코드가 아니라 데이터 `random_seeds.json`의 `RandomSeeds.ExcludedUniques`(무리 id)에 둔다(엔진 순수성 시험과의 충돌, P-382). 병법서·장비 추첨에는 적용하지 않는다(7.1절: 연전·필살도 병법서로 가르칠 수 있음).
+- **제외 목록 위치**(D-681): 연전을 빼는 목록은 엔진·content 코드가 아니라 데이터 `random_seeds.json`의 `RandomSeeds.ExcludedUniques`(무리 id)에 둔다(엔진 순수성 시험과의 충돌, P-382). 병법서·장비 추첨에는 적용하지 않는다(7.1절: 연전도 병법서로 가르칠 수 있음). 폐기한 특성(필살)은 장수·장비·병법서 추첨 모두에서 빠진다.
 - **Owner 특성 허용**: 무작위 모드의 고유 후보는 장수 전용 특성도 뽑는다(조합 발견이 목적). 무작위 데이터는 `validate`를 다시 돌리지 않는다.
 - **`caps`**: 현행 `computeOfficerCaps`(데이터 병종 기준 melee/ranged/mounted/caster)와 계열 풀. 계열 풀은 계통 첫 병종부터 `Promotes(장수, ·)`로 갈 수 있는 모든 병종의 `AllPool`·`Plan`과 무료 특성이다.
 - **standalone(o, t)** — "병종의 기본기만으로 활용 가능" (기획서 1절):
@@ -572,7 +572,7 @@ Learn  = picked + keep,   Traits = picked
   2. `traitFitsOfficer(caps, t)`.
   3. `t.Needs`에 책략 계열 토큰(`spell`, `single_spell`, `spell:*`, `debuff`)이 있으면, 계열 풀만으로 열리는 기술(모든 Requires가 계열 풀 무리에 있는 기술)이 그 토큰을 만족한다. `debuff`는 계열 풀에 `hit_debuff:`·`rout:` 효과 특성이나 계략 책략이 있으면 만족.
   4. `t`가 기술을 여는 특성이면(어떤 기술의 Requires에 `t`가 있음), 그 기술 가운데 하나는 나머지 Requires가 모두 계열 풀 무리 ∪ {t}에 있다. 예: 확산은 서생 계통(화계)에서는 독립, 기병 계통에서는 아님.
-- **검증 성질**(테스트): 플레이어 장수마다 `len(picked) == n`, 무리 중복 없음, 계열 풀과 무리가 겹치지 않음, 연전·필살(`ExcludedUniques`) 없음, `standalone` 후보가 하나 이상, `keep` 보존, 선행 사슬이 앞에 있음.
+- **검증 성질**(테스트): 플레이어 장수마다 `len(picked) == n`, 무리 중복 없음, 계열 풀과 무리가 겹치지 않음, 연전(`ExcludedUniques`)·폐기 특성(필살) 없음, `standalone` 후보가 하나 이상, `keep` 보존, 선행 사슬이 앞에 있음.
 
 ### 9.3 장비
 
@@ -697,7 +697,7 @@ ExpAreaShare = 0.3 (Rules, 새 값). 0이면 현행(대상마다 전액)
 | 맹덕신서 mengde_book | 신서 | 장비 전용 특성 | 유지. 군략 회복과 합산(8.2절) |
 | 고정도 gujeong_blade, 삼첨도 sanjian_blade | 공격명중률증가 2단계 | 유지 | 학습 가능 단계와 같은 특성 |
 | 적토마 red_hare | 돌격 2단계 | 유지 | — |
-| 청룡언월도 qinglong_blade | 관통 1단계 | 유지 | 질주 관통과 합산(기획서 7절) |
+| 청룡언월도 qinglong_blade | 관통 1단계 | 유지 | 기습 관통과 합산(기획서 7절) |
 | 청룡언월도·강 qinglong_blade_2 | 관통 2단계 armor_pierce_2 | 장비 전용 단계 | 관통 20%(현행) |
 | 장팔사모(·강) serpent_spear(_2) | 찔러공격 2·3단계 pierce_2·pierce_3 | 장비 전용 단계 | 현행 효과 |
 | 의천검 yitian_sword | 회피율보조 3단계 evade_up_3 | 장비 전용 단계(1·2단계는 보법으로 통합되어 삭제) | 회피 15(현행). `Requires`(evade_up_2)는 지운다 |
@@ -731,7 +731,7 @@ ExpAreaShare = 0.3 (Rules, 새 값). 0이면 현행(대상마다 전액)
 | aim_prep_3 (조준 3단계) | 1,500 | 단계 삭제 → aim_prep_2 | aim_prep_2로 바꿈. 이미 가졌으면(보통 그렇다) 지우고 1,500 환급 | aim_prep_2 | — |
 | ambition_2 (패기 2단계) | 1,200 | 단계 삭제 → ambition | ambition로 바꿈. 이미 가졌으면(보통 그렇다) 지우고 1,200 환급 | ambition | lubu.Traits; caocao.TraitAt |
 | ambush_crit_2 (난전 2단계) | 700 | 단계 삭제 → ambush_crit | ambush_crit로 바꿈. 이미 가졌으면(보통 그렇다) 지우고 1,000 환급 | ambush_crit | — |
-| anti_cavalry_2 (대기병 전술 2단계) | 700 | 단계 삭제 → anti_cavalry | anti_cavalry로 바꿈. 이미 가졌으면(보통 그렇다) 지우고 1,000 환급 | anti_cavalry | — |
+| anti_cavalry_2 (대기병 2단계) | 700 | 단계 삭제 → anti_cavalry | anti_cavalry로 바꿈. 이미 가졌으면(보통 그렇다) 지우고 1,000 환급 | anti_cavalry | — |
 | armor_pierce_2 (관통 2단계) | 1,000 | 장비 전용(Cost 0) | 지우고 1,000 환급 | 그대로(장비 전용도 NPC 계획에 둘 수 있음) | equip qinglong_blade_2 |
 | attack_increase (공격력 증가) | 1,000 | 삭제 | 지우고 1,000 환급 | 지움 | — |
 | bean_pouch (콩주머니) | 1,000 | 장비 전용(Cost 0) | 지우고 1,000 환급 | 그대로(장비 전용도 NPC 계획에 둘 수 있음) | equip bean_pouch |

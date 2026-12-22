@@ -1,7 +1,7 @@
 
 package core
 
-// 영역 B(강화·회복·병법치) 테스트 1/3: 병법치 비례 능력치(공격술·방어술·신법·투혼·심법), 군략, 격파, 투지,
+// 영역 B(강화·회복·병법치) 테스트 1/3: 병법치 비례 능력치(공격전술·방어전술·기동전술·지휘전술·책략전술), 군략, 격파, 투지,
 // 강론, 지구전, 백출, 박학. 기대값은 testdata/v6/expected-B.json, 사례 표는 docs/ver6/tests-B.md.
 // 영역 B의 도우미(v6b…)는 이 파일에 있다. 실행:
 //   go test -tags v6b ./internal/core -run 'TestV6B_' -v
@@ -178,8 +178,8 @@ func TestV6B_MPStats(t *testing.T) {
 		assert.Equal(t, at100.Int("attack"), v6Floor(100, x.Float("attack_k")))
 		assert.Equal(t, at100.Int("defense"), v6Floor(100, x.Float("defense_k")))
 		st := h.stats("a")
-		assert.Equal(t, v6bScaled(base.Attack, x.Float("attack_k")), st.Attack, "1 + 공격술 한 번 − 약화, 합산")
-		assert.Equal(t, v6bScaled(base.Defense, x.Float("defense_k")), st.Defense, "부관의 방어술")
+		assert.Equal(t, v6bScaled(base.Attack, x.Float("attack_k")), st.Attack, "1 + 공격전술 한 번 − 약화, 합산")
+		assert.Equal(t, v6bScaled(base.Defense, x.Float("defense_k")), st.Defense, "부관의 방어전술")
 	})
 
 	// scholar is a 서생 of 통솔 100 (최대 병법치 108) at (5,6).
@@ -248,8 +248,8 @@ func TestV6B_MPStats(t *testing.T) {
 		second := v6bScaled(d0, x.Float("second_def_k"))
 		bs := v6bLanded(t, h, h.attack("E", "H"), "E", "H")
 		require.Len(t, bs, 2)
-		assert.Equal(t, v6Floor(B-float64(first-d0), x.Float("first_k")), bs[0].Damage, "강화·방어술이 함께 든 첫 타")
-		assert.Equal(t, v6Floor(B-float64(second-d0), x.Float("second_k")), bs[1].Damage, "강화가 상쇄된 뒤 방어술만 남은 둘째 타")
+		assert.Equal(t, v6Floor(B-float64(first-d0), x.Float("first_k")), bs[0].Damage, "강화·방어전술이 함께 든 첫 타")
+		assert.Equal(t, v6Floor(B-float64(second-d0), x.Float("second_k")), bs[1].Damage, "강화가 상쇄된 뒤 방어전술만 남은 둘째 타")
 		assert.Equal(t, x.Ints("defense_after"), v6bSt(h, "H", "defense"))
 		assert.Equal(t, x.Ints("mind_after"), v6bSt(h, "H", "mind"))
 		assert.Equal(t, v6bScaled(d0, x.Float("final_def_k")), h.stats("H").Defense)
@@ -294,7 +294,7 @@ func TestV6B_MPStats(t *testing.T) {
 			assert.Equal(t, v.Int("at100"), v6Floor(100, k))
 			h.setMP("a", v.Int("mp"))
 			assert.Equal(t, v6bScaled(ag0, k), h.stats("a").Agility, name)
-			assert.InDelta(t, x.Float("chance"), h.doubleChance("a", "d", ""), 1e-9, "%s: 신법은 자연분 안에서, 70%% 상한", name)
+			assert.InDelta(t, x.Float("chance"), h.doubleChance("a", "d", ""), 1e-9, "%s: 기동전술은 자연분 안에서, 70%% 상한", name)
 		}
 	})
 
@@ -312,7 +312,7 @@ func TestV6B_MPStats(t *testing.T) {
 		ag0 := v6bControl(h, "a", func(f *v6H) { f.clearStatus("a"); f.forget("a", "mp_agility", "double_power") }).Agility
 		assert.Equal(t, x.Int("at100"), v6Floor(100, x.Float("k")))
 		ag := v6bScaled(ag0, x.Float("k"))
-		assert.Equal(t, ag, h.stats("a").Agility, "1 + 신법 − 약화, 합산")
+		assert.Equal(t, ag, h.stats("a").Agility, "1 + 기동전술 − 약화, 합산")
 		want := v6bNatural(x.Floats("curve"), ag, h.stats("E").Agility) + x.Float("bonus")
 		assert.InDelta(t, want, h.doubleChance("a", "E", ""), 1e-9, "자연분 + 연속공격지원 20")
 	})
@@ -383,7 +383,7 @@ func TestV6B_MPStats(t *testing.T) {
 		mo0 := v6bControl(h, "a", func(f *v6H) { f.clearStatus("a"); f.forget("a", "mp_morale", "crit_boost") }).Morale
 		assert.Equal(t, x.Int("at100"), v6Floor(100, x.Float("k")))
 		mo := v6bScaled(mo0, x.Float("k"))
-		assert.Equal(t, mo, h.stats("a").Morale, "1 + 투혼 − 약화, 합산")
+		assert.Equal(t, mo, h.stats("a").Morale, "1 + 지휘전술 − 약화, 합산")
 		want := v6bNatural(x.Floats("curve"), mo, h.stats("E").Morale) + x.Float("bonus")
 		assert.InDelta(t, want, h.critChance("a", "E", ""), 1e-9, "자연분 + 치명타지원 20")
 	})
@@ -445,7 +445,7 @@ func TestV6B_MPStats(t *testing.T) {
 		v6bLanded(t, h, h.attack("E", "c"), "E", "c")
 		assert.Equal(t, x.Ints("mind_after"), v6bSt(h, "c", "mind"), "정신력 강화와 약화가 상쇄")
 		assert.Equal(t, x.Ints("morale_after"), v6bSt(h, "c", "morale"))
-		assert.Equal(t, v6bScaled(mi0, x.Float("after_k")), h.stats("c").Mind, "심법은 상쇄되지 않는다")
+		assert.Equal(t, v6bScaled(mi0, x.Float("after_k")), h.stats("c").Mind, "책략전술은 상쇄되지 않는다")
 	})
 }
 
@@ -496,7 +496,7 @@ func TestV6B_Foresight(t *testing.T) {
 			k := x.Floats("attack_k")[i]
 			assert.Equal(t, x.Ints("at100")[i], v6Floor(100, k))
 			assert.Equal(t, mp, h.unit("g").MP, "차례 %d의 병법치", i+1)
-			assert.Equal(t, v6bScaled(a0, k), h.stats("g").Attack, "차례 %d의 공격술", i+1)
+			assert.Equal(t, v6bScaled(a0, k), h.stats("g").Attack, "차례 %d의 공격전술", i+1)
 		}
 	})
 
@@ -788,7 +788,7 @@ func TestV6B_Lecture(t *testing.T) {
 		p := x.Int("mp_start") - x.Int("steal") + rec + v6Floor(float64(v6bMaxMP(h, "N")), x.Float("ratio"))
 		assert.Equal(t, p, h.unit("N").MP, "자연 회복 + 강론 10%")
 		a0 := v6bControl(h, "N", func(f *v6H) { f.forget("N", "mp_attack") }).Attack
-		assert.Equal(t, v6bScaled(a0, 1+x.Float("per_mp")*float64(p)), h.stats("N").Attack, "채운 병법치로 공격술")
+		assert.Equal(t, v6bScaled(a0, 1+x.Float("per_mp")*float64(p)), h.stats("N").Attack, "채운 병법치로 공격전술")
 	})
 }
 

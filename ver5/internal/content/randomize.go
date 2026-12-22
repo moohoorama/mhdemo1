@@ -51,7 +51,7 @@ type RandomSeedOfficer struct {
 
 // RandomSeedCatalog holds the categorized seed vocabulary loaded from assets/data/.
 type RandomSeedCatalog struct {
-	ExcludedUniques     []string // trait groups never drawn as an officer's own candidates (연전·필살, rules-systems.md 9.2절)
+	ExcludedUniques     []string // trait groups never drawn as an officer's own candidates (연전, rules-systems.md 9.2절)
 	PlaceLayers         []RandomSeedGroup
 	PlaceRegions        []RandomSeedGroup
 	Places              []RandomSeedPlace
@@ -172,7 +172,7 @@ func (r *randomizer) equipment() {
 	d := r.d
 	var all []string
 	for _, id := range slices.Sorted(maps.Keys(d.Traits)) {
-		if tr := d.Traits[id]; tr.Stage <= 1 && len(tr.Requires) == 0 && tr.Effects[FxExtraSubSlot] == 0 {
+		if tr := d.Traits[id]; !tr.Deprecated && tr.Stage <= 1 && len(tr.Requires) == 0 && tr.Effects[FxExtraSubSlot] == 0 {
 			all = append(all, id)
 		}
 	}
@@ -229,7 +229,7 @@ func (r *randomizer) officers(enemies bool) {
 
 // uniques draws an officer's own candidates anew in place of list (9.2절): as many as list holds besides the
 // traits that let him wield a weapon (kept as they are), each of a group no other holds, none of a group his class
-// line teaches or the catalog excludes (연전·필살), and none his class cannot use; the first usable with his line's basics alone
+// line teaches or the catalog excludes (연전), no deprecated one, and none his class cannot use; the first usable with his line's basics alone
 // (standalone), the others each with the prerequisites it needs drawn just before it.
 func (r *randomizer) uniques(id string, c Character, list []string) (picked, keep []string) {
 	d := r.d
@@ -246,7 +246,7 @@ func (r *randomizer) uniques(id string, c Character, list []string) (picked, kee
 	for _, t := range slices.Sorted(maps.Keys(d.Traits)) {
 		tr := d.Traits[t]
 		g := d.TraitGroup(t)
-		if !d.buyable(tr) || tr.Stage > 1 || slices.Contains(d.RandomSeeds.ExcludedUniques, g) || caps.line[g] || taken[g] || !traitFitsOfficer(d, caps, tr) {
+		if tr.Deprecated || !d.buyable(tr) || tr.Stage > 1 || slices.Contains(d.RandomSeeds.ExcludedUniques, g) || caps.line[g] || taken[g] || !traitFitsOfficer(d, caps, tr) {
 			continue
 		}
 		cand[t] = true
@@ -360,7 +360,7 @@ func (r *randomizer) manuals() {
 	}
 	var all []string
 	for _, t := range slices.Sorted(maps.Keys(r.d.Traits)) {
-		if tr := r.d.Traits[t]; r.d.buyable(tr) && tr.Stage <= 1 {
+		if tr := r.d.Traits[t]; !tr.Deprecated && r.d.buyable(tr) && tr.Stage <= 1 {
 			all = append(all, t)
 		}
 	}

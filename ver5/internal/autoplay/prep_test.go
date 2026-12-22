@@ -40,7 +40,7 @@ func TestLearningSavesForPreferredTrait(t *testing.T) {
 			if points < 1000 {
 				assert.Empty(t, got, "every trait costs 1,000: save until then")
 			} else {
-				assert.Equal(t, "gallop", got, "관우's first own candidate, 질주")
+				assert.Equal(t, "charge_aim", got, "관우's first own candidate, 기습")
 			}
 		})
 	}
