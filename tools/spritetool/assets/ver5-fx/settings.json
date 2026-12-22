@@ -1171,8 +1171,8 @@
         7,
         7
       ],
-      "frames": 39,
-      "timing": "a tumbling bamboo leaf, not played: three colours (fresh, yellowing, dry) of 12 turns and one lying flat; the game picks the turn by the leaf's angle (bamboo_leaf.py renders it)",
+      "frames": 75,
+      "timing": "a tumbling bamboo leaf, not played: three colours (fresh, yellowing, dry) of 24 turns and one lying flat; the game picks the turn by the leaf's angle (bamboo_leaf.py renders it)",
       "layers": {
         "leaf": {
           "palette": {

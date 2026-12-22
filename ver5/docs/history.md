@@ -1,3 +1,10 @@
+## 2026-12-22 융중 댓잎: 끊김과 스크롤 어긋남만 고침
+
+- internal/gui/scene_bamboo.go: 잎을 맵 도트 단위가 아니라 화면 픽셀 단위로 옮김, 카메라를 잎의 배율로 맞춤(`leafCam`) — 천천히 떨어지는 잎이 한 칸씩 튀고, 폰(UI 160%)에서 땅과 다른 속도로 밀려서. 크기·양·대화창 앞에 그리는 것은 그대로(타원 잎·절반 양 안은 사용자가 거절).
+- internal/gui/title_longzhong.go: 인트로 댓잎의 위치·투명도를 초당 10번에서 매 프레임 계산으로 — 끊겨 보여서. 모양과 길은 그대로.
+- ../tools/spritetool/assets/ver5-fx/bamboo_leaf.py, pixels.json, settings.json, README.md, assets/graphics/effects/fx.*: 같은 잎의 회전을 12장에서 24장으로 — 도는 것이 뚝뚝 끊겨서.
+- internal/gui/scene_bamboo_test.go(새), uidemo_bamboo.go(새): 스크롤 고정·매 프레임 이동 시험, 카메라를 미는 데모. 결과 폴더 result/20261222/bamboo-leaves/.
+
 ## 2026-12-22 이릉대전 인트로: 칼자국·막기 불꽃이 싸우는 자리에서 어긋나던 것 고침
 
 - internal/gui/title_yiling.go: `clashes`를 `inWorld` 안에서 그림 — UI 크기가 100%가 아닌 화면(폰 기본 160%)에서 효과만 UI 배율로 커지고 밀려, 맞는 병사와 떨어진 곳에 떴다. 결과 폴더 result/20261222/yiling-fx-position-2/.

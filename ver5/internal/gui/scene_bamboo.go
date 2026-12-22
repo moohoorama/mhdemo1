@@ -110,7 +110,7 @@ func (g *Game) drawSunRays(dst *ebiten.Image, x, y, t float64) {
 // it is gone before it reaches the ground, so it never lands and casts no shadow.
 const (
 	leafDensity = 18 / (640.0 * 425) // leaves per square canvas px of the window they fall in
-	leafTurns   = 12                 // tumble frames of bamboo_leaf per colour; one more lies flat
+	leafTurns   = 24                 // tumble frames of bamboo_leaf per colour; one more lies flat
 	leafWind    = 18.0               // canvas px a second
 )
 
@@ -119,11 +119,18 @@ type leaf struct {
 	frame      int
 }
 
+// leafCam is the camera over the leaves. They are drawn in UI px, before the dialogue scroll, so they grow with the UI
+// size; the camera is brought to their scale, so that they still scroll exactly with the ground.
+func (g *Game) leafCam() (float64, float64) {
+	k := worldPx / uiPx
+	return g.camX * k, g.camY * k
+}
+
 // leaves lays out the leaves t seconds in, in the window around the camera; they scroll with the ground.
 func (g *Game) leaves(t float64) []leaf {
-	vp := g.battleViewport()
-	vw, vh := float64(vp.Dx())/g.zoom, float64(vp.Dy())/g.zoom
-	x0, y0 := g.camX-vw/2-leafWindow/2, g.camY-vh/2-40
+	vw, vh := float64(uiW)/g.zoom, float64(uiH)/g.zoom
+	cx, cy := g.leafCam()
+	x0, y0 := cx-vw/2-leafWindow/2, cy-vh/2-40
 	w, h := vw+leafWindow, vh+80
 	wrap := func(v, lo, span float64) float64 {
 		m := math.Mod(v-lo, span)
@@ -177,9 +184,13 @@ func (g *Game) drawFrontEffects(dst *ebiten.Image) {
 		if len(fx.Frames) == 0 {
 			return
 		}
+		cx, cy := g.leafCam()
+		z := g.zoom
 		for _, l := range g.leaves(e.t) {
 			if a := l.a * (1 - s.fade); a > 0 {
-				fx.drawAlpha(dst, l.frame, math.Round(l.x), math.Round(l.y-l.z), g.toScreen, g.zoom, a)
+				// placed by screen pixels, not whole canvas ones: a slow leaf would hop from one to the next
+				x, y := (l.x-cx)*z+float64(uiW)/2, (l.y-l.z-cy)*z+float64(uiH)/2
+				fx.drawAlpha(dst, l.frame, 0, 0, func(px, py float64) (float64, float64) { return x + px*z, y + py*z }, z, a)
 			}
 		}
 	}

@@ -17,7 +17,7 @@ from PIL import Image
 
 CELL = 14      # sprite cell, dot px
 SS = 8         # supersampling
-FRAMES = 12    # tumble frames; one more column is the leaf lying flat
+FRAMES = 24    # tumble frames; one more column is the leaf lying flat
 LENGTH = 11.0  # leaf length, dot px
 
 # palettes: (dark, mid, light, underside) per variant

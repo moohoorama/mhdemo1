@@ -102,7 +102,7 @@ func (g *Game) drawLongzhong(dst *ebiten.Image) {
 	inWorld(func() {
 		g.drawSunRays(dst, ux, uy, 6+3.5*math.Sin(2*math.Pi*phase))
 		// Anchor the drifting bamboo blades in world coordinates across the bamboo grove above the yard.
-		g.drawLongzhongBamboo(dst, ux+55-320, uy+8-212, f/6)
+		g.drawLongzhongBamboo(dst, ux+55-320, uy+8-212, g.reel.t*10)
 	})
 }
 
@@ -132,7 +132,7 @@ var longzhongBlades = [][]string{
 	{"   +", "  +#", " +#", " #", "#"},
 }
 
-func (g *Game) drawLongzhongBamboo(dst *ebiten.Image, originX, originY float64, step int) {
+func (g *Game) drawLongzhongBamboo(dst *ebiten.Image, originX, originY, step float64) {
 	paths := [][3]int{
 		{183, 24, 0}, {212, 38, 5}, {276, 34, 10}, {315, 46, 19},
 		{396, 39, 23}, {360, 52, 34}, {182, 42, 40}, {210, 28, 44},
@@ -146,22 +146,25 @@ func (g *Game) drawLongzhongBamboo(dst *ebiten.Image, originX, originY float64, 
 	}
 	z := g.zoom
 	for i, p := range paths {
-		t := (step + 80 - p[2]) % 80
-		if t > 68 || t == 0 {
+		t := math.Mod(step+80-float64(p[2]), 80)
+		if t >= 69 {
 			continue
 		}
 		a, b := keys[0], keys[1]
 		for j := 1; j < len(keys); j++ {
 			a, b = keys[j-1], keys[j]
-			if t < b[0] {
+			if t < float64(b[0]) {
 				break
 			}
 		}
-		lerp := func(k int) int { return a[k] + (b[k]-a[k])*(t-a[0])/(b[0]-a[0]) }
-		wx := originX + float64(p[0]+lerp(1)*(7+i%5)/10)*640.0/450.0
-		wy := originY + float64(p[1]+lerp(2)*(9+i%4)/10)*425.0/300.0
+		lerp := func(k int) float64 {
+			return float64(a[k]) + float64(b[k]-a[k])*min(1, (t-float64(a[0]))/float64(b[0]-a[0]))
+		}
+		wx := originX + (float64(p[0])+lerp(1)*float64(7+i%5)/10)*640.0/450.0
+		wy := originY + (float64(p[1])+lerp(2)*float64(9+i%4)/10)*425.0/300.0
 		shape := longzhongBlades[a[3]]
 		alpha := uint8(min(5, t, 69-t) * 51)
+		x0, y0 := g.toScreen(wx, wy)
 		for j, row := range shape {
 			for k, c := range row {
 				if c == ' ' {
@@ -174,8 +177,7 @@ func (g *Game) drawLongzhongBamboo(dst *ebiten.Image, originX, originY float64, 
 						ink = color.NRGBA{178, 184, 112, alpha}
 					}
 				}
-				sx, sy := g.toScreen(wx+float64(k), wy+float64(j))
-				rect(dst, float32(sx), float32(sy), float32(z), float32(z), ink)
+				rect(dst, float32(x0+float64(k)*z), float32(y0+float64(j)*z), float32(z), float32(z), ink)
 			}
 		}
 	}
