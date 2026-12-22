@@ -126,6 +126,22 @@
    "water": 700,
    "water_footing": 500,
    "weak_point_2": 1200
-  }
+  },
+  "Revisions": [
+   {
+    "Rev": 1,
+    "Date": "2026-12-22",
+    "Note": "관우 속공·격파 → 무쌍·일당백, 위연 무쌍 → 약점공략",
+    "OfficerRemoved": {
+     "guanyu": [
+      "swiftness",
+      "crush"
+     ],
+     "weiyan": [
+      "arrogance"
+     ]
+    }
+   }
+  ]
  }
 }

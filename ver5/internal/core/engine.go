@@ -130,7 +130,7 @@ func begin(d *content.Data, seed uint64, difficulty string) *Engine {
 
 func beginWith(d *content.Data, seed uint64, difficulty string, randOpt content.RandomOptions) *Engine {
 	c := d.Campaign
-	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash,
+	s := State{Format: 5, AI: AIPolicyVersion, Difficulty: difficulty, Random: randOpt, Core: CoreVersion, Rules: RulesVersion, Content: d.Version, ContentHash: d.Hash, DataRev: d.Migration.LatestRev(),
 		Seed: seed, RNG: seed, Phase: "scenario", Node: c.Start, Inventory: copyOf(c.Inventory), Warehouse: copyOf(c.Warehouse),
 		Deployment: append([]string{}, c.Deployment...), Executed: map[string]bool{}, Flags: map[string]int{}, Choices: map[string]string{}, Money: c.Money}
 	if s.Inventory == nil {

@@ -25,7 +25,7 @@ import (
 
 const (
 	sortieSlideDur       = 0.34
-	sortieJumpDur        = 0.24
+	sortieJumpDur        = 0.28
 	sortieShakeDur       = 0.28
 	sortieDrawerRailW    = 6  // 6px 1:1 native pixel-art double-gold rail
 	sortieDrawerEarW     = 26 // left-protruding bookmark ear width (landscape)
@@ -177,7 +177,7 @@ func (g *Game) drawSortie(dst *ebiten.Image, o core.Observation) {
 	swW, swH, swPad := 68, 32, 3
 	hdrBot := y + 52
 	if narrow {
-		swW, swH, hdrBot = 74, 40, y+58
+		swW, swH, hdrBot = 74, 40+2*swPad, y+64
 	}
 	swRight := x + w - padX
 	if !narrow {

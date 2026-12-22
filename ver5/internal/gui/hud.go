@@ -279,6 +279,9 @@ func (g *Game) brief(dst *ebiten.Image, o core.Observation) {
 	if portrait {
 		return
 	}
+	if shown := g.player.shownTurn(o); shown.Turn != "ally" || (g.player.ai && g.player.Busy()) {
+		return
+	}
 	if !g.hover.ok || g.ord.stage == "target" || g.ord.stage == "menu" || g.ord.stage == "sub" {
 		return
 	}
@@ -479,6 +482,53 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 		bar(dst, float32(x+70), float32(by+6), float32(max(20, left-float64(x+80))), 7, k, c)
 		g.label(dst, v, left, float64(by), 12, ink)
 	}
+	of := g.officer(o, u.Character)
+	if of != nil && of.Deputy != "" {
+		depX := float64(nameX) + g.width(u.Name, 18) + 8
+		depRight := float64(x + w - 16)
+		if state != "" {
+			depRight -= g.width(state, 12) + 8
+		}
+		avail := depRight - depX
+		if avail >= 42 {
+			dName := g.name(of.Deputy)
+			lblW := g.width("부관", 12)
+			nmW := g.width(dName, 12)
+			face := 18.0
+			pillH := 22
+			if compact {
+				face = 16
+				pillH = 20
+			}
+			fullW := 4 + face + 4 + lblW + 3 + nmW + 6
+			showFace := avail >= fullW
+			pillW := fullW
+			if !showFace {
+				pillW = min(avail, 6+lblW+3+nmW+6)
+			}
+			py := y + 8
+			if compact {
+				py = y + 9
+			}
+			pr := image.Rect(int(depX), py, int(depX+pillW), py+pillH)
+			rect(dst, float32(pr.Min.X), float32(pr.Min.Y), float32(pr.Dx()), float32(pr.Dy()), uiTheme.WellBg)
+			strokeRect(dst, float32(pr.Min.X)+.5, float32(pr.Min.Y)+.5, float32(pr.Dx()-1), float32(pr.Dy()-1), 1, depRim)
+			tx := float64(pr.Min.X + 6)
+			if showFace {
+				if d := g.officer(o, of.Deputy); d != nil {
+					g.portrait(dst, d.ID, d.Class, float64(pr.Min.X+3), float64(pr.Min.Y)+(float64(pillH)-face)/2, face)
+				}
+				tx = float64(pr.Min.X+3) + face + 4
+			}
+			ty := float64(pr.Min.Y) + (float64(pillH)-16)/2
+			g.label(dst, "부관", tx, ty, 12, muted)
+			nx := tx + lblW + 3
+			g.label(dst, ellipsis(g, dName, 12, max(12, pr.Max.X-4-int(nx))), nx, ty, 12, ink)
+		}
+	}
+	if !compact {
+		g.label(dst, "+수치: 다음 자기 턴 회복 · 현재 위치", float64(nameX), float64(y+62), 10, muted)
+	}
 	gY0, gStep := y+81, 18
 	if compact {
 		gY0, gStep = y+60, 17
@@ -488,15 +538,6 @@ func (g *Game) detail(dst *ebiten.Image, o core.Observation) {
 	gauge(gY0+gStep, "병법치", u.MP, u.Stats.MaxMP, float64(u.MP)/float64(max(1, u.Stats.MaxMP)), mpColor(u.MP, u.Stats.MaxMP, g.uiSeconds), recovery.MP, true)
 	if u.Faction == "ally" {
 		gauge(gY0+2*gStep, "경험치", int(u.XPProgress), 100, u.XPProgress/100, xpC, 0, false)
-	}
-	if !compact {
-		if of := g.officer(o, u.Character); of != nil && of.Deputy != "" { // the deputy riding with it, in place of the hint
-			g.deputyTag(dst, o, of.Deputy, float64(nameX), float64(y+61), float64(x+w-16))
-		} else {
-			g.label(dst, "+수치: 다음 자기 턴 회복 · 현재 위치", float64(nameX), float64(y+62), 10, muted)
-		}
-	} else if of := g.officer(o, u.Character); of != nil && of.Deputy != "" {
-		g.deputyTag(dst, o, of.Deputy, float64(nameX), float64(y+48), float64(x+w-16))
 	}
 	tabStep, tabW, tabH, tabY := 75, 72, 30, y+138
 	if compact {

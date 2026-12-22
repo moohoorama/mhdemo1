@@ -24,6 +24,18 @@ func (e *Engine) actionXP(u, v *Unit, spell, defeated bool) {
 		e.xp(u.Character, n)
 	}
 }
+func (e *Engine) missXPAmount(u, v *Unit, spell bool) int {
+	n := e.actionXPAmount(u, v, spell, false)
+	if n <= 0 {
+		return 0
+	}
+	return max(1, int(math.Round(float64(n)*0.5)))
+}
+func (e *Engine) missXP(u, v *Unit, spell bool) {
+	if n := e.missXPAmount(u, v, spell); n > 0 {
+		e.xp(u.Character, n)
+	}
+}
 func (e *Engine) actionXPAmount(u, v *Unit, spell, defeated bool) int {
 	R := e.data.Rules
 	if u.Faction != "ally" || v.Faction == "ally" {

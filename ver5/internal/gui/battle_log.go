@@ -45,7 +45,7 @@ func (g *Game) battleLogVisible() bool {
 		return false
 	}
 	p := g.S.View().Phase
-	return p == "battle" || p == "result"
+	return p == "battle" || (p == "result" && g.busy())
 }
 
 // updateBattleLog consumes mouse input before the map camera and selection.

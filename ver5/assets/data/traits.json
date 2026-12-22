@@ -1341,7 +1341,7 @@
    "Effects": {}
   },
   "arrogance": {
-   "Name": "안하무인",
+   "Name": "무쌍",
    "Desc": "상대 무력이 자신보다 20 초과 낮으면 물리 피해 -25%.",
    "Kind": "talent",
    "Tone": "guard",
@@ -1355,14 +1355,33 @@
   },
   "daring": {
    "Name": "일신시담",
-   "Desc": "주변 8칸에 아군이 없으면 공격력·방어력 +10%(일기당천과 합쳐 +20%).",
+   "Desc": "주변 8칸에 아군이 없으면 공격력·방어력 +10%(일기당천과 합산).",
    "Kind": "talent",
    "Tone": "attack",
    "Owner": "zhaoyun",
    "Cost": 1000,
    "Effects": {
     "lone": 0.1
-   }
+   },
+   "Group": "daring",
+   "Stage": 1
+  },
+  "daring_2": {
+   "Name": "일신시담",
+   "Desc": "주변 8칸에 아군이 없으면 공격력·방어력 +20%(일기당천과 합산).",
+   "Kind": "talent",
+   "Tone": "attack",
+   "Owner": "zhaoyun",
+   "Cost": 1000,
+   "Effects": {
+    "lone": 0.2
+   },
+   "Group": "daring",
+   "Stage": 2,
+   "MinClassTier": 1,
+   "Requires": [
+    "daring"
+   ]
   },
   "fire_star": {
    "Name": "화덕성군",
@@ -2295,7 +2314,7 @@
    ]
   },
   "arrogance_2": {
-   "Name": "안하무인",
+   "Name": "무쌍",
    "Desc": "상대 무력이 자신보다 20 초과 낮으면 물리 피해 -50%.",
    "Kind": "talent",
    "Tone": "guard",

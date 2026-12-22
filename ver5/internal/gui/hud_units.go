@@ -232,7 +232,7 @@ func (g *Game) unitListHeight(o core.Observation, room int) int {
 // updateUnitList scrolls the list by the wheel while the pointer is over it (anywhere, for the
 // roster window).
 func (g *Game) updateUnitList() bool {
-	if g.S.Engine == nil || len(g.modals) > 0 || g.dragging {
+	if g.S.Engine == nil || len(g.modals) > 0 || g.dragging || (g.S.View().Phase == "result" && !g.busy()) {
 		return false
 	}
 	l := &g.unitsList

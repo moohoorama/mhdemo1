@@ -335,6 +335,9 @@ func (g *View) draw(dst *ebiten.Image) duel.State {
 					units = append(units, g.flag(side, col, rank, x, y))
 					continue
 				}
+				if rank%2 != 0 || col%2 != 0 {
+					continue
+				}
 				art := g.Fighters[side].Troops
 				frame := art.FrameIndex("idle", g.Time*1000+float64((col+24)*63+rank*91))
 				units = append(units, unitDraw{art: art, dir: g.facing(dir), anim: "idle", frame: frame, x: x, y: y})

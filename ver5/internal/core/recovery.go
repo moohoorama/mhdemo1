@@ -16,10 +16,14 @@ func (e *Engine) NextTurnRecovery(id string) RecoveryPreview {
 	restHP := e.CellProps(u.X, u.Y).RestHP
 	out := RecoveryPreview{TerrainHP: restHP > 0 || (restHP < 0 && e.groundToll(u, 100) > 0)}
 	t := fromState(e.data, e.Snapshot())
-	// At most three phases separate two starts of the same controller.
-	for i := 0; i < 3; i++ {
+	// Step forward through every army's phase until the unit's own controller begins its next turn.
+	maxPhases := max(3, len(e.data.Stages[e.state.Stage].Armies)+2)
+	for i := 0; i < maxPhases; i++ {
 		t.events = nil
 		t.endFaction()
+		if t.state.Phase != "battle" {
+			break
+		}
 		if u.ActsIn(t.state.Turn, t.state.Army) {
 			break
 		}

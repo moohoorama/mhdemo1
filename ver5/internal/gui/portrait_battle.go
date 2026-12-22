@@ -269,8 +269,58 @@ func (g *Game) drawPortraitStyledTile(dst *ebiten.Image, r image.Rectangle, labe
 	g.label(dst, note, nx, ny, nsz, noteC)
 }
 
-// drawPortraitBattleDock draws the fixed-height bottom dock for portrait battles.
+const portraitIdleDockH = touchH + 22
+
+// portraitDockCompact reports whether the portrait bottom dock should collapse to a minimal 1-row bar:
+// true when idle on the player's turn (no unit selected, no tile brief, no sub-mode) or on an AI turn (unless log/units opened).
+func (g *Game) portraitDockCompact(o core.Observation) bool {
+	if g.ord.stage == "sub" && g.ord.actor != "" && !g.busy() {
+		return false
+	}
+	if g.layers.dockMode == "log" || g.layers.dockMode == "units" {
+		return false
+	}
+	if o.Turn != "ally" && g.ord.actor == "" {
+		return true
+	}
+	if g.ord.stage == "target" && !g.busy() {
+		return false
+	}
+	if g.ord.actor != "" || g.selected != "" {
+		return false
+	}
+	if g.layers.tileCell.ok {
+		return false
+	}
+	return true
+}
+
+// drawPortraitBattleDock draws the bottom dock for portrait battles: compact 1-row bar when idle or on AI turns
+// to maximize battlefield space, expanding to the full split dock when a unit, tile brief, forecast, log, or list is active.
 func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
+	// Automatically follow turn state (returning to split/compact on turn transitions without forcing log open on AI turns).
+	g.hudFollowTurn(o)
+
+	if g.portraitDockCompact(o) {
+		top := safe.Max.Y - 12 - portraitIdleDockH
+		dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
+		full := image.Rect(0, top, uiW, uiH)
+		g.layers.top, g.layers.bottom, g.layers.target = g.leftBottom, top, top
+		g.hudRect = full
+		g.hudInfo = dock
+		g.hudShown = ""
+		g.window(dst, sheetWindow(full))
+		g.block(full)
+		g.drawPortraitCompactBar(dst, o, dock)
+		if g.layers.miniShow {
+			g.drawMiniOverlay(dst, o)
+		}
+		if g.layers.infoUnit != "" {
+			g.drawPortraitUnitOverlay(dst, o)
+		}
+		return
+	}
+
 	top := portraitDockTop()
 	dock := image.Rect(safe.Min.X, top, safe.Max.X, safe.Max.Y-12)
 	full := image.Rect(0, top, uiW, uiH)
@@ -280,14 +330,11 @@ func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	g.window(dst, sheetWindow(full))
 	g.block(full)
 
-	// Automatically show log during AI turns, returning to split dock on player turn.
-	g.hudFollowTurn(o)
-
 	switch {
 	case g.ord.stage == "sub" && g.ord.actor != "" && !g.busy():
 		g.hudShown = ""
 		g.drawPortraitSubDock(dst, o, dock)
-	case g.layers.dockMode == "log" || (o.Turn != "ally" && g.ord.actor == ""):
+	case g.layers.dockMode == "log":
 		g.drawPortraitLogDock(dst, o, dock)
 	case g.layers.dockMode == "units":
 		g.drawPortraitUnitsDock(dst, o, dock)
@@ -302,6 +349,58 @@ func (g *Game) drawPortraitBattleDock(dst *ebiten.Image, o core.Observation) {
 	if g.layers.infoUnit != "" {
 		g.drawPortraitUnitOverlay(dst, o)
 	}
+}
+
+// drawPortraitCompactBar renders the slim single-row bottom action bar for portrait idle & AI turns.
+func (g *Game) drawPortraitCompactBar(dst *ebiten.Image, o core.Observation, dock image.Rectangle) {
+	inner := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-10)
+	gap := 8
+	if o.Turn != "ally" {
+		// AI turn: army status on the left, optional 기록 / 일람 buttons on the right.
+		btnW := 82
+		unitsR := image.Rect(inner.Max.X-btnW, inner.Min.Y, inner.Max.X, inner.Max.Y)
+		logR := image.Rect(unitsR.Min.X-gap-btnW, inner.Min.Y, unitsR.Min.X-gap, inner.Max.Y)
+		side := g.armyName(o.Turn, o.Army) + " 차례"
+		g.label(dst, ellipsis(g, side, 15, max(60, logR.Min.X-inner.Min.X-8)), float64(inner.Min.X+4), float64(inner.Min.Y)+(float64(inner.Dy())-15*1.45)/2, 15, g.armyColor(o.Turn, o.Army))
+		g.drawPortraitStyledTile(dst, logR, "기록", "", "info", func() { g.layers.dockMode = "log" })
+		g.drawPortraitStyledTile(dst, unitsR, "일람", "", "info", func() { g.layers.dockMode = "units" })
+		return
+	}
+
+	// Player turn idle: 4 compact active buttons (다음 아군 / 기록 / 일람 / 진영 종료).
+	var nextAlly *core.UnitView
+	for i := range o.UnitViews {
+		u := &o.UnitViews[i]
+		if u.HP > 0 && u.Faction == "ally" && !u.AI && !u.Done {
+			nextAlly = u
+			break
+		}
+	}
+	var nextFn func()
+	nextLabel := "다음 아군"
+	if nextAlly != nil && !g.busy() {
+		u := *nextAlly
+		nextFn = func() {
+			g.layers.tileCell = hoverCell{}
+			g.mapClick(u.X, u.Y)
+			g.focus(u.X, u.Y)
+		}
+	}
+	var endFn func()
+	if !g.busy() && o.Phase == "battle" && o.Turn == "ally" {
+		endFn = g.endPhase
+	}
+	w := inner.Dx()
+	slot := func(i, n int) image.Rectangle {
+		avail := w - (n-1)*gap
+		x0 := inner.Min.X + (avail*i)/n + i*gap
+		x1 := inner.Min.X + (avail*(i+1))/n + i*gap
+		return image.Rect(x0, inner.Min.Y, x1, inner.Max.Y)
+	}
+	g.drawPortraitStyledTile(dst, slot(0, 4), nextLabel, "", "gold", nextFn)
+	g.drawPortraitStyledTile(dst, slot(1, 4), "기록", "", "info", func() { g.layers.dockMode = "log" })
+	g.drawPortraitStyledTile(dst, slot(2, 4), "일람", "", "info", func() { g.layers.dockMode = "units" })
+	g.drawPortraitStyledTile(dst, slot(3, 4), "진영 종료", "", "end", endFn)
 }
 
 // drawPortraitSplitDock draws the fixed bottom dock:
@@ -904,11 +1003,9 @@ func (g *Game) drawPortraitLogDock(dst *ebiten.Image, o core.Observation, dock i
 	hdrH := 42
 	hdr := image.Rect(dock.Min.X+portraitEdgeInset, dock.Min.Y+12, dock.Max.X-portraitEdgeInset, dock.Min.Y+12+hdrH)
 	g.label(dst, "전투 기록", float64(hdr.Min.X+4), float64(hdr.Min.Y+11), 15, gold)
-	if o.Turn == "ally" {
-		g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "닫기", false, func() {
-			g.layers.dockMode = ""
-		})
-	}
+	g.mBtn(dst, image.Rect(hdr.Max.X-84, hdr.Min.Y, hdr.Max.X, hdr.Max.Y), "닫기", false, func() {
+		g.layers.dockMode = ""
+	})
 	rect(dst, float32(hdr.Min.X), float32(hdr.Max.Y+6), float32(hdr.Dx()), 1, goldDim)
 	g.hudBody = image.Rect(dock.Min.X+portraitEdgeInset, hdr.Max.Y+10, dock.Max.X-portraitEdgeInset, dock.Max.Y-6)
 	g.hudShown = "log"

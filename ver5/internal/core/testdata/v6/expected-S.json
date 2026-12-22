@@ -303,8 +303,8 @@
    "setup": "실제 데이터 v6Base의 Traits와 docs/ver6/catalog.json, classes.json(폐기 아닌 병종 Pool).",
    "action": "모든 catalog 단계를 traits.json과 대조하고, 학습 가능 단계의 MinClassTier를 D-202 식으로 다시 계산한다.",
    "expect": {
-    "stages_total": 259,
-    "learnable": 230,
+    "stages_total": 260,
+    "learnable": 231,
     "equip_only": 29,
     "mismatches": 0,
     "formula_mismatches": 0,
@@ -1774,14 +1774,14 @@
       "traits": [
        "charge_aim",
        "intimidate",
-       "crush",
-       "swiftness"
+       "hundred_foes",
+       "arrogance"
       ],
       "learn": [
-       "crush",
+       "arrogance",
        "charge_aim",
-       "intimidate",
-       "swiftness"
+       "hundred_foes",
+       "intimidate"
       ],
       "trait_at": {}
      },
@@ -1855,14 +1855,14 @@
       "traits": [
        "footwork",
        "lone_warrior",
-       "arrogance",
+       "weak_point",
        "spell_lower_attack"
       ],
       "learn": [
-       "arrogance",
        "footwork",
        "lone_warrior",
-       "spell_lower_attack"
+       "spell_lower_attack",
+       "weak_point"
       ],
       "trait_at": {}
      },

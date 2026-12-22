@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"srpg/internal/content"
@@ -378,7 +379,7 @@ func (g *Game) chip(dst *ebiten.Image, c equipChip, x, y float64, click func()) 
 	}
 	kind, tone := g.chipLook(c)
 	g.traitIcon(dst, kind, tone, x, y, traitIconSize)
-	if c.from == "trait" && !hovered(r) {
+	if (c.from == "trait" || c.from == "manual") && !hovered(r) {
 		g.traitLabel(dst, name, tone, stage, x+traitIconSize+6, y+1, 14)
 	} else {
 		g.label(dst, name, x+traitIconSize+6, y+1, 14, fg)
@@ -519,24 +520,41 @@ func (g *Game) drawEquipInfo(dst *ebiten.Image) {
 }
 
 // chipWindow draws badge c's description as popup key over the screen; any click calls close.
+// For multi-stage traits, every stage in the family is listed so the player can inspect both current and enhanced effects.
 func (g *Game) chipWindow(dst *ebiten.Image, key string, c equipChip, close func()) {
 	g.addButton(image.Rect(0, 0, uiW, uiH), "", close)
-	g.popup(dst, key, 100, equipInfoW+40, equipInfoH+40, image.Rect(0, 0, equipInfoW+40, equipInfoH+40), func(dst *ebiten.Image) {
-		x, y := uiW/2-equipInfoW/2, uiH/2-equipInfoH/2
+	var fam []string
+	if c.from != "skill" {
+		if f := g.S.Data.TraitFamily(c.id); len(f) > 1 {
+			fam = f
+		}
+	}
+	popW, popH := equipInfoW, equipInfoH
+	if len(fam) > 1 {
+		popW = min(max(equipInfoW, 500), max(360, uiW-56))
+		est := 118 + touchH + 26
+		for _, tid := range fam {
+			wrapped := wrapWidth(g.traitDesc(tid), g.face(13), float64(popW-72))
+			est += 26 + (strings.Count(wrapped, "\n")+1)*19 + 10
+		}
+		popH = max(equipInfoH, min(580, est))
+	}
+	g.popup(dst, key, 100, popW+40, popH+40, image.Rect(0, 0, popW+40, popH+40), func(dst *ebiten.Image) {
+		x, y := uiW/2-popW/2, uiH/2-popH/2
 		kind, tone := g.chipLook(c)
-		g.titled(dst, image.Rect(x, y, x+equipInfoW, y+equipInfoH), kindNames[kind]+" · "+toneNames[tone])
+		g.titled(dst, image.Rect(x, y, x+popW, y+popH), kindNames[kind]+" · "+toneNames[tone])
 		g.traitIcon(dst, kind, tone, float64(x+28), float64(y+36), 44)
 		name := g.chipName(c)
 		g.label(dst, name, float64(x+90), float64(y+38), 22, gold)
-		if c.from != "skill" {
-			if fam := g.S.Data.TraitFamily(c.id); len(fam) > 1 {
-				drawStagePips(dst, float64(x+90)+g.width(name, 22)+10, float64(y+52), g.S.Data.TraitStage(c.id), len(fam))
-			}
+		if len(fam) > 1 {
+			drawStagePips(dst, float64(x+90)+g.width(name, 22)+10, float64(y+52), g.S.Data.TraitStage(c.id), len(fam))
 		}
 		note, desc := "착용하는 동안 지닌다.", ""
 		switch c.from {
 		case "trait":
 			desc = g.traitDesc(c.id)
+		case "manual":
+			note, desc = "소모해 습득하면 영구히 지닌다.", g.traitDesc(c.id)
 		case "deputy":
 			note, desc = "부관으로 있는 동안 주장에게 준다.", g.traitDesc(c.id)
 		case "learn":
@@ -546,8 +564,61 @@ func (g *Game) chipWindow(dst *ebiten.Image, key string, c equipChip, close func
 			note, desc = "착용하는 동안 쓸 수 있다.", g.S.Data.Skills[c.id].Desc
 		}
 		g.label(dst, note, float64(x+90), float64(y+72), 13, muted)
-		g.label(dst, wrapWidth(desc, g.face(15), float64(equipInfoW-56)), float64(x+28), float64(y+112), 15, ink)
-		g.closeRow(dst, x+equipInfoW-16, y+equipInfoH-touchH-12, close)
+		if len(fam) > 1 {
+			sy := y + 108
+			limitY := y + popH - touchH - 18
+			for idx, tid := range fam {
+				if sy+36 > limitY {
+					break
+				}
+				td := g.S.Data.Traits[tid]
+				cur := tid == c.id
+				wrapped := wrapWidth(g.traitDesc(tid), g.face(13), float64(popW-72))
+				lines := strings.Count(wrapped, "\n") + 1
+				cardH := 24 + lines*19 + 8
+				if sy+cardH > limitY {
+					cardH = max(36, limitY-sy)
+				}
+				cr := image.Rect(x+24, sy, x+popW-24, sy+cardH)
+				bg := uiTheme.WellBg
+				rim := uiTheme.WellRim
+				if cur {
+					bg = uiTheme.SelBg
+					rim = gold
+				}
+				rect(dst, float32(cr.Min.X), float32(cr.Min.Y), float32(cr.Dx()), float32(cr.Dy()), bg)
+				strokeRect(dst, float32(cr.Min.X)+.5, float32(cr.Min.Y)+.5, float32(cr.Dx()-1), float32(cr.Dy()-1), 1, rim)
+				stageLbl := fmt.Sprintf("%d단", idx+1)
+				if cur {
+					stageLbl += " · 현재"
+				} else if idx+1 > g.S.Data.TraitStage(c.id) {
+					stageLbl += " · 강화"
+				}
+				lblC := color.Color(muted)
+				if cur {
+					lblC = gold
+				} else if idx+1 > g.S.Data.TraitStage(c.id) {
+					lblC = good
+				}
+				g.label(dst, stageLbl, float64(cr.Min.X+10), float64(cr.Min.Y+5), 12, lblC)
+				req := ""
+				if td.Cost == 0 {
+					req = "장비 전용"
+				} else if td.MinClassTier == 1 {
+					req = "중급 병종+"
+				} else if td.MinClassTier >= 2 {
+					req = "상급 병종+"
+				}
+				if req != "" {
+					g.label(dst, req, float64(cr.Max.X-10)-g.width(req, 11), float64(cr.Min.Y+6), 11, muted)
+				}
+				g.label(dst, wrapped, float64(cr.Min.X+10), float64(cr.Min.Y+24), 13, ink)
+				sy += cardH + 6
+			}
+		} else {
+			g.label(dst, wrapWidth(desc, g.face(15), float64(popW-56)), float64(x+28), float64(y+112), 15, ink)
+		}
+		g.closeRow(dst, x+popW-16, y+popH-touchH-12, close)
 	})
 }
 

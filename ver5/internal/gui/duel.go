@@ -102,6 +102,13 @@ func (p *Player) SkipDuel() {
 }
 
 func (g *Game) updateDuel() {
+	if g.overlay() != "" {
+		g.keys()
+		if mouseJustPressed(ebiten.MouseButtonLeft) {
+			g.leftClick()
+		}
+		return
+	}
 	if keyJustPressed(ebiten.KeyEnter) || g.Debug && keyJustPressed(ebiten.KeySpace) || keyJustPressed(ebiten.KeyEscape) {
 		g.player.SkipDuel()
 	}

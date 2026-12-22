@@ -37,8 +37,17 @@ func (g *Game) overlay() string {
 
 // openOverlay opens a window over the open ones; closing it shows the one beneath again.
 func (g *Game) openOverlay(name string) bool {
-	if len(g.overlays) == 0 && g.popupPending() {
-		return false
+	if name == "bug_report" {
+		if g.overlay() == "bug_report" {
+			return false
+		}
+	} else if len(g.overlays) == 0 && g.popupPending() {
+		// While an AI/event replay is busy, queued level-up modals and learners are not shown yet;
+		// allow opening menu/roster/etc. unless a modal is actually on screen.
+		modalVisible := len(g.modals) > 0 && (!g.busy() || g.briefed())
+		if !g.busy() || modalVisible {
+			return false
+		}
 	}
 	g.stopCampaignAuto()
 	g.overlays = append(g.overlays, name)
@@ -779,6 +788,7 @@ func (g *Game) closeModal() {
 // result is the end-of-battle window.
 func (g *Game) result(dst *ebiten.Image, o core.Observation) {
 	g.buttons, g.blocks = nil, nil
+	g.hudShown = ""
 	if g.windows["result:"+o.Result] == nil {
 		g.meritHeard = 0
 		if o.Result == "victory" {

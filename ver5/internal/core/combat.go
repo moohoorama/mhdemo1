@@ -1594,10 +1594,17 @@ func (e *Engine) exchange(u, v *Unit, hit []*Unit, share map[string]float64, s c
 	}
 	e.guard(u, closeIn)
 	for _, a := range attacks {
+		hitAny := false
 		for _, id := range keys(a.dealt) {
 			if n := a.dealt[id]; n > 0 {
+				hitAny = true
 				e.emit("attack-hit", a.by.ID, id, n)
 				e.actionXP(a.by, e.unit(id), a.spell, a.felled[id])
+			}
+		}
+		if !hitAny {
+			for _, id := range keys(a.dealt) {
+				e.missXP(a.by, e.unit(id), a.spell)
 			}
 		}
 	}
@@ -1843,6 +1850,11 @@ func (e *Engine) castSpell(u, v *Unit, s content.Skill, c Command, reflected boo
 			e.emit("spell-hit", u.ID, q.ID, n)
 			teach(q, e.actionXPAmount(u, q, true, q.HP == 0))
 			e.pouchHeal(q)
+		}
+	}
+	if len(taught) == 0 {
+		for _, q := range struck {
+			teach(q, e.missXPAmount(u, q, true))
 		}
 	}
 	if n := areaXP(slices.Collect(maps.Values(taught)), R.ExpAreaShare); n > 0 {

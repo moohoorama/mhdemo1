@@ -1,0 +1,250 @@
+{
+ "data_rev": 1,
+ "officers": {
+  "chendao": [
+   "composure",
+   "do_or_die",
+   "fortune",
+   "reprisal"
+  ],
+  "chenzhen": [
+   "anti_cavalry",
+   "guard_prep",
+   "pursuit",
+   "swiftness"
+  ],
+  "fangong": [
+   "crush",
+   "firecraft",
+   "magic_ward",
+   "spread"
+  ],
+  "fanya": [
+   "acupuncture",
+   "medicine"
+  ],
+  "fazheng": [
+   "earth",
+   "earthcraft",
+   "reprisal",
+   "terrain_use"
+  ],
+  "feiyi": [
+   "cheer",
+   "even_hand",
+   "lasting_buffs",
+   "lecture"
+  ],
+  "gaoshun": [
+   "armor_pierce",
+   "breakthrough",
+   "composure",
+   "spell_lower_defense"
+  ],
+  "guanping": [
+   "march",
+   "side_strike",
+   "spell_lower_agility",
+   "weak_point"
+  ],
+  "guanxing": [
+   "crush",
+   "march",
+   "pursuit",
+   "swiftness"
+  ],
+  "guanyu": [
+   "arrogance",
+   "charge_aim",
+   "hundred_foes",
+   "intimidate"
+  ],
+  "huangzhong": [
+   "highland_shot",
+   "pursuit",
+   "range_power",
+   "volley"
+  ],
+  "huojun": [
+   "adaptable",
+   "castle_mind",
+   "hold_ground",
+   "iron_lock"
+  ],
+  "jiangwan": [
+   "flood",
+   "guard_commission",
+   "supply",
+   "water"
+  ],
+  "jianyong": [
+   "extra_sub_slot",
+   "relief",
+   "supply",
+   "weaken"
+  ],
+  "leitong": [
+   "ambush_crit",
+   "do_or_die",
+   "lone_warrior",
+   "pursuit"
+  ],
+  "liubei": [
+   "ambition",
+   "benevolence",
+   "exhort",
+   "virtue"
+  ],
+  "liupi": [
+   "do_or_die",
+   "fighting_spirit",
+   "rejuvenate",
+   "reprisal"
+  ],
+  "liyan": [
+   "crush",
+   "spell_lower_defense",
+   "vital_strike",
+   "weak_point"
+  ],
+  "machao": [
+   "crescent_formation",
+   "forced_march",
+   "lone_warrior",
+   "reprisal"
+  ],
+  "madai": [
+   "crush",
+   "pursuit",
+   "spell_lower_morale",
+   "vital_strike"
+  ],
+  "maliang": [
+   "cheer",
+   "lasting_buffs",
+   "spread",
+   "water"
+  ],
+  "masu": [
+   "cunning",
+   "earth",
+   "half_cost",
+   "tenacity"
+  ],
+  "mengda": [
+   "defect",
+   "reversal",
+   "spell_lower_defense",
+   "status_double"
+  ],
+  "mifang": [
+   "comeback",
+   "first_aid",
+   "fortune",
+   "rejuvenate"
+  ],
+  "mizhu": [
+   "encourage",
+   "fire_star",
+   "generosity",
+   "supply"
+  ],
+  "pangtong": [
+   "chain",
+   "crush",
+   "spell_slowness",
+   "tenacity"
+  ],
+  "sunqian": [
+   "cunning",
+   "erosion",
+   "lecture",
+   "status_double"
+  ],
+  "wangbao": [
+   "even_hand",
+   "exhort",
+   "lasting_buffs",
+   "lecture"
+  ],
+  "wangping": [
+   "composure",
+   "guard_prep",
+   "hold_ground",
+   "iron_lock"
+  ],
+  "weiyan": [
+   "footwork",
+   "lone_warrior",
+   "spell_lower_attack",
+   "weak_point"
+  ],
+  "wulan": [
+   "armor_pierce",
+   "do_or_die",
+   "reprisal",
+   "spirit_prep"
+  ],
+  "wuyi": [
+   "range_power",
+   "spell_slowness",
+   "stone_mark",
+   "terrain_mend"
+  ],
+  "xushu": [
+   "break_formation",
+   "castle_mind",
+   "civil_martial",
+   "composure"
+  ],
+  "yanyan": [
+   "ambush_crit",
+   "hold_ground",
+   "range_power",
+   "rough_terrain"
+  ],
+  "yiji": [
+   "erosion",
+   "spell_lower_defense",
+   "spread",
+   "water"
+  ],
+  "zhangbao_shu": [
+   "hundred_foes",
+   "reprisal",
+   "spell_lower_attack",
+   "spirit_prep"
+  ],
+  "zhangfei": [
+   "fighting_spirit",
+   "hundred_foes",
+   "spell_lower_attack",
+   "sweep_art"
+  ],
+  "zhangren": [
+   "ambush_crit",
+   "fallen_phoenix",
+   "range_power",
+   "spell_lower_mind"
+  ],
+  "zhaoyun": [
+   "breakthrough",
+   "daring",
+   "insight",
+   "terrain_footing",
+   "versatile"
+  ],
+  "zhoucang": [
+   "spirit_prep",
+   "swiftness",
+   "swim",
+   "water"
+  ],
+  "zhugeliang": [
+   "eight_formation",
+   "erudition",
+   "firecraft",
+   "spell_mimic"
+  ]
+ }
+}

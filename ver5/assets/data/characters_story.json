@@ -3809,18 +3809,18 @@
    "Traits": [
     "footwork",
     "lone_warrior",
-    "arrogance",
+    "weak_point",
     "spell_lower_attack"
    ],
    "JoinLearn": [
     "lone_warrior",
-    "arrogance",
+    "weak_point",
     "footwork"
    ],
    "Learn": [
     "footwork",
     "lone_warrior",
-    "arrogance",
+    "weak_point",
     "spell_lower_attack"
    ],
    "Equipment": [

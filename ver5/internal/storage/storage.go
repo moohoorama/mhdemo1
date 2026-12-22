@@ -86,9 +86,10 @@ type Settings struct {
 	BattleZoom   int    `json:"battle_zoom,omitempty"`   // the zoom the player last chose on a battle map; 0 is the default
 	// The battle's three panels (upper left, upper right, lower right) folded while the player commands, and open while
 	// others act or an event plays: both read as "the default" when unset, which is open to command and folded to watch.
-	HudFolded [3]bool `json:"hud_folded,omitempty"`
-	FontText  bool    `json:"font_text,omitempty"` // debug: battle numbers and the turn banner in the brush font instead of the drawn glyphs
-	HudOpen   [3]bool `json:"hud_open,omitempty"`
+	HudFolded  [3]bool `json:"hud_folded,omitempty"`
+	FontText   bool    `json:"font_text,omitempty"` // debug: battle numbers and the turn banner in the brush font instead of the drawn glyphs
+	HudOpen    [3]bool `json:"hud_open,omitempty"`
+	TitleIntro string  `json:"title_intro,omitempty"` // selected title backdrop ID ("" = auto follow latest progress)
 }
 
 // HudFolds are the folded panels of the battle's commanding or idle (watching) state.
@@ -158,7 +159,7 @@ func DefaultSettings() Settings {
 	return Settings{Replay: "spells", Detail: true, Speed: 1, ExploreZoom: 2, BattleZoom: 2}
 }
 func (s Settings) Validate() error {
-	if !slices.Contains([]string{"together", "spells", "one"}, s.Replay) || s.TextDelayMS < 0 || s.TextDelayMS > 1000 || s.UIScale != 0 && (s.UIScale < 80 || s.UIScale > 160) || s.DamagePct != 0 && !slices.Contains(ScalePcts, s.DamagePct) || s.XPPct != 0 && !slices.Contains(ScalePcts, s.XPPct) || !slices.Contains([]string{"", "sfx", "music", "off"}, s.Sound) || !slices.Contains([]string{"", "portrait", "auto"}, s.Orientation) || s.CamZoneW != 0 && !slices.Contains(CamZonePcts, s.CamZoneW) || s.CamZoneH != 0 && !slices.Contains(CamZonePcts, s.CamZoneH) || s.ExploreZoom < 0 || s.ExploreZoom > 4 || s.BattleZoom < 0 || s.BattleZoom > 4 {
+	if !slices.Contains([]string{"together", "spells", "one"}, s.Replay) || s.TextDelayMS < 0 || s.TextDelayMS > 1000 || s.UIScale != 0 && (s.UIScale < 80 || s.UIScale > 180) || s.DamagePct != 0 && !slices.Contains(ScalePcts, s.DamagePct) || s.XPPct != 0 && !slices.Contains(ScalePcts, s.XPPct) || !slices.Contains([]string{"", "sfx", "music", "off"}, s.Sound) || !slices.Contains([]string{"", "portrait", "auto"}, s.Orientation) || s.CamZoneW != 0 && !slices.Contains(CamZonePcts, s.CamZoneW) || s.CamZoneH != 0 && !slices.Contains(CamZonePcts, s.CamZoneH) || s.ExploreZoom < 0 || s.ExploreZoom > 4 || s.BattleZoom < 0 || s.BattleZoom > 4 {
 		return fmt.Errorf("InvalidSettings")
 	}
 	return nil

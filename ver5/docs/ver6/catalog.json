@@ -517,6 +517,7 @@
     }
    ],
    "sources": [
+    "officer:위연",
     "class:세객(중급)",
     "officer:관평",
     "officer:이엄",
@@ -858,6 +859,7 @@
     }
    ],
    "sources": [
+    "officer:관우",
     "officer:장비",
     "officer:장포",
     "officer:여포",
@@ -921,6 +923,17 @@
       "lone": 0.1
      },
      "learnable": true
+    },
+    {
+     "id": "daring_2",
+     "stage": 2,
+     "cost": 1000,
+     "minTier": 1,
+     "summary": "주변 8칸에 아군이 없으면 공격력·방어력 +20%",
+     "fx": {
+      "lone": 0.2
+     },
+     "learnable": true
     }
    ],
    "sources": [
@@ -975,7 +988,7 @@
   },
   {
    "id": "arrogance",
-   "name": "안하무인",
+   "name": "무쌍",
    "status": "유지",
    "group": "피해 증감",
    "stages": [
@@ -1005,7 +1018,7 @@
     }
    ],
    "sources": [
-    "officer:위연",
+    "officer:관우",
     "manual"
    ],
    "domain": "A",
@@ -1598,7 +1611,6 @@
     }
    ],
    "sources": [
-    "officer:관우",
     "officer:방통",
     "officer:번궁",
     "officer:마대",

@@ -60,6 +60,23 @@ func (d *Data) Validate() error {
 			return fmt.Errorf("migration: %s merges into unknown trait %s", x, to)
 		}
 	}
+	for i, rev := range d.Migration.Revisions {
+		if rev.Rev != i+1 {
+			return fmt.Errorf("migration: revision index %d has Rev %d (want %d)", i, rev.Rev, i+1)
+		}
+		for officer, traits := range rev.OfficerRemoved {
+			if !d.Has(officer) {
+				return fmt.Errorf("migration rev %d: unknown officer %s", rev.Rev, officer)
+			}
+			for _, tid := range traits {
+				_, inTraits := d.Traits[tid]
+				_, inRemoved := d.Migration.Removed[tid]
+				if !inTraits && !inRemoved {
+					return fmt.Errorf("migration rev %d: officer %s references unknown trait %s", rev.Rev, officer, tid)
+				}
+			}
+		}
+	}
 	learnable := func(t string) bool {
 		if r.LearnCost > 0 {
 			return d.Traits[t].Cost == r.LearnCost

@@ -205,11 +205,14 @@ func (g *Game) shopWindow(dst *ebiten.Image, x, y, w, h int) {
 			}
 			if cx == float64(bx) {
 				g.label(dst, "특성 없음", cx, cy+2, 13, muted)
+			} else {
+				g.label(dst, "칩을 눌러 강화 확인", cx, cy+4, 11, muted)
 			}
 		} else if it, ok := g.S.Data.Items[picked.id]; ok && it.Effect == content.ItemLearnTrait && it.Trait != "" {
 			cx, cy := float64(bx), float64(by+44)+float64(strings.Count(wrapped, "\n")+1)*21
-			chip := equipChip{"trait", it.Trait}
-			g.chip(dst, chip, cx, cy, func() { v.info = chip })
+			chip := equipChip{"manual", it.Trait}
+			cx = g.chip(dst, chip, cx, cy, func() { v.info = chip }) + 14
+			g.label(dst, "칩을 눌러 강화 확인", cx, cy+4, 11, muted)
 		}
 
 		most := picked.count

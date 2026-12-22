@@ -82,16 +82,17 @@ func (g *Game) sortieWaitGrid(dst *ebiten.Image, o core.Observation, r image.Rec
 	g.label(dst, "얼굴 클릭으로 출전", float64(r.Min.X+124), float64(r.Min.Y+10), 11, muted)
 	top := r.Min.Y + 32
 	area := image.Rect(r.Min.X, top, r.Max.X, r.Max.Y)
-	if len(waitIDs) == 0 {
-		g.label(dst, "대기 중인 장수가 없습니다.", float64(area.Min.X+8), float64(area.Min.Y+10), 13, muted)
-		return
-	}
 	avail := area.Dx() - tableBarW - 4
 	cols := sortieColumns(avail)
 	cw := max(1, avail/cols)
-	g.listRows(dst, &g.party.sortieWaitList, area, (len(waitIDs)+cols-1)/cols, sortieCellH, func(row int, rr image.Rectangle) {
+	// Keep at least one row of empty slot squares (and trailing row squares) so empty waiting boxes never vanish when deploying.
+	slotCount := max(cols, ((len(waitIDs)+cols-1)/cols)*cols)
+	if len(waitIDs) > 0 && len(waitIDs)%cols == 0 {
+		slotCount = len(waitIDs)
+	}
+	g.listRows(dst, &g.party.sortieWaitList, area, (slotCount+cols-1)/cols, sortieCellH, func(row int, rr image.Rectangle) {
 		for col := range cols {
-			if i := row*cols + col; i < len(waitIDs) {
+			if i := row*cols + col; i < slotCount {
 				g.sortieCell(dst, o, waitIDs, i, rr.Min.X+col*cw+(cw-sortieCellW)/2, rr.Min.Y, true)
 			}
 		}
@@ -126,8 +127,8 @@ const (
 	sortieCellH = 2*sortiePad + sortieLeadH + sortieOutY
 )
 
-// sortieCardDrawPos computes the animated (dx, dy) visual position for officer id, combining smooth
-// deploy<->wait travel (math.Sin 0..90°) with denial shake when locked/full.
+// sortieCardDrawPos computes the animated (dx, dy) visual position for officer id, combining snappy
+// sin(0..90°) ease-out travel (fast launch, delicate settle) with denial shake when locked/full.
 func (g *Game) sortieCardDrawPos(id string, targetX, targetY int) (int, int) {
 	if g.party.sortieMotion == nil {
 		g.party.sortieMotion = make(map[string]sortieCardMotion)
@@ -137,7 +138,8 @@ func (g *Game) sortieCardDrawPos(id string, targetX, targetY int) (int, int) {
 	cx, cy := tx, ty
 	if m.hasCur && m.at > 0 {
 		if dt := g.uiSeconds - m.at; dt >= 0 && dt < sortieJumpDur {
-			e := math.Sin((dt / sortieJumpDur) * math.Pi / 2)
+			s := math.Sin((dt / sortieJumpDur) * math.Pi / 2)
+			e := 1 - (1-s)*(1-s)
 			cx = m.fromX + (tx-m.fromX)*e
 			cy = m.fromY + (ty-m.fromY)*e
 		}
@@ -161,17 +163,32 @@ func (g *Game) sortieCardDrawPos(id string, targetX, targetY int) (int, int) {
 func (g *Game) sortieCell(dst *ebiten.Image, o core.Observation, ids []string, i, x, y int, waiting bool) {
 	leadHit := image.Rect(x+sortiePad, y+sortiePad, x+sortiePad+sortieLeadW, y+sortiePad+sortieLeadH)
 	if i >= len(ids) {
-		g.sortieEmptySlot(dst, leadHit)
+		if waiting {
+			g.sortieWaitEmptySlot(dst, leadHit)
+		} else {
+			g.sortieEmptySlot(dst, leadHit)
+		}
 		return
 	}
 	id := ids[i]
 	of := g.officer(o, id)
 	if of == nil {
-		g.sortieEmptySlot(dst, leadHit)
+		if waiting {
+			g.sortieWaitEmptySlot(dst, leadHit)
+		} else {
+			g.sortieEmptySlot(dst, leadHit)
+		}
 		return
 	}
 
 	dx, dy := g.sortieCardDrawPos(id, x+sortiePad, y+sortiePad)
+	if dx != x+sortiePad || dy != y+sortiePad {
+		if waiting {
+			g.sortieWaitEmptySlot(dst, leadHit)
+		} else {
+			g.sortieEmptySlotAlpha(dst, leadHit, 1)
+		}
+	}
 	lead := image.Rect(dx, dy, dx+sortieLeadW, dy+sortieLeadH)
 
 	var medal image.Rectangle
@@ -230,6 +247,12 @@ func (g *Game) sortieCell(dst *ebiten.Image, o core.Observation, ids []string, i
 func (g *Game) sortieEmptySlot(dst *ebiten.Image, lead image.Rectangle) {
 	g.sortieEmptySlotAlpha(dst, lead, 1)
 	g.addButton(lead, "", func() { g.toast("아래 대기 장수의 얼굴을 눌러 출전시키세요", muted) })
+}
+
+// sortieWaitEmptySlot draws an unfilled waiting slot square so empty waiting cells remain visible.
+func (g *Game) sortieWaitEmptySlot(dst *ebiten.Image, lead image.Rectangle) {
+	rect(dst, float32(lead.Min.X), float32(lead.Min.Y), float32(lead.Dx()), float32(lead.Dy()), color.NRGBA{R: 24, G: 19, B: 16, A: 210})
+	strokeRect(dst, float32(lead.Min.X), float32(lead.Min.Y), float32(lead.Dx()), float32(lead.Dy()), 1, scaleAlpha(cardRim, 0.7))
 }
 
 func (g *Game) sortieEmptySlotAlpha(dst *ebiten.Image, lead image.Rectangle, alpha float64) {
@@ -723,7 +746,10 @@ func (g *Game) drawSortieMorph(dst *ebiten.Image, o core.Observation, vp image.R
 		listW := sortieListWidth(vp.Dx())
 		listR := image.Rect(vp.Min.X, vp.Min.Y, vp.Min.X+listW-6, vp.Max.Y)
 		listArea = image.Rect(listR.Min.X, listR.Min.Y+32, listR.Max.X, listR.Max.Y)
-		rowW := listArea.Dx() - tableBarW - 2
+		rowW := listArea.Dx()
+		if len(roster) > max(1, listArea.Dy()/sortieManageRowH) {
+			rowW -= tableBarW + 4
+		}
 		for i, c := range roster {
 			ry := listArea.Min.Y + (i-p.sortieManageList.top)*sortieManageRowH
 			rr := image.Rect(listArea.Min.X, ry, listArea.Min.X+rowW, ry+sortieManageRowH)
@@ -763,7 +789,10 @@ func (g *Game) drawSortieMorph(dst *ebiten.Image, o core.Observation, vp image.R
 			listR := image.Rect(vp.Min.X, vp.Min.Y, vp.Min.X+listW-6, vp.Max.Y)
 			g.label(dst, fmt.Sprintf("아군 장수 (%d명)", len(roster)), float64(listR.Min.X+4), float64(listR.Min.Y+6), 14, scaleAlpha(gold, manageTextAlpha))
 			cdst := clipped(dst, listArea)
-			rowW := listArea.Dx() - tableBarW - 2
+			rowW := listArea.Dx()
+			if len(roster) > max(1, listArea.Dy()/sortieManageRowH) {
+				rowW -= tableBarW + 4
+			}
 			for i, c := range roster {
 				ry := listArea.Min.Y + (i-p.sortieManageList.top)*sortieManageRowH
 				rr := image.Rect(listArea.Min.X, ry, listArea.Min.X+rowW, ry+sortieManageRowH)

@@ -827,13 +827,32 @@ type Data struct {
 	baseDir        string         // directory passed to LoadScenario
 }
 
-// Migration is how a save made under the rules before the ver6 growth reform is carried over (core migrateV6,
-// rules-systems.md 12절): the traits the reform took out of the data, each with the trait it merged into ("" for
-// none), and what traits cost before it, for the refund of one a save loses (the larger of that and LearnCost).
-// A trait dropped later is added too: a save of the current rules turns it the same way (core currentTraits).
+// MigrationRevision records one sequential data-migration step (DataRev 1, 2, ...).
+// When a saved state has DataRev < Rev, RestoreChanged applies each unseen revision once:
+// OfficerRemoved lists trait IDs removed from an officer's Learn list — any non-manual learned
+// stage in those trait groups is forgotten and its learn cost refunded to Points.
+type MigrationRevision struct {
+	Rev            int                 `json:",omitempty"`
+	Date           string              `json:",omitempty"`
+	Note           string              `json:",omitempty"`
+	OfficerRemoved map[string][]string `json:",omitempty"`
+}
+
+// Migration is how a save made under earlier rules or officer trait lists is carried over (core migrateV6,
+// applyRevisions, rules-systems.md 12절): Removed/OldCost cover traits dropped from the data, and
+// Revisions is the sequential changelog of per-officer trait changes applied once per DataRev.
 type Migration struct {
-	Removed map[string]string `json:",omitempty"`
-	OldCost map[string]int    `json:",omitempty"`
+	Removed   map[string]string   `json:",omitempty"`
+	OldCost   map[string]int      `json:",omitempty"`
+	Revisions []MigrationRevision `json:",omitempty"`
+}
+
+// LatestRev returns the highest DataRev in Revisions (0 when none).
+func (m Migration) LatestRev() int {
+	if len(m.Revisions) == 0 {
+		return 0
+	}
+	return m.Revisions[len(m.Revisions)-1].Rev
 }
 
 // Load reads the bundle with the first scenario of the scenario folder; see LoadScenario.

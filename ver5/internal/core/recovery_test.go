@@ -2,6 +2,8 @@ package core
 
 import (
 	"testing"
+
+	"srpg/internal/content"
 )
 
 func TestNextTurnRecoveryMatchesTurnStart(t *testing.T) {
@@ -106,5 +108,36 @@ func TestCastleInteriorHasNoTerrainRecovery(t *testing.T) {
 	apply(t, e, Command{Kind: "end"})
 	if e.unit("hero").HP != hp || e.unit("hero").MP != mp+predicted.MP {
 		t.Fatal("castle interior HP or MP recovery differs")
+	}
+}
+
+func TestNextTurnRecoveryFourArmies(t *testing.T) {
+	e, hero, boss := arena(t)
+	st := &e.data.Stages[e.state.Stage]
+	st.Armies = []content.Army{
+		{Faction: "shu", Name: "유비군", Ally: true},
+		{Faction: "han", Name: "도겸군", Ally: true},
+		{Faction: "gongsun", Name: "공손찬군", Ally: true},
+		{Faction: "barbarian", Name: "장순군", Ally: false},
+	}
+	hero.Color = "shu"
+	boss.Color = "barbarian"
+	e.state.Army = "shu"
+	hero.MP = 0
+	predicted := e.NextTurnRecovery(hero.ID)
+	if predicted.MP <= 0 {
+		t.Fatalf("expected positive MP recovery on 4-army stage, got %+v", predicted)
+	}
+}
+
+func TestBlockedOrMissedAttackStillGrantsHalfXP(t *testing.T) {
+	e, hero, boss := arena(t)
+	boss.Status["ward_physical"] = Status{Turns: 2}
+	beforeXP := e.char(hero.Character).XP
+	apply(t, e, Command{Kind: "attack", Actor: hero.ID, Target: boss.ID})
+	got := e.char(hero.Character).XP - beforeXP
+	want := e.missXPAmount(hero, boss, false)
+	if got != want || got <= 0 {
+		t.Fatalf("blocked attack XP = %d, want %d (>0)", got, want)
 	}
 }

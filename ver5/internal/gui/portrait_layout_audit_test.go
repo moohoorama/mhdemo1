@@ -57,20 +57,20 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 		}
 	}
 
-	// 1. Idle state
+	// 1. Idle state: compact single-row action bar maximizes battlefield space (#32)
 	draw()
-	baseBottom := g.layers.bottom
-	assert.Equal(t, portraitDockTop(), baseBottom, "dock top is fixed in idle")
+	idleBottom := g.layers.bottom
+	assert.Equal(t, safe.Max.Y-12-portraitIdleDockH, idleBottom, "idle dock collapses to compact bar")
 	assertNoOverlap("idle")
 	for _, lbl := range []string{"다음 아군", "기록", "일람", "진영 종료"} {
 		r := buttonRect(t, g, lbl)
-		assert.GreaterOrEqual(t, r.Min.Y, baseBottom, "%s inside dock", lbl)
+		assert.GreaterOrEqual(t, r.Min.Y, idleBottom, "%s inside compact dock", lbl)
 		assert.GreaterOrEqual(t, r.Dy(), touchH, "%s meets touch height", lbl)
 		assert.LessOrEqual(t, float64(r.Dy())*uiPx, 140.0, "%s stays sleek under 140 physical px", lbl)
 	}
-	assert.Equal(t, baseBottom+10, buttonRect(t, g, "다음 아군").Min.Y, "top row flush with left info card top")
+	assert.Equal(t, idleBottom+10, buttonRect(t, g, "다음 아군").Min.Y, "compact bar button top aligned")
 
-	// 2. Active ally selected (menu stage)
+	// 2. Active ally selected (menu stage) -> full fixed dock
 	actor := ""
 	for _, u := range g.S.View().UnitViews {
 		if u.HP > 0 && u.Faction == "ally" && !u.AI && !u.Done {
@@ -82,7 +82,8 @@ func TestPortraitBattleFixedDockAndAlignment(t *testing.T) {
 	}
 	require.NotEmpty(t, actor)
 	draw()
-	assert.Equal(t, baseBottom, g.layers.bottom, "zero layout shift on unit menu")
+	baseBottom := portraitDockTop()
+	assert.Equal(t, baseBottom, g.layers.bottom, "full dock top on unit menu")
 	assertNoOverlap("menu")
 	// Verify every registered button has non-nil click (tapping disabled buttons must never panic!)
 	for _, b := range g.buttons {

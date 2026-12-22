@@ -250,6 +250,9 @@ func (e *Engine) learnTraitAway(c Command, it content.Item) error {
 	}
 	e.state.Inventory[c.Item]--
 	o.Learned = append(o.Learned, it.Trait)
+	if !slices.Contains(o.ManualLearned, it.Trait) {
+		o.ManualLearned = append(o.ManualLearned, it.Trait)
+	}
 	e.events = append(e.events, Event{Kind: "learn", Actor: o.ID, Target: it.Trait, Text: c.Item})
 	return nil
 }

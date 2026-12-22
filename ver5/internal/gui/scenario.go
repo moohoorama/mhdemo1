@@ -229,7 +229,7 @@ const autoWait = 2.0
 // when the player turned it on.
 func (g *Game) autoPage() {
 	key, next := g.pageReady()
-	if g.holdFast && g.holdFastSec >= holdFastAutoDelay && next != nil {
+	if g.S.Settings.AutoText && g.holdFast && g.holdFastSec >= holdFastAutoDelay && next != nil {
 		g.autoKey = ""
 		next()
 		return

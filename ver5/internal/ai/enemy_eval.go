@@ -384,6 +384,11 @@ func (ev *enemyEvaluator) terrainScore(pt content.Point) float64 {
 	return score
 }
 
+const enemyRejectScore = -1e6
+
+// healCostShare is how much of MPCostPenalty a heal pays: 0.25 a point against the 0.30 of other spells.
+const healCostShare = 0.25 / 0.30
+
 func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer string, dry, scheme bool, reaches func() bool) float64 {
 	wt := ev.wt
 	me := ev.me
@@ -394,7 +399,7 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 		case skill.Kind == content.KindStatus && me.Stats.Mind > me.Stats.Attack:
 			raw := ev.scoreStatus(skill, p)
 			if raw <= 0 {
-				return -5
+				return enemyRejectScore
 			}
 			s := raw * wt.StatusWeight
 			if prefer == content.KindStatus {
@@ -404,7 +409,10 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 
 		case skill.Effect == "heal":
 			s := ev.scoreHeal(p, prefer)
-			if s > 0 && (prefer == content.KindMagic || prefer == content.KindStatus) && reaches() {
+			if s <= 0 {
+				return enemyRejectScore
+			}
+			if (prefer == content.KindMagic || prefer == content.KindStatus) && reaches() {
 				// Offensive casters only heal when target is critically low or a boss.
 				bossLow := false
 				for _, tid := range p.Targets {
@@ -414,7 +422,7 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 					}
 				}
 				if !bossLow {
-					return -5
+					return enemyRejectScore
 				}
 			}
 			return s
@@ -422,7 +430,7 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 		case skill.Effect == "cure":
 			raw := relieve(ev.e, ev.o, me, p, prefer)
 			if raw <= 0 {
-				return -5
+				return enemyRejectScore
 			}
 			return raw * wt.HealWeight
 
@@ -430,7 +438,7 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 			if dry && (me.HP-ev.e.HPCost(me.ID, c.Skill))*5 > me.Stats.MaxHP {
 				return 35
 			}
-			return -5
+			return enemyRejectScore
 
 		case skill.Effect == "counter":
 			if me.Status["counter"].Turns == 0 {
@@ -440,15 +448,15 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 					}
 				}
 			}
-			return -5
+			return enemyRejectScore
 
 		case skill.Kind == content.KindBuff:
-			return ev.scoreBuff(p)
+			return ev.scoreBuff(skill, p, prefer)
 		}
 
 		// Offensive magic while a schemer still has a live status spell
 		if skill.Kind == content.KindMagic && scheme {
-			return -5
+			return enemyRejectScore
 		}
 	}
 
@@ -502,12 +510,12 @@ func (ev *enemyEvaluator) scoreCombat(c core.Command, p core.Preview, prefer str
 	}
 
 	if hits == 0 {
-		return -5
+		return enemyRejectScore
 	}
 	if hits > 1 {
 		totalVal *= 1.0 + float64(hits-1)*wt.AOEBonus
 	}
-	totalVal -= float64(p.Cost) * 0.3
+	totalVal -= float64(p.Cost) * wt.MPCostPenalty
 
 	// Prefer magic slightly for magic-preferring classes
 	if c.Kind == "skill" && ev.e.Data().Skills[c.Skill].Kind == content.KindMagic && prefer == content.KindMagic && totalVal > 0 {
@@ -540,9 +548,9 @@ func (ev *enemyEvaluator) scoreStatus(skill content.Skill, p core.Preview) float
 		sum += b * ev.targetPriority(al)
 	}
 	if sum <= 0 {
-		return -5
+		return enemyRejectScore
 	}
-	return sum*clampF(p.Hit/100.0, 0, 1) - float64(p.Cost)*0.3
+	return sum*clampF(p.Hit/100.0, 0, 1) - float64(p.Cost)*ev.wt.MPCostPenalty
 }
 
 func (ev *enemyEvaluator) scoreHeal(p core.Preview, prefer string) float64 {
@@ -568,57 +576,158 @@ func (ev *enemyEvaluator) scoreHeal(p core.Preview, prefer string) float64 {
 		sum += h
 	}
 	if sum <= 0 {
-		return -5
+		return enemyRejectScore
 	}
-	s := sum*clampF(p.Hit/100.0, 0, 1)*ev.wt.HealWeight - float64(p.Cost)*0.25
+	s := sum*clampF(p.Hit/100.0, 0, 1)*ev.wt.HealWeight - float64(p.Cost)*ev.wt.MPCostPenalty*healCostShare
 	if prefer == content.KindHeal {
 		s += 45.0 // healers prioritize healing over moving
 	}
 	return s
 }
 
-func (ev *enemyEvaluator) scoreBuff(p core.Preview) float64 {
-	sum := 0.0
-	for _, tid := range p.Targets {
-		u := ev.enemyByID[tid]
-		if u == nil || u.HP <= 0 {
+func buffAlreadyActive(u *core.UnitView, skill content.Skill) bool {
+	if skill.Effect == "refill" {
+		return u.MP >= u.Stats.MaxMP
+	}
+	var keys []string
+	if skill.Effect == "swift" {
+		keys = []string{"attack", "speed"}
+	} else {
+		keys = strings.Split(skill.Effect, "+")
+	}
+	minTurns := 2
+	if skill.Duration <= 1 || skill.PrepConsume {
+		minTurns = 1
+	}
+	for _, k := range keys {
+		if u.Status[k].Turns < minTurns {
+			return false
+		}
+	}
+	return len(keys) > 0
+}
+
+func (ev *enemyEvaluator) minPrimarySpellCost(prefer string) int {
+	best := 0
+	for _, sid := range ev.me.Skills {
+		sk := ev.e.Data().Skills[sid]
+		isPrimary := (prefer == content.KindMagic && sk.Kind == content.KindMagic) ||
+			(prefer == content.KindStatus && (sk.Kind == content.KindStatus || sk.Kind == content.KindMagic)) ||
+			(prefer == content.KindHeal && sk.Effect == "heal")
+		if !isPrimary || sk.Mode == content.ModeSelf {
 			continue
 		}
-		// Only valuable if the buffed enemy is near combat
-		near := false
-		for _, al := range ev.allies {
-			if distance(u.X, u.Y, al.X, al.Y) <= 5 {
-				near = true
-				break
+		c := ev.e.SkillCost(ev.me.ID, sid)
+		if c > 0 && (best == 0 || c < best) {
+			best = c
+		}
+	}
+	return best
+}
+
+func (ev *enemyEvaluator) canStrikeAnyAllyNow(extraRange int) bool {
+	me := ev.me
+	cls := ev.e.Data().Classes[me.Class]
+	reach := max(1, cls.Range) + extraRange
+	if !me.Moved && me.Policy != "hold" {
+		reach += cls.Move
+	}
+	for _, al := range ev.allies {
+		if al.HP > 0 && distance(me.X, me.Y, al.X, al.Y) <= reach {
+			return true
+		}
+	}
+	return false
+}
+
+func (ev *enemyEvaluator) scoreBuff(skill content.Skill, p core.Preview, prefer string) float64 {
+	me := ev.me
+	// 1-turn attack-prep skills (cross_shot, snipe, deadly, etc.) are wasted if nobody is in strike reach this turn.
+	if skill.PrepConsume {
+		extra := 0
+		if skill.Effect == "range" {
+			extra = int(skill.Coeff)
+		}
+		if !ev.canStrikeAnyAllyNow(extra) {
+			return enemyRejectScore
+		}
+	}
+	// Reserve MP for primary offense/status/heal spells when the caster is running low.
+	remMP := me.MP - p.Cost
+	mpRatio := clampF(float64(remMP)/float64(max(1, me.Stats.MaxMP)), 0, 1)
+	primaryCost := ev.minPrimarySpellCost(prefer)
+
+	sum := 0.0
+	anyThreat := false
+	for _, tid := range p.Targets {
+		u := ev.enemyByID[tid]
+		if u == nil || u.HP <= 0 || buffAlreadyActive(u, skill) {
+			continue
+		}
+		pt := content.Point{X: u.X, Y: u.Y}
+		inDanger := ev.allyThreatDmg[pt] > 0
+		if inDanger {
+			anyThreat = true
+		}
+		// Only valuable if the buffed enemy is under threat or within imminent combat reach.
+		near := inDanger
+		if !near {
+			uCls := ev.e.Data().Classes[u.Class]
+			limit := max(4, uCls.Range+2)
+			if u.Policy != "hold" {
+				limit = min(6, uCls.Move+max(2, uCls.Range)+1)
+			}
+			for _, al := range ev.allies {
+				if distance(u.X, u.Y, al.X, al.Y) <= limit {
+					near = true
+					break
+				}
 			}
 		}
 		if !near {
 			continue
 		}
 		val := float64(max(u.Stats.Attack, u.Stats.Mind)) * 0.35
+		if skill.Effect == "refill" {
+			// MP supply only makes sense when the recipient actually lacks MP.
+			missing := u.Stats.MaxMP - u.MP
+			if missing < 12 || u.MP*2 >= u.Stats.MaxMP {
+				continue
+			}
+			val = float64(missing) * 1.2
+		}
 		if ev.enemyBoss[u.ID] {
 			val *= 1.4
+		}
+		if inDanger {
+			val *= ev.wt.BuffThreatBonus
 		}
 		sum += val
 	}
 	if sum <= 0 {
-		return -5
+		return enemyRejectScore
 	}
-	return sum*ev.wt.BuffWeight - float64(p.Cost)*0.3
+	// Do not starve a caster's primary combat/heal spells for a non-emergency buff.
+	reserve := int(math.Round(float64(primaryCost) * ev.wt.BuffMPReserveMult))
+	if primaryCost > 0 && remMP < reserve && !anyThreat {
+		return enemyRejectScore
+	}
+	mpScale := ev.wt.BuffMPBase + ev.wt.BuffMPAbundance*mpRatio
+	return sum*ev.wt.BuffWeight*mpScale - float64(p.Cost)*ev.wt.MPCostPenalty
 }
 
 func (ev *enemyEvaluator) scoreItem(c core.Command, p core.Preview) float64 {
 	u := ev.enemyByID[c.Target]
 	if u == nil || u.HP <= 0 {
-		return -5
+		return enemyRejectScore
 	}
 	need := u.Stats.MaxHP - u.HP
 	if need < 80 && u.HP*2 >= u.Stats.MaxHP {
-		return -5
+		return enemyRejectScore
 	}
 	heal := float64(min(p.Healing, need))
 	if heal <= 0 {
-		return -5
+		return enemyRejectScore
 	}
 	s := heal * ev.wt.ItemHealWeight
 	if ev.enemyBoss[u.ID] && u.HP*2 < u.Stats.MaxHP {

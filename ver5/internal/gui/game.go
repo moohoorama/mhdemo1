@@ -1170,6 +1170,13 @@ func (g *Game) drawScreen(dst *ebiten.Image) {
 	}
 	if g.editor == nil {
 		g.publishBattleLog()
+		// Drain backlog faster when many lines queue up or once replay finishes so late-turn retreats appear immediately.
+		for len(g.logPending) > 0 && (!g.player.Busy() || len(g.logPending) > 8) {
+			g.publishBattleLog()
+			if g.player.Busy() && len(g.logPending) <= 8 {
+				break
+			}
+		}
 	}
 	dst.Fill(color.NRGBA{R: 16, G: 13, B: 12, A: 255})
 	g.buttons, g.blocks, g.wheelAreas = nil, nil, nil
@@ -1179,6 +1186,9 @@ func (g *Game) drawScreen(dst *ebiten.Image) {
 	}
 	if g.player.Duel != nil {
 		g.drawDuel(dst)
+		if g.overlay() != "" {
+			g.drawOverlay(dst)
+		}
 		g.showWindows(dst) // a window open when the duel began closes over it
 		if g.capture {
 			g.capture = false

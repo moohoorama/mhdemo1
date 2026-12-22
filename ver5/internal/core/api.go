@@ -447,11 +447,13 @@ func RestoreChanged(d *content.Data, s State) (*Engine, error) {
 	s.ContentHash = d.Hash
 	migrateRules(d, &s)
 	adaptCharacters(d, &s)
+	applyRevisions(d, &s)
 	adaptStock(d, &s)
 	if s.Checkpoint != nil {
 		s.Checkpoint.ContentHash = d.Hash
 		migrateRules(d, s.Checkpoint)
 		adaptCharacters(d, s.Checkpoint)
+		applyRevisions(d, s.Checkpoint)
 		adaptStock(d, s.Checkpoint)
 		if n := d.Node(s.Checkpoint.Node); n.Kind == "battle" {
 			old := s.Checkpoint.Stage
@@ -484,6 +486,65 @@ func reported(e *Engine, warnings []string, err error) (*Engine, error) {
 		RestoreWarned(warnings, e.Snapshot())
 	}
 	return e, err
+}
+
+// applyRevisions replays every sequential Migration.Revisions entry newer than s.DataRev once.
+// Traits removed from an officer's personal Learn list are forgotten (along with higher stages in
+// the same trait group) and their learn cost is refunded to Points, while traits learned via
+// manuals (ManualLearned) are always preserved.
+func applyRevisions(d *content.Data, s *State) {
+	latest := d.Migration.LatestRev()
+	if s.DataRev >= latest {
+		return
+	}
+	for _, rev := range d.Migration.Revisions {
+		if rev.Rev <= s.DataRev {
+			continue
+		}
+		if len(rev.OfficerRemoved) == 0 {
+			continue
+		}
+		for _, o := range append(pointers(s.Characters), pointers(s.Away)...) {
+			if o.Temp || o.Placement {
+				continue
+			}
+			dropped := rev.OfficerRemoved[o.TraitDef()]
+			if len(dropped) == 0 {
+				continue
+			}
+			groups := map[string]bool{}
+			for _, tid := range dropped {
+				groups[d.TraitGroup(tid)] = true
+			}
+			kept := o.Learned[:0:0]
+			for _, x := range o.Learned {
+				if !slices.Contains(o.ManualLearned, x) && groups[d.TraitGroup(x)] {
+					cost := d.Traits[x].Cost
+					if cost <= 0 {
+						cost = d.Rules.LearnCost
+					}
+					o.Points += cost
+					continue
+				}
+				kept = append(kept, x)
+			}
+			o.Learned = kept
+			// If a deputy-granting trait was refunded and the officer no longer has FxDeputyAppoint, clear deputy.
+			if o.Deputy != "" {
+				canDep := false
+				for _, t := range append(append(slices.Clone(innate(o)), o.Learned...), d.FreeTrait(o.Class)) {
+					if d.Traits[t].Effects[content.FxDeputyAppoint] > 0 {
+						canDep = true
+						break
+					}
+				}
+				if !canDep {
+					o.Deputy = ""
+				}
+			}
+		}
+	}
+	s.DataRev = latest
 }
 
 // adaptStock drops the items and stored equipment the data no longer has.
@@ -571,7 +632,7 @@ func restore(d *content.Data, s State, checkpoint bool) (*Engine, []string, erro
 	if s.AI != AIPolicyVersion || !knownDifficulty(d, s.Difficulty) || s.Format != 5 || s.Core != CoreVersion || s.Rules != RulesVersion && s.Rules != rulesV5 || s.Content != d.Version {
 		return nil, nil, fail("IncompatibleSave")
 	}
-	if s.ContentHash != d.Hash || s.Rules == rulesV5 {
+	if s.ContentHash != d.Hash || s.Rules == rulesV5 || s.DataRev < d.Migration.LatestRev() {
 		return nil, nil, fail("ChangedContent")
 	}
 	var warnings []string

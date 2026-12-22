@@ -13,6 +13,7 @@ type Character struct {
 	XPShareRemainder       int
 	Level, XP, Points      int
 	Learned                []string
+	ManualLearned          []string  `json:",omitempty"` // traits taught via learn_trait manuals; preserved across officer-trait revisions
 	TraitSource            string    `json:",omitempty"` // inherited personal trait pool; identity and stats still use Def
 	TraitsOverride         *[]string `json:",omitempty"`
 	Placement              bool      `json:",omitempty"`
@@ -72,6 +73,7 @@ func (u Unit) ActsIn(turn, army string) bool {
 type State struct {
 	Format                            int
 	Core, Rules, Content, ContentHash string
+	DataRev                           int `json:",omitempty"` // last applied Migration.Revisions entry (0 for legacy saves)
 	AI, Difficulty                    string
 	Random                            content.RandomOptions `json:",omitempty"`
 	Revision                          uint64

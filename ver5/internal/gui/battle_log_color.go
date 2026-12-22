@@ -44,6 +44,11 @@ func (g *Game) logSpans(line string) []logSpan {
 		}
 		out = append(out, logSpan{": ", logPlain})
 		rest = line[i+2:]
+	} else if sp := strings.IndexByte(line, ' '); sp > 0 {
+		if _, ok := g.names[line[:sp]]; ok {
+			out = append(out, logSpan{line[:sp], logPerson})
+			rest = line[sp:]
+		}
 	}
 	type mark struct {
 		a, b int

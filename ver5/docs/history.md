@@ -9162,3 +9162,82 @@
 - tools/title_reel/xiangyang.py, assets/graphics/title/xiangyang/shot.json: 전사자의 병종과 진영을 배치 데이터로 이동 — 본편 코드에서 데이터 이름을 직접 참조하지 않는다.
 - internal/gui/title_xiangyang_test.go, internal/gui/title_redcliff_test.go, internal/gui/title_yiling_test.go: 해금 전후와 손상 기록, 경로 혼합, 1배속 반복과 복귀 검사 — 타이틀 전환 회귀를 방지한다.
 - ../docs/intro_new_concept/README.md: 본편 적용과 재현 명령 기록 — 이전 시안과 현재 해금 기준을 구분한다.
+
+## 2026-12-21 B42V 턴 표시와 타이틀 데이터 분리
+
+- assets/scenario/hero/stage42v.json: 진영 목록 끝에 문빙의 형주·양양 수비군을 아군으로 등록 — 기존 턴 순서와 병력을 보존하면서 턴 이름 누락을 고친다.
+- tools/title_reel/build.py, assets/scenes/title/reel.json: 회맹의 인물·대오·기치와 백문루·장판교·융중의 배역을 생성 데이터로 이동 — 배역 변경이 엔진 코드에 의존하지 않게 한다.
+- internal/scenes/reel.go, internal/scenes/gob_test.go: 타이틀 배역을 읽고 Gob 왕복을 검사 — 배포본에서도 배역을 유지한다.
+- internal/gui/title_coalition.go, internal/gui/title_baimen.go, internal/gui/title_changban.go, internal/gui/title_longzhong.go: 기존 타이틀 배치를 유지하면서 릴 데이터의 배역을 사용 — 엔진의 콘텐츠명 직접 참조를 제거한다.
+
+## 2026-12-22 버그 리포트 #17~#36 일괄 수정 및 시안 제작
+
+- assets/data/traits.json, docs/ver6/catalog.json, internal/core/testdata/v6/expected-S.json: 조운 일신시담을 2단계(1단 +10/10%, 2단 `daring_2` +20/20% · 중급 병종+ · 비용 1000)로 확장 — 희귀한 일기당천 부관 없이도 자력 강화할 수 있게 한다 (#35).
+- internal/core/growth.go, internal/core/combat.go, internal/core/bug_reports_test.go: 물리 공격·공격 책략이 모든 대상에 피해 0(빗나감·방어·간파)일 때도 절반 경험치(`missXPAmount`)를 지급 — 범위 책략의 타 대상 적중 시 간파 제외 규칙(`S-10-7`)은 유지하면서 헛공격 무보상 문제를 고친다 (#27).
+- internal/core/recovery.go, internal/core/bug_reports_test.go: 다음 자기 턴 회복 시뮬레이션 한도를 `max(3, len(Armies)+2)`로 확장 — 4진영 스테이지(B04 등)에서 아군 MP 회복 미리보기가 0으로 나오던 오류를 수정한다 (#24).
+- internal/ai/enemy_eval.go, internal/ai/caster_test.go: 거절 점수(`enemyRejectScore = -1e6`)가 대기 점수를 이기던 버그를 바로잡고, 중복 버프 금지·`PrepConsume` 즉시 교전 검증·위협도 맵(`allyThreatDmg`) 게이팅·주력 책략 MP 예약·병법치 여유율 가중치를 도입 — 비전투 적군이 조준·대비·견고를 남발하며 MP를 낭비하던 문제를 해결한다 (#30).
+- internal/gui/portrait_battle.go, internal/gui/portrait_layout_audit_test.go: 세로 전투 아군 대기·적/우군 AI 턴에 슬림 하단 바(`portraitIdleDockH`)를 적용하고 AI 턴 전투 기록 자동 펼침을 제거 — 전장 시야를 넓히고 지형 brief 및 수동 기록/일람 열기는 유지한다 (#32).
+- internal/gui/hud.go: 유닛 상세 정보창의 부관 표시를 초상화 아래 독립된 전폭 오목 바로 분리하고 세로 컴팩트 레이더 여백을 정리, AI/적 턴 중 호버 타일 brief 숨김 추가 — 부관 태그 겹침·어긋남(#34)과 적 턴 지형창 잔존(#18)을 고친다.
+- internal/gui/battle_log.go, internal/gui/battle_log_color.go, internal/gui/hud_units.go, internal/gui/game.go: `result` 페이즈 종료 시 전투 기록·일람 독을 비활성화해 세로 승리 화면 ‘다음 이야기’ 탭 가로채기를 막고(#25), `logPending` 백로그 소진 가속과 퇴각 줄 장수명 강조를 추가(#19).
+- internal/gui/windows.go, internal/gui/duel.go, internal/storage/storage.go: 적 턴 리플레이 중 예약된 레벨업 팝업이 있어도 `bug_report`·`menu` 오버레이를 열 수 있게 하고 일기토 중 오버레이 입력·렌더를 허용하며 `UIScale` 상한을 180으로 보정 — 적 턴 중 버튼 무반응과 170% 화면 전환 오탐을 없앤다 (#33a).
+- internal/gui/scenario.go: `holdFast` 자동 대사 넘김을 `AutoText == true`일 때만 허용 — 자동 넘김 OFF 상태에서 꾹 눌렀을 때 대사가 넘어가는 문제를 막는다 (#20/#26).
+- internal/gui/sortie.go, internal/gui/sortie_unified.go: 출진 준비 대기 슬롯 빈 박스를 유지하고 카드 이동을 `sin(0~90°)` 이징으로 변경(#29), 세로 모프 전환 시 `rowW`의 스크롤바 여백 조건을 맞춰 `출전` 배지 좌우 점프를 제거(#23).
+- internal/gui/equipment_window.go, internal/gui/shop.go, internal/gui/uidemo_bugfixes.go: 다단계 특성 칩 팝업(2안)을 전 단계 카드 목록으로 확장하고 상점 인라인 단계 표시 토글(1안)과 2× 비교 데모(`shop-stages`, `battle-deputy`)를 추가 — 사용자 선택을 위한 두 시안을 비교 캡처한다 (#22).
+- internal/duelview/view.go: 일기토 배경 병사의 행·열 간격을 2배(밀도 1/4)로 확대하고 깃발은 유지 — 배경 병사 과밀을 해소한다 (#33b).
+- assets/scenario/hero/explore01.json: 탁현 거리(`zhuo`)에 장각·유주 태수 유언·장세평/소쌍 이야기를 나누는 순찰 NPC 3인 추가 — 1장 초반 마을 생동감과 시대 배경을 보강한다 (#17).
+- assets/scenes/ch11.json: `c11-road`에서 유비 일행이 서북(NW) 도로로 진입해 동남(SE)에서 오는 태사자를 맞도록 동선과 방향 수정 — 강 쪽으로 걷던 연출 오류를 고친다 (#36).
+- assets/graphics/maps/S_village_burnt.json: 불탄 초가·재·물웅덩이·잔해·밭·사당·나무 등 94개 오브젝트로 배경 밀도를 보강하고 `_mapfmt`로 정규화 — 허전한 `c02-d14` 맵 시안을 제작한다 (#21).
+- internal/gui/bug_reports_17_36_test.go: #18·#25·#26·#33a 자동 회귀 테스트 추가.
+
+## 2026-12-22 양양 성문 b안: 붉은 노을과 장면 안 음악 전환
+
+- internal/gui/scene.go, internal/scenes/check.go, internal/gui/scene_edit_side.go, internal/gui/door_light.go: 장면 시간값 `sunset`(붉은 노을, 사람 둘레가 따로 밝지 않음) 추가 — 기존 `dusk` 장면을 바꾸지 않고 비장한 해질녘을 낸다.
+- internal/scenes/scenes.go, internal/gui/scene.go, internal/gui/sound.go, internal/gui/scene_edit_side.go: 장면 단계 `Music`(곡 이름, "-"는 정지) 추가 — 장면 도중에 곡을 바꾸거나 끊는다.
+- internal/gui/game.go, internal/gui/uidemo_scenenode.go: 장면 데모가 보여 주는 노드(`demoNode`)의 음악을 고르게 함 — 캡처의 소리 기록이 그 장면의 곡을 담는다.
+- internal/gui/scene_music_test.go: 곡 전환·정지·장면을 다시 열 때의 복귀 검사 — 회귀를 막는다.
+- tools/sfx/dub.py, tools/music/encode.py: `--keep-video`로 화면을 다시 압축하지 않고 소리만 섞고, "-"는 곡으로 세지 않음 — 원래 화질의 소리 든 mp4를 만든다.
+- tools/scene_beats/xiangyang_rules/cuts.py: b안을 처음부터 `sunset`으로, 조조군 등장·첫 백성 피해·후퇴에 곡 전환 — 처절한 느낌을 살린다(b안을 잇는 c안에도 적용, 게임 데이터에는 아직 넣지 않음).
+- docs/presentation-scene.md: `sunset`과 `Music` 설명 추가 — 형식 문서를 맞춘다.
+
+## 2026-12-22 버그 리포트 #21·#22·#28·#34 최종 확정 반영
+
+- assets/data/traits.json, docs/ver6/catalog.json: `arrogance`/`arrogance_2` 특성명을 ‘안하무인’에서 ‘무쌍’으로 개명 — 관우에게 어울리는 온건하고 위엄 있는 명칭으로 확정한다 (#28).
+- assets/data/characters.json, internal/core/testdata/v6/expected-S.json: 관우(`guanyu`)의 `Traits`/`Learn`에서 `swiftness`(속공)를 `arrogance`(무쌍)로 교체 — 관우의 전장 위력과 캐릭터성을 보강한다 (#28).
+- internal/gui/shop.go, internal/gui/equipment_window.go, internal/gui/uidemo_bugfixes.go: 상점 다단계 특성 미리보기를 2안(칩 클릭 전 단계 카드 팝업)으로 확정하고 임시 `inlineStages` 분기를 제거, 병법서(`manual`) 칩 팝업 부제를 ‘소모해 습득하면 영구히 지닌다.’로 정비 (#22).
+- internal/gui/hud.go: 전투 맵 유닛 정보창의 부관 표시를 주장 이름 바로 오른쪽 인라인 배지로 이동하고, 공간이 좁을 때 부관 얼굴을 자동 생략 — 세로·가로 모두 게이지·레이더 높이를 유지하면서 깔끔하게 정렬한다 (#34).
+- assets/graphics/maps/S_village_burnt.json: `origin`을 `[-24,-24]`(`ground` 68×64)로 확장하고 좌상단·우상단·좌하단·우하단 4면 외곽에 밭·숲·불탄 외곽 초가·울타리 등 총 201개 오브젝트를 배치한 뒤 `_mapfmt`로 정규화 — `c02-d14` 화면 네 모서리의 맵 바깥 노출을 완전히 제거한다 (#21).
+
+## 2026-12-22 양양 성문 b안: 먹구름과 비, 물웅덩이
+
+- internal/gui/field_night.go, internal/gui/title_xiangyang.go: 양양 타이틀의 먹구름 색 보정을 `stormColor`로 묶어 장면 시간값 `storm`과 함께 씀 — 타이틀과 장면의 빛을 같게 한다.
+- internal/gui/field_scene.go: `storm`이면 땅을 더 어둡게 하고 웅덩이는 그대로 둠 — 사람이 드러나고 웅덩이에 하늘빛이 비친다.
+- internal/gui/field_weather.go: `storm`에서는 비의 어두운 막을 생략 — 어둠이 겹쳐 밤처럼 보이지 않게 한다.
+- internal/gui/scene.go, internal/scenes/check.go, internal/gui/scene_edit_side.go, docs/presentation-scene.md: 시간값 `storm`(먹구름) 등록과 설명 — 장면 데이터와 편집기에서 고를 수 있게 한다.
+- tools/scene_beats/xiangyang_rules/puddles.py: 해자 북쪽 들판에 젖은 땅과 웅덩이를 고르게 배치하는 도구 추가 — 결과 맵은 승낙 전까지 결과 폴더에만 둔다.
+- tools/scene_beats/xiangyang_rules/cuts.py, scene.py: b안을 `storm`·`rain:2`로, 음악을 처음부터 `suno-defeat`로 — 처절한 분위기를 살린다(b안을 잇는 c안에도 적용, 게임 데이터는 그대로).
+- assets/data/characters_story.json, docs/ver6/catalog.json, internal/core/testdata/v6/expected-S.json: 위연(`weiyan`)의 `Traits`/`JoinLearn`/`Learn`에서 `arrogance`(무쌍)를 `weak_point`(약점공략)로 교체 — `무쌍`을 관우만의 색깔로 남기고 위연의 `공격력 저하`와 시너지를 맞춘다 (#28).
+- assets/data/characters.json, docs/ver6/catalog.json, internal/core/testdata/v6/expected-S.json: 관우(`guanyu`)의 `Traits`/`Learn`에서 `crush`(격파)를 `hundred_foes`(일당백)로 교체 — 관우를 `기습·위압·일당백·무쌍`의 전선 돌파·압도형 무장으로 강화한다 (#28).
+
+## 2026-12-22 양양 성문 b안: 아이와 백성 말풍선, 먹구름 속 군대 구별
+
+- internal/gui/field_night.go, internal/gui/field.go, internal/gui/field_scene.go, internal/gui/field_deployment.go: `storm`의 탈색·푸른빛을 땅과 건물에만 주고 사람은 조금만 어둡게 함 — 초록·청록·파랑 군대가 먹구름 속에서도 구별되게 한다.
+- tools/scene_beats/xiangyang_rules/scene.py: 피란민 44명 중 다치지 않는 자리 11명을 소년·소녀로 바꿈 — "엄마", "아이 손" 같은 대사와 화면을 맞춘다.
+- tools/scene_beats/xiangyang_rules/cuts.py: b안에서 채모군이 나올 때 "형주군이……", "설마, 우리를……" 뒤에 비명과 외침을 넣고 "엄마!"는 아이가 말하게 함 — 믿다가 당하는 백성의 처지를 보인다(게임 데이터는 그대로).
+- docs/plan-enemy-ai-mp-buff-deep.md: 적 AI 병법치(MP)·버프 가중치(`BuffMPBase`·`BuffMPAbundance`·`BuffMPReserveMult`·`BuffThreatBonus`·`MPCostPenalty`)를 `EnemyWeightNet`(출력 20→25)으로 확장·CEM 학습하기 위한 새 세션 핸드오프 명세서 작성.
+
+## 2026-12-22 양양 성문 b안: 유비 먼저 후퇴, 기병 흙먼지, 적군 검은 철
+
+- tools/scene_beats/xiangyang_rules/sim.cpp: 후퇴 때 유비는 싸우지 않고 먼저 빠지고 조운·장비는 그 뒤를 지킴, 추격하는 적은 지나친 상대에게 되돌아가지 않음 — 조운이 주군보다 먼저 떠나던 문제를 고친다.
+- tools/scene_beats/xiangyang_rules/cuts.py: 후퇴 카메라가 유비·조운·백성을 함께 담음 — 뒤를 막는 조운이 화면 밖으로 나가지 않게 한다.
+- tools/scene_beats/xiangyang_rules/scene.py: 채모군·조조군에 `흑철` 팔레트, 조조군 기병에 `Dust` — 비 오는 화면에서 적과 유비군, 몰려오는 기병이 바로 보이게 한다.
+- internal/scenes/scenes.go, internal/scenes/check.go: `Scene.Palettes`와 `Actor.Palette`(장면에서만 입는 색), `Actor.Dust` 추가 — 진영 데이터를 바꾸지 않고 장면마다 색을 맞춘다.
+- internal/gui/scene.go, internal/gui/scene_trail.go, internal/sprite/art.go: 팔레트 덧입히기와 기병 뒤 먼지 그리기 — 위 두 설정을 화면에 낸다.
+- internal/gui/scene_arrow.go: 화살의 `React` "none"이 막는 동작을 시키지 않게 함 — 걷기 직전에 막는 자세가 잠깐 끼던 것을 없앤다.
+- docs/presentation-scene.md: `Palettes`·`Palette`·`Dust` 설명 추가 — 형식 문서를 맞춘다.
+
+## 2026-12-22 세이브 DataRev 체인지로그 마이그레이션 및 누락 방지 테스트
+
+- internal/content/content.go, internal/content/validate.go, assets/data/migration.json: `Migration.Revisions`(`Rev`, `Date`, `Note`, `OfficerRemoved`) 순차 변경 로그 구조와 검증 규칙 추가 및 `Rev 1`(관우 `swiftness`·`crush`, 위연 `arrogance`) 등록 — 장수 특성 변경 시 구 세이브에서 빠진 특성만 안전하게 환불한다.
+- internal/core/types.go, internal/core/engine.go, internal/core/formation.go, internal/core/api.go: `State.DataRev`와 `Character.ManualLearned`를 추가하고, `RestoreChanged`에서 미적용 리비전을 순차 1회 실행해 비-병법서 특성만 환불(`applyRevisions`) — 구 세이브 호환, 병법서 보호, 중복 환불 방지를 보장한다.
+- internal/content/migration_guard_test.go, internal/content/testdata/roster_traits_baseline.json, Makefile: `TestRosterTraitChangesRecordedInMigration`을 `DESIGN_CONTENT_RE`(`make test-design`)에 등록 — 플레이어블 장수에서 특성을 빼고 `migration.json` 리비전을 빠뜨리면 테스트가 즉시 실패하도록 보호한다.
+- internal/core/migration_revisions_test.go: `DataRev 0` 환불·재로드 멱등성·`ManualLearned` 보호·`Checkpoint` 이관 회귀 테스트 추가.
