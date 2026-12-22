@@ -191,8 +191,8 @@ func (s *yilingShot) draw(g *Game, dst *ebiten.Image, t int) {
 		}
 	}
 	g.drawScene(dst, nil)
-	s.clashes(g, dst, t)
 	inWorld(func() {
+		s.clashes(g, dst, t)
 		drawPx *= g.zoom
 		// Ground flames are occluded by foliage. Let a few tongues of
 		// the same wind-blown fire break through the canopy under the smoke.
