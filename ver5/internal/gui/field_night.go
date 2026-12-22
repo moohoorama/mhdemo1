@@ -47,7 +47,8 @@ type nightLayers struct {
 	flat      bool             // an even wash with no lights cut out (a scene remembered)
 	// torchless: the units carry no light of their own; extra lights the frame's own (burning arrows), canvas points
 	torchless bool
-	storm     bool // under black clouds: the land greyed and blued instead of a wash (stormColor), the people less (stormPeople)
+	storm     bool        // under black clouds: rain and dust look wet
+	grade     *lightGrade // the land recoloured instead of a wash (storm, ashen); nil for none
 	extra     []scenemap.Light
 	dark      *ebiten.Image // canvas-size scratch
 	light     *ebiten.Image // a soft disc: opaque at the centre, clear at the rim
@@ -87,7 +88,7 @@ func (f *Field) setBattleTime(night bool, tod string, lights []image.Point) {
 	}
 	f.night.flat = false
 	f.night.torchless = false
-	f.night.storm = false
+	f.night.storm, f.night.grade = false, nil
 }
 
 // stormGround darkens the ground under black clouds, so the people stand out on it.
@@ -110,6 +111,29 @@ var stormPeople = [3]float64{.92, .94, .97}
 func stormBackdrop() colorm.ColorM {
 	m := stormColor()
 	m.Scale(1/stormPeople[0], 1/stormPeople[1], 1/stormPeople[2], 1)
+	return m
+}
+
+// lightGrade is a light that recolours the land and leaves the people their own colours.
+type lightGrade struct {
+	backdrop func() colorm.ColorM // over the ground, its shadows and the raised tops
+	ground   [3]float32           // over the ground's pictures, puddles left out
+	scenery  [3]float32           // over the standing pieces, which take no colour matrix
+	people   [3]float64           // over the whole picture last, the people with it
+}
+
+var (
+	stormGrade = &lightGrade{backdrop: stormBackdrop, ground: stormGround, scenery: [3]float32{.74, .81, .93}, people: stormPeople}
+	// ashenGrade is the light over a village burning down: the colour half gone from the land, a little rose in the
+	// dark. The Xuzhou title shares its matrix.
+	ashenGrade = &lightGrade{backdrop: ashenColor, ground: [3]float32{1, 1, 1}, scenery: [3]float32{.93, .90, .93}, people: [3]float64{1, 1, 1}}
+)
+
+func ashenColor() colorm.ColorM {
+	var m colorm.ColorM
+	m.ChangeHSV(0, .54, .84)
+	m.Scale(1.03, .98, .99, 1)
+	m.Translate(.03, .01, .015, 0)
 	return m
 }
 
@@ -139,10 +163,12 @@ func (f *Field) drawNight(clockMS float64, units []*unitVis) {
 		return
 	}
 	c := f.Canvas
-	if n.storm {
-		var m colorm.ColorM
-		m.Scale(stormPeople[0], stormPeople[1], stormPeople[2], 1)
-		f.recolor(m)
+	if gr := n.grade; gr != nil {
+		if gr.people != [3]float64{1, 1, 1} {
+			var m colorm.ColorM
+			m.Scale(gr.people[0], gr.people[1], gr.people[2], 1)
+			f.recolor(m)
+		}
 		return
 	}
 	n.scratch(c.Bounds())

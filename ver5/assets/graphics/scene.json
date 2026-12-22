@@ -2400,6 +2400,48 @@
    -0.6,
    1.2,
    1.2
+  ],
+  "watermill": [
+   -2.5,
+   -1.5,
+   5,
+   6
+  ],
+  "cart_overturned": [
+   -1.5,
+   -1,
+   3,
+   2
+  ],
+  "zhongyuan_tavern_ablaze": [
+   -3.0,
+   -1.5,
+   6,
+   3
+  ],
+  "zhongyuan_shop_ablaze": [
+   -2.5,
+   -1.5,
+   5,
+   3
+  ],
+  "zhongyuan_cottage_1_ablaze": [
+   -2.0,
+   -1.5,
+   4,
+   3
+  ],
+  "zhongyuan_cottage_2_ablaze": [
+   -2.0,
+   -2.0,
+   4,
+   4
+  ],
+  "zhongyuan_cottage_4_ablaze": [
+   -1.5,
+   -1.0,
+   3,
+   2
   ]
  },
  "attachments": {
@@ -2484,6 +2526,303 @@
      -33
     ],
     "light": 60
+   }
+  ],
+  "zhongyuan_tavern_ablaze": [
+   {
+    "anim": "flame",
+    "at": [
+     -27,
+     -29
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     -22,
+     -26
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -17,
+     -37
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -15,
+     -28
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     -10,
+     -25
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -6,
+     -20
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     -1,
+     -17
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     3,
+     -30
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     5,
+     -21
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     10,
+     -18
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     34,
+     -26
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     39,
+     -23
+    ]
+   }
+  ],
+  "zhongyuan_shop_ablaze": [
+   {
+    "anim": "flame",
+    "at": [
+     -17,
+     -41
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -15,
+     -32
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     -10,
+     -29
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -4,
+     -24
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     1,
+     -21
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     5,
+     -32
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     7,
+     -23
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     12,
+     -20
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     37,
+     -8
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     42,
+     -5
+    ]
+   }
+  ],
+  "zhongyuan_cottage_1_ablaze": [
+   {
+    "anim": "flame",
+    "at": [
+     -21,
+     -27
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     -16,
+     -24
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -12,
+     -36
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -10,
+     -27
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     -5,
+     -24
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     0,
+     -18
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     5,
+     -15
+    ]
+   }
+  ],
+  "zhongyuan_cottage_2_ablaze": [
+   {
+    "anim": "flame",
+    "at": [
+     -7,
+     -39
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -5,
+     -30
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     0,
+     -27
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     6,
+     -21
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     11,
+     -18
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     17,
+     -22
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     22,
+     -19
+    ]
+   }
+  ],
+  "zhongyuan_cottage_4_ablaze": [
+   {
+    "anim": "flame",
+    "at": [
+     -5,
+     -33
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     -3,
+     -24
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     2,
+     -21
+    ]
+   },
+   {
+    "anim": "flame",
+    "at": [
+     8,
+     -18
+    ]
+   },
+   {
+    "anim": "flame_small",
+    "at": [
+     13,
+     -15
+    ]
    }
   ]
  }

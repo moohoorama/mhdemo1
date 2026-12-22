@@ -80,5 +80,33 @@
    14
   ],
   "note": "one particle's life, frame 0 -> 7: grows and fades; emitter spawns one every ~250ms and moves it up ~22px/s with a slight drift"
+ },
+ "watermill": {
+  "file": "effects/watermill.png",
+  "frame": [
+   183,
+   155
+  ],
+  "frames": 15,
+  "ms": 83,
+  "pivot": [
+   100,
+   98
+  ],
+  "note": "the Xuzhou title (tools/scene_maps/xuzhou_ruin.py props)"
+ },
+ "straw_sandal": {
+  "file": "effects/straw_sandal.png",
+  "frame": [
+   44,
+   24
+  ],
+  "frames": 30,
+  "ms": 167,
+  "pivot": [
+   22,
+   12
+  ],
+  "note": "the Xuzhou title (tools/scene_maps/xuzhou_ruin.py props)"
  }
 }

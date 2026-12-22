@@ -26121,6 +26121,156 @@
    "scale": "scene",
    "shadow": false,
    "made": "pixel art drawn on the small-tile grid (gen_pixel_changban_bridge.py)"
+  },
+  "watermill": {
+   "file": "tiles/watermill.png",
+   "size": [
+    183,
+    155
+   ],
+   "pivot": [
+    100,
+    98
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "the Xuzhou title (tools/scene_maps/xuzhou_ruin.py props)",
+   "shadow": false
+  },
+  "straw_sandal": {
+   "file": "tiles/straw_sandal.png",
+   "size": [
+    44,
+    24
+   ],
+   "pivot": [
+    22,
+    12
+   ],
+   "layer": "ground",
+   "scale": "scene",
+   "made": "the Xuzhou title (tools/scene_maps/xuzhou_ruin.py props)",
+   "shadow": false
+  },
+  "cart_overturned": {
+   "file": "tiles/cart_overturned.png",
+   "size": [
+    84,
+    49
+   ],
+   "pivot": [
+    48,
+    22
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "the Xuzhou title (tools/scene_maps/xuzhou_ruin.py props)",
+   "shadow": false
+  },
+  "zhongyuan_tavern_ablaze": {
+   "file": "tiles/zhongyuan_tavern_burnt.png",
+   "size": [
+    118,
+    101
+   ],
+   "pivot": [
+    59,
+    73
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "zhongyuan_tavern_burnt, with the flames of scene.json attachments",
+   "shadow_mask": {
+    "file": "tiles/zhongyuan_tavern_burnt_shadow.png",
+    "pivot": [
+     51,
+     28
+    ]
+   }
+  },
+  "zhongyuan_shop_ablaze": {
+   "file": "tiles/zhongyuan_shop_burnt.png",
+   "size": [
+    102,
+    94
+   ],
+   "pivot": [
+    45,
+    69
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "zhongyuan_shop_burnt, with the flames of scene.json attachments",
+   "shadow_mask": {
+    "file": "tiles/zhongyuan_shop_burnt_shadow.png",
+    "pivot": [
+     41,
+     25
+    ]
+   }
+  },
+  "zhongyuan_cottage_1_ablaze": {
+   "file": "tiles/zhongyuan_cottage_1_burnt.png",
+   "size": [
+    83,
+    96
+   ],
+   "pivot": [
+    44,
+    78
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "zhongyuan_cottage_1_burnt, with the flames of scene.json attachments",
+   "shadow_mask": {
+    "file": "tiles/zhongyuan_cottage_1_burnt_shadow.png",
+    "pivot": [
+     36,
+     17
+    ]
+   }
+  },
+  "zhongyuan_cottage_2_ablaze": {
+   "file": "tiles/zhongyuan_cottage_2_burnt.png",
+   "size": [
+    87,
+    107
+   ],
+   "pivot": [
+    31,
+    84
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "zhongyuan_cottage_2_burnt, with the flames of scene.json attachments",
+   "shadow_mask": {
+    "file": "tiles/zhongyuan_cottage_2_burnt_shadow.png",
+    "pivot": [
+     23,
+     24
+    ]
+   }
+  },
+  "zhongyuan_cottage_4_ablaze": {
+   "file": "tiles/zhongyuan_cottage_4_burnt.png",
+   "size": [
+    67,
+    74
+   ],
+   "pivot": [
+    38,
+    59
+   ],
+   "layer": "object",
+   "scale": "scene",
+   "made": "zhongyuan_cottage_4_burnt, with the flames of scene.json attachments",
+   "shadow_mask": {
+    "file": "tiles/zhongyuan_cottage_4_burnt_shadow.png",
+    "pivot": [
+     30,
+     13
+    ]
+   }
   }
  }
 }

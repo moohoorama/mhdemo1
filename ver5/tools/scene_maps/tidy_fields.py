@@ -42,7 +42,6 @@ DEFAULT_MAPS = [
     "S_xindu",
     "S_xinye_town",
     "S_xuzhou_gate",
-    "S_xuzhou_ruin",
     "S_xuzhou_town",
 ]
 
@@ -73,7 +72,6 @@ MAP_PALETTE = {
     "S_vil_peace": (["field_sprout", "field_bare"], False),
     "S_xiaopei": (["field_ripe", "field_sprout"], False),
     "S_xinye_town": (["field_ripe", "field_sprout"], False),
-    "S_xuzhou_ruin": (["field_bare", "field_trampled"], False),
 }
 
 

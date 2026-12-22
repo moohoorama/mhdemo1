@@ -6931,6 +6931,20 @@
     ],
     "layer": "object"
    },
+   "cart_overturned": {
+    "rect": [
+     229,
+     8813,
+     84,
+     49
+    ],
+    "pivot": [
+     48,
+     22
+    ],
+    "layer": "object",
+    "shadow": false
+   },
    "cauldron": {
     "rect": [
      640,
@@ -16577,6 +16591,19 @@
      ]
     }
    },
+   "hut": {
+    "rect": [
+     597,
+     7782,
+     40,
+     48
+    ],
+    "pivot": [
+     21,
+     39
+    ],
+    "layer": "object"
+   },
    "incense": {
     "rect": [
      192,
@@ -24139,6 +24166,20 @@
     ],
     "layer": "ground"
    },
+   "straw_sandal": {
+    "rect": [
+     184,
+     8813,
+     44,
+     24
+    ],
+    "pivot": [
+     22,
+     12
+    ],
+    "layer": "ground",
+    "shadow": false
+   },
    "stree_bamboo_0": {
     "rect": [
      657,
@@ -26078,6 +26119,20 @@
     ],
     "layer": "object"
    },
+   "watermill": {
+    "rect": [
+     0,
+     8813,
+     183,
+     155
+    ],
+    "pivot": [
+     100,
+     98
+    ],
+    "layer": "object",
+    "shadow": false
+   },
    "weapon_rack": {
     "rect": [
      142,
@@ -26330,6 +26385,31 @@
      ]
     }
    },
+   "zhongyuan_cottage_1_ablaze": {
+    "rect": [
+     776,
+     8813,
+     83,
+     96
+    ],
+    "pivot": [
+     44,
+     78
+    ],
+    "layer": "object",
+    "shadow_mask": {
+     "rect": [
+      860,
+      8813,
+      94,
+      47
+     ],
+     "pivot": [
+      36,
+      17
+     ]
+    }
+   },
    "zhongyuan_cottage_1_burnt": {
     "rect": [
      858,
@@ -26421,6 +26501,31 @@
      "rect": [
       240,
       7022,
+      99,
+      59
+     ],
+     "pivot": [
+      23,
+      24
+     ]
+    }
+   },
+   "zhongyuan_cottage_2_ablaze": {
+    "rect": [
+     0,
+     8969,
+     87,
+     107
+    ],
+    "pivot": [
+     31,
+     84
+    ],
+    "layer": "object",
+    "shadow_mask": {
+     "rect": [
+      88,
+      8969,
       99,
       59
      ],
@@ -26621,6 +26726,31 @@
      "rect": [
       211,
       8110,
+      83,
+      40
+     ],
+     "pivot": [
+      30,
+      13
+     ]
+    }
+   },
+   "zhongyuan_cottage_4_ablaze": {
+    "rect": [
+     188,
+     8969,
+     67,
+     74
+    ],
+    "pivot": [
+     38,
+     59
+    ],
+    "layer": "object",
+    "shadow_mask": {
+     "rect": [
+      256,
+      8969,
       83,
       40
      ],
@@ -27994,6 +28124,31 @@
      ]
     }
    },
+   "zhongyuan_shop_ablaze": {
+    "rect": [
+     556,
+     8813,
+     102,
+     94
+    ],
+    "pivot": [
+     45,
+     69
+    ],
+    "layer": "object",
+    "shadow_mask": {
+     "rect": [
+      659,
+      8813,
+      116,
+      57
+     ],
+     "pivot": [
+      41,
+      25
+     ]
+    }
+   },
    "zhongyuan_shop_burnt": {
     "rect": [
      813,
@@ -28185,6 +28340,31 @@
      "rect": [
       405,
       6834,
+      122,
+      63
+     ],
+     "pivot": [
+      51,
+      28
+     ]
+    }
+   },
+   "zhongyuan_tavern_ablaze": {
+    "rect": [
+     314,
+     8813,
+     118,
+     101
+    ],
+    "pivot": [
+     59,
+     73
+    ],
+    "layer": "object",
+    "shadow_mask": {
+     "rect": [
+      433,
+      8813,
       122,
       63
      ],
@@ -28818,19 +28998,6 @@
       41
      ]
     }
-   },
-   "hut": {
-    "rect": [
-     597,
-     7782,
-     40,
-     48
-    ],
-    "pivot": [
-     21,
-     39
-    ],
-    "layer": "object"
    }
   }
  },
@@ -29001,6 +29168,21 @@
    "pivot": [
     8,
     8
+   ]
+  },
+  "straw_sandal": {
+   "image": "effects/straw_sandal.png",
+   "rect": [
+    0,
+    0,
+    44,
+    24
+   ],
+   "frames": 30,
+   "ms": 167,
+   "pivot": [
+    22,
+    12
    ]
   },
   "stree_bamboo_0": {
@@ -29226,6 +29408,21 @@
     87
    ],
    "shadows": true
+  },
+  "watermill": {
+   "image": "effects/watermill.png",
+   "rect": [
+    0,
+    0,
+    183,
+    155
+   ],
+   "frames": 15,
+   "ms": 83,
+   "pivot": [
+    100,
+    98
+   ]
   }
  }
 }

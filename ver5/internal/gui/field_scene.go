@@ -286,8 +286,8 @@ func (f *Field) drawSceneFlat(dst *ebiten.Image, frame int) {
 	b := &f.batch
 	b.begin(dst, ebiten.BlendSourceOver)
 	dim := [3]float32{1, 1, 1}
-	if f.night.storm {
-		dim = stormGround
+	if gr := f.night.grade; gr != nil {
+		dim = gr.ground
 	}
 	for i := range f.sceneFlat {
 		fl := &f.sceneFlat[i]
@@ -593,8 +593,8 @@ func (f *Field) drawSceneLevels(items []drawItem) []drawItem {
 			l := &f.levels[i-1]
 			op := &ebiten.DrawImageOptions{}
 			f.renderOp(f.Canvas, op)
-			if f.night.storm {
-				colorm.DrawImage(f.Canvas, l.top, stormBackdrop(), &colorm.DrawImageOptions{GeoM: op.GeoM, Filter: op.Filter})
+			if gr := f.night.grade; gr != nil {
+				colorm.DrawImage(f.Canvas, l.top, gr.backdrop(), &colorm.DrawImageOptions{GeoM: op.GeoM, Filter: op.Filter})
 			} else {
 				f.Canvas.DrawImage(l.top, op)
 			}

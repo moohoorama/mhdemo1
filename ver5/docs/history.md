@@ -9536,3 +9536,24 @@
 - tools/scene_beats/xiangyang_rules/scene.py: 첫 백성을 베는 칼질은 항상 보이고, 후퇴 중에는 보병을 베어도 화면이 번쩍이지 않음 — 비명의 까닭이 보이고 화면이 튀지 않게 한다.
 - docs/story/fullstory.md: 26장 양양 성문 앞의 지문과 말풍선을 새 장면대로 고침 — 줄거리 기준 문서와 게임을 맞춘다.
 - assets/scenes/ch26.json(성문 뒤 여섯 장면), assets/scenes/ch27.json(c27-detour), assets/scenario/hero/explore27_changban.json, explore27_ferry.json, stage26.json: 비 — 양양에서 강하에 닿기 전까지 비가 이어지게 한다. 장판파 전투에는 비 규칙(화계 −30%, 수계 +30%)도 적용된다.
+
+## 2026-12-23 12장 불타는 마을에 서주 타이틀의 미감 반영 (버그 리포트 #37)
+
+- tools/scene_maps/xuzhou_ruin.py(새), assets/graphics/maps/S_xuzhou_ruin.json: 밭을 걷어 내고 개울·물레방아·부서진 다리·엎어진 수레·타는 집으로 맵을 다시 깖, "조 자 깃발"은 일행 앞으로 — 사용자가 좋아한 서주 타이틀의 분위기를 본편 장면에 옮긴다.
+- assets/scenes/ch12.json: `c12-village`를 `ashen`으로, 타는 집마다 `blaze`, 화면 전체에 `embers` — 인물 자리와 대사는 그대로 둔다.
+- internal/gui/scene_ash.go(새), internal/gui/scene.go, internal/scenes/check.go, internal/gui/scene_edit_side.go: 효과 `blaze`·`embers`와 `ashen`의 어두운 가장자리 추가 — 다른 장면에서도 쓸 수 있게 한다.
+- internal/gui/field_night.go, field.go, field_scene.go, field_deployment.go: 땅만 다시 물들이는 빛을 `lightGrade`로 묶어 `storm`과 `ashen`이 함께 씀 — 인물 색을 살린 채 배경만 가라앉힌다. `storm`의 값은 그대로.
+- internal/gui/title_xuzhou.go, internal/gui/xuzhou_props_test.go(새): 물레방아를 1/8바퀴로 반복되게 그리는 `loop`와 소품 내보내기, 반복 검사 — 타이틀 화면은 그대로 두고 같은 그림을 장면 소품으로 쓴다.
+- ../assets_candidate/tiles/tiles.json, ../assets_candidate/effects/effects.json, assets/graphics/index.json, assets/graphics/map/extra.png, assets/graphics/scene.json: `watermill`·`straw_sandal`·`cart_overturned`·`zhongyuan_*_ablaze` 추가 — 지붕 불꽃이 집에 붙어 앞사람을 덮지 않는다.
+- tools/scene_maps/tidy_fields.py: `S_xuzhou_ruin` 제외 — 밭이 없어진 맵에 다시 밭을 깔지 않게 한다.
+- docs/presentation-scene.md, docs/story/fullstory.md: 새 시간값·효과·맵 설명. 결과 폴더 result/20261223/xuzhou-look-ch12/.
+
+## 2026-12-23 12장 불타는 마을: 체념한 노인, 보고하는 정찰병의 방향
+
+- assets/scenario/hero/story12.json: 노인의 말을 "또 왔는가……? 이제 죽일 사람도…… 없네……."로, 뒤의 말도 같은 말투로, 유비의 대답은 "놀라지 마시오"를 빼고 "우리는 조조군이 아니오"로 — 노인이 놀란 것이 아니라 체념한 것으로 보이게 한다(사용자).
+- assets/scenes/ch12.json: 노인은 처음부터 나무에 기대앉아 있고("!"와 뒷걸음 삭제) 유비가 그 앞(7, 5)으로 감. 정찰병·조운·관우·유비·장비의 걸음에 끝 방향(`Face`)을 함께 적음 — 걸음과 따로 적은 `Face`는 걷는 동안 지워져 정찰병이 엉뚱한 곳을 보고 보고했다.
+- tools/scene_maps/xuzhou_ruin.py, assets/graphics/maps/S_xuzhou_ruin.json: 노인이 기댈 나무를 강둑에 세우고 짚신을 상류로 옮김 — 가지와 겹치지 않게 한다.
+- assets/scenes/ch12.json: `c12-v7`에서 유비가 동남쪽 대신 서북쪽(관우·장비 쪽)을 봄 — 관우에게 하는 말인데 빈 들판을 보고 있었다(사용자).
+- assets/scenario/hero/story12.json: `c12-v7`~`c12-v7b`에서 유비가 앞 장을 길게 요약하던 세 줄을, 조조가 벼랑에서 한 말을 떠올리고 관우가 받는 짧은 세 줄로 — 길고 작위적이라는 의견에 세 안을 보이고 사용자가 3안을 고름.
+- assets/scenes/ch12.json: 노인에 `Hold` — 말하는 사람을 자동으로 돌아보느라 나무에 기댄 채 빙글 돌던 것을 막는다.
+- assets/scenario/hero/story12.json: `c12-v8`과 `c12-v8a`의 보고 순서를 바꿈(선봉 먼저, 피난민 행렬 다음) — 이어지는 손건의 "고순 장군입니다!"가 조조군 선봉을 가리키는 말로 들리지 않게 한다.

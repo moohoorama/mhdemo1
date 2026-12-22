@@ -45,6 +45,7 @@ type titleXuzhouState struct {
 	workDepth  []float32
 	outBuf     []byte
 	lastStep   int
+	loop       bool // the wheel without its odd boards and with splashes in step, so an eighth of a turn repeats (the scene prop)
 }
 
 var xuzhouFires = [][3]int{
@@ -340,13 +341,9 @@ func (s *titleXuzhouState) draw(dst *ebiten.Image, g *Game, sec float64) {
 	s.field.Draw(float64(waterFrame)*ms, nil, nil)
 
 	s.canvas.Clear()
-	var cm colorm.ColorM
-	cm.ChangeHSV(0, 0.54, 0.84)
-	cm.Scale(1.03, 0.98, 0.99, 1)
-	cm.Translate(0.03, 0.01, 0.015, 0)
 	cop := &colorm.DrawImageOptions{}
 	cop.GeoM.Translate(s.ox, s.oy)
-	colorm.DrawImage(s.canvas, s.field.Canvas, cm, cop)
+	colorm.DrawImage(s.canvas, s.field.Canvas, ashenColor(), cop)
 
 	// 2. Subtle NW->SE flowing current streaks along the river channel.
 	for i := range 34 {
@@ -372,6 +369,7 @@ func (s *titleXuzhouState) draw(dst *ebiten.Image, g *Game, sec float64) {
 	// 4. Watermill house + live rotating waterwheel & river splashes (updated when 12fps step changes).
 	if step != s.lastStep {
 		s.renderMillFrame(step)
+		s.millImg.WritePixels(s.outBuf)
 		s.lastStep = step
 	}
 	mop := &ebiten.DrawImageOptions{}
@@ -667,6 +665,7 @@ func (s *titleXuzhouState) buildMillBase() {
 	m.box(-10, 71, 25, -6, 73, 29, millDark)
 }
 
+// renderMillFrame paints the mill at a wheel step into outBuf.
 func (s *titleXuzhouState) renderMillFrame(step int) {
 	copy(s.workBuf, s.baseBuf)
 	copy(s.workDepth, s.baseDepth)
@@ -723,7 +722,7 @@ func (s *titleXuzhouState) renderMillFrame(step int) {
 				return polar(q+math.Atan2(b, r), math.Hypot(r, b), d)
 			}
 			topC := col[0]
-			if i == 5 {
+			if i == 5 && !s.loop {
 				topC = millOak[0]
 			}
 			m.face(topC, pt(3, -1.5, v+2), pt(23, -1.5, v+2), pt(23, 1.5, v+2), pt(3, 1.5, v+2))
@@ -740,11 +739,11 @@ func (s *titleXuzhouState) renderMillFrame(step int) {
 	for j := range 16 {
 		b := tau * (float64(j)/16 + ft/120)
 		col := millOak
-		if j == 3 || j == 10 {
+		if (j == 3 || j == 10) && !s.loop {
 			col = millDark
 		}
 		arc(b-0.033, b+0.033, 22, 29, 41, 62, col)
-		if j == 0 || j == 3 || j == 9 {
+		if !s.loop && (j == 0 || j == 3 || j == 9) {
 			arc(b-0.034, b+0.034, 23, 28, 62, 62.5, millDark)
 		}
 	}
@@ -809,7 +808,11 @@ func (s *titleXuzhouState) renderMillFrame(step int) {
 	}
 	// White waterwheel splashes at the waterline.
 	for i := range 28 {
-		qf := float64((step*4+i*17)%120) / 120
+		pace := 4
+		if s.loop {
+			pace = 8
+		}
+		qf := float64((step*pace+i*17)%120) / 120
 		if qf >= 0.65 {
 			continue
 		}
@@ -827,5 +830,4 @@ func (s *titleXuzhouState) renderMillFrame(step int) {
 		}
 	}
 
-	s.millImg.WritePixels(s.outBuf)
 }

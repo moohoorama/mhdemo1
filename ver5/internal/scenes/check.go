@@ -24,11 +24,11 @@ type Env struct {
 
 var (
 	diagonal = map[string]bool{"NW": true, "NE": true, "SW": true, "SE": true}
-	times    = map[string]bool{"": true, "day": true, "dusk": true, "sunset": true, "storm": true, "night": true, "vigil": true, "dawn": true, "memory": true}
+	times    = map[string]bool{"": true, "day": true, "dusk": true, "sunset": true, "storm": true, "ashen": true, "night": true, "vigil": true, "dawn": true, "memory": true}
 	weathers = map[string]bool{"rain": true, "wind": true, "fog": true, "snow": true}
 	effects  = map[string]bool{"": true, "none": true, "petals": true, "fire": true, "smallfire": true, "bigfire": true, "smoke": true, "dustcloud": true,
 		"steam": true, "birds": true, "glint": true, "flash": true, "lightning": true, "halberd": true, "halberd_throw": true, "sword_throw": true, "sword_take": true,
-		"sunrays": true, "bambooleaves": true}
+		"sunrays": true, "bambooleaves": true, "blaze": true, "embers": true}
 	inkVerbs = map[string]bool{"open": true, "close": true, "marks": true, "wash": true, "stroke": true, "fade": true,
 		"mark": true, "unmark": true, "clash": true, "unclash": true}
 	inkOne = map[string]bool{"open": true, "close": true, "marks": true} // the verbs that name nothing

@@ -67,10 +67,10 @@ var koNames = map[string]string{
 	"hit": "맞음", "block": "막기", "exhausted": "지침", "lie": "누움", "prone": "엎드림", "sitground": "땅에 앉음",
 	"fist": "주먹 듦", "point": "삿대질", "draw": "칼 뽑음", "throne": "옥좌", "pant": "헐떡임", "cleave": "내려베기",
 	"brace": "버팀", "kneel": "무릎 꿇음", "spell": "책략", "item": "도구", "salute": "경례",
-	"fire": "모닥불", "smallfire": "화톳불", "bigfire": "큰불", "smoke": "연기", "dustcloud": "흙먼지", "steam": "김", "petals": "꽃잎",
+	"fire": "모닥불", "smallfire": "화톳불", "bigfire": "큰불", "smoke": "연기", "blaze": "타는 집의 연기와 불티", "embers": "날리는 불티(화면 전체)", "dustcloud": "흙먼지", "steam": "김", "petals": "꽃잎",
 	"birds": "새 떼", "glint": "반짝임", "flash": "번쩍", "lightning": "번개", "none": "효과 모두 지움",
 	"halberd": "화극", "halberd_throw": "화극 던짐", "sunrays": "햇살 줄기", "bambooleaves": "대나무 잎",
-	"day": "낮", "dusk": "해질녘", "sunset": "붉은 노을", "storm": "먹구름", "night": "밤", "deepnight": "깊은 밤", "vigil": "깊은 밤(사람은 보임)", "dawn": "새벽", "memory": "회상",
+	"day": "낮", "dusk": "해질녘", "sunset": "붉은 노을", "storm": "먹구름", "ashen": "불탄 잿빛", "night": "밤", "deepnight": "깊은 밤", "vigil": "깊은 밤(사람은 보임)", "dawn": "새벽", "memory": "회상",
 	"line": "고르게", "in": "점점 빠르게", "out": "점점 느리게",
 }
 
@@ -435,7 +435,7 @@ func (g *Game) editStartField(at editStepAt, name string) {
 	case kEffect:
 		g.editAsk(f.label, scenes.Effects(), func(m string) { g.editSetStep(at, name, m) })
 	case kTime:
-		g.editAsk(f.label, []string{"day", "dusk", "sunset", "storm", "night", "deepnight", "vigil", "dawn", "memory"}, func(m string) { g.editSetStep(at, name, m) })
+		g.editAsk(f.label, []string{"day", "dusk", "sunset", "storm", "ashen", "night", "deepnight", "vigil", "dawn", "memory"}, func(m string) { g.editSetStep(at, name, m) })
 	case kEase:
 		g.editAsk(f.label, []string{"line", "in", "out"}, func(m string) { g.editSetStep(at, name, m) })
 	case kText:
@@ -503,7 +503,7 @@ func (g *Game) drawEditField(p *editPanel, at editStepAt, name string, f reflect
 	case kEffect, kTime, kEase:
 		opts := scenes.Effects()
 		if meta.kind == kTime {
-			opts = []string{"day", "dusk", "sunset", "storm", "night", "deepnight", "vigil", "dawn", "memory"}
+			opts = []string{"day", "dusk", "sunset", "storm", "ashen", "night", "deepnight", "vigil", "dawn", "memory"}
 		} else if meta.kind == kEase {
 			opts = []string{"line", "in", "out"}
 		}

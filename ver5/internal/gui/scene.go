@@ -291,6 +291,7 @@ func (g *Game) setSceneTime(t string) {
 	f.night.flat = t == "memory"
 	f.night.torchless = t == "deepnight" || t == "sunset"
 	f.night.storm = t == "storm"
+	f.night.grade = map[string]*lightGrade{"storm": stormGrade, "ashen": ashenGrade}[t]
 }
 
 func (g *Game) setSceneWeather(spec string, fadeSec float64) {
@@ -1487,6 +1488,7 @@ func (g *Game) drawSceneMap(dst *ebiten.Image, speakers []string) {
 		g.drawEffects(dst)
 		g.drawShot(dst)
 		g.drawGlow(dst)
+		g.drawAshenEdge(dst)
 		if a := g.sceneFlash(); a > 0 {
 			rect(dst, 0, 0, float32(worldW), float32(worldH), color.NRGBA{255, 255, 255, uint8(255 * a)})
 		}
@@ -1642,6 +1644,10 @@ func (g *Game) drawSceneEffects(dst *ebiten.Image) {
 			g.smoke(dst, x, y, e.t, 3, 1)
 		case "dustcloud":
 			g.dustCloud(dst, x, y, e.t)
+		case "blaze":
+			g.blaze(dst, x, y, e.t)
+		case "embers":
+			g.embers(dst, e.t)
 		case "steam":
 			g.smoke(dst, x, y+20, e.t, 1, .45)
 		case "birds":
