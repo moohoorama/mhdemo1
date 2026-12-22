@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -39,6 +40,11 @@ type enemyBattleOutcome struct {
 	Reward      float64
 	Offset      int
 	StageID     string
+	Buffs       int // enemy buffs cast
+	IdleBuffs   int // of those, buffs on units no ally could strike
+	CasterTurns int // enemy caster turns begun with an ally within 6 cells
+	CasterDry   int // of those, turns with no spell points for any attack or status spell
+	CasterCasts int // attack, status and heal spells cast by casters
 }
 
 type enemyEvalSummary struct {
@@ -49,6 +55,12 @@ type enemyEvalSummary struct {
 	AvgWinRounds float64
 	ByOffset     map[int]*offsetStats
 	ByStage      map[string]*offsetStats
+	Buffs        float64 // per battle
+	IdleBuffs    float64 // per battle
+	CasterTurns  int
+	CasterDry    int
+	CasterCasts  float64   // per battle
+	Rewards      []float64 // by scenario, for paired comparison
 }
 
 type offsetStats struct {
@@ -147,9 +159,9 @@ func buildEnemyScenarios(d *content.Data, allyNet *ai.ContextWeightNet, route st
 }
 
 // playEnemyBattle runs one battle where:
-// - Ally side is played by the trained deep AI (`RulePlayer` with `allyNet`).
-// - Enemy side is played by `enemyNet` (if non-nil, policy-safe EnemyEval + EnemyWeightNet)
-//   or baseline greedy AI (if `enemyNet == nil`, since snap uses "hard" with SmartAI=false).
+//   - Ally side is played by the trained deep AI (`RulePlayer` with `allyNet`).
+//   - Enemy side is played by `enemyNet` (if non-nil, policy-safe EnemyEval + EnemyWeightNet)
+//     or baseline greedy AI (if `enemyNet == nil`, since snap uses "hard" with SmartAI=false).
 func playEnemyBattle(d *content.Data, sc enemyScenario, allyNet *ai.ContextWeightNet, enemyNet *ai.EnemyWeightNet) enemyBattleOutcome {
 	s := sc.Snap
 	s.Seed = sc.Seed
@@ -209,6 +221,7 @@ func playEnemyBattle(d *content.Data, sc enemyScenario, allyNet *ai.ContextWeigh
 		maxRounds = o0.Map.TurnLimit
 	}
 
+	var use mpUse
 	const maxSteps = 2500
 	for range maxSteps {
 		o := e.Observe()
@@ -256,6 +269,7 @@ func playEnemyBattle(d *content.Data, sc enemyScenario, allyNet *ai.ContextWeigh
 				} else {
 					cmd = c
 				}
+				use.note(e, o, act, cmd)
 			} else {
 				c, err := ai.ChooseWithDuels(e, act.ID, true)
 				if err != nil {
@@ -320,7 +334,74 @@ func playEnemyBattle(d *content.Data, sc enemyScenario, allyNet *ai.ContextWeigh
 		Reward:      reward,
 		Offset:      sc.Offset,
 		StageID:     sc.StageID,
+		Buffs:       use.buffs,
+		IdleBuffs:   use.idle,
+		CasterTurns: use.casterTurns,
+		CasterDry:   use.casterDry,
+		CasterCasts: use.casts,
 	}
+}
+
+// mpUse counts how the enemy side spends its spell points over one battle.
+type mpUse struct {
+	buffs, idle, casterTurns, casterDry, casts int
+	seen                                       map[string]int // unit -> last round counted
+}
+
+func (m *mpUse) note(e *core.Engine, o core.Observation, u *core.UnitView, c core.Command) {
+	if m.seen == nil {
+		m.seen = map[string]int{}
+	}
+	d := e.Data()
+	if m.seen[u.ID] != o.Round && u.Stats.Mind > u.Stats.Attack {
+		m.seen[u.ID] = o.Round
+		has, dry, near := false, true, false
+		for _, id := range u.Skills {
+			if k := d.Skills[id].Kind; k == content.KindMagic || k == content.KindStatus {
+				has = true
+				dry = dry && e.SkillCost(u.ID, id) > u.MP
+			}
+		}
+		for _, v := range o.UnitViews {
+			if v.Faction != "enemy" && v.HP > 0 && max(u.X-v.X, v.X-u.X)+max(u.Y-v.Y, v.Y-u.Y) <= 6 {
+				near = true
+			}
+		}
+		if has && near {
+			m.casterTurns++
+			if dry {
+				m.casterDry++
+			}
+		}
+	}
+	if c.Kind != "skill" {
+		return
+	}
+	if d.Skills[c.Skill].Kind != content.KindBuff {
+		if u.Stats.Mind > u.Stats.Attack {
+			m.casts++
+		}
+		return
+	}
+	p, err := e.Preview(c)
+	if err != nil {
+		return
+	}
+	m.buffs++
+	threat := map[content.Point]bool{}
+	for _, v := range o.UnitViews {
+		if v.Faction != "enemy" && v.HP > 0 {
+			for _, pt := range e.Threat(v.ID) {
+				threat[pt] = true
+			}
+		}
+	}
+	for _, v := range o.UnitViews {
+		if slices.Contains(p.Targets, v.ID) && threat[content.Point{X: v.X, Y: v.Y}] {
+			return
+		}
+	}
+	m.idle++
 }
 
 func evalEnemyNetBatch(d *content.Data, allyNet *ai.ContextWeightNet, nets []*ai.EnemyWeightNet, scenarios []enemyScenario, par int) []enemyEvalSummary {
@@ -362,6 +443,12 @@ func evalEnemyNetBatch(d *content.Data, allyNet *ai.ContextWeightNet, nets []*ai
 		var rewSum, survSum, winTurnSum float64
 		for _, o := range outs {
 			rewSum += o.Reward
+			sum.Rewards = append(sum.Rewards, o.Reward)
+			sum.Buffs += float64(o.Buffs) / float64(len(outs))
+			sum.IdleBuffs += float64(o.IdleBuffs) / float64(len(outs))
+			sum.CasterTurns += o.CasterTurns
+			sum.CasterDry += o.CasterDry
+			sum.CasterCasts += float64(o.CasterCasts) / float64(len(outs))
 			survSum += float64(o.AliveAllies)
 			if o.EnemyWon {
 				sum.EnemyWins++
@@ -531,56 +618,116 @@ func runEnemyMode(d *content.Data, allyNetPath, outPath, targetsFlag string, pop
 	// OOD Benchmark across offsets 0, +2, +4
 	fmt.Printf("\n=== OOD Benchmark (Seeds=%v, Offsets=%v) ===\n", oodSeeds, oodOffsets)
 	oodSc := buildEnemyScenarios(d, allyNet, route, stageIDs, oodOffsets, oodSeeds)
-	oodSums := evalEnemyNetBatch(d, allyNet, []*ai.EnemyWeightNet{nil, ai.NewZeroEnemyWeightNet(), bestNet}, oodSc, par)
-	labels := []string{"GREEDY (hard)", "EXTREME-BASE", "EXTREME-DEEP"}
+	printEnemyComparison(d, allyNet, []string{"GREEDY (hard)", "EXTREME-BASE", "EXTREME-DEEP", "EXTREME-BIAS"},
+		[]*ai.EnemyWeightNet{nil, ai.NewZeroEnemyWeightNet(), bestNet, biasOnly(bestNet)}, oodSc, stageIDs, oodOffsets, par)
+	fmt.Printf("\n총 소요 시간: %.1fs\n", time.Since(t0).Seconds())
+}
 
-	fmt.Printf("\n| 구분 | 종합점수 | 적 승률 | 평균 생존 아군 | 적 승리 평균 턴 |\n|---|---:|---:|---:|---:|\n")
-	for i, s := range oodSums {
-		fmt.Printf("| **%s** | **%.2f** | %d/%d (%.1f%%) | %.2f | %.1f |\n",
-			labels[i], s.AvgReward, s.EnemyWins, s.Total, 100*float64(s.EnemyWins)/float64(max(1, s.Total)),
-			s.AvgSurvivors, s.AvgWinRounds)
+// biasOnly keeps the net's direct residuals and drops its context layers.
+func biasOnly(n *ai.EnemyWeightNet) *ai.EnemyWeightNet {
+	b := ai.NewZeroEnemyWeightNet()
+	copy(b.B2, n.B2)
+	return b
+}
+
+// runEnemyEvalMode compares saved nets (label=path, comma separated) with GREEDY and EXTREME-BASE on given seeds.
+func runEnemyEvalMode(d *content.Data, allyNetPath, nets, targetsFlag, seedsFlag, route string) {
+	allyNet := loadAllyDeepNet(allyNetPath)
+	labels := []string{"GREEDY (hard)", "EXTREME-BASE"}
+	list := []*ai.EnemyWeightNet{nil, ai.NewZeroEnemyWeightNet()}
+	for _, item := range strings.Split(nets, ",") {
+		label, path, ok := strings.Cut(strings.TrimSpace(item), "=")
+		if !ok {
+			continue
+		}
+		raw, err := os.ReadFile(path)
+		if err != nil {
+			panic(err)
+		}
+		var n ai.EnemyWeightNet
+		if err := json.Unmarshal(raw, &n); err != nil {
+			panic(err)
+		}
+		if len(n.B2) != ai.EnemyOutputDim || len(n.W2) != ai.EnemyOutputDim*ai.EnemyHiddenDim {
+			panic(fmt.Errorf("%s: not a %d-output net", path, ai.EnemyOutputDim))
+		}
+		labels, list = append(labels, label), append(list, &n)
+	}
+	var seeds []uint64
+	for _, s := range strings.Split(seedsFlag, ",") {
+		v, err := strconv.ParseUint(strings.TrimSpace(s), 10, 64)
+		if err != nil {
+			panic(err)
+		}
+		seeds = append(seeds, v)
+	}
+	stageIDs := strings.Split(targetsFlag, ",")
+	offsets := []int{0, 2, 4}
+	sc := buildEnemyScenarios(d, allyNet, route, stageIDs, offsets, seeds)
+	fmt.Printf("=== Enemy eval: %s | Seeds=%v Offsets=%v | %d battles each ===\n", targetsFlag, seeds, offsets, len(sc))
+	printEnemyComparison(d, allyNet, labels, list, sc, stageIDs, offsets, max(4, runtime.NumCPU()))
+}
+
+// printEnemyComparison plays every net over the same scenarios; each is paired with labels[0] (GREEDY) and labels[1] (BASE).
+func printEnemyComparison(d *content.Data, allyNet *ai.ContextWeightNet, labels []string, nets []*ai.EnemyWeightNet, sc []enemyScenario, stageIDs []string, offsets []int, par int) {
+	sums := evalEnemyNetBatch(d, allyNet, nets, sc, par)
+
+	fmt.Printf("\n| 구분 | 종합점수 | BASE와의 차이 (짝비교 ±표준오차) | GREEDY와의 차이 | 적 승률 | 평균 생존 아군 | 적 승리 평균 턴 | 버프/전 | 비위협 버프/전 | 책사 책략/전 | 책사 MP 고갈률 |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n")
+	for i, s := range sums {
+		diff, se := pairedDiff(s.Rewards, sums[1].Rewards)
+		gdiff, gse := pairedDiff(s.Rewards, sums[0].Rewards)
+		fmt.Printf("| **%s** | **%.2f** | %+.2f ± %.2f | %+.2f ± %.2f | %d/%d (%.1f%%) | %.2f | %.1f | %.2f | %.2f | %.2f | %d/%d (%.1f%%) |\n",
+			labels[i], s.AvgReward, diff, se, gdiff, gse, s.EnemyWins, s.Total, 100*float64(s.EnemyWins)/float64(max(1, s.Total)),
+			s.AvgSurvivors, s.AvgWinRounds, s.Buffs, s.IdleBuffs, s.CasterCasts,
+			s.CasterDry, s.CasterTurns, 100*float64(s.CasterDry)/float64(max(1, s.CasterTurns)))
 	}
 
-	fmt.Printf("\n### 아군 레벨 오프셋별 상세 (OOD)\n")
+	fmt.Printf("\n### 아군 레벨 오프셋별 상세\n")
 	fmt.Printf("| 아군 레벨 | 구분 | 점수 | 적 승률 | 평균 생존 아군 | 승리 평균 턴 |\n|---|---|---:|---:|---:|---:|\n")
-	for _, off := range oodOffsets {
-		for i, s := range oodSums {
+	for _, off := range offsets {
+		for i, s := range sums {
 			os := s.ByOffset[off]
 			if os == nil || os.Total == 0 {
 				continue
 			}
-			wt := 0.0
-			if os.Wins > 0 {
-				wt = os.WinTurnSum / float64(os.Wins)
-			}
 			fmt.Printf("| %+d | %s | %.2f | %d/%d (%.1f%%) | %.2f | %.1f |\n",
 				off, labels[i], os.RewardSum/float64(os.Total), os.Wins, os.Total,
-				100*float64(os.Wins)/float64(os.Total), os.SurvSum/float64(os.Total), wt)
+				100*float64(os.Wins)/float64(os.Total), os.SurvSum/float64(os.Total), os.WinTurnSum/float64(max(1, os.Wins)))
 		}
 	}
 
-	fmt.Printf("\n### 스테이지별 적 승률 비교 (OOD, 전체 오프셋 합산)\n")
-	fmt.Printf("| Stage | GREEDY 승률 | EXTREME-BASE 승률 | EXTREME-DEEP 승률 | GREEDY→DEEP 점수 변화 |\n|---|---:|---:|---:|---:|\n")
+	fmt.Printf("\n### 스테이지별 적 승수·점수 (전체 오프셋 합산)\n| Stage |")
+	for _, l := range labels {
+		fmt.Printf(" %s |", l)
+	}
+	fmt.Printf("\n|---|%s\n", strings.Repeat("---:|", len(labels)))
 	for _, rawID := range stageIDs {
 		sid := strings.TrimSpace(rawID)
-		if sid == "" {
+		if sums[0].ByStage[sid] == nil {
 			continue
 		}
-		g := oodSums[0].ByStage[sid]
-		b := oodSums[1].ByStage[sid]
-		dp := oodSums[2].ByStage[sid]
-		if g == nil || b == nil || dp == nil {
-			continue
+		fmt.Printf("| %s |", sid)
+		for _, s := range sums {
+			st := s.ByStage[sid]
+			fmt.Printf(" %d/%d · %.1f |", st.Wins, st.Total, st.RewardSum/float64(st.Total))
 		}
-		fmt.Printf("| %s | %d/%d (%.0f%%) | %d/%d (%.0f%%) | %d/%d (%.0f%%) | %.1f → %.1f (%+.1f) |\n",
-			sid,
-			g.Wins, g.Total, 100*float64(g.Wins)/float64(max(1, g.Total)),
-			b.Wins, b.Total, 100*float64(b.Wins)/float64(max(1, b.Total)),
-			dp.Wins, dp.Total, 100*float64(dp.Wins)/float64(max(1, dp.Total)),
-			g.RewardSum/float64(max(1, g.Total)),
-			dp.RewardSum/float64(max(1, dp.Total)),
-			(dp.RewardSum-g.RewardSum)/float64(max(1, dp.Total)),
-		)
+		fmt.Println()
 	}
-	fmt.Printf("\n총 소요 시간: %.1fs\n", time.Since(t0).Seconds())
+}
+
+// pairedDiff is the mean of a-b over the same scenarios and its standard error.
+func pairedDiff(a, b []float64) (mean, se float64) {
+	n := float64(len(a))
+	if n < 2 {
+		return 0, 0
+	}
+	for i := range a {
+		mean += (a[i] - b[i]) / n
+	}
+	v := 0.0
+	for i := range a {
+		d := a[i] - b[i] - mean
+		v += d * d / (n - 1)
+	}
+	return mean, math.Sqrt(v / n)
 }

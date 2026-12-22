@@ -27,7 +27,7 @@ func TestRecruitLearning(t *testing.T) {
 		{"huojun", 27, "iron_lock castle_mind"},
 		{"maliang", 29, "relief exhort ally_support"},
 		{"masu", 29, "half_cost weaken weak_point"},
-		{"weiyan", 29, "lone_warrior arrogance footwork"},
+		{"weiyan", 29, "lone_warrior weak_point footwork"},
 		{"huangzhong", 30, "volley pursuit swiftness"},
 		{"jiangwan", 30, "guard_commission guard_commission_2 relief"},
 		{"pangtong", 30, "spread chain crush"},
@@ -92,7 +92,7 @@ func TestRecruitLearning(t *testing.T) {
 	t.Run("existing and returning officers keep their own choices", func(t *testing.T) {
 		e := New(d, 1)
 		o := e.welcome("weiyan", 27)
-		require.Equal(t, []string{"lone_warrior", "arrogance"}, o.Learned)
+		require.Equal(t, []string{"lone_warrior", "weak_point"}, o.Learned)
 		first := slices.Clone(o.Learned)
 		assert.Equal(t, first, e.welcome("weiyan", 30).Learned)
 		e.dismiss("weiyan", 31)

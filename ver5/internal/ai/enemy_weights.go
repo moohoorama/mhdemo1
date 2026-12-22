@@ -37,7 +37,7 @@ func DefaultEnemyWeightNet() *EnemyWeightNet {
 	return defaultEnemyNet
 }
 
-// EnemyWeights holds the 20 tactical heuristic weights for smart enemy AI ("extreme" difficulty).
+// EnemyWeights holds the 25 tactical heuristic weights for smart enemy AI ("extreme" difficulty).
 type EnemyWeights struct {
 	KillBonus          float64
 	FocusFireBonus     float64
@@ -59,6 +59,11 @@ type EnemyWeights struct {
 	RangeKeepWeight    float64
 	GoalBlockWeight    float64
 	ItemHealWeight     float64
+	BuffMPBase         float64 // buff scale with no spell points left
+	BuffMPAbundance    float64 // buff scale added in proportion to the spell points left
+	BuffMPReserveMult  float64 // spell points a buff must leave, in casts of the cheapest primary spell
+	BuffThreatBonus    float64
+	MPCostPenalty      float64
 }
 
 // DefaultEnemyWeights returns strong hand-crafted tactical baseline weights for enemy AI.
@@ -84,17 +89,22 @@ func DefaultEnemyWeights() EnemyWeights {
 		RangeKeepWeight:    0.35,
 		GoalBlockWeight:    1.80,
 		ItemHealWeight:     1.00,
+		BuffMPBase:         0.45,
+		BuffMPAbundance:    0.85,
+		BuffMPReserveMult:  1.00,
+		BuffThreatBonus:    1.25,
+		MPCostPenalty:      0.30,
 	}
 }
 
 const (
 	EnemyFeatureDim = 20
 	EnemyHiddenDim  = 20
-	EnemyOutputDim  = 20
+	EnemyOutputDim  = 25
 	EnemyParamCount = EnemyFeatureDim*EnemyHiddenDim + EnemyHiddenDim + EnemyHiddenDim*EnemyOutputDim + EnemyOutputDim
 )
 
-// EnemyWeightNet is a compact pure-Go MLP (20 -> 20 Tanh -> 20, 840 params) that maps
+// EnemyWeightNet is a compact pure-Go MLP (20 -> 20 Tanh -> 25, 945 params) that maps
 // enemy-perspective battle context features to bounded log-scale residuals over DefaultEnemyWeights().
 // Runs in microseconds with zero external dependencies on both desktop and Android.
 type EnemyWeightNet struct {
@@ -141,7 +151,7 @@ func EnemyWeightNetFromParams(p []float64) *EnemyWeightNet {
 	return n
 }
 
-// Forward computes raw 20-dim residual logits with OOD shrinkage when |feat| > 3.
+// Forward computes raw EnemyOutputDim residual logits with OOD shrinkage when |feat| > 3.
 func (n *EnemyWeightNet) Forward(feat [EnemyFeatureDim]float64) [EnemyOutputDim]float64 {
 	var out [EnemyOutputDim]float64
 	if n == nil || len(n.W1) < EnemyHiddenDim*EnemyFeatureDim || len(n.W2) < EnemyOutputDim*EnemyHiddenDim {
@@ -202,6 +212,11 @@ func SafeEnemyWeightsFromResiduals(z [EnemyOutputDim]float64) EnemyWeights {
 		RangeKeepWeight:    resScale(d.RangeKeepWeight, z[17], 0.80, 0.05, 1.20),
 		GoalBlockWeight:    resScale(d.GoalBlockWeight, z[18], 0.70, 0.30, 4.50),
 		ItemHealWeight:     resScale(d.ItemHealWeight, z[19], 0.65, 0.30, 2.20),
+		BuffMPBase:         resScale(d.BuffMPBase, z[20], 0.70, 0.05, 1.00),
+		BuffMPAbundance:    resScale(d.BuffMPAbundance, z[21], 0.80, 0.05, 2.50),
+		BuffMPReserveMult:  resScale(d.BuffMPReserveMult, z[22], 0.70, 0.25, 2.50),
+		BuffThreatBonus:    resScale(d.BuffThreatBonus, z[23], 0.65, 1.00, 2.50),
+		MPCostPenalty:      resScale(d.MPCostPenalty, z[24], 0.75, 0.05, 1.20),
 	}
 }
 

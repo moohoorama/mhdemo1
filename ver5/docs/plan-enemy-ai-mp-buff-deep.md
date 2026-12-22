@@ -1,5 +1,6 @@
 # 적 AI 병법치(MP)·버프 가중치 딥러닝 최적화 작업 명세서
 
+> **결과 (2026-12-22)**: 구현·학습·검증 완료. 학습 모델은 채택 기준에 못 미쳐 내장 가중치는 `{}`로 유지했다. [tools-ai-enemy-deep-weights.md](tools-ai-enemy-deep-weights.md) 2-3 참고.  
 > **용도**: 새 세션에서 그대로 읽고 구현·학습·검증까지 바로 진행하기 위한 핸드오프 문서  
 > **관련 이슈**: 버그 리포트 `#30` (비전투 적군·책사의 `조준·대비·견고` 남발 및 MP 고갈 문제)  
 > **선행 문서**: [tools-ai-enemy-deep-weights.md](tools-ai-enemy-deep-weights.md)

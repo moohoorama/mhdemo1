@@ -424,7 +424,7 @@ func evalFullCampaign(d *content.Data, cfg Config, net *ai.ContextWeightNet, rou
 }
 
 func main() {
-	mode := flag.String("mode", "stage", "training mode: stage | campaign | rush | enemy | basic")
+	mode := flag.String("mode", "stage", "training mode: stage | campaign | rush | enemy | enemy-eval | basic")
 	dataDir := flag.String("data", "assets/data", "data dir")
 	cfgPath := flag.String("cfg", "", "path to best.json (basic mode)")
 	allyNetPath := flag.String("ally-net", "docs/tools-ai-deep-weights.json", "enemy/rush mode: ally ContextWeightNet JSON")
@@ -436,6 +436,8 @@ func main() {
 	gens := flag.Int("gens", 8, "CEM generations")
 	route := flag.String("route", "romance", "route")
 	diff := flag.String("diff", "hard", "difficulty")
+	netsFlag := flag.String("nets", "", "enemy-eval mode: label=path list of EnemyWeightNet JSON to compare")
+	seedsFlag := flag.String("seeds", "301,302,303,304", "enemy-eval mode: battle seeds")
 	flag.Parse()
 
 	d, err := content.Load(*dataDir)
@@ -452,6 +454,10 @@ func main() {
 	}
 	if *mode == "enemy" {
 		runEnemyMode(d, *allyNetPath, *outPath, *targetsFlag, *popSize, *eliteSize, *gens, *route)
+		return
+	}
+	if *mode == "enemy-eval" {
+		runEnemyEvalMode(d, *allyNetPath, *netsFlag, *targetsFlag, *seedsFlag, *route)
 		return
 	}
 	if *mode == "rush" {
