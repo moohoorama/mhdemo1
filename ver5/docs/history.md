@@ -1,3 +1,15 @@
+## 2026-12-23 관흥·장포·사마가·손환 초상 다시 그리기
+
+- ../tools/illustrations/portraits/{,fullbody/}{guanxing,zhangbao_shu,shamoke,sunhuan}.png, assets/graphics/portraits/{guanxing,zhangbao_shu,shamoke,sunhuan}.png, assets/graphics/portraits/cutin/{guanxing,zhangbao_shu}.jpg, ../tools/illustrations/portraits/cutin_raw/{guanxing,zhangbao_shu}/: 거친 붓선의 수묵 담채로 다시 그림 — 굵은 만화 윤곽선과 비슷한 구도·배경 때문에 기존 장수들과 화풍이 달랐다.
+- ../tools/illustrations/portraits/fullbody-prompts-2026-12-23.md(새): 생성 지시와 참조 이미지. 결과 폴더 result/20261223/portraits-redo-shu4/.
+
+## 2026-12-23 황건 장보 초상 복원, 촉 장포 말투
+
+- assets/graphics/portraits/zhangbao.png, ../tools/illustrations/portraits/zhangbao.png: 황건 장보의 원래 초상(46282a6a)으로 되돌림 — 촉 장포 초상을 만들 때 같은 이름으로 덮여 장보가 장포 얼굴로 나왔다. 장포는 `zhangbao_shu`만 쓴다.
+- assets/graphics/portraits/cutin/zhangbao.jpg(지움), ../tools/illustrations/portraits/fullbody/zhangbao.png(옮김): 둘 다 장포 그림이고 장보는 일기토가 없다. 결과 폴더 result/20261223/zhangbao-restore/.
+- assets/scenario/hero/story39r.json·stage39r.json·explore39r_zigui.json·explore40r_yiling.json: 장포 대사 9줄과 관흥이 받는 1줄을 일반적인 말투로, `안국 형님`은 `관흥`으로 — 장비 말투를 억지로 흉내 내 어색하다는 사용자 지적.
+- docs/data-speech-style.md: 장포 말투 기준. 결과 폴더 result/20261223/zhangbao-speech/.
+
 ## 2026-12-23 당양 마을 맵 넓히기, 하후은 시신 교체
 
 - tools/scene_maps/dangyang_village.py(새로 씀), assets/graphics/maps/S_dangyang_village.json, S_dangyang_village_buried.json: 사방 20칸 확장, 두 맵의 밭·길 통일 — 마을 장면 네 귀퉁이에 맵 끝과 절벽 단면이 보여서.

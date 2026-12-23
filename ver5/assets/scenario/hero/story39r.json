@@ -16,21 +16,21 @@
    "Kind": "say",
    "Speaker": "zhangbao_shu",
    "Listener": "liubei",
-   "Text": "폐하! 선봉은 소장에게 맡겨 주십시오! 아버지 원수 놈들 목을 제일 먼저 베어 오겠습니다!"
+   "Text": "폐하, 선봉은 소장에게 맡겨 주십시오! 아버지의 원수를 가장 먼저 베어 오겠습니다."
   },
   {
    "ID": "c39r-a02",
    "Kind": "say",
    "Speaker": "guanxing",
    "Listener": "zhangbao_shu",
-   "Text": "장포, 소리가 너무 크다. 선봉은 기세만으로 서는 자리가 아니다. 폐하, 소장이 앞장서겠습니다."
+   "Text": "장포, 서두르지 마라. 선봉은 기세만으로 서는 자리가 아니다. 폐하, 소장이 앞장서겠습니다."
   },
   {
    "ID": "c39r-a03",
    "Kind": "say",
    "Speaker": "zhangbao_shu",
    "Listener": "guanxing",
-   "Text": "뭐라? 기세가 없으면 싸움은 뭘로 이기나! 내 창끝이 네 칼보다 한 발은 빠를 게다!"
+   "Text": "기세가 없으면 싸움을 무엇으로 이기겠나. 내 창이 네 칼보다 한 발은 빠를 거다."
   },
   {
    "ID": "c39r-a04",
@@ -58,7 +58,7 @@
    "Kind": "say",
    "Speaker": "zhangbao_shu",
    "Listener": "guanxing",
-   "Text": "하하, 좋다! 관흥, 누가 먼저 오군 깃발을 꺾는지 두고 보자!"
+   "Text": "좋다. 관흥, 누가 먼저 오군 깃발을 꺾는지 겨뤄 보자."
   },
   {
    "ID": "c39r-join-guanxing",
